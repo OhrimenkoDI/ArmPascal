@@ -4,6 +4,7 @@ This is not a general Pascal type checker. Ambiguous names, record fields,
 value parameters and unrecognised whole-string operations fail closed.
 """
 from dataclasses import dataclass
+from .capacities import CapacityConstants
 
 
 @dataclass
@@ -26,6 +27,7 @@ def declaration_names(tokens, colon):
 def alias_candidates(tokens):
     """Potential direct named types; retain invalid capacities as unknown types."""
     keys = [t.text.lower() for t in tokens]
+    constants = CapacityConstants(tokens)
     result = []
     for i in range(2, len(tokens)-2):
         if keys[i] != '=' or tokens[i-1].kind != 'id' or keys[i-2] not in ('type', ';'):
@@ -33,8 +35,10 @@ def alias_candidates(tokens):
         end = next((j for j in range(i+1, len(tokens)) if keys[j] == ';'), len(tokens))
         rhs = keys[i+1:end]
         if rhs and rhs[0] == 'string':
-            capacity = (int(rhs[2]) if len(rhs) == 4 and rhs[1] == '[' and
-                        rhs[3] == ']' and tokens[i+3].kind == 'number' else None)
+            try:
+                capacity, close = constants.string_capacity(i+1)
+                if close != end-1: capacity = None
+            except ValueError: capacity = None
             result.append((i-1, i+1, end, capacity, None))
         elif len(rhs) == 1 and tokens[i+1].kind == 'id':
             result.append((i-1, i+1, end, None, rhs[0]))
@@ -91,6 +95,10 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
     def fail(i, message):
         raise CompatibilityError(path, tokens[i], 'MP016', message)
     keys = [t.text.lower() for t in tokens]
+    constants = CapacityConstants(tokens)
+    def fixed_capacity(j):
+        try: return constants.string_capacity(j)
+        except ValueError as exc: fail(j, str(exc))
     aliases = resolve_aliases([tokens], external_types)
     string_positions = [i for i, key in enumerate(keys) if key == 'string' and tokens[i].kind == 'id']
     length_positions = [i for i, t in enumerate(tokens) if t.kind == 'id' and keys[i] == 'length']
@@ -157,11 +165,7 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
         elif region:
             if not region[2]: fail(j, 'String parameters require var; value and const forms are unverified')
             if keys[j+1] == '[':
-                if j+3 >= len(tokens) or tokens[j+2].kind != 'number' or keys[j+3] != ']':
-                    fail(j, 'Fixed string parameter requires a decimal constant capacity')
-                capacity = int(keys[j+2])
-                if not 1 <= capacity <= 65534: fail(j, 'Supported string capacity is 1..65534')
-                end = j+3
+                capacity, end = fixed_capacity(j)
                 replacement = f'__APCString{capacity}'
                 fixed_types.add(capacity)
             else:
@@ -173,12 +177,8 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
             if previous_section != 'var': fail(j, 'Only direct string variable declarations are supported')
             if is_alias:
                 capacity, end, replacement = aliases[keys[j]], j, None
-            elif j+3 >= len(tokens) or keys[j+1] != '[' or tokens[j+2].kind != 'number' or keys[j+3] != ']':
-                fail(j, 'String storage requires a decimal constant capacity: string[N]')
             else:
-                capacity = int(keys[j+2])
-                if not 1 <= capacity <= 65534: fail(j, 'Supported string capacity is 1..65534')
-                end = j+3
+                capacity, end = fixed_capacity(j)
                 replacement = f'array[0..{capacity}] of System.Byte'
         if end+1 >= len(tokens) or keys[end+1] not in (';', ')'):
             fail(j, 'String initializers and compound type declarations are not supported')

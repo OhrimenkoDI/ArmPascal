@@ -4,6 +4,42 @@ from compat.strings import project_symbols
 
 
 class StringFrontendTests(unittest.TestCase):
+    def test_local_constant_capacities_and_aliases(self):
+        source = ("program P; const Base=6; Extra=Base+1; type T=string[(Extra+2)-1]; "
+                  "var s:string[Base+2]; procedure F(var a:string[Extra+1]); begin a:='Q'; end; "
+                  "begin s:='ABC'; MissingName:=0; end.")
+        generated, mapping = translate(source)
+        self.assertIn('T=array[0..8] of System.Byte', generated)
+        self.assertIn('s:array[0..8] of System.Byte', generated)
+        self.assertIn('a:__APCString8', generated)
+        self.assertEqual(original_location(mapping,1,generated.index('MissingName')+1),
+                         (1,source.index('MissingName')+1))
+        self.assertEqual(project_symbols([source], with_types=True)[2]['t'], 8)
+        generated, _ = translate('program P; type T=string[0x8]; var s:string[0x8]; begin n:=0x10; end.')
+        self.assertIn('T=array[0..8] of System.Byte', generated)
+        self.assertIn('s:array[0..8] of System.Byte', generated)
+        self.assertIn('n:=$10', generated)
+
+    def test_capacity_constants_reject_unverified_arithmetic_and_scope(self):
+        for expression in ['8*2','8 div 2','8 shl 1','65534+1-1','1-2+3','-1','1.5','Missing', 'N']:
+            source = 'program P; var s:string['+expression+']; begin end.'
+            with self.subTest(expression=expression), self.assertRaisesRegex(CompatibilityError,'MP016'):
+                translate(source)
+        for declarations in [
+            'const N:word=8;',
+            'const N=8; procedure F(N:byte); begin end;',
+            'const N=8; procedure N; begin end;',
+            'const N=8; type R=record N:byte; end;',
+            'const N=M; M=N;',
+            'const N=8; procedure F; const N=9; begin end;',
+            'procedure F; const N=8; begin end;',
+            'const N=M; M=8;',
+        ]:
+            with self.subTest(declarations=declarations), self.assertRaisesRegex(CompatibilityError,'MP016'):
+                translate('program P; '+declarations+' var s:string[N]; begin end.')
+        with self.assertRaisesRegex(CompatibilityError, 'precede'):
+            translate('program P; var s:string[N]; const N=8; begin end.')
+
     def test_fixed_parameter_types_are_inserted_after_uses(self):
         bodies = [
             'program P; uses U;',

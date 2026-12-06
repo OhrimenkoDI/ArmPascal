@@ -1092,9 +1092,9 @@
               },
               "frontend": "rejected",
               "code": "MP016",
-              "line": 28,
-              "column": 10,
-              "diagnostic": "<snapshot>\\uTranslate.mpas(28,10) Error: MP016: String storage requires a decimal constant capacity: string[N]"
+              "line": 141,
+              "column": 24,
+              "diagnostic": "<snapshot>\\uTranslate.mpas(141,24) Error: MP016: Length requires one directly declared string variable; overrides and qualified calls are unsupported"
             },
             {
               "path": "VarConst/uEEPROM.mpas",
@@ -1402,9 +1402,9 @@
               },
               "frontend": "rejected",
               "code": "MP016",
-              "line": 25,
-              "column": 13,
-              "diagnostic": "<snapshot>\\uCLI6.mpas(25,13) Error: MP016: String storage requires a decimal constant capacity: string[N]"
+              "line": 44,
+              "column": 6,
+              "diagnostic": "<snapshot>\\uCLI6.mpas(44,6) Error: MP016: Length arithmetic needs legacy integer-promotion rules; arithmetic in this statement is not supported yet"
             },
             {
               "path": "uFlash.mpas",
@@ -2395,11 +2395,9 @@
                 "includes": []
               },
               "lexicalOccurrences": {},
-              "frontend": "rejected",
-              "code": "MP016",
-              "line": 88,
-              "column": 13,
-              "diagnostic": "<snapshot>\\Ethernet\\uEtherLidarDATA.mpas(88,13) Error: MP016: String storage requires a decimal constant capacity: string[N]"
+              "frontend": "accepted",
+              "module": "uEtherLidarDATA",
+              "kind": "unit"
             },
             {
               "path": "Ethernet/uEthetConstTypeVar.mpas",
@@ -3045,9 +3043,9 @@
               },
               "frontend": "rejected",
               "code": "MP016",
-              "line": 31,
-              "column": 10,
-              "diagnostic": "<snapshot>\\uTranslate.mpas(31,10) Error: MP016: String storage requires a decimal constant capacity: string[N]"
+              "line": 244,
+              "column": 24,
+              "diagnostic": "<snapshot>\\uTranslate.mpas(244,24) Error: MP016: Length requires one directly declared string variable; overrides and qualified calls are unsupported"
             },
             {
               "path": "VarConst/uEEPROM.mpas",
@@ -3210,9 +3208,9 @@
             "MP007": 6
           },
           "sourceModules": 31,
-          "frontendAccepted": 8,
+          "frontendAccepted": 9,
           "firstDiagnosticCounts": {
-            "MP016": 13,
+            "MP016": 12,
             "MP001": 2,
             "MP003": 6,
             "MP004": 1,
@@ -3565,11 +3563,9 @@
                 "includes": []
               },
               "lexicalOccurrences": {},
-              "frontend": "rejected",
-              "code": "MP016",
-              "line": 86,
-              "column": 13,
-              "diagnostic": "<snapshot>\\Ethernet\\uEtherLidarDATA.mpas(86,13) Error: MP016: String storage requires a decimal constant capacity: string[N]"
+              "frontend": "accepted",
+              "module": "uEtherLidarDATA",
+              "kind": "unit"
             },
             {
               "path": "Ethernet/uEthetConstTypeVar.mpas",
@@ -4076,9 +4072,9 @@
               },
               "frontend": "rejected",
               "code": "MP016",
-              "line": 21,
-              "column": 10,
-              "diagnostic": "<snapshot>\\uTranslate.mpas(21,10) Error: MP016: String storage requires a decimal constant capacity: string[N]"
+              "line": 153,
+              "column": 39,
+              "diagnostic": "<snapshot>\\uTranslate.mpas(153,39) Error: MP016: Length requires one directly declared string variable; overrides and qualified calls are unsupported"
             },
             {
               "path": "uUDPPLC.mpas",
@@ -4256,10 +4252,10 @@
             "MP007": 4
           },
           "sourceModules": 25,
-          "frontendAccepted": 6,
+          "frontendAccepted": 7,
           "firstDiagnosticCounts": {
             "MP001": 4,
-            "MP016": 10,
+            "MP016": 9,
             "MP004": 3,
             "MP003": 1,
             "MP006": 1
@@ -4407,9 +4403,9 @@
               },
               "frontend": "rejected",
               "code": "MP016",
-              "line": 21,
-              "column": 10,
-              "diagnostic": "<snapshot>\\uTranslate.mpas(21,10) Error: MP016: String storage requires a decimal constant capacity: string[N]"
+              "line": 153,
+              "column": 39,
+              "diagnostic": "<snapshot>\\uTranslate.mpas(153,39) Error: MP016: Length requires one directly declared string variable; overrides and qualified calls are unsupported"
             },
             {
               "path": "uUDPPLC.mpas",
@@ -4816,11 +4812,9 @@
                 "includes": []
               },
               "lexicalOccurrences": {},
-              "frontend": "rejected",
-              "code": "MP016",
-              "line": 104,
-              "column": 16,
-              "diagnostic": "<snapshot>\\Ethernet\\uEtherLidarDATA.mpas(104,16) Error: MP016: String storage requires a decimal constant capacity: string[N]"
+              "frontend": "accepted",
+              "module": "uEtherLidarDATA",
+              "kind": "unit"
             },
             {
               "path": "Ethernet/uEthetConstTypeVar.mpas",
@@ -5634,9 +5628,9 @@
               },
               "frontend": "rejected",
               "code": "MP016",
-              "line": 31,
-              "column": 10,
-              "diagnostic": "<snapshot>\\uTranslate.mpas(31,10) Error: MP016: String storage requires a decimal constant capacity: string[N]"
+              "line": 283,
+              "column": 24,
+              "diagnostic": "<snapshot>\\uTranslate.mpas(283,24) Error: MP016: Length requires one directly declared string variable; overrides and qualified calls are unsupported"
             },
             {
               "path": "VarConst/uEEPROM.mpas",
@@ -5807,9 +5801,9 @@
             "MP007": 9
           },
           "sourceModules": 35,
-          "frontendAccepted": 11,
+          "frontendAccepted": 12,
           "firstDiagnosticCounts": {
-            "MP016": 14,
+            "MP016": 13,
             "MP007": 1,
             "MP001": 2,
             "MP006": 2,
@@ -5958,9 +5952,9 @@
               },
               "frontend": "rejected",
               "code": "MP016",
-              "line": 46,
-              "column": 13,
-              "diagnostic": "<snapshot>\\uCLI6.mpas(46,13) Error: MP016: String storage requires a decimal constant capacity: string[N]"
+              "line": 720,
+              "column": 38,
+              "diagnostic": "<snapshot>\\uCLI6.mpas(720,38) Error: MP016: String return types and compound storage declarations are not supported"
             },
             {
               "path": "uLibProc.mpas",
@@ -8074,9 +8068,9 @@
               },
               "frontend": "rejected",
               "code": "MP016",
-              "line": 85,
-              "column": 13,
-              "diagnostic": "<snapshot>\\uCLI6.mpas(85,13) Error: MP016: String storage requires a decimal constant capacity: string[N]"
+              "line": 1239,
+              "column": 24,
+              "diagnostic": "<snapshot>\\uCLI6.mpas(1239,24) Error: MP016: Shadowed string names with different types are not supported"
             },
             {
               "path": "uControlParameters.mpas",

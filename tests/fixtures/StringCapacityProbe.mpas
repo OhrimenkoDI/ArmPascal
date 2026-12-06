@@ -1,0 +1,46 @@
+program StringCapacityProbe;
+uses uCapacityStrings;
+
+const
+  UNIT_LEN = 3;
+  CLI6_BUF_LEN = 40;
+  LengthResiveBuf = 6000;
+  Base = 7;
+  Next = Base+2;
+  Maximum = 65534;
+
+type
+  TBoundaryLow = string[32767];
+  TBoundaryHigh = string[32767+1];
+  TMaximum = string[Maximum];
+  TReceive = string[LengthResiveBuf+1];
+  TAlias = TUnitText;
+  THex = string[0x08];
+  TDifference = string[(Next-1)+0];
+
+var
+  Results: array[0..15] of dword;
+  Text8: TUnitText;
+  Text4: string[UNIT_LEN+1];
+  Text40: string[CLI6_BUF_LEN];
+
+begin
+  Results[0] := SizeOf(TBoundaryLow);
+  Results[1] := SizeOf(TBoundaryHigh);
+  Results[2] := SizeOf(TMaximum);
+  Results[3] := SizeOf(TReceive);
+  Results[4] := SizeOf(Text8);
+  Results[5] := SizeOf(Text4);
+  Results[6] := SetCapacityText(Text8);
+  Results[7] := Length(Text8);
+  Results[8] := Text8[0];
+  Results[9] := Text8[3];
+  Results[10] := SizeOf(TAlias);
+  Results[11] := SizeOf(Text40);
+  Text40 := 'READY';
+  Results[12] := Length(Text40);
+  Results[13] := SizeOf(THex);
+  Results[14] := SizeOf(TDifference);
+  Results[15] := 0x600D0027;
+  while True do;
+end.

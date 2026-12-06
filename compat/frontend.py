@@ -201,7 +201,8 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     edits.extend(extra_edits)
     for t in sig:
         if t.kind == 'hex' and t.text[:2].lower() == '0x':
-            edits.append((t.start, t.end, '$' + t.text[2:]))
+            if not any(start <= t.start and t.end <= end for start,end,_ in string_edits if start < end):
+                edits.append((t.start, t.end, '$' + t.text[2:]))
         elif t.kind == 'id' and t.text.lower() in DIRECT_FUNCTIONS:
             edits.append((t.start, t.end, DIRECT_FUNCTIONS[t.text.lower()]))
     result, spans, old, size = [], [], 0, 0

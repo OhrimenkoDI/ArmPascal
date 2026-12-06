@@ -1,0 +1,16 @@
+unit uCapacityStrings;
+
+const CAPACITY_UNIT_LEN = 7;
+type TUnitText = string[CAPACITY_UNIT_LEN+1];
+
+function SetCapacityText(var Value: string[CAPACITY_UNIT_LEN+1]): dword;
+
+implementation
+
+function SetCapacityText(var Value: string[CAPACITY_UNIT_LEN+1]): dword;
+begin
+  Value := 'ABC';
+  Result := SizeOf(Value);
+end;
+
+end.

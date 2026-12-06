@@ -2,8 +2,8 @@
 
 **Промежуточный проверенный результат. Разработка совместимости продолжается.**
 
-Обновлено: 2026-12-06T22:36:10+00:00.
-Git на момент формирования: `b683df970c1949b56de3b5b123eae42faf7a4d7a`.
+Обновлено: 2026-12-06T22:43:44+00:00.
+Git на момент формирования: `958e97c5b3daec52b31af837041295177e519067`.
 
 Проверены вычислительные пробы на шести CPU. Восемь старых проектов сохранены
 в побайтовых копиях; их полная совместимость пока не достигнута. Ни один
@@ -148,10 +148,10 @@ mikroPascal не поддерживает этот же Object Pascal приме
 | Aero15t / Aero15t.mppar | STM32F767ZI | 14 / 36 | Не достигнута |
 | ServoEEPROM / ServoEEPROM.mppar | STM32F401CC | 2 / 8 | Не достигнута |
 | GozStend / F401.mppar | STM32F401RC | 3 / 12 | Не достигнута |
-| GOZ-Shuttle / G3D.mppar | STM32F767ZI | 8 / 31 | Не достигнута |
-| GOZ-Window / GOZWindow.mppar | STM32F767ZI | 6 / 25 | Не достигнута |
+| GOZ-Shuttle / G3D.mppar | STM32F767ZI | 9 / 31 | Не достигнута |
+| GOZ-Window / GOZWindow.mppar | STM32F767ZI | 7 / 25 | Не достигнута |
 | GOZ-Window / MyProject.mppar | STM32F401RE | 2 / 5 | Не достигнута |
-| GOZ-G2T / G2T.mppar | STM32F767ZI | 11 / 35 | Не достигнута |
+| GOZ-G2T / G2T.mppar | STM32F767ZI | 12 / 35 | Не достигнута |
 | RFGrountH743 / RFGrountH743.mppar | STM32H743VI | 8 / 20 | Не достигнута |
 | RoketPas / RoketPas.mppar | STM32H743VI | 20 / 59 | Не достигнута |
 
@@ -174,6 +174,7 @@ python tools\render_comparison.py
 - [Матрица старых проектов](corpus-matrix.json)
 - [Именованные строки между модулями](string-alias-tests.json)
 - [Фиксированные строковые параметры, включая ограничения размеров](fixed-string-tests.json)
+- [Размеры строк через локальные константы](string-capacity-tests.json)
 - [Записи и независимые строки](record-string-tests.json)
 - [Параметры CPU и источники](../docs/CPU_TARGETS.md)
 
