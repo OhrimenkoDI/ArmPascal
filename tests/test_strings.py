@@ -4,6 +4,37 @@ from compat.strings import project_symbols
 
 
 class StringFrontendTests(unittest.TestCase):
+    def test_fixed_parameter_types_are_inserted_after_uses(self):
+        bodies = [
+            'program P; uses U;',
+            'unit P; uses U;',
+            'unit P; interface uses U;',
+            'unit P; interface',
+        ]
+        for header in bodies:
+            source = header + ' procedure F(var s:string[8]);'
+            if header.startswith('unit'): source += ' implementation'
+            source += " procedure G(var t:string[8]); begin t:='Q'; n:=SizeOf(t); MissingName:=0; end; end."
+            generated, mapping = translate(source)
+            with self.subTest(header=header):
+                self.assertEqual(generated.count('__APCString8 = array[0..8]'), 1)
+                self.assertIn('s:__APCString8', generated)
+                self.assertIn('t:__APCString8', generated)
+                self.assertLess(generated.index('uses '), generated.index('type __APCString8'))
+                self.assertLess(generated.index('type __APCString8'), generated.index('procedure F'))
+                self.assertEqual(original_location(mapping,1,generated.index('MissingName')+1),
+                                 (1,source.index('MissingName')+1))
+
+    def test_fixed_parameter_invalid_forms_fail(self):
+        for form in ['var s:string[0]', 'var s:string[65535]', 'var s:string[N]',
+                     'const s:string[8]', 's:string[8]']:
+            with self.subTest(form=form), self.assertRaisesRegex(CompatibilityError, 'MP016'):
+                translate('program P; procedure F('+form+'); begin end; begin end.')
+        with self.assertRaisesRegex(CompatibilityError, 'MP015'):
+            translate('program P; var __APCString8:byte; begin end.')
+        with self.assertRaisesRegex(CompatibilityError, 'capacity'):
+            translate("program P; procedure F(var s:string[2]); begin s:='long'; end; begin end.")
+
     def test_unrelated_records_do_not_block_string_storage(self):
         source = ("program P; type T=record n:word; nested:record x:byte; end; end; "
                   "var r:T; s:string[8]; begin r.n:=7; s:='ABC'; n:=Length(s); end.")
@@ -111,7 +142,6 @@ class StringFrontendTests(unittest.TestCase):
             'program P; type T=record s:string[8]; end; begin end.',
             'program P; procedure F(s:string); begin end; begin end.',
             'program P; procedure F(const s:string); begin end; begin end.',
-            'program P; procedure F(var s:string[8]); begin end; begin end.',
             'program P; function F:string; begin end; begin end.',
             'program P; var s:string[8]; procedure F(s:byte); begin end; begin end.',
             "program P; var s:string[2]; begin s:='long'; end.",

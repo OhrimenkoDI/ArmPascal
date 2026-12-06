@@ -1,0 +1,49 @@
+unit uFixedStrings;
+
+function FixedSize(var Value: string[8]): dword;
+function FixedAddress(var Value: string[8]): dword;
+function FixedLargeSize(var LargeValue: string[300]): dword;
+procedure FixedCopy(var Dest, Source: string[8]);
+procedure FixedSet(var Value: string[8]);
+procedure FixedForward(var Value: string[8]);
+
+implementation
+
+function FixedSize(var Value: string[8]): dword;
+begin
+  Result := SizeOf(Value);
+end;
+
+function FixedAddress(var Value: string[8]): dword;
+begin
+  Result := dword(@Value);
+end;
+
+procedure FixedCopy(var Dest, Source: string[8]);
+begin
+  Dest := Source;
+end;
+
+procedure FixedSet(var Value: string[8]);
+begin
+  Value := '12345678';
+end;
+
+procedure OpenChange(var OpenValue: string);
+begin
+  OpenValue[0] := 90;
+end;
+
+procedure FixedForward(var Value: string[8]);
+begin
+  OpenChange(Value);
+end;
+
+function FixedLargeSize(var LargeValue: string[300]): dword;
+begin
+  LargeValue[299] := 90;
+  LargeValue[300] := 0;
+  Result := SizeOf(LargeValue);
+end;
+
+end.

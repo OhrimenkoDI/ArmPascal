@@ -1,0 +1,44 @@
+program FixedStringProbe;
+uses uFixedStrings;
+type TText8 = string[8];
+var
+  Results: array[0..18] of dword;
+  TextA, TextB: string[8];
+  TextC: TText8;
+  BigText: string[300];
+  i: word;
+
+procedure LocalForward(var LocalText: string[8]);
+begin
+  FixedSet(LocalText);
+end;
+
+begin
+  TextA := 'ABC';
+  TextB[8] := 77;
+  Results[0] := FixedSize(TextA);
+  if FixedAddress(TextA) = dword(@TextA) then Results[1] := 1 else Results[1] := 0;
+  FixedCopy(TextB, TextA);
+  Results[2] := Length(TextB);
+  Results[3] := TextB[0];
+  Results[4] := TextB[3];
+  Results[5] := TextB[8];
+  LocalForward(TextC);
+  Results[6] := Length(TextC);
+  Results[7] := TextC[0];
+  Results[8] := TextC[7];
+  Results[9] := TextC[8];
+  FixedForward(TextC);
+  Results[10] := TextC[0];
+  Results[11] := FixedSize(TextC);
+  if FixedAddress(TextC) = dword(@TextC) then Results[12] := 1 else Results[12] := 0;
+  FixedCopy(TextB, TextC);
+  Results[13] := Length(TextB);
+  for i := 0 to 298 do BigText[i] := 88;
+  Results[14] := FixedLargeSize(BigText);
+  Results[15] := Length(BigText);
+  Results[16] := BigText[299];
+  Results[17] := BigText[300];
+  Results[18] := 0x600D0026;
+  while True do;
+end.

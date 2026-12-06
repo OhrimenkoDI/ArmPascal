@@ -87,7 +87,7 @@ def project_symbols(sources, paths=None, *, with_types=False):
 
 def lower_strings(tokens, path, routines=(), external_strings=(), external_types=()):
     from .frontend import CompatibilityError
-    edits, handled_literals = [], set()
+    edits, handled_literals, fixed_types = [], set(), set()
     def fail(i, message):
         raise CompatibilityError(path, tokens[i], 'MP016', message)
     keys = [t.text.lower() for t in tokens]
@@ -95,7 +95,7 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
     string_positions = [i for i, key in enumerate(keys) if key == 'string' and tokens[i].kind == 'id']
     length_positions = [i for i, t in enumerate(tokens) if t.kind == 'id' and keys[i] == 'length']
     if not string_positions and not external_strings and not length_positions and not aliases:
-        return edits, handled_literals
+        return edits, handled_literals, fixed_types
     active_strings = string_positions + [i for i,k in enumerate(keys) if k in aliases]
     if active_strings and any(k in ('object', 'class') for k in keys):
         fail(active_strings[0], 'Strings in modules containing objects/classes need a full scope/type checker')
@@ -155,11 +155,18 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
             if not region[2]: fail(j, 'Named string parameters require var; value and const forms are unverified')
             capacity, end, replacement = aliases[keys[j]], j, None
         elif region:
-            if not region[2] or keys[j+1] == '[':
-                fail(j, 'Only unsized var string parameters are supported')
-            capacity = None
-            end = j
-            replacement = 'array of System.Byte'
+            if not region[2]: fail(j, 'String parameters require var; value and const forms are unverified')
+            if keys[j+1] == '[':
+                if j+3 >= len(tokens) or tokens[j+2].kind != 'number' or keys[j+3] != ']':
+                    fail(j, 'Fixed string parameter requires a decimal constant capacity')
+                capacity = int(keys[j+2])
+                if not 1 <= capacity <= 65534: fail(j, 'Supported string capacity is 1..65534')
+                end = j+3
+                replacement = f'__APCString{capacity}'
+                fixed_types.add(capacity)
+            else:
+                capacity, end = None, j
+                replacement = 'array of System.Byte'
         else:
             previous_section = next((keys[k] for k in range(names[0]-1, -1, -1)
                                      if keys[k] in ('var', 'const', 'type', 'begin', 'implementation', 'end')), None)
@@ -176,7 +183,7 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
         if end+1 >= len(tokens) or keys[end+1] not in (';', ')'):
             fail(j, 'String initializers and compound type declarations are not supported')
         for n in names:
-            var = StringVariable(capacity, region is not None and not is_alias)
+            var = StringVariable(capacity, region is not None and capacity is None)
             if keys[n] in variables and variables[keys[n]] != var:
                 fail(n, 'Shadowed string names with different types are not supported')
             variables[keys[n]] = var
@@ -273,4 +280,4 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
             fail(i, 'SizeOf an unsized string parameter has not been validated')
         if callee == 'longwordtohex' and variables[key].capacity is not None and variables[key].capacity < 8:
             fail(i, 'LongWordToHex requires room for 8 digits and a zero terminator')
-    return edits, handled_literals
+    return edits, handled_literals, fixed_types

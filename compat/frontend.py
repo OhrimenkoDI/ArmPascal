@@ -149,7 +149,11 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     tokens = tokenize(source, path)
     sig = [t for t in tokens if t.kind not in ('space', 'comment')]
     from .strings import lower_strings
-    string_edits, literal_indices = lower_strings(sig, path, project_routines, project_strings, project_string_types)
+    for t in sig:
+        if t.kind == 'id' and t.text.lower().startswith('__apcstring'):
+            raise CompatibilityError(path, t, 'MP015', 'Identifier prefix is reserved for generated string parameter types')
+    string_edits, literal_indices, fixed_types = lower_strings(sig, path, project_routines, project_strings, project_string_types)
+    type_declarations = ('type ' + ' '.join(f'__APCString{n} = array[0..{n}] of System.Byte;' for n in sorted(fixed_types)) + ' ') if fixed_types else ''
     issues = findings(tokens, {sig[i].start for i in literal_indices})
     if issues:
         t, code, message = issues[0]
@@ -186,8 +190,13 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
         # Replace only the keyword; preserve the existing unit list and comments.
         edits.append((anchor, anchor, insertion.removesuffix('uses MikroTypes, MikroCompat, MikroStrings, ')))
         edits.append((sig[pos].start, sig[pos].end, 'uses MikroTypes, MikroCompat, MikroStrings,'))
+        if type_declarations:
+            uses_end = next((t for t in sig[pos+1:] if t.text == ';'), None)
+            if uses_end is None:
+                raise CompatibilityError(path, sig[pos], 'MP012', 'Unterminated uses clause')
+            edits.append((uses_end.end, uses_end.end, ' ' + type_declarations))
     else:
-        edits.append((anchor, anchor, insertion + 'uses MikroTypes, MikroCompat, MikroStrings; '))
+        edits.append((anchor, anchor, insertion + 'uses MikroTypes, MikroCompat, MikroStrings; ' + type_declarations))
     edits.extend(string_edits)
     edits.extend(extra_edits)
     for t in sig:
