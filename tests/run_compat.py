@@ -57,7 +57,7 @@ def verify_legacy_fixtures():
 def main():
     report_file = ROOT/'reports/compat-tests.json'
     report = {'status': 'running', 'hardwareTested': False, 'profiles': {},
-              'limitations': ['Integer-only source adapter, not full mikroPascal compatibility',
+              'limitations': ['Bounded source adapter, not full mikroPascal compatibility',
                               'H743 peripheral/cache/DMA behaviour not emulated']}
     try:
         suite = unittest.defaultTestLoader.discover(str(ROOT/'tests'), pattern='test_*.py')

@@ -1,0 +1,106 @@
+program TypeProbe;
+
+type
+  PDWordProbe = ^dword;
+  TRecordProbe = record
+    Lead: byte;
+    Flag: boolean;
+    Count: word;
+    Number: real;
+    SignedValue: integer;
+  end;
+  TWideRecordProbe = record
+    Lead: byte;
+    Number: extended;
+    Tail: byte;
+  end;
+
+var
+  Results: array[0..55] of dword;
+  FlagValue: boolean;
+  WordValue: word;
+  SignedValue: integer;
+  ShortValue: short;
+  RealValue: real;
+  WideValue: extended;
+  RecordValue: TRecordProbe;
+  WideRecord: TWideRecordProbe;
+  Flags: array[0..2] of boolean;
+  LargeValue: uint64;
+
+begin
+  Results[0] := SizeOf(byte);
+  Results[1] := SizeOf(char);
+  Results[2] := SizeOf(short);
+  Results[3] := SizeOf(word);
+  Results[4] := SizeOf(integer);
+  Results[5] := SizeOf(dword);
+  Results[6] := SizeOf(longint);
+  Results[7] := SizeOf(boolean);
+  Results[8] := SizeOf(real);
+  Results[9] := SizeOf(extended);
+  Results[10] := SizeOf(int64);
+  Results[11] := SizeOf(uint64);
+  FlagValue := False;
+  Results[12] := PDWordProbe(@FlagValue)^;
+  FlagValue := True;
+  Results[13] := PDWordProbe(@FlagValue)^;
+  Results[14] := dword(FlagValue);
+  FlagValue := not FlagValue;
+  Results[15] := PDWordProbe(@FlagValue)^;
+  WordValue := 17;
+  FlagValue := WordValue > 3;
+  Results[16] := PDWordProbe(@FlagValue)^;
+  Results[17] := SizeOf(TRecordProbe);
+  Results[18] := dword(@RecordValue.Flag) - dword(@RecordValue);
+  Results[19] := dword(@RecordValue.Count) - dword(@RecordValue);
+  Results[20] := dword(@RecordValue.Number) - dword(@RecordValue);
+  Results[21] := dword(@RecordValue.SignedValue) - dword(@RecordValue);
+  RealValue := 1.5;
+  Results[22] := PDWordProbe(@RealValue)^;
+  WideValue := 1.5;
+  Results[23] := PDWordProbe(@WideValue)^;
+  Results[24] := PDWordProbe(dword(@WideValue) + 4)^;
+  Results[25] := Lo(RealValue);
+  Results[26] := Hi(RealValue);
+  Results[27] := Higher(RealValue);
+  Results[28] := Highest(RealValue);
+  SignedValue := -123;
+  Results[29] := dword(longint(SignedValue));
+  ShortValue := -7;
+  Results[30] := dword(longint(ShortValue));
+  FlagValue := (WordValue = 17) and (SignedValue < 0);
+  Results[31] := PDWordProbe(@FlagValue)^;
+  Results[32] := SizeOf(RecordValue.Flag);
+  Results[33] := SizeOf(RecordValue.Number);
+  Results[34] := SizeOf(RecordValue.SignedValue);
+  Results[35] := SizeOf(TWideRecordProbe);
+  Results[36] := dword(@WideRecord.Number) - dword(@WideRecord);
+  Results[37] := dword(@WideRecord.Tail) - dword(@WideRecord);
+  Results[38] := SizeOf(Flags);
+  Results[39] := dword(@Flags[1]) - dword(@Flags[0]);
+  PDWordProbe(@FlagValue)^ := 2;
+  if FlagValue then Results[40] := 1 else Results[40] := 0;
+  FlagValue := not FlagValue;
+  Results[41] := PDWordProbe(@FlagValue)^;
+  LargeValue := uint64(0x12345678) shl 32;
+  LargeValue := LargeValue or 0x9ABCDEF0;
+  Results[42] := Lo(LargeValue);
+  Results[43] := Hi(LargeValue);
+  Results[44] := Higher(LargeValue);
+  Results[45] := Highest(LargeValue);
+  Results[46] := Lo(WideValue);
+  Results[47] := Hi(WideValue);
+  Results[48] := Higher(WideValue);
+  Results[49] := Highest(WideValue);
+  RealValue := -2.25;
+  Results[50] := PDWordProbe(@RealValue)^;
+  Results[51] := Highest(RealValue);
+  RealValue := RealValue + 0.75;
+  Results[52] := PDWordProbe(@RealValue)^;
+  RealValue := RealValue / 2;
+  Results[53] := PDWordProbe(@RealValue)^;
+  Results[54] := dword(LargeValue shr 32);
+  Results[55] := 0x600D0002;
+  while True do;
+end.

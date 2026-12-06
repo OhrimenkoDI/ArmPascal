@@ -1,22 +1,137 @@
 unit MikroCompat;
-{$mode objfpc}{$H-}
+{$mode objfpc}{$H-}{$R-}{$Q-}
 interface
 
-{ Integer-only mikroPascal byte extraction; FPC Hi(LongWord) differs. }
-function MikroLo32(Value: LongWord): Byte; inline;
-function MikroHi32(Value: LongWord): Byte; inline;
-function MikroHigher32(Value: LongWord): Byte; inline;
-function MikroHighest32(Value: LongWord): Byte; inline;
+{ Extract bytes from representation, never convert a float to an integer. }
+function MikroLo32(Value: LongWord): Byte; overload; inline;
+function MikroLo32(Value: LongInt): Byte; overload; inline;
+function MikroLo32(Value: QWord): Byte; overload; inline;
+function MikroLo32(Value: Int64): Byte; overload; inline;
+function MikroLo32(Value: Single): Byte; overload; inline;
+function MikroLo32(Value: Double): Byte; overload; inline;
+function MikroHi32(Value: LongWord): Byte; overload; inline;
+function MikroHi32(Value: LongInt): Byte; overload; inline;
+function MikroHi32(Value: QWord): Byte; overload; inline;
+function MikroHi32(Value: Int64): Byte; overload; inline;
+function MikroHi32(Value: Single): Byte; overload; inline;
+function MikroHi32(Value: Double): Byte; overload; inline;
+function MikroHigher32(Value: LongWord): Byte; overload; inline;
+function MikroHigher32(Value: LongInt): Byte; overload; inline;
+function MikroHigher32(Value: QWord): Byte; overload; inline;
+function MikroHigher32(Value: Int64): Byte; overload; inline;
+function MikroHigher32(Value: Single): Byte; overload; inline;
+function MikroHigher32(Value: Double): Byte; overload; inline;
+function MikroHighest32(Value: LongWord): Byte; overload; inline;
+function MikroHighest32(Value: LongInt): Byte; overload; inline;
+function MikroHighest32(Value: QWord): Byte; overload; inline;
+function MikroHighest32(Value: Int64): Byte; overload; inline;
+function MikroHighest32(Value: Single): Byte; overload; inline;
+function MikroHighest32(Value: Double): Byte; overload; inline;
 
 implementation
 
 function MikroLo32(Value: LongWord): Byte;
-begin Result := Byte(Value and $FF); end;
+begin Result := Byte((Value shr 0) and $FF); end;
+
+function MikroLo32(Value: LongInt): Byte;
+begin Result := Byte((Value shr 0) and $FF); end;
+
+function MikroLo32(Value: QWord): Byte;
+begin Result := Byte((Value shr 0) and $FF); end;
+
+function MikroLo32(Value: Int64): Byte;
+begin Result := Byte((Value shr 0) and $FF); end;
+
+function MikroLo32(Value: Single): Byte;
+var Bits: LongWord;
+begin
+  Move(Value, Bits, SizeOf(Value));
+  Result := Byte((Bits shr 0) and $FF);
+end;
+
+function MikroLo32(Value: Double): Byte;
+var Bits: QWord;
+begin
+  Move(Value, Bits, SizeOf(Value));
+  Result := Byte((Bits shr 0) and $FF);
+end;
+
 function MikroHi32(Value: LongWord): Byte;
 begin Result := Byte((Value shr 8) and $FF); end;
+
+function MikroHi32(Value: LongInt): Byte;
+begin Result := Byte((Value shr 8) and $FF); end;
+
+function MikroHi32(Value: QWord): Byte;
+begin Result := Byte((Value shr 8) and $FF); end;
+
+function MikroHi32(Value: Int64): Byte;
+begin Result := Byte((Value shr 8) and $FF); end;
+
+function MikroHi32(Value: Single): Byte;
+var Bits: LongWord;
+begin
+  Move(Value, Bits, SizeOf(Value));
+  Result := Byte((Bits shr 8) and $FF);
+end;
+
+function MikroHi32(Value: Double): Byte;
+var Bits: QWord;
+begin
+  Move(Value, Bits, SizeOf(Value));
+  Result := Byte((Bits shr 8) and $FF);
+end;
+
 function MikroHigher32(Value: LongWord): Byte;
 begin Result := Byte((Value shr 16) and $FF); end;
+
+function MikroHigher32(Value: LongInt): Byte;
+begin Result := Byte((Value shr 16) and $FF); end;
+
+function MikroHigher32(Value: QWord): Byte;
+begin Result := Byte((Value shr 16) and $FF); end;
+
+function MikroHigher32(Value: Int64): Byte;
+begin Result := Byte((Value shr 16) and $FF); end;
+
+function MikroHigher32(Value: Single): Byte;
+var Bits: LongWord;
+begin
+  Move(Value, Bits, SizeOf(Value));
+  Result := Byte((Bits shr 16) and $FF);
+end;
+
+function MikroHigher32(Value: Double): Byte;
+var Bits: QWord;
+begin
+  Move(Value, Bits, SizeOf(Value));
+  Result := Byte((Bits shr 16) and $FF);
+end;
+
 function MikroHighest32(Value: LongWord): Byte;
 begin Result := Byte((Value shr 24) and $FF); end;
+
+function MikroHighest32(Value: LongInt): Byte;
+begin Result := Byte((Value shr 24) and $FF); end;
+
+function MikroHighest32(Value: QWord): Byte;
+begin Result := Byte((Value shr 24) and $FF); end;
+
+function MikroHighest32(Value: Int64): Byte;
+begin Result := Byte((Value shr 24) and $FF); end;
+
+function MikroHighest32(Value: Single): Byte;
+var Bits: LongWord;
+begin
+  Move(Value, Bits, SizeOf(Value));
+  Result := Byte((Bits shr 24) and $FF);
+end;
+
+function MikroHighest32(Value: Double): Byte;
+var Bits: QWord;
+begin
+  Move(Value, Bits, SizeOf(Value));
+  Result := Byte((Bits shr 24) and $FF);
+end;
 
 end.

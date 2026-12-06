@@ -1,4 +1,4 @@
-"""ARM Pascal compatibility CLI: inspect or build the tested integer subset."""
+"""ARM Pascal compatibility CLI: inspect or build the tested compatibility subset."""
 from pathlib import Path
 import argparse
 import importlib.util
@@ -83,7 +83,7 @@ def main(argv=None):
     inspect.add_argument('project', type=Path)
     inspect.add_argument('--snapshot', type=Path, required=True)
     inspect.add_argument('--report', type=Path, required=True)
-    compile_cmd = commands.add_parser('build', help='Compile the experimental integer subset for STM32G030')
+    compile_cmd = commands.add_parser('build', help='Compile the experimental compatibility subset for STM32G030')
     compile_cmd.add_argument('source', type=Path)
     compile_cmd.add_argument('--unit', type=Path, action='append', default=[])
     compile_cmd.add_argument('--output', type=Path, default=ROOT/'build/compat')

@@ -50,10 +50,10 @@
     }
   },
   "limitations": [
-    "Integer-only source adapter, not full mikroPascal compatibility",
+    "Bounded source adapter, not full mikroPascal compatibility",
     "H743 peripheral/cache/DMA behaviour not emulated"
   ],
-  "frontendTests": 12,
+  "frontendTests": 14,
   "staleBuildMarkerRejection": "passed",
   "rejectedUnsupportedModules": {
     "uTicks.mpas": {

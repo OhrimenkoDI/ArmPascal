@@ -19,7 +19,9 @@
 
 Полный checkout FPC загружается по зафиксированной версии и не входит в историю
 этого репозитория. Наши изменения хранятся в `fpc-arm/fpc-3.2.2-g030.patch`.
-Исходный компилятор MikroE и его закрытые библиотеки сюда не копируются.
+Исходный компилятор MikroE и его закрытые библиотеки не входят в Git и поставку.
+Для сравнительных тестов допускается временная локальная копия установленного
+компилятора в игнорируемом `build/type-oracle/compiler`.
 
 ## Сборка основы
 
@@ -50,17 +52,24 @@ python fpc-arm\test_demo.py
 
 ## Первый слой совместимости
 
-Реализован исходный адаптер для ограниченного целочисленного подмножества
+Реализован исходный адаптер для ограниченного проверенного подмножества
 mikroPascal. Он сохраняет исходные файлы и компилирует преобразованные копии.
+Модуль `compat/runtime/MikroTypes.pas` задаёт старые размеры типов:
+`Integer=SmallInt`, `Boolean=LongBool`, `Real=Single`, `Extended=Double`.
+Подключение автоматическое; изменять старые проекты не требуется.
 Описание границ поддержки: [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md).
 
 ```bat
 python tests\run_compat.py
+python tests\run_types.py
 python apc.py build tests\fixtures\CompatProbe.mpas --unit tests\fixtures\legacy\uCRSFDecodeLUT.mpas --output build\manual-probe --profile debug
 ```
 
 Эта тестовая программа только для эмулятора. Она не предназначена для прошивки.
 Результат проверки: `reports/compat-tests.json`.
+Проверка типов: `reports/type-tests.json` — 53 совпадения с mikroPascal
+в каждом профиле и два явно документированных расхождения (нестандартный Boolean
+и правильный результат 64-битного сдвига).
 
 Анализ старого проекта (снимок должен быть новым каталогом):
 
@@ -76,6 +85,7 @@ python apc.py inspect C:\Project\FlyLab\RoketPas\RoketPas.mppar --snapshot legac
 
 ```bat
 python tests\run_compat.py
+python tests\run_types.py
 git diff --check
 git add <файлы завершённого этапа>
 git commit -m "feat: описание проверенного изменения"

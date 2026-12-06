@@ -106,7 +106,6 @@ def tokenize(source, path='<source>'):
 
 BLOCKED = {
     'string': ('MP001', 'mikroPascal zero-based string storage is not implemented'),
-    'boolean': ('MP002', '4-byte Boolean semantics/layout require a dedicated implementation'),
     'sbit': ('MP003', 'sbit register access is not implemented'),
     'iv': ('MP004', 'Interrupt vector binding is not implemented'),
     'ics': ('MP004', 'Interrupt context policy is not implemented'),
@@ -115,13 +114,9 @@ BLOCKED = {
     'absolute': ('MP006', 'Fixed-address placement requires the target memory profile'),
     'at': ('MP006', 'Fixed-address/bit placement is not implemented'),
     'org': ('MP006', 'Code/data placement is not implemented'),
-    'real': ('MP007', 'Legacy floating-point semantics are not implemented'),
-    'single': ('MP007', 'Legacy floating-point semantics are not implemented'),
-    'double': ('MP007', 'Legacy floating-point semantics are not implemented'),
-    'extended': ('MP007', 'Legacy floating-point semantics are not implemented'),
-    'integer': ('MP008', 'Use explicit-width types in the initial subset'),
-    'int64': ('MP008', '64-bit legacy semantics are not implemented'),
-    'qword': ('MP008', '64-bit legacy semantics are not implemented'),
+    'single': ('MP007', 'Use the legacy Real type; Single is not enabled in the compatibility dialect'),
+    'double': ('MP007', 'Use the legacy Extended type; Double is not enabled in the compatibility dialect'),
+    'qword': ('MP008', 'Use the legacy UInt64 type; QWord is not enabled in the compatibility dialect'),
     'asm': ('MP009', 'Legacy inline assembler is not implemented'),
     'code': ('MP010', 'Legacy storage qualifiers are not implemented'),
     'data': ('MP010', 'Legacy storage qualifiers are not implemented'),
@@ -145,8 +140,6 @@ def findings(tokens):
             result.append((t, 'MP003', 'Register bit-field access is not implemented'))
         elif t.kind == 'literal':
             result.append((t, 'MP001', 'Literal/character encoding semantics are not implemented'))
-        elif t.kind == 'real_number' or t.text == '/':
-            result.append((t, 'MP007', 'Floating-point legacy expressions are not implemented'))
     return result
 
 
@@ -160,17 +153,19 @@ def translate(source, path='<source>'):
     if len(sig) < 3 or sig[0].text.lower() not in ('program', 'unit') or sig[1].kind != 'id' or sig[2].text != ';':
         raise CompatibilityError(path, sig[0] if sig else Token('', '', 0, 0, 1, 1),
                                  'MP012', 'Expected program NAME; or unit NAME;')
+    if sig[1].text.lower() in ('mikrotypes', 'mikrocompat'):
+        raise CompatibilityError(path, sig[1], 'MP015', 'Module name is reserved for the compatibility runtime')
     for i, t in enumerate(sig):
         if t.kind == 'id' and t.text.lower() in BYTE_FUNCTIONS:
             if i == 0 or i+1 == len(sig) or sig[i+1].text != '(' or sig[i-1].text.lower() in ('.', 'function', 'procedure'):
                 raise CompatibilityError(path, t, 'MP013', 'Reserved byte-extraction name outside a direct call')
     is_unit = sig[0].text.lower() == 'unit'
     pos = 3
-    insertion = ' {$mode objfpc}{$H-}{$R-}{$Q-} '
+    insertion = ' {$mode objfpc}{$H-}{$R-}{$Q-}{$PACKRECORDS 4} '
     if is_unit:
         if len(sig) > pos and sig[pos].text.lower() == 'interface':
             insertion = ''
-            edits = [(sig[2].end, sig[2].end, ' {$mode objfpc}{$H-}{$R-}{$Q-} ')]
+            edits = [(sig[2].end, sig[2].end, ' {$mode objfpc}{$H-}{$R-}{$Q-}{$PACKRECORDS 4} ')]
             pos += 1
             anchor = sig[pos-1].end
         else:
@@ -183,12 +178,12 @@ def translate(source, path='<source>'):
         edits = []
         anchor = sig[2].end
     if len(sig) > pos and sig[pos].text.lower() == 'uses':
-        insertion += 'uses MikroCompat, '
+        insertion += 'uses MikroTypes, MikroCompat, '
         # Replace only the keyword; preserve the existing unit list and comments.
-        edits.append((anchor, anchor, insertion.removesuffix('uses MikroCompat, ')))
-        edits.append((sig[pos].start, sig[pos].end, 'uses MikroCompat,'))
+        edits.append((anchor, anchor, insertion.removesuffix('uses MikroTypes, MikroCompat, ')))
+        edits.append((sig[pos].start, sig[pos].end, 'uses MikroTypes, MikroCompat,'))
     else:
-        edits.append((anchor, anchor, insertion + 'uses MikroCompat; '))
+        edits.append((anchor, anchor, insertion + 'uses MikroTypes, MikroCompat; '))
     for t in sig:
         if t.kind == 'hex' and t.text[:2].lower() == '0x':
             edits.append((t.start, t.end, '$' + t.text[2:]))
