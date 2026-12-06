@@ -11,7 +11,7 @@
     "debug": "FPC -O-",
     "release": "FPC -O2"
   },
-  "sourceCommit": "efa165b102a54d701fb5e5b9d08429fdb585d9ba",
+  "sourceCommit": "211b13a840cccde05e54134658b5bd054ae57369",
   "probeSha256": "ba7cd5e4d3b02d9b6e90eb04ff4d9628bd342ed6d597d722f69b958f3355a18d",
   "unitSha256": "4d219c1d02822d1e5ffef06512ebca3191cfd521e621c1119c58a729cee558df",
   "compilerSha256": {
@@ -140,8 +140,8 @@
       }
     },
     "debug": {
-      "flashBinBytes": 2873,
-      "sha256": "a8489d55a92b8dc926e033472e91713d28b90894fe22941308c820d884a3275a",
+      "flashBinBytes": 2397,
+      "sha256": "719a34cb9c974cff0a797ee25fc088f336838338dd94dbfac2d6710d4b85466c",
       "datasets": {
         "zero": {
           "crc32": "0D968558",
@@ -257,11 +257,13 @@
             }
           }
         }
-      }
+      },
+      "rtlProfile": "compact",
+      "rtlFingerprint": "bc9cb8125a35f5ded75b44b3f14972454778642913fc1ca21caccb899cf77a19"
     },
     "release": {
-      "flashBinBytes": 2781,
-      "sha256": "deba2cd9d79cf30469b79cece976c93ae6cb2a9a17e2221ebc97d970c2adf6e2",
+      "flashBinBytes": 2305,
+      "sha256": "9e76e97e41eafe3216559c3d64bd6867cf2f9e10cccc6207ae63d9f4c25d5338",
       "datasets": {
         "zero": {
           "crc32": "0D968558",
@@ -377,7 +379,9 @@
             }
           }
         }
-      }
+      },
+      "rtlProfile": "compact",
+      "rtlFingerprint": "bc9cb8125a35f5ded75b44b3f14972454778642913fc1ca21caccb899cf77a19"
     }
   },
   "datasets": {

@@ -1,0 +1,69 @@
+{
+  "status": "passed",
+  "baseCommit": "211b13a840cccde05e54134658b5bd054ae57369",
+  "hardwareTested": false,
+  "change": "Separate compatibility RTL: upstream system.cfg then -SfNORESOURCES; full RTL remains selectable",
+  "before": {
+    "EmptyBaseline": {
+      "flash": 1285,
+      "ram": 184
+    },
+    "StringProbe": {
+      "flash": 2409,
+      "ram": 660
+    },
+    "LegacyCrcProbe": {
+      "flash": 4081,
+      "ram": 392
+    },
+    "TypeProbe": {
+      "flash": 7969,
+      "ram": 820
+    }
+  },
+  "after": {
+    "EmptyBaseline": {
+      "flash": 809,
+      "ram": 124
+    },
+    "StringProbe": {
+      "flash": 1933,
+      "ram": 600
+    },
+    "LegacyCrcProbe": {
+      "flash": 3605,
+      "ram": 332
+    },
+    "TypeProbe": {
+      "flash": 7541,
+      "ram": 808
+    }
+  },
+  "validation": [
+    "run_runtime.py: classes, heap, virtual calls, exceptions, strings, dynamic arrays, normal initialization/finalization in both RTL profiles",
+    "compact/full CLI control: 809/1285 bytes",
+    "cache identity and artifact hashes verified on reuse",
+    "21 adapter tests and complete compatibility/type/string/constant regression",
+    "9 CRC/hex measurement executions; outputs match independent reference"
+  ],
+  "rtlFingerprint": "bc9cb8125a35f5ded75b44b3f14972454778642913fc1ca21caccb899cf77a19",
+  "fullCliControl": {
+    "profile": "release",
+    "elf": "C:\\Project\\2026-STM\\ArmPascal\\build\\rtl-cli-full\\EmptyBaseline.elf",
+    "flashBytes": 1285,
+    "staticRamBytes": 184,
+    "sha256": "ed8bab96bf9c78fe7efac1ac8a01ee71688b5f67b7e316e00b61a4cbc7160602",
+    "status": "passed",
+    "rtlProfile": "full"
+  },
+  "compactCliControl": {
+    "profile": "release",
+    "elf": "C:\\Project\\2026-STM\\ArmPascal\\build\\rtl-cli-compact\\EmptyBaseline.elf",
+    "flashBytes": 809,
+    "staticRamBytes": 124,
+    "sha256": "901e9cf714d204019a6733eeec333c8cfb942b7eeb5cef69d37d73b8f0fc5934",
+    "status": "passed",
+    "rtlProfile": "compact",
+    "rtlFingerprint": "bc9cb8125a35f5ded75b44b3f14972454778642913fc1ca21caccb899cf77a19"
+  }
+}

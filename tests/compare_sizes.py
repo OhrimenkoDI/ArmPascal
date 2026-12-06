@@ -110,6 +110,7 @@ def build_fpc(source,units,profile,count,marker):
              for line in nm.splitlines() if len(p:=line.split())==4 and p[2].lower() in ('t','r','d','b')]
     values=execute(out,name,count,marker)[0] if count else []
     return {'flashBinBytes':built['flashBytes'],'staticRamAllocatedBytes':built['staticRamBytes'],
+            'rtlProfile':built.get('rtlProfile','full'), 'rtlFingerprint':built.get('rtlFingerprint'),
             'sha256':built['sha256'],'sections':sections,'symbols':symbols,'values':values}
 
 

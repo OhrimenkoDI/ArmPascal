@@ -1,0 +1,92 @@
+{
+  "status": "passed",
+  "hardwareTested": false,
+  "profiles": {
+    "full-debug": {
+      "flashBytes": 16077,
+      "ramBytes": 2784,
+      "values": [
+        42,
+        1,
+        123,
+        14,
+        2,
+        10,
+        3,
+        99,
+        1
+      ],
+      "flashWriteProtected": true,
+      "lifecycleValues": [
+        305419896,
+        66,
+        1611464712
+      ]
+    },
+    "full-release": {
+      "flashBytes": 16013,
+      "ramBytes": 2784,
+      "values": [
+        42,
+        1,
+        123,
+        14,
+        2,
+        10,
+        3,
+        99,
+        1
+      ],
+      "flashWriteProtected": true,
+      "lifecycleValues": [
+        305419896,
+        66,
+        1611464712
+      ]
+    },
+    "compact-debug": {
+      "flashBytes": 15877,
+      "ramBytes": 2772,
+      "values": [
+        42,
+        1,
+        123,
+        14,
+        2,
+        10,
+        3,
+        99,
+        0
+      ],
+      "flashWriteProtected": true,
+      "lifecycleValues": [
+        305419896,
+        66,
+        1611464712
+      ]
+    },
+    "compact-release": {
+      "flashBytes": 15813,
+      "ramBytes": 2772,
+      "values": [
+        42,
+        1,
+        123,
+        14,
+        2,
+        10,
+        3,
+        99,
+        0
+      ],
+      "flashWriteProtected": true,
+      "lifecycleValues": [
+        305419896,
+        66,
+        1611464712
+      ]
+    }
+  },
+  "cacheReuse": true,
+  "compactResourceDiagnostic": "ResourceProbe.pp(5) Fatal: Cannot find system type \"TRESOURCESTRINGRECORD\". Check if you use the correct run time library.\nFatal: Compilation aborted\n"
+}

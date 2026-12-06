@@ -131,6 +131,8 @@ def main():
             builds[profile] = sizes.build_fpc(source,units,profile,1,MARKER)
         for profile,built in builds.items():
             row = {'flashBinBytes':built['flashBinBytes'],'sha256':built['sha256'],'datasets':{}}
+            if profile != 'mikroPascal':
+                row.update(rtlProfile=built['rtlProfile'],rtlFingerprint=built['rtlFingerprint'])
             out = WORK/'SpeedProbe'/profile
             for label,inputs,words in datasets:
                 row['datasets'][label] = measure(out,built,profile=='mikroPascal',inputs,words)

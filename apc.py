@@ -19,7 +19,9 @@ def backend():
     return module
 
 
-def build(main, units, output, profile):
+def build(main, units, output, profile, *, rtl_profile='compact'):
+    if rtl_profile not in ('compact', 'full'):
+        raise ValueError('RTL profile must be compact or full')
     inputs = [Path(p).resolve() for p in [main, *units]]
     output = Path(output).resolve()
     allowed = ROOT/'build'
@@ -29,10 +31,10 @@ def build(main, units, output, profile):
         raise ValueError('Input files must not be in the output directory')
     module = backend()
     with module.project_lock(output):
-        return build_locked(inputs, output, profile, module)
+        return build_locked(inputs, output, profile, module, rtl_profile)
 
 
-def build_locked(inputs, output, profile, module):
+def build_locked(inputs, output, profile, module, rtl_profile):
     marker = output/'build-result.json'
     marker.unlink(missing_ok=True)
     generated = output/'generated'
@@ -58,9 +60,11 @@ def build_locked(inputs, output, profile, module):
     for dest, code, mapping in translated:
         dest.write_bytes(code.encode('utf-8'))
         dest.with_suffix('.map.json').write_text(json.dumps(mapping, ensure_ascii=False), encoding='utf-8')
+    from compat.rtl import ensure_compact_rtl
+    rtl = ensure_compact_rtl(module) if rtl_profile == 'compact' else ROOT/'fpc-arm/source/rtl/units/arm-embedded'
     cfg = {'root': ROOT, 'name': translated[0][2]['unit'], 'source': translated[0][0],
            'output': output, 'compiler': ROOT/'fpc-arm/source/compiler/ppcrossarm.exe',
-           'rtl': ROOT/'fpc-arm/source/rtl/units/arm-embedded', 'board': ROOT/'fpc-arm/board',
+           'rtl': rtl, 'board': ROOT/'fpc-arm/board',
            'unitPaths': [generated, ROOT/'compat/runtime']}
     def remap(message):
         def replace(match):
@@ -75,6 +79,10 @@ def build_locked(inputs, output, profile, module):
         result = module.build(cfg, profile)
     except RuntimeError as exc:
         raise RuntimeError(remap(str(exc))) from exc
+    result['rtlProfile'] = rtl_profile
+    if rtl_profile == 'compact':
+        result['rtlFingerprint'] = json.loads((rtl/'rtl-result.json').read_text())['fingerprint']
+    marker.write_bytes((json.dumps(result,indent=2)+'\n').encode())
     return result
 
 
@@ -90,6 +98,8 @@ def main(argv=None):
     compile_cmd.add_argument('--unit', type=Path, action='append', default=[])
     compile_cmd.add_argument('--output', type=Path, default=ROOT/'build/compat')
     compile_cmd.add_argument('--profile', choices=['debug', 'release'], default='debug')
+    compile_cmd.add_argument('--rtl-profile', choices=['compact', 'full'], default='compact',
+                             help='compact: core RTL without resources; full: installed embedded RTL')
     args = parser.parse_args(argv)
     try:
         if args.command == 'inspect':
@@ -104,7 +114,7 @@ def main(argv=None):
             report_file.write_text(json.dumps(report, indent=2, ensure_ascii=False)+'\n', encoding='utf-8')
             print(f"{report['project']}: {report['sourceFiles']} source files; target {report['target']}")
         else:
-            result = build(args.source, args.unit, args.output, args.profile)
+            result = build(args.source, args.unit, args.output, args.profile, rtl_profile=args.rtl_profile)
             print(json.dumps(result, indent=2))
     except (ValueError, RuntimeError, OSError) as exc:
         print(str(exc), file=sys.stderr)

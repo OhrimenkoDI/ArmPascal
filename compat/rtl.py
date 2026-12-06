@@ -1,0 +1,60 @@
+"""Build/cache an isolated embedded RTL for the bounded compatibility dialect.
+
+Use upstream system.cfg unchanged, then disable only RESOURCES. Classes, heap,
+exceptions, strings and soft-float remain enabled. The full RTL is untouched.
+"""
+from pathlib import Path
+import hashlib
+import json
+import subprocess
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def ensure_compact_rtl(backend):
+    compiler = ROOT/'fpc-arm/source/compiler/ppcrossarm.exe'
+    rtl = ROOT/'fpc-arm/source/rtl'
+    gnu = Path(backend.tools({'root':ROOT})['armGnuBin'])
+    sources = {Path(__file__).resolve(), ROOT/'upstream.lock.json', rtl/'objpas/objpas.pp'}
+    for folder in ['inc', 'arm', 'embedded']:
+        sources.update(p for p in (rtl/folder).rglob('*')
+                       if p.is_file() and p.suffix.lower() in ('.inc','.pp','.pas','.cfg','.s'))
+    identity = {'compilerSha256':sha(compiler), 'assemblerSha256':sha(gnu/'arm-none-eabi-as.exe'),
+                'sourceHashes':{p.relative_to(ROOT).as_posix():sha(p) for p in sorted(sources)}}
+    fingerprint = hashlib.sha256(json.dumps(identity,sort_keys=True).encode()).hexdigest()
+    out = ROOT/'build/compat-rtl'/fingerprint[:16]
+    marker = out/'rtl-result.json'
+    artifacts = [name+suffix for name in ['system','objpas','heapmgr'] for suffix in ['.ppu','.o']]
+    with backend.project_lock(out):
+        if marker.exists():
+            previous = json.loads(marker.read_text())
+            if (previous.get('fingerprint') == fingerprint and previous.get('status') == 'passed'
+                    and all((out/name).is_file() and sha(out/name) == previous.get('artifacts',{}).get(name)
+                            for name in artifacts)):
+                return out
+        marker.unlink(missing_ok=True)
+        # Delete only this builder's artifacts in this fingerprint's private cache.
+        assert out.resolve().is_relative_to((ROOT/'build/compat-rtl').resolve())
+        for name in artifacts: (out/name).unlink(missing_ok=True)
+        common = [str(compiler),'-n','-Tembedded','-CpARMV6M','-O2','-CX','-Ur','-Xr','-darm',
+                  '-FD'+str(gnu),'-XParm-none-eabi-','-Fu'+str(out),'-FU'+str(out),'-FE'+str(out)]
+        common += ['-Fi'+str(rtl/p) for p in ['inc','arm','embedded','objpas']]
+        commands = []
+        for source, flags in [(rtl/'embedded/system.pp', ['-Us','-Sg','@'+str(rtl/'embedded/system.cfg'),'-SfNORESOURCES']),
+                              (rtl/'objpas/objpas.pp', []), (rtl/'embedded/heapmgr.pp', [])]:
+            command = common+flags+[str(source)]
+            commands.append(command)
+            result = subprocess.run(command,cwd=out,capture_output=True,text=True,errors='replace',timeout=120)
+            log = result.stdout+result.stderr
+            (out/(source.stem+'.log')).write_text(log,encoding='utf-8')
+            if result.returncode: raise RuntimeError('Compact RTL build failed:\n'+log)
+        assert all((out/name).is_file() for name in artifacts), 'RTL artifacts missing'
+        report = {'status':'passed','fingerprint':fingerprint,'inputs':identity,'commands':commands,
+                  'disabledFeatures':['RESOURCES'],'artifacts':{name:sha(out/name) for name in artifacts}}
+        marker.write_bytes((json.dumps(report,indent=2)+'\n').encode())
+    print('Compact compatibility RTL built (resources disabled; OOP retained).')
+    return out
