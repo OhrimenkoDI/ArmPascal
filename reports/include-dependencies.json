@@ -1,0 +1,148 @@
+{
+  "status": "passed",
+  "directories": [
+    {
+      "original": "C:\\Project\\2026-STM\\0-Include",
+      "snapshot": "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\include-dependencies\\3ce0184da6850537",
+      "manifestSha256": "dc76e49eb88a8014aa3a3956885f24b668cbd989e6df2e75277e4bfee8974ca3",
+      "files": [
+        {
+          "path": "__Lib_GPIO_32F76x_77x_Defs.mpas",
+          "bytes": 51310,
+          "sha256": "62060b798789e0d031d4b2376f7f84eacb92220db1d4733210110432d094d72a"
+        },
+        {
+          "path": "iCompile.inc",
+          "bytes": 3021,
+          "sha256": "1023dc5a50998be1907029a3674269d399a809b422e110af6aeaf4c373b475e8"
+        },
+        {
+          "path": "iDriveDCPC.inc",
+          "bytes": 2328,
+          "sha256": "6583d2a244d8e549a5b26596701334a276f5b21333e9d802535baca2f1022994"
+        },
+        {
+          "path": "iMessage.inc",
+          "bytes": 7764,
+          "sha256": "507a99518cd8df0468f302ee506b1808c3eba70f73b8e90bc1c113400b83d06e"
+        },
+        {
+          "path": "iModelData.inc",
+          "bytes": 8960,
+          "sha256": "20b1753e9abf0d79d3aad42811a2dda531737915a0dbb2e447b39c5613b49a92"
+        }
+      ]
+    },
+    {
+      "original": "C:\\Users\\OkhrimenkoDI\\YandexDisk\\2021-ODI\\2021-STM\\03-GOZ\\0-Include",
+      "snapshot": "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\include-dependencies\\2a0aa9370b00a96b",
+      "manifestSha256": "b89af112968b9706ac0b9d6d97a85448423e8d0c7d17c2f0276fe3490e12e8e1",
+      "files": [
+        {
+          "path": "iCompile.inc",
+          "bytes": 3201,
+          "sha256": "02d5b3e18748233b79f90c3f752d8a3c8df97ae597ec40b92cee3e82f59899ef"
+        },
+        {
+          "path": "iMessage.inc",
+          "bytes": 6937,
+          "sha256": "560611813804ddc291f06fd7e299e3e7811ee44381ab4cccc8e1070aa4be261f"
+        }
+      ]
+    }
+  ],
+  "bindings": {
+    "Aero15t/Aero15t.mppar": [
+      "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\include-dependencies\\3ce0184da6850537"
+    ],
+    "ServoEEPROM/ServoEEPROM.mppar": [],
+    "GozStend/F401.mppar": [],
+    "GOZ-Shuttle/G3D.mppar": [
+      "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\include-dependencies\\2a0aa9370b00a96b"
+    ],
+    "GOZ-Window/GOZWindow.mppar": [
+      "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\include-dependencies\\2a0aa9370b00a96b"
+    ],
+    "GOZ-Window/MyProject.mppar": [],
+    "GOZ-G2T/G2T.mppar": [
+      "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\include-dependencies\\2a0aa9370b00a96b"
+    ],
+    "RFGrountH743/RFGrountH743.mppar": [],
+    "RoketPas/RoketPas.mppar": []
+  },
+  "references": [
+    {
+      "configuration": "Aero15t/Aero15t.mppar",
+      "module": "Compile/uCompile.mpas",
+      "line": 27,
+      "include": "iCompile.inc",
+      "original": "C:\\Project\\2026-STM\\0-Include\\iCompile.inc",
+      "copy": "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\include-dependencies\\3ce0184da6850537\\iCompile.inc",
+      "sha256": "1023dc5a50998be1907029a3674269d399a809b422e110af6aeaf4c373b475e8"
+    },
+    {
+      "configuration": "Aero15t/Aero15t.mppar",
+      "module": "Compile/uMessage.mpas",
+      "line": 15,
+      "include": "iMessage.inc",
+      "original": "C:\\Project\\2026-STM\\0-Include\\iMessage.inc",
+      "copy": "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\include-dependencies\\3ce0184da6850537\\iMessage.inc",
+      "sha256": "507a99518cd8df0468f302ee506b1808c3eba70f73b8e90bc1c113400b83d06e"
+    },
+    {
+      "configuration": "GOZ-Shuttle/G3D.mppar",
+      "module": "Compile/uCompile.mpas",
+      "line": 27,
+      "include": "iCompile.inc",
+      "original": "C:\\Users\\OkhrimenkoDI\\YandexDisk\\2021-ODI\\2021-STM\\03-GOZ\\0-Include\\iCompile.inc",
+      "copy": "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\include-dependencies\\2a0aa9370b00a96b\\iCompile.inc",
+      "sha256": "02d5b3e18748233b79f90c3f752d8a3c8df97ae597ec40b92cee3e82f59899ef"
+    },
+    {
+      "configuration": "GOZ-Shuttle/G3D.mppar",
+      "module": "Compile/uMessage.mpas",
+      "line": 15,
+      "include": "iMessage.inc",
+      "original": "C:\\Users\\OkhrimenkoDI\\YandexDisk\\2021-ODI\\2021-STM\\03-GOZ\\0-Include\\iMessage.inc",
+      "copy": "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\include-dependencies\\2a0aa9370b00a96b\\iMessage.inc",
+      "sha256": "560611813804ddc291f06fd7e299e3e7811ee44381ab4cccc8e1070aa4be261f"
+    },
+    {
+      "configuration": "GOZ-Window/GOZWindow.mppar",
+      "module": "Compile/uCompile.mpas",
+      "line": 26,
+      "include": "iCompile.inc",
+      "original": "C:\\Users\\OkhrimenkoDI\\YandexDisk\\2021-ODI\\2021-STM\\03-GOZ\\0-Include\\iCompile.inc",
+      "copy": "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\include-dependencies\\2a0aa9370b00a96b\\iCompile.inc",
+      "sha256": "02d5b3e18748233b79f90c3f752d8a3c8df97ae597ec40b92cee3e82f59899ef"
+    },
+    {
+      "configuration": "GOZ-Window/GOZWindow.mppar",
+      "module": "Compile/uMessage.mpas",
+      "line": 15,
+      "include": "iMessage.inc",
+      "original": "C:\\Users\\OkhrimenkoDI\\YandexDisk\\2021-ODI\\2021-STM\\03-GOZ\\0-Include\\iMessage.inc",
+      "copy": "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\include-dependencies\\2a0aa9370b00a96b\\iMessage.inc",
+      "sha256": "560611813804ddc291f06fd7e299e3e7811ee44381ab4cccc8e1070aa4be261f"
+    },
+    {
+      "configuration": "GOZ-G2T/G2T.mppar",
+      "module": "Compile/uCompile.mpas",
+      "line": 28,
+      "include": "iCompile.inc",
+      "original": "C:\\Users\\OkhrimenkoDI\\YandexDisk\\2021-ODI\\2021-STM\\03-GOZ\\0-Include\\iCompile.inc",
+      "copy": "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\include-dependencies\\2a0aa9370b00a96b\\iCompile.inc",
+      "sha256": "02d5b3e18748233b79f90c3f752d8a3c8df97ae597ec40b92cee3e82f59899ef"
+    },
+    {
+      "configuration": "GOZ-G2T/G2T.mppar",
+      "module": "Compile/uMessage.mpas",
+      "line": 15,
+      "include": "iMessage.inc",
+      "original": "C:\\Users\\OkhrimenkoDI\\YandexDisk\\2021-ODI\\2021-STM\\03-GOZ\\0-Include\\iMessage.inc",
+      "copy": "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\include-dependencies\\2a0aa9370b00a96b\\iMessage.inc",
+      "sha256": "560611813804ddc291f06fd7e299e3e7811ee44381ab4cccc8e1070aa4be261f"
+    }
+  ],
+  "missing": []
+}

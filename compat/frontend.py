@@ -20,6 +20,8 @@ class Token:
 
 class CompatibilityError(ValueError):
     def __init__(self, path, token, code, message):
+        self.path = str(path)
+        self.message = message
         self.code = code
         self.line = token.line
         self.column = token.column
@@ -221,3 +223,11 @@ def original_location(mapping, line, column):
     orig = os + min(offset-gs, oe-os) if ge-gs == oe-os else os
     prefix = mapping['original'][:orig]
     return prefix.count('\n')+1, len(prefix.rsplit('\n', 1)[-1])+1
+
+
+def compiler_location(mapping,line,byte_column):
+    """FPC counts bytes in generated UTF-8; source maps count decoded characters."""
+    lines=mapping['generated'].splitlines(keepends=True)
+    current=lines[min(max(line-1,0),len(lines)-1)] if lines else ''
+    prefix=current.encode('utf-8')[:max(byte_column-1,0)].decode('utf-8',errors='ignore')
+    return original_location(mapping,line,len(prefix)+1)

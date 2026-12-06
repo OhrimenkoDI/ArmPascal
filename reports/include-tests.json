@@ -1,0 +1,598 @@
+{
+  "status": "passed",
+  "hardwareTested": false,
+  "emulator": {
+    "upstreamRevision": "2bf1098e0defd95dd28553e78f853412e0507958",
+    "dllSha256": "b3e874ddf323d5d2caa4945f24909810fdcb881a4399685f2437455e2c222fee",
+    "architectures": [
+      "arm"
+    ],
+    "reason": "Unicorn #2309: memory hooks corrupt Thumb IT state in released 2.1.4",
+    "upstreamArmTests": "passed",
+    "upstreamArmTestCount": 33
+  },
+  "dependencyReportSha256": "9d58ef312f155195e98518a70206f34c5035f4093613adea80d0f44b95998d70",
+  "cases": {
+    "legacy-0": {
+      "constants": 145,
+      "nativeValues": [
+        0,
+        65536,
+        16842752,
+        33619968,
+        50331648,
+        67174400,
+        83886080,
+        100663296,
+        117440512,
+        134217728,
+        134217728,
+        151060480,
+        151126016,
+        2684354560,
+        2701131776,
+        2717974784,
+        2734751744,
+        2751528960,
+        2952790016,
+        2969567232,
+        3254910976,
+        3271557120,
+        3288334336,
+        3305111808,
+        3322085888,
+        3321888768,
+        3338665984,
+        3355443200,
+        3372220416,
+        3388997632,
+        3405774848,
+        3422552064,
+        3456107264,
+        3472883968,
+        3489726464,
+        3506569984,
+        3523280896,
+        3540058112,
+        3556770048,
+        3573547264,
+        3590324224,
+        3607101440,
+        3623878656,
+        4278190080,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100
+      ],
+      "nativeBinSha256": "5277ba8798ce6613e66eb742ae03af026571643891bf6bfd3c512ea19219a400",
+      "sourceSha256": "4a57757f67b485d06d4cfd0893f4f2b5adb98ca539695a9907dbcc623d744fcb",
+      "includeHashes": {
+        "iCompile.inc": "1023dc5a50998be1907029a3674269d399a809b422e110af6aeaf4c373b475e8",
+        "iDriveDCPC.inc": "6583d2a244d8e549a5b26596701334a276f5b21333e9d802535baca2f1022994",
+        "iMessage.inc": "507a99518cd8df0468f302ee506b1808c3eba70f73b8e90bc1c113400b83d06e",
+        "iModelData.inc": "20b1753e9abf0d79d3aad42811a2dda531737915a0dbb2e447b39c5613b49a92"
+      },
+      "targets": {
+        "STM32G030F6": {
+          "debug": {
+            "matches": 145,
+            "flashBytes": 2445,
+            "ramBytes": 708,
+            "sha256": "f0c6518a60e94170c7c4a5130fe2e672811d0b2f9dc425b98e240dc964d18553"
+          },
+          "release": {
+            "matches": 145,
+            "flashBytes": 2445,
+            "ramBytes": 708,
+            "sha256": "f0c6518a60e94170c7c4a5130fe2e672811d0b2f9dc425b98e240dc964d18553"
+          }
+        },
+        "STM32F401CC": {
+          "debug": {
+            "matches": 145,
+            "flashBytes": 2837,
+            "ramBytes": 704,
+            "sha256": "0f686506b59971833033ca3e04030df621595f967482f36b3e7bd98636d4ff29"
+          },
+          "release": {
+            "matches": 145,
+            "flashBytes": 2313,
+            "ramBytes": 692,
+            "sha256": "8f177e392f3965ddc172a582a1d6fc339696a3c053f02abc28f1db9150a93f02"
+          }
+        },
+        "STM32F401RC": {
+          "debug": {
+            "matches": 145,
+            "flashBytes": 2837,
+            "ramBytes": 704,
+            "sha256": "0f686506b59971833033ca3e04030df621595f967482f36b3e7bd98636d4ff29"
+          },
+          "release": {
+            "matches": 145,
+            "flashBytes": 2313,
+            "ramBytes": 692,
+            "sha256": "8f177e392f3965ddc172a582a1d6fc339696a3c053f02abc28f1db9150a93f02"
+          }
+        },
+        "STM32F401RE": {
+          "debug": {
+            "matches": 145,
+            "flashBytes": 2837,
+            "ramBytes": 704,
+            "sha256": "8fce61fe8ee8b41a632fd98edf11b2820b2ca2bde05a2b99e3c4242bc8d0700f"
+          },
+          "release": {
+            "matches": 145,
+            "flashBytes": 2313,
+            "ramBytes": 692,
+            "sha256": "58ae657d00f9022a88ad8ddb5562f77eaaa32e1cbbeb2abc847dc48f67ab4537"
+          }
+        },
+        "STM32F767ZI": {
+          "debug": {
+            "matches": 145,
+            "flashBytes": 2937,
+            "ramBytes": 704,
+            "sha256": "167e2b675191c5fe252aa50032126bcddb2347e17001c58a460b29257fa70573"
+          },
+          "release": {
+            "matches": 145,
+            "flashBytes": 2413,
+            "ramBytes": 692,
+            "sha256": "5cb35b650533637427cdde650734f76d3861bc75018618732b7c735e156806ef"
+          }
+        },
+        "STM32H743VI": {
+          "debug": {
+            "matches": 145,
+            "flashBytes": 3097,
+            "ramBytes": 704,
+            "sha256": "e8e90cab91ae91e51cc1c10f5b5416feb5bfbb7bdd22899e4f975614039a60e4"
+          },
+          "release": {
+            "matches": 145,
+            "flashBytes": 2573,
+            "ramBytes": 692,
+            "sha256": "2a8bbc4afb7c516f040fb84b0810d80dfbf4c0e176c720060ded8d2d811edf3a"
+          }
+        }
+      }
+    },
+    "legacy-1": {
+      "constants": 135,
+      "nativeValues": [
+        0,
+        65536,
+        16842752,
+        33619968,
+        50331648,
+        67174400,
+        83886080,
+        100663296,
+        117440512,
+        134217729,
+        134217728,
+        151060480,
+        151126016,
+        2684354560,
+        2701131776,
+        2717974784,
+        2734751744,
+        2751528960,
+        2952790016,
+        2969567232,
+        3254910976,
+        3271557120,
+        3288334336,
+        3305111808,
+        3322085888,
+        3322281984,
+        3321888768,
+        3338665984,
+        3355443200,
+        3372220416,
+        3388997632,
+        3405774848,
+        3422552064,
+        3456107264,
+        3472883968,
+        3472883969,
+        3489726464,
+        3506569984,
+        3523280896,
+        3540058112,
+        3556770048,
+        3573547264,
+        3590324224,
+        3607101440,
+        3623878656,
+        4278190080,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88
+      ],
+      "nativeBinSha256": "ffd88f5ef6419a3101cff100f47a820814e6870da22b8baf15cacd63a7a29e0a",
+      "sourceSha256": "b870ab36ac8a840f77a8f96dd5bb39ac5a81e8c4f4f7fe3860c53ec614dbea77",
+      "includeHashes": {
+        "iCompile.inc": "02d5b3e18748233b79f90c3f752d8a3c8df97ae597ec40b92cee3e82f59899ef",
+        "iMessage.inc": "560611813804ddc291f06fd7e299e3e7811ee44381ab4cccc8e1070aa4be261f"
+      },
+      "targets": {
+        "STM32G030F6": {
+          "debug": {
+            "matches": 135,
+            "flashBytes": 2357,
+            "ramBytes": 668,
+            "sha256": "4271b15837d0d247fb16c9d8a432d0802c619a1d0bc851b308f2c326887cb6e0"
+          },
+          "release": {
+            "matches": 135,
+            "flashBytes": 2357,
+            "ramBytes": 668,
+            "sha256": "4271b15837d0d247fb16c9d8a432d0802c619a1d0bc851b308f2c326887cb6e0"
+          }
+        },
+        "STM32F401CC": {
+          "debug": {
+            "matches": 135,
+            "flashBytes": 2649,
+            "ramBytes": 664,
+            "sha256": "3e8a223c7caa108fa3532951d63252b4c98b19830f17266e260d52beacee72f9"
+          },
+          "release": {
+            "matches": 135,
+            "flashBytes": 2221,
+            "ramBytes": 652,
+            "sha256": "b32d960af86484f34d34b0199757e5176fd001b5303f7db304b94b82c71550d4"
+          }
+        },
+        "STM32F401RC": {
+          "debug": {
+            "matches": 135,
+            "flashBytes": 2649,
+            "ramBytes": 664,
+            "sha256": "3e8a223c7caa108fa3532951d63252b4c98b19830f17266e260d52beacee72f9"
+          },
+          "release": {
+            "matches": 135,
+            "flashBytes": 2221,
+            "ramBytes": 652,
+            "sha256": "b32d960af86484f34d34b0199757e5176fd001b5303f7db304b94b82c71550d4"
+          }
+        },
+        "STM32F401RE": {
+          "debug": {
+            "matches": 135,
+            "flashBytes": 2649,
+            "ramBytes": 664,
+            "sha256": "8c61a2c318b6825b4506a129d33e6d954ca80728a1e848e945e381cd6c10fbb9"
+          },
+          "release": {
+            "matches": 135,
+            "flashBytes": 2221,
+            "ramBytes": 652,
+            "sha256": "52b3b9c80e7606acdda0997809b352f886040e9563e992d62ea6778ae0af3e8b"
+          }
+        },
+        "STM32F767ZI": {
+          "debug": {
+            "matches": 135,
+            "flashBytes": 2749,
+            "ramBytes": 664,
+            "sha256": "dd42dbad6487b745c79ca118f750047065d758635657176ec2534e0e4bb3c19e"
+          },
+          "release": {
+            "matches": 135,
+            "flashBytes": 2321,
+            "ramBytes": 652,
+            "sha256": "79d34690054e275639294ec58492f00b4c921ea51df43860b72578cf728b6a7f"
+          }
+        },
+        "STM32H743VI": {
+          "debug": {
+            "matches": 135,
+            "flashBytes": 2909,
+            "ramBytes": 664,
+            "sha256": "140a6a668f50e9fd7fd75604439e08a1d0dd81a8049250bb0ba58032b8bfe835"
+          },
+          "release": {
+            "matches": 135,
+            "flashBytes": 2481,
+            "ramBytes": 652,
+            "sha256": "2ee912e05b594e7003a1cc20f08868771ce6baf7c03757974be1d7d511a08b34"
+          }
+        }
+      }
+    },
+    "nested": {
+      "constants": 3,
+      "nativeValues": [
+        7,
+        8,
+        9
+      ],
+      "nativeBinSha256": "7fd857420ed616ff104bacb70c4f42b2433e40366a844fb79844b12f470f166d",
+      "sourceSha256": "73fde54b0e38e6869f5d616a851ad32538adfc0c652bf772ac642126f703a8c6",
+      "includeHashes": {
+        "outer.inc": "12f347f7f0a60e74e82789774483120c60c3364fed65a8f63af29f030b8c4e29",
+        "nested/inner values.inc": "ece8526243ef15c054766d6c40d7a6f097039c896f82b8d85bb692df540b21dc"
+      },
+      "targets": {
+        "STM32G030F6": {
+          "debug": {
+            "matches": 3,
+            "flashBytes": 853,
+            "ramBytes": 140,
+            "sha256": "957ee42f5ef4c190f9e690597fb4f2262468ec5e82498cfe50b39fac91035d17"
+          },
+          "release": {
+            "matches": 3,
+            "flashBytes": 853,
+            "ramBytes": 140,
+            "sha256": "957ee42f5ef4c190f9e690597fb4f2262468ec5e82498cfe50b39fac91035d17"
+          }
+        },
+        "STM32F401CC": {
+          "debug": {
+            "matches": 3,
+            "flashBytes": 941,
+            "ramBytes": 136,
+            "sha256": "3ee0e35092a6a22cecb4887560f482bc09aa6e9be8a4bf79766aa67b98e6cfd4"
+          },
+          "release": {
+            "matches": 3,
+            "flashBytes": 769,
+            "ramBytes": 124,
+            "sha256": "415f273b7767efa17da40a8ba76918a4e8d268b495145155d90d762dff63a296"
+          }
+        },
+        "STM32F401RC": {
+          "debug": {
+            "matches": 3,
+            "flashBytes": 941,
+            "ramBytes": 136,
+            "sha256": "3ee0e35092a6a22cecb4887560f482bc09aa6e9be8a4bf79766aa67b98e6cfd4"
+          },
+          "release": {
+            "matches": 3,
+            "flashBytes": 769,
+            "ramBytes": 124,
+            "sha256": "415f273b7767efa17da40a8ba76918a4e8d268b495145155d90d762dff63a296"
+          }
+        },
+        "STM32F401RE": {
+          "debug": {
+            "matches": 3,
+            "flashBytes": 941,
+            "ramBytes": 136,
+            "sha256": "a335593fcfe95609bc0cb43ba5f576748efc3fd09fb953b94d134b290772d505"
+          },
+          "release": {
+            "matches": 3,
+            "flashBytes": 769,
+            "ramBytes": 124,
+            "sha256": "315c877456ee55603278a8acae081f7a5c28d4b8f73fdb7d8fd8f4711e77a169"
+          }
+        },
+        "STM32F767ZI": {
+          "debug": {
+            "matches": 3,
+            "flashBytes": 1041,
+            "ramBytes": 136,
+            "sha256": "d9fa2ef0e206869547c8c088805a6efab78ece91f00a251e11f180d20e2676e3"
+          },
+          "release": {
+            "matches": 3,
+            "flashBytes": 869,
+            "ramBytes": 124,
+            "sha256": "efd068864dbc3f40e0678d04279a029c63afb2beed383feacbf08a7b75e7b329"
+          }
+        },
+        "STM32H743VI": {
+          "debug": {
+            "matches": 3,
+            "flashBytes": 1201,
+            "ramBytes": 136,
+            "sha256": "5621604425fd685f8eabbbfdb2340f925d745afc3c2dcaacc05d2e9e4e7ae626"
+          },
+          "release": {
+            "matches": 3,
+            "flashBytes": 1029,
+            "ramBytes": 124,
+            "sha256": "0681da6193dd1618512c060ccbf059d7f93347343d1e01614a4e1b7d474bc4da"
+          }
+        }
+      }
+    }
+  },
+  "nativeCompilerSha256": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+  "fpcCompilerSha256": "f339dcad7086a6f33da420d60f6f1d938cdbeabe9837bfaddf64290281112ff4",
+  "includedFrontendAndCompilerDiagnostics": "passed",
+  "cp1251CommentDiagnosticColumn": 17,
+  "immutableIncludeSnapshots": "passed"
+}

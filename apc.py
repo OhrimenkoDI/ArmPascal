@@ -5,7 +5,7 @@ import importlib.util
 import json
 import re
 import sys
-from compat.frontend import translate, original_location
+from compat.frontend import translate, compiler_location, CompatibilityError
 from compat.strings import project_symbols
 from compat.project import inspect_project, read_source
 
@@ -19,7 +19,7 @@ def backend():
     return module
 
 
-def build(main, units, output, profile, *, rtl_profile='compact', fixes=(), target='STM32G030F6', defines=(), defines_files=()):
+def build(main, units, output, profile, *, rtl_profile='compact', fixes=(), target='STM32G030F6', defines=(), defines_files=(), include_dirs=()):
     if rtl_profile not in ('compact', 'full'):
         raise ValueError('RTL profile must be compact or full')
     inputs = [Path(p).resolve() for p in [main, *units]]
@@ -31,10 +31,10 @@ def build(main, units, output, profile, *, rtl_profile='compact', fixes=(), targ
         raise ValueError('Input files must not be in the output directory')
     module = backend()
     with module.project_lock(output):
-        return build_locked(inputs, output, profile, module, rtl_profile, fixes, target, defines, defines_files)
+        return build_locked(inputs, output, profile, module, rtl_profile, fixes, target, defines, defines_files, include_dirs)
 
 
-def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, defines, defines_files):
+def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, defines, defines_files, include_dirs):
     marker = output/'build-result.json'
     marker.unlink(missing_ok=True)
     from compat.targets import get_target
@@ -48,7 +48,8 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
     source_texts = [read_source(source)[0] for source in inputs]
     from compat.fixes import plan_fixes
     fix_edits, applied_fixes = plan_fixes(inputs, source_texts, fixes)
-    from compat.preprocessor import normalize_flags, flags_from_pld, preprocess
+    from compat.preprocessor import normalize_flags, flags_from_pld, preprocess, public_info, source_location, remap_error
+    from compat.includes import IncludeResolver
     from compat.rtl import sha
     flags=normalize_flags(defines)
     flag_files=[]
@@ -56,12 +57,19 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
         file=Path(file).resolve()
         flags.update(flags_from_pld(read_source(file)[0],str(file)))
         flag_files.append({'path':str(file),'sha256':sha(file)})
-    prepared=[preprocess(text,str(source),flags) for source,text in zip(inputs,source_texts)]
+    resolver=IncludeResolver({p.parent for p in inputs},include_dirs)
+    prepared=[preprocess(text,str(source),flags,include_loader=resolver) for source,text in zip(inputs,source_texts)]
     source_texts=[text for text,info in prepared]
-    routines, strings = project_symbols(source_texts, paths=inputs)
+    try:routines, strings = project_symbols(source_texts, paths=inputs)
+    except CompatibilityError as exc:
+        index=next(i for i,p in enumerate(inputs) if str(p)==exc.path)
+        raise remap_error(exc,prepared[index][1]) from exc
     for index, (source, text) in enumerate(zip(inputs, source_texts)):
-        code, mapping = translate(text, str(source), project_routines=routines, project_strings=strings,
-                                  extra_edits=fix_edits.get(source,()))
+        try:
+            code, mapping = translate(text, str(source), project_routines=routines, project_strings=strings,
+                                      extra_edits=fix_edits.get(source,()))
+        except CompatibilityError as exc:raise remap_error(exc,prepared[index][1]) from exc
+        mapping['preprocessor']=prepared[index][1]
         expected = 'program' if index == 0 else 'unit'
         if mapping['kind'] != expected:
             raise ValueError(f'{source}: expected {expected}, found {mapping["kind"]}')
@@ -88,9 +96,10 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
             key = Path(match[1]).stem.lower()
             if key not in maps: return match[0]
             mapping = maps[key]
-            line, column = original_location(mapping, int(match[2]), int(match[3] or 1))
+            line, column = compiler_location(mapping, int(match[2]), int(match[3] or 1))
+            source,line,column=source_location(mapping['preprocessor'],line,column)
             location = f'{line},{column}' if match[3] else str(line)
-            return f"{mapping['source']}({location})"
+            return f"{source}({location})"
         return re.sub(r'^([^\r\n(]+)\((\d+)(?:,(\d+))?\)', replace, message, flags=re.M)
     try:
         from compat.armbuild import build as target_build
@@ -101,7 +110,7 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
     result['target'] = selected.name
     result['sourceFixes'] = applied_fixes
     result['preprocessing']={'flags':sorted(flags),'definesFiles':flag_files,
-                             'sources':{str(p):info for p,(text,info) in zip(inputs,prepared)}}
+                             'sources':{str(p):public_info(info) for p,(text,info) in zip(inputs,prepared)}}
     for fix in applied_fixes:
         print('Applied explicit source fix: '+fix['id']+' ('+fix['sha256']+')')
     if rtl_profile == 'compact':
@@ -126,6 +135,7 @@ def main(argv=None):
     compile_cmd.add_argument('--target', choices=list(TARGETS), default='STM32G030F6')
     compile_cmd.add_argument('--define', action='append', default=[], help='Project-wide conditional flag (repeatable)')
     compile_cmd.add_argument('--defines-file', type=Path, action='append', default=[], help='PLD flags file (read-only)')
+    compile_cmd.add_argument('--include-dir', type=Path, action='append', default=[], help='Copied include search directory (repeatable)')
     compile_cmd.add_argument('--rtl-profile', choices=['compact', 'full'], default='compact',
                              help='compact: core RTL without resources; full: installed embedded RTL')
     from compat.fixes import FIX_NAMES
@@ -147,7 +157,7 @@ def main(argv=None):
         else:
             result = build(args.source, args.unit, args.output, args.profile,
                            rtl_profile=args.rtl_profile, fixes=args.fix, target=args.target,
-                           defines=args.define, defines_files=args.defines_file)
+                           defines=args.define, defines_files=args.defines_file, include_dirs=args.include_dir)
             print(json.dumps(result, indent=2))
     except (ValueError, RuntimeError, OSError) as exc:
         print(str(exc), file=sys.stderr)

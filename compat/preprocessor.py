@@ -1,5 +1,7 @@
 """Bounded conditional preprocessing; blanking preserves every source coordinate."""
 import re
+import hashlib
+from bisect import bisect_right
 from .frontend import CompatibilityError, Token, tokenize
 
 IDENTIFIER=re.compile(r'[A-Za-z_][A-Za-z0-9_]*\Z')
@@ -28,15 +30,26 @@ def normalize_flags(flags):
     return result
 
 
-def preprocess(source,path='<source>',defines=()):
+def preprocess(source,path='<source>',defines=(),*,include_loader=None,_chain=()):
+    path=str(path)
+    if path in _chain or len(_chain)>=16:
+        raise ValueError('PP005: Include cycle or nesting limit: '+path)
     flags=normalize_flags(defines)
-    stack=[];active=True;chunks=[];count=0
+    stack=[];active=True;chunks=[];count=0;segments=[];size=0;includes=[];origins={path:source}
+    def append(text,file,start,end):
+        nonlocal size
+        if not text:return
+        if segments and segments[-1][2]==file and segments[-1][4]==start and segments[-1][1]-segments[-1][0]==segments[-1][4]-segments[-1][3] and len(text)==end-start:
+            segments[-1][1]+=len(text);segments[-1][4]=end
+        else:segments.append([size,size+len(text),file,start,end])
+        chunks.append(text);size+=len(text)
+        if size>2*1024*1024:raise ValueError('PP005: Expanded source exceeds 2 MiB limit')
     def blank(text):return ''.join(c if c.isspace() else ' ' for c in text)
     def error(token,message,code='PP001'):
         raise CompatibilityError(path,token,code,message)
     for token in tokenize(source,path):
         if token.kind!='directive':
-            chunks.append(token.text if active else blank(token.text));continue
+            append(token.text if active else blank(token.text),path,token.start,token.end);continue
         count+=1
         if not token.text.startswith('{$'):
             error(token,'Only brace-form conditional directives are verified','PP003')
@@ -51,9 +64,32 @@ def preprocess(source,path='<source>',defines=()):
                 error(token,'Implicit device/compiler flags require an explicit --define: '+args[0],'PP004')
         elif name in ('else','endif'):
             if args:error(token,'Unexpected argument after '+name)
-        elif name in ('include','i') and not active:
-            # An excluded include never opens a file.
-            chunks.append(blank(token.text));continue
+        elif name in ('include','i'):
+            append(blank(token.text),path,token.start,token.end)
+            if not active:continue
+            if include_loader is None:error(token,'Include resolver is not configured','MP011')
+            argument=token.text[2:-1].strip()[len(parts[0]):].strip()
+            match=re.fullmatch(r'"([^"\r\n]+)"|([^\s"\r\n]+)',argument)
+            if not match:error(token,'Expected one include filename, optionally double-quoted')
+            filename=match[1] or match[2]
+            try:child_path,child_source=include_loader(path,filename)
+            except (ValueError,OSError) as exc:error(token,str(exc),'PP005')
+            try:
+                child,info=preprocess(child_source,str(child_path),flags,include_loader=include_loader,_chain=(*_chain,path))
+            except ValueError as exc:
+                if isinstance(exc,CompatibilityError):raise
+                error(token,str(exc),'PP005')
+            try:validate_constants(child,str(child_path))
+            except CompatibilityError as exc:raise remap_error(exc,info) from exc
+            append('\n',path,token.start,token.start)
+            for gs,ge,file,os,oe in info['segments']:append(child[gs:ge],file,os,oe)
+            append('\n',path,token.start,token.start)
+            origins.update(info['origins'])
+            includes.append({'path':str(child_path),'sourceSha256':hashlib.sha256(child_source.encode('utf-8')).hexdigest(),
+                             'includedFrom':path,'line':token.line})
+            includes.extend(info['includes'])
+            flags=set(info['finalLocalFlags'])
+            continue
         else:
             error(token,'Unsupported compiler directive: '+name,'MP011')
         if name in ('ifdef','ifndef'):
@@ -72,9 +108,53 @@ def preprocess(source,path='<source>',defines=()):
         elif active:
             if name=='define':flags.add(flag)
             else:flags.discard(flag)
-        chunks.append(blank(token.text))
+        append(blank(token.text),path,token.start,token.end)
     if stack:error(stack[-1]['token'],'Unclosed IFDEF/IFNDEF in this source file')
     text=''.join(chunks)
-    assert len(text)==len(source)
+    if not includes:assert len(text)==len(source)
     return text,{'directives':count,'initialFlags':sorted(normalize_flags(defines)),
-                 'finalLocalFlags':sorted(flags),'policy':'local flags per source; source coordinates preserved'}
+                 'finalLocalFlags':sorted(flags),'policy':'local flags per source; mapped constant includes',
+                 'includes':includes,'segments':segments,'origins':origins,'text':text}
+
+
+def validate_constants(text,path):
+    """Only complete untyped constant declarations are enabled in include files."""
+    tokens=[t for t in tokenize(text,path) if t.kind not in ('space','comment')]
+    i=0;section=False
+    while i<len(tokens):
+        token=tokens[i]
+        if token.text.lower()=='const':section=True;i+=1;continue
+        if not section or token.kind!='id' or i+1>=len(tokens) or tokens[i+1].text!='=':
+            raise CompatibilityError(path,token,'PP006','Include supports complete untyped CONST declarations only')
+        i+=2;start=i;depth=[]
+        while i<len(tokens) and (depth or tokens[i].text!=';'):
+            t=tokens[i]
+            if t.text in ('(', '['):depth.append(t.text)
+            elif t.text in (')',']'):
+                if not depth or depth.pop()!=('(' if t.text==')' else '['):
+                    raise CompatibilityError(path,t,'PP006','Unbalanced constant expression')
+            if t.text==':=' or t.text.lower() in ('begin','end','procedure','function','implementation','program','unit','var','type','const'):
+                raise CompatibilityError(path,t,'PP006','Include cannot contain statement or partial declaration')
+            i+=1
+        if i==start or i>=len(tokens):
+            raise CompatibilityError(path,token,'PP006','Include must finish each constant with a semicolon')
+        i+=1
+
+
+def public_info(info):
+    return {k:v for k,v in info.items() if k not in ('segments','origins','text')}
+
+
+def remap_error(exc,info):
+    path,line,column=source_location(info,exc.line,exc.column)
+    return CompatibilityError(path,Token('','',0,0,line,column),exc.code,exc.message)
+
+
+def source_location(info,line,column):
+    text=info['text'];starts=[0]+[m.end() for m in re.finditer('\n',text)]
+    offset=min(len(text),starts[min(max(line-1,0),len(starts)-1)]+max(column-1,0))
+    if not info['segments']:return next(iter(info['origins'])),1,1
+    gs,ge,path,os,oe=info['segments'][max(0,bisect_right([s[0] for s in info['segments']],offset)-1)]
+    position=os+min(offset-gs,oe-os) if ge-gs==oe-os else os
+    prefix=info['origins'][path][:position]
+    return path,prefix.count('\n')+1,len(prefix.rsplit('\n',1)[-1])+1
