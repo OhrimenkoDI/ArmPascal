@@ -1,0 +1,116 @@
+{
+  "status": "passed",
+  "hardwareTested": false,
+  "profiles": {
+    "debug": {
+      "values": [
+        0,
+        4,
+        3,
+        1,
+        1,
+        300,
+        300,
+        255,
+        1,
+        0,
+        8,
+        8
+      ],
+      "matches": 12,
+      "buffers": [
+        {
+          "bufferHex": "00ffffff",
+          "result": 0,
+          "bytesRead": 1,
+          "bufferUnchanged": true
+        },
+        {
+          "bufferHex": "ff00ffff",
+          "result": 1,
+          "bytesRead": 2,
+          "bufferUnchanged": true
+        },
+        {
+          "bufferHex": "ffff00ff",
+          "result": 2,
+          "bytesRead": 3,
+          "bufferUnchanged": true
+        },
+        {
+          "bufferHex": "ffffff00",
+          "result": 3,
+          "bytesRead": 4,
+          "bufferUnchanged": true
+        },
+        {
+          "bufferHex": "ffffffff",
+          "result": "Halt(201)",
+          "bytesRead": 4,
+          "bufferUnchanged": true
+        }
+      ],
+      "flashBytes": 1537,
+      "ramBytes": 492,
+      "sha256": "b7639aef0841b8db50f809709ff80523eeb0d244a5582d3a16c08940d0fc54a8",
+      "rtlFingerprint": "bc9cb8125a35f5ded75b44b3f14972454778642913fc1ca21caccb899cf77a19"
+    },
+    "release": {
+      "values": [
+        0,
+        4,
+        3,
+        1,
+        1,
+        300,
+        300,
+        255,
+        1,
+        0,
+        8,
+        8
+      ],
+      "matches": 12,
+      "buffers": [
+        {
+          "bufferHex": "00ffffff",
+          "result": 0,
+          "bytesRead": 1,
+          "bufferUnchanged": true
+        },
+        {
+          "bufferHex": "ff00ffff",
+          "result": 1,
+          "bytesRead": 2,
+          "bufferUnchanged": true
+        },
+        {
+          "bufferHex": "ffff00ff",
+          "result": 2,
+          "bytesRead": 3,
+          "bufferUnchanged": true
+        },
+        {
+          "bufferHex": "ffffff00",
+          "result": 3,
+          "bytesRead": 4,
+          "bufferUnchanged": true
+        },
+        {
+          "bufferHex": "ffffffff",
+          "result": "Halt(201)",
+          "bytesRead": 4,
+          "bufferUnchanged": true
+        }
+      ],
+      "flashBytes": 1453,
+      "ramBytes": 492,
+      "sha256": "93208a1ab730c16e60d14d7bac5498c09a2e65bdd05547d18934c813ebf9f90d",
+      "rtlFingerprint": "bc9cb8125a35f5ded75b44b3f14972454778642913fc1ca21caccb899cf77a19"
+    }
+  },
+  "probeSha256": "cba4cfc00efa33dcb572cff3e3f7dacfe4b805a25a7f39f83e581f11bc46da36",
+  "referenceCompilerSha256": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+  "compilerSha256": "47877126278badc2c601170b92226cbc623a9e4a42d102d8e1d83cb55845e42d",
+  "arithmeticRejected": "C:\\Project\\2026-STM\\ArmPascal\\tests\\fixtures\\StringLengthArithmeticProbe.mpas(7,6) Error: MP016: Length arithmetic needs legacy integer-promotion rules; arithmetic in this statement is not supported yet"
+}

@@ -7,8 +7,21 @@ interface
 procedure MikroStringAssignLiteral(var Dest: array of Byte; const Value: ShortString);
 procedure MikroStringCopy(var Dest: array of Byte; const Source: array of Byte);
 procedure MikroLongWordToHex(Value: LongWord; var Dest: array of Byte);
+function MikroStringLength(const Source: array of Byte): LongWord;
 
 implementation
+
+function MikroStringLength(const Source: array of Byte): LongWord;
+var i: SizeInt;
+begin
+  for i := 0 to High(Source) do
+    if Source[i] = 0 then begin
+      Result := i;
+      Exit;
+    end;
+  Halt(201);
+  Result := 0;
+end;
 
 procedure MikroStringAssignLiteral(var Dest: array of Byte; const Value: ShortString);
 var i, Count: SizeInt;

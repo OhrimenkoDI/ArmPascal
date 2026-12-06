@@ -1,0 +1,129 @@
+{
+  "status": "passed",
+  "hardwareTested": false,
+  "target": "STM32G030F6_Experimental",
+  "compilerSha256": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+  "programs": {
+    "StringLengthProbe": {
+      "flashBinBytes": 704,
+      "romReportedBytes": 704,
+      "staticRamReportedBytes": 364,
+      "sha256": "a1ce85dd84349bcf9c0fc05de91aafab227f9952b274dc3063d0bad5afe46ce4",
+      "symbols": [
+        {
+          "address": 134217920,
+          "bytes": 24,
+          "name": "_Length"
+        },
+        {
+          "address": 134217944,
+          "bytes": 20,
+          "name": "_ReadLength"
+        },
+        {
+          "address": 134217964,
+          "bytes": 42,
+          "name": "___FillZeros"
+        },
+        {
+          "address": 134218008,
+          "bytes": 6,
+          "name": "___GenExcept"
+        },
+        {
+          "address": 134218016,
+          "bytes": 388,
+          "name": "_main"
+        },
+        {
+          "address": 536870912,
+          "bytes": 9,
+          "name": "_SmallText"
+        },
+        {
+          "address": 536870922,
+          "bytes": 2,
+          "name": "_i"
+        },
+        {
+          "address": 536870924,
+          "bytes": 52,
+          "name": "_Results"
+        },
+        {
+          "address": 536870976,
+          "bytes": 301,
+          "name": "_BigText"
+        }
+      ],
+      "values": [
+        0,
+        4,
+        3,
+        1,
+        1,
+        300,
+        300,
+        255,
+        1,
+        0,
+        8,
+        8
+      ],
+      "probeSha256": "cba4cfc00efa33dcb572cff3e3f7dacfe4b805a25a7f39f83e581f11bc46da36"
+    },
+    "StringLengthArithmeticProbe": {
+      "flashBinBytes": 400,
+      "romReportedBytes": 392,
+      "staticRamReportedBytes": 21,
+      "sha256": "4d0df45e31b591d0b81198dd8f6e60732199080da76a1fbe3cb443e20f6a3e6c",
+      "symbols": [
+        {
+          "address": 134217920,
+          "bytes": 24,
+          "name": "_Length"
+        },
+        {
+          "address": 134217944,
+          "bytes": 42,
+          "name": "___FillZeros"
+        },
+        {
+          "address": 134217988,
+          "bytes": 6,
+          "name": "___GenExcept"
+        },
+        {
+          "address": 134217996,
+          "bytes": 96,
+          "name": "_main"
+        },
+        {
+          "address": 536870912,
+          "bytes": 9,
+          "name": "_SmallText"
+        },
+        {
+          "address": 536870924,
+          "bytes": 12,
+          "name": "_Results"
+        }
+      ],
+      "values": [
+        0,
+        0
+      ],
+      "probeSha256": "0cafd3866ce9b728b903471873ea4736e07eb2164d0af1636472953d6214a0a6"
+    }
+  },
+  "librarySha256": {
+    "__Lib_Math.emcl": "da237b268bc8ba46d9de3f34bb82ca50b5d8502a6e3a8e8626f39d0a03dfd098",
+    "__Lib_MathDouble.emcl": "552b9dd7d227c669152d80284b4f7ba8fc560e16fb703628ccb8a2c61bdcb21b",
+    "__Lib_Delays.emcl": "d6e49b832f757143853badf502a0421777b9d51ba01226c8ebafc929d5d6b6a1",
+    "__Lib_System_G0xx.emcl": "24a9fb7593ca0a5222e3fdf2ebf37ddf83ed63e95dcd717225398798da2b3076",
+    "__Lib_GPIO_G0xx_Defs.emcl": "bc27e772de8876b259656a1606c2311251a825e6d369bb30d915f4ef9dbdc6c4",
+    "__Lib_GPIO_G0xx.emcl": "877f9b637e69acf49a1c92f890d9f94711df9e51959a826e51eeafd547dd5131",
+    "__Lib_Conversions.emcl": "0b0b3fd44944551c54647e5eddbfc88dbe777a9dc2567018d02592616f094d63",
+    "__Lib_String.emcl": "d8697204e70d90cdd858756627b2d926f84592f63243260fc743c99280993741"
+  }
+}

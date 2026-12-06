@@ -44,7 +44,8 @@ def lower_strings(tokens, path, routines=(), external_strings=()):
         raise CompatibilityError(path, tokens[i], 'MP016', message)
     keys = [t.text.lower() for t in tokens]
     string_positions = [i for i, key in enumerate(keys) if key == 'string' and tokens[i].kind == 'id']
-    if not string_positions and not external_strings:
+    length_positions = [i for i, t in enumerate(tokens) if t.kind == 'id' and keys[i] == 'length']
+    if not string_positions and not external_strings and not length_positions:
         return edits, handled_literals
     if string_positions and any(k in ('record', 'object', 'class') for k in keys):
         fail(string_positions[0], 'Strings in modules containing records/objects need a full scope/type checker')
@@ -105,9 +106,25 @@ def lower_strings(tokens, path, routines=(), external_strings=()):
         fail(next(i for i, k in enumerate(keys) if k == name), 'A string name also declares a non-string value in this module')
 
     local_routines = {keys[i+1] for i, key in enumerate(keys[:-1]) if key in ('procedure', 'function')}
-    callable_names = set(routines) | local_routines | {'longwordtohex', 'sizeof'}
+    callable_names = set(routines) | local_routines | {'longwordtohex', 'sizeof', 'length'}
+    for i in length_positions:
+        if ('length' in set(routines) | local_routines or i == 0 or
+                keys[i-1] in ('.', '@') or i+3 >= len(keys) or
+                keys[i+1] != '(' or keys[i+3] != ')' or
+                keys[i+2] not in variables):
+            fail(i, 'Length requires one directly declared string variable; overrides and qualified calls are unsupported')
+        # Until we have typed expression lowering, fail closed for arithmetic in
+        # the same semicolon-delimited statement, including enclosing parentheses.
+        # Native Length(s)-1 is unsigned 32-bit; FPC can promote it to signed 64-bit.
+        # Do not silently substitute FPC rules, even if a particular input is safe.
+        start = next((j+1 for j in range(i-1, -1, -1) if keys[j] == ';'), 0)
+        end = next((j for j in range(i+4, len(keys)) if keys[j] == ';'), len(keys))
+        if any(tokens[j].kind != 'literal' and keys[j] in
+               ('+', '-', '*', '/', 'div', 'mod', 'shl', 'shr') for j in range(start, end)):
+            fail(i, 'Length arithmetic needs legacy integer-promotion rules; arithmetic in this statement is not supported yet')
+        edits.append((tokens[i].start, tokens[i].end, 'MikroStringLength'))
     # These have FPC array meanings or unimplemented legacy library semantics.
-    forbidden_calls = {'length', 'high', 'low', 'setlength', 'concat', 'copy', 'delete',
+    forbidden_calls = {'high', 'low', 'setlength', 'concat', 'copy', 'delete',
                        'insert', 'pos', 'str', 'write', 'writeln', 'read', 'readln', 'pchar'}
     imported_names = set(external_strings)-variables.keys()-declared_other
     used = set()

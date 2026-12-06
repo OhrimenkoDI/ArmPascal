@@ -1,0 +1,33 @@
+program StringLengthProbe;
+var
+  Results:array[0..12]of dword;
+  SmallText:string[8];
+  BigText:string[300];
+  i:word;
+function ReadLength(var Value:string):word;
+begin Result:=Length(Value); end;
+begin
+  SmallText:='';
+  Results[0]:=Length(SmallText);
+  Results[1]:=SizeOf(Length(SmallText));
+  SmallText:='ABC';
+  Results[2]:=Length(SmallText);
+  SmallText[1]:=0;
+  Results[3]:=Length(SmallText);
+  SmallText[0]:=255;
+  Results[4]:=ReadLength(SmallText);
+  for i:=0 to 299 do BigText[i]:=65;
+  BigText[300]:=0;
+  Results[5]:=Length(BigText);
+  Results[6]:=ReadLength(BigText);
+  BigText[255]:=0;
+  Results[7]:=Length(BigText);
+  BigText[0]:=0;
+  if Length(BigText) = 0 then Results[8]:=1 else Results[8]:=0;
+  if Length(BigText) > 0 then Results[9]:=1 else Results[9]:=0;
+  SmallText:='12345678';
+  Results[10]:=Length(SmallText);
+  Results[11]:=ReadLength(SmallText);
+  Results[12]:=0x600D0009;
+  while True do;
+end.

@@ -1,0 +1,14 @@
+program StringLengthBoundsProbe;
+var
+  Results:array[0..2]of dword;
+  SourceText:string[3];
+  i:word;
+function ReadLength(var Value:string):dword;
+begin Result:=Length(Value); end;
+begin
+  for i:=0 to 3 do SourceText[i]:=255;
+  Results[0]:=777;
+  Results[1]:=ReadLength(SourceText);
+  Results[2]:=0x600D0012;
+  while True do;
+end.

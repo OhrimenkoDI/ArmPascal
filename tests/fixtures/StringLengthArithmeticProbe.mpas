@@ -1,0 +1,11 @@
+program StringLengthArithmeticProbe;
+var
+  Results:array[0..2]of dword;
+  SmallText:string[8];
+begin
+  SmallText:='';
+  if Length(SmallText)-1 < 0 then Results[0]:=1 else Results[0]:=0;
+  if Length(SmallText) < -1 then Results[1]:=1 else Results[1]:=0;
+  Results[2]:=0x600D0011;
+  while True do;
+end.

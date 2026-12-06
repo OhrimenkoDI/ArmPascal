@@ -40,7 +40,6 @@ class StringFrontendTests(unittest.TestCase):
             "program P; var s:string[8]; begin s:='A'+'B'; end.",
             'program P; var s,t:string[8]; begin s:=t+t; end.',
             'program P; var s,t:string[8]; begin if s=t then begin end; end.',
-            'program P; var s:string[8]; begin n:=Length(s); end.',
             'program P; var s:string[8]; begin UnknownRoutine(s); end.',
             'program P; var s:string[4]; begin LongWordToHex(0,s); end.',
             'program P; var s:string[8]; t:string[9]; begin s:=t; end.',
@@ -62,6 +61,46 @@ class StringFrontendTests(unittest.TestCase):
     def test_external_string_variables_are_not_mistaken_for_native_arrays(self):
         with self.assertRaisesRegex(CompatibilityError, 'MP016'):
             translate('program P; uses U; begin U.Text:=U.Text; end.', project_strings={'text'})
+
+    def test_length_lowering_and_source_map(self):
+        source = 'program P; var s:string[300]; begin n:=Length {note}(s); MissingName:=0; end.'
+        generated,mapping=translate(source)
+        self.assertIn('MikroStringLength {note}(s)',generated)
+        self.assertEqual(original_location(mapping,1,generated.index('MissingName')+1),
+                         (1,source.index('MissingName')+1))
+        unit = 'unit P; procedure F(var s:string); implementation procedure F(var s:string); begin n:=Length(s); end; end.'
+        self.assertIn('MikroStringLength(s)',translate(unit)[0])
+        self.assertIn('SizeOf(MikroStringLength(s))',translate(
+            'program P; var s:string[8]; begin n:=SizeOf(Length(s)); end.')[0])
+
+    def test_length_unknown_or_ambiguous_types_fail(self):
+        for source in [
+            'program P; begin n:=Length(unknown); end.',
+            'program P; var a:array[0..8]of byte; begin n:=Length(a); end.',
+            'program P; var s:string[8]; begin n:=Length(); end.',
+            'program P; var s:string[8]; begin n:=Length(s,s); end.',
+            'program P; var s:string[8]; begin n:=Length(s[0]); end.',
+            'program P; var s:string[8]; begin n:=Length((s)); end.',
+            'program P; var s:string[8]; begin n:=System.Length(s); end.',
+            'program P; var s:string[8]; begin n:=@Length; end.',
+            'program P; function Length:word; begin Result:=0; end; begin end.',
+            'program P; var Length:word; begin end.',
+            'program P; var s:string[8]; procedure F(s:byte); begin n:=Length(s); end; begin end.',
+        ]:
+            with self.subTest(source=source), self.assertRaisesRegex(CompatibilityError,'MP016'):
+                translate(source)
+        with self.assertRaisesRegex(CompatibilityError,'MP016'):
+            translate('program P; var s:string[8]; begin n:=Length(s); end.',project_routines={'length'})
+
+    def test_length_arithmetic_is_not_silently_promoted(self):
+        for expression in ['Length(s)-1', '(Length(s))-1', '1+Length(s)',
+                           '-Length(s)', 'Length(s)*2', 'Length(s) div 2',
+                           'Length(s) mod 2', 'Length(s) shr 1', 'Length(s) < -1']:
+            with self.subTest(expression=expression), self.assertRaisesRegex(CompatibilityError,'integer-promotion'):
+                translate('program P; var s:string[8]; begin n:='+expression+'; end.')
+        # This stage conservatively rejects arithmetic elsewhere in the statement too.
+        with self.assertRaisesRegex(CompatibilityError,'integer-promotion'):
+            translate('program P; var s:string[8]; begin if Length(s)>0 then n:=n+1; end.')
 
 
 if __name__ == '__main__': unittest.main()
