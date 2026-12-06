@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "sourceCommit": "211b13a840cccde05e54134658b5bd054ae57369",
+  "sourceCommit": "472b156da24236b49736139c751f5263bb7b8432",
   "metric": "BIN bytes including vectors, code, constants, initial data and padding; excludes DWARF",
   "mikroPascalFlags": "-RA -MSF -DBG -LHF -BIN -pSTM32G030F6_Experimental -fo16",
   "fpcProfiles": {
@@ -9,7 +9,7 @@
   },
   "compilerSha256": {
     "mikroPascal": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
-    "armPascal": "47877126278badc2c601170b92226cbc623a9e4a42d102d8e1d83cb55845e42d"
+    "armPascal": "f339dcad7086a6f33da420d60f6f1d938cdbeabe9837bfaddf64290281112ff4"
   },
   "hardwareTested": false,
   "programs": {
@@ -44,9 +44,9 @@
         "flashBinBytes": 809,
         "staticRamAllocatedBytes": 124,
         "rtlProfile": "compact",
-        "rtlFingerprint": "bc9cb8125a35f5ded75b44b3f14972454778642913fc1ca21caccb899cf77a19",
+        "rtlFingerprint": "ed19639e0d8916fc5129b62113f58a8eae47fb76cd17e19d034a28be9446864b",
         "sha256": "901e9cf714d204019a6733eeec333c8cfb942b7eeb5cef69d37d73b8f0fc5934",
-        "sections": "C:\\Project\\2026-STM\\ArmPascal\\build\\size-comparison\\EmptyBaseline\\debug\\EmptyBaseline.elf  :\nsection           size        addr\n.text              712   134217728\n.data               97   536870912\n.bss                24   536871012\n.ARM.attributes     34           0\n.debug_line       1421           0\n.debug_abbrev      456           0\n.debug_info       4695           0\n.debug_aranges     384           0\nTotal             7823\n\n\n",
+        "sections": "C:\\Project\\2026-STM\\ArmPascal\\build\\size-comparison\\EmptyBaseline\\debug\\EmptyBaseline.elf  :\nsection           size        addr\n.text              712   134217728\n.data               97   536870912\n.bss                24   536871012\n.ARM.attributes     34           0\n.debug_line       1477           0\n.debug_abbrev      473           0\n.debug_info       4848           0\n.debug_aranges     392           0\nTotal             8057\n\n\n",
         "symbols": [
           {
             "address": 134218436,
@@ -165,9 +165,9 @@
         "flashBinBytes": 809,
         "staticRamAllocatedBytes": 124,
         "rtlProfile": "compact",
-        "rtlFingerprint": "bc9cb8125a35f5ded75b44b3f14972454778642913fc1ca21caccb899cf77a19",
+        "rtlFingerprint": "ed19639e0d8916fc5129b62113f58a8eae47fb76cd17e19d034a28be9446864b",
         "sha256": "901e9cf714d204019a6733eeec333c8cfb942b7eeb5cef69d37d73b8f0fc5934",
-        "sections": "C:\\Project\\2026-STM\\ArmPascal\\build\\size-comparison\\EmptyBaseline\\release\\EmptyBaseline.elf  :\nsection           size        addr\n.text              712   134217728\n.data               97   536870912\n.bss                24   536871012\n.ARM.attributes     34           0\n.debug_line       1421           0\n.debug_abbrev      456           0\n.debug_info       4753           0\n.debug_aranges     384           0\nTotal             7881\n\n\n",
+        "sections": "C:\\Project\\2026-STM\\ArmPascal\\build\\size-comparison\\EmptyBaseline\\release\\EmptyBaseline.elf  :\nsection           size        addr\n.text              712   134217728\n.data               97   536870912\n.bss                24   536871012\n.ARM.attributes     34           0\n.debug_line       1477           0\n.debug_abbrev      473           0\n.debug_info       4906           0\n.debug_aranges     392           0\nTotal             8115\n\n\n",
         "symbols": [
           {
             "address": 134218436,
@@ -409,9 +409,9 @@
         "flashBinBytes": 2069,
         "staticRamAllocatedBytes": 604,
         "rtlProfile": "compact",
-        "rtlFingerprint": "bc9cb8125a35f5ded75b44b3f14972454778642913fc1ca21caccb899cf77a19",
+        "rtlFingerprint": "ed19639e0d8916fc5129b62113f58a8eae47fb76cd17e19d034a28be9446864b",
         "sha256": "09562e9c66acd685cfbf5242d64593bd21b12352da2719f94074d41606bcb363",
-        "sections": "C:\\Project\\2026-STM\\ArmPascal\\build\\size-comparison\\StringProbe\\debug\\StringProbe.elf  :\nsection            size        addr\n.text              1972   134217728\n.data                97   536870912\n.bss                504   536871012\n.ARM.attributes      34           0\n.debug_line        1689           0\n.debug_abbrev       545           0\n.debug_info        5281           0\n.debug_aranges      408           0\nTotal             10530\n\n\n",
+        "sections": "C:\\Project\\2026-STM\\ArmPascal\\build\\size-comparison\\StringProbe\\debug\\StringProbe.elf  :\nsection            size        addr\n.text              1972   134217728\n.data                97   536870912\n.bss                504   536871012\n.ARM.attributes      34           0\n.debug_line        1745           0\n.debug_abbrev       562           0\n.debug_info        5434           0\n.debug_aranges      416           0\nTotal             10764\n\n\n",
         "symbols": [
           {
             "address": 134219648,
@@ -685,9 +685,9 @@
         "flashBinBytes": 1933,
         "staticRamAllocatedBytes": 600,
         "rtlProfile": "compact",
-        "rtlFingerprint": "bc9cb8125a35f5ded75b44b3f14972454778642913fc1ca21caccb899cf77a19",
+        "rtlFingerprint": "ed19639e0d8916fc5129b62113f58a8eae47fb76cd17e19d034a28be9446864b",
         "sha256": "02f9c2633b2d707bf69fe859f5886d415b5c604f3644c850aa779193b39b0681",
-        "sections": "C:\\Project\\2026-STM\\ArmPascal\\build\\size-comparison\\StringProbe\\release\\StringProbe.elf  :\nsection            size        addr\n.text              1836   134217728\n.data                97   536870912\n.bss                500   536871012\n.ARM.attributes      34           0\n.debug_line        1708           0\n.debug_abbrev       545           0\n.debug_info        5336           0\n.debug_aranges      408           0\nTotal             10464\n\n\n",
+        "sections": "C:\\Project\\2026-STM\\ArmPascal\\build\\size-comparison\\StringProbe\\release\\StringProbe.elf  :\nsection            size        addr\n.text              1836   134217728\n.data                97   536870912\n.bss                500   536871012\n.ARM.attributes      34           0\n.debug_line        1764           0\n.debug_abbrev       562           0\n.debug_info        5489           0\n.debug_aranges      416           0\nTotal             10698\n\n\n",
         "symbols": [
           {
             "address": 134219512,
@@ -1089,9 +1089,9 @@
         "flashBinBytes": 3865,
         "staticRamAllocatedBytes": 336,
         "rtlProfile": "compact",
-        "rtlFingerprint": "bc9cb8125a35f5ded75b44b3f14972454778642913fc1ca21caccb899cf77a19",
+        "rtlFingerprint": "ed19639e0d8916fc5129b62113f58a8eae47fb76cd17e19d034a28be9446864b",
         "sha256": "09eadb361b025386e5f1ea5fb6c70ce592d5ea6f83ae5106ebaadb77e476ef70",
-        "sections": "C:\\Project\\2026-STM\\ArmPascal\\build\\size-comparison\\LegacyCrcProbe\\debug\\LegacyCrcProbe.elf  :\nsection            size        addr\n.text              3760   134217728\n.data               105   536870912\n.bss                225   536871020\n.ARM.attributes      34           0\n.debug_line        1778           0\n.debug_abbrev       655           0\n.debug_info        5781           0\n.debug_aranges      440           0\nTotal             12778\n\n\n",
+        "sections": "C:\\Project\\2026-STM\\ArmPascal\\build\\size-comparison\\LegacyCrcProbe\\debug\\LegacyCrcProbe.elf  :\nsection            size        addr\n.text              3760   134217728\n.data               105   536870912\n.bss                225   536871020\n.ARM.attributes      34           0\n.debug_line        1834           0\n.debug_abbrev       672           0\n.debug_info        5934           0\n.debug_aranges      448           0\nTotal             13012\n\n\n",
         "symbols": [
           {
             "address": 536871244,
@@ -1357,9 +1357,9 @@
         "flashBinBytes": 3605,
         "staticRamAllocatedBytes": 332,
         "rtlProfile": "compact",
-        "rtlFingerprint": "bc9cb8125a35f5ded75b44b3f14972454778642913fc1ca21caccb899cf77a19",
+        "rtlFingerprint": "ed19639e0d8916fc5129b62113f58a8eae47fb76cd17e19d034a28be9446864b",
         "sha256": "ab42dcb720ffa38783f7a85bcf4948dab3166a9720484dff62df6670b07884df",
-        "sections": "C:\\Project\\2026-STM\\ArmPascal\\build\\size-comparison\\LegacyCrcProbe\\release\\LegacyCrcProbe.elf  :\nsection            size        addr\n.text              3500   134217728\n.data               105   536870912\n.bss                221   536871020\n.ARM.attributes      34           0\n.debug_line        1779           0\n.debug_abbrev       655           0\n.debug_info        5838           0\n.debug_aranges      440           0\nTotal             12572\n\n\n",
+        "sections": "C:\\Project\\2026-STM\\ArmPascal\\build\\size-comparison\\LegacyCrcProbe\\release\\LegacyCrcProbe.elf  :\nsection            size        addr\n.text              3500   134217728\n.data               105   536870912\n.bss                221   536871020\n.ARM.attributes      34           0\n.debug_line        1835           0\n.debug_abbrev       672           0\n.debug_info        5991           0\n.debug_aranges      448           0\nTotal             12806\n\n\n",
         "symbols": [
           {
             "address": 536871240,
@@ -1763,9 +1763,9 @@
         "flashBinBytes": 7689,
         "staticRamAllocatedBytes": 824,
         "rtlProfile": "compact",
-        "rtlFingerprint": "bc9cb8125a35f5ded75b44b3f14972454778642913fc1ca21caccb899cf77a19",
+        "rtlFingerprint": "ed19639e0d8916fc5129b62113f58a8eae47fb76cd17e19d034a28be9446864b",
         "sha256": "0f114f897fb891147927294c79b282529932b87d413ec6d5aba75379c0e68cdb",
-        "sections": "C:\\Project\\2026-STM\\ArmPascal\\build\\size-comparison\\TypeProbe\\debug\\TypeProbe.elf  :\nsection            size        addr\n.text              7256   134217728\n.data               433   536870912\n.bss                388   536871348\n.ARM.attributes      34           0\n.debug_line        1733           0\n.debug_abbrev       543           0\n.debug_info        5422           0\n.debug_aranges      384           0\nTotal             16193\n\n\n",
+        "sections": "C:\\Project\\2026-STM\\ArmPascal\\build\\size-comparison\\TypeProbe\\debug\\TypeProbe.elf  :\nsection            size        addr\n.text              7256   134217728\n.data               433   536870912\n.bss                388   536871348\n.ARM.attributes      34           0\n.debug_line        1789           0\n.debug_abbrev       560           0\n.debug_info        5575           0\n.debug_aranges      392           0\nTotal             16427\n\n\n",
         "symbols": [
           {
             "address": 536870952,
@@ -2321,9 +2321,9 @@
         "flashBinBytes": 7541,
         "staticRamAllocatedBytes": 808,
         "rtlProfile": "compact",
-        "rtlFingerprint": "bc9cb8125a35f5ded75b44b3f14972454778642913fc1ca21caccb899cf77a19",
+        "rtlFingerprint": "ed19639e0d8916fc5129b62113f58a8eae47fb76cd17e19d034a28be9446864b",
         "sha256": "8799316ebb77591e12b05f5043ccee4b9b0f8d471bd90544d102b2883b9eecac",
-        "sections": "C:\\Project\\2026-STM\\ArmPascal\\build\\size-comparison\\TypeProbe\\release\\TypeProbe.elf  :\nsection            size        addr\n.text              7108   134217728\n.data               433   536870912\n.bss                372   536871348\n.ARM.attributes      34           0\n.debug_line        1789           0\n.debug_abbrev       543           0\n.debug_info        5474           0\n.debug_aranges      384           0\nTotal             16137\n\n\n",
+        "sections": "C:\\Project\\2026-STM\\ArmPascal\\build\\size-comparison\\TypeProbe\\release\\TypeProbe.elf  :\nsection            size        addr\n.text              7108   134217728\n.data               433   536870912\n.bss                372   536871348\n.ARM.attributes      34           0\n.debug_line        1845           0\n.debug_abbrev       560           0\n.debug_info        5627           0\n.debug_aranges      392           0\nTotal             16371\n\n\n",
         "symbols": [
           {
             "address": 536870952,

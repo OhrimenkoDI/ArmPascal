@@ -3,6 +3,16 @@
   "hardwareTested": false,
   "metric": "executed ARM instructions, not cycles or elapsed time",
   "emulator": "Unicorn 2.1.4",
+  "engine": {
+    "upstreamRevision": "2bf1098e0defd95dd28553e78f853412e0507958",
+    "dllSha256": "b3e874ddf323d5d2caa4945f24909810fdcb881a4399685f2437455e2c222fee",
+    "architectures": [
+      "arm"
+    ],
+    "reason": "Unicorn #2309: memory hooks corrupt Thumb IT state in released 2.1.4",
+    "upstreamArmTests": "passed",
+    "upstreamArmTestCount": 33
+  },
   "iterationsPerKernel": 256,
   "counterScope": "entry through return, including nested work; caller BL and startup excluded",
   "memoryMetric": "data access events including stack and literal loads; excludes instruction fetch",
@@ -11,12 +21,12 @@
     "debug": "FPC -O-",
     "release": "FPC -O2"
   },
-  "sourceCommit": "211b13a840cccde05e54134658b5bd054ae57369",
+  "sourceCommit": "472b156da24236b49736139c751f5263bb7b8432",
   "probeSha256": "ba7cd5e4d3b02d9b6e90eb04ff4d9628bd342ed6d597d722f69b958f3355a18d",
   "unitSha256": "4d219c1d02822d1e5ffef06512ebca3191cfd521e621c1119c58a729cee558df",
   "compilerSha256": {
     "mikroPascal": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
-    "armPascal": "47877126278badc2c601170b92226cbc623a9e4a42d102d8e1d83cb55845e42d"
+    "armPascal": "f339dcad7086a6f33da420d60f6f1d938cdbeabe9837bfaddf64290281112ff4"
   },
   "profiles": {
     "mikroPascal": {
@@ -33,7 +43,8 @@
               "dataReads": 3331,
               "dataWrites": 1027,
               "dataReadBytes": 11788,
-              "dataWriteBytes": 4108
+              "dataWriteBytes": 4108,
+              "observedStackBytes": 20
             },
             "hexKernel": {
               "calls": 1,
@@ -41,7 +52,8 @@
               "dataReads": 21760,
               "dataWrites": 6657,
               "dataReadBytes": 74752,
-              "dataWriteBytes": 13572
+              "dataWriteBytes": 13572,
+              "observedStackBytes": 16
             },
             "crcRoutine": {
               "calls": 256,
@@ -49,7 +61,8 @@
               "dataReads": 2048,
               "dataWrites": 256,
               "dataReadBytes": 7424,
-              "dataWriteBytes": 1024
+              "dataWriteBytes": 1024,
+              "observedStackBytes": 0
             },
             "hexRoutine": {
               "calls": 256,
@@ -57,7 +70,8 @@
               "dataReads": 4096,
               "dataWrites": 2304,
               "dataReadBytes": 10240,
-              "dataWriteBytes": 2304
+              "dataWriteBytes": 2304,
+              "observedStackBytes": 4
             }
           }
         },
@@ -71,7 +85,8 @@
               "dataReads": 3331,
               "dataWrites": 1027,
               "dataReadBytes": 11788,
-              "dataWriteBytes": 4108
+              "dataWriteBytes": 4108,
+              "observedStackBytes": 20
             },
             "hexKernel": {
               "calls": 1,
@@ -79,7 +94,8 @@
               "dataReads": 21760,
               "dataWrites": 6657,
               "dataReadBytes": 74752,
-              "dataWriteBytes": 13572
+              "dataWriteBytes": 13572,
+              "observedStackBytes": 16
             },
             "crcRoutine": {
               "calls": 256,
@@ -87,7 +103,8 @@
               "dataReads": 2048,
               "dataWrites": 256,
               "dataReadBytes": 7424,
-              "dataWriteBytes": 1024
+              "dataWriteBytes": 1024,
+              "observedStackBytes": 0
             },
             "hexRoutine": {
               "calls": 256,
@@ -95,7 +112,8 @@
               "dataReads": 4096,
               "dataWrites": 2304,
               "dataReadBytes": 10240,
-              "dataWriteBytes": 2304
+              "dataWriteBytes": 2304,
+              "observedStackBytes": 4
             }
           }
         },
@@ -109,7 +127,8 @@
               "dataReads": 3331,
               "dataWrites": 1027,
               "dataReadBytes": 11788,
-              "dataWriteBytes": 4108
+              "dataWriteBytes": 4108,
+              "observedStackBytes": 20
             },
             "hexKernel": {
               "calls": 1,
@@ -117,7 +136,8 @@
               "dataReads": 21760,
               "dataWrites": 6657,
               "dataReadBytes": 74752,
-              "dataWriteBytes": 13572
+              "dataWriteBytes": 13572,
+              "observedStackBytes": 16
             },
             "crcRoutine": {
               "calls": 256,
@@ -125,7 +145,8 @@
               "dataReads": 2048,
               "dataWrites": 256,
               "dataReadBytes": 7424,
-              "dataWriteBytes": 1024
+              "dataWriteBytes": 1024,
+              "observedStackBytes": 0
             },
             "hexRoutine": {
               "calls": 256,
@@ -133,7 +154,8 @@
               "dataReads": 4096,
               "dataWrites": 2304,
               "dataReadBytes": 10240,
-              "dataWriteBytes": 2304
+              "dataWriteBytes": 2304,
+              "observedStackBytes": 4
             }
           }
         }
@@ -153,7 +175,8 @@
               "dataReads": 3589,
               "dataWrites": 1284,
               "dataReadBytes": 11284,
-              "dataWriteBytes": 3854
+              "dataWriteBytes": 3854,
+              "observedStackBytes": 88
             },
             "hexKernel": {
               "calls": 1,
@@ -161,7 +184,8 @@
               "dataReads": 27138,
               "dataWrites": 7938,
               "dataReadBytes": 74248,
-              "dataWriteBytes": 13574
+              "dataWriteBytes": 13574,
+              "observedStackBytes": 92
             },
             "crcRoutine": {
               "calls": 256,
@@ -169,7 +193,8 @@
               "dataReads": 2304,
               "dataWrites": 1024,
               "dataReadBytes": 8448,
-              "dataWriteBytes": 3328
+              "dataWriteBytes": 3328,
+              "observedStackBytes": 44
             },
             "hexRoutine": {
               "calls": 256,
@@ -177,7 +202,8 @@
               "dataReads": 8960,
               "dataWrites": 3328,
               "dataReadBytes": 29696,
-              "dataWriteBytes": 6400
+              "dataWriteBytes": 6400,
+              "observedStackBytes": 48
             }
           }
         },
@@ -191,7 +217,8 @@
               "dataReads": 3589,
               "dataWrites": 1284,
               "dataReadBytes": 11284,
-              "dataWriteBytes": 3854
+              "dataWriteBytes": 3854,
+              "observedStackBytes": 88
             },
             "hexKernel": {
               "calls": 1,
@@ -199,7 +226,8 @@
               "dataReads": 27138,
               "dataWrites": 7938,
               "dataReadBytes": 74248,
-              "dataWriteBytes": 13574
+              "dataWriteBytes": 13574,
+              "observedStackBytes": 92
             },
             "crcRoutine": {
               "calls": 256,
@@ -207,7 +235,8 @@
               "dataReads": 2304,
               "dataWrites": 1024,
               "dataReadBytes": 8448,
-              "dataWriteBytes": 3328
+              "dataWriteBytes": 3328,
+              "observedStackBytes": 44
             },
             "hexRoutine": {
               "calls": 256,
@@ -215,7 +244,8 @@
               "dataReads": 8960,
               "dataWrites": 3328,
               "dataReadBytes": 29696,
-              "dataWriteBytes": 6400
+              "dataWriteBytes": 6400,
+              "observedStackBytes": 48
             }
           }
         },
@@ -229,7 +259,8 @@
               "dataReads": 3589,
               "dataWrites": 1284,
               "dataReadBytes": 11284,
-              "dataWriteBytes": 3854
+              "dataWriteBytes": 3854,
+              "observedStackBytes": 88
             },
             "hexKernel": {
               "calls": 1,
@@ -237,7 +268,8 @@
               "dataReads": 27138,
               "dataWrites": 7938,
               "dataReadBytes": 74248,
-              "dataWriteBytes": 13574
+              "dataWriteBytes": 13574,
+              "observedStackBytes": 92
             },
             "crcRoutine": {
               "calls": 256,
@@ -245,7 +277,8 @@
               "dataReads": 2304,
               "dataWrites": 1024,
               "dataReadBytes": 8448,
-              "dataWriteBytes": 3328
+              "dataWriteBytes": 3328,
+              "observedStackBytes": 44
             },
             "hexRoutine": {
               "calls": 256,
@@ -253,13 +286,14 @@
               "dataReads": 8960,
               "dataWrites": 3328,
               "dataReadBytes": 29696,
-              "dataWriteBytes": 6400
+              "dataWriteBytes": 6400,
+              "observedStackBytes": 48
             }
           }
         }
       },
       "rtlProfile": "compact",
-      "rtlFingerprint": "bc9cb8125a35f5ded75b44b3f14972454778642913fc1ca21caccb899cf77a19"
+      "rtlFingerprint": "ed19639e0d8916fc5129b62113f58a8eae47fb76cd17e19d034a28be9446864b"
     },
     "release": {
       "flashBinBytes": 2305,
@@ -275,7 +309,8 @@
               "dataReads": 1798,
               "dataWrites": 516,
               "dataReadBytes": 6424,
-              "dataWriteBytes": 2064
+              "dataWriteBytes": 2064,
+              "observedStackBytes": 92
             },
             "hexKernel": {
               "calls": 1,
@@ -283,7 +318,8 @@
               "dataReads": 12036,
               "dataWrites": 5123,
               "dataReadBytes": 35856,
-              "dataWriteBytes": 7436
+              "dataWriteBytes": 7436,
+              "observedStackBytes": 100
             },
             "crcRoutine": {
               "calls": 256,
@@ -291,7 +327,8 @@
               "dataReads": 1280,
               "dataWrites": 512,
               "dataReadBytes": 5120,
-              "dataWriteBytes": 2048
+              "dataWriteBytes": 2048,
+              "observedStackBytes": 44
             },
             "hexRoutine": {
               "calls": 256,
@@ -299,7 +336,8 @@
               "dataReads": 4864,
               "dataWrites": 3072,
               "dataReadBytes": 13312,
-              "dataWriteBytes": 5376
+              "dataWriteBytes": 5376,
+              "observedStackBytes": 48
             }
           }
         },
@@ -313,7 +351,8 @@
               "dataReads": 1798,
               "dataWrites": 516,
               "dataReadBytes": 6424,
-              "dataWriteBytes": 2064
+              "dataWriteBytes": 2064,
+              "observedStackBytes": 92
             },
             "hexKernel": {
               "calls": 1,
@@ -321,7 +360,8 @@
               "dataReads": 12036,
               "dataWrites": 5123,
               "dataReadBytes": 35856,
-              "dataWriteBytes": 7436
+              "dataWriteBytes": 7436,
+              "observedStackBytes": 100
             },
             "crcRoutine": {
               "calls": 256,
@@ -329,7 +369,8 @@
               "dataReads": 1280,
               "dataWrites": 512,
               "dataReadBytes": 5120,
-              "dataWriteBytes": 2048
+              "dataWriteBytes": 2048,
+              "observedStackBytes": 44
             },
             "hexRoutine": {
               "calls": 256,
@@ -337,7 +378,8 @@
               "dataReads": 4864,
               "dataWrites": 3072,
               "dataReadBytes": 13312,
-              "dataWriteBytes": 5376
+              "dataWriteBytes": 5376,
+              "observedStackBytes": 48
             }
           }
         },
@@ -351,7 +393,8 @@
               "dataReads": 1798,
               "dataWrites": 516,
               "dataReadBytes": 6424,
-              "dataWriteBytes": 2064
+              "dataWriteBytes": 2064,
+              "observedStackBytes": 92
             },
             "hexKernel": {
               "calls": 1,
@@ -359,7 +402,8 @@
               "dataReads": 12036,
               "dataWrites": 5123,
               "dataReadBytes": 35856,
-              "dataWriteBytes": 7436
+              "dataWriteBytes": 7436,
+              "observedStackBytes": 100
             },
             "crcRoutine": {
               "calls": 256,
@@ -367,7 +411,8 @@
               "dataReads": 1280,
               "dataWrites": 512,
               "dataReadBytes": 5120,
-              "dataWriteBytes": 2048
+              "dataWriteBytes": 2048,
+              "observedStackBytes": 44
             },
             "hexRoutine": {
               "calls": 256,
@@ -375,13 +420,14 @@
               "dataReads": 4864,
               "dataWrites": 3072,
               "dataReadBytes": 13312,
-              "dataWriteBytes": 5376
+              "dataWriteBytes": 5376,
+              "observedStackBytes": 48
             }
           }
         }
       },
       "rtlProfile": "compact",
-      "rtlFingerprint": "bc9cb8125a35f5ded75b44b3f14972454778642913fc1ca21caccb899cf77a19"
+      "rtlFingerprint": "ed19639e0d8916fc5129b62113f58a8eae47fb76cd17e19d034a28be9446864b"
     }
   },
   "datasets": {

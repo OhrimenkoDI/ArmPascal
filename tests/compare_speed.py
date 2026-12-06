@@ -12,10 +12,12 @@ import subprocess
 import zlib
 
 import compare_sizes as sizes
+from emulator_version import engine_info
 import unicorn
 from unicorn import (Uc, UC_ARCH_ARM, UC_MODE_THUMB, UC_MODE_MCLASS,
-                     UC_HOOK_CODE, UC_HOOK_MEM_READ, UC_HOOK_MEM_WRITE, UC_MEM_READ)
-from unicorn.arm_const import UC_ARM_REG_SP, UC_ARM_REG_XPSR, UC_ARM_REG_LR
+                     UC_HOOK_CODE, UC_HOOK_MEM_READ, UC_HOOK_MEM_WRITE, UC_MEM_READ,
+                     UC_PROT_READ, UC_PROT_EXEC)
+from unicorn.arm_const import UC_ARM_REG_SP, UC_ARM_REG_XPSR, UC_ARM_REG_LR, UC_ARM_REG_PC
 
 ROOT = sizes.ROOT
 WORK = ROOT/'build/speed-comparison'
@@ -30,7 +32,7 @@ def find_symbol(symbols, native, name):
     return matches[0]
 
 
-def measure(out, built, native, inputs, words):
+def measure(out, built, native, inputs, words, *, machine=None):
     symbols = built['symbols']
     def address(name): return find_symbol(symbols, native, name)
     # GNU nm -S does not include zero-sized labels, so use the full symbol file.
@@ -47,15 +49,21 @@ def measure(out, built, native, inputs, words):
     entries = {'crcKernel':address('BenchCrc'), 'hexKernel':address('BenchHex'),
                'crcRoutine':named(crc_names), 'hexRoutine':named(hex_names)}
     counters = {name:{'calls':0, 'instructions':0, 'dataReads':0, 'dataWrites':0,
-                      'dataReadBytes':0, 'dataWriteBytes':0} for name in entries}
+                      'dataReadBytes':0, 'dataWriteBytes':0, 'observedStackBytes':0} for name in entries}
     active = {}
+    entry_sp = {}
     cpu = Uc(UC_ARCH_ARM, UC_MODE_THUMB | UC_MODE_MCLASS)
-    for base,size in [(0x08000000,0x10000),(0x20000000,0x2000),
-                      (0x40000000,0x30000),(0x50000000,0x10000),(0xE000E000,0x2000)]:
+    regions = machine['regions'] if machine else [(0x08000000,0x10000),(0x20000000,0x2000),
+                      (0x40000000,0x30000),(0x50000000,0x10000),(0xE000E000,0x2000)]
+    if machine:cpu.ctl_set_cpu_model(machine['cpuModel'])
+    for base,size in regions:
         cpu.mem_map(base,size)
     image = (out/'SpeedProbe.bin').read_bytes()
-    cpu.mem_write(0x08000000,image)
-    cpu.mem_write(0x20000000,b'\xa5'*0x2000)
+    cpu.mem_write(machine['flashBase'] if machine else 0x08000000,image)
+    flash_base,flash_size=regions[0]
+    cpu.mem_protect(flash_base,flash_size,UC_PROT_READ|UC_PROT_EXEC)
+    for base,size in (machine['ramRegions'] if machine else [(0x20000000,0x2000)]):
+        cpu.mem_write(base,b'\xa5'*size)
     sp,reset = struct.unpack('<II',image[:8])
     cpu.reg_write(UC_ARM_REG_SP,sp)
     cpu.reg_write(UC_ARM_REG_XPSR,1<<24)
@@ -76,8 +84,12 @@ def measure(out, built, native, inputs, words):
                     uc.mem_write(address('InputWords'), struct.pack('<256I',*words))
                     injected.append(True)
                 active[key] = uc.reg_read(UC_ARM_REG_LR) & ~1
+                entry_sp[key] = uc.reg_read(UC_ARM_REG_SP)
                 counters[key]['calls'] += 1
-        for key in active: counters[key]['instructions'] += 1
+        current_sp=uc.reg_read(UC_ARM_REG_SP)
+        for key in active:
+            counters[key]['instructions'] += 1
+            counters[key]['observedStackBytes']=max(counters[key]['observedStackBytes'],entry_sp[key]-current_sp)
 
     def memory(uc, access, addr, length, value, user):
         for key in active:
@@ -92,7 +104,7 @@ def measure(out, built, native, inputs, words):
     cpu.hook_add(UC_HOOK_CODE,instruction)
     cpu.hook_add(UC_HOOK_MEM_READ | UC_HOOK_MEM_WRITE,memory)
     cpu.emu_start(reset,0,count=2000000)
-    assert finished and injected, 'Benchmark did not finish'
+    assert finished and injected, f'Benchmark did not finish; PC={cpu.reg_read(UC_ARM_REG_PC):#x}'
     actual_crc = struct.unpack('<I',cpu.mem_read(results,4))[0]
     assert actual_crc == zlib.crc32(inputs), (actual_crc,zlib.crc32(inputs))
     output = bytes(cpu.mem_read(address('OutputBytes'),2048))
@@ -110,7 +122,7 @@ def main():
     source = ROOT/'tests/fixtures/SpeedProbe.mpas'
     units = [ROOT/'tests/fixtures/legacy/uCRC32.mpas']
     report = {'status':'running', 'hardwareTested':False, 'metric':'executed ARM instructions, not cycles or elapsed time',
-              'emulator':'Unicorn '+unicorn.__version__, 'iterationsPerKernel':256,
+              'emulator':'Unicorn '+unicorn.__version__, 'engine':engine_info(), 'iterationsPerKernel':256,
               'counterScope':'entry through return, including nested work; caller BL and startup excluded',
               'memoryMetric':'data access events including stack and literal loads; excludes instruction fetch',
               'profilesDescription':{'mikroPascal':'same flags as compare_sizes.py', 'debug':'FPC -O-', 'release':'FPC -O2'},
