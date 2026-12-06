@@ -237,7 +237,7 @@ class StringFrontendTests(unittest.TestCase):
             translate('program P; var s:string[8]; begin n:=Length(s); end.',project_routines={'length'})
 
     def test_length_arithmetic_is_not_silently_promoted(self):
-        for expression in ['Length(s)-1', '(Length(s))-1', '1+Length(s)',
+        for expression in ['Length(s)-2', '(Length(s))-1', '1+Length(s)',
                            '-Length(s)', 'Length(s)*2', 'Length(s) div 2',
                            'Length(s) mod 2', 'Length(s) shr 1', 'Length(s) < -1']:
             with self.subTest(expression=expression), self.assertRaisesRegex(CompatibilityError,'integer-promotion'):
@@ -245,6 +245,20 @@ class StringFrontendTests(unittest.TestCase):
         # This stage conservatively rejects arithmetic elsewhere in the statement too.
         with self.assertRaisesRegex(CompatibilityError,'integer-promotion'):
             translate('program P; var s:string[8]; begin if Length(s)>0 then n:=n+1; end.')
+
+    def test_length_minus_one_unsigned_lowering_preserves_map(self):
+        source = 'program P; var s:string[8]; begin n:=Length(s) {a} - {b} 1; MissingName:=0; end.'
+        generated,mapping=translate(source)
+        self.assertIn('MikroStringLastIndex(s) {a}  {b} ',generated)
+        self.assertEqual(original_location(mapping,1,generated.index('MissingName')+1),
+                         (1,source.index('MissingName')+1))
+        generated,_=translate('program P; var s:string[8]; begin if Length(s)>0 then for i:=0 to Length(s)-1 do F(s[i]); end.')
+        self.assertIn('MikroStringLength(s)>0',generated)
+        self.assertIn('to MikroStringLastIndex(s)',generated)
+        for expression in ['Length(s)-1+1','(Length(s)-1)+1','-Length(s)-1',
+                           'Length(s)-1-1','Length(s)-1 < -1','Length(s)-1 shl 1']:
+            with self.subTest(expression=expression),self.assertRaisesRegex(CompatibilityError,'integer-promotion'):
+                translate('program P; var s:string[8]; begin n:='+expression+'; end.')
 
 
 if __name__ == '__main__': unittest.main()

@@ -204,22 +204,33 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
 
     local_routines = {keys[i+1] for i, key in enumerate(keys[:-1]) if key in ('procedure', 'function')}
     callable_names = set(routines) | local_routines | {'longwordtohex', 'sizeof', 'length'}
+    last_index = {i for i in length_positions if i+5 < len(keys) and
+                  keys[i+4] == '-' and tokens[i+5].kind == 'number' and keys[i+5] == '1'}
+    covered_operators = {i+4 for i in last_index}
+    if last_index and 'mikrostringlastindex' in set(routines) | local_routines:
+        fail(min(last_index), 'MikroStringLastIndex is reserved for generated unsigned arithmetic')
+    for i, key in enumerate(keys):
+        if key == 'mikrostringlastindex': fail(i, 'MikroStringLastIndex is reserved for generated unsigned arithmetic')
     for i in length_positions:
         if ('length' in set(routines) | local_routines or i == 0 or
                 keys[i-1] in ('.', '@') or i+3 >= len(keys) or
                 keys[i+1] != '(' or keys[i+3] != ')' or
                 keys[i+2] not in variables):
             fail(i, 'Length requires one directly declared string variable; overrides and qualified calls are unsupported')
-        # Until we have typed expression lowering, fail closed for arithmetic in
-        # the same semicolon-delimited statement, including enclosing parentheses.
-        # Native Length(s)-1 is unsigned 32-bit; FPC can promote it to signed 64-bit.
-        # Do not silently substitute FPC rules, even if a particular input is safe.
+        # Only the exact Length(s)-1 form has an explicit unsigned lowering.
+        # Other arithmetic remains blocked, including outside parentheses, so
+        # surrounding operations cannot silently acquire FPC's signed promotion.
         start = next((j+1 for j in range(i-1, -1, -1) if keys[j] == ';'), 0)
         end = next((j for j in range(i+4, len(keys)) if keys[j] == ';'), len(keys))
-        if any(tokens[j].kind != 'literal' and keys[j] in
+        if any(j not in covered_operators and tokens[j].kind != 'literal' and keys[j] in
                ('+', '-', '*', '/', 'div', 'mod', 'shl', 'shr') for j in range(start, end)):
             fail(i, 'Length arithmetic needs legacy integer-promotion rules; arithmetic in this statement is not supported yet')
-        edits.append((tokens[i].start, tokens[i].end, 'MikroStringLength'))
+        helper = 'MikroStringLastIndex' if i in last_index else 'MikroStringLength'
+        edits.append((tokens[i].start, tokens[i].end, helper))
+        if i in last_index:
+            # Keep comments and coordinates surrounding the removed operator.
+            edits.append((tokens[i+4].start, tokens[i+4].end, ''))
+            edits.append((tokens[i+5].start, tokens[i+5].end, ''))
     # These have FPC array meanings or unimplemented legacy library semantics.
     forbidden_calls = {'high', 'low', 'setlength', 'concat', 'copy', 'delete',
                        'insert', 'pos', 'str', 'write', 'writeln', 'read', 'readln', 'pchar'}

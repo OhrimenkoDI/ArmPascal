@@ -154,6 +154,7 @@ def main():
             '- [Именованные строки между модулями](string-alias-tests.json)',
             '- [Фиксированные строковые параметры, включая ограничения размеров](fixed-string-tests.json)',
             '- [Размеры строк через локальные константы](string-capacity-tests.json)',
+            '- [Unsigned Length(s)-1 и границы циклов](string-last-index-tests.json)',
             '- [Записи и независимые строки](record-string-tests.json)',
             '- [Параметры CPU и источники](../docs/CPU_TARGETS.md)','',
             'JSON содержит SHA исходников, прошивок, инструментов и результаты каждого',

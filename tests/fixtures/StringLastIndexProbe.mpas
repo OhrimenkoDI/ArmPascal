@@ -1,0 +1,42 @@
+program StringLastIndexProbe;
+var
+  Results:array[0..10] of dword;
+  Text:string[8];
+  BigText:string[300];
+  Count:dword;
+  SmallIndex:byte;
+  BigIndex:word;
+
+function ReadLast(var Source:string):dword;
+begin
+  Result:=Length(Source)-1;
+end;
+
+begin
+  Text:='';
+  Results[0]:=Length(Text)-1;
+  Results[1]:=SizeOf(Length(Text)-1);
+  if Length(Text)-1 < 0 then Results[2]:=1 else Results[2]:=0;
+  if Length(Text)-1 = 0xFFFFFFFF then Results[3]:=1 else Results[3]:=0;
+  Count:=0;
+  if Length(Text)>0 then
+    for SmallIndex:=0 to Length(Text)-1 do Inc(Count);
+  Results[4]:=Count;
+  Text:='A';
+  Results[5]:=Length(Text)-1;
+  Text:='ABC';
+  Results[6]:=Length(Text)-1;
+  Count:=0;
+  if Length(Text)>0 then
+    for SmallIndex:=0 to Length(Text)-1 do Inc(Count);
+  Results[7]:=Count;
+  for BigIndex:=0 to 299 do BigText[BigIndex]:=65;
+  BigText[300]:=0;
+  Count:=0;
+  if Length(BigText)>0 then
+    for BigIndex:=0 to Length(BigText)-1 do Inc(Count);
+  Results[8]:=Count;
+  Results[9]:=ReadLast(Text);
+  Results[10]:=0x600D0028;
+  while True do;
+end.

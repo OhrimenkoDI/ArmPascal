@@ -8,8 +8,16 @@ procedure MikroStringAssignLiteral(var Dest: array of Byte; const Value: ShortSt
 procedure MikroStringCopy(var Dest: array of Byte; const Source: array of Byte);
 procedure MikroLongWordToHex(Value: LongWord; var Dest: array of Byte);
 function MikroStringLength(const Source: array of Byte): LongWord;
+function MikroStringLastIndex(const Source: array of Byte): LongWord;
 
 implementation
+
+function MikroStringLastIndex(const Source: array of Byte): LongWord;
+begin
+  { Narrow before returning: the legacy Length-1 expression is unsigned 32-bit,
+    including $FFFFFFFF for empty strings. It is not a signed negative bound. }
+  Result := LongWord(MikroStringLength(Source) - 1);
+end;
 
 function MikroStringLength(const Source: array of Byte): LongWord;
 var i: SizeInt;
