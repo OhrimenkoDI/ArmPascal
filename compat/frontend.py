@@ -163,11 +163,11 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
                 raise CompatibilityError(path, t, 'MP013', 'Reserved compatibility function name outside a direct call')
     is_unit = sig[0].text.lower() == 'unit'
     pos = 3
-    insertion = ' {$mode objfpc}{$H-}{$R-}{$Q-}{$PACKRECORDS 4} '
+    insertion = ' {$mode objfpc}{$H-}{$R-}{$Q-}{$J-}{$PACKRECORDS 4} '
     if is_unit:
         if len(sig) > pos and sig[pos].text.lower() == 'interface':
             insertion = ''
-            edits = [(sig[2].end, sig[2].end, ' {$mode objfpc}{$H-}{$R-}{$Q-}{$PACKRECORDS 4} ')]
+            edits = [(sig[2].end, sig[2].end, ' {$mode objfpc}{$H-}{$R-}{$Q-}{$J-}{$PACKRECORDS 4} ')]
             pos += 1
             anchor = sig[pos-1].end
         else:

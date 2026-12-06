@@ -11,7 +11,8 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT/'tmp/testdeps'))
 import apc
 from unicorn import (Uc, UcError, UC_ERR_READ_UNMAPPED, UC_ARCH_ARM, UC_MODE_THUMB,
-                     UC_MODE_MCLASS, UC_HOOK_MEM_WRITE, UC_HOOK_MEM_READ_UNMAPPED)
+                     UC_MODE_MCLASS, UC_HOOK_MEM_WRITE, UC_HOOK_MEM_READ_UNMAPPED,
+                     UC_PROT_READ, UC_PROT_EXEC)
 from unicorn.arm_const import UC_ARM_REG_SP, UC_ARM_REG_XPSR, UC_ARM_REG_PC
 
 
@@ -27,6 +28,7 @@ def execute(output, name, count, marker, expect_halt=False, expect_legacy_overre
         cpu.mem_map(base, size)
     image = (output/(name+'.bin')).read_bytes()
     cpu.mem_write(0x08000000, image)
+    cpu.mem_protect(0x08000000, 0x10000, UC_PROT_READ | UC_PROT_EXEC)
     cpu.mem_write(0x20000000, b'\xa5'*0x2000)
     sp, reset = struct.unpack('<II', image[:8])
     cpu.reg_write(UC_ARM_REG_SP, sp)

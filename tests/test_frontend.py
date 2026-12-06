@@ -40,6 +40,14 @@ class FrontendTests(unittest.TestCase):
             with self.subTest(name=name), self.assertRaisesRegex(CompatibilityError, 'MP015'):
                 translate('unit '+name+'; implementation end.')
 
+    def test_constants_are_readonly_in_each_module_form(self):
+        for source in ['program P; begin end.', 'unit U; implementation end.',
+                       'unit U; interface implementation end.']:
+            with self.subTest(source=source):
+                code, _ = translate(source)
+                self.assertEqual(code.count('{$J-}'), 1)
+                self.assertLess(code.index('{$mode objfpc}'), code.index('{$J-}'))
+
     def test_diagnostics_preserve_source_location(self):
         for feature in ['sbit', 'iv', 'ics', 'volatile', 'sfr', 'absolute', 'double', 'asm']:
             with self.subTest(feature=feature):

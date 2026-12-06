@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "sourceCommit": "994dfdede2dcef3021193dbc5cef12ff7d909ab9",
+  "sourceCommit": "efa165b102a54d701fb5e5b9d08429fdb585d9ba",
   "metric": "BIN bytes including vectors, code, constants, initial data and padding; excludes DWARF",
   "mikroPascalFlags": "-RA -MSF -DBG -LHF -BIN -pSTM32G030F6_Experimental -fo16",
   "fpcProfiles": {
@@ -1319,18 +1319,18 @@
       },
       "debug": {
         "flashBinBytes": 4341,
-        "staticRamAllocatedBytes": 1420,
-        "sha256": "ff9cce24700b1941af1e85e83aa71649fe3e6b14ae7a7ebe9f6e3135af0594be",
-        "sections": "C:\\Project\\2026-STM\\ArmPascal\\build\\size-comparison\\LegacyCrcProbe\\debug\\LegacyCrcProbe.elf  :\nsection            size        addr\n.text              3152   134217728\n.data              1189   536870912\n.bss                225   536872104\n.ARM.attributes      34           0\n.debug_line        1778           0\n.debug_abbrev       655           0\n.debug_info        5781           0\n.debug_aranges      440           0\nTotal             13254\n\n\n",
+        "staticRamAllocatedBytes": 396,
+        "sha256": "91058352d8ae0ed48930ea60c2612041423f13b1311e4d4255169667b81216af",
+        "sections": "C:\\Project\\2026-STM\\ArmPascal\\build\\size-comparison\\LegacyCrcProbe\\debug\\LegacyCrcProbe.elf  :\nsection            size        addr\n.text              4176   134217728\n.data               165   536870912\n.bss                225   536871080\n.ARM.attributes      34           0\n.debug_line        1778           0\n.debug_abbrev       655           0\n.debug_info        5781           0\n.debug_aranges      440           0\nTotal             13254\n\n\n",
         "symbols": [
           {
-            "address": 536872328,
+            "address": 536871304,
             "bytes": 1,
             "section": "b",
             "name": "U_$UCRC32_$$_LVB"
           },
           {
-            "address": 536872296,
+            "address": 536871272,
             "bytes": 2,
             "section": "b",
             "name": "U_$P$LEGACYCRCPROBE_$$_I"
@@ -1354,13 +1354,13 @@
             "name": "FPC_RESOURCESTRINGTABLES"
           },
           {
-            "address": 536872320,
+            "address": 536871296,
             "bytes": 4,
             "section": "B",
             "name": "FPC_THREADVAR_RELOCATE"
           },
           {
-            "address": 536872300,
+            "address": 536871276,
             "bytes": 4,
             "section": "B",
             "name": "operatingsystem_result"
@@ -1378,31 +1378,31 @@
             "name": "TC_$SYSTEM_$$_INITPROC"
           },
           {
-            "address": 536872292,
+            "address": 536871268,
             "bytes": 4,
             "section": "b",
             "name": "U_$P$LEGACYCRCPROBE_$$_ACCUMULATOR"
           },
           {
-            "address": 536872324,
+            "address": 536871300,
             "bytes": 4,
             "section": "b",
             "name": "U_$STM32G030_$$_TICKMS"
           },
           {
-            "address": 536872304,
+            "address": 536871280,
             "bytes": 6,
             "section": "B",
             "name": "U_$SYSTEM_$$_INOUTRES"
           },
           {
-            "address": 536872312,
+            "address": 536871288,
             "bytes": 8,
             "section": "B",
             "name": "U_$SYSTEM_$$_SOFTFLOAT_EXCEPTION_MASK"
           },
           {
-            "address": 536872281,
+            "address": 536871257,
             "bytes": 9,
             "section": "b",
             "name": "U_$P$LEGACYCRCPROBE_$$_HEXOUTPUT"
@@ -1450,7 +1450,7 @@
             "name": "TC_$MIKROSTRINGS$_$MIKROLONGWORDTOHEX$LONGWORD$array_of_BYTE_$$_DIGITS"
           },
           {
-            "address": 536872264,
+            "address": 536871240,
             "bytes": 17,
             "section": "b",
             "name": "U_$P$LEGACYCRCPROBE_$$_PAYLOAD"
@@ -1474,7 +1474,7 @@
             "name": "SYSTEM_$$_DECLOCKED$LONGINT$$BOOLEAN"
           },
           {
-            "address": 536872060,
+            "address": 536871036,
             "bytes": 41,
             "section": "d",
             "name": "__fpc_ident"
@@ -1552,7 +1552,7 @@
             "name": "UCRC32_$$_CALCCRC32ST$array_of_BYTE$array_of_BYTE$WORD$LONGBOOL"
           },
           {
-            "address": 536872104,
+            "address": 536871080,
             "bytes": 160,
             "section": "b",
             "name": "U_$P$LEGACYCRCPROBE_$$_RESULTS"
@@ -1594,9 +1594,9 @@
             "name": "main"
           },
           {
-            "address": 536870988,
+            "address": 134220880,
             "bytes": 1024,
-            "section": "D",
+            "section": "T",
             "name": "TC_$UCRC32_$$_CRC32TABLE"
           }
         ],
@@ -1645,12 +1645,12 @@
       },
       "release": {
         "flashBinBytes": 4081,
-        "staticRamAllocatedBytes": 1416,
-        "sha256": "18d0026b6a3b375edb84f52ef11d3c2d1dc7615dd1733e39306eb056ea1dfed4",
-        "sections": "C:\\Project\\2026-STM\\ArmPascal\\build\\size-comparison\\LegacyCrcProbe\\release\\LegacyCrcProbe.elf  :\nsection            size        addr\n.text              2892   134217728\n.data              1189   536870912\n.bss                221   536872104\n.ARM.attributes      34           0\n.debug_line        1779           0\n.debug_abbrev       655           0\n.debug_info        5838           0\n.debug_aranges      440           0\nTotal             13048\n\n\n",
+        "staticRamAllocatedBytes": 392,
+        "sha256": "c3be1be0346dc57571372449d9883e21aca1a428cb8654ec13798f40136183c2",
+        "sections": "C:\\Project\\2026-STM\\ArmPascal\\build\\size-comparison\\LegacyCrcProbe\\release\\LegacyCrcProbe.elf  :\nsection            size        addr\n.text              3916   134217728\n.data               165   536870912\n.bss                221   536871080\n.ARM.attributes      34           0\n.debug_line        1779           0\n.debug_abbrev       655           0\n.debug_info        5838           0\n.debug_aranges      440           0\nTotal             13048\n\n\n",
         "symbols": [
           {
-            "address": 536872324,
+            "address": 536871300,
             "bytes": 1,
             "section": "b",
             "name": "U_$UCRC32_$$_LVB"
@@ -1674,13 +1674,13 @@
             "name": "FPC_RESOURCESTRINGTABLES"
           },
           {
-            "address": 536872316,
+            "address": 536871292,
             "bytes": 4,
             "section": "B",
             "name": "FPC_THREADVAR_RELOCATE"
           },
           {
-            "address": 536872296,
+            "address": 536871272,
             "bytes": 4,
             "section": "B",
             "name": "operatingsystem_result"
@@ -1698,31 +1698,31 @@
             "name": "TC_$SYSTEM_$$_INITPROC"
           },
           {
-            "address": 536872292,
+            "address": 536871268,
             "bytes": 4,
             "section": "b",
             "name": "U_$P$LEGACYCRCPROBE_$$_ACCUMULATOR"
           },
           {
-            "address": 536872320,
+            "address": 536871296,
             "bytes": 4,
             "section": "b",
             "name": "U_$STM32G030_$$_TICKMS"
           },
           {
-            "address": 536872300,
+            "address": 536871276,
             "bytes": 6,
             "section": "B",
             "name": "U_$SYSTEM_$$_INOUTRES"
           },
           {
-            "address": 536872308,
+            "address": 536871284,
             "bytes": 8,
             "section": "B",
             "name": "U_$SYSTEM_$$_SOFTFLOAT_EXCEPTION_MASK"
           },
           {
-            "address": 536872281,
+            "address": 536871257,
             "bytes": 9,
             "section": "b",
             "name": "U_$P$LEGACYCRCPROBE_$$_HEXOUTPUT"
@@ -1770,7 +1770,7 @@
             "name": "TC_$MIKROSTRINGS$_$MIKROLONGWORDTOHEX$LONGWORD$array_of_BYTE_$$_DIGITS"
           },
           {
-            "address": 536872264,
+            "address": 536871240,
             "bytes": 17,
             "section": "b",
             "name": "U_$P$LEGACYCRCPROBE_$$_PAYLOAD"
@@ -1794,7 +1794,7 @@
             "name": "SYSTEM_$$_DECLOCKED$LONGINT$$BOOLEAN"
           },
           {
-            "address": 536872060,
+            "address": 536871036,
             "bytes": 41,
             "section": "d",
             "name": "__fpc_ident"
@@ -1878,7 +1878,7 @@
             "name": "MIKROSTRINGS_$$_MIKROLONGWORDTOHEX$LONGWORD$array_of_BYTE"
           },
           {
-            "address": 536872104,
+            "address": 536871080,
             "bytes": 160,
             "section": "b",
             "name": "U_$P$LEGACYCRCPROBE_$$_RESULTS"
@@ -1914,9 +1914,9 @@
             "name": "SYSTEM_$$_MOVE$formal$formal$LONGINT"
           },
           {
-            "address": 536870988,
+            "address": 134220620,
             "bytes": 1024,
-            "section": "D",
+            "section": "T",
             "name": "TC_$UCRC32_$$_CRC32TABLE"
           }
         ],

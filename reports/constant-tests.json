@@ -1,0 +1,55 @@
+{
+  "status": "passed",
+  "hardwareTested": false,
+  "negativeCases": {
+    "ConstAssign": {
+      "mikroPascalDiagnostic": "Constant cannot be assigned to",
+      "fpc": {
+        "debug": [
+          "C:\\Project\\2026-STM\\ArmPascal\\build\\constant-oracle\\ConstAssign.mpas(4,7) Error: Can't assign values to const variable"
+        ],
+        "release": [
+          "C:\\Project\\2026-STM\\ArmPascal\\build\\constant-oracle\\ConstAssign.mpas(4,7) Error: Can't assign values to const variable"
+        ]
+      }
+    },
+    "ConstVar": {
+      "mikroPascalDiagnostic": "Constant argument cannot be passed by reference",
+      "fpc": {
+        "debug": [
+          "C:\\Project\\2026-STM\\ArmPascal\\build\\constant-oracle\\ConstVar.mpas(4,14) Error: Can't assign values to const variable"
+        ],
+        "release": [
+          "C:\\Project\\2026-STM\\ArmPascal\\build\\constant-oracle\\ConstVar.mpas(4,14) Error: Can't assign values to const variable"
+        ]
+      }
+    },
+    "ConstInc": {
+      "mikroPascalDiagnostic": "Constant cannot be assigned to",
+      "fpc": {
+        "debug": [
+          "C:\\Project\\2026-STM\\ArmPascal\\build\\constant-oracle\\ConstInc.mpas(4,11) Error: Can't assign values to const variable"
+        ],
+        "release": [
+          "C:\\Project\\2026-STM\\ArmPascal\\build\\constant-oracle\\ConstInc.mpas(4,11) Error: Can't assign values to const variable"
+        ]
+      }
+    }
+  },
+  "profiles": {
+    "debug": {
+      "flashBytes": 4341,
+      "ramBytes": 396,
+      "crcTableAddress": "0x8000c50",
+      "crcTableBytes": 1024,
+      "flashWriteProtected": true
+    },
+    "release": {
+      "flashBytes": 4081,
+      "ramBytes": 392,
+      "crcTableAddress": "0x8000b4c",
+      "crcTableBytes": 1024,
+      "flashWriteProtected": true
+    }
+  }
+}
