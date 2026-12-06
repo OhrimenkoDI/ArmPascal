@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "sourceCommit": "e7be37029514bb50b600bba0e7706f28b71d315c",
+  "sourceCommit": "994dfdede2dcef3021193dbc5cef12ff7d909ab9",
   "metric": "BIN bytes including vectors, code, constants, initial data and padding; excludes DWARF",
   "mikroPascalFlags": "-RA -MSF -DBG -LHF -BIN -pSTM32G030F6_Experimental -fo16",
   "fpcProfiles": {
@@ -44,7 +44,7 @@
         "flashBinBytes": 1285,
         "staticRamAllocatedBytes": 184,
         "sha256": "ed8bab96bf9c78fe7efac1ac8a01ee71688b5f67b7e316e00b61a4cbc7160602",
-        "sections": "C:\\Project\\2026-STM\\ArmPascal\\build\\size-comparison\\EmptyBaseline\\debug\\EmptyBaseline.elf  :\nsection           size        addr\n.text             1128   134217728\n.data              157   536870912\n.bss                24   536871072\n.ARM.attributes     34           0\n.debug_line       1411           0\n.debug_abbrev      434           0\n.debug_info       4650           0\n.debug_aranges     384           0\nTotal             8222\n\n\n",
+        "sections": "C:\\Project\\2026-STM\\ArmPascal\\build\\size-comparison\\EmptyBaseline\\debug\\EmptyBaseline.elf  :\nsection           size        addr\n.text             1128   134217728\n.data              157   536870912\n.bss                24   536871072\n.ARM.attributes     34           0\n.debug_line       1421           0\n.debug_abbrev      456           0\n.debug_info       4695           0\n.debug_aranges     384           0\nTotal             8299\n\n\n",
         "symbols": [
           {
             "address": 536870936,
@@ -223,7 +223,7 @@
         "flashBinBytes": 1285,
         "staticRamAllocatedBytes": 184,
         "sha256": "ed8bab96bf9c78fe7efac1ac8a01ee71688b5f67b7e316e00b61a4cbc7160602",
-        "sections": "C:\\Project\\2026-STM\\ArmPascal\\build\\size-comparison\\EmptyBaseline\\release\\EmptyBaseline.elf  :\nsection           size        addr\n.text             1128   134217728\n.data              157   536870912\n.bss                24   536871072\n.ARM.attributes     34           0\n.debug_line       1411           0\n.debug_abbrev      434           0\n.debug_info       4708           0\n.debug_aranges     384           0\nTotal             8280\n\n\n",
+        "sections": "C:\\Project\\2026-STM\\ArmPascal\\build\\size-comparison\\EmptyBaseline\\release\\EmptyBaseline.elf  :\nsection           size        addr\n.text             1128   134217728\n.data              157   536870912\n.bss                24   536871072\n.ARM.attributes     34           0\n.debug_line       1421           0\n.debug_abbrev      456           0\n.debug_info       4753           0\n.debug_aranges     384           0\nTotal             8357\n\n\n",
         "symbols": [
           {
             "address": 536870936,
@@ -522,13 +522,13 @@
         ]
       },
       "debug": {
-        "flashBinBytes": 2485,
+        "flashBinBytes": 2545,
         "staticRamAllocatedBytes": 664,
-        "sha256": "6627a517f7692417d65914316b16c00d9ee4c0c1e0b7a22dd19270bd33c62ff4",
-        "sections": "C:\\Project\\2026-STM\\ArmPascal\\build\\size-comparison\\StringProbe\\debug\\StringProbe.elf  :\nsection            size        addr\n.text              2328   134217728\n.data               157   536870912\n.bss                504   536871072\n.ARM.attributes      34           0\n.debug_line        1679           0\n.debug_abbrev       523           0\n.debug_info        5236           0\n.debug_aranges      408           0\nTotal             10869\n\n\n",
+        "sha256": "fa3d6f14f73b0d53c91c170d89ee192ed372d841996bda6cd16c446568a95995",
+        "sections": "C:\\Project\\2026-STM\\ArmPascal\\build\\size-comparison\\StringProbe\\debug\\StringProbe.elf  :\nsection            size        addr\n.text              2388   134217728\n.data               157   536870912\n.bss                504   536871072\n.ARM.attributes      34           0\n.debug_line        1689           0\n.debug_abbrev       545           0\n.debug_info        5281           0\n.debug_aranges      408           0\nTotal             11006\n\n\n",
         "symbols": [
           {
-            "address": 134220020,
+            "address": 134220064,
             "bytes": 2,
             "section": "T",
             "name": "_$STRINGPROBE$_Ld2"
@@ -540,7 +540,7 @@
             "name": "U_$P$STRINGPROBE_$$_I"
           },
           {
-            "address": 134220036,
+            "address": 134220080,
             "bytes": 3,
             "section": "T",
             "name": "_$STRINGPROBE$_Ld4"
@@ -558,7 +558,7 @@
             "name": "_haltproc"
           },
           {
-            "address": 134220008,
+            "address": 134220052,
             "bytes": 4,
             "section": "T",
             "name": "FPC_RESOURCESTRINGTABLES"
@@ -594,7 +594,7 @@
             "name": "U_$STM32G030_$$_TICKMS"
           },
           {
-            "address": 134220012,
+            "address": 134220056,
             "bytes": 5,
             "section": "T",
             "name": "_$STRINGPROBE$_Ld1"
@@ -624,7 +624,7 @@
             "name": "U_$P$STRINGPROBE_$$_TEXT"
           },
           {
-            "address": 134220024,
+            "address": 134220068,
             "bytes": 10,
             "section": "T",
             "name": "_$STRINGPROBE$_Ld3"
@@ -642,7 +642,7 @@
             "name": "U_$P$STRINGPROBE_$$_COPYTEXT"
           },
           {
-            "address": 134220040,
+            "address": 134220084,
             "bytes": 14,
             "section": "T",
             "name": "_$STRINGPROBE$_Ld5"
@@ -670,6 +670,12 @@
             "bytes": 16,
             "section": "T",
             "name": "SYSTEM_$$_SYSTEM_EXIT"
+          },
+          {
+            "address": 134220098,
+            "bytes": 16,
+            "section": "t",
+            "name": "TC_$MIKROSTRINGS$_$MIKROLONGWORDTOHEX$LONGWORD$array_of_BYTE_$$_DIGITS"
           },
           {
             "address": 134217920,
@@ -774,12 +780,6 @@
             "name": "MIKROSTRINGS_$$_MIKROSTRINGASSIGNLITERAL$array_of_BYTE$SHORTSTRING"
           },
           {
-            "address": 134219868,
-            "bytes": 140,
-            "section": "T",
-            "name": "MIKROSTRINGS_$$_MIKROLONGWORDTOHEX$LONGWORD$array_of_BYTE"
-          },
-          {
             "address": 536871072,
             "bytes": 140,
             "section": "b",
@@ -796,6 +796,12 @@
             "bytes": 172,
             "section": "T",
             "name": "OBJPAS_$$_FINALIZERESOURCETABLES"
+          },
+          {
+            "address": 134219868,
+            "bytes": 184,
+            "section": "T",
+            "name": "MIKROSTRINGS_$$_MIKROLONGWORDTOHEX$LONGWORD$array_of_BYTE"
           },
           {
             "address": 536871243,
@@ -847,22 +853,22 @@
           0
         ],
         "differenceIndices": [],
-        "ratioToMikroPascal": 2.099
+        "ratioToMikroPascal": 2.149
       },
       "release": {
-        "flashBinBytes": 2341,
+        "flashBinBytes": 2409,
         "staticRamAllocatedBytes": 660,
-        "sha256": "43a03d9e8412b1b1f289a8b05a8bacf1abbb02c5eb5bac48eb954fe16d31319c",
-        "sections": "C:\\Project\\2026-STM\\ArmPascal\\build\\size-comparison\\StringProbe\\release\\StringProbe.elf  :\nsection            size        addr\n.text              2184   134217728\n.data               157   536870912\n.bss                500   536871072\n.ARM.attributes      34           0\n.debug_line        1698           0\n.debug_abbrev       523           0\n.debug_info        5291           0\n.debug_aranges      408           0\nTotal             10795\n\n\n",
+        "sha256": "04c7405b5fdfbe8916f01b9879b15597e42525a7999c391523cd0000a4561417",
+        "sections": "C:\\Project\\2026-STM\\ArmPascal\\build\\size-comparison\\StringProbe\\release\\StringProbe.elf  :\nsection            size        addr\n.text              2252   134217728\n.data               157   536870912\n.bss                500   536871072\n.ARM.attributes      34           0\n.debug_line        1708           0\n.debug_abbrev       545           0\n.debug_info        5336           0\n.debug_aranges      408           0\nTotal             10940\n\n\n",
         "symbols": [
           {
-            "address": 134219876,
+            "address": 134219928,
             "bytes": 2,
             "section": "T",
             "name": "_$STRINGPROBE$_Ld2"
           },
           {
-            "address": 134219892,
+            "address": 134219944,
             "bytes": 3,
             "section": "T",
             "name": "_$STRINGPROBE$_Ld4"
@@ -880,7 +886,7 @@
             "name": "_haltproc"
           },
           {
-            "address": 134219864,
+            "address": 134219916,
             "bytes": 4,
             "section": "T",
             "name": "FPC_RESOURCESTRINGTABLES"
@@ -916,7 +922,7 @@
             "name": "U_$STM32G030_$$_TICKMS"
           },
           {
-            "address": 134219868,
+            "address": 134219920,
             "bytes": 5,
             "section": "T",
             "name": "_$STRINGPROBE$_Ld1"
@@ -946,7 +952,7 @@
             "name": "U_$P$STRINGPROBE_$$_TEXT"
           },
           {
-            "address": 134219880,
+            "address": 134219932,
             "bytes": 10,
             "section": "T",
             "name": "_$STRINGPROBE$_Ld3"
@@ -970,7 +976,7 @@
             "name": "U_$P$STRINGPROBE_$$_COPYTEXT"
           },
           {
-            "address": 134219896,
+            "address": 134219948,
             "bytes": 14,
             "section": "T",
             "name": "_$STRINGPROBE$_Ld5"
@@ -1004,6 +1010,12 @@
             "bytes": 16,
             "section": "T",
             "name": "SYSTEM_$$_SYSTEM_EXIT"
+          },
+          {
+            "address": 134219962,
+            "bytes": 16,
+            "section": "t",
+            "name": "TC_$MIKROSTRINGS$_$MIKROLONGWORDTOHEX$LONGWORD$array_of_BYTE_$$_DIGITS"
           },
           {
             "address": 134219196,
@@ -1090,12 +1102,6 @@
             "name": "SYSTEM_$$_INTERNALEXIT"
           },
           {
-            "address": 134219756,
-            "bytes": 108,
-            "section": "T",
-            "name": "MIKROSTRINGS_$$_MIKROLONGWORDTOHEX$LONGWORD$array_of_BYTE"
-          },
-          {
             "address": 134218840,
             "bytes": 120,
             "section": "T",
@@ -1112,6 +1118,12 @@
             "bytes": 140,
             "section": "b",
             "name": "U_$P$STRINGPROBE_$$_RESULTS"
+          },
+          {
+            "address": 134219756,
+            "bytes": 160,
+            "section": "T",
+            "name": "MIKROSTRINGS_$$_MIKROLONGWORDTOHEX$LONGWORD$array_of_BYTE"
           },
           {
             "address": 134219232,
@@ -1169,7 +1181,7 @@
           0
         ],
         "differenceIndices": [],
-        "ratioToMikroPascal": 1.977
+        "ratioToMikroPascal": 2.035
       }
     },
     "LegacyCrcProbe": {
@@ -1306,10 +1318,10 @@
         ]
       },
       "debug": {
-        "flashBinBytes": 4281,
+        "flashBinBytes": 4341,
         "staticRamAllocatedBytes": 1420,
-        "sha256": "f395d9f3387caa7ad7275eff1fc2c94f49d2c28faa9e24ddf2ac5a5ff7300008",
-        "sections": "C:\\Project\\2026-STM\\ArmPascal\\build\\size-comparison\\LegacyCrcProbe\\debug\\LegacyCrcProbe.elf  :\nsection            size        addr\n.text              3092   134217728\n.data              1189   536870912\n.bss                225   536872104\n.ARM.attributes      34           0\n.debug_line        1768           0\n.debug_abbrev       633           0\n.debug_info        5736           0\n.debug_aranges      440           0\nTotal             13117\n\n\n",
+        "sha256": "ff9cce24700b1941af1e85e83aa71649fe3e6b14ae7a7ebe9f6e3135af0594be",
+        "sections": "C:\\Project\\2026-STM\\ArmPascal\\build\\size-comparison\\LegacyCrcProbe\\debug\\LegacyCrcProbe.elf  :\nsection            size        addr\n.text              3152   134217728\n.data              1189   536870912\n.bss                225   536872104\n.ARM.attributes      34           0\n.debug_line        1778           0\n.debug_abbrev       655           0\n.debug_info        5781           0\n.debug_aranges      440           0\nTotal             13254\n\n\n",
         "symbols": [
           {
             "address": 536872328,
@@ -1336,7 +1348,7 @@
             "name": "_haltproc"
           },
           {
-            "address": 134220804,
+            "address": 134220848,
             "bytes": 4,
             "section": "T",
             "name": "FPC_RESOURCESTRINGTABLES"
@@ -1396,7 +1408,7 @@
             "name": "U_$P$LEGACYCRCPROBE_$$_HEXOUTPUT"
           },
           {
-            "address": 134220808,
+            "address": 134220852,
             "bytes": 11,
             "section": "T",
             "name": "_$LEGACYCRCPROBE$_Ld1"
@@ -1430,6 +1442,12 @@
             "bytes": 16,
             "section": "T",
             "name": "SYSTEM_$$_SYSTEM_EXIT"
+          },
+          {
+            "address": 134220863,
+            "bytes": 16,
+            "section": "t",
+            "name": "TC_$MIKROSTRINGS$_$MIKROLONGWORDTOHEX$LONGWORD$array_of_BYTE_$$_DIGITS"
           },
           {
             "address": 536872264,
@@ -1486,7 +1504,7 @@
             "name": "_START"
           },
           {
-            "address": 134220596,
+            "address": 134220640,
             "bytes": 60,
             "section": "T",
             "name": "UCRC32_$$_CALCCRC32$BYTE$LONGWORD"
@@ -1528,13 +1546,7 @@
             "name": "MIKROSTRINGS_$$_MIKROSTRINGASSIGNLITERAL$array_of_BYTE$SHORTSTRING"
           },
           {
-            "address": 134219916,
-            "bytes": 140,
-            "section": "T",
-            "name": "MIKROSTRINGS_$$_MIKROLONGWORDTOHEX$LONGWORD$array_of_BYTE"
-          },
-          {
-            "address": 134220656,
+            "address": 134220700,
             "bytes": 148,
             "section": "T",
             "name": "UCRC32_$$_CALCCRC32ST$array_of_BYTE$array_of_BYTE$WORD$LONGBOOL"
@@ -1552,13 +1564,19 @@
             "name": "OBJPAS_$$_FINALIZERESOURCETABLES"
           },
           {
-            "address": 134220056,
+            "address": 134219916,
+            "bytes": 184,
+            "section": "T",
+            "name": "MIKROSTRINGS_$$_MIKROLONGWORDTOHEX$LONGWORD$array_of_BYTE"
+          },
+          {
+            "address": 134220100,
             "bytes": 244,
             "section": "T",
             "name": "UCRC32_$$_CALCCRC32DWORD$LONGWORD$LONGWORD"
           },
           {
-            "address": 134220300,
+            "address": 134220344,
             "bytes": 296,
             "section": "T",
             "name": "UCRC32_$$_CALCCRC32REAL$SINGLE$LONGWORD"
@@ -1623,13 +1641,13 @@
           0
         ],
         "differenceIndices": [],
-        "ratioToMikroPascal": 1.715
+        "ratioToMikroPascal": 1.739
       },
       "release": {
-        "flashBinBytes": 4013,
+        "flashBinBytes": 4081,
         "staticRamAllocatedBytes": 1416,
-        "sha256": "e3c6818e4cb057a40f64690db62975d5995df21d8a25647be3888b6644e5984a",
-        "sections": "C:\\Project\\2026-STM\\ArmPascal\\build\\size-comparison\\LegacyCrcProbe\\release\\LegacyCrcProbe.elf  :\nsection            size        addr\n.text              2824   134217728\n.data              1189   536870912\n.bss                221   536872104\n.ARM.attributes      34           0\n.debug_line        1769           0\n.debug_abbrev       633           0\n.debug_info        5793           0\n.debug_aranges      440           0\nTotal             12903\n\n\n",
+        "sha256": "18d0026b6a3b375edb84f52ef11d3c2d1dc7615dd1733e39306eb056ea1dfed4",
+        "sections": "C:\\Project\\2026-STM\\ArmPascal\\build\\size-comparison\\LegacyCrcProbe\\release\\LegacyCrcProbe.elf  :\nsection            size        addr\n.text              2892   134217728\n.data              1189   536870912\n.bss                221   536872104\n.ARM.attributes      34           0\n.debug_line        1779           0\n.debug_abbrev       655           0\n.debug_info        5838           0\n.debug_aranges      440           0\nTotal             13048\n\n\n",
         "symbols": [
           {
             "address": 536872324,
@@ -1650,7 +1668,7 @@
             "name": "_haltproc"
           },
           {
-            "address": 134220536,
+            "address": 134220588,
             "bytes": 4,
             "section": "T",
             "name": "FPC_RESOURCESTRINGTABLES"
@@ -1710,7 +1728,7 @@
             "name": "U_$P$LEGACYCRCPROBE_$$_HEXOUTPUT"
           },
           {
-            "address": 134220540,
+            "address": 134220592,
             "bytes": 11,
             "section": "T",
             "name": "_$LEGACYCRCPROBE$_Ld1"
@@ -1744,6 +1762,12 @@
             "bytes": 16,
             "section": "T",
             "name": "SYSTEM_$$_SYSTEM_EXIT"
+          },
+          {
+            "address": 134220603,
+            "bytes": 16,
+            "section": "t",
+            "name": "TC_$MIKROSTRINGS$_$MIKROLONGWORDTOHEX$LONGWORD$array_of_BYTE_$$_DIGITS"
           },
           {
             "address": 536872264,
@@ -1788,7 +1812,7 @@
             "name": "FPC_SYSTEM_MEMORYMANAGER"
           },
           {
-            "address": 134220372,
+            "address": 134220424,
             "bytes": 48,
             "section": "T",
             "name": "UCRC32_$$_CALCCRC32$BYTE$LONGWORD"
@@ -1836,13 +1860,7 @@
             "name": "SYSTEM_$$_INTERNALEXIT"
           },
           {
-            "address": 134219804,
-            "bytes": 108,
-            "section": "T",
-            "name": "MIKROSTRINGS_$$_MIKROLONGWORDTOHEX$LONGWORD$array_of_BYTE"
-          },
-          {
-            "address": 134220420,
+            "address": 134220472,
             "bytes": 116,
             "section": "T",
             "name": "UCRC32_$$_CALCCRC32ST$array_of_BYTE$array_of_BYTE$WORD$LONGBOOL"
@@ -1852,6 +1870,12 @@
             "bytes": 120,
             "section": "T",
             "name": "fpc_initializeunits"
+          },
+          {
+            "address": 134219804,
+            "bytes": 160,
+            "section": "T",
+            "name": "MIKROSTRINGS_$$_MIKROLONGWORDTOHEX$LONGWORD$array_of_BYTE"
           },
           {
             "address": 536872104,
@@ -1866,13 +1890,13 @@
             "name": "OBJPAS_$$_FINALIZERESOURCETABLES"
           },
           {
-            "address": 134219912,
+            "address": 134219964,
             "bytes": 204,
             "section": "T",
             "name": "UCRC32_$$_CALCCRC32DWORD$LONGWORD$LONGWORD"
           },
           {
-            "address": 134220116,
+            "address": 134220168,
             "bytes": 256,
             "section": "T",
             "name": "UCRC32_$$_CALCCRC32REAL$SINGLE$LONGWORD"
@@ -1937,7 +1961,7 @@
           0
         ],
         "differenceIndices": [],
-        "ratioToMikroPascal": 1.608
+        "ratioToMikroPascal": 1.635
       }
     },
     "TypeProbe": {
@@ -2087,7 +2111,7 @@
         "flashBinBytes": 8117,
         "staticRamAllocatedBytes": 836,
         "sha256": "a6451694ff73075aff774783e8b8f20a7497470df896b3243eacaa5788a63f6f",
-        "sections": "C:\\Project\\2026-STM\\ArmPascal\\build\\size-comparison\\TypeProbe\\debug\\TypeProbe.elf  :\nsection            size        addr\n.text              7672   134217728\n.data               445   536870912\n.bss                388   536871360\n.ARM.attributes      34           0\n.debug_line        1723           0\n.debug_abbrev       521           0\n.debug_info        5377           0\n.debug_aranges      384           0\nTotal             16544\n\n\n",
+        "sections": "C:\\Project\\2026-STM\\ArmPascal\\build\\size-comparison\\TypeProbe\\debug\\TypeProbe.elf  :\nsection            size        addr\n.text              7672   134217728\n.data               445   536870912\n.bss                388   536871360\n.ARM.attributes      34           0\n.debug_line        1733           0\n.debug_abbrev       543           0\n.debug_info        5422           0\n.debug_aranges      384           0\nTotal             16621\n\n\n",
         "symbols": [
           {
             "address": 536870960,
@@ -2697,7 +2721,7 @@
         "flashBinBytes": 7969,
         "staticRamAllocatedBytes": 820,
         "sha256": "5ff80b52cbdf6c701f1a1c0f935c693ea53147ce6d8f78026b53109fe8a6979f",
-        "sections": "C:\\Project\\2026-STM\\ArmPascal\\build\\size-comparison\\TypeProbe\\release\\TypeProbe.elf  :\nsection            size        addr\n.text              7524   134217728\n.data               445   536870912\n.bss                372   536871360\n.ARM.attributes      34           0\n.debug_line        1779           0\n.debug_abbrev       521           0\n.debug_info        5429           0\n.debug_aranges      384           0\nTotal             16488\n\n\n",
+        "sections": "C:\\Project\\2026-STM\\ArmPascal\\build\\size-comparison\\TypeProbe\\release\\TypeProbe.elf  :\nsection            size        addr\n.text              7524   134217728\n.data               445   536870912\n.bss                372   536871360\n.ARM.attributes      34           0\n.debug_line        1789           0\n.debug_abbrev       543           0\n.debug_info        5474           0\n.debug_aranges      384           0\nTotal             16565\n\n\n",
         "symbols": [
           {
             "address": 536870960,

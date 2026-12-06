@@ -1,0 +1,65 @@
+{
+  "status": "passed",
+  "baseCommit": "994dfdede2dcef3021193dbc5cef12ff7d909ab9",
+  "hardwareTested": false,
+  "before": {
+    "releaseInstructions": {
+      "crcKernel": 8204,
+      "hexKernel": 80147,
+      "crcRoutine": 5376,
+      "hexRoutine": 45837
+    },
+    "releaseImages": {
+      "EmptyBaseline": {
+        "flash": 1285,
+        "ram": 184
+      },
+      "StringProbe": {
+        "flash": 2341,
+        "ram": 660
+      },
+      "LegacyCrcProbe": {
+        "flash": 4013,
+        "ram": 1416
+      },
+      "TypeProbe": {
+        "flash": 7969,
+        "ram": 820
+      }
+    }
+  },
+  "after": {
+    "releaseInstructions": {
+      "crcKernel": 8204,
+      "hexKernel": 52486,
+      "crcRoutine": 5376,
+      "hexRoutine": 18176
+    },
+    "releaseImages": {
+      "EmptyBaseline": {
+        "flash": 1285,
+        "ram": 184
+      },
+      "StringProbe": {
+        "flash": 2409,
+        "ram": 660
+      },
+      "LegacyCrcProbe": {
+        "flash": 4081,
+        "ram": 1416
+      },
+      "TypeProbe": {
+        "flash": 7969,
+        "ram": 820
+      }
+    }
+  },
+  "validation": [
+    "34 string observations in Debug/Release",
+    "3 invalid-buffer cases halt before writing in Debug/Release",
+    "legacy CRC outputs and known zero-count defect retained",
+    "9 speed executions: independent CRC and all hex outputs match",
+    "size probes agree except the two established TypeProbe differences"
+  ],
+  "tradeoff": "Release hex routine: 71 instructions per conversion instead of 179.05 average; images using hex grow 68 bytes; static RAM unchanged"
+}

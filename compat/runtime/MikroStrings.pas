@@ -1,5 +1,5 @@
 unit MikroStrings;
-{$mode objfpc}{$H-}{$R-}{$Q-}
+{$mode objfpc}{$H-}{$R-}{$Q-}{$J-}
 interface
 
 { Arrays include the terminator byte. Open array lengths are passed by FPC.
@@ -33,13 +33,19 @@ begin
 end;
 
 procedure MikroLongWordToHex(Value: LongWord; var Dest: array of Byte);
-var i: LongInt; Digit: Byte;
+const
+  Digits: array[0..15] of Byte = (48,49,50,51,52,53,54,55,56,57,65,66,67,68,69,70);
 begin
+  { Check before any store, including the terminating zero. }
   if Length(Dest) < 9 then Halt(201);
-  for i := 0 to 7 do begin
-    Digit := Byte((Value shr ((7-i)*4)) and $F);
-    if Digit < 10 then Dest[i] := 48+Digit else Dest[i] := 55+Digit;
-  end;
+  Dest[0] := Digits[Value shr 28];
+  Dest[1] := Digits[(Value shr 24) and $F];
+  Dest[2] := Digits[(Value shr 20) and $F];
+  Dest[3] := Digits[(Value shr 16) and $F];
+  Dest[4] := Digits[(Value shr 12) and $F];
+  Dest[5] := Digits[(Value shr 8) and $F];
+  Dest[6] := Digits[(Value shr 4) and $F];
+  Dest[7] := Digits[Value and $F];
   Dest[8] := 0;
 end;
 

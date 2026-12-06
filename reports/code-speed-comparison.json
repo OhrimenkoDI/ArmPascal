@@ -11,7 +11,7 @@
     "debug": "FPC -O-",
     "release": "FPC -O2"
   },
-  "sourceCommit": "e7be37029514bb50b600bba0e7706f28b71d315c",
+  "sourceCommit": "994dfdede2dcef3021193dbc5cef12ff7d909ab9",
   "probeSha256": "ba7cd5e4d3b02d9b6e90eb04ff4d9628bd342ed6d597d722f69b958f3355a18d",
   "unitSha256": "4d219c1d02822d1e5ffef06512ebca3191cfd521e621c1119c58a729cee558df",
   "compilerSha256": {
@@ -140,8 +140,8 @@
       }
     },
     "debug": {
-      "flashBinBytes": 2813,
-      "sha256": "4fadce58d3cde1ae858c2f909c9588dc27da51efd4b9056112abf315231c59be",
+      "flashBinBytes": 2873,
+      "sha256": "1ea39db5663ec4b7376a1168a9a3100bd7c8d7eb9c9b5b5a761839e915081730",
       "datasets": {
         "zero": {
           "crc32": "0D968558",
@@ -157,11 +157,11 @@
             },
             "hexKernel": {
               "calls": 1,
-              "instructions": 124680,
-              "dataReads": 35586,
-              "dataWrites": 12290,
-              "dataReadBytes": 101896,
-              "dataWriteBytes": 24838
+              "instructions": 78088,
+              "dataReads": 27138,
+              "dataWrites": 7938,
+              "dataReadBytes": 74248,
+              "dataWriteBytes": 13574
             },
             "crcRoutine": {
               "calls": 256,
@@ -173,11 +173,11 @@
             },
             "hexRoutine": {
               "calls": 256,
-              "instructions": 67840,
-              "dataReads": 17408,
-              "dataWrites": 7680,
-              "dataReadBytes": 57344,
-              "dataWriteBytes": 17664
+              "instructions": 21248,
+              "dataReads": 8960,
+              "dataWrites": 3328,
+              "dataReadBytes": 29696,
+              "dataWriteBytes": 6400
             }
           }
         },
@@ -195,11 +195,11 @@
             },
             "hexKernel": {
               "calls": 1,
-              "instructions": 122632,
-              "dataReads": 35586,
-              "dataWrites": 12290,
-              "dataReadBytes": 101896,
-              "dataWriteBytes": 24838
+              "instructions": 78088,
+              "dataReads": 27138,
+              "dataWrites": 7938,
+              "dataReadBytes": 74248,
+              "dataWriteBytes": 13574
             },
             "crcRoutine": {
               "calls": 256,
@@ -211,11 +211,11 @@
             },
             "hexRoutine": {
               "calls": 256,
-              "instructions": 65792,
-              "dataReads": 17408,
-              "dataWrites": 7680,
-              "dataReadBytes": 57344,
-              "dataWriteBytes": 17664
+              "instructions": 21248,
+              "dataReads": 8960,
+              "dataWrites": 3328,
+              "dataReadBytes": 29696,
+              "dataWriteBytes": 6400
             }
           }
         },
@@ -233,11 +233,11 @@
             },
             "hexKernel": {
               "calls": 1,
-              "instructions": 123925,
-              "dataReads": 35586,
-              "dataWrites": 12290,
-              "dataReadBytes": 101896,
-              "dataWriteBytes": 24838
+              "instructions": 78088,
+              "dataReads": 27138,
+              "dataWrites": 7938,
+              "dataReadBytes": 74248,
+              "dataWriteBytes": 13574
             },
             "crcRoutine": {
               "calls": 256,
@@ -249,19 +249,19 @@
             },
             "hexRoutine": {
               "calls": 256,
-              "instructions": 67085,
-              "dataReads": 17408,
-              "dataWrites": 7680,
-              "dataReadBytes": 57344,
-              "dataWriteBytes": 17664
+              "instructions": 21248,
+              "dataReads": 8960,
+              "dataWrites": 3328,
+              "dataReadBytes": 29696,
+              "dataWriteBytes": 6400
             }
           }
         }
       }
     },
     "release": {
-      "flashBinBytes": 2713,
-      "sha256": "e4a12e83817417e965790a6f2486d4d31118d8f1b30c36271afd45491d7cccab",
+      "flashBinBytes": 2781,
+      "sha256": "be96531b5f34d7ef0d14d4fbe49a487a8638f5a2fad8219a857bfbae98f051f2",
       "datasets": {
         "zero": {
           "crc32": "0D968558",
@@ -277,10 +277,10 @@
             },
             "hexKernel": {
               "calls": 1,
-              "instructions": 80902,
-              "dataReads": 8196,
+              "instructions": 52486,
+              "dataReads": 12036,
               "dataWrites": 5123,
-              "dataReadBytes": 26640,
+              "dataReadBytes": 35856,
               "dataWriteBytes": 7436
             },
             "crcRoutine": {
@@ -293,10 +293,10 @@
             },
             "hexRoutine": {
               "calls": 256,
-              "instructions": 46592,
-              "dataReads": 1024,
+              "instructions": 18176,
+              "dataReads": 4864,
               "dataWrites": 3072,
-              "dataReadBytes": 4096,
+              "dataReadBytes": 13312,
               "dataWriteBytes": 5376
             }
           }
@@ -315,10 +315,10 @@
             },
             "hexKernel": {
               "calls": 1,
-              "instructions": 78854,
-              "dataReads": 8196,
+              "instructions": 52486,
+              "dataReads": 12036,
               "dataWrites": 5123,
-              "dataReadBytes": 26640,
+              "dataReadBytes": 35856,
               "dataWriteBytes": 7436
             },
             "crcRoutine": {
@@ -331,10 +331,10 @@
             },
             "hexRoutine": {
               "calls": 256,
-              "instructions": 44544,
-              "dataReads": 1024,
+              "instructions": 18176,
+              "dataReads": 4864,
               "dataWrites": 3072,
-              "dataReadBytes": 4096,
+              "dataReadBytes": 13312,
               "dataWriteBytes": 5376
             }
           }
@@ -353,10 +353,10 @@
             },
             "hexKernel": {
               "calls": 1,
-              "instructions": 80147,
-              "dataReads": 8196,
+              "instructions": 52486,
+              "dataReads": 12036,
               "dataWrites": 5123,
-              "dataReadBytes": 26640,
+              "dataReadBytes": 35856,
               "dataWriteBytes": 7436
             },
             "crcRoutine": {
@@ -369,10 +369,10 @@
             },
             "hexRoutine": {
               "calls": 256,
-              "instructions": 45837,
-              "dataReads": 1024,
+              "instructions": 18176,
+              "dataReads": 4864,
               "dataWrites": 3072,
-              "dataReadBytes": 4096,
+              "dataReadBytes": 13312,
               "dataWriteBytes": 5376
             }
           }
