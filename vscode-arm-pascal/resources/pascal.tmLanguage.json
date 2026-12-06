@@ -1,0 +1,15 @@
+{
+  "scopeName": "source.pascal",
+  "patterns": [
+    { "name": "meta.preprocessor.pascal", "begin": "\\{\\$", "end": "\\}" },
+    { "name": "comment.line.double-slash.pascal", "begin": "//", "end": "$" },
+    { "name": "comment.block.pascal", "begin": "\\{", "end": "\\}" },
+    { "name": "comment.block.pascal", "begin": "\\(\\*", "end": "\\*\\)" },
+    { "name": "string.quoted.single.pascal", "begin": "'", "end": "'(?!')", "patterns": [{ "match": "''", "name": "constant.character.escape.pascal" }] },
+    { "name": "constant.numeric.pascal", "match": "(?i)\\$[0-9a-f]+|\\b[0-9]+(?:\\.[0-9]+)?\\b" },
+    { "name": "keyword.control.pascal", "match": "(?i)\\b(program|unit|interface|implementation|uses|begin|end|if|then|else|case|of|while|do|repeat|until|for|to|downto|with|try|except|finally|raise|exit|inherited|initialization|finalization)\\b" },
+    { "name": "storage.type.pascal", "match": "(?i)\\b(type|var|const|record|array|set|object|class|procedure|function|constructor|destructor|property|private|protected|public|published|virtual|override|abstract|static|assembler|inline|packed)\\b" },
+    { "name": "constant.language.pascal", "match": "(?i)\\b(true|false|nil|self|result)\\b" },
+    { "name": "keyword.operator.pascal", "match": "(?i)\\b(and|or|not|xor|div|mod|shl|shr|in|is|as)\\b|:=|<>|<=|>=" }
+  ]
+}

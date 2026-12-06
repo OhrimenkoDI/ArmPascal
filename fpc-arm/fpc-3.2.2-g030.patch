@@ -1,0 +1,49 @@
+diff --git a/compiler/arm/cpuinfo.pas b/compiler/arm/cpuinfo.pas
+index 467655fb..54c47b20 100644
+--- a/compiler/arm/cpuinfo.pas
++++ b/compiler/arm/cpuinfo.pas
+@@ -205,6 +205,7 @@ Type
+       ct_at91sam7xc256,
+ 
+       { STMicroelectronics }
++      ct_stm32g030f6,
+       ct_stm32f030c6,
+       ct_stm32f030c8,
+       ct_stm32f030f4,
+@@ -717,6 +718,8 @@ Const
+       (controllertypestr:'AT91SAM7X256';	controllerunitstr:'AT91SAM7x256';	cputype:cpu_armv4t; fputype:fpu_soft; flashbase:$00000000;	flashsize:$00040000;	srambase:$00200000;	sramsize:$00010000),
+       (controllertypestr:'AT91SAM7XC256';	controllerunitstr:'AT91SAM7x256';	cputype:cpu_armv4t; fputype:fpu_soft; flashbase:$00000000;	flashsize:$00040000;	srambase:$00200000;	sramsize:$00010000),
+ 
++      (controllertypestr:'STM32G030F6'; controllerunitstr:'STM32G030'; cputype:cpu_armv6m; fputype:fpu_soft; flashbase:$08000000; flashsize:$00008000; srambase:$20000000; sramsize:$00002000),
++
+       { STM32F0 series }
+       (controllertypestr:'STM32F030C6';     controllerunitstr:'STM32F0XX';        cputype:cpu_armv6m; fputype:fpu_soft; flashbase:$08000000; flashsize:$00008000; srambase:$20000000; sramsize:$00001000),
+       (controllertypestr:'STM32F030C8';     controllerunitstr:'STM32F0XX';        cputype:cpu_armv6m; fputype:fpu_soft; flashbase:$08000000; flashsize:$00010000; srambase:$20000000; sramsize:$00002000),
+diff --git a/compiler/hlcgobj.pas b/compiler/hlcgobj.pas
+index e4ca5bcb..b2cbf775 100644
+--- a/compiler/hlcgobj.pas
++++ b/compiler/hlcgobj.pas
+@@ -3808,6 +3808,11 @@ implementation
+     begin
+       maybe_new_object_file(list);
+       new_section(list,sec_code,wrappername,target_info.alignment.procalign);
++{$ifdef arm}
++      { External wrappers must carry a Thumb function symbol for GNU ld. }
++      if GenerateThumbCode or GenerateThumb2Code then
++        list.concat(tai_directive.Create(asd_thumb_func,''));
++{$endif arm}
+       if global then
+         begin
+           sym:=current_asmdata.DefineAsmSymbol(wrappername,AB_GLOBAL,AT_FUNCTION,procdef);
+diff --git a/compiler/systems/t_embed.pas b/compiler/systems/t_embed.pas
+index 3a598d56..29ce9037 100644
+--- a/compiler/systems/t_embed.pas
++++ b/compiler/systems/t_embed.pas
+@@ -336,6 +336,7 @@ begin
+       ct_at91sam7x256,
+       ct_at91sam7xc256,
+ 
++      ct_stm32g030f6,
+       ct_stm32f030c6,
+       ct_stm32f030c8,
+       ct_stm32f030f4,

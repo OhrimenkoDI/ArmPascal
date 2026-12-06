@@ -1,0 +1,50 @@
+{
+  "name": "arm-pascal",
+  "displayName": "ARM Pascal",
+  "description": "Build and debug Free Pascal firmware for STM32G030 with ST-Link.",
+  "version": "0.1.0",
+  "publisher": "local-arm-pascal",
+  "license": "MIT",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Programming Languages", "Debuggers", "Other"],
+  "main": "./src/extension.js",
+  "activationEvents": ["workspaceContains:arm-pascal.json", "onTaskType:arm-pascal"],
+  "extensionDependencies": ["marus25.cortex-debug"],
+  "capabilities": {
+    "untrustedWorkspaces": { "supported": false, "description": "Building firmware executes the compiler configured by this workspace." },
+    "virtualWorkspaces": false
+  },
+  "contributes": {
+    "commands": [
+      { "command": "armPascal.build", "title": "ARM Pascal: Build" },
+      { "command": "armPascal.flash", "title": "ARM Pascal: Build and Flash (ST-Link)" },
+      { "command": "armPascal.debug", "title": "ARM Pascal: Build and Debug (ST-Link)" },
+      { "command": "armPascal.configure", "title": "ARM Pascal: Configure VS Code Project" },
+      { "command": "armPascal.doctor", "title": "ARM Pascal: Check Toolchain" }
+    ],
+    "keybindings": [
+      { "command": "armPascal.build", "key": "alt+f9", "when": "armPascal.project && !inDebugMode" }
+    ],
+    "taskDefinitions": [{ "type": "arm-pascal", "required": ["action"], "properties": {
+      "action": { "type": "string", "enum": ["build", "flash"] },
+      "project": { "type": "string", "default": "arm-pascal.json" },
+      "profile": { "type": "string", "enum": ["debug", "release"], "default": "debug" }
+    }}],
+    "problemMatchers": [{
+      "name": "arm-pascal", "owner": "arm-pascal", "source": "Free Pascal",
+      "fileLocation": "absolute", "severity": "error",
+      "pattern": { "regexp": "^(.+)\\((\\d+),(\\d+)\\) (?:Fatal|Error): (.*)$", "file": 1, "line": 2, "column": 3, "message": 4 }
+    }, {
+      "name": "arm-pascal-warning", "owner": "arm-pascal-warning", "source": "Free Pascal",
+      "fileLocation": "absolute", "severity": "warning",
+      "pattern": { "regexp": "^(.+)\\((\\d+),(\\d+)\\) Warning: (.*)$", "file": 1, "line": 2, "column": 3, "message": 4 }
+    }],
+    "configuration": { "title": "ARM Pascal", "properties": {
+      "armPascal.pythonPath": { "type": "string", "default": "python", "scope": "resource", "description": "Python 3.10+ executable (no command-line arguments)." },
+      "armPascal.projectFile": { "type": "string", "default": "arm-pascal.json", "scope": "resource" },
+      "armPascal.profile": { "type": "string", "enum": ["debug", "release"], "default": "debug", "scope": "resource" }
+    }},
+    "languages": [{ "id": "pascal", "aliases": ["Object Pascal", "Pascal"], "extensions": [".pas", ".pp", ".mpas", ".lpr"], "configuration": "./resources/language-configuration.json" }],
+    "grammars": [{ "language": "pascal", "scopeName": "source.pascal", "path": "./resources/pascal.tmLanguage.json" }]
+  }
+}

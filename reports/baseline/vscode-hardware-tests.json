@@ -1,0 +1,35 @@
+{
+  "cases": [
+    "flash_verify_and_entry_stop_in_pascal_source",
+    "source_breakpoint",
+    "pascal_watch_and_object_fields",
+    "source_step_over",
+    "continue_and_pause"
+  ],
+  "hardwareTested": true,
+  "selfTestWatch": {
+    "result": "1611465472",
+    "type": "LONGWORD",
+    "presentationHint": {},
+    "variablesReference": 0
+  },
+  "objectWatch": {
+    "result": "{...}",
+    "type": "TDOUBLECOUNTER",
+    "presentationHint": {},
+    "variablesReference": 3145729
+  },
+  "objectFields": {
+    "variables": [
+      {
+        "name": "TCOUNTER",
+        "evaluateName": "COUNTER.TCOUNTER",
+        "value": "{...}",
+        "type": "TCOUNTER",
+        "presentationHint": {},
+        "variablesReference": 3145730
+      }
+    ]
+  },
+  "status": "passed"
+}

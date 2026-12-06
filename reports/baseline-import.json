@@ -1,0 +1,22 @@
+{
+  "source": "C:\\Project\\2026-STM\\STM32G",
+  "copiedToolchain": {
+    "ppcrossarm.exe": "47877126278badc2c601170b92226cbc623a9e4a42d102d8e1d83cb55845e42d",
+    "ppc.exe": "5f3b9a087b08db865f2f82c49c99914b4ec32e88d5c57616976e1411038bb99e"
+  },
+  "tests": [
+    {
+      "command": "C:\\Users\\OkhrimenkoDI\\AppData\\Local\\Programs\\Python\\Python310\\python.exe fpc-arm/build_demo.py",
+      "status": "passed"
+    },
+    {
+      "command": "C:\\Users\\OkhrimenkoDI\\AppData\\Local\\Programs\\Python\\Python310\\python.exe fpc-arm/test_demo.py",
+      "status": "passed"
+    },
+    {
+      "command": "C:\\Users\\OkhrimenkoDI\\AppData\\Local\\Programs\\Python\\Python310\\python.exe vscode-arm-pascal/test/backend_test.py",
+      "status": "passed"
+    }
+  ],
+  "status": "passed"
+}

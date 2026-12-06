@@ -1,0 +1,10 @@
+* text=auto
+*.py text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.pp text eol=crlf
+*.pas text eol=crlf
+*.s text eol=crlf
+*.cmd text eol=crlf
+# Legacy fixtures must remain byte-identical, including CP1251 and CRLF.
+tests/fixtures/legacy/** -text

@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "name": "OopBlink",
+  "target": "STM32G030F6",
+  "source": "fpc-arm/examples/OopBlink.pp",
+  "output": "fpc-arm/build/vscode",
+  "compiler": "fpc-arm/source/compiler/ppcrossarm.exe",
+  "rtl": "fpc-arm/source/rtl/units/arm-embedded",
+  "board": "fpc-arm/board",
+  "unitPaths": [],
+  "debug": {
+    "entryPoint": "PASCALMAIN",
+    "serial": "37FF71064E573436A69C1B43",
+    "connectUnderReset": false
+  }
+}
