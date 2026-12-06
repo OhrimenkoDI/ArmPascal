@@ -1,0 +1,70 @@
+// —вободно работающий миллисекундный счЄтчик SysTick Cortex-M7.
+//
+// CRSF-прокси использует эту базу времени дл€ двух задач: watchdog передачи
+// повторно включает приЄмник при потере прерывани€ завершени€ передачи, а CLI
+// выводит по ней частоту и возраст кадров. Delay_ms в mikroPascal €вл€етс€
+// калиброванным циклом инструкций и не использует SysTick, поэтому этот модуль
+// полностью владеет таймером.
+//
+// Ёто обычный dword-счЄтчик: он переполн€етс€ через 49,7 суток, а TicksSince
+// остаЄтс€ корректной при переполнении благодар€ беззнаковому вычитанию.
+
+unit uTicks;
+
+const
+  TICKS_CYCLES_PER_US = 400; // Same 400 MHz core clock as SysTick below.
+
+procedure TicksInit;
+function TicksMs : dword;
+function TicksSince(mark : dword) : dword;
+function TicksCycles : dword;
+
+implementation
+
+var
+  ticksCounter : dword;
+  ticksDEMCR : dword; absolute 0xE000EDFC; volatile; sfr;
+  ticksDWTControl : dword; absolute 0xE0001000; volatile; sfr;
+  ticksDWTCounter : dword; absolute 0xE0001004; volatile; sfr;
+  ticksDWTLock : dword; absolute 0xE0001FB0; volatile; sfr;
+
+procedure Int_SysTick(); iv IVT_INT_SysTick; ics ICS_AUTO;
+begin
+  inc(ticksCounter);
+end;
+
+procedure TicksInit;
+begin
+  ticksCounter := 0;
+  // Cortex-M7 DWT: free-running cycles, also without an attached debugger.
+  // Subtract BEFORE dividing; CYCCNT wraps every 10.7 seconds at 400 MHz.
+  ticksDEMCR := ticksDEMCR or 0x01000000;
+  ticksDWTLock := 0xC5ACCE55;
+  ticksDWTControl := ticksDWTControl or 1;
+
+  STK_CSR := 0;
+  // CLKSOURCE=1 выбирает €дро 400 ћ√ц, поэтому 400000 тактов равны 1 мс.
+  // «начение reload на единицу меньше периода.
+  STK_RVR := 399999;
+  STK_CVR := 0;
+  // ENABLE | TICKINT | CLKSOURCE. SysTick Ч исключение €дра є15 без бита
+  // включени€ NVIC, поэтому дл€ разрешени€ прерывани€ достаточно TICKINT.
+  STK_CSR := 0x00000007;
+end;
+
+function TicksMs : dword;
+begin
+  result := ticksCounter;
+end;
+
+function TicksSince(mark : dword) : dword;
+begin
+  result := ticksCounter - mark;
+end;
+
+function TicksCycles : dword;
+begin
+  result := ticksDWTCounter;
+end;
+
+end.

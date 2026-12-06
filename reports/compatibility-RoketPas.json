@@ -1,0 +1,3828 @@
+{
+  "project": "RoketPas.mppar",
+  "encoding": "cp1251",
+  "target": "STM32H743VI",
+  "clockHz": 400000000,
+  "files": [
+    {
+      "path": "BNO/uBNO.mpas",
+      "sha256": "bd6e8001a8cefe78ed91eb42bab745c6070fb16d1d7e1cdec7d15409197556bc",
+      "bytes": 1958,
+      "encoding": "cp1251",
+      "issueCounts": {
+        "MP002": 6,
+        "MP011": 8
+      },
+      "issues": [
+        {
+          "code": "MP002",
+          "line": 15,
+          "column": 22,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP002",
+          "line": 16,
+          "column": 27,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP002",
+          "line": 18,
+          "column": 43,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP011",
+          "line": 24,
+          "column": 1,
+          "feature": "directive"
+        },
+        {
+          "code": "MP011",
+          "line": 27,
+          "column": 1,
+          "feature": "directive"
+        },
+        {
+          "code": "MP011",
+          "line": 51,
+          "column": 1,
+          "feature": "directive"
+        }
+      ],
+      "sampleLimitPerCode": 3,
+      "integerByteCalls": 0
+    },
+    {
+      "path": "BNO055/ubno055.mpas",
+      "sha256": "6dc0b3eccebdf448a36c8e270f37f505118f1237542d6548dc316419209e1f93",
+      "bytes": 31780,
+      "encoding": "cp1251",
+      "issueCounts": {
+        "MP002": 49,
+        "MP008": 3,
+        "MP007": 65,
+        "MP004": 2
+      },
+      "issues": [
+        {
+          "code": "MP002",
+          "line": 161,
+          "column": 36,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP002",
+          "line": 164,
+          "column": 37,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP002",
+          "line": 166,
+          "column": 25,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP008",
+          "line": 171,
+          "column": 44,
+          "feature": "integer"
+        },
+        {
+          "code": "MP007",
+          "line": 178,
+          "column": 53,
+          "feature": "real"
+        },
+        {
+          "code": "MP007",
+          "line": 179,
+          "column": 52,
+          "feature": "real"
+        },
+        {
+          "code": "MP007",
+          "line": 180,
+          "column": 43,
+          "feature": "real"
+        },
+        {
+          "code": "MP004",
+          "line": 199,
+          "column": 33,
+          "feature": "iv"
+        },
+        {
+          "code": "MP004",
+          "line": 199,
+          "column": 53,
+          "feature": "ics"
+        },
+        {
+          "code": "MP008",
+          "line": 240,
+          "column": 47,
+          "feature": "integer"
+        },
+        {
+          "code": "MP008",
+          "line": 766,
+          "column": 44,
+          "feature": "integer"
+        }
+      ],
+      "sampleLimitPerCode": 3,
+      "integerByteCalls": 0
+    },
+    {
+      "path": "BNO085/ubno085.mpas",
+      "sha256": "7f0bcba0ffbe47694f29b354416d4756ba00772e7f2927a4bca6156917275a96",
+      "bytes": 28154,
+      "encoding": "cp1251",
+      "issueCounts": {
+        "MP011": 4,
+        "MP007": 65,
+        "MP002": 23,
+        "MP003": 2,
+        "MP006": 1,
+        "MP008": 3
+      },
+      "issues": [
+        {
+          "code": "MP011",
+          "line": 24,
+          "column": 1,
+          "feature": "directive"
+        },
+        {
+          "code": "MP007",
+          "line": 25,
+          "column": 27,
+          "feature": "real"
+        },
+        {
+          "code": "MP007",
+          "line": 25,
+          "column": 35,
+          "feature": "90.0"
+        },
+        {
+          "code": "MP007",
+          "line": 26,
+          "column": 27,
+          "feature": "real"
+        },
+        {
+          "code": "MP011",
+          "line": 28,
+          "column": 1,
+          "feature": "directive"
+        },
+        {
+          "code": "MP011",
+          "line": 30,
+          "column": 1,
+          "feature": "directive"
+        },
+        {
+          "code": "MP002",
+          "line": 122,
+          "column": 25,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP002",
+          "line": 123,
+          "column": 30,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP002",
+          "line": 125,
+          "column": 34,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP003",
+          "line": 133,
+          "column": 18,
+          "feature": "sbit"
+        },
+        {
+          "code": "MP006",
+          "line": 133,
+          "column": 23,
+          "feature": "at"
+        },
+        {
+          "code": "MP003",
+          "line": 133,
+          "column": 36,
+          "feature": "B5"
+        },
+        {
+          "code": "MP008",
+          "line": 163,
+          "column": 47,
+          "feature": "integer"
+        },
+        {
+          "code": "MP008",
+          "line": 169,
+          "column": 15,
+          "feature": "integer"
+        },
+        {
+          "code": "MP008",
+          "line": 171,
+          "column": 15,
+          "feature": "integer"
+        }
+      ],
+      "sampleLimitPerCode": 3,
+      "integerByteCalls": 0
+    },
+    {
+      "path": "ControlRC/uAdaptiveGlide.mpas",
+      "sha256": "a2c0c274895a5ced6ddee6e0bccba8adb9366663d81adee8de3d2cae38b022e3",
+      "bytes": 9537,
+      "encoding": "cp1251",
+      "issueCounts": {
+        "MP007": 46,
+        "MP002": 3,
+        "MP008": 4
+      },
+      "issues": [
+        {
+          "code": "MP007",
+          "line": 5,
+          "column": 36,
+          "feature": "Real"
+        },
+        {
+          "code": "MP007",
+          "line": 8,
+          "column": 62,
+          "feature": "Real"
+        },
+        {
+          "code": "MP007",
+          "line": 9,
+          "column": 57,
+          "feature": "Real"
+        },
+        {
+          "code": "MP002",
+          "line": 21,
+          "column": 12,
+          "feature": "Boolean"
+        },
+        {
+          "code": "MP002",
+          "line": 51,
+          "column": 35,
+          "feature": "Boolean"
+        },
+        {
+          "code": "MP008",
+          "line": 52,
+          "column": 57,
+          "feature": "Integer"
+        },
+        {
+          "code": "MP008",
+          "line": 79,
+          "column": 32,
+          "feature": "Integer"
+        },
+        {
+          "code": "MP008",
+          "line": 104,
+          "column": 7,
+          "feature": "Integer"
+        },
+        {
+          "code": "MP002",
+          "line": 155,
+          "column": 52,
+          "feature": "Boolean"
+        }
+      ],
+      "sampleLimitPerCode": 3,
+      "integerByteCalls": 0
+    },
+    {
+      "path": "ControlRC/uControllerAdapter.mpas",
+      "sha256": "9e39b8efe57c5d8864a1a902bd420463734583fd90d333d2a4694d97034e0d1c",
+      "bytes": 3039,
+      "encoding": "cp1251",
+      "issueCounts": {
+        "MP007": 8
+      },
+      "issues": [
+        {
+          "code": "MP007",
+          "line": 26,
+          "column": 85,
+          "feature": "Real"
+        },
+        {
+          "code": "MP007",
+          "line": 26,
+          "column": 92,
+          "feature": "Real"
+        },
+        {
+          "code": "MP007",
+          "line": 28,
+          "column": 109,
+          "feature": "Real"
+        }
+      ],
+      "sampleLimitPerCode": 3,
+      "integerByteCalls": 0
+    },
+    {
+      "path": "ControlRC/uControllerMath.mpas",
+      "sha256": "8dc3dba8a2d8c92c280abddad2977496a00e530ae5761b96cae7f954ee153f08",
+      "bytes": 762,
+      "encoding": "cp1251",
+      "issueCounts": {
+        "MP007": 17,
+        "MP002": 2
+      },
+      "issues": [
+        {
+          "code": "MP007",
+          "line": 2,
+          "column": 24,
+          "feature": "0.017453292519943295"
+        },
+        {
+          "code": "MP007",
+          "line": 3,
+          "column": 34,
+          "feature": "Real"
+        },
+        {
+          "code": "MP002",
+          "line": 3,
+          "column": 41,
+          "feature": "Boolean"
+        },
+        {
+          "code": "MP007",
+          "line": 4,
+          "column": 39,
+          "feature": "Real"
+        },
+        {
+          "code": "MP002",
+          "line": 7,
+          "column": 41,
+          "feature": "Boolean"
+        }
+      ],
+      "sampleLimitPerCode": 3,
+      "integerByteCalls": 0
+    },
+    {
+      "path": "ControlRC/uControlRC.mpas",
+      "sha256": "6c340b38f36d91890ef4abbfeddb6dd9171119aec180da7ca9fc3a2345a9429a",
+      "bytes": 107832,
+      "encoding": "cp1251",
+      "issueCounts": {
+        "MP002": 75,
+        "MP007": 512,
+        "MP006": 2,
+        "MP005": 2,
+        "MP003": 1,
+        "MP008": 2,
+        "MP011": 33,
+        "MP001": 15
+      },
+      "issues": [
+        {
+          "code": "MP002",
+          "line": 16,
+          "column": 71,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP002",
+          "line": 25,
+          "column": 43,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP007",
+          "line": 26,
+          "column": 83,
+          "feature": "real"
+        },
+        {
+          "code": "MP002",
+          "line": 31,
+          "column": 19,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP007",
+          "line": 86,
+          "column": 25,
+          "feature": "0.01"
+        },
+        {
+          "code": "MP007",
+          "line": 88,
+          "column": 28,
+          "feature": "100.0"
+        },
+        {
+          "code": "MP006",
+          "line": 132,
+          "column": 26,
+          "feature": "absolute"
+        },
+        {
+          "code": "MP005",
+          "line": 132,
+          "column": 47,
+          "feature": "volatile"
+        },
+        {
+          "code": "MP005",
+          "line": 132,
+          "column": 57,
+          "feature": "sfr"
+        },
+        {
+          "code": "MP003",
+          "line": 133,
+          "column": 20,
+          "feature": "sbit"
+        },
+        {
+          "code": "MP006",
+          "line": 133,
+          "column": 25,
+          "feature": "at"
+        },
+        {
+          "code": "MP008",
+          "line": 145,
+          "column": 18,
+          "feature": "integer"
+        },
+        {
+          "code": "MP011",
+          "line": 403,
+          "column": 13,
+          "feature": "directive"
+        },
+        {
+          "code": "MP011",
+          "line": 403,
+          "column": 50,
+          "feature": "directive"
+        },
+        {
+          "code": "MP011",
+          "line": 403,
+          "column": 72,
+          "feature": "directive"
+        },
+        {
+          "code": "MP008",
+          "line": 1154,
+          "column": 22,
+          "feature": "integer"
+        },
+        {
+          "code": "MP001",
+          "line": 2105,
+          "column": 18,
+          "feature": "literal"
+        },
+        {
+          "code": "MP001",
+          "line": 2114,
+          "column": 16,
+          "feature": "literal"
+        },
+        {
+          "code": "MP001",
+          "line": 2116,
+          "column": 26,
+          "feature": "literal"
+        }
+      ],
+      "sampleLimitPerCode": 3,
+      "integerByteCalls": 0
+    },
+    {
+      "path": "ControlRC/uGateNavigation.mpas",
+      "sha256": "165d2be374ec999d93de5f1593481f4e8f3cdb7855302b2fd131deb8958d9bfd",
+      "bytes": 19245,
+      "encoding": "cp1251",
+      "issueCounts": {
+        "MP007": 35,
+        "MP008": 3,
+        "MP002": 2
+      },
+      "issues": [
+        {
+          "code": "MP007",
+          "line": 19,
+          "column": 36,
+          "feature": "Real"
+        },
+        {
+          "code": "MP007",
+          "line": 23,
+          "column": 33,
+          "feature": "Real"
+        },
+        {
+          "code": "MP008",
+          "line": 26,
+          "column": 18,
+          "feature": "Integer"
+        },
+        {
+          "code": "MP007",
+          "line": 30,
+          "column": 70,
+          "feature": "Real"
+        },
+        {
+          "code": "MP008",
+          "line": 45,
+          "column": 20,
+          "feature": "Integer"
+        },
+        {
+          "code": "MP002",
+          "line": 54,
+          "column": 13,
+          "feature": "Boolean"
+        },
+        {
+          "code": "MP002",
+          "line": 65,
+          "column": 55,
+          "feature": "Boolean"
+        },
+        {
+          "code": "MP008",
+          "line": 180,
+          "column": 12,
+          "feature": "Integer"
+        }
+      ],
+      "sampleLimitPerCode": 3,
+      "integerByteCalls": 0
+    },
+    {
+      "path": "ControlRC/uMainVar.mpas",
+      "sha256": "576ef533d51b37024cfedb33ec97af3543fdc7c1368aca22b792a2bba2c6823a",
+      "bytes": 17136,
+      "encoding": "cp1251",
+      "issueCounts": {
+        "MP011": 7,
+        "MP001": 5,
+        "MP007": 91,
+        "MP002": 3,
+        "MP008": 2
+      },
+      "issues": [
+        {
+          "code": "MP011",
+          "line": 6,
+          "column": 1,
+          "feature": "directive"
+        },
+        {
+          "code": "MP001",
+          "line": 7,
+          "column": 22,
+          "feature": "literal"
+        },
+        {
+          "code": "MP011",
+          "line": 8,
+          "column": 1,
+          "feature": "directive"
+        },
+        {
+          "code": "MP001",
+          "line": 9,
+          "column": 22,
+          "feature": "literal"
+        },
+        {
+          "code": "MP011",
+          "line": 10,
+          "column": 1,
+          "feature": "directive"
+        },
+        {
+          "code": "MP007",
+          "line": 42,
+          "column": 26,
+          "feature": "0.0"
+        },
+        {
+          "code": "MP007",
+          "line": 42,
+          "column": 32,
+          "feature": "0.707106781"
+        },
+        {
+          "code": "MP007",
+          "line": 42,
+          "column": 46,
+          "feature": "0.707106781"
+        },
+        {
+          "code": "MP001",
+          "line": 107,
+          "column": 15,
+          "feature": "string"
+        },
+        {
+          "code": "MP002",
+          "line": 287,
+          "column": 23,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP008",
+          "line": 293,
+          "column": 19,
+          "feature": "integer"
+        },
+        {
+          "code": "MP002",
+          "line": 294,
+          "column": 40,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP008",
+          "line": 299,
+          "column": 19,
+          "feature": "integer"
+        },
+        {
+          "code": "MP002",
+          "line": 300,
+          "column": 40,
+          "feature": "boolean"
+        }
+      ],
+      "sampleLimitPerCode": 3,
+      "integerByteCalls": 0
+    },
+    {
+      "path": "ControlRC/uMainVarStream.mpas",
+      "sha256": "6f09ff3343162b68dc6e35f007ae3b52a014cc2accb46dd303f29bcaf53b6f43",
+      "bytes": 1757,
+      "encoding": "cp1251",
+      "issueCounts": {
+        "MP002": 1,
+        "MP001": 4
+      },
+      "issues": [
+        {
+          "code": "MP002",
+          "line": 12,
+          "column": 26,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP001",
+          "line": 39,
+          "column": 26,
+          "feature": "literal"
+        },
+        {
+          "code": "MP001",
+          "line": 40,
+          "column": 26,
+          "feature": "literal"
+        },
+        {
+          "code": "MP001",
+          "line": 41,
+          "column": 26,
+          "feature": "literal"
+        }
+      ],
+      "sampleLimitPerCode": 3,
+      "integerByteCalls": 3
+    },
+    {
+      "path": "ControlRC/uMountCalibration.mpas",
+      "sha256": "26052e6c6d90d1c8b17517a9da918ab90b14f80606b9f069e47103943ba264a6",
+      "bytes": 9411,
+      "encoding": "cp1251",
+      "issueCounts": {
+        "MP007": 92,
+        "MP002": 7,
+        "MP011": 21
+      },
+      "issues": [
+        {
+          "code": "MP007",
+          "line": 17,
+          "column": 37,
+          "feature": "real"
+        },
+        {
+          "code": "MP002",
+          "line": 18,
+          "column": 22,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP007",
+          "line": 19,
+          "column": 30,
+          "feature": "real"
+        },
+        {
+          "code": "MP002",
+          "line": 20,
+          "column": 26,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP002",
+          "line": 21,
+          "column": 49,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP007",
+          "line": 23,
+          "column": 27,
+          "feature": "real"
+        },
+        {
+          "code": "MP011",
+          "line": 95,
+          "column": 22,
+          "feature": "directive"
+        },
+        {
+          "code": "MP011",
+          "line": 95,
+          "column": 59,
+          "feature": "directive"
+        },
+        {
+          "code": "MP011",
+          "line": 95,
+          "column": 81,
+          "feature": "directive"
+        }
+      ],
+      "sampleLimitPerCode": 3,
+      "integerByteCalls": 0
+    },
+    {
+      "path": "ControlRC/uPID.mpas",
+      "sha256": "5986ced7c6b340553cbc7ffcfb6f45056c38df7bd0f5484415927477a06cec27",
+      "bytes": 9701,
+      "encoding": "cp1251",
+      "issueCounts": {
+        "MP007": 64,
+        "MP002": 6
+      },
+      "issues": [
+        {
+          "code": "MP007",
+          "line": 5,
+          "column": 12,
+          "feature": "6.0"
+        },
+        {
+          "code": "MP007",
+          "line": 6,
+          "column": 12,
+          "feature": "10.0"
+        },
+        {
+          "code": "MP007",
+          "line": 7,
+          "column": 12,
+          "feature": "0.50"
+        },
+        {
+          "code": "MP002",
+          "line": 38,
+          "column": 42,
+          "feature": "Boolean"
+        },
+        {
+          "code": "MP002",
+          "line": 41,
+          "column": 29,
+          "feature": "Boolean"
+        },
+        {
+          "code": "MP002",
+          "line": 47,
+          "column": 27,
+          "feature": "Boolean"
+        }
+      ],
+      "sampleLimitPerCode": 3,
+      "integerByteCalls": 0
+    },
+    {
+      "path": "ControlRC/uPilotRC.mpas",
+      "sha256": "ed4e491b430edf607df8bbb3b249bb9121b0a46515ca1892889456ffc4cbe027",
+      "bytes": 1955,
+      "encoding": "cp1251",
+      "issueCounts": {
+        "MP002": 1
+      },
+      "issues": [
+        {
+          "code": "MP002",
+          "line": 9,
+          "column": 67,
+          "feature": "boolean"
+        }
+      ],
+      "sampleLimitPerCode": 3,
+      "integerByteCalls": 0
+    },
+    {
+      "path": "directive.pld",
+      "sha256": "352974253e6e06245a9a00fe1c8c87e229ec06761c3d5a3ce7957de2f44f6f50",
+      "bytes": 55
+    },
+    {
+      "path": "Flash/uFlash.mpas",
+      "sha256": "3c5bc00d2209f769b6db74c1aa5dcba11ce88e8622f22ae6cb5fb4d729a0d660",
+      "bytes": 8992,
+      "encoding": "cp1251",
+      "issueCounts": {
+        "MP002": 13,
+        "MP009": 1
+      },
+      "issues": [
+        {
+          "code": "MP002",
+          "line": 35,
+          "column": 45,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP002",
+          "line": 42,
+          "column": 46,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP002",
+          "line": 45,
+          "column": 22,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP009",
+          "line": 98,
+          "column": 3,
+          "feature": "asm"
+        }
+      ],
+      "sampleLimitPerCode": 3,
+      "integerByteCalls": 0
+    },
+    {
+      "path": "Flash/uFlashDATA.mpas",
+      "sha256": "6d31833a24a9e8e988507569e9f00996c6a37cba5bb0a9ddc3a1ba861099a014",
+      "bytes": 34866,
+      "encoding": "cp1251",
+      "issueCounts": {
+        "MP008": 12,
+        "MP007": 53,
+        "MP002": 21,
+        "MP001": 83
+      },
+      "issues": [
+        {
+          "code": "MP008",
+          "line": 45,
+          "column": 21,
+          "feature": "integer"
+        },
+        {
+          "code": "MP008",
+          "line": 46,
+          "column": 21,
+          "feature": "integer"
+        },
+        {
+          "code": "MP008",
+          "line": 47,
+          "column": 21,
+          "feature": "integer"
+        },
+        {
+          "code": "MP007",
+          "line": 63,
+          "column": 67,
+          "feature": "real"
+        },
+        {
+          "code": "MP002",
+          "line": 79,
+          "column": 32,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP002",
+          "line": 80,
+          "column": 32,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP002",
+          "line": 81,
+          "column": 34,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP001",
+          "line": 90,
+          "column": 16,
+          "feature": "string"
+        },
+        {
+          "code": "MP001",
+          "line": 94,
+          "column": 35,
+          "feature": "string"
+        },
+        {
+          "code": "MP001",
+          "line": 95,
+          "column": 34,
+          "feature": "string"
+        },
+        {
+          "code": "MP007",
+          "line": 357,
+          "column": 12,
+          "feature": "real"
+        },
+        {
+          "code": "MP007",
+          "line": 384,
+          "column": 22,
+          "feature": "0.25"
+        }
+      ],
+      "sampleLimitPerCode": 3,
+      "integerByteCalls": 2
+    },
+    {
+      "path": "Flash/uFlashW25Q64.mpas",
+      "sha256": "36d74366434f89dcd03581b3bb74668b8eea74b44f9c08ef8c1c113db8ea1b3f",
+      "bytes": 29267,
+      "encoding": "cp1251",
+      "issueCounts": {
+        "MP002": 43,
+        "MP003": 4,
+        "MP006": 9,
+        "MP005": 10
+      },
+      "issues": [
+        {
+          "code": "MP002",
+          "line": 65,
+          "column": 23,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP002",
+          "line": 82,
+          "column": 23,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP002",
+          "line": 83,
+          "column": 30,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP003",
+          "line": 160,
+          "column": 20,
+          "feature": "sbit"
+        },
+        {
+          "code": "MP006",
+          "line": 160,
+          "column": 25,
+          "feature": "at"
+        },
+        {
+          "code": "MP003",
+          "line": 161,
+          "column": 20,
+          "feature": "sbit"
+        },
+        {
+          "code": "MP006",
+          "line": 161,
+          "column": 25,
+          "feature": "at"
+        },
+        {
+          "code": "MP003",
+          "line": 162,
+          "column": 20,
+          "feature": "sbit"
+        },
+        {
+          "code": "MP006",
+          "line": 162,
+          "column": 25,
+          "feature": "at"
+        },
+        {
+          "code": "MP005",
+          "line": 165,
+          "column": 44,
+          "feature": "volatile"
+        },
+        {
+          "code": "MP005",
+          "line": 165,
+          "column": 54,
+          "feature": "sfr"
+        },
+        {
+          "code": "MP005",
+          "line": 166,
+          "column": 46,
+          "feature": "volatile"
+        }
+      ],
+      "sampleLimitPerCode": 3,
+      "integerByteCalls": 0
+    },
+    {
+      "path": "GPS/uGPSlib.mpas",
+      "sha256": "0d1f298ddfebc57f5dcb12fc20a7485c8320ade0ee58820c6fd3a9e9fc9234b1",
+      "bytes": 5250,
+      "encoding": "cp1251",
+      "issueCounts": {
+        "MP001": 27,
+        "MP002": 8,
+        "MP008": 2
+      },
+      "issues": [
+        {
+          "code": "MP001",
+          "line": 6,
+          "column": 22,
+          "feature": "string"
+        },
+        {
+          "code": "MP002",
+          "line": 24,
+          "column": 99,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP002",
+          "line": 25,
+          "column": 73,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP002",
+          "line": 27,
+          "column": 56,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP001",
+          "line": 33,
+          "column": 28,
+          "feature": "literal"
+        },
+        {
+          "code": "MP001",
+          "line": 38,
+          "column": 19,
+          "feature": "literal"
+        },
+        {
+          "code": "MP008",
+          "line": 93,
+          "column": 15,
+          "feature": "integer"
+        },
+        {
+          "code": "MP008",
+          "line": 126,
+          "column": 16,
+          "feature": "integer"
+        }
+      ],
+      "sampleLimitPerCode": 3,
+      "integerByteCalls": 0
+    },
+    {
+      "path": "GPS/uGPSLogGPX.mpas",
+      "sha256": "e324e82f62d6babbd45790fb0bc20c2196bc58f4d60c3859b8ac092c397c593e",
+      "bytes": 13061,
+      "encoding": "cp1251",
+      "issueCounts": {
+        "MP002": 9,
+        "MP001": 43,
+        "MP007": 4
+      },
+      "issues": [
+        {
+          "code": "MP002",
+          "line": 33,
+          "column": 59,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP002",
+          "line": 53,
+          "column": 22,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP002",
+          "line": 54,
+          "column": 20,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP001",
+          "line": 56,
+          "column": 19,
+          "feature": "string"
+        },
+        {
+          "code": "MP001",
+          "line": 57,
+          "column": 19,
+          "feature": "string"
+        },
+        {
+          "code": "MP001",
+          "line": 61,
+          "column": 19,
+          "feature": "literal"
+        },
+        {
+          "code": "MP007",
+          "line": 117,
+          "column": 31,
+          "feature": "extended"
+        },
+        {
+          "code": "MP007",
+          "line": 131,
+          "column": 15,
+          "feature": "0.0"
+        },
+        {
+          "code": "MP007",
+          "line": 132,
+          "column": 31,
+          "feature": "0.5"
+        }
+      ],
+      "sampleLimitPerCode": 3,
+      "integerByteCalls": 0
+    },
+    {
+      "path": "GPS/uGPSStub.mpas",
+      "sha256": "99d5dd11d78242733d74fc703b6ad8099bf822fba7837b642428ed4beea9bc71",
+      "bytes": 6168,
+      "encoding": "cp1251",
+      "issueCounts": {
+        "MP007": 38,
+        "MP002": 5,
+        "MP001": 17
+      },
+      "issues": [
+        {
+          "code": "MP007",
+          "line": 14,
+          "column": 25,
+          "feature": "60.0"
+        },
+        {
+          "code": "MP007",
+          "line": 15,
+          "column": 25,
+          "feature": "30.0"
+        },
+        {
+          "code": "MP007",
+          "line": 16,
+          "column": 29,
+          "feature": "0.00449156"
+        },
+        {
+          "code": "MP002",
+          "line": 30,
+          "column": 20,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP002",
+          "line": 34,
+          "column": 39,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP002",
+          "line": 36,
+          "column": 29,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP001",
+          "line": 67,
+          "column": 9,
+          "feature": "literal"
+        },
+        {
+          "code": "MP001",
+          "line": 69,
+          "column": 9,
+          "feature": "literal"
+        },
+        {
+          "code": "MP001",
+          "line": 77,
+          "column": 24,
+          "feature": "literal"
+        }
+      ],
+      "sampleLimitPerCode": 3,
+      "integerByteCalls": 0
+    },
+    {
+      "path": "GPS/uNMEA.mpas",
+      "sha256": "5bb92439a37a89dac37279996353296333deb1b0f11f753f6e301d8cd8a2192a",
+      "bytes": 12248,
+      "encoding": "cp1251",
+      "issueCounts": {
+        "MP007": 30,
+        "MP002": 2,
+        "MP001": 45
+      },
+      "issues": [
+        {
+          "code": "MP007",
+          "line": 63,
+          "column": 19,
+          "feature": "extended"
+        },
+        {
+          "code": "MP002",
+          "line": 92,
+          "column": 16,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP007",
+          "line": 93,
+          "column": 16,
+          "feature": "extended"
+        },
+        {
+          "code": "MP007",
+          "line": 94,
+          "column": 16,
+          "feature": "extended"
+        },
+        {
+          "code": "MP001",
+          "line": 105,
+          "column": 17,
+          "feature": "literal"
+        },
+        {
+          "code": "MP001",
+          "line": 105,
+          "column": 37,
+          "feature": "literal"
+        },
+        {
+          "code": "MP001",
+          "line": 106,
+          "column": 24,
+          "feature": "literal"
+        },
+        {
+          "code": "MP002",
+          "line": 251,
+          "column": 56,
+          "feature": "boolean"
+        }
+      ],
+      "sampleLimitPerCode": 3,
+      "integerByteCalls": 0
+    },
+    {
+      "path": "GPS/uUBX.mpas",
+      "sha256": "2af510d162cd377c518aab83b6dcef09352a21564364043b54c84534f82d36f4",
+      "bytes": 10661,
+      "encoding": "cp1251",
+      "issueCounts": {
+        "MP008": 5,
+        "MP002": 3,
+        "MP001": 28,
+        "MP007": 21
+      },
+      "issues": [
+        {
+          "code": "MP008",
+          "line": 33,
+          "column": 20,
+          "feature": "integer"
+        },
+        {
+          "code": "MP008",
+          "line": 34,
+          "column": 20,
+          "feature": "integer"
+        },
+        {
+          "code": "MP002",
+          "line": 37,
+          "column": 20,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP002",
+          "line": 38,
+          "column": 20,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP002",
+          "line": 57,
+          "column": 27,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP001",
+          "line": 62,
+          "column": 39,
+          "feature": "string"
+        },
+        {
+          "code": "MP001",
+          "line": 63,
+          "column": 43,
+          "feature": "string"
+        },
+        {
+          "code": "MP008",
+          "line": 110,
+          "column": 36,
+          "feature": "integer"
+        },
+        {
+          "code": "MP001",
+          "line": 125,
+          "column": 9,
+          "feature": "literal"
+        },
+        {
+          "code": "MP007",
+          "line": 168,
+          "column": 33,
+          "feature": "/"
+        },
+        {
+          "code": "MP007",
+          "line": 168,
+          "column": 35,
+          "feature": "10000000.0"
+        },
+        {
+          "code": "MP007",
+          "line": 169,
+          "column": 32,
+          "feature": "/"
+        }
+      ],
+      "sampleLimitPerCode": 3,
+      "integerByteCalls": 0
+    },
+    {
+      "path": "I2C/uI2C1DMA.mpas",
+      "sha256": "f5da568d03392fa8c39751e110d23f9b0776e754b927b9c309ded74ffcd73b2f",
+      "bytes": 23369,
+      "encoding": "cp1251",
+      "issueCounts": {
+        "MP003": 60,
+        "MP006": 30,
+        "MP002": 24
+      },
+      "issues": [
+        {
+          "code": "MP003",
+          "line": 61,
+          "column": 35,
+          "feature": "sbit"
+        },
+        {
+          "code": "MP006",
+          "line": 61,
+          "column": 40,
+          "feature": "at"
+        },
+        {
+          "code": "MP003",
+          "line": 61,
+          "column": 55,
+          "feature": "B2"
+        },
+        {
+          "code": "MP003",
+          "line": 66,
+          "column": 27,
+          "feature": "sbit"
+        },
+        {
+          "code": "MP006",
+          "line": 66,
+          "column": 32,
+          "feature": "at"
+        },
+        {
+          "code": "MP006",
+          "line": 67,
+          "column": 32,
+          "feature": "at"
+        },
+        {
+          "code": "MP002",
+          "line": 107,
+          "column": 19,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP002",
+          "line": 109,
+          "column": 20,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP002",
+          "line": 110,
+          "column": 20,
+          "feature": "boolean"
+        }
+      ],
+      "sampleLimitPerCode": 3,
+      "integerByteCalls": 4
+    },
+    {
+      "path": "I2C/uI2C2DMA.mpas",
+      "sha256": "ee882219620fec9e2a5f7c7d9076b30f3c25cec7dee1f47fce63930e93ed4b71",
+      "bytes": 19240,
+      "encoding": "cp1251",
+      "issueCounts": {
+        "MP003": 2,
+        "MP006": 2,
+        "MP002": 24,
+        "MP005": 2
+      },
+      "issues": [
+        {
+          "code": "MP003",
+          "line": 62,
+          "column": 35,
+          "feature": "sbit"
+        },
+        {
+          "code": "MP006",
+          "line": 62,
+          "column": 40,
+          "feature": "at"
+        },
+        {
+          "code": "MP003",
+          "line": 62,
+          "column": 55,
+          "feature": "B2"
+        },
+        {
+          "code": "MP002",
+          "line": 70,
+          "column": 19,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP002",
+          "line": 72,
+          "column": 20,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP002",
+          "line": 73,
+          "column": 20,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP006",
+          "line": 90,
+          "column": 25,
+          "feature": "absolute"
+        },
+        {
+          "code": "MP005",
+          "line": 90,
+          "column": 46,
+          "feature": "volatile"
+        },
+        {
+          "code": "MP005",
+          "line": 90,
+          "column": 56,
+          "feature": "sfr"
+        }
+      ],
+      "sampleLimitPerCode": 3,
+      "integerByteCalls": 0
+    },
+    {
+      "path": "I2C/uI2C4DMA.mpas",
+      "sha256": "3ac7930c1683a7decd574d04518fd741b247316f63c7b5f827f793f23b1c9982",
+      "bytes": 19526,
+      "encoding": "cp1251",
+      "issueCounts": {
+        "MP002": 24,
+        "MP006": 1,
+        "MP005": 2
+      },
+      "issues": [
+        {
+          "code": "MP002",
+          "line": 72,
+          "column": 19,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP002",
+          "line": 74,
+          "column": 20,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP002",
+          "line": 75,
+          "column": 20,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP006",
+          "line": 92,
+          "column": 25,
+          "feature": "absolute"
+        },
+        {
+          "code": "MP005",
+          "line": 92,
+          "column": 46,
+          "feature": "volatile"
+        },
+        {
+          "code": "MP005",
+          "line": 92,
+          "column": 56,
+          "feature": "sfr"
+        }
+      ],
+      "sampleLimitPerCode": 3,
+      "integerByteCalls": 0
+    },
+    {
+      "path": "Libs/uCRC32.mpas",
+      "sha256": "4d219c1d02822d1e5ffef06512ebca3191cfd521e621c1119c58a729cee558df",
+      "bytes": 4919,
+      "encoding": "cp1251",
+      "issueCounts": {
+        "MP001": 3,
+        "MP002": 2,
+        "MP007": 2
+      },
+      "issues": [
+        {
+          "code": "MP001",
+          "line": 4,
+          "column": 41,
+          "feature": "string"
+        },
+        {
+          "code": "MP002",
+          "line": 4,
+          "column": 75,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP007",
+          "line": 5,
+          "column": 28,
+          "feature": "real"
+        },
+        {
+          "code": "MP001",
+          "line": 10,
+          "column": 25,
+          "feature": "string"
+        },
+        {
+          "code": "MP007",
+          "line": 100,
+          "column": 28,
+          "feature": "real"
+        },
+        {
+          "code": "MP001",
+          "line": 117,
+          "column": 41,
+          "feature": "string"
+        },
+        {
+          "code": "MP002",
+          "line": 117,
+          "column": 75,
+          "feature": "boolean"
+        }
+      ],
+      "sampleLimitPerCode": 3,
+      "integerByteCalls": 17
+    },
+    {
+      "path": "Libs/uLibProc.mpas",
+      "sha256": "5aed09fa53112297f069eab7aeac2df7c7999ed8567c20e84220a72b4214c71b",
+      "bytes": 12242,
+      "encoding": "cp1251",
+      "issueCounts": {
+        "MP007": 80,
+        "MP008": 11,
+        "MP001": 68,
+        "MP002": 13
+      },
+      "issues": [
+        {
+          "code": "MP007",
+          "line": 5,
+          "column": 11,
+          "feature": "3.1415926535897932384626433832795"
+        },
+        {
+          "code": "MP007",
+          "line": 5,
+          "column": 44,
+          "feature": "/"
+        },
+        {
+          "code": "MP007",
+          "line": 5,
+          "column": 45,
+          "feature": "180.0"
+        },
+        {
+          "code": "MP008",
+          "line": 17,
+          "column": 19,
+          "feature": "integer"
+        },
+        {
+          "code": "MP008",
+          "line": 17,
+          "column": 28,
+          "feature": "integer"
+        },
+        {
+          "code": "MP001",
+          "line": 25,
+          "column": 34,
+          "feature": "string"
+        },
+        {
+          "code": "MP008",
+          "line": 25,
+          "column": 51,
+          "feature": "integer"
+        },
+        {
+          "code": "MP001",
+          "line": 30,
+          "column": 31,
+          "feature": "string"
+        },
+        {
+          "code": "MP001",
+          "line": 31,
+          "column": 31,
+          "feature": "string"
+        },
+        {
+          "code": "MP002",
+          "line": 44,
+          "column": 52,
+          "feature": "Boolean"
+        },
+        {
+          "code": "MP002",
+          "line": 45,
+          "column": 50,
+          "feature": "Boolean"
+        },
+        {
+          "code": "MP002",
+          "line": 46,
+          "column": 50,
+          "feature": "Boolean"
+        }
+      ],
+      "sampleLimitPerCode": 3,
+      "integerByteCalls": 4
+    },
+    {
+      "path": "Libs/uMainDiag.mpas",
+      "sha256": "31b38d6bed1eebee846bb4aadae79257316446579bc9a17ddf9b46f43e25513b",
+      "bytes": 7916,
+      "encoding": "cp1251",
+      "issueCounts": {
+        "MP006": 5,
+        "MP005": 8,
+        "MP002": 3,
+        "MP003": 1
+      },
+      "issues": [
+        {
+          "code": "MP006",
+          "line": 28,
+          "column": 26,
+          "feature": "absolute"
+        },
+        {
+          "code": "MP005",
+          "line": 28,
+          "column": 47,
+          "feature": "volatile"
+        },
+        {
+          "code": "MP005",
+          "line": 28,
+          "column": 57,
+          "feature": "sfr"
+        },
+        {
+          "code": "MP002",
+          "line": 76,
+          "column": 27,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP006",
+          "line": 88,
+          "column": 23,
+          "feature": "absolute"
+        },
+        {
+          "code": "MP005",
+          "line": 88,
+          "column": 44,
+          "feature": "volatile"
+        },
+        {
+          "code": "MP006",
+          "line": 89,
+          "column": 23,
+          "feature": "absolute"
+        },
+        {
+          "code": "MP003",
+          "line": 91,
+          "column": 21,
+          "feature": "sbit"
+        },
+        {
+          "code": "MP002",
+          "line": 93,
+          "column": 20,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP002",
+          "line": 175,
+          "column": 27,
+          "feature": "boolean"
+        }
+      ],
+      "sampleLimitPerCode": 3,
+      "integerByteCalls": 0
+    },
+    {
+      "path": "Libs/uPowerGraphUART.mpas",
+      "sha256": "298079f754aa0914e7c7b586e73da581349f0ab0fb6de150a46c120960aa3d1d",
+      "bytes": 2086,
+      "encoding": "cp1251",
+      "issueCounts": {
+        "MP008": 3,
+        "MP001": 4
+      },
+      "issues": [
+        {
+          "code": "MP008",
+          "line": 16,
+          "column": 31,
+          "feature": "integer"
+        },
+        {
+          "code": "MP008",
+          "line": 27,
+          "column": 30,
+          "feature": "integer"
+        },
+        {
+          "code": "MP008",
+          "line": 78,
+          "column": 31,
+          "feature": "integer"
+        },
+        {
+          "code": "MP001",
+          "line": 91,
+          "column": 19,
+          "feature": "literal"
+        },
+        {
+          "code": "MP001",
+          "line": 92,
+          "column": 19,
+          "feature": "literal"
+        },
+        {
+          "code": "MP001",
+          "line": 93,
+          "column": 19,
+          "feature": "literal"
+        }
+      ],
+      "sampleLimitPerCode": 3,
+      "integerByteCalls": 3
+    },
+    {
+      "path": "Libs/uQuaternion.mpas",
+      "sha256": "22954e7a1c0679a98013539b57cae93e3a1c0802d0d8a56cd0f2768803e737ae",
+      "bytes": 9402,
+      "encoding": "cp1251",
+      "issueCounts": {
+        "MP007": 100
+      },
+      "issues": [
+        {
+          "code": "MP007",
+          "line": 5,
+          "column": 18,
+          "feature": "real"
+        },
+        {
+          "code": "MP007",
+          "line": 9,
+          "column": 18,
+          "feature": "real"
+        },
+        {
+          "code": "MP007",
+          "line": 9,
+          "column": 25,
+          "feature": "0.000001"
+        }
+      ],
+      "sampleLimitPerCode": 3,
+      "integerByteCalls": 0
+    },
+    {
+      "path": "Libs/uTestSignals.mpas",
+      "sha256": "6a3288c4b84f17f42e33789fda1948307dde7db8d2a5ef7ba07739ba8301826c",
+      "bytes": 2736,
+      "encoding": "cp1251",
+      "issueCounts": {
+        "MP007": 29,
+        "MP008": 18
+      },
+      "issues": [
+        {
+          "code": "MP007",
+          "line": 38,
+          "column": 9,
+          "feature": "real"
+        },
+        {
+          "code": "MP008",
+          "line": 39,
+          "column": 5,
+          "feature": "integer"
+        },
+        {
+          "code": "MP007",
+          "line": 46,
+          "column": 12,
+          "feature": "2.0"
+        },
+        {
+          "code": "MP007",
+          "line": 46,
+          "column": 16,
+          "feature": "3.14159265358979"
+        },
+        {
+          "code": "MP008",
+          "line": 47,
+          "column": 16,
+          "feature": "integer"
+        },
+        {
+          "code": "MP008",
+          "line": 48,
+          "column": 16,
+          "feature": "integer"
+        }
+      ],
+      "sampleLimitPerCode": 3,
+      "integerByteCalls": 0
+    },
+    {
+      "path": "MSPBetaflight/uBetaflightVar.mpas",
+      "sha256": "51d6a31ca0b6f9ad450ea897547416a9dfc618d6a39e7c05447e44f11c11d429",
+      "bytes": 250,
+      "encoding": "cp1251",
+      "issueCounts": {},
+      "issues": [],
+      "sampleLimitPerCode": 3,
+      "integerByteCalls": 0
+    },
+    {
+      "path": "MSPBetaflight/uCameraCalibration.mpas",
+      "sha256": "809f4176e463e4bc40a48eb63ecc0262c47405100e3e10e064dfbb4d23ca3e5e",
+      "bytes": 11801,
+      "encoding": "cp1251",
+      "issueCounts": {
+        "MP007": 40,
+        "MP002": 15
+      },
+      "issues": [
+        {
+          "code": "MP007",
+          "line": 26,
+          "column": 24,
+          "feature": "real"
+        },
+        {
+          "code": "MP007",
+          "line": 27,
+          "column": 42,
+          "feature": "real"
+        },
+        {
+          "code": "MP002",
+          "line": 31,
+          "column": 64,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP002",
+          "line": 32,
+          "column": 20,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP002",
+          "line": 33,
+          "column": 23,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP007",
+          "line": 50,
+          "column": 56,
+          "feature": "real"
+        }
+      ],
+      "sampleLimitPerCode": 3,
+      "integerByteCalls": 0
+    },
+    {
+      "path": "MSPBetaflight/uMSPBetaflight.mpas",
+      "sha256": "128d1be651e104adcf208f5229d9eddfa07b7c232a39c58fd826e4d5713a01d8",
+      "bytes": 41680,
+      "encoding": "cp1251",
+      "issueCounts": {
+        "MP007": 41,
+        "MP002": 17,
+        "MP008": 18,
+        "MP011": 28,
+        "MP001": 2
+      },
+      "issues": [
+        {
+          "code": "MP007",
+          "line": 56,
+          "column": 27,
+          "feature": "0.846481725"
+        },
+        {
+          "code": "MP002",
+          "line": 122,
+          "column": 27,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP002",
+          "line": 123,
+          "column": 27,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP002",
+          "line": 124,
+          "column": 27,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP008",
+          "line": 136,
+          "column": 27,
+          "feature": "integer"
+        },
+        {
+          "code": "MP008",
+          "line": 137,
+          "column": 27,
+          "feature": "integer"
+        },
+        {
+          "code": "MP008",
+          "line": 138,
+          "column": 27,
+          "feature": "integer"
+        },
+        {
+          "code": "MP011",
+          "line": 203,
+          "column": 1,
+          "feature": "directive"
+        },
+        {
+          "code": "MP011",
+          "line": 208,
+          "column": 1,
+          "feature": "directive"
+        },
+        {
+          "code": "MP011",
+          "line": 211,
+          "column": 1,
+          "feature": "directive"
+        },
+        {
+          "code": "MP007",
+          "line": 271,
+          "column": 45,
+          "feature": "real"
+        },
+        {
+          "code": "MP007",
+          "line": 272,
+          "column": 28,
+          "feature": "real"
+        },
+        {
+          "code": "MP001",
+          "line": 1109,
+          "column": 50,
+          "feature": "literal"
+        },
+        {
+          "code": "MP001",
+          "line": 1110,
+          "column": 31,
+          "feature": "literal"
+        }
+      ],
+      "sampleLimitPerCode": 3,
+      "integerByteCalls": 0
+    },
+    {
+      "path": "RoketPas.mpas",
+      "sha256": "4f51debe998ccb1ae90b29b5f24cdffcccf2a223a44f6308c779d03667233d2d",
+      "bytes": 14936,
+      "encoding": "cp1251",
+      "issueCounts": {
+        "MP011": 42,
+        "MP003": 3,
+        "MP006": 3,
+        "MP002": 3,
+        "MP007": 20
+      },
+      "issues": [
+        {
+          "code": "MP011",
+          "line": 4,
+          "column": 1,
+          "feature": "directive"
+        },
+        {
+          "code": "MP011",
+          "line": 6,
+          "column": 1,
+          "feature": "directive"
+        },
+        {
+          "code": "MP003",
+          "line": 7,
+          "column": 18,
+          "feature": "sbit"
+        },
+        {
+          "code": "MP006",
+          "line": 7,
+          "column": 23,
+          "feature": "at"
+        },
+        {
+          "code": "MP003",
+          "line": 8,
+          "column": 18,
+          "feature": "sbit"
+        },
+        {
+          "code": "MP006",
+          "line": 8,
+          "column": 23,
+          "feature": "at"
+        },
+        {
+          "code": "MP003",
+          "line": 9,
+          "column": 18,
+          "feature": "sbit"
+        },
+        {
+          "code": "MP006",
+          "line": 9,
+          "column": 23,
+          "feature": "at"
+        },
+        {
+          "code": "MP002",
+          "line": 14,
+          "column": 16,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP002",
+          "line": 15,
+          "column": 21,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP002",
+          "line": 16,
+          "column": 18,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP007",
+          "line": 25,
+          "column": 16,
+          "feature": "real"
+        },
+        {
+          "code": "MP007",
+          "line": 26,
+          "column": 16,
+          "feature": "real"
+        },
+        {
+          "code": "MP007",
+          "line": 27,
+          "column": 13,
+          "feature": "real"
+        },
+        {
+          "code": "MP011",
+          "line": 122,
+          "column": 1,
+          "feature": "directive"
+        }
+      ],
+      "sampleLimitPerCode": 3,
+      "integerByteCalls": 0
+    },
+    {
+      "path": "RoketPas.mppar",
+      "sha256": "ed4e8c2b7e12f5ffb64598ddffd5094114804158ce6589b0ea990714072d5d82",
+      "bytes": 3246
+    },
+    {
+      "path": "SDCard/uEDFChannelsConfig.mpas",
+      "sha256": "93bb16a380b097b503042c1fcf154ecc372c2483f9c7bded41406e0d6f23e7c4",
+      "bytes": 69500,
+      "encoding": "cp1251",
+      "issueCounts": {
+        "MP002": 6,
+        "MP007": 195,
+        "MP008": 17,
+        "MP001": 1408
+      },
+      "issues": [
+        {
+          "code": "MP002",
+          "line": 21,
+          "column": 52,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP002",
+          "line": 258,
+          "column": 24,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP007",
+          "line": 262,
+          "column": 31,
+          "feature": "real"
+        },
+        {
+          "code": "MP002",
+          "line": 264,
+          "column": 46,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP007",
+          "line": 352,
+          "column": 49,
+          "feature": "real"
+        },
+        {
+          "code": "MP008",
+          "line": 358,
+          "column": 52,
+          "feature": "integer"
+        },
+        {
+          "code": "MP007",
+          "line": 364,
+          "column": 30,
+          "feature": "real"
+        },
+        {
+          "code": "MP008",
+          "line": 364,
+          "column": 55,
+          "feature": "integer"
+        },
+        {
+          "code": "MP008",
+          "line": 369,
+          "column": 13,
+          "feature": "integer"
+        },
+        {
+          "code": "MP001",
+          "line": 388,
+          "column": 40,
+          "feature": "literal"
+        },
+        {
+          "code": "MP001",
+          "line": 388,
+          "column": 53,
+          "feature": "literal"
+        },
+        {
+          "code": "MP001",
+          "line": 388,
+          "column": 62,
+          "feature": "literal"
+        }
+      ],
+      "sampleLimitPerCode": 3,
+      "integerByteCalls": 0
+    },
+    {
+      "path": "SDCard/uEDFLog.mpas",
+      "sha256": "9ce1674ab9bb9d8dc226afa9253b78b8dffe620e912cb59d5fc93f08c9f606d1",
+      "bytes": 20936,
+      "encoding": "cp1251",
+      "issueCounts": {
+        "MP001": 27,
+        "MP002": 6,
+        "MP007": 15,
+        "MP008": 6
+      },
+      "issues": [
+        {
+          "code": "MP001",
+          "line": 22,
+          "column": 21,
+          "feature": "string"
+        },
+        {
+          "code": "MP001",
+          "line": 23,
+          "column": 21,
+          "feature": "string"
+        },
+        {
+          "code": "MP001",
+          "line": 24,
+          "column": 21,
+          "feature": "string"
+        },
+        {
+          "code": "MP002",
+          "line": 43,
+          "column": 70,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP007",
+          "line": 44,
+          "column": 53,
+          "feature": "real"
+        },
+        {
+          "code": "MP008",
+          "line": 45,
+          "column": 57,
+          "feature": "integer"
+        },
+        {
+          "code": "MP002",
+          "line": 85,
+          "column": 21,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP002",
+          "line": 96,
+          "column": 21,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP007",
+          "line": 104,
+          "column": 57,
+          "feature": "real"
+        },
+        {
+          "code": "MP007",
+          "line": 105,
+          "column": 57,
+          "feature": "real"
+        },
+        {
+          "code": "MP008",
+          "line": 106,
+          "column": 53,
+          "feature": "integer"
+        },
+        {
+          "code": "MP008",
+          "line": 197,
+          "column": 26,
+          "feature": "integer"
+        }
+      ],
+      "sampleLimitPerCode": 3,
+      "integerByteCalls": 2
+    },
+    {
+      "path": "SDCard/uLogMetadata.mpas",
+      "sha256": "1c7c5986ba093d53acf91b8edccdbaf10b8929dd1c78095c644ae90fde386f32",
+      "bytes": 25533,
+      "encoding": "cp1251",
+      "issueCounts": {
+        "MP002": 10,
+        "MP001": 194,
+        "MP007": 12,
+        "MP008": 1
+      },
+      "issues": [
+        {
+          "code": "MP002",
+          "line": 50,
+          "column": 23,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP002",
+          "line": 51,
+          "column": 21,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP002",
+          "line": 52,
+          "column": 23,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP001",
+          "line": 53,
+          "column": 20,
+          "feature": "string"
+        },
+        {
+          "code": "MP001",
+          "line": 59,
+          "column": 13,
+          "feature": "string"
+        },
+        {
+          "code": "MP001",
+          "line": 63,
+          "column": 35,
+          "feature": "string"
+        },
+        {
+          "code": "MP007",
+          "line": 158,
+          "column": 32,
+          "feature": "real"
+        },
+        {
+          "code": "MP007",
+          "line": 159,
+          "column": 13,
+          "feature": "extended"
+        },
+        {
+          "code": "MP008",
+          "line": 160,
+          "column": 13,
+          "feature": "integer"
+        },
+        {
+          "code": "MP007",
+          "line": 170,
+          "column": 14,
+          "feature": "0.0"
+        }
+      ],
+      "sampleLimitPerCode": 3,
+      "integerByteCalls": 0
+    },
+    {
+      "path": "SDCard/uSDCard.mpas",
+      "sha256": "98da367c5742a8c7c598080d752732d34792bb68bbe2df9b108d5df7da59f643",
+      "bytes": 108533,
+      "encoding": "cp1251",
+      "issueCounts": {
+        "MP001": 138,
+        "MP008": 2,
+        "MP002": 34,
+        "MP006": 1,
+        "MP005": 2
+      },
+      "issues": [
+        {
+          "code": "MP001",
+          "line": 90,
+          "column": 21,
+          "feature": "string"
+        },
+        {
+          "code": "MP001",
+          "line": 91,
+          "column": 17,
+          "feature": "string"
+        },
+        {
+          "code": "MP008",
+          "line": 92,
+          "column": 34,
+          "feature": "integer"
+        },
+        {
+          "code": "MP002",
+          "line": 106,
+          "column": 26,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP002",
+          "line": 118,
+          "column": 25,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP002",
+          "line": 132,
+          "column": 26,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP006",
+          "line": 333,
+          "column": 23,
+          "feature": "absolute"
+        },
+        {
+          "code": "MP005",
+          "line": 333,
+          "column": 44,
+          "feature": "volatile"
+        },
+        {
+          "code": "MP005",
+          "line": 333,
+          "column": 54,
+          "feature": "sfr"
+        },
+        {
+          "code": "MP001",
+          "line": 1636,
+          "column": 6,
+          "feature": "literal"
+        },
+        {
+          "code": "MP008",
+          "line": 3300,
+          "column": 11,
+          "feature": "integer"
+        }
+      ],
+      "sampleLimitPerCode": 3,
+      "integerByteCalls": 4
+    },
+    {
+      "path": "SDCard/uSDCardManager.mpas",
+      "sha256": "621fd6df3a155e29ad620e605e8f9a1f7d421766c479685f66133ca39b0dd324",
+      "bytes": 14835,
+      "encoding": "cp1251",
+      "issueCounts": {
+        "MP002": 11,
+        "MP003": 1,
+        "MP006": 1,
+        "MP001": 6
+      },
+      "issues": [
+        {
+          "code": "MP002",
+          "line": 52,
+          "column": 16,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP002",
+          "line": 54,
+          "column": 17,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP002",
+          "line": 56,
+          "column": 15,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP003",
+          "line": 97,
+          "column": 18,
+          "feature": "sbit"
+        },
+        {
+          "code": "MP006",
+          "line": 97,
+          "column": 23,
+          "feature": "at"
+        },
+        {
+          "code": "MP001",
+          "line": 108,
+          "column": 14,
+          "feature": "string"
+        },
+        {
+          "code": "MP001",
+          "line": 109,
+          "column": 14,
+          "feature": "string"
+        },
+        {
+          "code": "MP001",
+          "line": 141,
+          "column": 21,
+          "feature": "literal"
+        }
+      ],
+      "sampleLimitPerCode": 3,
+      "integerByteCalls": 0
+    },
+    {
+      "path": "SDCard/uSDFileTransfer.mpas",
+      "sha256": "59589cc8e273d74ceb62b74e112b696dcd37c065445740f54c750aa1c7465590",
+      "bytes": 27545,
+      "encoding": "cp1251",
+      "issueCounts": {
+        "MP001": 93,
+        "MP002": 18
+      },
+      "issues": [
+        {
+          "code": "MP001",
+          "line": 16,
+          "column": 45,
+          "feature": "string"
+        },
+        {
+          "code": "MP002",
+          "line": 16,
+          "column": 59,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP002",
+          "line": 62,
+          "column": 25,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP002",
+          "line": 63,
+          "column": 31,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP001",
+          "line": 105,
+          "column": 25,
+          "feature": "literal"
+        },
+        {
+          "code": "MP001",
+          "line": 106,
+          "column": 25,
+          "feature": "literal"
+        }
+      ],
+      "sampleLimitPerCode": 3,
+      "integerByteCalls": 4
+    },
+    {
+      "path": "Timers/uTimers.mpas",
+      "sha256": "faf83ab1daa4186f87050f65cfcd880988f60cdf76076d077e675e7e7c47df3e",
+      "bytes": 3117,
+      "encoding": "cp1251",
+      "issueCounts": {
+        "MP011": 4,
+        "MP002": 5,
+        "MP004": 2
+      },
+      "issues": [
+        {
+          "code": "MP011",
+          "line": 4,
+          "column": 1,
+          "feature": "directive"
+        },
+        {
+          "code": "MP002",
+          "line": 5,
+          "column": 23,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP011",
+          "line": 7,
+          "column": 1,
+          "feature": "directive"
+        },
+        {
+          "code": "MP002",
+          "line": 17,
+          "column": 25,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP002",
+          "line": 19,
+          "column": 37,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP011",
+          "line": 24,
+          "column": 1,
+          "feature": "directive"
+        },
+        {
+          "code": "MP004",
+          "line": 31,
+          "column": 31,
+          "feature": "iv"
+        },
+        {
+          "code": "MP004",
+          "line": 31,
+          "column": 48,
+          "feature": "ics"
+        }
+      ],
+      "sampleLimitPerCode": 3,
+      "integerByteCalls": 0
+    },
+    {
+      "path": "uAS5600.mpas",
+      "sha256": "c2e45ef6bd86b1f475ee0b58c1ed41d29a8aab64f5e628175df0baad4769b67c",
+      "bytes": 5608,
+      "encoding": "cp1251",
+      "issueCounts": {
+        "MP011": 6,
+        "MP008": 4,
+        "MP001": 33,
+        "MP002": 2
+      },
+      "issues": [
+        {
+          "code": "MP011",
+          "line": 19,
+          "column": 1,
+          "feature": "directive"
+        },
+        {
+          "code": "MP011",
+          "line": 21,
+          "column": 1,
+          "feature": "directive"
+        },
+        {
+          "code": "MP011",
+          "line": 39,
+          "column": 1,
+          "feature": "directive"
+        },
+        {
+          "code": "MP008",
+          "line": 61,
+          "column": 54,
+          "feature": "integer"
+        },
+        {
+          "code": "MP008",
+          "line": 65,
+          "column": 33,
+          "feature": "integer"
+        },
+        {
+          "code": "MP008",
+          "line": 66,
+          "column": 18,
+          "feature": "integer"
+        },
+        {
+          "code": "MP001",
+          "line": 98,
+          "column": 39,
+          "feature": "string"
+        },
+        {
+          "code": "MP001",
+          "line": 98,
+          "column": 61,
+          "feature": "string"
+        },
+        {
+          "code": "MP001",
+          "line": 99,
+          "column": 10,
+          "feature": "string"
+        },
+        {
+          "code": "MP002",
+          "line": 99,
+          "column": 76,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP002",
+          "line": 114,
+          "column": 68,
+          "feature": "boolean"
+        }
+      ],
+      "sampleLimitPerCode": 3,
+      "integerByteCalls": 0
+    },
+    {
+      "path": "uCLI6.mpas",
+      "sha256": "82e02751dd15e462a77e1c3358261c3ae1037bc098d9f1ee191083d50027cec4",
+      "bytes": 73489,
+      "encoding": "cp1251",
+      "issueCounts": {
+        "MP011": 25,
+        "MP002": 15,
+        "MP001": 604,
+        "MP007": 29,
+        "MP008": 5
+      },
+      "issues": [
+        {
+          "code": "MP011",
+          "line": 63,
+          "column": 28,
+          "feature": "directive"
+        },
+        {
+          "code": "MP011",
+          "line": 63,
+          "column": 103,
+          "feature": "directive"
+        },
+        {
+          "code": "MP002",
+          "line": 69,
+          "column": 19,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP002",
+          "line": 70,
+          "column": 28,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP002",
+          "line": 71,
+          "column": 22,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP001",
+          "line": 85,
+          "column": 13,
+          "feature": "string"
+        },
+        {
+          "code": "MP001",
+          "line": 87,
+          "column": 22,
+          "feature": "string"
+        },
+        {
+          "code": "MP001",
+          "line": 98,
+          "column": 29,
+          "feature": "string"
+        },
+        {
+          "code": "MP007",
+          "line": 126,
+          "column": 46,
+          "feature": "real"
+        },
+        {
+          "code": "MP008",
+          "line": 526,
+          "column": 11,
+          "feature": "integer"
+        },
+        {
+          "code": "MP008",
+          "line": 529,
+          "column": 36,
+          "feature": "integer"
+        },
+        {
+          "code": "MP008",
+          "line": 545,
+          "column": 15,
+          "feature": "integer"
+        },
+        {
+          "code": "MP007",
+          "line": 588,
+          "column": 11,
+          "feature": "real"
+        },
+        {
+          "code": "MP007",
+          "line": 829,
+          "column": 34,
+          "feature": "real"
+        },
+        {
+          "code": "MP011",
+          "line": 928,
+          "column": 16,
+          "feature": "directive"
+        }
+      ],
+      "sampleLimitPerCode": 3,
+      "integerByteCalls": 1
+    },
+    {
+      "path": "uControlParameters.mpas",
+      "sha256": "69986e7a61b443434b3797cd90be47ad14b2b295c6ee7af1dd106dca84de95fe",
+      "bytes": 8652,
+      "encoding": "cp1251",
+      "issueCounts": {
+        "MP002": 2,
+        "MP007": 21,
+        "MP008": 1
+      },
+      "issues": [
+        {
+          "code": "MP002",
+          "line": 7,
+          "column": 78,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP002",
+          "line": 12,
+          "column": 78,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP007",
+          "line": 13,
+          "column": 9,
+          "feature": "real"
+        },
+        {
+          "code": "MP007",
+          "line": 31,
+          "column": 52,
+          "feature": "180.0"
+        },
+        {
+          "code": "MP007",
+          "line": 31,
+          "column": 69,
+          "feature": "180.0"
+        },
+        {
+          "code": "MP008",
+          "line": 124,
+          "column": 53,
+          "feature": "integer"
+        }
+      ],
+      "sampleLimitPerCode": 3,
+      "integerByteCalls": 0
+    },
+    {
+      "path": "uIdentity.mpas",
+      "sha256": "1c8653789e9aab4618bd7bb58546e156194e2c1769144eff112b7b09a3585faa",
+      "bytes": 6679,
+      "encoding": "cp1251",
+      "issueCounts": {
+        "MP001": 29,
+        "MP002": 8
+      },
+      "issues": [
+        {
+          "code": "MP001",
+          "line": 4,
+          "column": 32,
+          "feature": "string"
+        },
+        {
+          "code": "MP001",
+          "line": 4,
+          "column": 58,
+          "feature": "string"
+        },
+        {
+          "code": "MP002",
+          "line": 4,
+          "column": 71,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP002",
+          "line": 6,
+          "column": 29,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP002",
+          "line": 15,
+          "column": 44,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP001",
+          "line": 98,
+          "column": 38,
+          "feature": "string"
+        }
+      ],
+      "sampleLimitPerCode": 3,
+      "integerByteCalls": 1
+    },
+    {
+      "path": "uLinkDiag.mpas",
+      "sha256": "e17fc22fce1a0a3e52bd918b76c6e7738d9cc29ec76d1baf2efbe45eb92ad1cf",
+      "bytes": 2258,
+      "encoding": "cp1251",
+      "issueCounts": {
+        "MP001": 4
+      },
+      "issues": [
+        {
+          "code": "MP001",
+          "line": 59,
+          "column": 13,
+          "feature": "literal"
+        },
+        {
+          "code": "MP001",
+          "line": 59,
+          "column": 28,
+          "feature": "literal"
+        },
+        {
+          "code": "MP001",
+          "line": 59,
+          "column": 43,
+          "feature": "literal"
+        }
+      ],
+      "sampleLimitPerCode": 3,
+      "integerByteCalls": 1
+    },
+    {
+      "path": "uMagic.mpas",
+      "sha256": "12bd394c65398878dda9e83e64acc8f6553f7391892cbe20d10a6b1e36b0f473",
+      "bytes": 2169,
+      "encoding": "cp1251",
+      "issueCounts": {},
+      "issues": [],
+      "sampleLimitPerCode": 3,
+      "integerByteCalls": 0
+    },
+    {
+      "path": "uParameterRead.mpas",
+      "sha256": "e6d42a6528dacb760ad7870c2d5ef5bac958f16cc27cc966733f650847221398",
+      "bytes": 8695,
+      "encoding": "cp1251",
+      "issueCounts": {
+        "MP002": 3
+      },
+      "issues": [
+        {
+          "code": "MP002",
+          "line": 13,
+          "column": 33,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP002",
+          "line": 15,
+          "column": 66,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP002",
+          "line": 144,
+          "column": 66,
+          "feature": "boolean"
+        }
+      ],
+      "sampleLimitPerCode": 3,
+      "integerByteCalls": 0
+    },
+    {
+      "path": "uParameterRecords.mpas",
+      "sha256": "1c7fa515dc6a43e60ad44c9a80ab74d8fea55e8d416f46531b21e2dbe1d33c1f",
+      "bytes": 2445,
+      "encoding": "cp1251",
+      "issueCounts": {},
+      "issues": [],
+      "sampleLimitPerCode": 3,
+      "integerByteCalls": 0
+    },
+    {
+      "path": "USART/uCRSFDecodeLUT.mpas",
+      "sha256": "03f30ff91a0e9f9a6a1f9de2390e24e34c683731ed93ba469a27ce2c7982bcf6",
+      "bytes": 10857,
+      "encoding": "cp1251",
+      "issueCounts": {},
+      "issues": [],
+      "sampleLimitPerCode": 3,
+      "integerByteCalls": 0
+    },
+    {
+      "path": "USART/uELRSTBS.mpas",
+      "sha256": "0c35c7485df1b025cb86cb08d10b961b54c72d709cea7f98ade2dd29740e45c6",
+      "bytes": 80971,
+      "encoding": "cp1251",
+      "issueCounts": {
+        "MP002": 39,
+        "MP008": 32,
+        "MP001": 136,
+        "MP011": 26,
+        "MP007": 23
+      },
+      "issues": [
+        {
+          "code": "MP002",
+          "line": 73,
+          "column": 25,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP002",
+          "line": 77,
+          "column": 25,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP008",
+          "line": 81,
+          "column": 25,
+          "feature": "integer"
+        },
+        {
+          "code": "MP008",
+          "line": 87,
+          "column": 25,
+          "feature": "integer"
+        },
+        {
+          "code": "MP002",
+          "line": 89,
+          "column": 25,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP008",
+          "line": 90,
+          "column": 25,
+          "feature": "integer"
+        },
+        {
+          "code": "MP001",
+          "line": 104,
+          "column": 25,
+          "feature": "string"
+        },
+        {
+          "code": "MP011",
+          "line": 319,
+          "column": 1,
+          "feature": "directive"
+        },
+        {
+          "code": "MP011",
+          "line": 321,
+          "column": 1,
+          "feature": "directive"
+        },
+        {
+          "code": "MP007",
+          "line": 362,
+          "column": 17,
+          "feature": "real"
+        },
+        {
+          "code": "MP007",
+          "line": 375,
+          "column": 46,
+          "feature": "10000000.0"
+        },
+        {
+          "code": "MP007",
+          "line": 376,
+          "column": 48,
+          "feature": "10000000.0"
+        },
+        {
+          "code": "MP011",
+          "line": 1080,
+          "column": 1,
+          "feature": "directive"
+        },
+        {
+          "code": "MP001",
+          "line": 1270,
+          "column": 51,
+          "feature": "literal"
+        },
+        {
+          "code": "MP001",
+          "line": 1619,
+          "column": 47,
+          "feature": "literal"
+        }
+      ],
+      "sampleLimitPerCode": 3,
+      "integerByteCalls": 0
+    },
+    {
+      "path": "USART/uUART4DMA.mpas",
+      "sha256": "d5cf3b1fa6371224c0f7b5541cc5a133ad8ce6445abcdfe1f1ec8ebdbf11ac49",
+      "bytes": 7780,
+      "encoding": "cp1251",
+      "issueCounts": {
+        "MP011": 17,
+        "MP003": 2,
+        "MP006": 1,
+        "MP002": 2,
+        "MP004": 4
+      },
+      "issues": [
+        {
+          "code": "MP011",
+          "line": 8,
+          "column": 1,
+          "feature": "directive"
+        },
+        {
+          "code": "MP011",
+          "line": 10,
+          "column": 1,
+          "feature": "directive"
+        },
+        {
+          "code": "MP011",
+          "line": 12,
+          "column": 1,
+          "feature": "directive"
+        },
+        {
+          "code": "MP003",
+          "line": 17,
+          "column": 36,
+          "feature": "sbit"
+        },
+        {
+          "code": "MP006",
+          "line": 17,
+          "column": 41,
+          "feature": "at"
+        },
+        {
+          "code": "MP003",
+          "line": 17,
+          "column": 56,
+          "feature": "B2"
+        },
+        {
+          "code": "MP002",
+          "line": 23,
+          "column": 20,
+          "feature": "Boolean"
+        },
+        {
+          "code": "MP002",
+          "line": 38,
+          "column": 22,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP004",
+          "line": 46,
+          "column": 24,
+          "feature": "iv"
+        },
+        {
+          "code": "MP004",
+          "line": 46,
+          "column": 42,
+          "feature": "ics"
+        },
+        {
+          "code": "MP004",
+          "line": 77,
+          "column": 34,
+          "feature": "iv"
+        }
+      ],
+      "sampleLimitPerCode": 3,
+      "integerByteCalls": 0
+    },
+    {
+      "path": "USART/uUART7DMA.mpas",
+      "sha256": "c0d8a0c79cce65f77f60dd0184c1c915c23f5000d5333b410873e8d822326ad8",
+      "bytes": 7071,
+      "encoding": "cp1251",
+      "issueCounts": {
+        "MP003": 2,
+        "MP006": 1,
+        "MP002": 2,
+        "MP004": 4,
+        "MP011": 2
+      },
+      "issues": [
+        {
+          "code": "MP003",
+          "line": 13,
+          "column": 36,
+          "feature": "sbit"
+        },
+        {
+          "code": "MP006",
+          "line": 13,
+          "column": 41,
+          "feature": "at"
+        },
+        {
+          "code": "MP003",
+          "line": 13,
+          "column": 56,
+          "feature": "B2"
+        },
+        {
+          "code": "MP002",
+          "line": 19,
+          "column": 20,
+          "feature": "Boolean"
+        },
+        {
+          "code": "MP002",
+          "line": 34,
+          "column": 22,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP004",
+          "line": 42,
+          "column": 24,
+          "feature": "iv"
+        },
+        {
+          "code": "MP004",
+          "line": 42,
+          "column": 42,
+          "feature": "ics"
+        },
+        {
+          "code": "MP004",
+          "line": 68,
+          "column": 34,
+          "feature": "iv"
+        },
+        {
+          "code": "MP011",
+          "line": 219,
+          "column": 1,
+          "feature": "directive"
+        },
+        {
+          "code": "MP011",
+          "line": 221,
+          "column": 1,
+          "feature": "directive"
+        }
+      ],
+      "sampleLimitPerCode": 3,
+      "integerByteCalls": 0
+    },
+    {
+      "path": "USART/uUSART1DMA.mpas",
+      "sha256": "5ad26706d72961010340514b619decef8de2963b19a077d418bed4577a1f219b",
+      "bytes": 7886,
+      "encoding": "cp1251",
+      "issueCounts": {
+        "MP003": 2,
+        "MP006": 1,
+        "MP002": 1,
+        "MP004": 4,
+        "MP011": 2
+      },
+      "issues": [
+        {
+          "code": "MP003",
+          "line": 18,
+          "column": 37,
+          "feature": "sbit"
+        },
+        {
+          "code": "MP006",
+          "line": 18,
+          "column": 42,
+          "feature": "at"
+        },
+        {
+          "code": "MP003",
+          "line": 18,
+          "column": 57,
+          "feature": "B2"
+        },
+        {
+          "code": "MP002",
+          "line": 24,
+          "column": 21,
+          "feature": "Boolean"
+        },
+        {
+          "code": "MP004",
+          "line": 41,
+          "column": 25,
+          "feature": "iv"
+        },
+        {
+          "code": "MP004",
+          "line": 41,
+          "column": 44,
+          "feature": "ics"
+        },
+        {
+          "code": "MP004",
+          "line": 69,
+          "column": 28,
+          "feature": "iv"
+        },
+        {
+          "code": "MP011",
+          "line": 204,
+          "column": 1,
+          "feature": "directive"
+        },
+        {
+          "code": "MP011",
+          "line": 206,
+          "column": 1,
+          "feature": "directive"
+        }
+      ],
+      "sampleLimitPerCode": 3,
+      "integerByteCalls": 0
+    },
+    {
+      "path": "USART/uUSART2DMA.mpas",
+      "sha256": "8feefa85f6ca3104463bea540e26d6ea79c7f823cd0c0891266c4577cfc276ef",
+      "bytes": 12626,
+      "encoding": "cp1251",
+      "issueCounts": {
+        "MP011": 26,
+        "MP003": 2,
+        "MP006": 1,
+        "MP002": 1,
+        "MP004": 6
+      },
+      "issues": [
+        {
+          "code": "MP011",
+          "line": 8,
+          "column": 1,
+          "feature": "directive"
+        },
+        {
+          "code": "MP011",
+          "line": 10,
+          "column": 1,
+          "feature": "directive"
+        },
+        {
+          "code": "MP011",
+          "line": 12,
+          "column": 1,
+          "feature": "directive"
+        },
+        {
+          "code": "MP003",
+          "line": 22,
+          "column": 37,
+          "feature": "sbit"
+        },
+        {
+          "code": "MP006",
+          "line": 22,
+          "column": 42,
+          "feature": "at"
+        },
+        {
+          "code": "MP003",
+          "line": 22,
+          "column": 57,
+          "feature": "B2"
+        },
+        {
+          "code": "MP002",
+          "line": 28,
+          "column": 21,
+          "feature": "Boolean"
+        },
+        {
+          "code": "MP004",
+          "line": 66,
+          "column": 28,
+          "feature": "iv"
+        },
+        {
+          "code": "MP004",
+          "line": 66,
+          "column": 49,
+          "feature": "ics"
+        },
+        {
+          "code": "MP004",
+          "line": 84,
+          "column": 25,
+          "feature": "iv"
+        }
+      ],
+      "sampleLimitPerCode": 3,
+      "integerByteCalls": 0
+    },
+    {
+      "path": "USART/uUSART3DMA.mpas",
+      "sha256": "38a1b55f98ddfaf0d5b36334aae88d7d61c45bbc3f50ac3bd05457566e6f1f11",
+      "bytes": 8659,
+      "encoding": "cp1251",
+      "issueCounts": {
+        "MP003": 2,
+        "MP006": 1,
+        "MP002": 1,
+        "MP004": 4,
+        "MP011": 2
+      },
+      "issues": [
+        {
+          "code": "MP003",
+          "line": 17,
+          "column": 31,
+          "feature": "sbit"
+        },
+        {
+          "code": "MP006",
+          "line": 17,
+          "column": 36,
+          "feature": "at"
+        },
+        {
+          "code": "MP003",
+          "line": 17,
+          "column": 51,
+          "feature": "B2"
+        },
+        {
+          "code": "MP002",
+          "line": 23,
+          "column": 21,
+          "feature": "Boolean"
+        },
+        {
+          "code": "MP004",
+          "line": 41,
+          "column": 25,
+          "feature": "iv"
+        },
+        {
+          "code": "MP004",
+          "line": 41,
+          "column": 44,
+          "feature": "ics"
+        },
+        {
+          "code": "MP004",
+          "line": 69,
+          "column": 28,
+          "feature": "iv"
+        },
+        {
+          "code": "MP011",
+          "line": 222,
+          "column": 1,
+          "feature": "directive"
+        },
+        {
+          "code": "MP011",
+          "line": 224,
+          "column": 1,
+          "feature": "directive"
+        }
+      ],
+      "sampleLimitPerCode": 3,
+      "integerByteCalls": 0
+    },
+    {
+      "path": "USART/uUSART6DMA.mpas",
+      "sha256": "caf3991a5f90e6fd0133f0c0c0b4375f6fdc131b0c8d332345b554f48532b62c",
+      "bytes": 8947,
+      "encoding": "cp1251",
+      "issueCounts": {
+        "MP003": 2,
+        "MP006": 1,
+        "MP002": 1,
+        "MP004": 4
+      },
+      "issues": [
+        {
+          "code": "MP003",
+          "line": 27,
+          "column": 37,
+          "feature": "sbit"
+        },
+        {
+          "code": "MP006",
+          "line": 27,
+          "column": 42,
+          "feature": "at"
+        },
+        {
+          "code": "MP003",
+          "line": 27,
+          "column": 57,
+          "feature": "B2"
+        },
+        {
+          "code": "MP002",
+          "line": 33,
+          "column": 21,
+          "feature": "Boolean"
+        },
+        {
+          "code": "MP004",
+          "line": 50,
+          "column": 25,
+          "feature": "iv"
+        },
+        {
+          "code": "MP004",
+          "line": 50,
+          "column": 44,
+          "feature": "ics"
+        },
+        {
+          "code": "MP004",
+          "line": 78,
+          "column": 28,
+          "feature": "iv"
+        }
+      ],
+      "sampleLimitPerCode": 3,
+      "integerByteCalls": 0
+    },
+    {
+      "path": "uSystemInit.mpas",
+      "sha256": "e902076c640039055968c7dec24385f8775d61be609acf63ca967781bc6fbca1",
+      "bytes": 3099,
+      "encoding": "cp1251",
+      "issueCounts": {
+        "MP006": 1
+      },
+      "issues": [
+        {
+          "code": "MP006",
+          "line": 14,
+          "column": 33,
+          "feature": "absolute"
+        }
+      ],
+      "sampleLimitPerCode": 3,
+      "integerByteCalls": 0
+    },
+    {
+      "path": "uUnityBridge.mpas",
+      "sha256": "e00e6c101c33f00f100f7e5cbd71cbe0d24b9f1005d3617a245465941516d184",
+      "bytes": 12076,
+      "encoding": "cp1251",
+      "issueCounts": {
+        "MP011": 7,
+        "MP002": 5,
+        "MP007": 13,
+        "MP008": 1
+      },
+      "issues": [
+        {
+          "code": "MP011",
+          "line": 5,
+          "column": 1,
+          "feature": "directive"
+        },
+        {
+          "code": "MP002",
+          "line": 13,
+          "column": 74,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP002",
+          "line": 14,
+          "column": 64,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP002",
+          "line": 18,
+          "column": 74,
+          "feature": "boolean"
+        },
+        {
+          "code": "MP007",
+          "line": 21,
+          "column": 30,
+          "feature": "real"
+        },
+        {
+          "code": "MP007",
+          "line": 25,
+          "column": 25,
+          "feature": "real"
+        },
+        {
+          "code": "MP011",
+          "line": 37,
+          "column": 1,
+          "feature": "directive"
+        },
+        {
+          "code": "MP011",
+          "line": 40,
+          "column": 1,
+          "feature": "directive"
+        },
+        {
+          "code": "MP007",
+          "line": 168,
+          "column": 41,
+          "feature": "real"
+        },
+        {
+          "code": "MP008",
+          "line": 168,
+          "column": 79,
+          "feature": "integer"
+        }
+      ],
+      "sampleLimitPerCode": 3,
+      "integerByteCalls": 0
+    }
+  ],
+  "paths": [
+    ".\\USART\\",
+    ".\\Timers\\",
+    ".\\I2C\\",
+    ".\\Libs\\",
+    ".\\BNO055\\",
+    ".\\GPS\\",
+    ".\\MSPBetaflight\\",
+    ".\\SDCard\\",
+    ".\\Flash\\",
+    ".\\ControlRC\\",
+    ".\\BNO\\",
+    ".\\BNO085\\"
+  ],
+  "definesFiles": [
+    "directive.pld"
+  ],
+  "libraries": [
+    "UART",
+    "String",
+    "Conversions",
+    "I2C",
+    "Trigon",
+    "C_Type",
+    "SPI"
+  ],
+  "snapshot": "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\RoketPas-final-stage1",
+  "missing": [],
+  "externalPathsNotCopied": [],
+  "note": "Lexical inventory, not a proof of complete project compatibility.",
+  "sourceFiles": 59,
+  "featureOccurrences": {
+    "MP002": 579,
+    "MP011": 260,
+    "MP008": 155,
+    "MP007": 1761,
+    "MP004": 30,
+    "MP003": 86,
+    "MP006": 62,
+    "MP005": 26,
+    "MP001": 3016,
+    "MP009": 1
+  }
+}

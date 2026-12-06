@@ -1,0 +1,224 @@
+"""Token-aware, deliberately bounded mikroPascal-to-FPC adapter.
+
+No regex rewriting inside comments or literals. Unsupported storage/interrupt
+semantics are rejected before invoking FPC. This is not a full mikroPascal parser.
+"""
+from dataclasses import dataclass
+from bisect import bisect_right
+import re
+
+
+@dataclass(frozen=True)
+class Token:
+    kind: str
+    text: str
+    start: int
+    end: int
+    line: int
+    column: int
+
+
+class CompatibilityError(ValueError):
+    def __init__(self, path, token, code, message):
+        self.code = code
+        self.line = token.line
+        self.column = token.column
+        super().__init__(f'{path}({token.line},{token.column}) Error: {code}: {message}')
+
+
+def tokenize(source, path='<source>'):
+    tokens = []
+    i = 0
+    line = column = 1
+    while i < len(source):
+        start, row, col = i, line, column
+        ch = source[i]
+        if ch.isspace():
+            i += 1
+            while i < len(source) and source[i].isspace(): i += 1
+            kind = 'space'
+        elif source.startswith('//', i):
+            end = source.find('\n', i)
+            i = len(source) if end < 0 else end
+            kind = 'comment'
+        elif ch == '{' or source.startswith('(*', i):
+            opener, closer = ('{', '}') if ch == '{' else ('(*', '*)')
+            end = source.find(closer, i + len(opener))
+            if end < 0:
+                raise CompatibilityError(path, Token('', '', start, start, row, col),
+                                         'LEX001', 'Unterminated comment')
+            i = end + len(closer)
+            kind = 'directive' if source[start+len(opener):].startswith('$') else 'comment'
+        elif ch == "'":
+            i += 1
+            while i < len(source):
+                if source[i] in '\r\n': break
+                if source[i] == "'":
+                    i += 1
+                    if i < len(source) and source[i] == "'": i += 1
+                    else: break
+                else: i += 1
+            else:
+                raise CompatibilityError(path, Token('', '', start, start, row, col),
+                                         'LEX002', 'Unterminated literal')
+            if i <= start+1 or source[i-1] != "'":
+                raise CompatibilityError(path, Token('', '', start, start, row, col),
+                                         'LEX002', 'Unterminated literal')
+            kind = 'literal'
+        elif ch.isascii() and (ch.isalpha() or ch == '_'):
+            i += 1
+            while i < len(source) and source[i].isascii() and (source[i].isalnum() or source[i] == '_'): i += 1
+            kind = 'id'
+        elif source[i:i+2].lower() == '0x' or ch == '$':
+            i += 2 if ch == '0' else 1
+            digits = i
+            while i < len(source) and source[i] in '0123456789abcdefABCDEF': i += 1
+            if i == digits:
+                raise CompatibilityError(path, Token('', '', start, start, row, col),
+                                         'LEX003', 'Hex literal has no digits')
+            kind = 'hex'
+        elif ch.isdigit():
+            i += 1
+            while i < len(source) and source[i].isdigit(): i += 1
+            kind = 'number'
+            if i+1 < len(source) and source[i] == '.' and source[i+1].isdigit():
+                kind = 'real_number'
+                i += 1
+                while i < len(source) and source[i].isdigit(): i += 1
+            if i < len(source) and source[i] in 'eE':
+                kind = 'real_number'
+                i += 1
+                if i < len(source) and source[i] in '+-': i += 1
+                while i < len(source) and source[i].isdigit(): i += 1
+        else:
+            i += 1
+            if source[start:i+1] in (':=', '<=', '>=', '<>', '..'): i += 1
+            kind = 'symbol'
+        text = source[start:i]
+        tokens.append(Token(kind, text, start, i, row, col))
+        count = text.count('\n')
+        if count:
+            line += count
+            column = len(text.rsplit('\n', 1)[1]) + 1
+        else: column += len(text)
+    return tokens
+
+
+BLOCKED = {
+    'string': ('MP001', 'mikroPascal zero-based string storage is not implemented'),
+    'boolean': ('MP002', '4-byte Boolean semantics/layout require a dedicated implementation'),
+    'sbit': ('MP003', 'sbit register access is not implemented'),
+    'iv': ('MP004', 'Interrupt vector binding is not implemented'),
+    'ics': ('MP004', 'Interrupt context policy is not implemented'),
+    'volatile': ('MP005', 'Volatile register access must not be discarded'),
+    'sfr': ('MP005', 'Special-function register access must not be discarded'),
+    'absolute': ('MP006', 'Fixed-address placement requires the target memory profile'),
+    'at': ('MP006', 'Fixed-address/bit placement is not implemented'),
+    'org': ('MP006', 'Code/data placement is not implemented'),
+    'real': ('MP007', 'Legacy floating-point semantics are not implemented'),
+    'single': ('MP007', 'Legacy floating-point semantics are not implemented'),
+    'double': ('MP007', 'Legacy floating-point semantics are not implemented'),
+    'extended': ('MP007', 'Legacy floating-point semantics are not implemented'),
+    'integer': ('MP008', 'Use explicit-width types in the initial subset'),
+    'int64': ('MP008', '64-bit legacy semantics are not implemented'),
+    'qword': ('MP008', '64-bit legacy semantics are not implemented'),
+    'asm': ('MP009', 'Legacy inline assembler is not implemented'),
+    'code': ('MP010', 'Legacy storage qualifiers are not implemented'),
+    'data': ('MP010', 'Legacy storage qualifiers are not implemented'),
+    'idata': ('MP010', 'Legacy storage qualifiers are not implemented'),
+}
+BYTE_FUNCTIONS = {'lo': 'MikroLo32', 'hi': 'MikroHi32',
+                  'higher': 'MikroHigher32', 'highest': 'MikroHighest32'}
+
+
+def findings(tokens):
+    result = []
+    significant = [t for t in tokens if t.kind not in ('space', 'comment')]
+    for i, t in enumerate(significant):
+        key = t.text.lower()
+        if t.kind == 'id' and key in BLOCKED:
+            code, message = BLOCKED[key]
+            result.append((t, code, message))
+        elif t.kind == 'directive':
+            result.append((t, 'MP011', 'Compiler directives need an explicit import policy'))
+        elif t.kind == 'id' and re.fullmatch(r'b\d+', key) and i and significant[i-1].text == '.':
+            result.append((t, 'MP003', 'Register bit-field access is not implemented'))
+        elif t.kind == 'literal':
+            result.append((t, 'MP001', 'Literal/character encoding semantics are not implemented'))
+        elif t.kind == 'real_number' or t.text == '/':
+            result.append((t, 'MP007', 'Floating-point legacy expressions are not implemented'))
+    return result
+
+
+def translate(source, path='<source>'):
+    tokens = tokenize(source, path)
+    sig = [t for t in tokens if t.kind not in ('space', 'comment')]
+    issues = findings(tokens)
+    if issues:
+        t, code, message = issues[0]
+        raise CompatibilityError(path, t, code, message)
+    if len(sig) < 3 or sig[0].text.lower() not in ('program', 'unit') or sig[1].kind != 'id' or sig[2].text != ';':
+        raise CompatibilityError(path, sig[0] if sig else Token('', '', 0, 0, 1, 1),
+                                 'MP012', 'Expected program NAME; or unit NAME;')
+    for i, t in enumerate(sig):
+        if t.kind == 'id' and t.text.lower() in BYTE_FUNCTIONS:
+            if i == 0 or i+1 == len(sig) or sig[i+1].text != '(' or sig[i-1].text.lower() in ('.', 'function', 'procedure'):
+                raise CompatibilityError(path, t, 'MP013', 'Reserved byte-extraction name outside a direct call')
+    is_unit = sig[0].text.lower() == 'unit'
+    pos = 3
+    insertion = ' {$mode objfpc}{$H-}{$R-}{$Q-} '
+    if is_unit:
+        if len(sig) > pos and sig[pos].text.lower() == 'interface':
+            insertion = ''
+            edits = [(sig[2].end, sig[2].end, ' {$mode objfpc}{$H-}{$R-}{$Q-} ')]
+            pos += 1
+            anchor = sig[pos-1].end
+        else:
+            insertion += 'interface '
+            edits = []
+            anchor = sig[2].end
+        if not any(t.text.lower() == 'implementation' for t in sig):
+            raise CompatibilityError(path, sig[0], 'MP014', 'Unit requires implementation section')
+    else:
+        edits = []
+        anchor = sig[2].end
+    if len(sig) > pos and sig[pos].text.lower() == 'uses':
+        insertion += 'uses MikroCompat, '
+        # Replace only the keyword; preserve the existing unit list and comments.
+        edits.append((anchor, anchor, insertion.removesuffix('uses MikroCompat, ')))
+        edits.append((sig[pos].start, sig[pos].end, 'uses MikroCompat,'))
+    else:
+        edits.append((anchor, anchor, insertion + 'uses MikroCompat; '))
+    for t in sig:
+        if t.kind == 'hex' and t.text[:2].lower() == '0x':
+            edits.append((t.start, t.end, '$' + t.text[2:]))
+        elif t.kind == 'id' and t.text.lower() in BYTE_FUNCTIONS:
+            edits.append((t.start, t.end, BYTE_FUNCTIONS[t.text.lower()]))
+    result, spans, old, size = [], [], 0, 0
+    def append(text, start, end):
+        nonlocal size
+        if text:
+            result.append(text)
+            spans.append([size, size+len(text), start, end])
+            size += len(text)
+    for start, end, replacement in sorted(edits, key=lambda x: (x[0], x[1])):
+        if start < old: raise ValueError('Overlapping source edits')
+        append(source[old:start], old, start)
+        append(replacement, start, end)
+        old = end
+    append(source[old:], old, len(source))
+    generated = ''.join(result)
+    return generated, {'source': str(path), 'unit': sig[1].text, 'kind': sig[0].text.lower(),
+                       'spans': spans, 'original': source, 'generated': generated}
+
+
+def original_location(mapping, line, column):
+    generated = mapping['generated']
+    starts = [0] + [m.end() for m in re.finditer('\n', generated)]
+    offset = min(len(generated), starts[min(max(line-1, 0), len(starts)-1)] + max(column-1, 0))
+    spans = mapping['spans']
+    index = max(0, bisect_right([s[0] for s in spans], offset)-1)
+    gs, ge, os, oe = spans[index]
+    orig = os + min(offset-gs, oe-os) if ge-gs == oe-os else os
+    prefix = mapping['original'][:orig]
+    return prefix.count('\n')+1, len(prefix.rsplit('\n', 1)[-1])+1

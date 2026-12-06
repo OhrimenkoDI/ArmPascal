@@ -83,6 +83,9 @@ def build(cfg,profile):
     marker.unlink(missing_ok=True)
     log=out/'build.log'; log.write_text('',encoding='utf-8')
     name=cfg['name']; bin_dir=Path(tools(cfg)['armGnuBin'])
+    # A unit or failed build must never reuse a previous executable image.
+    for suffix in ('.elf','.hex','.bin'):
+        (out/(name+suffix)).unlink(missing_ok=True)
     def run(args):
         try: result=checked(args,out,log)
         except RuntimeError as e: raise RuntimeError(normalize_errors(str(e),cfg)) from e

@@ -47,3 +47,38 @@ python fpc-arm\test_demo.py
 
 Полная совместимость пока не реализована. H743, строки mikroPascal, обработчики
 прерываний, `sbit`, закрытые библиотеки и размещение DMA требуют отдельных этапов.
+
+## Первый слой совместимости
+
+Реализован исходный адаптер для ограниченного целочисленного подмножества
+mikroPascal. Он сохраняет исходные файлы и компилирует преобразованные копии.
+Описание границ поддержки: [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md).
+
+```bat
+python tests\run_compat.py
+python apc.py build tests\fixtures\CompatProbe.mpas --unit tests\fixtures\legacy\uCRSFDecodeLUT.mpas --output build\manual-probe --profile debug
+```
+
+Эта тестовая программа только для эмулятора. Она не предназначена для прошивки.
+Результат проверки: `reports/compat-tests.json`.
+
+Анализ старого проекта (снимок должен быть новым каталогом):
+
+```bat
+python apc.py inspect C:\Project\FlyLab\RoketPas\RoketPas.mppar --snapshot legacy-snapshots\RoketPas-new --report reports\compatibility-RoketPas-new.json
+```
+
+В `reports/compatibility-*.json` сохранены инвентаризации двух старых проектов.
+`legacy-snapshots/` исключён из Git; небольшие побайтовые тестовые образцы
+в `tests/fixtures/legacy/` входят в историю вместе с контрольными суммами.
+
+Рекомендуемый цикл:
+
+```bat
+python tests\run_compat.py
+git diff --check
+git add <файлы завершённого этапа>
+git commit -m "feat: описание проверенного изменения"
+```
+
+Коммит выполняется только после успешных тестов и просмотра изменений.

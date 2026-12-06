@@ -1,0 +1,114 @@
+"""ARM Pascal compatibility CLI: inspect or build the tested integer subset."""
+from pathlib import Path
+import argparse
+import importlib.util
+import json
+import re
+import sys
+from compat.frontend import translate, original_location
+from compat.project import inspect_project, read_source
+
+ROOT = Path(__file__).resolve().parent
+
+
+def backend():
+    spec = importlib.util.spec_from_file_location('arm_backend', ROOT/'vscode-arm-pascal/backend/arm_pascal.py')
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def build(main, units, output, profile):
+    inputs = [Path(p).resolve() for p in [main, *units]]
+    output = Path(output).resolve()
+    allowed = ROOT/'build'
+    if not output.is_relative_to(allowed) or output == allowed:
+        raise ValueError('Compatibility build output must be a subdirectory of this repository/build')
+    if any(p.is_relative_to(output) for p in inputs):
+        raise ValueError('Input files must not be in the output directory')
+    module = backend()
+    with module.project_lock(output):
+        return build_locked(inputs, output, profile, module)
+
+
+def build_locked(inputs, output, profile, module):
+    marker = output/'build-result.json'
+    marker.unlink(missing_ok=True)
+    generated = output/'generated'
+    maps = {}
+    translated = []
+    # Validate all inputs before publishing generated files.
+    for index, source in enumerate(inputs):
+        text, encoding = read_source(source)
+        code, mapping = translate(text, str(source))
+        expected = 'program' if index == 0 else 'unit'
+        if mapping['kind'] != expected:
+            raise ValueError(f'{source}: expected {expected}, found {mapping["kind"]}')
+        key = mapping['unit'].lower()
+        if key in maps: raise ValueError(f'Duplicate Pascal module: {key}')
+        dest = generated/(mapping['unit']+'.pas')
+        maps[key] = mapping
+        translated.append((dest, code, mapping))
+    generated.mkdir(parents=True, exist_ok=True)
+    # Only discard our generated Pascal/PPU files, never user sources.
+    for old in generated.glob('*.pas'): old.unlink()
+    for old in output.glob('*.ppu'): old.unlink()
+    for dest, code, mapping in translated:
+        dest.write_bytes(code.encode('utf-8'))
+        dest.with_suffix('.map.json').write_text(json.dumps(mapping, ensure_ascii=False), encoding='utf-8')
+    cfg = {'root': ROOT, 'name': translated[0][2]['unit'], 'source': translated[0][0],
+           'output': output, 'compiler': ROOT/'fpc-arm/source/compiler/ppcrossarm.exe',
+           'rtl': ROOT/'fpc-arm/source/rtl/units/arm-embedded', 'board': ROOT/'fpc-arm/board',
+           'unitPaths': [generated, ROOT/'compat/runtime']}
+    def remap(message):
+        def replace(match):
+            key = Path(match[1]).stem.lower()
+            if key not in maps: return match[0]
+            mapping = maps[key]
+            line, column = original_location(mapping, int(match[2]), int(match[3] or 1))
+            location = f'{line},{column}' if match[3] else str(line)
+            return f"{mapping['source']}({location})"
+        return re.sub(r'^([^\r\n(]+)\((\d+)(?:,(\d+))?\)', replace, message, flags=re.M)
+    try:
+        result = module.build(cfg, profile)
+    except RuntimeError as exc:
+        raise RuntimeError(remap(str(exc))) from exc
+    return result
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest='command', required=True)
+    inspect = commands.add_parser('inspect', help='Read/copy a legacy project without building it')
+    inspect.add_argument('project', type=Path)
+    inspect.add_argument('--snapshot', type=Path, required=True)
+    inspect.add_argument('--report', type=Path, required=True)
+    compile_cmd = commands.add_parser('build', help='Compile the experimental integer subset for STM32G030')
+    compile_cmd.add_argument('source', type=Path)
+    compile_cmd.add_argument('--unit', type=Path, action='append', default=[])
+    compile_cmd.add_argument('--output', type=Path, default=ROOT/'build/compat')
+    compile_cmd.add_argument('--profile', choices=['debug', 'release'], default='debug')
+    args = parser.parse_args(argv)
+    try:
+        if args.command == 'inspect':
+            snap = args.snapshot.resolve()
+            report_file = args.report.resolve()
+            if not snap.is_relative_to(ROOT/'legacy-snapshots'):
+                raise ValueError('Snapshots must be inside repository/legacy-snapshots')
+            if not report_file.is_relative_to(ROOT/'reports'):
+                raise ValueError('Reports must be inside repository/reports')
+            report = inspect_project(args.project, snap)
+            report_file.parent.mkdir(parents=True, exist_ok=True)
+            report_file.write_text(json.dumps(report, indent=2, ensure_ascii=False)+'\n', encoding='utf-8')
+            print(f"{report['project']}: {report['sourceFiles']} source files; target {report['target']}")
+        else:
+            result = build(args.source, args.unit, args.output, args.profile)
+            print(json.dumps(result, indent=2))
+    except (ValueError, RuntimeError, OSError) as exc:
+        print(str(exc), file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

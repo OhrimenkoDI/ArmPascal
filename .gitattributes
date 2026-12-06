@@ -4,7 +4,9 @@
 *.json text eol=lf
 *.pp text eol=crlf
 *.pas text eol=crlf
+*.mpas text eol=crlf
+*.patch text eol=lf
 *.s text eol=crlf
 *.cmd text eol=crlf
 # Legacy fixtures must remain byte-identical, including CP1251 and CRLF.
-tests/fixtures/legacy/** -text
+tests/fixtures/legacy/*.mpas -text -diff

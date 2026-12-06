@@ -1,0 +1,69 @@
+{
+  "status": "passed",
+  "hardwareTested": false,
+  "profiles": {
+    "debug": {
+      "status": "passed",
+      "legacyLutEntries": 2048,
+      "integerBytes": [
+        120,
+        86,
+        52,
+        18
+      ],
+      "typeSizes": [
+        1,
+        2,
+        4,
+        2,
+        4
+      ],
+      "wrapDelta": 512,
+      "crc32": "0xcbf43926",
+      "mmioReadWidths": [
+        4
+      ],
+      "elapsedSeconds": 0.009999999776482582
+    },
+    "release": {
+      "status": "passed",
+      "legacyLutEntries": 2048,
+      "integerBytes": [
+        120,
+        86,
+        52,
+        18
+      ],
+      "typeSizes": [
+        1,
+        2,
+        4,
+        2,
+        4
+      ],
+      "wrapDelta": 512,
+      "crc32": "0xcbf43926",
+      "mmioReadWidths": [
+        4
+      ],
+      "elapsedSeconds": 0.009999999776482582
+    }
+  },
+  "limitations": [
+    "Integer-only source adapter, not full mikroPascal compatibility",
+    "H743 peripheral/cache/DMA behaviour not emulated"
+  ],
+  "frontendTests": 12,
+  "staleBuildMarkerRejection": "passed",
+  "rejectedUnsupportedModules": {
+    "uTicks.mpas": {
+      "code": "MP006",
+      "line": 26
+    },
+    "uCRC32.mpas": {
+      "code": "MP001",
+      "line": 4
+    }
+  },
+  "sourceDiagnostics": "passed"
+}

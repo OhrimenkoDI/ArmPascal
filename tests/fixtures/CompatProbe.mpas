@@ -1,0 +1,47 @@
+program CompatProbe;
+uses uCRSFDecodeLUT;
+
+var
+  Results: array[0..15] of dword;
+  Value, Previous, NowValue, Elapsed: dword;
+  Crc: dword;
+  I, J: word;
+  Bytes: array[0..8] of byte;
+
+procedure ProbeDone;
+begin
+  Write32(0x40021080, 0x600D0002); { Emulator marker; this probe is never flashed. }
+end;
+
+begin
+  Value := 0x12345678;
+  Results[0] := Lo(Value);
+  Results[1] := Hi(Value);
+  Results[2] := Higher(Value);
+  Results[3] := Highest(Value);
+  Results[4] := SizeOf(byte);
+  Results[5] := SizeOf(word);
+  Results[6] := SizeOf(dword);
+  Results[7] := SizeOf(smallint);
+  Results[8] := SizeOf(longint);
+  Previous := 0xFFFFFF00;
+  NowValue := 0x00000100;
+  Elapsed := NowValue - Previous;
+  Results[9] := Elapsed;
+  for I := 0 to 8 do Bytes[I] := 49 + I;
+  Crc := 0xFFFFFFFF;
+  for I := 0 to 8 do
+  begin
+    Crc := Crc xor Bytes[I];
+    for J := 0 to 7 do
+      if (Crc and 1) <> 0 then Crc := (Crc shr 1) xor 0xEDB88320
+      else Crc := Crc shr 1;
+  end;
+  Results[10] := Crc xor 0xFFFFFFFF;
+  Crc := 0;
+  for I := 0 to 2047 do Crc := Crc + dword(I) * CRSFToData10LUT[I];
+  Results[12] := Crc;
+  Results[11] := 0x600D0001;
+  ProbeDone;
+  while True do;
+end.
