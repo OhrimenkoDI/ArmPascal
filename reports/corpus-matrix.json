@@ -283,7 +283,7 @@
               "code": "MP016",
               "line": 100,
               "column": 41,
-              "diagnostic": "<snapshot>\\Ethernet\\Drv_Ethernet.mpas(100,41) Error: MP016: Strings in modules containing records/objects need a full scope/type checker"
+              "diagnostic": "<snapshot>\\Ethernet\\Drv_Ethernet.mpas(100,41) Error: MP016: String aliases, return types and compound string types are not supported"
             },
             {
               "path": "Ethernet/HAL_Ethernet.mpas",
@@ -354,7 +354,7 @@
               "code": "MP016",
               "line": 2635,
               "column": 52,
-              "diagnostic": "<snapshot>\\Ethernet\\HAL_STM32F7xx.mpas(2635,52) Error: MP016: Strings in modules containing records/objects need a full scope/type checker"
+              "diagnostic": "<snapshot>\\Ethernet\\HAL_STM32F7xx.mpas(2635,52) Error: MP016: Only unsized var string parameters are supported"
             },
             {
               "path": "Ethernet/uEtherFun.mpas",
@@ -388,7 +388,7 @@
               "code": "MP016",
               "line": 7,
               "column": 12,
-              "diagnostic": "<snapshot>\\Ethernet\\uEtherFun.mpas(7,12) Error: MP016: Strings in modules containing records/objects need a full scope/type checker"
+              "diagnostic": "<snapshot>\\Ethernet\\uEtherFun.mpas(7,12) Error: MP016: String record fields need typed field access and are not supported yet"
             },
             {
               "path": "Ethernet/uEthetConstTypeVar.mpas",
@@ -637,7 +637,7 @@
               "code": "MP016",
               "line": 54,
               "column": 14,
-              "diagnostic": "<snapshot>\\Model\\uMasterModel.mpas(54,14) Error: MP016: Strings in modules containing records/objects need a full scope/type checker"
+              "diagnostic": "<snapshot>\\Model\\uMasterModel.mpas(54,14) Error: MP016: String aliases, return types and compound string types are not supported"
             },
             {
               "path": "Model/uModelData.mpas",
@@ -1223,9 +1223,9 @@
               },
               "frontend": "rejected",
               "code": "MP016",
-              "line": 171,
-              "column": 33,
-              "diagnostic": "<snapshot>\\VarConst\\uMainVar.mpas(171,33) Error: MP016: Strings in modules containing records/objects need a full scope/type checker"
+              "line": 278,
+              "column": 20,
+              "diagnostic": "<snapshot>\\VarConst\\uMainVar.mpas(278,20) Error: MP016: Imported string variables must be accessed through a supported var string routine"
             },
             {
               "path": "VarConst/uVartTimers.mpas",
@@ -1733,7 +1733,7 @@
               "code": "MP016",
               "line": 6,
               "column": 12,
-              "diagnostic": "<snapshot>\\Dev1585 (версия от 29.09.2024 21-46-54).mpas(6,12) Error: MP016: Strings in modules containing records/objects need a full scope/type checker"
+              "diagnostic": "<snapshot>\\Dev1585 (версия от 29.09.2024 21-46-54).mpas(6,12) Error: MP016: Only direct string variable declarations are supported"
             },
             {
               "path": "Dev1585.mpas",
@@ -1766,7 +1766,7 @@
               "code": "MP016",
               "line": 6,
               "column": 12,
-              "diagnostic": "<snapshot>\\Dev1585.mpas(6,12) Error: MP016: Strings in modules containing records/objects need a full scope/type checker"
+              "diagnostic": "<snapshot>\\Dev1585.mpas(6,12) Error: MP016: Only direct string variable declarations are supported"
             },
             {
               "path": "F401.mpas",
@@ -1849,10 +1849,10 @@
                 "MP006": 3
               },
               "frontend": "rejected",
-              "code": "MP016",
-              "line": 249,
-              "column": 24,
-              "diagnostic": "<snapshot>\\uADXL345Soft.mpas(249,24) Error: MP016: Strings in modules containing records/objects need a full scope/type checker"
+              "code": "MP003",
+              "line": 244,
+              "column": 10,
+              "diagnostic": "<snapshot>\\uADXL345Soft.mpas(244,10) Error: MP003: sbit register access is not implemented"
             },
             {
               "path": "uHX711.mpas",
@@ -1973,10 +1973,10 @@
                 "MP004": 2
               },
               "frontend": "rejected",
-              "code": "MP016",
-              "line": 37,
-              "column": 17,
-              "diagnostic": "<snapshot>\\uTimer401.mpas(37,17) Error: MP016: Strings in modules containing records/objects need a full scope/type checker"
+              "code": "MP004",
+              "line": 93,
+              "column": 31,
+              "diagnostic": "<snapshot>\\uTimer401.mpas(93,31) Error: MP004: Interrupt vector binding is not implemented"
             },
             {
               "path": "uTiming.mpas",
@@ -2070,9 +2070,9 @@
           "sourceModules": 12,
           "frontendAccepted": 3,
           "firstDiagnosticCounts": {
-            "MP004": 2,
-            "MP016": 5,
-            "MP003": 2
+            "MP004": 3,
+            "MP016": 3,
+            "MP003": 3
           }
         }
       ],
@@ -2264,7 +2264,7 @@
               "code": "MP016",
               "line": 101,
               "column": 41,
-              "diagnostic": "<snapshot>\\Ethernet\\Drv_Ethernet.mpas(101,41) Error: MP016: Strings in modules containing records/objects need a full scope/type checker"
+              "diagnostic": "<snapshot>\\Ethernet\\Drv_Ethernet.mpas(101,41) Error: MP016: String aliases, return types and compound string types are not supported"
             },
             {
               "path": "Ethernet/HAL_Ethernet.mpas",
@@ -2335,7 +2335,7 @@
               "code": "MP016",
               "line": 2635,
               "column": 52,
-              "diagnostic": "<snapshot>\\Ethernet\\HAL_STM32F7xx.mpas(2635,52) Error: MP016: Strings in modules containing records/objects need a full scope/type checker"
+              "diagnostic": "<snapshot>\\Ethernet\\HAL_STM32F7xx.mpas(2635,52) Error: MP016: Only unsized var string parameters are supported"
             },
             {
               "path": "Ethernet/uEtherFun.mpas",
@@ -2368,7 +2368,7 @@
               "code": "MP016",
               "line": 7,
               "column": 12,
-              "diagnostic": "<snapshot>\\Ethernet\\uEtherFun.mpas(7,12) Error: MP016: Strings in modules containing records/objects need a full scope/type checker"
+              "diagnostic": "<snapshot>\\Ethernet\\uEtherFun.mpas(7,12) Error: MP016: String record fields need typed field access and are not supported yet"
             },
             {
               "path": "Ethernet/uEtherLidarDATA.mpas",
@@ -2399,7 +2399,7 @@
               "code": "MP016",
               "line": 88,
               "column": 13,
-              "diagnostic": "<snapshot>\\Ethernet\\uEtherLidarDATA.mpas(88,13) Error: MP016: Strings in modules containing records/objects need a full scope/type checker"
+              "diagnostic": "<snapshot>\\Ethernet\\uEtherLidarDATA.mpas(88,13) Error: MP016: String storage requires a decimal constant capacity: string[N]"
             },
             {
               "path": "Ethernet/uEthetConstTypeVar.mpas",
@@ -2618,9 +2618,9 @@
               },
               "frontend": "rejected",
               "code": "MP016",
-              "line": 20,
-              "column": 12,
-              "diagnostic": "<snapshot>\\Mitsubishi\\uMitsubishi.mpas(20,12) Error: MP016: Strings in modules containing records/objects need a full scope/type checker"
+              "line": 266,
+              "column": 30,
+              "diagnostic": "<snapshot>\\Mitsubishi\\uMitsubishi.mpas(266,30) Error: MP016: String record fields need typed field access and are not supported yet"
             },
             {
               "path": "Navi/uDriveFunMit.mpas",
@@ -2712,11 +2712,9 @@
                 "includes": []
               },
               "lexicalOccurrences": {},
-              "frontend": "rejected",
-              "code": "MP016",
-              "line": 138,
-              "column": 34,
-              "diagnostic": "<snapshot>\\Navi\\uLighthouse.mpas(138,34) Error: MP016: Strings in modules containing records/objects need a full scope/type checker"
+              "frontend": "accepted",
+              "module": "uLighthouse",
+              "kind": "unit"
             },
             {
               "path": "Navi/uNaviCam.mpas",
@@ -2809,9 +2807,9 @@
               },
               "frontend": "rejected",
               "code": "MP016",
-              "line": 62,
-              "column": 30,
-              "diagnostic": "<snapshot>\\Navi\\uTrack.mpas(62,30) Error: MP016: Strings in modules containing records/objects need a full scope/type checker"
+              "line": 769,
+              "column": 11,
+              "diagnostic": "<snapshot>\\Navi\\uTrack.mpas(769,11) Error: MP016: Imported string variables must be accessed through a supported var string routine"
             },
             {
               "path": "Timer/uPWM.mpas",
@@ -3177,10 +3175,10 @@
                 "MP003": 4
               },
               "frontend": "rejected",
-              "code": "MP016",
-              "line": 294,
-              "column": 33,
-              "diagnostic": "<snapshot>\\VarConst\\uMainVar.mpas(294,33) Error: MP016: Strings in modules containing records/objects need a full scope/type checker"
+              "code": "MP006",
+              "line": 256,
+              "column": 25,
+              "diagnostic": "<snapshot>\\VarConst\\uMainVar.mpas(256,25) Error: MP006: Fixed-address placement requires the target memory profile"
             }
           ],
           "predefinedFlags": [
@@ -3212,12 +3210,13 @@
             "MP007": 6
           },
           "sourceModules": 31,
-          "frontendAccepted": 7,
+          "frontendAccepted": 8,
           "firstDiagnosticCounts": {
-            "MP016": 15,
+            "MP016": 13,
             "MP001": 2,
             "MP003": 6,
-            "MP004": 1
+            "MP004": 1,
+            "MP006": 1
           }
         }
       ],
@@ -3419,7 +3418,7 @@
               "code": "MP016",
               "line": 101,
               "column": 41,
-              "diagnostic": "<snapshot>\\Ethernet\\Drv_Ethernet.mpas(101,41) Error: MP016: Strings in modules containing records/objects need a full scope/type checker"
+              "diagnostic": "<snapshot>\\Ethernet\\Drv_Ethernet.mpas(101,41) Error: MP016: String aliases, return types and compound string types are not supported"
             },
             {
               "path": "Ethernet/HAL_Ethernet.mpas",
@@ -3498,7 +3497,7 @@
               "code": "MP016",
               "line": 2635,
               "column": 52,
-              "diagnostic": "<snapshot>\\Ethernet\\HAL_STM32F7xx.mpas(2635,52) Error: MP016: Strings in modules containing records/objects need a full scope/type checker"
+              "diagnostic": "<snapshot>\\Ethernet\\HAL_STM32F7xx.mpas(2635,52) Error: MP016: Only unsized var string parameters are supported"
             },
             {
               "path": "Ethernet/uEtherFun.mpas",
@@ -3570,7 +3569,7 @@
               "code": "MP016",
               "line": 86,
               "column": 13,
-              "diagnostic": "<snapshot>\\Ethernet\\uEtherLidarDATA.mpas(86,13) Error: MP016: Strings in modules containing records/objects need a full scope/type checker"
+              "diagnostic": "<snapshot>\\Ethernet\\uEtherLidarDATA.mpas(86,13) Error: MP016: String storage requires a decimal constant capacity: string[N]"
             },
             {
               "path": "Ethernet/uEthetConstTypeVar.mpas",
@@ -4220,10 +4219,10 @@
                 "MP006": 1
               },
               "frontend": "rejected",
-              "code": "MP016",
-              "line": 115,
-              "column": 33,
-              "diagnostic": "<snapshot>\\VarConst\\uMainVar.mpas(115,33) Error: MP016: Strings in modules containing records/objects need a full scope/type checker"
+              "code": "MP006",
+              "line": 108,
+              "column": 25,
+              "diagnostic": "<snapshot>\\VarConst\\uMainVar.mpas(108,25) Error: MP006: Fixed-address placement requires the target memory profile"
             }
           ],
           "predefinedFlags": [
@@ -4260,9 +4259,10 @@
           "frontendAccepted": 6,
           "firstDiagnosticCounts": {
             "MP001": 4,
-            "MP016": 11,
+            "MP016": 10,
             "MP004": 3,
-            "MP003": 1
+            "MP003": 1,
+            "MP006": 1
           }
         },
         {
@@ -4677,7 +4677,7 @@
               "code": "MP016",
               "line": 101,
               "column": 41,
-              "diagnostic": "<snapshot>\\Ethernet\\Drv_Ethernet.mpas(101,41) Error: MP016: Strings in modules containing records/objects need a full scope/type checker"
+              "diagnostic": "<snapshot>\\Ethernet\\Drv_Ethernet.mpas(101,41) Error: MP016: String aliases, return types and compound string types are not supported"
             },
             {
               "path": "Ethernet/HAL_Ethernet.mpas",
@@ -4752,7 +4752,7 @@
               "code": "MP016",
               "line": 2635,
               "column": 52,
-              "diagnostic": "<snapshot>\\Ethernet\\HAL_STM32F7xx.mpas(2635,52) Error: MP016: Strings in modules containing records/objects need a full scope/type checker"
+              "diagnostic": "<snapshot>\\Ethernet\\HAL_STM32F7xx.mpas(2635,52) Error: MP016: Only unsized var string parameters are supported"
             },
             {
               "path": "Ethernet/uEtherFun.mpas",
@@ -4787,7 +4787,7 @@
               "code": "MP016",
               "line": 7,
               "column": 12,
-              "diagnostic": "<snapshot>\\Ethernet\\uEtherFun.mpas(7,12) Error: MP016: Strings in modules containing records/objects need a full scope/type checker"
+              "diagnostic": "<snapshot>\\Ethernet\\uEtherFun.mpas(7,12) Error: MP016: String record fields need typed field access and are not supported yet"
             },
             {
               "path": "Ethernet/uEtherLidarDATA.mpas",
@@ -4820,7 +4820,7 @@
               "code": "MP016",
               "line": 104,
               "column": 16,
-              "diagnostic": "<snapshot>\\Ethernet\\uEtherLidarDATA.mpas(104,16) Error: MP016: Strings in modules containing records/objects need a full scope/type checker"
+              "diagnostic": "<snapshot>\\Ethernet\\uEtherLidarDATA.mpas(104,16) Error: MP016: String storage requires a decimal constant capacity: string[N]"
             },
             {
               "path": "Ethernet/uEthetConstTypeVar.mpas",
@@ -5053,9 +5053,9 @@
               },
               "frontend": "rejected",
               "code": "MP016",
-              "line": 21,
-              "column": 12,
-              "diagnostic": "<snapshot>\\Libs\\uMonitor.mpas(21,12) Error: MP016: Strings in modules containing records/objects need a full scope/type checker"
+              "line": 179,
+              "column": 30,
+              "diagnostic": "<snapshot>\\Libs\\uMonitor.mpas(179,30) Error: MP016: String record fields need typed field access and are not supported yet"
             },
             {
               "path": "Libs/uPowerGraphUDP.mpas",
@@ -5223,11 +5223,9 @@
                 "includes": []
               },
               "lexicalOccurrences": {},
-              "frontend": "rejected",
-              "code": "MP016",
-              "line": 141,
-              "column": 34,
-              "diagnostic": "<snapshot>\\Navi\\uLighthouse.mpas(141,34) Error: MP016: Strings in modules containing records/objects need a full scope/type checker"
+              "frontend": "accepted",
+              "module": "uLighthouse",
+              "kind": "unit"
             },
             {
               "path": "Navi/uNaviCam.mpas",
@@ -5326,9 +5324,9 @@
               },
               "frontend": "rejected",
               "code": "MP016",
-              "line": 67,
-              "column": 30,
-              "diagnostic": "<snapshot>\\Navi\\uTrack.mpas(67,30) Error: MP016: Strings in modules containing records/objects need a full scope/type checker"
+              "line": 955,
+              "column": 11,
+              "diagnostic": "<snapshot>\\Navi\\uTrack.mpas(955,11) Error: MP016: Imported string variables must be accessed through a supported var string routine"
             },
             {
               "path": "PultRU/uEthernetPultRU.mpas",
@@ -5773,10 +5771,10 @@
                 "MP006": 1
               },
               "frontend": "rejected",
-              "code": "MP016",
-              "line": 326,
-              "column": 33,
-              "diagnostic": "<snapshot>\\VarConst\\uMainVar.mpas(326,33) Error: MP016: Strings in modules containing records/objects need a full scope/type checker"
+              "code": "MP006",
+              "line": 297,
+              "column": 25,
+              "diagnostic": "<snapshot>\\VarConst\\uMainVar.mpas(297,25) Error: MP006: Fixed-address placement requires the target memory profile"
             }
           ],
           "predefinedFlags": [
@@ -5809,12 +5807,12 @@
             "MP007": 9
           },
           "sourceModules": 35,
-          "frontendAccepted": 10,
+          "frontendAccepted": 11,
           "firstDiagnosticCounts": {
-            "MP016": 16,
+            "MP016": 14,
             "MP007": 1,
             "MP001": 2,
-            "MP006": 1,
+            "MP006": 2,
             "MP004": 2,
             "MP003": 3
           }
@@ -6023,7 +6021,7 @@
               "code": "MP016",
               "line": 69,
               "column": 12,
-              "diagnostic": "<snapshot>\\uMainVar.mpas(69,12) Error: MP016: Strings in modules containing records/objects need a full scope/type checker"
+              "diagnostic": "<snapshot>\\uMainVar.mpas(69,12) Error: MP016: String record fields need typed field access and are not supported yet"
             },
             {
               "path": "uParameterRead.mpas",
@@ -6243,7 +6241,7 @@
               "code": "MP016",
               "line": 103,
               "column": 25,
-              "diagnostic": "<snapshot>\\USART\\uELRSTBS.mpas(103,25) Error: MP016: Strings in modules containing records/objects need a full scope/type checker"
+              "diagnostic": "<snapshot>\\USART\\uELRSTBS.mpas(103,25) Error: MP016: String record fields need typed field access and are not supported yet"
             },
             {
               "path": "USART/uUART4DMA.mpas",
@@ -6842,9 +6840,9 @@
               },
               "frontend": "rejected",
               "code": "MP016",
-              "line": 2123,
-              "column": 13,
-              "diagnostic": "<snapshot>\\ControlRC\\uControlRC.mpas(2123,13) Error: MP016: Strings in modules containing records/objects need a full scope/type checker"
+              "line": 2138,
+              "column": 3,
+              "diagnostic": "<snapshot>\\ControlRC\\uControlRC.mpas(2138,3) Error: MP016: Only direct literal or string-variable assignment is supported; no concatenation"
             },
             {
               "path": "ControlRC/uGateNavigation.mpas",
@@ -6910,7 +6908,7 @@
               "code": "MP016",
               "line": 107,
               "column": 15,
-              "diagnostic": "<snapshot>\\ControlRC\\uMainVar.mpas(107,15) Error: MP016: Strings in modules containing records/objects need a full scope/type checker"
+              "diagnostic": "<snapshot>\\ControlRC\\uMainVar.mpas(107,15) Error: MP016: String record fields need typed field access and are not supported yet"
             },
             {
               "path": "ControlRC/uMainVarStream.mpas",
@@ -7106,9 +7104,9 @@
               },
               "frontend": "rejected",
               "code": "MP016",
-              "line": 90,
-              "column": 16,
-              "diagnostic": "<snapshot>\\Flash\\uFlashDATA.mpas(90,16) Error: MP016: Strings in modules containing records/objects need a full scope/type checker"
+              "line": 94,
+              "column": 35,
+              "diagnostic": "<snapshot>\\Flash\\uFlashDATA.mpas(94,35) Error: MP016: Only unsized var string parameters are supported"
             },
             {
               "path": "Flash/uFlashW25Q64.mpas",
@@ -7320,7 +7318,7 @@
               "code": "MP016",
               "line": 62,
               "column": 39,
-              "diagnostic": "<snapshot>\\GPS\\uUBX.mpas(62,39) Error: MP016: Strings in modules containing records/objects need a full scope/type checker"
+              "diagnostic": "<snapshot>\\GPS\\uUBX.mpas(62,39) Error: MP016: String aliases, return types and compound string types are not supported"
             },
             {
               "path": "I2C/uI2C1DMA.mpas",
@@ -7901,7 +7899,7 @@
               "code": "MP016",
               "line": 90,
               "column": 21,
-              "diagnostic": "<snapshot>\\SDCard\\uSDCard.mpas(90,21) Error: MP016: Strings in modules containing records/objects need a full scope/type checker"
+              "diagnostic": "<snapshot>\\SDCard\\uSDCard.mpas(90,21) Error: MP016: String aliases, return types and compound string types are not supported"
             },
             {
               "path": "SDCard/uSDCardManager.mpas",
@@ -8338,7 +8336,7 @@
               "code": "MP016",
               "line": 104,
               "column": 25,
-              "diagnostic": "<snapshot>\\USART\\uELRSTBS.mpas(104,25) Error: MP016: Strings in modules containing records/objects need a full scope/type checker"
+              "diagnostic": "<snapshot>\\USART\\uELRSTBS.mpas(104,25) Error: MP016: String record fields need typed field access and are not supported yet"
             },
             {
               "path": "USART/uUART4DMA.mpas",

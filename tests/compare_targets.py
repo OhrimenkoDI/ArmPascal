@@ -62,9 +62,10 @@ def machine(target, compiler=None):
                        (0x50000000,0x10000),(0x58000000,0x30000),(0xE000E000,0x2000)]}
 
 
-def build_native(compiler,target,source,units,*,options=()):
+def build_native(compiler,target,source,units,*,options=(),libraries=()):
     name=source.stem
     device,folder,libs=native_config(target)
+    libs = [*libs, *libraries]
     out=WORK/target.name/'mikroPascal';out.mkdir(parents=True,exist_ok=True)
     for p in [source,*units]:shutil.copy2(p,out/p.name)
     project=out/(name+'.mppar')

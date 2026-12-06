@@ -47,8 +47,23 @@ def lower_strings(tokens, path, routines=(), external_strings=()):
     length_positions = [i for i, t in enumerate(tokens) if t.kind == 'id' and keys[i] == 'length']
     if not string_positions and not external_strings and not length_positions:
         return edits, handled_literals
-    if string_positions and any(k in ('record', 'object', 'class') for k in keys):
-        fail(string_positions[0], 'Strings in modules containing records/objects need a full scope/type checker')
+    if string_positions and any(k in ('object', 'class') for k in keys):
+        fail(string_positions[0], 'Strings in modules containing objects/classes need a full scope/type checker')
+    # Plain records do not change unrelated string storage. Identify their
+    # complete bodies, including nested records, before considering variables.
+    # Fields remain outside the flat string symbol table until typed field access
+    # is implemented; never let a field inherit a preceding VAR section.
+    record_stack = []
+    for i, key in enumerate(keys):
+        if tokens[i].kind != 'id': continue
+        if key == 'record': record_stack.append(i)
+        if record_stack:
+            if key == 'string':
+                fail(i, 'String record fields need typed field access and are not supported yet')
+            if key in ('procedure', 'function', 'begin'):
+                fail(i, 'Record methods are not supported with legacy strings')
+            if key == 'end': record_stack.pop()
+    if record_stack: fail(record_stack[-1], 'Unclosed record declaration')
 
     # Identify routine parameter groups independently of declarations and bodies.
     regions = []

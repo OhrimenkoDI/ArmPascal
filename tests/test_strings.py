@@ -4,6 +4,27 @@ from compat.strings import project_symbols
 
 
 class StringFrontendTests(unittest.TestCase):
+    def test_unrelated_records_do_not_block_string_storage(self):
+        source = ("program P; type T=record n:word; nested:record x:byte; end; end; "
+                  "var r:T; s:string[8]; begin r.n:=7; s:='ABC'; n:=Length(s); end.")
+        generated, _ = translate(source)
+        self.assertIn('nested:record x:byte; end', generated)
+        self.assertIn("MikroStringAssignLiteral(s,'ABC')", generated)
+        self.assertIn('MikroStringLength(s)', generated)
+
+    def test_record_fields_and_ambiguous_names_still_fail(self):
+        sources = [
+            'program P; var r:record s:string[8]; end; begin end.',
+            'program P; type T=record r:record s:string[8]; end; end; begin end.',
+            'program P; type T=record s:word; end; var s:string[8]; begin end.',
+            'program P; type T=record r:record x:word; end; var s:string[8]; begin end.',
+            'program P; type T=object n:word; end; var s:string[8]; begin end.',
+            'program P; type T=record procedure F; end; var s:string[8]; begin end.',
+        ]
+        for source in sources:
+            with self.subTest(source=source), self.assertRaisesRegex(CompatibilityError, 'MP016'):
+                translate(source)
+
     def test_project_scan_keeps_original_error_path(self):
         with self.assertRaisesRegex(CompatibilityError, r'old.mpas\(1,1\).*LEX002'):
             project_symbols(["'unterminated"], paths=['old.mpas'])

@@ -1,0 +1,64 @@
+program RecordStringProbe;
+
+type
+  TInner = record
+    Lead: byte;
+    Flag: boolean;
+    Count: word;
+  end;
+  TOuter = record
+    Tag: byte;
+    Inner: TInner;
+    Number: extended;
+    Tail: byte;
+  end;
+
+var
+  Results: array[0..24] of dword;
+  Packet: TOuter;
+  TextA: string[8];
+  TextB: string[12];
+
+procedure CopyText(var Dest, Source: string);
+begin
+  Dest := Source;
+end;
+
+begin
+  Results[0] := SizeOf(TInner);
+  Results[1] := SizeOf(TOuter);
+  Results[2] := dword(@Packet.Inner) - dword(@Packet);
+  Results[3] := dword(@Packet.Inner.Flag) - dword(@Packet);
+  Results[4] := dword(@Packet.Inner.Count) - dword(@Packet);
+  Results[5] := dword(@Packet.Number) - dword(@Packet);
+  Results[6] := dword(@Packet.Tail) - dword(@Packet);
+  Results[7] := SizeOf(TextA);
+  Results[8] := SizeOf(TextB);
+  Packet.Tag := 171;
+  Packet.Inner.Lead := 205;
+  Packet.Inner.Flag := True;
+  Packet.Inner.Count := 4660;
+  Packet.Number := 1.5;
+  Packet.Tail := 239;
+  TextA := 'ABC';
+  TextB[8] := 90;
+  CopyText(TextB, TextA);
+  Results[9] := Length(TextA);
+  Results[10] := Length(TextB);
+  Results[11] := TextB[0];
+  Results[12] := TextB[2];
+  Results[13] := TextB[3];
+  Results[14] := TextB[8];
+  LongWordToHex(0x1234ABCD, TextA);
+  Results[15] := Length(TextA);
+  Results[16] := TextA[0];
+  Results[17] := TextA[7];
+  Results[18] := TextA[8];
+  Results[19] := Packet.Tag;
+  Results[20] := Packet.Inner.Lead;
+  Results[21] := dword(Packet.Inner.Flag);
+  Results[22] := Packet.Inner.Count;
+  Results[23] := Packet.Tail;
+  Results[24] := 0x600D0024;
+  while True do;
+end.
