@@ -1,0 +1,397 @@
+{
+  "status": "passed",
+  "hardwareTested": false,
+  "metric": "executed ARM instructions, not cycles or elapsed time",
+  "emulator": "Unicorn 2.1.4",
+  "iterationsPerKernel": 256,
+  "counterScope": "entry through return, including nested work; caller BL and startup excluded",
+  "memoryMetric": "data access events including stack and literal loads; excludes instruction fetch",
+  "profilesDescription": {
+    "mikroPascal": "same flags as compare_sizes.py",
+    "debug": "FPC -O-",
+    "release": "FPC -O2"
+  },
+  "sourceCommit": "e7be37029514bb50b600bba0e7706f28b71d315c",
+  "probeSha256": "ba7cd5e4d3b02d9b6e90eb04ff4d9628bd342ed6d597d722f69b958f3355a18d",
+  "unitSha256": "4d219c1d02822d1e5ffef06512ebca3191cfd521e621c1119c58a729cee558df",
+  "compilerSha256": {
+    "mikroPascal": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+    "armPascal": "47877126278badc2c601170b92226cbc623a9e4a42d102d8e1d83cb55845e42d"
+  },
+  "profiles": {
+    "mikroPascal": {
+      "flashBinBytes": 1760,
+      "sha256": "cc7c4507f38de41efc1caec318074f5e253e3b8a4bc508bf3d5f33d94f5b2268",
+      "datasets": {
+        "zero": {
+          "crc32": "0D968558",
+          "hexOutputSha256": "e2943f8d0b0e7d5835f9533722a6e25f669acb8980daee378b4edb44da212f51",
+          "counters": {
+            "crcKernel": {
+              "calls": 1,
+              "instructions": 9735,
+              "dataReads": 3331,
+              "dataWrites": 1027,
+              "dataReadBytes": 11788,
+              "dataWriteBytes": 4108
+            },
+            "hexKernel": {
+              "calls": 1,
+              "instructions": 76545,
+              "dataReads": 21760,
+              "dataWrites": 6657,
+              "dataReadBytes": 74752,
+              "dataWriteBytes": 13572
+            },
+            "crcRoutine": {
+              "calls": 256,
+              "instructions": 4608,
+              "dataReads": 2048,
+              "dataWrites": 256,
+              "dataReadBytes": 7424,
+              "dataWriteBytes": 1024
+            },
+            "hexRoutine": {
+              "calls": 256,
+              "instructions": 21760,
+              "dataReads": 4096,
+              "dataWrites": 2304,
+              "dataReadBytes": 10240,
+              "dataWriteBytes": 2304
+            }
+          }
+        },
+        "ones": {
+          "crc32": "FEA8A821",
+          "hexOutputSha256": "972408fcb618870b9edf82dcd79046b3c6b06c9d9f185c60cf4653e8568af97a",
+          "counters": {
+            "crcKernel": {
+              "calls": 1,
+              "instructions": 9735,
+              "dataReads": 3331,
+              "dataWrites": 1027,
+              "dataReadBytes": 11788,
+              "dataWriteBytes": 4108
+            },
+            "hexKernel": {
+              "calls": 1,
+              "instructions": 76545,
+              "dataReads": 21760,
+              "dataWrites": 6657,
+              "dataReadBytes": 74752,
+              "dataWriteBytes": 13572
+            },
+            "crcRoutine": {
+              "calls": 256,
+              "instructions": 4608,
+              "dataReads": 2048,
+              "dataWrites": 256,
+              "dataReadBytes": 7424,
+              "dataWriteBytes": 1024
+            },
+            "hexRoutine": {
+              "calls": 256,
+              "instructions": 21760,
+              "dataReads": 4096,
+              "dataWrites": 2304,
+              "dataReadBytes": 10240,
+              "dataWriteBytes": 2304
+            }
+          }
+        },
+        "mixed": {
+          "crc32": "29058C73",
+          "hexOutputSha256": "eabe04cd14463bf3cb8c7ff6a1614132257d48db2f6f8d368887bf95bd729951",
+          "counters": {
+            "crcKernel": {
+              "calls": 1,
+              "instructions": 9735,
+              "dataReads": 3331,
+              "dataWrites": 1027,
+              "dataReadBytes": 11788,
+              "dataWriteBytes": 4108
+            },
+            "hexKernel": {
+              "calls": 1,
+              "instructions": 76545,
+              "dataReads": 21760,
+              "dataWrites": 6657,
+              "dataReadBytes": 74752,
+              "dataWriteBytes": 13572
+            },
+            "crcRoutine": {
+              "calls": 256,
+              "instructions": 4608,
+              "dataReads": 2048,
+              "dataWrites": 256,
+              "dataReadBytes": 7424,
+              "dataWriteBytes": 1024
+            },
+            "hexRoutine": {
+              "calls": 256,
+              "instructions": 21760,
+              "dataReads": 4096,
+              "dataWrites": 2304,
+              "dataReadBytes": 10240,
+              "dataWriteBytes": 2304
+            }
+          }
+        }
+      }
+    },
+    "debug": {
+      "flashBinBytes": 2813,
+      "sha256": "4fadce58d3cde1ae858c2f909c9588dc27da51efd4b9056112abf315231c59be",
+      "datasets": {
+        "zero": {
+          "crc32": "0D968558",
+          "hexOutputSha256": "e2943f8d0b0e7d5835f9533722a6e25f669acb8980daee378b4edb44da212f51",
+          "counters": {
+            "crcKernel": {
+              "calls": 1,
+              "instructions": 11534,
+              "dataReads": 3589,
+              "dataWrites": 1284,
+              "dataReadBytes": 11284,
+              "dataWriteBytes": 3854
+            },
+            "hexKernel": {
+              "calls": 1,
+              "instructions": 124680,
+              "dataReads": 35586,
+              "dataWrites": 12290,
+              "dataReadBytes": 101896,
+              "dataWriteBytes": 24838
+            },
+            "crcRoutine": {
+              "calls": 256,
+              "instructions": 7168,
+              "dataReads": 2304,
+              "dataWrites": 1024,
+              "dataReadBytes": 8448,
+              "dataWriteBytes": 3328
+            },
+            "hexRoutine": {
+              "calls": 256,
+              "instructions": 67840,
+              "dataReads": 17408,
+              "dataWrites": 7680,
+              "dataReadBytes": 57344,
+              "dataWriteBytes": 17664
+            }
+          }
+        },
+        "ones": {
+          "crc32": "FEA8A821",
+          "hexOutputSha256": "972408fcb618870b9edf82dcd79046b3c6b06c9d9f185c60cf4653e8568af97a",
+          "counters": {
+            "crcKernel": {
+              "calls": 1,
+              "instructions": 11534,
+              "dataReads": 3589,
+              "dataWrites": 1284,
+              "dataReadBytes": 11284,
+              "dataWriteBytes": 3854
+            },
+            "hexKernel": {
+              "calls": 1,
+              "instructions": 122632,
+              "dataReads": 35586,
+              "dataWrites": 12290,
+              "dataReadBytes": 101896,
+              "dataWriteBytes": 24838
+            },
+            "crcRoutine": {
+              "calls": 256,
+              "instructions": 7168,
+              "dataReads": 2304,
+              "dataWrites": 1024,
+              "dataReadBytes": 8448,
+              "dataWriteBytes": 3328
+            },
+            "hexRoutine": {
+              "calls": 256,
+              "instructions": 65792,
+              "dataReads": 17408,
+              "dataWrites": 7680,
+              "dataReadBytes": 57344,
+              "dataWriteBytes": 17664
+            }
+          }
+        },
+        "mixed": {
+          "crc32": "29058C73",
+          "hexOutputSha256": "eabe04cd14463bf3cb8c7ff6a1614132257d48db2f6f8d368887bf95bd729951",
+          "counters": {
+            "crcKernel": {
+              "calls": 1,
+              "instructions": 11534,
+              "dataReads": 3589,
+              "dataWrites": 1284,
+              "dataReadBytes": 11284,
+              "dataWriteBytes": 3854
+            },
+            "hexKernel": {
+              "calls": 1,
+              "instructions": 123925,
+              "dataReads": 35586,
+              "dataWrites": 12290,
+              "dataReadBytes": 101896,
+              "dataWriteBytes": 24838
+            },
+            "crcRoutine": {
+              "calls": 256,
+              "instructions": 7168,
+              "dataReads": 2304,
+              "dataWrites": 1024,
+              "dataReadBytes": 8448,
+              "dataWriteBytes": 3328
+            },
+            "hexRoutine": {
+              "calls": 256,
+              "instructions": 67085,
+              "dataReads": 17408,
+              "dataWrites": 7680,
+              "dataReadBytes": 57344,
+              "dataWriteBytes": 17664
+            }
+          }
+        }
+      }
+    },
+    "release": {
+      "flashBinBytes": 2713,
+      "sha256": "e4a12e83817417e965790a6f2486d4d31118d8f1b30c36271afd45491d7cccab",
+      "datasets": {
+        "zero": {
+          "crc32": "0D968558",
+          "hexOutputSha256": "e2943f8d0b0e7d5835f9533722a6e25f669acb8980daee378b4edb44da212f51",
+          "counters": {
+            "crcKernel": {
+              "calls": 1,
+              "instructions": 8204,
+              "dataReads": 1798,
+              "dataWrites": 516,
+              "dataReadBytes": 6424,
+              "dataWriteBytes": 2064
+            },
+            "hexKernel": {
+              "calls": 1,
+              "instructions": 80902,
+              "dataReads": 8196,
+              "dataWrites": 5123,
+              "dataReadBytes": 26640,
+              "dataWriteBytes": 7436
+            },
+            "crcRoutine": {
+              "calls": 256,
+              "instructions": 5376,
+              "dataReads": 1280,
+              "dataWrites": 512,
+              "dataReadBytes": 5120,
+              "dataWriteBytes": 2048
+            },
+            "hexRoutine": {
+              "calls": 256,
+              "instructions": 46592,
+              "dataReads": 1024,
+              "dataWrites": 3072,
+              "dataReadBytes": 4096,
+              "dataWriteBytes": 5376
+            }
+          }
+        },
+        "ones": {
+          "crc32": "FEA8A821",
+          "hexOutputSha256": "972408fcb618870b9edf82dcd79046b3c6b06c9d9f185c60cf4653e8568af97a",
+          "counters": {
+            "crcKernel": {
+              "calls": 1,
+              "instructions": 8204,
+              "dataReads": 1798,
+              "dataWrites": 516,
+              "dataReadBytes": 6424,
+              "dataWriteBytes": 2064
+            },
+            "hexKernel": {
+              "calls": 1,
+              "instructions": 78854,
+              "dataReads": 8196,
+              "dataWrites": 5123,
+              "dataReadBytes": 26640,
+              "dataWriteBytes": 7436
+            },
+            "crcRoutine": {
+              "calls": 256,
+              "instructions": 5376,
+              "dataReads": 1280,
+              "dataWrites": 512,
+              "dataReadBytes": 5120,
+              "dataWriteBytes": 2048
+            },
+            "hexRoutine": {
+              "calls": 256,
+              "instructions": 44544,
+              "dataReads": 1024,
+              "dataWrites": 3072,
+              "dataReadBytes": 4096,
+              "dataWriteBytes": 5376
+            }
+          }
+        },
+        "mixed": {
+          "crc32": "29058C73",
+          "hexOutputSha256": "eabe04cd14463bf3cb8c7ff6a1614132257d48db2f6f8d368887bf95bd729951",
+          "counters": {
+            "crcKernel": {
+              "calls": 1,
+              "instructions": 8204,
+              "dataReads": 1798,
+              "dataWrites": 516,
+              "dataReadBytes": 6424,
+              "dataWriteBytes": 2064
+            },
+            "hexKernel": {
+              "calls": 1,
+              "instructions": 80147,
+              "dataReads": 8196,
+              "dataWrites": 5123,
+              "dataReadBytes": 26640,
+              "dataWriteBytes": 7436
+            },
+            "crcRoutine": {
+              "calls": 256,
+              "instructions": 5376,
+              "dataReads": 1280,
+              "dataWrites": 512,
+              "dataReadBytes": 5120,
+              "dataWriteBytes": 2048
+            },
+            "hexRoutine": {
+              "calls": 256,
+              "instructions": 45837,
+              "dataReads": 1024,
+              "dataWrites": 3072,
+              "dataReadBytes": 4096,
+              "dataWriteBytes": 5376
+            }
+          }
+        }
+      }
+    }
+  },
+  "datasets": {
+    "zero": {
+      "inputBytesSha256": "5341e6b2646979a70e57653007a1f310169421ec9bdd9f1a5648f75ade005af1",
+      "inputWordsLE32Sha256": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef"
+    },
+    "ones": {
+      "inputBytesSha256": "3d6876a0146de8576eb2395a858de1213d1b92c65b779df3a331cfd5a4584546",
+      "inputWordsLE32Sha256": "5f4ecdb7b71c3e403983fe405cddcdc2f2576b655fdb3e80d94a6f7c32e58bc2"
+    },
+    "mixed": {
+      "inputBytesSha256": "40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880",
+      "inputWordsLE32Sha256": "090c8a1f239b7d1fffdac07596aa3a58bbb4e95fbe9cffe358fb06a651a542e3"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+program SpeedProbe;
+uses uCRC32;
+var
+  Results: array[0..1] of dword;
+  InputBytes: array[0..255] of byte;
+  InputWords: array[0..255] of dword;
+  OutputBytes: array[0..2047] of byte;
+  HexText: string[8];
+
+procedure BenchCrc;
+var i: word; crc: dword;
+begin
+  crc := 0xFFFFFFFF;
+  for i := 0 to 255 do CalcCRC32(InputBytes[i], crc);
+  Results[0] := not crc;
+end;
+
+procedure BenchHex;
+var i, j: word;
+begin
+  for i := 0 to 255 do
+  begin
+    LongWordToHex(InputWords[i], HexText);
+    for j := 0 to 7 do OutputBytes[i*8+j] := HexText[j];
+  end;
+end;
+
+begin
+  BenchCrc;
+  BenchHex;
+  Results[1] := 0x600D0006;
+  while True do;
+end.
