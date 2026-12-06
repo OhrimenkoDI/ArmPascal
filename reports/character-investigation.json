@@ -1,0 +1,587 @@
+{
+  "status": "passed investigation; two known differences, not compatibility acceptance",
+  "hardwareTested": false,
+  "emulator": {
+    "upstreamRevision": "2bf1098e0defd95dd28553e78f853412e0507958",
+    "dllSha256": "b3e874ddf323d5d2caa4945f24909810fdcb881a4399685f2437455e2c222fee",
+    "architectures": [
+      "arm"
+    ],
+    "reason": "Unicorn #2309: memory hooks corrupt Thumb IT state in released 2.1.4",
+    "upstreamArmTests": "passed",
+    "upstreamArmTestCount": 33
+  },
+  "originalProbeSha256": "38cb78d4be165cb1db0af754bac68d3ae17eb572300ab80c55acca8f32341529",
+  "experimentalProbeSha256": "24bfee0d9adcbff9a496b85f8eff408730af3aee3c85455570452ee76c14276c",
+  "scope": "Byte substitution and ordinal literals in this fixture only; NOT enabled in compat.frontend",
+  "targets": {
+    "STM32G030F6-debug": {
+      "values": [
+        1,
+        1,
+        255,
+        256,
+        4,
+        0,
+        1,
+        0,
+        255,
+        48,
+        39,
+        13,
+        66,
+        48,
+        255,
+        65,
+        1,
+        48,
+        265,
+        255,
+        10,
+        4,
+        1,
+        2
+      ],
+      "matches": 22,
+      "differences": {
+        "4": {
+          "native": 1,
+          "experimental": 4
+        },
+        "10": {
+          "native": 0,
+          "experimental": 39
+        }
+      },
+      "binSha256": "ae115e55726da620ef042d2a32d7e4b20fc326e9922032c319465feb5e2aeeab",
+      "execution": {
+        "executedInstructions": 1593,
+        "mmio": [],
+        "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+        "observedStackBytes": 124,
+        "cpuModel": "cortex-m0 (ARMv6-M instruction model)"
+      }
+    },
+    "STM32G030F6-release": {
+      "values": [
+        1,
+        1,
+        255,
+        256,
+        4,
+        0,
+        1,
+        0,
+        255,
+        48,
+        39,
+        13,
+        66,
+        48,
+        255,
+        65,
+        1,
+        48,
+        265,
+        255,
+        10,
+        4,
+        1,
+        2
+      ],
+      "matches": 22,
+      "differences": {
+        "4": {
+          "native": 1,
+          "experimental": 4
+        },
+        "10": {
+          "native": 0,
+          "experimental": 39
+        }
+      },
+      "binSha256": "056078663e0e45b0b7c7c2ad724f4c95ed4d129e0dc93249d167f9e148674433",
+      "execution": {
+        "executedInstructions": 1526,
+        "mmio": [],
+        "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+        "observedStackBytes": 132,
+        "cpuModel": "cortex-m0 (ARMv6-M instruction model)"
+      }
+    },
+    "STM32F401CC-debug": {
+      "values": [
+        1,
+        1,
+        255,
+        256,
+        4,
+        0,
+        1,
+        0,
+        255,
+        48,
+        39,
+        13,
+        66,
+        48,
+        255,
+        65,
+        1,
+        48,
+        265,
+        255,
+        10,
+        4,
+        1,
+        2
+      ],
+      "matches": 22,
+      "differences": {
+        "4": {
+          "native": 1,
+          "experimental": 4
+        },
+        "10": {
+          "native": 0,
+          "experimental": 39
+        }
+      },
+      "binSha256": "cc18d32527a41676fbd0bbe6ccc69c08acab414e48ec928e32181607f87b9d90",
+      "execution": {
+        "executedInstructions": 1567,
+        "mmio": [],
+        "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+        "observedStackBytes": 112,
+        "cpuModel": "cortex-m4"
+      }
+    },
+    "STM32F401CC-release": {
+      "values": [
+        1,
+        1,
+        255,
+        256,
+        4,
+        0,
+        1,
+        0,
+        255,
+        48,
+        39,
+        13,
+        66,
+        48,
+        255,
+        65,
+        1,
+        48,
+        265,
+        255,
+        10,
+        4,
+        1,
+        2
+      ],
+      "matches": 22,
+      "differences": {
+        "4": {
+          "native": 1,
+          "experimental": 4
+        },
+        "10": {
+          "native": 0,
+          "experimental": 39
+        }
+      },
+      "binSha256": "83a8279fee79eadba604a8dd94b929d9be9b766ed2754facd395fa462cb3554f",
+      "execution": {
+        "executedInstructions": 1420,
+        "mmio": [],
+        "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+        "observedStackBytes": 24,
+        "cpuModel": "cortex-m4"
+      }
+    },
+    "STM32F401RC-debug": {
+      "values": [
+        1,
+        1,
+        255,
+        256,
+        4,
+        0,
+        1,
+        0,
+        255,
+        48,
+        39,
+        13,
+        66,
+        48,
+        255,
+        65,
+        1,
+        48,
+        265,
+        255,
+        10,
+        4,
+        1,
+        2
+      ],
+      "matches": 22,
+      "differences": {
+        "4": {
+          "native": 1,
+          "experimental": 4
+        },
+        "10": {
+          "native": 0,
+          "experimental": 39
+        }
+      },
+      "binSha256": "cc18d32527a41676fbd0bbe6ccc69c08acab414e48ec928e32181607f87b9d90",
+      "execution": {
+        "executedInstructions": 1567,
+        "mmio": [],
+        "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+        "observedStackBytes": 112,
+        "cpuModel": "cortex-m4"
+      }
+    },
+    "STM32F401RC-release": {
+      "values": [
+        1,
+        1,
+        255,
+        256,
+        4,
+        0,
+        1,
+        0,
+        255,
+        48,
+        39,
+        13,
+        66,
+        48,
+        255,
+        65,
+        1,
+        48,
+        265,
+        255,
+        10,
+        4,
+        1,
+        2
+      ],
+      "matches": 22,
+      "differences": {
+        "4": {
+          "native": 1,
+          "experimental": 4
+        },
+        "10": {
+          "native": 0,
+          "experimental": 39
+        }
+      },
+      "binSha256": "83a8279fee79eadba604a8dd94b929d9be9b766ed2754facd395fa462cb3554f",
+      "execution": {
+        "executedInstructions": 1420,
+        "mmio": [],
+        "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+        "observedStackBytes": 24,
+        "cpuModel": "cortex-m4"
+      }
+    },
+    "STM32F401RE-debug": {
+      "values": [
+        1,
+        1,
+        255,
+        256,
+        4,
+        0,
+        1,
+        0,
+        255,
+        48,
+        39,
+        13,
+        66,
+        48,
+        255,
+        65,
+        1,
+        48,
+        265,
+        255,
+        10,
+        4,
+        1,
+        2
+      ],
+      "matches": 22,
+      "differences": {
+        "4": {
+          "native": 1,
+          "experimental": 4
+        },
+        "10": {
+          "native": 0,
+          "experimental": 39
+        }
+      },
+      "binSha256": "2848ea06fa3a1efb3dd719ef8878d77a3a01e4c93047a5c2e2b79c4bffd0c270",
+      "execution": {
+        "executedInstructions": 1567,
+        "mmio": [],
+        "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+        "observedStackBytes": 112,
+        "cpuModel": "cortex-m4"
+      }
+    },
+    "STM32F401RE-release": {
+      "values": [
+        1,
+        1,
+        255,
+        256,
+        4,
+        0,
+        1,
+        0,
+        255,
+        48,
+        39,
+        13,
+        66,
+        48,
+        255,
+        65,
+        1,
+        48,
+        265,
+        255,
+        10,
+        4,
+        1,
+        2
+      ],
+      "matches": 22,
+      "differences": {
+        "4": {
+          "native": 1,
+          "experimental": 4
+        },
+        "10": {
+          "native": 0,
+          "experimental": 39
+        }
+      },
+      "binSha256": "e8013f83bd471f4263c24b15067031cc59b2c1703195bb7bdebb850f96cd2931",
+      "execution": {
+        "executedInstructions": 1420,
+        "mmio": [],
+        "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+        "observedStackBytes": 24,
+        "cpuModel": "cortex-m4"
+      }
+    },
+    "STM32F767ZI-debug": {
+      "values": [
+        1,
+        1,
+        255,
+        256,
+        4,
+        0,
+        1,
+        0,
+        255,
+        48,
+        39,
+        13,
+        66,
+        48,
+        255,
+        65,
+        1,
+        48,
+        265,
+        255,
+        10,
+        4,
+        1,
+        2
+      ],
+      "matches": 22,
+      "differences": {
+        "4": {
+          "native": 1,
+          "experimental": 4
+        },
+        "10": {
+          "native": 0,
+          "experimental": 39
+        }
+      },
+      "binSha256": "38ceb7b9156510fec92e176ba54e3ba6f8af5bbd001e6c2d5398b6fe39d54fa4",
+      "execution": {
+        "executedInstructions": 1567,
+        "mmio": [],
+        "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+        "observedStackBytes": 112,
+        "cpuModel": "cortex-m7"
+      }
+    },
+    "STM32F767ZI-release": {
+      "values": [
+        1,
+        1,
+        255,
+        256,
+        4,
+        0,
+        1,
+        0,
+        255,
+        48,
+        39,
+        13,
+        66,
+        48,
+        255,
+        65,
+        1,
+        48,
+        265,
+        255,
+        10,
+        4,
+        1,
+        2
+      ],
+      "matches": 22,
+      "differences": {
+        "4": {
+          "native": 1,
+          "experimental": 4
+        },
+        "10": {
+          "native": 0,
+          "experimental": 39
+        }
+      },
+      "binSha256": "e4d8d456176af3e3d9d3340b6177f92a451fabbaacc4ef6641f2ba2bf6e3b0f5",
+      "execution": {
+        "executedInstructions": 1420,
+        "mmio": [],
+        "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+        "observedStackBytes": 24,
+        "cpuModel": "cortex-m7"
+      }
+    },
+    "STM32H743VI-debug": {
+      "values": [
+        1,
+        1,
+        255,
+        256,
+        4,
+        0,
+        1,
+        0,
+        255,
+        48,
+        39,
+        13,
+        66,
+        48,
+        255,
+        65,
+        1,
+        48,
+        265,
+        255,
+        10,
+        4,
+        1,
+        2
+      ],
+      "matches": 22,
+      "differences": {
+        "4": {
+          "native": 1,
+          "experimental": 4
+        },
+        "10": {
+          "native": 0,
+          "experimental": 39
+        }
+      },
+      "binSha256": "493406d9329d31bb27a1ff0104d8970035bb1e4a115bf5c8757a17d4dc08bb41",
+      "execution": {
+        "executedInstructions": 1567,
+        "mmio": [],
+        "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+        "observedStackBytes": 112,
+        "cpuModel": "cortex-m7"
+      }
+    },
+    "STM32H743VI-release": {
+      "values": [
+        1,
+        1,
+        255,
+        256,
+        4,
+        0,
+        1,
+        0,
+        255,
+        48,
+        39,
+        13,
+        66,
+        48,
+        255,
+        65,
+        1,
+        48,
+        265,
+        255,
+        10,
+        4,
+        1,
+        2
+      ],
+      "matches": 22,
+      "differences": {
+        "4": {
+          "native": 1,
+          "experimental": 4
+        },
+        "10": {
+          "native": 0,
+          "experimental": 39
+        }
+      },
+      "binSha256": "f716c26eaabfba3d11fd3544bd88c637a192aa4d8647cede6a82442c0d36f6cf",
+      "execution": {
+        "executedInstructions": 1420,
+        "mmio": [],
+        "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+        "observedStackBytes": 24,
+        "cpuModel": "cortex-m7"
+      }
+    }
+  },
+  "expectedDifferences": {
+    "4": "SizeOf(Character+1): native reports 1 despite a possible value of 256",
+    "10": "Escaped apostrophe: native byte(quoted apostrophe) returns 0, ordinal conversion gives 39"
+  }
+}

@@ -1,0 +1,65 @@
+program CharacterProbe;
+type
+  TCharRecord = record
+    Lead:byte;
+    Symbol:char;
+    Tail:word;
+  end;
+const DigitZero = '0';
+var
+  Results:array[0..24] of dword;
+  Character:char;
+  Characters:array[0..3] of char;
+  Text:string[3];
+  Packet:TCharRecord;
+
+function EchoChar(Value:char):dword;
+begin
+  Result:=dword(Value);
+end;
+
+function DynamicByte(Value:byte):byte;
+begin
+  Result:=Value;
+end;
+
+begin
+  Results[0]:=SizeOf(char);
+  Results[1]:=SizeOf('A');
+  Character:=DynamicByte(255);
+  Results[2]:=dword(Character);
+  Results[3]:=Character+1;
+  Results[4]:=SizeOf(Character+1);
+  Character:=Character+1;
+  Results[5]:=dword(Character);
+  Character:=128;
+  if Character>127 then Results[6]:=1 else Results[6]:=0;
+  if Character<0 then Results[7]:=1 else Results[7]:=0;
+  Results[8]:=dword(char(-1));
+  Results[9]:=byte('0');
+  Results[10]:=byte('''');
+  Character:=#13;
+  Results[11]:=dword(Character);
+  Character:='A';
+  Character:=Character+1;
+  Results[12]:=dword(Character);
+  Characters[0]:='0';
+  Characters[1]:=255;
+  Results[13]:=dword(Characters[0]);
+  Results[14]:=dword(Characters[1]);
+  Text[0]:='A';
+  Text[1]:=0;
+  Results[15]:=Text[0];
+  Results[16]:=SizeOf(DigitZero);
+  Results[17]:=byte(DigitZero);
+  Character:=200;
+  Results[18]:=Character+byte('A');
+  Results[19]:=EchoChar(255);
+  Character:=#10;
+  Results[20]:=dword(Character);
+  Results[21]:=SizeOf(TCharRecord);
+  Results[22]:=dword(@Packet.Symbol)-dword(@Packet);
+  Results[23]:=dword(@Packet.Tail)-dword(@Packet);
+  Results[24]:=0x600D0029;
+  while True do;
+end.
