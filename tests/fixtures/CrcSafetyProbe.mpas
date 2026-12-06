@@ -1,0 +1,24 @@
+program CrcSafetyProbe;
+uses uCRC32;
+var
+  Results:array[0..9]of dword;
+  Payload:string[3];
+  OutputText:string[8];
+  Count:word;
+  Enabled:boolean;
+  i:word;
+procedure CallCrc(var InputCount:word; var InputEnabled:boolean);
+begin
+  CalcCRC32st(Payload,OutputText,InputCount,InputEnabled);
+end;
+begin
+  Payload[0]:=0;
+  Payload[1]:=255;
+  Payload[2]:=128;
+  Payload[3]:=1;
+  OutputText:='ZZZZZZZZ';
+  CallCrc(Count,Enabled);
+  for i:=0 to 8 do Results[i]:=OutputText[i];
+  Results[9]:=0x600D0010;
+  while True do;
+end.

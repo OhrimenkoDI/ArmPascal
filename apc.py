@@ -19,7 +19,7 @@ def backend():
     return module
 
 
-def build(main, units, output, profile, *, rtl_profile='compact'):
+def build(main, units, output, profile, *, rtl_profile='compact', fixes=()):
     if rtl_profile not in ('compact', 'full'):
         raise ValueError('RTL profile must be compact or full')
     inputs = [Path(p).resolve() for p in [main, *units]]
@@ -31,10 +31,10 @@ def build(main, units, output, profile, *, rtl_profile='compact'):
         raise ValueError('Input files must not be in the output directory')
     module = backend()
     with module.project_lock(output):
-        return build_locked(inputs, output, profile, module, rtl_profile)
+        return build_locked(inputs, output, profile, module, rtl_profile, fixes)
 
 
-def build_locked(inputs, output, profile, module, rtl_profile):
+def build_locked(inputs, output, profile, module, rtl_profile, fixes):
     marker = output/'build-result.json'
     marker.unlink(missing_ok=True)
     generated = output/'generated'
@@ -42,9 +42,12 @@ def build_locked(inputs, output, profile, module, rtl_profile):
     translated = []
     # Validate all inputs before publishing generated files.
     source_texts = [read_source(source)[0] for source in inputs]
+    from compat.fixes import plan_fixes
+    fix_edits, applied_fixes = plan_fixes(inputs, source_texts, fixes)
     routines, strings = project_symbols(source_texts, paths=inputs)
     for index, (source, text) in enumerate(zip(inputs, source_texts)):
-        code, mapping = translate(text, str(source), project_routines=routines, project_strings=strings)
+        code, mapping = translate(text, str(source), project_routines=routines, project_strings=strings,
+                                  extra_edits=fix_edits.get(source,()))
         expected = 'program' if index == 0 else 'unit'
         if mapping['kind'] != expected:
             raise ValueError(f'{source}: expected {expected}, found {mapping["kind"]}')
@@ -80,6 +83,9 @@ def build_locked(inputs, output, profile, module, rtl_profile):
     except RuntimeError as exc:
         raise RuntimeError(remap(str(exc))) from exc
     result['rtlProfile'] = rtl_profile
+    result['sourceFixes'] = applied_fixes
+    for fix in applied_fixes:
+        print('Applied explicit source fix: '+fix['id']+' ('+fix['sha256']+')')
     if rtl_profile == 'compact':
         result['rtlFingerprint'] = json.loads((rtl/'rtl-result.json').read_text())['fingerprint']
     marker.write_bytes((json.dumps(result,indent=2)+'\n').encode())
@@ -100,6 +106,9 @@ def main(argv=None):
     compile_cmd.add_argument('--profile', choices=['debug', 'release'], default='debug')
     compile_cmd.add_argument('--rtl-profile', choices=['compact', 'full'], default='compact',
                              help='compact: core RTL without resources; full: installed embedded RTL')
+    from compat.fixes import FIX_NAMES
+    compile_cmd.add_argument('--fix', choices=FIX_NAMES, action='append', default=[],
+                             help='Apply an explicit fix to the exact known source version')
     args = parser.parse_args(argv)
     try:
         if args.command == 'inspect':
@@ -114,7 +123,8 @@ def main(argv=None):
             report_file.write_text(json.dumps(report, indent=2, ensure_ascii=False)+'\n', encoding='utf-8')
             print(f"{report['project']}: {report['sourceFiles']} source files; target {report['target']}")
         else:
-            result = build(args.source, args.unit, args.output, args.profile, rtl_profile=args.rtl_profile)
+            result = build(args.source, args.unit, args.output, args.profile,
+                           rtl_profile=args.rtl_profile, fixes=args.fix)
             print(json.dumps(result, indent=2))
     except (ValueError, RuntimeError, OSError) as exc:
         print(str(exc), file=sys.stderr)

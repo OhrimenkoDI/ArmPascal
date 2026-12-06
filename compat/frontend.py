@@ -143,7 +143,7 @@ def findings(tokens, allowed_literals=()):
     return result
 
 
-def translate(source, path='<source>', *, project_routines=(), project_strings=()):
+def translate(source, path='<source>', *, project_routines=(), project_strings=(), extra_edits=()):
     tokens = tokenize(source, path)
     sig = [t for t in tokens if t.kind not in ('space', 'comment')]
     from .strings import lower_strings
@@ -187,6 +187,7 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     else:
         edits.append((anchor, anchor, insertion + 'uses MikroTypes, MikroCompat, MikroStrings; '))
     edits.extend(string_edits)
+    edits.extend(extra_edits)
     for t in sig:
         if t.kind == 'hex' and t.text[:2].lower() == '0x':
             edits.append((t.start, t.end, '$' + t.text[2:]))

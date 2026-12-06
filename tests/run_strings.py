@@ -16,7 +16,7 @@ from unicorn import (Uc, UcError, UC_ERR_READ_UNMAPPED, UC_ARCH_ARM, UC_MODE_THU
 from unicorn.arm_const import UC_ARM_REG_SP, UC_ARM_REG_XPSR, UC_ARM_REG_PC
 
 
-def execute(output, name, count, marker, expect_halt=False, expect_legacy_overread=False):
+def execute(output, name, count, marker, expect_halt=False, expect_legacy_overread=False, configure=None):
     symbols = {p[2]: int(p[0], 16) for line in (output/(name+'.symbols.txt')).read_text().splitlines()
                if len(p := line.split()) == 3}
     addresses = [v for k, v in symbols.items() if k.endswith('_$$_RESULTS')]
@@ -45,6 +45,7 @@ def execute(output, name, count, marker, expect_halt=False, expect_legacy_overre
         return False
     cpu.hook_add(UC_HOOK_MEM_READ_UNMAPPED, invalid_read)
     stop = symbols['_haltproc'] if expect_halt else 0
+    if configure is not None: configure(cpu, symbols)
     try:
         cpu.emu_start(reset, stop, count=500000)
     except UcError as exc:

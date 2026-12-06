@@ -1,0 +1,183 @@
+{
+  "status": "passed",
+  "hardwareTested": false,
+  "fix": "crc32-bounds",
+  "legacySha256": "4d219c1d02822d1e5ffef06512ebca3191cfd521e621c1119c58a729cee558df",
+  "profiles": {
+    "debug": {
+      "cases": [
+        {
+          "count": 0,
+          "enabled": true,
+          "outputCapacity": 8,
+          "result": "00000000",
+          "inputBytesRead": 0,
+          "outputBytesWritten": 9
+        },
+        {
+          "count": 1,
+          "enabled": true,
+          "outputCapacity": 8,
+          "result": "D202EF8D",
+          "inputBytesRead": 1,
+          "outputBytesWritten": 9
+        },
+        {
+          "count": 3,
+          "enabled": true,
+          "outputCapacity": 8,
+          "result": "81DDA740",
+          "inputBytesRead": 3,
+          "outputBytesWritten": 9
+        },
+        {
+          "count": 4,
+          "enabled": true,
+          "outputCapacity": 8,
+          "result": "D358432C",
+          "inputBytesRead": 4,
+          "outputBytesWritten": 9
+        },
+        {
+          "count": 5,
+          "enabled": true,
+          "outputCapacity": 8,
+          "result": "Halt(201) before input reads/output writes",
+          "inputBytesRead": 0,
+          "outputBytesWritten": 0
+        },
+        {
+          "count": 65535,
+          "enabled": true,
+          "outputCapacity": 8,
+          "result": "Halt(201) before input reads/output writes",
+          "inputBytesRead": 0,
+          "outputBytesWritten": 0
+        },
+        {
+          "count": 65535,
+          "enabled": false,
+          "outputCapacity": 8,
+          "result": "FFFFFFFF",
+          "inputBytesRead": 0,
+          "outputBytesWritten": 9
+        },
+        {
+          "count": 0,
+          "enabled": false,
+          "outputCapacity": 8,
+          "result": "FFFFFFFF",
+          "inputBytesRead": 0,
+          "outputBytesWritten": 9
+        },
+        {
+          "count": 1,
+          "enabled": true,
+          "outputCapacity": 2,
+          "result": "Halt(201) before input reads/output writes",
+          "inputBytesRead": 0,
+          "outputBytesWritten": 0
+        },
+        {
+          "count": 65535,
+          "enabled": false,
+          "outputCapacity": 2,
+          "result": "Halt(201) before input reads/output writes",
+          "inputBytesRead": 0,
+          "outputBytesWritten": 0
+        }
+      ],
+      "unchangedLegacyObservations": 38,
+      "flashBytes": 2717,
+      "ramBytes": 200
+    },
+    "release": {
+      "cases": [
+        {
+          "count": 0,
+          "enabled": true,
+          "outputCapacity": 8,
+          "result": "00000000",
+          "inputBytesRead": 0,
+          "outputBytesWritten": 9
+        },
+        {
+          "count": 1,
+          "enabled": true,
+          "outputCapacity": 8,
+          "result": "D202EF8D",
+          "inputBytesRead": 1,
+          "outputBytesWritten": 9
+        },
+        {
+          "count": 3,
+          "enabled": true,
+          "outputCapacity": 8,
+          "result": "81DDA740",
+          "inputBytesRead": 3,
+          "outputBytesWritten": 9
+        },
+        {
+          "count": 4,
+          "enabled": true,
+          "outputCapacity": 8,
+          "result": "D358432C",
+          "inputBytesRead": 4,
+          "outputBytesWritten": 9
+        },
+        {
+          "count": 5,
+          "enabled": true,
+          "outputCapacity": 8,
+          "result": "Halt(201) before input reads/output writes",
+          "inputBytesRead": 0,
+          "outputBytesWritten": 0
+        },
+        {
+          "count": 65535,
+          "enabled": true,
+          "outputCapacity": 8,
+          "result": "Halt(201) before input reads/output writes",
+          "inputBytesRead": 0,
+          "outputBytesWritten": 0
+        },
+        {
+          "count": 65535,
+          "enabled": false,
+          "outputCapacity": 8,
+          "result": "FFFFFFFF",
+          "inputBytesRead": 0,
+          "outputBytesWritten": 9
+        },
+        {
+          "count": 0,
+          "enabled": false,
+          "outputCapacity": 8,
+          "result": "FFFFFFFF",
+          "inputBytesRead": 0,
+          "outputBytesWritten": 9
+        },
+        {
+          "count": 1,
+          "enabled": true,
+          "outputCapacity": 2,
+          "result": "Halt(201) before input reads/output writes",
+          "inputBytesRead": 0,
+          "outputBytesWritten": 0
+        },
+        {
+          "count": 65535,
+          "enabled": false,
+          "outputCapacity": 2,
+          "result": "Halt(201) before input reads/output writes",
+          "inputBytesRead": 0,
+          "outputBytesWritten": 0
+        }
+      ],
+      "unchangedLegacyObservations": 38,
+      "flashBytes": 2581,
+      "ramBytes": 196
+    }
+  },
+  "changedSourceRejected": true
+}
