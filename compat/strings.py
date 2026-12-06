@@ -1,6 +1,6 @@
 """Conservative storage lowering for simple legacy string variables/var parameters.
 
-This is not a general Pascal type checker. Ambiguous names, record fields,
+This is not a general Pascal type checker. Ambiguous names, unresolved fields,
 value parameters and unrecognised whole-string operations fail closed.
 """
 from dataclasses import dataclass
@@ -71,7 +71,7 @@ def resolve_aliases(token_sets, initial=()):
     return {name:next(iter(v)) if len(v) == 1 else None for name, v in values.items()}
 
 
-def project_symbols(sources, paths=None, *, with_types=False):
+def project_symbols(sources, paths=None, *, with_types=False, with_records=False):
     from .frontend import tokenize
     routines, strings = set(), set()
     token_sets = []
@@ -86,12 +86,19 @@ def project_symbols(sources, paths=None, *, with_types=False):
                 routines.add(tokens[i+1].text.lower())
             if (t.text.lower() == 'string' or t.text.lower() in aliases) and i and tokens[i-1].text == ':':
                 strings.update(tokens[n].text.lower() for n in declaration_names(tokens, i-1))
+    if with_records:
+        from .records import collect_records
+        return routines, strings, aliases, collect_records(token_sets,aliases)
     return (routines, strings, aliases) if with_types else (routines, strings)
 
 
-def lower_strings(tokens, path, routines=(), external_strings=(), external_types=()):
+def lower_strings(tokens, path, routines=(), external_strings=(), external_types=(), external_records=()):
     from .frontend import CompatibilityError
-    edits, handled_literals, fixed_types = [], set(), set()
+    from .records import prepare_records, parameter_regions
+    aliases = resolve_aliases([tokens], external_types)
+    tokens, edits, record_members, field_accesses, field_names = prepare_records(tokens,path,aliases,external_records)
+    external_strings = set(external_strings) | field_names
+    handled_literals, fixed_types = set(), set()
     def fail(i, message):
         raise CompatibilityError(path, tokens[i], 'MP016', message)
     keys = [t.text.lower() for t in tokens]
@@ -99,24 +106,24 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
     def fixed_capacity(j):
         try: return constants.string_capacity(j)
         except ValueError as exc: fail(j, str(exc))
-    aliases = resolve_aliases([tokens], external_types)
-    string_positions = [i for i, key in enumerate(keys) if key == 'string' and tokens[i].kind == 'id']
-    length_positions = [i for i, t in enumerate(tokens) if t.kind == 'id' and keys[i] == 'length']
-    if not string_positions and not external_strings and not length_positions and not aliases:
+    all_string_positions = [i for i,key in enumerate(keys) if key=='string' and tokens[i].kind=='id']
+    string_positions = [i for i in all_string_positions if tokens[i].start not in record_members]
+    length_positions = [i for i,t in enumerate(tokens) if t.kind=='id' and keys[i]=='length' and t.start not in record_members]
+    if not string_positions and not external_strings and not length_positions and not aliases and not field_accesses:
         return edits, handled_literals, fixed_types
-    active_strings = string_positions + [i for i,k in enumerate(keys) if k in aliases]
+    active_strings = all_string_positions + [i for i,k in enumerate(keys) if k in aliases]
     if active_strings and any(k in ('object', 'class') for k in keys):
         fail(active_strings[0], 'Strings in modules containing objects/classes need a full scope/type checker')
     # Plain records do not change unrelated string storage. Identify their
     # complete bodies, including nested records, before considering variables.
-    # Fields remain outside the flat string symbol table until typed field access
-    # is implemented; never let a field inherit a preceding VAR section.
+    # Typed record accesses were resolved separately. Unresolved fields must not
+    # inherit a preceding VAR section or enter the flat variable symbol table.
     record_stack = []
     for i, key in enumerate(keys):
         if tokens[i].kind != 'id': continue
         if key == 'record': record_stack.append(i)
         if record_stack:
-            if key == 'string' or key in aliases:
+            if (key == 'string' or key in aliases) and tokens[i].start not in record_members:
                 fail(i, 'String record fields need typed field access and are not supported yet')
             if key in ('procedure', 'function', 'begin'):
                 fail(i, 'Record methods are not supported with legacy strings')
@@ -124,20 +131,11 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
     if record_stack: fail(record_stack[-1], 'Unclosed record declaration')
 
     # Identify routine parameter groups independently of declarations and bodies.
-    regions = []
-    for i, key in enumerate(keys):
-        if key not in ('procedure', 'function') or i+2 >= len(tokens) or keys[i+2] != '(':
-            continue
-        depth, group_start = 1, i+3
-        for j in range(i+3, len(tokens)):
-            if keys[j] == '(': depth += 1
-            if keys[j] == ')': depth -= 1
-            if depth == 0 or (depth == 1 and keys[j] == ';'):
-                regions.append((group_start, j, keys[group_start] == 'var'))
-                group_start = j+1
-            if depth == 0: break
+    regions = parameter_regions(tokens)
 
-    variables, declarations, declared_other = {}, set(), set()
+    variables = {name:StringVariable(capacity,False) for name,capacity in field_accesses.items()}
+    declarations = {i for i,t in enumerate(tokens) if t.start in record_members}
+    declared_other = set()
     for n, start, end, capacity, parent in alias_candidates(tokens):
         if keys[n] not in aliases: continue
         capacity = aliases[keys[n]]
@@ -148,7 +146,7 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
             edits.append((tokens[start].start, tokens[end-1].end,
                           f'array[0..{capacity}] of System.Byte'))
     for i, key in enumerate(keys):
-        if key != ':': continue
+        if key != ':' or i in declarations: continue
         names = declaration_names(tokens, i)
         if not names or i+1 >= len(tokens): continue
         is_alias = keys[i+1] in aliases
@@ -238,6 +236,8 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
     used = set()
     for i, key in enumerate(keys):
         if i in declarations or tokens[i].kind != 'id': continue
+        if key in field_names and i and keys[i-1]=='.':
+            fail(i, 'String field access requires a directly declared record variable or var parameter')
         if key in imported_names:
             fail(i, 'Imported string variables must be accessed through a supported var string routine')
         if key not in variables or i in used: continue
@@ -261,7 +261,7 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
                 if variables[key].capacity is not None and len(value) > variables[key].capacity:
                     fail(i+2, 'String literal exceeds destination capacity')
                 helper = 'MikroStringAssignLiteral'
-                handled_literals.add(i+2)
+                handled_literals.add(rhs.start)
             elif rhs.kind == 'id' and keys[i+2] in variables:
                 dest, source = variables[key], variables[keys[i+2]]
                 if dest.capacity is not None and source.capacity is not None and source.capacity > dest.capacity:

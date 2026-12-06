@@ -145,16 +145,16 @@ def findings(tokens, allowed_literals=()):
     return result
 
 
-def translate(source, path='<source>', *, project_routines=(), project_strings=(), project_string_types=(), extra_edits=()):
+def translate(source, path='<source>', *, project_routines=(), project_strings=(), project_string_types=(), project_records=(), extra_edits=()):
     tokens = tokenize(source, path)
     sig = [t for t in tokens if t.kind not in ('space', 'comment')]
     from .strings import lower_strings
     for t in sig:
         if t.kind == 'id' and t.text.lower().startswith('__apcstring'):
             raise CompatibilityError(path, t, 'MP015', 'Identifier prefix is reserved for generated string parameter types')
-    string_edits, literal_indices, fixed_types = lower_strings(sig, path, project_routines, project_strings, project_string_types)
+    string_edits, literal_starts, fixed_types = lower_strings(sig, path, project_routines, project_strings, project_string_types, project_records)
     type_declarations = ('type ' + ' '.join(f'__APCString{n} = array[0..{n}] of System.Byte;' for n in sorted(fixed_types)) + ' ') if fixed_types else ''
-    issues = findings(tokens, {sig[i].start for i in literal_indices})
+    issues = findings(tokens, literal_starts)
     if issues:
         t, code, message = issues[0]
         raise CompatibilityError(path, t, code, message)

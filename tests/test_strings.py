@@ -136,7 +136,6 @@ class StringFrontendTests(unittest.TestCase):
     def test_named_string_unsupported_uses_and_collisions_fail(self):
         for suffix in [
             'var a:array[0..1] of T; begin end.',
-            'type R=record s:T; end; begin end.',
             'procedure F(a:T); begin end; begin end.',
             'procedure F(const a:T); begin end; begin end.',
             'function F:T; begin end; begin end.',
@@ -175,7 +174,6 @@ class StringFrontendTests(unittest.TestCase):
             'program P; var s:string[0]; begin end.',
             'program P; var s:string[65535]; begin end.',
             'program P; var s:array[0..2]of string[8]; begin end.',
-            'program P; type T=record s:string[8]; end; begin end.',
             'program P; procedure F(s:string); begin end; begin end.',
             'program P; procedure F(const s:string); begin end; begin end.',
             'program P; function F:string; begin end; begin end.',

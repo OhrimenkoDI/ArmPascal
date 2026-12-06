@@ -1,0 +1,76 @@
+import unittest
+from compat.frontend import translate,CompatibilityError,original_location
+from compat.strings import project_symbols
+
+
+class RecordStringTests(unittest.TestCase):
+    def test_typed_fields_keep_comments_and_source_positions(self):
+        source=("program P; type T=record lead:byte; head:string[8]; tail:word; end; "
+                "var a,b:T; begin a {first}.head:='ABC'; b.head:=a.head; "
+                "n:=Length(b.head); MissingName:=0; end.")
+        generated,mapping=translate(source)
+        self.assertIn('head:array[0..8] of System.Byte',generated)
+        self.assertIn("MikroStringAssignLiteral(a {first}.head,'ABC')",generated)
+        self.assertIn('MikroStringCopy(b.head,a.head)',generated)
+        self.assertIn('MikroStringLength(b.head)',generated)
+        self.assertEqual(original_location(mapping,1,generated.index('MissingName')+1),
+                         (1,source.index('MissingName')+1))
+
+    def test_imported_type_nested_fields_and_aliases(self):
+        sources=['unit U; type Text=string[8]; Inner=record head:Text; end; Outer=record packet:Inner; end; implementation end.',
+                 "program P; uses U; var a:Outer; begin a.packet.head:='ABC'; n:=Length(a.packet.head)-1; end."]
+        routines,strings,aliases,records=project_symbols(sources,with_records=True)
+        result=translate(sources[1],project_routines=routines,project_strings=strings,
+                         project_string_types=aliases,project_records=records)[0]
+        self.assertIn("MikroStringAssignLiteral(a.packet.head,'ABC')",result)
+        self.assertIn('MikroStringLastIndex(a.packet.head)',result)
+        generated=translate(sources[0],project_string_types=aliases,project_records=records)[0]
+        self.assertIn('head:Text',generated)
+
+    def test_unresolved_access_and_ambiguous_types_fail(self):
+        prefix='program P; type T=record head:string[8]; end; '
+        for suffix in [
+            'var a:array[0..1]of T; begin a[0].head:=a[1].head; end.',
+            'var p:^T; begin p^.head:=p^.head; end.',
+            'var p:^T; head:byte; begin p^.head:=p^.head; end.',
+            "var a:T; begin with a do head:='ABC'; end.",
+            'procedure F(a:T); begin a.head:=a.head; end; begin end.',
+            'procedure F(const a:T); begin end; begin end.',
+            'var a:T; procedure F(a:byte); begin end; begin end.',
+            'var a:T; procedure F; var a:word; begin end; begin end.',
+        ]:
+            with self.subTest(suffix=suffix),self.assertRaisesRegex(CompatibilityError,'MP016'):
+                translate(prefix+suffix)
+        sources=['unit U; type T=record head:string[8]; end; implementation end.',
+                 'unit V; type T=record head:string[9]; end; implementation end.']
+        records=project_symbols(sources,with_records=True)[3]
+        self.assertIsNone(records['t'])
+        with self.assertRaisesRegex(CompatibilityError,'ambiguous'):
+            translate('program P; var a:T; begin a.head:=a.head; end.',project_records=records)
+
+    def test_variant_anonymous_and_compound_fields_still_fail(self):
+        for source in [
+            'program P; var a:record head:string[8]; end; begin end.',
+            'program P; type T=record sub:record head:string[8]; end; end; begin end.',
+            'program P; type T=record items:array[0..1]of string[8]; end; begin end.',
+            'program P; type T=record case tag:byte of 0:(head:string[8]); end; begin end.',
+            'program P; type T=record head:string[8]; procedure F; end; begin end.',
+        ]:
+            with self.subTest(source=source),self.assertRaisesRegex(CompatibilityError,'MP016'):
+                translate(source)
+
+    def test_field_capacities_do_not_follow_bare_field_name(self):
+        source=("program P; type Small=record head:string[2]; end; Large=record head:string[8]; end; "
+                "var a:Small; b:Large; begin b.head:='long'; a.head:=b.head; end.")
+        with self.assertRaisesRegex(CompatibilityError,'capacity'):
+            translate(source)
+
+    def test_with_is_guarded_when_project_has_string_records(self):
+        source='program P; type T=record n:byte; end; var a:T; begin with a do n:=1; end.'
+        self.assertIn('with a do n:=1',translate(source)[0])
+        records={'remote':{'head':('string',8)}}
+        with self.assertRaisesRegex(CompatibilityError,'WITH needs scoped'):
+            translate(source,project_records=records)
+
+
+if __name__=='__main__':unittest.main()

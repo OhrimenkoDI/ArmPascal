@@ -1,0 +1,51 @@
+unit uRecordFields;
+const HEAD_CAPACITY=7;
+type
+  THeadText=string[HEAD_CAPACITY];
+  TPacket=record
+    Lead:byte;
+    Head:THeadText;
+    Mark:word;
+    Text:string[8];
+    Tail:dword;
+  end;
+  TEnvelope=record
+    Tag:byte;
+    Packet:TPacket;
+    Guard:byte;
+  end;
+  TShortPacket=record
+    Head:string[2];
+  end;
+
+function FillPacket(var PacketValue:TPacket):dword;
+function HeadLength(var PacketValue:TPacket):dword;
+procedure CopyFields(var Dest,Source:TPacket);
+procedure HexField(var Value:TPacket);
+
+implementation
+
+function FillPacket(var PacketValue:TPacket):dword;
+begin
+  PacketValue.Head:='MSG';
+  PacketValue.Text:='AB';
+  Result:=SizeOf(PacketValue.Head);
+end;
+
+function HeadLength(var PacketValue:TPacket):dword;
+begin
+  Result:=Length(PacketValue.Head);
+end;
+
+procedure CopyFields(var Dest,Source:TPacket);
+begin
+  Dest.Head:=Source.Head;
+  Dest.Text:=Source.Text;
+end;
+
+procedure HexField(var Value:TPacket);
+begin
+  LongWordToHex(0x1234ABCD,Value.Text);
+end;
+
+end.

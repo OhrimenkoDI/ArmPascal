@@ -148,9 +148,11 @@
                 ]
               },
               "lexicalOccurrences": {},
-              "frontend": "accepted",
-              "module": "uCompile",
-              "kind": "unit"
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 73,
+              "column": 5,
+              "diagnostic": "<snapshot>\\Compile\\uCompile.mpas(73,5) Error: MP016: WITH needs scoped record-field resolution and is not supported"
             },
             {
               "path": "Compile/uMessage.mpas",
@@ -186,11 +188,9 @@
               "lexicalOccurrences": {
                 "MP001": 1
               },
-              "frontend": "rejected",
-              "code": "MP016",
-              "line": 40,
-              "column": 11,
-              "diagnostic": "<snapshot>\\Compile\\uMessage.mpas(40,11) Error: MP016: Imported string variables must be accessed through a supported var string routine"
+              "frontend": "accepted",
+              "module": "uMessage",
+              "kind": "unit"
             },
             {
               "path": "Driver/uCANDriveDCPC.mpas",
@@ -281,9 +281,9 @@
               },
               "frontend": "rejected",
               "code": "MP016",
-              "line": 272,
-              "column": 52,
-              "diagnostic": "<snapshot>\\Ethernet\\Drv_Ethernet.mpas(272,52) Error: MP016: String record fields need typed field access and are not supported yet"
+              "line": 2244,
+              "column": 3,
+              "diagnostic": "<snapshot>\\Ethernet\\Drv_Ethernet.mpas(2244,3) Error: MP016: WITH needs scoped record-field resolution and is not supported"
             },
             {
               "path": "Ethernet/HAL_Ethernet.mpas",
@@ -386,9 +386,9 @@
               },
               "frontend": "rejected",
               "code": "MP016",
-              "line": 7,
-              "column": 12,
-              "diagnostic": "<snapshot>\\Ethernet\\uEtherFun.mpas(7,12) Error: MP016: String record fields need typed field access and are not supported yet"
+              "line": 84,
+              "column": 7,
+              "diagnostic": "<snapshot>\\Ethernet\\uEtherFun.mpas(84,7) Error: MP016: String return types and compound storage declarations are not supported"
             },
             {
               "path": "Ethernet/uEthetConstTypeVar.mpas",
@@ -572,10 +572,10 @@
                 "MP001": 4
               },
               "frontend": "rejected",
-              "code": "MP001",
-              "line": 94,
-              "column": 19,
-              "diagnostic": "<snapshot>\\Libs\\uPowerGraphUDP.mpas(94,19) Error: MP001: Literal/character encoding semantics are not implemented"
+              "code": "MP016",
+              "line": 49,
+              "column": 25,
+              "diagnostic": "<snapshot>\\Libs\\uPowerGraphUDP.mpas(49,25) Error: MP016: String field access requires a directly declared record variable or var parameter"
             },
             {
               "path": "Model/uBlockModel.mpas",
@@ -1225,7 +1225,7 @@
               "code": "MP016",
               "line": 278,
               "column": 20,
-              "diagnostic": "<snapshot>\\VarConst\\uMainVar.mpas(278,20) Error: MP016: Imported string variables must be accessed through a supported var string routine"
+              "diagnostic": "<snapshot>\\VarConst\\uMainVar.mpas(278,20) Error: MP016: String field access requires a directly declared record variable or var parameter"
             },
             {
               "path": "VarConst/uVartTimers.mpas",
@@ -1288,11 +1288,11 @@
           "sourceModules": 36,
           "frontendAccepted": 14,
           "firstDiagnosticCounts": {
-            "MP016": 10,
+            "MP016": 11,
             "MP007": 2,
-            "MP001": 2,
             "MP004": 3,
-            "MP003": 5
+            "MP003": 5,
+            "MP001": 1
           }
         }
       ],
@@ -2187,9 +2187,11 @@
                 ]
               },
               "lexicalOccurrences": {},
-              "frontend": "accepted",
-              "module": "uCompile",
-              "kind": "unit"
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 73,
+              "column": 5,
+              "diagnostic": "<snapshot>\\Compile\\uCompile.mpas(73,5) Error: MP016: WITH needs scoped record-field resolution and is not supported"
             },
             {
               "path": "Compile/uMessage.mpas",
@@ -2225,11 +2227,9 @@
               "lexicalOccurrences": {
                 "MP001": 1
               },
-              "frontend": "rejected",
-              "code": "MP016",
-              "line": 39,
-              "column": 11,
-              "diagnostic": "<snapshot>\\Compile\\uMessage.mpas(39,11) Error: MP016: Imported string variables must be accessed through a supported var string routine"
+              "frontend": "accepted",
+              "module": "uMessage",
+              "kind": "unit"
             },
             {
               "path": "Ethernet/Drv_Ethernet.mpas",
@@ -2262,9 +2262,9 @@
               },
               "frontend": "rejected",
               "code": "MP016",
-              "line": 290,
-              "column": 52,
-              "diagnostic": "<snapshot>\\Ethernet\\Drv_Ethernet.mpas(290,52) Error: MP016: String record fields need typed field access and are not supported yet"
+              "line": 2604,
+              "column": 3,
+              "diagnostic": "<snapshot>\\Ethernet\\Drv_Ethernet.mpas(2604,3) Error: MP016: WITH needs scoped record-field resolution and is not supported"
             },
             {
               "path": "Ethernet/HAL_Ethernet.mpas",
@@ -2366,9 +2366,9 @@
               },
               "frontend": "rejected",
               "code": "MP016",
-              "line": 7,
-              "column": 12,
-              "diagnostic": "<snapshot>\\Ethernet\\uEtherFun.mpas(7,12) Error: MP016: String record fields need typed field access and are not supported yet"
+              "line": 78,
+              "column": 7,
+              "diagnostic": "<snapshot>\\Ethernet\\uEtherFun.mpas(78,7) Error: MP016: String return types and compound storage declarations are not supported"
             },
             {
               "path": "Ethernet/uEtherLidarDATA.mpas",
@@ -2581,10 +2581,10 @@
                 "MP001": 4
               },
               "frontend": "rejected",
-              "code": "MP001",
-              "line": 89,
-              "column": 19,
-              "diagnostic": "<snapshot>\\Libs\\uPowerGraphUDP.mpas(89,19) Error: MP001: Literal/character encoding semantics are not implemented"
+              "code": "MP016",
+              "line": 44,
+              "column": 25,
+              "diagnostic": "<snapshot>\\Libs\\uPowerGraphUDP.mpas(44,25) Error: MP016: String field access requires a directly declared record variable or var parameter"
             },
             {
               "path": "Mitsubishi/uMitsubishi.mpas",
@@ -2616,9 +2616,9 @@
               },
               "frontend": "rejected",
               "code": "MP016",
-              "line": 266,
-              "column": 30,
-              "diagnostic": "<snapshot>\\Mitsubishi\\uMitsubishi.mpas(266,30) Error: MP016: String record fields need typed field access and are not supported yet"
+              "line": 263,
+              "column": 18,
+              "diagnostic": "<snapshot>\\Mitsubishi\\uMitsubishi.mpas(263,18) Error: MP016: String-bearing record type is ambiguous or has an unsupported field layout"
             },
             {
               "path": "Navi/uDriveFunMit.mpas",
@@ -2651,10 +2651,10 @@
                 "MP004": 6
               },
               "frontend": "rejected",
-              "code": "MP003",
-              "line": 137,
-              "column": 14,
-              "diagnostic": "<snapshot>\\Navi\\uDriveFunMit.mpas(137,14) Error: MP003: sbit register access is not implemented"
+              "code": "MP016",
+              "line": 404,
+              "column": 3,
+              "diagnostic": "<snapshot>\\Navi\\uDriveFunMit.mpas(404,3) Error: MP016: WITH needs scoped record-field resolution and is not supported"
             },
             {
               "path": "Navi/uDriveFunSEW.mpas",
@@ -2710,9 +2710,11 @@
                 "includes": []
               },
               "lexicalOccurrences": {},
-              "frontend": "accepted",
-              "module": "uLighthouse",
-              "kind": "unit"
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 171,
+              "column": 5,
+              "diagnostic": "<snapshot>\\Navi\\uLighthouse.mpas(171,5) Error: MP016: WITH needs scoped record-field resolution and is not supported"
             },
             {
               "path": "Navi/uNaviCam.mpas",
@@ -2743,9 +2745,9 @@
               },
               "frontend": "rejected",
               "code": "MP016",
-              "line": 152,
-              "column": 35,
-              "diagnostic": "<snapshot>\\Navi\\uNaviCam.mpas(152,35) Error: MP016: String argument requires a declared routine or a supported compatibility function"
+              "line": 356,
+              "column": 3,
+              "diagnostic": "<snapshot>\\Navi\\uNaviCam.mpas(356,3) Error: MP016: WITH needs scoped record-field resolution and is not supported"
             },
             {
               "path": "Navi/uSICKData.mpas",
@@ -2805,9 +2807,9 @@
               },
               "frontend": "rejected",
               "code": "MP016",
-              "line": 769,
-              "column": 11,
-              "diagnostic": "<snapshot>\\Navi\\uTrack.mpas(769,11) Error: MP016: Imported string variables must be accessed through a supported var string routine"
+              "line": 176,
+              "column": 5,
+              "diagnostic": "<snapshot>\\Navi\\uTrack.mpas(176,5) Error: MP016: WITH needs scoped record-field resolution and is not supported"
             },
             {
               "path": "Timer/uPWM.mpas",
@@ -2975,10 +2977,10 @@
                 "MP006": 5
               },
               "frontend": "rejected",
-              "code": "MP003",
-              "line": 30,
-              "column": 14,
-              "diagnostic": "<snapshot>\\uMainCycle.mpas(30,14) Error: MP003: sbit register access is not implemented"
+              "code": "MP016",
+              "line": 1509,
+              "column": 13,
+              "diagnostic": "<snapshot>\\uMainCycle.mpas(1509,13) Error: MP016: WITH needs scoped record-field resolution and is not supported"
             },
             {
               "path": "uPerf.mpas",
@@ -3043,9 +3045,9 @@
               },
               "frontend": "rejected",
               "code": "MP016",
-              "line": 244,
-              "column": 24,
-              "diagnostic": "<snapshot>\\uTranslate.mpas(244,24) Error: MP016: Length requires one directly declared string variable; overrides and qualified calls are unsupported"
+              "line": 274,
+              "column": 9,
+              "diagnostic": "<snapshot>\\uTranslate.mpas(274,9) Error: MP016: WITH needs scoped record-field resolution and is not supported"
             },
             {
               "path": "VarConst/uEEPROM.mpas",
@@ -3208,12 +3210,12 @@
             "MP007": 6
           },
           "sourceModules": 31,
-          "frontendAccepted": 9,
+          "frontendAccepted": 8,
           "firstDiagnosticCounts": {
-            "MP016": 12,
-            "MP001": 2,
-            "MP003": 6,
+            "MP016": 16,
+            "MP003": 4,
             "MP004": 1,
+            "MP001": 1,
             "MP006": 1
           }
         }
@@ -3331,9 +3333,11 @@
                 ]
               },
               "lexicalOccurrences": {},
-              "frontend": "accepted",
-              "module": "uCompile",
-              "kind": "unit"
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 64,
+              "column": 5,
+              "diagnostic": "<snapshot>\\Compile\\uCompile.mpas(64,5) Error: MP016: WITH needs scoped record-field resolution and is not supported"
             },
             {
               "path": "Compile/uMessage.mpas",
@@ -3414,9 +3418,9 @@
               },
               "frontend": "rejected",
               "code": "MP016",
-              "line": 382,
-              "column": 52,
-              "diagnostic": "<snapshot>\\Ethernet\\Drv_Ethernet.mpas(382,52) Error: MP016: String record fields need typed field access and are not supported yet"
+              "line": 2507,
+              "column": 3,
+              "diagnostic": "<snapshot>\\Ethernet\\Drv_Ethernet.mpas(2507,3) Error: MP016: WITH needs scoped record-field resolution and is not supported"
             },
             {
               "path": "Ethernet/HAL_Ethernet.mpas",
@@ -4252,10 +4256,10 @@
             "MP007": 4
           },
           "sourceModules": 25,
-          "frontendAccepted": 7,
+          "frontendAccepted": 6,
           "firstDiagnosticCounts": {
+            "MP016": 10,
             "MP001": 4,
-            "MP016": 9,
             "MP004": 3,
             "MP003": 1,
             "MP006": 1
@@ -4592,9 +4596,11 @@
                 ]
               },
               "lexicalOccurrences": {},
-              "frontend": "accepted",
-              "module": "uCompile",
-              "kind": "unit"
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 68,
+              "column": 5,
+              "diagnostic": "<snapshot>\\Compile\\uCompile.mpas(68,5) Error: MP016: WITH needs scoped record-field resolution and is not supported"
             },
             {
               "path": "Compile/uMessage.mpas",
@@ -4632,11 +4638,9 @@
               "lexicalOccurrences": {
                 "MP001": 1
               },
-              "frontend": "rejected",
-              "code": "MP016",
-              "line": 41,
-              "column": 11,
-              "diagnostic": "<snapshot>\\Compile\\uMessage.mpas(41,11) Error: MP016: Imported string variables must be accessed through a supported var string routine"
+              "frontend": "accepted",
+              "module": "uMessage",
+              "kind": "unit"
             },
             {
               "path": "Ethernet/Drv_Ethernet.mpas",
@@ -4671,9 +4675,9 @@
               },
               "frontend": "rejected",
               "code": "MP016",
-              "line": 292,
-              "column": 52,
-              "diagnostic": "<snapshot>\\Ethernet\\Drv_Ethernet.mpas(292,52) Error: MP016: String record fields need typed field access and are not supported yet"
+              "line": 2472,
+              "column": 3,
+              "diagnostic": "<snapshot>\\Ethernet\\Drv_Ethernet.mpas(2472,3) Error: MP016: WITH needs scoped record-field resolution and is not supported"
             },
             {
               "path": "Ethernet/HAL_Ethernet.mpas",
@@ -4781,9 +4785,9 @@
               },
               "frontend": "rejected",
               "code": "MP016",
-              "line": 7,
-              "column": 12,
-              "diagnostic": "<snapshot>\\Ethernet\\uEtherFun.mpas(7,12) Error: MP016: String record fields need typed field access and are not supported yet"
+              "line": 77,
+              "column": 7,
+              "diagnostic": "<snapshot>\\Ethernet\\uEtherFun.mpas(77,7) Error: MP016: String return types and compound storage declarations are not supported"
             },
             {
               "path": "Ethernet/uEtherLidarDATA.mpas",
@@ -5047,9 +5051,9 @@
               },
               "frontend": "rejected",
               "code": "MP016",
-              "line": 179,
-              "column": 30,
-              "diagnostic": "<snapshot>\\Libs\\uMonitor.mpas(179,30) Error: MP016: String record fields need typed field access and are not supported yet"
+              "line": 176,
+              "column": 18,
+              "diagnostic": "<snapshot>\\Libs\\uMonitor.mpas(176,18) Error: MP016: String-bearing record type is ambiguous or has an unsupported field layout"
             },
             {
               "path": "Libs/uPowerGraphUDP.mpas",
@@ -5081,10 +5085,10 @@
                 "MP001": 4
               },
               "frontend": "rejected",
-              "code": "MP001",
-              "line": 93,
-              "column": 19,
-              "diagnostic": "<snapshot>\\Libs\\uPowerGraphUDP.mpas(93,19) Error: MP001: Literal/character encoding semantics are not implemented"
+              "code": "MP016",
+              "line": 48,
+              "column": 25,
+              "diagnostic": "<snapshot>\\Libs\\uPowerGraphUDP.mpas(48,25) Error: MP016: String field access requires a directly declared record variable or var parameter"
             },
             {
               "path": "Navi/uCANDrive.mpas",
@@ -5186,9 +5190,11 @@
                 "includes": []
               },
               "lexicalOccurrences": {},
-              "frontend": "accepted",
-              "module": "uIlonModel",
-              "kind": "unit"
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 88,
+              "column": 3,
+              "diagnostic": "<snapshot>\\Navi\\uIlonModel.mpas(88,3) Error: MP016: WITH needs scoped record-field resolution and is not supported"
             },
             {
               "path": "Navi/uLighthouse.mpas",
@@ -5217,9 +5223,11 @@
                 "includes": []
               },
               "lexicalOccurrences": {},
-              "frontend": "accepted",
-              "module": "uLighthouse",
-              "kind": "unit"
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 174,
+              "column": 5,
+              "diagnostic": "<snapshot>\\Navi\\uLighthouse.mpas(174,5) Error: MP016: WITH needs scoped record-field resolution and is not supported"
             },
             {
               "path": "Navi/uNaviCam.mpas",
@@ -5252,9 +5260,9 @@
               },
               "frontend": "rejected",
               "code": "MP016",
-              "line": 155,
-              "column": 35,
-              "diagnostic": "<snapshot>\\Navi\\uNaviCam.mpas(155,35) Error: MP016: String argument requires a declared routine or a supported compatibility function"
+              "line": 359,
+              "column": 3,
+              "diagnostic": "<snapshot>\\Navi\\uNaviCam.mpas(359,3) Error: MP016: WITH needs scoped record-field resolution and is not supported"
             },
             {
               "path": "Navi/uSICKData.mpas",
@@ -5318,9 +5326,9 @@
               },
               "frontend": "rejected",
               "code": "MP016",
-              "line": 955,
-              "column": 11,
-              "diagnostic": "<snapshot>\\Navi\\uTrack.mpas(955,11) Error: MP016: Imported string variables must be accessed through a supported var string routine"
+              "line": 178,
+              "column": 5,
+              "diagnostic": "<snapshot>\\Navi\\uTrack.mpas(178,5) Error: MP016: WITH needs scoped record-field resolution and is not supported"
             },
             {
               "path": "PultRU/uEthernetPultRU.mpas",
@@ -5525,10 +5533,10 @@
                 "MP006": 6
               },
               "frontend": "rejected",
-              "code": "MP003",
-              "line": 48,
-              "column": 14,
-              "diagnostic": "<snapshot>\\uMainCycle.mpas(48,14) Error: MP003: sbit register access is not implemented"
+              "code": "MP016",
+              "line": 1362,
+              "column": 13,
+              "diagnostic": "<snapshot>\\uMainCycle.mpas(1362,13) Error: MP016: WITH needs scoped record-field resolution and is not supported"
             },
             {
               "path": "uManuale.mpas",
@@ -5628,9 +5636,9 @@
               },
               "frontend": "rejected",
               "code": "MP016",
-              "line": 283,
-              "column": 24,
-              "diagnostic": "<snapshot>\\uTranslate.mpas(283,24) Error: MP016: Length requires one directly declared string variable; overrides and qualified calls are unsupported"
+              "line": 315,
+              "column": 9,
+              "diagnostic": "<snapshot>\\uTranslate.mpas(315,9) Error: MP016: WITH needs scoped record-field resolution and is not supported"
             },
             {
               "path": "VarConst/uEEPROM.mpas",
@@ -5801,14 +5809,14 @@
             "MP007": 9
           },
           "sourceModules": 35,
-          "frontendAccepted": 12,
+          "frontendAccepted": 10,
           "firstDiagnosticCounts": {
-            "MP016": 13,
+            "MP016": 17,
             "MP007": 1,
-            "MP001": 2,
             "MP006": 2,
             "MP004": 2,
-            "MP003": 3
+            "MP003": 2,
+            "MP001": 1
           }
         }
       ],
@@ -6011,11 +6019,9 @@
                 "includes": []
               },
               "lexicalOccurrences": {},
-              "frontend": "rejected",
-              "code": "MP016",
-              "line": 69,
-              "column": 12,
-              "diagnostic": "<snapshot>\\uMainVar.mpas(69,12) Error: MP016: String record fields need typed field access and are not supported yet"
+              "frontend": "accepted",
+              "module": "uMainVar",
+              "kind": "unit"
             },
             {
               "path": "uParameterRead.mpas",
@@ -6233,9 +6239,9 @@
               },
               "frontend": "rejected",
               "code": "MP016",
-              "line": 103,
-              "column": 25,
-              "diagnostic": "<snapshot>\\USART\\uELRSTBS.mpas(103,25) Error: MP016: String record fields need typed field access and are not supported yet"
+              "line": 153,
+              "column": 41,
+              "diagnostic": "<snapshot>\\USART\\uELRSTBS.mpas(153,41) Error: MP016: String return types and compound storage declarations are not supported"
             },
             {
               "path": "USART/uUART4DMA.mpas",
@@ -6483,10 +6489,10 @@
             "MP005": 9
           },
           "sourceModules": 20,
-          "frontendAccepted": 8,
+          "frontendAccepted": 9,
           "firstDiagnosticCounts": {
             "MP003": 1,
-            "MP016": 5,
+            "MP016": 4,
             "MP004": 2,
             "MP005": 1,
             "MP001": 1,
@@ -6899,10 +6905,10 @@
                 "MP001": 2
               },
               "frontend": "rejected",
-              "code": "MP016",
-              "line": 107,
-              "column": 15,
-              "diagnostic": "<snapshot>\\ControlRC\\uMainVar.mpas(107,15) Error: MP016: String record fields need typed field access and are not supported yet"
+              "code": "MP001",
+              "line": 9,
+              "column": 22,
+              "diagnostic": "<snapshot>\\ControlRC\\uMainVar.mpas(9,22) Error: MP001: Literal/character encoding semantics are not implemented"
             },
             {
               "path": "ControlRC/uMainVarStream.mpas",
@@ -7242,7 +7248,7 @@
               "code": "MP016",
               "line": 74,
               "column": 30,
-              "diagnostic": "<snapshot>\\GPS\\uGPSStub.mpas(74,30) Error: MP016: Imported string variables must be accessed through a supported var string routine"
+              "diagnostic": "<snapshot>\\GPS\\uGPSStub.mpas(74,30) Error: MP016: String field access requires a directly declared record variable or var parameter"
             },
             {
               "path": "GPS/uNMEA.mpas",
@@ -7277,7 +7283,7 @@
               "code": "MP016",
               "line": 262,
               "column": 28,
-              "diagnostic": "<snapshot>\\GPS\\uNMEA.mpas(262,28) Error: MP016: Imported string variables must be accessed through a supported var string routine"
+              "diagnostic": "<snapshot>\\GPS\\uNMEA.mpas(262,28) Error: MP016: String field access requires a directly declared record variable or var parameter"
             },
             {
               "path": "GPS/uUBX.mpas",
@@ -7891,9 +7897,9 @@
               },
               "frontend": "rejected",
               "code": "MP016",
-              "line": 98,
-              "column": 20,
-              "diagnostic": "<snapshot>\\SDCard\\uSDCard.mpas(98,20) Error: MP016: String record fields need typed field access and are not supported yet"
+              "line": 1866,
+              "column": 22,
+              "diagnostic": "<snapshot>\\SDCard\\uSDCard.mpas(1866,22) Error: MP016: Length arithmetic needs legacy integer-promotion rules; arithmetic in this statement is not supported yet"
             },
             {
               "path": "SDCard/uSDCardManager.mpas",
@@ -8328,9 +8334,9 @@
               },
               "frontend": "rejected",
               "code": "MP016",
-              "line": 104,
-              "column": 25,
-              "diagnostic": "<snapshot>\\USART\\uELRSTBS.mpas(104,25) Error: MP016: String record fields need typed field access and are not supported yet"
+              "line": 1666,
+              "column": 41,
+              "diagnostic": "<snapshot>\\USART\\uELRSTBS.mpas(1666,41) Error: MP016: String return types and compound storage declarations are not supported"
             },
             {
               "path": "USART/uUART4DMA.mpas",
@@ -8653,8 +8659,8 @@
           "firstDiagnosticCounts": {
             "MP004": 2,
             "MP003": 11,
-            "MP016": 18,
-            "MP001": 4,
+            "MP016": 17,
+            "MP001": 5,
             "MP009": 1,
             "MP006": 3
           }
