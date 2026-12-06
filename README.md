@@ -34,6 +34,7 @@ python fpc-arm\prepare_sources.py
 python fpc-arm\rebuild_toolchain.py
 BuildArmPascal.cmd
 python -m pip install --target tmp\testdeps -r requirements-test.txt
+python tools\build_test_emulator.py
 python fpc-arm\test_demo.py
 ```
 
@@ -47,8 +48,16 @@ python fpc-arm\test_demo.py
 Плата и старые прошивки не перепрошиваются тестами совместимости автоматически.
 Старые проекты читаются и копируются, но не редактируются.
 
-Полная совместимость пока не реализована. H743, остальные строковые операции, обработчики
+Полная совместимость пока не реализована. Периферия H743, остальные строковые операции, обработчики
 прерываний, `sbit`, закрытые библиотеки и размещение DMA требуют отдельных этапов.
+
+Проверены 72 сборки и исполнения тестов ядра для G030F6, F401CC/RC/RE,
+F767ZI и H743VI (Debug/Release), включая ООП и исключения. Выбор в CLI:
+`python apc.py build tests\fixtures\StringLengthProbe.mpas --target STM32H743VI --output build\h743-probe --profile release`.
+Это не подтверждает совместимость полных старых проектов или периферии.
+Подробности: [docs/CPU_TARGETS.md](docs/CPU_TARGETS.md).
+Исправленный эмулятор собирается локально из зафиксированной официальной ревизии;
+для этого нужны CMake и Visual Studio 2022 C++ Build Tools.
 
 ## Первый слой совместимости
 

@@ -1,0 +1,93 @@
+# Цели CPU и проверка исполнения
+
+Добавлены CLI-профили `--target` для фактических микроконтроллеров из восьми
+снимков проектов. Полная совместимость этих проектов ещё не достигнута.
+Рабочий аппаратный стенд G030 и его расширение VS Code не изменялись.
+Новые цели пока доступны через `apc.py`, не через прошивку/отладку VS Code.
+
+| Цель | Архитектура | Flash | Используемая RAM | IRQ |
+|---|---|---:|---|---:|
+| STM32G030F6 | ARMv6-M / M0+ | 32 KiB | 0x20000000, 8 KiB | 32 |
+| STM32F401CC | ARMv7E-M / M4 | 256 KiB | 0x20000000, 64 KiB | 85 |
+| STM32F401RC | ARMv7E-M / M4 | 256 KiB | 0x20000000, 64 KiB | 85 |
+| STM32F401RE | ARMv7E-M / M4 | 512 KiB | 0x20000000, 96 KiB | 85 |
+| STM32F767ZI | ARMv7E-M / M7 | 2 MiB | 0x20020000, 384 KiB SRAM1+2 | 110 |
+| STM32H743VI | ARMv7E-M / M7 | 2 MiB | 0x24000000, 512 KiB AXI SRAM | 150 |
+
+F767 исключает DTCM, H743 исключает DTCM и банки D2/D3. Это выбор области
+данных тестового ядра, а не утверждение о доступности этой RAM для любого DMA.
+F401 профили были в FPC; F767/H743 добавлены воспроизводимым патчем таблиц
+компилятора и линковщика. G030 использует прежний backend.
+
+На всех целях выбран **soft-float ABI** (`-CfSOFT`). Возможности аппаратного FPU
+не заявлены. Startup копирует данные, очищает BSS, устанавливает VTOR и
+вызывает Pascal main; все незаданные обработчики ведут в остановку.
+PLL, частоты, кэши, DMA и периферия новых целей не настраиваются.
+ELF/BIN проверяются на границы Flash/RAM, Thumb-адреса векторов, начальный SP
+и запас RAM не менее 1 KiB после статических данных. Это не доказывает
+отсутствие переполнения стека при произвольной программе или рекурсии.
+
+## Результат проверки
+
+`python tests/run_targets.py` выполнил **72 сборки и исполнения**: шесть CPU,
+Debug/Release и шесть проб. Проверены 119 значений в каждой паре CPU/профиль:
+типы, длина строк, CRC с явным исправлением границ, два MMIO-значения,
+классы/виртуальные методы/деструкторы/исключения/управляемые строки/массивы,
+инициализация и финализация модулей. Для типов сохранены два ранее описанных
+расхождения с mikroPascal. Пример MMIO проверяет ширину 32 бита и порядок
+read/write в фиктивных ячейках, не устройство STM32.
+
+Сборки Release, байт Flash / статическая RAM:
+
+| Проба | G030F6 | F401CC/RC/RE | F767ZI | H743VI |
+|---|---:|---:|---:|---:|
+| TypeProbe | 7541 / 808 | 5709 / 808 | 5809 / 808 | 5969 / 808 |
+| StringLengthProbe | 1453 / 492 | 1433 / 488 | 1533 / 488 | 1693 / 488 |
+| CpuMmioProbe | 905 / 136 | 801 / 120 | 901 / 120 | 1061 / 120 |
+| LegacyCrcProbe, исправленный | 3685 / 332 | 3209 / 332 | 3309 / 332 | 3469 / 332 |
+| RuntimeProbe, ООП | 15813 / 2772 | 11141 / 2516 | 11241 / 2516 | 11401 / 2516 |
+| LifecycleProbe | 861 / 132 | 925 / 128 | 1025 / 128 | 1185 / 128 |
+
+Разница размеров между F401/F767/H743 здесь связана с таблицей векторов;
+для всех используется ARMv7E-M. Это не сравнительный результат оптимизации
+под конкретный конвейер M4/M7. Flash включает startup, RTL и векторы.
+Детали Debug/Release, SHA прошивок, количество выполненных инструкций и
+наблюдавшийся расход стека: `reports/target-tests.json`.
+Счётчик инструкций включает запуск программы и не является измерением времени.
+Минимальный SP — только наблюдение этого пути исполнения, не максимум стека.
+RuntimeProbe резервирует heap; итоговая RAM включает эту резервную область.
+
+## Воспроизведение
+
+```bat
+python fpc-arm\rebuild_toolchain.py
+python -m pip install --target tmp\testdeps -r requirements-test.txt
+python tools\build_test_emulator.py
+python tests\run_targets.py
+```
+
+Тестовый эмулятор — Unicorn из официальной ревизии
+`2bf1098e0defd95dd28553e78f853412e0507958`, ARM-only DLL, с Python bindings
+2.1.4. Проверяется SHA фактически загруженной DLL. Исходники и DLL только в
+игнорируемом `tmp`, чужой код в репозиторий не добавлялся. Нужны CMake и
+Visual Studio 2022 C++ Build Tools. Глобальные пакеты Python не меняются.
+
+Выпущенный Unicorn 2.1.4 ломал Thumb IT state при наблюдении за памятью:
+[issue #2309](https://github.com/unicorn-engine/unicorn/issues/2309),
+[официальное исправление #2344](https://github.com/unicorn-engine/unicorn/pull/2344).
+Тест `tests/test_emulator.py` воспроизводит проблему короткой последовательностью
+инструкций независимо от Pascal и проверяет M4/M7 с наблюдением памяти и без.
+После исправления тот же ранее падавший RuntimeProbe выполняется правильно.
+Штатные ARM-тесты Unicorn также прошли. Исключения эмулятора не подавляются.
+
+## Источники параметров
+
+- [STM32F401 reference manual](https://www.st.com/resource/en/reference_manual/dm00096844-stm32f401xbc-and-stm32f401xde-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)
+  и [CMSIS F401xC](https://github.com/STMicroelectronics/cmsis-device-f4/blob/master/Include/stm32f401xc.h).
+- [STM32F767ZI](https://www.st.com/en/microcontrollers-microprocessors/stm32f767zi.html)
+  и [CMSIS F767xx](https://github.com/STMicroelectronics/cmsis-device-f7/blob/master/Include/stm32f767xx.h).
+- [STM32H743 datasheet](https://www.st.com/resource/en/datasheet/DM00387108.pdf)
+  и [CMSIS H743xx](https://github.com/STMicroelectronics/cmsis-device-h7/blob/master/Include/stm32h743xx.h).
+
+Эмуляция проверяет вычислительное ядро. Новые платы не прошивались;
+совместимость прерываний, DMA/cache и реальной периферии не подтверждена.

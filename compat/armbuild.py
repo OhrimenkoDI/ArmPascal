@@ -1,0 +1,168 @@
+"""Core-only F401/F767/H743 builds. No flash, PLL, DMA, cache or IRQ driver setup."""
+import hashlib
+import json
+from pathlib import Path
+import re
+import struct
+
+from .targets import get_target
+
+
+def board_sources(target):
+    startup = f'''.syntax unified
+.cpu {target.cpu}
+.thumb
+.section .init.interrupt_vectors,"a",%progbits
+.balign 4
+.global g_vectors
+g_vectors:
+  .word _stack_top, _START
+  .word Default_Handler, Default_Handler, Default_Handler, Default_Handler, Default_Handler
+  .word 0, 0, 0, 0
+  .word Default_Handler, Default_Handler, 0, Default_Handler, Default_Handler
+  .rept {target.irqs}
+  .word Default_Handler
+  .endr
+.section .text.startup,"ax",%progbits
+.global _START
+.type _START,%function
+.thumb_func
+_START:
+  cpsid i
+  ldr r0, =_etext
+  ldr r1, =_data
+  ldr r2, =_edata
+1:
+  cmp r1, r2
+  bcs 2f
+  ldrb r3, [r0]
+  strb r3, [r1]
+  adds r0, #1
+  adds r1, #1
+  b 1b
+2:
+  ldr r1, =_bss_start
+  ldr r2, =_bss_end
+  movs r3, #0
+3:
+  cmp r1, r2
+  bcs 4f
+  strb r3, [r1]
+  adds r1, #1
+  b 3b
+4:
+  ldr r0, =0xe000ed08
+  ldr r1, =g_vectors
+  str r1, [r0]
+  dsb
+  isb
+  cpsie i
+  bl PASCALMAIN
+  b _haltproc
+.size _START, .-_START
+.ltorg
+.global Default_Handler
+.global _haltproc
+.type Default_Handler,%function
+.type _haltproc,%function
+.thumb_func
+Default_Handler:
+.thumb_func
+_haltproc:
+  cpsid i
+5:
+  b 5b
+.size _haltproc, .-_haltproc
+'''
+    unit = f'''unit {target.unit};
+{{$mode objfpc}}{{$H-}}
+interface
+function Read32(Address: PtrUInt): LongWord;
+procedure Write32(Address: PtrUInt; Value: LongWord);
+implementation
+{{$link startup.o}}
+function Read32(Address: PtrUInt): LongWord; assembler; nostackframe;
+asm
+  ldr r0, [r0]
+end;
+procedure Write32(Address: PtrUInt; Value: LongWord); assembler; nostackframe;
+asm
+  str r1, [r0]
+end;
+end.
+'''
+    return startup, unit
+
+
+def validate_image(target, data, symbols):
+    if not target.vector_bytes < len(data) <= target.flash_bytes:
+        raise ValueError('TARGET002: Image is empty or exceeds target Flash')
+    vectors = struct.unpack('<'+str(16+target.irqs)+'I', data[:target.vector_bytes])
+    if vectors[0] != target.stack_top or vectors[1] != (symbols['_START']|1):
+        raise ValueError('TARGET002: Incorrect stack or reset vector')
+    if symbols.get('g_vectors') != target.flash_base:
+        raise ValueError('TARGET002: Vector table is not at Flash origin')
+    if any(v and (not v&1 or not target.flash_base <= v-1 < target.flash_base+len(data)) for v in vectors[1:]):
+        raise ValueError('TARGET002: Invalid Thumb exception vector')
+    if not target.ram_base <= symbols['_data'] <= symbols['_edata'] <= symbols['_bss_start'] <= symbols['_bss_end'] <= target.stack_top-1024:
+        raise ValueError('TARGET002: Invalid RAM layout or less than 1 KB remaining for stack')
+
+
+def build(cfg, profile, backend):
+    target = get_target(cfg['target'])
+    if target.name == 'STM32G030F6':
+        return backend.build(cfg,profile)
+    out = Path(cfg['output']).resolve()
+    root = Path(cfg['root']).resolve()
+    if not out.is_relative_to(root/'build') or out == root/'build':
+        raise ValueError('Target build output must be below repository/build')
+    if Path(cfg['source']).resolve().is_relative_to(out):
+        # apc's generated source directory is the only intentional exception.
+        if not Path(cfg['source']).resolve().is_relative_to(out/'generated'):
+            raise ValueError('Target input must be separate from output')
+    if profile not in ('debug','release'):
+        raise ValueError('Unknown build profile')
+    name = cfg['name']
+    if not re.fullmatch('[A-Za-z][A-Za-z0-9_]*', name):
+        raise ValueError('Invalid Pascal program name')
+    out.mkdir(parents=True,exist_ok=True)
+    marker = out/'build-result.json'; marker.unlink(missing_ok=True)
+    for suffix in ('.elf','.bin','.hex'):
+        (out/(name+suffix)).unlink(missing_ok=True)
+    log = out/'build.log'; log.write_text('',encoding='utf-8')
+    board = out/'core-board'; board.mkdir(exist_ok=True)
+    assembly, unit = board_sources(target)
+    (board/'startup.s').write_text(assembly,encoding='ascii')
+    unit_file = board/(target.unit+'.pp')
+    unit_file.write_bytes(unit.replace('\n','\r\n').encode('ascii'))
+    gnu = Path(backend.tools(cfg)['armGnuBin'])
+    def run(args):
+        result = backend.checked(args,out,log)
+        return result
+    run([gnu/'arm-none-eabi-as.exe','-mcpu='+target.cpu,'-mthumb','-o',out/'startup.o',board/'startup.s'])
+    flags = [cfg['compiler'],'-n','-Tembedded','-Cp'+target.arch,'-Cf'+target.fpu,
+             '-O-' if profile=='debug' else '-O2','-CX','-XX','-g','-gw2',
+             '-FD'+str(gnu),'-XParm-none-eabi-', '-Fu'+str(cfg['rtl']),
+             '-Fu'+str(out),'-Fo'+str(out),'-FU'+str(out),'-FE'+str(out)]
+    flags += ['-Fu'+str(p) for p in [cfg['source'].parent,*cfg['unitPaths']]]
+    run(flags+['-B','-Ur',unit_file])
+    run(flags+['-B','-Wp'+target.name,'-o'+name,cfg['source']])
+    for fmt,suffix in [('binary','bin'),('ihex','hex')]:
+        run([gnu/'arm-none-eabi-objcopy.exe','-O',fmt,name+'.elf',name+'.'+suffix])
+    nm = run([gnu/'arm-none-eabi-nm.exe','-n',name+'.elf'])
+    (out/(name+'.symbols.txt')).write_text(nm)
+    symbols = {p[2]:int(p[0],16) for line in nm.splitlines() if len(p:=line.split())==3}
+    disasm = run([gnu/'arm-none-eabi-objdump.exe','-d',name+'.elf'])
+    (out/(name+'.disasm.txt')).write_text(disasm)
+    attributes = run([gnu/'arm-none-eabi-readelf.exe','-A',name+'.elf'])
+    (out/(name+'.attributes.txt')).write_text(attributes)
+    data = (out/(name+'.bin')).read_bytes()
+    validate_image(target,data,symbols)
+    result = {'status':'passed','profile':profile,'target':target.name,'targetProfile':target.report(),
+              'elf':str(out/(name+'.elf')),'flashBytes':len(data),
+              'staticRamBytes':symbols['_bss_end']-target.ram_base,
+              'sha256':hashlib.sha256(data).hexdigest(),'scope':'core-only build; not peripheral validation',
+              'hardwareTested':False,'abi':'soft-float; no FPU initialization'}
+    marker.write_text(json.dumps(result,indent=2)+'\n')
+    print(f"BUILD OK: {name}; {target.name}; Flash {len(data)}/{target.flash_bytes}; RAM {result['staticRamBytes']}/{target.ram_bytes}; {profile}")
+    return result

@@ -19,7 +19,7 @@ def backend():
     return module
 
 
-def build(main, units, output, profile, *, rtl_profile='compact', fixes=()):
+def build(main, units, output, profile, *, rtl_profile='compact', fixes=(), target='STM32G030F6'):
     if rtl_profile not in ('compact', 'full'):
         raise ValueError('RTL profile must be compact or full')
     inputs = [Path(p).resolve() for p in [main, *units]]
@@ -31,12 +31,16 @@ def build(main, units, output, profile, *, rtl_profile='compact', fixes=()):
         raise ValueError('Input files must not be in the output directory')
     module = backend()
     with module.project_lock(output):
-        return build_locked(inputs, output, profile, module, rtl_profile, fixes)
+        return build_locked(inputs, output, profile, module, rtl_profile, fixes, target)
 
 
-def build_locked(inputs, output, profile, module, rtl_profile, fixes):
+def build_locked(inputs, output, profile, module, rtl_profile, fixes, target):
     marker = output/'build-result.json'
     marker.unlink(missing_ok=True)
+    from compat.targets import get_target
+    selected = get_target(target)
+    if rtl_profile == 'full' and selected.name != 'STM32G030F6':
+        raise ValueError('TARGET001: Full RTL is currently built only for STM32G030F6')
     generated = output/'generated'
     maps = {}
     translated = []
@@ -64,11 +68,11 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes):
         dest.write_bytes(code.encode('utf-8'))
         dest.with_suffix('.map.json').write_text(json.dumps(mapping, ensure_ascii=False), encoding='utf-8')
     from compat.rtl import ensure_compact_rtl
-    rtl = ensure_compact_rtl(module) if rtl_profile == 'compact' else ROOT/'fpc-arm/source/rtl/units/arm-embedded'
+    rtl = ensure_compact_rtl(module, selected.arch) if rtl_profile == 'compact' else ROOT/'fpc-arm/source/rtl/units/arm-embedded'
     cfg = {'root': ROOT, 'name': translated[0][2]['unit'], 'source': translated[0][0],
            'output': output, 'compiler': ROOT/'fpc-arm/source/compiler/ppcrossarm.exe',
            'rtl': rtl, 'board': ROOT/'fpc-arm/board',
-           'unitPaths': [generated, ROOT/'compat/runtime']}
+           'unitPaths': [generated, ROOT/'compat/runtime'], 'target':selected.name}
     def remap(message):
         def replace(match):
             key = Path(match[1]).stem.lower()
@@ -79,10 +83,12 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes):
             return f"{mapping['source']}({location})"
         return re.sub(r'^([^\r\n(]+)\((\d+)(?:,(\d+))?\)', replace, message, flags=re.M)
     try:
-        result = module.build(cfg, profile)
+        from compat.armbuild import build as target_build
+        result = target_build(cfg, profile, module)
     except RuntimeError as exc:
         raise RuntimeError(remap(str(exc))) from exc
     result['rtlProfile'] = rtl_profile
+    result['target'] = selected.name
     result['sourceFixes'] = applied_fixes
     for fix in applied_fixes:
         print('Applied explicit source fix: '+fix['id']+' ('+fix['sha256']+')')
@@ -99,11 +105,13 @@ def main(argv=None):
     inspect.add_argument('project', type=Path)
     inspect.add_argument('--snapshot', type=Path, required=True)
     inspect.add_argument('--report', type=Path, required=True)
-    compile_cmd = commands.add_parser('build', help='Compile the experimental compatibility subset for STM32G030')
+    compile_cmd = commands.add_parser('build', help='Compile the experimental compatibility subset for a supported ARM target')
     compile_cmd.add_argument('source', type=Path)
     compile_cmd.add_argument('--unit', type=Path, action='append', default=[])
     compile_cmd.add_argument('--output', type=Path, default=ROOT/'build/compat')
     compile_cmd.add_argument('--profile', choices=['debug', 'release'], default='debug')
+    from compat.targets import TARGETS
+    compile_cmd.add_argument('--target', choices=list(TARGETS), default='STM32G030F6')
     compile_cmd.add_argument('--rtl-profile', choices=['compact', 'full'], default='compact',
                              help='compact: core RTL without resources; full: installed embedded RTL')
     from compat.fixes import FIX_NAMES
@@ -124,7 +132,7 @@ def main(argv=None):
             print(f"{report['project']}: {report['sourceFiles']} source files; target {report['target']}")
         else:
             result = build(args.source, args.unit, args.output, args.profile,
-                           rtl_profile=args.rtl_profile, fixes=args.fix)
+                           rtl_profile=args.rtl_profile, fixes=args.fix, target=args.target)
             print(json.dumps(result, indent=2))
     except (ValueError, RuntimeError, OSError) as exc:
         print(str(exc), file=sys.stderr)

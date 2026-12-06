@@ -15,7 +15,9 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def ensure_compact_rtl(backend):
+def ensure_compact_rtl(backend, arch='ARMV6M'):
+    if arch not in ('ARMV6M','ARMV7EM'):
+        raise ValueError('Unsupported compact RTL architecture')
     compiler = ROOT/'fpc-arm/source/compiler/ppcrossarm.exe'
     rtl = ROOT/'fpc-arm/source/rtl'
     gnu = Path(backend.tools({'root':ROOT})['armGnuBin'])
@@ -23,7 +25,7 @@ def ensure_compact_rtl(backend):
     for folder in ['inc', 'arm', 'embedded']:
         sources.update(p for p in (rtl/folder).rglob('*')
                        if p.is_file() and p.suffix.lower() in ('.inc','.pp','.pas','.cfg','.s'))
-    identity = {'compilerSha256':sha(compiler), 'assemblerSha256':sha(gnu/'arm-none-eabi-as.exe'),
+    identity = {'architecture':arch, 'fpu':'SOFT', 'compilerSha256':sha(compiler), 'assemblerSha256':sha(gnu/'arm-none-eabi-as.exe'),
                 'sourceHashes':{p.relative_to(ROOT).as_posix():sha(p) for p in sorted(sources)}}
     fingerprint = hashlib.sha256(json.dumps(identity,sort_keys=True).encode()).hexdigest()
     out = ROOT/'build/compat-rtl'/fingerprint[:16]
@@ -40,7 +42,7 @@ def ensure_compact_rtl(backend):
         # Delete only this builder's artifacts in this fingerprint's private cache.
         assert out.resolve().is_relative_to((ROOT/'build/compat-rtl').resolve())
         for name in artifacts: (out/name).unlink(missing_ok=True)
-        common = [str(compiler),'-n','-Tembedded','-CpARMV6M','-O2','-CX','-Ur','-Xr','-darm',
+        common = [str(compiler),'-n','-Tembedded','-Cp'+arch,'-CfSOFT','-O2','-CX','-Ur','-Xr','-darm',
                   '-FD'+str(gnu),'-XParm-none-eabi-','-Fu'+str(out),'-FU'+str(out),'-FE'+str(out)]
         common += ['-Fi'+str(rtl/p) for p in ['inc','arm','embedded','objpas']]
         commands = []

@@ -35,7 +35,7 @@ def main():
              '-FU'+fresh,'-dRELEASE','-darm','-dGDB','-dBROWSERLOG',
              '-oppcrossarm.exe','pp.pas'],compiler,'compiler-patch-build.log')
     targets = subprocess.check_output([str(compiler/'ppcrossarm.exe'),'-iu'],text=True)
-    assert 'STM32G030F6' in targets
+    assert all(name in targets for name in ['STM32G030F6','STM32F767ZI','STM32H743VI'])
     opts=['FPC='+str(compiler/'ppcrossarm.exe').replace('\\','/'),
           'CPU_TARGET=arm','OS_TARGET=embedded','SUBARCH=armv6m',
           'BINUTILSPREFIX=arm-none-eabi-',

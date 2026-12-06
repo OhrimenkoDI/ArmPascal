@@ -1,0 +1,40 @@
+import struct
+import unittest
+from compat.targets import get_target, TARGETS
+from compat.armbuild import board_sources, validate_image
+
+
+class TargetTests(unittest.TestCase):
+    def test_explicit_target_profiles(self):
+        self.assertEqual(len(TARGETS),6)
+        self.assertEqual(get_target('stm32h743vi').ram_base,0x24000000)
+        self.assertEqual(get_target('STM32F767ZI').ram_base,0x20020000)
+        for value in ['STM32F407VG','unknown','',None]:
+            with self.subTest(value=value),self.assertRaisesRegex(ValueError,'TARGET001'):
+                get_target(value)
+
+    def test_generated_core_sources_do_not_configure_board_peripherals(self):
+        target=get_target('STM32H743VI')
+        startup,unit=board_sources(target)
+        self.assertIn('.cpu cortex-m7',startup)
+        self.assertIn('.rept 150',startup)
+        self.assertIn('unit STM32H743;',unit)
+        self.assertIn('ldr r0, [r0]',unit)
+        self.assertNotIn('BoardInit',unit)
+
+    def test_image_validation_rejects_bad_stack_vectors_and_ram(self):
+        for target in TARGETS.values():
+            base=target.flash_base+target.vector_bytes
+            data=bytearray(struct.pack('<II',target.stack_top,base|1)+b'\0'*(target.vector_bytes-8)+b'\0'*32)
+            symbols={'_START':base,'g_vectors':target.flash_base,'_data':target.ram_base,
+                     '_edata':target.ram_base+4,'_bss_start':target.ram_base+4,'_bss_end':target.ram_base+8}
+            validate_image(target,data,symbols)
+            for offset,value in [(0,target.stack_top+4),(4,base),(8,0xffffffff)]:
+                bad=bytearray(data);struct.pack_into('<I',bad,offset,value)
+                with self.subTest(target=target.name,offset=offset),self.assertRaisesRegex(ValueError,'TARGET002'):
+                    validate_image(target,bad,symbols)
+            with self.assertRaisesRegex(ValueError,'TARGET002'):
+                validate_image(target,data,dict(symbols,_bss_end=target.stack_top))
+
+
+if __name__=='__main__':unittest.main()

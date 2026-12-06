@@ -1,0 +1,17 @@
+program CpuMmioProbe;
+type PDWordProbe=^dword;
+var Results:array[0..2]of dword;
+procedure StoreRegister(Address,Value:dword);
+var Cell:PDWordProbe;
+begin Cell:=PDWordProbe(Address); Cell^:=Value; end;
+function LoadRegister(Address:dword):dword;
+var Cell:PDWordProbe;
+begin Cell:=PDWordProbe(Address); Result:=Cell^; end;
+begin
+  StoreRegister(0x40020000,0x12345678);
+  Results[0]:=LoadRegister(0x40020000);
+  StoreRegister(0x40020000,0x87654321);
+  Results[1]:=LoadRegister(0x40020000);
+  Results[2]:=0x600D0020;
+  while True do;
+end.
