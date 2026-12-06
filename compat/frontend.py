@@ -145,11 +145,11 @@ def findings(tokens, allowed_literals=()):
     return result
 
 
-def translate(source, path='<source>', *, project_routines=(), project_strings=(), extra_edits=()):
+def translate(source, path='<source>', *, project_routines=(), project_strings=(), project_string_types=(), extra_edits=()):
     tokens = tokenize(source, path)
     sig = [t for t in tokens if t.kind not in ('space', 'comment')]
     from .strings import lower_strings
-    string_edits, literal_indices = lower_strings(sig, path, project_routines, project_strings)
+    string_edits, literal_indices = lower_strings(sig, path, project_routines, project_strings, project_string_types)
     issues = findings(tokens, {sig[i].start for i in literal_indices})
     if issues:
         t, code, message = issues[0]

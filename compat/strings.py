@@ -1,7 +1,7 @@
 """Conservative storage lowering for simple legacy string variables/var parameters.
 
-This is not a general Pascal type checker. Ambiguous names, string type aliases,
-record fields, value parameters and unrecognised whole-string operations fail closed.
+This is not a general Pascal type checker. Ambiguous names, record fields,
+value parameters and unrecognised whole-string operations fail closed.
 """
 from dataclasses import dataclass
 
@@ -23,32 +23,82 @@ def declaration_names(tokens, colon):
     return list(reversed(result))
 
 
-def project_symbols(sources, paths=None):
+def alias_candidates(tokens):
+    """Potential direct named types; retain invalid capacities as unknown types."""
+    keys = [t.text.lower() for t in tokens]
+    result = []
+    for i in range(2, len(tokens)-2):
+        if keys[i] != '=' or tokens[i-1].kind != 'id' or keys[i-2] not in ('type', ';'):
+            continue
+        end = next((j for j in range(i+1, len(tokens)) if keys[j] == ';'), len(tokens))
+        rhs = keys[i+1:end]
+        if rhs and rhs[0] == 'string':
+            capacity = (int(rhs[2]) if len(rhs) == 4 and rhs[1] == '[' and
+                        rhs[3] == ']' and tokens[i+3].kind == 'number' else None)
+            result.append((i-1, i+1, end, capacity, None))
+        elif len(rhs) == 1 and tokens[i+1].kind == 'id':
+            result.append((i-1, i+1, end, None, rhs[0]))
+    return result
+
+
+def resolve_aliases(token_sets, initial=()):
+    candidates = [(tokens[n].text.lower(), capacity, parent)
+                  for tokens in token_sets for n, start, end, capacity, parent in alias_candidates(tokens)]
+    candidates += [(name, capacity, None) for name, capacity in dict(initial).items()]
+    # First discover every name reachable from a direct string type. Then
+    # propagate sets of capacities; conflicting declarations never pick a winner
+    # and forward references do not depend on the input module order.
+    names = {name for name, capacity, parent in candidates if parent is None}
+    while True:
+        expanded = names | {name for name, capacity, parent in candidates if parent in names}
+        if expanded == names: break
+        names = expanded
+    values = {name:set() for name in names}
+    for name, capacity, parent in candidates:
+        if name in names and parent is None: values[name].add(capacity)
+        elif name in names and parent not in names: values[name].add(None)
+    while True:
+        changed = False
+        for name, capacity, parent in candidates:
+            if name not in names or parent not in names: continue
+            merged = values[name] | values[parent]
+            if merged != values[name]: values[name] = merged; changed = True
+        if not changed: break
+    return {name:next(iter(v)) if len(v) == 1 else None for name, v in values.items()}
+
+
+def project_symbols(sources, paths=None, *, with_types=False):
     from .frontend import tokenize
     routines, strings = set(), set()
+    token_sets = []
     for index, source in enumerate(sources):
         path = str(paths[index]) if paths is not None else '<source>'
         tokens = [t for t in tokenize(source, path) if t.kind not in ('space', 'comment')]
+        token_sets.append(tokens)
+    aliases = resolve_aliases(token_sets)
+    for tokens in token_sets:
         for i, t in enumerate(tokens):
             if t.text.lower() in ('procedure', 'function') and i+1 < len(tokens):
                 routines.add(tokens[i+1].text.lower())
-            if t.text.lower() == 'string' and i and tokens[i-1].text == ':':
+            if (t.text.lower() == 'string' or t.text.lower() in aliases) and i and tokens[i-1].text == ':':
                 strings.update(tokens[n].text.lower() for n in declaration_names(tokens, i-1))
-    return routines, strings
+    return (routines, strings, aliases) if with_types else (routines, strings)
 
 
-def lower_strings(tokens, path, routines=(), external_strings=()):
+def lower_strings(tokens, path, routines=(), external_strings=(), external_types=()):
     from .frontend import CompatibilityError
     edits, handled_literals = [], set()
     def fail(i, message):
         raise CompatibilityError(path, tokens[i], 'MP016', message)
     keys = [t.text.lower() for t in tokens]
+    aliases = resolve_aliases([tokens], external_types)
     string_positions = [i for i, key in enumerate(keys) if key == 'string' and tokens[i].kind == 'id']
     length_positions = [i for i, t in enumerate(tokens) if t.kind == 'id' and keys[i] == 'length']
-    if not string_positions and not external_strings and not length_positions:
+    if not string_positions and not external_strings and not length_positions and not aliases:
         return edits, handled_literals
-    if string_positions and any(k in ('object', 'class') for k in keys):
-        fail(string_positions[0], 'Strings in modules containing objects/classes need a full scope/type checker')
+    active_strings = string_positions + [i for i,k in enumerate(keys) if k in aliases]
+    if active_strings and any(k in ('object', 'class') for k in keys):
+        fail(active_strings[0], 'Strings in modules containing objects/classes need a full scope/type checker')
     # Plain records do not change unrelated string storage. Identify their
     # complete bodies, including nested records, before considering variables.
     # Fields remain outside the flat string symbol table until typed field access
@@ -58,7 +108,7 @@ def lower_strings(tokens, path, routines=(), external_strings=()):
         if tokens[i].kind != 'id': continue
         if key == 'record': record_stack.append(i)
         if record_stack:
-            if key == 'string':
+            if key == 'string' or key in aliases:
                 fail(i, 'String record fields need typed field access and are not supported yet')
             if key in ('procedure', 'function', 'begin'):
                 fail(i, 'Record methods are not supported with legacy strings')
@@ -80,16 +130,31 @@ def lower_strings(tokens, path, routines=(), external_strings=()):
             if depth == 0: break
 
     variables, declarations, declared_other = {}, set(), set()
+    for n, start, end, capacity, parent in alias_candidates(tokens):
+        if keys[n] not in aliases: continue
+        capacity = aliases[keys[n]]
+        if capacity is None or not 1 <= capacity <= 65534:
+            fail(n, 'Named string type has an ambiguous or unsupported capacity')
+        declarations.update(range(n, end))
+        if parent is None:
+            edits.append((tokens[start].start, tokens[end-1].end,
+                          f'array[0..{capacity}] of System.Byte'))
     for i, key in enumerate(keys):
         if key != ':': continue
         names = declaration_names(tokens, i)
         if not names or i+1 >= len(tokens): continue
-        if keys[i+1] != 'string':
+        is_alias = keys[i+1] in aliases
+        if keys[i+1] != 'string' and not is_alias:
             declared_other.update(keys[n] for n in names)
             continue
         j = i+1
+        if is_alias and (aliases[keys[j]] is None or not 1 <= aliases[keys[j]] <= 65534):
+            fail(j, 'Named string type has an ambiguous or unsupported capacity')
         region = next((r for r in regions if r[0] <= i < r[1]), None)
-        if region:
+        if region and is_alias:
+            if not region[2]: fail(j, 'Named string parameters require var; value and const forms are unverified')
+            capacity, end, replacement = aliases[keys[j]], j, None
+        elif region:
             if not region[2] or keys[j+1] == '[':
                 fail(j, 'Only unsized var string parameters are supported')
             capacity = None
@@ -99,24 +164,34 @@ def lower_strings(tokens, path, routines=(), external_strings=()):
             previous_section = next((keys[k] for k in range(names[0]-1, -1, -1)
                                      if keys[k] in ('var', 'const', 'type', 'begin', 'implementation', 'end')), None)
             if previous_section != 'var': fail(j, 'Only direct string variable declarations are supported')
-            if j+3 >= len(tokens) or keys[j+1] != '[' or tokens[j+2].kind != 'number' or keys[j+3] != ']':
+            if is_alias:
+                capacity, end, replacement = aliases[keys[j]], j, None
+            elif j+3 >= len(tokens) or keys[j+1] != '[' or tokens[j+2].kind != 'number' or keys[j+3] != ']':
                 fail(j, 'String storage requires a decimal constant capacity: string[N]')
-            capacity = int(keys[j+2])
-            if not 1 <= capacity <= 65534: fail(j, 'Supported string capacity is 1..65534')
-            end = j+3
-            replacement = f'array[0..{capacity}] of System.Byte'
+            else:
+                capacity = int(keys[j+2])
+                if not 1 <= capacity <= 65534: fail(j, 'Supported string capacity is 1..65534')
+                end = j+3
+                replacement = f'array[0..{capacity}] of System.Byte'
         if end+1 >= len(tokens) or keys[end+1] not in (';', ')'):
             fail(j, 'String initializers and compound type declarations are not supported')
         for n in names:
-            var = StringVariable(capacity, region is not None)
+            var = StringVariable(capacity, region is not None and not is_alias)
             if keys[n] in variables and variables[keys[n]] != var:
                 fail(n, 'Shadowed string names with different types are not supported')
             variables[keys[n]] = var
             declarations.add(n)
         declarations.update(range(j, end+1))
-        edits.append((tokens[j].start, tokens[end].end, replacement))
+        if replacement is not None: edits.append((tokens[j].start, tokens[end].end, replacement))
     for i in string_positions:
-        if i not in declarations: fail(i, 'String aliases, return types and compound string types are not supported')
+        if i not in declarations: fail(i, 'String return types and compound storage declarations are not supported')
+    for i, key in enumerate(keys):
+        if key not in aliases or i in declarations: continue
+        if aliases[key] is None or not 1 <= aliases[key] <= 65534:
+            fail(i, 'Named string type has an ambiguous or unsupported capacity')
+        if i >= 2 and keys[i-2:i] == ['sizeof', '('] and i+1 < len(keys) and keys[i+1] == ')':
+            continue
+        fail(i, 'Named string type is only supported in direct declarations, var parameters and SizeOf')
     for name in variables.keys() & declared_other:
         fail(next(i for i, k in enumerate(keys) if k == name), 'A string name also declares a non-string value in this module')
 

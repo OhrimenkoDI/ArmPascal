@@ -62,13 +62,14 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
     resolver=IncludeResolver({p.parent for p in inputs},include_dirs)
     prepared=[preprocess(text,str(source),flags,include_loader=resolver,known_flags=KNOWN_PREDEFINED) for source,text in zip(inputs,source_texts)]
     source_texts=[text for text,info in prepared]
-    try:routines, strings = project_symbols(source_texts, paths=inputs)
+    try:routines, strings, string_types = project_symbols(source_texts, paths=inputs, with_types=True)
     except CompatibilityError as exc:
         index=next(i for i,p in enumerate(inputs) if str(p)==exc.path)
         raise remap_error(exc,prepared[index][1]) from exc
     for index, (source, text) in enumerate(zip(inputs, source_texts)):
         try:
             code, mapping = translate(text, str(source), project_routines=routines, project_strings=strings,
+                                      project_string_types=string_types,
                                       extra_edits=fix_edits.get(source,()))
         except CompatibilityError as exc:raise remap_error(exc,prepared[index][1]) from exc
         mapping['preprocessor']=prepared[index][1]

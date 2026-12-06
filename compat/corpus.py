@@ -143,13 +143,8 @@ def analyse_project(project, snapshot, include_dirs=()):
             row['modules'].append({'path':path.relative_to(snapshot).as_posix(), 'sha256':sha(path),
                                    'frontend':'rejected', 'code':'ENC001',
                                    'diagnostic':'Unsupported unmarked source encoding: '+str(exc)})
-    routines, strings = set(), set()
-    for path, text in sources.items():
-        try:
-            rs, ss = project_symbols([text], [path])
-            routines.update(rs); strings.update(ss)
-        except CompatibilityError:
-            pass  # The same file is recorded as rejected below, never built.
+    # Preprocessing has already tokenized each retained source successfully.
+    routines, strings, string_types = project_symbols(list(sources.values()), list(sources), with_types=True)
     counts = Counter()
     for path, text in sources.items():
         entry = {'path': path.relative_to(snapshot).as_posix(), 'sha256': sha(path),
@@ -159,7 +154,8 @@ def analyse_project(project, snapshot, include_dirs=()):
             lexical = Counter(code for _,code,_ in findings(tokens))
             entry['lexicalOccurrences'] = dict(lexical)
             counts.update(lexical)
-            _, mapping = translate(text, str(path), project_routines=routines, project_strings=strings)
+            _, mapping = translate(text, str(path), project_routines=routines, project_strings=strings,
+                                   project_string_types=string_types)
             entry.update(frontend='accepted', module=mapping['unit'], kind=mapping['kind'])
         except CompatibilityError as exc:
             exc=remap_error(exc,preprocessing[path])

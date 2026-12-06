@@ -1,0 +1,40 @@
+unit uStringAliases;
+
+type
+  TText8 = string[8];
+  TText12 = string[12];
+  TText300 = string[300];
+  TAlias8 = TText8;
+
+function SetAliasText(var Dest: TText8): dword;
+function AliasLength(var Source: TAlias8): dword;
+function AliasAddress(var Source: TText8): dword;
+function PrivateLength: dword;
+
+implementation
+
+var PrivateText: TText12;
+
+function SetAliasText(var Dest: TText8): dword;
+begin
+  Dest := 'Q';
+  Result := SizeOf(Dest);
+end;
+
+function AliasLength(var Source: TAlias8): dword;
+begin
+  Result := Length(Source);
+end;
+
+function AliasAddress(var Source: TText8): dword;
+begin
+  Result := dword(@Source);
+end;
+
+function PrivateLength: dword;
+begin
+  PrivateText := 'INIT';
+  Result := Length(PrivateText);
+end;
+
+end.

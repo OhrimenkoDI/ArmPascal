@@ -43,13 +43,70 @@ class StringFrontendTests(unittest.TestCase):
         self.assertEqual(generated.count('var a,b:array of System.Byte'), 2)
         self.assertIn('MikroStringCopy(a,b)', generated)
 
+    def test_named_strings_and_chained_aliases(self):
+        source = ("program P; type T=string[8]; U=T; var s:T; t2:U; "
+                  "procedure F(var a:T); begin a:='Q'; n:=SizeOf(a); end; "
+                  "begin s:='ABC'; t2:=s; n:=SizeOf(U); n:=Length(t2); end.")
+        generated, _ = translate(source)
+        self.assertIn('T=array[0..8] of System.Byte; U=T', generated)
+        self.assertIn("MikroStringAssignLiteral(a,'Q')", generated)
+        self.assertIn('MikroStringCopy(t2,s)', generated)
+        self.assertIn('MikroStringLength(t2)', generated)
+
+    def test_named_strings_across_units_and_imported_variable_guard(self):
+        sources = ['unit U; type T=string[8]; implementation end.',
+                   'unit V; uses U; type T2=T; var shared:T2; implementation end.',
+                   'program P; uses U,V; var a:T2; begin a:=a; end.']
+        routines, strings, aliases = project_symbols(sources, with_types=True)
+        self.assertEqual(aliases, {'t':8, 't2':8})
+        self.assertIn('shared', strings)
+        self.assertIn('MikroStringCopy(a,a)', translate(sources[2], project_routines=routines,
+            project_strings=strings, project_string_types=aliases)[0])
+        with self.assertRaisesRegex(CompatibilityError, 'Imported string'):
+            translate('program P; uses V; begin shared:=shared; end.',
+                      project_strings=strings, project_string_types=aliases)
+
+    def test_named_string_unsupported_uses_and_collisions_fail(self):
+        for suffix in [
+            'var a:array[0..1] of T; begin end.',
+            'type R=record s:T; end; begin end.',
+            'procedure F(a:T); begin end; begin end.',
+            'procedure F(const a:T); begin end; begin end.',
+            'function F:T; begin end; begin end.',
+            'var a:T; begin x:=T(a); end.',
+            'var a:T; begin x:=High(T); end.',
+            'type P=^T; begin end.',
+        ]:
+            with self.subTest(suffix=suffix), self.assertRaisesRegex(CompatibilityError, 'MP016'):
+                translate('program P; type T=string[8]; '+suffix)
+        for declaration in ['T=string[0]', 'T=string[65535]', 'T=string[N]']:
+            with self.subTest(declaration=declaration), self.assertRaisesRegex(CompatibilityError, 'MP016'):
+                translate('program P; type '+declaration+'; var a:T; begin end.')
+        aliases = project_symbols(['unit U; type T=string[8]; implementation end.',
+                                   'unit V; type T=string[9]; implementation end.'], with_types=True)[2]
+        self.assertIsNone(aliases['t'])
+        with self.assertRaisesRegex(CompatibilityError, 'ambiguous'):
+            translate('program P; var a:T; begin end.', project_string_types=aliases)
+        with self.assertRaisesRegex(CompatibilityError, 'ambiguous'):
+            translate('program P; begin n:=SizeOf(T); end.', project_string_types=aliases)
+
+    def test_alias_resolution_is_independent_of_module_order(self):
+        from itertools import permutations
+        sources = ['unit U; type A=string[8]; implementation end.',
+                   'unit V; type A=B; B=C; implementation end.',
+                   'unit W; type C=string[8]; implementation end.']
+        for order in permutations(sources):
+            self.assertEqual(project_symbols(order, with_types=True)[2], {'a':8,'b':8,'c':8})
+        sources[2] = 'unit W; type C=string[9]; implementation end.'
+        for order in permutations(sources):
+            self.assertEqual(project_symbols(order, with_types=True)[2], {'a':None,'b':9,'c':9})
+
     def test_unimplemented_strings_fail_before_fpc(self):
         sources = [
             'program P; var s:string; begin end.',
             'program P; var s:string[N]; begin end.',
             'program P; var s:string[0]; begin end.',
             'program P; var s:string[65535]; begin end.',
-            'program P; type T=string[8]; begin end.',
             'program P; var s:array[0..2]of string[8]; begin end.',
             'program P; type T=record s:string[8]; end; begin end.',
             'program P; procedure F(s:string); begin end; begin end.',

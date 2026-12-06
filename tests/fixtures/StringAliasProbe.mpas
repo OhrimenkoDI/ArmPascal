@@ -1,0 +1,49 @@
+program StringAliasProbe;
+uses uStringAliases;
+
+type TChain8 = TAlias8;
+
+var
+  Results: array[0..24] of dword;
+  TextA: TText8;
+  TextB: TText12;
+  TextC: TChain8;
+  BigText: TText300;
+  i: word;
+
+begin
+  Results[0] := SizeOf(TText8);
+  Results[1] := SizeOf(TText12);
+  Results[2] := SizeOf(TChain8);
+  Results[3] := SizeOf(TextA);
+  TextA := 'ABC';
+  Results[4] := Length(TextA);
+  TextB[8] := 90;
+  TextB := TextA;
+  Results[5] := TextB[0];
+  Results[6] := TextB[3];
+  Results[7] := TextB[8];
+  Results[8] := SetAliasText(TextA);
+  Results[9] := Length(TextA);
+  Results[10] := TextA[0];
+  Results[11] := TextA[1];
+  TextC[8] := 77;
+  TextC := TextA;
+  Results[12] := TextC[0];
+  Results[13] := TextC[1];
+  Results[14] := TextC[8];
+  Results[15] := AliasLength(TextC);
+  LongWordToHex(0x1234ABCD, TextA);
+  Results[16] := Length(TextA);
+  Results[17] := TextA[0];
+  Results[18] := TextA[7];
+  Results[19] := TextA[8];
+  Results[20] := PrivateLength;
+  if AliasAddress(TextA) = dword(@TextA) then Results[21] := 1 else Results[21] := 0;
+  Results[22] := SizeOf(BigText);
+  for i := 0 to 299 do BigText[i] := 88;
+  BigText[300] := 0;
+  Results[23] := Length(BigText);
+  Results[24] := 0x600D0025;
+  while True do;
+end.
