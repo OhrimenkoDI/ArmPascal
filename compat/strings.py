@@ -249,20 +249,27 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
             if variables[key].parameter: fail(i, 'Address of an open string parameter is not supported')
             continue
         if after == ':=':
-            if i+3 >= len(tokens) or keys[i+3] not in (';', 'end', 'else'):
-                fail(i, 'Only direct literal or string-variable assignment is supported; no concatenation')
+            stop=next((j for j in range(i+2,len(tokens)) if keys[j] in (';','end','else')),len(tokens))
+            if stop==len(tokens):fail(i,'Unterminated string assignment')
             rhs = tokens[i+2]
-            if rhs.kind == 'literal':
+            rhs_end=tokens[stop-1].end
+            if rhs.kind == 'literal' or rhs.text=='#':
                 if variables[key].parameter:
                     fail(i+2, 'Literal assignment to an unsized string parameter is not supported by the reference compiler')
-                value = rhs.text[1:-1]
-                if "'" in value or any(ord(c) > 127 for c in value) or len(value) > 255:
-                    fail(i+2, 'Only ASCII literals up to 255 bytes without embedded apostrophes are supported')
+                from .literals import constant_string
+                expression=tokens[i+2:stop]
+                try:value=constant_string(expression)
+                except ValueError as exc:fail(i+2,str(exc))
                 if variables[key].capacity is not None and len(value) > variables[key].capacity:
                     fail(i+2, 'String literal exceeds destination capacity')
                 helper = 'MikroStringAssignLiteral'
-                handled_literals.add(rhs.start)
-            elif rhs.kind == 'id' and keys[i+2] in variables:
+                handled_literals.update(t.start for t in expression if t.kind=='literal' or t.text=='#')
+                if len(expression)>1:
+                    # Keep comments/newlines between tokens and their source coordinates.
+                    encoded=''.join('#'+str(ord(c)) for c in value) or "''"
+                    edits.append((rhs.start,rhs.end,encoded))
+                    edits.extend((t.start,t.end,'') for t in expression[1:])
+            elif stop==i+3 and rhs.kind == 'id' and keys[i+2] in variables:
                 dest, source = variables[key], variables[keys[i+2]]
                 if dest.capacity is not None and source.capacity is not None and source.capacity > dest.capacity:
                     fail(i+2, 'Source string capacity exceeds destination capacity')
@@ -271,7 +278,7 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
             else: fail(i+2, 'String assignment requires a declared string variable or ASCII literal')
             edits.extend([(tokens[i].start, tokens[i].start, helper+'('),
                           (tokens[i+1].start, tokens[i+1].end, ','),
-                          (rhs.end, rhs.end, ')')])
+                          (rhs_end, rhs_end, ')')])
             continue
         # A whole string may be passed only as a direct, simple routine argument.
         if before not in ('(', ',') or after not in (',', ')'):

@@ -1403,8 +1403,8 @@
               "frontend": "rejected",
               "code": "MP016",
               "line": 98,
-              "column": 3,
-              "diagnostic": "<snapshot>\\uCLI6.mpas(98,3) Error: MP016: Only direct literal or string-variable assignment is supported; no concatenation"
+              "column": 11,
+              "diagnostic": "<snapshot>\\uCLI6.mpas(98,11) Error: MP016: Only literal and decimal ASCII code concatenation is supported; variables require a separate lowering"
             },
             {
               "path": "uFlash.mpas",
@@ -6841,8 +6841,8 @@
               "frontend": "rejected",
               "code": "MP016",
               "line": 2138,
-              "column": 3,
-              "diagnostic": "<snapshot>\\ControlRC\\uControlRC.mpas(2138,3) Error: MP016: Only direct literal or string-variable assignment is supported; no concatenation"
+              "column": 16,
+              "diagnostic": "<snapshot>\\ControlRC\\uControlRC.mpas(2138,16) Error: MP016: Only literal and decimal ASCII code concatenation is supported; variables require a separate lowering"
             },
             {
               "path": "ControlRC/uGateNavigation.mpas",
@@ -7105,8 +7105,8 @@
               "frontend": "rejected",
               "code": "MP016",
               "line": 613,
-              "column": 3,
-              "diagnostic": "<snapshot>\\Flash\\uFlashDATA.mpas(613,3) Error: MP016: Only direct literal or string-variable assignment is supported; no concatenation"
+              "column": 11,
+              "diagnostic": "<snapshot>\\Flash\\uFlashDATA.mpas(613,11) Error: MP016: String assignment requires a declared string variable or ASCII literal"
             },
             {
               "path": "Flash/uFlashW25Q64.mpas",

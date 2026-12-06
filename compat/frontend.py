@@ -140,7 +140,7 @@ def findings(tokens, allowed_literals=()):
             result.append((t, 'MP011', 'Compiler directives need an explicit import policy'))
         elif t.kind == 'id' and re.fullmatch(r'b\d+', key) and i and significant[i-1].text == '.':
             result.append((t, 'MP003', 'Register bit-field access is not implemented'))
-        elif (t.kind == 'literal' and t.start not in allowed_literals) or t.text == '#':
+        elif (t.kind == 'literal' or t.text == '#') and t.start not in allowed_literals:
             result.append((t, 'MP001', 'Literal/character encoding semantics are not implemented'))
     return result
 

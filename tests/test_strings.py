@@ -179,7 +179,6 @@ class StringFrontendTests(unittest.TestCase):
             'program P; function F:string; begin end; begin end.',
             'program P; var s:string[8]; procedure F(s:byte); begin end; begin end.',
             "program P; var s:string[2]; begin s:='long'; end.",
-            "program P; var s:string[8]; begin s:='A'+'B'; end.",
             'program P; var s,t:string[8]; begin s:=t+t; end.',
             'program P; var s,t:string[8]; begin if s=t then begin end; end.',
             'program P; var s:string[8]; begin UnknownRoutine(s); end.',
