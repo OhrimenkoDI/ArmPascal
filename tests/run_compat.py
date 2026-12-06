@@ -122,7 +122,7 @@ def main():
         report['staleBuildMarkerRejection'] = 'passed'
         # Test deliberate rejection against full, byte-identical real legacy modules.
         rejected = {}
-        for filename, code in [('uTicks.mpas', 'MP006'), ('uCRC32.mpas', 'MP001')]:
+        for filename, code in [('uTicks.mpas', 'MP006')]:
             from compat.frontend import translate
             from compat.project import read_source
             path = ROOT/'tests/fixtures/legacy'/filename

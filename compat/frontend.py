@@ -105,7 +105,6 @@ def tokenize(source, path='<source>'):
 
 
 BLOCKED = {
-    'string': ('MP001', 'mikroPascal zero-based string storage is not implemented'),
     'sbit': ('MP003', 'sbit register access is not implemented'),
     'iv': ('MP004', 'Interrupt vector binding is not implemented'),
     'ics': ('MP004', 'Interrupt context policy is not implemented'),
@@ -122,11 +121,12 @@ BLOCKED = {
     'data': ('MP010', 'Legacy storage qualifiers are not implemented'),
     'idata': ('MP010', 'Legacy storage qualifiers are not implemented'),
 }
-BYTE_FUNCTIONS = {'lo': 'MikroLo32', 'hi': 'MikroHi32',
-                  'higher': 'MikroHigher32', 'highest': 'MikroHighest32'}
+DIRECT_FUNCTIONS = {'lo': 'MikroLo32', 'hi': 'MikroHi32',
+                    'higher': 'MikroHigher32', 'highest': 'MikroHighest32',
+                    'longwordtohex': 'MikroLongWordToHex'}
 
 
-def findings(tokens):
+def findings(tokens, allowed_literals=()):
     result = []
     significant = [t for t in tokens if t.kind not in ('space', 'comment')]
     for i, t in enumerate(significant):
@@ -138,27 +138,29 @@ def findings(tokens):
             result.append((t, 'MP011', 'Compiler directives need an explicit import policy'))
         elif t.kind == 'id' and re.fullmatch(r'b\d+', key) and i and significant[i-1].text == '.':
             result.append((t, 'MP003', 'Register bit-field access is not implemented'))
-        elif t.kind == 'literal':
+        elif (t.kind == 'literal' and t.start not in allowed_literals) or t.text == '#':
             result.append((t, 'MP001', 'Literal/character encoding semantics are not implemented'))
     return result
 
 
-def translate(source, path='<source>'):
+def translate(source, path='<source>', *, project_routines=(), project_strings=()):
     tokens = tokenize(source, path)
     sig = [t for t in tokens if t.kind not in ('space', 'comment')]
-    issues = findings(tokens)
+    from .strings import lower_strings
+    string_edits, literal_indices = lower_strings(sig, path, project_routines, project_strings)
+    issues = findings(tokens, {sig[i].start for i in literal_indices})
     if issues:
         t, code, message = issues[0]
         raise CompatibilityError(path, t, code, message)
     if len(sig) < 3 or sig[0].text.lower() not in ('program', 'unit') or sig[1].kind != 'id' or sig[2].text != ';':
         raise CompatibilityError(path, sig[0] if sig else Token('', '', 0, 0, 1, 1),
                                  'MP012', 'Expected program NAME; or unit NAME;')
-    if sig[1].text.lower() in ('mikrotypes', 'mikrocompat'):
+    if sig[1].text.lower() in ('mikrotypes', 'mikrocompat', 'mikrostrings'):
         raise CompatibilityError(path, sig[1], 'MP015', 'Module name is reserved for the compatibility runtime')
     for i, t in enumerate(sig):
-        if t.kind == 'id' and t.text.lower() in BYTE_FUNCTIONS:
+        if t.kind == 'id' and t.text.lower() in DIRECT_FUNCTIONS:
             if i == 0 or i+1 == len(sig) or sig[i+1].text != '(' or sig[i-1].text.lower() in ('.', 'function', 'procedure'):
-                raise CompatibilityError(path, t, 'MP013', 'Reserved byte-extraction name outside a direct call')
+                raise CompatibilityError(path, t, 'MP013', 'Reserved compatibility function name outside a direct call')
     is_unit = sig[0].text.lower() == 'unit'
     pos = 3
     insertion = ' {$mode objfpc}{$H-}{$R-}{$Q-}{$PACKRECORDS 4} '
@@ -178,17 +180,18 @@ def translate(source, path='<source>'):
         edits = []
         anchor = sig[2].end
     if len(sig) > pos and sig[pos].text.lower() == 'uses':
-        insertion += 'uses MikroTypes, MikroCompat, '
+        insertion += 'uses MikroTypes, MikroCompat, MikroStrings, '
         # Replace only the keyword; preserve the existing unit list and comments.
-        edits.append((anchor, anchor, insertion.removesuffix('uses MikroTypes, MikroCompat, ')))
-        edits.append((sig[pos].start, sig[pos].end, 'uses MikroTypes, MikroCompat,'))
+        edits.append((anchor, anchor, insertion.removesuffix('uses MikroTypes, MikroCompat, MikroStrings, ')))
+        edits.append((sig[pos].start, sig[pos].end, 'uses MikroTypes, MikroCompat, MikroStrings,'))
     else:
-        edits.append((anchor, anchor, insertion + 'uses MikroTypes, MikroCompat; '))
+        edits.append((anchor, anchor, insertion + 'uses MikroTypes, MikroCompat, MikroStrings; '))
+    edits.extend(string_edits)
     for t in sig:
         if t.kind == 'hex' and t.text[:2].lower() == '0x':
             edits.append((t.start, t.end, '$' + t.text[2:]))
-        elif t.kind == 'id' and t.text.lower() in BYTE_FUNCTIONS:
-            edits.append((t.start, t.end, BYTE_FUNCTIONS[t.text.lower()]))
+        elif t.kind == 'id' and t.text.lower() in DIRECT_FUNCTIONS:
+            edits.append((t.start, t.end, DIRECT_FUNCTIONS[t.text.lower()]))
     result, spans, old, size = [], [], 0, 0
     def append(text, start, end):
         nonlocal size

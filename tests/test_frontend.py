@@ -11,7 +11,7 @@ class FrontendTests(unittest.TestCase):
         text = 'unit Demo; // string sbit Hi(0x10)\r\nimplementation end.'
         generated, _ = translate(text)
         self.assertIn('// string sbit Hi(0x10)', generated)
-        self.assertIn('interface uses MikroTypes, MikroCompat;', generated)
+        self.assertIn('interface uses MikroTypes, MikroCompat, MikroStrings;', generated)
 
     def test_literals_are_single_tokens(self):
         tokens = tokenize("'it''s string sbit 0xAB' // end\n")
@@ -21,7 +21,7 @@ class FrontendTests(unittest.TestCase):
     def test_existing_uses_interface_and_case(self):
         code, _ = translate('UNIT Demo; INTERFACE USES Other; implementation end.')
         self.assertEqual(code.lower().count('interface'), 1)
-        self.assertIn('uses MikroTypes, MikroCompat, Other;', code)
+        self.assertIn('uses MikroTypes, MikroCompat, MikroStrings, Other;', code)
 
     def test_program_byte_calls_and_hex(self):
         code, _ = translate('program P; begin x:=Hi(0x1234); end.')
@@ -32,16 +32,16 @@ class FrontendTests(unittest.TestCase):
         source = 'unit P; var x: integer; b: boolean; r: real; implementation end.'
         code, _ = translate(source)
         self.assertIn('{$PACKRECORDS 4}', code)
-        self.assertIn('uses MikroTypes, MikroCompat;', code)
+        self.assertIn('uses MikroTypes, MikroCompat, MikroStrings;', code)
         self.assertIn('var x: integer; b: boolean; r: real;', code)
 
     def test_legacy_module_cannot_replace_runtime(self):
-        for name in ['MikroTypes', 'MIKROCOMPAT']:
+        for name in ['MikroTypes', 'MIKROCOMPAT', 'MikroStrings']:
             with self.subTest(name=name), self.assertRaisesRegex(CompatibilityError, 'MP015'):
                 translate('unit '+name+'; implementation end.')
 
     def test_diagnostics_preserve_source_location(self):
-        for feature in ['string', 'sbit', 'iv', 'ics', 'volatile', 'sfr', 'absolute', 'double', 'asm']:
+        for feature in ['sbit', 'iv', 'ics', 'volatile', 'sfr', 'absolute', 'double', 'asm']:
             with self.subTest(feature=feature):
                 with self.assertRaises(CompatibilityError) as cm:
                     translate('unit P;\r\n  '+feature+'\r\nimplementation end.', 'old.mpas')

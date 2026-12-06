@@ -6,6 +6,7 @@ import json
 import re
 import sys
 from compat.frontend import translate, original_location
+from compat.strings import project_symbols
 from compat.project import inspect_project, read_source
 
 ROOT = Path(__file__).resolve().parent
@@ -38,9 +39,10 @@ def build_locked(inputs, output, profile, module):
     maps = {}
     translated = []
     # Validate all inputs before publishing generated files.
-    for index, source in enumerate(inputs):
-        text, encoding = read_source(source)
-        code, mapping = translate(text, str(source))
+    source_texts = [read_source(source)[0] for source in inputs]
+    routines, strings = project_symbols(source_texts, paths=inputs)
+    for index, (source, text) in enumerate(zip(inputs, source_texts)):
+        code, mapping = translate(text, str(source), project_routines=routines, project_strings=strings)
         expected = 'program' if index == 0 else 'unit'
         if mapping['kind'] != expected:
             raise ValueError(f'{source}: expected {expected}, found {mapping["kind"]}')

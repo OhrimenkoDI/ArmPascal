@@ -1,0 +1,71 @@
+program StringProbe;
+var
+  Results: array[0..34] of dword;
+  Text: string[8];
+  CopyText: string[12];
+  HexText: string[8];
+  BigText: string[300];
+  i: word;
+
+procedure ChangeFirst(var Value: string);
+begin
+  Value[0] := 90;
+end;
+
+procedure PassThrough(var Value: string);
+begin
+  ChangeFirst(Value);
+end;
+
+procedure SetText(var Value: string);
+begin
+  Value[0] := 79;
+  Value[1] := 75;
+  Value[2] := 0;
+end;
+
+begin
+  Results[0] := SizeOf(Text);
+  Results[1] := SizeOf(BigText);
+  Text := 'ABC';
+  Results[2] := Text[0];
+  Results[3] := Text[1];
+  Results[4] := Text[2];
+  Results[5] := Text[3];
+  CopyText := Text;
+  Results[6] := CopyText[0];
+  Results[7] := CopyText[3];
+  PassThrough(Text);
+  Results[8] := Text[0];
+  Text := '';
+  Results[9] := Text[0];
+  Text := '12345678';
+  Results[10] := Text[7];
+  Results[11] := Text[8];
+  Text[2] := 0;
+  CopyText := Text;
+  Results[12] := CopyText[0];
+  Results[13] := CopyText[1];
+  Results[14] := CopyText[2];
+  Text := 'Q';
+  Results[15] := Text[0];
+  Results[16] := Text[1];
+  LongWordToHex(0x12ABCDEF, HexText);
+  for i := 0 to 8 do Results[17+i] := HexText[i];
+  Results[26] := dword(@Text[0]) - dword(@Text);
+  Results[27] := dword(@Text[1]) - dword(@Text);
+  Text := Text;
+  Results[28] := Text[0];
+  CopyText := 'klmnopqrstuv';
+  CopyText := Text;
+  Results[29] := CopyText[1];
+  Results[30] := CopyText[2];
+  SetText(Text);
+  Results[31] := Text[1];
+  BigText[299] := 201;
+  BigText[300] := 0;
+  Results[32] := BigText[299];
+  Results[33] := BigText[300];
+  Results[34] := 0x600D0003;
+  while True do;
+end.

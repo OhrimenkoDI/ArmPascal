@@ -1,0 +1,32 @@
+program LegacyCrcProbe;
+uses uCRC32;
+var
+  Results: array[0..39] of dword;
+  Payload: string[16];
+  HexOutput: string[8];
+  Accumulator: dword;
+  i: word;
+
+begin
+  Payload := '123456789';
+  CalcCRC32st(Payload, HexOutput, 9, True);
+  for i := 0 to 8 do Results[i] := HexOutput[i];
+  CalcCRC32st(Payload, HexOutput, 9, False);
+  for i := 0 to 8 do Results[9+i] := HexOutput[i];
+  Accumulator := 0xFFFFFFFF;
+  CalcCRC32Real(1.5, Accumulator);
+  Results[18] := not Accumulator;
+  Accumulator := 0xFFFFFFFF;
+  CalcCRC32DWord(0x12345678, Accumulator);
+  Results[19] := not Accumulator;
+  Payload[0] := 0;
+  Payload[1] := 255;
+  Payload[2] := 128;
+  Payload[3] := 1;
+  CalcCRC32st(Payload, HexOutput, 4, True);
+  for i := 0 to 8 do Results[20+i] := HexOutput[i];
+  CalcCRC32st(Payload, HexOutput, 0, False);
+  for i := 0 to 8 do Results[29+i] := HexOutput[i];
+  Results[38] := 0x600D0004;
+  while True do;
+end.

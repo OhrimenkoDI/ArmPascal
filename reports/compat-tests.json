@@ -53,16 +53,12 @@
     "Bounded source adapter, not full mikroPascal compatibility",
     "H743 peripheral/cache/DMA behaviour not emulated"
   ],
-  "frontendTests": 14,
+  "frontendTests": 20,
   "staleBuildMarkerRejection": "passed",
   "rejectedUnsupportedModules": {
     "uTicks.mpas": {
       "code": "MP006",
       "line": 26
-    },
-    "uCRC32.mpas": {
-      "code": "MP001",
-      "line": 4
     }
   },
   "sourceDiagnostics": "passed"

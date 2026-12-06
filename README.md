@@ -47,7 +47,7 @@ python fpc-arm\test_demo.py
 Плата и старые прошивки не перепрошиваются тестами совместимости автоматически.
 Старые проекты читаются и копируются, но не редактируются.
 
-Полная совместимость пока не реализована. H743, строки mikroPascal, обработчики
+Полная совместимость пока не реализована. H743, остальные строковые операции, обработчики
 прерываний, `sbit`, закрытые библиотеки и размещение DMA требуют отдельных этапов.
 
 ## Первый слой совместимости
@@ -62,6 +62,7 @@ mikroPascal. Он сохраняет исходные файлы и компил
 ```bat
 python tests\run_compat.py
 python tests\run_types.py
+python tests\run_strings.py
 python apc.py build tests\fixtures\CompatProbe.mpas --unit tests\fixtures\legacy\uCRSFDecodeLUT.mpas --output build\manual-probe --profile debug
 ```
 
@@ -70,6 +71,13 @@ python apc.py build tests\fixtures\CompatProbe.mpas --unit tests\fixtures\legacy
 Проверка типов: `reports/type-tests.json` — 53 совпадения с mikroPascal
 в каждом профиле и два явно документированных расхождения (нестандартный Boolean
 и правильный результат 64-битного сдвига).
+
+Добавлены строки `string[N]` с индексом 0, копирование, `var string` и
+`LongWordToHex`. Неизменённая копия старого `uCRC32` собирается и проходит
+проверки текста, вещественных чисел и бинарных данных. Строковая проба даёт
+34 совпадения с mikroPascal в Debug/Release; отчёт: `reports/string-tests.json`.
+Выявленная ошибка старого CRC при нулевом count и включённом расчёте сохранена
+отдельным отрицательным тестом; её исправление ещё не реализовано.
 
 Анализ старого проекта (снимок должен быть новым каталогом):
 
@@ -86,6 +94,7 @@ python apc.py inspect C:\Project\FlyLab\RoketPas\RoketPas.mppar --snapshot legac
 ```bat
 python tests\run_compat.py
 python tests\run_types.py
+python tests\run_strings.py
 git diff --check
 git add <файлы завершённого этапа>
 git commit -m "feat: описание проверенного изменения"
