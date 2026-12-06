@@ -19,7 +19,7 @@ def backend():
     return module
 
 
-def build(main, units, output, profile, *, rtl_profile='compact', fixes=(), target='STM32G030F6'):
+def build(main, units, output, profile, *, rtl_profile='compact', fixes=(), target='STM32G030F6', defines=(), defines_files=()):
     if rtl_profile not in ('compact', 'full'):
         raise ValueError('RTL profile must be compact or full')
     inputs = [Path(p).resolve() for p in [main, *units]]
@@ -31,10 +31,10 @@ def build(main, units, output, profile, *, rtl_profile='compact', fixes=(), targ
         raise ValueError('Input files must not be in the output directory')
     module = backend()
     with module.project_lock(output):
-        return build_locked(inputs, output, profile, module, rtl_profile, fixes, target)
+        return build_locked(inputs, output, profile, module, rtl_profile, fixes, target, defines, defines_files)
 
 
-def build_locked(inputs, output, profile, module, rtl_profile, fixes, target):
+def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, defines, defines_files):
     marker = output/'build-result.json'
     marker.unlink(missing_ok=True)
     from compat.targets import get_target
@@ -48,6 +48,16 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target):
     source_texts = [read_source(source)[0] for source in inputs]
     from compat.fixes import plan_fixes
     fix_edits, applied_fixes = plan_fixes(inputs, source_texts, fixes)
+    from compat.preprocessor import normalize_flags, flags_from_pld, preprocess
+    from compat.rtl import sha
+    flags=normalize_flags(defines)
+    flag_files=[]
+    for file in defines_files:
+        file=Path(file).resolve()
+        flags.update(flags_from_pld(read_source(file)[0],str(file)))
+        flag_files.append({'path':str(file),'sha256':sha(file)})
+    prepared=[preprocess(text,str(source),flags) for source,text in zip(inputs,source_texts)]
+    source_texts=[text for text,info in prepared]
     routines, strings = project_symbols(source_texts, paths=inputs)
     for index, (source, text) in enumerate(zip(inputs, source_texts)):
         code, mapping = translate(text, str(source), project_routines=routines, project_strings=strings,
@@ -90,6 +100,8 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target):
     result['rtlProfile'] = rtl_profile
     result['target'] = selected.name
     result['sourceFixes'] = applied_fixes
+    result['preprocessing']={'flags':sorted(flags),'definesFiles':flag_files,
+                             'sources':{str(p):info for p,(text,info) in zip(inputs,prepared)}}
     for fix in applied_fixes:
         print('Applied explicit source fix: '+fix['id']+' ('+fix['sha256']+')')
     if rtl_profile == 'compact':
@@ -112,6 +124,8 @@ def main(argv=None):
     compile_cmd.add_argument('--profile', choices=['debug', 'release'], default='debug')
     from compat.targets import TARGETS
     compile_cmd.add_argument('--target', choices=list(TARGETS), default='STM32G030F6')
+    compile_cmd.add_argument('--define', action='append', default=[], help='Project-wide conditional flag (repeatable)')
+    compile_cmd.add_argument('--defines-file', type=Path, action='append', default=[], help='PLD flags file (read-only)')
     compile_cmd.add_argument('--rtl-profile', choices=['compact', 'full'], default='compact',
                              help='compact: core RTL without resources; full: installed embedded RTL')
     from compat.fixes import FIX_NAMES
@@ -132,7 +146,8 @@ def main(argv=None):
             print(f"{report['project']}: {report['sourceFiles']} source files; target {report['target']}")
         else:
             result = build(args.source, args.unit, args.output, args.profile,
-                           rtl_profile=args.rtl_profile, fixes=args.fix, target=args.target)
+                           rtl_profile=args.rtl_profile, fixes=args.fix, target=args.target,
+                           defines=args.define, defines_files=args.defines_file)
             print(json.dumps(result, indent=2))
     except (ValueError, RuntimeError, OSError) as exc:
         print(str(exc), file=sys.stderr)

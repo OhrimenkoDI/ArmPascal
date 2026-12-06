@@ -5,6 +5,16 @@ from compat.corpus import snapshot_project, verify_snapshot, analyse_project
 
 
 class CorpusTests(unittest.TestCase):
+    def test_missing_defines_never_selects_a_default_branch_silently(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp)
+            (root/'P.mppar').write_bytes(b'[DEVICE]\nName=STM32F401CC\nClock=16000000\n[FILES]\nFile0=P.mpas\n[PLDS]\nFile0=missing.pld\n')
+            (root/'P.mpas').write_bytes(b'program P; begin end.')
+            result=analyse_project(root/'P.mppar',root)
+            self.assertEqual(result['frontendAccepted'],0)
+            self.assertEqual(result['firstDiagnosticCounts'],{'PP002':1})
+            self.assertTrue(result['definesErrors'])
+
     def test_snapshot_is_byte_identical_and_reused_without_original_changes(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp); original = root/'old'; original.mkdir()

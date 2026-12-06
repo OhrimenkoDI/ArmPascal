@@ -1,0 +1,13 @@
+unit ConditionalUnit;
+{$DEFINE UnitOnly}
+function UnitValue: dword;
+implementation
+function UnitValue: dword;
+begin
+  {$IFDEF MainOnly}
+  Result := 990;
+  {$ELSE}
+    {$IFDEF ProjectFlag} Result := 17; {$ELSE} Result := 7; {$ENDIF}
+  {$ENDIF}
+end;
+end.

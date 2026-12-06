@@ -1,0 +1,29 @@
+program ConditionalProbe;
+uses ConditionalUnit;
+{$DEFINE MainOnly}
+var Results: array[0..9] of dword;
+begin
+  {$IFDEF Missing}
+  Results[0] := 999;
+  {$ELSE}
+  Results[0] := 1;
+  {$ENDIF}
+  {$DeFiNe MiXeD}
+  {$ifdef mixed} Results[1] := 2; {$else} Results[1] := 998; {$endif}
+  {$undef MIXED}
+  {$ifndef mixed} Results[2] := 3; {$else} Results[2] := 997; {$endif}
+  {$IFDEF Missing}
+    {$DEFINE Ghost}
+    {$IFNDEF Other} Results[3] := 996; {$ELSE} Results[3] := 995; {$ENDIF}
+  {$ELSE}
+    {$IFDEF MainOnly} Results[3] := 4; {$ELSE} Results[3] := 994; {$ENDIF}
+  {$ENDIF}
+  {$IFDEF Ghost} Results[4] := 993; {$ELSE} Results[4] := 5; {$ENDIF}
+  // {$DEFINE CommentFlag}
+  {$IFDEF CommentFlag} Results[5] := 992; {$ELSE} Results[5] := 6; {$ENDIF}
+  Results[6] := UnitValue;
+  {$IFDEF UnitOnly} Results[7] := 991; {$ELSE} Results[7] := 8; {$ENDIF}
+  {$IFDEF ProjectFlag} Results[8] := 9; {$ELSE} Results[8] := 10; {$ENDIF}
+  Results[9] := 0x600D0021;
+  while True do;
+end.

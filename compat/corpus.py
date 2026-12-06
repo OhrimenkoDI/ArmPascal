@@ -10,6 +10,7 @@ import stat
 from .frontend import CompatibilityError, findings, tokenize, translate
 from .project import read_project, read_source
 from .strings import project_symbols
+from .preprocessor import flags_from_pld, preprocess
 
 EXTENSIONS = {'.mpas', '.mppar', '.pld', '.inc', '.pas', '.pp', '.s', '.ld',
               '.emcl', '.cfg', '.md', '.json', '.xml'}
@@ -107,10 +108,30 @@ def analyse_project(project, snapshot):
             row['missingSearchPaths'].append(name)
         else:
             candidates.update(directory.glob('*.mpas'))
+    flags=set();pld_errors=[]
+    for name in cfg['definesFiles']:
+        path=(root/name.replace('\\','/')).resolve()
+        if not path.is_relative_to(snapshot) or not path.is_file():
+            pld_errors.append('Defines file not available inside snapshot: '+name)
+        else:
+            try:flags.update(flags_from_pld(read_source(path)[0],str(path)))
+            except (ValueError,UnicodeError) as exc:pld_errors.append(str(exc).replace(str(snapshot),'<snapshot>'))
+    row['conditionalFlags']=sorted(flags)
+    row['definesErrors']=pld_errors
     sources = {}
+    preprocessing={}
     for path in sorted(candidates):
         try:
-            sources[path] = read_source(path)[0]
+            text=read_source(path)[0]
+            if pld_errors:
+                row['modules'].append({'path':path.relative_to(snapshot).as_posix(),'sha256':sha(path),
+                                       'frontend':'rejected','code':'PP002','diagnostic':'Project flags could not be resolved'})
+                continue
+            sources[path],preprocessing[path]=preprocess(text,str(path),flags)
+        except CompatibilityError as exc:
+            row['modules'].append({'path':path.relative_to(snapshot).as_posix(),'sha256':sha(path),
+                                   'frontend':'rejected','code':exc.code,'line':exc.line,'column':exc.column,
+                                   'diagnostic':str(exc).replace(str(snapshot),'<snapshot>')})
         except UnicodeError as exc:
             row['modules'].append({'path':path.relative_to(snapshot).as_posix(), 'sha256':sha(path),
                                    'frontend':'rejected', 'code':'ENC001',
@@ -124,7 +145,8 @@ def analyse_project(project, snapshot):
             pass  # The same file is recorded as rejected below, never built.
     counts = Counter()
     for path, text in sources.items():
-        entry = {'path': path.relative_to(snapshot).as_posix(), 'sha256': sha(path)}
+        entry = {'path': path.relative_to(snapshot).as_posix(), 'sha256': sha(path),
+                 'preprocessing':preprocessing[path]}
         try:
             tokens = tokenize(text, str(path))
             lexical = Counter(code for _,code,_ in findings(tokens))
