@@ -1,0 +1,3527 @@
+{
+  "status": "passed inventory; full projects not yet built",
+  "hardwareTested": false,
+  "projects": [
+    {
+      "id": "Aero15t",
+      "snapshot": "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\Aero15t",
+      "snapshotManifestSha256": "b8da1e5dea7aab9be433d3794bbff4e96ec44b1ab60912445dc4814d0fb6bf0f",
+      "copiedFiles": 73,
+      "copiedBytes": 3002112,
+      "skippedLinks": [],
+      "configurations": [
+        {
+          "project": "Aero15t.mppar",
+          "encoding": "cp1251",
+          "target": "STM32F767ZI",
+          "clockHz": 216000000,
+          "files": [
+            "Aero15t.mpas",
+            "uPerf.mpas",
+            "uTranslate.mpas",
+            "uMainCycle.mpas",
+            ".\\VarConst\\uMainConst.mpas",
+            ".\\Timer\\uTimers.mpas",
+            ".\\Timer\\uTiming.mpas",
+            ".\\VarConst\\uMainVar.mpas",
+            ".\\UART\\uUART5DMA.mpas",
+            ".\\UART\\uUSART2DMA.mpas",
+            ".\\Ethernet\\Drv_Ethernet.mpas",
+            ".\\Ethernet\\HAL_Ethernet.mpas",
+            ".\\Ethernet\\HAL_STM32F7xx.mpas",
+            ".\\Ethernet\\uEtherFun.mpas",
+            ".\\Ethernet\\uEthetConstTypeVar.mpas",
+            ".\\Libs\\uLibProc.mpas",
+            ".\\Driver\\uCANDriveDCPC.mpas",
+            ".\\Compile\\uMessage.mpas",
+            ".\\Compile\\uCompile.mpas",
+            ".\\UART\\uModBUS.mpas",
+            ".\\VarConst\\uVartTimers.mpas",
+            ".\\Driver\\uDriveDCPC.mpas",
+            ".\\VarConst\\uMainType.mpas",
+            ".\\VarConst\\uEEPROM.mpas",
+            ".\\SPI\\uSPI.mpas",
+            ".\\Libs\\uCRC32.mpas",
+            ".\\Model\\uMasterModel.mpas",
+            ".\\Model\\uBlockModel.mpas",
+            ".\\Model\\uServiceMove.mpas",
+            ".\\Model\\uRadioMove.mpas",
+            ".\\Libs\\uPowerGraphUDP.mpas"
+          ],
+          "paths": [
+            ".\\Timer\\",
+            ".\\VarConst\\",
+            ".\\Ethernet\\",
+            ".\\UART\\",
+            ".\\Libs\\",
+            ".\\Compile\\",
+            "..\\0-Include\\",
+            ".\\Docum\\",
+            ".\\Driver\\",
+            ".\\Model\\",
+            ".\\SPI\\"
+          ],
+          "definesFiles": [
+            "directive.pld"
+          ],
+          "libraries": [
+            "PWM",
+            "String",
+            "Conversions",
+            "UART",
+            "Trigon",
+            "I2C",
+            "CAN"
+          ],
+          "projectPath": "Aero15t.mppar",
+          "binaries": [
+            ".\\Libs\\uCRC16.emcl"
+          ],
+          "status": "inventory only; not a successful build",
+          "missingInputs": [],
+          "externalInputs": [],
+          "externalSearchPaths": [
+            "..\\0-Include\\"
+          ],
+          "missingSearchPaths": [
+            ".\\Docum\\"
+          ],
+          "modules": [
+            {
+              "path": "Aero15t.mpas",
+              "sha256": "c48db27417a63a61896279db36a300f290fd606df04ac210ae01079c18ff0cb5",
+              "lexicalOccurrences": {},
+              "frontend": "accepted",
+              "module": "Aero15t",
+              "kind": "program"
+            },
+            {
+              "path": "Compile/uCompile.mpas",
+              "sha256": "1df42f1315ecfe7ed9b766bd3ee47262985c671fff592f55743ad8fcfff5cb03",
+              "lexicalOccurrences": {
+                "MP011": 1
+              },
+              "frontend": "rejected",
+              "code": "MP011",
+              "line": 27,
+              "column": 1,
+              "diagnostic": "<snapshot>\\Compile\\uCompile.mpas(27,1) Error: MP011: Compiler directives need an explicit import policy"
+            },
+            {
+              "path": "Compile/uMessage.mpas",
+              "sha256": "97107d34f70f39039c9bd528907e04ec727162e8ec25661eee0acc52e9cbef3b",
+              "lexicalOccurrences": {
+                "MP011": 1,
+                "MP001": 1
+              },
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 40,
+              "column": 11,
+              "diagnostic": "<snapshot>\\Compile\\uMessage.mpas(40,11) Error: MP016: Imported string variables must be accessed through a supported var string routine"
+            },
+            {
+              "path": "Driver/uCANDriveDCPC.mpas",
+              "sha256": "41cb40e654f7a2fb1fd57979e446941d283ffd60091a4c4a23dddecc1206aa3e",
+              "lexicalOccurrences": {},
+              "frontend": "accepted",
+              "module": "uCANDriveDCPC",
+              "kind": "unit"
+            },
+            {
+              "path": "Driver/uDriveDCPC.mpas",
+              "sha256": "2d3e50d03c3299a06d02b4c5b97e04ace676ac976dbe5ccf1c679af0b198a4a2",
+              "lexicalOccurrences": {},
+              "frontend": "accepted",
+              "module": "uDriveDCPC",
+              "kind": "unit"
+            },
+            {
+              "path": "Ethernet/Drv_Ethernet.mpas",
+              "sha256": "f37cd0620c5116b9c074e2ac5cdefab4b89cc34d750b395d2c9c7df2091a7ab5",
+              "lexicalOccurrences": {
+                "MP011": 2,
+                "MP001": 12,
+                "MP009": 4,
+                "MP004": 2
+              },
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 100,
+              "column": 41,
+              "diagnostic": "<snapshot>\\Ethernet\\Drv_Ethernet.mpas(100,41) Error: MP016: Strings in modules containing records/objects need a full scope/type checker"
+            },
+            {
+              "path": "Ethernet/HAL_Ethernet.mpas",
+              "sha256": "fc1a98ded40db18096742ededd1b5c40ccb285c610e89b577ec0740edbd04319",
+              "lexicalOccurrences": {
+                "MP006": 1,
+                "MP005": 2
+              },
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 791,
+              "column": 27,
+              "diagnostic": "<snapshot>\\Ethernet\\HAL_Ethernet.mpas(791,27) Error: MP016: Length requires one directly declared string variable; overrides and qualified calls are unsupported"
+            },
+            {
+              "path": "Ethernet/HAL_STM32F7xx.mpas",
+              "sha256": "73e9c2a117cfaf74a231ecead46694e882e5f136546b45c03eea8a463d013588",
+              "lexicalOccurrences": {
+                "MP006": 25,
+                "MP005": 50,
+                "MP009": 19,
+                "MP001": 34,
+                "MP003": 1
+              },
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 2635,
+              "column": 52,
+              "diagnostic": "<snapshot>\\Ethernet\\HAL_STM32F7xx.mpas(2635,52) Error: MP016: Strings in modules containing records/objects need a full scope/type checker"
+            },
+            {
+              "path": "Ethernet/uEtherFun.mpas",
+              "sha256": "5458b8ed5ca0ac02b065c571d211f35127a017cdd336b0435c5d51aa13bbced8",
+              "lexicalOccurrences": {
+                "MP011": 2,
+                "MP001": 14,
+                "MP003": 8
+              },
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 7,
+              "column": 12,
+              "diagnostic": "<snapshot>\\Ethernet\\uEtherFun.mpas(7,12) Error: MP016: Strings in modules containing records/objects need a full scope/type checker"
+            },
+            {
+              "path": "Ethernet/uEthetConstTypeVar.mpas",
+              "sha256": "5029027211fd9861352ca6293b39acaec1113490617a6cd7c1879b81cfc18159",
+              "lexicalOccurrences": {},
+              "frontend": "accepted",
+              "module": "uEthetConstTypeVar",
+              "kind": "unit"
+            },
+            {
+              "path": "Libs/uCRC16.mpas",
+              "sha256": "1a3757677a9c8922f48902a772402be20bb2000e3ecc5d213b5384a6da77c072",
+              "lexicalOccurrences": {},
+              "frontend": "accepted",
+              "module": "uCRC16",
+              "kind": "unit"
+            },
+            {
+              "path": "Libs/uCRC32.mpas",
+              "sha256": "1d143ec2dfe3518cf96bb734e68beabc7b3a808e07fbd2d66cae363b6c8ebd23",
+              "lexicalOccurrences": {},
+              "frontend": "accepted",
+              "module": "uCRC32",
+              "kind": "unit"
+            },
+            {
+              "path": "Libs/uGeometry.mpas",
+              "sha256": "7d4711eb965799037702a7263bc2164c24d148a60f6784570c9852f4b233f3cc",
+              "lexicalOccurrences": {
+                "MP007": 3
+              },
+              "frontend": "rejected",
+              "code": "MP007",
+              "line": 52,
+              "column": 40,
+              "diagnostic": "<snapshot>\\Libs\\uGeometry.mpas(52,40) Error: MP007: Use the legacy Extended type; Double is not enabled in the compatibility dialect"
+            },
+            {
+              "path": "Libs/uLibProc.mpas",
+              "sha256": "57b19e5247805c55fead80fa4733ab4c2d6fee622496b0fc8a59f393d30a7704",
+              "lexicalOccurrences": {
+                "MP007": 6,
+                "MP001": 13
+              },
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 58,
+              "column": 32,
+              "diagnostic": "<snapshot>\\Libs\\uLibProc.mpas(58,32) Error: MP016: Only unsized var string parameters are supported"
+            },
+            {
+              "path": "Libs/uPowerGraphUDP.mpas",
+              "sha256": "6b48f2354f38efb78fc1db3e210027134e3784ed59683bc01087a5bc8693852c",
+              "lexicalOccurrences": {
+                "MP011": 3,
+                "MP001": 4
+              },
+              "frontend": "rejected",
+              "code": "MP011",
+              "line": 6,
+              "column": 1,
+              "diagnostic": "<snapshot>\\Libs\\uPowerGraphUDP.mpas(6,1) Error: MP011: Compiler directives need an explicit import policy"
+            },
+            {
+              "path": "Model/uBlockModel.mpas",
+              "sha256": "978935711c2c6a0e54537c8b79ec6c14fcdf7a812bba6b25a22909c639046145",
+              "lexicalOccurrences": {},
+              "frontend": "accepted",
+              "module": "uBlockModel",
+              "kind": "unit"
+            },
+            {
+              "path": "Model/uMasterModel.mpas",
+              "sha256": "7d87df47d7a91714996be4055b585fea9978c1e1b7c984e756af268dd495e41d",
+              "lexicalOccurrences": {
+                "MP001": 3
+              },
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 54,
+              "column": 14,
+              "diagnostic": "<snapshot>\\Model\\uMasterModel.mpas(54,14) Error: MP016: Strings in modules containing records/objects need a full scope/type checker"
+            },
+            {
+              "path": "Model/uModelData.mpas",
+              "sha256": "782abe801e747786ae75a550e99d006150b344a825ad35a3123078e7dd03dae8",
+              "lexicalOccurrences": {
+                "MP007": 2,
+                "MP011": 13
+              },
+              "frontend": "rejected",
+              "code": "MP007",
+              "line": 4,
+              "column": 12,
+              "diagnostic": "<snapshot>\\Model\\uModelData.mpas(4,12) Error: MP007: Use the legacy Extended type; Double is not enabled in the compatibility dialect"
+            },
+            {
+              "path": "Model/uRadioMove.mpas",
+              "sha256": "2d4d1c323b935179b4834ddfe126bccef6cd5cfcc3d5ee4eb4091fb09f85896e",
+              "lexicalOccurrences": {},
+              "frontend": "accepted",
+              "module": "uRadioMove",
+              "kind": "unit"
+            },
+            {
+              "path": "Model/uServiceMove.mpas",
+              "sha256": "3c1c21f086093368e271aab5f4f136bb9c42d4e5265b89fd7e9620d7a3550f6c",
+              "lexicalOccurrences": {},
+              "frontend": "accepted",
+              "module": "uServiceMove",
+              "kind": "unit"
+            },
+            {
+              "path": "NewUnit_0.mpas",
+              "sha256": "e40f5298a297cff595403083e59324219d2fdfecad3302bc387dd822765a842d",
+              "lexicalOccurrences": {},
+              "frontend": "accepted",
+              "module": "uCRC16",
+              "kind": "unit"
+            },
+            {
+              "path": "SPI/uSPI.mpas",
+              "sha256": "dc2e2729f8a059a7554f3fd25ef44d1c81de3a10e93a0d4cc326841eaaab32aa",
+              "lexicalOccurrences": {
+                "MP004": 4,
+                "MP006": 1,
+                "MP005": 2
+              },
+              "frontend": "rejected",
+              "code": "MP004",
+              "line": 31,
+              "column": 32,
+              "diagnostic": "<snapshot>\\SPI\\uSPI.mpas(31,32) Error: MP004: Interrupt vector binding is not implemented"
+            },
+            {
+              "path": "Timer/uSSI.mpas",
+              "sha256": "55ab8c6782541887112a5dacc609b935192052ab4d068f6720f80334c066f471",
+              "lexicalOccurrences": {
+                "MP003": 2,
+                "MP006": 2,
+                "MP004": 4,
+                "MP011": 2
+              },
+              "frontend": "rejected",
+              "code": "MP003",
+              "line": 39,
+              "column": 15,
+              "diagnostic": "<snapshot>\\Timer\\uSSI.mpas(39,15) Error: MP003: sbit register access is not implemented"
+            },
+            {
+              "path": "Timer/uTimers.mpas",
+              "sha256": "1511fb30a49504c5e5b8b505619dfc9a0b406c8f840a0190f73045869912556a",
+              "lexicalOccurrences": {
+                "MP004": 4
+              },
+              "frontend": "rejected",
+              "code": "MP004",
+              "line": 13,
+              "column": 31,
+              "diagnostic": "<snapshot>\\Timer\\uTimers.mpas(13,31) Error: MP004: Interrupt vector binding is not implemented"
+            },
+            {
+              "path": "Timer/uTiming.mpas",
+              "sha256": "f7f346b68f263539b8de626377a2cae88cfae9be03fe970475ff5c2961b70273",
+              "lexicalOccurrences": {
+                "MP004": 2,
+                "MP003": 3
+              },
+              "frontend": "rejected",
+              "code": "MP004",
+              "line": 31,
+              "column": 24,
+              "diagnostic": "<snapshot>\\Timer\\uTiming.mpas(31,24) Error: MP004: Interrupt vector binding is not implemented"
+            },
+            {
+              "path": "UART/uModBUS.mpas",
+              "sha256": "6dbca29508102da06330287b60a8908ba2021ee7e990b1d94a48328596aeb4e9",
+              "lexicalOccurrences": {},
+              "frontend": "accepted",
+              "module": "uModBUS",
+              "kind": "unit"
+            },
+            {
+              "path": "UART/uUART5DMA.mpas",
+              "sha256": "9394a35afd0ff8ffc2aa9e0ffa828e3b2e86c896cd2ca6ac93fde8f6123699b1",
+              "lexicalOccurrences": {
+                "MP003": 2,
+                "MP006": 2,
+                "MP004": 4
+              },
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 404,
+              "column": 7,
+              "diagnostic": "<snapshot>\\UART\\uUART5DMA.mpas(404,7) Error: MP016: String aliases, return types and compound string types are not supported"
+            },
+            {
+              "path": "UART/uUSART2DMA.mpas",
+              "sha256": "68a6cae79081ae8b66d0a9ba863dc91e3a75655b825c9bd08850461b6ff15f53",
+              "lexicalOccurrences": {
+                "MP003": 1,
+                "MP006": 1,
+                "MP004": 4
+              },
+              "frontend": "rejected",
+              "code": "MP003",
+              "line": 18,
+              "column": 18,
+              "diagnostic": "<snapshot>\\UART\\uUSART2DMA.mpas(18,18) Error: MP003: sbit register access is not implemented"
+            },
+            {
+              "path": "uMainCycle.mpas",
+              "sha256": "ec7e9f5dbe2c0c61cc7ed3fae3d89f604c27cdcc30d79a87a3a116e3fef50969",
+              "lexicalOccurrences": {
+                "MP003": 5,
+                "MP006": 5
+              },
+              "frontend": "rejected",
+              "code": "MP003",
+              "line": 29,
+              "column": 14,
+              "diagnostic": "<snapshot>\\uMainCycle.mpas(29,14) Error: MP003: sbit register access is not implemented"
+            },
+            {
+              "path": "uPerf.mpas",
+              "sha256": "d77931cb08225cc39cae3be5872fbaf9e901c4be637bd5731ce2d19a0d5a7919",
+              "lexicalOccurrences": {
+                "MP003": 124,
+                "MP006": 137
+              },
+              "frontend": "rejected",
+              "code": "MP003",
+              "line": 20,
+              "column": 19,
+              "diagnostic": "<snapshot>\\uPerf.mpas(20,19) Error: MP003: sbit register access is not implemented"
+            },
+            {
+              "path": "uTranslate.mpas",
+              "sha256": "76654fe443409fbe45d5d0aa143775efe23d8984d4cb8cd3487da0901e250c62",
+              "lexicalOccurrences": {
+                "MP001": 97
+              },
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 28,
+              "column": 10,
+              "diagnostic": "<snapshot>\\uTranslate.mpas(28,10) Error: MP016: String storage requires a decimal constant capacity: string[N]"
+            },
+            {
+              "path": "VarConst/uEEPROM.mpas",
+              "sha256": "d65b4c0b4a8f01cf1371aba0d71a7d6e76764afdb43db5c07e4ad9c352097287",
+              "lexicalOccurrences": {
+                "MP003": 1,
+                "MP006": 1,
+                "MP004": 8
+              },
+              "frontend": "rejected",
+              "code": "MP003",
+              "line": 34,
+              "column": 8,
+              "diagnostic": "<snapshot>\\VarConst\\uEEPROM.mpas(34,8) Error: MP003: sbit register access is not implemented"
+            },
+            {
+              "path": "VarConst/uMainConst.mpas",
+              "sha256": "ddcd2808bf3a82a6e327ecd3ccd9a34cba02488ade095765a21aab3bf13c00b9",
+              "lexicalOccurrences": {
+                "MP001": 1
+              },
+              "frontend": "rejected",
+              "code": "MP001",
+              "line": 4,
+              "column": 10,
+              "diagnostic": "<snapshot>\\VarConst\\uMainConst.mpas(4,10) Error: MP001: Literal/character encoding semantics are not implemented"
+            },
+            {
+              "path": "VarConst/uMainType.mpas",
+              "sha256": "6a7a72bbaeebc390905353464952a944c3490b6eddd57f7e35964621a715b782",
+              "lexicalOccurrences": {},
+              "frontend": "accepted",
+              "module": "uMainType",
+              "kind": "unit"
+            },
+            {
+              "path": "VarConst/uMainVar.mpas",
+              "sha256": "b9d1c7c38f13572c8a4c6f8c723684979ccee45ccdb873215784d425c94adaea",
+              "lexicalOccurrences": {
+                "MP006": 3,
+                "MP001": 12
+              },
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 171,
+              "column": 33,
+              "diagnostic": "<snapshot>\\VarConst\\uMainVar.mpas(171,33) Error: MP016: Strings in modules containing records/objects need a full scope/type checker"
+            },
+            {
+              "path": "VarConst/uVartTimers.mpas",
+              "sha256": "532cd00a47f3e793791988ea71a09f5c8611a46f43594d201ff9475447075a74",
+              "lexicalOccurrences": {},
+              "frontend": "accepted",
+              "module": "uVartTimers",
+              "kind": "unit"
+            }
+          ],
+          "lexicalOccurrences": {
+            "MP011": 24,
+            "MP001": 191,
+            "MP009": 23,
+            "MP004": 32,
+            "MP006": 178,
+            "MP005": 54,
+            "MP003": 147,
+            "MP007": 11
+          },
+          "sourceModules": 36,
+          "frontendAccepted": 13,
+          "firstDiagnosticCounts": {
+            "MP011": 2,
+            "MP016": 10,
+            "MP007": 2,
+            "MP004": 3,
+            "MP003": 5,
+            "MP001": 1
+          }
+        }
+      ],
+      "additionalProjectFilesNotSelected": []
+    },
+    {
+      "id": "ServoEEPROM",
+      "snapshot": "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\ServoEEPROM",
+      "snapshotManifestSha256": "4a4b18889439c9946eafbd1cb01eb104e79be4d9c702ab043048aa24aaed6bd0",
+      "copiedFiles": 11,
+      "copiedBytes": 54404,
+      "skippedLinks": [],
+      "configurations": [
+        {
+          "project": "ServoEEPROM.mppar",
+          "encoding": "cp1251",
+          "target": "STM32F401CC",
+          "clockHz": 84000000,
+          "files": [
+            "ServoEEPROM.mpas",
+            "uTim3DMA401.mpas",
+            "USBdsc.mpas",
+            "uUSBOTGCDC401.mpas",
+            "uFlash.mpas",
+            "uPWM.mpas",
+            "uCLI6.mpas"
+          ],
+          "paths": [
+            "..\\..\\..\\2021-ODI\\2021-STM\\03-GOZ\\GOZ-G2T\\Timer\\"
+          ],
+          "definesFiles": [],
+          "libraries": [
+            "Button",
+            "UART",
+            "String",
+            "Conversions",
+            "Trigon",
+            "I2C",
+            "USB"
+          ],
+          "projectPath": "ServoEEPROM.mppar",
+          "binaries": [],
+          "status": "inventory only; not a successful build",
+          "missingInputs": [],
+          "externalInputs": [],
+          "externalSearchPaths": [
+            "..\\..\\..\\2021-ODI\\2021-STM\\03-GOZ\\GOZ-G2T\\Timer\\"
+          ],
+          "missingSearchPaths": [],
+          "modules": [
+            {
+              "path": "ServoEEPROM.mpas",
+              "sha256": "af21f97065525dbd28ddcbc96d5900e7bedc108214c9d07b52e5a4a1b2bfce34",
+              "lexicalOccurrences": {
+                "MP003": 1,
+                "MP006": 1
+              },
+              "frontend": "rejected",
+              "code": "MP003",
+              "line": 14,
+              "column": 12,
+              "diagnostic": "<snapshot>\\ServoEEPROM.mpas(14,12) Error: MP003: sbit register access is not implemented"
+            },
+            {
+              "path": "uCLI6.mpas",
+              "sha256": "4e3dddfa25e3c5cfd2fecf5aeaeeb3866656768f2bc368433b2f60401428e337",
+              "lexicalOccurrences": {
+                "MP001": 32
+              },
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 25,
+              "column": 13,
+              "diagnostic": "<snapshot>\\uCLI6.mpas(25,13) Error: MP016: String storage requires a decimal constant capacity: string[N]"
+            },
+            {
+              "path": "uFlash.mpas",
+              "sha256": "6f77554c7dc4201b0e89bcbba9fa52b88d011ef07389c6bdb38bf034010363f2",
+              "lexicalOccurrences": {
+                "MP009": 1
+              },
+              "frontend": "rejected",
+              "code": "MP009",
+              "line": 88,
+              "column": 3,
+              "diagnostic": "<snapshot>\\uFlash.mpas(88,3) Error: MP009: Legacy inline assembler is not implemented"
+            },
+            {
+              "path": "uMCUConfig.mpas",
+              "sha256": "c89393001a2a9febdcd523bba82996e815e4d67e67311db18976816d0e3f086a",
+              "lexicalOccurrences": {},
+              "frontend": "accepted",
+              "module": "uMCUConfig",
+              "kind": "unit"
+            },
+            {
+              "path": "uPWM.mpas",
+              "sha256": "7f9b75398661c1d28f21ea9d75b394a6a18cbe239ae9c1ee6d6387ba763031e2",
+              "lexicalOccurrences": {},
+              "frontend": "accepted",
+              "module": "uPWM",
+              "kind": "unit"
+            },
+            {
+              "path": "USBdsc.mpas",
+              "sha256": "7ce50223a5982d55b822b3e166b2397865ec8e390c43051a0e85067a2c6cb8bd",
+              "lexicalOccurrences": {
+                "MP001": 39
+              },
+              "frontend": "rejected",
+              "code": "MP001",
+              "line": 77,
+              "column": 4,
+              "diagnostic": "<snapshot>\\USBdsc.mpas(77,4) Error: MP001: Literal/character encoding semantics are not implemented"
+            },
+            {
+              "path": "uTim3DMA401.mpas",
+              "sha256": "8220aa19fd8d9d1f84132a0c7c96d1cafccb49770035e5a3040fb46457e040d8",
+              "lexicalOccurrences": {
+                "MP003": 1,
+                "MP006": 1,
+                "MP004": 8
+              },
+              "frontend": "rejected",
+              "code": "MP003",
+              "line": 28,
+              "column": 10,
+              "diagnostic": "<snapshot>\\uTim3DMA401.mpas(28,10) Error: MP003: sbit register access is not implemented"
+            },
+            {
+              "path": "uUSBOTGCDC401.mpas",
+              "sha256": "40da70676bf0ac983edef12cb17dbd05982a81a6f45e3c401159d6fdcc9f32c5",
+              "lexicalOccurrences": {
+                "MP001": 1
+              },
+              "frontend": "rejected",
+              "code": "MP001",
+              "line": 236,
+              "column": 13,
+              "diagnostic": "<snapshot>\\uUSBOTGCDC401.mpas(236,13) Error: MP001: Literal/character encoding semantics are not implemented"
+            }
+          ],
+          "lexicalOccurrences": {
+            "MP003": 2,
+            "MP006": 2,
+            "MP001": 72,
+            "MP009": 1,
+            "MP004": 8
+          },
+          "sourceModules": 8,
+          "frontendAccepted": 2,
+          "firstDiagnosticCounts": {
+            "MP003": 2,
+            "MP016": 1,
+            "MP009": 1,
+            "MP001": 2
+          }
+        }
+      ],
+      "additionalProjectFilesNotSelected": []
+    },
+    {
+      "id": "GozStend",
+      "snapshot": "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend",
+      "snapshotManifestSha256": "e46482f7bbc5394521fcb5d3cf82c42f49076326dc47794291ba2965086af99e",
+      "copiedFiles": 15,
+      "copiedBytes": 119801,
+      "skippedLinks": [],
+      "configurations": [
+        {
+          "project": "F401.mppar",
+          "encoding": "cp1251",
+          "target": "STM32F401RC",
+          "clockHz": 84000000,
+          "files": [
+            "F401.mpas",
+            "Dev1585.mpas",
+            "uTimer401.mpas",
+            "uHX711.mpas",
+            "uADXL345401.mpas",
+            "uADXL345Soft.mpas",
+            "uTim3DMA401.mpas",
+            "uTim1Ext.mpas",
+            "uTiming.mpas",
+            "uUSART1DMA2p401.mpas"
+          ],
+          "paths": [
+            "..\\..\\2024-ODI\\00-Мотор\\00-РеверсИнжиниринг\\",
+            "..\\..\\..\\2021-ODI\\2021-STM\\03-GOZ\\GOZ-G2T\\Timer\\"
+          ],
+          "definesFiles": [],
+          "libraries": [
+            "Button",
+            "UART",
+            "String",
+            "Conversions",
+            "Trigon",
+            "I2C"
+          ],
+          "projectPath": "F401.mppar",
+          "binaries": [],
+          "status": "inventory only; not a successful build",
+          "missingInputs": [],
+          "externalInputs": [],
+          "externalSearchPaths": [
+            "..\\..\\2024-ODI\\00-Мотор\\00-РеверсИнжиниринг\\",
+            "..\\..\\..\\2021-ODI\\2021-STM\\03-GOZ\\GOZ-G2T\\Timer\\"
+          ],
+          "missingSearchPaths": [],
+          "modules": [
+            {
+              "path": "-uUSART2DMA1p401.mpas",
+              "sha256": "e18dd31b7a48f296aa878a6eec72b1b0858a856e5d19a0fc6dda5da0733c2519",
+              "lexicalOccurrences": {
+                "MP004": 6
+              },
+              "frontend": "rejected",
+              "code": "MP004",
+              "line": 27,
+              "column": 24,
+              "diagnostic": "<snapshot>\\-uUSART2DMA1p401.mpas(27,24) Error: MP004: Interrupt vector binding is not implemented"
+            },
+            {
+              "path": "Dev1585 (версия от 29.09.2024 21-46-54).mpas",
+              "sha256": "aedc8790b37570ce7b7ccf86813e5ae14dc7cf32db4d0491b1839e9e7d518abe",
+              "lexicalOccurrences": {
+                "MP001": 20,
+                "MP007": 11,
+                "MP003": 24
+              },
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 6,
+              "column": 12,
+              "diagnostic": "<snapshot>\\Dev1585 (версия от 29.09.2024 21-46-54).mpas(6,12) Error: MP016: Strings in modules containing records/objects need a full scope/type checker"
+            },
+            {
+              "path": "Dev1585.mpas",
+              "sha256": "2054b5bf4c05695bb17280bca721226f16cbc47ce39bdfb3df2864cad4e4e1e6",
+              "lexicalOccurrences": {
+                "MP001": 173,
+                "MP007": 9,
+                "MP003": 54
+              },
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 6,
+              "column": 12,
+              "diagnostic": "<snapshot>\\Dev1585.mpas(6,12) Error: MP016: Strings in modules containing records/objects need a full scope/type checker"
+            },
+            {
+              "path": "F401.mpas",
+              "sha256": "992f5f29c8eba802b4eb1a320b168d8b980401cb63c76b92559e83b8e6a06f58",
+              "lexicalOccurrences": {},
+              "frontend": "accepted",
+              "module": "MyProject",
+              "kind": "program"
+            },
+            {
+              "path": "uADXL345401.mpas",
+              "sha256": "7166edf2d829c73deb238bb94ae5fc0f1295b9d2901b2e0af2df7b3160b3fe85",
+              "lexicalOccurrences": {},
+              "frontend": "accepted",
+              "module": "uADXL345",
+              "kind": "unit"
+            },
+            {
+              "path": "uADXL345Soft.mpas",
+              "sha256": "ed2d6f475e0e6924c232f9aa69d3befca19818722ffc5dbbf83dfb471b3e5291",
+              "lexicalOccurrences": {
+                "MP003": 3,
+                "MP006": 3
+              },
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 249,
+              "column": 24,
+              "diagnostic": "<snapshot>\\uADXL345Soft.mpas(249,24) Error: MP016: Strings in modules containing records/objects need a full scope/type checker"
+            },
+            {
+              "path": "uHX711.mpas",
+              "sha256": "12effd88b3f664492613873558e20b8fe7139a1e395dfb58aa84aad9c8cadc1c",
+              "lexicalOccurrences": {
+                "MP003": 7,
+                "MP006": 7,
+                "MP001": 13
+              },
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 175,
+              "column": 28,
+              "diagnostic": "<snapshot>\\uHX711.mpas(175,28) Error: MP016: String argument requires a declared routine or a supported compatibility function"
+            },
+            {
+              "path": "uTim1Ext.mpas",
+              "sha256": "d85f4c1fbd11ee360c68416ca8510355b79e76c2006c7bfe4017d28579e42f93",
+              "lexicalOccurrences": {},
+              "frontend": "accepted",
+              "module": "uTim1Ext",
+              "kind": "unit"
+            },
+            {
+              "path": "uTim3DMA401.mpas",
+              "sha256": "7ee60261665499ec895f0d067c43bdc1065f4edfd48b767d12770062e9d51380",
+              "lexicalOccurrences": {
+                "MP003": 1,
+                "MP006": 1,
+                "MP004": 8
+              },
+              "frontend": "rejected",
+              "code": "MP003",
+              "line": 28,
+              "column": 10,
+              "diagnostic": "<snapshot>\\uTim3DMA401.mpas(28,10) Error: MP003: sbit register access is not implemented"
+            },
+            {
+              "path": "uTimer401.mpas",
+              "sha256": "306572d1057860456103da381e9f5bb2f24888306c863d6e16518fde865d9433",
+              "lexicalOccurrences": {
+                "MP004": 2
+              },
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 37,
+              "column": 17,
+              "diagnostic": "<snapshot>\\uTimer401.mpas(37,17) Error: MP016: Strings in modules containing records/objects need a full scope/type checker"
+            },
+            {
+              "path": "uTiming.mpas",
+              "sha256": "36c49ad9f5ef4394c0c96d9346b078353d27e8e9f9c6c8da1078ab6e8d038e40",
+              "lexicalOccurrences": {
+                "MP004": 2,
+                "MP003": 1
+              },
+              "frontend": "rejected",
+              "code": "MP004",
+              "line": 29,
+              "column": 24,
+              "diagnostic": "<snapshot>\\uTiming.mpas(29,24) Error: MP004: Interrupt vector binding is not implemented"
+            },
+            {
+              "path": "uUSART1DMA2p401.mpas",
+              "sha256": "b80e36fe675da1af550b0703bee967df3634028a0448fd1305d43a09bf34bf89",
+              "lexicalOccurrences": {
+                "MP003": 36,
+                "MP006": 19,
+                "MP011": 4,
+                "MP004": 6
+              },
+              "frontend": "rejected",
+              "code": "MP003",
+              "line": 13,
+              "column": 12,
+              "diagnostic": "<snapshot>\\uUSART1DMA2p401.mpas(13,12) Error: MP003: sbit register access is not implemented"
+            }
+          ],
+          "lexicalOccurrences": {
+            "MP004": 24,
+            "MP001": 206,
+            "MP007": 20,
+            "MP003": 126,
+            "MP006": 30,
+            "MP011": 4
+          },
+          "sourceModules": 12,
+          "frontendAccepted": 3,
+          "firstDiagnosticCounts": {
+            "MP004": 2,
+            "MP016": 5,
+            "MP003": 2
+          }
+        }
+      ],
+      "additionalProjectFilesNotSelected": []
+    },
+    {
+      "id": "GOZ-Shuttle",
+      "snapshot": "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GOZ-Shuttle",
+      "snapshotManifestSha256": "fbee8ff84043dd4f9670699eb3fb93a3b75be988460e4a4b0ab6c32d6341d9ea",
+      "copiedFiles": 36,
+      "copiedBytes": 853870,
+      "skippedLinks": [],
+      "configurations": [
+        {
+          "project": "G3D.mppar",
+          "encoding": "cp1251",
+          "target": "STM32F767ZI",
+          "clockHz": 216000000,
+          "files": [
+            "G3D.mpas",
+            "uPerf.mpas",
+            "uTranslate.mpas",
+            "uMainCycle.mpas",
+            ".\\VarConst\\uMainVar.mpas",
+            ".\\VarConst\\uMainConst.mpas",
+            ".\\VarConst\\uMainType.mpas",
+            ".\\Timer\\uTiming.mpas",
+            ".\\UART\\uUSART2DMA.mpas",
+            ".\\Libs\\uCRC32.mpas",
+            ".\\Ethernet\\uEtherFun.mpas",
+            ".\\Ethernet\\Drv_Ethernet.mpas",
+            ".\\Ethernet\\uEtherLidarDATA.mpas",
+            ".\\Ethernet\\uEthetConstTypeVar.mpas",
+            ".\\Ethernet\\HAL_Ethernet.mpas",
+            ".\\Ethernet\\HAL_STM32F7xx.mpas",
+            ".\\Navi\\uTrack.mpas",
+            ".\\Compile\\uMessage.mpas",
+            ".\\Navi\\uLighthouse.mpas",
+            ".\\Navi\\uSICKData.mpas",
+            ".\\Compile\\uCompile.mpas",
+            ".\\Libs\\uLibProc.mpas",
+            ".\\Timer\\uTimers.mpas",
+            ".\\Navi\\uDriveFunMit.mpas",
+            ".\\Timer\\uPWM.mpas",
+            ".\\Mitsubishi\\uMitsubishi.mpas",
+            ".\\VarConst\\uEEPROM.mpas",
+            ".\\Libs\\uPowerGraphUDP.mpas",
+            ".\\Navi\\uNaviCam.mpas"
+          ],
+          "paths": [
+            ".\\Timer\\",
+            ".\\VarConst\\",
+            ".\\Ethernet\\",
+            ".\\Navi\\",
+            ".\\UART\\",
+            ".\\Libs\\",
+            ".\\Compile\\",
+            "..\\0-Include\\",
+            ".\\Mitsubishi\\"
+          ],
+          "definesFiles": [
+            "directive.pld"
+          ],
+          "libraries": [
+            "PWM",
+            "String",
+            "Conversions",
+            "UART",
+            "Trigon",
+            "I2C",
+            "CAN"
+          ],
+          "projectPath": "G3D.mppar",
+          "binaries": [],
+          "status": "inventory only; not a successful build",
+          "missingInputs": [],
+          "externalInputs": [],
+          "externalSearchPaths": [
+            "..\\0-Include\\"
+          ],
+          "missingSearchPaths": [],
+          "modules": [
+            {
+              "path": "Compile/uCompile.mpas",
+              "sha256": "e501228bf9c822af53d5970d58c371b4524816e8671910ddd9228258f1ddde45",
+              "lexicalOccurrences": {
+                "MP011": 1
+              },
+              "frontend": "rejected",
+              "code": "MP011",
+              "line": 27,
+              "column": 1,
+              "diagnostic": "<snapshot>\\Compile\\uCompile.mpas(27,1) Error: MP011: Compiler directives need an explicit import policy"
+            },
+            {
+              "path": "Compile/uMessage.mpas",
+              "sha256": "4008e7c800ebbb839cbe2fd94d7d038a9bd92e4d37668d04f278528c08ab9c3e",
+              "lexicalOccurrences": {
+                "MP011": 1,
+                "MP001": 1
+              },
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 39,
+              "column": 11,
+              "diagnostic": "<snapshot>\\Compile\\uMessage.mpas(39,11) Error: MP016: Imported string variables must be accessed through a supported var string routine"
+            },
+            {
+              "path": "Ethernet/Drv_Ethernet.mpas",
+              "sha256": "131af4982b50cb1d75fe7467e4b59c97e312eb0cf4a84e423068102c3b7584bb",
+              "lexicalOccurrences": {
+                "MP001": 14,
+                "MP009": 4,
+                "MP004": 2
+              },
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 101,
+              "column": 41,
+              "diagnostic": "<snapshot>\\Ethernet\\Drv_Ethernet.mpas(101,41) Error: MP016: Strings in modules containing records/objects need a full scope/type checker"
+            },
+            {
+              "path": "Ethernet/HAL_Ethernet.mpas",
+              "sha256": "fc1a98ded40db18096742ededd1b5c40ccb285c610e89b577ec0740edbd04319",
+              "lexicalOccurrences": {
+                "MP006": 1,
+                "MP005": 2
+              },
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 791,
+              "column": 27,
+              "diagnostic": "<snapshot>\\Ethernet\\HAL_Ethernet.mpas(791,27) Error: MP016: Length requires one directly declared string variable; overrides and qualified calls are unsupported"
+            },
+            {
+              "path": "Ethernet/HAL_STM32F7xx.mpas",
+              "sha256": "73e9c2a117cfaf74a231ecead46694e882e5f136546b45c03eea8a463d013588",
+              "lexicalOccurrences": {
+                "MP006": 25,
+                "MP005": 50,
+                "MP009": 19,
+                "MP001": 34,
+                "MP003": 1
+              },
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 2635,
+              "column": 52,
+              "diagnostic": "<snapshot>\\Ethernet\\HAL_STM32F7xx.mpas(2635,52) Error: MP016: Strings in modules containing records/objects need a full scope/type checker"
+            },
+            {
+              "path": "Ethernet/uEtherFun.mpas",
+              "sha256": "fc895ccdeefff245d78ae124fd6afc62222aa5188b8dc33699ce49458bcd43ee",
+              "lexicalOccurrences": {
+                "MP001": 14,
+                "MP011": 12
+              },
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 7,
+              "column": 12,
+              "diagnostic": "<snapshot>\\Ethernet\\uEtherFun.mpas(7,12) Error: MP016: Strings in modules containing records/objects need a full scope/type checker"
+            },
+            {
+              "path": "Ethernet/uEtherLidarDATA.mpas",
+              "sha256": "17a0c69a388fd94be041c7ed9f5944b7173e569912fe85ecb06a105ec6d3b7ba",
+              "lexicalOccurrences": {},
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 88,
+              "column": 13,
+              "diagnostic": "<snapshot>\\Ethernet\\uEtherLidarDATA.mpas(88,13) Error: MP016: Strings in modules containing records/objects need a full scope/type checker"
+            },
+            {
+              "path": "Ethernet/uEthetConstTypeVar.mpas",
+              "sha256": "1e7e35804ae1a6ecb869051372d6c961715bc80780a64b8f538c0e147eaf5280",
+              "lexicalOccurrences": {},
+              "frontend": "accepted",
+              "module": "uEthetConstTypeVar",
+              "kind": "unit"
+            },
+            {
+              "path": "G3D.mpas",
+              "sha256": "721b54af1c2a4871134c8e4cec35e6ebef724caa02344023b34b8dbcec9fb7e2",
+              "lexicalOccurrences": {
+                "MP004": 4
+              },
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 117,
+              "column": 22,
+              "diagnostic": "<snapshot>\\G3D.mpas(117,22) Error: MP016: Imported string variables must be accessed through a supported var string routine"
+            },
+            {
+              "path": "Libs/uADXL345.mpas",
+              "sha256": "523c0c9eaa534811a0d81a9727ae9555bafbcc13959143c7f791d10f0258f390",
+              "lexicalOccurrences": {},
+              "frontend": "accepted",
+              "module": "uADXL345",
+              "kind": "unit"
+            },
+            {
+              "path": "Libs/uCRC32.mpas",
+              "sha256": "b2f48cd0345b0e41cfbda3671489daaac6ffe3ea93e7664cee01644d8253690a",
+              "lexicalOccurrences": {},
+              "frontend": "accepted",
+              "module": "uCRC32",
+              "kind": "unit"
+            },
+            {
+              "path": "Libs/uLibProc.mpas",
+              "sha256": "7199923a421148d3e69a37b930047065856cbaed2d8e3e0994f3b4cc75b81f63",
+              "lexicalOccurrences": {
+                "MP007": 4,
+                "MP001": 11
+              },
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 48,
+              "column": 32,
+              "diagnostic": "<snapshot>\\Libs\\uLibProc.mpas(48,32) Error: MP016: Only unsized var string parameters are supported"
+            },
+            {
+              "path": "Libs/uPowerGraphUDP.mpas",
+              "sha256": "8d88a57e39bdeb3bb06087d6741c02432c6d46f3fbd9a9d1cbf5c77d7159176a",
+              "lexicalOccurrences": {
+                "MP001": 4
+              },
+              "frontend": "rejected",
+              "code": "MP001",
+              "line": 89,
+              "column": 19,
+              "diagnostic": "<snapshot>\\Libs\\uPowerGraphUDP.mpas(89,19) Error: MP001: Literal/character encoding semantics are not implemented"
+            },
+            {
+              "path": "Mitsubishi/uMitsubishi.mpas",
+              "sha256": "aca11cf36a8145b40090d144f827afdcd5cf61f647d5872e6bab255344f81c91",
+              "lexicalOccurrences": {
+                "MP001": 206,
+                "MP003": 18
+              },
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 20,
+              "column": 12,
+              "diagnostic": "<snapshot>\\Mitsubishi\\uMitsubishi.mpas(20,12) Error: MP016: Strings in modules containing records/objects need a full scope/type checker"
+            },
+            {
+              "path": "Navi/uDriveFunMit.mpas",
+              "sha256": "199752272618c4969fbf2434dfeeddbc4d48be4f4f7e06b42e900ed6c9a4bbc6",
+              "lexicalOccurrences": {
+                "MP003": 3,
+                "MP006": 3,
+                "MP007": 2,
+                "MP004": 6
+              },
+              "frontend": "rejected",
+              "code": "MP003",
+              "line": 137,
+              "column": 14,
+              "diagnostic": "<snapshot>\\Navi\\uDriveFunMit.mpas(137,14) Error: MP003: sbit register access is not implemented"
+            },
+            {
+              "path": "Navi/uDriveFunSEW.mpas",
+              "sha256": "fa3f3dcf8b3d1df85682695757d6f35df480f740a01800761fef356ed213bf1d",
+              "lexicalOccurrences": {},
+              "frontend": "accepted",
+              "module": "uDriveFunSEW",
+              "kind": "unit"
+            },
+            {
+              "path": "Navi/uLighthouse.mpas",
+              "sha256": "e0ba3bab3d8939ac519b1ccb3e9f5bdc9f5a6a45029320fd917bedefae2e70cb",
+              "lexicalOccurrences": {},
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 138,
+              "column": 34,
+              "diagnostic": "<snapshot>\\Navi\\uLighthouse.mpas(138,34) Error: MP016: Strings in modules containing records/objects need a full scope/type checker"
+            },
+            {
+              "path": "Navi/uNaviCam.mpas",
+              "sha256": "c6816784aaf82a09867f2a517a8fe2ce3b412ce4b9c51637699603c273485e42",
+              "lexicalOccurrences": {
+                "MP001": 13
+              },
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 152,
+              "column": 35,
+              "diagnostic": "<snapshot>\\Navi\\uNaviCam.mpas(152,35) Error: MP016: String argument requires a declared routine or a supported compatibility function"
+            },
+            {
+              "path": "Navi/uSICKData.mpas",
+              "sha256": "bdf81e9181b77a94006ca5039fe0b980b19ce186d9fb95b80d6110b3b551e23a",
+              "lexicalOccurrences": {},
+              "frontend": "accepted",
+              "module": "uSICKData",
+              "kind": "unit"
+            },
+            {
+              "path": "Navi/uTrack.mpas",
+              "sha256": "838a601b402b72302240f9a90309f1bfa4fa7b3e489af567102f1c7b14d34318",
+              "lexicalOccurrences": {
+                "MP001": 1
+              },
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 62,
+              "column": 30,
+              "diagnostic": "<snapshot>\\Navi\\uTrack.mpas(62,30) Error: MP016: Strings in modules containing records/objects need a full scope/type checker"
+            },
+            {
+              "path": "Timer/uPWM.mpas",
+              "sha256": "4250a26498f6e1053343c2d2a0f3d96e9705e0f36f31a1b9770dea3ef3645c35",
+              "lexicalOccurrences": {
+                "MP003": 2,
+                "MP006": 2
+              },
+              "frontend": "rejected",
+              "code": "MP003",
+              "line": 6,
+              "column": 14,
+              "diagnostic": "<snapshot>\\Timer\\uPWM.mpas(6,14) Error: MP003: sbit register access is not implemented"
+            },
+            {
+              "path": "Timer/uTimers.mpas",
+              "sha256": "d8c5fb94ef757eb569263acd9051cdfa3fc1cac5bb91c0d819a79107aecfaf1c",
+              "lexicalOccurrences": {
+                "MP003": 3,
+                "MP006": 3
+              },
+              "frontend": "rejected",
+              "code": "MP003",
+              "line": 7,
+              "column": 13,
+              "diagnostic": "<snapshot>\\Timer\\uTimers.mpas(7,13) Error: MP003: sbit register access is not implemented"
+            },
+            {
+              "path": "Timer/uTiming.mpas",
+              "sha256": "b3a7d61457d2d0c5b9d4c541b69422cbc8eb60653474a459fc751954c0fc5910",
+              "lexicalOccurrences": {
+                "MP004": 2,
+                "MP003": 3
+              },
+              "frontend": "rejected",
+              "code": "MP004",
+              "line": 31,
+              "column": 24,
+              "diagnostic": "<snapshot>\\Timer\\uTiming.mpas(31,24) Error: MP004: Interrupt vector binding is not implemented"
+            },
+            {
+              "path": "UART/uUSART2DMA.mpas",
+              "sha256": "5334a7f662a8c1a0ce549d6ac9ee389bce63a2a9eb5c48a73b91ec5e29f24c7e",
+              "lexicalOccurrences": {
+                "MP003": 2,
+                "MP006": 2,
+                "MP004": 4
+              },
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 405,
+              "column": 7,
+              "diagnostic": "<snapshot>\\UART\\uUSART2DMA.mpas(405,7) Error: MP016: String aliases, return types and compound string types are not supported"
+            },
+            {
+              "path": "uMainCycle.mpas",
+              "sha256": "8be242abeccd0d183ab3015bf1ad9fc2a3358059c56f794a7c4f2cf03299b82e",
+              "lexicalOccurrences": {
+                "MP003": 5,
+                "MP006": 5,
+                "MP011": 7
+              },
+              "frontend": "rejected",
+              "code": "MP003",
+              "line": 30,
+              "column": 14,
+              "diagnostic": "<snapshot>\\uMainCycle.mpas(30,14) Error: MP003: sbit register access is not implemented"
+            },
+            {
+              "path": "uPerf.mpas",
+              "sha256": "3ed1e26171b15c1280c1bc614445b08ce58578af5e35a1be420a072d55f1703f",
+              "lexicalOccurrences": {
+                "MP003": 210,
+                "MP006": 228
+              },
+              "frontend": "rejected",
+              "code": "MP003",
+              "line": 14,
+              "column": 13,
+              "diagnostic": "<snapshot>\\uPerf.mpas(14,13) Error: MP003: sbit register access is not implemented"
+            },
+            {
+              "path": "uTranslate.mpas",
+              "sha256": "2bd2b97ba9ddc19061c6777ec5597a71a9f6807c241e038b37fc9da13bff34ce",
+              "lexicalOccurrences": {
+                "MP001": 176
+              },
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 31,
+              "column": 10,
+              "diagnostic": "<snapshot>\\uTranslate.mpas(31,10) Error: MP016: String storage requires a decimal constant capacity: string[N]"
+            },
+            {
+              "path": "VarConst/uEEPROM.mpas",
+              "sha256": "fe515b12e2bf4da915a224764a8b7639a318006dfe59138c8f2986b372d1bf84",
+              "lexicalOccurrences": {
+                "MP003": 1,
+                "MP006": 1,
+                "MP004": 8
+              },
+              "frontend": "rejected",
+              "code": "MP003",
+              "line": 40,
+              "column": 8,
+              "diagnostic": "<snapshot>\\VarConst\\uEEPROM.mpas(40,8) Error: MP003: sbit register access is not implemented"
+            },
+            {
+              "path": "VarConst/uMainConst.mpas",
+              "sha256": "c826627b6ff1ba953e81318ffd0f97d32ccceddde880d4111c4f985734a708ba",
+              "lexicalOccurrences": {
+                "MP001": 1
+              },
+              "frontend": "rejected",
+              "code": "MP001",
+              "line": 4,
+              "column": 10,
+              "diagnostic": "<snapshot>\\VarConst\\uMainConst.mpas(4,10) Error: MP001: Literal/character encoding semantics are not implemented"
+            },
+            {
+              "path": "VarConst/uMainType.mpas",
+              "sha256": "36f375c9c9167a7cee575dd3f08befb7158112613e512f9151ca1adee320facd",
+              "lexicalOccurrences": {},
+              "frontend": "accepted",
+              "module": "uMainType",
+              "kind": "unit"
+            },
+            {
+              "path": "VarConst/uMainVar.mpas",
+              "sha256": "7ccdc10b87f7cb2764e50c98941e0fbb1576147608c9ac5bbed924d9d7de9d8a",
+              "lexicalOccurrences": {
+                "MP006": 5,
+                "MP003": 4
+              },
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 294,
+              "column": 33,
+              "diagnostic": "<snapshot>\\VarConst\\uMainVar.mpas(294,33) Error: MP016: Strings in modules containing records/objects need a full scope/type checker"
+            }
+          ],
+          "lexicalOccurrences": {
+            "MP011": 21,
+            "MP001": 475,
+            "MP009": 23,
+            "MP004": 26,
+            "MP006": 275,
+            "MP005": 52,
+            "MP003": 252,
+            "MP007": 6
+          },
+          "sourceModules": 31,
+          "frontendAccepted": 6,
+          "firstDiagnosticCounts": {
+            "MP011": 1,
+            "MP016": 15,
+            "MP001": 2,
+            "MP003": 6,
+            "MP004": 1
+          }
+        }
+      ],
+      "additionalProjectFilesNotSelected": []
+    },
+    {
+      "id": "GOZ-Window",
+      "snapshot": "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GOZ-Window",
+      "snapshotManifestSha256": "1fae2f4dd0f40d66d914928d4164ed33d7ec8ee46c47ac664a27bec4964fb2c3",
+      "copiedFiles": 75,
+      "copiedBytes": 3410556,
+      "skippedLinks": [],
+      "configurations": [
+        {
+          "project": "GOZWindow.mppar",
+          "encoding": "cp1251",
+          "target": "STM32F767ZI",
+          "clockHz": 216000000,
+          "files": [
+            "GozWindow.mpas",
+            "uPerf.mpas",
+            "uTranslate.mpas",
+            ".\\VarConst\\uMainVar.mpas",
+            ".\\VarConst\\uMainConst.mpas",
+            ".\\VarConst\\uMainType.mpas",
+            ".\\Timer\\uTiming.mpas",
+            ".\\UART\\uUSART2DMA.mpas",
+            ".\\Libs\\uCRC32.mpas",
+            ".\\Ethernet\\uEtherFun.mpas",
+            ".\\Ethernet\\Drv_Ethernet.mpas",
+            ".\\Ethernet\\uEtherLidarDATA.mpas",
+            ".\\Ethernet\\uEthetConstTypeVar.mpas",
+            ".\\Ethernet\\HAL_Ethernet.mpas",
+            ".\\Ethernet\\HAL_STM32F7xx.mpas",
+            ".\\Compile\\uMessage.mpas",
+            ".\\Compile\\uCompile.mpas",
+            ".\\Libs\\uLibProc.mpas",
+            ".\\Timer\\uTimers.mpas",
+            "uMainCycle.mpas",
+            ".\\UART\\uModBUS.mpas",
+            ".\\Libs\\uCRC16.mpas",
+            ".\\UART\\uUART5DMA.mpas",
+            ".\\Libs\\uPowerGraphUDP.mpas",
+            "uUDPPLC.mpas"
+          ],
+          "paths": [
+            ".\\Timer\\",
+            ".\\VarConst\\",
+            ".\\Ethernet\\",
+            ".\\UART\\",
+            ".\\Libs\\",
+            ".\\Compile\\",
+            "..\\0-Include\\",
+            "..\\..\\00-Window\\0-Window\\ModBus\\",
+            "..\\..\\00-Window\\0-Window\\"
+          ],
+          "definesFiles": [
+            "directive.pld"
+          ],
+          "libraries": [
+            "PWM",
+            "String",
+            "Conversions",
+            "UART",
+            "Trigon",
+            "I2C",
+            "CAN"
+          ],
+          "projectPath": "GOZWindow.mppar",
+          "binaries": [],
+          "status": "inventory only; not a successful build",
+          "missingInputs": [],
+          "externalInputs": [],
+          "externalSearchPaths": [
+            "..\\0-Include\\",
+            "..\\..\\00-Window\\0-Window\\ModBus\\",
+            "..\\..\\00-Window\\0-Window\\"
+          ],
+          "missingSearchPaths": [],
+          "modules": [
+            {
+              "path": "Compile/uCompile.mpas",
+              "sha256": "97cac3b9abf396eee9df8d51f259dfc2e6470ea883f49a62ec7f7a9a5789c98e",
+              "lexicalOccurrences": {
+                "MP011": 1
+              },
+              "frontend": "rejected",
+              "code": "MP011",
+              "line": 26,
+              "column": 1,
+              "diagnostic": "<snapshot>\\Compile\\uCompile.mpas(26,1) Error: MP011: Compiler directives need an explicit import policy"
+            },
+            {
+              "path": "Compile/uMessage.mpas",
+              "sha256": "f2d06ea7bc3a4da3739a733ced1800a7071a6cf1e92f9d21af0f166e2ce5131f",
+              "lexicalOccurrences": {
+                "MP011": 1,
+                "MP001": 1
+              },
+              "frontend": "rejected",
+              "code": "MP011",
+              "line": 15,
+              "column": 1,
+              "diagnostic": "<snapshot>\\Compile\\uMessage.mpas(15,1) Error: MP011: Compiler directives need an explicit import policy"
+            },
+            {
+              "path": "Ethernet/Drv_Ethernet.mpas",
+              "sha256": "b970e9371e4f1deddb83876e46bde060b4b0d2a5f7d24b90792e5426cd456047",
+              "lexicalOccurrences": {
+                "MP001": 14,
+                "MP011": 45,
+                "MP009": 4,
+                "MP004": 2
+              },
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 101,
+              "column": 41,
+              "diagnostic": "<snapshot>\\Ethernet\\Drv_Ethernet.mpas(101,41) Error: MP016: Strings in modules containing records/objects need a full scope/type checker"
+            },
+            {
+              "path": "Ethernet/HAL_Ethernet.mpas",
+              "sha256": "fc1a98ded40db18096742ededd1b5c40ccb285c610e89b577ec0740edbd04319",
+              "lexicalOccurrences": {
+                "MP006": 1,
+                "MP005": 2
+              },
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 791,
+              "column": 27,
+              "diagnostic": "<snapshot>\\Ethernet\\HAL_Ethernet.mpas(791,27) Error: MP016: Length requires one directly declared string variable; overrides and qualified calls are unsupported"
+            },
+            {
+              "path": "Ethernet/HAL_STM32F7xx.mpas",
+              "sha256": "73e9c2a117cfaf74a231ecead46694e882e5f136546b45c03eea8a463d013588",
+              "lexicalOccurrences": {
+                "MP006": 25,
+                "MP005": 50,
+                "MP009": 19,
+                "MP001": 34,
+                "MP003": 1
+              },
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 2635,
+              "column": 52,
+              "diagnostic": "<snapshot>\\Ethernet\\HAL_STM32F7xx.mpas(2635,52) Error: MP016: Strings in modules containing records/objects need a full scope/type checker"
+            },
+            {
+              "path": "Ethernet/uEtherFun.mpas",
+              "sha256": "e19d47ba5a2c3bea9c22d24da91a32a2d377ab619447ca678ec33c731a0fbed7",
+              "lexicalOccurrences": {
+                "MP001": 9
+              },
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 72,
+              "column": 7,
+              "diagnostic": "<snapshot>\\Ethernet\\uEtherFun.mpas(72,7) Error: MP016: String aliases, return types and compound string types are not supported"
+            },
+            {
+              "path": "Ethernet/uEtherLidarDATA.mpas",
+              "sha256": "4a995cc5b7f0d11068a45a5fe97106232adc50c72a02b1c9db5836fcf10df767",
+              "lexicalOccurrences": {},
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 86,
+              "column": 13,
+              "diagnostic": "<snapshot>\\Ethernet\\uEtherLidarDATA.mpas(86,13) Error: MP016: Strings in modules containing records/objects need a full scope/type checker"
+            },
+            {
+              "path": "Ethernet/uEthetConstTypeVar.mpas",
+              "sha256": "1e7e35804ae1a6ecb869051372d6c961715bc80780a64b8f538c0e147eaf5280",
+              "lexicalOccurrences": {},
+              "frontend": "accepted",
+              "module": "uEthetConstTypeVar",
+              "kind": "unit"
+            },
+            {
+              "path": "GOZWindow.mpas",
+              "sha256": "1f8dc4779f1d271a6b0c614afa417fb8723ed046c1849b545b4982ade14d9464",
+              "lexicalOccurrences": {
+                "MP004": 2,
+                "MP011": 13
+              },
+              "frontend": "rejected",
+              "code": "MP004",
+              "line": 3,
+              "column": 31,
+              "diagnostic": "<snapshot>\\GOZWindow.mpas(3,31) Error: MP004: Interrupt vector binding is not implemented"
+            },
+            {
+              "path": "Libs/uCRC16.mpas",
+              "sha256": "e2e9b9c0ce8f8e298db8adf6c09900fb7c620974434971dd7745301b3865c0a8",
+              "lexicalOccurrences": {},
+              "frontend": "accepted",
+              "module": "uCRC16",
+              "kind": "unit"
+            },
+            {
+              "path": "Libs/uCRC32.mpas",
+              "sha256": "20de24770c9354cc3edd92c396b60ca86485c88b85fa55c771f5929c593597d6",
+              "lexicalOccurrences": {},
+              "frontend": "accepted",
+              "module": "uCRC32",
+              "kind": "unit"
+            },
+            {
+              "path": "Libs/uLibProc.mpas",
+              "sha256": "12e3efdb4fcb2dc3538d3da018d65c486f51962e56acf8bc79d31020ab927169",
+              "lexicalOccurrences": {
+                "MP007": 4,
+                "MP001": 11
+              },
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 47,
+              "column": 32,
+              "diagnostic": "<snapshot>\\Libs\\uLibProc.mpas(47,32) Error: MP016: Only unsized var string parameters are supported"
+            },
+            {
+              "path": "Libs/uPowerGraphUDP.mpas",
+              "sha256": "8a08a29c01e66f7535ea4b81d80271c19ae22427cf5dc45499f2a4d81f4beb1a",
+              "lexicalOccurrences": {
+                "MP001": 4
+              },
+              "frontend": "rejected",
+              "code": "MP001",
+              "line": 88,
+              "column": 19,
+              "diagnostic": "<snapshot>\\Libs\\uPowerGraphUDP.mpas(88,19) Error: MP001: Literal/character encoding semantics are not implemented"
+            },
+            {
+              "path": "Timer/uTimers.mpas",
+              "sha256": "2bac757fb13fc219eb3c7d8d09ce0e2b8c8b2ed5b59efa2c7191815c3e84b045",
+              "lexicalOccurrences": {
+                "MP004": 2
+              },
+              "frontend": "rejected",
+              "code": "MP004",
+              "line": 11,
+              "column": 31,
+              "diagnostic": "<snapshot>\\Timer\\uTimers.mpas(11,31) Error: MP004: Interrupt vector binding is not implemented"
+            },
+            {
+              "path": "Timer/uTiming.mpas",
+              "sha256": "60c007dd10abe6875056b1da9a85b9cc7a2352b86ad3496f00095310c1010f7f",
+              "lexicalOccurrences": {
+                "MP004": 2,
+                "MP003": 3
+              },
+              "frontend": "rejected",
+              "code": "MP004",
+              "line": 32,
+              "column": 24,
+              "diagnostic": "<snapshot>\\Timer\\uTiming.mpas(32,24) Error: MP004: Interrupt vector binding is not implemented"
+            },
+            {
+              "path": "UART/uModBUS.mpas",
+              "sha256": "2d6ab0ccf450fbf2a2baa015b55be9022e7f6ae004699e76bd408b6fa6d8e4f0",
+              "lexicalOccurrences": {
+                "MP001": 3
+              },
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 153,
+              "column": 29,
+              "diagnostic": "<snapshot>\\UART\\uModBUS.mpas(153,29) Error: MP016: String aliases, return types and compound string types are not supported"
+            },
+            {
+              "path": "UART/uUART5DMA.mpas",
+              "sha256": "b3e3ab708e88b944e08cbc0a3d4b4a53b9ca0ffeafcebdb3b34478e6a154eede",
+              "lexicalOccurrences": {
+                "MP003": 2,
+                "MP006": 2,
+                "MP004": 4
+              },
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 405,
+              "column": 7,
+              "diagnostic": "<snapshot>\\UART\\uUART5DMA.mpas(405,7) Error: MP016: String aliases, return types and compound string types are not supported"
+            },
+            {
+              "path": "UART/uUSART2DMA.mpas",
+              "sha256": "23ed6cfe180fae0dc1f2dafd8642f8bb003e7cba1b61ac5ae56131d29e8fa382",
+              "lexicalOccurrences": {
+                "MP003": 2,
+                "MP006": 2,
+                "MP004": 4
+              },
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 412,
+              "column": 7,
+              "diagnostic": "<snapshot>\\UART\\uUSART2DMA.mpas(412,7) Error: MP016: String aliases, return types and compound string types are not supported"
+            },
+            {
+              "path": "uMainCycle.mpas",
+              "sha256": "2925fa224ffd1a7aa64ee6152d6f04f119e0bcae82c260d90d656bbf820827c6",
+              "lexicalOccurrences": {
+                "MP011": 2
+              },
+              "frontend": "rejected",
+              "code": "MP011",
+              "line": 33,
+              "column": 5,
+              "diagnostic": "<snapshot>\\uMainCycle.mpas(33,5) Error: MP011: Compiler directives need an explicit import policy"
+            },
+            {
+              "path": "uPerf.mpas",
+              "sha256": "7a09e19ffa6380a4c4c4b44528cbf3f8a40d3a377694244d4f8e482d4f4e7c7b",
+              "lexicalOccurrences": {
+                "MP003": 102,
+                "MP006": 119,
+                "MP011": 8
+              },
+              "frontend": "rejected",
+              "code": "MP003",
+              "line": 15,
+              "column": 13,
+              "diagnostic": "<snapshot>\\uPerf.mpas(15,13) Error: MP003: sbit register access is not implemented"
+            },
+            {
+              "path": "uTranslate.mpas",
+              "sha256": "00963e306777541f1e7bf304e8ab16abc5a9115347606684f54ae7fe7892e4cc",
+              "lexicalOccurrences": {
+                "MP001": 38
+              },
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 21,
+              "column": 10,
+              "diagnostic": "<snapshot>\\uTranslate.mpas(21,10) Error: MP016: String storage requires a decimal constant capacity: string[N]"
+            },
+            {
+              "path": "uUDPPLC.mpas",
+              "sha256": "083e88bff2968c84e0ef0a511287ea24380ba2feb862608c286929f2070f4ae0",
+              "lexicalOccurrences": {
+                "MP011": 28,
+                "MP001": 2
+              },
+              "frontend": "rejected",
+              "code": "MP011",
+              "line": 3,
+              "column": 1,
+              "diagnostic": "<snapshot>\\uUDPPLC.mpas(3,1) Error: MP011: Compiler directives need an explicit import policy"
+            },
+            {
+              "path": "VarConst/uMainConst.mpas",
+              "sha256": "ec5e40964b9aeaf8150b91f76c36f548db14c35f5adb53c9a1414d48f4b3e33d",
+              "lexicalOccurrences": {
+                "MP001": 1
+              },
+              "frontend": "rejected",
+              "code": "MP001",
+              "line": 4,
+              "column": 10,
+              "diagnostic": "<snapshot>\\VarConst\\uMainConst.mpas(4,10) Error: MP001: Literal/character encoding semantics are not implemented"
+            },
+            {
+              "path": "VarConst/uMainType.mpas",
+              "sha256": "36f375c9c9167a7cee575dd3f08befb7158112613e512f9151ca1adee320facd",
+              "lexicalOccurrences": {},
+              "frontend": "accepted",
+              "module": "uMainType",
+              "kind": "unit"
+            },
+            {
+              "path": "VarConst/uMainVar.mpas",
+              "sha256": "e2401d25bce6c9384d43a0aff0c8e7969a627d73bce1ac206f0d019a2d6c0b67",
+              "lexicalOccurrences": {
+                "MP006": 1
+              },
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 115,
+              "column": 33,
+              "diagnostic": "<snapshot>\\VarConst\\uMainVar.mpas(115,33) Error: MP016: Strings in modules containing records/objects need a full scope/type checker"
+            }
+          ],
+          "lexicalOccurrences": {
+            "MP011": 98,
+            "MP001": 117,
+            "MP009": 23,
+            "MP004": 16,
+            "MP006": 150,
+            "MP005": 52,
+            "MP003": 110,
+            "MP007": 4
+          },
+          "sourceModules": 25,
+          "frontendAccepted": 4,
+          "firstDiagnosticCounts": {
+            "MP011": 4,
+            "MP016": 11,
+            "MP004": 3,
+            "MP001": 2,
+            "MP003": 1
+          }
+        },
+        {
+          "project": "MyProject.mppar",
+          "encoding": "cp1251",
+          "target": "STM32F401RE",
+          "clockHz": 25000000,
+          "files": [
+            "..\\..\\..\\..\\2025-ODI\\2025-STM\\TestForE\\TestForE.mpas"
+          ],
+          "paths": [
+            "..\\..\\..\\..\\2025-ODI\\2025-STM\\TestForE\\"
+          ],
+          "definesFiles": [],
+          "libraries": [],
+          "projectPath": "MyProject.mppar",
+          "binaries": [],
+          "status": "inventory only; not a successful build",
+          "missingInputs": [],
+          "externalInputs": [
+            "..\\..\\..\\..\\2025-ODI\\2025-STM\\TestForE\\TestForE.mpas"
+          ],
+          "externalSearchPaths": [
+            "..\\..\\..\\..\\2025-ODI\\2025-STM\\TestForE\\"
+          ],
+          "missingSearchPaths": [],
+          "modules": [
+            {
+              "path": "GOZWindow.mpas",
+              "sha256": "1f8dc4779f1d271a6b0c614afa417fb8723ed046c1849b545b4982ade14d9464",
+              "lexicalOccurrences": {
+                "MP004": 2,
+                "MP011": 13
+              },
+              "frontend": "rejected",
+              "code": "MP004",
+              "line": 3,
+              "column": 31,
+              "diagnostic": "<snapshot>\\GOZWindow.mpas(3,31) Error: MP004: Interrupt vector binding is not implemented"
+            },
+            {
+              "path": "uMainCycle.mpas",
+              "sha256": "2925fa224ffd1a7aa64ee6152d6f04f119e0bcae82c260d90d656bbf820827c6",
+              "lexicalOccurrences": {
+                "MP011": 2
+              },
+              "frontend": "rejected",
+              "code": "MP011",
+              "line": 33,
+              "column": 5,
+              "diagnostic": "<snapshot>\\uMainCycle.mpas(33,5) Error: MP011: Compiler directives need an explicit import policy"
+            },
+            {
+              "path": "uPerf.mpas",
+              "sha256": "7a09e19ffa6380a4c4c4b44528cbf3f8a40d3a377694244d4f8e482d4f4e7c7b",
+              "lexicalOccurrences": {
+                "MP003": 102,
+                "MP006": 119,
+                "MP011": 8
+              },
+              "frontend": "rejected",
+              "code": "MP003",
+              "line": 15,
+              "column": 13,
+              "diagnostic": "<snapshot>\\uPerf.mpas(15,13) Error: MP003: sbit register access is not implemented"
+            },
+            {
+              "path": "uTranslate.mpas",
+              "sha256": "00963e306777541f1e7bf304e8ab16abc5a9115347606684f54ae7fe7892e4cc",
+              "lexicalOccurrences": {
+                "MP001": 38
+              },
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 21,
+              "column": 10,
+              "diagnostic": "<snapshot>\\uTranslate.mpas(21,10) Error: MP016: String storage requires a decimal constant capacity: string[N]"
+            },
+            {
+              "path": "uUDPPLC.mpas",
+              "sha256": "083e88bff2968c84e0ef0a511287ea24380ba2feb862608c286929f2070f4ae0",
+              "lexicalOccurrences": {
+                "MP011": 28,
+                "MP001": 2
+              },
+              "frontend": "rejected",
+              "code": "MP011",
+              "line": 3,
+              "column": 1,
+              "diagnostic": "<snapshot>\\uUDPPLC.mpas(3,1) Error: MP011: Compiler directives need an explicit import policy"
+            }
+          ],
+          "lexicalOccurrences": {
+            "MP004": 2,
+            "MP011": 51,
+            "MP003": 102,
+            "MP006": 119,
+            "MP001": 40
+          },
+          "sourceModules": 5,
+          "frontendAccepted": 0,
+          "firstDiagnosticCounts": {
+            "MP004": 1,
+            "MP011": 2,
+            "MP003": 1,
+            "MP016": 1
+          }
+        }
+      ],
+      "additionalProjectFilesNotSelected": []
+    },
+    {
+      "id": "GOZ-G2T",
+      "snapshot": "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GOZ-G2T",
+      "snapshotManifestSha256": "e8c60a0142a325d13019a1c6c643fdf7b062cfef098622c55500f3887091d3ec",
+      "copiedFiles": 79,
+      "copiedBytes": 3875160,
+      "skippedLinks": [],
+      "configurations": [
+        {
+          "project": "G2T.mppar",
+          "encoding": "cp1251",
+          "target": "STM32F767ZI",
+          "clockHz": 216000000,
+          "files": [
+            "G2T.mpas",
+            "uPerf.mpas",
+            "uTranslate.mpas",
+            "uMainCycle.mpas",
+            ".\\VarConst\\uMainConst.mpas",
+            ".\\VarConst\\uMainType.mpas",
+            ".\\Timer\\uTiming.mpas",
+            ".\\UART\\uUSART2DMA.mpas",
+            ".\\Libs\\uCRC32.mpas",
+            ".\\Ethernet\\uEtherFun.mpas",
+            ".\\Ethernet\\Drv_Ethernet.mpas",
+            ".\\Ethernet\\uEtherLidarDATA.mpas",
+            ".\\Ethernet\\uEthetConstTypeVar.mpas",
+            ".\\Ethernet\\HAL_Ethernet.mpas",
+            ".\\Ethernet\\HAL_STM32F7xx.mpas",
+            ".\\Compile\\uMessage.mpas",
+            ".\\Compile\\uCompile.mpas",
+            ".\\Libs\\uLibProc.mpas",
+            ".\\Timer\\uTimers.mpas",
+            ".\\VarConst\\uMainVar.mpas",
+            ".\\Libs\\uCRC16.mpas",
+            ".\\UART\\uUART5DMA.mpas",
+            ".\\Libs\\uPowerGraphUDP.mpas",
+            ".\\Navi\\uCANDrive.mpas",
+            ".\\Navi\\uDriveFunSEW.mpas",
+            ".\\Navi\\uTrack.mpas",
+            ".\\Navi\\uLighthouse.mpas",
+            ".\\Navi\\uSICKData.mpas",
+            ".\\PultRU\\uEthernetPultRU.mpas",
+            ".\\Libs\\uMonitor.mpas",
+            ".\\VarConst\\uEEPROM.mpas",
+            ".\\Navi\\uIlonModel.mpas",
+            ".\\Libs\\uGeometry.mpas",
+            "uManuale.mpas",
+            ".\\Navi\\uNaviCam.mpas"
+          ],
+          "paths": [
+            ".\\Timer\\",
+            ".\\VarConst\\",
+            ".\\Ethernet\\",
+            ".\\UART\\",
+            ".\\Libs\\",
+            ".\\Compile\\",
+            "..\\0-Include\\",
+            ".\\Navi\\",
+            ".\\Docum\\",
+            ".\\PultRU\\",
+            "..\\GOZ-Shuttle\\Mitsubishi\\",
+            "..\\GOZ-Shuttle\\Libs\\"
+          ],
+          "definesFiles": [
+            "directive.pld"
+          ],
+          "libraries": [
+            "PWM",
+            "String",
+            "Conversions",
+            "UART",
+            "Trigon",
+            "I2C",
+            "CAN"
+          ],
+          "projectPath": "G2T.mppar",
+          "binaries": [],
+          "status": "inventory only; not a successful build",
+          "missingInputs": [],
+          "externalInputs": [],
+          "externalSearchPaths": [
+            "..\\0-Include\\",
+            "..\\GOZ-Shuttle\\Mitsubishi\\",
+            "..\\GOZ-Shuttle\\Libs\\"
+          ],
+          "missingSearchPaths": [
+            ".\\Docum\\"
+          ],
+          "modules": [
+            {
+              "path": "Compile/uCompile.mpas",
+              "sha256": "c17c510abf6b5482740d83371b426611ef3032a282d0480f527d72b1aa10f5fd",
+              "lexicalOccurrences": {
+                "MP011": 1
+              },
+              "frontend": "rejected",
+              "code": "MP011",
+              "line": 28,
+              "column": 1,
+              "diagnostic": "<snapshot>\\Compile\\uCompile.mpas(28,1) Error: MP011: Compiler directives need an explicit import policy"
+            },
+            {
+              "path": "Compile/uMessage.mpas",
+              "sha256": "9b2ca808a8130b6af2b40cb20146c8dac8ebbe15d0f34ddcba333d1c53479c63",
+              "lexicalOccurrences": {
+                "MP011": 1,
+                "MP001": 1
+              },
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 41,
+              "column": 11,
+              "diagnostic": "<snapshot>\\Compile\\uMessage.mpas(41,11) Error: MP016: Imported string variables must be accessed through a supported var string routine"
+            },
+            {
+              "path": "Ethernet/Drv_Ethernet.mpas",
+              "sha256": "1891759acbbed3728dfc75fea7090d45021fe0b1fd520486665d4fda3397de47",
+              "lexicalOccurrences": {
+                "MP001": 14,
+                "MP011": 3,
+                "MP009": 4,
+                "MP004": 2
+              },
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 101,
+              "column": 41,
+              "diagnostic": "<snapshot>\\Ethernet\\Drv_Ethernet.mpas(101,41) Error: MP016: Strings in modules containing records/objects need a full scope/type checker"
+            },
+            {
+              "path": "Ethernet/HAL_Ethernet.mpas",
+              "sha256": "fc1a98ded40db18096742ededd1b5c40ccb285c610e89b577ec0740edbd04319",
+              "lexicalOccurrences": {
+                "MP006": 1,
+                "MP005": 2
+              },
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 791,
+              "column": 27,
+              "diagnostic": "<snapshot>\\Ethernet\\HAL_Ethernet.mpas(791,27) Error: MP016: Length requires one directly declared string variable; overrides and qualified calls are unsupported"
+            },
+            {
+              "path": "Ethernet/HAL_STM32F7xx.mpas",
+              "sha256": "73e9c2a117cfaf74a231ecead46694e882e5f136546b45c03eea8a463d013588",
+              "lexicalOccurrences": {
+                "MP006": 25,
+                "MP005": 50,
+                "MP009": 19,
+                "MP001": 34,
+                "MP003": 1
+              },
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 2635,
+              "column": 52,
+              "diagnostic": "<snapshot>\\Ethernet\\HAL_STM32F7xx.mpas(2635,52) Error: MP016: Strings in modules containing records/objects need a full scope/type checker"
+            },
+            {
+              "path": "Ethernet/uEtherFun.mpas",
+              "sha256": "f5d5dbf65c2d57b7680586ff563b59d0b30e26ac49779df714d71b09a40f66eb",
+              "lexicalOccurrences": {
+                "MP001": 14,
+                "MP011": 18
+              },
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 7,
+              "column": 12,
+              "diagnostic": "<snapshot>\\Ethernet\\uEtherFun.mpas(7,12) Error: MP016: Strings in modules containing records/objects need a full scope/type checker"
+            },
+            {
+              "path": "Ethernet/uEtherLidarDATA.mpas",
+              "sha256": "1da18291b3ffca934c844dfd03aa5e478dd023f408761c7011467abfecace761",
+              "lexicalOccurrences": {
+                "MP011": 5
+              },
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 104,
+              "column": 16,
+              "diagnostic": "<snapshot>\\Ethernet\\uEtherLidarDATA.mpas(104,16) Error: MP016: Strings in modules containing records/objects need a full scope/type checker"
+            },
+            {
+              "path": "Ethernet/uEthetConstTypeVar.mpas",
+              "sha256": "c759037d4a8972a180d5ef2ef1c2e6bd8900ee6d71e6b3d97ad9203d448a64b4",
+              "lexicalOccurrences": {},
+              "frontend": "accepted",
+              "module": "uEthetConstTypeVar",
+              "kind": "unit"
+            },
+            {
+              "path": "G2T.mpas",
+              "sha256": "ad38b11b0d8dd42d329800ce52aab676f4ced17d4b256f39ba847277cb091d72",
+              "lexicalOccurrences": {
+                "MP004": 2,
+                "MP011": 16
+              },
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 247,
+              "column": 22,
+              "diagnostic": "<snapshot>\\G2T.mpas(247,22) Error: MP016: Imported string variables must be accessed through a supported var string routine"
+            },
+            {
+              "path": "Libs/uCRC16.mpas",
+              "sha256": "e2e9b9c0ce8f8e298db8adf6c09900fb7c620974434971dd7745301b3865c0a8",
+              "lexicalOccurrences": {},
+              "frontend": "accepted",
+              "module": "uCRC16",
+              "kind": "unit"
+            },
+            {
+              "path": "Libs/uCRC32.mpas",
+              "sha256": "1fe49955ed269798184c35cf0bcbb0e699a8cb4822f1f87002b2067dcc8fac17",
+              "lexicalOccurrences": {},
+              "frontend": "accepted",
+              "module": "uCRC32",
+              "kind": "unit"
+            },
+            {
+              "path": "Libs/uGeometry.mpas",
+              "sha256": "7d4711eb965799037702a7263bc2164c24d148a60f6784570c9852f4b233f3cc",
+              "lexicalOccurrences": {
+                "MP007": 3
+              },
+              "frontend": "rejected",
+              "code": "MP007",
+              "line": 52,
+              "column": 40,
+              "diagnostic": "<snapshot>\\Libs\\uGeometry.mpas(52,40) Error: MP007: Use the legacy Extended type; Double is not enabled in the compatibility dialect"
+            },
+            {
+              "path": "Libs/uLibProc.mpas",
+              "sha256": "e3e3e9be5bcb0d32f8e91682ef42a89ce74c5ce72a8f1955aff6efe588c12d49",
+              "lexicalOccurrences": {
+                "MP007": 6,
+                "MP001": 13
+              },
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 57,
+              "column": 32,
+              "diagnostic": "<snapshot>\\Libs\\uLibProc.mpas(57,32) Error: MP016: Only unsized var string parameters are supported"
+            },
+            {
+              "path": "Libs/uMonitor.mpas",
+              "sha256": "d248e41efba6407baa50766eb31bd655f3388ea22a2d272516845941d49aa65f",
+              "lexicalOccurrences": {
+                "MP001": 92,
+                "MP011": 8,
+                "MP003": 23
+              },
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 21,
+              "column": 12,
+              "diagnostic": "<snapshot>\\Libs\\uMonitor.mpas(21,12) Error: MP016: Strings in modules containing records/objects need a full scope/type checker"
+            },
+            {
+              "path": "Libs/uPowerGraphUDP.mpas",
+              "sha256": "c149d290ca2ae19ff12d853878b45fc336ff09290d35c364283984186714fa57",
+              "lexicalOccurrences": {
+                "MP011": 3,
+                "MP001": 4
+              },
+              "frontend": "rejected",
+              "code": "MP011",
+              "line": 6,
+              "column": 1,
+              "diagnostic": "<snapshot>\\Libs\\uPowerGraphUDP.mpas(6,1) Error: MP011: Compiler directives need an explicit import policy"
+            },
+            {
+              "path": "Navi/uCANDrive.mpas",
+              "sha256": "576d86129d062961acaf187de18b38c59cfad40dae91a1d7b405de3234eaacf0",
+              "lexicalOccurrences": {
+                "MP006": 2,
+                "MP003": 1,
+                "MP011": 6
+              },
+              "frontend": "rejected",
+              "code": "MP006",
+              "line": 126,
+              "column": 24,
+              "diagnostic": "<snapshot>\\Navi\\uCANDrive.mpas(126,24) Error: MP006: Fixed-address placement requires the target memory profile"
+            },
+            {
+              "path": "Navi/uDriveFunSEW.mpas",
+              "sha256": "cf50addd3ff901a0bbcecdddcc2d800c7b89eaee05dfcef7c40fbbdf6f13c3a9",
+              "lexicalOccurrences": {
+                "MP004": 8,
+                "MP006": 1,
+                "MP003": 8,
+                "MP011": 6
+              },
+              "frontend": "rejected",
+              "code": "MP004",
+              "line": 51,
+              "column": 19,
+              "diagnostic": "<snapshot>\\Navi\\uDriveFunSEW.mpas(51,19) Error: MP004: Interrupt vector binding is not implemented"
+            },
+            {
+              "path": "Navi/uIlonModel.mpas",
+              "sha256": "b77697d90b5f67a2e6fa47e2f45d470baafc7f1819004989fcc3d42f78cdbd91",
+              "lexicalOccurrences": {
+                "MP011": 7
+              },
+              "frontend": "rejected",
+              "code": "MP011",
+              "line": 23,
+              "column": 1,
+              "diagnostic": "<snapshot>\\Navi\\uIlonModel.mpas(23,1) Error: MP011: Compiler directives need an explicit import policy"
+            },
+            {
+              "path": "Navi/uLighthouse.mpas",
+              "sha256": "7fcde927fe6ea275833f4441a4f9447ec8aa321dec0b985416117dc755a2ad85",
+              "lexicalOccurrences": {},
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 141,
+              "column": 34,
+              "diagnostic": "<snapshot>\\Navi\\uLighthouse.mpas(141,34) Error: MP016: Strings in modules containing records/objects need a full scope/type checker"
+            },
+            {
+              "path": "Navi/uNaviCam.mpas",
+              "sha256": "a8319287121699d93d760e51b10b1017070f76a7c96de17ba36c569f4464986a",
+              "lexicalOccurrences": {
+                "MP011": 5,
+                "MP001": 13
+              },
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 155,
+              "column": 35,
+              "diagnostic": "<snapshot>\\Navi\\uNaviCam.mpas(155,35) Error: MP016: String argument requires a declared routine or a supported compatibility function"
+            },
+            {
+              "path": "Navi/uSICKData.mpas",
+              "sha256": "c72e564c4d35b1d7556a39cfdeeda8d8e30f58734e26ae67984f68f4e131f905",
+              "lexicalOccurrences": {},
+              "frontend": "accepted",
+              "module": "uSICKData",
+              "kind": "unit"
+            },
+            {
+              "path": "Navi/uTrack.mpas",
+              "sha256": "236c4631f361266d9ba295d92ca280d935312090a295f5f7d684c4b48b3f5a65",
+              "lexicalOccurrences": {
+                "MP011": 5,
+                "MP001": 1
+              },
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 67,
+              "column": 30,
+              "diagnostic": "<snapshot>\\Navi\\uTrack.mpas(67,30) Error: MP016: Strings in modules containing records/objects need a full scope/type checker"
+            },
+            {
+              "path": "PultRU/uEthernetPultRU.mpas",
+              "sha256": "2f583051be58d5ab1c8e1ee659a244e587454a23133687dd06d26c3c421ce2d2",
+              "lexicalOccurrences": {},
+              "frontend": "accepted",
+              "module": "uEthernetPultRU",
+              "kind": "unit"
+            },
+            {
+              "path": "Timer/uTimers.mpas",
+              "sha256": "db3e74951ca84008867d48966b7db115dea792f6812d9004e6f6a229ef3336be",
+              "lexicalOccurrences": {},
+              "frontend": "accepted",
+              "module": "uTimers",
+              "kind": "unit"
+            },
+            {
+              "path": "Timer/uTiming.mpas",
+              "sha256": "60c007dd10abe6875056b1da9a85b9cc7a2352b86ad3496f00095310c1010f7f",
+              "lexicalOccurrences": {
+                "MP004": 2,
+                "MP003": 3
+              },
+              "frontend": "rejected",
+              "code": "MP004",
+              "line": 32,
+              "column": 24,
+              "diagnostic": "<snapshot>\\Timer\\uTiming.mpas(32,24) Error: MP004: Interrupt vector binding is not implemented"
+            },
+            {
+              "path": "UART/uUART5DMA.mpas",
+              "sha256": "b3e3ab708e88b944e08cbc0a3d4b4a53b9ca0ffeafcebdb3b34478e6a154eede",
+              "lexicalOccurrences": {
+                "MP003": 2,
+                "MP006": 2,
+                "MP004": 4
+              },
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 405,
+              "column": 7,
+              "diagnostic": "<snapshot>\\UART\\uUART5DMA.mpas(405,7) Error: MP016: String aliases, return types and compound string types are not supported"
+            },
+            {
+              "path": "UART/uUSART2DMA.mpas",
+              "sha256": "23ed6cfe180fae0dc1f2dafd8642f8bb003e7cba1b61ac5ae56131d29e8fa382",
+              "lexicalOccurrences": {
+                "MP003": 2,
+                "MP006": 2,
+                "MP004": 4
+              },
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 412,
+              "column": 7,
+              "diagnostic": "<snapshot>\\UART\\uUSART2DMA.mpas(412,7) Error: MP016: String aliases, return types and compound string types are not supported"
+            },
+            {
+              "path": "uMainCycle.mpas",
+              "sha256": "1a131e9a5e2b4c532a2d9ea4b98748313b615ba784c31be7b00ffaed96be89db",
+              "lexicalOccurrences": {
+                "MP011": 54,
+                "MP003": 6,
+                "MP006": 6
+              },
+              "frontend": "rejected",
+              "code": "MP011",
+              "line": 12,
+              "column": 1,
+              "diagnostic": "<snapshot>\\uMainCycle.mpas(12,1) Error: MP011: Compiler directives need an explicit import policy"
+            },
+            {
+              "path": "uManuale.mpas",
+              "sha256": "b645708d00f6f10ac0b951bbee6f7edc3f7500d725628434db7ddc364a292b17",
+              "lexicalOccurrences": {},
+              "frontend": "accepted",
+              "module": "uManuale",
+              "kind": "unit"
+            },
+            {
+              "path": "uPerf.mpas",
+              "sha256": "d3fc053be100abe58c9fd626998a94e31f73a9ec60d0e23419ad86fd2ccfb047",
+              "lexicalOccurrences": {
+                "MP003": 225,
+                "MP006": 239,
+                "MP011": 5
+              },
+              "frontend": "rejected",
+              "code": "MP003",
+              "line": 20,
+              "column": 19,
+              "diagnostic": "<snapshot>\\uPerf.mpas(20,19) Error: MP003: sbit register access is not implemented"
+            },
+            {
+              "path": "uTranslate.mpas",
+              "sha256": "cac7dd77871bad18451bb0ded13180812ccefa2d223b6b099b178425f0e4e4ac",
+              "lexicalOccurrences": {
+                "MP001": 157
+              },
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 31,
+              "column": 10,
+              "diagnostic": "<snapshot>\\uTranslate.mpas(31,10) Error: MP016: String storage requires a decimal constant capacity: string[N]"
+            },
+            {
+              "path": "VarConst/uEEPROM.mpas",
+              "sha256": "8501b3ea47eae803fc595c9891ff9592ecc26cc6b4bff0e10c1ed29c1d7fbe0c",
+              "lexicalOccurrences": {
+                "MP003": 1,
+                "MP006": 1,
+                "MP004": 8
+              },
+              "frontend": "rejected",
+              "code": "MP003",
+              "line": 33,
+              "column": 8,
+              "diagnostic": "<snapshot>\\VarConst\\uEEPROM.mpas(33,8) Error: MP003: sbit register access is not implemented"
+            },
+            {
+              "path": "VarConst/uMainConst.mpas",
+              "sha256": "94b298e618044a3a56af8438f857742734b116be548ea6d917f095e3f8fef5c4",
+              "lexicalOccurrences": {
+                "MP001": 1
+              },
+              "frontend": "rejected",
+              "code": "MP001",
+              "line": 4,
+              "column": 10,
+              "diagnostic": "<snapshot>\\VarConst\\uMainConst.mpas(4,10) Error: MP001: Literal/character encoding semantics are not implemented"
+            },
+            {
+              "path": "VarConst/uMainType.mpas",
+              "sha256": "32ad848a1c047f3ab22d6ab8d135c7492ef135fb463efcb36bc94c9b43d14fb4",
+              "lexicalOccurrences": {},
+              "frontend": "accepted",
+              "module": "uMainType",
+              "kind": "unit"
+            },
+            {
+              "path": "VarConst/uMainVar.mpas",
+              "sha256": "b35e93a4a9ddc3e27a51c587a5db5deb0e267c4f6b5d8de79b0cdf19376241cc",
+              "lexicalOccurrences": {
+                "MP011": 4,
+                "MP006": 1
+              },
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 326,
+              "column": 33,
+              "diagnostic": "<snapshot>\\VarConst\\uMainVar.mpas(326,33) Error: MP016: Strings in modules containing records/objects need a full scope/type checker"
+            }
+          ],
+          "lexicalOccurrences": {
+            "MP011": 147,
+            "MP001": 344,
+            "MP009": 23,
+            "MP004": 30,
+            "MP006": 280,
+            "MP005": 52,
+            "MP003": 272,
+            "MP007": 9
+          },
+          "sourceModules": 35,
+          "frontendAccepted": 8,
+          "firstDiagnosticCounts": {
+            "MP011": 4,
+            "MP016": 16,
+            "MP007": 1,
+            "MP006": 1,
+            "MP004": 2,
+            "MP003": 2,
+            "MP001": 1
+          }
+        }
+      ],
+      "additionalProjectFilesNotSelected": []
+    },
+    {
+      "id": "RFGrountH743",
+      "snapshot": "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\RFGrountH743",
+      "snapshotManifestSha256": "33d40b320b61eacabd039549634dd840c53932f3f3af2c1495f9b67771281668",
+      "copiedFiles": 53,
+      "copiedBytes": 1939182,
+      "skippedLinks": [],
+      "configurations": [
+        {
+          "project": "RFGrountH743.mppar",
+          "encoding": "cp1251",
+          "target": "STM32H743VI",
+          "clockHz": 400000000,
+          "files": [
+            "RFGrountH743.mpas",
+            "uSystemInit.mpas",
+            "uCLI6.mpas",
+            ".\\USB\\uUSBCDCH743.mpas",
+            ".\\USB\\uUSBDescCDC.mpas",
+            "uTicks.mpas",
+            ".\\USART\\uCRSFCfg.mpas",
+            ".\\USART\\uCRSFProxy.mpas",
+            ".\\USART\\uELRSTBS.mpas",
+            ".\\USART\\uUART4DMA.mpas",
+            ".\\USART\\uUART7DMA.mpas",
+            "uMainVar.mpas",
+            ".\\libs\\uCRC32.mpas",
+            ".\\USART\\uCRSFC67LUT.mpas"
+          ],
+          "paths": [
+            ".\\USB\\",
+            ".\\USART\\",
+            ".\\libs\\"
+          ],
+          "definesFiles": [],
+          "libraries": [
+            "UART",
+            "String",
+            "Conversions",
+            "I2C",
+            "Trigon",
+            "C_Type",
+            "SPI"
+          ],
+          "projectPath": "RFGrountH743.mppar",
+          "binaries": [],
+          "status": "inventory only; not a successful build",
+          "missingInputs": [],
+          "externalInputs": [],
+          "externalSearchPaths": [],
+          "missingSearchPaths": [],
+          "modules": [
+            {
+              "path": "libs/uCRC32.mpas",
+              "sha256": "4d219c1d02822d1e5ffef06512ebca3191cfd521e621c1119c58a729cee558df",
+              "lexicalOccurrences": {},
+              "frontend": "accepted",
+              "module": "uCRC32",
+              "kind": "unit"
+            },
+            {
+              "path": "RFGrountH743.mpas",
+              "sha256": "239dd087183c4d2d3c2bf15ac7fd98adfd0ac9e3b094536a5ed2c4d6716fbb9d",
+              "lexicalOccurrences": {
+                "MP003": 1,
+                "MP006": 1
+              },
+              "frontend": "rejected",
+              "code": "MP003",
+              "line": 30,
+              "column": 12,
+              "diagnostic": "<snapshot>\\RFGrountH743.mpas(30,12) Error: MP003: sbit register access is not implemented"
+            },
+            {
+              "path": "uCLI6.mpas",
+              "sha256": "c7c3fb2a7191264188d9d4442f24eb1002db0121a9235fc22b2a5df198964fe5",
+              "lexicalOccurrences": {
+                "MP001": 466
+              },
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 46,
+              "column": 13,
+              "diagnostic": "<snapshot>\\uCLI6.mpas(46,13) Error: MP016: String storage requires a decimal constant capacity: string[N]"
+            },
+            {
+              "path": "uLibProc.mpas",
+              "sha256": "5aed09fa53112297f069eab7aeac2df7c7999ed8567c20e84220a72b4214c71b",
+              "lexicalOccurrences": {
+                "MP007": 6,
+                "MP001": 25
+              },
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 58,
+              "column": 32,
+              "diagnostic": "<snapshot>\\uLibProc.mpas(58,32) Error: MP016: Only unsized var string parameters are supported"
+            },
+            {
+              "path": "uMainVar.mpas",
+              "sha256": "efdb32cc7edfebfda5416e41288e8485e2abfe768ded93c5a93a140bb58ccce6",
+              "lexicalOccurrences": {},
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 69,
+              "column": 12,
+              "diagnostic": "<snapshot>\\uMainVar.mpas(69,12) Error: MP016: Strings in modules containing records/objects need a full scope/type checker"
+            },
+            {
+              "path": "uParameterRead.mpas",
+              "sha256": "3e70866978b33ee1821ce0fbe21fa8eab75170ce313e7b199a39a79690a42dac",
+              "lexicalOccurrences": {},
+              "frontend": "accepted",
+              "module": "uParameterRead",
+              "kind": "unit"
+            },
+            {
+              "path": "uParameterRecords.mpas",
+              "sha256": "9a41caacc243eea57993bd0b5af9e535b22c88a62387543b4e3da2dcd86de1f2",
+              "lexicalOccurrences": {},
+              "frontend": "accepted",
+              "module": "uParameterRecords",
+              "kind": "unit"
+            },
+            {
+              "path": "uParameterSave.mpas",
+              "sha256": "0e65b6134060c1ef45bc3d7f9b4c9a3d9461cd6c9474e9591b92723bca730863",
+              "lexicalOccurrences": {},
+              "frontend": "accepted",
+              "module": "uParameterSave",
+              "kind": "unit"
+            },
+            {
+              "path": "uParameterTransport.mpas",
+              "sha256": "e646c4ef8a1d26a7c4c63ae5f82c38f260f79ef9a52bce8ca9a430ca54083ec9",
+              "lexicalOccurrences": {},
+              "frontend": "accepted",
+              "module": "uParameterTransport",
+              "kind": "unit"
+            },
+            {
+              "path": "USART/uCRSFC67LUT.mpas",
+              "sha256": "b1e6c4f702e4c1f70346ca4eae59fc4c4246a141e56da3969419775ab777cc53",
+              "lexicalOccurrences": {},
+              "frontend": "accepted",
+              "module": "uCRSFC67LUT",
+              "kind": "unit"
+            },
+            {
+              "path": "USART/uCRSFCfg.mpas",
+              "sha256": "ef8c6cb8d218c5bc4b385732d4528ff19f883fe4e9597ab18eee05568d9d9d85",
+              "lexicalOccurrences": {},
+              "frontend": "accepted",
+              "module": "uCRSFCfg",
+              "kind": "unit"
+            },
+            {
+              "path": "USART/uCRSFProxy.mpas",
+              "sha256": "c22708291ea51774ba55ba2ac53545482429d969201de3a6bb8850e756e94562",
+              "lexicalOccurrences": {},
+              "frontend": "accepted",
+              "module": "uCRSFProxy",
+              "kind": "unit"
+            },
+            {
+              "path": "USART/uELRSTBS.mpas",
+              "sha256": "746cf0b16f47c2f6513d48061c5bcb15bae001708c98437a69d670ceba209c39",
+              "lexicalOccurrences": {
+                "MP001": 14
+              },
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 103,
+              "column": 25,
+              "diagnostic": "<snapshot>\\USART\\uELRSTBS.mpas(103,25) Error: MP016: Strings in modules containing records/objects need a full scope/type checker"
+            },
+            {
+              "path": "USART/uUART4DMA.mpas",
+              "sha256": "fcd19479cd3c698048a5b30ca750f3e75b4a901779231a384ad7b07d711e58c5",
+              "lexicalOccurrences": {
+                "MP004": 4
+              },
+              "frontend": "rejected",
+              "code": "MP004",
+              "line": 76,
+              "column": 24,
+              "diagnostic": "<snapshot>\\USART\\uUART4DMA.mpas(76,24) Error: MP004: Interrupt vector binding is not implemented"
+            },
+            {
+              "path": "USART/uUART7DMA.mpas",
+              "sha256": "2da8ef0738960c298a3d3bcf2a1ecf61679d6b78168390841be2699071017796",
+              "lexicalOccurrences": {
+                "MP004": 4
+              },
+              "frontend": "rejected",
+              "code": "MP004",
+              "line": 51,
+              "column": 24,
+              "diagnostic": "<snapshot>\\USART\\uUART7DMA.mpas(51,24) Error: MP004: Interrupt vector binding is not implemented"
+            },
+            {
+              "path": "USB/uUSBCDCH743.mpas",
+              "sha256": "f614b2f37931a21089dcfe2aa2be3ccabea99fa5d4a0c872f185f50125329cd2",
+              "lexicalOccurrences": {
+                "MP005": 1,
+                "MP001": 1
+              },
+              "frontend": "rejected",
+              "code": "MP005",
+              "line": 153,
+              "column": 24,
+              "diagnostic": "<snapshot>\\USB\\uUSBCDCH743.mpas(153,24) Error: MP005: Volatile register access must not be discarded"
+            },
+            {
+              "path": "USB/uUSBDescCDC.mpas",
+              "sha256": "429f0fcdb17f100e4cb69ca0ea2a04197f643a78d2d5207e83ebac9c7aaf7df1",
+              "lexicalOccurrences": {
+                "MP001": 40
+              },
+              "frontend": "rejected",
+              "code": "MP001",
+              "line": 68,
+              "column": 5,
+              "diagnostic": "<snapshot>\\USB\\uUSBDescCDC.mpas(68,5) Error: MP001: Literal/character encoding semantics are not implemented"
+            },
+            {
+              "path": "uSystemInit.mpas",
+              "sha256": "37b45f39043c45be8a0c231a7a0035cef584a44005b4964617286fdce7c76367",
+              "lexicalOccurrences": {
+                "MP006": 1
+              },
+              "frontend": "rejected",
+              "code": "MP006",
+              "line": 14,
+              "column": 33,
+              "diagnostic": "<snapshot>\\uSystemInit.mpas(14,33) Error: MP006: Fixed-address placement requires the target memory profile"
+            },
+            {
+              "path": "uTelemetrySnapshot.mpas",
+              "sha256": "5415050e071792c8a063fe121820e0705d87ec58464a025a42391ddb69f78ea3",
+              "lexicalOccurrences": {
+                "MP001": 4
+              },
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 44,
+              "column": 49,
+              "diagnostic": "<snapshot>\\uTelemetrySnapshot.mpas(44,49) Error: MP016: Only unsized var string parameters are supported"
+            },
+            {
+              "path": "uTicks.mpas",
+              "sha256": "086c0ccd288b732b278f51103a527a94aec4926c84cbf225a26361de42c7ee31",
+              "lexicalOccurrences": {
+                "MP006": 4,
+                "MP005": 8,
+                "MP004": 2
+              },
+              "frontend": "rejected",
+              "code": "MP006",
+              "line": 26,
+              "column": 23,
+              "diagnostic": "<snapshot>\\uTicks.mpas(26,23) Error: MP006: Fixed-address placement requires the target memory profile"
+            }
+          ],
+          "lexicalOccurrences": {
+            "MP003": 1,
+            "MP006": 6,
+            "MP001": 550,
+            "MP007": 6,
+            "MP004": 10,
+            "MP005": 9
+          },
+          "sourceModules": 20,
+          "frontendAccepted": 8,
+          "firstDiagnosticCounts": {
+            "MP003": 1,
+            "MP016": 5,
+            "MP004": 2,
+            "MP005": 1,
+            "MP001": 1,
+            "MP006": 2
+          }
+        }
+      ],
+      "additionalProjectFilesNotSelected": []
+    },
+    {
+      "id": "RoketPas",
+      "snapshot": "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\RoketPas",
+      "snapshotManifestSha256": "f1c115063dd76a4e07a71899ce8baf7cb1bc98ba8119cea4df8987bb74fbbc41",
+      "copiedFiles": 1484,
+      "copiedBytes": 197460513,
+      "skippedLinks": [
+        "MikroE/Defs",
+        "MikroE/Uses_ST_M7"
+      ],
+      "configurations": [
+        {
+          "project": "RoketPas.mppar",
+          "encoding": "cp1251",
+          "target": "STM32H743VI",
+          "clockHz": 400000000,
+          "files": [
+            "RoketPas.mpas",
+            "uSystemInit.mpas",
+            "uCLI6.mpas",
+            ".\\ControlRC\\uMainVar.mpas",
+            ".\\ControlRC\\uControlRC.mpas",
+            ".\\USART\\uUSART2DMA.mpas",
+            ".\\USART\\uUSART3DMA.mpas",
+            ".\\Timers\\uTimers.mpas",
+            ".\\I2C\\uI2C1DMA.mpas",
+            ".\\USART\\uUSART6DMA.mpas",
+            ".\\Libs\\uPowerGraphUART.mpas",
+            ".\\Libs\\uLibProc.mpas",
+            ".\\BNO055\\ubno055.mpas",
+            ".\\Libs\\uCRC32.mpas",
+            ".\\GPS\\uNMEA.mpas",
+            ".\\MSPBetaflight\\uMSPBetaflight.mpas",
+            ".\\SDCard\\uEDFLog.mpas",
+            ".\\SDCard\\uSDCard.mpas",
+            ".\\GPS\\uGPSlib.mpas",
+            ".\\SDCard\\uEDFChannelsConfig.mpas",
+            ".\\SDCard\\uSDCardManager.mpas",
+            ".\\Libs\\uMainDiag.mpas",
+            ".\\Libs\\uTestSignals.mpas",
+            ".\\Flash\\uFlash.mpas",
+            ".\\Flash\\uFlashDATA.mpas",
+            ".\\USART\\uUSART1DMA.mpas",
+            ".\\Libs\\uQuaternion.mpas",
+            ".\\Flash\\uFlashW25Q64.mpas",
+            ".\\GPS\\uGPSLogGPX.mpas",
+            ".\\GPS\\uUBX.mpas",
+            ".\\GPS\\uGPSStub.mpas",
+            ".\\SDCard\\uSDFileTransfer.mpas",
+            ".\\ControlRC\\uMainVarStream.mpas",
+            ".\\USART\\uUART4DMA.mpas",
+            ".\\USART\\uUART7DMA.mpas",
+            ".\\USART\\uELRSTBS.mpas",
+            ".\\BNO\\uBNO.mpas",
+            ".\\BNO085\\ubno085.mpas",
+            ".\\USART\\uCRSFDecodeLUT.mpas",
+            ".\\MSPBetaflight\\uCameraCalibration.mpas",
+            "uIdentity.mpas",
+            "uLinkDiag.mpas",
+            "uAS5600.mpas",
+            ".\\I2C\\uI2C2DMA.mpas",
+            ".\\I2C\\uI2C4DMA.mpas",
+            ".\\ControlRC\\uMountCalibration.mpas",
+            ".\\SDCard\\uLogMetadata.mpas",
+            "uMagic.mpas",
+            ".\\ControlRC\\uPID.mpas",
+            ".\\ControlRC\\uAdaptiveGlide.mpas",
+            ".\\ControlRC\\uControllerAdapter.mpas",
+            ".\\ControlRC\\uControllerMath.mpas",
+            ".\\ControlRC\\uGateNavigation.mpas",
+            "uUnityBridge.mpas"
+          ],
+          "paths": [
+            ".\\USART\\",
+            ".\\Timers\\",
+            ".\\I2C\\",
+            ".\\Libs\\",
+            ".\\BNO055\\",
+            ".\\GPS\\",
+            ".\\MSPBetaflight\\",
+            ".\\SDCard\\",
+            ".\\Flash\\",
+            ".\\ControlRC\\",
+            ".\\BNO\\",
+            ".\\BNO085\\"
+          ],
+          "definesFiles": [
+            "directive.pld"
+          ],
+          "libraries": [
+            "UART",
+            "String",
+            "Conversions",
+            "I2C",
+            "Trigon",
+            "C_Type",
+            "SPI"
+          ],
+          "projectPath": "RoketPas.mppar",
+          "binaries": [
+            ".\\BNO\\uBNO.emcl",
+            ".\\BNO085\\ubno085.emcl"
+          ],
+          "status": "inventory only; not a successful build",
+          "missingInputs": [],
+          "externalInputs": [],
+          "externalSearchPaths": [],
+          "missingSearchPaths": [],
+          "modules": [
+            {
+              "path": "BNO/uBNO.mpas",
+              "sha256": "bd6e8001a8cefe78ed91eb42bab745c6070fb16d1d7e1cdec7d15409197556bc",
+              "lexicalOccurrences": {
+                "MP011": 8
+              },
+              "frontend": "rejected",
+              "code": "MP011",
+              "line": 24,
+              "column": 1,
+              "diagnostic": "<snapshot>\\BNO\\uBNO.mpas(24,1) Error: MP011: Compiler directives need an explicit import policy"
+            },
+            {
+              "path": "BNO055/ubno055.mpas",
+              "sha256": "6dc0b3eccebdf448a36c8e270f37f505118f1237542d6548dc316419209e1f93",
+              "lexicalOccurrences": {
+                "MP004": 2
+              },
+              "frontend": "rejected",
+              "code": "MP004",
+              "line": 199,
+              "column": 33,
+              "diagnostic": "<snapshot>\\BNO055\\ubno055.mpas(199,33) Error: MP004: Interrupt vector binding is not implemented"
+            },
+            {
+              "path": "BNO085/ubno085.mpas",
+              "sha256": "7f0bcba0ffbe47694f29b354416d4756ba00772e7f2927a4bca6156917275a96",
+              "lexicalOccurrences": {
+                "MP011": 4,
+                "MP003": 2,
+                "MP006": 1
+              },
+              "frontend": "rejected",
+              "code": "MP011",
+              "line": 24,
+              "column": 1,
+              "diagnostic": "<snapshot>\\BNO085\\ubno085.mpas(24,1) Error: MP011: Compiler directives need an explicit import policy"
+            },
+            {
+              "path": "ControlRC/uAdaptiveGlide.mpas",
+              "sha256": "a2c0c274895a5ced6ddee6e0bccba8adb9366663d81adee8de3d2cae38b022e3",
+              "lexicalOccurrences": {},
+              "frontend": "accepted",
+              "module": "uAdaptiveGlide",
+              "kind": "unit"
+            },
+            {
+              "path": "ControlRC/uControllerAdapter.mpas",
+              "sha256": "9e39b8efe57c5d8864a1a902bd420463734583fd90d333d2a4694d97034e0d1c",
+              "lexicalOccurrences": {},
+              "frontend": "accepted",
+              "module": "uControllerAdapter",
+              "kind": "unit"
+            },
+            {
+              "path": "ControlRC/uControllerMath.mpas",
+              "sha256": "8dc3dba8a2d8c92c280abddad2977496a00e530ae5761b96cae7f954ee153f08",
+              "lexicalOccurrences": {},
+              "frontend": "accepted",
+              "module": "uControllerMath",
+              "kind": "unit"
+            },
+            {
+              "path": "ControlRC/uControlRC.mpas",
+              "sha256": "6c340b38f36d91890ef4abbfeddb6dd9171119aec180da7ca9fc3a2345a9429a",
+              "lexicalOccurrences": {
+                "MP006": 2,
+                "MP005": 2,
+                "MP003": 1,
+                "MP011": 33,
+                "MP001": 19
+              },
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 2123,
+              "column": 13,
+              "diagnostic": "<snapshot>\\ControlRC\\uControlRC.mpas(2123,13) Error: MP016: Strings in modules containing records/objects need a full scope/type checker"
+            },
+            {
+              "path": "ControlRC/uGateNavigation.mpas",
+              "sha256": "165d2be374ec999d93de5f1593481f4e8f3cdb7855302b2fd131deb8958d9bfd",
+              "lexicalOccurrences": {},
+              "frontend": "accepted",
+              "module": "uGateNavigation",
+              "kind": "unit"
+            },
+            {
+              "path": "ControlRC/uMainVar.mpas",
+              "sha256": "576ef533d51b37024cfedb33ec97af3543fdc7c1368aca22b792a2bba2c6823a",
+              "lexicalOccurrences": {
+                "MP011": 7,
+                "MP001": 3
+              },
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 107,
+              "column": 15,
+              "diagnostic": "<snapshot>\\ControlRC\\uMainVar.mpas(107,15) Error: MP016: Strings in modules containing records/objects need a full scope/type checker"
+            },
+            {
+              "path": "ControlRC/uMainVarStream.mpas",
+              "sha256": "6f09ff3343162b68dc6e35f007ae3b52a014cc2accb46dd303f29bcaf53b6f43",
+              "lexicalOccurrences": {
+                "MP001": 4
+              },
+              "frontend": "rejected",
+              "code": "MP001",
+              "line": 39,
+              "column": 26,
+              "diagnostic": "<snapshot>\\ControlRC\\uMainVarStream.mpas(39,26) Error: MP001: Literal/character encoding semantics are not implemented"
+            },
+            {
+              "path": "ControlRC/uMountCalibration.mpas",
+              "sha256": "26052e6c6d90d1c8b17517a9da918ab90b14f80606b9f069e47103943ba264a6",
+              "lexicalOccurrences": {
+                "MP011": 21
+              },
+              "frontend": "rejected",
+              "code": "MP011",
+              "line": 95,
+              "column": 22,
+              "diagnostic": "<snapshot>\\ControlRC\\uMountCalibration.mpas(95,22) Error: MP011: Compiler directives need an explicit import policy"
+            },
+            {
+              "path": "ControlRC/uPID.mpas",
+              "sha256": "5986ced7c6b340553cbc7ffcfb6f45056c38df7bd0f5484415927477a06cec27",
+              "lexicalOccurrences": {},
+              "frontend": "accepted",
+              "module": "uPID",
+              "kind": "unit"
+            },
+            {
+              "path": "ControlRC/uPilotRC.mpas",
+              "sha256": "ed4e491b430edf607df8bbb3b249bb9121b0a46515ca1892889456ffc4cbe027",
+              "lexicalOccurrences": {},
+              "frontend": "accepted",
+              "module": "uPilotRC",
+              "kind": "unit"
+            },
+            {
+              "path": "Flash/uFlash.mpas",
+              "sha256": "3c5bc00d2209f769b6db74c1aa5dcba11ce88e8622f22ae6cb5fb4d729a0d660",
+              "lexicalOccurrences": {
+                "MP009": 1
+              },
+              "frontend": "rejected",
+              "code": "MP009",
+              "line": 98,
+              "column": 3,
+              "diagnostic": "<snapshot>\\Flash\\uFlash.mpas(98,3) Error: MP009: Legacy inline assembler is not implemented"
+            },
+            {
+              "path": "Flash/uFlashDATA.mpas",
+              "sha256": "6d31833a24a9e8e988507569e9f00996c6a37cba5bb0a9ddc3a1ba861099a014",
+              "lexicalOccurrences": {
+                "MP001": 89
+              },
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 90,
+              "column": 16,
+              "diagnostic": "<snapshot>\\Flash\\uFlashDATA.mpas(90,16) Error: MP016: Strings in modules containing records/objects need a full scope/type checker"
+            },
+            {
+              "path": "Flash/uFlashW25Q64.mpas",
+              "sha256": "36d74366434f89dcd03581b3bb74668b8eea74b44f9c08ef8c1c113db8ea1b3f",
+              "lexicalOccurrences": {
+                "MP003": 4,
+                "MP006": 9,
+                "MP005": 10
+              },
+              "frontend": "rejected",
+              "code": "MP003",
+              "line": 160,
+              "column": 20,
+              "diagnostic": "<snapshot>\\Flash\\uFlashW25Q64.mpas(160,20) Error: MP003: sbit register access is not implemented"
+            },
+            {
+              "path": "GPS/uGPSlib.mpas",
+              "sha256": "0d1f298ddfebc57f5dcb12fc20a7485c8320ade0ee58820c6fd3a9e9fc9234b1",
+              "lexicalOccurrences": {
+                "MP001": 26
+              },
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 6,
+              "column": 22,
+              "diagnostic": "<snapshot>\\GPS\\uGPSlib.mpas(6,22) Error: MP016: String aliases, return types and compound string types are not supported"
+            },
+            {
+              "path": "GPS/uGPSLogGPX.mpas",
+              "sha256": "e324e82f62d6babbd45790fb0bc20c2196bc58f4d60c3859b8ac092c397c593e",
+              "lexicalOccurrences": {
+                "MP001": 42
+              },
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 64,
+              "column": 44,
+              "diagnostic": "<snapshot>\\GPS\\uGPSLogGPX.mpas(64,44) Error: MP016: Only unsized var string parameters are supported"
+            },
+            {
+              "path": "GPS/uGPSStub.mpas",
+              "sha256": "99d5dd11d78242733d74fc703b6ad8099bf822fba7837b642428ed4beea9bc71",
+              "lexicalOccurrences": {
+                "MP001": 22
+              },
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 74,
+              "column": 30,
+              "diagnostic": "<snapshot>\\GPS\\uGPSStub.mpas(74,30) Error: MP016: Imported string variables must be accessed through a supported var string routine"
+            },
+            {
+              "path": "GPS/uNMEA.mpas",
+              "sha256": "5bb92439a37a89dac37279996353296333deb1b0f11f753f6e301d8cd8a2192a",
+              "lexicalOccurrences": {
+                "MP001": 51
+              },
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 262,
+              "column": 28,
+              "diagnostic": "<snapshot>\\GPS\\uNMEA.mpas(262,28) Error: MP016: Imported string variables must be accessed through a supported var string routine"
+            },
+            {
+              "path": "GPS/uUBX.mpas",
+              "sha256": "2af510d162cd377c518aab83b6dcef09352a21564364043b54c84534f82d36f4",
+              "lexicalOccurrences": {
+                "MP001": 29
+              },
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 62,
+              "column": 39,
+              "diagnostic": "<snapshot>\\GPS\\uUBX.mpas(62,39) Error: MP016: Strings in modules containing records/objects need a full scope/type checker"
+            },
+            {
+              "path": "I2C/uI2C1DMA.mpas",
+              "sha256": "f5da568d03392fa8c39751e110d23f9b0776e754b927b9c309ded74ffcd73b2f",
+              "lexicalOccurrences": {
+                "MP003": 60,
+                "MP006": 30
+              },
+              "frontend": "rejected",
+              "code": "MP003",
+              "line": 61,
+              "column": 35,
+              "diagnostic": "<snapshot>\\I2C\\uI2C1DMA.mpas(61,35) Error: MP003: sbit register access is not implemented"
+            },
+            {
+              "path": "I2C/uI2C2DMA.mpas",
+              "sha256": "ee882219620fec9e2a5f7c7d9076b30f3c25cec7dee1f47fce63930e93ed4b71",
+              "lexicalOccurrences": {
+                "MP003": 2,
+                "MP006": 2,
+                "MP005": 2
+              },
+              "frontend": "rejected",
+              "code": "MP003",
+              "line": 62,
+              "column": 35,
+              "diagnostic": "<snapshot>\\I2C\\uI2C2DMA.mpas(62,35) Error: MP003: sbit register access is not implemented"
+            },
+            {
+              "path": "I2C/uI2C4DMA.mpas",
+              "sha256": "3ac7930c1683a7decd574d04518fd741b247316f63c7b5f827f793f23b1c9982",
+              "lexicalOccurrences": {
+                "MP006": 1,
+                "MP005": 2
+              },
+              "frontend": "rejected",
+              "code": "MP006",
+              "line": 92,
+              "column": 25,
+              "diagnostic": "<snapshot>\\I2C\\uI2C4DMA.mpas(92,25) Error: MP006: Fixed-address placement requires the target memory profile"
+            },
+            {
+              "path": "Libs/uCRC32.mpas",
+              "sha256": "4d219c1d02822d1e5ffef06512ebca3191cfd521e621c1119c58a729cee558df",
+              "lexicalOccurrences": {},
+              "frontend": "accepted",
+              "module": "uCRC32",
+              "kind": "unit"
+            },
+            {
+              "path": "Libs/uLibProc.mpas",
+              "sha256": "5aed09fa53112297f069eab7aeac2df7c7999ed8567c20e84220a72b4214c71b",
+              "lexicalOccurrences": {
+                "MP007": 6,
+                "MP001": 25
+              },
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 58,
+              "column": 32,
+              "diagnostic": "<snapshot>\\Libs\\uLibProc.mpas(58,32) Error: MP016: Only unsized var string parameters are supported"
+            },
+            {
+              "path": "Libs/uMainDiag.mpas",
+              "sha256": "31b38d6bed1eebee846bb4aadae79257316446579bc9a17ddf9b46f43e25513b",
+              "lexicalOccurrences": {
+                "MP006": 5,
+                "MP005": 8,
+                "MP003": 1
+              },
+              "frontend": "rejected",
+              "code": "MP006",
+              "line": 28,
+              "column": 26,
+              "diagnostic": "<snapshot>\\Libs\\uMainDiag.mpas(28,26) Error: MP006: Fixed-address placement requires the target memory profile"
+            },
+            {
+              "path": "Libs/uPowerGraphUART.mpas",
+              "sha256": "298079f754aa0914e7c7b586e73da581349f0ab0fb6de150a46c120960aa3d1d",
+              "lexicalOccurrences": {
+                "MP001": 4
+              },
+              "frontend": "rejected",
+              "code": "MP001",
+              "line": 91,
+              "column": 19,
+              "diagnostic": "<snapshot>\\Libs\\uPowerGraphUART.mpas(91,19) Error: MP001: Literal/character encoding semantics are not implemented"
+            },
+            {
+              "path": "Libs/uQuaternion.mpas",
+              "sha256": "22954e7a1c0679a98013539b57cae93e3a1c0802d0d8a56cd0f2768803e737ae",
+              "lexicalOccurrences": {},
+              "frontend": "accepted",
+              "module": "uQuaternion",
+              "kind": "unit"
+            },
+            {
+              "path": "Libs/uTestSignals.mpas",
+              "sha256": "6a3288c4b84f17f42e33789fda1948307dde7db8d2a5ef7ba07739ba8301826c",
+              "lexicalOccurrences": {},
+              "frontend": "accepted",
+              "module": "uTestSignals",
+              "kind": "unit"
+            },
+            {
+              "path": "MSPBetaflight/uBetaflightVar.mpas",
+              "sha256": "51d6a31ca0b6f9ad450ea897547416a9dfc618d6a39e7c05447e44f11c11d429",
+              "lexicalOccurrences": {},
+              "frontend": "accepted",
+              "module": "uBetaflightVar",
+              "kind": "unit"
+            },
+            {
+              "path": "MSPBetaflight/uCameraCalibration.mpas",
+              "sha256": "809f4176e463e4bc40a48eb63ecc0262c47405100e3e10e064dfbb4d23ca3e5e",
+              "lexicalOccurrences": {},
+              "frontend": "accepted",
+              "module": "uCameraCalibration",
+              "kind": "unit"
+            },
+            {
+              "path": "MSPBetaflight/uMSPBetaflight.mpas",
+              "sha256": "128d1be651e104adcf208f5229d9eddfa07b7c232a39c58fd826e4d5713a01d8",
+              "lexicalOccurrences": {
+                "MP011": 28,
+                "MP001": 2
+              },
+              "frontend": "rejected",
+              "code": "MP011",
+              "line": 203,
+              "column": 1,
+              "diagnostic": "<snapshot>\\MSPBetaflight\\uMSPBetaflight.mpas(203,1) Error: MP011: Compiler directives need an explicit import policy"
+            },
+            {
+              "path": "RoketPas.mpas",
+              "sha256": "4f51debe998ccb1ae90b29b5f24cdffcccf2a223a44f6308c779d03667233d2d",
+              "lexicalOccurrences": {
+                "MP011": 42,
+                "MP003": 3,
+                "MP006": 3
+              },
+              "frontend": "rejected",
+              "code": "MP011",
+              "line": 4,
+              "column": 1,
+              "diagnostic": "<snapshot>\\RoketPas.mpas(4,1) Error: MP011: Compiler directives need an explicit import policy"
+            },
+            {
+              "path": "SDCard/uEDFChannelsConfig.mpas",
+              "sha256": "93bb16a380b097b503042c1fcf154ecc372c2483f9c7bded41406e0d6f23e7c4",
+              "lexicalOccurrences": {
+                "MP001": 1408
+              },
+              "frontend": "rejected",
+              "code": "MP001",
+              "line": 388,
+              "column": 40,
+              "diagnostic": "<snapshot>\\SDCard\\uEDFChannelsConfig.mpas(388,40) Error: MP001: Literal/character encoding semantics are not implemented"
+            },
+            {
+              "path": "SDCard/uEDFLog.mpas",
+              "sha256": "9ce1674ab9bb9d8dc226afa9253b78b8dffe620e912cb59d5fc93f08c9f606d1",
+              "lexicalOccurrences": {
+                "MP001": 21
+              },
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 22,
+              "column": 21,
+              "diagnostic": "<snapshot>\\SDCard\\uEDFLog.mpas(22,21) Error: MP016: String aliases, return types and compound string types are not supported"
+            },
+            {
+              "path": "SDCard/uLogMetadata.mpas",
+              "sha256": "1c7c5986ba093d53acf91b8edccdbaf10b8929dd1c78095c644ae90fde386f32",
+              "lexicalOccurrences": {
+                "MP001": 221
+              },
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 158,
+              "column": 53,
+              "diagnostic": "<snapshot>\\SDCard\\uLogMetadata.mpas(158,53) Error: MP016: Only unsized var string parameters are supported"
+            },
+            {
+              "path": "SDCard/uSDCard.mpas",
+              "sha256": "98da367c5742a8c7c598080d752732d34792bb68bbe2df9b108d5df7da59f643",
+              "lexicalOccurrences": {
+                "MP006": 1,
+                "MP005": 2,
+                "MP001": 136
+              },
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 90,
+              "column": 21,
+              "diagnostic": "<snapshot>\\SDCard\\uSDCard.mpas(90,21) Error: MP016: Strings in modules containing records/objects need a full scope/type checker"
+            },
+            {
+              "path": "SDCard/uSDCardManager.mpas",
+              "sha256": "621fd6df3a155e29ad620e605e8f9a1f7d421766c479685f66133ca39b0dd324",
+              "lexicalOccurrences": {
+                "MP003": 1,
+                "MP006": 1,
+                "MP001": 4
+              },
+              "frontend": "rejected",
+              "code": "MP003",
+              "line": 97,
+              "column": 18,
+              "diagnostic": "<snapshot>\\SDCard\\uSDCardManager.mpas(97,18) Error: MP003: sbit register access is not implemented"
+            },
+            {
+              "path": "SDCard/uSDFileTransfer.mpas",
+              "sha256": "59589cc8e273d74ceb62b74e112b696dcd37c065445740f54c750aa1c7465590",
+              "lexicalOccurrences": {
+                "MP001": 77
+              },
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 16,
+              "column": 45,
+              "diagnostic": "<snapshot>\\SDCard\\uSDFileTransfer.mpas(16,45) Error: MP016: Only unsized var string parameters are supported"
+            },
+            {
+              "path": "Timers/uTimers.mpas",
+              "sha256": "faf83ab1daa4186f87050f65cfcd880988f60cdf76076d077e675e7e7c47df3e",
+              "lexicalOccurrences": {
+                "MP011": 4,
+                "MP004": 2
+              },
+              "frontend": "rejected",
+              "code": "MP011",
+              "line": 4,
+              "column": 1,
+              "diagnostic": "<snapshot>\\Timers\\uTimers.mpas(4,1) Error: MP011: Compiler directives need an explicit import policy"
+            },
+            {
+              "path": "uAS5600.mpas",
+              "sha256": "c2e45ef6bd86b1f475ee0b58c1ed41d29a8aab64f5e628175df0baad4769b67c",
+              "lexicalOccurrences": {
+                "MP011": 6,
+                "MP001": 30
+              },
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 98,
+              "column": 39,
+              "diagnostic": "<snapshot>\\uAS5600.mpas(98,39) Error: MP016: Only unsized var string parameters are supported"
+            },
+            {
+              "path": "uCLI6.mpas",
+              "sha256": "82e02751dd15e462a77e1c3358261c3ae1037bc098d9f1ee191083d50027cec4",
+              "lexicalOccurrences": {
+                "MP011": 25,
+                "MP001": 940
+              },
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 85,
+              "column": 13,
+              "diagnostic": "<snapshot>\\uCLI6.mpas(85,13) Error: MP016: String storage requires a decimal constant capacity: string[N]"
+            },
+            {
+              "path": "uControlParameters.mpas",
+              "sha256": "69986e7a61b443434b3797cd90be47ad14b2b295c6ee7af1dd106dca84de95fe",
+              "lexicalOccurrences": {},
+              "frontend": "accepted",
+              "module": "uControlParameters",
+              "kind": "unit"
+            },
+            {
+              "path": "uIdentity.mpas",
+              "sha256": "1c8653789e9aab4618bd7bb58546e156194e2c1769144eff112b7b09a3585faa",
+              "lexicalOccurrences": {
+                "MP001": 23
+              },
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 4,
+              "column": 32,
+              "diagnostic": "<snapshot>\\uIdentity.mpas(4,32) Error: MP016: Only unsized var string parameters are supported"
+            },
+            {
+              "path": "uLinkDiag.mpas",
+              "sha256": "e17fc22fce1a0a3e52bd918b76c6e7738d9cc29ec76d1baf2efbe45eb92ad1cf",
+              "lexicalOccurrences": {
+                "MP001": 4
+              },
+              "frontend": "rejected",
+              "code": "MP001",
+              "line": 59,
+              "column": 13,
+              "diagnostic": "<snapshot>\\uLinkDiag.mpas(59,13) Error: MP001: Literal/character encoding semantics are not implemented"
+            },
+            {
+              "path": "uMagic.mpas",
+              "sha256": "12bd394c65398878dda9e83e64acc8f6553f7391892cbe20d10a6b1e36b0f473",
+              "lexicalOccurrences": {},
+              "frontend": "accepted",
+              "module": "uMagic",
+              "kind": "unit"
+            },
+            {
+              "path": "uParameterRead.mpas",
+              "sha256": "e6d42a6528dacb760ad7870c2d5ef5bac958f16cc27cc966733f650847221398",
+              "lexicalOccurrences": {},
+              "frontend": "accepted",
+              "module": "uParameterRead",
+              "kind": "unit"
+            },
+            {
+              "path": "uParameterRecords.mpas",
+              "sha256": "1c7fa515dc6a43e60ad44c9a80ab74d8fea55e8d416f46531b21e2dbe1d33c1f",
+              "lexicalOccurrences": {},
+              "frontend": "accepted",
+              "module": "uParameterRecords",
+              "kind": "unit"
+            },
+            {
+              "path": "USART/uCRSFDecodeLUT.mpas",
+              "sha256": "03f30ff91a0e9f9a6a1f9de2390e24e34c683731ed93ba469a27ce2c7982bcf6",
+              "lexicalOccurrences": {},
+              "frontend": "accepted",
+              "module": "uCRSFDecodeLUT",
+              "kind": "unit"
+            },
+            {
+              "path": "USART/uELRSTBS.mpas",
+              "sha256": "0c35c7485df1b025cb86cb08d10b961b54c72d709cea7f98ade2dd29740e45c6",
+              "lexicalOccurrences": {
+                "MP011": 26,
+                "MP001": 192
+              },
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 104,
+              "column": 25,
+              "diagnostic": "<snapshot>\\USART\\uELRSTBS.mpas(104,25) Error: MP016: Strings in modules containing records/objects need a full scope/type checker"
+            },
+            {
+              "path": "USART/uUART4DMA.mpas",
+              "sha256": "d5cf3b1fa6371224c0f7b5541cc5a133ad8ce6445abcdfe1f1ec8ebdbf11ac49",
+              "lexicalOccurrences": {
+                "MP011": 17,
+                "MP003": 2,
+                "MP006": 1,
+                "MP004": 4
+              },
+              "frontend": "rejected",
+              "code": "MP011",
+              "line": 8,
+              "column": 1,
+              "diagnostic": "<snapshot>\\USART\\uUART4DMA.mpas(8,1) Error: MP011: Compiler directives need an explicit import policy"
+            },
+            {
+              "path": "USART/uUART7DMA.mpas",
+              "sha256": "c0d8a0c79cce65f77f60dd0184c1c915c23f5000d5333b410873e8d822326ad8",
+              "lexicalOccurrences": {
+                "MP003": 2,
+                "MP006": 1,
+                "MP004": 4,
+                "MP011": 2
+              },
+              "frontend": "rejected",
+              "code": "MP003",
+              "line": 13,
+              "column": 36,
+              "diagnostic": "<snapshot>\\USART\\uUART7DMA.mpas(13,36) Error: MP003: sbit register access is not implemented"
+            },
+            {
+              "path": "USART/uUSART1DMA.mpas",
+              "sha256": "5ad26706d72961010340514b619decef8de2963b19a077d418bed4577a1f219b",
+              "lexicalOccurrences": {
+                "MP003": 2,
+                "MP006": 1,
+                "MP004": 4,
+                "MP011": 2
+              },
+              "frontend": "rejected",
+              "code": "MP003",
+              "line": 18,
+              "column": 37,
+              "diagnostic": "<snapshot>\\USART\\uUSART1DMA.mpas(18,37) Error: MP003: sbit register access is not implemented"
+            },
+            {
+              "path": "USART/uUSART2DMA.mpas",
+              "sha256": "8feefa85f6ca3104463bea540e26d6ea79c7f823cd0c0891266c4577cfc276ef",
+              "lexicalOccurrences": {
+                "MP011": 26,
+                "MP003": 2,
+                "MP006": 1,
+                "MP004": 6
+              },
+              "frontend": "rejected",
+              "code": "MP011",
+              "line": 8,
+              "column": 1,
+              "diagnostic": "<snapshot>\\USART\\uUSART2DMA.mpas(8,1) Error: MP011: Compiler directives need an explicit import policy"
+            },
+            {
+              "path": "USART/uUSART3DMA.mpas",
+              "sha256": "38a1b55f98ddfaf0d5b36334aae88d7d61c45bbc3f50ac3bd05457566e6f1f11",
+              "lexicalOccurrences": {
+                "MP003": 2,
+                "MP006": 1,
+                "MP004": 4,
+                "MP011": 2
+              },
+              "frontend": "rejected",
+              "code": "MP003",
+              "line": 17,
+              "column": 31,
+              "diagnostic": "<snapshot>\\USART\\uUSART3DMA.mpas(17,31) Error: MP003: sbit register access is not implemented"
+            },
+            {
+              "path": "USART/uUSART6DMA.mpas",
+              "sha256": "caf3991a5f90e6fd0133f0c0c0b4375f6fdc131b0c8d332345b554f48532b62c",
+              "lexicalOccurrences": {
+                "MP003": 2,
+                "MP006": 1,
+                "MP004": 4
+              },
+              "frontend": "rejected",
+              "code": "MP003",
+              "line": 27,
+              "column": 37,
+              "diagnostic": "<snapshot>\\USART\\uUSART6DMA.mpas(27,37) Error: MP003: sbit register access is not implemented"
+            },
+            {
+              "path": "uSystemInit.mpas",
+              "sha256": "e902076c640039055968c7dec24385f8775d61be609acf63ca967781bc6fbca1",
+              "lexicalOccurrences": {
+                "MP006": 1
+              },
+              "frontend": "rejected",
+              "code": "MP006",
+              "line": 14,
+              "column": 33,
+              "diagnostic": "<snapshot>\\uSystemInit.mpas(14,33) Error: MP006: Fixed-address placement requires the target memory profile"
+            },
+            {
+              "path": "uUnityBridge.mpas",
+              "sha256": "e00e6c101c33f00f100f7e5cbd71cbe0d24b9f1005d3617a245465941516d184",
+              "lexicalOccurrences": {
+                "MP011": 7
+              },
+              "frontend": "rejected",
+              "code": "MP011",
+              "line": 5,
+              "column": 1,
+              "diagnostic": "<snapshot>\\uUnityBridge.mpas(5,1) Error: MP011: Compiler directives need an explicit import policy"
+            }
+          ],
+          "lexicalOccurrences": {
+            "MP011": 260,
+            "MP004": 30,
+            "MP003": 86,
+            "MP006": 62,
+            "MP005": 26,
+            "MP001": 3372,
+            "MP009": 1,
+            "MP007": 6
+          },
+          "sourceModules": 59,
+          "frontendAccepted": 16,
+          "firstDiagnosticCounts": {
+            "MP011": 9,
+            "MP004": 1,
+            "MP016": 17,
+            "MP001": 4,
+            "MP009": 1,
+            "MP003": 8,
+            "MP006": 3
+          }
+        }
+      ],
+      "additionalProjectFilesNotSelected": [
+        "Simpl/01-Aero15t/Aero15t.mppar",
+        "outputs/MouseCenterBaseline/Live/RoketPas.mppar",
+        "outputs/UnityBridge/AutoAD/Bridge/RoketPas.mppar",
+        "outputs/UnityBridge/Bridge/RoketPas.mppar",
+        "outputs/UnityBridge/Live/RoketPas.mppar",
+        "outputs/pid_sd_baseline/RoketPas.mppar",
+        "tmp/UnityBridgeBaseline/RoketPas.mppar",
+        "tmp/UnityBridgeBaseline/outputs/UnityBridge/Live/RoketPas.mppar",
+        "tmp/radio15/RFGrountH743/RFGrountH743.mppar"
+      ]
+    }
+  ],
+  "note": "Frontend acceptance is not compilation, linking or hardware validation."
+}
