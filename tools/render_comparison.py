@@ -1,5 +1,6 @@
 """Render measured comparisons, explicitly separating probes from full projects."""
 import datetime
+import hashlib
 import json
 from pathlib import Path
 import subprocess
@@ -13,6 +14,9 @@ def main():
         if value['status']!='passed':raise ValueError(name+' has not passed')
         return value
     target=read('target-comparison.json')
+    optimization=read('native-optimization.json') if (ROOT/'reports/native-optimization.json').exists() else None
+    if optimization:
+        assert optimization['baselineReportSha256']==hashlib.sha256((ROOT/'reports/target-comparison.json').read_bytes()).hexdigest(),'Optimization comparison is stale; rerun compare_native_optimization.py'
     sizes=read('code-size-comparison.json')
     cores=read('target-tests.json')
     corpus=json.loads((ROOT/'reports/corpus-matrix.json').read_text(encoding='utf-8'))
@@ -29,7 +33,7 @@ def main():
            '- Три набора: нули, единицы, смешанные значения. Входные данные записываются при исполнении, чтобы исключить свёртку вычислений компилятором.',
            '- CRC проверяется независимым zlib.crc32, весь HEX-выход — Python-эталоном. Все проверки прошли.',
            '- ARM Pascal: FPC 3.2.2, компактная RTL, Debug -O-, Release -O2, soft-float ABI. Здесь измеряется только целочисленный код.',
-           '- mikroPascal: локальная копия установленного компилятора, -RA -MSF -DBG -LHF -BIN -fo16, определения и библиотеки соответствующего CPU.',
+           '- mikroPascal: локальная копия установленного компилятора, базовые флаги -RA -MSF -DBG -LHF -BIN -fo16, определения и библиотеки соответствующего CPU. Явные -O и -SSA указаны в отдельном сравнении ниже.',
            '- Flash — длина BIN с векторами, константами, startup, RTL и выравниванием, без DWARF. RAM — статический отчёт MikroE / выделенная область .data+.bss FPC; стек приведён отдельно.',
            '- Число инструкций и обращений к данным измерено эмулятором. Время, такты, Flash wait states, кэши, DMA и периферия не измерены.',
            '- Для M7 распределение RAM отличается: MikroE использует свои определения, ARM Pascal — SRAM1/2 F767 или AXI SRAM H743. Поэтому аппаратное ускорение из этих чисел вывести нельзя.',
@@ -37,14 +41,42 @@ def main():
            'Компилятор ARM Pascal SHA-256: `'+target['fpcSha256']+'`.',
            'Эмулятор: официальный Unicorn `'+target['emulator']['upstreamRevision']+'`,',
            'исправление обработки Thumb IT с memory hooks; SHA DLL: `'+target['emulator']['dllSha256']+'`.','',
-           '## Размер и статическая память одинаковой вычислительной программы','',
+           '## Базовое сравнение без SSA: размер и память','',
            'Все числа в байтах; изменение Flash — Release относительно mikroPascal.','',
            '| CPU | Mikro Flash | Debug Flash | Release Flash | Изменение | Mikro RAM | Release RAM |',
            '|---|---:|---:|---:|---:|---:|---:|']
+    if optimization:
+        section=['## Сравнение с лучшим проверенным режимом mikroPascal','',
+                 'Дополнительно выполнены **48 сборок и 144 исполнения** mikroPascal:',
+                 'уровни 0–5, с SSA и без, на G030F6/F401CC/F767ZI/H743VI.',
+                 'Все варианты дали правильные CRC и HEX на трёх наборах. Образы ARM Pascal',
+                 'из базового сравнения проверены по SHA и повторно исполнены.',
+                 'На этих конкретных пробах уровни 1–5 совпали по измеренным размерам',
+                 'и числу инструкций; лучший результат получен с SSA. Ниже выбран O5-SSA',
+                 '(`-O11111115 -SSA`). ARM Pascal — текущий Release (`-O2`).','',
+                 '**Уточнение:** на G030 CRC у ARM Pascal требует больше инструкций,',
+                 'чем у mikroPascal с SSA. Прежнее преимущество относилось к режиму без SSA.',
+                 'HEX остаётся выгоднее у ARM Pascal. На M4/M7 оба участка требуют меньше',
+                 'инструкций ARM Pascal, но общий BIN больше. Это по-прежнему не время на плате.','',
+                 '| CPU | Mikro O5-SSA BIN | ARM Release BIN | Изменение BIN | CRC, Mikro / ARM | Изменение CRC | HEX, Mikro / ARM | Изменение HEX |',
+                 '|---|---:|---:|---:|---:|---:|---:|---:|']
+        for name,row in optimization['targets'].items():
+            m=row['nativeProfiles']['O5-SSA'];r=row['armPascalRelease']
+            a,b=[p['datasets']['mixed']['counters'] for p in (m,r)]
+            crc1,crc2=a['crcKernel']['instructions'],b['crcKernel']['instructions']
+            hex1,hex2=a['hexKernel']['instructions'],b['hexKernel']['instructions']
+            section.append(f"| {name} | {m['flashBinBytes']} | {r['flashBinBytes']} | {delta(m['flashBinBytes'],r['flashBinBytes'])} | {crc1} / {crc2} | {delta(crc1,crc2)} | {hex1} / {hex2} | {delta(hex1,hex2)} |")
+        section+=['','Статическая RAM mikroPascal во всех этих вариантах — 3345 байт;',
+                  'ARM Pascal — 3484 на G030 и 3480 на M4/M7. SSA не уменьшила RAM этой пробы.',
+                  'Перебор оптимизаций F401RC/RE отдельно не выполнялся: для семейства F401',
+                  'здесь показан измеренный F401CC. В базовой матрице все три проверены.',
+                  'Полный перебор настроек: [native-optimization.json](native-optimization.json).','']
+        index=lines.index('## Базовое сравнение без SSA: размер и память')
+        lines[index:index]=section
     for name,row in target['targets'].items():
         m,d,r=[row['builds'][p] for p in ['mikroPascal','debug','release']]
         lines.append(f"| {name} | {m['flashBinBytes']} | {d['flashBinBytes']} | {r['flashBinBytes']} | {delta(m['flashBinBytes'],r['flashBinBytes'])} | {m['staticRamBytes']} | {r['staticRamBytes']} |")
-    lines+=['','## Выполненные инструкции — не время на плате','',
+    lines+=['','## Базовое сравнение без SSA: выполненные инструкции','',
             'Смешанный набор. CRC и HEX включают цикл и запись результатов.',
             'Знак минус означает меньше инструкций, а не измеренный процент ускорения.','',
             '| CPU | CRC Mikro | CRC Release | Изменение | HEX Mikro | HEX Release | Изменение |',
@@ -68,7 +100,7 @@ def main():
     lines+=['','Стек — максимальная наблюдавшаяся разница SP от входа в процедуру на этих',
             'данных; это не доказанный худший случай. Счётчик отдельных процедур вложен',
             'в счётчик полного вычислительного участка: складывать их нельзя.','',
-            '## Дополнительные пробы размера на G030','',
+            '## Дополнительные пробы G030: mikroPascal без SSA','',
             '| Программа | Mikro Flash / RAM | Debug Flash / RAM | Release Flash / RAM |',
             '|---|---:|---:|---:|']
     for name,row in sizes['programs'].items():
@@ -110,6 +142,7 @@ def main():
             'python tests\\compare_targets.py',
             'python tests\\compare_sizes.py',
             'python tests\\compare_speed.py',
+            'python tests\\compare_native_optimization.py',
             'python tools\\render_comparison.py',
             '```','',
             '- [Все CPU, размеры и вычислительные измерения](target-comparison.json)',

@@ -62,7 +62,7 @@ def machine(target, compiler=None):
                        (0x50000000,0x10000),(0x58000000,0x30000),(0xE000E000,0x2000)]}
 
 
-def build_native(compiler,target,source,units):
+def build_native(compiler,target,source,units,*,options=()):
     name=source.stem
     device,folder,libs=native_config(target)
     out=WORK/target.name/'mikroPascal';out.mkdir(parents=True,exist_ok=True)
@@ -72,6 +72,7 @@ def build_native(compiler,target,source,units):
                          '[FILES]\r\nCount=1\r\nFile0='+source.name+'\r\n').encode())
     for ext in ['bin','hex','lst']:(out/(name+'.'+ext)).unlink(missing_ok=True)
     args=[str(compiler/'mPARM.exe'),'-RA','-MSF','-DBG','-LHF','-BIN','-p'+device,'-fo16','-N'+str(project)]
+    args+=list(options)
     args+=['-SP'+str(p)+'\\' for p in [compiler/'Defs',compiler/'Uses'/folder,out]]
     args+=libs+[p.name for p in units if p.suffix.lower()=='.pld']+[source.name]
     run=subprocess.run(args,cwd=out,capture_output=True,timeout=90)
