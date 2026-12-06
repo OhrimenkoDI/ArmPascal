@@ -11,7 +11,8 @@ def flags_from_pld(text,path='<defines>'):
     flags=set()
     offset=0
     for row,line in enumerate(text.splitlines(keepends=True),1):
-        value=line.split('//',1)[0].strip()
+        value=line.strip()
+        if value.startswith('//'):value=''
         if value:
             if not IDENTIFIER.fullmatch(value):
                 raise CompatibilityError(path,Token('',value,offset,offset+len(line),row,1),
@@ -30,11 +31,12 @@ def normalize_flags(flags):
     return result
 
 
-def preprocess(source,path='<source>',defines=(),*,include_loader=None,_chain=()):
+def preprocess(source,path='<source>',defines=(),*,include_loader=None,known_flags=(),_chain=()):
     path=str(path)
     if path in _chain or len(_chain)>=16:
         raise ValueError('PP005: Include cycle or nesting limit: '+path)
     flags=normalize_flags(defines)
+    known=normalize_flags(known_flags)|flags
     stack=[];active=True;chunks=[];count=0;segments=[];size=0;includes=[];origins={path:source}
     def append(text,file,start,end):
         nonlocal size
@@ -60,7 +62,7 @@ def preprocess(source,path='<source>',defines=(),*,include_loader=None,_chain=()
             if len(args)!=1 or not IDENTIFIER.fullmatch(args[0]):
                 error(token,'Expected exactly one flag identifier after '+name)
             flag=args[0].lower()
-            if active and name in ('ifdef','ifndef') and flag not in flags and (flag.startswith('__') or flag.startswith('stm32')):
+            if active and name in ('ifdef','ifndef') and flag not in flags and flag not in known and (flag.startswith('__') or flag.startswith('stm32')):
                 error(token,'Implicit device/compiler flags require an explicit --define: '+args[0],'PP004')
         elif name in ('else','endif'):
             if args:error(token,'Unexpected argument after '+name)
@@ -75,7 +77,7 @@ def preprocess(source,path='<source>',defines=(),*,include_loader=None,_chain=()
             try:child_path,child_source=include_loader(path,filename)
             except (ValueError,OSError) as exc:error(token,str(exc),'PP005')
             try:
-                child,info=preprocess(child_source,str(child_path),flags,include_loader=include_loader,_chain=(*_chain,path))
+                child,info=preprocess(child_source,str(child_path),flags,include_loader=include_loader,known_flags=known,_chain=(*_chain,path))
             except ValueError as exc:
                 if isinstance(exc,CompatibilityError):raise
                 error(token,str(exc),'PP005')
@@ -89,6 +91,7 @@ def preprocess(source,path='<source>',defines=(),*,include_loader=None,_chain=()
                              'includedFrom':path,'line':token.line})
             includes.extend(info['includes'])
             flags=set(info['finalLocalFlags'])
+            known=set(info['knownFlags'])
             continue
         else:
             error(token,'Unsupported compiler directive: '+name,'MP011')
@@ -106,6 +109,7 @@ def preprocess(source,path='<source>',defines=(),*,include_loader=None,_chain=()
             if not stack:error(token,'ENDIF without IFDEF/IFNDEF')
             active=stack.pop()['parent']
         elif active:
+            known.add(flag)
             if name=='define':flags.add(flag)
             else:flags.discard(flag)
         append(blank(token.text),path,token.start,token.end)
@@ -114,7 +118,7 @@ def preprocess(source,path='<source>',defines=(),*,include_loader=None,_chain=()
     if not includes:assert len(text)==len(source)
     return text,{'directives':count,'initialFlags':sorted(normalize_flags(defines)),
                  'finalLocalFlags':sorted(flags),'policy':'local flags per source; mapped constant includes',
-                 'includes':includes,'segments':segments,'origins':origins,'text':text}
+                 'includes':includes,'segments':segments,'origins':origins,'text':text,'knownFlags':sorted(known)}
 
 
 def validate_constants(text,path):
@@ -142,7 +146,7 @@ def validate_constants(text,path):
 
 
 def public_info(info):
-    return {k:v for k,v in info.items() if k not in ('segments','origins','text')}
+    return {k:v for k,v in info.items() if k not in ('segments','origins','text','knownFlags')}
 
 
 def remap_error(exc,info):

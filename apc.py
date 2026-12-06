@@ -50,15 +50,17 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
     fix_edits, applied_fixes = plan_fixes(inputs, source_texts, fixes)
     from compat.preprocessor import normalize_flags, flags_from_pld, preprocess, public_info, source_location, remap_error
     from compat.includes import IncludeResolver
+    from compat.device_flags import predefined_flags,KNOWN_PREDEFINED
     from compat.rtl import sha
-    flags=normalize_flags(defines)
+    automatic_flags=predefined_flags(selected.name)
+    flags=normalize_flags(defines)|automatic_flags
     flag_files=[]
     for file in defines_files:
         file=Path(file).resolve()
         flags.update(flags_from_pld(read_source(file)[0],str(file)))
         flag_files.append({'path':str(file),'sha256':sha(file)})
     resolver=IncludeResolver({p.parent for p in inputs},include_dirs)
-    prepared=[preprocess(text,str(source),flags,include_loader=resolver) for source,text in zip(inputs,source_texts)]
+    prepared=[preprocess(text,str(source),flags,include_loader=resolver,known_flags=KNOWN_PREDEFINED) for source,text in zip(inputs,source_texts)]
     source_texts=[text for text,info in prepared]
     try:routines, strings = project_symbols(source_texts, paths=inputs)
     except CompatibilityError as exc:
@@ -109,7 +111,7 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
     result['rtlProfile'] = rtl_profile
     result['target'] = selected.name
     result['sourceFixes'] = applied_fixes
-    result['preprocessing']={'flags':sorted(flags),'definesFiles':flag_files,
+    result['preprocessing']={'flags':sorted(flags),'predefinedFlags':sorted(automatic_flags),'definesFiles':flag_files,
                              'sources':{str(p):public_info(info) for p,(text,info) in zip(inputs,prepared)}}
     for fix in applied_fixes:
         print('Applied explicit source fix: '+fix['id']+' ('+fix['sha256']+')')

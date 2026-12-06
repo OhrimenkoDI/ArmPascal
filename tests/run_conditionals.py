@@ -36,7 +36,7 @@ def main():
             native=sizes.build_native(compiler,variants/source.name,[variants/unit.name],9,0x600D0021)
             expected=[1,2,3,4,5,6,17 if enabled else 7,8,9 if enabled else 10]
             assert native['values']==expected,native['values']
-            pld=variants/'flags.pld';pld.write_bytes(b'// project flags\r\npRoJeCtFlAg // shared\r\n' if enabled else b'// empty\r\n')
+            pld=variants/'flags.pld';pld.write_bytes(b'// project flags\r\npRoJeCtFlAg\r\n' if enabled else b'// empty\r\n')
             row={'nativeValues':native['values'],'nativeBinSha256':native['sha256'],'targets':{}}
             report['variants'][label]=row
             for target in TARGETS.values():

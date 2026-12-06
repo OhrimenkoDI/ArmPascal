@@ -12,6 +12,7 @@ from .project import read_project, read_source
 from .strings import project_symbols
 from .preprocessor import flags_from_pld, preprocess, public_info, remap_error
 from .includes import IncludeResolver
+from .device_flags import predefined_flags,KNOWN_PREDEFINED
 
 EXTENSIONS = {'.mpas', '.mppar', '.pld', '.inc', '.pas', '.pp', '.s', '.ld',
               '.emcl', '.cfg', '.md', '.json', '.xml'}
@@ -110,6 +111,9 @@ def analyse_project(project, snapshot, include_dirs=()):
         else:
             candidates.update(directory.glob('*.mpas'))
     flags=set();pld_errors=[]
+    try:flags=predefined_flags(cfg['target'])
+    except ValueError as exc:pld_errors.append(str(exc))
+    row['predefinedFlags']=sorted(flags)
     for name in cfg['definesFiles']:
         path=(root/name.replace('\\','/')).resolve()
         if not path.is_relative_to(snapshot) or not path.is_file():
@@ -130,7 +134,7 @@ def analyse_project(project, snapshot, include_dirs=()):
                 row['modules'].append({'path':path.relative_to(snapshot).as_posix(),'sha256':sha(path),
                                        'frontend':'rejected','code':'PP002','diagnostic':'Project flags could not be resolved'})
                 continue
-            sources[path],preprocessing[path]=preprocess(text,str(path),flags,include_loader=resolver)
+            sources[path],preprocessing[path]=preprocess(text,str(path),flags,include_loader=resolver,known_flags=KNOWN_PREDEFINED)
         except CompatibilityError as exc:
             row['modules'].append({'path':path.relative_to(snapshot).as_posix(),'sha256':sha(path),
                                    'frontend':'rejected','code':exc.code,'line':exc.line,'column':exc.column,

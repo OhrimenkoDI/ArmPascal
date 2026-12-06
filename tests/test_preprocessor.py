@@ -34,16 +34,18 @@ class PreprocessorTests(unittest.TestCase):
             with self.subTest(source=source),self.assertRaises(CompatibilityError):preprocess(source)
         text,_=preprocess('{$ifdef STM32H743VI}YES{$endif}',defines=['STM32H743VI'])
         self.assertIn('YES',text)
+        text,_=preprocess('{$define __CUSTOM__}{$undef __CUSTOM__}{$ifndef __CUSTOM__}YES{$endif}')
+        self.assertIn('YES',text)
 
     def test_pld_flags_and_per_source_scope(self):
-        flags=flags_from_pld(' // comment\r\n Foo // explanation\r\nBAR\nfoo\n')
+        flags=flags_from_pld(' // comment\r\n Foo \r\nBAR\nfoo\n')
         self.assertEqual(flags,{'foo','bar'})
         _,a=preprocess('{$undef Foo}{$define LOCAL}',defines=flags)
         text,b=preprocess('{$ifdef FOO}YES{$endif}{$ifdef LOCAL}NO{$endif}',defines=flags)
         self.assertIn('YES',text);self.assertNotIn('NO',text)
         self.assertEqual(b['finalLocalFlags'],['bar','foo'])
         self.assertEqual(flags,{'foo','bar'})
-        for value in ['A=1','A B','{$define A}','1BAD']:
+        for value in ['A=1','A B','{$define A}','1BAD','A // trailing comment']:
             with self.subTest(value=value),self.assertRaises(CompatibilityError):flags_from_pld(value)
 
 

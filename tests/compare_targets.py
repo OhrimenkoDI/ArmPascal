@@ -63,24 +63,25 @@ def machine(target, compiler=None):
 
 
 def build_native(compiler,target,source,units):
+    name=source.stem
     device,folder,libs=native_config(target)
     out=WORK/target.name/'mikroPascal';out.mkdir(parents=True,exist_ok=True)
     for p in [source,*units]:shutil.copy2(p,out/p.name)
-    project=out/'SpeedProbe.mppar'
+    project=out/(name+'.mppar')
     project.write_bytes(('[DEVICE]\r\nName='+device+'\r\nClock=16000000\r\n'
-                         '[FILES]\r\nCount=1\r\nFile0=SpeedProbe.mpas\r\n').encode())
-    for ext in ['bin','hex','lst']:(out/('SpeedProbe.'+ext)).unlink(missing_ok=True)
+                         '[FILES]\r\nCount=1\r\nFile0='+source.name+'\r\n').encode())
+    for ext in ['bin','hex','lst']:(out/(name+'.'+ext)).unlink(missing_ok=True)
     args=[str(compiler/'mPARM.exe'),'-RA','-MSF','-DBG','-LHF','-BIN','-p'+device,'-fo16','-N'+str(project)]
     args+=['-SP'+str(p)+'\\' for p in [compiler/'Defs',compiler/'Uses'/folder,out]]
-    args+=libs+['SpeedProbe.mpas']
+    args+=libs+[p.name for p in units if p.suffix.lower()=='.pld']+[source.name]
     run=subprocess.run(args,cwd=out,capture_output=True,timeout=90)
     log=(run.stdout+run.stderr).decode('cp1251',errors='replace').replace('\x00','')
     (out/'compiler.log').write_text(log,encoding='utf-8')
     if run.returncode or 'Project Linked Successfully' not in log:raise RuntimeError(log[-8000:])
-    listing=(out/'SpeedProbe.lst').read_text(encoding='cp1251')
+    listing=(out/(name+'.lst')).read_text(encoding='cp1251')
     symbols=[{'address':int(a,16),'bytes':int(n),'name':s}
              for a,n,s in re.findall(r'^(0x[\dA-Fa-f]+)\s+\[(\d+)\]\s+(\S+)',listing,re.M)]
-    image=out/'SpeedProbe.bin'
+    image=out/(name+'.bin')
     return out,{'flashBinBytes':image.stat().st_size,'sha256':sizes.sha(image),
                 'staticRamBytes':int(re.search(r'Static RAM \(bytes\):\s*(\d+)',log)[1]),
                 'romReportedBytes':int(re.search(r'Used ROM \(bytes\):\s*(\d+)',log)[1]),
