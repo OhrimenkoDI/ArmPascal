@@ -1306,6 +1306,27 @@ def main():
             'Проверены типы/длины/вместимость, LANGID, nil и переполнение адресного диапазона, точный порядок Byte-чтений без записи входа, адреса и байты старых констант. Каталог ограничен одной конфигурацией и тремя текстами одного языка.',
             'Это чтение данных и вычисления. Дерево интерфейсов/endpoint, Unicode, CDC, аппаратная передача и enumeration не проверены. Данные H743 на F401 не означают исполнение старого H743-приложения.',
             '[Контракт](../docs/USB_DESCRIPTORS.md), [ARM](usb-descriptor-tests.json), [физический F401](hardware-f401-usb-descriptor-tests.json), [аудит](usb-descriptor-evidence-audit.json).']
+    if (ROOT/'reports/hardware-f401-usb-descriptor-transfer-tests.json').exists():
+        transfer=read('usb-descriptor-transfer-tests.json');physical=read('hardware-f401-usb-descriptor-transfer-tests.json','passed on physical F401')
+        audit=read('usb-descriptor-transfer-evidence-audit.json')
+        for report in (transfer,physical):
+            assert report['fpcSha256']==hashlib.sha256((ROOT/'fpc-arm/source/compiler/ppcrossarm.exe').read_bytes()).hexdigest()
+            for collection in ('sourceHashes','legacyHashes'):
+                for name,digest in report[collection].items():
+                    assert digest==hashlib.sha256((ROOT/name).read_bytes()).hexdigest(),('USB descriptor transfer source stale',name)
+        for name,digest in audit['inputReports'].items():
+            assert digest==hashlib.sha256((ROOT/'reports'/name).read_bytes()).hexdigest(),('USB transfer audit stale',name)
+        for name,digest in audit['sourceHashes'].items():
+            assert digest==hashlib.sha256((ROOT/name).read_bytes()).hexdigest(),('USB transfer auditor stale',name)
+        assert physical['softwareReportSha256']==hashlib.sha256((ROOT/'reports/usb-descriptor-transfer-tests.json').read_bytes()).hexdigest()
+        ts=transfer['summary'];hs=physical['summary']
+        calls=sum(r['execution']['payloadAccess']['calls'] for r in transfer['images'])
+        lines += ['', '## Связка GET_DESCRIPTOR с передачей payload в буфер', '',
+            f"{ts['images']} ARM-образа, {ts['scenarios']} сценария, {ts['checkedValues']} значений. Отдельно физический F401: {hs['images']} образа/{hs['checkedValues']} значений без расхождений.",
+            f"В {calls} вызовах NextIN дополнительно проверены фактические Byte-чтения выбранного view и Byte-записи назначения: правильные Offset/Count, отсутствие доступа к payload при отказе и нулевом пакете.",
+            'SETUP, выбор неизменённых дескрипторов ServoEEPROM, усечение wLength, повтор, ACK/Status и отмена соединены. Проверены буферы, пересечения областей, токены и каждый байт ответа. Это RAM/Flash-вычисления, без USB-периферии и обмена по кабелю.',
+            'Остальные стандартные запросы и применение адреса/конфигурации, control-write, CDC и OTG FS ещё не реализованы в общем диспетчере.',
+            '[Контракт](../docs/USB_DESCRIPTOR_TRANSFER.md), [ARM](usb-descriptor-transfer-tests.json), [физический F401](hardware-f401-usb-descriptor-transfer-tests.json), [аудит](usb-descriptor-transfer-evidence-audit.json).']
     if compiler_regression:
         fix=read('record-extraction-after.json');fs=fix['summary'];rs=compiler_regression['summary']
         classification=read('extraction-image-classification.json','classified')

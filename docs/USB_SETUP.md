@@ -71,3 +71,9 @@ python tests/run_hardware_f401_usb_setup.py --execute
 [USB_EP0.md](USB_EP0.md). Ограниченный выбор дескрипторов проверен отдельно:
 [USB_DESCRIPTORS.md](USB_DESCRIPTORS.md). Далее: связка компонентов, control-write,
 CDC и отдельный OTG FS слой.
+
+Путь GET_DESCRIPTOR теперь соединён и проверен отдельно:
+[USB_DESCRIPTOR_TRANSFER.md](USB_DESCRIPTOR_TRANSFER.md). Он копирует payload
+с ограничением по wLength и проверками буфера, но не обслуживает остальные
+стандартные запросы и не выполняет передачу по USB. Следующие пункты плана —
+диспетчер/адрес/конфигурация, control-write, CDC и аппаратный слой — остаются открытыми.

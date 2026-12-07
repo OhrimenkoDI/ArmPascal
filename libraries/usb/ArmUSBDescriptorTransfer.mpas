@@ -1,0 +1,105 @@
+unit ArmUSBDescriptorTransfer;
+
+uses ArmUSBDeviceState,ArmUSBSetup,ArmUSBDescriptors,ArmUSBEP0;
+
+{ Descriptor-read path only. Serialized calls and stable descriptor storage.
+  No MMIO, class operations or application of address/configuration requests. }
+type TUSBDescriptorTransfer = record
+  Flow:TUSBEP0Flow;
+  View:TUSBDescriptorView;
+end;
+
+procedure USBDescriptorTransferInit(var Transfer:TUSBDescriptorTransfer);
+procedure USBDescriptorTransferAbort(var Transfer:TUSBDescriptorTransfer);
+function USBDescriptorTransferSetup(var Transfer:TUSBDescriptorTransfer;
+  State:TUSBDeviceState;Catalog:TUSBDescriptorCatalog;Raw:^byte;
+  Count,MaxPacket:word):boolean;
+function USBDescriptorTransferNextIN(var Transfer:TUSBDescriptorTransfer;
+  Destination:^byte;Capacity:word;var Packet:TUSBEP0Packet):boolean;
+function USBDescriptorTransferAckIN(var Transfer:TUSBDescriptorTransfer;
+  Packet:TUSBEP0Packet):boolean;
+function USBDescriptorTransferStatusOUT(var Transfer:TUSBDescriptorTransfer;
+  Generation:dword;Count:word):boolean;
+
+implementation
+
+function AddressSpanValid(Address:dword;Count:word):boolean;
+begin
+  result:=true;if Count=0 then exit;
+  result:=(Address<>0)and(dword(Count-1)<=$FFFFFFFF-Address);
+end;
+
+function Overlaps(A:dword;ACount:word;B:dword;BCount:word):boolean;
+begin
+  result:=false;if (ACount=0)or(BCount=0) then exit;
+  { All ranges must have been checked for arithmetic wrap by the caller. }
+  result:=(A<=B+dword(BCount-1))and(B<=A+dword(ACount-1));
+end;
+
+procedure USBDescriptorTransferInit(var Transfer:TUSBDescriptorTransfer);
+begin
+  USBEP0Init(Transfer.Flow);Transfer.View.Address:=0;Transfer.View.Count:=0;
+end;
+
+procedure USBDescriptorTransferAbort(var Transfer:TUSBDescriptorTransfer);
+begin
+  USBEP0Abort(Transfer.Flow);Transfer.View.Address:=0;Transfer.View.Count:=0;
+end;
+
+function USBDescriptorTransferSetup(var Transfer:TUSBDescriptorTransfer;
+  State:TUSBDeviceState;Catalog:TUSBDescriptorCatalog;Raw:^byte;
+  Count,MaxPacket:word):boolean;
+var Setup:TUSBSetupPacket;Plan:TUSBControlPlan;View:TUSBDescriptorView;
+begin
+  result:=false;
+  if not USBEP0Valid(Transfer.Flow) then exit;
+  if (MaxPacket<>8)and(MaxPacket<>16)and(MaxPacket<>32)and(MaxPacket<>64) then exit;
+  if not USBDecodeSetup(Raw,Count,Setup) then exit;
+  { A complete accepted SETUP cancels the previous request, including on STALL. }
+  if USBPlanStandardDevice(State,Setup,0,Plan) then begin
+    if Plan.Action=USB_CTRL_LOOKUP_DESCRIPTOR then begin
+      if USBFindDescriptor(Catalog,Plan.ResponseValue,Plan.DescriptorLanguage,View) then begin
+        if USBEP0StartRead(Transfer.Flow,Setup.RequestedLength,View.Count,MaxPacket) then begin
+          Transfer.View:=View;result:=true;exit;
+        end;
+      end;
+    end;
+  end;
+  USBEP0Stall(Transfer.Flow);Transfer.View.Address:=0;Transfer.View.Count:=0;
+end;
+
+function USBDescriptorTransferNextIN(var Transfer:TUSBDescriptorTransfer;
+  Destination:^byte;Capacity:word;var Packet:TUSBEP0Packet):boolean;
+var Flow:TUSBEP0Flow;Next:TUSBEP0Packet;Source,Dest:TUSBDescriptorBytePointer;
+  SourceAddress,DestAddress,TransferAddress,PacketAddress:dword;I:word;
+begin
+  result:=false;Flow:=Transfer.Flow;
+  if not USBEP0NextIN(Flow,Next) then exit;
+  if Next.Count<>0 then begin
+    if Capacity<Next.Count then exit;
+    if not AddressSpanValid(Transfer.View.Address,Transfer.View.Count) then exit;
+    if dword(Next.Offset)+dword(Next.Count)>dword(Transfer.View.Count) then exit;
+    DestAddress:=dword(Destination);
+    if not AddressSpanValid(DestAddress,Next.Count) then exit;
+    TransferAddress:=dword(@Transfer);PacketAddress:=dword(@Packet);
+    if not AddressSpanValid(TransferAddress,SizeOf(Transfer)) then exit;
+    if not AddressSpanValid(PacketAddress,SizeOf(Packet)) then exit;
+    if Overlaps(DestAddress,Next.Count,Transfer.View.Address,Transfer.View.Count) then exit;
+    if Overlaps(DestAddress,Next.Count,TransferAddress,SizeOf(Transfer)) then exit;
+    if Overlaps(DestAddress,Next.Count,PacketAddress,SizeOf(Packet)) then exit;
+    SourceAddress:=Transfer.View.Address+dword(Next.Offset);
+    Source:=TUSBDescriptorBytePointer(SourceAddress);Dest:=Destination;
+    for I:=0 to Next.Count-1 do begin Dest^:=Source^;inc(Source);inc(Dest);end;
+  end;
+  Transfer.Flow:=Flow;Packet:=Next;result:=true;
+end;
+
+function USBDescriptorTransferAckIN(var Transfer:TUSBDescriptorTransfer;
+  Packet:TUSBEP0Packet):boolean;
+begin result:=USBEP0AckIN(Transfer.Flow,Packet);end;
+
+function USBDescriptorTransferStatusOUT(var Transfer:TUSBDescriptorTransfer;
+  Generation:dword;Count:word):boolean;
+begin result:=USBEP0StatusOUT(Transfer.Flow,Generation,Count);end;
+
+end.
