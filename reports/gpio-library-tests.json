@@ -1,0 +1,3699 @@
+{
+  "status": "passed",
+  "nativeOnly": false,
+  "hardwareTested": false,
+  "emulator": {
+    "upstreamRevision": "2bf1098e0defd95dd28553e78f853412e0507958",
+    "dllSha256": "b3e874ddf323d5d2caa4945f24909810fdcb881a4399685f2437455e2c222fee",
+    "architectures": [
+      "arm"
+    ],
+    "reason": "Unicorn #2309: memory hooks corrupt Thumb IT state in released 2.1.4",
+    "upstreamArmTests": "passed",
+    "upstreamArmTestCount": 33
+  },
+  "fpcSha256": "f339dcad7086a6f33da420d60f6f1d938cdbeabe9837bfaddf64290281112ff4",
+  "sourceHashes": {
+    "tests/run_gpio_library.py": "e56595ae9046ec287a89e88f89c883f4115310848994e9402a258f7d45198682",
+    "tests/fixtures/GPIOConfigurationProbe.mpas": "b39c165b20ecc96e39af059b425d034c18af34691b10b4999df99f232192c607",
+    "libraries/stm32/MikroGPIOF401.pas": "05741f6a710cdf3b7e75aa925b00c8d1a809d8bbd316c380fd66718cc015e107",
+    "compat/armbuild.py": "d2c45297ba85b4de37bf8fd71b42f0dd913a896ed111f11d0626db3542ca0f62",
+    "tests/compare_targets.py": "becbd1b43fa3887eb7bbf7e72775582880c478c3d30a01091b7978b97f2e0510"
+  },
+  "targets": {
+    "STM32F401CC": {
+      "native": {
+        "binSha256": "a6714c0809c590c73cf0c9f65975295f9c0c7e78388eb63d95af7b388588bc0b",
+        "flashBytes": 2352,
+        "staticRamBytes": 13072,
+        "compilerInputs": {
+          "mPARM.exe": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "Defs\\STM32F401CC.mlk": "b11d1fec81719b46de43dfcab42aa89878e4c431a86203d3e3696a1f54dbe2ba",
+          "Defs\\STM32F401CC.mpas": "8e6de78dead27687ed5598ed65231939ac3d9ffb0cd38c46b7b65b7c0d234cea",
+          "Uses\\ST M4\\__Lib_Math.emcl": "3a1b6a559acb30f03db5920720384f2ef654b63e4e1c9bb3f3683e0045c3ffe1",
+          "Uses\\ST M4\\__Lib_MathDouble.emcl": "037a11d7ccb450eadca79beca77b1b4b9cf8899a88d160a9d6722ec368142619",
+          "Uses\\ST M4\\__Lib_Delays.emcl": "e61d22e294f8e1a028ee8e90329ee0b9e9cca99a41909175fe3b2d1bc47b8ee4",
+          "Uses\\ST M4\\__Lib_System_4XX.emcl": "7ec3c160a1c57dc3dd136eeb1b12e11080def7b0af985ed2ac433a96d4556b22",
+          "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "6f18754386a5c809dabeb0e054b6209c994cbf9eeec261cdee3088e0a84f126b",
+          "Uses\\ST M4\\__Lib_GPIO_32F4x1.emcl": "97df502f9b7250335dab2b545d9377238430292015fd9987f6e3bf60f08cdd66",
+          "Uses\\ST M4\\__Lib_Conversions.emcl": "0aa2dd63016b128bd9ef2ec673e926cbe2cd29477a6b6a372a53e996af5d1e53"
+        },
+        "execution": {
+          "instructions": 195915,
+          "observedStackBytes": 16
+        },
+        "caseCount": 324,
+        "observationCount": 3262,
+        "gpioEvents": 13800,
+        "gpioTraceSha256": "2fee52b68dea2ac59579daca45c8e33dd025fd679e5c8c9b096559a9d76994b2",
+        "knownNativeDeviations": [
+          {
+            "case": 44,
+            "port": 1073872896,
+            "mask": 255,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 1431633920
+          },
+          {
+            "case": 45,
+            "port": 1073872896,
+            "mask": 65280,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 43690
+          },
+          {
+            "case": 46,
+            "port": 1073872896,
+            "mask": 65535,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 0
+          },
+          {
+            "case": 98,
+            "port": 1073872896,
+            "mask": 255,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 1431633920
+          },
+          {
+            "case": 99,
+            "port": 1073872896,
+            "mask": 65280,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 43690
+          },
+          {
+            "case": 100,
+            "port": 1073872896,
+            "mask": 65535,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 0
+          },
+          {
+            "case": 152,
+            "port": 1073873920,
+            "mask": 255,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 1431633920
+          },
+          {
+            "case": 153,
+            "port": 1073873920,
+            "mask": 65280,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 43690
+          },
+          {
+            "case": 154,
+            "port": 1073873920,
+            "mask": 65535,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 0
+          },
+          {
+            "case": 206,
+            "port": 1073873920,
+            "mask": 255,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 1431633920
+          },
+          {
+            "case": 207,
+            "port": 1073873920,
+            "mask": 65280,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 43690
+          },
+          {
+            "case": 208,
+            "port": 1073873920,
+            "mask": 65535,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 0
+          },
+          {
+            "case": 260,
+            "port": 1073874944,
+            "mask": 255,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 1431633920
+          },
+          {
+            "case": 261,
+            "port": 1073874944,
+            "mask": 65280,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 43690
+          },
+          {
+            "case": 262,
+            "port": 1073874944,
+            "mask": 65535,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 0
+          },
+          {
+            "case": 314,
+            "port": 1073874944,
+            "mask": 255,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 1431633920
+          },
+          {
+            "case": 315,
+            "port": 1073874944,
+            "mask": 65280,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 43690
+          },
+          {
+            "case": 316,
+            "port": 1073874944,
+            "mask": 65535,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 0
+          }
+        ],
+        "haltedBeforeMMIO": false
+      },
+      "native-O4-SSA": {
+        "binSha256": "28e27649d11036e85cd950073b70dc077c45cab3cffadce002ba545c6dca1e57",
+        "flashBytes": 2304,
+        "staticRamBytes": 13072,
+        "compilerInputs": {
+          "mPARM.exe": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "Defs\\STM32F401CC.mlk": "b11d1fec81719b46de43dfcab42aa89878e4c431a86203d3e3696a1f54dbe2ba",
+          "Defs\\STM32F401CC.mpas": "8e6de78dead27687ed5598ed65231939ac3d9ffb0cd38c46b7b65b7c0d234cea",
+          "Uses\\ST M4\\__Lib_Math.emcl": "3a1b6a559acb30f03db5920720384f2ef654b63e4e1c9bb3f3683e0045c3ffe1",
+          "Uses\\ST M4\\__Lib_MathDouble.emcl": "037a11d7ccb450eadca79beca77b1b4b9cf8899a88d160a9d6722ec368142619",
+          "Uses\\ST M4\\__Lib_Delays.emcl": "d4def85cceb839049dfe240b2449f666ed0eec86cc822e9ce754189912ce4c38",
+          "Uses\\ST M4\\__Lib_System_4XX.emcl": "7ec3c160a1c57dc3dd136eeb1b12e11080def7b0af985ed2ac433a96d4556b22",
+          "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "cb7b207c48cd13b40cd6594df19d78c843a6b0005f8cd242ffdccdc26d693284",
+          "Uses\\ST M4\\__Lib_GPIO_32F4x1.emcl": "97df502f9b7250335dab2b545d9377238430292015fd9987f6e3bf60f08cdd66",
+          "Uses\\ST M4\\__Lib_Conversions.emcl": "0aa2dd63016b128bd9ef2ec673e926cbe2cd29477a6b6a372a53e996af5d1e53"
+        },
+        "execution": {
+          "instructions": 176151,
+          "observedStackBytes": 20
+        },
+        "caseCount": 324,
+        "observationCount": 3262,
+        "gpioEvents": 13800,
+        "gpioTraceSha256": "2fee52b68dea2ac59579daca45c8e33dd025fd679e5c8c9b096559a9d76994b2",
+        "knownNativeDeviations": [
+          {
+            "case": 44,
+            "port": 1073872896,
+            "mask": 255,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 1431633920
+          },
+          {
+            "case": 45,
+            "port": 1073872896,
+            "mask": 65280,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 43690
+          },
+          {
+            "case": 46,
+            "port": 1073872896,
+            "mask": 65535,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 0
+          },
+          {
+            "case": 98,
+            "port": 1073872896,
+            "mask": 255,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 1431633920
+          },
+          {
+            "case": 99,
+            "port": 1073872896,
+            "mask": 65280,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 43690
+          },
+          {
+            "case": 100,
+            "port": 1073872896,
+            "mask": 65535,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 0
+          },
+          {
+            "case": 152,
+            "port": 1073873920,
+            "mask": 255,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 1431633920
+          },
+          {
+            "case": 153,
+            "port": 1073873920,
+            "mask": 65280,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 43690
+          },
+          {
+            "case": 154,
+            "port": 1073873920,
+            "mask": 65535,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 0
+          },
+          {
+            "case": 206,
+            "port": 1073873920,
+            "mask": 255,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 1431633920
+          },
+          {
+            "case": 207,
+            "port": 1073873920,
+            "mask": 65280,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 43690
+          },
+          {
+            "case": 208,
+            "port": 1073873920,
+            "mask": 65535,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 0
+          },
+          {
+            "case": 260,
+            "port": 1073874944,
+            "mask": 255,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 1431633920
+          },
+          {
+            "case": 261,
+            "port": 1073874944,
+            "mask": 65280,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 43690
+          },
+          {
+            "case": 262,
+            "port": 1073874944,
+            "mask": 65535,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 0
+          },
+          {
+            "case": 314,
+            "port": 1073874944,
+            "mask": 255,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 1431633920
+          },
+          {
+            "case": 315,
+            "port": 1073874944,
+            "mask": 65280,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 43690
+          },
+          {
+            "case": 316,
+            "port": 1073874944,
+            "mask": 65535,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 0
+          }
+        ],
+        "haltedBeforeMMIO": false
+      },
+      "native-O5-SSA": {
+        "binSha256": "28e27649d11036e85cd950073b70dc077c45cab3cffadce002ba545c6dca1e57",
+        "flashBytes": 2304,
+        "staticRamBytes": 13072,
+        "compilerInputs": {
+          "mPARM.exe": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "Defs\\STM32F401CC.mlk": "b11d1fec81719b46de43dfcab42aa89878e4c431a86203d3e3696a1f54dbe2ba",
+          "Defs\\STM32F401CC.mpas": "8e6de78dead27687ed5598ed65231939ac3d9ffb0cd38c46b7b65b7c0d234cea",
+          "Uses\\ST M4\\__Lib_Math.emcl": "3a1b6a559acb30f03db5920720384f2ef654b63e4e1c9bb3f3683e0045c3ffe1",
+          "Uses\\ST M4\\__Lib_MathDouble.emcl": "037a11d7ccb450eadca79beca77b1b4b9cf8899a88d160a9d6722ec368142619",
+          "Uses\\ST M4\\__Lib_Delays.emcl": "d4def85cceb839049dfe240b2449f666ed0eec86cc822e9ce754189912ce4c38",
+          "Uses\\ST M4\\__Lib_System_4XX.emcl": "7ec3c160a1c57dc3dd136eeb1b12e11080def7b0af985ed2ac433a96d4556b22",
+          "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "7616ff9d8c4a673464084a7f147c439dd83a1388633d901890c5989d0dd8c482",
+          "Uses\\ST M4\\__Lib_GPIO_32F4x1.emcl": "97df502f9b7250335dab2b545d9377238430292015fd9987f6e3bf60f08cdd66",
+          "Uses\\ST M4\\__Lib_Conversions.emcl": "0aa2dd63016b128bd9ef2ec673e926cbe2cd29477a6b6a372a53e996af5d1e53"
+        },
+        "execution": {
+          "instructions": 176151,
+          "observedStackBytes": 20
+        },
+        "caseCount": 324,
+        "observationCount": 3262,
+        "gpioEvents": 13800,
+        "gpioTraceSha256": "2fee52b68dea2ac59579daca45c8e33dd025fd679e5c8c9b096559a9d76994b2",
+        "knownNativeDeviations": [
+          {
+            "case": 44,
+            "port": 1073872896,
+            "mask": 255,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 1431633920
+          },
+          {
+            "case": 45,
+            "port": 1073872896,
+            "mask": 65280,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 43690
+          },
+          {
+            "case": 46,
+            "port": 1073872896,
+            "mask": 65535,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 0
+          },
+          {
+            "case": 98,
+            "port": 1073872896,
+            "mask": 255,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 1431633920
+          },
+          {
+            "case": 99,
+            "port": 1073872896,
+            "mask": 65280,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 43690
+          },
+          {
+            "case": 100,
+            "port": 1073872896,
+            "mask": 65535,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 0
+          },
+          {
+            "case": 152,
+            "port": 1073873920,
+            "mask": 255,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 1431633920
+          },
+          {
+            "case": 153,
+            "port": 1073873920,
+            "mask": 65280,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 43690
+          },
+          {
+            "case": 154,
+            "port": 1073873920,
+            "mask": 65535,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 0
+          },
+          {
+            "case": 206,
+            "port": 1073873920,
+            "mask": 255,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 1431633920
+          },
+          {
+            "case": 207,
+            "port": 1073873920,
+            "mask": 65280,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 43690
+          },
+          {
+            "case": 208,
+            "port": 1073873920,
+            "mask": 65535,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 0
+          },
+          {
+            "case": 260,
+            "port": 1073874944,
+            "mask": 255,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 1431633920
+          },
+          {
+            "case": 261,
+            "port": 1073874944,
+            "mask": 65280,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 43690
+          },
+          {
+            "case": 262,
+            "port": 1073874944,
+            "mask": 65535,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 0
+          },
+          {
+            "case": 314,
+            "port": 1073874944,
+            "mask": 255,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 1431633920
+          },
+          {
+            "case": 315,
+            "port": 1073874944,
+            "mask": 65280,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 43690
+          },
+          {
+            "case": 316,
+            "port": 1073874944,
+            "mask": 65535,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 0
+          }
+        ],
+        "haltedBeforeMMIO": false
+      },
+      "debug": {
+        "binSha256": "dcbf4fc6913e3c4f741b11cf4e2085678cf42404b46409e222bc0e26abe8cca4",
+        "flashBytes": 2417,
+        "staticRamBytes": 13236,
+        "execution": {
+          "instructions": 370694,
+          "observedStackBytes": 268
+        },
+        "caseCount": 324,
+        "observationCount": 3262,
+        "gpioEvents": 11412,
+        "gpioTraceSha256": "e69d0008904f084105b34110fc1ac9c53427625a9be6c29d43d0c89690d5c45c",
+        "knownNativeDeviations": [],
+        "haltedBeforeMMIO": false
+      },
+      "release": {
+        "binSha256": "b4483977ad608adc0656e94a016cbf649746ca93f168ed21baa63865cc2edd6b",
+        "flashBytes": 1821,
+        "staticRamBytes": 13220,
+        "execution": {
+          "instructions": 231355,
+          "observedStackBytes": 80
+        },
+        "caseCount": 324,
+        "observationCount": 3262,
+        "gpioEvents": 11412,
+        "gpioTraceSha256": "e69d0008904f084105b34110fc1ac9c53427625a9be6c29d43d0c89690d5c45c",
+        "knownNativeDeviations": [],
+        "haltedBeforeMMIO": false
+      },
+      "negative": [
+        {
+          "port": 0,
+          "mask": 1,
+          "operation": "Input",
+          "profile": "debug",
+          "binSha256": "1484a7049aaccc872831bca73db6621062a9ecb52c9f9347c2f3b92351a51f1f",
+          "execution": {
+            "instructions": 874,
+            "observedStackBytes": 220
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 0,
+          "mask": 1,
+          "operation": "Input",
+          "profile": "release",
+          "binSha256": "da504b7feeb89c1da49cbf9d6aae0584828876d261f9084278a9aa7e21745bcb",
+          "execution": {
+            "instructions": 836,
+            "observedStackBytes": 56
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 0,
+          "mask": 1,
+          "operation": "Output",
+          "profile": "debug",
+          "binSha256": "dfeea13aa5d8b1b5c7e9c3edd9d80e26541f5da53655670faa9479bd2f7ad3c7",
+          "execution": {
+            "instructions": 874,
+            "observedStackBytes": 220
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 0,
+          "mask": 1,
+          "operation": "Output",
+          "profile": "release",
+          "binSha256": "30c6712e74b2b00fb9891fb218d014dd3aa9383144484785d38e6b5490bb06b1",
+          "execution": {
+            "instructions": 836,
+            "observedStackBytes": 56
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 1073872897,
+          "mask": 1,
+          "operation": "Input",
+          "profile": "debug",
+          "binSha256": "426267f2375d86f01cf5e5839669ef8406a62bb40c8989607d0b5d0cac6b9ecd",
+          "execution": {
+            "instructions": 882,
+            "observedStackBytes": 220
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 1073872897,
+          "mask": 1,
+          "operation": "Input",
+          "profile": "release",
+          "binSha256": "ed3074d67481f84b86ffb692141c543520e26bd6ee083591f3730e5e687450e3",
+          "execution": {
+            "instructions": 844,
+            "observedStackBytes": 56
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 1073872897,
+          "mask": 1,
+          "operation": "Output",
+          "profile": "debug",
+          "binSha256": "051700406d53d0ccba35b5a785241340a7d8e6a4dac08689237d416c8960ec17",
+          "execution": {
+            "instructions": 882,
+            "observedStackBytes": 220
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 1073872897,
+          "mask": 1,
+          "operation": "Output",
+          "profile": "release",
+          "binSha256": "ee81057021da6b3723b7688df0b6bc959569dcf5881bd0d6be36bf6e542c2552",
+          "execution": {
+            "instructions": 844,
+            "observedStackBytes": 56
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 1073872916,
+          "mask": 1,
+          "operation": "Input",
+          "profile": "debug",
+          "binSha256": "608dd3eb5a356d73734264a942ffcb1c33731755b7085071b1ad1b458fb68cb0",
+          "execution": {
+            "instructions": 882,
+            "observedStackBytes": 220
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 1073872916,
+          "mask": 1,
+          "operation": "Input",
+          "profile": "release",
+          "binSha256": "4cb421ea91c8d8a931f84329f09464252b29fc37f4ff2d85e13771a1114cc39c",
+          "execution": {
+            "instructions": 844,
+            "observedStackBytes": 56
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 1073872916,
+          "mask": 1,
+          "operation": "Output",
+          "profile": "debug",
+          "binSha256": "c2d7a8dd9e3949c9d4461566ccbc05b30dc2958b798b7a258f35bbe5e57f14c8",
+          "execution": {
+            "instructions": 882,
+            "observedStackBytes": 220
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 1073872916,
+          "mask": 1,
+          "operation": "Output",
+          "profile": "release",
+          "binSha256": "dd03b01733e015683000aad146bf9870ff228ea430b887297f0bfe0269a281de",
+          "execution": {
+            "instructions": 844,
+            "observedStackBytes": 56
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 1073875968,
+          "mask": 1,
+          "operation": "Input",
+          "profile": "debug",
+          "binSha256": "feb473114f4d96898b2b9822a0b14fcd3820e44e45df4e6355c22739aaeefae4",
+          "execution": {
+            "instructions": 882,
+            "observedStackBytes": 220
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 1073875968,
+          "mask": 1,
+          "operation": "Input",
+          "profile": "release",
+          "binSha256": "c6611e8ce8610ebbf7b174a1a361730bb499c79db0331b304752df67a1eb404c",
+          "execution": {
+            "instructions": 844,
+            "observedStackBytes": 56
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 1073875968,
+          "mask": 1,
+          "operation": "Output",
+          "profile": "debug",
+          "binSha256": "debd29de3e26347f5d33f34f143ceb737be201c27405cb24d975a890d7fe92e2",
+          "execution": {
+            "instructions": 882,
+            "observedStackBytes": 220
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 1073875968,
+          "mask": 1,
+          "operation": "Output",
+          "profile": "release",
+          "binSha256": "e4bc6dc2228ddca85e84b2abca2b26ef543028362258491e87afd5b66fbf686f",
+          "execution": {
+            "instructions": 844,
+            "observedStackBytes": 56
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 1073741824,
+          "mask": 1,
+          "operation": "Input",
+          "profile": "debug",
+          "binSha256": "92476f5480fb7b42c1aee8a90b330240c3877a5288d01ae0085d30bfb1ab9c67",
+          "execution": {
+            "instructions": 874,
+            "observedStackBytes": 220
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 1073741824,
+          "mask": 1,
+          "operation": "Input",
+          "profile": "release",
+          "binSha256": "a54ebbab234700596855d18efdb9ca0efd33347b030b2852e812adf17d392dad",
+          "execution": {
+            "instructions": 836,
+            "observedStackBytes": 56
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 1073741824,
+          "mask": 1,
+          "operation": "Output",
+          "profile": "debug",
+          "binSha256": "b5a3450983b85ce0315c804cdb9f629929ebcf91882fcc90bb919d5faef0c930",
+          "execution": {
+            "instructions": 874,
+            "observedStackBytes": 220
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 1073741824,
+          "mask": 1,
+          "operation": "Output",
+          "profile": "release",
+          "binSha256": "cd5181a8358e7af7998bdc47faeee727e79ad0a858d0724045f188e3272c1f76",
+          "execution": {
+            "instructions": 836,
+            "observedStackBytes": 56
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 1073872896,
+          "mask": 65536,
+          "operation": "Input",
+          "profile": "debug",
+          "binSha256": "67f59acae06e2244db098228006d77930b7e23c5dd41f1be62e3f409ec60b2e5",
+          "execution": {
+            "instructions": 884,
+            "observedStackBytes": 220
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 1073872896,
+          "mask": 65536,
+          "operation": "Input",
+          "profile": "release",
+          "binSha256": "140f5bd1d5974714f0fc8a5aeeee3931280a56f8d5b5e8d9303b2cd81fec93f0",
+          "execution": {
+            "instructions": 844,
+            "observedStackBytes": 56
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 1073872896,
+          "mask": 65536,
+          "operation": "Output",
+          "profile": "debug",
+          "binSha256": "b70580e00bd6d9f06379d7859e4ca20efc841c91c1708cc36643aee58b1420ce",
+          "execution": {
+            "instructions": 884,
+            "observedStackBytes": 220
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 1073872896,
+          "mask": 65536,
+          "operation": "Output",
+          "profile": "release",
+          "binSha256": "a949ba1123585734623e5460cdda63c2e1327de8e86c3fefcb445b9374d3c555",
+          "execution": {
+            "instructions": 844,
+            "observedStackBytes": 56
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 1073872896,
+          "mask": 4294901760,
+          "operation": "Input",
+          "profile": "debug",
+          "binSha256": "38edf63c8cd73b0e436f4f161a4a8656e0a3cfa83873d92b4f20ceae48f0ae40",
+          "execution": {
+            "instructions": 884,
+            "observedStackBytes": 220
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 1073872896,
+          "mask": 4294901760,
+          "operation": "Input",
+          "profile": "release",
+          "binSha256": "6a33e5aa1d653a381376525b9cb7afabd66a3f1df63f0a46b674b4b4f3d82473",
+          "execution": {
+            "instructions": 844,
+            "observedStackBytes": 56
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 1073872896,
+          "mask": 4294901760,
+          "operation": "Output",
+          "profile": "debug",
+          "binSha256": "6e0354bb0b27637053231fa2ffe57dec91d12006b7ff6050716b4699a2dbb4da",
+          "execution": {
+            "instructions": 884,
+            "observedStackBytes": 220
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 1073872896,
+          "mask": 4294901760,
+          "operation": "Output",
+          "profile": "release",
+          "binSha256": "9a328681ca3d4076cfee0f8545fa76656211ae3b3d348175d408e122ef6199f8",
+          "execution": {
+            "instructions": 844,
+            "observedStackBytes": 56
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 1073872896,
+          "mask": 4294967295,
+          "operation": "Input",
+          "profile": "debug",
+          "binSha256": "b8fbb03233d56445891c24cb9845df5875ed2631792876122847995c8094fa55",
+          "execution": {
+            "instructions": 884,
+            "observedStackBytes": 220
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 1073872896,
+          "mask": 4294967295,
+          "operation": "Input",
+          "profile": "release",
+          "binSha256": "11037778fae5658318adca10d9f18803080e1dd89dbb401ef90a029aabb37948",
+          "execution": {
+            "instructions": 844,
+            "observedStackBytes": 56
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 1073872896,
+          "mask": 4294967295,
+          "operation": "Output",
+          "profile": "debug",
+          "binSha256": "4ab89941d64ff416959af7d636ad0d8a246b3384e3f2654049923f4a584fdd2d",
+          "execution": {
+            "instructions": 884,
+            "observedStackBytes": 220
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 1073872896,
+          "mask": 4294967295,
+          "operation": "Output",
+          "profile": "release",
+          "binSha256": "c66c06fad9639b8a845088e55ed01a41f42c2bd1621383744eb124b7114e6271",
+          "execution": {
+            "instructions": 844,
+            "observedStackBytes": 56
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        }
+      ]
+    },
+    "STM32F401RC": {
+      "native": {
+        "binSha256": "a6714c0809c590c73cf0c9f65975295f9c0c7e78388eb63d95af7b388588bc0b",
+        "flashBytes": 2352,
+        "staticRamBytes": 13072,
+        "compilerInputs": {
+          "mPARM.exe": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "Defs\\STM32F401RC.mlk": "92c5b7ffccc91db47c6b2999eef0be7acc6ad9ffa55dd32b9fa8204add1df298",
+          "Defs\\STM32F401RC.mpas": "9075a50a5bd0b2d299aa4b96852a507cf63fed5a9f90263f89c067f41467e9e5",
+          "Uses\\ST M4\\__Lib_Math.emcl": "3a1b6a559acb30f03db5920720384f2ef654b63e4e1c9bb3f3683e0045c3ffe1",
+          "Uses\\ST M4\\__Lib_MathDouble.emcl": "037a11d7ccb450eadca79beca77b1b4b9cf8899a88d160a9d6722ec368142619",
+          "Uses\\ST M4\\__Lib_Delays.emcl": "5dbc84da2de0010046d84877d572e29c4c7f881505564bc88e26a4e67acf428c",
+          "Uses\\ST M4\\__Lib_System_4XX.emcl": "7ec3c160a1c57dc3dd136eeb1b12e11080def7b0af985ed2ac433a96d4556b22",
+          "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "88465c5b103268a8b8e89839f118c1d28232a9a6177e7d282f7e439b4cd48a28",
+          "Uses\\ST M4\\__Lib_GPIO_32F4x1.emcl": "97df502f9b7250335dab2b545d9377238430292015fd9987f6e3bf60f08cdd66",
+          "Uses\\ST M4\\__Lib_Conversions.emcl": "0aa2dd63016b128bd9ef2ec673e926cbe2cd29477a6b6a372a53e996af5d1e53"
+        },
+        "execution": {
+          "instructions": 195915,
+          "observedStackBytes": 16
+        },
+        "caseCount": 324,
+        "observationCount": 3262,
+        "gpioEvents": 13800,
+        "gpioTraceSha256": "2fee52b68dea2ac59579daca45c8e33dd025fd679e5c8c9b096559a9d76994b2",
+        "knownNativeDeviations": [
+          {
+            "case": 44,
+            "port": 1073872896,
+            "mask": 255,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 1431633920
+          },
+          {
+            "case": 45,
+            "port": 1073872896,
+            "mask": 65280,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 43690
+          },
+          {
+            "case": 46,
+            "port": 1073872896,
+            "mask": 65535,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 0
+          },
+          {
+            "case": 98,
+            "port": 1073872896,
+            "mask": 255,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 1431633920
+          },
+          {
+            "case": 99,
+            "port": 1073872896,
+            "mask": 65280,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 43690
+          },
+          {
+            "case": 100,
+            "port": 1073872896,
+            "mask": 65535,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 0
+          },
+          {
+            "case": 152,
+            "port": 1073873920,
+            "mask": 255,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 1431633920
+          },
+          {
+            "case": 153,
+            "port": 1073873920,
+            "mask": 65280,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 43690
+          },
+          {
+            "case": 154,
+            "port": 1073873920,
+            "mask": 65535,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 0
+          },
+          {
+            "case": 206,
+            "port": 1073873920,
+            "mask": 255,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 1431633920
+          },
+          {
+            "case": 207,
+            "port": 1073873920,
+            "mask": 65280,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 43690
+          },
+          {
+            "case": 208,
+            "port": 1073873920,
+            "mask": 65535,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 0
+          },
+          {
+            "case": 260,
+            "port": 1073874944,
+            "mask": 255,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 1431633920
+          },
+          {
+            "case": 261,
+            "port": 1073874944,
+            "mask": 65280,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 43690
+          },
+          {
+            "case": 262,
+            "port": 1073874944,
+            "mask": 65535,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 0
+          },
+          {
+            "case": 314,
+            "port": 1073874944,
+            "mask": 255,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 1431633920
+          },
+          {
+            "case": 315,
+            "port": 1073874944,
+            "mask": 65280,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 43690
+          },
+          {
+            "case": 316,
+            "port": 1073874944,
+            "mask": 65535,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 0
+          }
+        ],
+        "haltedBeforeMMIO": false
+      },
+      "native-O4-SSA": {
+        "binSha256": "28e27649d11036e85cd950073b70dc077c45cab3cffadce002ba545c6dca1e57",
+        "flashBytes": 2304,
+        "staticRamBytes": 13072,
+        "compilerInputs": {
+          "mPARM.exe": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "Defs\\STM32F401RC.mlk": "92c5b7ffccc91db47c6b2999eef0be7acc6ad9ffa55dd32b9fa8204add1df298",
+          "Defs\\STM32F401RC.mpas": "9075a50a5bd0b2d299aa4b96852a507cf63fed5a9f90263f89c067f41467e9e5",
+          "Uses\\ST M4\\__Lib_Math.emcl": "3a1b6a559acb30f03db5920720384f2ef654b63e4e1c9bb3f3683e0045c3ffe1",
+          "Uses\\ST M4\\__Lib_MathDouble.emcl": "037a11d7ccb450eadca79beca77b1b4b9cf8899a88d160a9d6722ec368142619",
+          "Uses\\ST M4\\__Lib_Delays.emcl": "523011ddea356dd866f44f48dd5abde0955482d8fd4245c6d50f96851cf08ed5",
+          "Uses\\ST M4\\__Lib_System_4XX.emcl": "7ec3c160a1c57dc3dd136eeb1b12e11080def7b0af985ed2ac433a96d4556b22",
+          "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "a3c9b364e2e86e8ccd97aca9df64c8687b70f3e58d79658e70bbde75703a17d3",
+          "Uses\\ST M4\\__Lib_GPIO_32F4x1.emcl": "97df502f9b7250335dab2b545d9377238430292015fd9987f6e3bf60f08cdd66",
+          "Uses\\ST M4\\__Lib_Conversions.emcl": "0aa2dd63016b128bd9ef2ec673e926cbe2cd29477a6b6a372a53e996af5d1e53"
+        },
+        "execution": {
+          "instructions": 176151,
+          "observedStackBytes": 20
+        },
+        "caseCount": 324,
+        "observationCount": 3262,
+        "gpioEvents": 13800,
+        "gpioTraceSha256": "2fee52b68dea2ac59579daca45c8e33dd025fd679e5c8c9b096559a9d76994b2",
+        "knownNativeDeviations": [
+          {
+            "case": 44,
+            "port": 1073872896,
+            "mask": 255,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 1431633920
+          },
+          {
+            "case": 45,
+            "port": 1073872896,
+            "mask": 65280,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 43690
+          },
+          {
+            "case": 46,
+            "port": 1073872896,
+            "mask": 65535,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 0
+          },
+          {
+            "case": 98,
+            "port": 1073872896,
+            "mask": 255,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 1431633920
+          },
+          {
+            "case": 99,
+            "port": 1073872896,
+            "mask": 65280,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 43690
+          },
+          {
+            "case": 100,
+            "port": 1073872896,
+            "mask": 65535,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 0
+          },
+          {
+            "case": 152,
+            "port": 1073873920,
+            "mask": 255,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 1431633920
+          },
+          {
+            "case": 153,
+            "port": 1073873920,
+            "mask": 65280,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 43690
+          },
+          {
+            "case": 154,
+            "port": 1073873920,
+            "mask": 65535,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 0
+          },
+          {
+            "case": 206,
+            "port": 1073873920,
+            "mask": 255,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 1431633920
+          },
+          {
+            "case": 207,
+            "port": 1073873920,
+            "mask": 65280,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 43690
+          },
+          {
+            "case": 208,
+            "port": 1073873920,
+            "mask": 65535,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 0
+          },
+          {
+            "case": 260,
+            "port": 1073874944,
+            "mask": 255,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 1431633920
+          },
+          {
+            "case": 261,
+            "port": 1073874944,
+            "mask": 65280,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 43690
+          },
+          {
+            "case": 262,
+            "port": 1073874944,
+            "mask": 65535,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 0
+          },
+          {
+            "case": 314,
+            "port": 1073874944,
+            "mask": 255,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 1431633920
+          },
+          {
+            "case": 315,
+            "port": 1073874944,
+            "mask": 65280,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 43690
+          },
+          {
+            "case": 316,
+            "port": 1073874944,
+            "mask": 65535,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 0
+          }
+        ],
+        "haltedBeforeMMIO": false
+      },
+      "native-O5-SSA": {
+        "binSha256": "28e27649d11036e85cd950073b70dc077c45cab3cffadce002ba545c6dca1e57",
+        "flashBytes": 2304,
+        "staticRamBytes": 13072,
+        "compilerInputs": {
+          "mPARM.exe": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "Defs\\STM32F401RC.mlk": "92c5b7ffccc91db47c6b2999eef0be7acc6ad9ffa55dd32b9fa8204add1df298",
+          "Defs\\STM32F401RC.mpas": "9075a50a5bd0b2d299aa4b96852a507cf63fed5a9f90263f89c067f41467e9e5",
+          "Uses\\ST M4\\__Lib_Math.emcl": "3a1b6a559acb30f03db5920720384f2ef654b63e4e1c9bb3f3683e0045c3ffe1",
+          "Uses\\ST M4\\__Lib_MathDouble.emcl": "037a11d7ccb450eadca79beca77b1b4b9cf8899a88d160a9d6722ec368142619",
+          "Uses\\ST M4\\__Lib_Delays.emcl": "523011ddea356dd866f44f48dd5abde0955482d8fd4245c6d50f96851cf08ed5",
+          "Uses\\ST M4\\__Lib_System_4XX.emcl": "7ec3c160a1c57dc3dd136eeb1b12e11080def7b0af985ed2ac433a96d4556b22",
+          "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "0a538f3612fe54618346e782c0e67bfd4e749846dea7065e6138eb47e67372b3",
+          "Uses\\ST M4\\__Lib_GPIO_32F4x1.emcl": "97df502f9b7250335dab2b545d9377238430292015fd9987f6e3bf60f08cdd66",
+          "Uses\\ST M4\\__Lib_Conversions.emcl": "0aa2dd63016b128bd9ef2ec673e926cbe2cd29477a6b6a372a53e996af5d1e53"
+        },
+        "execution": {
+          "instructions": 176151,
+          "observedStackBytes": 20
+        },
+        "caseCount": 324,
+        "observationCount": 3262,
+        "gpioEvents": 13800,
+        "gpioTraceSha256": "2fee52b68dea2ac59579daca45c8e33dd025fd679e5c8c9b096559a9d76994b2",
+        "knownNativeDeviations": [
+          {
+            "case": 44,
+            "port": 1073872896,
+            "mask": 255,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 1431633920
+          },
+          {
+            "case": 45,
+            "port": 1073872896,
+            "mask": 65280,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 43690
+          },
+          {
+            "case": 46,
+            "port": 1073872896,
+            "mask": 65535,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 0
+          },
+          {
+            "case": 98,
+            "port": 1073872896,
+            "mask": 255,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 1431633920
+          },
+          {
+            "case": 99,
+            "port": 1073872896,
+            "mask": 65280,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 43690
+          },
+          {
+            "case": 100,
+            "port": 1073872896,
+            "mask": 65535,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 0
+          },
+          {
+            "case": 152,
+            "port": 1073873920,
+            "mask": 255,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 1431633920
+          },
+          {
+            "case": 153,
+            "port": 1073873920,
+            "mask": 65280,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 43690
+          },
+          {
+            "case": 154,
+            "port": 1073873920,
+            "mask": 65535,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 0
+          },
+          {
+            "case": 206,
+            "port": 1073873920,
+            "mask": 255,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 1431633920
+          },
+          {
+            "case": 207,
+            "port": 1073873920,
+            "mask": 65280,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 43690
+          },
+          {
+            "case": 208,
+            "port": 1073873920,
+            "mask": 65535,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 0
+          },
+          {
+            "case": 260,
+            "port": 1073874944,
+            "mask": 255,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 1431633920
+          },
+          {
+            "case": 261,
+            "port": 1073874944,
+            "mask": 65280,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 43690
+          },
+          {
+            "case": 262,
+            "port": 1073874944,
+            "mask": 65535,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 0
+          },
+          {
+            "case": 314,
+            "port": 1073874944,
+            "mask": 255,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 1431633920
+          },
+          {
+            "case": 315,
+            "port": 1073874944,
+            "mask": 65280,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 43690
+          },
+          {
+            "case": 316,
+            "port": 1073874944,
+            "mask": 65535,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 0
+          }
+        ],
+        "haltedBeforeMMIO": false
+      },
+      "debug": {
+        "binSha256": "dcbf4fc6913e3c4f741b11cf4e2085678cf42404b46409e222bc0e26abe8cca4",
+        "flashBytes": 2417,
+        "staticRamBytes": 13236,
+        "execution": {
+          "instructions": 370694,
+          "observedStackBytes": 268
+        },
+        "caseCount": 324,
+        "observationCount": 3262,
+        "gpioEvents": 11412,
+        "gpioTraceSha256": "e69d0008904f084105b34110fc1ac9c53427625a9be6c29d43d0c89690d5c45c",
+        "knownNativeDeviations": [],
+        "haltedBeforeMMIO": false
+      },
+      "release": {
+        "binSha256": "b4483977ad608adc0656e94a016cbf649746ca93f168ed21baa63865cc2edd6b",
+        "flashBytes": 1821,
+        "staticRamBytes": 13220,
+        "execution": {
+          "instructions": 231355,
+          "observedStackBytes": 80
+        },
+        "caseCount": 324,
+        "observationCount": 3262,
+        "gpioEvents": 11412,
+        "gpioTraceSha256": "e69d0008904f084105b34110fc1ac9c53427625a9be6c29d43d0c89690d5c45c",
+        "knownNativeDeviations": [],
+        "haltedBeforeMMIO": false
+      },
+      "negative": [
+        {
+          "port": 0,
+          "mask": 1,
+          "operation": "Input",
+          "profile": "debug",
+          "binSha256": "1484a7049aaccc872831bca73db6621062a9ecb52c9f9347c2f3b92351a51f1f",
+          "execution": {
+            "instructions": 874,
+            "observedStackBytes": 220
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 0,
+          "mask": 1,
+          "operation": "Input",
+          "profile": "release",
+          "binSha256": "da504b7feeb89c1da49cbf9d6aae0584828876d261f9084278a9aa7e21745bcb",
+          "execution": {
+            "instructions": 836,
+            "observedStackBytes": 56
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 0,
+          "mask": 1,
+          "operation": "Output",
+          "profile": "debug",
+          "binSha256": "dfeea13aa5d8b1b5c7e9c3edd9d80e26541f5da53655670faa9479bd2f7ad3c7",
+          "execution": {
+            "instructions": 874,
+            "observedStackBytes": 220
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 0,
+          "mask": 1,
+          "operation": "Output",
+          "profile": "release",
+          "binSha256": "30c6712e74b2b00fb9891fb218d014dd3aa9383144484785d38e6b5490bb06b1",
+          "execution": {
+            "instructions": 836,
+            "observedStackBytes": 56
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 1073872897,
+          "mask": 1,
+          "operation": "Input",
+          "profile": "debug",
+          "binSha256": "426267f2375d86f01cf5e5839669ef8406a62bb40c8989607d0b5d0cac6b9ecd",
+          "execution": {
+            "instructions": 882,
+            "observedStackBytes": 220
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 1073872897,
+          "mask": 1,
+          "operation": "Input",
+          "profile": "release",
+          "binSha256": "ed3074d67481f84b86ffb692141c543520e26bd6ee083591f3730e5e687450e3",
+          "execution": {
+            "instructions": 844,
+            "observedStackBytes": 56
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 1073872897,
+          "mask": 1,
+          "operation": "Output",
+          "profile": "debug",
+          "binSha256": "051700406d53d0ccba35b5a785241340a7d8e6a4dac08689237d416c8960ec17",
+          "execution": {
+            "instructions": 882,
+            "observedStackBytes": 220
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 1073872897,
+          "mask": 1,
+          "operation": "Output",
+          "profile": "release",
+          "binSha256": "ee81057021da6b3723b7688df0b6bc959569dcf5881bd0d6be36bf6e542c2552",
+          "execution": {
+            "instructions": 844,
+            "observedStackBytes": 56
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 1073872916,
+          "mask": 1,
+          "operation": "Input",
+          "profile": "debug",
+          "binSha256": "608dd3eb5a356d73734264a942ffcb1c33731755b7085071b1ad1b458fb68cb0",
+          "execution": {
+            "instructions": 882,
+            "observedStackBytes": 220
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 1073872916,
+          "mask": 1,
+          "operation": "Input",
+          "profile": "release",
+          "binSha256": "4cb421ea91c8d8a931f84329f09464252b29fc37f4ff2d85e13771a1114cc39c",
+          "execution": {
+            "instructions": 844,
+            "observedStackBytes": 56
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 1073872916,
+          "mask": 1,
+          "operation": "Output",
+          "profile": "debug",
+          "binSha256": "c2d7a8dd9e3949c9d4461566ccbc05b30dc2958b798b7a258f35bbe5e57f14c8",
+          "execution": {
+            "instructions": 882,
+            "observedStackBytes": 220
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 1073872916,
+          "mask": 1,
+          "operation": "Output",
+          "profile": "release",
+          "binSha256": "dd03b01733e015683000aad146bf9870ff228ea430b887297f0bfe0269a281de",
+          "execution": {
+            "instructions": 844,
+            "observedStackBytes": 56
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 1073875968,
+          "mask": 1,
+          "operation": "Input",
+          "profile": "debug",
+          "binSha256": "feb473114f4d96898b2b9822a0b14fcd3820e44e45df4e6355c22739aaeefae4",
+          "execution": {
+            "instructions": 882,
+            "observedStackBytes": 220
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 1073875968,
+          "mask": 1,
+          "operation": "Input",
+          "profile": "release",
+          "binSha256": "c6611e8ce8610ebbf7b174a1a361730bb499c79db0331b304752df67a1eb404c",
+          "execution": {
+            "instructions": 844,
+            "observedStackBytes": 56
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 1073875968,
+          "mask": 1,
+          "operation": "Output",
+          "profile": "debug",
+          "binSha256": "debd29de3e26347f5d33f34f143ceb737be201c27405cb24d975a890d7fe92e2",
+          "execution": {
+            "instructions": 882,
+            "observedStackBytes": 220
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 1073875968,
+          "mask": 1,
+          "operation": "Output",
+          "profile": "release",
+          "binSha256": "e4bc6dc2228ddca85e84b2abca2b26ef543028362258491e87afd5b66fbf686f",
+          "execution": {
+            "instructions": 844,
+            "observedStackBytes": 56
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 1073741824,
+          "mask": 1,
+          "operation": "Input",
+          "profile": "debug",
+          "binSha256": "92476f5480fb7b42c1aee8a90b330240c3877a5288d01ae0085d30bfb1ab9c67",
+          "execution": {
+            "instructions": 874,
+            "observedStackBytes": 220
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 1073741824,
+          "mask": 1,
+          "operation": "Input",
+          "profile": "release",
+          "binSha256": "a54ebbab234700596855d18efdb9ca0efd33347b030b2852e812adf17d392dad",
+          "execution": {
+            "instructions": 836,
+            "observedStackBytes": 56
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 1073741824,
+          "mask": 1,
+          "operation": "Output",
+          "profile": "debug",
+          "binSha256": "b5a3450983b85ce0315c804cdb9f629929ebcf91882fcc90bb919d5faef0c930",
+          "execution": {
+            "instructions": 874,
+            "observedStackBytes": 220
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 1073741824,
+          "mask": 1,
+          "operation": "Output",
+          "profile": "release",
+          "binSha256": "cd5181a8358e7af7998bdc47faeee727e79ad0a858d0724045f188e3272c1f76",
+          "execution": {
+            "instructions": 836,
+            "observedStackBytes": 56
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 1073872896,
+          "mask": 65536,
+          "operation": "Input",
+          "profile": "debug",
+          "binSha256": "67f59acae06e2244db098228006d77930b7e23c5dd41f1be62e3f409ec60b2e5",
+          "execution": {
+            "instructions": 884,
+            "observedStackBytes": 220
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 1073872896,
+          "mask": 65536,
+          "operation": "Input",
+          "profile": "release",
+          "binSha256": "140f5bd1d5974714f0fc8a5aeeee3931280a56f8d5b5e8d9303b2cd81fec93f0",
+          "execution": {
+            "instructions": 844,
+            "observedStackBytes": 56
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 1073872896,
+          "mask": 65536,
+          "operation": "Output",
+          "profile": "debug",
+          "binSha256": "b70580e00bd6d9f06379d7859e4ca20efc841c91c1708cc36643aee58b1420ce",
+          "execution": {
+            "instructions": 884,
+            "observedStackBytes": 220
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 1073872896,
+          "mask": 65536,
+          "operation": "Output",
+          "profile": "release",
+          "binSha256": "a949ba1123585734623e5460cdda63c2e1327de8e86c3fefcb445b9374d3c555",
+          "execution": {
+            "instructions": 844,
+            "observedStackBytes": 56
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 1073872896,
+          "mask": 4294901760,
+          "operation": "Input",
+          "profile": "debug",
+          "binSha256": "38edf63c8cd73b0e436f4f161a4a8656e0a3cfa83873d92b4f20ceae48f0ae40",
+          "execution": {
+            "instructions": 884,
+            "observedStackBytes": 220
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 1073872896,
+          "mask": 4294901760,
+          "operation": "Input",
+          "profile": "release",
+          "binSha256": "6a33e5aa1d653a381376525b9cb7afabd66a3f1df63f0a46b674b4b4f3d82473",
+          "execution": {
+            "instructions": 844,
+            "observedStackBytes": 56
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 1073872896,
+          "mask": 4294901760,
+          "operation": "Output",
+          "profile": "debug",
+          "binSha256": "6e0354bb0b27637053231fa2ffe57dec91d12006b7ff6050716b4699a2dbb4da",
+          "execution": {
+            "instructions": 884,
+            "observedStackBytes": 220
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 1073872896,
+          "mask": 4294901760,
+          "operation": "Output",
+          "profile": "release",
+          "binSha256": "9a328681ca3d4076cfee0f8545fa76656211ae3b3d348175d408e122ef6199f8",
+          "execution": {
+            "instructions": 844,
+            "observedStackBytes": 56
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 1073872896,
+          "mask": 4294967295,
+          "operation": "Input",
+          "profile": "debug",
+          "binSha256": "b8fbb03233d56445891c24cb9845df5875ed2631792876122847995c8094fa55",
+          "execution": {
+            "instructions": 884,
+            "observedStackBytes": 220
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 1073872896,
+          "mask": 4294967295,
+          "operation": "Input",
+          "profile": "release",
+          "binSha256": "11037778fae5658318adca10d9f18803080e1dd89dbb401ef90a029aabb37948",
+          "execution": {
+            "instructions": 844,
+            "observedStackBytes": 56
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 1073872896,
+          "mask": 4294967295,
+          "operation": "Output",
+          "profile": "debug",
+          "binSha256": "4ab89941d64ff416959af7d636ad0d8a246b3384e3f2654049923f4a584fdd2d",
+          "execution": {
+            "instructions": 884,
+            "observedStackBytes": 220
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 1073872896,
+          "mask": 4294967295,
+          "operation": "Output",
+          "profile": "release",
+          "binSha256": "c66c06fad9639b8a845088e55ed01a41f42c2bd1621383744eb124b7114e6271",
+          "execution": {
+            "instructions": 844,
+            "observedStackBytes": 56
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        }
+      ]
+    },
+    "STM32F401RE": {
+      "native": {
+        "binSha256": "4b8b69ab621b34849d9033955e2d4c2a60adf4e70c702cf5ed61ee54b65ca874",
+        "flashBytes": 2352,
+        "staticRamBytes": 13072,
+        "compilerInputs": {
+          "mPARM.exe": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "Defs\\STM32F401RE.mlk": "8aeb2843ec84ddfcfc1dba7c4076081a6b7c74f08bf878a469688af787ce18e7",
+          "Defs\\STM32F401RE.mpas": "b5a43c885fbd109a7377ec4013cf33b816018c4c5dbaf36042f9d6e31dcaf7d9",
+          "Uses\\ST M4\\__Lib_Math.emcl": "3a1b6a559acb30f03db5920720384f2ef654b63e4e1c9bb3f3683e0045c3ffe1",
+          "Uses\\ST M4\\__Lib_MathDouble.emcl": "037a11d7ccb450eadca79beca77b1b4b9cf8899a88d160a9d6722ec368142619",
+          "Uses\\ST M4\\__Lib_Delays.emcl": "3b4a0af806d806df213655f5f62402ec0984a94f95f3aeb03a6ce976b79118c4",
+          "Uses\\ST M4\\__Lib_System_4XX.emcl": "7ec3c160a1c57dc3dd136eeb1b12e11080def7b0af985ed2ac433a96d4556b22",
+          "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "d637d492cacb482a61f68d8e3300d252c3e18b0f5ae36f0c9f44166d18391d63",
+          "Uses\\ST M4\\__Lib_GPIO_32F4x1.emcl": "97df502f9b7250335dab2b545d9377238430292015fd9987f6e3bf60f08cdd66",
+          "Uses\\ST M4\\__Lib_Conversions.emcl": "0aa2dd63016b128bd9ef2ec673e926cbe2cd29477a6b6a372a53e996af5d1e53"
+        },
+        "execution": {
+          "instructions": 195915,
+          "observedStackBytes": 16
+        },
+        "caseCount": 324,
+        "observationCount": 3262,
+        "gpioEvents": 13800,
+        "gpioTraceSha256": "2fee52b68dea2ac59579daca45c8e33dd025fd679e5c8c9b096559a9d76994b2",
+        "knownNativeDeviations": [
+          {
+            "case": 44,
+            "port": 1073872896,
+            "mask": 255,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 1431633920
+          },
+          {
+            "case": 45,
+            "port": 1073872896,
+            "mask": 65280,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 43690
+          },
+          {
+            "case": 46,
+            "port": 1073872896,
+            "mask": 65535,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 0
+          },
+          {
+            "case": 98,
+            "port": 1073872896,
+            "mask": 255,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 1431633920
+          },
+          {
+            "case": 99,
+            "port": 1073872896,
+            "mask": 65280,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 43690
+          },
+          {
+            "case": 100,
+            "port": 1073872896,
+            "mask": 65535,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 0
+          },
+          {
+            "case": 152,
+            "port": 1073873920,
+            "mask": 255,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 1431633920
+          },
+          {
+            "case": 153,
+            "port": 1073873920,
+            "mask": 65280,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 43690
+          },
+          {
+            "case": 154,
+            "port": 1073873920,
+            "mask": 65535,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 0
+          },
+          {
+            "case": 206,
+            "port": 1073873920,
+            "mask": 255,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 1431633920
+          },
+          {
+            "case": 207,
+            "port": 1073873920,
+            "mask": 65280,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 43690
+          },
+          {
+            "case": 208,
+            "port": 1073873920,
+            "mask": 65535,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 0
+          },
+          {
+            "case": 260,
+            "port": 1073874944,
+            "mask": 255,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 1431633920
+          },
+          {
+            "case": 261,
+            "port": 1073874944,
+            "mask": 65280,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 43690
+          },
+          {
+            "case": 262,
+            "port": 1073874944,
+            "mask": 65535,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 0
+          },
+          {
+            "case": 314,
+            "port": 1073874944,
+            "mask": 255,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 1431633920
+          },
+          {
+            "case": 315,
+            "port": 1073874944,
+            "mask": 65280,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 43690
+          },
+          {
+            "case": 316,
+            "port": 1073874944,
+            "mask": 65535,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 0
+          }
+        ],
+        "haltedBeforeMMIO": false
+      },
+      "native-O4-SSA": {
+        "binSha256": "765790bfc06da597d957708d8860668ac26aadc7160c686cafb9e33e4ce2a09f",
+        "flashBytes": 2304,
+        "staticRamBytes": 13072,
+        "compilerInputs": {
+          "mPARM.exe": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "Defs\\STM32F401RE.mlk": "8aeb2843ec84ddfcfc1dba7c4076081a6b7c74f08bf878a469688af787ce18e7",
+          "Defs\\STM32F401RE.mpas": "b5a43c885fbd109a7377ec4013cf33b816018c4c5dbaf36042f9d6e31dcaf7d9",
+          "Uses\\ST M4\\__Lib_Math.emcl": "3a1b6a559acb30f03db5920720384f2ef654b63e4e1c9bb3f3683e0045c3ffe1",
+          "Uses\\ST M4\\__Lib_MathDouble.emcl": "037a11d7ccb450eadca79beca77b1b4b9cf8899a88d160a9d6722ec368142619",
+          "Uses\\ST M4\\__Lib_Delays.emcl": "5b1ebb9000bcec4336ab4946a5b5adbad359836258da59163974a538ace64f40",
+          "Uses\\ST M4\\__Lib_System_4XX.emcl": "7ec3c160a1c57dc3dd136eeb1b12e11080def7b0af985ed2ac433a96d4556b22",
+          "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "abe4eacdc8f8b2bbfd069f564d41bfc7cca0623ed23fc651c6cde4984bf518cd",
+          "Uses\\ST M4\\__Lib_GPIO_32F4x1.emcl": "97df502f9b7250335dab2b545d9377238430292015fd9987f6e3bf60f08cdd66",
+          "Uses\\ST M4\\__Lib_Conversions.emcl": "0aa2dd63016b128bd9ef2ec673e926cbe2cd29477a6b6a372a53e996af5d1e53"
+        },
+        "execution": {
+          "instructions": 176151,
+          "observedStackBytes": 20
+        },
+        "caseCount": 324,
+        "observationCount": 3262,
+        "gpioEvents": 13800,
+        "gpioTraceSha256": "2fee52b68dea2ac59579daca45c8e33dd025fd679e5c8c9b096559a9d76994b2",
+        "knownNativeDeviations": [
+          {
+            "case": 44,
+            "port": 1073872896,
+            "mask": 255,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 1431633920
+          },
+          {
+            "case": 45,
+            "port": 1073872896,
+            "mask": 65280,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 43690
+          },
+          {
+            "case": 46,
+            "port": 1073872896,
+            "mask": 65535,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 0
+          },
+          {
+            "case": 98,
+            "port": 1073872896,
+            "mask": 255,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 1431633920
+          },
+          {
+            "case": 99,
+            "port": 1073872896,
+            "mask": 65280,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 43690
+          },
+          {
+            "case": 100,
+            "port": 1073872896,
+            "mask": 65535,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 0
+          },
+          {
+            "case": 152,
+            "port": 1073873920,
+            "mask": 255,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 1431633920
+          },
+          {
+            "case": 153,
+            "port": 1073873920,
+            "mask": 65280,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 43690
+          },
+          {
+            "case": 154,
+            "port": 1073873920,
+            "mask": 65535,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 0
+          },
+          {
+            "case": 206,
+            "port": 1073873920,
+            "mask": 255,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 1431633920
+          },
+          {
+            "case": 207,
+            "port": 1073873920,
+            "mask": 65280,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 43690
+          },
+          {
+            "case": 208,
+            "port": 1073873920,
+            "mask": 65535,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 0
+          },
+          {
+            "case": 260,
+            "port": 1073874944,
+            "mask": 255,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 1431633920
+          },
+          {
+            "case": 261,
+            "port": 1073874944,
+            "mask": 65280,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 43690
+          },
+          {
+            "case": 262,
+            "port": 1073874944,
+            "mask": 65535,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 0
+          },
+          {
+            "case": 314,
+            "port": 1073874944,
+            "mask": 255,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 1431633920
+          },
+          {
+            "case": 315,
+            "port": 1073874944,
+            "mask": 65280,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 43690
+          },
+          {
+            "case": 316,
+            "port": 1073874944,
+            "mask": 65535,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 0
+          }
+        ],
+        "haltedBeforeMMIO": false
+      },
+      "native-O5-SSA": {
+        "binSha256": "765790bfc06da597d957708d8860668ac26aadc7160c686cafb9e33e4ce2a09f",
+        "flashBytes": 2304,
+        "staticRamBytes": 13072,
+        "compilerInputs": {
+          "mPARM.exe": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "Defs\\STM32F401RE.mlk": "8aeb2843ec84ddfcfc1dba7c4076081a6b7c74f08bf878a469688af787ce18e7",
+          "Defs\\STM32F401RE.mpas": "b5a43c885fbd109a7377ec4013cf33b816018c4c5dbaf36042f9d6e31dcaf7d9",
+          "Uses\\ST M4\\__Lib_Math.emcl": "3a1b6a559acb30f03db5920720384f2ef654b63e4e1c9bb3f3683e0045c3ffe1",
+          "Uses\\ST M4\\__Lib_MathDouble.emcl": "037a11d7ccb450eadca79beca77b1b4b9cf8899a88d160a9d6722ec368142619",
+          "Uses\\ST M4\\__Lib_Delays.emcl": "5b1ebb9000bcec4336ab4946a5b5adbad359836258da59163974a538ace64f40",
+          "Uses\\ST M4\\__Lib_System_4XX.emcl": "7ec3c160a1c57dc3dd136eeb1b12e11080def7b0af985ed2ac433a96d4556b22",
+          "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "8151b35bb9d62b5fd5f9799ad0c30eb33243ad00105bf6b03496d962bfae0e69",
+          "Uses\\ST M4\\__Lib_GPIO_32F4x1.emcl": "97df502f9b7250335dab2b545d9377238430292015fd9987f6e3bf60f08cdd66",
+          "Uses\\ST M4\\__Lib_Conversions.emcl": "0aa2dd63016b128bd9ef2ec673e926cbe2cd29477a6b6a372a53e996af5d1e53"
+        },
+        "execution": {
+          "instructions": 176151,
+          "observedStackBytes": 20
+        },
+        "caseCount": 324,
+        "observationCount": 3262,
+        "gpioEvents": 13800,
+        "gpioTraceSha256": "2fee52b68dea2ac59579daca45c8e33dd025fd679e5c8c9b096559a9d76994b2",
+        "knownNativeDeviations": [
+          {
+            "case": 44,
+            "port": 1073872896,
+            "mask": 255,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 1431633920
+          },
+          {
+            "case": 45,
+            "port": 1073872896,
+            "mask": 65280,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 43690
+          },
+          {
+            "case": 46,
+            "port": 1073872896,
+            "mask": 65535,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 0
+          },
+          {
+            "case": 98,
+            "port": 1073872896,
+            "mask": 255,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 1431633920
+          },
+          {
+            "case": 99,
+            "port": 1073872896,
+            "mask": 65280,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 43690
+          },
+          {
+            "case": 100,
+            "port": 1073872896,
+            "mask": 65535,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 0
+          },
+          {
+            "case": 152,
+            "port": 1073873920,
+            "mask": 255,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 1431633920
+          },
+          {
+            "case": 153,
+            "port": 1073873920,
+            "mask": 65280,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 43690
+          },
+          {
+            "case": 154,
+            "port": 1073873920,
+            "mask": 65535,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 0
+          },
+          {
+            "case": 206,
+            "port": 1073873920,
+            "mask": 255,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 1431633920
+          },
+          {
+            "case": 207,
+            "port": 1073873920,
+            "mask": 65280,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 43690
+          },
+          {
+            "case": 208,
+            "port": 1073873920,
+            "mask": 65535,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 0
+          },
+          {
+            "case": 260,
+            "port": 1073874944,
+            "mask": 255,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 1431633920
+          },
+          {
+            "case": 261,
+            "port": 1073874944,
+            "mask": 65280,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 43690
+          },
+          {
+            "case": 262,
+            "port": 1073874944,
+            "mask": 65535,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 0
+          },
+          {
+            "case": 314,
+            "port": 1073874944,
+            "mask": 255,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 1431633920
+          },
+          {
+            "case": 315,
+            "port": 1073874944,
+            "mask": 65280,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 43690
+          },
+          {
+            "case": 316,
+            "port": 1073874944,
+            "mask": 65535,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 0
+          }
+        ],
+        "haltedBeforeMMIO": false
+      },
+      "debug": {
+        "binSha256": "46df7cefe46d3d24b314f744594857dc17cb9c6101ea7373259d98ddb130907a",
+        "flashBytes": 2417,
+        "staticRamBytes": 13236,
+        "execution": {
+          "instructions": 370694,
+          "observedStackBytes": 268
+        },
+        "caseCount": 324,
+        "observationCount": 3262,
+        "gpioEvents": 11412,
+        "gpioTraceSha256": "e69d0008904f084105b34110fc1ac9c53427625a9be6c29d43d0c89690d5c45c",
+        "knownNativeDeviations": [],
+        "haltedBeforeMMIO": false
+      },
+      "release": {
+        "binSha256": "41f21fa74f9d03686f07854b00bcc129fb0d3ce6d7404c261dd2ba30fdbd26a3",
+        "flashBytes": 1821,
+        "staticRamBytes": 13220,
+        "execution": {
+          "instructions": 231355,
+          "observedStackBytes": 80
+        },
+        "caseCount": 324,
+        "observationCount": 3262,
+        "gpioEvents": 11412,
+        "gpioTraceSha256": "e69d0008904f084105b34110fc1ac9c53427625a9be6c29d43d0c89690d5c45c",
+        "knownNativeDeviations": [],
+        "haltedBeforeMMIO": false
+      },
+      "negative": [
+        {
+          "port": 0,
+          "mask": 1,
+          "operation": "Input",
+          "profile": "debug",
+          "binSha256": "63140f588405b9e4ec955633350b03078774bb6a078cf434e87e3ceb5242abcd",
+          "execution": {
+            "instructions": 874,
+            "observedStackBytes": 220
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 0,
+          "mask": 1,
+          "operation": "Input",
+          "profile": "release",
+          "binSha256": "b2e6ff929979e7968b932e5bfe3a98f4d031bec31b0aee4fe3cfec02ff9ee5f6",
+          "execution": {
+            "instructions": 836,
+            "observedStackBytes": 56
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 0,
+          "mask": 1,
+          "operation": "Output",
+          "profile": "debug",
+          "binSha256": "ed8f3316cc0e6755abd54021b5d5ff269fe8a176519cae24f9b87538a066c956",
+          "execution": {
+            "instructions": 874,
+            "observedStackBytes": 220
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 0,
+          "mask": 1,
+          "operation": "Output",
+          "profile": "release",
+          "binSha256": "2d89ebca8a14015305775da433bd132bd6aa5acb8740b48a4ef986c7b4af1987",
+          "execution": {
+            "instructions": 836,
+            "observedStackBytes": 56
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 1073872897,
+          "mask": 1,
+          "operation": "Input",
+          "profile": "debug",
+          "binSha256": "9ee953533f1ac059cae9074d6c4e8f8ec1a588007bdda07d4b6cc08e840ae4ec",
+          "execution": {
+            "instructions": 882,
+            "observedStackBytes": 220
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 1073872897,
+          "mask": 1,
+          "operation": "Input",
+          "profile": "release",
+          "binSha256": "315886834ddd4ebf7337e350e7d8324b6973df0e7169ae49acde38d86c8036a9",
+          "execution": {
+            "instructions": 844,
+            "observedStackBytes": 56
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 1073872897,
+          "mask": 1,
+          "operation": "Output",
+          "profile": "debug",
+          "binSha256": "91255fa14a75d0d94f8f677d86d44734fc090f9fb25a282ecc83ee9d42e7fa87",
+          "execution": {
+            "instructions": 882,
+            "observedStackBytes": 220
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 1073872897,
+          "mask": 1,
+          "operation": "Output",
+          "profile": "release",
+          "binSha256": "0dc1320c9ee647345d01df9d9c05242dfaa0a4a2df2ba237e39eb6030438a361",
+          "execution": {
+            "instructions": 844,
+            "observedStackBytes": 56
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 1073872916,
+          "mask": 1,
+          "operation": "Input",
+          "profile": "debug",
+          "binSha256": "5c807c495e36252ea4b5f49100bb0e216cb5e3dd4a9fda7d60b6dd0b74f5b498",
+          "execution": {
+            "instructions": 882,
+            "observedStackBytes": 220
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 1073872916,
+          "mask": 1,
+          "operation": "Input",
+          "profile": "release",
+          "binSha256": "e90eaf47cf719112cb13cdcea4ecd6c1bfe10e102e021d9abfff27e8fd8d6eae",
+          "execution": {
+            "instructions": 844,
+            "observedStackBytes": 56
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 1073872916,
+          "mask": 1,
+          "operation": "Output",
+          "profile": "debug",
+          "binSha256": "3dd81c61e35577cef20f84f1e7ae37657aaf3e226036e04aa09cc690b6af38c9",
+          "execution": {
+            "instructions": 882,
+            "observedStackBytes": 220
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 1073872916,
+          "mask": 1,
+          "operation": "Output",
+          "profile": "release",
+          "binSha256": "69f3fd05d1911c949cd092d5143d8c893ae42f0cd5b43c5be0a2a95b44b168a9",
+          "execution": {
+            "instructions": 844,
+            "observedStackBytes": 56
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 1073875968,
+          "mask": 1,
+          "operation": "Input",
+          "profile": "debug",
+          "binSha256": "502dfd3a820b9c395c410b5398bdd973ea8e8972b594bab1a9285741cbc57e4a",
+          "execution": {
+            "instructions": 882,
+            "observedStackBytes": 220
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 1073875968,
+          "mask": 1,
+          "operation": "Input",
+          "profile": "release",
+          "binSha256": "0a07e05479f5cd48583ee34d38399f27ab5238c45a41f71cbbbe063ea1531f88",
+          "execution": {
+            "instructions": 844,
+            "observedStackBytes": 56
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 1073875968,
+          "mask": 1,
+          "operation": "Output",
+          "profile": "debug",
+          "binSha256": "7e7abfd2045733693932445f078ea5f22e494167092a40c0ed4f7e529e5ec714",
+          "execution": {
+            "instructions": 882,
+            "observedStackBytes": 220
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 1073875968,
+          "mask": 1,
+          "operation": "Output",
+          "profile": "release",
+          "binSha256": "3e437bcbe72e7bf6936dad608ade5fdc10446bf4274a6b24e2842b33ffbcda08",
+          "execution": {
+            "instructions": 844,
+            "observedStackBytes": 56
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 1073741824,
+          "mask": 1,
+          "operation": "Input",
+          "profile": "debug",
+          "binSha256": "8ba94338a3ccbdbaf30396df0bd0cce2fbb3330219b9839669582a2e9bf7f389",
+          "execution": {
+            "instructions": 874,
+            "observedStackBytes": 220
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 1073741824,
+          "mask": 1,
+          "operation": "Input",
+          "profile": "release",
+          "binSha256": "79f7c0a1f89d3800a3873fad7571c3f6d7812a8abccd606b9d247777be55e3a7",
+          "execution": {
+            "instructions": 836,
+            "observedStackBytes": 56
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 1073741824,
+          "mask": 1,
+          "operation": "Output",
+          "profile": "debug",
+          "binSha256": "0e7c1f55658ac1df533e57d497aeef4716b4709300de528eef6d0d2f4d1c0256",
+          "execution": {
+            "instructions": 874,
+            "observedStackBytes": 220
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 1073741824,
+          "mask": 1,
+          "operation": "Output",
+          "profile": "release",
+          "binSha256": "7459c470b65b2da5dba3f392720cfbd2633d88e33c367a87a72c2e546d2328be",
+          "execution": {
+            "instructions": 836,
+            "observedStackBytes": 56
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 1073872896,
+          "mask": 65536,
+          "operation": "Input",
+          "profile": "debug",
+          "binSha256": "fc3f8d8d06619e36d19a0023cfb16ac0f1a524c1c9565e0ac55875236b815860",
+          "execution": {
+            "instructions": 884,
+            "observedStackBytes": 220
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 1073872896,
+          "mask": 65536,
+          "operation": "Input",
+          "profile": "release",
+          "binSha256": "9aa43382fe7fca8f49d95816fb75e3aac355320360854f318e5ce1228e63a2f2",
+          "execution": {
+            "instructions": 844,
+            "observedStackBytes": 56
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 1073872896,
+          "mask": 65536,
+          "operation": "Output",
+          "profile": "debug",
+          "binSha256": "4be6e8e1c63235c7d78500852940695dbe9ebf354201ce7079f39695ed3fc812",
+          "execution": {
+            "instructions": 884,
+            "observedStackBytes": 220
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 1073872896,
+          "mask": 65536,
+          "operation": "Output",
+          "profile": "release",
+          "binSha256": "a542be3d8ff18a8b7d90b03097fea354c4923c9a721ab34d502757fb89e260da",
+          "execution": {
+            "instructions": 844,
+            "observedStackBytes": 56
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 1073872896,
+          "mask": 4294901760,
+          "operation": "Input",
+          "profile": "debug",
+          "binSha256": "3e56a4f9a87d838d70f627639b7f3b2adf154f2d259ae1f1e64db550dc8edceb",
+          "execution": {
+            "instructions": 884,
+            "observedStackBytes": 220
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 1073872896,
+          "mask": 4294901760,
+          "operation": "Input",
+          "profile": "release",
+          "binSha256": "18f24400fb33ef370a7066441abf9a05fc6bd38769163dc99b6ac1925e5d69c6",
+          "execution": {
+            "instructions": 844,
+            "observedStackBytes": 56
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 1073872896,
+          "mask": 4294901760,
+          "operation": "Output",
+          "profile": "debug",
+          "binSha256": "cfd9ddc098830e1ee5fcdadfcc746df6eecfd405ab85f36a17b63ea827e42a66",
+          "execution": {
+            "instructions": 884,
+            "observedStackBytes": 220
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 1073872896,
+          "mask": 4294901760,
+          "operation": "Output",
+          "profile": "release",
+          "binSha256": "f9ee632bc185d9aa50a73db02456072d5c34578a8a39ec18e4dd7cf2ae3ce396",
+          "execution": {
+            "instructions": 844,
+            "observedStackBytes": 56
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 1073872896,
+          "mask": 4294967295,
+          "operation": "Input",
+          "profile": "debug",
+          "binSha256": "c5818bfa55ee237003e3170861cd4ac1798987eb2022a6da65b779c02128a60e",
+          "execution": {
+            "instructions": 884,
+            "observedStackBytes": 220
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 1073872896,
+          "mask": 4294967295,
+          "operation": "Input",
+          "profile": "release",
+          "binSha256": "7a64b5617667f89fcd380816cfb3bae740a4e6cd524115eeb9ef46316b48e42a",
+          "execution": {
+            "instructions": 844,
+            "observedStackBytes": 56
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 1073872896,
+          "mask": 4294967295,
+          "operation": "Output",
+          "profile": "debug",
+          "binSha256": "553597d7d5908b8b103f6d8849468603c4f6156f6f08ce3235cf485f9fac42a2",
+          "execution": {
+            "instructions": 884,
+            "observedStackBytes": 220
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        },
+        {
+          "port": 1073872896,
+          "mask": 4294967295,
+          "operation": "Output",
+          "profile": "release",
+          "binSha256": "c4e11666411e8232e4328dffd6ddff1d6c4c286f98d22f2d0abac8d7948d6304",
+          "execution": {
+            "instructions": 844,
+            "observedStackBytes": 56
+          },
+          "caseCount": 0,
+          "observationCount": 2,
+          "gpioEvents": 0,
+          "gpioTraceSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": true
+        }
+      ]
+    }
+  },
+  "caseCount": 324,
+  "pinMasks": [
+    0,
+    1,
+    2,
+    4,
+    8,
+    16,
+    32,
+    64,
+    128,
+    256,
+    512,
+    1024,
+    2048,
+    4096,
+    8192,
+    16384,
+    32768,
+    255,
+    65280,
+    65535,
+    3,
+    2052,
+    257,
+    21845,
+    43690,
+    32767,
+    65534
+  ],
+  "sources": {
+    "stReference": "https://www.st.com/resource/en/reference_manual/rm0368-stm32f401xbc-and-stm32f401xde-advanced-armbased-32bit-mcus-stmicroelectronics.pdf",
+    "stReadback": "https://raw.githubusercontent.com/STMicroelectronics/stm32f4xx-hal-driver/master/Inc/stm32f4xx_hal_rcc.h",
+    "mikroInterface": "https://download.mikroe.com/documents/compilers/mikropascal/arm/help/gpio_library.htm"
+  },
+  "scope": "Explicit own Pascal unit for F401 A/B/C only, not automatic legacy library replacement. Uniform floating configuration fixes native bulk-mask pull omission. Register states and bus invariants, not electrical/peripheral timing or IRQ concurrency.",
+  "wrongTargets": [
+    {
+      "target": "STM32G030F6",
+      "profile": "debug",
+      "rejected": true
+    },
+    {
+      "target": "STM32G030F6",
+      "profile": "release",
+      "rejected": true
+    },
+    {
+      "target": "STM32F767ZI",
+      "profile": "debug",
+      "rejected": true
+    },
+    {
+      "target": "STM32F767ZI",
+      "profile": "release",
+      "rejected": true
+    },
+    {
+      "target": "STM32H743VI",
+      "profile": "debug",
+      "rejected": true
+    },
+    {
+      "target": "STM32H743VI",
+      "profile": "release",
+      "rejected": true
+    }
+  ]
+}

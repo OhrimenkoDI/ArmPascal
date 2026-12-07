@@ -1862,3 +1862,44 @@ Keep-awake PID2412 подтверждён, pulse свежий, прежний с
 install/add_controls/add_o4/add_constants/document/finalize НЕ повторять.
 Следующий приоритет: собственные библиотечные unit и проверка констант F401
 по ST, затем прерывания/связка полного проекта; не маскировать пробелы заглушками.
+
+## 2026-12-07T13:24:50.655006+00:00 — Собственный GPIO-unit F401
+
+libraries/stm32/MikroGPIOF401.pas реализует GPIO_Digital_Input/Output,
+GPIOA/B/C_BASE и19 масок, target CC/RC/RE. FPC-unit подключается явно
+через unitPaths/uses, НЕ автоматическая подмена legacy-library в apc.build.
+Port=Pointer, PinMask=LongWord; точные A/B/C, mask<=FFFF проверяются до MMIO.
+Halt205 для неверных данных; compile-time guard другого CPU.
+Input MODER0/PUPDR0, Output MODER1/OTYPER0/OSPEEDR3/PUPDR0.
+Clock RMW+readback, только32bitLDR/STR. Оригиналы и общая семантика не менялись.
+
+LST привёл к воспроизведённому native-дефекту: быстрые LOW/HIGH/ALL ветви
+пропускают PUPDR, остальные очищают выбранные поля. Для Input справка
+MikroE явно обещает PULL_NO. CC/RC/RE default/O4+SSA/O5+SSA:18 расхождений
+в каждом из9 native-образов,162 суммарно. Собственный unit исправляет
+поведение при явном подключении; будущая автоматическая замена требует
+политики миграции, отмечено SD19/BUG05. В тесте legacy-модель отдельно
+от правильного reference, не называть все native результаты правильными.
+
+run_gpio_library:27 масок,3 порта,2 режима,2 исходных состояния=324 вызова;
+ещё22 публичных адреса/маски проверены независимо.15 основных образов,
+48 930 значений,4 860 вызовов.96 отрицательных ARM-образов Halt до любых
+GPIO/RCC-доступов и6 compile failures G030/F767/H743. Итого111 исполнений.
+Проверяются каждая ширина/адрес/чужие поля промежуточных записей, конечные
+регистры и RCC readback. Трассы вbuild, SHA вJSON. Нативный LST/компилятор/
+Defs/emcl использованы только копиями; публичные ST/MikroE источники вdocs.
+
+Сравнение whole-probe O4+SSA/Release: BIN2304/1821; инструкции176151/231355,
+стек20/80 (все3 F401). Это разная работа с проверками/readback/исправленным
+PUPDR и без native fast paths, не чистая скорость одинакового ядра, не время.
+Phase в отрицательном Release-примере удалялся оптимизатором — исправлен
+наблюдатель; производственный unit не менялся. Финальный полный прогон прошёл.
+
+Документы GPIO_LIBRARY,SEMANTIC_DECISIONS,LISTING_LIBRARY_NOTES,README,
+COMPARISON обновлены. Основной frontend не менялся: последняя матрица76/231,
+GozStend6/12, uHX711 accepted source, не полная сборка. Следующий шаг:
+явный выбор своих библиотек при legacy-сборке с проверкой конфликтов имён,
+затем прерывания/регистры/DMA/UART и связывание F401. GPIO_Config/AF ещё нет.
+Keep-awake PID2412 активен до14:00UTC; платы/remote не трогались.
+Staging STM32G/tmp/gpio-library применён; refine/fix_observer/public_contract/
+document НЕ повторять. Авторитетные исходники/отчёт находятся в ArmPascal.

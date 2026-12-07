@@ -2,8 +2,8 @@
 
 **Промежуточный проверенный результат. Разработка совместимости продолжается.**
 
-Обновлено: 2026-12-07T13:15:01+00:00.
-Git на момент формирования: `e6ca4d3f6fd30cf4591fb217a3b301938ebc392c`.
+Обновлено: 2026-12-07T13:24:50+00:00.
+Git на момент формирования: `a4ec053383225a726fbdc0f5f86884682f215641`.
 
 Проверены вычислительные пробы на шести CPU. Восемь старых проектов сохранены
 в побайтовых копиях; их полная совместимость пока не достигнута. Ни один
@@ -1020,6 +1020,14 @@ AND/OR/XOR явных сравнений: полное вычисление, п�
 Глобальный режим Boolean не изменён; raw Boolean-переменные и вызовы ещё не поддержаны.
 Данные и размеры: [BIT_CONDITIONS.md](../docs/BIT_CONDITIONS.md), [bit-condition-tests.json](bit-condition-tests.json).
 
+## Собственные GPIO_Digital_Input/Output для F401
+
+Явно подключаемый MikroGPIOF401 для A/B/C, без бинарной зависимости от .emcl.
+15 основных образов ×324 вызова, 96 отрицательных исполнений, 6 отказов другого CPU.
+Native LOW/HIGH/ALL сохраняет PUPDR:162 воспроизведения в9 образах; own применяет единый контракт.
+Автоматический импорт в legacy-проекты ещё не подключён; полного F401 это не завершает.
+Размеры и ограничения: [GPIO_LIBRARY.md](../docs/GPIO_LIBRARY.md), [gpio-library-tests.json](gpio-library-tests.json).
+
 ## Воспроизведение и исходные данные
 
 ```bat
@@ -1076,6 +1084,7 @@ python tests\run_sbits.py
 python tests\run_sbit_shift.py
 python tests\run_ram_bits.py
 python tests\run_bit_conditions.py
+python tests\run_gpio_library.py
 python tests\investigate_ram_parameter.py
 python tools\render_comparison.py
 ```

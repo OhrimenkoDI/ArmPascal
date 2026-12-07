@@ -1,0 +1,54 @@
+program NativeGPIOProbe;
+type TProbePort=^dword;
+const Masks:array[0..26]of word=($0,$1,$2,$4,$8,$10,$20,$40,$80,$100,$200,$400,$800,$1000,$2000,$4000,$8000,$FF,$FF00,$FFFF,$3,$804,$101,$5555,$AAAA,$7FFF,$FFFE);
+var Results:array[0..3262]of dword;Phase:dword;
+PortIndex,Operation,SeedIndex,MaskIndex,ResultIndex:word;PinMask:word;Address:dword;
+procedure SetPhase(Value:dword);begin Phase:=Value;end;
+function ProbeRead(Value:dword):dword;begin Result:=TProbePort(Value)^;end;
+begin
+Phase:=0;ResultIndex:=22;
+Results[0]:=dword(@GPIOA_BASE);
+Results[1]:=dword(@GPIOB_BASE);
+Results[2]:=dword(@GPIOC_BASE);
+Results[3]:=_GPIO_PINMASK_0;
+Results[4]:=_GPIO_PINMASK_1;
+Results[5]:=_GPIO_PINMASK_2;
+Results[6]:=_GPIO_PINMASK_3;
+Results[7]:=_GPIO_PINMASK_4;
+Results[8]:=_GPIO_PINMASK_5;
+Results[9]:=_GPIO_PINMASK_6;
+Results[10]:=_GPIO_PINMASK_7;
+Results[11]:=_GPIO_PINMASK_8;
+Results[12]:=_GPIO_PINMASK_9;
+Results[13]:=_GPIO_PINMASK_10;
+Results[14]:=_GPIO_PINMASK_11;
+Results[15]:=_GPIO_PINMASK_12;
+Results[16]:=_GPIO_PINMASK_13;
+Results[17]:=_GPIO_PINMASK_14;
+Results[18]:=_GPIO_PINMASK_15;
+Results[19]:=_GPIO_PINMASK_LOW;
+Results[20]:=_GPIO_PINMASK_HIGH;
+Results[21]:=_GPIO_PINMASK_ALL;
+for PortIndex:=0 to 2 do begin
+  Address:=$40020000+dword(PortIndex)*$400;
+  for Operation:=0 to 1 do
+    for SeedIndex:=0 to 1 do
+      for MaskIndex:=0 to 26 do begin
+        PinMask:=Masks[MaskIndex];SetPhase(Phase+1);
+        if Operation=0 then GPIO_Digital_Input(TProbePort(Address),PinMask)
+        else GPIO_Digital_Output(TProbePort(Address),PinMask);
+        Results[ResultIndex]:=ProbeRead($40023830);
+Results[ResultIndex+1]:=ProbeRead(Address+0);
+Results[ResultIndex+2]:=ProbeRead(Address+4);
+Results[ResultIndex+3]:=ProbeRead(Address+8);
+Results[ResultIndex+4]:=ProbeRead(Address+12);
+Results[ResultIndex+5]:=ProbeRead(Address+16);
+Results[ResultIndex+6]:=ProbeRead(Address+20);
+Results[ResultIndex+7]:=ProbeRead(Address+28);
+Results[ResultIndex+8]:=ProbeRead(Address+32);
+Results[ResultIndex+9]:=ProbeRead(Address+36);
+        ResultIndex:=ResultIndex+10;
+      end;
+end;
+Results[3262]:=$600D0076;while true do;
+end.

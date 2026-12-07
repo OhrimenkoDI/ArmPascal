@@ -959,6 +959,17 @@ def main():
                   '12 672 значения, 20 304 GPIO-события; результаты проверяет независимая модель.',
                   'Глобальный режим Boolean не изменён; raw Boolean-переменные и вызовы ещё не поддержаны.',
                   'Данные и размеры: [BIT_CONDITIONS.md](../docs/BIT_CONDITIONS.md), [bit-condition-tests.json](bit-condition-tests.json).']
+    if (ROOT/'reports/gpio-library-tests.json').exists():
+        library=read('gpio-library-tests.json')
+        for name,digest in library['sourceHashes'].items():
+            assert digest==hashlib.sha256((ROOT/name).read_bytes()).hexdigest(), 'GPIO library report is stale: '+name
+        assert library['fpcSha256']==hashlib.sha256((ROOT/'fpc-arm/source/compiler/ppcrossarm.exe').read_bytes()).hexdigest()
+        lines += ['', '## Собственные GPIO_Digital_Input/Output для F401', '',
+                  'Явно подключаемый MikroGPIOF401 для A/B/C, без бинарной зависимости от .emcl.',
+                  '15 основных образов ×324 вызова, 96 отрицательных исполнений, 6 отказов другого CPU.',
+                  'Native LOW/HIGH/ALL сохраняет PUPDR:162 воспроизведения в9 образах; own применяет единый контракт.',
+                  'Автоматический импорт в legacy-проекты ещё не подключён; полного F401 это не завершает.',
+                  'Размеры и ограничения: [GPIO_LIBRARY.md](../docs/GPIO_LIBRARY.md), [gpio-library-tests.json](gpio-library-tests.json).']
     lines+=['','## Воспроизведение и исходные данные','',
             '```bat',
             'python tools\\build_test_emulator.py',
@@ -1014,6 +1025,7 @@ def main():
             'python tests\\run_sbit_shift.py',
             'python tests\\run_ram_bits.py',
             'python tests\\run_bit_conditions.py',
+            'python tests\\run_gpio_library.py',
             'python tests\\investigate_ram_parameter.py',
             'python tools\\render_comparison.py',
             '```','',
