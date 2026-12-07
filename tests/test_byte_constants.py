@@ -1,0 +1,45 @@
+import unittest
+from compat.frontend import translate,CompatibilityError,original_location
+from test_string_imports import convert
+
+
+class ByteConstantTests(unittest.TestCase):
+    def test_exact_bytes_comments_and_maps(self):
+        src="program P;const Cap=4;Packet:array[2..Cap+1]of byte=('A', {keep} #0,0xFF,',');\nbegin Missing:=Packet[2];end."
+        code,mapping=translate(src,'probe')
+        for value in (65,0,44):self.assertIn('System.Byte('+str(value)+')',code)
+        self.assertIn('{keep}',code);self.assertIn('$FF',code)
+        line=next(i for i,s in enumerate(code.splitlines(),1) if 'Missing' in s)
+        self.assertEqual(original_location(mapping,line,code.splitlines()[line-1].index('Missing')+1),(2,7))
+
+    def test_unit_public_private_and_known_imports(self):
+        for src in ["unit U;const B:array[0..0]of byte=('A');implementation end.",
+                    "unit U;procedure Run;implementation const B:array[0..0]of byte=('A');procedure Run;begin end;end."]:
+            self.assertIn('System.Byte(65)',translate(src,'probe')[0])
+        self.assertIn('System.Byte(65)',convert("program P;uses Store;const B:array[0..0]of byte=('A');begin end.",'unit Store;var X:word;implementation end.')[0])
+
+    def test_invalid_values_counts_and_unverified_forms(self):
+        for declaration in [
+            "B:array[0..1]of byte=('A');", "B:array[0..0]of byte=('A','B');",
+            "B:array[0..0]of byte=('AB');", "B:array[0..0]of byte=('');",
+            "B:array[0..0]of byte=('я');", "B:array[0..0]of byte=('''');",
+            "B:array[0..0]of byte=(#256);", "B:array[0..0]of byte=(#01);",
+            "B:array[0..0]of byte=(#$41);", "B:array[0..0]of byte=('A'+1);",
+            "B:array[0..0]of byte=('A',);", "B:array[0..1]of byte=('A',256);",
+            "B:array[-1..-1]of byte=('A');", "B:array[1]of byte=('A');",
+            "B:array[0..0]of word=('A');", "B:array[0..0]of byte=(('A'));",
+        ]:
+            with self.subTest(declaration=declaration),self.assertRaises(CompatibilityError):
+                translate('program P;const '+declaration+'begin end.','probe')
+        for source in [
+            "program P;procedure Run;const B:array[0..0]of byte=('A');begin end;begin end.",
+            "program P;var B:array[0..0]of byte=('A');begin end.",
+            "program P;type Byte=word;const B:array[0..0]of byte=('A');begin end.",
+            "program P;uses Unknown;const B:array[0..0]of byte=('A');begin end.",
+        ]:
+            with self.subTest(source=source),self.assertRaises(CompatibilityError):translate(source,'probe')
+        with self.assertRaises(CompatibilityError):
+            convert("program P;uses Store;const B:array[0..0]of byte=('A');begin end.",'unit Store;type Byte=word;implementation end.')
+
+
+if __name__=='__main__':unittest.main()

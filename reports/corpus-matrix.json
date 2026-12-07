@@ -1763,10 +1763,10 @@
                 "MP003": 54
               },
               "frontend": "rejected",
-              "code": "MP001",
-              "line": 28,
-              "column": 41,
-              "diagnostic": "<snapshot>\\Dev1585.mpas(28,41) Error: MP001: Literal/character encoding semantics are not implemented"
+              "code": "MP007",
+              "line": 59,
+              "column": 3,
+              "diagnostic": "<snapshot>\\Dev1585.mpas(59,3) Error: MP007: Use the legacy Real type; Single is not enabled in the compatibility dialect"
             },
             {
               "path": "F401.mpas",
@@ -2071,8 +2071,7 @@
           "frontendAccepted": 3,
           "firstDiagnosticCounts": {
             "MP004": 3,
-            "MP007": 1,
-            "MP001": 1,
+            "MP007": 2,
             "MP003": 3,
             "MP016": 1
           }
@@ -6366,9 +6365,9 @@
               },
               "frontend": "rejected",
               "code": "MP001",
-              "line": 68,
-              "column": 5,
-              "diagnostic": "<snapshot>\\USB\\uUSBDescCDC.mpas(68,5) Error: MP001: Literal/character encoding semantics are not implemented"
+              "line": 66,
+              "column": 24,
+              "diagnostic": "<snapshot>\\USB\\uUSBDescCDC.mpas(66,24) Error: MP001: Byte array constant requires a bounded nonnegative explicit range: '..' is not in list"
             },
             {
               "path": "uSystemInit.mpas",

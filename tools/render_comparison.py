@@ -692,7 +692,7 @@ def main():
             n=row['native'];f=row['profiles']['release']
             lines.append(f"| {name} | {n['flashBytes']} / {n['staticRamBytes']} | {f['flashBytes']} / {f['staticRamBytes']} |")
         lines += ['', 'Размеры в байтах включают startup и тестовую обвязку, не полный Dev1585.',
-                  'Настоящий Dev1585 теперь останавливается на строке479: Char-элемент',
+                  'На этапе импортов Dev1585 останавливался на строке479: Char-элемент',
                   'UART-буфера передавался процедуре с Byte-параметром; этот этап закрыт ниже.',
                   'Данные: [string-import-tests.json](string-import-tests.json).',
                   'Методика: [STRING_IMPORTS.md](../docs/STRING_IMPORTS.md).']
@@ -707,9 +707,23 @@ def main():
                   'F401RC program Flash/RAM: mikroPascal784/3088, Release897/3196;',
                   'unit:896/6166 и977/6288. Это тестовые программы, не полный F401.',
                   'В Dev1585 снят отказ479; следующий проход обнаружил MP001на28:',
-                  'символы в константных Byte-массивах. Полной сборки пока нет.',
+                  'символы в константных Byte-массивах; этот барьер закрыт следующим этапом.',
                   'Данные: [char-call-tests.json](char-call-tests.json).',
                   'Границы: [CHAR_ARGUMENTS.md](../docs/CHAR_ARGUMENTS.md).']
+    if (ROOT/'reports/byte-constant-tests.json').exists():
+        packets=read('byte-constant-tests.json')
+        assert packets['status']=='passed'
+        for name,digest in packets['sourceHashes'].items():
+            assert digest==hashlib.sha256((ROOT/name).read_bytes()).hexdigest(), 'Byte constant report is stale: '+name
+        lines += ['', '## Символы в константных Byte-массивах', '',
+                  '17 неизменённых объявлений cFUN из Dev1585; все256 коды и94 ASCII-символа.',
+                  '12 native +24 FPC D/R сборки,27 612 совпадений и684 проверки Flash.',
+                  'F401RC program Flash/RAM: mikroPascal4304/3156, Release3485/3256;',
+                  'unit4416/6306 и4917/6420. Это пробы, не полное приложение.',
+                  'Многоcимвольный literal удаляет старый маркер сборки; запись const отвергнута.',
+                  'Следующий отказ Dev1585: Single=Real на59. uHX711:LongIntToHex на175.',
+                  'Данные: [byte-constant-tests.json](byte-constant-tests.json).',
+                  'Границы: [BYTE_CONSTANTS.md](../docs/BYTE_CONSTANTS.md).']
     lines+=['','## Воспроизведение и исходные данные','',
             '```bat',
             'python tools\\build_test_emulator.py',

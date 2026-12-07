@@ -1318,3 +1318,36 @@ run_string_constants,run_variant_strings,run_string_imports,run_usb_queue
 
 KeepawakePID2412 подтверждён активным, срок14:00UTC/17:00МСК прежний.
 Staging STM32G/tmp/char-call-stage. Git только локальный.
+
+## Символы в Byte-константах: завершённый этап — 2026-12-07T09:05:53+00:00
+
+compat/byte_constants.py и вызов изfrontend: прямые module const
+array[L..H]ofByte с ASCII literal и #0..#255. Точный count,capacity1..65534,
+неотрицательные границы CapacityConstants, проверка shadowed/unknownByte.
+Program,publicunit и началоimplementation; local/aliases/variableinitializers/
+expressions/multichar/nonASCII/apostrophe/hexcode не угадываются, MP001.
+Замена literal на System.Byte с сохранением comments/sourcecoordinates;
+данные const воFlash, FPCJ- запрещает прямую запись.
+
+tests/run_byte_constants.py:17 неизменённых cFUN из Dev1585,
+SHA2054b5bf4c05695bb17280bca721226f16cbc47ce39bdfb3df2864cad4e4e1e6,
+256 #codes +94 printableASCII (безапострофа), включая punctuation.
+Program/privateunit,6CPU:12native+24FPC D/R,767obs=27612 совпадений,
+19Flashaddresses×36=684 дополнительных диапазонов/rawBINпроверок.
+Многоcимвольный литералMP001строка2 удаляет прежний build-result;
+прямая записьconst отвергнутаFPC с исходной диагностикой.
+F401RC program nativeFlash/RAM4304/3156,Release3485/3256;
+unit4416/6306 и4917/6420. HardwareTested false, не полныйF401.
+
+3группы unit tests, общийнабор137. Последовательно run_compat,
+run_byte_constants,run_char_calls,run_variant_strings,run_string_imports,
+run_callback_units,run_usb_queue. SHA обновлены реальными запусками.
+Corpus снимкиSHAпроверены,74/231 unchanged. Теперь Dev1585 MP007на59:
+Single=Real (резервнаяверсияаналогично36), uHX711 ещё MP016на175:
+LongIntToHex. Следующее: LongIntToHex с signed32 boundaryoracle;
+затем scope-aware aliasesSingle=Real/SmallInt=integer. Далееsbit/at,
+iv/ics,external,библиотеки,связиF401.mpas безuses. Полнойсборкинeт.
+
+Предыдущий этап Charcall закоммичен20d44dd. Оригиналы,платы,Gitremote
+не менялись. KeepawakePID2412 active до14:00UTC; automationACTIVE
+с тем же сроком17:00МСК. Staging STM32G/tmp/byte-constant-stage.
