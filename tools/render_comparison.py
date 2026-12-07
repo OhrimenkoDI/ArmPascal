@@ -172,6 +172,39 @@ def main():
         for name,row in direct['targets'].items():
             r=row['profiles']['release']
             lines.append(f"| {name} | {row['nativeFlashBytes']} / {row['nativeStaticRamBytes']} | {r['flashBytes']} / {r['staticRamBytes']} / {r['execution']['observedStackBytes']} |")
+    word_path=ROOT/'reports/word-format-comparison.json'
+    if word_path.exists():
+        word=read('word-format-comparison.json')
+        deployed=read('word-format-production.json')
+        assert deployed['comparisonSha256']==hashlib.sha256(word_path.read_bytes()).hexdigest()
+        assert deployed['runtimeSha256']==hashlib.sha256((ROOT/'compat/runtime/MikroStrings.pas').read_bytes()).hexdigest(),'Word formatting runtime changed; revalidate production'
+        lines+=['','## WordToStr: проверка диапазона и оптимизация','',
+                'Во всех 30 сборках проверены 65 536 значений Word: 6 нативных сборок и',
+                'два алгоритма ARM Pascal × Debug/Release × 6 CPU. FNV32 всего потока',
+                'сравнен с независимым Python-эталоном; хвост выходного буфера сохранён.',
+                'Обычные сборки с внедрённым алгоритмом побайтово совпадают с проверенными.',
+                'Значения 0,1,9,10,99,100,999,1000,9999,10000,65535 подаются при исполнении.',
+                'Инструкции суммируются только внутри 11 вызовов преобразования; startup,',
+                'хеширование и вызывающий BL исключены. Это не такты и не время на плате.',
+                'MikroPascal использует базовые флаги, без отдельного поиска O/SSA для этой пробы.',
+                'Flash и RAM относятся ко всей небольшой программе; стек — только процедуре',
+                'и её вложенным вызовам, наблюдённый на указанной выборке.','',
+                '| CPU | Mikro Flash / RAM / инструкции / стек | ARM до: Flash / RAM / инструкции / стек | ARM теперь: Flash / RAM / инструкции / стек |',
+                '|---|---:|---:|---:|']
+        for name,row in word['targets'].items():
+            cells=[]
+            for entry in [row['native'],row['variants']['division-release'],row['variants']['reciprocal-release']]:
+                counters=entry['sample']['counters']
+                cells.append(f"{entry['flashBytes']} / {entry['staticRamBytes']} / {counters['instructions']} / {counters['observedStackBytes']}")
+            lines.append('| '+name+' | '+' | '.join(cells)+' |')
+        lines+=['',
+                'Внедрён точный для Word алгоритм: q=(LongWord(value)*52429) shr 19,',
+                'остаток=value-q*10. Произведение помещается в 32 бита. На G030 это',
+                'устраняет вызовы программного деления: Flash −2148 байт, RAM −372 байта,',
+                'инструкций на выборке −89,2% относительно предыдущей реализации.',
+                'На M4/M7 инструкций −3,6%, но Flash и наблюдаемый стек +4 байта.',
+                'Нативная библиотека M4/M7 остаётся меньше и требует меньше инструкций.',
+                'Проверка ёмкости перед записью сохранена: переполнение завершается Halt(201).']
     lines+=['','## Воспроизведение и исходные данные','',
             '```bat',
             'python tools\\build_test_emulator.py',
@@ -180,6 +213,8 @@ def main():
             'python tests\\compare_sizes.py',
             'python tests\\compare_speed.py',
             'python tests\\compare_native_optimization.py',
+            'python tests\\compare_word_format.py',
+            'python tests\\verify_word_format.py',
             'python tools\\render_comparison.py',
             '```','',
             '- [Все CPU, размеры и вычислительные измерения](target-comparison.json)',
@@ -198,6 +233,8 @@ def main():
             '- [Конкатенация переменных и проверки границ](variable-concat-tests.json)',
             '- [Нативный сбой безразмерной конкатенации](concat-alias-investigation.json)',
             '- [Прямые Char-буферы и WordToStr/Ltrim](direct-char-buffer-tests.json)',
+            '- [Полный диапазон Word и сравнение алгоритмов](word-format-comparison.json)',
+            '- [Проверка внедрённой реализации](word-format-production.json)',
             '- [Параметры CPU и источники](../docs/CPU_TARGETS.md)','',
             'JSON содержит SHA исходников, прошивок, инструментов и результаты каждого',
             'набора. Оригиналы старых проектов и установленный mikroPascal не изменяются.',

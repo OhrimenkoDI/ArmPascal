@@ -1,0 +1,973 @@
+{
+  "status": "passed",
+  "hardwareTested": false,
+  "emulator": {
+    "upstreamRevision": "2bf1098e0defd95dd28553e78f853412e0507958",
+    "dllSha256": "b3e874ddf323d5d2caa4945f24909810fdcb881a4399685f2437455e2c222fee",
+    "architectures": [
+      "arm"
+    ],
+    "reason": "Unicorn #2309: memory hooks corrupt Thumb IT state in released 2.1.4",
+    "upstreamArmTests": "passed",
+    "upstreamArmTestCount": 33
+  },
+  "baseCommit": "3af50bb",
+  "probeSha256": "fef8e518045108f9eb02248e3f4eee4c061f295342a5ada25cc7ca7ea38ee5e9",
+  "runtimeSha256": {
+    "division": "f45c8cb1618fa1ed9dc8168e1b769575e3167c89506dc22b47d4d9e2cde53810",
+    "reciprocal": "1cd8c821eee47341250d47a1c290c785950d9df465f28c8a3503be3d5c939741"
+  },
+  "metric": "Instructions/data accesses, not cycles or hardware time. Routine entry through return; caller BL and startup excluded.",
+  "samples": [
+    0,
+    1,
+    9,
+    10,
+    99,
+    100,
+    999,
+    1000,
+    9999,
+    10000,
+    65535
+  ],
+  "exhaustiveValuesPerBuild": 65536,
+  "targets": {
+    "STM32G030F6": {
+      "native": {
+        "binSha256": "e99252b43140e0c7f257992254ed3f6911cc5d169e5e9c4f5b6ebd5ecae2a14b",
+        "inputs": {
+          "mPARM.exe": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "Defs\\STM32G030F6_Experimental.mlk": "3a13ed63959fc953fdcf33414e653d52ccbf8c66013eae6ccc7d09144b2f96d6",
+          "Defs\\STM32G030F6_Experimental.mpas": "df55df50fb07872e0722e8c6b7921bba4f7f3970275b96c29445a9faa2a0043d",
+          "Uses\\ST M0\\__Lib_Math.emcl": "da237b268bc8ba46d9de3f34bb82ca50b5d8502a6e3a8e8626f39d0a03dfd098",
+          "Uses\\ST M0\\__Lib_MathDouble.emcl": "552b9dd7d227c669152d80284b4f7ba8fc560e16fb703628ccb8a2c61bdcb21b",
+          "Uses\\ST M0\\__Lib_Delays.emcl": "d6e49b832f757143853badf502a0421777b9d51ba01226c8ebafc929d5d6b6a1",
+          "Uses\\ST M0\\__Lib_System_G0xx.emcl": "24a9fb7593ca0a5222e3fdf2ebf37ddf83ed63e95dcd717225398798da2b3076",
+          "Uses\\ST M0\\__Lib_GPIO_G0xx_Defs.emcl": "4f61bf190437d58a296365eab4250ee8b7c8792029c6ea65aaf36f6908aad1d9",
+          "Uses\\ST M0\\__Lib_GPIO_G0xx.emcl": "877f9b637e69acf49a1c92f890d9f94711df9e51959a826e51eeafd547dd5131",
+          "Uses\\ST M0\\__Lib_Conversions.emcl": "0b0b3fd44944551c54647e5eddbfc88dbe777a9dc2567018d02592616f094d63"
+        },
+        "flashBytes": 784,
+        "staticRamBytes": 66,
+        "exhaustive": {
+          "values": [
+            1369479325,
+            65536,
+            0,
+            1611464761
+          ]
+        },
+        "sample": {
+          "values": [
+            995334592,
+            11,
+            0,
+            1611464761
+          ],
+          "counters": {
+            "calls": 11,
+            "instructions": 17861,
+            "dataReads": 251,
+            "dataWrites": 347,
+            "observedStackBytes": 24
+          }
+        }
+      },
+      "variants": {
+        "division-debug": {
+          "binSha256": "57654cbddc191842272a4050fcc019d7834c09e3347f93c44c1f371e691e9c47",
+          "flashBytes": 3549,
+          "staticRamBytes": 568,
+          "exhaustive": {
+            "values": [
+              1369479325,
+              65536,
+              0,
+              1611464761
+            ]
+          },
+          "sample": {
+            "values": [
+              995334592,
+              11,
+              0,
+              1611464761
+            ],
+            "counters": {
+              "calls": 11,
+              "instructions": 11666,
+              "dataReads": 1488,
+              "dataWrites": 958,
+              "observedStackBytes": 252
+            }
+          }
+        },
+        "division-release": {
+          "binSha256": "ae89fe833c734f5fa6b1140a0398c115ce0b549b95b8d56f02d1a377ea5be803",
+          "flashBytes": 3469,
+          "staticRamBytes": 568,
+          "exhaustive": {
+            "values": [
+              1369479325,
+              65536,
+              0,
+              1611464761
+            ]
+          },
+          "sample": {
+            "values": [
+              995334592,
+              11,
+              0,
+              1611464761
+            ],
+            "counters": {
+              "calls": 11,
+              "instructions": 11094,
+              "dataReads": 1093,
+              "dataWrites": 819,
+              "observedStackBytes": 252
+            }
+          }
+        },
+        "reciprocal-debug": {
+          "binSha256": "d461181ed827e363cf6a7e518b2afd0ebffa6e4d2ea5da14fbc10c39088a9a2c",
+          "flashBytes": 1405,
+          "staticRamBytes": 196,
+          "exhaustive": {
+            "values": [
+              1369479325,
+              65536,
+              0,
+              1611464761
+            ]
+          },
+          "sample": {
+            "values": [
+              995334592,
+              11,
+              0,
+              1611464761
+            ],
+            "counters": {
+              "calls": 11,
+              "instructions": 1828,
+              "dataReads": 574,
+              "dataWrites": 342,
+              "observedStackBytes": 56
+            }
+          }
+        },
+        "reciprocal-release": {
+          "binSha256": "bdc34eeead98c1d6b6dc20731acb23313310ad704a93c196aae5e39b1e5bdb75",
+          "flashBytes": 1321,
+          "staticRamBytes": 196,
+          "exhaustive": {
+            "values": [
+              1369479325,
+              65536,
+              0,
+              1611464761
+            ]
+          },
+          "sample": {
+            "values": [
+              995334592,
+              11,
+              0,
+              1611464761
+            ],
+            "counters": {
+              "calls": 11,
+              "instructions": 1194,
+              "dataReads": 86,
+              "dataWrites": 141,
+              "observedStackBytes": 56
+            }
+          }
+        }
+      }
+    },
+    "STM32F401CC": {
+      "native": {
+        "binSha256": "2c356a8fc0b90d05da710418116be06779dee466a4f0ce0f405fc9f23130c186",
+        "inputs": {
+          "mPARM.exe": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "Defs\\STM32F401CC.mlk": "b11d1fec81719b46de43dfcab42aa89878e4c431a86203d3e3696a1f54dbe2ba",
+          "Defs\\STM32F401CC.mpas": "8e6de78dead27687ed5598ed65231939ac3d9ffb0cd38c46b7b65b7c0d234cea",
+          "Uses\\ST M4\\__Lib_Math.emcl": "3a1b6a559acb30f03db5920720384f2ef654b63e4e1c9bb3f3683e0045c3ffe1",
+          "Uses\\ST M4\\__Lib_MathDouble.emcl": "037a11d7ccb450eadca79beca77b1b4b9cf8899a88d160a9d6722ec368142619",
+          "Uses\\ST M4\\__Lib_Delays.emcl": "8825d02d056873bf4daa83a844a96fcd6cb91dee2da6dac79653bf0d8dc5837f",
+          "Uses\\ST M4\\__Lib_System_4XX.emcl": "7ec3c160a1c57dc3dd136eeb1b12e11080def7b0af985ed2ac433a96d4556b22",
+          "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "a3660572772cbf5df814eaf9eb3d720a5a8d1fc69e2fa4dbcbe4d24359c47035",
+          "Uses\\ST M4\\__Lib_GPIO_32F4x1.emcl": "97df502f9b7250335dab2b545d9377238430292015fd9987f6e3bf60f08cdd66",
+          "Uses\\ST M4\\__Lib_Conversions.emcl": "0aa2dd63016b128bd9ef2ec673e926cbe2cd29477a6b6a372a53e996af5d1e53"
+        },
+        "flashBytes": 1008,
+        "staticRamBytes": 66,
+        "exhaustive": {
+          "values": [
+            1369479325,
+            65536,
+            0,
+            1611464761
+          ]
+        },
+        "sample": {
+          "values": [
+            995334592,
+            11,
+            0,
+            1611464761
+          ],
+          "counters": {
+            "calls": 11,
+            "instructions": 602,
+            "dataReads": 11,
+            "dataWrites": 107,
+            "observedStackBytes": 4
+          }
+        }
+      },
+      "variants": {
+        "division-debug": {
+          "binSha256": "fba04e82de493783e41d6ec3c2aa8f434f0c207d974dbd1f3940e24fab3df439",
+          "flashBytes": 1537,
+          "staticRamBytes": 192,
+          "exhaustive": {
+            "values": [
+              1369479325,
+              65536,
+              0,
+              1611464761
+            ]
+          },
+          "sample": {
+            "values": [
+              995334592,
+              11,
+              0,
+              1611464761
+            ],
+            "counters": {
+              "calls": 11,
+              "instructions": 1569,
+              "dataReads": 481,
+              "dataWrites": 291,
+              "observedStackBytes": 68
+            }
+          }
+        },
+        "division-release": {
+          "binSha256": "3810112020f4312476235362fdff12e3b30e5f478d5818e44a409e3769c89447",
+          "flashBytes": 1281,
+          "staticRamBytes": 192,
+          "exhaustive": {
+            "values": [
+              1369479325,
+              65536,
+              0,
+              1611464761
+            ]
+          },
+          "sample": {
+            "values": [
+              995334592,
+              11,
+              0,
+              1611464761
+            ],
+            "counters": {
+              "calls": 11,
+              "instructions": 854,
+              "dataReads": 44,
+              "dataWrites": 141,
+              "observedStackBytes": 60
+            }
+          }
+        },
+        "reciprocal-debug": {
+          "binSha256": "4fe60201064d4f0edb544ae724770f6cafc97f0fe0f3708369a7984faae8be11",
+          "flashBytes": 1545,
+          "staticRamBytes": 192,
+          "exhaustive": {
+            "values": [
+              1369479325,
+              65536,
+              0,
+              1611464761
+            ]
+          },
+          "sample": {
+            "values": [
+              995334592,
+              11,
+              0,
+              1611464761
+            ],
+            "counters": {
+              "calls": 11,
+              "instructions": 1631,
+              "dataReads": 543,
+              "dataWrites": 353,
+              "observedStackBytes": 76
+            }
+          }
+        },
+        "reciprocal-release": {
+          "binSha256": "0d20f40398e3dc92a9d14d48fca8e49a7b79ed10c15e3921f8fdd11278048b82",
+          "flashBytes": 1285,
+          "staticRamBytes": 192,
+          "exhaustive": {
+            "values": [
+              1369479325,
+              65536,
+              0,
+              1611464761
+            ]
+          },
+          "sample": {
+            "values": [
+              995334592,
+              11,
+              0,
+              1611464761
+            ],
+            "counters": {
+              "calls": 11,
+              "instructions": 823,
+              "dataReads": 55,
+              "dataWrites": 152,
+              "observedStackBytes": 64
+            }
+          }
+        }
+      }
+    },
+    "STM32F401RC": {
+      "native": {
+        "binSha256": "2c356a8fc0b90d05da710418116be06779dee466a4f0ce0f405fc9f23130c186",
+        "inputs": {
+          "mPARM.exe": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "Defs\\STM32F401RC.mlk": "92c5b7ffccc91db47c6b2999eef0be7acc6ad9ffa55dd32b9fa8204add1df298",
+          "Defs\\STM32F401RC.mpas": "9075a50a5bd0b2d299aa4b96852a507cf63fed5a9f90263f89c067f41467e9e5",
+          "Uses\\ST M4\\__Lib_Math.emcl": "3a1b6a559acb30f03db5920720384f2ef654b63e4e1c9bb3f3683e0045c3ffe1",
+          "Uses\\ST M4\\__Lib_MathDouble.emcl": "037a11d7ccb450eadca79beca77b1b4b9cf8899a88d160a9d6722ec368142619",
+          "Uses\\ST M4\\__Lib_Delays.emcl": "cb399e754cc4cb36c93ca8ece0e4bed68f0aa174b19aef6ba45f5297f8f9e054",
+          "Uses\\ST M4\\__Lib_System_4XX.emcl": "7ec3c160a1c57dc3dd136eeb1b12e11080def7b0af985ed2ac433a96d4556b22",
+          "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "fde01a5ee7d5bc74d9dbc36e3e28e5d83ab32e1b511c9714646cfd6859bf8934",
+          "Uses\\ST M4\\__Lib_GPIO_32F4x1.emcl": "97df502f9b7250335dab2b545d9377238430292015fd9987f6e3bf60f08cdd66",
+          "Uses\\ST M4\\__Lib_Conversions.emcl": "0aa2dd63016b128bd9ef2ec673e926cbe2cd29477a6b6a372a53e996af5d1e53"
+        },
+        "flashBytes": 1008,
+        "staticRamBytes": 66,
+        "exhaustive": {
+          "values": [
+            1369479325,
+            65536,
+            0,
+            1611464761
+          ]
+        },
+        "sample": {
+          "values": [
+            995334592,
+            11,
+            0,
+            1611464761
+          ],
+          "counters": {
+            "calls": 11,
+            "instructions": 602,
+            "dataReads": 11,
+            "dataWrites": 107,
+            "observedStackBytes": 4
+          }
+        }
+      },
+      "variants": {
+        "division-debug": {
+          "binSha256": "fba04e82de493783e41d6ec3c2aa8f434f0c207d974dbd1f3940e24fab3df439",
+          "flashBytes": 1537,
+          "staticRamBytes": 192,
+          "exhaustive": {
+            "values": [
+              1369479325,
+              65536,
+              0,
+              1611464761
+            ]
+          },
+          "sample": {
+            "values": [
+              995334592,
+              11,
+              0,
+              1611464761
+            ],
+            "counters": {
+              "calls": 11,
+              "instructions": 1569,
+              "dataReads": 481,
+              "dataWrites": 291,
+              "observedStackBytes": 68
+            }
+          }
+        },
+        "division-release": {
+          "binSha256": "3810112020f4312476235362fdff12e3b30e5f478d5818e44a409e3769c89447",
+          "flashBytes": 1281,
+          "staticRamBytes": 192,
+          "exhaustive": {
+            "values": [
+              1369479325,
+              65536,
+              0,
+              1611464761
+            ]
+          },
+          "sample": {
+            "values": [
+              995334592,
+              11,
+              0,
+              1611464761
+            ],
+            "counters": {
+              "calls": 11,
+              "instructions": 854,
+              "dataReads": 44,
+              "dataWrites": 141,
+              "observedStackBytes": 60
+            }
+          }
+        },
+        "reciprocal-debug": {
+          "binSha256": "4fe60201064d4f0edb544ae724770f6cafc97f0fe0f3708369a7984faae8be11",
+          "flashBytes": 1545,
+          "staticRamBytes": 192,
+          "exhaustive": {
+            "values": [
+              1369479325,
+              65536,
+              0,
+              1611464761
+            ]
+          },
+          "sample": {
+            "values": [
+              995334592,
+              11,
+              0,
+              1611464761
+            ],
+            "counters": {
+              "calls": 11,
+              "instructions": 1631,
+              "dataReads": 543,
+              "dataWrites": 353,
+              "observedStackBytes": 76
+            }
+          }
+        },
+        "reciprocal-release": {
+          "binSha256": "0d20f40398e3dc92a9d14d48fca8e49a7b79ed10c15e3921f8fdd11278048b82",
+          "flashBytes": 1285,
+          "staticRamBytes": 192,
+          "exhaustive": {
+            "values": [
+              1369479325,
+              65536,
+              0,
+              1611464761
+            ]
+          },
+          "sample": {
+            "values": [
+              995334592,
+              11,
+              0,
+              1611464761
+            ],
+            "counters": {
+              "calls": 11,
+              "instructions": 823,
+              "dataReads": 55,
+              "dataWrites": 152,
+              "observedStackBytes": 64
+            }
+          }
+        }
+      }
+    },
+    "STM32F401RE": {
+      "native": {
+        "binSha256": "e364327006f34702a17f3151a9cc29e4d3c87590dff438667554bb69f7e9c1a0",
+        "inputs": {
+          "mPARM.exe": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "Defs\\STM32F401RE.mlk": "8aeb2843ec84ddfcfc1dba7c4076081a6b7c74f08bf878a469688af787ce18e7",
+          "Defs\\STM32F401RE.mpas": "b5a43c885fbd109a7377ec4013cf33b816018c4c5dbaf36042f9d6e31dcaf7d9",
+          "Uses\\ST M4\\__Lib_Math.emcl": "3a1b6a559acb30f03db5920720384f2ef654b63e4e1c9bb3f3683e0045c3ffe1",
+          "Uses\\ST M4\\__Lib_MathDouble.emcl": "037a11d7ccb450eadca79beca77b1b4b9cf8899a88d160a9d6722ec368142619",
+          "Uses\\ST M4\\__Lib_Delays.emcl": "f49b9c4d2798e519ae36e2d60986414744f7aede14718ac1dd473da3289c08b0",
+          "Uses\\ST M4\\__Lib_System_4XX.emcl": "7ec3c160a1c57dc3dd136eeb1b12e11080def7b0af985ed2ac433a96d4556b22",
+          "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "6ce389a10fbf8c96193a74aa8003a71b825001a15bb9106484d59eac87732ded",
+          "Uses\\ST M4\\__Lib_GPIO_32F4x1.emcl": "97df502f9b7250335dab2b545d9377238430292015fd9987f6e3bf60f08cdd66",
+          "Uses\\ST M4\\__Lib_Conversions.emcl": "0aa2dd63016b128bd9ef2ec673e926cbe2cd29477a6b6a372a53e996af5d1e53"
+        },
+        "flashBytes": 1008,
+        "staticRamBytes": 66,
+        "exhaustive": {
+          "values": [
+            1369479325,
+            65536,
+            0,
+            1611464761
+          ]
+        },
+        "sample": {
+          "values": [
+            995334592,
+            11,
+            0,
+            1611464761
+          ],
+          "counters": {
+            "calls": 11,
+            "instructions": 602,
+            "dataReads": 11,
+            "dataWrites": 107,
+            "observedStackBytes": 4
+          }
+        }
+      },
+      "variants": {
+        "division-debug": {
+          "binSha256": "026aa62103a86494e590df6d6b635b4c9c6a8deed9a7a72641b82e8c7ff51482",
+          "flashBytes": 1537,
+          "staticRamBytes": 192,
+          "exhaustive": {
+            "values": [
+              1369479325,
+              65536,
+              0,
+              1611464761
+            ]
+          },
+          "sample": {
+            "values": [
+              995334592,
+              11,
+              0,
+              1611464761
+            ],
+            "counters": {
+              "calls": 11,
+              "instructions": 1569,
+              "dataReads": 481,
+              "dataWrites": 291,
+              "observedStackBytes": 68
+            }
+          }
+        },
+        "division-release": {
+          "binSha256": "313f6ec6c82bcc2e12d4e5b6d82d1dc71cdee89bec0e0bdcb142845cb4d3c408",
+          "flashBytes": 1281,
+          "staticRamBytes": 192,
+          "exhaustive": {
+            "values": [
+              1369479325,
+              65536,
+              0,
+              1611464761
+            ]
+          },
+          "sample": {
+            "values": [
+              995334592,
+              11,
+              0,
+              1611464761
+            ],
+            "counters": {
+              "calls": 11,
+              "instructions": 854,
+              "dataReads": 44,
+              "dataWrites": 141,
+              "observedStackBytes": 60
+            }
+          }
+        },
+        "reciprocal-debug": {
+          "binSha256": "52f58917a47594df55e9c640cde875302b22d5f489bede8d039b108b39a5138b",
+          "flashBytes": 1545,
+          "staticRamBytes": 192,
+          "exhaustive": {
+            "values": [
+              1369479325,
+              65536,
+              0,
+              1611464761
+            ]
+          },
+          "sample": {
+            "values": [
+              995334592,
+              11,
+              0,
+              1611464761
+            ],
+            "counters": {
+              "calls": 11,
+              "instructions": 1631,
+              "dataReads": 543,
+              "dataWrites": 353,
+              "observedStackBytes": 76
+            }
+          }
+        },
+        "reciprocal-release": {
+          "binSha256": "20c126e7b14a9e36739c0b8d57a15620c335c21cc623f24a0534cf6e301fa1ad",
+          "flashBytes": 1285,
+          "staticRamBytes": 192,
+          "exhaustive": {
+            "values": [
+              1369479325,
+              65536,
+              0,
+              1611464761
+            ]
+          },
+          "sample": {
+            "values": [
+              995334592,
+              11,
+              0,
+              1611464761
+            ],
+            "counters": {
+              "calls": 11,
+              "instructions": 823,
+              "dataReads": 55,
+              "dataWrites": 152,
+              "observedStackBytes": 64
+            }
+          }
+        }
+      }
+    },
+    "STM32F767ZI": {
+      "native": {
+        "binSha256": "5f41850d697291af11d9da48bfe6d9d61dd621abaf77c5ed394d8da8c2b58341",
+        "inputs": {
+          "mPARM.exe": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "Defs\\STM32F767ZI.mlk": "777d575d5949179ee2b79d155b56942cd1f5e75b2b79b4fba453fd426adffa82",
+          "Defs\\STM32F767ZI.mpas": "4f2f9a5a7d6e621a5f1066dc5c16a8fdd4dd1bd1552fe94949d43523347e04ad",
+          "Uses\\ST M7\\__Lib_Math.emcl": "d823496a33fb3ffc2c3d949ea42adf60be5e437d72b1f14c38aec787dbd4f5ba",
+          "Uses\\ST M7\\__Lib_MathDouble.emcl": "fcdd5d8c866647b92161ee22dcd31ecf251675aff23c0facd13219674aae5671",
+          "Uses\\ST M7\\__Lib_Delays.emcl": "d6f8278aff95f40a980d27e21c22df0eb40f146c7166c7332d17767d849e849a",
+          "Uses\\ST M7\\__Lib_System_F7xx.emcl": "38dbb7d66bfbfbc061630aaf56d01dfb7d5b423ea2765283fd73bf385e1abe3a",
+          "Uses\\ST M7\\__Lib_GPIO_32F76x_77x_Defs.emcl": "6b14c2024ec35f41fa11b11be3924d761d7e7329907f7e055cd679d137a07b54",
+          "Uses\\ST M7\\__Lib_GPIO_32F7xx.emcl": "3ea3d70620a21288aa1870630298e983633a93ce9ccd6730d75e061593eb2069",
+          "Uses\\ST M7\\__Lib_Conversions.emcl": "73d19170ca64623d2c06db54a01920cd546687add79da5e49b3594ba87759269"
+        },
+        "flashBytes": 1120,
+        "staticRamBytes": 66,
+        "exhaustive": {
+          "values": [
+            1369479325,
+            65536,
+            0,
+            1611464761
+          ]
+        },
+        "sample": {
+          "values": [
+            995334592,
+            11,
+            0,
+            1611464761
+          ],
+          "counters": {
+            "calls": 11,
+            "instructions": 602,
+            "dataReads": 11,
+            "dataWrites": 107,
+            "observedStackBytes": 4
+          }
+        }
+      },
+      "variants": {
+        "division-debug": {
+          "binSha256": "042209a662f9f0450ae3ee2684d677e6777f52ef69780457f933453264a2a0fd",
+          "flashBytes": 1637,
+          "staticRamBytes": 192,
+          "exhaustive": {
+            "values": [
+              1369479325,
+              65536,
+              0,
+              1611464761
+            ]
+          },
+          "sample": {
+            "values": [
+              995334592,
+              11,
+              0,
+              1611464761
+            ],
+            "counters": {
+              "calls": 11,
+              "instructions": 1569,
+              "dataReads": 481,
+              "dataWrites": 291,
+              "observedStackBytes": 68
+            }
+          }
+        },
+        "division-release": {
+          "binSha256": "fa177c885537aff320a64c1cacf89e61f5417e1b5b39561ef5a93b7c441d3b08",
+          "flashBytes": 1381,
+          "staticRamBytes": 192,
+          "exhaustive": {
+            "values": [
+              1369479325,
+              65536,
+              0,
+              1611464761
+            ]
+          },
+          "sample": {
+            "values": [
+              995334592,
+              11,
+              0,
+              1611464761
+            ],
+            "counters": {
+              "calls": 11,
+              "instructions": 854,
+              "dataReads": 44,
+              "dataWrites": 141,
+              "observedStackBytes": 60
+            }
+          }
+        },
+        "reciprocal-debug": {
+          "binSha256": "c92f959c8fdf3d6d6420883971011ee9c63571739427c241f5bd9012c19f202f",
+          "flashBytes": 1645,
+          "staticRamBytes": 192,
+          "exhaustive": {
+            "values": [
+              1369479325,
+              65536,
+              0,
+              1611464761
+            ]
+          },
+          "sample": {
+            "values": [
+              995334592,
+              11,
+              0,
+              1611464761
+            ],
+            "counters": {
+              "calls": 11,
+              "instructions": 1631,
+              "dataReads": 543,
+              "dataWrites": 353,
+              "observedStackBytes": 76
+            }
+          }
+        },
+        "reciprocal-release": {
+          "binSha256": "ecede39b2901fcf7a2334ad600919bc206c58afb1e06e94f8b5d876697673e68",
+          "flashBytes": 1385,
+          "staticRamBytes": 192,
+          "exhaustive": {
+            "values": [
+              1369479325,
+              65536,
+              0,
+              1611464761
+            ]
+          },
+          "sample": {
+            "values": [
+              995334592,
+              11,
+              0,
+              1611464761
+            ],
+            "counters": {
+              "calls": 11,
+              "instructions": 823,
+              "dataReads": 55,
+              "dataWrites": 152,
+              "observedStackBytes": 64
+            }
+          }
+        }
+      }
+    },
+    "STM32H743VI": {
+      "native": {
+        "binSha256": "a7bf892d77d556eb331c33d283f0e84c4ae1f8e88e3463dd5fb09c2684514f37",
+        "inputs": {
+          "mPARM.exe": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "Defs\\STM32H743VI.mlk": "0e2e842954eea6f463f558424fec782a9b8bde340b82c93a464fd28ce9024041",
+          "Defs\\STM32H743VI.mpas": "ba3870216f25984b40dec1d11ca23ced46fa7a4596ae22405599f30025f7377d",
+          "Uses\\ST M7\\__Lib_Math.emcl": "d823496a33fb3ffc2c3d949ea42adf60be5e437d72b1f14c38aec787dbd4f5ba",
+          "Uses\\ST M7\\__Lib_MathDouble.emcl": "fcdd5d8c866647b92161ee22dcd31ecf251675aff23c0facd13219674aae5671",
+          "Uses\\ST M7\\__Lib_Delays.emcl": "0e28cade94c66b8ae6304a43a59b90dc3d8409513f8405e1e80058771f75c8a7",
+          "Uses\\ST M7\\__Lib_System_H7xx.emcl": "29a798f8432f6ab27bf67e61a82d443c7a480d8f90388fe9f3a11e8e61d212fa",
+          "Uses\\ST M7\\__Lib_GPIO_32H7xx_Defs.emcl": "833a45ad619f941876455b1c915bd6653c2410501603d1f9b2f32ff1341c7f17",
+          "Uses\\ST M7\\__Lib_GPIO_32H7xx.emcl": "68733aa3176043d7e03d4160eedb733f35114d5642149a1a48589de4cd3d56d4",
+          "Uses\\ST M7\\__Lib_Conversions.emcl": "73d19170ca64623d2c06db54a01920cd546687add79da5e49b3594ba87759269"
+        },
+        "flashBytes": 1280,
+        "staticRamBytes": 66,
+        "exhaustive": {
+          "values": [
+            1369479325,
+            65536,
+            0,
+            1611464761
+          ]
+        },
+        "sample": {
+          "values": [
+            995334592,
+            11,
+            0,
+            1611464761
+          ],
+          "counters": {
+            "calls": 11,
+            "instructions": 602,
+            "dataReads": 11,
+            "dataWrites": 107,
+            "observedStackBytes": 4
+          }
+        }
+      },
+      "variants": {
+        "division-debug": {
+          "binSha256": "af9075dad089ca3c1317d00bb4cf439abac8588774256d17dfd97b907f1b1d51",
+          "flashBytes": 1797,
+          "staticRamBytes": 192,
+          "exhaustive": {
+            "values": [
+              1369479325,
+              65536,
+              0,
+              1611464761
+            ]
+          },
+          "sample": {
+            "values": [
+              995334592,
+              11,
+              0,
+              1611464761
+            ],
+            "counters": {
+              "calls": 11,
+              "instructions": 1569,
+              "dataReads": 481,
+              "dataWrites": 291,
+              "observedStackBytes": 68
+            }
+          }
+        },
+        "division-release": {
+          "binSha256": "736a834032ec4bf9a8ccc2f9c1fb4406f769d6109b73031f8f540d6a7ce9720c",
+          "flashBytes": 1541,
+          "staticRamBytes": 192,
+          "exhaustive": {
+            "values": [
+              1369479325,
+              65536,
+              0,
+              1611464761
+            ]
+          },
+          "sample": {
+            "values": [
+              995334592,
+              11,
+              0,
+              1611464761
+            ],
+            "counters": {
+              "calls": 11,
+              "instructions": 854,
+              "dataReads": 44,
+              "dataWrites": 141,
+              "observedStackBytes": 60
+            }
+          }
+        },
+        "reciprocal-debug": {
+          "binSha256": "bec41163d1b6e51b0d9403561c5a8a231dc9a7ee6ecff77a057f478eec5042a6",
+          "flashBytes": 1805,
+          "staticRamBytes": 192,
+          "exhaustive": {
+            "values": [
+              1369479325,
+              65536,
+              0,
+              1611464761
+            ]
+          },
+          "sample": {
+            "values": [
+              995334592,
+              11,
+              0,
+              1611464761
+            ],
+            "counters": {
+              "calls": 11,
+              "instructions": 1631,
+              "dataReads": 543,
+              "dataWrites": 353,
+              "observedStackBytes": 76
+            }
+          }
+        },
+        "reciprocal-release": {
+          "binSha256": "53fed14f0a4687ffbfd1c6af49578404cf60fcc2b3999133ac0aa8f54dcd4a36",
+          "flashBytes": 1545,
+          "staticRamBytes": 192,
+          "exhaustive": {
+            "values": [
+              1369479325,
+              65536,
+              0,
+              1611464761
+            ]
+          },
+          "sample": {
+            "values": [
+              995334592,
+              11,
+              0,
+              1611464761
+            ],
+            "counters": {
+              "calls": 11,
+              "instructions": 823,
+              "dataReads": 55,
+              "dataWrites": 152,
+              "observedStackBytes": 64
+            }
+          }
+        }
+      }
+    }
+  }
+}

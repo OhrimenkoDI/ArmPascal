@@ -24,13 +24,17 @@ implementation
 
 procedure MikroWordToStr(Value: Word; var Dest: array of Byte);
 var i: SizeInt;
+    Product, Quotient: LongWord;
 begin
   if Length(Dest) < 6 then Halt(201);
   for i := 0 to 4 do Dest[i] := 32;
   i := 4;
   repeat
-    Dest[i] := 48 + Value mod 10;
-    Value := Value div 10;
+    { Exact floor(Value/10) for every 16-bit unsigned Value; product fits 32 bits. }
+    Product := LongWord(Value) * 52429;
+    Quotient := Product shr 19;
+    Dest[i] := 48 + Value - Quotient * 10;
+    Value := Quotient;
     Dec(i);
   until Value = 0;
   Dest[5] := 0;

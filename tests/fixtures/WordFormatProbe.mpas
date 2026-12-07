@@ -1,0 +1,34 @@
+program WordFormatProbe;
+var Results:array[0..3]of dword;
+    InputValues:array[0..10]of word;
+    IterationCount,Calls,Failures,DigestValue:dword;
+    SampleMode:boolean;
+    TextValue:string[7];
+
+procedure ProbeDone;
+begin while True do; end;
+
+procedure BenchConvert;
+var IndexValue:dword;
+    NumberValue:word;
+    j:byte;
+begin
+  for IndexValue:=0 to IterationCount-1 do begin
+    if SampleMode then NumberValue:=InputValues[IndexValue]
+    else NumberValue:=word(IndexValue);
+    WordToStr(NumberValue,TextValue);
+    for j:=0 to 5 do DigestValue:=(DigestValue xor byte(TextValue[j]))*16777619;
+    if (TextValue[6]<>90) or (TextValue[7]<>91) then inc(Failures);
+    inc(Calls);
+  end;
+end;
+
+begin
+  IterationCount:=65536; SampleMode:=False;
+  Calls:=0; Failures:=0; DigestValue:=0x811C9DC5;
+  TextValue[6]:=90; TextValue[7]:=91;
+  BenchConvert;
+  Results[0]:=DigestValue; Results[1]:=Calls; Results[2]:=Failures;
+  Results[3]:=0x600D0039;
+  ProbeDone;
+end.
