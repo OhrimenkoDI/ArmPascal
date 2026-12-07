@@ -147,14 +147,14 @@ def findings(tokens, allowed_literals=()):
     return result
 
 
-def translate(source, path='<source>', *, project_routines=(), project_strings=(), project_string_types=(), project_records=(), extra_edits=()):
+def translate(source, path='<source>', *, project_routines=(), project_strings=(), project_string_types=(), project_records=(), project_char_types=(), extra_edits=()):
     tokens = tokenize(source, path)
     sig = [t for t in tokens if t.kind not in ('space', 'comment')]
     from .strings import lower_strings
     for t in sig:
         if t.kind == 'id' and t.text.lower().startswith(('__apcstring','__apcconcat','__apcarray')):
             raise CompatibilityError(path, t, 'MP015', 'Identifier prefix is reserved for generated string support')
-    string_edits, literal_starts, fixed_types = lower_strings(sig, path, project_routines, project_strings, project_string_types, project_records)
+    string_edits, literal_starts, fixed_types = lower_strings(sig, path, project_routines, project_strings, project_string_types, project_records, project_char_types)
     from .ascii import byte_cast_literals
     ascii_edits, ascii_literals = byte_cast_literals(sig)
     string_edits.extend(ascii_edits)

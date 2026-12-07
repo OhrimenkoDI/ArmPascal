@@ -743,3 +743,35 @@ MikroCompat для memory-copy/count reports: после правки этой R
 README/COMPATIBILITY/COMPARISON обновлены. Staging memory-copy-20261207-0241.
 Срок04:46:15UTC не продлевался. Следующие приоритеты: typed Char conversions,
 обычные record constants/aliases или volatile/MMIO с честным native эталоном.
+
+## Именованные Char-буферы и ненулевые границы: завершённый этап
+
+Добавлены отдельные descriptors(capacity,lower) для Char aliases; цепочки
+типов и межмодульные metadata, поля records и именованные VAR-параметры.
+Диапазон L..H сохраняет индексы и дополнительный нуль H+1. Исходные границы
+0..65534, capacity1..65534. Прямые anonymous-array params, value/const params,
+returns, pointers, compound storage, imported variables и record constants
+не включены. Конфликт String-vs-Char aliases и разные origins отклоняются.
+Старые 2/3/4tuple варианты project_symbols API сохранены; новый opt-in5tuple.
+
+CharAliasProbe/uCharAliasTypes:38 результатов native/FPC6×D/R, bounds1/2/32768/
+65534, терминатор65535; type capacity65534 SizeOf65535 без allocationG030.
+Record size16, offsetsText1/Tag10/Tail12. VAR, tail, string conversion,
+WordToStr/Ltrim, concat совпали. Собственные имена Code и Value конфликтовали
+с native Defs, заменены только в тестах. Flat-scope guard для разных типов
+Dest/Source оставлен; собственные тестовые имена сделаны уникальными.
+Две G030-пробы разных VAR bounds0..6 иcapacity1..8: native принимает,
+SizeOf(formal)=8; FPC отвергает exact-type check, build marker отсутствует.
+Это явно документированное ограничение, не тихое приведение указателей.
+
+92unit tests и run_compat прошли; повторены run_char_storage,run_record_fields,
+run_variable_concat,run_fixed_strings на6CPU×D/R, также corpus74/231 unchanged.
+Реальные проекты остаются заблокированы другими конструкциями; frontend
+acceptance не означает сборку. RuntimeMikroStrings/MikroCompat не менялись,
+сравнения speed и их SHA guards не устарели.
+ReleaseFlash/RAM G0302685/344,F4012457/340,F7672557/340,H7432717/340.
+reports/char-alias-tests.json и COMPARISON обновлены. Staging char-aliases-
+20261207-0303. Срок04:46:15UTC не продлевается, keepawakePID13884 активен.
+Следующие возможности: точные typed Char stores/conversions для реальных
+модулей, импортированные variables либо scoped WITH. MMIO/volatile нельзя
+просто удалять; native эталон и настоящий observable access обязательны.

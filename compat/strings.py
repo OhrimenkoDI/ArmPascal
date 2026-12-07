@@ -12,6 +12,7 @@ class StringVariable:
     capacity: int | None
     parameter: bool
     character_array: bool = False
+    lower_bound: int = 0
 
 
 def declaration_names(tokens, colon):
@@ -72,7 +73,7 @@ def resolve_aliases(token_sets, initial=()):
     return {name:next(iter(v)) if len(v) == 1 else None for name, v in values.items()}
 
 
-def project_symbols(sources, paths=None, *, with_types=False, with_records=False):
+def project_symbols(sources, paths=None, *, with_types=False, with_records=False, with_char_types=False):
     from .frontend import tokenize
     routines, strings = set(), set()
     token_sets = []
@@ -81,25 +82,35 @@ def project_symbols(sources, paths=None, *, with_types=False, with_records=False
         tokens = [t for t in tokenize(source, path) if t.kind not in ('space', 'comment')]
         token_sets.append(tokens)
     aliases = resolve_aliases(token_sets)
+    from .chararrays import resolve_char_aliases
+    char_aliases=resolve_char_aliases(token_sets)
     for tokens in token_sets:
         from .chararrays import char_arrays
         char_positions=char_arrays(tokens)
         for i, t in enumerate(tokens):
             if t.text.lower() in ('procedure', 'function') and i+1 < len(tokens):
                 routines.add(tokens[i+1].text.lower())
-            if (t.text.lower() == 'string' or t.text.lower() in aliases or i in char_positions) and i and tokens[i-1].text == ':':
+            if (t.text.lower() == 'string' or t.text.lower() in aliases or t.text.lower() in char_aliases or i in char_positions) and i and tokens[i-1].text == ':':
                 strings.update(tokens[n].text.lower() for n in declaration_names(tokens, i-1))
-    if with_records:
+    if with_records or with_char_types:
         from .records import collect_records
-        return routines, strings, aliases, collect_records(token_sets,aliases)
+        records=collect_records(token_sets,aliases,char_aliases=char_aliases)
+        if with_char_types:return routines,strings,aliases,records,char_aliases
+        return routines, strings, aliases, records
     return (routines, strings, aliases) if with_types else (routines, strings)
 
 
-def lower_strings(tokens, path, routines=(), external_strings=(), external_types=(), external_records=()):
+def lower_strings(tokens, path, routines=(), external_strings=(), external_types=(), external_records=(), external_char_types=()):
     from .frontend import CompatibilityError
     from .records import prepare_records, parameter_regions
     aliases = resolve_aliases([tokens], external_types)
-    tokens, edits, record_members, field_accesses, field_names = prepare_records(tokens,path,aliases,external_records)
+    from .chararrays import resolve_char_aliases,char_alias_candidates
+    char_aliases=resolve_char_aliases([tokens],external_char_types)
+    conflicts=aliases.keys()&char_aliases.keys()
+    if conflicts:
+        token=next((t for t in tokens if t.text.lower() in conflicts),tokens[0])
+        raise CompatibilityError(path,token,'MP016','Named type is ambiguous between string and Char array')
+    tokens, edits, record_members, field_accesses, field_names = prepare_records(tokens,path,aliases,external_records,char_aliases)
     external_strings = set(external_strings) | field_names
     handled_literals, fixed_types = set(), set()
     def fail(i, message):
@@ -116,9 +127,9 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
     length_positions = [i for i,t in enumerate(tokens) if t.kind=='id' and keys[i]=='length' and t.start not in record_members]
     conversion_positions=[i for i,t in enumerate(tokens) if t.kind=='id' and keys[i] in ('wordtostr','ltrim')]
     scalar_char_positions=[i for i,k in enumerate(keys) if k=='char' and i and keys[i-1]==':']
-    if not string_positions and not char_positions and not scalar_char_positions and not external_strings and not length_positions and not conversion_positions and not aliases and not field_accesses:
+    if not string_positions and not char_positions and not scalar_char_positions and not external_strings and not length_positions and not conversion_positions and not aliases and not char_aliases and not field_accesses:
         return edits, handled_literals, fixed_types
-    active_strings = all_string_positions + list(char_positions) + [i for i,k in enumerate(keys) if k in aliases]
+    active_strings = all_string_positions + list(char_positions) + [i for i,k in enumerate(keys) if k in aliases or k in char_aliases]
     if active_strings and any(k in ('object', 'class') for k in keys):
         fail(active_strings[0], 'Strings in modules containing objects/classes need a full scope/type checker')
     # Plain records do not change unrelated string storage. Identify their
@@ -142,9 +153,18 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
     # Identify routine parameter groups independently of declarations and bodies.
     regions = parameter_regions(tokens)
 
-    variables = {name:StringVariable(descriptor[1],False,descriptor[0]=='char_array') for name,descriptor in field_accesses.items()}
+    variables = {name:StringVariable(descriptor[1],False,descriptor[0]=='char_array',descriptor[2] if len(descriptor)>2 else 0) for name,descriptor in field_accesses.items()}
     declarations = {i for i,t in enumerate(tokens) if t.start in record_members}
     declared_other = set()
+    for n,start,end,descriptor,parent in char_alias_candidates(tokens):
+        name=keys[n]
+        if name not in char_aliases:continue
+        spec=char_aliases[name]
+        if spec is None:fail(n,'Named Char array has ambiguous or unsupported bounds')
+        declarations.update(range(n,end))
+        if parent is None:
+            capacity,lower=spec
+            edits.append((tokens[start].start,tokens[end-1].end,f'array[{lower}..{lower+capacity}] of System.Byte'))
     for n, start, end, capacity, parent in alias_candidates(tokens):
         if keys[n] not in aliases: continue
         capacity = aliases[keys[n]]
@@ -159,22 +179,32 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
         names = declaration_names(tokens, i)
         if not names or i+1 >= len(tokens): continue
         is_alias = keys[i+1] in aliases
+        is_char_alias = keys[i+1] in char_aliases
         is_char_array = i+1 in char_positions
-        if keys[i+1] != 'string' and not is_alias and not is_char_array:
+        if keys[i+1] != 'string' and not is_alias and not is_char_array and not is_char_alias:
             declared_other.update(keys[n] for n in names)
             continue
         j = i+1
+        lower=0
         if is_alias and (aliases[keys[j]] is None or not 1 <= aliases[keys[j]] <= 65534):
             fail(j, 'Named string type has an ambiguous or unsupported capacity')
         region = next((r for r in regions if r[0] <= i < r[1]), None)
-        if is_char_array:
+        if is_char_alias:
+            spec=char_aliases[keys[j]]
+            if spec is None:fail(j,'Named Char array has ambiguous or unsupported bounds')
+            if region and not region[2]:fail(j,'Named Char array parameters require var')
+            if not region:
+                section=next((keys[k] for k in range(names[0]-1,-1,-1) if keys[k] in ('var','const','type','begin','implementation','end')),None)
+                if section!='var':fail(j,'Named Char arrays require direct variable declarations')
+            capacity,lower=spec;end=j;replacement=None
+        elif is_char_array:
             if region:fail(j,'Direct Char array parameters are not supported; use a fixed string parameter')
             previous_section=next((keys[k] for k in range(names[0]-1,-1,-1)
                                    if keys[k] in ('var','const','type','begin','implementation','end')),None)
             if previous_section!='var':fail(j,'Only directly declared Char buffer variables are supported')
-            capacity,end=char_positions[j]
-            if capacity is None:fail(j,'Char buffers require array[N] or array[0..N] of char with capacity 1..65534')
-            replacement=f'array[0..{capacity}] of System.Byte'
+            capacity,end,lower=char_positions[j]
+            if capacity is None:fail(j,'Char buffers require supported nonnegative bounds and capacity 1..65534')
+            replacement=f'array[{lower}..{lower+capacity}] of System.Byte'
         elif region and is_alias:
             if not region[2]: fail(j, 'Named string parameters require var; value and const forms are unverified')
             capacity, end, replacement = aliases[keys[j]], j, None
@@ -199,7 +229,7 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
         if end+1 >= len(tokens) or keys[end+1] not in (';', ')'):
             fail(j, 'String initializers and compound type declarations are not supported')
         for n in names:
-            var = StringVariable(capacity, region is not None and capacity is None,is_char_array)
+            var = StringVariable(capacity, region is not None and capacity is None,is_char_array or is_char_alias,lower)
             if keys[n] in variables and variables[keys[n]] != var:
                 fail(n, 'Shadowed string names with different types are not supported')
             variables[keys[n]] = var
@@ -210,6 +240,11 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
         if i not in declarations: fail(i, 'String return types and compound storage declarations are not supported')
     for i in char_positions:
         if i not in declarations:fail(i,'Char buffer aliases and unsupported compound declarations require typed handling')
+    for i,key in enumerate(keys):
+        if key not in char_aliases or i in declarations:continue
+        if char_aliases[key] is None:fail(i,'Named Char array has ambiguous or unsupported bounds')
+        if i>=2 and keys[i-2:i]==['sizeof','('] and i+1<len(keys) and keys[i+1]==')':continue
+        fail(i,'Named Char array type requires a direct declaration, var parameter or SizeOf')
     for i, key in enumerate(keys):
         if key not in aliases or i in declarations: continue
         if aliases[key] is None or not 1 <= aliases[key] <= 65534:

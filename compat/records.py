@@ -22,7 +22,7 @@ def parameter_regions(tokens):
     return regions
 
 
-def record_definitions(tokens, aliases):
+def record_definitions(tokens, aliases, char_aliases=()):
     from .chararrays import char_arrays
     keys=[t.text.lower() for t in tokens]
     constants=CapacityConstants(tokens)
@@ -58,12 +58,16 @@ def record_definitions(tokens, aliases):
                 descriptor=('string',capacity)
                 edits.append((tokens[first].start,tokens[close].end,f'array[0..{capacity}] of System.Byte'))
             elif first in char_positions:
-                capacity,close=char_positions[first]
+                capacity,close,lower=char_positions[first]
                 if capacity is None or close!=stop-1:valid=False;break
-                descriptor=('char_array',capacity)
-                edits.append((tokens[first].start,tokens[close].end,f'array[0..{capacity}] of System.Byte'))
+                descriptor=('char_array',capacity,lower)
+                edits.append((tokens[first].start,tokens[close].end,f'array[{lower}..{lower+capacity}] of System.Byte'))
             elif any(first<c<stop for c in char_positions):
                 valid=False;break
+            elif len(type_keys)==1 and type_keys[0] in char_aliases:
+                spec=char_aliases[type_keys[0]]
+                if spec is None:valid=False;break
+                descriptor=('char_array',*spec)
             elif len(type_keys)==1 and type_keys[0] in aliases:
                 capacity=aliases[type_keys[0]]
                 if capacity is None or not 1<=capacity<=65534: valid=False;break
@@ -80,12 +84,12 @@ def record_definitions(tokens, aliases):
         result.append({'name':keys[start-2],'start':start,'end':end,
                        'fields':fields if valid else None,'edits':edits if valid else [],
                        'references':set(keys[start+1:end]),
-                       'directString':any(k=='string' or k in aliases for k in keys[start+1:end]) or any(start<c<end for c in char_positions)})
+                       'directString':any(k=='string' or k in aliases or k in char_aliases for k in keys[start+1:end]) or any(start<c<end for c in char_positions)})
     return result
 
 
-def collect_records(token_sets, aliases, initial=()):
-    definitions=[d for tokens in token_sets for d in record_definitions(tokens,aliases)]
+def collect_records(token_sets, aliases, initial=(), char_aliases=()):
+    definitions=[d for tokens in token_sets for d in record_definitions(tokens,aliases,char_aliases)]
     active=set(dict(initial)) | {d['name'] for d in definitions if d['directString']}
     while True:
         expanded=active | {d['name'] for d in definitions if d['references'] & active}
@@ -100,17 +104,17 @@ def collect_records(token_sets, aliases, initial=()):
     return records
 
 
-def prepare_records(tokens,path,aliases,external_records=()):
+def prepare_records(tokens,path,aliases,external_records=(),char_aliases=()):
     from .frontend import CompatibilityError,Token
     from .strings import declaration_names
     def fail(i,message): raise CompatibilityError(path,tokens[i],'MP016',message)
-    records=collect_records([tokens],aliases,external_records)
+    records=collect_records([tokens],aliases,external_records,char_aliases)
     if not records: return tokens,[],set(),{},set()
     field_names={name for table in records.values() if table for name,kind in table.items() if kind[0] in ('string','char_array')}
     keys=[t.text.lower() for t in tokens]
     if 'with' in keys: fail(keys.index('with'),'WITH needs scoped record-field resolution and is not supported')
     ignored,edits=set(),[]
-    for d in record_definitions(tokens,aliases):
+    for d in record_definitions(tokens,aliases,char_aliases):
         if d['name'] not in records: continue
         if records[d['name']] is None: fail(d['start'],'String-bearing record type is ambiguous or has an unsupported field layout')
         ignored.update(t.start for t in tokens[d['start']+1:d['end']])

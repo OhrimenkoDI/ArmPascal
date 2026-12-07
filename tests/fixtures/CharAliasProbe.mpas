@@ -1,0 +1,37 @@
+program CharAliasProbe;
+uses uCharAliasTypes;
+type TMaxCharBuf=array[1..65534]of char;
+var Results:array[0..38]of dword;
+    NamedBuffer:TNamed;AliasBuffer:TAlias;Packet:TPacket;
+    OffsetBuffer:array[2..4]of char;HighBuffer:array[32768..32770]of char;
+    EdgeBuffer:array[65534..65534]of char;
+    FixedBuffer:string[7];
+begin
+  Results[0]:=SizeOf(TNamed);Results[1]:=SizeOf(TAlias);Results[2]:=SizeOf(TPacket);
+  Results[3]:=SizeOf(OffsetBuffer);Results[4]:=SizeOf(HighBuffer);
+  Results[5]:=dword(@Packet.Text)-dword(@Packet);
+  Results[6]:=dword(@Packet.Tag)-dword(@Packet);Results[7]:=dword(@Packet.Tail)-dword(@Packet);
+  FillNamed(NamedBuffer);Results[8]:=NamedLength(NamedBuffer);
+  Results[9]:=byte(NamedBuffer[1]);Results[10]:=byte(NamedBuffer[2]);
+  Results[11]:=byte(NamedBuffer[3]);Results[12]:=byte(NamedBuffer[7]);
+  AliasBuffer[7]:=71;CopyNamed(AliasBuffer,NamedBuffer);
+  Results[13]:=byte(AliasBuffer[7]);Results[14]:=Length(AliasBuffer);
+  FixedBuffer:='1234567';FromFixed(AliasBuffer,FixedBuffer);
+  Results[15]:=Length(AliasBuffer);Results[16]:=byte(AliasBuffer[8]);
+  Packet.Text:=AliasBuffer;Results[17]:=byte(Packet.Text[7]);
+  ToFixed(FixedBuffer,AliasBuffer);Results[18]:=Length(FixedBuffer);
+  Results[19]:=byte(FixedBuffer[0]);Results[20]:=byte(FixedBuffer[6]);Results[21]:=byte(FixedBuffer[7]);
+  OffsetBuffer:='XYZ';Results[22]:=Length(OffsetBuffer);Results[23]:=byte(OffsetBuffer[2]);
+  Results[24]:=byte(OffsetBuffer[4]);Results[25]:=byte(OffsetBuffer[5]);
+  HighBuffer:='UV';Results[26]:=Length(HighBuffer);Results[27]:=byte(HighBuffer[32768]);
+  Results[28]:=byte(HighBuffer[32769]);Results[29]:=byte(HighBuffer[32770]);
+  WordToStr(42,NamedBuffer);Ltrim(NamedBuffer);Results[30]:=Length(NamedBuffer);
+  Results[31]:=byte(NamedBuffer[1]);FixedBuffer:=NamedBuffer+NamedBuffer;
+  Results[32]:=Length(FixedBuffer);Packet.Text:=NamedBuffer+NamedBuffer;
+  Results[33]:=byte(Packet.Text[4]);
+  EdgeBuffer:='X';Results[34]:=SizeOf(EdgeBuffer);
+  Results[35]:=byte(EdgeBuffer[65534]);Results[36]:=byte(EdgeBuffer[65535]);
+  Results[37]:=SizeOf(TMaxCharBuf);
+  Results[38]:=0x600D004E;
+  while True do;
+end.

@@ -233,3 +233,9 @@ python tests\run_length.py
 `python tests/record_memory_copy.py`, `python tests/run_memory_copy.py` и
 `python tests/run_memory_counts.py` проверяют совместимый memcpy, пересечения,
 16-битный счётчик, точные байтовые обращения и ControllerFinite из RoketPas.
+
+`python tests/run_char_aliases.py` проверяет именованные Char-буферы, цепочки
+aliases, ненулевые границы, поля записей и VAR-вызовы: 38 совпадений native/FPC
+на шести CPU × Debug/Release, включая индекс65535. Несовпадающие типы
+VAR-аргументов FPC отклоняет, хотя mikroPascal принимает; это ограничение
+совместимости отражено в `reports/char-alias-tests.json`.

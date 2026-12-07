@@ -667,10 +667,10 @@
                 "MP007": 1
               },
               "frontend": "rejected",
-              "code": "MP016",
-              "line": 105,
-              "column": 18,
-              "diagnostic": "<snapshot>\\Model\\uModelData.mpas(105,18) Error: MP016: Char buffer aliases and unsupported compound declarations require typed handling"
+              "code": "MP007",
+              "line": 4,
+              "column": 12,
+              "diagnostic": "<snapshot>\\Model\\uModelData.mpas(4,12) Error: MP007: Use the legacy Extended type; Double is not enabled in the compatibility dialect"
             },
             {
               "path": "Model/uRadioMove.mpas",
@@ -792,7 +792,7 @@
               "code": "MP016",
               "line": 19,
               "column": 19,
-              "diagnostic": "<snapshot>\\SPI\\uSPI.mpas(19,19) Error: MP016: Char buffers require array[N] or array[0..N] of char with capacity 1..65534"
+              "diagnostic": "<snapshot>\\SPI\\uSPI.mpas(19,19) Error: MP016: Char buffers require supported nonnegative bounds and capacity 1..65534"
             },
             {
               "path": "Timer/uSSI.mpas",
@@ -960,7 +960,7 @@
               "code": "MP016",
               "line": 252,
               "column": 16,
-              "diagnostic": "<snapshot>\\UART\\uUART5DMA.mpas(252,16) Error: MP016: Char buffers require array[N] or array[0..N] of char with capacity 1..65534"
+              "diagnostic": "<snapshot>\\UART\\uUART5DMA.mpas(252,16) Error: MP016: Char buffers require supported nonnegative bounds and capacity 1..65534"
             },
             {
               "path": "UART/uUSART2DMA.mpas",
@@ -1225,9 +1225,9 @@
               },
               "frontend": "rejected",
               "code": "MP016",
-              "line": 278,
-              "column": 20,
-              "diagnostic": "<snapshot>\\VarConst\\uMainVar.mpas(278,20) Error: MP016: String field access requires a directly declared record variable or var parameter"
+              "line": 284,
+              "column": 34,
+              "diagnostic": "<snapshot>\\VarConst\\uMainVar.mpas(284,34) Error: MP016: String field access requires a directly declared record variable or var parameter"
             },
             {
               "path": "VarConst/uVartTimers.mpas",
@@ -1290,8 +1290,8 @@
           "sourceModules": 36,
           "frontendAccepted": 13,
           "firstDiagnosticCounts": {
-            "MP016": 15,
-            "MP007": 1,
+            "MP016": 14,
+            "MP007": 2,
             "MP003": 4,
             "MP004": 2,
             "MP001": 1
@@ -2945,7 +2945,7 @@
               "code": "MP016",
               "line": 253,
               "column": 16,
-              "diagnostic": "<snapshot>\\UART\\uUSART2DMA.mpas(253,16) Error: MP016: Char buffers require array[N] or array[0..N] of char with capacity 1..65534"
+              "diagnostic": "<snapshot>\\UART\\uUSART2DMA.mpas(253,16) Error: MP016: Char buffers require supported nonnegative bounds and capacity 1..65534"
             },
             {
               "path": "uMainCycle.mpas",
@@ -3930,7 +3930,7 @@
               "code": "MP016",
               "line": 253,
               "column": 16,
-              "diagnostic": "<snapshot>\\UART\\uUART5DMA.mpas(253,16) Error: MP016: Char buffers require array[N] or array[0..N] of char with capacity 1..65534"
+              "diagnostic": "<snapshot>\\UART\\uUART5DMA.mpas(253,16) Error: MP016: Char buffers require supported nonnegative bounds and capacity 1..65534"
             },
             {
               "path": "UART/uUSART2DMA.mpas",
@@ -3969,7 +3969,7 @@
               "code": "MP016",
               "line": 260,
               "column": 16,
-              "diagnostic": "<snapshot>\\UART\\uUSART2DMA.mpas(260,16) Error: MP016: Char buffers require array[N] or array[0..N] of char with capacity 1..65534"
+              "diagnostic": "<snapshot>\\UART\\uUSART2DMA.mpas(260,16) Error: MP016: Char buffers require supported nonnegative bounds and capacity 1..65534"
             },
             {
               "path": "uMainCycle.mpas",
@@ -5462,7 +5462,7 @@
               "code": "MP016",
               "line": 253,
               "column": 16,
-              "diagnostic": "<snapshot>\\UART\\uUART5DMA.mpas(253,16) Error: MP016: Char buffers require array[N] or array[0..N] of char with capacity 1..65534"
+              "diagnostic": "<snapshot>\\UART\\uUART5DMA.mpas(253,16) Error: MP016: Char buffers require supported nonnegative bounds and capacity 1..65534"
             },
             {
               "path": "UART/uUSART2DMA.mpas",
@@ -5499,7 +5499,7 @@
               "code": "MP016",
               "line": 260,
               "column": 16,
-              "diagnostic": "<snapshot>\\UART\\uUSART2DMA.mpas(260,16) Error: MP016: Char buffers require array[N] or array[0..N] of char with capacity 1..65534"
+              "diagnostic": "<snapshot>\\UART\\uUSART2DMA.mpas(260,16) Error: MP016: Char buffers require supported nonnegative bounds and capacity 1..65534"
             },
             {
               "path": "uMainCycle.mpas",
@@ -6838,9 +6838,9 @@
               },
               "frontend": "rejected",
               "code": "MP016",
-              "line": 2086,
-              "column": 20,
-              "diagnostic": "<snapshot>\\ControlRC\\uControlRC.mpas(2086,20) Error: MP016: Char buffer aliases and unsupported compound declarations require typed handling"
+              "line": 2102,
+              "column": 23,
+              "diagnostic": "<snapshot>\\ControlRC\\uControlRC.mpas(2102,23) Error: MP016: Char buffer elements support only BYTE(buffer[index]) reads and constant byte stores; implicit Char arithmetic is unverified"
             },
             {
               "path": "ControlRC/uGateNavigation.mpas",

@@ -11,18 +11,59 @@ def char_arrays(tokens):
         of=next((j for j in range(i+1,len(tokens)) if keys[j] in ('of',';','end')),len(tokens))
         if of+1>=len(tokens) or keys[of:of+2]!=['of','char']:continue
         try:
+            lower=0
             dots=next((j for j in range(i+2,of) if keys[j]=='..'),None)
             if dots is not None:
                 close=of-1
                 if keys[i+1]!='[' or keys[close]!=']':raise ValueError('Unclosed Char range')
-                if constants.expression(i+2,dots)!=0:raise ValueError('Only zero-based Char ranges are supported')
-                capacity=constants.expression(dots+1,close)+1
+                lower=constants.expression(i+2,dots)
+                upper=constants.expression(dots+1,close)
+                if upper<lower:raise ValueError('Descending Char range')
+                capacity=upper-lower+1
                 if capacity>65534:raise ValueError('Char capacity exceeds 65534')
             else:capacity,close=constants.string_capacity(i)
             if close+1!=of:capacity=None
-        except ValueError:capacity=None
-        found[i]=(capacity,of+1)
+        except ValueError:capacity=None;lower=None
+        found[i]=(capacity,of+1,lower)
     return found
+
+
+def char_alias_candidates(tokens):
+    keys=[t.text.lower() for t in tokens];positions=char_arrays(tokens)
+    result=[]
+    for i in range(2,len(tokens)-2):
+        if keys[i]!='=' or tokens[i-1].kind!='id' or keys[i-2] not in ('type',';'):continue
+        end=next((j for j in range(i+1,len(tokens)) if keys[j]==';'),len(tokens))
+        if i+1 in positions:
+            capacity,close,lower=positions[i+1]
+            descriptor=(capacity,lower) if capacity is not None and close==end-1 else None
+            result.append((i-1,i+1,end,descriptor,None))
+        elif end==i+2 and tokens[i+1].kind=='id':
+            result.append((i-1,i+1,end,None,keys[i+1]))
+    return result
+
+
+def resolve_char_aliases(token_sets,initial=()):
+    candidates=[(tokens[n].text.lower(),descriptor,parent) for tokens in token_sets
+                for n,start,end,descriptor,parent in char_alias_candidates(tokens)]
+    candidates += [(name,descriptor,None) for name,descriptor in dict(initial).items()]
+    names={name for name,descriptor,parent in candidates if parent is None}
+    while True:
+        expanded=names|{name for name,descriptor,parent in candidates if parent in names}
+        if expanded==names:break
+        names=expanded
+    values={name:set() for name in names}
+    for name,descriptor,parent in candidates:
+        if name in names and parent is None:values[name].add(descriptor)
+        elif name in names and parent not in names:values[name].add(None)
+    while True:
+        changed=False
+        for name,descriptor,parent in candidates:
+            if name not in names or parent not in names:continue
+            merged=values[name]|values[parent]
+            if merged!=values[name]:values[name]=merged;changed=True
+        if not changed:break
+    return {name:next(iter(value)) if len(value)==1 else None for name,value in values.items()}
 
 
 def validate_index(tokens,index):

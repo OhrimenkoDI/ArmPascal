@@ -10,7 +10,7 @@ class CharStorageTests(unittest.TestCase):
         self.assertIn('a:array[0..8] of System.Byte',result)
         self.assertIn('one:array[0..1] of System.Byte',result)
         self.assertEqual(original_location(mapping,1,result.index('Missing')+1),(1,source.index('Missing')+1))
-        for expression in ['1..7','2..4','0..65534','0..N*2','0..-1','0..1,0..2']:
+        for expression in ['-1..7','4..2','0..65534','0..N*2','0..-1','0..1,0..2']:
             with self.subTest(expression=expression),self.assertRaises(CompatibilityError):
                 translate('program P;const N=8;var a:array['+expression+']of char;begin end.')
 
@@ -18,7 +18,7 @@ class CharStorageTests(unittest.TestCase):
         sources=['unit U;type R=record s:array[0..6]of char;end;implementation end.',
                  "program P;uses U;var a:R;begin a.s:='AB';n:=byte(a.s[0]);end."]
         routines,strings,aliases,records=project_symbols(sources,with_records=True)
-        self.assertEqual(records['r']['s'],('char_array',7))
+        self.assertEqual(records['r']['s'],('char_array',7,0))
         result=translate(sources[1],project_records=records)[0]
         self.assertIn('MikroStringAssignLiteral(a.s,',result)
         for statement in ['n:=a.s[0]+1','n:=SizeOf(a.s[0]+1)','a.s[0]:=n','inc(a.s[0])']:
@@ -29,7 +29,7 @@ class CharStorageTests(unittest.TestCase):
         for source in [
             'program P;type R=record s:array[1]of char;end;const a:R=((0));begin end.',
             'program P;type R=record s:array[2]of array[7]of char;end;begin end.',
-            'program P;type R=record s:array[2..4]of char;end;var a:R;begin end.',
+            'program P;type R=record s:array[4..2]of char;end;var a:R;begin end.',
             'program P;type R=record s:array[7]of char;end;var p:^R;begin p^.s:=p^.s;end.',
         ]:
             with self.subTest(source=source),self.assertRaisesRegex(CompatibilityError,'MP016'):translate(source)

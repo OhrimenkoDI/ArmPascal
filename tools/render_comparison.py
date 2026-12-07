@@ -304,12 +304,28 @@ def main():
                 'типизированные пути, var-record между модулями, хвост, копирование записи',
                 'и строковые операции. array[0..6]ofchar занимает8 байт, включая нуль;',
                 'byte-массив того же диапазона —7. Тип поля сохраняет защиту от неподтверждённой',
-                'Char-арифметики. Ненулевые начала диапазонов и record constants не включены.',
+                'Char-арифметики. Record constants пока не включены; ненулевые начала проверены ниже.',
                 'Размер включает всю пробу; native использует базовые флаги без поиска O/SSA.',
                 'Скорость этой пробы отдельно не измерялась.','',
                 '| CPU | Mikro Flash / RAM | ARM Release Flash / RAM |',
                 '|---|---:|---:|']
         for name,row in storage['targets'].items():
+            r=row['profiles']['release']
+            lines.append(f"| {name} | {row['nativeFlashBytes']} / {row['nativeStaticRamBytes']} | {r['flashBytes']} / {r['staticRamBytes']} |")
+    char_alias_path=ROOT/'reports/char-alias-tests.json'
+    if char_alias_path.exists():
+        char_alias=read('char-alias-tests.json')
+        lines+=['','## Именованные Char-буферы и ненулевые границы','',
+                '38 наблюдений совпали на шести CPU × Debug/Release: aliases и цепочки типов,',
+                'поля записей, VAR между модулями, сохранение индексов, копирование и конкатенация.',
+                'Проверены нижние границы 1, 2, 32768 и 65534, терминатор по индексу 65535,',
+                'SizeOf типа с ёмкостью 65534 (без выделения такого буфера на G030).',
+                'Несовпадающие границы или ёмкости VAR-аргумента FPC отклоняет; mikroPascal',
+                'их принимает. Это ограничение совместимости, а не исправление исходного проекта.',
+                'Размер всей пробы; native с базовыми флагами. Отдельная скорость не измерялась.','',
+                '| CPU | Mikro Flash / RAM | ARM Release Flash / RAM |',
+                '|---|---:|---:|']
+        for name,row in char_alias['targets'].items():
             r=row['profiles']['release']
             lines.append(f"| {name} | {row['nativeFlashBytes']} / {row['nativeStaticRamBytes']} | {r['flashBytes']} / {r['staticRamBytes']} |")
     scalar_path=ROOT/'reports/scalar-array-tests.json'
@@ -469,6 +485,7 @@ def main():
             '- [Инструкции CLI+PWM, включая mikroPascal O5+SSA](cli-pwm-speed.json)',
             '- [Нативная раскладка Char-диапазонов и полей](char-range-oracle.json)',
             '- [Поддержанные Char-диапазоны и поля записей](char-storage-tests.json)',
+            '- [Char aliases, ненулевые диапазоны и VAR](char-alias-tests.json)',
             '- [Фиксированные скалярные массивы](scalar-array-tests.json)',
             '- [Неизменённые CRC16 из Aero15t и GOZ](crc16-tests.json)',
             '- [Инструкции CRC16, включая mikroPascal O5+SSA](crc16-speed.json)',

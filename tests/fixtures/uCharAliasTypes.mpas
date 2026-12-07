@@ -1,0 +1,25 @@
+unit uCharAliasTypes;
+const AliasFirst=1;AliasLast=7;
+type TNamed=array[AliasFirst..AliasLast]of char;
+     TAlias=TNamed;
+     TPacket=record Lead:byte;Text:TAlias;Tag:word;Tail:dword;end;
+procedure FillNamed(var Value:TNamed);
+procedure CopyNamed(var Dest:TNamed;var Source:TNamed);
+procedure FromFixed(var DestFrom:TNamed;var SourceFixed:string[7]);
+procedure ToFixed(var DestFixed:string[7];var SourceTo:TNamed);
+function NamedLength(var Value:TNamed):word;
+function NamedSize(var Value:TNamed):word;
+implementation
+procedure FillNamed(var Value:TNamed);
+begin Value[7]:=90;Value:='AB';end;
+procedure CopyNamed(var Dest:TNamed;var Source:TNamed);
+begin Dest:=Source;end;
+procedure FromFixed(var DestFrom:TNamed;var SourceFixed:string[7]);
+begin DestFrom:=SourceFixed;end;
+procedure ToFixed(var DestFixed:string[7];var SourceTo:TNamed);
+begin DestFixed:=SourceTo;end;
+function NamedLength(var Value:TNamed):word;
+begin Result:=Length(Value);end;
+function NamedSize(var Value:TNamed):word;
+begin Result:=SizeOf(Value);end;
+end.
