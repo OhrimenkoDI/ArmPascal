@@ -1,0 +1,3193 @@
+{
+  "status": "passed",
+  "hardwareTested": false,
+  "emulator": {
+    "upstreamRevision": "2bf1098e0defd95dd28553e78f853412e0507958",
+    "dllSha256": "b3e874ddf323d5d2caa4945f24909810fdcb881a4399685f2437455e2c222fee",
+    "architectures": [
+      "arm"
+    ],
+    "reason": "Unicorn #2309: memory hooks corrupt Thumb IT state in released 2.1.4",
+    "upstreamArmTests": "passed",
+    "upstreamArmTestCount": 33
+  },
+  "probeSha256": "f386c703970bd18328d5e6dd038189aa8b5250dfe68f9e6bd10f27fca2ac591a",
+  "runtimeSha256": "d5ad7644f0d50f1b23ef4f6eb40b72fbe48b4f27abb952446c4267a976a3d2fb",
+  "targets": {
+    "STM32G030F6": {
+      "native": {
+        "binSha256": "de13302d5a314f6f35e49045bdf8e66e173fbfb2217fc2dd57a3a09b33b53ba6",
+        "cases": [
+          {
+            "count": 0,
+            "effectiveCount": 0,
+            "status": "passed",
+            "inputBytesRead": 0,
+            "outputBytesWritten": 0,
+            "readWidths": [],
+            "writeWidths": [],
+            "zeroCountUsesNullPointers": true,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 1,
+            "effectiveCount": 1,
+            "status": "passed",
+            "inputBytesRead": 1,
+            "outputBytesWritten": 1,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 17,
+            "effectiveCount": 17,
+            "status": "passed",
+            "inputBytesRead": 17,
+            "outputBytesWritten": 17,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 255,
+            "effectiveCount": 255,
+            "status": "passed",
+            "inputBytesRead": 255,
+            "outputBytesWritten": 255,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 256,
+            "effectiveCount": 256,
+            "status": "passed",
+            "inputBytesRead": 256,
+            "outputBytesWritten": 256,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 1024,
+            "effectiveCount": 1024,
+            "status": "passed",
+            "inputBytesRead": 1024,
+            "outputBytesWritten": 1024,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 32768,
+            "effectiveCount": 32768,
+            "status": "skipped: two buffers exceed reserved target RAM",
+            "capacity": 1920
+          },
+          {
+            "count": 65535,
+            "effectiveCount": 65535,
+            "status": "skipped: two buffers exceed reserved target RAM",
+            "capacity": 1920
+          },
+          {
+            "count": 65536,
+            "effectiveCount": 0,
+            "status": "passed",
+            "inputBytesRead": 0,
+            "outputBytesWritten": 0,
+            "readWidths": [],
+            "writeWidths": [],
+            "zeroCountUsesNullPointers": true,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 65537,
+            "effectiveCount": 1,
+            "status": "passed",
+            "inputBytesRead": 1,
+            "outputBytesWritten": 1,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 16777223,
+            "effectiveCount": 7,
+            "status": "passed",
+            "inputBytesRead": 7,
+            "outputBytesWritten": 7,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 4294967295,
+            "effectiveCount": 65535,
+            "status": "skipped: two buffers exceed reserved target RAM",
+            "capacity": 1920
+          }
+        ],
+        "nativeInputs": {
+          "mPARM.exe": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "Defs\\STM32G030F6_Experimental.mlk": "3a13ed63959fc953fdcf33414e653d52ccbf8c66013eae6ccc7d09144b2f96d6",
+          "Defs\\STM32G030F6_Experimental.mpas": "df55df50fb07872e0722e8c6b7921bba4f7f3970275b96c29445a9faa2a0043d",
+          "Uses\\ST M0\\__Lib_Math.emcl": "da237b268bc8ba46d9de3f34bb82ca50b5d8502a6e3a8e8626f39d0a03dfd098",
+          "Uses\\ST M0\\__Lib_MathDouble.emcl": "552b9dd7d227c669152d80284b4f7ba8fc560e16fb703628ccb8a2c61bdcb21b",
+          "Uses\\ST M0\\__Lib_Delays.emcl": "d6e49b832f757143853badf502a0421777b9d51ba01226c8ebafc929d5d6b6a1",
+          "Uses\\ST M0\\__Lib_System_G0xx.emcl": "24a9fb7593ca0a5222e3fdf2ebf37ddf83ed63e95dcd717225398798da2b3076",
+          "Uses\\ST M0\\__Lib_GPIO_G0xx_Defs.emcl": "d4a627bc627281a6150a9a3d20825c132025b764ed3c7d84a5d447980e52d960",
+          "Uses\\ST M0\\__Lib_GPIO_G0xx.emcl": "877f9b637e69acf49a1c92f890d9f94711df9e51959a826e51eeafd547dd5131",
+          "Uses\\ST M0\\__Lib_Conversions.emcl": "0b0b3fd44944551c54647e5eddbfc88dbe777a9dc2567018d02592616f094d63",
+          "Uses\\ST M0\\__Lib_String.emcl": "d8697204e70d90cdd858756627b2d926f84592f63243260fc743c99280993741"
+        }
+      },
+      "debug": {
+        "binSha256": "c0c93c7cd81572196a17045d73a3eac094b57ecd7a245bcd00575c22e4b2ed3f",
+        "cases": [
+          {
+            "count": 0,
+            "effectiveCount": 0,
+            "status": "passed",
+            "inputBytesRead": 0,
+            "outputBytesWritten": 0,
+            "readWidths": [],
+            "writeWidths": [],
+            "zeroCountUsesNullPointers": true,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 1,
+            "effectiveCount": 1,
+            "status": "passed",
+            "inputBytesRead": 1,
+            "outputBytesWritten": 1,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 17,
+            "effectiveCount": 17,
+            "status": "passed",
+            "inputBytesRead": 17,
+            "outputBytesWritten": 17,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 255,
+            "effectiveCount": 255,
+            "status": "passed",
+            "inputBytesRead": 255,
+            "outputBytesWritten": 255,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 256,
+            "effectiveCount": 256,
+            "status": "passed",
+            "inputBytesRead": 256,
+            "outputBytesWritten": 256,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 1024,
+            "effectiveCount": 1024,
+            "status": "passed",
+            "inputBytesRead": 1024,
+            "outputBytesWritten": 1024,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 32768,
+            "effectiveCount": 32768,
+            "status": "skipped: two buffers exceed reserved target RAM",
+            "capacity": 1920
+          },
+          {
+            "count": 65535,
+            "effectiveCount": 65535,
+            "status": "skipped: two buffers exceed reserved target RAM",
+            "capacity": 1920
+          },
+          {
+            "count": 65536,
+            "effectiveCount": 0,
+            "status": "passed",
+            "inputBytesRead": 0,
+            "outputBytesWritten": 0,
+            "readWidths": [],
+            "writeWidths": [],
+            "zeroCountUsesNullPointers": true,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 65537,
+            "effectiveCount": 1,
+            "status": "passed",
+            "inputBytesRead": 1,
+            "outputBytesWritten": 1,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 16777223,
+            "effectiveCount": 7,
+            "status": "passed",
+            "inputBytesRead": 7,
+            "outputBytesWritten": 7,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 4294967295,
+            "effectiveCount": 65535,
+            "status": "skipped: two buffers exceed reserved target RAM",
+            "capacity": 1920
+          }
+        ],
+        "nativeInputs": {}
+      },
+      "release": {
+        "binSha256": "6d4fb9e72e6ef8497c3defad36b2dd8682dac4a4bb888862ba5b4ac867edddbf",
+        "cases": [
+          {
+            "count": 0,
+            "effectiveCount": 0,
+            "status": "passed",
+            "inputBytesRead": 0,
+            "outputBytesWritten": 0,
+            "readWidths": [],
+            "writeWidths": [],
+            "zeroCountUsesNullPointers": true,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 1,
+            "effectiveCount": 1,
+            "status": "passed",
+            "inputBytesRead": 1,
+            "outputBytesWritten": 1,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 17,
+            "effectiveCount": 17,
+            "status": "passed",
+            "inputBytesRead": 17,
+            "outputBytesWritten": 17,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 255,
+            "effectiveCount": 255,
+            "status": "passed",
+            "inputBytesRead": 255,
+            "outputBytesWritten": 255,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 256,
+            "effectiveCount": 256,
+            "status": "passed",
+            "inputBytesRead": 256,
+            "outputBytesWritten": 256,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 1024,
+            "effectiveCount": 1024,
+            "status": "passed",
+            "inputBytesRead": 1024,
+            "outputBytesWritten": 1024,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 32768,
+            "effectiveCount": 32768,
+            "status": "skipped: two buffers exceed reserved target RAM",
+            "capacity": 1920
+          },
+          {
+            "count": 65535,
+            "effectiveCount": 65535,
+            "status": "skipped: two buffers exceed reserved target RAM",
+            "capacity": 1920
+          },
+          {
+            "count": 65536,
+            "effectiveCount": 0,
+            "status": "passed",
+            "inputBytesRead": 0,
+            "outputBytesWritten": 0,
+            "readWidths": [],
+            "writeWidths": [],
+            "zeroCountUsesNullPointers": true,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 65537,
+            "effectiveCount": 1,
+            "status": "passed",
+            "inputBytesRead": 1,
+            "outputBytesWritten": 1,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 16777223,
+            "effectiveCount": 7,
+            "status": "passed",
+            "inputBytesRead": 7,
+            "outputBytesWritten": 7,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 4294967295,
+            "effectiveCount": 65535,
+            "status": "skipped: two buffers exceed reserved target RAM",
+            "capacity": 1920
+          }
+        ],
+        "nativeInputs": {}
+      }
+    },
+    "STM32F401CC": {
+      "native": {
+        "binSha256": "9b9cb60d338dbed58fad2e4e3f2ea1c25fe2c53afd9b9909070f5b67bb7815ce",
+        "cases": [
+          {
+            "count": 0,
+            "effectiveCount": 0,
+            "status": "passed",
+            "inputBytesRead": 0,
+            "outputBytesWritten": 0,
+            "readWidths": [],
+            "writeWidths": [],
+            "zeroCountUsesNullPointers": true,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 1,
+            "effectiveCount": 1,
+            "status": "passed",
+            "inputBytesRead": 1,
+            "outputBytesWritten": 1,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 17,
+            "effectiveCount": 17,
+            "status": "passed",
+            "inputBytesRead": 17,
+            "outputBytesWritten": 17,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 255,
+            "effectiveCount": 255,
+            "status": "passed",
+            "inputBytesRead": 255,
+            "outputBytesWritten": 255,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 256,
+            "effectiveCount": 256,
+            "status": "passed",
+            "inputBytesRead": 256,
+            "outputBytesWritten": 256,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 1024,
+            "effectiveCount": 1024,
+            "status": "passed",
+            "inputBytesRead": 1024,
+            "outputBytesWritten": 1024,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 32768,
+            "effectiveCount": 32768,
+            "status": "skipped: two buffers exceed reserved target RAM",
+            "capacity": 30592
+          },
+          {
+            "count": 65535,
+            "effectiveCount": 65535,
+            "status": "skipped: two buffers exceed reserved target RAM",
+            "capacity": 30592
+          },
+          {
+            "count": 65536,
+            "effectiveCount": 0,
+            "status": "passed",
+            "inputBytesRead": 0,
+            "outputBytesWritten": 0,
+            "readWidths": [],
+            "writeWidths": [],
+            "zeroCountUsesNullPointers": true,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 65537,
+            "effectiveCount": 1,
+            "status": "passed",
+            "inputBytesRead": 1,
+            "outputBytesWritten": 1,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 16777223,
+            "effectiveCount": 7,
+            "status": "passed",
+            "inputBytesRead": 7,
+            "outputBytesWritten": 7,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 4294967295,
+            "effectiveCount": 65535,
+            "status": "skipped: two buffers exceed reserved target RAM",
+            "capacity": 30592
+          }
+        ],
+        "nativeInputs": {
+          "mPARM.exe": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "Defs\\STM32F401CC.mlk": "b11d1fec81719b46de43dfcab42aa89878e4c431a86203d3e3696a1f54dbe2ba",
+          "Defs\\STM32F401CC.mpas": "8e6de78dead27687ed5598ed65231939ac3d9ffb0cd38c46b7b65b7c0d234cea",
+          "Uses\\ST M4\\__Lib_Math.emcl": "3a1b6a559acb30f03db5920720384f2ef654b63e4e1c9bb3f3683e0045c3ffe1",
+          "Uses\\ST M4\\__Lib_MathDouble.emcl": "037a11d7ccb450eadca79beca77b1b4b9cf8899a88d160a9d6722ec368142619",
+          "Uses\\ST M4\\__Lib_Delays.emcl": "e61d22e294f8e1a028ee8e90329ee0b9e9cca99a41909175fe3b2d1bc47b8ee4",
+          "Uses\\ST M4\\__Lib_System_4XX.emcl": "7ec3c160a1c57dc3dd136eeb1b12e11080def7b0af985ed2ac433a96d4556b22",
+          "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "a93d76e5d4b0b1726902bce57ea97d4bee274cb3e58aa9166e13406f452d4b5a",
+          "Uses\\ST M4\\__Lib_GPIO_32F4x1.emcl": "97df502f9b7250335dab2b545d9377238430292015fd9987f6e3bf60f08cdd66",
+          "Uses\\ST M4\\__Lib_Conversions.emcl": "0aa2dd63016b128bd9ef2ec673e926cbe2cd29477a6b6a372a53e996af5d1e53",
+          "Uses\\ST M4\\__Lib_String.emcl": "70514fdb99957473062aaaa792fcfe162bca5becd0079f53ca1513768fc589ac"
+        }
+      },
+      "debug": {
+        "binSha256": "9decf90d767c649719f15bcd310f90bf21fc6faef045c7041cf9684b2710577c",
+        "cases": [
+          {
+            "count": 0,
+            "effectiveCount": 0,
+            "status": "passed",
+            "inputBytesRead": 0,
+            "outputBytesWritten": 0,
+            "readWidths": [],
+            "writeWidths": [],
+            "zeroCountUsesNullPointers": true,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 1,
+            "effectiveCount": 1,
+            "status": "passed",
+            "inputBytesRead": 1,
+            "outputBytesWritten": 1,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 17,
+            "effectiveCount": 17,
+            "status": "passed",
+            "inputBytesRead": 17,
+            "outputBytesWritten": 17,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 255,
+            "effectiveCount": 255,
+            "status": "passed",
+            "inputBytesRead": 255,
+            "outputBytesWritten": 255,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 256,
+            "effectiveCount": 256,
+            "status": "passed",
+            "inputBytesRead": 256,
+            "outputBytesWritten": 256,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 1024,
+            "effectiveCount": 1024,
+            "status": "passed",
+            "inputBytesRead": 1024,
+            "outputBytesWritten": 1024,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 32768,
+            "effectiveCount": 32768,
+            "status": "skipped: two buffers exceed reserved target RAM",
+            "capacity": 30592
+          },
+          {
+            "count": 65535,
+            "effectiveCount": 65535,
+            "status": "skipped: two buffers exceed reserved target RAM",
+            "capacity": 30592
+          },
+          {
+            "count": 65536,
+            "effectiveCount": 0,
+            "status": "passed",
+            "inputBytesRead": 0,
+            "outputBytesWritten": 0,
+            "readWidths": [],
+            "writeWidths": [],
+            "zeroCountUsesNullPointers": true,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 65537,
+            "effectiveCount": 1,
+            "status": "passed",
+            "inputBytesRead": 1,
+            "outputBytesWritten": 1,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 16777223,
+            "effectiveCount": 7,
+            "status": "passed",
+            "inputBytesRead": 7,
+            "outputBytesWritten": 7,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 4294967295,
+            "effectiveCount": 65535,
+            "status": "skipped: two buffers exceed reserved target RAM",
+            "capacity": 30592
+          }
+        ],
+        "nativeInputs": {}
+      },
+      "release": {
+        "binSha256": "13dec0d1acc275f97a329f8349b55e80a6987c5fc9b097c357ec3df16976e727",
+        "cases": [
+          {
+            "count": 0,
+            "effectiveCount": 0,
+            "status": "passed",
+            "inputBytesRead": 0,
+            "outputBytesWritten": 0,
+            "readWidths": [],
+            "writeWidths": [],
+            "zeroCountUsesNullPointers": true,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 1,
+            "effectiveCount": 1,
+            "status": "passed",
+            "inputBytesRead": 1,
+            "outputBytesWritten": 1,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 17,
+            "effectiveCount": 17,
+            "status": "passed",
+            "inputBytesRead": 17,
+            "outputBytesWritten": 17,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 255,
+            "effectiveCount": 255,
+            "status": "passed",
+            "inputBytesRead": 255,
+            "outputBytesWritten": 255,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 256,
+            "effectiveCount": 256,
+            "status": "passed",
+            "inputBytesRead": 256,
+            "outputBytesWritten": 256,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 1024,
+            "effectiveCount": 1024,
+            "status": "passed",
+            "inputBytesRead": 1024,
+            "outputBytesWritten": 1024,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 32768,
+            "effectiveCount": 32768,
+            "status": "skipped: two buffers exceed reserved target RAM",
+            "capacity": 30592
+          },
+          {
+            "count": 65535,
+            "effectiveCount": 65535,
+            "status": "skipped: two buffers exceed reserved target RAM",
+            "capacity": 30592
+          },
+          {
+            "count": 65536,
+            "effectiveCount": 0,
+            "status": "passed",
+            "inputBytesRead": 0,
+            "outputBytesWritten": 0,
+            "readWidths": [],
+            "writeWidths": [],
+            "zeroCountUsesNullPointers": true,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 65537,
+            "effectiveCount": 1,
+            "status": "passed",
+            "inputBytesRead": 1,
+            "outputBytesWritten": 1,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 16777223,
+            "effectiveCount": 7,
+            "status": "passed",
+            "inputBytesRead": 7,
+            "outputBytesWritten": 7,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 4294967295,
+            "effectiveCount": 65535,
+            "status": "skipped: two buffers exceed reserved target RAM",
+            "capacity": 30592
+          }
+        ],
+        "nativeInputs": {}
+      }
+    },
+    "STM32F401RC": {
+      "native": {
+        "binSha256": "9b9cb60d338dbed58fad2e4e3f2ea1c25fe2c53afd9b9909070f5b67bb7815ce",
+        "cases": [
+          {
+            "count": 0,
+            "effectiveCount": 0,
+            "status": "passed",
+            "inputBytesRead": 0,
+            "outputBytesWritten": 0,
+            "readWidths": [],
+            "writeWidths": [],
+            "zeroCountUsesNullPointers": true,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 1,
+            "effectiveCount": 1,
+            "status": "passed",
+            "inputBytesRead": 1,
+            "outputBytesWritten": 1,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 17,
+            "effectiveCount": 17,
+            "status": "passed",
+            "inputBytesRead": 17,
+            "outputBytesWritten": 17,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 255,
+            "effectiveCount": 255,
+            "status": "passed",
+            "inputBytesRead": 255,
+            "outputBytesWritten": 255,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 256,
+            "effectiveCount": 256,
+            "status": "passed",
+            "inputBytesRead": 256,
+            "outputBytesWritten": 256,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 1024,
+            "effectiveCount": 1024,
+            "status": "passed",
+            "inputBytesRead": 1024,
+            "outputBytesWritten": 1024,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 32768,
+            "effectiveCount": 32768,
+            "status": "skipped: two buffers exceed reserved target RAM",
+            "capacity": 30592
+          },
+          {
+            "count": 65535,
+            "effectiveCount": 65535,
+            "status": "skipped: two buffers exceed reserved target RAM",
+            "capacity": 30592
+          },
+          {
+            "count": 65536,
+            "effectiveCount": 0,
+            "status": "passed",
+            "inputBytesRead": 0,
+            "outputBytesWritten": 0,
+            "readWidths": [],
+            "writeWidths": [],
+            "zeroCountUsesNullPointers": true,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 65537,
+            "effectiveCount": 1,
+            "status": "passed",
+            "inputBytesRead": 1,
+            "outputBytesWritten": 1,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 16777223,
+            "effectiveCount": 7,
+            "status": "passed",
+            "inputBytesRead": 7,
+            "outputBytesWritten": 7,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 4294967295,
+            "effectiveCount": 65535,
+            "status": "skipped: two buffers exceed reserved target RAM",
+            "capacity": 30592
+          }
+        ],
+        "nativeInputs": {
+          "mPARM.exe": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "Defs\\STM32F401RC.mlk": "92c5b7ffccc91db47c6b2999eef0be7acc6ad9ffa55dd32b9fa8204add1df298",
+          "Defs\\STM32F401RC.mpas": "9075a50a5bd0b2d299aa4b96852a507cf63fed5a9f90263f89c067f41467e9e5",
+          "Uses\\ST M4\\__Lib_Math.emcl": "3a1b6a559acb30f03db5920720384f2ef654b63e4e1c9bb3f3683e0045c3ffe1",
+          "Uses\\ST M4\\__Lib_MathDouble.emcl": "037a11d7ccb450eadca79beca77b1b4b9cf8899a88d160a9d6722ec368142619",
+          "Uses\\ST M4\\__Lib_Delays.emcl": "5dbc84da2de0010046d84877d572e29c4c7f881505564bc88e26a4e67acf428c",
+          "Uses\\ST M4\\__Lib_System_4XX.emcl": "7ec3c160a1c57dc3dd136eeb1b12e11080def7b0af985ed2ac433a96d4556b22",
+          "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "a82c3359c97d20f7ef072f90fd32d78fcccc0dcc6a2da9459421a54a4f821f23",
+          "Uses\\ST M4\\__Lib_GPIO_32F4x1.emcl": "97df502f9b7250335dab2b545d9377238430292015fd9987f6e3bf60f08cdd66",
+          "Uses\\ST M4\\__Lib_Conversions.emcl": "0aa2dd63016b128bd9ef2ec673e926cbe2cd29477a6b6a372a53e996af5d1e53",
+          "Uses\\ST M4\\__Lib_String.emcl": "70514fdb99957473062aaaa792fcfe162bca5becd0079f53ca1513768fc589ac"
+        }
+      },
+      "debug": {
+        "binSha256": "9decf90d767c649719f15bcd310f90bf21fc6faef045c7041cf9684b2710577c",
+        "cases": [
+          {
+            "count": 0,
+            "effectiveCount": 0,
+            "status": "passed",
+            "inputBytesRead": 0,
+            "outputBytesWritten": 0,
+            "readWidths": [],
+            "writeWidths": [],
+            "zeroCountUsesNullPointers": true,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 1,
+            "effectiveCount": 1,
+            "status": "passed",
+            "inputBytesRead": 1,
+            "outputBytesWritten": 1,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 17,
+            "effectiveCount": 17,
+            "status": "passed",
+            "inputBytesRead": 17,
+            "outputBytesWritten": 17,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 255,
+            "effectiveCount": 255,
+            "status": "passed",
+            "inputBytesRead": 255,
+            "outputBytesWritten": 255,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 256,
+            "effectiveCount": 256,
+            "status": "passed",
+            "inputBytesRead": 256,
+            "outputBytesWritten": 256,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 1024,
+            "effectiveCount": 1024,
+            "status": "passed",
+            "inputBytesRead": 1024,
+            "outputBytesWritten": 1024,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 32768,
+            "effectiveCount": 32768,
+            "status": "skipped: two buffers exceed reserved target RAM",
+            "capacity": 30592
+          },
+          {
+            "count": 65535,
+            "effectiveCount": 65535,
+            "status": "skipped: two buffers exceed reserved target RAM",
+            "capacity": 30592
+          },
+          {
+            "count": 65536,
+            "effectiveCount": 0,
+            "status": "passed",
+            "inputBytesRead": 0,
+            "outputBytesWritten": 0,
+            "readWidths": [],
+            "writeWidths": [],
+            "zeroCountUsesNullPointers": true,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 65537,
+            "effectiveCount": 1,
+            "status": "passed",
+            "inputBytesRead": 1,
+            "outputBytesWritten": 1,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 16777223,
+            "effectiveCount": 7,
+            "status": "passed",
+            "inputBytesRead": 7,
+            "outputBytesWritten": 7,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 4294967295,
+            "effectiveCount": 65535,
+            "status": "skipped: two buffers exceed reserved target RAM",
+            "capacity": 30592
+          }
+        ],
+        "nativeInputs": {}
+      },
+      "release": {
+        "binSha256": "13dec0d1acc275f97a329f8349b55e80a6987c5fc9b097c357ec3df16976e727",
+        "cases": [
+          {
+            "count": 0,
+            "effectiveCount": 0,
+            "status": "passed",
+            "inputBytesRead": 0,
+            "outputBytesWritten": 0,
+            "readWidths": [],
+            "writeWidths": [],
+            "zeroCountUsesNullPointers": true,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 1,
+            "effectiveCount": 1,
+            "status": "passed",
+            "inputBytesRead": 1,
+            "outputBytesWritten": 1,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 17,
+            "effectiveCount": 17,
+            "status": "passed",
+            "inputBytesRead": 17,
+            "outputBytesWritten": 17,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 255,
+            "effectiveCount": 255,
+            "status": "passed",
+            "inputBytesRead": 255,
+            "outputBytesWritten": 255,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 256,
+            "effectiveCount": 256,
+            "status": "passed",
+            "inputBytesRead": 256,
+            "outputBytesWritten": 256,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 1024,
+            "effectiveCount": 1024,
+            "status": "passed",
+            "inputBytesRead": 1024,
+            "outputBytesWritten": 1024,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 32768,
+            "effectiveCount": 32768,
+            "status": "skipped: two buffers exceed reserved target RAM",
+            "capacity": 30592
+          },
+          {
+            "count": 65535,
+            "effectiveCount": 65535,
+            "status": "skipped: two buffers exceed reserved target RAM",
+            "capacity": 30592
+          },
+          {
+            "count": 65536,
+            "effectiveCount": 0,
+            "status": "passed",
+            "inputBytesRead": 0,
+            "outputBytesWritten": 0,
+            "readWidths": [],
+            "writeWidths": [],
+            "zeroCountUsesNullPointers": true,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 65537,
+            "effectiveCount": 1,
+            "status": "passed",
+            "inputBytesRead": 1,
+            "outputBytesWritten": 1,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 16777223,
+            "effectiveCount": 7,
+            "status": "passed",
+            "inputBytesRead": 7,
+            "outputBytesWritten": 7,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 4294967295,
+            "effectiveCount": 65535,
+            "status": "skipped: two buffers exceed reserved target RAM",
+            "capacity": 30592
+          }
+        ],
+        "nativeInputs": {}
+      }
+    },
+    "STM32F401RE": {
+      "native": {
+        "binSha256": "3fe54beeac67bc0244f615e36e3389bf68d0c0ebfe3e0c4d2c44a7c5cf04331c",
+        "cases": [
+          {
+            "count": 0,
+            "effectiveCount": 0,
+            "status": "passed",
+            "inputBytesRead": 0,
+            "outputBytesWritten": 0,
+            "readWidths": [],
+            "writeWidths": [],
+            "zeroCountUsesNullPointers": true,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 1,
+            "effectiveCount": 1,
+            "status": "passed",
+            "inputBytesRead": 1,
+            "outputBytesWritten": 1,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 17,
+            "effectiveCount": 17,
+            "status": "passed",
+            "inputBytesRead": 17,
+            "outputBytesWritten": 17,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 255,
+            "effectiveCount": 255,
+            "status": "passed",
+            "inputBytesRead": 255,
+            "outputBytesWritten": 255,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 256,
+            "effectiveCount": 256,
+            "status": "passed",
+            "inputBytesRead": 256,
+            "outputBytesWritten": 256,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 1024,
+            "effectiveCount": 1024,
+            "status": "passed",
+            "inputBytesRead": 1024,
+            "outputBytesWritten": 1024,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 32768,
+            "effectiveCount": 32768,
+            "status": "passed",
+            "inputBytesRead": 32768,
+            "outputBytesWritten": 32768,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 65535,
+            "effectiveCount": 65535,
+            "status": "skipped: two buffers exceed reserved target RAM",
+            "capacity": 46976
+          },
+          {
+            "count": 65536,
+            "effectiveCount": 0,
+            "status": "passed",
+            "inputBytesRead": 0,
+            "outputBytesWritten": 0,
+            "readWidths": [],
+            "writeWidths": [],
+            "zeroCountUsesNullPointers": true,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 65537,
+            "effectiveCount": 1,
+            "status": "passed",
+            "inputBytesRead": 1,
+            "outputBytesWritten": 1,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 16777223,
+            "effectiveCount": 7,
+            "status": "passed",
+            "inputBytesRead": 7,
+            "outputBytesWritten": 7,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 4294967295,
+            "effectiveCount": 65535,
+            "status": "skipped: two buffers exceed reserved target RAM",
+            "capacity": 46976
+          }
+        ],
+        "nativeInputs": {
+          "mPARM.exe": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "Defs\\STM32F401RE.mlk": "8aeb2843ec84ddfcfc1dba7c4076081a6b7c74f08bf878a469688af787ce18e7",
+          "Defs\\STM32F401RE.mpas": "b5a43c885fbd109a7377ec4013cf33b816018c4c5dbaf36042f9d6e31dcaf7d9",
+          "Uses\\ST M4\\__Lib_Math.emcl": "3a1b6a559acb30f03db5920720384f2ef654b63e4e1c9bb3f3683e0045c3ffe1",
+          "Uses\\ST M4\\__Lib_MathDouble.emcl": "037a11d7ccb450eadca79beca77b1b4b9cf8899a88d160a9d6722ec368142619",
+          "Uses\\ST M4\\__Lib_Delays.emcl": "508c95fd5731a511bea63504600ab6562e7c487d426c6ee54c944372452909f3",
+          "Uses\\ST M4\\__Lib_System_4XX.emcl": "7ec3c160a1c57dc3dd136eeb1b12e11080def7b0af985ed2ac433a96d4556b22",
+          "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "6e6869e9eb81eb549f736b685c83e7c1eee343cc6a838e2a02af4f85c2d325f2",
+          "Uses\\ST M4\\__Lib_GPIO_32F4x1.emcl": "97df502f9b7250335dab2b545d9377238430292015fd9987f6e3bf60f08cdd66",
+          "Uses\\ST M4\\__Lib_Conversions.emcl": "0aa2dd63016b128bd9ef2ec673e926cbe2cd29477a6b6a372a53e996af5d1e53",
+          "Uses\\ST M4\\__Lib_String.emcl": "70514fdb99957473062aaaa792fcfe162bca5becd0079f53ca1513768fc589ac"
+        }
+      },
+      "debug": {
+        "binSha256": "71923771fc27532f8e4d1f854ee17f886f355765488e1649b59ec370f174357a",
+        "cases": [
+          {
+            "count": 0,
+            "effectiveCount": 0,
+            "status": "passed",
+            "inputBytesRead": 0,
+            "outputBytesWritten": 0,
+            "readWidths": [],
+            "writeWidths": [],
+            "zeroCountUsesNullPointers": true,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 1,
+            "effectiveCount": 1,
+            "status": "passed",
+            "inputBytesRead": 1,
+            "outputBytesWritten": 1,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 17,
+            "effectiveCount": 17,
+            "status": "passed",
+            "inputBytesRead": 17,
+            "outputBytesWritten": 17,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 255,
+            "effectiveCount": 255,
+            "status": "passed",
+            "inputBytesRead": 255,
+            "outputBytesWritten": 255,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 256,
+            "effectiveCount": 256,
+            "status": "passed",
+            "inputBytesRead": 256,
+            "outputBytesWritten": 256,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 1024,
+            "effectiveCount": 1024,
+            "status": "passed",
+            "inputBytesRead": 1024,
+            "outputBytesWritten": 1024,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 32768,
+            "effectiveCount": 32768,
+            "status": "passed",
+            "inputBytesRead": 32768,
+            "outputBytesWritten": 32768,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 65535,
+            "effectiveCount": 65535,
+            "status": "skipped: two buffers exceed reserved target RAM",
+            "capacity": 46976
+          },
+          {
+            "count": 65536,
+            "effectiveCount": 0,
+            "status": "passed",
+            "inputBytesRead": 0,
+            "outputBytesWritten": 0,
+            "readWidths": [],
+            "writeWidths": [],
+            "zeroCountUsesNullPointers": true,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 65537,
+            "effectiveCount": 1,
+            "status": "passed",
+            "inputBytesRead": 1,
+            "outputBytesWritten": 1,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 16777223,
+            "effectiveCount": 7,
+            "status": "passed",
+            "inputBytesRead": 7,
+            "outputBytesWritten": 7,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 4294967295,
+            "effectiveCount": 65535,
+            "status": "skipped: two buffers exceed reserved target RAM",
+            "capacity": 46976
+          }
+        ],
+        "nativeInputs": {}
+      },
+      "release": {
+        "binSha256": "c6f24277961f858a3f6dbdb1259a13cac04a90e053995f304ff89fc822033be7",
+        "cases": [
+          {
+            "count": 0,
+            "effectiveCount": 0,
+            "status": "passed",
+            "inputBytesRead": 0,
+            "outputBytesWritten": 0,
+            "readWidths": [],
+            "writeWidths": [],
+            "zeroCountUsesNullPointers": true,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 1,
+            "effectiveCount": 1,
+            "status": "passed",
+            "inputBytesRead": 1,
+            "outputBytesWritten": 1,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 17,
+            "effectiveCount": 17,
+            "status": "passed",
+            "inputBytesRead": 17,
+            "outputBytesWritten": 17,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 255,
+            "effectiveCount": 255,
+            "status": "passed",
+            "inputBytesRead": 255,
+            "outputBytesWritten": 255,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 256,
+            "effectiveCount": 256,
+            "status": "passed",
+            "inputBytesRead": 256,
+            "outputBytesWritten": 256,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 1024,
+            "effectiveCount": 1024,
+            "status": "passed",
+            "inputBytesRead": 1024,
+            "outputBytesWritten": 1024,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 32768,
+            "effectiveCount": 32768,
+            "status": "passed",
+            "inputBytesRead": 32768,
+            "outputBytesWritten": 32768,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 65535,
+            "effectiveCount": 65535,
+            "status": "skipped: two buffers exceed reserved target RAM",
+            "capacity": 46976
+          },
+          {
+            "count": 65536,
+            "effectiveCount": 0,
+            "status": "passed",
+            "inputBytesRead": 0,
+            "outputBytesWritten": 0,
+            "readWidths": [],
+            "writeWidths": [],
+            "zeroCountUsesNullPointers": true,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 65537,
+            "effectiveCount": 1,
+            "status": "passed",
+            "inputBytesRead": 1,
+            "outputBytesWritten": 1,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 16777223,
+            "effectiveCount": 7,
+            "status": "passed",
+            "inputBytesRead": 7,
+            "outputBytesWritten": 7,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 4294967295,
+            "effectiveCount": 65535,
+            "status": "skipped: two buffers exceed reserved target RAM",
+            "capacity": 46976
+          }
+        ],
+        "nativeInputs": {}
+      }
+    },
+    "STM32F767ZI": {
+      "native": {
+        "binSha256": "58605b7f6babfc9dd70898c2c5750216be6bae48e4a360dcfd3ae5d537be37ab",
+        "cases": [
+          {
+            "count": 0,
+            "effectiveCount": 0,
+            "status": "passed",
+            "inputBytesRead": 0,
+            "outputBytesWritten": 0,
+            "readWidths": [],
+            "writeWidths": [],
+            "zeroCountUsesNullPointers": true,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 1,
+            "effectiveCount": 1,
+            "status": "passed",
+            "inputBytesRead": 1,
+            "outputBytesWritten": 1,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 17,
+            "effectiveCount": 17,
+            "status": "passed",
+            "inputBytesRead": 17,
+            "outputBytesWritten": 17,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 255,
+            "effectiveCount": 255,
+            "status": "passed",
+            "inputBytesRead": 255,
+            "outputBytesWritten": 255,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 256,
+            "effectiveCount": 256,
+            "status": "passed",
+            "inputBytesRead": 256,
+            "outputBytesWritten": 256,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 1024,
+            "effectiveCount": 1024,
+            "status": "passed",
+            "inputBytesRead": 1024,
+            "outputBytesWritten": 1024,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 32768,
+            "effectiveCount": 32768,
+            "status": "passed",
+            "inputBytesRead": 32768,
+            "outputBytesWritten": 32768,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 65535,
+            "effectiveCount": 65535,
+            "status": "passed",
+            "inputBytesRead": 65535,
+            "outputBytesWritten": 65535,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 65536,
+            "effectiveCount": 0,
+            "status": "passed",
+            "inputBytesRead": 0,
+            "outputBytesWritten": 0,
+            "readWidths": [],
+            "writeWidths": [],
+            "zeroCountUsesNullPointers": true,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 65537,
+            "effectiveCount": 1,
+            "status": "passed",
+            "inputBytesRead": 1,
+            "outputBytesWritten": 1,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 16777223,
+            "effectiveCount": 7,
+            "status": "passed",
+            "inputBytesRead": 7,
+            "outputBytesWritten": 7,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 4294967295,
+            "effectiveCount": 65535,
+            "status": "passed",
+            "inputBytesRead": 65535,
+            "outputBytesWritten": 65535,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          }
+        ],
+        "nativeInputs": {
+          "mPARM.exe": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "Defs\\STM32F767ZI.mlk": "777d575d5949179ee2b79d155b56942cd1f5e75b2b79b4fba453fd426adffa82",
+          "Defs\\STM32F767ZI.mpas": "4f2f9a5a7d6e621a5f1066dc5c16a8fdd4dd1bd1552fe94949d43523347e04ad",
+          "Uses\\ST M7\\__Lib_Math.emcl": "d823496a33fb3ffc2c3d949ea42adf60be5e437d72b1f14c38aec787dbd4f5ba",
+          "Uses\\ST M7\\__Lib_MathDouble.emcl": "fcdd5d8c866647b92161ee22dcd31ecf251675aff23c0facd13219674aae5671",
+          "Uses\\ST M7\\__Lib_Delays.emcl": "208a367b3cc74857f3b2c2208ebd5835b1dd7124c87792cc056cc49874cfff35",
+          "Uses\\ST M7\\__Lib_System_F7xx.emcl": "38dbb7d66bfbfbc061630aaf56d01dfb7d5b423ea2765283fd73bf385e1abe3a",
+          "Uses\\ST M7\\__Lib_GPIO_32F76x_77x_Defs.emcl": "2aa83c7a208dd5e1d81fe51df7e28af667201de2a0c1c27e419175a060d6be60",
+          "Uses\\ST M7\\__Lib_GPIO_32F7xx.emcl": "3ea3d70620a21288aa1870630298e983633a93ce9ccd6730d75e061593eb2069",
+          "Uses\\ST M7\\__Lib_Conversions.emcl": "73d19170ca64623d2c06db54a01920cd546687add79da5e49b3594ba87759269",
+          "Uses\\ST M7\\__Lib_String.emcl": "ebbb46dcadeb9ee3c26a4f1829c94a0d64d0ee91dc52186fa43d0e0cf17184c7"
+        }
+      },
+      "debug": {
+        "binSha256": "7323b349c0d7dce48d593137bafe464c47abe919c1f747b14cbd310ddcab0db1",
+        "cases": [
+          {
+            "count": 0,
+            "effectiveCount": 0,
+            "status": "passed",
+            "inputBytesRead": 0,
+            "outputBytesWritten": 0,
+            "readWidths": [],
+            "writeWidths": [],
+            "zeroCountUsesNullPointers": true,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 1,
+            "effectiveCount": 1,
+            "status": "passed",
+            "inputBytesRead": 1,
+            "outputBytesWritten": 1,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 17,
+            "effectiveCount": 17,
+            "status": "passed",
+            "inputBytesRead": 17,
+            "outputBytesWritten": 17,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 255,
+            "effectiveCount": 255,
+            "status": "passed",
+            "inputBytesRead": 255,
+            "outputBytesWritten": 255,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 256,
+            "effectiveCount": 256,
+            "status": "passed",
+            "inputBytesRead": 256,
+            "outputBytesWritten": 256,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 1024,
+            "effectiveCount": 1024,
+            "status": "passed",
+            "inputBytesRead": 1024,
+            "outputBytesWritten": 1024,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 32768,
+            "effectiveCount": 32768,
+            "status": "passed",
+            "inputBytesRead": 32768,
+            "outputBytesWritten": 32768,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 65535,
+            "effectiveCount": 65535,
+            "status": "passed",
+            "inputBytesRead": 65535,
+            "outputBytesWritten": 65535,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 65536,
+            "effectiveCount": 0,
+            "status": "passed",
+            "inputBytesRead": 0,
+            "outputBytesWritten": 0,
+            "readWidths": [],
+            "writeWidths": [],
+            "zeroCountUsesNullPointers": true,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 65537,
+            "effectiveCount": 1,
+            "status": "passed",
+            "inputBytesRead": 1,
+            "outputBytesWritten": 1,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 16777223,
+            "effectiveCount": 7,
+            "status": "passed",
+            "inputBytesRead": 7,
+            "outputBytesWritten": 7,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 4294967295,
+            "effectiveCount": 65535,
+            "status": "passed",
+            "inputBytesRead": 65535,
+            "outputBytesWritten": 65535,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          }
+        ],
+        "nativeInputs": {}
+      },
+      "release": {
+        "binSha256": "35b905da449fd26f46c063b196de518424d5a341e52983a16adb020da1bcf347",
+        "cases": [
+          {
+            "count": 0,
+            "effectiveCount": 0,
+            "status": "passed",
+            "inputBytesRead": 0,
+            "outputBytesWritten": 0,
+            "readWidths": [],
+            "writeWidths": [],
+            "zeroCountUsesNullPointers": true,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 1,
+            "effectiveCount": 1,
+            "status": "passed",
+            "inputBytesRead": 1,
+            "outputBytesWritten": 1,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 17,
+            "effectiveCount": 17,
+            "status": "passed",
+            "inputBytesRead": 17,
+            "outputBytesWritten": 17,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 255,
+            "effectiveCount": 255,
+            "status": "passed",
+            "inputBytesRead": 255,
+            "outputBytesWritten": 255,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 256,
+            "effectiveCount": 256,
+            "status": "passed",
+            "inputBytesRead": 256,
+            "outputBytesWritten": 256,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 1024,
+            "effectiveCount": 1024,
+            "status": "passed",
+            "inputBytesRead": 1024,
+            "outputBytesWritten": 1024,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 32768,
+            "effectiveCount": 32768,
+            "status": "passed",
+            "inputBytesRead": 32768,
+            "outputBytesWritten": 32768,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 65535,
+            "effectiveCount": 65535,
+            "status": "passed",
+            "inputBytesRead": 65535,
+            "outputBytesWritten": 65535,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 65536,
+            "effectiveCount": 0,
+            "status": "passed",
+            "inputBytesRead": 0,
+            "outputBytesWritten": 0,
+            "readWidths": [],
+            "writeWidths": [],
+            "zeroCountUsesNullPointers": true,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 65537,
+            "effectiveCount": 1,
+            "status": "passed",
+            "inputBytesRead": 1,
+            "outputBytesWritten": 1,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 16777223,
+            "effectiveCount": 7,
+            "status": "passed",
+            "inputBytesRead": 7,
+            "outputBytesWritten": 7,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 4294967295,
+            "effectiveCount": 65535,
+            "status": "passed",
+            "inputBytesRead": 65535,
+            "outputBytesWritten": 65535,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          }
+        ],
+        "nativeInputs": {}
+      }
+    },
+    "STM32H743VI": {
+      "native": {
+        "binSha256": "8b7fe7ad02f0bc50d9ed4c824bc820371fc16c9f26eb142a4396d4146cb839d5",
+        "cases": [
+          {
+            "count": 0,
+            "effectiveCount": 0,
+            "status": "passed",
+            "inputBytesRead": 0,
+            "outputBytesWritten": 0,
+            "readWidths": [],
+            "writeWidths": [],
+            "zeroCountUsesNullPointers": true,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 1,
+            "effectiveCount": 1,
+            "status": "passed",
+            "inputBytesRead": 1,
+            "outputBytesWritten": 1,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 17,
+            "effectiveCount": 17,
+            "status": "passed",
+            "inputBytesRead": 17,
+            "outputBytesWritten": 17,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 255,
+            "effectiveCount": 255,
+            "status": "passed",
+            "inputBytesRead": 255,
+            "outputBytesWritten": 255,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 256,
+            "effectiveCount": 256,
+            "status": "passed",
+            "inputBytesRead": 256,
+            "outputBytesWritten": 256,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 1024,
+            "effectiveCount": 1024,
+            "status": "passed",
+            "inputBytesRead": 1024,
+            "outputBytesWritten": 1024,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 32768,
+            "effectiveCount": 32768,
+            "status": "passed",
+            "inputBytesRead": 32768,
+            "outputBytesWritten": 32768,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 65535,
+            "effectiveCount": 65535,
+            "status": "passed",
+            "inputBytesRead": 65535,
+            "outputBytesWritten": 65535,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 65536,
+            "effectiveCount": 0,
+            "status": "passed",
+            "inputBytesRead": 0,
+            "outputBytesWritten": 0,
+            "readWidths": [],
+            "writeWidths": [],
+            "zeroCountUsesNullPointers": true,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 65537,
+            "effectiveCount": 1,
+            "status": "passed",
+            "inputBytesRead": 1,
+            "outputBytesWritten": 1,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 16777223,
+            "effectiveCount": 7,
+            "status": "passed",
+            "inputBytesRead": 7,
+            "outputBytesWritten": 7,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 4294967295,
+            "effectiveCount": 65535,
+            "status": "passed",
+            "inputBytesRead": 65535,
+            "outputBytesWritten": 65535,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          }
+        ],
+        "nativeInputs": {
+          "mPARM.exe": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "Defs\\STM32H743VI.mlk": "0e2e842954eea6f463f558424fec782a9b8bde340b82c93a464fd28ce9024041",
+          "Defs\\STM32H743VI.mpas": "ba3870216f25984b40dec1d11ca23ced46fa7a4596ae22405599f30025f7377d",
+          "Uses\\ST M7\\__Lib_Math.emcl": "d823496a33fb3ffc2c3d949ea42adf60be5e437d72b1f14c38aec787dbd4f5ba",
+          "Uses\\ST M7\\__Lib_MathDouble.emcl": "fcdd5d8c866647b92161ee22dcd31ecf251675aff23c0facd13219674aae5671",
+          "Uses\\ST M7\\__Lib_Delays.emcl": "0e28cade94c66b8ae6304a43a59b90dc3d8409513f8405e1e80058771f75c8a7",
+          "Uses\\ST M7\\__Lib_System_H7xx.emcl": "29a798f8432f6ab27bf67e61a82d443c7a480d8f90388fe9f3a11e8e61d212fa",
+          "Uses\\ST M7\\__Lib_GPIO_32H7xx_Defs.emcl": "2ca3f066ec60e1a5d37529de687c1c5b5f5567421343d74f4257647b94bc31ef",
+          "Uses\\ST M7\\__Lib_GPIO_32H7xx.emcl": "68733aa3176043d7e03d4160eedb733f35114d5642149a1a48589de4cd3d56d4",
+          "Uses\\ST M7\\__Lib_Conversions.emcl": "73d19170ca64623d2c06db54a01920cd546687add79da5e49b3594ba87759269",
+          "Uses\\ST M7\\__Lib_String.emcl": "ebbb46dcadeb9ee3c26a4f1829c94a0d64d0ee91dc52186fa43d0e0cf17184c7"
+        }
+      },
+      "debug": {
+        "binSha256": "5f0c51d9da36765fd00d2e8beb520a92b0656937e5a50aca4a94e61d94373c34",
+        "cases": [
+          {
+            "count": 0,
+            "effectiveCount": 0,
+            "status": "passed",
+            "inputBytesRead": 0,
+            "outputBytesWritten": 0,
+            "readWidths": [],
+            "writeWidths": [],
+            "zeroCountUsesNullPointers": true,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 1,
+            "effectiveCount": 1,
+            "status": "passed",
+            "inputBytesRead": 1,
+            "outputBytesWritten": 1,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 17,
+            "effectiveCount": 17,
+            "status": "passed",
+            "inputBytesRead": 17,
+            "outputBytesWritten": 17,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 255,
+            "effectiveCount": 255,
+            "status": "passed",
+            "inputBytesRead": 255,
+            "outputBytesWritten": 255,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 256,
+            "effectiveCount": 256,
+            "status": "passed",
+            "inputBytesRead": 256,
+            "outputBytesWritten": 256,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 1024,
+            "effectiveCount": 1024,
+            "status": "passed",
+            "inputBytesRead": 1024,
+            "outputBytesWritten": 1024,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 32768,
+            "effectiveCount": 32768,
+            "status": "passed",
+            "inputBytesRead": 32768,
+            "outputBytesWritten": 32768,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 65535,
+            "effectiveCount": 65535,
+            "status": "passed",
+            "inputBytesRead": 65535,
+            "outputBytesWritten": 65535,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 65536,
+            "effectiveCount": 0,
+            "status": "passed",
+            "inputBytesRead": 0,
+            "outputBytesWritten": 0,
+            "readWidths": [],
+            "writeWidths": [],
+            "zeroCountUsesNullPointers": true,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 65537,
+            "effectiveCount": 1,
+            "status": "passed",
+            "inputBytesRead": 1,
+            "outputBytesWritten": 1,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 16777223,
+            "effectiveCount": 7,
+            "status": "passed",
+            "inputBytesRead": 7,
+            "outputBytesWritten": 7,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 4294967295,
+            "effectiveCount": 65535,
+            "status": "passed",
+            "inputBytesRead": 65535,
+            "outputBytesWritten": 65535,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          }
+        ],
+        "nativeInputs": {}
+      },
+      "release": {
+        "binSha256": "995ead6d65f0d4184a1232a8c0945c0b237453ffe064a226afc7ba794ca726d2",
+        "cases": [
+          {
+            "count": 0,
+            "effectiveCount": 0,
+            "status": "passed",
+            "inputBytesRead": 0,
+            "outputBytesWritten": 0,
+            "readWidths": [],
+            "writeWidths": [],
+            "zeroCountUsesNullPointers": true,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 1,
+            "effectiveCount": 1,
+            "status": "passed",
+            "inputBytesRead": 1,
+            "outputBytesWritten": 1,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 17,
+            "effectiveCount": 17,
+            "status": "passed",
+            "inputBytesRead": 17,
+            "outputBytesWritten": 17,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 255,
+            "effectiveCount": 255,
+            "status": "passed",
+            "inputBytesRead": 255,
+            "outputBytesWritten": 255,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 256,
+            "effectiveCount": 256,
+            "status": "passed",
+            "inputBytesRead": 256,
+            "outputBytesWritten": 256,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 1024,
+            "effectiveCount": 1024,
+            "status": "passed",
+            "inputBytesRead": 1024,
+            "outputBytesWritten": 1024,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 32768,
+            "effectiveCount": 32768,
+            "status": "passed",
+            "inputBytesRead": 32768,
+            "outputBytesWritten": 32768,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 65535,
+            "effectiveCount": 65535,
+            "status": "passed",
+            "inputBytesRead": 65535,
+            "outputBytesWritten": 65535,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 65536,
+            "effectiveCount": 0,
+            "status": "passed",
+            "inputBytesRead": 0,
+            "outputBytesWritten": 0,
+            "readWidths": [],
+            "writeWidths": [],
+            "zeroCountUsesNullPointers": true,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 65537,
+            "effectiveCount": 1,
+            "status": "passed",
+            "inputBytesRead": 1,
+            "outputBytesWritten": 1,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 16777223,
+            "effectiveCount": 7,
+            "status": "passed",
+            "inputBytesRead": 7,
+            "outputBytesWritten": 7,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          },
+          {
+            "count": 4294967295,
+            "effectiveCount": 65535,
+            "status": "passed",
+            "inputBytesRead": 65535,
+            "outputBytesWritten": 65535,
+            "readWidths": [
+              1
+            ],
+            "writeWidths": [
+              1
+            ],
+            "zeroCountUsesNullPointers": false,
+            "sourceUnchanged": true,
+            "destinationGuardsUnchanged": true
+          }
+        ],
+        "nativeInputs": {}
+      }
+    }
+  },
+  "scope": "Dynamic DWord counts are narrowed to Word. Zero-effective copies use null pointers. Exact sequential one-byte reads/writes; unchanged source and full destination guards. Large cases skipped when two buffers do not fit reserved actual target RAM."
+}

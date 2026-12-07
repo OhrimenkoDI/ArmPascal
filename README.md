@@ -229,3 +229,7 @@ python tests\run_length.py
 в точной версии Aero15t. `python tests/run_crc16_fix.py` проверяет явный флаг
 `--fix crc16-word-count`, включая длину65535 на CPU с достаточной RAM.
 Без флага сохраняется исходное поведение; старые файлы не изменяются.
+
+`python tests/record_memory_copy.py`, `python tests/run_memory_copy.py` и
+`python tests/run_memory_counts.py` проверяют совместимый memcpy, пересечения,
+16-битный счётчик, точные байтовые обращения и ControllerFinite из RoketPas.

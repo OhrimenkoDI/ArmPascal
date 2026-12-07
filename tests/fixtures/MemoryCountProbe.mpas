@@ -1,0 +1,13 @@
+program MemoryCountProbe;
+var Results:array[0..1]of dword;
+    ProbeSource,ProbeDestination:^byte;
+    ProbeCount:dword;
+procedure BenchCopy;
+begin
+  memcpy(ProbeDestination,ProbeSource,ProbeCount);
+end;
+begin
+  BenchCopy;
+  Results[0]:=1;Results[1]:=0x600D004D;
+  while True do;
+end.

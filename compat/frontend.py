@@ -126,7 +126,8 @@ BLOCKED = {
 DIRECT_FUNCTIONS = {'lo': 'MikroLo32', 'hi': 'MikroHi32',
                     'higher': 'MikroHigher32', 'highest': 'MikroHighest32',
                     'longwordtohex': 'MikroLongWordToHex',
-                    'wordtostr': 'MikroWordToStr', 'ltrim': 'MikroLtrim'}
+                    'wordtostr': 'MikroWordToStr', 'ltrim': 'MikroLtrim',
+                    'memcpy': 'MikroMemcpy'}
 
 
 def findings(tokens, allowed_literals=()):

@@ -705,3 +705,41 @@ conversions либо typed callbacks/MMIO. Полных проектов всё 
 байта (длины0/1/1024/2048, включая максимум области G030) остановлены на первом
 недопустимом чтении. Guard охватывает также байты за максимальной ёмкостью.
 После расширения guard повторены исходное исследование и весь тест исправления.
+
+## memcpy и настоящий ControllerFinite: завершённый этап
+
+Native memcpy — PROCEDURE без результата, Count16, forward byte loop.
+Сначала ошибочная предпосылка о C-pointer return отвергнута native; теперь
+ожидаемый negativebuild закреплён на6CPU. В собственной negativeprobe имена
+b/p конфликтовали с defs: заменены на CopySrcByte/CopyReturnedPtr только в тесте.
+Native128 calls(4src×4dst offsets×8lengths),129 результатов подтверждены.
+
+MikroCompat.MikroMemcpy реализован байтовым циклом с Word Count, frontend
+резервирует исходное имя memcpy для прямого вызова. Положительные тесты
+6CPU×D/R:129 результатов basiccopy +7 overlap/samebuffer/countnarrowing.
+Семантика перекрытия сохраняется вперёд, не подменена Move/memmove.
+DWord65536→0,65537→1,01000007→7,FFFFFFFF→65535 подтверждены.
+
+Из RoketPas snapshot uControllerMath SHA8dc3dba8...153f08 извлечено побайтовое тело
+ControllerFinite в build/memory-copy-tests/inputs/uFiniteHelpers.mpas.
+20 битовых образов Real: zeros/infinities/NaNs/subnormals/boundary normals;
+совпало native/FPC6×D/R. Весь uControllerMath не собран, atan2/sin/cos не охвачены.
+FiniteProbe Release Flash/RAM vsnative: G0301105/224vs592/94;
+F401977/208vs864/94;F7671077/208vs976/94;H7431237/208vs1136/94.
+
+run_memory_counts: source/dest отдельные области настоящей RAM, максимум1024
+наG030/F401CC/RC,32768наF401RE,65535наF767/H743. NativeH743 использует крупнейшую
+доступную AXI RAM область, как FPC, стек проверяется отдельно. 16 guardbytes до
+и32 после буферов; весь источник и весь нетронутый хвост назначения сверены.
+Точные последовательные one-byte reads/writes; zero-effectivecount использует
+null source/dest. Skipпри недостаточной RAM записан явно. Нативные tool/librarySHA
+включены для воспроизведения. Это не MMIO/DMA/аппаратные измерения.
+
+88unit tests, run_compat, run_types прошли(53same+2documented differences),
+run_corpus74/231 unchanged. RuntimeMikroStrings не трогали, WordToStrSHAguard
+и старые speed baseline не устарели. Generator теперь проверяет runtimeSHA
+MikroCompat для memory-copy/count reports: после правки этой RTL повторить их.
+Новые memory-copy-oracle.json, memory-copy-tests.json, memory-count-tests.json.
+README/COMPATIBILITY/COMPARISON обновлены. Staging memory-copy-20261207-0241.
+Срок04:46:15UTC не продлевался. Следующие приоритеты: typed Char conversions,
+обычные record constants/aliases или volatile/MMIO с честным native эталоном.

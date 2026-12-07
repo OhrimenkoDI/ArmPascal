@@ -1,0 +1,19 @@
+program ControllerFiniteProbe;
+uses uFiniteHelpers;
+const ProbePatterns:array[20]of dword=(0,0x80000000,0x3F800000,0xBF800000,
+  0x7F800000,0xFF800000,0x7FC00000,0x7FA00001,0xFFC00001,1,0x80000001,
+  0x007FFFFF,0x807FFFFF,0x00800000,0x80800000,0x7F7FFFFF,0xFF7FFFFF,
+  0x3EAAAAAB,0x42B40000,0xC2B40000);
+var Results:array[0..20]of dword;
+    ProbeIndex:word;
+    ProbeValue:real;
+    ProbeBits:dword;
+begin
+  for ProbeIndex:=0 to 19 do begin
+    ProbeBits:=ProbePatterns[ProbeIndex];
+    memcpy(@ProbeValue,@ProbeBits,4);
+    if ControllerFinite(ProbeValue) then Results[ProbeIndex]:=1 else Results[ProbeIndex]:=0;
+  end;
+  Results[20]:=0x600D004C;
+  while True do;
+end.

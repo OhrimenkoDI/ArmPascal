@@ -2,6 +2,9 @@ unit MikroCompat;
 {$mode objfpc}{$H-}{$R-}{$Q-}
 interface
 
+{ Legacy memcpy is a procedure with a 16-bit count and forward byte copying. }
+procedure MikroMemcpy(Destination, Source: Pointer; Count: Word);
+
 { Extract bytes from representation, never convert a float to an integer. }
 function MikroLo32(Value: LongWord): Byte; overload; inline;
 function MikroLo32(Value: LongInt): Byte; overload; inline;
@@ -29,6 +32,20 @@ function MikroHighest32(Value: Single): Byte; overload; inline;
 function MikroHighest32(Value: Double): Byte; overload; inline;
 
 implementation
+
+procedure MikroMemcpy(Destination, Source: Pointer; Count: Word);
+var DestByte, SourceByte: PByte;
+begin
+  DestByte := PByte(Destination);
+  SourceByte := PByte(Source);
+  while Count <> 0 do
+  begin
+    DestByte^ := SourceByte^;
+    Inc(DestByte);
+    Inc(SourceByte);
+    Dec(Count);
+  end;
+end;
 
 function MikroLo32(Value: LongWord): Byte;
 begin Result := Byte((Value shr 0) and $FF); end;

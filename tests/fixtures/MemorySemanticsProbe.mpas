@@ -1,0 +1,28 @@
+program MemorySemanticsProbe;
+var Results:array[0..7]of dword;
+    SourceBytes,DestBytes:array[32]of byte;
+    ModeIndex,ByteIndex:word;
+    CopyCount,HashValue:dword;
+begin
+  for ByteIndex:=0 to 31 do SourceBytes[ByteIndex]:=byte(ByteIndex*13+7);
+  for ModeIndex:=0 to 5 do begin
+    DestBytes:=SourceBytes;
+    if ModeIndex=0 then memcpy(@DestBytes[1],@DestBytes[0],7);
+    if ModeIndex=1 then memcpy(@DestBytes[0],@DestBytes[1],7);
+    if ModeIndex=2 then memcpy(@DestBytes[0],@DestBytes[0],17);
+    if ModeIndex>=3 then begin
+      for ByteIndex:=0 to 31 do DestBytes[ByteIndex]:=165;
+      if ModeIndex=3 then CopyCount:=65536;
+      if ModeIndex=4 then CopyCount:=65537;
+      if ModeIndex=5 then CopyCount:=0x01000007;
+      memcpy(@DestBytes[0],@SourceBytes[0],CopyCount);
+    end;
+    HashValue:=0x811C9DC5;
+    for ByteIndex:=0 to 31 do HashValue:=(HashValue xor DestBytes[ByteIndex])*0x01000193;
+    Results[ModeIndex]:=HashValue;
+  end;
+  HashValue:=0x811C9DC5;
+  for ByteIndex:=0 to 31 do HashValue:=(HashValue xor SourceBytes[ByteIndex])*0x01000193;
+  Results[6]:=HashValue;Results[7]:=0x600D004B;
+  while True do;
+end.

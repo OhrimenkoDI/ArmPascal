@@ -1,0 +1,24 @@
+program MemoryCopyProbe;
+const ProbeSizes:array[8]of word=(0,1,2,3,4,7,16,17);
+var Results:array[0..129]of dword;
+    SourceBytes,DestBytes:array[32]of byte;
+    SourceOffset,DestOffset,SizeIndex,ByteIndex,ResultIndex:word;
+    HashValue:dword;
+begin
+  for ByteIndex:=0 to 31 do SourceBytes[ByteIndex]:=byte(ByteIndex*13+7);
+  ResultIndex:=0;
+  for SourceOffset:=0 to 3 do
+    for DestOffset:=0 to 3 do
+      for SizeIndex:=0 to 7 do begin
+        for ByteIndex:=0 to 31 do DestBytes[ByteIndex]:=165;
+        memcpy(@DestBytes[DestOffset],@SourceBytes[SourceOffset],ProbeSizes[SizeIndex]);
+        HashValue:=0x811C9DC5;
+        for ByteIndex:=0 to 31 do HashValue:=(HashValue xor DestBytes[ByteIndex])*0x01000193;
+        Results[ResultIndex]:=HashValue;inc(ResultIndex);
+      end;
+  HashValue:=0x811C9DC5;
+  for ByteIndex:=0 to 31 do HashValue:=(HashValue xor SourceBytes[ByteIndex])*0x01000193;
+  Results[128]:=HashValue;
+  Results[129]:=0x600D004A;
+  while True do;
+end.

@@ -382,6 +382,37 @@ def main():
         lines+=['','Для проверенного шаблона данных исправленный CRC при длине32769 равен7D25,',
                 'при65534 —9933, при65535 —32FA; исходный вариант во всех трёх случаях даётFFFF.',
                 'Это граничные примеры, а не исчерпывающий перебор всех длин и содержимого.']
+    memory_path=ROOT/'reports/memory-copy-tests.json'
+    if memory_path.exists():
+        memory=read('memory-copy-tests.json');counts=read('memory-count-tests.json')
+        runtime_sha=hashlib.sha256((ROOT/'compat/runtime/MikroCompat.pas').read_bytes()).hexdigest()
+        assert memory['runtimeSha256']==counts['runtimeSha256']==runtime_sha,'Memory-copy verification is stale'
+        assert memory['nativeOracleSha256']==hashlib.sha256((ROOT/'reports/memory-copy-oracle.json').read_bytes()).hexdigest(),'Memory-copy native oracle changed'
+        lines+=['','## memcpy и настоящая проверка конечности Real','',
+                'Совместимый memcpy — процедура без результата, со счётчиком Word и копированием',
+                'по одному байту вперёд. Сохраняются сужение DWord до16 бит и поведение пересечений:',
+                'это не замена на memmove. Например, динамическая длина65536 превращается в0,',
+                '65537 —в1. Такая семантика подтверждена mikroPascal, а не перенесена из C.',
+                '128 сочетаний выравниваний/длин, пересечения и сужение счётчика совпали6×D/R.',
+                'Попытка использовать возвращаемое значение отклоняется обоими компиляторами.',
+                'Большие отдельные тесты считают каждое чтение/запись: ширина1 байт, ровно',
+                'эффективная длина. Источник и охранные области назначения не меняются.',
+                'Нулевая эффективная длина проверена с двумя null-указателями.',
+                'Скорость этой процедуры в данном разделе отдельно не измерялась.','',
+                'ControllerFinite извлечён из RoketPas/uControllerMath побайтово без изменения',
+                'тела. На20 наборах битов Real совпали обычные числа, ±0, ±Infinity, NaN,',
+                'субнормальные и граничные конечные значения. Это не проверка всего математического',
+                'модуля: atan2, sin/cos и аппаратная производительность FPU здесь не охвачены.',
+                'Размер ниже включает всю ControllerFiniteProbe. Native использует базовые флаги.','',
+                '| CPU | Mikro Flash / RAM | ARM Release Flash / RAM | Наибольшая проверенная длина memcpy |',
+                '|---|---:|---:|---:|']
+        for name,row in memory['targets'].items():
+            p=row['ControllerFiniteProbe'];a=p['profiles']['release']
+            maximum=max(c['effectiveCount'] for c in counts['targets'][name]['release']['cases'] if c['status']=='passed')
+            lines.append(f"| {name} | {p['nativeFlashBytes']} / {p['nativeStaticRamBytes']} | {a['flashBytes']} / {a['staticRamBytes']} | {maximum} |")
+        lines+=['','Максимумы ограничены доступной RAM для двух непересекающихся тестовых буферов.',
+                'Вызов по-прежнему требует действительных указателей и достаточной памяти;',
+                'это проверка работы с RAM, не проверка периферийных регистров или DMA.']
     lines+=['','## Воспроизведение и исходные данные','',
             '```bat',
             'python tools\\build_test_emulator.py',
@@ -406,6 +437,9 @@ def main():
             'python tests\\compare_crc16.py',
             'python tests\\investigate_crc16_bounds.py',
             'python tests\\run_crc16_fix.py',
+            'python tests\\record_memory_copy.py',
+            'python tests\\run_memory_copy.py',
+            'python tests\\run_memory_counts.py',
             'python tools\\render_comparison.py',
             '```','',
             '- [Все CPU, размеры и вычислительные измерения](target-comparison.json)',
@@ -440,6 +474,9 @@ def main():
             '- [Инструкции CRC16, включая mikroPascal O5+SSA](crc16-speed.json)',
             '- [Исследование граничного дефекта CRC16](crc16-boundary-investigation.json)',
             '- [Проверка явного исправления счётчика CRC16](crc16-count-fix-tests.json)',
+            '- [Нативная семантика memcpy](memory-copy-oracle.json)',
+            '- [memcpy и неизменённый ControllerFinite](memory-copy-tests.json)',
+            '- [Границы счётчика и байтовые обращения memcpy](memory-count-tests.json)',
             '- [Параметры CPU и источники](../docs/CPU_TARGETS.md)','',
             'JSON содержит SHA исходников, прошивок, инструментов и результаты каждого',
             'набора. Оригиналы старых проектов и установленный mikroPascal не изменяются.',
