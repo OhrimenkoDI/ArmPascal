@@ -1,0 +1,456 @@
+{
+  "status": "passed",
+  "hardwareTested": false,
+  "emulator": {
+    "upstreamRevision": "2bf1098e0defd95dd28553e78f853412e0507958",
+    "dllSha256": "b3e874ddf323d5d2caa4945f24909810fdcb881a4399685f2437455e2c222fee",
+    "architectures": [
+      "arm"
+    ],
+    "reason": "Unicorn #2309: memory hooks corrupt Thumb IT state in released 2.1.4",
+    "upstreamArmTests": "passed",
+    "upstreamArmTestCount": 33
+  },
+  "oracleSha256": "62264d09588ece39d03db8ce1e34d4b1bad73843508536c0b95c247f18c5d52a",
+  "targets": {
+    "STM32G030F6": {
+      "debug": {
+        "binSha256": "5e759b2dc405df3773f8bce8bd596af3c133eb557cfa469293bab36448e397a2",
+        "flashBytes": 7925,
+        "staticRamBytes": 1044,
+        "execution": {
+          "samples": 776,
+          "instructions": 18849596,
+          "completed": true,
+          "observedStackBytes": 468,
+          "observations": 78376
+        }
+      },
+      "release": {
+        "binSha256": "04ddb4f9d29a44d9ff933254651b874c7d28081aa9b641a8980aa305d7fd535d",
+        "flashBytes": 7725,
+        "staticRamBytes": 1028,
+        "execution": {
+          "samples": 776,
+          "instructions": 17545027,
+          "completed": true,
+          "observedStackBytes": 484,
+          "observations": 78376
+        }
+      }
+    },
+    "STM32F401CC": {
+      "debug": {
+        "binSha256": "a497a4b6851562cd9cdc08bd1cd2afd9695725cda1a0509f7a2dd52e1bb33a3e",
+        "flashBytes": 5813,
+        "staticRamBytes": 668,
+        "execution": {
+          "samples": 776,
+          "instructions": 4253055,
+          "completed": true,
+          "observedStackBytes": 324,
+          "observations": 78376
+        }
+      },
+      "release": {
+        "binSha256": "de41f5424d341f7d410d8a7afab1cb1869d8479d7e5ec93e8fdbedf6c3631920",
+        "flashBytes": 5001,
+        "staticRamBytes": 652,
+        "execution": {
+          "samples": 776,
+          "instructions": 2142353,
+          "completed": true,
+          "observedStackBytes": 212,
+          "observations": 78376
+        }
+      }
+    },
+    "STM32F401RC": {
+      "debug": {
+        "binSha256": "a497a4b6851562cd9cdc08bd1cd2afd9695725cda1a0509f7a2dd52e1bb33a3e",
+        "flashBytes": 5813,
+        "staticRamBytes": 668,
+        "execution": {
+          "samples": 776,
+          "instructions": 4253055,
+          "completed": true,
+          "observedStackBytes": 324,
+          "observations": 78376
+        }
+      },
+      "release": {
+        "binSha256": "de41f5424d341f7d410d8a7afab1cb1869d8479d7e5ec93e8fdbedf6c3631920",
+        "flashBytes": 5001,
+        "staticRamBytes": 652,
+        "execution": {
+          "samples": 776,
+          "instructions": 2142353,
+          "completed": true,
+          "observedStackBytes": 212,
+          "observations": 78376
+        }
+      }
+    },
+    "STM32F401RE": {
+      "debug": {
+        "binSha256": "1c5b86cc13b757e179b5470527be8ea13afdf449dfabe0a947ab025c1d8d4280",
+        "flashBytes": 5813,
+        "staticRamBytes": 668,
+        "execution": {
+          "samples": 776,
+          "instructions": 4253055,
+          "completed": true,
+          "observedStackBytes": 324,
+          "observations": 78376
+        }
+      },
+      "release": {
+        "binSha256": "3f9bec0097ae0d8c514f97577715e5ff03a909ed10076547078695f7070e9da9",
+        "flashBytes": 5001,
+        "staticRamBytes": 652,
+        "execution": {
+          "samples": 776,
+          "instructions": 2142353,
+          "completed": true,
+          "observedStackBytes": 212,
+          "observations": 78376
+        }
+      }
+    },
+    "STM32F767ZI": {
+      "debug": {
+        "binSha256": "9ea0ccc7073c5455065017c4bb120fd679e8bb9603ad1801c6bf5e28860b4f39",
+        "flashBytes": 5913,
+        "staticRamBytes": 668,
+        "execution": {
+          "samples": 776,
+          "instructions": 4253055,
+          "completed": true,
+          "observedStackBytes": 324,
+          "observations": 78376
+        }
+      },
+      "release": {
+        "binSha256": "7259237f8ce94f74abe6b7d66273d0ce2cb1ff12a7a47ba71b547acf7db4839d",
+        "flashBytes": 5101,
+        "staticRamBytes": 652,
+        "execution": {
+          "samples": 776,
+          "instructions": 2142353,
+          "completed": true,
+          "observedStackBytes": 212,
+          "observations": 78376
+        }
+      }
+    },
+    "STM32H743VI": {
+      "debug": {
+        "binSha256": "fb9dd004e8afd289e74d17d1fae10b6114ee6d9a2d013068454f9c4ec0374808",
+        "flashBytes": 6073,
+        "staticRamBytes": 668,
+        "execution": {
+          "samples": 776,
+          "instructions": 4253055,
+          "completed": true,
+          "observedStackBytes": 324,
+          "observations": 78376
+        }
+      },
+      "release": {
+        "binSha256": "92386ea7fe611376f30cbcc6be6bcb3d772facd5eed56e3cbcef4317f327a35b",
+        "flashBytes": 5261,
+        "staticRamBytes": 652,
+        "execution": {
+          "samples": 776,
+          "instructions": 2142353,
+          "completed": true,
+          "observedStackBytes": 212,
+          "observations": 78376
+        }
+      }
+    }
+  },
+  "negative": [
+    {
+      "bits": "0x4f000000",
+      "profile": "debug",
+      "haltedBeforeAnyStore": true
+    },
+    {
+      "bits": "0x4f000000",
+      "profile": "release",
+      "haltedBeforeAnyStore": true
+    },
+    {
+      "bits": "0xcf000000",
+      "profile": "debug",
+      "haltedBeforeAnyStore": true
+    },
+    {
+      "bits": "0xcf000000",
+      "profile": "release",
+      "haltedBeforeAnyStore": true
+    },
+    {
+      "bits": "0x7f7fffff",
+      "profile": "debug",
+      "haltedBeforeAnyStore": true
+    },
+    {
+      "bits": "0x7f7fffff",
+      "profile": "release",
+      "haltedBeforeAnyStore": true
+    },
+    {
+      "bits": "0x7f800000",
+      "profile": "debug",
+      "haltedBeforeAnyStore": true
+    },
+    {
+      "bits": "0x7f800000",
+      "profile": "release",
+      "haltedBeforeAnyStore": true
+    },
+    {
+      "bits": "0xff800000",
+      "profile": "debug",
+      "haltedBeforeAnyStore": true
+    },
+    {
+      "bits": "0xff800000",
+      "profile": "release",
+      "haltedBeforeAnyStore": true
+    },
+    {
+      "bits": "0x7fc00000",
+      "profile": "debug",
+      "haltedBeforeAnyStore": true
+    },
+    {
+      "bits": "0x7fc00000",
+      "profile": "release",
+      "haltedBeforeAnyStore": true
+    },
+    {
+      "bits": "0x7fa00001",
+      "profile": "debug",
+      "haltedBeforeAnyStore": true
+    },
+    {
+      "bits": "0x7fa00001",
+      "profile": "release",
+      "haltedBeforeAnyStore": true
+    },
+    {
+      "case": "short open string",
+      "profile": "debug",
+      "haltedBeforeAnyStore": true
+    },
+    {
+      "case": "short open string",
+      "profile": "release",
+      "haltedBeforeAnyStore": true
+    },
+    {
+      "case": "short fixed string",
+      "code": "MP016",
+      "line": 2,
+      "staleMarkerRemoved": true
+    }
+  ],
+  "sourceHashes": {
+    "tests/run_float_format.py": "2298c66ae37372b8ce01defe6bc72b39433d11b0de4ead9aaba3b2b9017e4d9e",
+    "compat/frontend.py": "e542c6bf9dbc7dd8a1a18403196d97892961e211c6aba2db454aee7111fc26f0",
+    "compat/strings.py": "e486b6888c8c2c27da3f959e2d8841d7b757824909680cb03a71c3c684c13b96",
+    "compat/runtime/MikroStrings.pas": "698bead15bb091eebad293f4df017005dfeaa652ab31fa4b0de6b7e88e3b8fe9",
+    "tests/run_strings.py": "bd02b7f30c8420daae7d0cdf506cacc8ec3223f629ada8e9d555312b92d06829",
+    "tests/run_record_layout.py": "85342917c218b258c745790fafba04a87f56d8154b9e5b35e3b22b3599b84f49"
+  },
+  "inputHashes": {
+    "FloatFormatChecked.mpas": "e974c10c42c0620c4e7dea2ba8043679408022dcc02b733351bf53d01558cd1d",
+    "FloatFormatHelper.mpas": "e37c47d855ba9298129e6a36df3f30a47e1d1924d4158b050083cb69e045be03"
+  },
+  "scope": "Native logical strings plus NUL; new runtime preserves the tail. Direct global Real, source-unit VAR string, guarded record Real and nonzero Char buffer. Input bits and adjacent guard words checked.",
+  "exactCapacity": {
+    "STM32G030F6-debug": {
+      "values": [
+        48,
+        46,
+        48,
+        48,
+        48,
+        48,
+        48,
+        0,
+        287454020,
+        1432778632
+      ],
+      "binSha256": "69ccaf178583ad3f28b520b2b0f6a796ef675583154492c83e3cb0c50c843c76"
+    },
+    "STM32G030F6-release": {
+      "values": [
+        48,
+        46,
+        48,
+        48,
+        48,
+        48,
+        48,
+        0,
+        287454020,
+        1432778632
+      ],
+      "binSha256": "166c84ecb385589388d1e0a8b6159075dac94db559b25e259d5eb2af2e0b6ec6"
+    },
+    "STM32F401CC-debug": {
+      "values": [
+        48,
+        46,
+        48,
+        48,
+        48,
+        48,
+        48,
+        0,
+        287454020,
+        1432778632
+      ],
+      "binSha256": "fddbed41fdecac8d9d5979a9e91fc1f5f3ec49278e1725c63fd6b8385f060958"
+    },
+    "STM32F401CC-release": {
+      "values": [
+        48,
+        46,
+        48,
+        48,
+        48,
+        48,
+        48,
+        0,
+        287454020,
+        1432778632
+      ],
+      "binSha256": "b9967b2e7770cf0ddf14a255cb6ca14da40847465e6df90d9c20ecfc2b7aea0c"
+    },
+    "STM32F401RC-debug": {
+      "values": [
+        48,
+        46,
+        48,
+        48,
+        48,
+        48,
+        48,
+        0,
+        287454020,
+        1432778632
+      ],
+      "binSha256": "fddbed41fdecac8d9d5979a9e91fc1f5f3ec49278e1725c63fd6b8385f060958"
+    },
+    "STM32F401RC-release": {
+      "values": [
+        48,
+        46,
+        48,
+        48,
+        48,
+        48,
+        48,
+        0,
+        287454020,
+        1432778632
+      ],
+      "binSha256": "b9967b2e7770cf0ddf14a255cb6ca14da40847465e6df90d9c20ecfc2b7aea0c"
+    },
+    "STM32F401RE-debug": {
+      "values": [
+        48,
+        46,
+        48,
+        48,
+        48,
+        48,
+        48,
+        0,
+        287454020,
+        1432778632
+      ],
+      "binSha256": "fb4f2c8755cc9579495a978efec0416bb8409e4219d28bfd7faaff2d4139adcd"
+    },
+    "STM32F401RE-release": {
+      "values": [
+        48,
+        46,
+        48,
+        48,
+        48,
+        48,
+        48,
+        0,
+        287454020,
+        1432778632
+      ],
+      "binSha256": "b48b5ab6b7b074815d2e04e60d6058b4ec769d335e7c7ad9c3c295e3836450be"
+    },
+    "STM32F767ZI-debug": {
+      "values": [
+        48,
+        46,
+        48,
+        48,
+        48,
+        48,
+        48,
+        0,
+        287454020,
+        1432778632
+      ],
+      "binSha256": "e40f84d9ad25646182b8a5850269ab84eb4e42d44a2e1a73bd260fbed7acdb31"
+    },
+    "STM32F767ZI-release": {
+      "values": [
+        48,
+        46,
+        48,
+        48,
+        48,
+        48,
+        48,
+        0,
+        287454020,
+        1432778632
+      ],
+      "binSha256": "05b6b4d670d948214e5fcb1f7b292136e3d0ece16d82374cd29c62034464017e"
+    },
+    "STM32H743VI-debug": {
+      "values": [
+        48,
+        46,
+        48,
+        48,
+        48,
+        48,
+        48,
+        0,
+        287454020,
+        1432778632
+      ],
+      "binSha256": "4a84fd9f98aafff4b947c2587dc17834cf5dd94adb747c326de4e2d33ec2b46a"
+    },
+    "STM32H743VI-release": {
+      "values": [
+        48,
+        46,
+        48,
+        48,
+        48,
+        48,
+        48,
+        0,
+        287454020,
+        1432778632
+      ],
+      "binSha256": "66524a011b4bed49fa76c9b27ed9aa988cbca0aa9aac0d36386233bea68416fd"
+    }
+  }
+}

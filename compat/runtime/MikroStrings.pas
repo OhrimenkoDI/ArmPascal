@@ -6,6 +6,7 @@ interface
   ABI is private to the translated program, not compatible with MikroE .emcl. }
 procedure MikroStringAssignLiteral(var Dest: array of Byte; const Value: ShortString);
 procedure MikroStringCopy(var Dest: array of Byte; const Source: array of Byte);
+procedure MikroFloatToStr(Value: System.Single; var Dest: array of Byte);
 procedure MikroLongIntToHex(Value: System.LongInt; var Dest: array of Byte);
 procedure MikroLongWordToHex(Value: LongWord; var Dest: array of Byte);
 procedure MikroWordToStr(Value: Word; var Dest: array of Byte);
@@ -153,6 +154,74 @@ begin
   { Preserve the signed value's 32-bit representation, including MinLongInt.
     The shared formatter validates destination capacity before its first store. }
   MikroLongWordToHex(System.LongWord(Value), Dest);
+end;
+
+procedure MikroFloatToStr(Value: System.Single; var Dest: array of Byte);
+var
+  Bits: record case Byte of 0: (Float: System.Single); 1: (Raw: LongWord); end;
+  Magnitude, Mantissa, Whole, Remainder, Fraction, Divisor: LongWord;
+  Wide, Top, Mask, Half, Tail: QWord;
+  Shift, Discard, Count, Cursor, i: LongInt;
+  Negative: Boolean;
+  Digits: array[0..9] of Byte;
+  Buffer: array[0..17] of Byte;
+begin
+  Bits.Float := Value;
+  Magnitude := Bits.Raw and $7FFFFFFF;
+  { Native overflow/NaN/Inf formatting is inconsistent across CPUs.
+    Reject before touching the destination, rather than fabricate a number. }
+  if Magnitude >= $4F000000 then Halt(202);
+  Negative := ((Bits.Raw and $80000000) <> 0) and (Magnitude <> 0);
+  Mantissa := Magnitude and $7FFFFF;
+  if (Magnitude shr 23) = 0 then Shift := 149
+  else begin
+    Mantissa := Mantissa or $800000;
+    Shift := 150 - LongInt(Magnitude shr 23);
+  end;
+  if Shift <= 0 then begin Whole := Mantissa shl (-Shift); Remainder := 0; end
+  else if Shift < 24 then begin
+    Whole := Mantissa shr Shift;
+    Remainder := Mantissa and ((LongWord(1) shl Shift) - 1);
+  end else begin Whole := 0; Remainder := Mantissa; end;
+  Fraction := 0;
+  if (Shift > 0) and (Shift < 64) then begin
+    Wide := QWord(Remainder) * 100000;
+    {$ifdef CPUARMV6M}
+    { Native M0 software multiplication rounds the scaled fraction to binary32.
+      Recreate nearest-even using integers; do not change global SOFT rounding. }
+    Top := Wide; Discard := 0;
+    while Top > $FFFFFF do begin Top := Top shr 1; Inc(Discard); end;
+    if Discard > 0 then begin
+      Mask := (QWord(1) shl Discard) - 1;
+      Half := QWord(1) shl (Discard - 1);
+      Tail := Wide and Mask;
+      if (Tail > Half) or ((Tail = Half) and ((Top and 1) <> 0)) then Inc(Top);
+      Wide := Top shl Discard;
+    end;
+    {$endif}
+    { Native M4/M7 startup selects toward-zero. Integer truncation of the exact
+      scaled fraction gives the same integer, without relying on an FPU. }
+    Fraction := LongWord(Wide shr Shift);
+  end;
+  Cursor := 0;
+  if Negative then begin Buffer[Cursor] := 45; Inc(Cursor); end;
+  Count := 0;
+  repeat
+    Digits[Count] := 48 + Whole mod 10;
+    Whole := Whole div 10;
+    Inc(Count);
+  until Whole = 0;
+  while Count > 0 do begin Dec(Count); Buffer[Cursor] := Digits[Count]; Inc(Cursor); end;
+  Buffer[Cursor] := 46; Inc(Cursor);
+  Divisor := 10000;
+  for i := 0 to 4 do begin
+    Buffer[Cursor] := 48 + Fraction div Divisor; Inc(Cursor);
+    Fraction := Fraction mod Divisor;
+    Divisor := Divisor div 10;
+  end;
+  Buffer[Cursor] := 0;
+  if Length(Dest) <= Cursor then Halt(201);
+  for i := 0 to Cursor do Dest[i] := Buffer[i];
 end;
 
 end.

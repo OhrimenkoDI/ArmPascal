@@ -741,7 +741,7 @@ def main():
         for name,row in signed['targets'].items():
             n=row['native']['execution'];r=row['release']['execution']
             lines.append(f"| {name} | {n['executedInstructions']} | {r['executedInstructions']} | {n.get('observedStackBytes','—')} | {r.get('observedStackBytes','—')} |")
-        lines += ['', 'uHX711 теперь проходит пять HEX-вызовов; следующий отказ FloatToStrна192.',
+        lines += ['', 'uHX711 проходит пять HEX-вызовов; последующий отказ FloatToStr снят отдельным этапом ниже.',
                   'Полного F401 ещё нет. Данные: [signed-hex-tests.json](signed-hex-tests.json).',
                   'Методика: [SIGNED_HEX.md](../docs/SIGNED_HEX.md).']
     if (ROOT/'reports/scoped-alias-tests.json').exists():
@@ -789,7 +789,7 @@ def main():
             for name,digest in report['sourceHashes'].items():
                 assert digest==hashlib.sha256((ROOT/name).read_bytes()).hexdigest(), 'Float investigation is stale: '+name
         lines += ['', '## Обнаруженные ограничения FloatToStr и Real', '',
-                  'Исследование завершено; FloatToStr ещё не включён в адаптер.',
+                  'Исследование завершено; проверенная реализация FloatToStr описана ниже.',
                   'На пяти M4/M7-целях прямой native-вызов с глобальным Real передаёт адрес',
                   'числа вместо строки и повреждает соседнюю переменную. Обёртка с Real-параметром',
                   'устраняет этот сбой в тесте; на G030 он не воспроизведён.',
@@ -802,6 +802,37 @@ def main():
                   'Подробности: [FLOAT_COMPATIBILITY.md](../docs/FLOAT_COMPATIBILITY.md).',
                   'Данные: [форматирование](float-format-investigation.json),',
                   '[арифметика](float-rounding-investigation.json).']
+    if (ROOT/'reports/float-format-tests.json').exists():
+        formatting=read('float-format-tests.json')
+        assert formatting['oracleSha256']==hashlib.sha256((ROOT/'reports/float-format-investigation.json').read_bytes()).hexdigest()
+        for name,digest in formatting['sourceHashes'].items():
+            assert digest==hashlib.sha256((ROOT/name).read_bytes()).hexdigest(), 'Float formatter test is stale: '+name
+        observations=sum(row['execution']['observations'] for target in formatting['targets'].values() for row in target.values())
+        lines += ['', '## Проверенный FloatToStr', '',
+                  'Конечные Real с abs(x)<2^31; фиксированные пять дробных цифр с целевой семантикой округления.',
+                  '776 входов на CPU, Debug/Release, три формы вызова: 27 936 совпавших строковых результатов.',
+                  str(observations)+' наблюдений байтов, исходных битов и защитных слов. Хвост после NUL не меняется.',
+                  'Точный буфер string[7] с защитными словами проверен в 12 сборках. NaN/Inf, выход за диапазон',
+                  'и короткий открытый буфер в G030 D/R останавливаются до любой записи. MP016 удаляет stale build marker.',
+                  '', '| CPU | Debug Flash / RAM | Release Flash / RAM | Release инструкции | Release стек |',
+                  '|---|---:|---:|---:|---:|']
+        for name,row in formatting['targets'].items():
+            debug=row['debug'];release=row['release'];stats=release['execution']
+            lines += [f"| {name} | {debug['flashBytes']} / {debug['staticRamBytes']} | {release['flashBytes']} / {release['staticRamBytes']} | {stats['instructions']} | {stats['observedStackBytes']} |"]
+        lines += ['', 'Размеры и инструкции относятся ко всему тесту, включая startup и сбор результатов.',
+                  'Нативный oracle имеет другой тестовый код; это не прямое сравнение скорости форматтера.',
+                  'uHX711 теперь упирается в sbit:10; frontend остаётся76/231, полный F401 ещё не собран.',
+                  'Данные: [float-format-tests.json](float-format-tests.json).']
+    if (ROOT/'reports/soft-rounding-control.json').exists():
+        control=read('soft-rounding-control.json')
+        assert control['oracleSha256']==hashlib.sha256((ROOT/'reports/float-rounding-investigation.json').read_bytes()).hexdigest()
+        for name,digest in control['sourceHashes'].items():
+            assert digest==hashlib.sha256((ROOT/name).read_bytes()).hexdigest(), 'SOFT rounding control is stale: '+name
+        lines += ['', '## Управление округлением FPC SOFT', '',
+                  '12 ARM-сборок, 252 наблюдения: nearest, явный truncate и восстановление nearest.',
+                  'Шесть произведений при целевом режиме совпадают с native. Глобальный startup не менялся.',
+                  'Нужны проверки остальных операций и преобразований; общая Real-совместимость остаётся открытой.',
+                  'Данные: [soft-rounding-control.json](soft-rounding-control.json).']
     lines+=['','## Воспроизведение и исходные данные','',
             '```bat',
             'python tools\\build_test_emulator.py',
@@ -848,6 +879,8 @@ def main():
             'python tests\\run_record_members.py',
             'python tests\\investigate_float_format.py',
             'python tests\\investigate_float_rounding.py',
+            'python tests\\run_float_format.py',
+            'python tests\\run_soft_rounding_control.py',
             'python tools\\render_comparison.py',
             '```','',
             '- [Все CPU, размеры и вычислительные измерения](target-comparison.json)',

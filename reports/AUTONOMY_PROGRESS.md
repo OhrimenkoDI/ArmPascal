@@ -1519,3 +1519,52 @@ M4/M7fractionproducttoward-zero. Nativeoracle черезwrapper, FPCпрямой
 Послеэтогоsbit/at,iv/ics,зависимостиF401. ПолныйF401покане собран.
 KeepawakePID2412active до14:00UTC;расписание17:00МСК неизменено.
 Оригиналы/платы/Gitremoteнеизменены. StagingSTM32G/tmp/float-stage.
+
+
+## 2026-12-07T10:50:33+00:00 — checked FloatToStr и контроль SOFT rounding
+
+Включён MikroFloatToStr: конечные Real с abs(x)<2^31, пять десятичных
+знаков, целочисленная обработка мантиссы/экспоненты. На ARMV6M воссоздано
+nearest-even промежуточного произведения; на остальных поддержанных целях
+усечение к нулю. Глобальный режим арифметики не меняется. Результат сначала
+формируется локально, затем проверяется ёмкость: Halt201 при нехватке,
+Halt202 для NaN/Inf/вне диапазона, до любой записи. Копируется только текст
+с NUL, хвост сохраняется. Минимум string[7], для всего диапазона string[17].
+Frontend проверяет назначение, арность, readonly и служебное имя; MP016 для
+статической ёмкости <7, исходные координаты сохраняются. Оригиналы неизменны.
+
+tests/run_float_format.py: 776 допустимых входов из сохранённого native oracle
+на каждом CPU D/R. Прямой global Real, source-unit VAR string и поле Real
+с выходом в Char-буфер: 27 936 строк, 940 512 наблюдений байтов/входных битов/
+защитных слов. 12 дополнительных образов с точным string[7] и canaries.
+Семь invalid patterns и короткий открытый буфер в G030 D/R останавливаются
+без записи; статический MP016 удаляет stale build marker. Всего 40 ARM-сборок
+в окончательном formatter runner и один ожидаемый отказ до компиляции.
+Все проверки прошли. Это выборочная, не исчерпывающая проверка float32.
+
+tests/run_soft_rounding_control.py: System.softfloat_rounding_mode доступна
+в pinned компактной RTL. Nearest -> rmTruncate -> restore nearest только
+в тестовой программе: 12 образов/252 наблюдения. Шесть сохранённых float32
+произведений в выбранном режиме совпадают с native G030/M4/M7. Production
+startup не изменён; общая Real-совместимость остаётся открытой. Нужны остальные
+операции, преобразования, промежуточная точность и правила для библиотек/IRQ.
+
+150 unit-тестов + baseline G030 D/R прошли. Последовательно прошли run_corpus,
+run_strings, run_string_constants, run_byte_constants, run_char_calls,
+run_signed_hex, run_variant_strings, run_string_imports, run_callback_units,
+run_usb_queue, run_scoped_aliases, run_record_members, verify_word_format.
+Для WordToStr все 12 полных BIN побайтно идентичны exhaustive baseline;
+старый эталон не переписывался. render_comparison проверил актуальность SHA.
+Отчёт показывает Flash/RAM/инструкции/стек нового теста, но не сравнивает его
+напрямую с native: у исследования и проверки разные тестовые программы.
+
+Матрица остаётся 76/231, GozStend5/12. Теперь uHX711 проходит FloatToStr,
+следующий отказ MP003 sbit:10. Полный F401 всё ещё не собран. Следующий этап:
+native oracle sbit/at и числового bit-доступа (например state13.0), сначала
+строгое чтение/запись с проверкой реальных ARM MMIO и сохранением volatile,
+областей видимости и порядка вычислений. Затем iv/ics, external и связи
+модулей без uses. Нельзя скрывать отсутствующие драйверы заглушками.
+
+Проверены PID2412 и свежий pulse keep-awake; окончание 14:00UTC/17:00МСК.
+Расписание arm-pascal ACTIVE с прежним сроком, продления не было. Платы,
+оригинальные проекты и Git remote не менялись. Staging: STM32G/tmp/float-impl.

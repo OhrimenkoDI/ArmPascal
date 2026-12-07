@@ -1878,10 +1878,10 @@
                 "MP001": 13
               },
               "frontend": "rejected",
-              "code": "MP016",
-              "line": 192,
-              "column": 23,
-              "diagnostic": "<snapshot>\\uHX711.mpas(192,23) Error: MP016: String argument requires a declared routine or a supported compatibility function"
+              "code": "MP003",
+              "line": 10,
+              "column": 12,
+              "diagnostic": "<snapshot>\\uHX711.mpas(10,12) Error: MP003: sbit register access is not implemented"
             },
             {
               "path": "uTim1Ext.mpas",
@@ -2067,8 +2067,7 @@
           "frontendAccepted": 5,
           "firstDiagnosticCounts": {
             "MP004": 3,
-            "MP003": 3,
-            "MP016": 1
+            "MP003": 4
           }
         }
       ],
