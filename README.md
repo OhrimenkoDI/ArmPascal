@@ -239,3 +239,8 @@ aliases, ненулевые границы, поля записей и VAR-вы�
 на шести CPU × Debug/Release, включая индекс65535. Несовпадающие типы
 VAR-аргументов FPC отклоняет, хотя mikroPascal принимает; это ограничение
 совместимости отражено в `reports/char-alias-tests.json`.
+
+`python tests/compare_memory_speed.py` сравнивает memcpy: 112 случаев на каждом
+из шести CPU, baseline/O5+SSA/Debug/Release. Измерены ARM-инструкции, обращения
+к памяти и стек; побайтная корректность проверяется в каждом запуске.
+Данные `reports/memory-speed.json`; таблицы в `reports/COMPARISON.md`.

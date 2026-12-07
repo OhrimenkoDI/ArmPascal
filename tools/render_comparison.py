@@ -414,7 +414,7 @@ def main():
                 'Большие отдельные тесты считают каждое чтение/запись: ширина1 байт, ровно',
                 'эффективная длина. Источник и охранные области назначения не меняются.',
                 'Нулевая эффективная длина проверена с двумя null-указателями.',
-                'Скорость этой процедуры в данном разделе отдельно не измерялась.','',
+                'Отдельное измерение инструкций memcpy приведено ниже.','',
                 'ControllerFinite извлечён из RoketPas/uControllerMath побайтово без изменения',
                 'тела. На20 наборах битов Real совпали обычные числа, ±0, ±Infinity, NaN,',
                 'субнормальные и граничные конечные значения. Это не проверка всего математического',
@@ -429,6 +429,34 @@ def main():
         lines+=['','Максимумы ограничены доступной RAM для двух непересекающихся тестовых буферов.',
                 'Вызов по-прежнему требует действительных указателей и достаточной памяти;',
                 'это проверка работы с RAM, не проверка периферийных регистров или DMA.']
+    memory_speed_path=ROOT/'reports/memory-speed.json'
+    if memory_speed_path.exists():
+        speed=read('memory-speed.json')
+        assert speed['runtimeSha256']==hashlib.sha256((ROOT/'compat/runtime/MikroCompat.pas').read_bytes()).hexdigest(),'Memory speed comparison is stale'
+        assert speed['probeSha256']==hashlib.sha256((ROOT/'tests/fixtures/MemoryCountProbe.mpas').read_bytes()).hexdigest(),'Memory speed probe changed'
+        lines+=['','## Инструкции копирования памяти','',
+                '112 вызовов на CPU/профиль: 4 смещения источника ×4 назначения ×длины',
+                '0,1,7,16,64,256,1024. Всего21888 скопированных байтов. Измеряется BenchCopy',
+                'от входа до возврата, включая загрузку глобальных указателей/длины и memcpy;',
+                'startup, вызывающий BL и запись результатов исключены. Это не время и не такты.',
+                'Источник, всё назначение и охранные области сверены при каждом исполнении;',
+                'ровно по одному байтовому чтению и записи на элемент, null при длине0.',
+                'Сравниваются baseline и O5+SSA, без утверждения о лучших возможных флагах.','',
+                '| CPU | Mikro baseline / O5+SSA, инструкций | ARM Debug / Release | Release к baseline | Стек baseline / O5 / Debug / Release |',
+                '|---|---:|---:|---:|---:|']
+        for name,row in speed['targets'].items():
+            m,o,d,a=[row[k]['totals'] for k in ['native','native-o5-ssa','debug','release']]
+            lines.append(f"| {name} | {m['instructions']} / {o['instructions']} | {d['instructions']} / {a['instructions']} | {delta(m['instructions'],a['instructions'])} | {m['observedStackBytes']} / {o['observedStackBytes']} / {d['observedStackBytes']} / {a['observedStackBytes']} |")
+        lines+=['','| CPU | Flash/RAM baseline | Flash/RAM O5+SSA | Flash/RAM Release | Чтения/записи baseline → Release |',
+                '|---|---:|---:|---:|---:|']
+        for name,row in speed['targets'].items():
+            m,o,a=[row[k] for k in ['native','native-o5-ssa','release']]
+            lines.append(f"| {name} | {m['flashBytes']}/{m['staticRamBytes']} | {o['flashBytes']}/{o['staticRamBytes']} | {a['flashBytes']}/{a['staticRamBytes']} | {m['totals']['dataReads']}/{m['totals']['dataWrites']} → {a['totals']['dataReads']}/{a['totals']['dataWrites']} |")
+        lines+=['','Размер относится к небольшой MemoryCountProbe с startup/RTL. Два тестовых',
+                'буфера размещает измеритель в настоящих областях RAM; в статическую RAM таблицы',
+                'они не входят. Их размещение и резерв под стек проверяются отдельно.',
+                'На M0+ FPC резервирует стек в Thumb1-функциях; большой резерв подтверждён',
+                'дизассемблированием. На M4/M7 Release обходится меньшим стеком.']
     lines+=['','## Воспроизведение и исходные данные','',
             '```bat',
             'python tools\\build_test_emulator.py',
@@ -494,6 +522,7 @@ def main():
             '- [Нативная семантика memcpy](memory-copy-oracle.json)',
             '- [memcpy и неизменённый ControllerFinite](memory-copy-tests.json)',
             '- [Границы счётчика и байтовые обращения memcpy](memory-count-tests.json)',
+            '- [Инструкции memcpy, длины и смещения](memory-speed.json)',
             '- [Параметры CPU и источники](../docs/CPU_TARGETS.md)','',
             'JSON содержит SHA исходников, прошивок, инструментов и результаты каждого',
             'набора. Оригиналы старых проектов и установленный mikroPascal не изменяются.',

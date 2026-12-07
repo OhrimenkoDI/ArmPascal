@@ -775,3 +775,23 @@ reports/char-alias-tests.json и COMPARISON обновлены. Staging char-ali
 Следующие возможности: точные typed Char stores/conversions для реальных
 модулей, импортированные variables либо scoped WITH. MMIO/volatile нельзя
 просто удалять; native эталон и настоящий observable access обязательны.
+
+## Сравнение memcpy: исходная реализация
+
+compare_memory_speed.py использует существующую MemoryCountProbe, динамически
+подставляет реальные адреса RAM и длину при входе BenchCopy. CallerBL/startup/
+resultstores исключены, global loads/count narrowing и nested memcpy включены.
+4srcoffset×4dstoffset×7lengths(0,1,7,16,64,256,1024)=112cases наCPU/profile,
+24builds=2688 executions. Поштучные byteaccessguards, полныйsource иdest+guards,
+нулевые указатели приcount0, резервSP-1024. Буферыinjected не входятstaticRAM.
+
+Baseline/O5SSA/Release instructions sums: G030199456/200016/199344,
+M4/M7177680/178016/176560. NativeO5SSA немного хужеbaseline дляэтойпробы.
+Stack baseline/O5/Debug/Release G03012/16/96/96; M4/M78/12/124/4.
+Дизассемблер подтверждаетM0 wrapper36+MikroMemcpy60bytes stackreservation.
+Время/такты не измерены. Reportmemory-speed.json связан сprobe/runtimeSHA;
+после измененияruntime нужно повторить либо явно сохранить какbaseline.
+Реализация runtime наэтомэтапе не менялась. README/COMPARISON обновлены.
+Stagingmemory-speed-20261207-0335. Следующийэксперимент: внутреннийLongWord
+counter либоrepeat вместоwhile вprivate runtimeкопиях, затемсемантические
+регрессии до включения. Deadline04:46:15UTC не менялся.
