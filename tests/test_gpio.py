@@ -1,0 +1,33 @@
+import unittest
+from compat.gpio import gpio_profile,render_gpio_unit
+
+
+class GPIOTests(unittest.TestCase):
+    def test_exact_profiles_and_aliases(self):
+        for target,base,band in [('STM32G030F6',0x50000000,False),
+            ('STM32F401CC',0x40020000,True),('STM32F401RC',0x40020000,True),
+            ('STM32F401RE',0x40020000,True),('STM32F767ZI',0x40020000,False),
+            ('STM32H743VI',0x58020000,False)]:
+            p=gpio_profile(target);self.assertEqual(p.port_a,base);self.assertEqual(p.bit_band,band)
+            self.assertEqual(p.registers['GPIOB_ODR'],base+0x414)
+            self.assertEqual(p.resolve('gpioa_odr',2,write=True),0x42400288 if band else base+0x14)
+            self.assertEqual(p.resolve('GPIOA_IDR',1),0x42400204 if band else base+0x10)
+
+    def test_invalid_binding_rejected(self):
+        p=gpio_profile('STM32F401RC')
+        for name,bit,write in [('GPIOA_IDR',0,True),('GPIOA_BSRR',1,True),
+            ('RCC_AHB1ENR',1,False),('GPIOC_ODR',1,True),('GPIOA_ODR',16,True),
+            ('GPIOA_ODR',-1,True),('GPIOA_ODR',True,False),('GPIOA_ODR','2',False)]:
+            with self.subTest(name=name,bit=bit),self.assertRaises(ValueError):p.resolve(name,bit,write=write)
+        with self.assertRaises(ValueError):gpio_profile('STM32F103')
+
+    def test_generator_is_target_specific_ascii_crlf(self):
+        m4=render_gpio_unit('STM32F401RC');m7=render_gpio_unit('STM32F767ZI')
+        self.assertIn('FPC_MCU_STM32F401RC',m4);self.assertIn('$42000000 +',m4)
+        self.assertNotIn('$42000000',m7);self.assertIn('Prior := Read32(RegisterAddress)',m7)
+        for text in (m4,m7):
+            text.encode('ascii');self.assertNotIn('\n',text.replace('\r\n',''))
+            self.assertLess(text.index('then Halt(203)',text.index('procedure APCWriteGPIOBit',text.index('implementation'))),text.index('Write32(',text.index('implementation')))
+
+
+if __name__=='__main__':unittest.main()

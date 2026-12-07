@@ -858,6 +858,27 @@ def main():
                   'Матрица остаётся76/231; полный F401 не собран.',
                   'Подробности и первичные источники: [BIT_ACCESS.md](../docs/BIT_ACCESS.md).',
                   'Данные: [bit-investigation.json](bit-investigation.json).']
+    if (ROOT/'reports/gpio-layer-tests.json').exists():
+        gpio=read('gpio-layer-tests.json')
+        for name,digest in gpio['sourceHashes'].items():
+            assert digest==hashlib.sha256((ROOT/name).read_bytes()).hexdigest(), 'GPIO layer report is stale: '+name
+        assert gpio['fpcSha256']==hashlib.sha256((ROOT/'fpc-arm/source/compiler/ppcrossarm.exe').read_bytes()).hexdigest(), 'GPIO compiler is stale'
+        assert gpio['baselineSha256']==hashlib.sha256((ROOT/'reports/bit-investigation.json').read_bytes()).hexdigest(), 'GPIO native baseline is stale'
+        lines += ['', '## Проверенный генератор доступа к GPIO A/B', '',
+                  '120 ARM-образов: 24 полные пробы, 24 проверки крайних битов, 72 ожидаемых останова до GPIO.',
+                  '12 дополнительных сборок с чужим CPU отклонены; общий набор адаптера — 153 теста.',
+                  'Порт A совпал с native-эталоном по значениям и порядку MMIO; порт B проверен независимой моделью.',
+                  'F401 использует bit-band; G030/M7 — 32-битное чтение/маскирование/запись.',
+                  'Генератор проверяет адрес, номер бита и направление; IDR разрешено только читать.',
+                  'Автоматический разбор sbit ещё не подключён, полная сборка F401 остаётся открытой.', '',
+                  '| CPU | Debug Flash/RAM | Release Flash/RAM | Release инструкции | Release стек |',
+                  '|---|---:|---:|---:|---:|']
+        for name,row in gpio['targets'].items():
+            d=row['positive']['A-debug'];r=row['positive']['A-release']
+            lines += [f"| {name} | {d['flashBytes']} / {d['staticRamBytes']} | {r['flashBytes']} / {r['staticRamBytes']} | {r['execution']['instructions']} | {r['execution']['observedStackBytes']} |"]
+        lines += ['', 'Числа относятся к целой пробе порта A со startup, проверками аргументов и сбором результатов.',
+                  'Это не чистая скорость операции; аппаратных проверок и проверки конкурентного доступа не было.',
+                  'Контракт: [GPIO_LAYER.md](../docs/GPIO_LAYER.md). Данные: [gpio-layer-tests.json](gpio-layer-tests.json).']
     lines+=['','## Воспроизведение и исходные данные','',
             '```bat',
             'python tools\\build_test_emulator.py',
@@ -907,6 +928,7 @@ def main():
             'python tests\\run_float_format.py',
             'python tests\\run_soft_rounding_control.py',
             'python tests\\investigate_bits.py',
+            'python tests\\run_gpio.py',
             'python tools\\render_comparison.py',
             '```','',
             '- [Все CPU, размеры и вычислительные измерения](target-comparison.json)',
