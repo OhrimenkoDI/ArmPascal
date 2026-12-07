@@ -290,3 +290,9 @@ Debug/Release на шести CPU; отдельный вариант implementat
 `python tests/investigate_with.py`: воспроизводимое различие pointer WITH
 между mikroPascal и FPC, защита MP021 и проверенный явный перенос собственной
 пробы. [Различия областей WITH](docs/WITH_SEMANTICS.md).
+
+`python tests/run_local_lifetimes.py`: длинная функция с 36 локальными real,
+одноимёнными глобальными переменными, вызовами и локальным массивом, внутри
+program и unit. На шести CPU прошли 72 сборки / 34 200 наблюдений.
+Старый сбой uTrack пока не воспроизведён; оригиналы не менялись.
+[Сохранность локальных переменных](docs/LOCAL_LIFETIMES.md).

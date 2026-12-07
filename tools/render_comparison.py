@@ -636,6 +636,28 @@ def main():
                   'Общий WITH со строковыми записями пока ограничен MP016.',
                   'Методика: [WITH_SEMANTICS.md](../docs/WITH_SEMANTICS.md).',
                   'Данные: [with-investigation.json](with-investigation.json).']
+    if (ROOT/'reports/local-lifetime-tests.json').exists():
+        lifetimes=read('local-lifetime-tests.json')
+        assert lifetimes['scriptSha256']==hashlib.sha256((ROOT/'tests/run_local_lifetimes.py').read_bytes()).hexdigest(), 'Local lifetime test is stale'
+        assert lifetimes['fpcSha256']==hashlib.sha256((ROOT/'fpc-arm/source/compiler/ppcrossarm.exe').read_bytes()).hexdigest(), 'Local lifetime compiler is stale'
+        lines += ['', '## Сохранность локальных значений в длинной функции', '',
+                  'Собственная функция из 691 строки: 36 real, запись, массив, вызовы,',
+                  'ветвления, повторные входы и одноимённые глобальные переменные.',
+                  'Проверены program и unit: 48 native-сборок и 24 FPC-сборки,',
+                  '34 200 совпадающих значений. Старый сбой uTrack не воспроизведён.',
+                  'Следующая таблица относится только к варианту пробы внутри unit.', '',
+                  '| CPU | Native O5+SSA Flash/RAM/стек | ARM Pascal Release Flash/RAM/стек |',
+                  '|---|---:|---:|']
+        for name,row in lifetimes['targets'].items():
+            n=row['unit']['native']['O5-SSA'];f=row['unit']['profiles']['release']
+            lines.append(f"| {name} | {n['flashBytes']} / {n['staticRamBytes']} / {n['execution']['observedStackBytes']} | {f['flashBytes']} / {f['staticRamBytes']} / {f['execution']['observedStackBytes']} |")
+        lines += ['', 'Все размеры — байты, стек — наблюдаемый максимум на проверенных входах.',
+                  'Включены startup и контрольная обвязка, это не размеры полного uTrack.',
+                  'Число инструкций в JSON включает сбор результатов и не является временем на плате.',
+                  'Исходный алгоритм TrackFind пока не исполнялся; обнаружено состояние',
+                  'между вызовами, которое нельзя автоматически переносить в локальные.',
+                  'Методика: [LOCAL_LIFETIMES.md](../docs/LOCAL_LIFETIMES.md).',
+                  'Данные: [local-lifetime-tests.json](local-lifetime-tests.json).']
     lines+=['','## Воспроизведение и исходные данные','',
             '```bat',
             'python tools\\build_test_emulator.py',
@@ -672,6 +694,7 @@ def main():
             'python tests\\run_callbacks.py',
             'python tests\\run_callback_units.py',
             'python tests\\investigate_with.py',
+            'python tests\\run_local_lifetimes.py',
             'python tools\\render_comparison.py',
             '```','',
             '- [Все CPU, размеры и вычислительные измерения](target-comparison.json)',
