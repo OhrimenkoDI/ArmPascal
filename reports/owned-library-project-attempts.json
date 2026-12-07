@@ -1,7 +1,7 @@
 {
   "status": "checked build attempts; see individual outcomes",
   "hardwareTested": false,
-  "createdUtc": "2026-12-07T13:50:18.250934+00:00",
+  "createdUtc": "2026-12-07T16:01:05.487297+00:00",
   "projects": [
     {
       "id": "GozStend",
@@ -75,20 +75,22 @@
       "definesFiles": [],
       "verifiedIncludeCopies": [],
       "status": "rejected by compatibility validation",
-      "code": "MP022",
-      "line": 81,
-      "column": 8,
+      "code": "MP004",
+      "line": 96,
+      "column": 25,
       "path": "<snapshot>\\uTim3DMA401.mpas",
-      "diagnostic": "RAM bits require directly declared stored variables; parameter bit semantics need separate verification",
+      "diagnostic": "Interrupt vector binding is not implemented",
       "codeGenerated": false,
       "executed": false
     }
   ],
   "note": "An explicit source list is supplied to apc.build; this is not a completed .mppar importer. Original project clock is recorded, not automatically configured.",
   "sourceHashes": {
-    "tests/check_f401_projects.py": "b6947e027bd55722c77b6510195ffe253e494407f3be29ca6ef013b49cb86ac1",
+    "tests/check_f401_projects.py": "c6e6008624254f6d18c917eb55dafc78981168f028f4faa85224444d792712b0",
     "apc.py": "e48768954be6e30faa8a45229e6ac021070f90e4ad7a83af9b9dbcaef2f57f89",
     "compat/frontend.py": "b29ef1504cf217cfc05f061ec2bc585ae2896756ef089ea43e6fd90d14fabbd2",
+    "compat/sbits.py": "f79946b0c20fd4f8fea855c4035c604b425c053acd9f5dc4756635670e95d9a7",
+    "compat/ram_scopes.py": "c13b6aa1748d5f77e2b7b26419a60ab228983d5456f47cbfd6ec23bb8da86bb5",
     "compat/libraries.py": "5d02d377e419a3813eb1fd32d4648183e8c18584cebb750d6ca85ea96bc5f4fb",
     "libraries/stm32/MikroGPIOF401.pas": "05741f6a710cdf3b7e75aa925b00c8d1a809d8bbd316c380fd66718cc015e107"
   }

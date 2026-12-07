@@ -28,7 +28,7 @@ def main(native_only=False):
     ns=inputs/'NativeBitProbe.mpas';ns.write_bytes(src.read_bytes())
     fs=inputs/'ExplicitBitPort.mpas';fs.write_bytes(text.replace('program NativeBitProbe;','program ExplicitBitPort;',1).replace('\n','\r\n').encode('ascii'))
     native.WORK=WORK/'native';expected=expected_values()
-    tracked=['tests/run_sbit_shift.py','tests/fixtures/SBitShiftProbe.mpas','compat/sbits.py','compat/frontend.py',
+    tracked=['tests/run_sbit_shift.py','tests/fixtures/SBitShiftProbe.mpas','compat/sbits.py','compat/ram_scopes.py','compat/frontend.py',
         'compat/sbit_bindings.py','compat/gpio.py','apc.py','tests/investigate_bits.py']
     report={'status':'running','hardwareTested':False,'nativeOnly':native_only,'emulator':engine_info(),
         'fpcSha256':native.sizes.sha(ROOT/'fpc-arm/source/compiler/ppcrossarm.exe'),

@@ -141,7 +141,7 @@ def main(native_only=False):
         ns=write(WORK/'inputs'/form/'native/NativeBitProbe.mpas',body)
         fs=write(WORK/'inputs'/form/'fpc/ExplicitBitPort.mpas',body.replace('program NativeBitProbe;','program ExplicitBitPort;',1))
         forms[form]=(ns,fs,units)
-    tracked=['tests/run_bit_conditions.py','tests/fixtures/BitConditionProbe.mpas','compat/sbits.py','compat/ram_bits.py',
+    tracked=['tests/run_bit_conditions.py','tests/fixtures/BitConditionProbe.mpas','compat/sbits.py','compat/ram_scopes.py','compat/ram_bits.py',
         'compat/frontend.py','compat/sbit_bindings.py','compat/gpio.py','apc.py','tests/investigate_bits.py']
     report={'status':'running','nativeOnly':native_only,'hardwareTested':False,'emulator':engine_info(),
         'fpcSha256':native.sizes.sha(ROOT/'fpc-arm/source/compiler/ppcrossarm.exe'),

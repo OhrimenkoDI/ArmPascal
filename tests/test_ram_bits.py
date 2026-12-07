@@ -31,8 +31,7 @@ class RAMBitTests(unittest.TestCase):
             ('var V:byte;','for V.0:=0 to 1 do V:=0;'),('var V:byte;','if V.0 then V:=0;'),
             ('var V:byte;','V:=SizeOf(V.0);'),('var V:byte;','V:=@V.0;'),
             ('var V:byte;','with V do V.0:=1;'),('','GPIOC_ODR.0:=1;'),
-            ('var V:byte;procedure Q;var V:word;begin V.0:=1;end;','V.0:=1;'),
-            ('type E=(V);','V.0:=1;'),('var V:word;procedure Q;var V:word;begin V.0:=1;end;','V.0:=0;'),('procedure Q(var V:word);begin V.0:=1;end;','')]:
+            ('type E=(V);','V.0:=1;')]:
             with self.subTest(decl=decl,body=body),self.assertRaises(CompatibilityError):
                 translate('program P;'+decl+'begin '+body+'end.',target='STM32F401RC')
         for name in ('APCRAMBits','APCReadRAMBit','APCWriteRAMBit'):

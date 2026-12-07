@@ -2016,3 +2016,32 @@ F401CC/RC/RE,F767,H743 все исследованные случаи совпа
 Документ RAM_SCOPE_INVESTIGATION.md, JSONram-scope-investigation.json.
 РасписаниеACTIVE до2026-12-08T04:00Z; keep-awake PID18012 с тем же сроком.
 Оригиналы/платы/remoteнеизменны. Staging ram-scope-stage/document применены.
+
+## 2026-12-07T16:01:30.495553+00:00 — Production RAM scopes и неизменённая SaveChanel
+
+Добавлен compat/ram_scopes.py: ограниченное лексическое разрешение напрямую
+объявленных scalar locals/value/VAR; unit-прототипы, затенение типов/имён,
+изоляция соседних процедур, отказ MP022 для непроверенных областей/параметров.
+183 frontend-теста проходят. Реальный frontend:530 корректных основных
+ARM-исполнений +12 рекурсивных =542/114672значения, включая372FPC/77952.
+8nativeG030 link failures и2невыровненных ByteVAR образа не засчитаны.
+Рекурсивная проба толькоFPC:5кадров; TrackFind остаётся не воспроизведённым.
+
+SaveChanel извлечена побайтово из проверенного снимкаServoEEPROM:12образов
+наF401CC/RC/RE,24648кадров/1873248значений,все2048входов+6отказов.
+Native BIN1216/O5SSA1120, FPCDebug2009/Release1533; RAM474/608/600.
+Размеры целой пробы, без заявления скорости/таймеров/DMA/аппаратногоDShot.
+
+Повторены run_sbits,run_sbit_shift,run_ram_bits,run_bit_conditions,run_gpioc,
+run_sbit_bindings; 504 прежних BIN идентичны0988edc. Отчёты обновлены
+только повторным исполнением после последнего изменения scope-resolver.
+Матрица78/231, GozStend7/12, ServoEEPROM4/8. Оба полных F401 отклоняются
+MP004: uTimer401:93 и uTim3DMA401:96. Полных8legacyпроектов пока нет.
+Следующий этап iv/ics: проверенный VectorIndex, startup/ISR/NVIC; дальше
+собственные периферийные unit и импорт конфигураций. Не обходить отказ заглушкой.
+
+RAM_SCOPES.md, SEMANTIC_DECISIONS.md и COMPARISON.md обновляются этим этапом.
+keep-awake PID18012 активен до2026-12-08T04:00Z; расписание тот же срок.
+Оригиналы и снимки не менялись; платы/remote не трогались. Последний staging
+ram-scopes-final-docs.py применяется однократно; ram-scope-refresh.py безопасно
+повторяет только stale-наборы, но ARM-тесты нельзя запускать параллельно.

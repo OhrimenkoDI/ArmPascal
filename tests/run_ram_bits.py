@@ -150,7 +150,7 @@ def main(native_only=False):
     funit=inputs/'unit-fpc/ExplicitBitPort.mpas';funit.parent.mkdir(exist_ok=True)
     funit.write_bytes(b'program ExplicitBitPort;uses RAMProbeUnit;begin RunProbe;end.\r\n')
     native.WORK=WORK/'native';expected=expected_values();assert len(expected)==COUNT
-    tracked=['tests/run_ram_bits.py','tests/fixtures/RAMBitProbe.mpas','compat/sbits.py','compat/ram_bits.py',
+    tracked=['tests/run_ram_bits.py','tests/fixtures/RAMBitProbe.mpas','compat/sbits.py','compat/ram_scopes.py','compat/ram_bits.py',
         'tests/test_ram_bits.py','tests/arm_emulator.py','compat/armbuild.py','compat/frontend.py','compat/sbit_bindings.py','compat/gpio.py','apc.py','tests/investigate_bits.py']
     report={'status':'running','hardwareTested':False,'nativeOnly':native_only,'emulator':engine_info(),
         'fpcSha256':native.sizes.sha(ROOT/'fpc-arm/source/compiler/ppcrossarm.exe'),

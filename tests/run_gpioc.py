@@ -15,7 +15,7 @@ def main():
     expected += [v^1 for v in expected]
     expected += [1,0,1,0,0,1,1,1,0,1,0,0,255,0,0,42,1,2,0,1,0,19,77,1,0,254,1,1,22]
     expected += [1,0,1,0,0,0,1,0,0,1,0,1,0,1,1,2,0,0,0]
-    tracked=['tests/run_gpioc.py','tests/fixtures/SBitProbe.mpas','compat/gpio.py','compat/sbits.py','compat/sbit_bindings.py','compat/frontend.py','apc.py','tests/investigate_bits.py']
+    tracked=['tests/run_gpioc.py','tests/fixtures/SBitProbe.mpas','compat/gpio.py','compat/sbits.py','compat/ram_scopes.py','compat/sbit_bindings.py','compat/frontend.py','apc.py','tests/investigate_bits.py']
     report={'status':'running','hardwareTested':False,'emulator':engine_info(),
         'fpcSha256':native.sizes.sha(ROOT/'fpc-arm/source/compiler/ppcrossarm.exe'),
         'sourceHashes':{p:native.sizes.sha(ROOT/p) for p in tracked},'targets':{},'expected':expected,

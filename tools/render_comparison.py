@@ -9,9 +9,9 @@ ROOT=Path(__file__).resolve().parents[1]
 
 
 def main():
-    def read(name):
+    def read(name,status='passed'):
         value=json.loads((ROOT/'reports'/name).read_text(encoding='utf-8'))
-        if value['status']!='passed':raise ValueError(name+' has not passed')
+        if value['status']!=status:raise ValueError(name+' has not passed: '+value['status'])
         return value
     target=read('target-comparison.json')
     optimization=read('native-optimization.json') if (ROOT/'reports/native-optimization.json').exists() else None
@@ -943,7 +943,7 @@ def main():
                   'На этапе RAM матрица75/231, GozStend5/12: два ранее пропущенных числовых селектора теперь явно отклоняются.',
                   'uHX711 продвинулся до Boolean-условия:126. Полная программа F401 не собрана.',
                   'Функции RAM/GPIO пока существенно дороже native; это очередной этап оптимизации.',
-                  'Локальные биты/VAR/импортированные переменные/элементы массивов не включены.',
+                  'Эта группа проверяет модульное хранение; локальные/параметры описаны в новом разделе ниже.',
                   'Подробные размеры, инструкции, ширины доступа и ограничения: [RAM_BITS.md](../docs/RAM_BITS.md).',
                   'Данные: [ram-bit-tests.json](ram-bit-tests.json).',
                   'Native VAR Integer: чтение бита15 после записи вызывает ошибку линковки G030; это отдельный дефект.',
@@ -989,8 +989,8 @@ def main():
                   '96 ARM-образов:6 144 значения,11 328 MMIO-событий,4 032 IDR-чтения.',
                   'Проверены выходные биты0/2/13/15, program/unit, native default/O4+SSA и FPC D/R.',
                   'Генератор GPIO:132 исполнения и12 отказов CPU;176 общих тестов.',
-                  'Матрица теперь77/231; ServoEEPROM4/8, GozStend6/12. Это не полные сборки.',
-                  'ServoEEPROM остановлен на uTim3DMA401:81 (бит параметра); GozStend на uTimer401:93 (iv).',
+                  'На этапе GPIOC матрица была77/231; ServoEEPROM4/8, GozStend6/12. Это не полные сборки.',
+                  'На этапе GPIOC ServoEEPROM останавливался на бите параметра; последующее продвижение приведено ниже.',
                   'F401 program Release-проба выросла2577→2605 байт; другие CPU этой пробы без изменения размера.',
                   'Подробности: [GPIOC_F401.md](../docs/GPIOC_F401.md), [gpioc-tests.json](gpioc-tests.json).']
     if (ROOT/'reports/f401-vector-audit.json').exists():
@@ -1002,6 +1002,41 @@ def main():
                   'ST-файлы закреплены ревизией и SHA. Это297 проверок legacy-констант, не исполнение обработчиков.',
                   'IVT_INT_TIM2=44, CMSIS TIM2_IRQn=28: преобразование необходимо на границе API.',
                   'iv/ics и NVIC остаются незавершёнными. [Аудит и воспроизведение](../docs/F401_VECTOR_AUDIT.md).']
+    if (ROOT/'reports/ram-scope-tests.json').exists():
+        scopes=read('ram-scope-tests.json','passed production controls; native defects recorded')
+        chanel=read('save-chanel-tests.json','passed extracted computation; full driver not supported')
+        for label,report in [('RAM scopes',scopes),('SaveChanel',chanel)]:
+            assert report['status'].startswith('passed'), (label,report['status'])
+            for name,digest in report['sourceHashes'].items():
+                assert digest==hashlib.sha256((ROOT/name).read_bytes()).hexdigest(), label+' report is stale: '+name
+            assert report['fpcSha256']==hashlib.sha256((ROOT/'fpc-arm/source/compiler/ppcrossarm.exe').read_bytes()).hexdigest()
+        cases=[b for target in scopes['targets'].values() for case in target['cases'].values() for b in case['builds'].values()]
+        accepted=[b for b in cases if b['status']=='matched']
+        recursive=[b for target in scopes['targets'].values() for b in target['recursive'].values()]
+        count=sum(len(b['values']) for b in accepted+recursive)
+        frames=sum(b['frames'] for target in chanel['targets'].values() for b in target.values())
+        checked=sum(b['checkedValues'] for target in chanel['targets'].values() for b in target.values())
+        lines += ['', '## Локальные RAM-биты и параметры: поддержка в адаптере', '',
+                  'Лексическое разрешение имён в верхнеуровневых procedure/function, value/VAR и local; program/unit.',
+                  f"{len(accepted)+len(recursive)} корректных ARM-исполнения, {count:,} значений;12 рекурсивных контролей входят в итог.",
+                  '8 native G030 link failures и2 недопустимых по выравниванию native-образа не включены в успешные исполнения.',
+                  'Непроверенные CONST/OUT/CONSTREF, вложенные процедуры, процедурные типы и неопределённые привязки остаются MP022.',
+                  f"Неизменённая SaveChanel из ServoEEPROM:12 образов F401CC/RC/RE, {frames:,} кадров, {checked:,} значений.",
+                  'Все2048 допустимых входов плюс6 отказов; проверены75 выходных слов и сохранность аргумента вызывающей стороны.',
+                  '| CPU | Native default / O5+SSA / ARM Release BIN | Native / ARM Release RAM |',
+                  '|---|---:|---:|']
+        for name,row in chanel['targets'].items():
+            a,b,c=row['native'],row['native-O5-SSA'],row['release']
+            lines += [f"| {name} | {a['flashBytes']} / {b['flashBytes']} / {c['flashBytes']} | {a['staticRamBytes']} / {c['staticRamBytes']} |"]
+        lines += ['', 'Это размеры вычислительной пробы со startup/обвязкой. Скорость DShot, таймер/DMA/IRQ и аппаратные тайминги не измерялись.',
+                  'Матрица78/231; GozStend7/12, ServoEEPROM4/8. Оба полных F401-проекта теперь останавливаются на iv/ics.',
+                  '[RAM_SCOPES.md](../docs/RAM_SCOPES.md), [ram-scope-tests.json](ram-scope-tests.json), [save-chanel-tests.json](save-chanel-tests.json).']
+        if (ROOT/'reports/ram-scope-regression-identity.json').exists():
+            identity=read('ram-scope-regression-identity.json')
+            assert identity['status']=='passed'
+            for name,row in identity['reports'].items():
+                assert row['reportSha256']==hashlib.sha256((ROOT/'reports'/name).read_bytes()).hexdigest()
+            lines += [f"После расширения {identity['identicalImages']} ранее проверенных BIN побайтово совпадают с коммитом0988edc."]
     lines+=['','## Воспроизведение и исходные данные','',
             '```bat',
             'python tools\\build_test_emulator.py',

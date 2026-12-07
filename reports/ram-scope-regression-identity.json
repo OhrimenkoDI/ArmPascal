@@ -1,0 +1,32 @@
+{
+  "status": "passed",
+  "baselineCommit": "0988edc6375d1580860ce16200be03535de723ba",
+  "hardwareTested": false,
+  "reports": {
+    "sbit-expression-tests.json": {
+      "identicalImages": 72,
+      "reportSha256": "9ca91f6999e7fa9105d5d6135e72c01dd54aa82833f6034030a785e4ae470cbf"
+    },
+    "sbit-shift-tests.json": {
+      "identicalImages": 24,
+      "reportSha256": "bc8237b52a76bd40abf0346e078bb58a543d4bd6b70599aa1bd9abc23167d0fe"
+    },
+    "ram-bit-tests.json": {
+      "identicalImages": 240,
+      "reportSha256": "603a7f270a64fe0ac798c5f7103973f84772a43da0ce30d5ce204c67ac027fa9"
+    },
+    "bit-condition-tests.json": {
+      "identicalImages": 72,
+      "reportSha256": "52e9baa103882f99291799b12bafe86729a0ffe8944c7601efc85c5ec4243b82"
+    },
+    "gpioc-tests.json": {
+      "identicalImages": 96,
+      "reportSha256": "a2f86e94e4c79bb5a771b299d758712500b0bd5c87f154e98d2729b31ee44fe7"
+    }
+  },
+  "scope": "Existing bit probe BIN identities only. Newly enabled local/parameter/recursive cases are checked separately.",
+  "sourceHashes": {
+    "tests/verify_ram_scope_regressions.py": "83ff5c7fce0ea79360f65a32801367208c1a8d1f4c74c849e96eca2750fa848b"
+  },
+  "identicalImages": 504
+}

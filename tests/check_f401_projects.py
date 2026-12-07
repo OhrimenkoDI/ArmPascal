@@ -45,7 +45,7 @@ def main():
                 codeGenerated=(out/'generated').exists(),executed=False)
         report['projects'].append(row)
         print(project_id,row['status'],row.get('code',''),row.get('line',''),row.get('diagnostic','')[:250],flush=True)
-    report['sourceHashes']={p:native.sizes.sha(ROOT/p) for p in ['tests/check_f401_projects.py','apc.py','compat/frontend.py','compat/libraries.py','libraries/stm32/MikroGPIOF401.pas']}
+    report['sourceHashes']={p:native.sizes.sha(ROOT/p) for p in ['tests/check_f401_projects.py','apc.py','compat/frontend.py','compat/sbits.py','compat/ram_scopes.py','compat/libraries.py','libraries/stm32/MikroGPIOF401.pas']}
     (ROOT/'reports/owned-library-project-attempts.json').write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
 
 

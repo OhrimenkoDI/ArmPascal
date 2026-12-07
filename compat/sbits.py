@@ -52,7 +52,10 @@ def lower_sbits(tokens,path,target,project=None,record_members=()):
         owner=owners[0]
         if any(owner.public(i) and owner.keys[i] in types for i in declared_names(owner)):
             fail(pos,'Imported scalar type shadows a sbit expression base type')
+    from .ram_scopes import ScalarScopes
+    scopes=ScalarScopes(module,types,fail) if candidates else None
     def scalar(i):
+        if scopes is not None:return scopes.resolve(i).kind
         name=keys[i];items=variables.get(name,[])
         if (not items or any(kind is None for _,kind in items)
                 or len({kind for _,kind in items})!=1
@@ -60,26 +63,14 @@ def lower_sbits(tokens,path,target,project=None,record_members=()):
                 or i<min(n for n,_ in items)):
             fail(i,'sbit expression requires an unambiguous directly declared scalar with a supported explicit storage type')
         return items[0][1]
-    from .records import parameter_regions,record_definitions
-    regions=parameter_regions(tokens)
-    record_indices={i for d in record_definitions(tokens,{}) for i in range(d['start'],d['end']+1)}
     ram={}
     for i in candidates:
-        if tokens[i].kind!='id':fail(i,'RAM bit storage must be a directly named module variable')
+        if tokens[i].kind!='id':fail(i,'RAM bit storage must be a directly named stored variable')
         kind=scalar(i)
         if kind not in ('u8','u16','u32','i16','i32'):
             fail(i,'RAM bits require Byte, Word, DWord/LongWord, Integer or LongInt storage')
         if i and keys[i-1] in ('.','@','^'):
             fail(i,'Qualified/addressed RAM bit access is not supported')
-        for n,_ in variables[keys[i]]:
-            region=next((r for r in regions if r[0]<=n<r[1]),None)
-            section=next((keys[j] for j in range(n-1,-1,-1)
-                if keys[j] in ('var','const','type','begin','end','implementation','procedure','function','operator')),None)
-            if n in record_indices or region is not None or section!='var':
-                fail(i,'RAM bits require directly declared stored variables; parameter bit semantics need separate verification')
-            boundary=module.boundary if module.is_unit and not module.public(n) else 0
-            if not module.public(n) and any(k in ('procedure','function','operator','begin') for k in keys[boundary:n]):
-                fail(i,'Local/late RAM bit storage requires separate byte-access and scope verification')
         for j in range(len(keys)-1):
             if keys[j:j+2]==['=','(']:
                 end=next((k for k in range(j+2,len(keys)) if keys[k]==')'),len(keys))

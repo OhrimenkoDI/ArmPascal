@@ -38,7 +38,7 @@ def main():
     expected += [1,0,1,0,0,1,1,1,0,1,0,0,255,0,0,42,1,2,0,1,0,19,77,1,0,254,1,1,22]
     expected += [1,0,1,0,0,0,1,0,0,1,0,1,0,1,1,2,0,0,0]
     assert len(expected)==64
-    tracked=['tests/run_sbits.py','tests/test_sbits.py','tests/fixtures/SBitProbe.mpas','compat/sbits.py',
+    tracked=['tests/run_sbits.py','tests/test_sbits.py','tests/fixtures/SBitProbe.mpas','compat/sbits.py','compat/ram_scopes.py',
         'compat/sbit_bindings.py','compat/gpio.py','compat/frontend.py','apc.py','compat/armbuild.py',
         'tests/investigate_bits.py','tests/arm_emulator.py']
     report={'status':'running','hardwareTested':False,'emulator':engine_info(),

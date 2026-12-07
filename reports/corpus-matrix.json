@@ -894,7 +894,7 @@
               "code": "MP022",
               "line": 62,
               "column": 3,
-              "diagnostic": "<snapshot>\\Timer\\uTiming.mpas(62,3) Error: MP022: sbit expression requires an unambiguous directly declared scalar with a supported explicit storage type"
+              "diagnostic": "<snapshot>\\Timer\\uTiming.mpas(62,3) Error: MP022: RAM bit expression needs one visible directly declared scalar; types/constants, missing or ambiguous bindings are not storage"
             },
             {
               "path": "UART/uModBUS.mpas",
@@ -1548,10 +1548,10 @@
                 "MP004": 8
               },
               "frontend": "rejected",
-              "code": "MP022",
-              "line": 81,
-              "column": 8,
-              "diagnostic": "<snapshot>\\uTim3DMA401.mpas(81,8) Error: MP022: RAM bits require directly declared stored variables; parameter bit semantics need separate verification"
+              "code": "MP004",
+              "line": 96,
+              "column": 25,
+              "diagnostic": "<snapshot>\\uTim3DMA401.mpas(96,25) Error: MP004: Interrupt vector binding is not implemented"
             },
             {
               "path": "uUSBOTGCDC401.mpas",
@@ -1613,7 +1613,7 @@
           "firstDiagnosticCounts": {
             "MP009": 1,
             "MP016": 1,
-            "MP022": 1,
+            "MP004": 1,
             "MP018": 1
           }
         }
@@ -1812,11 +1812,9 @@
                 "includes": []
               },
               "lexicalOccurrences": {},
-              "frontend": "rejected",
-              "code": "MP022",
-              "line": 197,
-              "column": 3,
-              "diagnostic": "<snapshot>\\uADXL345401.mpas(197,3) Error: MP022: Local/late RAM bit storage requires separate byte-access and scope verification"
+              "frontend": "accepted",
+              "module": "uADXL345",
+              "kind": "unit"
             },
             {
               "path": "uADXL345Soft.mpas",
@@ -1934,10 +1932,10 @@
                 "MP004": 8
               },
               "frontend": "rejected",
-              "code": "MP022",
-              "line": 81,
-              "column": 8,
-              "diagnostic": "<snapshot>\\uTim3DMA401.mpas(81,8) Error: MP022: RAM bits require directly declared stored variables; parameter bit semantics need separate verification"
+              "code": "MP004",
+              "line": 96,
+              "column": 25,
+              "diagnostic": "<snapshot>\\uTim3DMA401.mpas(96,25) Error: MP004: Interrupt vector binding is not implemented"
             },
             {
               "path": "uTimer401.mpas",
@@ -2000,7 +1998,7 @@
               "code": "MP022",
               "line": 63,
               "column": 3,
-              "diagnostic": "<snapshot>\\uTiming.mpas(63,3) Error: MP022: sbit expression requires an unambiguous directly declared scalar with a supported explicit storage type"
+              "diagnostic": "<snapshot>\\uTiming.mpas(63,3) Error: MP022: RAM bit expression needs one visible directly declared scalar; types/constants, missing or ambiguous bindings are not storage"
             },
             {
               "path": "uUSART1DMA2p401.mpas",
@@ -2060,10 +2058,10 @@
             "MP006": 30
           },
           "sourceModules": 12,
-          "frontendAccepted": 6,
+          "frontendAccepted": 7,
           "firstDiagnosticCounts": {
-            "MP004": 2,
-            "MP022": 4
+            "MP004": 3,
+            "MP022": 2
           }
         }
       ],
@@ -2902,7 +2900,7 @@
               "code": "MP022",
               "line": 57,
               "column": 3,
-              "diagnostic": "<snapshot>\\Timer\\uTiming.mpas(57,3) Error: MP022: sbit expression requires an unambiguous directly declared scalar with a supported explicit storage type"
+              "diagnostic": "<snapshot>\\Timer\\uTiming.mpas(57,3) Error: MP022: RAM bit expression needs one visible directly declared scalar; types/constants, missing or ambiguous bindings are not storage"
             },
             {
               "path": "UART/uUSART2DMA.mpas",
@@ -3844,7 +3842,7 @@
               "code": "MP022",
               "line": 58,
               "column": 3,
-              "diagnostic": "<snapshot>\\Timer\\uTiming.mpas(58,3) Error: MP022: sbit expression requires an unambiguous directly declared scalar with a supported explicit storage type"
+              "diagnostic": "<snapshot>\\Timer\\uTiming.mpas(58,3) Error: MP022: RAM bit expression needs one visible directly declared scalar; types/constants, missing or ambiguous bindings are not storage"
             },
             {
               "path": "UART/uModBUS.mpas",
@@ -5150,7 +5148,7 @@
               "code": "MP022",
               "line": 55,
               "column": 6,
-              "diagnostic": "<snapshot>\\Navi\\uDriveFunSEW.mpas(55,6) Error: MP022: sbit expression requires an unambiguous directly declared scalar with a supported explicit storage type"
+              "diagnostic": "<snapshot>\\Navi\\uDriveFunSEW.mpas(55,6) Error: MP022: RAM bit expression needs one visible directly declared scalar; types/constants, missing or ambiguous bindings are not storage"
             },
             {
               "path": "Navi/uIlonModel.mpas",
@@ -5415,7 +5413,7 @@
               "code": "MP022",
               "line": 58,
               "column": 3,
-              "diagnostic": "<snapshot>\\Timer\\uTiming.mpas(58,3) Error: MP022: sbit expression requires an unambiguous directly declared scalar with a supported explicit storage type"
+              "diagnostic": "<snapshot>\\Timer\\uTiming.mpas(58,3) Error: MP022: RAM bit expression needs one visible directly declared scalar; types/constants, missing or ambiguous bindings are not storage"
             },
             {
               "path": "UART/uUART5DMA.mpas",
@@ -5558,7 +5556,7 @@
               "code": "MP022",
               "line": 47,
               "column": 24,
-              "diagnostic": "<snapshot>\\uManuale.mpas(47,24) Error: MP022: RAM bit storage must be a directly named module variable"
+              "diagnostic": "<snapshot>\\uManuale.mpas(47,24) Error: MP022: RAM bit storage must be a directly named stored variable"
             },
             {
               "path": "uPerf.mpas",
