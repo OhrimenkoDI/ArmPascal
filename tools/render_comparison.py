@@ -580,11 +580,27 @@ def main():
                   'mikroPascal использует стек [SP]/[SP+4], FPC — R0/R1. Результат Byte',
                   'возвращается через R0; R4–R11 и SP сохранены в этих трёх функциях.',
                   'Размеров типов недостаточно для бинарной совместимости. Для взаимодействия',
-                  'этих соглашений нужен отдельный переходник. Автоматическая поддержка',
-                  'callback не включена; тест FPC использует явно портированную программу.',
+                  'этих соглашений нужен отдельный переходник. Этот тест FPC использует',
+                  'явно портированную программу; автоматическая поддержка проверяется отдельно.',
                   'Закрытые библиотеки и аппаратная работа USB не проверены.',
                   'Методика: [CALLBACK_ABI.md](../docs/CALLBACK_ABI.md).',
                   'Данные: [callback-abi-investigation.json](callback-abi-investigation.json).']
+    if (ROOT/'reports/callback-source-tests.json').exists():
+        callbacks = read('callback-source-tests.json')
+        for name, digest in callbacks['sourceHashes'].items():
+            assert digest == hashlib.sha256((ROOT/name).read_bytes()).hexdigest(), 'Source callbacks report is stale: '+name
+        lines += ['', '## Автоматические callback внутри одного program-модуля', '',
+                  'Для трёх проверенных Byte-сигнатур адаптер переводит native ^TFunction',
+                  'в процедурную переменную FPC и callback^(...) в обычный вызов.',
+                  '24 ARM Pascal сборки:348наблюдений и18432 машинных входа. Все6CPU,',
+                  'Debug/Release, включая функции без прямых вызовов. 12 native-сборок',
+                  'дали174совпадающих наблюдения. Нативная ошибка удаления функции',
+                  'в этой конкретной пробе не воспроизведена.',
+                  'Неверная сигнатура и несовместимый адрес функции отклоняются.',
+                  'Callback-экспорт/импорт через unit, иные сигнатуры и внешний ABI',
+                  'по-прежнему не поддержаны. Полный USB-драйвер ещё не переносится.',
+                  'Методика: [SOURCE_CALLBACKS.md](../docs/SOURCE_CALLBACKS.md).',
+                  'Данные: [callback-source-tests.json](callback-source-tests.json).']
     lines+=['','## Воспроизведение и исходные данные','',
             '```bat',
             'python tools\\build_test_emulator.py',
@@ -618,6 +634,7 @@ def main():
             'python tests\\run_operators.py',
             'python tests\\run_usb_queue.py',
             'python tests\\investigate_callback_abi.py',
+            'python tests\\run_callbacks.py',
             'python tools\\render_comparison.py',
             '```','',
             '- [Все CPU, размеры и вычислительные измерения](target-comparison.json)',

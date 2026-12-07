@@ -1005,3 +1005,39 @@ MP018 остаётся, адаптер/RTL не менялись. Binaryсовм
 Отчётcallback-abi-investigation.json passed; docs/CALLBACK_ABI.md,
 COMPATIBILITY/COMPARISON обновлены. Оригиналы/платы/Gitremote не менялись.
 Staging STM32G/tmp/callback-abi-20261207. Срок14:00UTC не продлён.
+
+## Исходные callback: ограниченная автоматическая поддержка
+
+compat/callbacks.py подключён через lower_pointers. Три global named signatures
+(^Byte),(^Byte,Byte),(^Byte,^Byte) -> Byte поддержаны внутри одного PROGRAM:
+^TFunction переменные/поля превращаются в FPC procedural variable, cb^(...)
+в cb(...). Комментарии и source mapping сохранены. Полная пересборка FPC,
+без внешнего ABI bridge. Unit export/import, aliases, массивы callback,
+callback params/results, иные signatures, external/asm/explicit-convention,
+WITH/object/class и затенённые имена отклоняются MP018. Явные обычные FPC
+procedural types без native-формы сохраняют прежний синтаксис.
+
+tests/run_callbacks.py: CallbackABI16obs и CallbackOnly13obs,6CPU×D/R:
+24сборки,348наблюдений и18432 машинных входа в функции с проверкой R0,
+памяти,R4-R11/SP и возврата. Native12сборок/174obs также прошли. Ошибка
+native dead-stripping в собственной CallbackOnly-пробе НЕ воспроизвелась;
+исправление закрытого компилятора не заявляется. Отрицательная сигнатура
+n:Word даётMP018наисходнойстроке4 и удаляет старый build-result; присвоение
+функции с Word вместо Byte отклонено FPC на исходных строках32/33.
+ReleaseCallbackABI Flash/RAM G0301273/244;F4011141/228;F7671241/228;H7431401/228.
+
+113unit tests +run_compat passed. После изменения общего lower_pointers
+повторены обычные указатели23obs/CPU/profile и USBqueue3470obs/CPU/profile.
+Исследование callback ABI повторено с явным FPC-портом; прежняя проверка
+безусловного отказа program снята только из исследования, реальныйunit
+USB остаётся отклонён. Matrix74/231 unchanged; все snapshots проверены.
+Изменения SHA в nativeInputs GPIO_Defs.emcl относятся к пересобранным
+частным копиям библиотек вbuild; исходные проекты/установка не менялись.
+
+Документы SOURCE_CALLBACKS,CALLBACK_ABI,USB_QUEUE,COMPATIBILITY,README и
+COMPARISON обновлены. Staging STM32G/tmp/source-callbacks-20261207.
+Платы не прошивались, Git не публиковался. keepawakePID2412 активен,
+lastPulse06:53:45UTC; срок14:00UTC(17:00Москва) сохранён.
+Следующее: scoped project metadata для callback declarations через UNIT,
+проверки экспорта/импорта/неоднозначности, отдельно внешний ABI bridge.
+Полные восемь проектов ещё не собраны и не проверены аппаратно.

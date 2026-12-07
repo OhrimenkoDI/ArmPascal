@@ -7,14 +7,16 @@ POINTERS={'byte':'System.PByte','word':'System.PWord',
 def lower_pointers(tokens,path):
     from .frontend import CompatibilityError
     keys=[t.text.lower() for t in tokens]
+    from .callbacks import lower_callbacks
+    edits, verified_callbacks = lower_callbacks(tokens,path)
     candidates=[i for i in range(1,len(tokens)-1) if keys[i]=='^' and
                 keys[i-1] in (':','=') and keys[i+1] in POINTERS]
-    if not candidates:return []
+    if not candidates:return edits
     def fail(i,message):raise CompatibilityError(path,tokens[i],'MP018',message)
     # A pointer to a procedural type has different indirection/ABI questions;
     # enabling its anonymous arguments must not imply callback compatibility.
     for i,key in enumerate(keys[:-1]):
-        if key not in ('function','procedure') or keys[i+1]!='(':continue
+        if key not in ('function','procedure') or keys[i+1]!='(' or i in verified_callbacks:continue
         depth=0;end=i+1
         for j in range(i+1,len(tokens)):
             if keys[j]=='(':depth+=1
@@ -26,7 +28,6 @@ def lower_pointers(tokens,path):
     for i in range(1,len(tokens)-1):
         if keys[i] in names and keys[i+1]=='=' and keys[i-1] in ('type',';'):
             fail(i,'A scalar pointer base type is shadowed by a local type declaration')
-    edits=[]
     for i in candidates:
         # Edit each token separately; comments and source positions survive.
         edits.append((tokens[i].start,tokens[i].end,POINTERS[keys[i+1]]))

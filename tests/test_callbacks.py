@@ -1,0 +1,57 @@
+import unittest
+from compat.frontend import translate, CompatibilityError, original_location
+
+HEADER = 'program P;type T=function(p:^byte;n:byte):byte;'
+
+
+class CallbackTests(unittest.TestCase):
+    def test_code_pointer_conversion_and_original_location(self):
+        source = HEADER+'var C:^ {pointer} T;begin C:=nil;C^ (nil,1);Missing:=0;end.'
+        generated,mapping=translate(source)
+        self.assertIn('C: {pointer} T;',generated)
+        self.assertIn('C (nil,1)',generated)
+        self.assertIn('p:System.PByte',generated)
+        self.assertEqual(original_location(mapping,1,generated.index('Missing')+1),
+                         (1,source.index('Missing')+1))
+
+    def test_fields_and_three_verified_signatures(self):
+        source = ('program P;type A=function(p:^byte):byte;'
+                  'B=function(p:^byte;q:^byte):byte;'
+                  'C=function(p:^byte;n:byte):byte;'
+                  'R=record X:^A;Y:^B;Z:^C;end;var Value:R;'
+                  'begin Value.X^(nil);Value.Y(nil,nil);end.')
+        generated,_=translate(source)
+        self.assertIn('X:A;Y:B;Z:C',generated)
+        self.assertIn('Value.X(nil)',generated)
+
+    def test_unverified_boundaries_rejected(self):
+        sources = [
+            HEADER.replace('program P;', 'unit P;')+'implementation end.',
+            HEADER+'procedure Outside;external;begin end.',
+            HEADER+'var C:^T;begin C^:=nil;end.',
+            HEADER+'type P=^T;begin end.',
+            HEADER+'var C:T;begin end.',
+            HEADER+'var C:array[2]of ^T;begin end.',
+            HEADER+'procedure Use(C:^T);begin end;begin end.',
+            HEADER+'function Get:^T;begin end;begin end.',
+            HEADER+'var C:^T;procedure F;var C:^byte;begin end;begin end.',
+            HEADER+'type R=record C:^T;end;procedure C;begin end;begin end.',
+            HEADER+'var C:^T;procedure F;const C=1;begin end;begin end.',
+            HEADER+'type R=record C:^T;end;S=record C:^T;end;begin end.',
+            HEADER.replace('n:byte','n:word')+'begin end.',
+            HEADER.replace('function','procedure')+'begin end.',
+            HEADER+'var C:^T;begin asm end;end.',
+            'program P;procedure F;type T=function(p:^byte):byte;begin end;begin end.',
+        ]
+        for source in sources:
+            with self.subTest(source=source), self.assertRaisesRegex(CompatibilityError,'MP018'):
+                translate(source)
+
+    def test_ordinary_object_pascal_and_other_pointers_unchanged(self):
+        source='program P;type PB=^byte;T=function(p:PB):byte;R=record n:word;end;var C:T;V:^R;begin V^.n:=1;end.'
+        generated,_=translate(source)
+        self.assertIn('C:T',generated)
+        self.assertIn('V:^R',generated)
+
+
+if __name__=='__main__':unittest.main()

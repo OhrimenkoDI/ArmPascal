@@ -112,20 +112,13 @@ def machine_calls(out, built, target, name, compiler=None):
 
 def main():
     source = ROOT/'tests/fixtures/CallbackABI.mpas'
-    try:
-        translate(source.read_text(encoding='ascii'),str(source))
-    except CompatibilityError as exc:
-        assert exc.code == 'MP018'
-        rejection = {'code':exc.code,'line':exc.line}
-    else:
-        raise AssertionError('Investigation must not silently enable callbacks')
     port = make_port(source)
     report = {'status':'running','hardwareTested':False,'emulator':engine_info(),
               'scope':'Three exact USB-style signatures. Native ^procedural-type vs explicitly ported FPC procedural variables. No automatic adapter support or closed-library ABI compatibility claim.',
               'sourceSha256':native.sizes.sha(source), 'portSha256':native.sizes.sha(port),
               'scriptSha256':native.sizes.sha(Path(__file__)),
               'fpcSha256':native.sizes.sha(ROOT/'fpc-arm/source/compiler/ppcrossarm.exe'),
-              'currentAdapterRejection':rejection, 'expected':EXPECTED,'targets':{}}
+              'adapterScope':'Explicit port only; automatic source support has separate callback-source-tests.json', 'expected':EXPECTED,'targets':{}}
     try:
         native.WORK = WORK/'native'
         for target in TARGETS.values():
