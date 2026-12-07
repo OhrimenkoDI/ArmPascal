@@ -782,6 +782,26 @@ def main():
                   'Frontend принимает 76/231 модулей, GozStend — 5/12; это не сборка всего F401.',
                   'Данные: [record-member-tests.json](record-member-tests.json).',
                   'Методика: [RECORD_MEMBERS.md](../docs/RECORD_MEMBERS.md).']
+    if (ROOT/'reports/float-format-investigation.json').exists():
+        formatting=read('float-format-investigation.json')
+        rounding=read('float-rounding-investigation.json')
+        for report in (formatting,rounding):
+            for name,digest in report['sourceHashes'].items():
+                assert digest==hashlib.sha256((ROOT/name).read_bytes()).hexdigest(), 'Float investigation is stale: '+name
+        lines += ['', '## Обнаруженные ограничения FloatToStr и Real', '',
+                  'Исследование завершено; FloatToStr ещё не включён в адаптер.',
+                  'На пяти M4/M7-целях прямой native-вызов с глобальным Real передаёт адрес',
+                  'числа вместо строки и повреждает соседнюю переменную. Обёртка с Real-параметром',
+                  'устраняет этот сбой в тесте; на G030 он не воспроизведён.',
+                  '48 native сборок: 1 056 конечных входов на CPU, NaN/Inf и проверки режима.',
+                  f"Независимая модель конечного диапазона совпала с {formatting['modelChecked']} результатами.",
+                  'M4/M7 startup выбирает округление к нулю (FPSCR $00C00000). FPC SOFT',
+                  'использует ближайшее; 18 сборок обычного умножения подтвердили различие',
+                  'на один младший бит. Побитная совместимость произвольной Real-арифметики',
+                  'пока не достигнута. Это не опровергает совпадение ранее проверенных входов.',
+                  'Подробности: [FLOAT_COMPATIBILITY.md](../docs/FLOAT_COMPATIBILITY.md).',
+                  'Данные: [форматирование](float-format-investigation.json),',
+                  '[арифметика](float-rounding-investigation.json).']
     lines+=['','## Воспроизведение и исходные данные','',
             '```bat',
             'python tools\\build_test_emulator.py',
@@ -826,6 +846,8 @@ def main():
             'python tests\\run_signed_hex.py',
             'python tests\\run_scoped_aliases.py',
             'python tests\\run_record_members.py',
+            'python tests\\investigate_float_format.py',
+            'python tests\\investigate_float_rounding.py',
             'python tools\\render_comparison.py',
             '```','',
             '- [Все CPU, размеры и вычислительные измерения](target-comparison.json)',

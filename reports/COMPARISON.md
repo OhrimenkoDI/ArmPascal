@@ -2,8 +2,8 @@
 
 **Промежуточный проверенный результат. Разработка совместимости продолжается.**
 
-Обновлено: 2026-12-07T09:46:22+00:00.
-Git на момент формирования: `6692d8a86a2f9c8064c5e63b62a1eb4648e84cdd`.
+Обновлено: 2026-12-07T10:14:17+00:00.
+Git на момент формирования: `e0ec706db7f04f444ad9c448eba421661cb3c794`.
 
 Проверены вычислительные пробы на шести CPU. Восемь старых проектов сохранены
 в побайтовых копиях; их полная совместимость пока не достигнута. Ни один
@@ -853,6 +853,22 @@ Frontend принимает 76/231 модулей, GozStend — 5/12; это н�
 Данные: [record-member-tests.json](record-member-tests.json).
 Методика: [RECORD_MEMBERS.md](../docs/RECORD_MEMBERS.md).
 
+## Обнаруженные ограничения FloatToStr и Real
+
+Исследование завершено; FloatToStr ещё не включён в адаптер.
+На пяти M4/M7-целях прямой native-вызов с глобальным Real передаёт адрес
+числа вместо строки и повреждает соседнюю переменную. Обёртка с Real-параметром
+устраняет этот сбой в тесте; на G030 он не воспроизведён.
+48 native сборок: 1 056 конечных входов на CPU, NaN/Inf и проверки режима.
+Независимая модель конечного диапазона совпала с 4674 результатами.
+M4/M7 startup выбирает округление к нулю (FPSCR $00C00000). FPC SOFT
+использует ближайшее; 18 сборок обычного умножения подтвердили различие
+на один младший бит. Побитная совместимость произвольной Real-арифметики
+пока не достигнута. Это не опровергает совпадение ранее проверенных входов.
+Подробности: [FLOAT_COMPATIBILITY.md](../docs/FLOAT_COMPATIBILITY.md).
+Данные: [форматирование](float-format-investigation.json),
+[арифметика](float-rounding-investigation.json).
+
 ## Воспроизведение и исходные данные
 
 ```bat
@@ -898,6 +914,8 @@ python tests\run_byte_constants.py
 python tests\run_signed_hex.py
 python tests\run_scoped_aliases.py
 python tests\run_record_members.py
+python tests\investigate_float_format.py
+python tests\investigate_float_rounding.py
 python tools\render_comparison.py
 ```
 
