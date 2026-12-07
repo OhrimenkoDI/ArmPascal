@@ -668,3 +668,40 @@ acceptance проверок дополнительно даёт MP019. README/CO
 Следующее: расширить CRC16 до границ signed16-счётчика и больших размеров на
 крупных CPU; либо Char conversions/callbacks/MMIO с отдельным native эталоном.
 Срок04:46:15UTC не продлевался, keepawake активен.
+
+## Граничный дефект CRC16 и явный opt-in fix: завершённый этап
+
+Исследован Word-count crc161 в точной версии Aero15t SHA1a375767...77c072.
+Native baseline/O5+SSA и FPC D/R совпали: проверенные длины до32768 обрабатываются,
+32769/65534/65535 возвращаютFFFF без чтения входа. Ограничение signed16 счётчика
+и выражения верхней границы. 248 исполнений,6CPU; вход в действительной RAM,
+ядро/память по профилю, чтения последовательны и ограничены запрошенной длиной.
+G030 максимум1024;F401CC/RC32769;F401RE/F767/H74365535. Остальные случаи явно skipped.
+Первоначальный резерв8192 исключал G030 positive cases; скорректирован до6144,
+добавлен независимый runtime guard SP-1024 и полное исследование повторено.
+
+Новый --fix crc16-word-count в compat/fixes.py: точный SHA, source unchanged,
+только crc161: i:LongInt + LongInt(size)-1 + size<>0. First attempt с одним
+LongInt counter native всё ещё не исправлял32769; расширение границы необходимо.
+Исправленная private native copy и FPCfix совпали с bitwise oracle:186 запусков,
+плюс55 обычных случаев×6CPU×D/R. Для шаблона data[i]=(i*37+11)&255 результаты
+32769=7D25,65534=9933,65535=32FA вместоFFFF. Это выборка границ, не полный перебор.
+Прямой crc16(Byte count) не меняется. Фикс не гарантирует valid pointer/length.
+
+tests/fixtures/legacy/uCRC16.mpas — новая побайтовая копия, manifest SHA+source.
+86 unit tests включают source map, отсутствие implicitfix, changed/missing/duplicate
+и совместимость выбора с crc32-bounds. Changed-source build marker invalidated.
+run_compat и run_crc_fixes прошли. Исходные старые проекты не запускались.
+Показатели crc16-speed.json остались для исходной версии (нет stale baseline).
+Boundaryfix Release Flash/RAM: G0301501/148,F4011361/132,F7671461/132,H7431621/132.
+
+Новые tests/investigate_crc16_bounds.py, tests/run_crc16_fix.py,
+reports/crc16-boundary-investigation.json, reports/crc16-count-fix-tests.json.
+README/COMPATIBILITY/COMPARISON обновлены. Staging crc16-boundaries-20261207-0229.
+Следующие независимые возможности: memory-copy/floating math module, Char element
+conversions либо typed callbacks/MMIO. Полных проектов всё ещё нет, matrix74/231.
+Срок04:46:15UTC и keepawake не продлеваются.
+Дополнительно проверен сам наблюдатель памяти: четыре намеренных чтения лишнего
+байта (длины0/1/1024/2048, включая максимум области G030) остановлены на первом
+недопустимом чтении. Guard охватывает также байты за максимальной ёмкостью.
+После расширения guard повторены исходное исследование и весь тест исправления.

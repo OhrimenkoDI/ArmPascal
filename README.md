@@ -224,3 +224,8 @@ python tests\run_length.py
 и VAR-параметры, включая отказ при несовпадении размеров аргумента.
 `python tests/run_crc16.py` исполняет неизменённые CRC16 из Aero15t и GOZ;
 `python tests/compare_crc16.py` сравнивает инструкции, память и стек с mikroPascal O5+SSA.
+
+`python tests/investigate_crc16_bounds.py` воспроизводит дефект счётчика CRC16
+в точной версии Aero15t. `python tests/run_crc16_fix.py` проверяет явный флаг
+`--fix crc16-word-count`, включая длину65535 на CPU с достаточной RAM.
+Без флага сохраняется исходное поведение; старые файлы не изменяются.

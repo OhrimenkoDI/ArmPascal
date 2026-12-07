@@ -1,0 +1,2955 @@
+{
+  "status": "passed",
+  "hardwareTested": false,
+  "emulator": {
+    "upstreamRevision": "2bf1098e0defd95dd28553e78f853412e0507958",
+    "dllSha256": "b3e874ddf323d5d2caa4945f24909810fdcb881a4399685f2437455e2c222fee",
+    "architectures": [
+      "arm"
+    ],
+    "reason": "Unicorn #2309: memory hooks corrupt Thumb IT state in released 2.1.4",
+    "upstreamArmTests": "passed",
+    "upstreamArmTestCount": 33
+  },
+  "fix": {
+    "id": "crc16-word-count",
+    "version": 1,
+    "source": "C:\\Project\\2026-STM\\ArmPascal\\tests\\fixtures\\legacy\\uCRC16.mpas",
+    "sha256": "1a3757677a9c8922f48902a772402be20bb2000e3ecc5d213b5384a6da77c072",
+    "behavior": "crc161 uses a signed 32-bit loop counter, widens size before subtracting 1 and skips an empty input; Word counts above 32768 are processed. Caller must supply a valid readable buffer."
+  },
+  "probeSha256": "4f950f608f233f94fadc547bd925f36e5af694699033cee3970f3d3b407b7a0b",
+  "nativeCorrectedSourceSha256": "b0c88ef9e968e7e1aac2453a5345886eb297522f498f864b81f640571aa0db20",
+  "targets": {
+    "STM32G030F6": {
+      "native-corrected-o5-ssa": {
+        "binSha256": "bb7642645bf450ab05b8aa0a1e745ec3dd153be5822dc9b46e78a44720a0abda",
+        "inputs": {
+          "mPARM.exe": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "Defs\\STM32G030F6_Experimental.mlk": "3a13ed63959fc953fdcf33414e653d52ccbf8c66013eae6ccc7d09144b2f96d6",
+          "Defs\\STM32G030F6_Experimental.mpas": "df55df50fb07872e0722e8c6b7921bba4f7f3970275b96c29445a9faa2a0043d",
+          "Uses\\ST M0\\__Lib_Math.emcl": "da237b268bc8ba46d9de3f34bb82ca50b5d8502a6e3a8e8626f39d0a03dfd098",
+          "Uses\\ST M0\\__Lib_MathDouble.emcl": "552b9dd7d227c669152d80284b4f7ba8fc560e16fb703628ccb8a2c61bdcb21b",
+          "Uses\\ST M0\\__Lib_Delays.emcl": "529de661da89a920adaad6d73d6611d48a7a7de41f43ba006bcb67f815904f6b",
+          "Uses\\ST M0\\__Lib_System_G0xx.emcl": "24a9fb7593ca0a5222e3fdf2ebf37ddf83ed63e95dcd717225398798da2b3076",
+          "Uses\\ST M0\\__Lib_GPIO_G0xx_Defs.emcl": "38a0500feb08192e2c6b02427a22c57a1b3cf73ad051c100ba7e0c8af82e43cd",
+          "Uses\\ST M0\\__Lib_GPIO_G0xx.emcl": "877f9b637e69acf49a1c92f890d9f94711df9e51959a826e51eeafd547dd5131",
+          "Uses\\ST M0\\__Lib_Conversions.emcl": "0b0b3fd44944551c54647e5eddbfc88dbe777a9dc2567018d02592616f094d63"
+        },
+        "cases": [
+          {
+            "count": 0,
+            "status": "returned",
+            "value": 65535,
+            "reference": 65535,
+            "inputBytesRead": 0,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 1,
+            "status": "returned",
+            "value": 65159,
+            "reference": 65159,
+            "inputBytesRead": 1,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 100,
+            "status": "returned",
+            "value": 41141,
+            "reference": 41141,
+            "inputBytesRead": 100,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 255,
+            "status": "returned",
+            "value": 21753,
+            "reference": 21753,
+            "inputBytesRead": 255,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 256,
+            "status": "returned",
+            "value": 31093,
+            "reference": 31093,
+            "inputBytesRead": 256,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 1024,
+            "status": "returned",
+            "value": 31445,
+            "reference": 31445,
+            "inputBytesRead": 1024,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 32766,
+            "status": "skipped: insufficient target RAM for separate input and stack",
+            "capacity": 2048
+          },
+          {
+            "count": 32767,
+            "status": "skipped: insufficient target RAM for separate input and stack",
+            "capacity": 2048
+          },
+          {
+            "count": 32768,
+            "status": "skipped: insufficient target RAM for separate input and stack",
+            "capacity": 2048
+          },
+          {
+            "count": 32769,
+            "status": "skipped: insufficient target RAM for separate input and stack",
+            "capacity": 2048
+          },
+          {
+            "count": 65534,
+            "status": "skipped: insufficient target RAM for separate input and stack",
+            "capacity": 2048
+          },
+          {
+            "count": 65535,
+            "status": "skipped: insufficient target RAM for separate input and stack",
+            "capacity": 2048
+          }
+        ],
+        "flashBytes": 960,
+        "staticRamBytes": 14
+      },
+      "debug": {
+        "binSha256": "07a72bc7f900e464067f8d54baf9884d75408436f453ebda7eef178995c524ee",
+        "cases": [
+          {
+            "count": 0,
+            "status": "returned",
+            "value": 65535,
+            "reference": 65535,
+            "inputBytesRead": 0,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 1,
+            "status": "returned",
+            "value": 65159,
+            "reference": 65159,
+            "inputBytesRead": 1,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 100,
+            "status": "returned",
+            "value": 41141,
+            "reference": 41141,
+            "inputBytesRead": 100,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 255,
+            "status": "returned",
+            "value": 21753,
+            "reference": 21753,
+            "inputBytesRead": 255,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 256,
+            "status": "returned",
+            "value": 31093,
+            "reference": 31093,
+            "inputBytesRead": 256,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 1024,
+            "status": "returned",
+            "value": 31445,
+            "reference": 31445,
+            "inputBytesRead": 1024,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 32766,
+            "status": "skipped: insufficient target RAM for separate input and stack",
+            "capacity": 2048
+          },
+          {
+            "count": 32767,
+            "status": "skipped: insufficient target RAM for separate input and stack",
+            "capacity": 2048
+          },
+          {
+            "count": 32768,
+            "status": "skipped: insufficient target RAM for separate input and stack",
+            "capacity": 2048
+          },
+          {
+            "count": 32769,
+            "status": "skipped: insufficient target RAM for separate input and stack",
+            "capacity": 2048
+          },
+          {
+            "count": 65534,
+            "status": "skipped: insufficient target RAM for separate input and stack",
+            "capacity": 2048
+          },
+          {
+            "count": 65535,
+            "status": "skipped: insufficient target RAM for separate input and stack",
+            "capacity": 2048
+          }
+        ],
+        "flashBytes": 1553,
+        "staticRamBytes": 148,
+        "sourceFixes": [
+          {
+            "id": "crc16-word-count",
+            "version": 1,
+            "source": "C:\\Project\\2026-STM\\ArmPascal\\tests\\fixtures\\legacy\\uCRC16.mpas",
+            "sha256": "1a3757677a9c8922f48902a772402be20bb2000e3ecc5d213b5384a6da77c072",
+            "behavior": "crc161 uses a signed 32-bit loop counter, widens size before subtracting 1 and skips an empty input; Word counts above 32768 are processed. Caller must supply a valid readable buffer."
+          }
+        ],
+        "normalCases": {
+          "count": 55,
+          "binSha256": "a901dcaf093ea5cb626da912911e6498f6d250cf1464bbb1f5c0f6e7b5a0335a",
+          "values": [
+            65535,
+            65535,
+            48960,
+            48960,
+            432,
+            432,
+            2800,
+            2800,
+            48880,
+            48880,
+            52864,
+            52864,
+            16431,
+            16431,
+            20288,
+            20288,
+            500,
+            500,
+            65535,
+            65535,
+            65280,
+            65280,
+            0,
+            0,
+            3712,
+            3712,
+            65152,
+            65152,
+            48832,
+            48832,
+            447,
+            447,
+            2203,
+            2203,
+            55942,
+            55942,
+            65535,
+            65535,
+            65159,
+            65159,
+            1684,
+            1684,
+            18662,
+            18662,
+            34036,
+            34036,
+            13571,
+            13571,
+            4148,
+            4148,
+            59873,
+            59873,
+            41141,
+            41141,
+            14155
+          ]
+        }
+      },
+      "release": {
+        "binSha256": "ef8a9863f02b9fd46855035d072a0c50f1a9eaca33b95429b237e3c77e2b6558",
+        "cases": [
+          {
+            "count": 0,
+            "status": "returned",
+            "value": 65535,
+            "reference": 65535,
+            "inputBytesRead": 0,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 1,
+            "status": "returned",
+            "value": 65159,
+            "reference": 65159,
+            "inputBytesRead": 1,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 100,
+            "status": "returned",
+            "value": 41141,
+            "reference": 41141,
+            "inputBytesRead": 100,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 255,
+            "status": "returned",
+            "value": 21753,
+            "reference": 21753,
+            "inputBytesRead": 255,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 256,
+            "status": "returned",
+            "value": 31093,
+            "reference": 31093,
+            "inputBytesRead": 256,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 1024,
+            "status": "returned",
+            "value": 31445,
+            "reference": 31445,
+            "inputBytesRead": 1024,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 32766,
+            "status": "skipped: insufficient target RAM for separate input and stack",
+            "capacity": 2048
+          },
+          {
+            "count": 32767,
+            "status": "skipped: insufficient target RAM for separate input and stack",
+            "capacity": 2048
+          },
+          {
+            "count": 32768,
+            "status": "skipped: insufficient target RAM for separate input and stack",
+            "capacity": 2048
+          },
+          {
+            "count": 32769,
+            "status": "skipped: insufficient target RAM for separate input and stack",
+            "capacity": 2048
+          },
+          {
+            "count": 65534,
+            "status": "skipped: insufficient target RAM for separate input and stack",
+            "capacity": 2048
+          },
+          {
+            "count": 65535,
+            "status": "skipped: insufficient target RAM for separate input and stack",
+            "capacity": 2048
+          }
+        ],
+        "flashBytes": 1501,
+        "staticRamBytes": 148,
+        "sourceFixes": [
+          {
+            "id": "crc16-word-count",
+            "version": 1,
+            "source": "C:\\Project\\2026-STM\\ArmPascal\\tests\\fixtures\\legacy\\uCRC16.mpas",
+            "sha256": "1a3757677a9c8922f48902a772402be20bb2000e3ecc5d213b5384a6da77c072",
+            "behavior": "crc161 uses a signed 32-bit loop counter, widens size before subtracting 1 and skips an empty input; Word counts above 32768 are processed. Caller must supply a valid readable buffer."
+          }
+        ],
+        "normalCases": {
+          "count": 55,
+          "binSha256": "667eb72815550d57154ccc6db0d2050159ff115fb151ea72f2c0ef64c4e74be9",
+          "values": [
+            65535,
+            65535,
+            48960,
+            48960,
+            432,
+            432,
+            2800,
+            2800,
+            48880,
+            48880,
+            52864,
+            52864,
+            16431,
+            16431,
+            20288,
+            20288,
+            500,
+            500,
+            65535,
+            65535,
+            65280,
+            65280,
+            0,
+            0,
+            3712,
+            3712,
+            65152,
+            65152,
+            48832,
+            48832,
+            447,
+            447,
+            2203,
+            2203,
+            55942,
+            55942,
+            65535,
+            65535,
+            65159,
+            65159,
+            1684,
+            1684,
+            18662,
+            18662,
+            34036,
+            34036,
+            13571,
+            13571,
+            4148,
+            4148,
+            59873,
+            59873,
+            41141,
+            41141,
+            14155
+          ]
+        }
+      }
+    },
+    "STM32F401CC": {
+      "native-corrected-o5-ssa": {
+        "binSha256": "e37556a2dcab2c4b3421feda470f5e944e80b215a2b76da7596674d33188a5b0",
+        "inputs": {
+          "mPARM.exe": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "Defs\\STM32F401CC.mlk": "b11d1fec81719b46de43dfcab42aa89878e4c431a86203d3e3696a1f54dbe2ba",
+          "Defs\\STM32F401CC.mpas": "8e6de78dead27687ed5598ed65231939ac3d9ffb0cd38c46b7b65b7c0d234cea",
+          "Uses\\ST M4\\__Lib_Math.emcl": "3a1b6a559acb30f03db5920720384f2ef654b63e4e1c9bb3f3683e0045c3ffe1",
+          "Uses\\ST M4\\__Lib_MathDouble.emcl": "037a11d7ccb450eadca79beca77b1b4b9cf8899a88d160a9d6722ec368142619",
+          "Uses\\ST M4\\__Lib_Delays.emcl": "d4def85cceb839049dfe240b2449f666ed0eec86cc822e9ce754189912ce4c38",
+          "Uses\\ST M4\\__Lib_System_4XX.emcl": "7ec3c160a1c57dc3dd136eeb1b12e11080def7b0af985ed2ac433a96d4556b22",
+          "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "cb7b207c48cd13b40cd6594df19d78c843a6b0005f8cd242ffdccdc26d693284",
+          "Uses\\ST M4\\__Lib_GPIO_32F4x1.emcl": "97df502f9b7250335dab2b545d9377238430292015fd9987f6e3bf60f08cdd66",
+          "Uses\\ST M4\\__Lib_Conversions.emcl": "0aa2dd63016b128bd9ef2ec673e926cbe2cd29477a6b6a372a53e996af5d1e53"
+        },
+        "cases": [
+          {
+            "count": 0,
+            "status": "returned",
+            "value": 65535,
+            "reference": 65535,
+            "inputBytesRead": 0,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 1,
+            "status": "returned",
+            "value": 65159,
+            "reference": 65159,
+            "inputBytesRead": 1,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 100,
+            "status": "returned",
+            "value": 41141,
+            "reference": 41141,
+            "inputBytesRead": 100,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 255,
+            "status": "returned",
+            "value": 21753,
+            "reference": 21753,
+            "inputBytesRead": 255,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 256,
+            "status": "returned",
+            "value": 31093,
+            "reference": 31093,
+            "inputBytesRead": 256,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 1024,
+            "status": "returned",
+            "value": 31445,
+            "reference": 31445,
+            "inputBytesRead": 1024,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 32766,
+            "status": "returned",
+            "value": 40757,
+            "reference": 40757,
+            "inputBytesRead": 32766,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 32767,
+            "status": "returned",
+            "value": 46328,
+            "reference": 46328,
+            "inputBytesRead": 32767,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 32768,
+            "status": "returned",
+            "value": 31229,
+            "reference": 31229,
+            "inputBytesRead": 32768,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 32769,
+            "status": "returned",
+            "value": 32037,
+            "reference": 32037,
+            "inputBytesRead": 32769,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 65534,
+            "status": "skipped: insufficient target RAM for separate input and stack",
+            "capacity": 59392
+          },
+          {
+            "count": 65535,
+            "status": "skipped: insufficient target RAM for separate input and stack",
+            "capacity": 59392
+          }
+        ],
+        "flashBytes": 1232,
+        "staticRamBytes": 14
+      },
+      "debug": {
+        "binSha256": "14c8938341f6e2d11b58e4ef81d567b756d9ea5f3c6f2c5cbf78cfeff6c277a2",
+        "cases": [
+          {
+            "count": 0,
+            "status": "returned",
+            "value": 65535,
+            "reference": 65535,
+            "inputBytesRead": 0,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 1,
+            "status": "returned",
+            "value": 65159,
+            "reference": 65159,
+            "inputBytesRead": 1,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 100,
+            "status": "returned",
+            "value": 41141,
+            "reference": 41141,
+            "inputBytesRead": 100,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 255,
+            "status": "returned",
+            "value": 21753,
+            "reference": 21753,
+            "inputBytesRead": 255,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 256,
+            "status": "returned",
+            "value": 31093,
+            "reference": 31093,
+            "inputBytesRead": 256,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 1024,
+            "status": "returned",
+            "value": 31445,
+            "reference": 31445,
+            "inputBytesRead": 1024,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 32766,
+            "status": "returned",
+            "value": 40757,
+            "reference": 40757,
+            "inputBytesRead": 32766,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 32767,
+            "status": "returned",
+            "value": 46328,
+            "reference": 46328,
+            "inputBytesRead": 32767,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 32768,
+            "status": "returned",
+            "value": 31229,
+            "reference": 31229,
+            "inputBytesRead": 32768,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 32769,
+            "status": "returned",
+            "value": 32037,
+            "reference": 32037,
+            "inputBytesRead": 32769,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 65534,
+            "status": "skipped: insufficient target RAM for separate input and stack",
+            "capacity": 59392
+          },
+          {
+            "count": 65535,
+            "status": "skipped: insufficient target RAM for separate input and stack",
+            "capacity": 59392
+          }
+        ],
+        "flashBytes": 1657,
+        "staticRamBytes": 144,
+        "sourceFixes": [
+          {
+            "id": "crc16-word-count",
+            "version": 1,
+            "source": "C:\\Project\\2026-STM\\ArmPascal\\tests\\fixtures\\legacy\\uCRC16.mpas",
+            "sha256": "1a3757677a9c8922f48902a772402be20bb2000e3ecc5d213b5384a6da77c072",
+            "behavior": "crc161 uses a signed 32-bit loop counter, widens size before subtracting 1 and skips an empty input; Word counts above 32768 are processed. Caller must supply a valid readable buffer."
+          }
+        ],
+        "normalCases": {
+          "count": 55,
+          "binSha256": "eee25aa88ac6a01fee44a9d8a09c2733d2035859a0fa8646ab390e5de52bba55",
+          "values": [
+            65535,
+            65535,
+            48960,
+            48960,
+            432,
+            432,
+            2800,
+            2800,
+            48880,
+            48880,
+            52864,
+            52864,
+            16431,
+            16431,
+            20288,
+            20288,
+            500,
+            500,
+            65535,
+            65535,
+            65280,
+            65280,
+            0,
+            0,
+            3712,
+            3712,
+            65152,
+            65152,
+            48832,
+            48832,
+            447,
+            447,
+            2203,
+            2203,
+            55942,
+            55942,
+            65535,
+            65535,
+            65159,
+            65159,
+            1684,
+            1684,
+            18662,
+            18662,
+            34036,
+            34036,
+            13571,
+            13571,
+            4148,
+            4148,
+            59873,
+            59873,
+            41141,
+            41141,
+            14155
+          ]
+        }
+      },
+      "release": {
+        "binSha256": "3e58d4e4f52b381fb33bee796b64738b48e7bc71f7d46065810584b66b5423b5",
+        "cases": [
+          {
+            "count": 0,
+            "status": "returned",
+            "value": 65535,
+            "reference": 65535,
+            "inputBytesRead": 0,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 1,
+            "status": "returned",
+            "value": 65159,
+            "reference": 65159,
+            "inputBytesRead": 1,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 100,
+            "status": "returned",
+            "value": 41141,
+            "reference": 41141,
+            "inputBytesRead": 100,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 255,
+            "status": "returned",
+            "value": 21753,
+            "reference": 21753,
+            "inputBytesRead": 255,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 256,
+            "status": "returned",
+            "value": 31093,
+            "reference": 31093,
+            "inputBytesRead": 256,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 1024,
+            "status": "returned",
+            "value": 31445,
+            "reference": 31445,
+            "inputBytesRead": 1024,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 32766,
+            "status": "returned",
+            "value": 40757,
+            "reference": 40757,
+            "inputBytesRead": 32766,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 32767,
+            "status": "returned",
+            "value": 46328,
+            "reference": 46328,
+            "inputBytesRead": 32767,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 32768,
+            "status": "returned",
+            "value": 31229,
+            "reference": 31229,
+            "inputBytesRead": 32768,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 32769,
+            "status": "returned",
+            "value": 32037,
+            "reference": 32037,
+            "inputBytesRead": 32769,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 65534,
+            "status": "skipped: insufficient target RAM for separate input and stack",
+            "capacity": 59392
+          },
+          {
+            "count": 65535,
+            "status": "skipped: insufficient target RAM for separate input and stack",
+            "capacity": 59392
+          }
+        ],
+        "flashBytes": 1361,
+        "staticRamBytes": 132,
+        "sourceFixes": [
+          {
+            "id": "crc16-word-count",
+            "version": 1,
+            "source": "C:\\Project\\2026-STM\\ArmPascal\\tests\\fixtures\\legacy\\uCRC16.mpas",
+            "sha256": "1a3757677a9c8922f48902a772402be20bb2000e3ecc5d213b5384a6da77c072",
+            "behavior": "crc161 uses a signed 32-bit loop counter, widens size before subtracting 1 and skips an empty input; Word counts above 32768 are processed. Caller must supply a valid readable buffer."
+          }
+        ],
+        "normalCases": {
+          "count": 55,
+          "binSha256": "5d3f9df13b9ea411d1278a08d0332a1886cadfef364e460d45a0eb0d81e25235",
+          "values": [
+            65535,
+            65535,
+            48960,
+            48960,
+            432,
+            432,
+            2800,
+            2800,
+            48880,
+            48880,
+            52864,
+            52864,
+            16431,
+            16431,
+            20288,
+            20288,
+            500,
+            500,
+            65535,
+            65535,
+            65280,
+            65280,
+            0,
+            0,
+            3712,
+            3712,
+            65152,
+            65152,
+            48832,
+            48832,
+            447,
+            447,
+            2203,
+            2203,
+            55942,
+            55942,
+            65535,
+            65535,
+            65159,
+            65159,
+            1684,
+            1684,
+            18662,
+            18662,
+            34036,
+            34036,
+            13571,
+            13571,
+            4148,
+            4148,
+            59873,
+            59873,
+            41141,
+            41141,
+            14155
+          ]
+        }
+      }
+    },
+    "STM32F401RC": {
+      "native-corrected-o5-ssa": {
+        "binSha256": "e37556a2dcab2c4b3421feda470f5e944e80b215a2b76da7596674d33188a5b0",
+        "inputs": {
+          "mPARM.exe": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "Defs\\STM32F401RC.mlk": "92c5b7ffccc91db47c6b2999eef0be7acc6ad9ffa55dd32b9fa8204add1df298",
+          "Defs\\STM32F401RC.mpas": "9075a50a5bd0b2d299aa4b96852a507cf63fed5a9f90263f89c067f41467e9e5",
+          "Uses\\ST M4\\__Lib_Math.emcl": "3a1b6a559acb30f03db5920720384f2ef654b63e4e1c9bb3f3683e0045c3ffe1",
+          "Uses\\ST M4\\__Lib_MathDouble.emcl": "037a11d7ccb450eadca79beca77b1b4b9cf8899a88d160a9d6722ec368142619",
+          "Uses\\ST M4\\__Lib_Delays.emcl": "523011ddea356dd866f44f48dd5abde0955482d8fd4245c6d50f96851cf08ed5",
+          "Uses\\ST M4\\__Lib_System_4XX.emcl": "7ec3c160a1c57dc3dd136eeb1b12e11080def7b0af985ed2ac433a96d4556b22",
+          "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "06b088a76233d268c7f0a2c4e4f134f9be2cb7a7d226af420fea1ff4a8b27efe",
+          "Uses\\ST M4\\__Lib_GPIO_32F4x1.emcl": "97df502f9b7250335dab2b545d9377238430292015fd9987f6e3bf60f08cdd66",
+          "Uses\\ST M4\\__Lib_Conversions.emcl": "0aa2dd63016b128bd9ef2ec673e926cbe2cd29477a6b6a372a53e996af5d1e53"
+        },
+        "cases": [
+          {
+            "count": 0,
+            "status": "returned",
+            "value": 65535,
+            "reference": 65535,
+            "inputBytesRead": 0,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 1,
+            "status": "returned",
+            "value": 65159,
+            "reference": 65159,
+            "inputBytesRead": 1,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 100,
+            "status": "returned",
+            "value": 41141,
+            "reference": 41141,
+            "inputBytesRead": 100,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 255,
+            "status": "returned",
+            "value": 21753,
+            "reference": 21753,
+            "inputBytesRead": 255,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 256,
+            "status": "returned",
+            "value": 31093,
+            "reference": 31093,
+            "inputBytesRead": 256,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 1024,
+            "status": "returned",
+            "value": 31445,
+            "reference": 31445,
+            "inputBytesRead": 1024,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 32766,
+            "status": "returned",
+            "value": 40757,
+            "reference": 40757,
+            "inputBytesRead": 32766,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 32767,
+            "status": "returned",
+            "value": 46328,
+            "reference": 46328,
+            "inputBytesRead": 32767,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 32768,
+            "status": "returned",
+            "value": 31229,
+            "reference": 31229,
+            "inputBytesRead": 32768,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 32769,
+            "status": "returned",
+            "value": 32037,
+            "reference": 32037,
+            "inputBytesRead": 32769,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 65534,
+            "status": "skipped: insufficient target RAM for separate input and stack",
+            "capacity": 59392
+          },
+          {
+            "count": 65535,
+            "status": "skipped: insufficient target RAM for separate input and stack",
+            "capacity": 59392
+          }
+        ],
+        "flashBytes": 1232,
+        "staticRamBytes": 14
+      },
+      "debug": {
+        "binSha256": "14c8938341f6e2d11b58e4ef81d567b756d9ea5f3c6f2c5cbf78cfeff6c277a2",
+        "cases": [
+          {
+            "count": 0,
+            "status": "returned",
+            "value": 65535,
+            "reference": 65535,
+            "inputBytesRead": 0,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 1,
+            "status": "returned",
+            "value": 65159,
+            "reference": 65159,
+            "inputBytesRead": 1,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 100,
+            "status": "returned",
+            "value": 41141,
+            "reference": 41141,
+            "inputBytesRead": 100,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 255,
+            "status": "returned",
+            "value": 21753,
+            "reference": 21753,
+            "inputBytesRead": 255,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 256,
+            "status": "returned",
+            "value": 31093,
+            "reference": 31093,
+            "inputBytesRead": 256,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 1024,
+            "status": "returned",
+            "value": 31445,
+            "reference": 31445,
+            "inputBytesRead": 1024,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 32766,
+            "status": "returned",
+            "value": 40757,
+            "reference": 40757,
+            "inputBytesRead": 32766,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 32767,
+            "status": "returned",
+            "value": 46328,
+            "reference": 46328,
+            "inputBytesRead": 32767,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 32768,
+            "status": "returned",
+            "value": 31229,
+            "reference": 31229,
+            "inputBytesRead": 32768,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 32769,
+            "status": "returned",
+            "value": 32037,
+            "reference": 32037,
+            "inputBytesRead": 32769,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 65534,
+            "status": "skipped: insufficient target RAM for separate input and stack",
+            "capacity": 59392
+          },
+          {
+            "count": 65535,
+            "status": "skipped: insufficient target RAM for separate input and stack",
+            "capacity": 59392
+          }
+        ],
+        "flashBytes": 1657,
+        "staticRamBytes": 144,
+        "sourceFixes": [
+          {
+            "id": "crc16-word-count",
+            "version": 1,
+            "source": "C:\\Project\\2026-STM\\ArmPascal\\tests\\fixtures\\legacy\\uCRC16.mpas",
+            "sha256": "1a3757677a9c8922f48902a772402be20bb2000e3ecc5d213b5384a6da77c072",
+            "behavior": "crc161 uses a signed 32-bit loop counter, widens size before subtracting 1 and skips an empty input; Word counts above 32768 are processed. Caller must supply a valid readable buffer."
+          }
+        ],
+        "normalCases": {
+          "count": 55,
+          "binSha256": "eee25aa88ac6a01fee44a9d8a09c2733d2035859a0fa8646ab390e5de52bba55",
+          "values": [
+            65535,
+            65535,
+            48960,
+            48960,
+            432,
+            432,
+            2800,
+            2800,
+            48880,
+            48880,
+            52864,
+            52864,
+            16431,
+            16431,
+            20288,
+            20288,
+            500,
+            500,
+            65535,
+            65535,
+            65280,
+            65280,
+            0,
+            0,
+            3712,
+            3712,
+            65152,
+            65152,
+            48832,
+            48832,
+            447,
+            447,
+            2203,
+            2203,
+            55942,
+            55942,
+            65535,
+            65535,
+            65159,
+            65159,
+            1684,
+            1684,
+            18662,
+            18662,
+            34036,
+            34036,
+            13571,
+            13571,
+            4148,
+            4148,
+            59873,
+            59873,
+            41141,
+            41141,
+            14155
+          ]
+        }
+      },
+      "release": {
+        "binSha256": "3e58d4e4f52b381fb33bee796b64738b48e7bc71f7d46065810584b66b5423b5",
+        "cases": [
+          {
+            "count": 0,
+            "status": "returned",
+            "value": 65535,
+            "reference": 65535,
+            "inputBytesRead": 0,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 1,
+            "status": "returned",
+            "value": 65159,
+            "reference": 65159,
+            "inputBytesRead": 1,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 100,
+            "status": "returned",
+            "value": 41141,
+            "reference": 41141,
+            "inputBytesRead": 100,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 255,
+            "status": "returned",
+            "value": 21753,
+            "reference": 21753,
+            "inputBytesRead": 255,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 256,
+            "status": "returned",
+            "value": 31093,
+            "reference": 31093,
+            "inputBytesRead": 256,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 1024,
+            "status": "returned",
+            "value": 31445,
+            "reference": 31445,
+            "inputBytesRead": 1024,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 32766,
+            "status": "returned",
+            "value": 40757,
+            "reference": 40757,
+            "inputBytesRead": 32766,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 32767,
+            "status": "returned",
+            "value": 46328,
+            "reference": 46328,
+            "inputBytesRead": 32767,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 32768,
+            "status": "returned",
+            "value": 31229,
+            "reference": 31229,
+            "inputBytesRead": 32768,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 32769,
+            "status": "returned",
+            "value": 32037,
+            "reference": 32037,
+            "inputBytesRead": 32769,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 65534,
+            "status": "skipped: insufficient target RAM for separate input and stack",
+            "capacity": 59392
+          },
+          {
+            "count": 65535,
+            "status": "skipped: insufficient target RAM for separate input and stack",
+            "capacity": 59392
+          }
+        ],
+        "flashBytes": 1361,
+        "staticRamBytes": 132,
+        "sourceFixes": [
+          {
+            "id": "crc16-word-count",
+            "version": 1,
+            "source": "C:\\Project\\2026-STM\\ArmPascal\\tests\\fixtures\\legacy\\uCRC16.mpas",
+            "sha256": "1a3757677a9c8922f48902a772402be20bb2000e3ecc5d213b5384a6da77c072",
+            "behavior": "crc161 uses a signed 32-bit loop counter, widens size before subtracting 1 and skips an empty input; Word counts above 32768 are processed. Caller must supply a valid readable buffer."
+          }
+        ],
+        "normalCases": {
+          "count": 55,
+          "binSha256": "5d3f9df13b9ea411d1278a08d0332a1886cadfef364e460d45a0eb0d81e25235",
+          "values": [
+            65535,
+            65535,
+            48960,
+            48960,
+            432,
+            432,
+            2800,
+            2800,
+            48880,
+            48880,
+            52864,
+            52864,
+            16431,
+            16431,
+            20288,
+            20288,
+            500,
+            500,
+            65535,
+            65535,
+            65280,
+            65280,
+            0,
+            0,
+            3712,
+            3712,
+            65152,
+            65152,
+            48832,
+            48832,
+            447,
+            447,
+            2203,
+            2203,
+            55942,
+            55942,
+            65535,
+            65535,
+            65159,
+            65159,
+            1684,
+            1684,
+            18662,
+            18662,
+            34036,
+            34036,
+            13571,
+            13571,
+            4148,
+            4148,
+            59873,
+            59873,
+            41141,
+            41141,
+            14155
+          ]
+        }
+      }
+    },
+    "STM32F401RE": {
+      "native-corrected-o5-ssa": {
+        "binSha256": "58925214afc47c01410d7e3b9287006822e5fe501cb884e2483e7dd5fa3224d9",
+        "inputs": {
+          "mPARM.exe": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "Defs\\STM32F401RE.mlk": "8aeb2843ec84ddfcfc1dba7c4076081a6b7c74f08bf878a469688af787ce18e7",
+          "Defs\\STM32F401RE.mpas": "b5a43c885fbd109a7377ec4013cf33b816018c4c5dbaf36042f9d6e31dcaf7d9",
+          "Uses\\ST M4\\__Lib_Math.emcl": "3a1b6a559acb30f03db5920720384f2ef654b63e4e1c9bb3f3683e0045c3ffe1",
+          "Uses\\ST M4\\__Lib_MathDouble.emcl": "037a11d7ccb450eadca79beca77b1b4b9cf8899a88d160a9d6722ec368142619",
+          "Uses\\ST M4\\__Lib_Delays.emcl": "5b1ebb9000bcec4336ab4946a5b5adbad359836258da59163974a538ace64f40",
+          "Uses\\ST M4\\__Lib_System_4XX.emcl": "7ec3c160a1c57dc3dd136eeb1b12e11080def7b0af985ed2ac433a96d4556b22",
+          "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "1e319e5c5c344a56ef493cc169353cf4e0fc475f719584b622bfc7947e247d8a",
+          "Uses\\ST M4\\__Lib_GPIO_32F4x1.emcl": "97df502f9b7250335dab2b545d9377238430292015fd9987f6e3bf60f08cdd66",
+          "Uses\\ST M4\\__Lib_Conversions.emcl": "0aa2dd63016b128bd9ef2ec673e926cbe2cd29477a6b6a372a53e996af5d1e53"
+        },
+        "cases": [
+          {
+            "count": 0,
+            "status": "returned",
+            "value": 65535,
+            "reference": 65535,
+            "inputBytesRead": 0,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 1,
+            "status": "returned",
+            "value": 65159,
+            "reference": 65159,
+            "inputBytesRead": 1,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 100,
+            "status": "returned",
+            "value": 41141,
+            "reference": 41141,
+            "inputBytesRead": 100,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 255,
+            "status": "returned",
+            "value": 21753,
+            "reference": 21753,
+            "inputBytesRead": 255,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 256,
+            "status": "returned",
+            "value": 31093,
+            "reference": 31093,
+            "inputBytesRead": 256,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 1024,
+            "status": "returned",
+            "value": 31445,
+            "reference": 31445,
+            "inputBytesRead": 1024,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 32766,
+            "status": "returned",
+            "value": 40757,
+            "reference": 40757,
+            "inputBytesRead": 32766,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 32767,
+            "status": "returned",
+            "value": 46328,
+            "reference": 46328,
+            "inputBytesRead": 32767,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 32768,
+            "status": "returned",
+            "value": 31229,
+            "reference": 31229,
+            "inputBytesRead": 32768,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 32769,
+            "status": "returned",
+            "value": 32037,
+            "reference": 32037,
+            "inputBytesRead": 32769,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 65534,
+            "status": "returned",
+            "value": 39219,
+            "reference": 39219,
+            "inputBytesRead": 65534,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 65535,
+            "status": "returned",
+            "value": 13050,
+            "reference": 13050,
+            "inputBytesRead": 65535,
+            "correct": true,
+            "violation": null
+          }
+        ],
+        "flashBytes": 1232,
+        "staticRamBytes": 14
+      },
+      "debug": {
+        "binSha256": "46b8e8f62b21c92341a21dd5db63716795660f33fd7aa2a33f86f88431d2bce0",
+        "cases": [
+          {
+            "count": 0,
+            "status": "returned",
+            "value": 65535,
+            "reference": 65535,
+            "inputBytesRead": 0,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 1,
+            "status": "returned",
+            "value": 65159,
+            "reference": 65159,
+            "inputBytesRead": 1,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 100,
+            "status": "returned",
+            "value": 41141,
+            "reference": 41141,
+            "inputBytesRead": 100,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 255,
+            "status": "returned",
+            "value": 21753,
+            "reference": 21753,
+            "inputBytesRead": 255,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 256,
+            "status": "returned",
+            "value": 31093,
+            "reference": 31093,
+            "inputBytesRead": 256,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 1024,
+            "status": "returned",
+            "value": 31445,
+            "reference": 31445,
+            "inputBytesRead": 1024,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 32766,
+            "status": "returned",
+            "value": 40757,
+            "reference": 40757,
+            "inputBytesRead": 32766,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 32767,
+            "status": "returned",
+            "value": 46328,
+            "reference": 46328,
+            "inputBytesRead": 32767,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 32768,
+            "status": "returned",
+            "value": 31229,
+            "reference": 31229,
+            "inputBytesRead": 32768,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 32769,
+            "status": "returned",
+            "value": 32037,
+            "reference": 32037,
+            "inputBytesRead": 32769,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 65534,
+            "status": "returned",
+            "value": 39219,
+            "reference": 39219,
+            "inputBytesRead": 65534,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 65535,
+            "status": "returned",
+            "value": 13050,
+            "reference": 13050,
+            "inputBytesRead": 65535,
+            "correct": true,
+            "violation": null
+          }
+        ],
+        "flashBytes": 1657,
+        "staticRamBytes": 144,
+        "sourceFixes": [
+          {
+            "id": "crc16-word-count",
+            "version": 1,
+            "source": "C:\\Project\\2026-STM\\ArmPascal\\tests\\fixtures\\legacy\\uCRC16.mpas",
+            "sha256": "1a3757677a9c8922f48902a772402be20bb2000e3ecc5d213b5384a6da77c072",
+            "behavior": "crc161 uses a signed 32-bit loop counter, widens size before subtracting 1 and skips an empty input; Word counts above 32768 are processed. Caller must supply a valid readable buffer."
+          }
+        ],
+        "normalCases": {
+          "count": 55,
+          "binSha256": "1a124b5f54d3524444991927fe6b1cbd5a7ce07f8c68c4c0dd9bcd064e1593fc",
+          "values": [
+            65535,
+            65535,
+            48960,
+            48960,
+            432,
+            432,
+            2800,
+            2800,
+            48880,
+            48880,
+            52864,
+            52864,
+            16431,
+            16431,
+            20288,
+            20288,
+            500,
+            500,
+            65535,
+            65535,
+            65280,
+            65280,
+            0,
+            0,
+            3712,
+            3712,
+            65152,
+            65152,
+            48832,
+            48832,
+            447,
+            447,
+            2203,
+            2203,
+            55942,
+            55942,
+            65535,
+            65535,
+            65159,
+            65159,
+            1684,
+            1684,
+            18662,
+            18662,
+            34036,
+            34036,
+            13571,
+            13571,
+            4148,
+            4148,
+            59873,
+            59873,
+            41141,
+            41141,
+            14155
+          ]
+        }
+      },
+      "release": {
+        "binSha256": "29f3b8018746936cc9fea8089f9ca3eb17ae7debd2d08dd5fdbd18e8717af6a2",
+        "cases": [
+          {
+            "count": 0,
+            "status": "returned",
+            "value": 65535,
+            "reference": 65535,
+            "inputBytesRead": 0,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 1,
+            "status": "returned",
+            "value": 65159,
+            "reference": 65159,
+            "inputBytesRead": 1,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 100,
+            "status": "returned",
+            "value": 41141,
+            "reference": 41141,
+            "inputBytesRead": 100,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 255,
+            "status": "returned",
+            "value": 21753,
+            "reference": 21753,
+            "inputBytesRead": 255,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 256,
+            "status": "returned",
+            "value": 31093,
+            "reference": 31093,
+            "inputBytesRead": 256,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 1024,
+            "status": "returned",
+            "value": 31445,
+            "reference": 31445,
+            "inputBytesRead": 1024,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 32766,
+            "status": "returned",
+            "value": 40757,
+            "reference": 40757,
+            "inputBytesRead": 32766,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 32767,
+            "status": "returned",
+            "value": 46328,
+            "reference": 46328,
+            "inputBytesRead": 32767,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 32768,
+            "status": "returned",
+            "value": 31229,
+            "reference": 31229,
+            "inputBytesRead": 32768,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 32769,
+            "status": "returned",
+            "value": 32037,
+            "reference": 32037,
+            "inputBytesRead": 32769,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 65534,
+            "status": "returned",
+            "value": 39219,
+            "reference": 39219,
+            "inputBytesRead": 65534,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 65535,
+            "status": "returned",
+            "value": 13050,
+            "reference": 13050,
+            "inputBytesRead": 65535,
+            "correct": true,
+            "violation": null
+          }
+        ],
+        "flashBytes": 1361,
+        "staticRamBytes": 132,
+        "sourceFixes": [
+          {
+            "id": "crc16-word-count",
+            "version": 1,
+            "source": "C:\\Project\\2026-STM\\ArmPascal\\tests\\fixtures\\legacy\\uCRC16.mpas",
+            "sha256": "1a3757677a9c8922f48902a772402be20bb2000e3ecc5d213b5384a6da77c072",
+            "behavior": "crc161 uses a signed 32-bit loop counter, widens size before subtracting 1 and skips an empty input; Word counts above 32768 are processed. Caller must supply a valid readable buffer."
+          }
+        ],
+        "normalCases": {
+          "count": 55,
+          "binSha256": "1d4f1c9e1fe2cd8a38638158a93ec809c3ff838932274f09c7f1ef74ab5f83c6",
+          "values": [
+            65535,
+            65535,
+            48960,
+            48960,
+            432,
+            432,
+            2800,
+            2800,
+            48880,
+            48880,
+            52864,
+            52864,
+            16431,
+            16431,
+            20288,
+            20288,
+            500,
+            500,
+            65535,
+            65535,
+            65280,
+            65280,
+            0,
+            0,
+            3712,
+            3712,
+            65152,
+            65152,
+            48832,
+            48832,
+            447,
+            447,
+            2203,
+            2203,
+            55942,
+            55942,
+            65535,
+            65535,
+            65159,
+            65159,
+            1684,
+            1684,
+            18662,
+            18662,
+            34036,
+            34036,
+            13571,
+            13571,
+            4148,
+            4148,
+            59873,
+            59873,
+            41141,
+            41141,
+            14155
+          ]
+        }
+      }
+    },
+    "STM32F767ZI": {
+      "native-corrected-o5-ssa": {
+        "binSha256": "7caf071199b174c16b7a8d95337e4eb57b1b7740afe22eff6c2ad57b25a6d63c",
+        "inputs": {
+          "mPARM.exe": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "Defs\\STM32F767ZI.mlk": "777d575d5949179ee2b79d155b56942cd1f5e75b2b79b4fba453fd426adffa82",
+          "Defs\\STM32F767ZI.mpas": "4f2f9a5a7d6e621a5f1066dc5c16a8fdd4dd1bd1552fe94949d43523347e04ad",
+          "Uses\\ST M7\\__Lib_Math.emcl": "d823496a33fb3ffc2c3d949ea42adf60be5e437d72b1f14c38aec787dbd4f5ba",
+          "Uses\\ST M7\\__Lib_MathDouble.emcl": "fcdd5d8c866647b92161ee22dcd31ecf251675aff23c0facd13219674aae5671",
+          "Uses\\ST M7\\__Lib_Delays.emcl": "be1acf7dd50172572d5010acca7f65f8962a13a961b20ad567fe79de57b53905",
+          "Uses\\ST M7\\__Lib_System_F7xx.emcl": "38dbb7d66bfbfbc061630aaf56d01dfb7d5b423ea2765283fd73bf385e1abe3a",
+          "Uses\\ST M7\\__Lib_GPIO_32F76x_77x_Defs.emcl": "fd3069ae11ec9c5226950544d724a70c4e0f5f873e176064127094bee69cad28",
+          "Uses\\ST M7\\__Lib_GPIO_32F7xx.emcl": "3ea3d70620a21288aa1870630298e983633a93ce9ccd6730d75e061593eb2069",
+          "Uses\\ST M7\\__Lib_Conversions.emcl": "73d19170ca64623d2c06db54a01920cd546687add79da5e49b3594ba87759269"
+        },
+        "cases": [
+          {
+            "count": 0,
+            "status": "returned",
+            "value": 65535,
+            "reference": 65535,
+            "inputBytesRead": 0,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 1,
+            "status": "returned",
+            "value": 65159,
+            "reference": 65159,
+            "inputBytesRead": 1,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 100,
+            "status": "returned",
+            "value": 41141,
+            "reference": 41141,
+            "inputBytesRead": 100,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 255,
+            "status": "returned",
+            "value": 21753,
+            "reference": 21753,
+            "inputBytesRead": 255,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 256,
+            "status": "returned",
+            "value": 31093,
+            "reference": 31093,
+            "inputBytesRead": 256,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 1024,
+            "status": "returned",
+            "value": 31445,
+            "reference": 31445,
+            "inputBytesRead": 1024,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 32766,
+            "status": "returned",
+            "value": 40757,
+            "reference": 40757,
+            "inputBytesRead": 32766,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 32767,
+            "status": "returned",
+            "value": 46328,
+            "reference": 46328,
+            "inputBytesRead": 32767,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 32768,
+            "status": "returned",
+            "value": 31229,
+            "reference": 31229,
+            "inputBytesRead": 32768,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 32769,
+            "status": "returned",
+            "value": 32037,
+            "reference": 32037,
+            "inputBytesRead": 32769,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 65534,
+            "status": "returned",
+            "value": 39219,
+            "reference": 39219,
+            "inputBytesRead": 65534,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 65535,
+            "status": "returned",
+            "value": 13050,
+            "reference": 13050,
+            "inputBytesRead": 65535,
+            "correct": true,
+            "violation": null
+          }
+        ],
+        "flashBytes": 1344,
+        "staticRamBytes": 14
+      },
+      "debug": {
+        "binSha256": "0f43e91d3dc0f42b25c90f054a41a83373e7861433886d3124dd38c36d0792ef",
+        "cases": [
+          {
+            "count": 0,
+            "status": "returned",
+            "value": 65535,
+            "reference": 65535,
+            "inputBytesRead": 0,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 1,
+            "status": "returned",
+            "value": 65159,
+            "reference": 65159,
+            "inputBytesRead": 1,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 100,
+            "status": "returned",
+            "value": 41141,
+            "reference": 41141,
+            "inputBytesRead": 100,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 255,
+            "status": "returned",
+            "value": 21753,
+            "reference": 21753,
+            "inputBytesRead": 255,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 256,
+            "status": "returned",
+            "value": 31093,
+            "reference": 31093,
+            "inputBytesRead": 256,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 1024,
+            "status": "returned",
+            "value": 31445,
+            "reference": 31445,
+            "inputBytesRead": 1024,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 32766,
+            "status": "returned",
+            "value": 40757,
+            "reference": 40757,
+            "inputBytesRead": 32766,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 32767,
+            "status": "returned",
+            "value": 46328,
+            "reference": 46328,
+            "inputBytesRead": 32767,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 32768,
+            "status": "returned",
+            "value": 31229,
+            "reference": 31229,
+            "inputBytesRead": 32768,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 32769,
+            "status": "returned",
+            "value": 32037,
+            "reference": 32037,
+            "inputBytesRead": 32769,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 65534,
+            "status": "returned",
+            "value": 39219,
+            "reference": 39219,
+            "inputBytesRead": 65534,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 65535,
+            "status": "returned",
+            "value": 13050,
+            "reference": 13050,
+            "inputBytesRead": 65535,
+            "correct": true,
+            "violation": null
+          }
+        ],
+        "flashBytes": 1757,
+        "staticRamBytes": 144,
+        "sourceFixes": [
+          {
+            "id": "crc16-word-count",
+            "version": 1,
+            "source": "C:\\Project\\2026-STM\\ArmPascal\\tests\\fixtures\\legacy\\uCRC16.mpas",
+            "sha256": "1a3757677a9c8922f48902a772402be20bb2000e3ecc5d213b5384a6da77c072",
+            "behavior": "crc161 uses a signed 32-bit loop counter, widens size before subtracting 1 and skips an empty input; Word counts above 32768 are processed. Caller must supply a valid readable buffer."
+          }
+        ],
+        "normalCases": {
+          "count": 55,
+          "binSha256": "dca4b417778291e36e2648e275bb0ac68f3e9500cb25c26b6d92f76b2e232092",
+          "values": [
+            65535,
+            65535,
+            48960,
+            48960,
+            432,
+            432,
+            2800,
+            2800,
+            48880,
+            48880,
+            52864,
+            52864,
+            16431,
+            16431,
+            20288,
+            20288,
+            500,
+            500,
+            65535,
+            65535,
+            65280,
+            65280,
+            0,
+            0,
+            3712,
+            3712,
+            65152,
+            65152,
+            48832,
+            48832,
+            447,
+            447,
+            2203,
+            2203,
+            55942,
+            55942,
+            65535,
+            65535,
+            65159,
+            65159,
+            1684,
+            1684,
+            18662,
+            18662,
+            34036,
+            34036,
+            13571,
+            13571,
+            4148,
+            4148,
+            59873,
+            59873,
+            41141,
+            41141,
+            14155
+          ]
+        }
+      },
+      "release": {
+        "binSha256": "6a5f00cab075061fc645f2dc3d5a73b545059e1cac3b849667a059378dc3125f",
+        "cases": [
+          {
+            "count": 0,
+            "status": "returned",
+            "value": 65535,
+            "reference": 65535,
+            "inputBytesRead": 0,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 1,
+            "status": "returned",
+            "value": 65159,
+            "reference": 65159,
+            "inputBytesRead": 1,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 100,
+            "status": "returned",
+            "value": 41141,
+            "reference": 41141,
+            "inputBytesRead": 100,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 255,
+            "status": "returned",
+            "value": 21753,
+            "reference": 21753,
+            "inputBytesRead": 255,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 256,
+            "status": "returned",
+            "value": 31093,
+            "reference": 31093,
+            "inputBytesRead": 256,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 1024,
+            "status": "returned",
+            "value": 31445,
+            "reference": 31445,
+            "inputBytesRead": 1024,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 32766,
+            "status": "returned",
+            "value": 40757,
+            "reference": 40757,
+            "inputBytesRead": 32766,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 32767,
+            "status": "returned",
+            "value": 46328,
+            "reference": 46328,
+            "inputBytesRead": 32767,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 32768,
+            "status": "returned",
+            "value": 31229,
+            "reference": 31229,
+            "inputBytesRead": 32768,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 32769,
+            "status": "returned",
+            "value": 32037,
+            "reference": 32037,
+            "inputBytesRead": 32769,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 65534,
+            "status": "returned",
+            "value": 39219,
+            "reference": 39219,
+            "inputBytesRead": 65534,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 65535,
+            "status": "returned",
+            "value": 13050,
+            "reference": 13050,
+            "inputBytesRead": 65535,
+            "correct": true,
+            "violation": null
+          }
+        ],
+        "flashBytes": 1461,
+        "staticRamBytes": 132,
+        "sourceFixes": [
+          {
+            "id": "crc16-word-count",
+            "version": 1,
+            "source": "C:\\Project\\2026-STM\\ArmPascal\\tests\\fixtures\\legacy\\uCRC16.mpas",
+            "sha256": "1a3757677a9c8922f48902a772402be20bb2000e3ecc5d213b5384a6da77c072",
+            "behavior": "crc161 uses a signed 32-bit loop counter, widens size before subtracting 1 and skips an empty input; Word counts above 32768 are processed. Caller must supply a valid readable buffer."
+          }
+        ],
+        "normalCases": {
+          "count": 55,
+          "binSha256": "93717ec1bba14f992413178ce31196a146ba868f23260e54e0eec78d3644d2f2",
+          "values": [
+            65535,
+            65535,
+            48960,
+            48960,
+            432,
+            432,
+            2800,
+            2800,
+            48880,
+            48880,
+            52864,
+            52864,
+            16431,
+            16431,
+            20288,
+            20288,
+            500,
+            500,
+            65535,
+            65535,
+            65280,
+            65280,
+            0,
+            0,
+            3712,
+            3712,
+            65152,
+            65152,
+            48832,
+            48832,
+            447,
+            447,
+            2203,
+            2203,
+            55942,
+            55942,
+            65535,
+            65535,
+            65159,
+            65159,
+            1684,
+            1684,
+            18662,
+            18662,
+            34036,
+            34036,
+            13571,
+            13571,
+            4148,
+            4148,
+            59873,
+            59873,
+            41141,
+            41141,
+            14155
+          ]
+        }
+      }
+    },
+    "STM32H743VI": {
+      "native-corrected-o5-ssa": {
+        "binSha256": "0ca341acc8196843766a63139a3467032b93ab43970a59c2bbe06f568ed50898",
+        "inputs": {
+          "mPARM.exe": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "Defs\\STM32H743VI.mlk": "0e2e842954eea6f463f558424fec782a9b8bde340b82c93a464fd28ce9024041",
+          "Defs\\STM32H743VI.mpas": "ba3870216f25984b40dec1d11ca23ced46fa7a4596ae22405599f30025f7377d",
+          "Uses\\ST M7\\__Lib_Math.emcl": "d823496a33fb3ffc2c3d949ea42adf60be5e437d72b1f14c38aec787dbd4f5ba",
+          "Uses\\ST M7\\__Lib_MathDouble.emcl": "fcdd5d8c866647b92161ee22dcd31ecf251675aff23c0facd13219674aae5671",
+          "Uses\\ST M7\\__Lib_Delays.emcl": "a402b6f6cce7f5d188f3157560c54e0cf121183a9308acb7a172d4314cc04aef",
+          "Uses\\ST M7\\__Lib_System_H7xx.emcl": "29a798f8432f6ab27bf67e61a82d443c7a480d8f90388fe9f3a11e8e61d212fa",
+          "Uses\\ST M7\\__Lib_GPIO_32H7xx_Defs.emcl": "aaa9f88786d173f62103e0ae75e10824fb62bc522b7fa3b075d567490950a4d5",
+          "Uses\\ST M7\\__Lib_GPIO_32H7xx.emcl": "68733aa3176043d7e03d4160eedb733f35114d5642149a1a48589de4cd3d56d4",
+          "Uses\\ST M7\\__Lib_Conversions.emcl": "73d19170ca64623d2c06db54a01920cd546687add79da5e49b3594ba87759269"
+        },
+        "cases": [
+          {
+            "count": 0,
+            "status": "returned",
+            "value": 65535,
+            "reference": 65535,
+            "inputBytesRead": 0,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 1,
+            "status": "returned",
+            "value": 65159,
+            "reference": 65159,
+            "inputBytesRead": 1,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 100,
+            "status": "returned",
+            "value": 41141,
+            "reference": 41141,
+            "inputBytesRead": 100,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 255,
+            "status": "returned",
+            "value": 21753,
+            "reference": 21753,
+            "inputBytesRead": 255,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 256,
+            "status": "returned",
+            "value": 31093,
+            "reference": 31093,
+            "inputBytesRead": 256,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 1024,
+            "status": "returned",
+            "value": 31445,
+            "reference": 31445,
+            "inputBytesRead": 1024,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 32766,
+            "status": "returned",
+            "value": 40757,
+            "reference": 40757,
+            "inputBytesRead": 32766,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 32767,
+            "status": "returned",
+            "value": 46328,
+            "reference": 46328,
+            "inputBytesRead": 32767,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 32768,
+            "status": "returned",
+            "value": 31229,
+            "reference": 31229,
+            "inputBytesRead": 32768,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 32769,
+            "status": "returned",
+            "value": 32037,
+            "reference": 32037,
+            "inputBytesRead": 32769,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 65534,
+            "status": "returned",
+            "value": 39219,
+            "reference": 39219,
+            "inputBytesRead": 65534,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 65535,
+            "status": "returned",
+            "value": 13050,
+            "reference": 13050,
+            "inputBytesRead": 65535,
+            "correct": true,
+            "violation": null
+          }
+        ],
+        "flashBytes": 1504,
+        "staticRamBytes": 14
+      },
+      "debug": {
+        "binSha256": "ecb1c9f3efa79df8bc6b978ccff0de2b670ef1ddad107788f7e4765ba608b1d9",
+        "cases": [
+          {
+            "count": 0,
+            "status": "returned",
+            "value": 65535,
+            "reference": 65535,
+            "inputBytesRead": 0,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 1,
+            "status": "returned",
+            "value": 65159,
+            "reference": 65159,
+            "inputBytesRead": 1,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 100,
+            "status": "returned",
+            "value": 41141,
+            "reference": 41141,
+            "inputBytesRead": 100,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 255,
+            "status": "returned",
+            "value": 21753,
+            "reference": 21753,
+            "inputBytesRead": 255,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 256,
+            "status": "returned",
+            "value": 31093,
+            "reference": 31093,
+            "inputBytesRead": 256,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 1024,
+            "status": "returned",
+            "value": 31445,
+            "reference": 31445,
+            "inputBytesRead": 1024,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 32766,
+            "status": "returned",
+            "value": 40757,
+            "reference": 40757,
+            "inputBytesRead": 32766,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 32767,
+            "status": "returned",
+            "value": 46328,
+            "reference": 46328,
+            "inputBytesRead": 32767,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 32768,
+            "status": "returned",
+            "value": 31229,
+            "reference": 31229,
+            "inputBytesRead": 32768,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 32769,
+            "status": "returned",
+            "value": 32037,
+            "reference": 32037,
+            "inputBytesRead": 32769,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 65534,
+            "status": "returned",
+            "value": 39219,
+            "reference": 39219,
+            "inputBytesRead": 65534,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 65535,
+            "status": "returned",
+            "value": 13050,
+            "reference": 13050,
+            "inputBytesRead": 65535,
+            "correct": true,
+            "violation": null
+          }
+        ],
+        "flashBytes": 1917,
+        "staticRamBytes": 144,
+        "sourceFixes": [
+          {
+            "id": "crc16-word-count",
+            "version": 1,
+            "source": "C:\\Project\\2026-STM\\ArmPascal\\tests\\fixtures\\legacy\\uCRC16.mpas",
+            "sha256": "1a3757677a9c8922f48902a772402be20bb2000e3ecc5d213b5384a6da77c072",
+            "behavior": "crc161 uses a signed 32-bit loop counter, widens size before subtracting 1 and skips an empty input; Word counts above 32768 are processed. Caller must supply a valid readable buffer."
+          }
+        ],
+        "normalCases": {
+          "count": 55,
+          "binSha256": "f04740dca51252e61ee2661ad74f8b8c0da07b076277fc6827fb92675d7ab753",
+          "values": [
+            65535,
+            65535,
+            48960,
+            48960,
+            432,
+            432,
+            2800,
+            2800,
+            48880,
+            48880,
+            52864,
+            52864,
+            16431,
+            16431,
+            20288,
+            20288,
+            500,
+            500,
+            65535,
+            65535,
+            65280,
+            65280,
+            0,
+            0,
+            3712,
+            3712,
+            65152,
+            65152,
+            48832,
+            48832,
+            447,
+            447,
+            2203,
+            2203,
+            55942,
+            55942,
+            65535,
+            65535,
+            65159,
+            65159,
+            1684,
+            1684,
+            18662,
+            18662,
+            34036,
+            34036,
+            13571,
+            13571,
+            4148,
+            4148,
+            59873,
+            59873,
+            41141,
+            41141,
+            14155
+          ]
+        }
+      },
+      "release": {
+        "binSha256": "98cc9e5f2a8506a2febe37c46c7ba7aa4ce66ef162a6f863ec5195973e4fe130",
+        "cases": [
+          {
+            "count": 0,
+            "status": "returned",
+            "value": 65535,
+            "reference": 65535,
+            "inputBytesRead": 0,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 1,
+            "status": "returned",
+            "value": 65159,
+            "reference": 65159,
+            "inputBytesRead": 1,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 100,
+            "status": "returned",
+            "value": 41141,
+            "reference": 41141,
+            "inputBytesRead": 100,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 255,
+            "status": "returned",
+            "value": 21753,
+            "reference": 21753,
+            "inputBytesRead": 255,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 256,
+            "status": "returned",
+            "value": 31093,
+            "reference": 31093,
+            "inputBytesRead": 256,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 1024,
+            "status": "returned",
+            "value": 31445,
+            "reference": 31445,
+            "inputBytesRead": 1024,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 32766,
+            "status": "returned",
+            "value": 40757,
+            "reference": 40757,
+            "inputBytesRead": 32766,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 32767,
+            "status": "returned",
+            "value": 46328,
+            "reference": 46328,
+            "inputBytesRead": 32767,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 32768,
+            "status": "returned",
+            "value": 31229,
+            "reference": 31229,
+            "inputBytesRead": 32768,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 32769,
+            "status": "returned",
+            "value": 32037,
+            "reference": 32037,
+            "inputBytesRead": 32769,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 65534,
+            "status": "returned",
+            "value": 39219,
+            "reference": 39219,
+            "inputBytesRead": 65534,
+            "correct": true,
+            "violation": null
+          },
+          {
+            "count": 65535,
+            "status": "returned",
+            "value": 13050,
+            "reference": 13050,
+            "inputBytesRead": 65535,
+            "correct": true,
+            "violation": null
+          }
+        ],
+        "flashBytes": 1621,
+        "staticRamBytes": 132,
+        "sourceFixes": [
+          {
+            "id": "crc16-word-count",
+            "version": 1,
+            "source": "C:\\Project\\2026-STM\\ArmPascal\\tests\\fixtures\\legacy\\uCRC16.mpas",
+            "sha256": "1a3757677a9c8922f48902a772402be20bb2000e3ecc5d213b5384a6da77c072",
+            "behavior": "crc161 uses a signed 32-bit loop counter, widens size before subtracting 1 and skips an empty input; Word counts above 32768 are processed. Caller must supply a valid readable buffer."
+          }
+        ],
+        "normalCases": {
+          "count": 55,
+          "binSha256": "eb036ff17bd0898064a12647fae762f5eb8099094043e5b73500603a3668f887",
+          "values": [
+            65535,
+            65535,
+            48960,
+            48960,
+            432,
+            432,
+            2800,
+            2800,
+            48880,
+            48880,
+            52864,
+            52864,
+            16431,
+            16431,
+            20288,
+            20288,
+            500,
+            500,
+            65535,
+            65535,
+            65280,
+            65280,
+            0,
+            0,
+            3712,
+            3712,
+            65152,
+            65152,
+            48832,
+            48832,
+            447,
+            447,
+            2203,
+            2203,
+            55942,
+            55942,
+            65535,
+            65535,
+            65159,
+            65159,
+            1684,
+            1684,
+            18662,
+            18662,
+            34036,
+            34036,
+            13571,
+            13571,
+            4148,
+            4148,
+            59873,
+            59873,
+            41141,
+            41141,
+            14155
+          ]
+        }
+      }
+    }
+  },
+  "scope": "Opt-in fix for exact Aero15t source only. 32-bit counter, widened subtraction and explicit zero guard; caller still owns pointer validity and length. Corrected native private copy is compared with bitwise oracle and FPC fix.",
+  "observerRejectsOneExtraByte": [
+    {
+      "count": 0,
+      "status": "input violation",
+      "value": null,
+      "reference": 65535,
+      "inputBytesRead": 0,
+      "correct": false,
+      "violation": {
+        "address": 536875008,
+        "size": 1,
+        "write": false
+      }
+    },
+    {
+      "count": 1,
+      "status": "input violation",
+      "value": null,
+      "reference": 65159,
+      "inputBytesRead": 1,
+      "correct": false,
+      "violation": {
+        "address": 536875009,
+        "size": 1,
+        "write": false
+      }
+    },
+    {
+      "count": 1024,
+      "status": "input violation",
+      "value": null,
+      "reference": 31445,
+      "inputBytesRead": 1024,
+      "correct": false,
+      "violation": {
+        "address": 536876032,
+        "size": 1,
+        "write": false
+      }
+    },
+    {
+      "count": 2048,
+      "status": "input violation",
+      "value": null,
+      "reference": 31485,
+      "inputBytesRead": 2048,
+      "correct": false,
+      "violation": {
+        "address": 536877056,
+        "size": 1,
+        "write": false
+      }
+    }
+  ],
+  "changedSourceRejectedAndMarkerInvalidated": true
+}

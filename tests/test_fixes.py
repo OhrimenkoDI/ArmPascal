@@ -6,6 +6,7 @@ from compat.frontend import translate, original_location
 from compat.project import read_source
 
 LEGACY = Path(__file__).resolve().parent/'fixtures/legacy/uCRC32.mpas'
+CRC16 = Path(__file__).resolve().parent/'fixtures/legacy/uCRC16.mpas'
 
 
 class SourceFixTests(unittest.TestCase):
@@ -35,3 +36,31 @@ class SourceFixTests(unittest.TestCase):
             changed.write_bytes(LEGACY.read_bytes()+b' ')
             with self.assertRaisesRegex(ValueError,'FIX001'):
                 plan_fixes([changed],[read_source(changed)[0]],['crc32-bounds'])
+
+    def test_crc16_fix_is_pinned_explicit_and_mapped(self):
+        source=read_source(CRC16)[0]
+        self.assertEqual(plan_fixes([CRC16],[source],[]),({},[]))
+        edits,applied=plan_fixes([CRC16],[source],['crc16-word-count'])
+        generated,mapping=translate(source,extra_edits=edits[CRC16])
+        self.assertEqual(generated.count('if size <> 0 then for'),1)
+        self.assertIn('i:LongInt;',generated)
+        self.assertIn('(LongInt(size)-1)',generated)
+        self.assertIn('i:Integer;',generated)  # The separate Byte-count routine is unchanged.
+        needle='crc161:=(crc shr 8)'
+        before,after=source.index(needle),generated.index(needle)
+        line,column=generated[:after].count('\n')+1,after-generated.rfind('\n',0,after)
+        self.assertEqual(original_location(mapping,line,column),
+                         (source[:before].count('\n')+1,before-source.rfind('\n',0,before)))
+        self.assertEqual(applied[0]['sha256'],'1a3757677a9c8922f48902a772402be20bb2000e3ecc5d213b5384a6da77c072')
+        for requested in [['crc16-word-count'],['crc16-word-count','crc16-word-count']]:
+            with self.assertRaisesRegex(ValueError,'FIX001'):plan_fixes([],[],requested)
+        with tempfile.TemporaryDirectory() as temp:
+            changed=Path(temp)/'uCRC16.mpas';changed.write_bytes(CRC16.read_bytes()+b' ')
+            with self.assertRaisesRegex(ValueError,'FIX001'):
+                plan_fixes([changed],[read_source(changed)[0]],['crc16-word-count'])
+
+    def test_both_pinned_repairs_can_be_selected(self):
+        inputs=[LEGACY,CRC16];texts=[read_source(p)[0] for p in inputs]
+        edits,applied=plan_fixes(inputs,texts,['crc32-bounds','crc16-word-count'])
+        self.assertEqual(set(edits),set(inputs))
+        self.assertEqual({a['id'] for a in applied},{'crc32-bounds','crc16-word-count'})

@@ -1,0 +1,14 @@
+program Crc16BoundaryProbe;
+uses uCRC16;
+var Results:array[0..1]of dword;
+    ProbePointer:^byte;
+    ProbeCount:word;
+procedure BenchCRC;
+begin
+  Results[0]:=crc161(ProbePointer,ProbeCount);
+end;
+begin
+  BenchCRC;
+  Results[1]:=0x600D0049;
+  while True do;
+end.
