@@ -80,3 +80,6 @@ python tests/run_usb_ep0.py
 python tests/run_hardware_f401_usb_ep0.py --execute
 python tests/verify_ep0_evidence.py
 ```
+
+Отдельный выбор дескрипторов теперь проверен: [USB_DESCRIPTORS.md](USB_DESCRIPTORS.md).
+Его соединение с EP0 и контроль копирования payload ещё не реализованы.

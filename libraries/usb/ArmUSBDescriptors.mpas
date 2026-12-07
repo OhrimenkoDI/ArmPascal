@@ -1,0 +1,93 @@
+unit ArmUSBDescriptors;
+
+{ Read-only descriptor selection. Addresses/capacities are caller-owned, valid
+  accessible memory. A span check does not validate endpoint/class semantics. }
+type TUSBDescriptorBytePointer = ^byte;
+type TUSBDescriptorEntry = record
+  Address : dword;
+  Capacity : word;
+end;
+type TUSBDescriptorCatalog = record
+  Device, Configuration, Languages, Manufacturer, Product, Serial : TUSBDescriptorEntry;
+  TextLanguage : word;
+end;
+type TUSBDescriptorView = record
+  Address : dword;
+  Count : word;
+end;
+
+function USBDescriptorSpan(Entry:TUSBDescriptorEntry; DescriptorType:byte;
+  var Count:word):boolean;
+function USBDescriptorHasLanguage(Entry:TUSBDescriptorEntry; Language:word):boolean;
+function USBFindDescriptor(Catalog:TUSBDescriptorCatalog; Value,Language:word;
+  var View:TUSBDescriptorView):boolean;
+
+implementation
+
+function USBDescriptorSpan(Entry:TUSBDescriptorEntry; DescriptorType:byte;
+  var Count:word):boolean;
+var P:TUSBDescriptorBytePointer;HeaderCount,Kind:byte;Actual:word;
+begin
+  result:=false;
+  if (DescriptorType<1)or(DescriptorType>3) then exit;
+  if (Entry.Address=0)or(Entry.Capacity<2) then exit;
+  if dword(Entry.Capacity-1)>($FFFFFFFF-Entry.Address) then exit;
+  P:=TUSBDescriptorBytePointer(Entry.Address);
+  HeaderCount:=P^;inc(P);Kind:=P^;inc(P);
+  if Kind<>DescriptorType then exit;
+  if (HeaderCount<2)or(HeaderCount>Entry.Capacity) then exit;
+  Actual:=HeaderCount;
+  case DescriptorType of
+    1:if HeaderCount<>18 then exit;
+    2:begin
+      if HeaderCount<>9 then exit;
+      Actual:=word(P^);inc(P);Actual:=Actual or(word(P^)shl 8);
+      if (Actual<9)or(Actual>Entry.Capacity) then exit;
+    end;
+    3:if HeaderCount mod 2<>0 then exit;
+  end;
+  Count:=Actual;result:=true;
+end;
+
+function USBDescriptorHasLanguage(Entry:TUSBDescriptorEntry; Language:word):boolean;
+var Count,Position,Current:word;P:TUSBDescriptorBytePointer;
+begin
+  result:=false;
+  if Language=0 then exit;
+  if not USBDescriptorSpan(Entry,3,Count) then exit;
+  if Count<4 then exit;
+  P:=TUSBDescriptorBytePointer(Entry.Address);inc(P);inc(P);Position:=2;
+  while Position<Count do begin
+    Current:=word(P^);inc(P);Current:=Current or(word(P^)shl 8);inc(P);
+    if Current=Language then begin result:=true;exit;end;
+    Position:=Position+2;
+  end;
+end;
+
+function USBFindDescriptor(Catalog:TUSBDescriptorCatalog; Value,Language:word;
+  var View:TUSBDescriptorView):boolean;
+var Kind,Index:byte;Entry:TUSBDescriptorEntry;Count:word;
+begin
+  result:=false;Kind:=byte(Value shr 8);Index:=byte(Value and $FF);
+  case Kind of
+    1:begin if (Index<>0)or(Language<>0) then exit;Entry:=Catalog.Device;end;
+    2:begin if (Index<>0)or(Language<>0) then exit;Entry:=Catalog.Configuration;end;
+    3:begin
+      if Index>3 then exit;
+      if Index=0 then Entry:=Catalog.Languages
+      else begin
+        if Language<>Catalog.TextLanguage then exit;
+        if not USBDescriptorHasLanguage(Catalog.Languages,Language) then exit;
+        case Index of
+          1:Entry:=Catalog.Manufacturer;2:Entry:=Catalog.Product;3:Entry:=Catalog.Serial;
+        end;
+      end;
+    end;
+    else exit;
+  end;
+  if not USBDescriptorSpan(Entry,Kind,Count) then exit;
+  if (Kind=3)and(Index=0)and(Count<4) then exit;
+  View.Address:=Entry.Address;View.Count:=Count;result:=true;
+end;
+
+end.
