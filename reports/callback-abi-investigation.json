@@ -1,0 +1,1237 @@
+{
+  "status": "passed",
+  "hardwareTested": false,
+  "emulator": {
+    "upstreamRevision": "2bf1098e0defd95dd28553e78f853412e0507958",
+    "dllSha256": "b3e874ddf323d5d2caa4945f24909810fdcb881a4399685f2437455e2c222fee",
+    "architectures": [
+      "arm"
+    ],
+    "reason": "Unicorn #2309: memory hooks corrupt Thumb IT state in released 2.1.4",
+    "upstreamArmTests": "passed",
+    "upstreamArmTestCount": 33
+  },
+  "scope": "Three exact USB-style signatures. Native ^procedural-type vs explicitly ported FPC procedural variables. No automatic adapter support or closed-library ABI compatibility claim.",
+  "sourceSha256": "afd757a8ed4b90e6c568c5d2c561415efbd250fd29bf08bc703f10c182a0eab8",
+  "portSha256": "00ff56351344aa55d36fd0d8041516ff3bc99345330a3e79317565aaadb7f6e1",
+  "scriptSha256": "86f595f67c69e9a56a49692929c3a2a61bad8b3f22df5c010ae36c26faee94e1",
+  "fpcSha256": "f339dcad7086a6f33da420d60f6f1d938cdbeabe9837bfaddf64290281112ff4",
+  "currentAdapterRejection": {
+    "code": "MP018",
+    "line": 4
+  },
+  "expected": [
+    4,
+    44,
+    0,
+    8,
+    16,
+    1,
+    1,
+    1,
+    9,
+    16,
+    9,
+    245,
+    252,
+    245,
+    117,
+    0
+  ],
+  "targets": {
+    "STM32G030F6": {
+      "nativeValues": [
+        4,
+        44,
+        0,
+        8,
+        16,
+        1,
+        1,
+        1,
+        9,
+        16,
+        9,
+        245,
+        252,
+        245,
+        117,
+        0
+      ],
+      "nativeInputs": {
+        "mPARM.exe": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+        "Defs\\STM32G030F6_Experimental.mlk": "3a13ed63959fc953fdcf33414e653d52ccbf8c66013eae6ccc7d09144b2f96d6",
+        "Defs\\STM32G030F6_Experimental.mpas": "df55df50fb07872e0722e8c6b7921bba4f7f3970275b96c29445a9faa2a0043d",
+        "Uses\\ST M0\\__Lib_Math.emcl": "da237b268bc8ba46d9de3f34bb82ca50b5d8502a6e3a8e8626f39d0a03dfd098",
+        "Uses\\ST M0\\__Lib_MathDouble.emcl": "552b9dd7d227c669152d80284b4f7ba8fc560e16fb703628ccb8a2c61bdcb21b",
+        "Uses\\ST M0\\__Lib_Delays.emcl": "d6e49b832f757143853badf502a0421777b9d51ba01226c8ebafc929d5d6b6a1",
+        "Uses\\ST M0\\__Lib_System_G0xx.emcl": "24a9fb7593ca0a5222e3fdf2ebf37ddf83ed63e95dcd717225398798da2b3076",
+        "Uses\\ST M0\\__Lib_GPIO_G0xx_Defs.emcl": "f215d3a7d7403ca5561c657d7e62660983d5665b7a59a8a1d60e8f21da559a77",
+        "Uses\\ST M0\\__Lib_GPIO_G0xx.emcl": "877f9b637e69acf49a1c92f890d9f94711df9e51959a826e51eeafd547dd5131",
+        "Uses\\ST M0\\__Lib_Conversions.emcl": "0b0b3fd44944551c54647e5eddbfc88dbe777a9dc2567018d02592616f094d63"
+      },
+      "nativeBinSha256": "d4ba912495b26af4596a5464e374b912aa263c7b2e9a79050dd18c1557cdd359",
+      "nativeCalls": {
+        "InitValue": {
+          "calls": 256,
+          "argumentLocations": "caller [SP], [SP+4] (first only for ReadyValue)",
+          "otherConventionPoisoned": true,
+          "returnRegister": "R0; full value is zero-extended Byte",
+          "preserved": "R4-R11 and SP",
+          "inputStackAlignment": 8,
+          "maximumObservedStackBytes": 8,
+          "resultsSha256": "5bf130a9ebd882e8575ffe1a733d5ce17f7cc8aa58fac2d44e3969145bc68916"
+        },
+        "SetupValue": {
+          "calls": 256,
+          "argumentLocations": "caller [SP], [SP+4] (first only for ReadyValue)",
+          "otherConventionPoisoned": true,
+          "returnRegister": "R0; full value is zero-extended Byte",
+          "preserved": "R4-R11 and SP",
+          "inputStackAlignment": 8,
+          "maximumObservedStackBytes": 8,
+          "resultsSha256": "29b151c9beff97b43b3a50467a0be5d68a2d19b1a5a4fe119a0f2f1548a44abf"
+        },
+        "ReadyValue": {
+          "calls": 256,
+          "argumentLocations": "caller [SP], [SP+4] (first only for ReadyValue)",
+          "otherConventionPoisoned": true,
+          "returnRegister": "R0; full value is zero-extended Byte",
+          "preserved": "R4-R11 and SP",
+          "inputStackAlignment": 8,
+          "maximumObservedStackBytes": 8,
+          "resultsSha256": "0b714c927a6a675a35da42f7de0d860be35fb4d0ad20175f2c1ba84e38947cb4"
+        }
+      },
+      "profiles": {
+        "debug": {
+          "values": [
+            4,
+            44,
+            0,
+            8,
+            16,
+            1,
+            1,
+            1,
+            9,
+            16,
+            9,
+            245,
+            252,
+            245,
+            117,
+            0
+          ],
+          "binSha256": "d9c8e317ea96beaf1a149202a17ac8a8c3e670b9a01f4517db7a5efad67bd934",
+          "execution": {
+            "executedInstructions": 1746,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 261,
+              "write4": 52,
+              "read4": 42,
+              "read1": 22
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 124
+          },
+          "calls": {
+            "InitValue": {
+              "calls": 256,
+              "argumentLocations": "R0, R1 (R0 only for ReadyValue)",
+              "otherConventionPoisoned": true,
+              "returnRegister": "R0; full value is zero-extended Byte",
+              "preserved": "R4-R11 and SP",
+              "inputStackAlignment": 8,
+              "maximumObservedStackBytes": 44,
+              "resultsSha256": "5bf130a9ebd882e8575ffe1a733d5ce17f7cc8aa58fac2d44e3969145bc68916"
+            },
+            "SetupValue": {
+              "calls": 256,
+              "argumentLocations": "R0, R1 (R0 only for ReadyValue)",
+              "otherConventionPoisoned": true,
+              "returnRegister": "R0; full value is zero-extended Byte",
+              "preserved": "R4-R11 and SP",
+              "inputStackAlignment": 8,
+              "maximumObservedStackBytes": 52,
+              "resultsSha256": "29b151c9beff97b43b3a50467a0be5d68a2d19b1a5a4fe119a0f2f1548a44abf"
+            },
+            "ReadyValue": {
+              "calls": 256,
+              "argumentLocations": "R0, R1 (R0 only for ReadyValue)",
+              "otherConventionPoisoned": true,
+              "returnRegister": "R0; full value is zero-extended Byte",
+              "preserved": "R4-R11 and SP",
+              "inputStackAlignment": 8,
+              "maximumObservedStackBytes": 44,
+              "resultsSha256": "0b714c927a6a675a35da42f7de0d860be35fb4d0ad20175f2c1ba84e38947cb4"
+            }
+          }
+        },
+        "release": {
+          "values": [
+            4,
+            44,
+            0,
+            8,
+            16,
+            1,
+            1,
+            1,
+            9,
+            16,
+            9,
+            245,
+            252,
+            245,
+            117,
+            0
+          ],
+          "binSha256": "7e0f7a67d18619f6e1da1483346a6bf69f7495a3b375401350d875ab05ea41ea",
+          "execution": {
+            "executedInstructions": 1638,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 247,
+              "write4": 39,
+              "read4": 23,
+              "read1": 12
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 140
+          },
+          "calls": {
+            "InitValue": {
+              "calls": 256,
+              "argumentLocations": "R0, R1 (R0 only for ReadyValue)",
+              "otherConventionPoisoned": true,
+              "returnRegister": "R0; full value is zero-extended Byte",
+              "preserved": "R4-R11 and SP",
+              "inputStackAlignment": 8,
+              "maximumObservedStackBytes": 44,
+              "resultsSha256": "5bf130a9ebd882e8575ffe1a733d5ce17f7cc8aa58fac2d44e3969145bc68916"
+            },
+            "SetupValue": {
+              "calls": 256,
+              "argumentLocations": "R0, R1 (R0 only for ReadyValue)",
+              "otherConventionPoisoned": true,
+              "returnRegister": "R0; full value is zero-extended Byte",
+              "preserved": "R4-R11 and SP",
+              "inputStackAlignment": 8,
+              "maximumObservedStackBytes": 52,
+              "resultsSha256": "29b151c9beff97b43b3a50467a0be5d68a2d19b1a5a4fe119a0f2f1548a44abf"
+            },
+            "ReadyValue": {
+              "calls": 256,
+              "argumentLocations": "R0, R1 (R0 only for ReadyValue)",
+              "otherConventionPoisoned": true,
+              "returnRegister": "R0; full value is zero-extended Byte",
+              "preserved": "R4-R11 and SP",
+              "inputStackAlignment": 8,
+              "maximumObservedStackBytes": 44,
+              "resultsSha256": "0b714c927a6a675a35da42f7de0d860be35fb4d0ad20175f2c1ba84e38947cb4"
+            }
+          }
+        }
+      }
+    },
+    "STM32F401CC": {
+      "nativeValues": [
+        4,
+        44,
+        0,
+        8,
+        16,
+        1,
+        1,
+        1,
+        9,
+        16,
+        9,
+        245,
+        252,
+        245,
+        117,
+        0
+      ],
+      "nativeInputs": {
+        "mPARM.exe": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+        "Defs\\STM32F401CC.mlk": "b11d1fec81719b46de43dfcab42aa89878e4c431a86203d3e3696a1f54dbe2ba",
+        "Defs\\STM32F401CC.mpas": "8e6de78dead27687ed5598ed65231939ac3d9ffb0cd38c46b7b65b7c0d234cea",
+        "Uses\\ST M4\\__Lib_Math.emcl": "3a1b6a559acb30f03db5920720384f2ef654b63e4e1c9bb3f3683e0045c3ffe1",
+        "Uses\\ST M4\\__Lib_MathDouble.emcl": "037a11d7ccb450eadca79beca77b1b4b9cf8899a88d160a9d6722ec368142619",
+        "Uses\\ST M4\\__Lib_Delays.emcl": "65de78d1fa4c133b51d3320b1bebf1a623acd57c0b2900313e52bb0abc9d2fa7",
+        "Uses\\ST M4\\__Lib_System_4XX.emcl": "7ec3c160a1c57dc3dd136eeb1b12e11080def7b0af985ed2ac433a96d4556b22",
+        "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "05a6f025f25120458267651035f8b9d5676f9deb9a11717212aa8a0aba51ad1e",
+        "Uses\\ST M4\\__Lib_GPIO_32F4x1.emcl": "97df502f9b7250335dab2b545d9377238430292015fd9987f6e3bf60f08cdd66",
+        "Uses\\ST M4\\__Lib_Conversions.emcl": "0aa2dd63016b128bd9ef2ec673e926cbe2cd29477a6b6a372a53e996af5d1e53"
+      },
+      "nativeBinSha256": "ed357a11e2ececefa09704050debfaaf8327eea7d6be283652a6fbfdc59d7a05",
+      "nativeCalls": {
+        "InitValue": {
+          "calls": 256,
+          "argumentLocations": "caller [SP], [SP+4] (first only for ReadyValue)",
+          "otherConventionPoisoned": true,
+          "returnRegister": "R0; full value is zero-extended Byte",
+          "preserved": "R4-R11 and SP",
+          "inputStackAlignment": 8,
+          "maximumObservedStackBytes": 4,
+          "resultsSha256": "5bf130a9ebd882e8575ffe1a733d5ce17f7cc8aa58fac2d44e3969145bc68916"
+        },
+        "SetupValue": {
+          "calls": 256,
+          "argumentLocations": "caller [SP], [SP+4] (first only for ReadyValue)",
+          "otherConventionPoisoned": true,
+          "returnRegister": "R0; full value is zero-extended Byte",
+          "preserved": "R4-R11 and SP",
+          "inputStackAlignment": 8,
+          "maximumObservedStackBytes": 4,
+          "resultsSha256": "29b151c9beff97b43b3a50467a0be5d68a2d19b1a5a4fe119a0f2f1548a44abf"
+        },
+        "ReadyValue": {
+          "calls": 256,
+          "argumentLocations": "caller [SP], [SP+4] (first only for ReadyValue)",
+          "otherConventionPoisoned": true,
+          "returnRegister": "R0; full value is zero-extended Byte",
+          "preserved": "R4-R11 and SP",
+          "inputStackAlignment": 8,
+          "maximumObservedStackBytes": 4,
+          "resultsSha256": "0b714c927a6a675a35da42f7de0d860be35fb4d0ad20175f2c1ba84e38947cb4"
+        }
+      },
+      "profiles": {
+        "debug": {
+          "values": [
+            4,
+            44,
+            0,
+            8,
+            16,
+            1,
+            1,
+            1,
+            9,
+            16,
+            9,
+            245,
+            252,
+            245,
+            117,
+            0
+          ],
+          "binSha256": "e50451c390d17f313faa2dac4ab250d446df5d2d5b15a13924abf8b62ce76877",
+          "execution": {
+            "executedInstructions": 1699,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 257,
+              "write4": 61,
+              "read4": 50,
+              "read1": 22
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 116
+          },
+          "calls": {
+            "InitValue": {
+              "calls": 256,
+              "argumentLocations": "R0, R1 (R0 only for ReadyValue)",
+              "otherConventionPoisoned": true,
+              "returnRegister": "R0; full value is zero-extended Byte",
+              "preserved": "R4-R11 and SP",
+              "inputStackAlignment": 8,
+              "maximumObservedStackBytes": 64,
+              "resultsSha256": "5bf130a9ebd882e8575ffe1a733d5ce17f7cc8aa58fac2d44e3969145bc68916"
+            },
+            "SetupValue": {
+              "calls": 256,
+              "argumentLocations": "R0, R1 (R0 only for ReadyValue)",
+              "otherConventionPoisoned": true,
+              "returnRegister": "R0; full value is zero-extended Byte",
+              "preserved": "R4-R11 and SP",
+              "inputStackAlignment": 8,
+              "maximumObservedStackBytes": 64,
+              "resultsSha256": "29b151c9beff97b43b3a50467a0be5d68a2d19b1a5a4fe119a0f2f1548a44abf"
+            },
+            "ReadyValue": {
+              "calls": 256,
+              "argumentLocations": "R0, R1 (R0 only for ReadyValue)",
+              "otherConventionPoisoned": true,
+              "returnRegister": "R0; full value is zero-extended Byte",
+              "preserved": "R4-R11 and SP",
+              "inputStackAlignment": 8,
+              "maximumObservedStackBytes": 60,
+              "resultsSha256": "0b714c927a6a675a35da42f7de0d860be35fb4d0ad20175f2c1ba84e38947cb4"
+            }
+          }
+        },
+        "release": {
+          "values": [
+            4,
+            44,
+            0,
+            8,
+            16,
+            1,
+            1,
+            1,
+            9,
+            16,
+            9,
+            245,
+            252,
+            245,
+            117,
+            0
+          ],
+          "binSha256": "8fe5ad3f940083773555674aa3eaf2414f5ea334b0e153b401b254ed9e8733c4",
+          "execution": {
+            "executedInstructions": 1513,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 231,
+              "write4": 33,
+              "read4": 17,
+              "read1": 12
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 24
+          },
+          "calls": {
+            "InitValue": {
+              "calls": 256,
+              "argumentLocations": "R0, R1 (R0 only for ReadyValue)",
+              "otherConventionPoisoned": true,
+              "returnRegister": "R0; full value is zero-extended Byte",
+              "preserved": "R4-R11 and SP",
+              "inputStackAlignment": 8,
+              "maximumObservedStackBytes": 0,
+              "resultsSha256": "5bf130a9ebd882e8575ffe1a733d5ce17f7cc8aa58fac2d44e3969145bc68916"
+            },
+            "SetupValue": {
+              "calls": 256,
+              "argumentLocations": "R0, R1 (R0 only for ReadyValue)",
+              "otherConventionPoisoned": true,
+              "returnRegister": "R0; full value is zero-extended Byte",
+              "preserved": "R4-R11 and SP",
+              "inputStackAlignment": 8,
+              "maximumObservedStackBytes": 0,
+              "resultsSha256": "29b151c9beff97b43b3a50467a0be5d68a2d19b1a5a4fe119a0f2f1548a44abf"
+            },
+            "ReadyValue": {
+              "calls": 256,
+              "argumentLocations": "R0, R1 (R0 only for ReadyValue)",
+              "otherConventionPoisoned": true,
+              "returnRegister": "R0; full value is zero-extended Byte",
+              "preserved": "R4-R11 and SP",
+              "inputStackAlignment": 8,
+              "maximumObservedStackBytes": 0,
+              "resultsSha256": "0b714c927a6a675a35da42f7de0d860be35fb4d0ad20175f2c1ba84e38947cb4"
+            }
+          }
+        }
+      }
+    },
+    "STM32F401RC": {
+      "nativeValues": [
+        4,
+        44,
+        0,
+        8,
+        16,
+        1,
+        1,
+        1,
+        9,
+        16,
+        9,
+        245,
+        252,
+        245,
+        117,
+        0
+      ],
+      "nativeInputs": {
+        "mPARM.exe": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+        "Defs\\STM32F401RC.mlk": "92c5b7ffccc91db47c6b2999eef0be7acc6ad9ffa55dd32b9fa8204add1df298",
+        "Defs\\STM32F401RC.mpas": "9075a50a5bd0b2d299aa4b96852a507cf63fed5a9f90263f89c067f41467e9e5",
+        "Uses\\ST M4\\__Lib_Math.emcl": "3a1b6a559acb30f03db5920720384f2ef654b63e4e1c9bb3f3683e0045c3ffe1",
+        "Uses\\ST M4\\__Lib_MathDouble.emcl": "037a11d7ccb450eadca79beca77b1b4b9cf8899a88d160a9d6722ec368142619",
+        "Uses\\ST M4\\__Lib_Delays.emcl": "75649bdcdb46da055730a2d247b5ad6a45e1494ea1d45f66858990a78b310806",
+        "Uses\\ST M4\\__Lib_System_4XX.emcl": "7ec3c160a1c57dc3dd136eeb1b12e11080def7b0af985ed2ac433a96d4556b22",
+        "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "e2246f7239aeb3667fca8bb108ffd9ec4efe40b9901ca6ec27ab8e58d0f0a868",
+        "Uses\\ST M4\\__Lib_GPIO_32F4x1.emcl": "97df502f9b7250335dab2b545d9377238430292015fd9987f6e3bf60f08cdd66",
+        "Uses\\ST M4\\__Lib_Conversions.emcl": "0aa2dd63016b128bd9ef2ec673e926cbe2cd29477a6b6a372a53e996af5d1e53"
+      },
+      "nativeBinSha256": "ed357a11e2ececefa09704050debfaaf8327eea7d6be283652a6fbfdc59d7a05",
+      "nativeCalls": {
+        "InitValue": {
+          "calls": 256,
+          "argumentLocations": "caller [SP], [SP+4] (first only for ReadyValue)",
+          "otherConventionPoisoned": true,
+          "returnRegister": "R0; full value is zero-extended Byte",
+          "preserved": "R4-R11 and SP",
+          "inputStackAlignment": 8,
+          "maximumObservedStackBytes": 4,
+          "resultsSha256": "5bf130a9ebd882e8575ffe1a733d5ce17f7cc8aa58fac2d44e3969145bc68916"
+        },
+        "SetupValue": {
+          "calls": 256,
+          "argumentLocations": "caller [SP], [SP+4] (first only for ReadyValue)",
+          "otherConventionPoisoned": true,
+          "returnRegister": "R0; full value is zero-extended Byte",
+          "preserved": "R4-R11 and SP",
+          "inputStackAlignment": 8,
+          "maximumObservedStackBytes": 4,
+          "resultsSha256": "29b151c9beff97b43b3a50467a0be5d68a2d19b1a5a4fe119a0f2f1548a44abf"
+        },
+        "ReadyValue": {
+          "calls": 256,
+          "argumentLocations": "caller [SP], [SP+4] (first only for ReadyValue)",
+          "otherConventionPoisoned": true,
+          "returnRegister": "R0; full value is zero-extended Byte",
+          "preserved": "R4-R11 and SP",
+          "inputStackAlignment": 8,
+          "maximumObservedStackBytes": 4,
+          "resultsSha256": "0b714c927a6a675a35da42f7de0d860be35fb4d0ad20175f2c1ba84e38947cb4"
+        }
+      },
+      "profiles": {
+        "debug": {
+          "values": [
+            4,
+            44,
+            0,
+            8,
+            16,
+            1,
+            1,
+            1,
+            9,
+            16,
+            9,
+            245,
+            252,
+            245,
+            117,
+            0
+          ],
+          "binSha256": "e50451c390d17f313faa2dac4ab250d446df5d2d5b15a13924abf8b62ce76877",
+          "execution": {
+            "executedInstructions": 1699,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 257,
+              "write4": 61,
+              "read4": 50,
+              "read1": 22
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 116
+          },
+          "calls": {
+            "InitValue": {
+              "calls": 256,
+              "argumentLocations": "R0, R1 (R0 only for ReadyValue)",
+              "otherConventionPoisoned": true,
+              "returnRegister": "R0; full value is zero-extended Byte",
+              "preserved": "R4-R11 and SP",
+              "inputStackAlignment": 8,
+              "maximumObservedStackBytes": 64,
+              "resultsSha256": "5bf130a9ebd882e8575ffe1a733d5ce17f7cc8aa58fac2d44e3969145bc68916"
+            },
+            "SetupValue": {
+              "calls": 256,
+              "argumentLocations": "R0, R1 (R0 only for ReadyValue)",
+              "otherConventionPoisoned": true,
+              "returnRegister": "R0; full value is zero-extended Byte",
+              "preserved": "R4-R11 and SP",
+              "inputStackAlignment": 8,
+              "maximumObservedStackBytes": 64,
+              "resultsSha256": "29b151c9beff97b43b3a50467a0be5d68a2d19b1a5a4fe119a0f2f1548a44abf"
+            },
+            "ReadyValue": {
+              "calls": 256,
+              "argumentLocations": "R0, R1 (R0 only for ReadyValue)",
+              "otherConventionPoisoned": true,
+              "returnRegister": "R0; full value is zero-extended Byte",
+              "preserved": "R4-R11 and SP",
+              "inputStackAlignment": 8,
+              "maximumObservedStackBytes": 60,
+              "resultsSha256": "0b714c927a6a675a35da42f7de0d860be35fb4d0ad20175f2c1ba84e38947cb4"
+            }
+          }
+        },
+        "release": {
+          "values": [
+            4,
+            44,
+            0,
+            8,
+            16,
+            1,
+            1,
+            1,
+            9,
+            16,
+            9,
+            245,
+            252,
+            245,
+            117,
+            0
+          ],
+          "binSha256": "8fe5ad3f940083773555674aa3eaf2414f5ea334b0e153b401b254ed9e8733c4",
+          "execution": {
+            "executedInstructions": 1513,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 231,
+              "write4": 33,
+              "read4": 17,
+              "read1": 12
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 24
+          },
+          "calls": {
+            "InitValue": {
+              "calls": 256,
+              "argumentLocations": "R0, R1 (R0 only for ReadyValue)",
+              "otherConventionPoisoned": true,
+              "returnRegister": "R0; full value is zero-extended Byte",
+              "preserved": "R4-R11 and SP",
+              "inputStackAlignment": 8,
+              "maximumObservedStackBytes": 0,
+              "resultsSha256": "5bf130a9ebd882e8575ffe1a733d5ce17f7cc8aa58fac2d44e3969145bc68916"
+            },
+            "SetupValue": {
+              "calls": 256,
+              "argumentLocations": "R0, R1 (R0 only for ReadyValue)",
+              "otherConventionPoisoned": true,
+              "returnRegister": "R0; full value is zero-extended Byte",
+              "preserved": "R4-R11 and SP",
+              "inputStackAlignment": 8,
+              "maximumObservedStackBytes": 0,
+              "resultsSha256": "29b151c9beff97b43b3a50467a0be5d68a2d19b1a5a4fe119a0f2f1548a44abf"
+            },
+            "ReadyValue": {
+              "calls": 256,
+              "argumentLocations": "R0, R1 (R0 only for ReadyValue)",
+              "otherConventionPoisoned": true,
+              "returnRegister": "R0; full value is zero-extended Byte",
+              "preserved": "R4-R11 and SP",
+              "inputStackAlignment": 8,
+              "maximumObservedStackBytes": 0,
+              "resultsSha256": "0b714c927a6a675a35da42f7de0d860be35fb4d0ad20175f2c1ba84e38947cb4"
+            }
+          }
+        }
+      }
+    },
+    "STM32F401RE": {
+      "nativeValues": [
+        4,
+        44,
+        0,
+        8,
+        16,
+        1,
+        1,
+        1,
+        9,
+        16,
+        9,
+        245,
+        252,
+        245,
+        117,
+        0
+      ],
+      "nativeInputs": {
+        "mPARM.exe": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+        "Defs\\STM32F401RE.mlk": "8aeb2843ec84ddfcfc1dba7c4076081a6b7c74f08bf878a469688af787ce18e7",
+        "Defs\\STM32F401RE.mpas": "b5a43c885fbd109a7377ec4013cf33b816018c4c5dbaf36042f9d6e31dcaf7d9",
+        "Uses\\ST M4\\__Lib_Math.emcl": "3a1b6a559acb30f03db5920720384f2ef654b63e4e1c9bb3f3683e0045c3ffe1",
+        "Uses\\ST M4\\__Lib_MathDouble.emcl": "037a11d7ccb450eadca79beca77b1b4b9cf8899a88d160a9d6722ec368142619",
+        "Uses\\ST M4\\__Lib_Delays.emcl": "f49b9c4d2798e519ae36e2d60986414744f7aede14718ac1dd473da3289c08b0",
+        "Uses\\ST M4\\__Lib_System_4XX.emcl": "7ec3c160a1c57dc3dd136eeb1b12e11080def7b0af985ed2ac433a96d4556b22",
+        "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "2ace3f8138ba2614f70ad23290995c6bcd6699e8973fab06f811334451b431b5",
+        "Uses\\ST M4\\__Lib_GPIO_32F4x1.emcl": "97df502f9b7250335dab2b545d9377238430292015fd9987f6e3bf60f08cdd66",
+        "Uses\\ST M4\\__Lib_Conversions.emcl": "0aa2dd63016b128bd9ef2ec673e926cbe2cd29477a6b6a372a53e996af5d1e53"
+      },
+      "nativeBinSha256": "1c6ad2de568b4cd7249d74cd70d4c75e56f55dfb0fdce6180756e1b560fd5ce5",
+      "nativeCalls": {
+        "InitValue": {
+          "calls": 256,
+          "argumentLocations": "caller [SP], [SP+4] (first only for ReadyValue)",
+          "otherConventionPoisoned": true,
+          "returnRegister": "R0; full value is zero-extended Byte",
+          "preserved": "R4-R11 and SP",
+          "inputStackAlignment": 8,
+          "maximumObservedStackBytes": 4,
+          "resultsSha256": "5bf130a9ebd882e8575ffe1a733d5ce17f7cc8aa58fac2d44e3969145bc68916"
+        },
+        "SetupValue": {
+          "calls": 256,
+          "argumentLocations": "caller [SP], [SP+4] (first only for ReadyValue)",
+          "otherConventionPoisoned": true,
+          "returnRegister": "R0; full value is zero-extended Byte",
+          "preserved": "R4-R11 and SP",
+          "inputStackAlignment": 8,
+          "maximumObservedStackBytes": 4,
+          "resultsSha256": "29b151c9beff97b43b3a50467a0be5d68a2d19b1a5a4fe119a0f2f1548a44abf"
+        },
+        "ReadyValue": {
+          "calls": 256,
+          "argumentLocations": "caller [SP], [SP+4] (first only for ReadyValue)",
+          "otherConventionPoisoned": true,
+          "returnRegister": "R0; full value is zero-extended Byte",
+          "preserved": "R4-R11 and SP",
+          "inputStackAlignment": 8,
+          "maximumObservedStackBytes": 4,
+          "resultsSha256": "0b714c927a6a675a35da42f7de0d860be35fb4d0ad20175f2c1ba84e38947cb4"
+        }
+      },
+      "profiles": {
+        "debug": {
+          "values": [
+            4,
+            44,
+            0,
+            8,
+            16,
+            1,
+            1,
+            1,
+            9,
+            16,
+            9,
+            245,
+            252,
+            245,
+            117,
+            0
+          ],
+          "binSha256": "1f50a95a3c93b2d8d06a8e6654595c25f53573f561d10e6514586137219942fe",
+          "execution": {
+            "executedInstructions": 1699,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 257,
+              "write4": 61,
+              "read4": 50,
+              "read1": 22
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 116
+          },
+          "calls": {
+            "InitValue": {
+              "calls": 256,
+              "argumentLocations": "R0, R1 (R0 only for ReadyValue)",
+              "otherConventionPoisoned": true,
+              "returnRegister": "R0; full value is zero-extended Byte",
+              "preserved": "R4-R11 and SP",
+              "inputStackAlignment": 8,
+              "maximumObservedStackBytes": 64,
+              "resultsSha256": "5bf130a9ebd882e8575ffe1a733d5ce17f7cc8aa58fac2d44e3969145bc68916"
+            },
+            "SetupValue": {
+              "calls": 256,
+              "argumentLocations": "R0, R1 (R0 only for ReadyValue)",
+              "otherConventionPoisoned": true,
+              "returnRegister": "R0; full value is zero-extended Byte",
+              "preserved": "R4-R11 and SP",
+              "inputStackAlignment": 8,
+              "maximumObservedStackBytes": 64,
+              "resultsSha256": "29b151c9beff97b43b3a50467a0be5d68a2d19b1a5a4fe119a0f2f1548a44abf"
+            },
+            "ReadyValue": {
+              "calls": 256,
+              "argumentLocations": "R0, R1 (R0 only for ReadyValue)",
+              "otherConventionPoisoned": true,
+              "returnRegister": "R0; full value is zero-extended Byte",
+              "preserved": "R4-R11 and SP",
+              "inputStackAlignment": 8,
+              "maximumObservedStackBytes": 60,
+              "resultsSha256": "0b714c927a6a675a35da42f7de0d860be35fb4d0ad20175f2c1ba84e38947cb4"
+            }
+          }
+        },
+        "release": {
+          "values": [
+            4,
+            44,
+            0,
+            8,
+            16,
+            1,
+            1,
+            1,
+            9,
+            16,
+            9,
+            245,
+            252,
+            245,
+            117,
+            0
+          ],
+          "binSha256": "b738768d785a44e848567be465753d58a61efc6ac8d47bbbb9229d5da11f0036",
+          "execution": {
+            "executedInstructions": 1513,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 231,
+              "write4": 33,
+              "read4": 17,
+              "read1": 12
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 24
+          },
+          "calls": {
+            "InitValue": {
+              "calls": 256,
+              "argumentLocations": "R0, R1 (R0 only for ReadyValue)",
+              "otherConventionPoisoned": true,
+              "returnRegister": "R0; full value is zero-extended Byte",
+              "preserved": "R4-R11 and SP",
+              "inputStackAlignment": 8,
+              "maximumObservedStackBytes": 0,
+              "resultsSha256": "5bf130a9ebd882e8575ffe1a733d5ce17f7cc8aa58fac2d44e3969145bc68916"
+            },
+            "SetupValue": {
+              "calls": 256,
+              "argumentLocations": "R0, R1 (R0 only for ReadyValue)",
+              "otherConventionPoisoned": true,
+              "returnRegister": "R0; full value is zero-extended Byte",
+              "preserved": "R4-R11 and SP",
+              "inputStackAlignment": 8,
+              "maximumObservedStackBytes": 0,
+              "resultsSha256": "29b151c9beff97b43b3a50467a0be5d68a2d19b1a5a4fe119a0f2f1548a44abf"
+            },
+            "ReadyValue": {
+              "calls": 256,
+              "argumentLocations": "R0, R1 (R0 only for ReadyValue)",
+              "otherConventionPoisoned": true,
+              "returnRegister": "R0; full value is zero-extended Byte",
+              "preserved": "R4-R11 and SP",
+              "inputStackAlignment": 8,
+              "maximumObservedStackBytes": 0,
+              "resultsSha256": "0b714c927a6a675a35da42f7de0d860be35fb4d0ad20175f2c1ba84e38947cb4"
+            }
+          }
+        }
+      }
+    },
+    "STM32F767ZI": {
+      "nativeValues": [
+        4,
+        44,
+        0,
+        8,
+        16,
+        1,
+        1,
+        1,
+        9,
+        16,
+        9,
+        245,
+        252,
+        245,
+        117,
+        0
+      ],
+      "nativeInputs": {
+        "mPARM.exe": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+        "Defs\\STM32F767ZI.mlk": "777d575d5949179ee2b79d155b56942cd1f5e75b2b79b4fba453fd426adffa82",
+        "Defs\\STM32F767ZI.mpas": "4f2f9a5a7d6e621a5f1066dc5c16a8fdd4dd1bd1552fe94949d43523347e04ad",
+        "Uses\\ST M7\\__Lib_Math.emcl": "d823496a33fb3ffc2c3d949ea42adf60be5e437d72b1f14c38aec787dbd4f5ba",
+        "Uses\\ST M7\\__Lib_MathDouble.emcl": "fcdd5d8c866647b92161ee22dcd31ecf251675aff23c0facd13219674aae5671",
+        "Uses\\ST M7\\__Lib_Delays.emcl": "2fa2ab79a4cbc2bdbc59364714b5eafe5ebd7b8e9592c8b594bf02e4ec0a7df1",
+        "Uses\\ST M7\\__Lib_System_F7xx.emcl": "38dbb7d66bfbfbc061630aaf56d01dfb7d5b423ea2765283fd73bf385e1abe3a",
+        "Uses\\ST M7\\__Lib_GPIO_32F76x_77x_Defs.emcl": "c9bfeaa3808be4d89d697c3f1e5c0472e8823ef0e3059d9154b92951ee913c22",
+        "Uses\\ST M7\\__Lib_GPIO_32F7xx.emcl": "3ea3d70620a21288aa1870630298e983633a93ce9ccd6730d75e061593eb2069",
+        "Uses\\ST M7\\__Lib_Conversions.emcl": "73d19170ca64623d2c06db54a01920cd546687add79da5e49b3594ba87759269"
+      },
+      "nativeBinSha256": "b70e9ac33a2115bf23cfc297dad3b3ef8d7b25ed452040023a80e242832dc2b4",
+      "nativeCalls": {
+        "InitValue": {
+          "calls": 256,
+          "argumentLocations": "caller [SP], [SP+4] (first only for ReadyValue)",
+          "otherConventionPoisoned": true,
+          "returnRegister": "R0; full value is zero-extended Byte",
+          "preserved": "R4-R11 and SP",
+          "inputStackAlignment": 8,
+          "maximumObservedStackBytes": 4,
+          "resultsSha256": "5bf130a9ebd882e8575ffe1a733d5ce17f7cc8aa58fac2d44e3969145bc68916"
+        },
+        "SetupValue": {
+          "calls": 256,
+          "argumentLocations": "caller [SP], [SP+4] (first only for ReadyValue)",
+          "otherConventionPoisoned": true,
+          "returnRegister": "R0; full value is zero-extended Byte",
+          "preserved": "R4-R11 and SP",
+          "inputStackAlignment": 8,
+          "maximumObservedStackBytes": 4,
+          "resultsSha256": "29b151c9beff97b43b3a50467a0be5d68a2d19b1a5a4fe119a0f2f1548a44abf"
+        },
+        "ReadyValue": {
+          "calls": 256,
+          "argumentLocations": "caller [SP], [SP+4] (first only for ReadyValue)",
+          "otherConventionPoisoned": true,
+          "returnRegister": "R0; full value is zero-extended Byte",
+          "preserved": "R4-R11 and SP",
+          "inputStackAlignment": 8,
+          "maximumObservedStackBytes": 4,
+          "resultsSha256": "0b714c927a6a675a35da42f7de0d860be35fb4d0ad20175f2c1ba84e38947cb4"
+        }
+      },
+      "profiles": {
+        "debug": {
+          "values": [
+            4,
+            44,
+            0,
+            8,
+            16,
+            1,
+            1,
+            1,
+            9,
+            16,
+            9,
+            245,
+            252,
+            245,
+            117,
+            0
+          ],
+          "binSha256": "7031965ad931a4a745ba0f87534b7ca42c216a519bc299e4106bef81f06ede10",
+          "execution": {
+            "executedInstructions": 1699,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 257,
+              "write4": 61,
+              "read4": 50,
+              "read1": 22
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 116
+          },
+          "calls": {
+            "InitValue": {
+              "calls": 256,
+              "argumentLocations": "R0, R1 (R0 only for ReadyValue)",
+              "otherConventionPoisoned": true,
+              "returnRegister": "R0; full value is zero-extended Byte",
+              "preserved": "R4-R11 and SP",
+              "inputStackAlignment": 8,
+              "maximumObservedStackBytes": 64,
+              "resultsSha256": "5bf130a9ebd882e8575ffe1a733d5ce17f7cc8aa58fac2d44e3969145bc68916"
+            },
+            "SetupValue": {
+              "calls": 256,
+              "argumentLocations": "R0, R1 (R0 only for ReadyValue)",
+              "otherConventionPoisoned": true,
+              "returnRegister": "R0; full value is zero-extended Byte",
+              "preserved": "R4-R11 and SP",
+              "inputStackAlignment": 8,
+              "maximumObservedStackBytes": 64,
+              "resultsSha256": "29b151c9beff97b43b3a50467a0be5d68a2d19b1a5a4fe119a0f2f1548a44abf"
+            },
+            "ReadyValue": {
+              "calls": 256,
+              "argumentLocations": "R0, R1 (R0 only for ReadyValue)",
+              "otherConventionPoisoned": true,
+              "returnRegister": "R0; full value is zero-extended Byte",
+              "preserved": "R4-R11 and SP",
+              "inputStackAlignment": 8,
+              "maximumObservedStackBytes": 60,
+              "resultsSha256": "0b714c927a6a675a35da42f7de0d860be35fb4d0ad20175f2c1ba84e38947cb4"
+            }
+          }
+        },
+        "release": {
+          "values": [
+            4,
+            44,
+            0,
+            8,
+            16,
+            1,
+            1,
+            1,
+            9,
+            16,
+            9,
+            245,
+            252,
+            245,
+            117,
+            0
+          ],
+          "binSha256": "a72255d54b2debc4dd65084ed18fc06fd0f0aa6709e983e55aa3735ccc9428c8",
+          "execution": {
+            "executedInstructions": 1513,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 231,
+              "write4": 33,
+              "read4": 17,
+              "read1": 12
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 24
+          },
+          "calls": {
+            "InitValue": {
+              "calls": 256,
+              "argumentLocations": "R0, R1 (R0 only for ReadyValue)",
+              "otherConventionPoisoned": true,
+              "returnRegister": "R0; full value is zero-extended Byte",
+              "preserved": "R4-R11 and SP",
+              "inputStackAlignment": 8,
+              "maximumObservedStackBytes": 0,
+              "resultsSha256": "5bf130a9ebd882e8575ffe1a733d5ce17f7cc8aa58fac2d44e3969145bc68916"
+            },
+            "SetupValue": {
+              "calls": 256,
+              "argumentLocations": "R0, R1 (R0 only for ReadyValue)",
+              "otherConventionPoisoned": true,
+              "returnRegister": "R0; full value is zero-extended Byte",
+              "preserved": "R4-R11 and SP",
+              "inputStackAlignment": 8,
+              "maximumObservedStackBytes": 0,
+              "resultsSha256": "29b151c9beff97b43b3a50467a0be5d68a2d19b1a5a4fe119a0f2f1548a44abf"
+            },
+            "ReadyValue": {
+              "calls": 256,
+              "argumentLocations": "R0, R1 (R0 only for ReadyValue)",
+              "otherConventionPoisoned": true,
+              "returnRegister": "R0; full value is zero-extended Byte",
+              "preserved": "R4-R11 and SP",
+              "inputStackAlignment": 8,
+              "maximumObservedStackBytes": 0,
+              "resultsSha256": "0b714c927a6a675a35da42f7de0d860be35fb4d0ad20175f2c1ba84e38947cb4"
+            }
+          }
+        }
+      }
+    },
+    "STM32H743VI": {
+      "nativeValues": [
+        4,
+        44,
+        0,
+        8,
+        16,
+        1,
+        1,
+        1,
+        9,
+        16,
+        9,
+        245,
+        252,
+        245,
+        117,
+        0
+      ],
+      "nativeInputs": {
+        "mPARM.exe": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+        "Defs\\STM32H743VI.mlk": "0e2e842954eea6f463f558424fec782a9b8bde340b82c93a464fd28ce9024041",
+        "Defs\\STM32H743VI.mpas": "ba3870216f25984b40dec1d11ca23ced46fa7a4596ae22405599f30025f7377d",
+        "Uses\\ST M7\\__Lib_Math.emcl": "d823496a33fb3ffc2c3d949ea42adf60be5e437d72b1f14c38aec787dbd4f5ba",
+        "Uses\\ST M7\\__Lib_MathDouble.emcl": "fcdd5d8c866647b92161ee22dcd31ecf251675aff23c0facd13219674aae5671",
+        "Uses\\ST M7\\__Lib_Delays.emcl": "0e28cade94c66b8ae6304a43a59b90dc3d8409513f8405e1e80058771f75c8a7",
+        "Uses\\ST M7\\__Lib_System_H7xx.emcl": "29a798f8432f6ab27bf67e61a82d443c7a480d8f90388fe9f3a11e8e61d212fa",
+        "Uses\\ST M7\\__Lib_GPIO_32H7xx_Defs.emcl": "c6f9e03b63d9a0730601355a34038fd6adafafe2417ed9aa0d76a7a8bc0613a9",
+        "Uses\\ST M7\\__Lib_GPIO_32H7xx.emcl": "68733aa3176043d7e03d4160eedb733f35114d5642149a1a48589de4cd3d56d4",
+        "Uses\\ST M7\\__Lib_Conversions.emcl": "73d19170ca64623d2c06db54a01920cd546687add79da5e49b3594ba87759269"
+      },
+      "nativeBinSha256": "93ff4c71509978f70e0552a0ae20f72f508b9eae7853d1af6cc74b9b7a62f7ef",
+      "nativeCalls": {
+        "InitValue": {
+          "calls": 256,
+          "argumentLocations": "caller [SP], [SP+4] (first only for ReadyValue)",
+          "otherConventionPoisoned": true,
+          "returnRegister": "R0; full value is zero-extended Byte",
+          "preserved": "R4-R11 and SP",
+          "inputStackAlignment": 8,
+          "maximumObservedStackBytes": 4,
+          "resultsSha256": "5bf130a9ebd882e8575ffe1a733d5ce17f7cc8aa58fac2d44e3969145bc68916"
+        },
+        "SetupValue": {
+          "calls": 256,
+          "argumentLocations": "caller [SP], [SP+4] (first only for ReadyValue)",
+          "otherConventionPoisoned": true,
+          "returnRegister": "R0; full value is zero-extended Byte",
+          "preserved": "R4-R11 and SP",
+          "inputStackAlignment": 8,
+          "maximumObservedStackBytes": 4,
+          "resultsSha256": "29b151c9beff97b43b3a50467a0be5d68a2d19b1a5a4fe119a0f2f1548a44abf"
+        },
+        "ReadyValue": {
+          "calls": 256,
+          "argumentLocations": "caller [SP], [SP+4] (first only for ReadyValue)",
+          "otherConventionPoisoned": true,
+          "returnRegister": "R0; full value is zero-extended Byte",
+          "preserved": "R4-R11 and SP",
+          "inputStackAlignment": 8,
+          "maximumObservedStackBytes": 4,
+          "resultsSha256": "0b714c927a6a675a35da42f7de0d860be35fb4d0ad20175f2c1ba84e38947cb4"
+        }
+      },
+      "profiles": {
+        "debug": {
+          "values": [
+            4,
+            44,
+            0,
+            8,
+            16,
+            1,
+            1,
+            1,
+            9,
+            16,
+            9,
+            245,
+            252,
+            245,
+            117,
+            0
+          ],
+          "binSha256": "b1b1681e321eb01111372ecc5eb529df554e1f10717c82076738efe792fc10c6",
+          "execution": {
+            "executedInstructions": 1699,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 257,
+              "write4": 61,
+              "read4": 50,
+              "read1": 22
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 116
+          },
+          "calls": {
+            "InitValue": {
+              "calls": 256,
+              "argumentLocations": "R0, R1 (R0 only for ReadyValue)",
+              "otherConventionPoisoned": true,
+              "returnRegister": "R0; full value is zero-extended Byte",
+              "preserved": "R4-R11 and SP",
+              "inputStackAlignment": 8,
+              "maximumObservedStackBytes": 64,
+              "resultsSha256": "5bf130a9ebd882e8575ffe1a733d5ce17f7cc8aa58fac2d44e3969145bc68916"
+            },
+            "SetupValue": {
+              "calls": 256,
+              "argumentLocations": "R0, R1 (R0 only for ReadyValue)",
+              "otherConventionPoisoned": true,
+              "returnRegister": "R0; full value is zero-extended Byte",
+              "preserved": "R4-R11 and SP",
+              "inputStackAlignment": 8,
+              "maximumObservedStackBytes": 64,
+              "resultsSha256": "29b151c9beff97b43b3a50467a0be5d68a2d19b1a5a4fe119a0f2f1548a44abf"
+            },
+            "ReadyValue": {
+              "calls": 256,
+              "argumentLocations": "R0, R1 (R0 only for ReadyValue)",
+              "otherConventionPoisoned": true,
+              "returnRegister": "R0; full value is zero-extended Byte",
+              "preserved": "R4-R11 and SP",
+              "inputStackAlignment": 8,
+              "maximumObservedStackBytes": 60,
+              "resultsSha256": "0b714c927a6a675a35da42f7de0d860be35fb4d0ad20175f2c1ba84e38947cb4"
+            }
+          }
+        },
+        "release": {
+          "values": [
+            4,
+            44,
+            0,
+            8,
+            16,
+            1,
+            1,
+            1,
+            9,
+            16,
+            9,
+            245,
+            252,
+            245,
+            117,
+            0
+          ],
+          "binSha256": "69641483800007485cc00fa2e60258fc3f8ed886753064155c2ae71340507d62",
+          "execution": {
+            "executedInstructions": 1513,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 231,
+              "write4": 33,
+              "read4": 17,
+              "read1": 12
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 24
+          },
+          "calls": {
+            "InitValue": {
+              "calls": 256,
+              "argumentLocations": "R0, R1 (R0 only for ReadyValue)",
+              "otherConventionPoisoned": true,
+              "returnRegister": "R0; full value is zero-extended Byte",
+              "preserved": "R4-R11 and SP",
+              "inputStackAlignment": 8,
+              "maximumObservedStackBytes": 0,
+              "resultsSha256": "5bf130a9ebd882e8575ffe1a733d5ce17f7cc8aa58fac2d44e3969145bc68916"
+            },
+            "SetupValue": {
+              "calls": 256,
+              "argumentLocations": "R0, R1 (R0 only for ReadyValue)",
+              "otherConventionPoisoned": true,
+              "returnRegister": "R0; full value is zero-extended Byte",
+              "preserved": "R4-R11 and SP",
+              "inputStackAlignment": 8,
+              "maximumObservedStackBytes": 0,
+              "resultsSha256": "29b151c9beff97b43b3a50467a0be5d68a2d19b1a5a4fe119a0f2f1548a44abf"
+            },
+            "ReadyValue": {
+              "calls": 256,
+              "argumentLocations": "R0, R1 (R0 only for ReadyValue)",
+              "otherConventionPoisoned": true,
+              "returnRegister": "R0; full value is zero-extended Byte",
+              "preserved": "R4-R11 and SP",
+              "inputStackAlignment": 8,
+              "maximumObservedStackBytes": 0,
+              "resultsSha256": "0b714c927a6a675a35da42f7de0d860be35fb4d0ad20175f2c1ba84e38947cb4"
+            }
+          }
+        }
+      }
+    }
+  }
+}

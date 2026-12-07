@@ -982,3 +982,26 @@ reports/usb-queue-tests.json,docs/USB_QUEUE.md;COMPARISON/README/COMPATIBILITY
 пульс06:30:44UTC, предел14:00UTC(17:00Москва). Платы/Gitremote не трогались.
 Следующий этап: отдельно выяснить представление ^procedural-type и callback
 ABI mikroPascal/FPC; не снимать MP018 без машинных проверок.
+
+## Callback ABI: установленная граница совместимости
+
+Добавлены tests/fixtures/CallbackABI.mpas (ASCII/CRLF) и
+tests/investigate_callback_abi.py. Native ^TFunction — кодовый указатель4байта;
+обычный и ^-вызов работают. Явный порт FPC использует procedural variable
+без лишнего^. Таблица44байта, offsets0/8/16, адреса/copy/nil ивызовы:
+16наблюдений на18сборок совпали. Замена производится только над собственной
+фиксированной пробой, не над пользовательскими файлами/адаптером.
+Первоначальная попытка вызвать native с R0/R1 выявила ошибку предположения:
+листинг показал передачу аргументов через callerstack. Исправлен сам стенд,
+не код функции. В окончательной проверке противоположное соглашение
+намеренно отравлено непригодными адресами: native [SP]/[SP+4],FPC R0/R1.
+13824 машинных входа (3функции×256пар×18сборок) прошли. Проверены полный R0
+результатByte, память, возврат, R4-R11/SP. Это256пар, не все65536 сочетаний.
+Nativecallee stackG0308/M4M7 4;FPCReleaseG030 Init44 Setup52 Ready44,
+M4M7 0. Проба задаёт входнойSP8aligned; общийnativeABI/любойlibraryнеобобщать.
+MP018 остаётся, адаптер/RTL не менялись. Binaryсовместимость с.emcl не
+реализована. Следующее: поддержать bounded source-level callback types при
+полной пересборке отдельно от бинарных bridges, с guard и ARMтестами.
+Отчётcallback-abi-investigation.json passed; docs/CALLBACK_ABI.md,
+COMPATIBILITY/COMPARISON обновлены. Оригиналы/платы/Gitremote не менялись.
+Staging STM32G/tmp/callback-abi-20261207. Срок14:00UTC не продлён.

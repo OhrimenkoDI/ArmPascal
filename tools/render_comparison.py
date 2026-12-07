@@ -568,6 +568,23 @@ def main():
         lines += ['', 'Это не размеры полного драйвера. Инструкции вJSON включаютstartup;',
                   'время на аппаратуре и скорость отдельных процедур не измерялись.',
                   'Методика: [USB_QUEUE.md](../docs/USB_QUEUE.md). Данные: [usb-queue-tests.json](usb-queue-tests.json).']
+    if (ROOT/'reports/callback-abi-investigation.json').exists():
+        callbacks = read('callback-abi-investigation.json')
+        for path, key in [('tests/investigate_callback_abi.py','scriptSha256'),
+                          ('tests/fixtures/CallbackABI.mpas','sourceSha256')]:
+            assert callbacks[key] == hashlib.sha256((ROOT/path).read_bytes()).hexdigest(), 'Callback investigation is stale: '+path
+        lines += ['', '## Исследование callback ABI', '',
+                  'Для трёх USB-подобных сигнатур совпали размер указателя4байта, таблица44байта',
+                  'и16наблюдений адресов/смещений/вызовов на каждойиз18сборок.',
+                  '13824 прямых машинных входа подтвердили различие передачи аргументов:',
+                  'mikroPascal использует стек [SP]/[SP+4], FPC — R0/R1. Результат Byte',
+                  'возвращается через R0; R4–R11 и SP сохранены в этих трёх функциях.',
+                  'Размеров типов недостаточно для бинарной совместимости. Для взаимодействия',
+                  'этих соглашений нужен отдельный переходник. Автоматическая поддержка',
+                  'callback не включена; тест FPC использует явно портированную программу.',
+                  'Закрытые библиотеки и аппаратная работа USB не проверены.',
+                  'Методика: [CALLBACK_ABI.md](../docs/CALLBACK_ABI.md).',
+                  'Данные: [callback-abi-investigation.json](callback-abi-investigation.json).']
     lines+=['','## Воспроизведение и исходные данные','',
             '```bat',
             'python tools\\build_test_emulator.py',
@@ -600,6 +617,7 @@ def main():
             'python tests\\investigate_packed_alignment.py',
             'python tests\\run_operators.py',
             'python tests\\run_usb_queue.py',
+            'python tests\\investigate_callback_abi.py',
             'python tools\\render_comparison.py',
             '```','',
             '- [Все CPU, размеры и вычислительные измерения](target-comparison.json)',

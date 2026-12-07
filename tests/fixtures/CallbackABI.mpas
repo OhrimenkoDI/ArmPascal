@@ -1,0 +1,65 @@
+program CallbackABI;
+type
+  TPDword = ^dword;
+  TInit = function(p : ^byte; n : byte) : byte;
+  TSetup = function(p : ^byte; req : ^byte) : byte;
+  TReady = function(p : ^byte) : byte;
+  TCallbacks = record
+    Init : ^TInit;
+    DeInit : ^TInit;
+    Setup : ^TSetup;
+    EP0TxSent : dword;
+    EP0RxReady : ^TReady;
+    DataIn, DataOut, SOF, IsoINIncomplete, IsoOUTIncomplete, GetCfgDesc : dword;
+  end;
+var
+  Callbacks : TCallbacks;
+  CopyInit : ^TInit;
+  Cell, RequestCell : byte;
+  Raw : ^dword;
+  Results : array[0..16] of dword;
+
+function InitValue(p : ^byte; n : byte) : byte;
+begin p^ := p^ xor n; result := p^; end;
+
+function SetupValue(p : ^byte; req : ^byte) : byte;
+begin result := p^ + req^; end;
+
+function ReadyValue(p : ^byte) : byte;
+begin result := p^; end;
+
+begin
+  Callbacks.Init := @InitValue;
+  Callbacks.DeInit := @InitValue;
+  Callbacks.Setup := @SetupValue;
+  Callbacks.EP0RxReady := @ReadyValue;
+  CopyInit := Callbacks.Init;
+  Results[0] := SizeOf(CopyInit);
+  Results[1] := SizeOf(Callbacks);
+  Results[2] := dword(@Callbacks.Init)-dword(@Callbacks);
+  Results[3] := dword(@Callbacks.Setup)-dword(@Callbacks);
+  Results[4] := dword(@Callbacks.EP0RxReady)-dword(@Callbacks);
+  Raw := TPDword(@Callbacks);
+  Results[5] := 0;
+  if Raw^ = dword(@InitValue) then Results[5] := 1;
+  Raw := TPDword(@Callbacks.Setup);
+  Results[6] := 0;
+  if Raw^ = dword(@SetupValue) then Results[6] := 1;
+  Raw := TPDword(@Callbacks.EP0RxReady);
+  Results[7] := 0;
+  if Raw^ = dword(@ReadyValue) then Results[7] := 1;
+  Cell := 10; RequestCell := 7;
+  Results[8] := InitValue(@Cell,3);
+  Results[9] := SetupValue(@Cell,@RequestCell);
+  Results[10] := ReadyValue(@Cell);
+  Cell := 10;
+  Results[11] := Callbacks.Init(@Cell,255);
+  Results[12] := Callbacks.Setup(@Cell,@RequestCell);
+  Results[13] := Callbacks.EP0RxReady(@Cell);
+  Results[14] := CopyInit^(@Cell,128);
+  CopyInit := nil;
+  Raw := TPDword(@CopyInit);
+  Results[15] := Raw^;
+  Results[16] := 0x600D0057;
+  while true do;
+end.
