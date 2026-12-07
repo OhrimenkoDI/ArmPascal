@@ -65,3 +65,9 @@ python tests/run_runtime_libraries.py
 python tests/run_compat.py
 python tools/render_comparison.py
 ```
+
+## Следующий завершённый этап: внешний NVIC API
+
+Добавлена собственная библиотека `nvic-f401`, проверенная на ARM и аппаратуре.
+Исторические ограничения выше уточняет [текущий контракт](NVIC_F401.md).
+Системные исключения и SysTick остаются отдельным этапом.

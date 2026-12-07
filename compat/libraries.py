@@ -5,7 +5,7 @@ from .callback_project import Module
 from .scoped_aliases import declared_names
 
 ROOT=Path(__file__).resolve().parents[1]
-LIBRARY_IDS=('gpio-f401',)
+LIBRARY_IDS=('gpio-f401','nvic-f401')
 
 
 @dataclass(frozen=True)
@@ -24,7 +24,14 @@ def resolve_libraries(ids=(),target=None):
         if name in seen:raise ValueError('LIB001: Duplicate runtime library selection: '+name)
         seen.add(name)
         if target not in ('STM32F401CC','STM32F401RC','STM32F401RE'):
-            raise ValueError('LIB001: gpio-f401 requires an explicit STM32F401CC/RC/RE target')
+            raise ValueError('LIB001: '+name+' requires an explicit STM32F401CC/RC/RE target')
+        if name=='nvic-f401':
+            from .interrupts import vector_table
+            names={r['legacyName'].lower() for r in vector_table(target) if r['vectorIndex']>=16 and r['stHandler']!='0'}
+            names.update(('nvic_intenable','nvic_intdisable'))
+            result.append(RuntimeLibrary(name,'MikroNVICF401',ROOT/'libraries/stm32/MikroNVICF401.pas',frozenset(names),
+                'F401 valid external vector indices only; checked IVT-16, write-one ISER/ICER, DSB/ISB after disable; invalid/system/reserved values Halt(206) before NVIC access'))
+            continue
         names={'gpio_digital_input','gpio_digital_output','gpioa_base','gpiob_base','gpioc_base'}
         names.update('_gpio_pinmask_'+str(i) for i in range(16))
         names.update(('_gpio_pinmask_low','_gpio_pinmask_high','_gpio_pinmask_all'))

@@ -1088,6 +1088,17 @@ def main():
         a,b=physical['cases'];lines += [f"| hardware NVIC | {a['flashBytes']} / {a['staticRamBytes']} | {b['flashBytes']} / {b['staticRamBytes']} |", '',
             'Предыдущие сравниваемые BIN не изменились. Числа регрессионного отчёта относятся к записям хешей, включая повторные ссылки на один образ.',
             '[Контракт и оставшиеся блокеры](../docs/INTERRUPTS.md), [регрессии](interrupt-regressions.json), [аппаратура](hardware-f401-interrupt-tests.json).']
+    if (ROOT/'reports/nvic-tests.json').exists():
+        nvic=read('nvic-tests.json');hw=read('hardware-f401-nvic-tests.json','passed on physical F401')
+        for report in (nvic,hw):
+            for name,digest in report['sourceHashes'].items():
+                assert digest==hashlib.sha256((ROOT/name).read_bytes()).hexdigest(),'NVIC report is stale: '+name
+        lines += ['', '## Собственный NVIC API F401', '',
+            f"{nvic['summary']['images']} ARM-образов / {nvic['summary']['cases']} случаев: все 56 внешних векторов, включение/отключение, reserved и ошибочные значения.",
+            'Проверены точные word-store в ISER/ICER, IVT-16 и барьеры отключения. Три повреждения ARM-инструкции обнаружены наблюдателем.',
+            f"На плате: {hw['summary']['scenarios']} сценария / {hw['summary']['checkedValues']} совпавших значений, включая pending отключённого IRQ.",
+            'Аппаратная проба использует TIM2/TIM3 через software pending; периферийные таймеры, GPIO и скорость не проверялись.',
+            '[Контракт и ограничения](../docs/NVIC_F401.md), [ARM](nvic-tests.json), [плата](hardware-f401-nvic-tests.json).']
     lines+=['','## Воспроизведение и исходные данные','',
             '```bat',
             'python tools\\build_test_emulator.py',

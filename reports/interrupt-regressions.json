@@ -217,7 +217,7 @@
       "script": "run_runtime_libraries.py",
       "arguments": [],
       "rerun": true,
-      "reportSha256": "94e8ef444e75ad1ff0352e3e2dba1a6e0749a0a38978e19beaf1183c3676640e",
+      "reportSha256": "43fb59dc5a1296ee65f12fdc120ce1454d9d01cb49165ad61527eaa28a917377",
       "baselineImageHashEntriesMatched": 12,
       "status": "passed"
     },
@@ -297,7 +297,7 @@
       "status": "passed production ISR on physical F401"
     }
   ],
-  "resumedUtc": "2026-12-07T17:52:29.769957+00:00",
+  "resumedUtc": "2026-12-07T18:03:56.264146+00:00",
   "sourceHashes": {
     "tests/refresh_interrupt_regressions.py": "60fe521f0d9e6a27b8bf3a5dd0808c7917ddb94581095a356b784f3a1d18f7ac"
   },
@@ -486,6 +486,18 @@
       "report": "variant-string-tests.json",
       "beforeSha256": "df648d36f6e1232ea0fe2b599a314bac1727da41a02eb771658a53ff8b68024f",
       "afterSha256": "ef8e69740b6f49d67c076cf02e8df80a19fcce3a80270c0424a5e3cd5d6e7700",
+      "fingerprintsUpdated": 0
+    },
+    {
+      "report": "owned-library-project-attempts.json",
+      "beforeSha256": "d9590da722be5d8672a2fb5ddd788cfd653d50b63a332724837450aed312714d",
+      "afterSha256": "e2e277bd964aa74fef89629af8c0523cc0e422530bf58c576703e15d3b1bd1d9",
+      "fingerprintsUpdated": 0
+    },
+    {
+      "report": "runtime-library-tests.json",
+      "beforeSha256": "1ee5e45ceba6d02bc397b7c10559589872772b08fcd33b5464e3be72d9b70b17",
+      "afterSha256": "43fb59dc5a1296ee65f12fdc120ce1454d9d01cb49165ad61527eaa28a917377",
       "fingerprintsUpdated": 0
     }
   ],

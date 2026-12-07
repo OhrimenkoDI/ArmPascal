@@ -113,3 +113,9 @@ python tests/run_corpus.py
 [аппаратура](../reports/hardware-f401-interrupt-tests.json),
 [регрессии](../reports/interrupt-regressions.json),
 [попытки полных F401](../reports/owned-library-project-attempts.json).
+
+## Следующий завершённый этап: внешний NVIC API
+
+Добавлена собственная библиотека `nvic-f401`, проверенная на ARM и аппаратуре.
+Исторические ограничения выше уточняет [текущий контракт](NVIC_F401.md).
+Системные исключения и SysTick остаются отдельным этапом.
