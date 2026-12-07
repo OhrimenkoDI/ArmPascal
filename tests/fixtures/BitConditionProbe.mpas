@@ -1,0 +1,56 @@
+program NativeBitProbe;
+const States:array[0..2]of byte=(0,100,3);
+var InputBit:sbit at GPIOA_IDR.B1;OutputBit:sbit at GPIOA_ODR.B2;
+Results:array[0..176]of dword;Phase:dword;
+ProbeState,OutputValue:byte;StateIndex,BaseIndex,Counter:word;
+procedure SetPhase(Value:dword);begin Phase:=Value;end;
+procedure RunCases;
+begin
+SetPhase(BaseIndex+0+1);if (ProbeState=0) and (InputBit=0) then Results[BaseIndex+0]:=1 else Results[BaseIndex+0]:=0;
+SetPhase(BaseIndex+1+1);if (ProbeState=0) or (InputBit=1) then Results[BaseIndex+1]:=1 else Results[BaseIndex+1]:=0;
+SetPhase(BaseIndex+2+1);if (InputBit=0) and (ProbeState=100) then Results[BaseIndex+2]:=1 else Results[BaseIndex+2]:=0;
+SetPhase(BaseIndex+3+1);if (InputBit=1) or (ProbeState=100) then Results[BaseIndex+3]:=1 else Results[BaseIndex+3]:=0;
+SetPhase(BaseIndex+4+1);if (InputBit=0) and (InputBit=1) then Results[BaseIndex+4]:=1 else Results[BaseIndex+4]:=0;
+SetPhase(BaseIndex+5+1);if (InputBit=1) and (InputBit=0) then Results[BaseIndex+5]:=1 else Results[BaseIndex+5]:=0;
+SetPhase(BaseIndex+6+1);if (InputBit=0) or (InputBit=1) then Results[BaseIndex+6]:=1 else Results[BaseIndex+6]:=0;
+SetPhase(BaseIndex+7+1);if (InputBit=1) or (InputBit=0) then Results[BaseIndex+7]:=1 else Results[BaseIndex+7]:=0;
+SetPhase(BaseIndex+8+1);if (InputBit=0) xor (OutputBit=1) then Results[BaseIndex+8]:=1 else Results[BaseIndex+8]:=0;
+SetPhase(BaseIndex+9+1);if (OutputBit=0) xor (InputBit=1) then Results[BaseIndex+9]:=1 else Results[BaseIndex+9]:=0;
+SetPhase(BaseIndex+10+1);if (InputBit=0) and (OutputBit=1) then Results[BaseIndex+10]:=1 else Results[BaseIndex+10]:=0;
+SetPhase(BaseIndex+11+1);if (OutputBit=0) and (InputBit=1) then Results[BaseIndex+11]:=1 else Results[BaseIndex+11]:=0;
+SetPhase(BaseIndex+12+1);if (InputBit=0) or (OutputBit=1) then Results[BaseIndex+12]:=1 else Results[BaseIndex+12]:=0;
+SetPhase(BaseIndex+13+1);if (OutputBit=0) or (InputBit=1) then Results[BaseIndex+13]:=1 else Results[BaseIndex+13]:=0;
+SetPhase(BaseIndex+14+1);if (InputBit=0) and (OutputBit=1) and (InputBit=0) and ((ProbeState=0) or (ProbeState=100)) then Results[BaseIndex+14]:=1 else Results[BaseIndex+14]:=0;
+SetPhase(BaseIndex+15+1);if ((InputBit=1) or (OutputBit=0)) and ((InputBit=0) or (ProbeState=100)) then Results[BaseIndex+15]:=1 else Results[BaseIndex+15]:=0;
+SetPhase(BaseIndex+16+1);if (InputBit=0) or (OutputBit=1) and (InputBit=1) then Results[BaseIndex+16]:=1 else Results[BaseIndex+16]:=0;
+SetPhase(BaseIndex+17+1);if ((ProbeState=0) and (ProbeState=100)) or (InputBit=0) then Results[BaseIndex+17]:=1 else Results[BaseIndex+17]:=0;
+SetPhase(BaseIndex+18+1);if ((ProbeState=0) or (ProbeState=100)) and (InputBit=1) then Results[BaseIndex+18]:=1 else Results[BaseIndex+18]:=0;
+SetPhase(BaseIndex+19+1);if (ProbeState.0=0) and (InputBit=0) then Results[BaseIndex+19]:=1 else Results[BaseIndex+19]:=0;
+SetPhase(BaseIndex+20+1);if (InputBit=1) or (ProbeState.1=1) then Results[BaseIndex+20]:=1 else Results[BaseIndex+20]:=0;
+SetPhase(BaseIndex+21+1);if (0=1) and (InputBit=0) then Results[BaseIndex+21]:=1 else Results[BaseIndex+21]:=0;
+SetPhase(BaseIndex+22+1);if (0=0) and (InputBit=0) then Results[BaseIndex+22]:=1 else Results[BaseIndex+22]:=0;
+SetPhase(BaseIndex+23+1);if (0=1) or (InputBit=0) then Results[BaseIndex+23]:=1 else Results[BaseIndex+23]:=0;
+SetPhase(BaseIndex+24+1);if (0=0) or (InputBit=0) then Results[BaseIndex+24]:=1 else Results[BaseIndex+24]:=0;
+SetPhase(BaseIndex+25+1);if (InputBit=0) and (0=1) then Results[BaseIndex+25]:=1 else Results[BaseIndex+25]:=0;
+SetPhase(BaseIndex+26+1);if (InputBit=0) and (0=0) then Results[BaseIndex+26]:=1 else Results[BaseIndex+26]:=0;
+SetPhase(BaseIndex+27+1);if (InputBit=0) or (0=1) then Results[BaseIndex+27]:=1 else Results[BaseIndex+27]:=0;
+SetPhase(BaseIndex+28+1);if (InputBit=0) or (0=0) then Results[BaseIndex+28]:=1 else Results[BaseIndex+28]:=0;
+end;
+begin
+BaseIndex:=0;StateIndex:=0;
+while StateIndex<3 do begin
+  ProbeState:=States[StateIndex];OutputValue:=0;
+  while OutputValue<2 do begin
+    SetPhase(900);OutputBit:=OutputValue;RunCases;
+    BaseIndex:=BaseIndex+29;Inc(OutputValue);
+  end;
+  Inc(StateIndex);
+end;
+SetPhase(901);Counter:=0;
+while (Counter<2) and (InputBit=1) do Inc(Counter);
+Results[174]:=Counter;
+SetPhase(902);Counter:=0;
+repeat Inc(Counter);until (Counter>=2) or (InputBit=0);
+Results[175]:=Counter;
+Results[176]:=$600D0076;while true do;
+end.

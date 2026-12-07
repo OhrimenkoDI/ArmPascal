@@ -18,6 +18,7 @@ class Expr:
     bits: bool = False
     constant: int | None = None
     origin: str | None = None
+    canonical: bool = False
 
 
 def lower_sbits(tokens,path,target,project=None,record_members=()):
@@ -109,13 +110,13 @@ def lower_sbits(tokens,path,target,project=None,record_members=()):
             if key=='(':
                 value=expression(1)
                 if cursor>=last or keys[cursor]!=')':fail(i,'Unbalanced sbit expression')
-                cursor+=1;return Expr('('+value.code+')',value.kind,value.bits,value.constant,value.origin)
+                cursor+=1;return Expr('('+value.code+')',value.kind,value.bits,value.constant,value.origin,value.canonical)
             if key=='not':
                 value=atom()
                 if value.kind=='bit':return Expr('('+value.code+' xor 1)','bit',True)
                 if value.bits and value.kind=='u8':
                     return Expr('((not System.LongWord('+value.code+')) and 255)','u8',True)
-                if value.kind=='bool' and value.bits:return Expr('(not '+value.code+')','bool',True)
+                if value.kind=='bool' and value.bits:return Expr('(not '+value.code+')','bool',True,canonical=value.canonical)
                 fail(i,'NOT supports a sbit, a Byte-cast sbit or a Boolean comparison only')
             if i in ram:
                 cursor+=2;return Expr(ram_read(i),'bit',True)
@@ -155,7 +156,16 @@ def lower_sbits(tokens,path,target,project=None,record_members=()):
                 if left.kind in ('i16','i32','shift16','shift32','acc16','acc32') or right.kind in ('i16','i32','shift16','shift32','acc16','acc32'):
                     fail(i,'Signed sbit operations require self := (self shl 1) or bit')
                 if left.kind=='bool' or right.kind=='bool':
-                    fail(i,'Boolean combinations need a verified short-circuit evaluation policy')
+                    # Restrict to predicates built by this parser. Raw legacy
+                    # Boolean storage may contain noncanonical bit patterns.
+                    if op not in ('and','or','xor') or not (left.canonical and right.canonical):
+                        fail(i,'Boolean bit conditions require AND/OR/XOR of explicit comparisons; raw Boolean storage is not verified')
+                    # Integer operands force eager evaluation without changing
+                    # the surrounding FPC Boolean evaluation directive. ARM
+                    # probes verify left-to-right MMIO reads in both profiles.
+                    left=Expr('((System.LongWord('+left.code+') '+op+' System.LongWord('+right.code+')) <> 0)',
+                              'bool',left.bits or right.bits,canonical=True)
+                    continue
                 if op in ('=','<>','<','>','<=','>='):kind='bool'
                 elif op=='+':
                     # Preserve only the measured bit+bit operation; no inferred
@@ -165,7 +175,7 @@ def lower_sbits(tokens,path,target,project=None,record_members=()):
                 else:
                     if left.kind!='bit' or right.kind!='bit':fail(i,'Only bitwise operations between bits are verified')
                     kind='u32'
-                left=Expr('('+left.code+' '+op+' '+right.code+')',kind,left.bits or right.bits)
+                left=Expr('('+left.code+' '+op+' '+right.code+')',kind,left.bits or right.bits,canonical=kind=='bool')
             return left
         value=expression(1)
         if cursor!=last:fail(cursor,'Unsupported call, selector or operator in sbit expression')

@@ -1877,11 +1877,9 @@
                 "MP006": 7,
                 "MP001": 13
               },
-              "frontend": "rejected",
-              "code": "MP022",
-              "line": 126,
-              "column": 15,
-              "diagnostic": "<snapshot>\\uHX711.mpas(126,15) Error: MP022: Boolean combinations need a verified short-circuit evaluation policy"
+              "frontend": "accepted",
+              "module": "uHX711",
+              "kind": "unit"
             },
             {
               "path": "uTim1Ext.mpas",
@@ -2064,10 +2062,10 @@
             "MP006": 30
           },
           "sourceModules": 12,
-          "frontendAccepted": 5,
+          "frontendAccepted": 6,
           "firstDiagnosticCounts": {
             "MP004": 2,
-            "MP022": 5
+            "MP022": 4
           }
         }
       ],

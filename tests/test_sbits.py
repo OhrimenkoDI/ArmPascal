@@ -24,13 +24,26 @@ class SBitLoweringTests(unittest.TestCase):
 
     def test_unsupported_contexts_rejected(self):
         for body in ['Key:=1;','Inc(Led);','Sink(Led);','X:=SizeOf(Led);','for Led:=0 to 1 do X:=0;',
-            'for X:=Key to 1 do Led:=0;','if Key then Led:=1;','if (Key=0) and (Led=1) then X:=1;',
+            'for X:=Key to 1 do Led:=0;','if Key then Led:=1;','if (Key=0) and X then X:=1;',
             'X:=not (Key or Led);','Led:=not X;','X:=Key+X;','X:=Key*Led;','X:=Key shl 1;',
             'X:=Foo(Key);','Led:=Foo();','Led:=-1;','X:=not word(Key);','X:=@Led;',
             'X:=Led[0];','case Key of 0:X:=1;end;','A[Foo()]:=Key;','X:=Key=1;',
             'Led:=2;','Led:=($FFFFFFFF);','Led:=byte(255);']:
             with self.subTest(body=body),self.assertRaises(CompatibilityError) as c:
                 convert(body,'var Led:sbit at GPIOA_ODR.2;Key:sbit at GPIOA_IDR.B1;X:dword;A:array[0..3]of dword;')
+            self.assertEqual(c.exception.code,'MP022')
+
+    def test_eager_predicates_and_raw_boolean_guard(self):
+        code,_=convert('if ((Key=0) and (Led=1)) or (Key=1) then X:=1;',
+            'var Led:sbit at GPIOA_ODR.2;Key:sbit at GPIOA_IDR.B1;X:dword;')
+        self.assertIn('System.LongWord',code);self.assertEqual(code.count('<> 0'),2)
+        self.assertNotIn('{$B+',code)
+        for expression in ['(Key=0) and Flag','Flag or (Key=0)',
+                           '(Key=0) = (Led=1)','(Key=0) + (Led=1)',
+                           '(Key=0) and Flag()','(Key=0) and true']:
+            with self.subTest(expression=expression),self.assertRaises(CompatibilityError) as c:
+                convert('if '+expression+' then X:=1;',
+                    'var Led:sbit at GPIOA_ODR.2;Key:sbit at GPIOA_IDR.B1;X:dword;Flag:boolean;')
             self.assertEqual(c.exception.code,'MP022')
 
     def test_scalar_write_and_side_effect_free_array(self):

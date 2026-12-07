@@ -936,11 +936,11 @@ def main():
         for name,digest in ram['sourceHashes'].items():
             assert digest==hashlib.sha256((ROOT/name).read_bytes()).hexdigest(), 'RAM bit report is stale: '+name
         assert ram['fpcSha256']==hashlib.sha256((ROOT/'fpc-arm/source/compiler/ppcrossarm.exe').read_bytes()).hexdigest()
-        lines += ['', '## Биты переменных RAM: текущий этап', '',
+        lines += ['', '## Биты переменных RAM', '',
                   'Byte/Word/DWord/Integer/LongInt уровня модуля, .N/.BN, чтение/запись и GPIO-взаимодействие.',
                   '48 сравнительных ARM-образов, 12 048 значений; SRAM bit-band F401 сохранён.',
                   '192 отрицательных исполнения и 12 отказов неподходящего CPU. Общий набор170 тестов.',
-                  'Текущая матрица75/231, GozStend5/12: два ранее пропущенных числовых селектора теперь явно отклоняются.',
+                  'На этапе RAM матрица75/231, GozStend5/12: два ранее пропущенных числовых селектора теперь явно отклоняются.',
                   'uHX711 продвинулся до Boolean-условия:126. Полная программа F401 не собрана.',
                   'Функции RAM/GPIO пока существенно дороже native; это очередной этап оптимизации.',
                   'Локальные биты/VAR/импортированные переменные/элементы массивов не включены.',
@@ -948,6 +948,17 @@ def main():
                   'Данные: [ram-bit-tests.json](ram-bit-tests.json).',
                   'Native VAR Integer: чтение бита15 после записи вызывает ошибку линковки G030; это отдельный дефект.',
                   'Исследование библиотек теперь опирается также на сохранённые [листинги проектов](../docs/LISTING_LIBRARY_NOTES.md).']
+    if (ROOT/'reports/bit-condition-tests.json').exists():
+        conditions=read('bit-condition-tests.json')
+        for name,digest in conditions['sourceHashes'].items():
+            assert digest==hashlib.sha256((ROOT/name).read_bytes()).hexdigest(), 'Bit condition report is stale: '+name
+        assert conditions['fpcSha256']==hashlib.sha256((ROOT/'fpc-arm/source/compiler/ppcrossarm.exe').read_bytes()).hexdigest()
+        lines += ['', '## Составные условия с GPIO/RAM-битами', '',
+                  'AND/OR/XOR явных сравнений: полное вычисление, порядок и число чтений GPIO.',
+                  '72 ARM-образа: 60 основных program/unit (native default/O4+SSA/O5+SSA, FPC D/R) и12 NOT-контролей.',
+                  '12 672 значения, 20 304 GPIO-события; результаты проверяет независимая модель.',
+                  'Глобальный режим Boolean не изменён; raw Boolean-переменные и вызовы ещё не поддержаны.',
+                  'Данные и размеры: [BIT_CONDITIONS.md](../docs/BIT_CONDITIONS.md), [bit-condition-tests.json](bit-condition-tests.json).']
     lines+=['','## Воспроизведение и исходные данные','',
             '```bat',
             'python tools\\build_test_emulator.py',
@@ -1002,6 +1013,7 @@ def main():
             'python tests\\run_sbits.py',
             'python tests\\run_sbit_shift.py',
             'python tests\\run_ram_bits.py',
+            'python tests\\run_bit_conditions.py',
             'python tests\\investigate_ram_parameter.py',
             'python tools\\render_comparison.py',
             '```','',
