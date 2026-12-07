@@ -879,6 +879,21 @@ def main():
         lines += ['', 'Числа относятся к целой пробе порта A со startup, проверками аргументов и сбором результатов.',
                   'Это не чистая скорость операции; аппаратных проверок и проверки конкурентного доступа не было.',
                   'Контракт: [GPIO_LAYER.md](../docs/GPIO_LAYER.md). Данные: [gpio-layer-tests.json](gpio-layer-tests.json).']
+    if (ROOT/'reports/sbit-binding-tests.json').exists():
+        binding=read('sbit-binding-tests.json')
+        for name,digest in binding['sourceHashes'].items():
+            assert digest==hashlib.sha256((ROOT/name).read_bytes()).hexdigest(), 'sbit binding report is stale: '+name
+        assert binding['fpcSha256']==hashlib.sha256((ROOT/'fpc-arm/source/compiler/ppcrossarm.exe').read_bytes()).hexdigest()
+        assert binding['baselineSha256']==hashlib.sha256((ROOT/'reports/bit-investigation.json').read_bytes()).hexdigest()
+        assert binding['corpusMatrixSha256']==hashlib.sha256((ROOT/'reports/corpus-matrix.json').read_bytes()).hexdigest()
+        lines += ['', '## Области видимости и привязка объявлений sbit', '',
+                  'В копиях восьми проектов: 45 модулей-конфигураций со sbit, пять модулей / 13 объявлений привязаны.',
+                  'Включены семь алиасов uHX711 и три uADXL345Soft. Остальные 40 модулей сохраняют явные пробелы.',
+                  'Это анализ деклараций, не перевод выражений и не сборка старого проекта.',
+                  '12 ARM-проб helper-вызовов: 540 значений и 978 упорядоченных событий MMIO совпали с native.',
+                  'Пять групп scope-тестов; общий набор 158 тестов. Аппаратных проверок нет.',
+                  'Контракт и размеры: [SBIT_BINDINGS.md](../docs/SBIT_BINDINGS.md).',
+                  'Данные: [sbit-binding-tests.json](sbit-binding-tests.json).']
     lines+=['','## Воспроизведение и исходные данные','',
             '```bat',
             'python tools\\build_test_emulator.py',
@@ -929,6 +944,7 @@ def main():
             'python tests\\run_soft_rounding_control.py',
             'python tests\\investigate_bits.py',
             'python tests\\run_gpio.py',
+            'python tests\\run_sbit_bindings.py',
             'python tools\\render_comparison.py',
             '```','',
             '- [Все CPU, размеры и вычислительные измерения](target-comparison.json)',
