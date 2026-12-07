@@ -824,10 +824,10 @@
                 "MP004": 4
               },
               "frontend": "rejected",
-              "code": "MP003",
+              "code": "MP022",
               "line": 39,
-              "column": 15,
-              "diagnostic": "<snapshot>\\Timer\\uSSI.mpas(39,15) Error: MP003: sbit register access is not implemented"
+              "column": 23,
+              "diagnostic": "<snapshot>\\Timer\\uSSI.mpas(39,23) Error: MP022: GPIO001: Register is outside the verified GPIO A/B set"
             },
             {
               "path": "Timer/uTimers.mpas",
@@ -1026,10 +1026,10 @@
                 "MP006": 5
               },
               "frontend": "rejected",
-              "code": "MP003",
+              "code": "MP022",
               "line": 29,
-              "column": 14,
-              "diagnostic": "<snapshot>\\uMainCycle.mpas(29,14) Error: MP003: sbit register access is not implemented"
+              "column": 22,
+              "diagnostic": "<snapshot>\\uMainCycle.mpas(29,22) Error: MP022: GPIO001: Register is outside the verified GPIO A/B set"
             },
             {
               "path": "uPerf.mpas",
@@ -1060,10 +1060,10 @@
                 "MP006": 137
               },
               "frontend": "rejected",
-              "code": "MP003",
+              "code": "MP022",
               "line": 20,
-              "column": 19,
-              "diagnostic": "<snapshot>\\uPerf.mpas(20,19) Error: MP003: sbit register access is not implemented"
+              "column": 27,
+              "diagnostic": "<snapshot>\\uPerf.mpas(20,27) Error: MP022: GPIO001: Register is outside the verified GPIO A/B set"
             },
             {
               "path": "uTranslate.mpas",
@@ -1128,10 +1128,10 @@
                 "MP004": 8
               },
               "frontend": "rejected",
-              "code": "MP003",
+              "code": "MP022",
               "line": 34,
-              "column": 8,
-              "diagnostic": "<snapshot>\\VarConst\\uEEPROM.mpas(34,8) Error: MP003: sbit register access is not implemented"
+              "column": 16,
+              "diagnostic": "<snapshot>\\VarConst\\uEEPROM.mpas(34,16) Error: MP022: GPIO001: Register is outside the verified GPIO A/B set"
             },
             {
               "path": "VarConst/uMainConst.mpas",
@@ -1292,7 +1292,7 @@
           "firstDiagnosticCounts": {
             "MP016": 14,
             "MP007": 2,
-            "MP003": 4,
+            "MP022": 4,
             "MP004": 2,
             "MP001": 1
           }
@@ -1372,10 +1372,10 @@
                 "MP006": 1
               },
               "frontend": "rejected",
-              "code": "MP003",
+              "code": "MP022",
               "line": 14,
-              "column": 12,
-              "diagnostic": "<snapshot>\\ServoEEPROM.mpas(14,12) Error: MP003: sbit register access is not implemented"
+              "column": 20,
+              "diagnostic": "<snapshot>\\ServoEEPROM.mpas(14,20) Error: MP022: GPIO001: Register is outside the verified GPIO A/B set"
             },
             {
               "path": "uCLI6.mpas",
@@ -1550,10 +1550,10 @@
                 "MP004": 8
               },
               "frontend": "rejected",
-              "code": "MP003",
-              "line": 28,
-              "column": 10,
-              "diagnostic": "<snapshot>\\uTim3DMA401.mpas(28,10) Error: MP003: sbit register access is not implemented"
+              "code": "MP004",
+              "line": 96,
+              "column": 25,
+              "diagnostic": "<snapshot>\\uTim3DMA401.mpas(96,25) Error: MP004: Interrupt vector binding is not implemented"
             },
             {
               "path": "uUSBOTGCDC401.mpas",
@@ -1613,9 +1613,10 @@
           "sourceModules": 8,
           "frontendAccepted": 3,
           "firstDiagnosticCounts": {
-            "MP003": 2,
+            "MP022": 1,
             "MP009": 1,
             "MP016": 1,
+            "MP004": 1,
             "MP018": 1
           }
         }
@@ -1845,10 +1846,10 @@
                 "MP006": 3
               },
               "frontend": "rejected",
-              "code": "MP003",
-              "line": 244,
-              "column": 10,
-              "diagnostic": "<snapshot>\\uADXL345Soft.mpas(244,10) Error: MP003: sbit register access is not implemented"
+              "code": "MP022",
+              "line": 278,
+              "column": 16,
+              "diagnostic": "<snapshot>\\uADXL345Soft.mpas(278,16) Error: MP022: sbit expression requires an unambiguous directly declared Byte/Word/DWord/Boolean scalar"
             },
             {
               "path": "uHX711.mpas",
@@ -1878,10 +1879,10 @@
                 "MP001": 13
               },
               "frontend": "rejected",
-              "code": "MP003",
-              "line": 10,
-              "column": 12,
-              "diagnostic": "<snapshot>\\uHX711.mpas(10,12) Error: MP003: sbit register access is not implemented"
+              "code": "MP022",
+              "line": 91,
+              "column": 22,
+              "diagnostic": "<snapshot>\\uHX711.mpas(91,22) Error: MP022: sbit expression requires an unambiguous directly declared Byte/Word/DWord/Boolean scalar"
             },
             {
               "path": "uTim1Ext.mpas",
@@ -1938,10 +1939,10 @@
                 "MP004": 8
               },
               "frontend": "rejected",
-              "code": "MP003",
-              "line": 28,
-              "column": 10,
-              "diagnostic": "<snapshot>\\uTim3DMA401.mpas(28,10) Error: MP003: sbit register access is not implemented"
+              "code": "MP004",
+              "line": 96,
+              "column": 25,
+              "diagnostic": "<snapshot>\\uTim3DMA401.mpas(96,25) Error: MP004: Interrupt vector binding is not implemented"
             },
             {
               "path": "uTimer401.mpas",
@@ -2034,10 +2035,10 @@
                 "MP004": 6
               },
               "frontend": "rejected",
-              "code": "MP003",
+              "code": "MP022",
               "line": 13,
-              "column": 12,
-              "diagnostic": "<snapshot>\\uUSART1DMA2p401.mpas(13,12) Error: MP003: sbit register access is not implemented"
+              "column": 20,
+              "diagnostic": "<snapshot>\\uUSART1DMA2p401.mpas(13,20) Error: MP022: GPIO001: Register is outside the verified GPIO A/B set"
             }
           ],
           "predefinedFlags": [
@@ -2066,8 +2067,8 @@
           "sourceModules": 12,
           "frontendAccepted": 5,
           "firstDiagnosticCounts": {
-            "MP004": 3,
-            "MP003": 4
+            "MP004": 4,
+            "MP022": 3
           }
         }
       ],
@@ -2835,10 +2836,10 @@
                 "MP006": 2
               },
               "frontend": "rejected",
-              "code": "MP003",
+              "code": "MP022",
               "line": 6,
-              "column": 14,
-              "diagnostic": "<snapshot>\\Timer\\uPWM.mpas(6,14) Error: MP003: sbit register access is not implemented"
+              "column": 22,
+              "diagnostic": "<snapshot>\\Timer\\uPWM.mpas(6,22) Error: MP022: GPIO001: Register is outside the verified GPIO A/B set"
             },
             {
               "path": "Timer/uTimers.mpas",
@@ -2869,10 +2870,10 @@
                 "MP006": 3
               },
               "frontend": "rejected",
-              "code": "MP003",
-              "line": 7,
-              "column": 13,
-              "diagnostic": "<snapshot>\\Timer\\uTimers.mpas(7,13) Error: MP003: sbit register access is not implemented"
+              "code": "MP022",
+              "line": 9,
+              "column": 21,
+              "diagnostic": "<snapshot>\\Timer\\uTimers.mpas(9,21) Error: MP022: GPIO001: Register is outside the verified GPIO A/B set"
             },
             {
               "path": "Timer/uTiming.mpas",
@@ -3006,10 +3007,10 @@
                 "MP006": 228
               },
               "frontend": "rejected",
-              "code": "MP003",
-              "line": 14,
-              "column": 13,
-              "diagnostic": "<snapshot>\\uPerf.mpas(14,13) Error: MP003: sbit register access is not implemented"
+              "code": "MP022",
+              "line": 21,
+              "column": 26,
+              "diagnostic": "<snapshot>\\uPerf.mpas(21,26) Error: MP022: GPIO001: Register is outside the verified GPIO A/B set"
             },
             {
               "path": "uTranslate.mpas",
@@ -3074,10 +3075,10 @@
                 "MP004": 8
               },
               "frontend": "rejected",
-              "code": "MP003",
+              "code": "MP022",
               "line": 40,
-              "column": 8,
-              "diagnostic": "<snapshot>\\VarConst\\uEEPROM.mpas(40,8) Error: MP003: sbit register access is not implemented"
+              "column": 16,
+              "diagnostic": "<snapshot>\\VarConst\\uEEPROM.mpas(40,16) Error: MP022: GPIO001: Register is outside the verified GPIO A/B set"
             },
             {
               "path": "VarConst/uMainConst.mpas",
@@ -3170,10 +3171,10 @@
                 "MP003": 4
               },
               "frontend": "rejected",
-              "code": "MP006",
-              "line": 256,
-              "column": 25,
-              "diagnostic": "<snapshot>\\VarConst\\uMainVar.mpas(256,25) Error: MP006: Fixed-address placement requires the target memory profile"
+              "code": "MP022",
+              "line": 284,
+              "column": 31,
+              "diagnostic": "<snapshot>\\VarConst\\uMainVar.mpas(284,31) Error: MP022: GPIO001: Register is outside the verified GPIO A/B set"
             }
           ],
           "predefinedFlags": [
@@ -3208,10 +3209,9 @@
           "frontendAccepted": 8,
           "firstDiagnosticCounts": {
             "MP016": 16,
-            "MP003": 4,
+            "MP022": 5,
             "MP004": 1,
-            "MP001": 1,
-            "MP006": 1
+            "MP001": 1
           }
         }
       ],
@@ -4033,10 +4033,10 @@
                 "MP006": 115
               },
               "frontend": "rejected",
-              "code": "MP003",
-              "line": 15,
-              "column": 13,
-              "diagnostic": "<snapshot>\\uPerf.mpas(15,13) Error: MP003: sbit register access is not implemented"
+              "code": "MP022",
+              "line": 48,
+              "column": 28,
+              "diagnostic": "<snapshot>\\uPerf.mpas(48,28) Error: MP022: GPIO001: Register is outside the verified GPIO A/B set"
             },
             {
               "path": "uTranslate.mpas",
@@ -4256,7 +4256,7 @@
             "MP016": 10,
             "MP001": 4,
             "MP004": 3,
-            "MP003": 1,
+            "MP022": 1,
             "MP006": 1
           }
         },
@@ -4370,10 +4370,10 @@
                 "MP006": 115
               },
               "frontend": "rejected",
-              "code": "MP003",
-              "line": 15,
-              "column": 13,
-              "diagnostic": "<snapshot>\\uPerf.mpas(15,13) Error: MP003: sbit register access is not implemented"
+              "code": "MP022",
+              "line": 48,
+              "column": 28,
+              "diagnostic": "<snapshot>\\uPerf.mpas(48,28) Error: MP022: GPIO001: Register is outside the verified GPIO A/B set"
             },
             {
               "path": "uTranslate.mpas",
@@ -4460,7 +4460,7 @@
           "frontendAccepted": 2,
           "firstDiagnosticCounts": {
             "MP004": 1,
-            "MP003": 1,
+            "MP022": 1,
             "MP016": 1
           }
         }
@@ -5116,10 +5116,10 @@
                 "MP003": 1
               },
               "frontend": "rejected",
-              "code": "MP006",
-              "line": 126,
-              "column": 24,
-              "diagnostic": "<snapshot>\\Navi\\uCANDrive.mpas(126,24) Error: MP006: Fixed-address placement requires the target memory profile"
+              "code": "MP022",
+              "line": 127,
+              "column": 29,
+              "diagnostic": "<snapshot>\\Navi\\uCANDrive.mpas(127,29) Error: MP022: GPIO001: Register is outside the verified GPIO A/B set"
             },
             {
               "path": "Navi/uDriveFunSEW.mpas",
@@ -5595,10 +5595,10 @@
                 "MP006": 235
               },
               "frontend": "rejected",
-              "code": "MP003",
+              "code": "MP022",
               "line": 20,
-              "column": 19,
-              "diagnostic": "<snapshot>\\uPerf.mpas(20,19) Error: MP003: sbit register access is not implemented"
+              "column": 27,
+              "diagnostic": "<snapshot>\\uPerf.mpas(20,27) Error: MP022: GPIO001: Register is outside the verified GPIO A/B set"
             },
             {
               "path": "uTranslate.mpas",
@@ -5667,10 +5667,10 @@
                 "MP004": 8
               },
               "frontend": "rejected",
-              "code": "MP003",
+              "code": "MP022",
               "line": 33,
-              "column": 8,
-              "diagnostic": "<snapshot>\\VarConst\\uEEPROM.mpas(33,8) Error: MP003: sbit register access is not implemented"
+              "column": 16,
+              "diagnostic": "<snapshot>\\VarConst\\uEEPROM.mpas(33,16) Error: MP022: GPIO001: Register is outside the verified GPIO A/B set"
             },
             {
               "path": "VarConst/uMainConst.mpas",
@@ -5808,10 +5808,10 @@
           "firstDiagnosticCounts": {
             "MP016": 17,
             "MP007": 1,
-            "MP006": 2,
+            "MP022": 3,
             "MP004": 2,
-            "MP003": 2,
-            "MP001": 1
+            "MP001": 1,
+            "MP006": 1
           }
         }
       ],
@@ -5923,10 +5923,10 @@
                 "MP006": 1
               },
               "frontend": "rejected",
-              "code": "MP003",
+              "code": "MP022",
               "line": 30,
-              "column": 12,
-              "diagnostic": "<snapshot>\\RFGrountH743.mpas(30,12) Error: MP003: sbit register access is not implemented"
+              "column": 20,
+              "diagnostic": "<snapshot>\\RFGrountH743.mpas(30,20) Error: MP022: GPIO001: Register is outside the verified GPIO A/B set"
             },
             {
               "path": "uCLI6.mpas",
@@ -6486,7 +6486,7 @@
           "sourceModules": 20,
           "frontendAccepted": 9,
           "firstDiagnosticCounts": {
-            "MP003": 1,
+            "MP022": 1,
             "MP016": 4,
             "MP019": 2,
             "MP005": 1,
@@ -6703,10 +6703,10 @@
                 "MP006": 1
               },
               "frontend": "rejected",
-              "code": "MP003",
-              "line": 133,
-              "column": 18,
-              "diagnostic": "<snapshot>\\BNO085\\ubno085.mpas(133,18) Error: MP003: sbit register access is not implemented"
+              "code": "MP022",
+              "line": 191,
+              "column": 3,
+              "diagnostic": "<snapshot>\\BNO085\\ubno085.mpas(191,3) Error: MP022: sbit result storage must be declared in this module"
             },
             {
               "path": "ControlRC/uAdaptiveGlide.mpas",
@@ -7135,10 +7135,10 @@
                 "MP005": 10
               },
               "frontend": "rejected",
-              "code": "MP003",
+              "code": "MP022",
               "line": 160,
-              "column": 20,
-              "diagnostic": "<snapshot>\\Flash\\uFlashW25Q64.mpas(160,20) Error: MP003: sbit register access is not implemented"
+              "column": 28,
+              "diagnostic": "<snapshot>\\Flash\\uFlashW25Q64.mpas(160,28) Error: MP022: GPIO001: Register is outside the verified GPIO A/B set"
             },
             {
               "path": "GPS/uGPSlib.mpas",
@@ -7523,10 +7523,10 @@
                 "MP003": 1
               },
               "frontend": "rejected",
-              "code": "MP006",
-              "line": 28,
-              "column": 26,
-              "diagnostic": "<snapshot>\\Libs\\uMainDiag.mpas(28,26) Error: MP006: Fixed-address placement requires the target memory profile"
+              "code": "MP022",
+              "line": 91,
+              "column": 29,
+              "diagnostic": "<snapshot>\\Libs\\uMainDiag.mpas(91,29) Error: MP022: GPIO001: Register is outside the verified GPIO A/B set"
             },
             {
               "path": "Libs/uPowerGraphUART.mpas",
@@ -8653,13 +8653,13 @@
           "frontendAccepted": 20,
           "firstDiagnosticCounts": {
             "MP004": 2,
-            "MP003": 2,
+            "MP022": 3,
             "MP016": 22,
             "MP001": 5,
             "MP009": 1,
             "MP017": 2,
             "MP019": 3,
-            "MP006": 2
+            "MP006": 1
           }
         }
       ],

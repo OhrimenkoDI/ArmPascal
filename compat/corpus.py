@@ -159,7 +159,7 @@ def analyse_project(project, snapshot, include_dirs=()):
             entry['lexicalOccurrences'] = dict(lexical)
             counts.update(lexical)
             _, mapping = translate(text, str(path), project_routines=routines, project_strings=strings,
-                                   project_string_types=string_types, project_records=record_types, project_char_types=char_types, project_callbacks=callbacks, project_string_storage=string_storage)
+                                   project_string_types=string_types, project_records=record_types, project_char_types=char_types, project_callbacks=callbacks, project_string_storage=string_storage, target=cfg['target'])
             entry.update(frontend='accepted', module=mapping['unit'], kind=mapping['kind'])
         except CompatibilityError as exc:
             exc=remap_error(exc,preprocessing[path])

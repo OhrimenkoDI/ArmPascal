@@ -78,7 +78,7 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
                                       project_records=record_types,
                                       project_char_types=char_types, project_callbacks=callbacks,
                                       project_string_storage=string_storage,
-                                      extra_edits=fix_edits.get(source,()))
+                                      extra_edits=fix_edits.get(source,()), target=selected.name)
         except CompatibilityError as exc:raise remap_error(exc,prepared[index][1]) from exc
         mapping['preprocessor']=prepared[index][1]
         expected = 'program' if index == 0 else 'unit'
@@ -96,6 +96,9 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
     for dest, code, mapping in translated:
         dest.write_bytes(code.encode('utf-8'))
         dest.with_suffix('.map.json').write_text(json.dumps(mapping, ensure_ascii=False), encoding='utf-8')
+    if any(mapping['requiresGPIO'] for _, _, mapping in translated):
+        from compat.gpio import render_gpio_unit
+        (generated/'APCGPIO.pas').write_bytes(render_gpio_unit(selected.name).encode('ascii'))
     from compat.rtl import ensure_compact_rtl
     rtl = ensure_compact_rtl(module, selected.arch) if rtl_profile == 'compact' else ROOT/'fpc-arm/source/rtl/units/arm-embedded'
     cfg = {'root': ROOT, 'name': translated[0][2]['unit'], 'source': translated[0][0],

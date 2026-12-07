@@ -1684,3 +1684,47 @@ frontend и подключение APCGPIO в apc.build. Потом импорт
 Keep-awake PID2412 активен до14:00UTC/17:00МСК. Платы, оригиналы и Git remote
 не менялись. Staging: STM32G/tmp/sbit-stage. Полезные независимые этапы
 продолжены несмотря на неподдержанные отдельные модули.
+
+
+## 2026-12-07T12:08:59+00:00 — автоматический перевод GPIO sbit
+
+Добавлен compat/sbits.py, передан target в frontend/apc/corpus. Проверенный
+разбор локальных объявлений подключён к обычной сборке. Поддержаны чтение,
+запись Byte/Word/DWord, NOT бита, NOT Byte(бит) с явной маской, бит+бит,
+AND/OR/XOR двух битов, сравнения IF/WHILE/UNTIL. Константы записи только0/1,
+переменные поLSB. Пустые VAR удаляются, координаты сохранены, APCGPIO создаётся
+после валидации всех исходников. IDR-write и неподдержанные выражения MP022.
+Без target остаётся MP003; импортированные биты/VAR/SizeOf/Inc/счётчик FOR,
+Boolean-комбинации, LongInt+сдвиги, state13.0 и прямые SFR ещё не поддержаны.
+
+tests/run_sbits.py: 48 основных ARM-образов (program/unit, шесть CPU,
+native default/O5+SSA, FPC D/R), 3 072 значения и 6 384 события MMIO прошли.
+Проверены разные регистры в одном выражении, Word/DWord payload, граничные
+сравнения, IF/WHILE/REPEAT и постоянно меняющийся IDR. Sbit преобразует
+production frontend; исходники отличаются только именем программы для
+наблюдателя. Нативный G030 not not InputBit воспроизводимо падает на линковке
+unsuported instruction :EOR; аналогичный сбой для NOT сравнения. 24 отдельных
+FPC-контроля совпали с эквивалентными чтением/сравнением и native-трассой. Не смешивать их
+с тестами одинакового основного исходника. Рецепт и SHA сохранены.
+
+163 общих теста + baseline G030 D/R прошли. После IDR-write старый маркер
+успеха удаляется. Повторены run_corpus, run_byte_constants, run_char_calls,
+run_signed_hex, run_scoped_aliases, run_record_members, run_float_format,
+run_soft_rounding_control, run_strings, run_string_constants,
+run_variant_strings, run_string_imports, run_callback_units, run_usb_queue,
+verify_word_format, run_sbit_bindings. SHA отчётов проверяет render_comparison.
+WordToStr: 12 BIN идентичны предыдущему полному эталону.
+
+Матрица76/231, GozStend5/12; uHX711 прошёл объявления/простые записи sbit,
+теперь MP022:91 на LongInt/сдвиг/бит. uADXL345Soft MP022:278, uTim3DMA401
+MP004:96 iv/ics. uUSART1DMA2p401 требует GPIOC и USART/DMA-политику.
+Полного F401 нет. Накладные расходы общих проверяемых GPIO-функций большие:
+F401RC whole program native1792/273 противRelease2577/396 Flash/RAM,
+1065/5289 инструкций, стек8/32. Это не такты/аппаратное время. Следующая
+оптимизация — статические обращения с известными адресами/битами, сохранив
+проверки динамического API. Следующая совместимость — LongInt/сдвиги/бит,
+числовые селекторы, Boolean short-circuit, импортированные алиасы, iv/ics.
+
+Основной FPC не менялся; общий NOT Byte ARMv6-M вне sbit остаётся открытым.
+Keep-awake PID2412 активен до14:00UTC/17:00МСК; срок не продлевался. Оригиналы,
+платы и Git remote неизменны. Staging: STM32G/tmp/sbit-expr.

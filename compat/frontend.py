@@ -149,13 +149,13 @@ def findings(tokens, allowed_literals=(), allowed_identifiers=(), allowed_member
     return result
 
 
-def translate(source, path='<source>', *, project_routines=(), project_strings=(), project_string_types=(), project_records=(), project_char_types=(), project_callbacks=None, project_string_storage=None, extra_edits=()):
+def translate(source, path='<source>', *, project_routines=(), project_strings=(), project_string_types=(), project_records=(), project_char_types=(), project_callbacks=None, project_string_storage=None, extra_edits=(), target=None):
     tokens = tokenize(source, path)
     sig = [t for t in tokens if t.kind not in ('space', 'comment')]
     from .strings import lower_strings
     for t in sig:
-        if t.kind == 'id' and t.text.lower() in ('mikrolonginttohex','mikrofloattostr'):
-            raise CompatibilityError(path, t, 'MP013', 'Identifier is reserved for generated string conversion support')
+        if t.kind == 'id' and t.text.lower() in ('mikrolonginttohex','mikrofloattostr','apcgpio','apcreadgpiobit','apcwritegpiobit'):
+            raise CompatibilityError(path, t, 'MP013', 'Identifier is reserved for generated compatibility support')
         if t.kind == 'id' and t.text.lower().startswith(('__apcstring','__apcconcat','__apcarray')):
             raise CompatibilityError(path, t, 'MP015', 'Identifier prefix is reserved for generated string support')
     string_edits, literal_starts, fixed_types = lower_strings(sig, path, project_routines, project_strings, project_string_types, project_records, project_char_types,project_string_storage)
@@ -177,7 +177,10 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     alias_starts = allowed_single(sig, path, project_string_storage)
     from .record_members import allowed_members
     member_starts = allowed_members(sig, path, project_string_storage)
-    issues = findings(tokens, literal_starts, alias_starts, member_starts)
+    from .sbits import lower_sbits
+    gpio_edits, gpio_starts, needs_gpio = lower_sbits(sig, path, target, project_string_storage)
+    string_edits.extend(gpio_edits)
+    issues = findings(tokens, literal_starts, alias_starts | gpio_starts, member_starts | gpio_starts)
     if issues:
         t, code, message = issues[0]
         raise CompatibilityError(path, t, code, message)
@@ -208,18 +211,19 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     else:
         edits = []
         anchor = sig[2].end
+    runtime_uses = 'MikroTypes, MikroCompat, MikroStrings' + (', APCGPIO' if needs_gpio else '')
     if len(sig) > pos and sig[pos].text.lower() == 'uses':
-        insertion += 'uses MikroTypes, MikroCompat, MikroStrings, '
+        insertion += 'uses ' + runtime_uses + ', '
         # Replace only the keyword; preserve the existing unit list and comments.
-        edits.append((anchor, anchor, insertion.removesuffix('uses MikroTypes, MikroCompat, MikroStrings, ')))
-        edits.append((sig[pos].start, sig[pos].end, 'uses MikroTypes, MikroCompat, MikroStrings,'))
+        edits.append((anchor, anchor, insertion.removesuffix('uses ' + runtime_uses + ', ')))
+        edits.append((sig[pos].start, sig[pos].end, 'uses ' + runtime_uses + ','))
         if type_declarations:
             uses_end = next((t for t in sig[pos+1:] if t.text == ';'), None)
             if uses_end is None:
                 raise CompatibilityError(path, sig[pos], 'MP012', 'Unterminated uses clause')
             edits.append((uses_end.end, uses_end.end, ' ' + type_declarations))
     else:
-        edits.append((anchor, anchor, insertion + 'uses MikroTypes, MikroCompat, MikroStrings; ' + type_declarations))
+        edits.append((anchor, anchor, insertion + 'uses ' + runtime_uses + '; ' + type_declarations))
     edits.extend(string_edits)
     edits.extend(extra_edits)
     for t in sig:
@@ -243,7 +247,7 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     append(source[old:], old, len(source))
     generated = ''.join(result)
     return generated, {'source': str(path), 'unit': sig[1].text, 'kind': sig[0].text.lower(),
-                       'spans': spans, 'original': source, 'generated': generated}
+                       'spans': spans, 'original': source, 'generated': generated, 'requiresGPIO': needs_gpio}
 
 
 def original_location(mapping, line, column):

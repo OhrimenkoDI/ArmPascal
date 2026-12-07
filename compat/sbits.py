@@ -1,0 +1,178 @@
+"""Bounded sbit expression lowering with an explicit target and local bindings.
+
+Only scalar assignments and IF/WHILE/UNTIL comparisons are lowered. Unhandled
+uses fail closed, including VAR/calls/addressing/loop counters. No generic MMIO.
+"""
+from dataclasses import dataclass
+from .sbit_bindings import bind_local_sbits
+from .callback_project import Module
+from .scoped_aliases import declared_names
+from .strings import declaration_names
+
+
+@dataclass
+class Expr:
+    code: str
+    kind: str
+    bits: bool = False
+    constant: int | None = None
+
+
+def lower_sbits(tokens,path,target,project=None):
+    from .frontend import CompatibilityError
+    if target is None:return [],set(),False
+    bindings=bind_local_sbits(tokens,path,target,project)
+    if not bindings:return [],set(),False
+    keys=[t.text.lower() for t in tokens];module=Module(tokens,path)
+    removed={i for b in bindings.values() for i in range(b.declaration_start,b.declaration_end+1)}
+    allowed={tokens[i].start for i in removed};covered=set(removed);edits=[]
+    def fail(i,message):raise CompatibilityError(path,tokens[i],'MP022',message)
+    types={'byte':'u8','word':'u16','dword':'u32','longword':'u32','boolean':'bool'}
+    declarations=declared_names(module);variables={}
+    if module.name=='system':fail(1,'System namespace cannot be shadowed in a sbit module')
+    for i in declarations:
+        if keys[i] in types or keys[i]=='system':fail(i,'Scalar base type or System namespace is shadowed in a sbit expression module')
+    for i,key in enumerate(keys[:-2]):
+        if key!=':':continue
+        names=declaration_names(tokens,i)
+        kind=types.get(keys[i+1]) if keys[i+2] in (';',')') else None
+        for n in names:variables.setdefault(keys[n],[]).append((n,kind))
+    for dep,pos in module.imports:
+        owner=next(m for m in project.modules if m.is_unit and m.name==dep)
+        if any(owner.public(i) and owner.keys[i] in types for i in declared_names(owner)):
+            fail(pos,'Imported scalar type shadows a sbit expression base type')
+    def scalar(i):
+        name=keys[i];items=variables.get(name,[])
+        if (not items or any(kind is None for _,kind in items)
+                or len({kind for _,kind in items})!=1
+                or {n for n,_ in items}!={n for n in declarations if keys[n]==name}
+                or i<min(n for n,_ in items)):
+            fail(i,'sbit expression requires an unambiguous directly declared Byte/Word/DWord/Boolean scalar')
+        return items[0][1]
+    precedence={'=':1,'<>':1,'<':1,'>':1,'<=':1,'>=':1,
+                '+':2,'or':2,'xor':2,'and':3}
+    def parse(first,last):
+        cursor=first
+        def atom():
+            nonlocal cursor
+            if cursor>=last:fail(first,'Incomplete sbit expression')
+            i=cursor;key=keys[i];cursor+=1
+            if key=='(':
+                value=expression(1)
+                if cursor>=last or keys[cursor]!=')':fail(i,'Unbalanced sbit expression')
+                cursor+=1;return Expr('('+value.code+')',value.kind,value.bits,value.constant)
+            if key=='not':
+                value=atom()
+                if value.kind=='bit':return Expr('('+value.code+' xor 1)','bit',True)
+                if value.bits and value.kind=='u8':
+                    return Expr('((not System.LongWord('+value.code+')) and 255)','u8',True)
+                if value.kind=='bool' and value.bits:return Expr('(not '+value.code+')','bool',True)
+                fail(i,'NOT supports a sbit, a Byte-cast sbit or a Boolean comparison only')
+            if key in bindings:
+                return Expr(bindings[key].read_expression(),'bit',True)
+            if tokens[i].kind in ('number','hex'):
+                try:number=int(key[1:],16) if key.startswith('$') else int(key,16 if key.startswith('0x') else 10)
+                except ValueError:fail(i,'Invalid integer in sbit expression')
+                if not 0<=number<=0xffffffff:fail(i,'sbit integer literal is outside DWord range')
+                return Expr('$'+format(number,'X'),'literal',False,number)
+            if key in ('byte','word','dword','longword') and cursor<last and keys[cursor]=='(':
+                cursor+=1;value=expression(1)
+                if cursor>=last or keys[cursor]!=')':fail(i,'Malformed scalar cast in sbit expression')
+                cursor+=1
+                if value.kind=='bool':fail(i,'Boolean numeric casts in sbit expressions need separate verification')
+                cast={'byte':'Byte','word':'Word','dword':'LongWord','longword':'LongWord'}[key]
+                mask={'byte':255,'word':65535,'dword':0xffffffff,'longword':0xffffffff}[key]
+                constant=None if value.constant is None else value.constant & mask
+                return Expr('System.'+cast+'('+value.code+')',types[key],value.bits,constant)
+            if tokens[i].kind=='id':return Expr(tokens[i].text,scalar(i))
+            fail(i,'Unsupported sbit expression operand')
+        def expression(minimum):
+            nonlocal cursor
+            left=atom()
+            while cursor<last and precedence.get(keys[cursor],0)>=minimum:
+                i=cursor;op=keys[i];cursor+=1;right=expression(precedence[op]+1)
+                if left.kind=='bool' or right.kind=='bool':
+                    fail(i,'Boolean combinations need a verified short-circuit evaluation policy')
+                if op in ('=','<>','<','>','<=','>='):kind='bool'
+                elif op=='+':
+                    # Preserve only the measured bit+bit operation; no inferred
+                    # width/wrap rules for general scalar arithmetic.
+                    if left.kind!='bit' or right.kind!='bit':fail(i,'Only bit + bit is verified in sbit expressions')
+                    kind='u32'
+                else:
+                    if left.kind!='bit' or right.kind!='bit':fail(i,'Only bitwise operations between bits are verified')
+                    kind='u32'
+                left=Expr('('+left.code+' '+op+' '+right.code+')',kind,left.bits or right.bits)
+            return left
+        value=expression(1)
+        if cursor!=last:fail(cursor,'Unsupported call, selector or operator in sbit expression')
+        return value
+    def end_expression(first):
+        stack=[]
+        for i in range(first,len(keys)):
+            key=keys[i]
+            if not stack and key in (';','then','do','end','else','until','to','downto'):return i
+            if key in ('(','['):stack.append(key)
+            elif key in (')',']'):
+                if not stack or stack.pop()!=('(' if key==')' else '['):fail(i,'Unbalanced expression delimiters')
+        fail(first,'Unterminated sbit expression')
+    def has_bits(first,last):return any(keys[j] in bindings and j not in removed for j in range(first,last))
+    def validate_lhs(assign):
+        # Side-effect-free stored variable or a directly indexed array only.
+        j=assign-1
+        if keys[j]==']':
+            depth=1;j-=1
+            while j>=0 and depth:
+                if keys[j]==']':depth+=1
+                elif keys[j]=='[':depth-=1
+                if depth:j-=1
+            if j<1:fail(assign,'Unbalanced assignment target')
+            for k in range(j+1,assign-1):
+                if keys[k] in ('+','-'):continue
+                if tokens[k].kind in ('number','hex'):continue
+                if tokens[k].kind=='id' and keys[k] not in bindings and scalar(k)!='bool':continue
+                fail(k,'sbit read assignment requires a side-effect-free array index')
+            j-=1
+        if tokens[j].kind!='id' or (j and keys[j-1] not in (';','begin','then','else','do','repeat',':')):
+            fail(j,'sbit read target must be a direct stored variable or indexed array')
+        if keys[j] not in {keys[n] for n in declarations}:
+            fail(j,'sbit result storage must be declared in this module')
+        return j
+    for i,key in enumerate(keys):
+        if i in removed:continue
+        if key==':=':
+            first=i+1;last=end_expression(first)
+            write=i>0 and keys[i-1] in bindings
+            if not write and not has_bits(first,last):continue
+            if write:
+                name=i-1
+                if name==0 or keys[name-1] not in (';','begin','then','else','do','repeat',':'):
+                    fail(name,'sbit cannot be a loop counter or complex assignment target')
+            else:validate_lhs(i)
+            if last<len(keys) and keys[last] in ('to','downto'):fail(i,'sbit cannot be used in a FOR control assignment')
+            value=parse(first,last)
+            if value.kind=='bool':fail(first,'Boolean-to-storage sbit assignments require explicit verified conversion')
+            if write:
+                if value.constant is not None and value.constant not in (0,1):
+                    fail(first,'Constant sbit assignments must be 0 or 1; runtime integer assignments use their low bit')
+                try:code=bindings[keys[name]].write_statement(value.code)
+                except ValueError as exc:fail(name,str(exc))
+                edits.append((tokens[name].start,tokens[last-1].end,code));covered.update(range(name,last))
+            else:
+                edits.append((tokens[first].start,tokens[last-1].end,value.code));covered.update(range(first,last))
+        elif key in ('if','while','until'):
+            first=i+1;last=end_expression(first)
+            if not has_bits(first,last):continue
+            value=parse(first,last)
+            if value.kind!='bool':fail(first,'sbit condition requires an explicit comparison')
+            edits.append((tokens[first].start,tokens[last-1].end,value.code));covered.update(range(first,last))
+    for i,key in enumerate(keys):
+        if key in bindings and i not in covered:fail(i,'sbit occurrence is outside verified assignment/condition expressions')
+    for i in sorted(removed):edits.append((tokens[i].start,tokens[i].end,''))
+    # Drop VAR only when all declarations in that section disappeared.
+    for i,key in enumerate(keys):
+        if key!='var' or i in removed:continue
+        next_i=next((j for j in range(i+1,len(keys)) if j not in removed),None)
+        if next_i is not None and keys[next_i] in ('var','type','const','procedure','function','operator','implementation','begin','end'):
+            edits.append((tokens[i].start,tokens[i].end,''))
+    return edits,allowed,True

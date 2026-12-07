@@ -854,7 +854,7 @@ def main():
                   'Это не чистое измерение скорости битовых операций, не такты и не проверка платы.',
                   'На G030 обнаружено NOT Byte -> DWord: FPC даёт $FFFFFFFF вместо 255 при нулевом входе.',
                   'Контроль воспроизведён в D/R; на M4/M7 данная проба совпадает. Явная маска исправляет исследовательский порт.',
-                  'Production FPC и адаптер ещё не изменены; автоматический sbit сохраняет MP003.',
+                  'На этапе исследования FPC/адаптер не менялись; последующее включение sbit описано ниже.',
                   'Матрица остаётся76/231; полный F401 не собран.',
                   'Подробности и первичные источники: [BIT_ACCESS.md](../docs/BIT_ACCESS.md).',
                   'Данные: [bit-investigation.json](bit-investigation.json).']
@@ -870,7 +870,7 @@ def main():
                   'Порт A совпал с native-эталоном по значениям и порядку MMIO; порт B проверен независимой моделью.',
                   'F401 использует bit-band; G030/M7 — 32-битное чтение/маскирование/запись.',
                   'Генератор проверяет адрес, номер бита и направление; IDR разрешено только читать.',
-                  'Автоматический разбор sbit ещё не подключён, полная сборка F401 остаётся открытой.', '',
+                  'Это предшествующий этап GPIO; автоматический перевод подключён следующим этапом ниже.', '',
                   '| CPU | Debug Flash/RAM | Release Flash/RAM | Release инструкции | Release стек |',
                   '|---|---:|---:|---:|---:|']
         for name,row in gpio['targets'].items():
@@ -894,6 +894,26 @@ def main():
                   'Пять групп scope-тестов; общий набор 158 тестов. Аппаратных проверок нет.',
                   'Контракт и размеры: [SBIT_BINDINGS.md](../docs/SBIT_BINDINGS.md).',
                   'Данные: [sbit-binding-tests.json](sbit-binding-tests.json).']
+    if (ROOT/'reports/sbit-expression-tests.json').exists():
+        sbits=read('sbit-expression-tests.json')
+        for name,digest in sbits['sourceHashes'].items():
+            assert digest==hashlib.sha256((ROOT/name).read_bytes()).hexdigest(), 'sbit expression report is stale: '+name
+        assert sbits['fpcSha256']==hashlib.sha256((ROOT/'fpc-arm/source/compiler/ppcrossarm.exe').read_bytes()).hexdigest()
+        lines += ['', '## Автоматический перевод локальных GPIO sbit', '',
+                  'Теперь подключён к apc.py build с выбранным CPU. 48 сравнительных образов program/unit:',
+                  'native default/O5+SSA и ARM Pascal D/R, 3 072 значения, 6 384 упорядоченных события MMIO.',
+                  '24 отдельных контроля двойного NOT и NOT сравнения: native G030 падает при линковке исходных выражений,',
+                  'ARM Pascal совпадает с эквивалентным чтением по значениям и трассе. Общий набор163 теста.',
+                  'Ниже основная проба program: native default / ARM Pascal Release, включая startup и результаты.', '',
+                  '| CPU | Native / Release Flash | Native / Release RAM | Native / Release инструкции | Native / Release стек |',
+                  '|---|---:|---:|---:|---:|']
+        for name,forms in sbits['targets'].items():
+            n= forms['program']['native'];r=forms['program']['release']
+            lines += [f"| {name} | {n['flashBytes']} / {r['flashBytes']} | {n['staticRamBytes']} / {r['staticRamBytes']} | {n['execution']['instructions']} / {r['execution']['instructions']} | {n['execution']['observedStackBytes']} / {r['execution']['observedStackBytes']} |"]
+        lines += ['', 'Накладные расходы проверяемых общих GPIO-функций значительны; статические обращения требуют отдельной оптимизации.',
+                  'Это инструкции эмулятора, не такты/аппаратное время. Полный F401 пока не собран.',
+                  'uHX711 теперь упирается в LongInt/сдвиг/бит на строке91; frontend остаётся76/231.',
+                  'Контракт: [SBIT_EXPRESSIONS.md](../docs/SBIT_EXPRESSIONS.md). Данные: [sbit-expression-tests.json](sbit-expression-tests.json).']
     lines+=['','## Воспроизведение и исходные данные','',
             '```bat',
             'python tools\\build_test_emulator.py',
@@ -945,6 +965,7 @@ def main():
             'python tests\\investigate_bits.py',
             'python tests\\run_gpio.py',
             'python tests\\run_sbit_bindings.py',
+            'python tests\\run_sbits.py',
             'python tools\\render_comparison.py',
             '```','',
             '- [Все CPU, размеры и вычислительные измерения](target-comparison.json)',
