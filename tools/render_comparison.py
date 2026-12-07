@@ -1047,12 +1047,25 @@ def main():
             f"{summary['images']} образов, {summary['contexts']} сценариев, {summary['nestedContexts']} вложений, {summary['handlerReturns']} возвратов.",
             f"{summary['independentValues']} значений совпали; четыре отрицательных контроля наблюдателя обнаруживают повреждение контекста.",
             'Исполняются настоящие ARM-тела/оболочки, но вход и снятие аппаратного кадра явно моделирует Python: Unicorn сообщает EXC_RETURN через hook8.',
-            'Это исследование: production iv/ics остаётся MP004. NVIC, приоритеты, FPU и аппаратные IRQ не проверялись.',
+            'Это исследование: production iv/ics остаётся MP004. В этом исследовательском отчёте NVIC, приоритеты, FPU и аппаратные IRQ не проверялись.',
             '| Режим, все три F401 | BIN | Статическая RAM |', '|---|---:|---:|']
         for name,row in isr['targets']['STM32F401CC']['builds'].items():
             lines += [f"| {name} | {row['flashBytes']} | {row['staticRamBytes']} |"]
         lines += ['', 'Размеры целой пробы. Текущий FPC использует внутреннее выравнивание стека4; оболочка обеспечивает8 на входе в тело, без общего обещания EABI.',
             '[Методика и ограничения](../docs/ISR_ABI_INVESTIGATION.md), [данные](f401-isr-investigation.json), спорный пунктSD21.']
+    if (ROOT/'reports/hardware-f401-flash-tests.json').exists():
+        hardware=read('hardware-f401-flash-tests.json','passed on physical F401 from Flash')
+        interrupts=read('hardware-f401-irq-tests.json','passed on physical F401')
+        for report in (hardware,interrupts):
+            for name,digest in report['sourceHashes'].items():
+                assert digest==hashlib.sha256((ROOT/name).read_bytes()).hexdigest(),'Hardware report is stale: '+name
+        lines += ['', '## Реальная плата STM32F401xC', '',
+            f"Flash: {hardware['summary']['images']} вычислительных образа / {hardware['summary']['checkedValues']} совпавших значений, Debug/Release.",
+            f"NVIC: {interrupts['summary']['scenarios']} сценария / {interrupts['summary']['exceptionDeliveries']} аппаратных входов / {interrupts['summary']['checkedValues']} значений.",
+            'Это отдельные настоящие аппаратные проверки: IRQ priority, nested/queued, MSP/PSP, local canaries и возврат в Thread mode.',
+            'Периферийные таймеры, USB/DMA/FPU и аппаратная скорость не измерялись. Production iv/ics пока MP004.',
+            'Стенд требует повторных согласованных чтений: наблюдались отдельные ошибки чтения, причина пока не локализована.',
+            '[Методика и ограничения](../docs/F401_HARDWARE.md), [Flash](hardware-f401-flash-tests.json), [NVIC](hardware-f401-irq-tests.json).']
     lines+=['','## Воспроизведение и исходные данные','',
             '```bat',
             'python tools\\build_test_emulator.py',

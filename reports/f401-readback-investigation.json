@@ -1,0 +1,34 @@
+{
+  "status": "readback disagreement isolated; two independent CubeProgrammer reads match baseline",
+  "hardwareTested": true,
+  "originalFlashBytes": 262144,
+  "originalFlashSha256": "b86cb1e34a6814d1ce9ec105d2a618cc8a37f9148d087bf9eecaa75671c712ff",
+  "suspectOpenocdSha256": "2f7c9d68c78b0ded03d653e5267df5f75396d9201e04c746e32e8cb3a5765036",
+  "cubeReadbackHashes": [
+    "b86cb1e34a6814d1ce9ec105d2a618cc8a37f9148d087bf9eecaa75671c712ff",
+    "b86cb1e34a6814d1ce9ec105d2a618cc8a37f9148d087bf9eecaa75671c712ff"
+  ],
+  "differingBytes": 686,
+  "firstOffset": 6396,
+  "lastOffset": 7167,
+  "interpretation": "One OpenOCD dump disagrees; root cause not established. At the time of this first observation, repeated CubeProgrammer reads showed Flash matching the pre-test baseline. This is not evidence of a compiler defect or confirmed Flash modification.",
+  "rawEvidenceDirectory": "build\\hardware-f401-ram\\readback-investigation",
+  "secondObservation": {
+    "reader": "STM32CubeProgrammer 2.23.0",
+    "imageSha256": "ff53ae24ae7b6e48decb4eb5b33b4029e9d0edb923f59ba9ff27095b444bf107",
+    "suspectReadSha256": "c2806e2ef2a31fc41d5ef1d86719b6cb97fda5261619e82089b5eb82be1a0e2d",
+    "differingBytes": 580,
+    "firstOffset": 1388,
+    "lastOffset": 2047,
+    "repeatReadHashes": [
+      "ff53ae24ae7b6e48decb4eb5b33b4029e9d0edb923f59ba9ff27095b444bf107",
+      "ff53ae24ae7b6e48decb4eb5b33b4029e9d0edb923f59ba9ff27095b444bf107"
+    ],
+    "executionRefusedAfterMismatch": true,
+    "rawEvidenceDirectory": "build\\hardware-f401-irq\\readback-investigation",
+    "flashWritten": true
+  },
+  "conclusion": "Intermittent inconsistent reads observed with both OpenOCD and CubeProgrammer on this physical setup. Exact root cause (probe, link, tools or host) not established. Repeated reads match the expected bytes; no confirmed Flash corruption or compiler defect.",
+  "mitigation": "Before Flash execution require two consecutive exact image reads; result and fault reads require two consecutive matching reads. At most four attempts, all preserved; no automatic reprogramming to hide a read mismatch.",
+  "firstObservationFlashWritten": false
+}
