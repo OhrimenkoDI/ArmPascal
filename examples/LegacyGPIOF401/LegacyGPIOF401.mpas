@@ -1,0 +1,6 @@
+program LegacyGPIOF401;
+begin
+  GPIO_Digital_Output(@GPIOA_BASE, _GPIO_PINMASK_11 or _GPIO_PINMASK_2);
+  GPIO_Digital_Input(@GPIOB_BASE, _GPIO_PINMASK_10);
+  while true do;
+end.

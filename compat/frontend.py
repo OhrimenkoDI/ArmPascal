@@ -149,9 +149,12 @@ def findings(tokens, allowed_literals=(), allowed_identifiers=(), allowed_member
     return result
 
 
-def translate(source, path='<source>', *, project_routines=(), project_strings=(), project_string_types=(), project_records=(), project_char_types=(), project_callbacks=None, project_string_storage=None, extra_edits=(), target=None):
+def translate(source, path='<source>', *, project_routines=(), project_strings=(), project_string_types=(), project_records=(), project_char_types=(), project_callbacks=None, project_string_storage=None, extra_edits=(), target=None, libraries=()):
     tokens = tokenize(source, path)
     sig = [t for t in tokens if t.kind not in ('space', 'comment')]
+    from .libraries import resolve_libraries,validate_library_names
+    library_plan=resolve_libraries(libraries,target)
+    validate_library_names(sig,path,library_plan)
     from .strings import lower_strings
     for t in sig:
         if t.kind == 'id' and t.text.lower() in ('mikrolonginttohex','mikrofloattostr','apcgpio','apcreadgpiobit','apcwritegpiobit','apcrambits','apcreadrambit','apcwriterambit'):
@@ -212,6 +215,7 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
         edits = []
         anchor = sig[2].end
     runtime_uses = 'MikroTypes, MikroCompat, MikroStrings' + (', APCGPIO' if needs_gpio else '') + (', APCRAMBits' if needs_ram_bits else '')
+    runtime_uses += ''.join(', '+lib.unit for lib in library_plan)
     if len(sig) > pos and sig[pos].text.lower() == 'uses':
         insertion += 'uses ' + runtime_uses + ', '
         # Replace only the keyword; preserve the existing unit list and comments.

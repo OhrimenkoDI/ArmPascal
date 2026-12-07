@@ -2,8 +2,8 @@
 
 **Промежуточный проверенный результат. Разработка совместимости продолжается.**
 
-Обновлено: 2026-12-07T13:24:50+00:00.
-Git на момент формирования: `a4ec053383225a726fbdc0f5f86884682f215641`.
+Обновлено: 2026-12-07T13:43:31+00:00.
+Git на момент формирования: `bd3fe3931f50a498adf7ffd097beca25cbce559a`.
 
 Проверены вычислительные пробы на шести CPU. Восемь старых проектов сохранены
 в побайтовых копиях; их полная совместимость пока не достигнута. Ни один
@@ -1025,8 +1025,15 @@ AND/OR/XOR явных сравнений: полное вычисление, п�
 Явно подключаемый MikroGPIOF401 для A/B/C, без бинарной зависимости от .emcl.
 15 основных образов ×324 вызова, 96 отрицательных исполнений, 6 отказов другого CPU.
 Native LOW/HIGH/ALL сохраняет PUPDR:162 воспроизведения в9 образах; own применяет единый контракт.
-Автоматический импорт в legacy-проекты ещё не подключён; полного F401 это не завершает.
+Доступен явный --library gpio-f401; автоматического импорта .mppar/.emcl ещё нет, полного F401 это не завершает.
 Размеры и ограничения: [GPIO_LIBRARY.md](../docs/GPIO_LIBRARY.md), [gpio-library-tests.json](gpio-library-tests.json).
+
+## Выбор собственных библиотек без правок legacy-исходника
+
+--library gpio-f401 подключает наш unit только к сборочным копиям.
+12 ARM-образов program/unit D/R:39 144 значения,3 888 GPIO-инициализаций;175 общих тестов.
+Проверены конфликты имён, CPU, SHA копии, координаты и удаление старого маркера успеха.
+Команда и границы: [RUNTIME_LIBRARIES.md](../docs/RUNTIME_LIBRARIES.md), [runtime-library-tests.json](runtime-library-tests.json).
 
 ## Воспроизведение и исходные данные
 
@@ -1085,6 +1092,7 @@ python tests\run_sbit_shift.py
 python tests\run_ram_bits.py
 python tests\run_bit_conditions.py
 python tests\run_gpio_library.py
+python tests\run_runtime_libraries.py
 python tests\investigate_ram_parameter.py
 python tools\render_comparison.py
 ```

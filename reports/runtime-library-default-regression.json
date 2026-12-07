@@ -1,0 +1,60 @@
+{
+  "status": "passed",
+  "baselineCommit": "bd3fe3931f50a498adf7ffd097beca25cbce559a",
+  "scope": "Only binSha256 entries of listed already-rerun reports; no claim about unlisted images or whole legacy programs.",
+  "reports": {
+    "byte-constant-tests": {
+      "matchingImages": 36,
+      "currentReportSha256": "13289fc8a16e16c664bc39c4e9921dbe050f0046bab7855b17ce87f618609009"
+    },
+    "char-call-tests": {
+      "matchingImages": 36,
+      "currentReportSha256": "dbe60c7fe0d9587bf5fc6f72aafb1b2bea169ff1e0c028df20b22779afbc5556"
+    },
+    "signed-hex-tests": {
+      "matchingImages": 18,
+      "currentReportSha256": "7706671177de017a0d39863054074845a5167df287304e270a2b4154c77b95c3"
+    },
+    "scoped-alias-tests": {
+      "matchingImages": 54,
+      "currentReportSha256": "25c801c1ef899b531e2f9f8917e05e3978c523dad3de5f8b11391376b877cdaa"
+    },
+    "record-member-tests": {
+      "matchingImages": 36,
+      "currentReportSha256": "0731cfa5edb1c33f6d73d4934b12f0946de2b43729badf5552a727ca8a1f8c85"
+    },
+    "float-format-tests": {
+      "matchingImages": 24,
+      "currentReportSha256": "f2e85107f7befd4cf7c64a70b3ff73f36c084b469159c2c932cc6c469746bf86"
+    },
+    "soft-rounding-control": {
+      "matchingImages": 12,
+      "currentReportSha256": "8bf3eefd641307568d3d6d66da3810dd4715c72e174be79308694cce5dc29fb7"
+    },
+    "sbit-expression-tests": {
+      "matchingImages": 72,
+      "currentReportSha256": "944be709463737b5db4f87bba7669d174eda16dff69a788c16270e68029b2d49"
+    },
+    "sbit-shift-tests": {
+      "matchingImages": 24,
+      "currentReportSha256": "cff6403fce4e5cd6a3285e090e9c5d9c4dcb80fa7ea82e5f9ab691d21a1da312"
+    },
+    "ram-bit-tests": {
+      "matchingImages": 240,
+      "currentReportSha256": "862cb33f5b029035fa56697906e1bda94a3417708d2bb817a548d8a2c961e54a"
+    },
+    "bit-condition-tests": {
+      "matchingImages": 72,
+      "currentReportSha256": "e14236b10237118ad56c038afea5abb6e9d8137dc08c90950afe83b227d0c248"
+    },
+    "callback-unit-tests": {
+      "matchingImages": 30,
+      "currentReportSha256": "6adc1179bb17e47489871e593c3f808fd296ee8880755d79945cc1058a53b665"
+    },
+    "string-import-tests": {
+      "matchingImages": 30,
+      "currentReportSha256": "1333656b6c9e0d8f2b6e99237c8de3916dd925370c07cbb630446c96c2ae255b"
+    }
+  },
+  "matchingImages": 684
+}

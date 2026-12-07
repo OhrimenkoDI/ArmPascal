@@ -968,8 +968,18 @@ def main():
                   'Явно подключаемый MikroGPIOF401 для A/B/C, без бинарной зависимости от .emcl.',
                   '15 основных образов ×324 вызова, 96 отрицательных исполнений, 6 отказов другого CPU.',
                   'Native LOW/HIGH/ALL сохраняет PUPDR:162 воспроизведения в9 образах; own применяет единый контракт.',
-                  'Автоматический импорт в legacy-проекты ещё не подключён; полного F401 это не завершает.',
+                  'Доступен явный --library gpio-f401; автоматического импорта .mppar/.emcl ещё нет, полного F401 это не завершает.',
                   'Размеры и ограничения: [GPIO_LIBRARY.md](../docs/GPIO_LIBRARY.md), [gpio-library-tests.json](gpio-library-tests.json).']
+    if (ROOT/'reports/runtime-library-tests.json').exists():
+        imported=read('runtime-library-tests.json')
+        for name,digest in imported['sourceHashes'].items():
+            assert digest==hashlib.sha256((ROOT/name).read_bytes()).hexdigest(), 'Runtime library import report is stale: '+name
+        assert imported['fpcSha256']==hashlib.sha256((ROOT/'fpc-arm/source/compiler/ppcrossarm.exe').read_bytes()).hexdigest()
+        lines += ['', '## Выбор собственных библиотек без правок legacy-исходника', '',
+                  '--library gpio-f401 подключает наш unit только к сборочным копиям.',
+                  '12 ARM-образов program/unit D/R:39 144 значения,3 888 GPIO-инициализаций;175 общих тестов.',
+                  'Проверены конфликты имён, CPU, SHA копии, координаты и удаление старого маркера успеха.',
+                  'Команда и границы: [RUNTIME_LIBRARIES.md](../docs/RUNTIME_LIBRARIES.md), [runtime-library-tests.json](runtime-library-tests.json).']
     lines+=['','## Воспроизведение и исходные данные','',
             '```bat',
             'python tools\\build_test_emulator.py',
@@ -1026,6 +1036,7 @@ def main():
             'python tests\\run_ram_bits.py',
             'python tests\\run_bit_conditions.py',
             'python tests\\run_gpio_library.py',
+            'python tests\\run_runtime_libraries.py',
             'python tests\\investigate_ram_parameter.py',
             'python tools\\render_comparison.py',
             '```','',

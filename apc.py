@@ -19,9 +19,10 @@ def backend():
     return module
 
 
-def build(main, units, output, profile, *, rtl_profile='compact', fixes=(), target='STM32G030F6', defines=(), defines_files=(), include_dirs=()):
+def build(main, units, output, profile, *, rtl_profile='compact', fixes=(), target='STM32G030F6', defines=(), defines_files=(), include_dirs=(), libraries=()):
     if rtl_profile not in ('compact', 'full'):
         raise ValueError('RTL profile must be compact or full')
+    libraries=tuple(libraries)
     inputs = [Path(p).resolve() for p in [main, *units]]
     output = Path(output).resolve()
     allowed = ROOT/'build'
@@ -31,14 +32,16 @@ def build(main, units, output, profile, *, rtl_profile='compact', fixes=(), targ
         raise ValueError('Input files must not be in the output directory')
     module = backend()
     with module.project_lock(output):
-        return build_locked(inputs, output, profile, module, rtl_profile, fixes, target, defines, defines_files, include_dirs)
+        return build_locked(inputs, output, profile, module, rtl_profile, fixes, target, defines, defines_files, include_dirs, libraries)
 
 
-def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, defines, defines_files, include_dirs):
+def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, defines, defines_files, include_dirs, libraries=()):
     marker = output/'build-result.json'
     marker.unlink(missing_ok=True)
     from compat.targets import get_target
     selected = get_target(target)
+    from compat.libraries import resolve_libraries
+    library_plan=resolve_libraries(libraries,selected.name)
     if rtl_profile == 'full' and selected.name != 'STM32G030F6':
         raise ValueError('TARGET001: Full RTL is currently built only for STM32G030F6')
     generated = output/'generated'
@@ -78,7 +81,7 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
                                       project_records=record_types,
                                       project_char_types=char_types, project_callbacks=callbacks,
                                       project_string_storage=string_storage,
-                                      extra_edits=fix_edits.get(source,()), target=selected.name)
+                                      extra_edits=fix_edits.get(source,()), target=selected.name, libraries=libraries)
         except CompatibilityError as exc:raise remap_error(exc,prepared[index][1]) from exc
         mapping['preprocessor']=prepared[index][1]
         expected = 'program' if index == 0 else 'unit'
@@ -102,6 +105,8 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
     if any(mapping['requiresRAMBits'] for _, _, mapping in translated):
         from compat.ram_bits import render_ram_bits_unit
         (generated/'APCRAMBits.pas').write_bytes(render_ram_bits_unit(selected.name).encode('ascii'))
+    for lib in library_plan:
+        (generated/(lib.unit+'.pas')).write_bytes(lib.source.read_bytes())
     from compat.rtl import ensure_compact_rtl
     rtl = ensure_compact_rtl(module, selected.arch) if rtl_profile == 'compact' else ROOT/'fpc-arm/source/rtl/units/arm-embedded'
     cfg = {'root': ROOT, 'name': translated[0][2]['unit'], 'source': translated[0][0],
@@ -123,6 +128,7 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
         result = target_build(cfg, profile, module)
     except RuntimeError as exc:
         raise RuntimeError(remap(str(exc))) from exc
+    result['runtimeLibraries']=[{'id':lib.id,'unit':lib.unit,'source':str(lib.source),'sha256':sha(generated/(lib.unit+'.pas')),'contract':lib.contract} for lib in library_plan]
     result['rtlProfile'] = rtl_profile
     result['target'] = selected.name
     result['sourceFixes'] = applied_fixes
@@ -150,6 +156,8 @@ def main(argv=None):
     compile_cmd.add_argument('--profile', choices=['debug', 'release'], default='debug')
     from compat.targets import TARGETS
     compile_cmd.add_argument('--target', choices=list(TARGETS), default='STM32G030F6')
+    from compat.libraries import LIBRARY_IDS
+    compile_cmd.add_argument('--library', choices=LIBRARY_IDS, action='append', default=[], help='Explicitly select an owned Pascal runtime library')
     compile_cmd.add_argument('--define', action='append', default=[], help='Project-wide conditional flag (repeatable)')
     compile_cmd.add_argument('--defines-file', type=Path, action='append', default=[], help='PLD flags file (read-only)')
     compile_cmd.add_argument('--include-dir', type=Path, action='append', default=[], help='Copied include search directory (repeatable)')
@@ -174,7 +182,7 @@ def main(argv=None):
         else:
             result = build(args.source, args.unit, args.output, args.profile,
                            rtl_profile=args.rtl_profile, fixes=args.fix, target=args.target,
-                           defines=args.define, defines_files=args.defines_file, include_dirs=args.include_dir)
+                           defines=args.define, defines_files=args.defines_file, include_dirs=args.include_dir, libraries=args.library)
             print(json.dumps(result, indent=2))
     except (ValueError, RuntimeError, OSError) as exc:
         print(str(exc), file=sys.stderr)

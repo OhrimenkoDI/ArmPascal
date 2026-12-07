@@ -1,0 +1,95 @@
+{
+  "status": "checked build attempts; see individual outcomes",
+  "hardwareTested": false,
+  "createdUtc": "2026-12-07T13:40:01.103000+00:00",
+  "projects": [
+    {
+      "id": "GozStend",
+      "project": "F401.mppar",
+      "target": "STM32F401RC",
+      "projectClockHz": 84000000,
+      "snapshotVerified": true,
+      "snapshotManifestSha256": "e46482f7bbc5394521fcb5d3cf82c42f49076326dc47794291ba2965086af99e",
+      "librarySelection": [
+        "gpio-f401"
+      ],
+      "sourceHashes": {
+        "F401.mpas": "992f5f29c8eba802b4eb1a320b168d8b980401cb63c76b92559e83b8e6a06f58",
+        "Dev1585.mpas": "2054b5bf4c05695bb17280bca721226f16cbc47ce39bdfb3df2864cad4e4e1e6",
+        "uTimer401.mpas": "306572d1057860456103da381e9f5bb2f24888306c863d6e16518fde865d9433",
+        "uHX711.mpas": "12effd88b3f664492613873558e20b8fe7139a1e395dfb58aa84aad9c8cadc1c",
+        "uADXL345401.mpas": "7166edf2d829c73deb238bb94ae5fc0f1295b9d2901b2e0af2df7b3160b3fe85",
+        "uADXL345Soft.mpas": "ed2d6f475e0e6924c232f9aa69d3befca19818722ffc5dbbf83dfb471b3e5291",
+        "uTim3DMA401.mpas": "7ee60261665499ec895f0d067c43bdc1065f4edfd48b767d12770062e9d51380",
+        "uTim1Ext.mpas": "d85f4c1fbd11ee360c68416ca8510355b79e76c2006c7bfe4017d28579e42f93",
+        "uTiming.mpas": "36c49ad9f5ef4394c0c96d9346b078353d27e8e9f9c6c8da1078ab6e8d038e40",
+        "uUSART1DMA2p401.mpas": "b80e36fe675da1af550b0703bee967df3634028a0448fd1305d43a09bf34bf89"
+      },
+      "originalOptionalLibraries": [
+        "Button",
+        "UART",
+        "String",
+        "Conversions",
+        "Trigon",
+        "I2C"
+      ],
+      "definesFiles": [],
+      "verifiedIncludeCopies": [],
+      "status": "rejected by compatibility validation",
+      "code": "MP004",
+      "line": 93,
+      "column": 31,
+      "path": "<snapshot>\\uTimer401.mpas",
+      "diagnostic": "Interrupt vector binding is not implemented",
+      "codeGenerated": false,
+      "executed": false
+    },
+    {
+      "id": "ServoEEPROM",
+      "project": "ServoEEPROM.mppar",
+      "target": "STM32F401CC",
+      "projectClockHz": 84000000,
+      "snapshotVerified": true,
+      "snapshotManifestSha256": "4a4b18889439c9946eafbd1cb01eb104e79be4d9c702ab043048aa24aaed6bd0",
+      "librarySelection": [
+        "gpio-f401"
+      ],
+      "sourceHashes": {
+        "ServoEEPROM.mpas": "af21f97065525dbd28ddcbc96d5900e7bedc108214c9d07b52e5a4a1b2bfce34",
+        "uTim3DMA401.mpas": "8220aa19fd8d9d1f84132a0c7c96d1cafccb49770035e5a3040fb46457e040d8",
+        "USBdsc.mpas": "7ce50223a5982d55b822b3e166b2397865ec8e390c43051a0e85067a2c6cb8bd",
+        "uUSBOTGCDC401.mpas": "40da70676bf0ac983edef12cb17dbd05982a81a6f45e3c401159d6fdcc9f32c5",
+        "uFlash.mpas": "6f77554c7dc4201b0e89bcbba9fa52b88d011ef07389c6bdb38bf034010363f2",
+        "uPWM.mpas": "7f9b75398661c1d28f21ea9d75b394a6a18cbe239ae9c1ee6d6387ba763031e2",
+        "uCLI6.mpas": "4e3dddfa25e3c5cfd2fecf5aeaeeb3866656768f2bc368433b2f60401428e337"
+      },
+      "originalOptionalLibraries": [
+        "Button",
+        "UART",
+        "String",
+        "Conversions",
+        "Trigon",
+        "I2C",
+        "USB"
+      ],
+      "definesFiles": [],
+      "verifiedIncludeCopies": [],
+      "status": "rejected by compatibility validation",
+      "code": "MP022",
+      "line": 14,
+      "column": 20,
+      "path": "<snapshot>\\ServoEEPROM.mpas",
+      "diagnostic": "GPIO001: Register is outside the verified GPIO A/B set",
+      "codeGenerated": false,
+      "executed": false
+    }
+  ],
+  "note": "An explicit source list is supplied to apc.build; this is not a completed .mppar importer. Original project clock is recorded, not automatically configured.",
+  "sourceHashes": {
+    "tests/check_f401_projects.py": "b6947e027bd55722c77b6510195ffe253e494407f3be29ca6ef013b49cb86ac1",
+    "apc.py": "e48768954be6e30faa8a45229e6ac021070f90e4ad7a83af9b9dbcaef2f57f89",
+    "compat/frontend.py": "b29ef1504cf217cfc05f061ec2bc585ae2896756ef089ea43e6fd90d14fabbd2",
+    "compat/libraries.py": "5d02d377e419a3813eb1fd32d4648183e8c18584cebb750d6ca85ea96bc5f4fb",
+    "libraries/stm32/MikroGPIOF401.pas": "05741f6a710cdf3b7e75aa925b00c8d1a809d8bbd316c380fd66718cc015e107"
+  }
+}

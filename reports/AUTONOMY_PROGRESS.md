@@ -1903,3 +1903,35 @@ GozStend6/12, uHX711 accepted source, не полная сборка. Следу
 Keep-awake PID2412 активен до14:00UTC; платы/remote не трогались.
 Staging STM32G/tmp/gpio-library применён; refine/fix_observer/public_contract/
 document НЕ повторять. Авторитетные исходники/отчёт находятся в ArmPascal.
+
+## 2026-12-07T13:43:59.813783+00:00 — Явный выбор собственных библиотек
+
+apc.build/CLI --library gpio-f401 подключает наш FPC-unit в generated-копии
+legacy program/unit. Оригинальные вызовы и файлы не меняются. Проверяются
+CPU, неизвестный/повторный выбор (LIB001), конфликты объявлений/областей (MP023).
+SHA фактически скопированного unit и явный исправленный PUPDR-контракт входят
+в build-result. Нет автоматического .mppar/.emcl resolver или mPARM-драйвера.
+
+12 ARM-образов трёх F401, program/unit D/R:39 144 значения,3 888 GPIO-вызовов.
+Проверены MMIO, копия/SHA, отрицательные случаи и удаление старого маркера.
+Минимальный examples/LegacyGPIOF401 дополнительно собран пользовательским CLI.
+175 общих тестов и G030 D/R прошли. Повторены связанные регрессии:
+byte constants, Char calls, signed HEX, scoped aliases, record members,
+float formatter, soft rounding, sbits, shift, RAM bits, Boolean conditions,
+callbacks, imported strings, variant strings, USB queue, corpus и bindings.
+Сравнение с bd3fe39:684 binSha256 в13 отчётах совпали; это включает нативные
+контрольные образы, не только вновь собранный ARM Pascal. Все эти наборы
+перезапущены; дополнительные variant/USB проверки в число684 не входят.
+render_comparison подтвердил актуальность отслеживаемых исходников.
+
+Фактические попытки полных сборок с gpio-f401: GozStend/F401RC отклонён
+MP004 uTimer401:93 (iv); ServoEEPROM/F401CC MP022 ServoEEPROM:14 (GPIOC sbit).
+Исходные snapshots проверены. Отчёт owned-library-project-attempts.json
+не утверждает ни генерацию кода, ни запуск полной программы. Частота84MHz
+из .mppar только записана; автоматическая настройка clock не реализована.
+Матрица остаётся76/231 frontend, не полные проекты.
+
+Следующий ограниченный этап: GPIOC sbit F401 по проверенным адресам ST,
+далее iv/ics, локальные/параметрические RAM bits и связи модулей проекта.
+Keep-awake PID2412 активен до14:00UTC; платы/remote Git не трогались.
+Staging tmp/library-import/document.py применён; не повторять.

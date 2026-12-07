@@ -1,0 +1,376 @@
+{
+  "status": "passed",
+  "hardwareTested": false,
+  "emulator": {
+    "upstreamRevision": "2bf1098e0defd95dd28553e78f853412e0507958",
+    "dllSha256": "b3e874ddf323d5d2caa4945f24909810fdcb881a4399685f2437455e2c222fee",
+    "architectures": [
+      "arm"
+    ],
+    "reason": "Unicorn #2309: memory hooks corrupt Thumb IT state in released 2.1.4",
+    "upstreamArmTests": "passed",
+    "upstreamArmTestCount": 33
+  },
+  "fpcSha256": "f339dcad7086a6f33da420d60f6f1d938cdbeabe9837bfaddf64290281112ff4",
+  "sourceHashes": {
+    "tests/run_runtime_libraries.py": "356f17ea76a123142a6e13cb1a557b90437c5fe9f5f9cfd5db67c4836d407c0d",
+    "tests/test_runtime_libraries.py": "0198b86f59853034cd67f300e1164f02f8b8f579ac1af95bcbe9ae13c16a9481",
+    "tests/run_gpio_library.py": "e56595ae9046ec287a89e88f89c883f4115310848994e9402a258f7d45198682",
+    "tests/fixtures/GPIOConfigurationProbe.mpas": "b39c165b20ecc96e39af059b425d034c18af34691b10b4999df99f232192c607",
+    "libraries/stm32/MikroGPIOF401.pas": "05741f6a710cdf3b7e75aa925b00c8d1a809d8bbd316c380fd66718cc015e107",
+    "compat/libraries.py": "5d02d377e419a3813eb1fd32d4648183e8c18584cebb750d6ca85ea96bc5f4fb",
+    "compat/frontend.py": "b29ef1504cf217cfc05f061ec2bc585ae2896756ef089ea43e6fd90d14fabbd2",
+    "apc.py": "e48768954be6e30faa8a45229e6ac021070f90e4ad7a83af9b9dbcaef2f57f89",
+    "compat/armbuild.py": "d2c45297ba85b4de37bf8fd71b42f0dd913a896ed111f11d0626db3542ca0f62",
+    "examples/LegacyGPIOF401/LegacyGPIOF401.mpas": "7eadb4a1bf50680b3ac2584ba4ae4ad41afb961cffe2ff34fdbb45fb502be564"
+  },
+  "targets": {
+    "STM32F401CC": {
+      "program": {
+        "debug": {
+          "binSha256": "ccc1d4b8d4a447d523596efcba91bc9b9700e809f4327ddaed5d9f073cf3ec83",
+          "flashBytes": 2441,
+          "staticRamBytes": 13204,
+          "runtimeLibraries": [
+            {
+              "id": "gpio-f401",
+              "unit": "MikroGPIOF401",
+              "source": "C:\\Project\\2026-STM\\ArmPascal\\libraries\\stm32\\MikroGPIOF401.pas",
+              "sha256": "05741f6a710cdf3b7e75aa925b00c8d1a809d8bbd316c380fd66718cc015e107",
+              "contract": "Uniform floating GPIO input/output; checked A/B/C base and 16-bit mask; explicit correction of native LOW/HIGH/ALL pull omission"
+            }
+          ],
+          "execution": {
+            "instructions": 370470,
+            "observedStackBytes": 268
+          },
+          "caseCount": 324,
+          "observationCount": 3262,
+          "gpioEvents": 11412,
+          "gpioTraceSha256": "e69d0008904f084105b34110fc1ac9c53427625a9be6c29d43d0c89690d5c45c",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": false
+        },
+        "release": {
+          "binSha256": "330f4fe992cce52b79bbbf43471149866ad2bec88fbcd41ac2011fa7f07b5f20",
+          "flashBytes": 1845,
+          "staticRamBytes": 13188,
+          "runtimeLibraries": [
+            {
+              "id": "gpio-f401",
+              "unit": "MikroGPIOF401",
+              "source": "C:\\Project\\2026-STM\\ArmPascal\\libraries\\stm32\\MikroGPIOF401.pas",
+              "sha256": "05741f6a710cdf3b7e75aa925b00c8d1a809d8bbd316c380fd66718cc015e107",
+              "contract": "Uniform floating GPIO input/output; checked A/B/C base and 16-bit mask; explicit correction of native LOW/HIGH/ALL pull omission"
+            }
+          ],
+          "execution": {
+            "instructions": 231131,
+            "observedStackBytes": 80
+          },
+          "caseCount": 324,
+          "observationCount": 3262,
+          "gpioEvents": 11412,
+          "gpioTraceSha256": "e69d0008904f084105b34110fc1ac9c53427625a9be6c29d43d0c89690d5c45c",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": false
+        }
+      },
+      "unit": {
+        "debug": {
+          "binSha256": "804310e9cb00f6edc5e9e0e1b3d65a34700efa2814c0cbd36f5872e7a9de06fc",
+          "flashBytes": 2473,
+          "staticRamBytes": 13212,
+          "runtimeLibraries": [
+            {
+              "id": "gpio-f401",
+              "unit": "MikroGPIOF401",
+              "source": "C:\\Project\\2026-STM\\ArmPascal\\libraries\\stm32\\MikroGPIOF401.pas",
+              "sha256": "05741f6a710cdf3b7e75aa925b00c8d1a809d8bbd316c380fd66718cc015e107",
+              "contract": "Uniform floating GPIO input/output; checked A/B/C base and 16-bit mask; explicit correction of native LOW/HIGH/ALL pull omission"
+            }
+          ],
+          "execution": {
+            "instructions": 370531,
+            "observedStackBytes": 320
+          },
+          "caseCount": 324,
+          "observationCount": 3262,
+          "gpioEvents": 11412,
+          "gpioTraceSha256": "e69d0008904f084105b34110fc1ac9c53427625a9be6c29d43d0c89690d5c45c",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": false
+        },
+        "release": {
+          "binSha256": "bcb91c7a43e30bba6156503e4b310c50ebc4922da4072e8625fc6ee5c3dad446",
+          "flashBytes": 2013,
+          "staticRamBytes": 13212,
+          "runtimeLibraries": [
+            {
+              "id": "gpio-f401",
+              "unit": "MikroGPIOF401",
+              "source": "C:\\Project\\2026-STM\\ArmPascal\\libraries\\stm32\\MikroGPIOF401.pas",
+              "sha256": "05741f6a710cdf3b7e75aa925b00c8d1a809d8bbd316c380fd66718cc015e107",
+              "contract": "Uniform floating GPIO input/output; checked A/B/C base and 16-bit mask; explicit correction of native LOW/HIGH/ALL pull omission"
+            }
+          ],
+          "execution": {
+            "instructions": 248624,
+            "observedStackBytes": 56
+          },
+          "caseCount": 324,
+          "observationCount": 3262,
+          "gpioEvents": 11412,
+          "gpioTraceSha256": "e69d0008904f084105b34110fc1ac9c53427625a9be6c29d43d0c89690d5c45c",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": false
+        }
+      }
+    },
+    "STM32F401RC": {
+      "program": {
+        "debug": {
+          "binSha256": "ccc1d4b8d4a447d523596efcba91bc9b9700e809f4327ddaed5d9f073cf3ec83",
+          "flashBytes": 2441,
+          "staticRamBytes": 13204,
+          "runtimeLibraries": [
+            {
+              "id": "gpio-f401",
+              "unit": "MikroGPIOF401",
+              "source": "C:\\Project\\2026-STM\\ArmPascal\\libraries\\stm32\\MikroGPIOF401.pas",
+              "sha256": "05741f6a710cdf3b7e75aa925b00c8d1a809d8bbd316c380fd66718cc015e107",
+              "contract": "Uniform floating GPIO input/output; checked A/B/C base and 16-bit mask; explicit correction of native LOW/HIGH/ALL pull omission"
+            }
+          ],
+          "execution": {
+            "instructions": 370470,
+            "observedStackBytes": 268
+          },
+          "caseCount": 324,
+          "observationCount": 3262,
+          "gpioEvents": 11412,
+          "gpioTraceSha256": "e69d0008904f084105b34110fc1ac9c53427625a9be6c29d43d0c89690d5c45c",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": false
+        },
+        "release": {
+          "binSha256": "330f4fe992cce52b79bbbf43471149866ad2bec88fbcd41ac2011fa7f07b5f20",
+          "flashBytes": 1845,
+          "staticRamBytes": 13188,
+          "runtimeLibraries": [
+            {
+              "id": "gpio-f401",
+              "unit": "MikroGPIOF401",
+              "source": "C:\\Project\\2026-STM\\ArmPascal\\libraries\\stm32\\MikroGPIOF401.pas",
+              "sha256": "05741f6a710cdf3b7e75aa925b00c8d1a809d8bbd316c380fd66718cc015e107",
+              "contract": "Uniform floating GPIO input/output; checked A/B/C base and 16-bit mask; explicit correction of native LOW/HIGH/ALL pull omission"
+            }
+          ],
+          "execution": {
+            "instructions": 231131,
+            "observedStackBytes": 80
+          },
+          "caseCount": 324,
+          "observationCount": 3262,
+          "gpioEvents": 11412,
+          "gpioTraceSha256": "e69d0008904f084105b34110fc1ac9c53427625a9be6c29d43d0c89690d5c45c",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": false
+        }
+      },
+      "unit": {
+        "debug": {
+          "binSha256": "804310e9cb00f6edc5e9e0e1b3d65a34700efa2814c0cbd36f5872e7a9de06fc",
+          "flashBytes": 2473,
+          "staticRamBytes": 13212,
+          "runtimeLibraries": [
+            {
+              "id": "gpio-f401",
+              "unit": "MikroGPIOF401",
+              "source": "C:\\Project\\2026-STM\\ArmPascal\\libraries\\stm32\\MikroGPIOF401.pas",
+              "sha256": "05741f6a710cdf3b7e75aa925b00c8d1a809d8bbd316c380fd66718cc015e107",
+              "contract": "Uniform floating GPIO input/output; checked A/B/C base and 16-bit mask; explicit correction of native LOW/HIGH/ALL pull omission"
+            }
+          ],
+          "execution": {
+            "instructions": 370531,
+            "observedStackBytes": 320
+          },
+          "caseCount": 324,
+          "observationCount": 3262,
+          "gpioEvents": 11412,
+          "gpioTraceSha256": "e69d0008904f084105b34110fc1ac9c53427625a9be6c29d43d0c89690d5c45c",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": false
+        },
+        "release": {
+          "binSha256": "bcb91c7a43e30bba6156503e4b310c50ebc4922da4072e8625fc6ee5c3dad446",
+          "flashBytes": 2013,
+          "staticRamBytes": 13212,
+          "runtimeLibraries": [
+            {
+              "id": "gpio-f401",
+              "unit": "MikroGPIOF401",
+              "source": "C:\\Project\\2026-STM\\ArmPascal\\libraries\\stm32\\MikroGPIOF401.pas",
+              "sha256": "05741f6a710cdf3b7e75aa925b00c8d1a809d8bbd316c380fd66718cc015e107",
+              "contract": "Uniform floating GPIO input/output; checked A/B/C base and 16-bit mask; explicit correction of native LOW/HIGH/ALL pull omission"
+            }
+          ],
+          "execution": {
+            "instructions": 248624,
+            "observedStackBytes": 56
+          },
+          "caseCount": 324,
+          "observationCount": 3262,
+          "gpioEvents": 11412,
+          "gpioTraceSha256": "e69d0008904f084105b34110fc1ac9c53427625a9be6c29d43d0c89690d5c45c",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": false
+        }
+      }
+    },
+    "STM32F401RE": {
+      "program": {
+        "debug": {
+          "binSha256": "d5c457e37b7b9aaf9d03a33e0e3a40ef49e91a178ad61667310199f27cfe9d69",
+          "flashBytes": 2441,
+          "staticRamBytes": 13204,
+          "runtimeLibraries": [
+            {
+              "id": "gpio-f401",
+              "unit": "MikroGPIOF401",
+              "source": "C:\\Project\\2026-STM\\ArmPascal\\libraries\\stm32\\MikroGPIOF401.pas",
+              "sha256": "05741f6a710cdf3b7e75aa925b00c8d1a809d8bbd316c380fd66718cc015e107",
+              "contract": "Uniform floating GPIO input/output; checked A/B/C base and 16-bit mask; explicit correction of native LOW/HIGH/ALL pull omission"
+            }
+          ],
+          "execution": {
+            "instructions": 370470,
+            "observedStackBytes": 268
+          },
+          "caseCount": 324,
+          "observationCount": 3262,
+          "gpioEvents": 11412,
+          "gpioTraceSha256": "e69d0008904f084105b34110fc1ac9c53427625a9be6c29d43d0c89690d5c45c",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": false
+        },
+        "release": {
+          "binSha256": "1bcb66bade9acf276094fe800ba294cf6252500e5dcc2a229a2e23b47c676b7f",
+          "flashBytes": 1845,
+          "staticRamBytes": 13188,
+          "runtimeLibraries": [
+            {
+              "id": "gpio-f401",
+              "unit": "MikroGPIOF401",
+              "source": "C:\\Project\\2026-STM\\ArmPascal\\libraries\\stm32\\MikroGPIOF401.pas",
+              "sha256": "05741f6a710cdf3b7e75aa925b00c8d1a809d8bbd316c380fd66718cc015e107",
+              "contract": "Uniform floating GPIO input/output; checked A/B/C base and 16-bit mask; explicit correction of native LOW/HIGH/ALL pull omission"
+            }
+          ],
+          "execution": {
+            "instructions": 231131,
+            "observedStackBytes": 80
+          },
+          "caseCount": 324,
+          "observationCount": 3262,
+          "gpioEvents": 11412,
+          "gpioTraceSha256": "e69d0008904f084105b34110fc1ac9c53427625a9be6c29d43d0c89690d5c45c",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": false
+        }
+      },
+      "unit": {
+        "debug": {
+          "binSha256": "4581eafa44277f07eb3c5f104c615b9068eced771fb0a4ac059d2934d37c635e",
+          "flashBytes": 2473,
+          "staticRamBytes": 13212,
+          "runtimeLibraries": [
+            {
+              "id": "gpio-f401",
+              "unit": "MikroGPIOF401",
+              "source": "C:\\Project\\2026-STM\\ArmPascal\\libraries\\stm32\\MikroGPIOF401.pas",
+              "sha256": "05741f6a710cdf3b7e75aa925b00c8d1a809d8bbd316c380fd66718cc015e107",
+              "contract": "Uniform floating GPIO input/output; checked A/B/C base and 16-bit mask; explicit correction of native LOW/HIGH/ALL pull omission"
+            }
+          ],
+          "execution": {
+            "instructions": 370531,
+            "observedStackBytes": 320
+          },
+          "caseCount": 324,
+          "observationCount": 3262,
+          "gpioEvents": 11412,
+          "gpioTraceSha256": "e69d0008904f084105b34110fc1ac9c53427625a9be6c29d43d0c89690d5c45c",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": false
+        },
+        "release": {
+          "binSha256": "bbca0fa588f08463e09f1ef4c50739fcc27f09b83820aa77dcb9c30bf2c89cc9",
+          "flashBytes": 2013,
+          "staticRamBytes": 13212,
+          "runtimeLibraries": [
+            {
+              "id": "gpio-f401",
+              "unit": "MikroGPIOF401",
+              "source": "C:\\Project\\2026-STM\\ArmPascal\\libraries\\stm32\\MikroGPIOF401.pas",
+              "sha256": "05741f6a710cdf3b7e75aa925b00c8d1a809d8bbd316c380fd66718cc015e107",
+              "contract": "Uniform floating GPIO input/output; checked A/B/C base and 16-bit mask; explicit correction of native LOW/HIGH/ALL pull omission"
+            }
+          ],
+          "execution": {
+            "instructions": 248624,
+            "observedStackBytes": 56
+          },
+          "caseCount": 324,
+          "observationCount": 3262,
+          "gpioEvents": 11412,
+          "gpioTraceSha256": "e69d0008904f084105b34110fc1ac9c53427625a9be6c29d43d0c89690d5c45c",
+          "knownNativeDeviations": [],
+          "haltedBeforeMMIO": false
+        }
+      }
+    }
+  },
+  "rejections": [
+    {
+      "case": "unknown-library-after-success",
+      "staleMarkerRemoved": true
+    },
+    {
+      "case": "unsupported-cpu",
+      "target": "STM32G030F6",
+      "beforeCompiler": true
+    },
+    {
+      "case": "unsupported-cpu",
+      "target": "STM32F767ZI",
+      "beforeCompiler": true
+    },
+    {
+      "case": "unsupported-cpu",
+      "target": "STM32H743VI",
+      "beforeCompiler": true
+    },
+    {
+      "case": "unit-shadow",
+      "sourceCount": 1,
+      "beforeOutput": true
+    },
+    {
+      "case": "unit-shadow",
+      "sourceCount": 2,
+      "beforeOutput": true
+    },
+    {
+      "case": "not-selected",
+      "notAutomaticallyEnabled": true
+    }
+  ],
+  "scope": "Explicit --library gpio-f401 in production legacy build; source call bodies unchanged. Program/unit, exact source maps, library copy/hash, name conflicts and stale marker rejection. No .emcl resolver or complete legacy project claim.",
+  "cliSmoke": {
+    "buildResultSha256": "2fa8f6740fcfcb18bb001aaa481a0f03dbbdfaca24aa14c3e024d3482293f3bf",
+    "compiled": true,
+    "executed": false
+  }
+}
