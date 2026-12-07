@@ -1,0 +1,29 @@
+unit uPointerHelpers;
+function ReadByte(p:^byte):byte;
+function ReadWord(p:^word):word;
+function ReadDWord(p:^dword):dword;
+procedure WriteInteger(p:^integer;Value:integer);
+procedure AdvanceWord(var p:^word);
+function ReturnByte(p:^byte):^byte;
+function SumBytes(p:^byte;Count:word):dword;
+implementation
+function ReadByte(p:^byte):byte;
+begin Result:=p^;end;
+function ReadWord(p:^word):word;
+begin Result:=p^;end;
+function ReadDWord(p:^dword):dword;
+begin Result:=p^;end;
+procedure WriteInteger(p:^integer;Value:integer);
+begin p^:=Value;end;
+procedure AdvanceWord(var p:^word);
+begin inc(p);end;
+function ReturnByte(p:^byte):^byte;
+begin Result:=p;end;
+function SumBytes(p:^byte;Count:word):dword;
+var i:word;Total:dword;
+begin
+  Total:=0;
+  if Count>0 then for i:=0 to Count-1 do begin Total:=Total+p^;inc(p);end;
+  Result:=Total;
+end;
+end.

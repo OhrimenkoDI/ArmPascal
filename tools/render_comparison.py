@@ -242,6 +242,21 @@ def main():
         for name,row in cli['targets'].items():
             r=row['profiles']['release']
             lines.append(f"| {name} | {row['nativeFlashBytes']} / {row['nativeStaticRamBytes']} | {r['flashBytes']} / {r['staticRamBytes']} / {r['execution']['observedStackBytes']} |")
+    pointer_path=ROOT/'reports/pointer-tests.json'
+    if pointer_path.exists():
+        pointers=read('pointer-tests.json')
+        lines+=['','## Указатели: параметры и возвращаемые значения','',
+                '23 наблюдения совпали на шести CPU × Debug/Release. Проверены Byte, Word,',
+                'DWord и старый 16-битный Integer: чтение/запись, шаг Inc/Dec, возврат,',
+                'передача указателя через var, именованный alias и размещение поля в записи.',
+                'Анонимные типы параметров получают именованный эквивалент FPC.',
+                'Процедурные типы/callback ABI и MMIO этим тестом не подтверждаются.',
+                'Размер включает весь тест; скорость отдельно не измерялась.','',
+                '| CPU | Mikro Flash / RAM | ARM Release Flash / RAM |',
+                '|---|---:|---:|']
+        for name,row in pointers['targets'].items():
+            r=row['profiles']['release']
+            lines.append(f"| {name} | {row['nativeFlashBytes']} / {row['nativeStaticRamBytes']} | {r['flashBytes']} / {r['staticRamBytes']} |")
     lines+=['','## Воспроизведение и исходные данные','',
             '```bat',
             'python tools\\build_test_emulator.py',
@@ -255,6 +270,7 @@ def main():
             'python tests\\run_ascii.py',
             'python tests\\run_characters.py',
             'python tests\\run_cli_module.py',
+            'python tests\\run_pointers.py',
             'python tools\\render_comparison.py',
             '```','',
             '- [Все CPU, размеры и вычислительные измерения](target-comparison.json)',
@@ -278,6 +294,7 @@ def main():
             '- [ASCII и неизменённая функция разбора Word из ServoEEPROM](ascii-tests.json)',
             '- [Сохранённый Char и все 256 значений](scalar-char-tests.json)',
             '- [Полный uCLI6 с тестовыми USB/PWM](cli-module-tests.json)',
+            '- [Скалярные указатели между модулями](pointer-tests.json)',
             '- [Параметры CPU и источники](../docs/CPU_TARGETS.md)','',
             'JSON содержит SHA исходников, прошивок, инструментов и результаты каждого',
             'набора. Оригиналы старых проектов и установленный mikroPascal не изменяются.',

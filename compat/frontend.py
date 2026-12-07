@@ -158,6 +158,8 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     ascii_edits, ascii_literals = byte_cast_literals(sig)
     string_edits.extend(ascii_edits)
     literal_starts.update(ascii_literals)
+    from .pointers import lower_pointers
+    string_edits.extend(lower_pointers(sig,path))
     type_declarations = ('type ' + ' '.join(f'__APCString{n} = array[0..{n}] of System.Byte;' for n in sorted(fixed_types)) + ' ') if fixed_types else ''
     issues = findings(tokens, literal_starts)
     if issues:

@@ -1,0 +1,36 @@
+program PointerProbe;
+uses uPointerHelpers;
+type TWordPointer=^word;
+     TPointerRecord=record Lead:byte;Address:^byte;Tail:word;end;
+var Results:array[0..23]of dword;
+    Bytes:array[0..2]of byte;
+    Words:array[0..2]of word;
+    DWords:array[0..1]of dword;
+    SignedValue:integer;
+    PtrByteValue:^byte;PtrWordValue:^word;PtrDWordValue:^dword;PtrIntegerValue:^integer;
+    AliasWord:TWordPointer;
+    Packet:TPointerRecord;
+begin
+  Bytes[0]:=18;Bytes[1]:=254;Bytes[2]:=7;
+  Words[0]:=0x1234;Words[1]:=0xABCD;Words[2]:=0;
+  DWords[0]:=0x12345678;DWords[1]:=0x89ABCDEF;
+  PtrByteValue:=@Bytes[0];PtrWordValue:=@Words[0];PtrDWordValue:=@DWords[0];PtrIntegerValue:=@SignedValue;
+  Results[0]:=SizeOf(PtrByteValue);Results[1]:=SizeOf(PtrWordValue);
+  Results[2]:=ReadByte(PtrByteValue);Results[3]:=ReadWord(PtrWordValue);Results[4]:=ReadDWord(PtrDWordValue);
+  WriteInteger(PtrIntegerValue,-1234);Results[5]:=word(SignedValue);
+  Results[6]:=SumBytes(PtrByteValue,3);Results[7]:=SumBytes(PtrByteValue,0);
+  inc(PtrByteValue);Results[8]:=dword(PtrByteValue)-dword(@Bytes[0]);Results[9]:=ReadByte(PtrByteValue);
+  AdvanceWord(PtrWordValue);Results[10]:=dword(PtrWordValue)-dword(@Words[0]);Results[11]:=ReadWord(PtrWordValue);
+  inc(PtrDWordValue);Results[12]:=dword(PtrDWordValue)-dword(@DWords[0]);Results[13]:=ReadDWord(PtrDWordValue);
+  inc(PtrIntegerValue);Results[14]:=dword(PtrIntegerValue)-dword(@SignedValue);dec(PtrIntegerValue);
+  dec(PtrWordValue);Results[15]:=ReadWord(PtrWordValue);
+  PtrByteValue:=ReturnByte(@Bytes[2]);Results[16]:=PtrByteValue^;
+  AliasWord:=PtrWordValue;AliasWord^:=0x5678;Results[17]:=Words[0];
+  Packet.Address:=PtrByteValue;Results[18]:=ReadByte(Packet.Address);
+  Results[19]:=SizeOf(TPointerRecord);
+  Results[20]:=dword(@Packet.Address)-dword(@Packet);
+  Results[21]:=dword(@Packet.Tail)-dword(@Packet);
+  Results[22]:=dword(PtrIntegerValue)-dword(@SignedValue);
+  Results[23]:=0x600D0043;
+  while True do;
+end.
