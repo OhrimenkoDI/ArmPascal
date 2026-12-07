@@ -1,6 +1,6 @@
 """Bounded GPIO access generator; source sbit lowering is a separate step.
 
-Only GPIO A/B IDR/ODR and bits 0..15 are included. No generic register RMW:
+Only GPIO A/B IDR/ODR (also C on verified F401 targets) and bits 0..15 are included. No generic register RMW:
 W1C/read-sensitive peripherals need their own verified policies.
 """
 from dataclasses import dataclass
@@ -17,12 +17,12 @@ class GPIOProfile:
     @property
     def registers(self):
         return {f'GPIO{port}_{kind}':self.port_a+offset+delta
-                for port,offset in [('A',0),('B',0x400)]
+                for port,offset in ([('A',0),('B',0x400),('C',0x800)] if self.bit_band else [('A',0),('B',0x400)])
                 for kind,delta in [('IDR',0x10),('ODR',0x14)]}
 
     def resolve(self,name,bit,*,write=False):
         name=name.upper()
-        if name not in self.registers:raise ValueError('GPIO001: Register is outside the verified GPIO A/B set')
+        if name not in self.registers:raise ValueError('GPIO001: Register is outside the verified GPIO set for this target')
         if isinstance(bit,bool) or not isinstance(bit,int) or not 0<=bit<16:
             raise ValueError('GPIO002: GPIO bit must be an integer from 0 to 15')
         if write and not name.endswith('_ODR'):raise ValueError('GPIO003: Input register is read-only')

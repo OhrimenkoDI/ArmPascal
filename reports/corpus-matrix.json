@@ -827,7 +827,7 @@
               "code": "MP022",
               "line": 39,
               "column": 23,
-              "diagnostic": "<snapshot>\\Timer\\uSSI.mpas(39,23) Error: MP022: GPIO001: Register is outside the verified GPIO A/B set"
+              "diagnostic": "<snapshot>\\Timer\\uSSI.mpas(39,23) Error: MP022: GPIO001: Register is outside the verified GPIO set for this target"
             },
             {
               "path": "Timer/uTimers.mpas",
@@ -1029,7 +1029,7 @@
               "code": "MP022",
               "line": 29,
               "column": 22,
-              "diagnostic": "<snapshot>\\uMainCycle.mpas(29,22) Error: MP022: GPIO001: Register is outside the verified GPIO A/B set"
+              "diagnostic": "<snapshot>\\uMainCycle.mpas(29,22) Error: MP022: GPIO001: Register is outside the verified GPIO set for this target"
             },
             {
               "path": "uPerf.mpas",
@@ -1063,7 +1063,7 @@
               "code": "MP022",
               "line": 20,
               "column": 27,
-              "diagnostic": "<snapshot>\\uPerf.mpas(20,27) Error: MP022: GPIO001: Register is outside the verified GPIO A/B set"
+              "diagnostic": "<snapshot>\\uPerf.mpas(20,27) Error: MP022: GPIO001: Register is outside the verified GPIO set for this target"
             },
             {
               "path": "uTranslate.mpas",
@@ -1131,7 +1131,7 @@
               "code": "MP022",
               "line": 34,
               "column": 16,
-              "diagnostic": "<snapshot>\\VarConst\\uEEPROM.mpas(34,16) Error: MP022: GPIO001: Register is outside the verified GPIO A/B set"
+              "diagnostic": "<snapshot>\\VarConst\\uEEPROM.mpas(34,16) Error: MP022: GPIO001: Register is outside the verified GPIO set for this target"
             },
             {
               "path": "VarConst/uMainConst.mpas",
@@ -1371,11 +1371,9 @@
                 "MP003": 1,
                 "MP006": 1
               },
-              "frontend": "rejected",
-              "code": "MP022",
-              "line": 14,
-              "column": 20,
-              "diagnostic": "<snapshot>\\ServoEEPROM.mpas(14,20) Error: MP022: GPIO001: Register is outside the verified GPIO A/B set"
+              "frontend": "accepted",
+              "module": "ServoEEPROM",
+              "kind": "program"
             },
             {
               "path": "uCLI6.mpas",
@@ -1611,11 +1609,11 @@
             "MP004": 8
           },
           "sourceModules": 8,
-          "frontendAccepted": 3,
+          "frontendAccepted": 4,
           "firstDiagnosticCounts": {
-            "MP022": 2,
             "MP009": 1,
             "MP016": 1,
+            "MP022": 1,
             "MP018": 1
           }
         }
@@ -2033,9 +2031,9 @@
               },
               "frontend": "rejected",
               "code": "MP022",
-              "line": 13,
-              "column": 20,
-              "diagnostic": "<snapshot>\\uUSART1DMA2p401.mpas(13,20) Error: MP022: GPIO001: Register is outside the verified GPIO A/B set"
+              "line": 40,
+              "column": 40,
+              "diagnostic": "<snapshot>\\uUSART1DMA2p401.mpas(40,40) Error: MP022: GPIO001: Register is outside the verified GPIO set for this target"
             }
           ],
           "predefinedFlags": [
@@ -2836,7 +2834,7 @@
               "code": "MP022",
               "line": 6,
               "column": 22,
-              "diagnostic": "<snapshot>\\Timer\\uPWM.mpas(6,22) Error: MP022: GPIO001: Register is outside the verified GPIO A/B set"
+              "diagnostic": "<snapshot>\\Timer\\uPWM.mpas(6,22) Error: MP022: GPIO001: Register is outside the verified GPIO set for this target"
             },
             {
               "path": "Timer/uTimers.mpas",
@@ -2870,7 +2868,7 @@
               "code": "MP022",
               "line": 9,
               "column": 21,
-              "diagnostic": "<snapshot>\\Timer\\uTimers.mpas(9,21) Error: MP022: GPIO001: Register is outside the verified GPIO A/B set"
+              "diagnostic": "<snapshot>\\Timer\\uTimers.mpas(9,21) Error: MP022: GPIO001: Register is outside the verified GPIO set for this target"
             },
             {
               "path": "Timer/uTiming.mpas",
@@ -3007,7 +3005,7 @@
               "code": "MP022",
               "line": 21,
               "column": 26,
-              "diagnostic": "<snapshot>\\uPerf.mpas(21,26) Error: MP022: GPIO001: Register is outside the verified GPIO A/B set"
+              "diagnostic": "<snapshot>\\uPerf.mpas(21,26) Error: MP022: GPIO001: Register is outside the verified GPIO set for this target"
             },
             {
               "path": "uTranslate.mpas",
@@ -3075,7 +3073,7 @@
               "code": "MP022",
               "line": 40,
               "column": 16,
-              "diagnostic": "<snapshot>\\VarConst\\uEEPROM.mpas(40,16) Error: MP022: GPIO001: Register is outside the verified GPIO A/B set"
+              "diagnostic": "<snapshot>\\VarConst\\uEEPROM.mpas(40,16) Error: MP022: GPIO001: Register is outside the verified GPIO set for this target"
             },
             {
               "path": "VarConst/uMainConst.mpas",
@@ -3171,7 +3169,7 @@
               "code": "MP022",
               "line": 284,
               "column": 31,
-              "diagnostic": "<snapshot>\\VarConst\\uMainVar.mpas(284,31) Error: MP022: GPIO001: Register is outside the verified GPIO A/B set"
+              "diagnostic": "<snapshot>\\VarConst\\uMainVar.mpas(284,31) Error: MP022: GPIO001: Register is outside the verified GPIO set for this target"
             }
           ],
           "predefinedFlags": [
@@ -4032,7 +4030,7 @@
               "code": "MP022",
               "line": 48,
               "column": 28,
-              "diagnostic": "<snapshot>\\uPerf.mpas(48,28) Error: MP022: GPIO001: Register is outside the verified GPIO A/B set"
+              "diagnostic": "<snapshot>\\uPerf.mpas(48,28) Error: MP022: GPIO001: Register is outside the verified GPIO set for this target"
             },
             {
               "path": "uTranslate.mpas",
@@ -4369,7 +4367,7 @@
               "code": "MP022",
               "line": 48,
               "column": 28,
-              "diagnostic": "<snapshot>\\uPerf.mpas(48,28) Error: MP022: GPIO001: Register is outside the verified GPIO A/B set"
+              "diagnostic": "<snapshot>\\uPerf.mpas(48,28) Error: MP022: GPIO001: Register is outside the verified GPIO set for this target"
             },
             {
               "path": "uTranslate.mpas",
@@ -5115,7 +5113,7 @@
               "code": "MP022",
               "line": 127,
               "column": 29,
-              "diagnostic": "<snapshot>\\Navi\\uCANDrive.mpas(127,29) Error: MP022: GPIO001: Register is outside the verified GPIO A/B set"
+              "diagnostic": "<snapshot>\\Navi\\uCANDrive.mpas(127,29) Error: MP022: GPIO001: Register is outside the verified GPIO set for this target"
             },
             {
               "path": "Navi/uDriveFunSEW.mpas",
@@ -5596,7 +5594,7 @@
               "code": "MP022",
               "line": 20,
               "column": 27,
-              "diagnostic": "<snapshot>\\uPerf.mpas(20,27) Error: MP022: GPIO001: Register is outside the verified GPIO A/B set"
+              "diagnostic": "<snapshot>\\uPerf.mpas(20,27) Error: MP022: GPIO001: Register is outside the verified GPIO set for this target"
             },
             {
               "path": "uTranslate.mpas",
@@ -5668,7 +5666,7 @@
               "code": "MP022",
               "line": 33,
               "column": 16,
-              "diagnostic": "<snapshot>\\VarConst\\uEEPROM.mpas(33,16) Error: MP022: GPIO001: Register is outside the verified GPIO A/B set"
+              "diagnostic": "<snapshot>\\VarConst\\uEEPROM.mpas(33,16) Error: MP022: GPIO001: Register is outside the verified GPIO set for this target"
             },
             {
               "path": "VarConst/uMainConst.mpas",
@@ -5923,7 +5921,7 @@
               "code": "MP022",
               "line": 30,
               "column": 20,
-              "diagnostic": "<snapshot>\\RFGrountH743.mpas(30,20) Error: MP022: GPIO001: Register is outside the verified GPIO A/B set"
+              "diagnostic": "<snapshot>\\RFGrountH743.mpas(30,20) Error: MP022: GPIO001: Register is outside the verified GPIO set for this target"
             },
             {
               "path": "uCLI6.mpas",
@@ -7135,7 +7133,7 @@
               "code": "MP022",
               "line": 160,
               "column": 28,
-              "diagnostic": "<snapshot>\\Flash\\uFlashW25Q64.mpas(160,28) Error: MP022: GPIO001: Register is outside the verified GPIO A/B set"
+              "diagnostic": "<snapshot>\\Flash\\uFlashW25Q64.mpas(160,28) Error: MP022: GPIO001: Register is outside the verified GPIO set for this target"
             },
             {
               "path": "GPS/uGPSlib.mpas",
@@ -7523,7 +7521,7 @@
               "code": "MP022",
               "line": 91,
               "column": 29,
-              "diagnostic": "<snapshot>\\Libs\\uMainDiag.mpas(91,29) Error: MP022: GPIO001: Register is outside the verified GPIO A/B set"
+              "diagnostic": "<snapshot>\\Libs\\uMainDiag.mpas(91,29) Error: MP022: GPIO001: Register is outside the verified GPIO set for this target"
             },
             {
               "path": "Libs/uPowerGraphUART.mpas",

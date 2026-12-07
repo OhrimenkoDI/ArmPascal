@@ -56,7 +56,7 @@ def main():
     report={'status':'running','hardwareTested':False,'emulator':engine_info(),
         'baselineSha256':native.sizes.sha(baseline_path),'fpcSha256':baseline['fpcSha256'],
         'sourceHashes':{p:native.sizes.sha(ROOT/p) for p in tracked},'targets':{},
-        'scope':'Generated helper unit only; not automatic sbit support. Port A matches saved native trace. Port B uses the same independent value/trace model with addresses checked against copied device definitions. Checked failures precede GPIO access. No hardware or concurrency tests.'}
+        'scope':'Generated helper unit only; not automatic sbit support. Port A matches saved native trace. Ports B and F401 C use the same independent value/trace model with addresses checked against copied device definitions. Checked failures precede GPIO access. No hardware or concurrency tests.'}
     try:
         for target in TARGETS.values():
             compiler=native.prepare_native(target);device,_,_=native.native_config(target)
@@ -65,7 +65,7 @@ def main():
                 match=re.search(r'\b'+name+r'\s*:\s*dword;\s*absolute\s*(0x[0-9a-f]+)',text,re.I)
                 assert match and int(match[1],16)==address,(target.name,name,address)
             row=report['targets'][target.name]={'definitionsSha256':native.sizes.sha(defs),'positive':{},'negative':[],'targetMismatch':[]}
-            for port in ('A','B'):
+            for port in (('A','B','C') if p.bit_band else ('A','B')):
                 regs={f'GPIOA_{kind}':p.registers[f'GPIO{port}_{kind}'] for kind in ('IDR','ODR')}
                 expected,trace=oracle.reference(target,regs)
                 if port=='A':
@@ -112,7 +112,7 @@ Results[45]:=$600D0076;while true do;end.
                     assert 'APCGPIO target mismatch' in str(exc),str(exc)
                     row['targetMismatch'].append({'profile':profile,'unitTarget':wrong,'rejectedBeforeExecution':True})
                 else:raise AssertionError('GPIO unit accepted for wrong target')
-            print(target.name,'A/B ordered traces, boundary bits and 12 checked failures passed',flush=True)
+            print(target.name,'Verified ports ordered traces, boundary bits and 12 checked failures passed',flush=True)
         report['status']='passed'
     except Exception as exc:report['status']='failed';report['error']=str(exc);raise
     finally:(ROOT/'reports/gpio-layer-tests.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')

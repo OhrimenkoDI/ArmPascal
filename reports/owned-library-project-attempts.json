@@ -1,7 +1,7 @@
 {
   "status": "checked build attempts; see individual outcomes",
   "hardwareTested": false,
-  "createdUtc": "2026-12-07T13:40:01.103000+00:00",
+  "createdUtc": "2026-12-07T13:50:18.250934+00:00",
   "projects": [
     {
       "id": "GozStend",
@@ -76,10 +76,10 @@
       "verifiedIncludeCopies": [],
       "status": "rejected by compatibility validation",
       "code": "MP022",
-      "line": 14,
-      "column": 20,
-      "path": "<snapshot>\\ServoEEPROM.mpas",
-      "diagnostic": "GPIO001: Register is outside the verified GPIO A/B set",
+      "line": 81,
+      "column": 8,
+      "path": "<snapshot>\\uTim3DMA401.mpas",
+      "diagnostic": "RAM bits require directly declared stored variables; parameter bit semantics need separate verification",
       "codeGenerated": false,
       "executed": false
     }

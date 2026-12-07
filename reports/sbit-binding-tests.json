@@ -15,13 +15,13 @@
   "baselineSha256": "652a504ad21244293b9f2d589c8a6631ebfcdc3291dd3fe8fa36e5e953404eca",
   "sourceHashes": {
     "tests/run_sbit_bindings.py": "694204c00f934cbb5b65ec2f3af21874910b2df1193a54f7b10ec3b86ec0fe1b",
-    "tests/test_sbit_bindings.py": "22f27c3c64ef3b0f575ee5f64baad6c4b64ad6cbfd40997f683399f0fb83ebfa",
+    "tests/test_sbit_bindings.py": "37967651e277339a93ed375c9ca56ee894f6b07b3b1f2b352f391d30437e931e",
     "compat/sbit_bindings.py": "eeafa83d1fd74e47e79b0edd550daeef668a9d4a930710bd7ea5e6fc6a9d01d0",
-    "compat/gpio.py": "2f002437faca21665c96fb797fc1c26c6117374c5aa4a4f46ec6341a33de5cf1",
+    "compat/gpio.py": "911f59ff4099352b2a0caf5a91bf693f3cd600420e3e59ca7bbcffbf0b566a7a",
     "compat/callback_project.py": "e89d765575f8767c64b4b0b5b7aff960d5dcfc02b9c1ae598a48c3960b6359be",
     "compat/scoped_aliases.py": "43ad07611720184d6c411844d09781f1534989d4fe380590990ad62e32f373b0",
     "compat/records.py": "6ccf90768b6bb9cf8bb3e7e3f656beed9bafe2731235fa6b96e9e7cd51d763cf",
-    "tests/run_gpio.py": "c393584723cb78a55199292457b71d897af1bfa010649959600802a945651a6a",
+    "tests/run_gpio.py": "0bdd5e62bf5b6195d1c43e162bdeb1138c8164016858ac9abfc7f92c07286c29",
     "tests/investigate_bits.py": "32e92fb48ab15bac46c20f6f8b97f7522333a9d6d106ac3967faacfe0fd8a674",
     "tests/arm_emulator.py": "11e9c695778b911305444224325e4cb6fe5e77f1cb483538b122dc9695394e2d",
     "compat/armbuild.py": "d2c45297ba85b4de37bf8fd71b42f0dd913a896ed111f11d0626db3542ca0f62"
@@ -2225,11 +2225,11 @@
         }
       },
       "debug": {
-        "binSha256": "beef8a5be18c08e9e472a3536fa77008b0c0076d88a9a740340dbc632f7690a2",
-        "flashBytes": 2357,
+        "binSha256": "e3127ec921df0fd34e056214bcac60b5e9911392c3a151e1b548e5c4d128d4ea",
+        "flashBytes": 2405,
         "staticRamBytes": 316,
         "sourceSha256": "fe28ec14f29cfee7da173a48ebfaf14bcd30d126c3fea076da2fd3c0a9001d25",
-        "unitSha256": "e09c4a5a92836f6710d017d1ed77f6c2d5b23cb39d3b28919a2d58314909af43",
+        "unitSha256": "718d19566481c5cbdb046a1ce77b35b2199fa4618a01802ea2de113992de5ff3",
         "execution": {
           "instructions": 3929,
           "observedStackBytes": 184
@@ -3071,11 +3071,11 @@
         }
       },
       "release": {
-        "binSha256": "2534fc2ba2cddb5f0476a6e186748a577e5c98649a03e4ba3b96d270ce7b3b4e",
-        "flashBytes": 1821,
+        "binSha256": "4f4e6cb235d25f2517840388e5f520d74c196962166c2bfccd75e7cb24d8901e",
+        "flashBytes": 1849,
         "staticRamBytes": 304,
         "sourceSha256": "fe28ec14f29cfee7da173a48ebfaf14bcd30d126c3fea076da2fd3c0a9001d25",
-        "unitSha256": "e09c4a5a92836f6710d017d1ed77f6c2d5b23cb39d3b28919a2d58314909af43",
+        "unitSha256": "718d19566481c5cbdb046a1ce77b35b2199fa4618a01802ea2de113992de5ff3",
         "execution": {
           "instructions": 3071,
           "observedStackBytes": 32
@@ -3939,11 +3939,11 @@
         }
       },
       "debug": {
-        "binSha256": "beef8a5be18c08e9e472a3536fa77008b0c0076d88a9a740340dbc632f7690a2",
-        "flashBytes": 2357,
+        "binSha256": "e3127ec921df0fd34e056214bcac60b5e9911392c3a151e1b548e5c4d128d4ea",
+        "flashBytes": 2405,
         "staticRamBytes": 316,
         "sourceSha256": "fe28ec14f29cfee7da173a48ebfaf14bcd30d126c3fea076da2fd3c0a9001d25",
-        "unitSha256": "76a6eba66204049a119a5c03483806e89702a22c0d1642d2b0ea911ad57250a6",
+        "unitSha256": "a7cda8a3598a8c62df4e0ff4cdb753be334c2fee994c95842d8012d0eae23bb4",
         "execution": {
           "instructions": 3929,
           "observedStackBytes": 184
@@ -4785,11 +4785,11 @@
         }
       },
       "release": {
-        "binSha256": "2534fc2ba2cddb5f0476a6e186748a577e5c98649a03e4ba3b96d270ce7b3b4e",
-        "flashBytes": 1821,
+        "binSha256": "4f4e6cb235d25f2517840388e5f520d74c196962166c2bfccd75e7cb24d8901e",
+        "flashBytes": 1849,
         "staticRamBytes": 304,
         "sourceSha256": "fe28ec14f29cfee7da173a48ebfaf14bcd30d126c3fea076da2fd3c0a9001d25",
-        "unitSha256": "76a6eba66204049a119a5c03483806e89702a22c0d1642d2b0ea911ad57250a6",
+        "unitSha256": "a7cda8a3598a8c62df4e0ff4cdb753be334c2fee994c95842d8012d0eae23bb4",
         "execution": {
           "instructions": 3071,
           "observedStackBytes": 32
@@ -5653,11 +5653,11 @@
         }
       },
       "debug": {
-        "binSha256": "0d459f19a5c3686248d9cf84a39f886d10e14a9293da12361044293e6cede0e0",
-        "flashBytes": 2357,
+        "binSha256": "a59203af9f379ca2fe3b3f256d4cd9fe10c2e56c9e2afe2caa2ae72a66ae9e7c",
+        "flashBytes": 2405,
         "staticRamBytes": 316,
         "sourceSha256": "fe28ec14f29cfee7da173a48ebfaf14bcd30d126c3fea076da2fd3c0a9001d25",
-        "unitSha256": "e0fc6f0715c0c92ed904ad12676bb2253ee16636b8c4bdc2f8937a7903b3476e",
+        "unitSha256": "df240b4d95e681c653a2be339af5d6a73b86f1e58712bd533ea0c45f73e4f2ae",
         "execution": {
           "instructions": 3929,
           "observedStackBytes": 184
@@ -6499,11 +6499,11 @@
         }
       },
       "release": {
-        "binSha256": "8d2d8f981388a9f1b6d94470c67eb1ea71867342179e99ef161e2921a764ff6c",
-        "flashBytes": 1821,
+        "binSha256": "8140793e01e398407bde8f19a0891398b967d5ea36b9f67ae831b0c21c242353",
+        "flashBytes": 1849,
         "staticRamBytes": 304,
         "sourceSha256": "fe28ec14f29cfee7da173a48ebfaf14bcd30d126c3fea076da2fd3c0a9001d25",
-        "unitSha256": "e0fc6f0715c0c92ed904ad12676bb2253ee16636b8c4bdc2f8937a7903b3476e",
+        "unitSha256": "df240b4d95e681c653a2be339af5d6a73b86f1e58712bd533ea0c45f73e4f2ae",
         "execution": {
           "instructions": 3071,
           "observedStackBytes": 32
@@ -11711,7 +11711,7 @@
           "code": "MP022",
           "line": 39,
           "column": 23,
-          "message": "GPIO001: Register is outside the verified GPIO A/B set",
+          "message": "GPIO001: Register is outside the verified GPIO set for this target",
           "diagnosticPath": "<snapshots>\\autonomy-20261206\\Aero15t\\Timer\\uSSI.mpas"
         },
         {
@@ -11722,7 +11722,7 @@
           "code": "MP022",
           "line": 14,
           "column": 26,
-          "message": "GPIO001: Register is outside the verified GPIO A/B set",
+          "message": "GPIO001: Register is outside the verified GPIO set for this target",
           "diagnosticPath": "<snapshots>\\autonomy-20261206\\Aero15t\\UART\\uUART5DMA.mpas"
         },
         {
@@ -11733,7 +11733,7 @@
           "code": "MP022",
           "line": 18,
           "column": 26,
-          "message": "GPIO001: Register is outside the verified GPIO A/B set",
+          "message": "GPIO001: Register is outside the verified GPIO set for this target",
           "diagnosticPath": "<snapshots>\\autonomy-20261206\\Aero15t\\UART\\uUSART2DMA.mpas"
         },
         {
@@ -11744,7 +11744,7 @@
           "code": "MP022",
           "line": 29,
           "column": 22,
-          "message": "GPIO001: Register is outside the verified GPIO A/B set",
+          "message": "GPIO001: Register is outside the verified GPIO set for this target",
           "diagnosticPath": "<snapshots>\\autonomy-20261206\\Aero15t\\uMainCycle.mpas"
         },
         {
@@ -11755,7 +11755,7 @@
           "code": "MP022",
           "line": 20,
           "column": 27,
-          "message": "GPIO001: Register is outside the verified GPIO A/B set",
+          "message": "GPIO001: Register is outside the verified GPIO set for this target",
           "diagnosticPath": "<snapshots>\\autonomy-20261206\\Aero15t\\uPerf.mpas"
         },
         {
@@ -11766,7 +11766,7 @@
           "code": "MP022",
           "line": 34,
           "column": 16,
-          "message": "GPIO001: Register is outside the verified GPIO A/B set",
+          "message": "GPIO001: Register is outside the verified GPIO set for this target",
           "diagnosticPath": "<snapshots>\\autonomy-20261206\\Aero15t\\VarConst\\uEEPROM.mpas"
         }
       ]
@@ -11779,12 +11779,18 @@
           "path": "ServoEEPROM.mpas",
           "sha256": "af21f97065525dbd28ddcbc96d5900e7bedc108214c9d07b52e5a4a1b2bfce34",
           "sbitTokens": 1,
-          "status": "rejected",
-          "code": "MP022",
-          "line": 14,
-          "column": 20,
-          "message": "GPIO001: Register is outside the verified GPIO A/B set",
-          "diagnosticPath": "<snapshots>\\autonomy-20261206\\ServoEEPROM\\ServoEEPROM.mpas"
+          "status": "bound declarations only",
+          "bindings": {
+            "ledc13": {
+              "name": "ledc13",
+              "register": "GPIOC_ODR",
+              "bit": 13,
+              "address": 1073874964,
+              "declaration_start": 4,
+              "declaration_end": 11,
+              "public": false
+            }
+          }
         },
         {
           "path": "uTim3DMA401.mpas",
@@ -11938,9 +11944,9 @@
           "sbitTokens": 19,
           "status": "rejected",
           "code": "MP022",
-          "line": 13,
-          "column": 20,
-          "message": "GPIO001: Register is outside the verified GPIO A/B set",
+          "line": 40,
+          "column": 40,
+          "message": "GPIO001: Register is outside the verified GPIO set for this target",
           "diagnosticPath": "<snapshots>\\autonomy-20261206\\GozStend\\uUSART1DMA2p401.mpas"
         }
       ]
@@ -11968,7 +11974,7 @@
           "code": "MP022",
           "line": 6,
           "column": 22,
-          "message": "GPIO001: Register is outside the verified GPIO A/B set",
+          "message": "GPIO001: Register is outside the verified GPIO set for this target",
           "diagnosticPath": "<snapshots>\\autonomy-20261206\\GOZ-Shuttle\\Timer\\uPWM.mpas"
         },
         {
@@ -11979,7 +11985,7 @@
           "code": "MP022",
           "line": 9,
           "column": 21,
-          "message": "GPIO001: Register is outside the verified GPIO A/B set",
+          "message": "GPIO001: Register is outside the verified GPIO set for this target",
           "diagnosticPath": "<snapshots>\\autonomy-20261206\\GOZ-Shuttle\\Timer\\uTimers.mpas"
         },
         {
@@ -11990,7 +11996,7 @@
           "code": "MP022",
           "line": 17,
           "column": 26,
-          "message": "GPIO001: Register is outside the verified GPIO A/B set",
+          "message": "GPIO001: Register is outside the verified GPIO set for this target",
           "diagnosticPath": "<snapshots>\\autonomy-20261206\\GOZ-Shuttle\\UART\\uUSART2DMA.mpas"
         },
         {
@@ -12012,7 +12018,7 @@
           "code": "MP022",
           "line": 21,
           "column": 26,
-          "message": "GPIO001: Register is outside the verified GPIO A/B set",
+          "message": "GPIO001: Register is outside the verified GPIO set for this target",
           "diagnosticPath": "<snapshots>\\autonomy-20261206\\GOZ-Shuttle\\uPerf.mpas"
         },
         {
@@ -12023,7 +12029,7 @@
           "code": "MP022",
           "line": 40,
           "column": 16,
-          "message": "GPIO001: Register is outside the verified GPIO A/B set",
+          "message": "GPIO001: Register is outside the verified GPIO set for this target",
           "diagnosticPath": "<snapshots>\\autonomy-20261206\\GOZ-Shuttle\\VarConst\\uEEPROM.mpas"
         },
         {
@@ -12034,7 +12040,7 @@
           "code": "MP022",
           "line": 284,
           "column": 31,
-          "message": "GPIO001: Register is outside the verified GPIO A/B set",
+          "message": "GPIO001: Register is outside the verified GPIO set for this target",
           "diagnosticPath": "<snapshots>\\autonomy-20261206\\GOZ-Shuttle\\VarConst\\uMainVar.mpas"
         }
       ]
@@ -12051,7 +12057,7 @@
           "code": "MP022",
           "line": 14,
           "column": 26,
-          "message": "GPIO001: Register is outside the verified GPIO A/B set",
+          "message": "GPIO001: Register is outside the verified GPIO set for this target",
           "diagnosticPath": "<snapshots>\\autonomy-20261206\\GOZ-Window\\UART\\uUART5DMA.mpas"
         },
         {
@@ -12062,7 +12068,7 @@
           "code": "MP022",
           "line": 18,
           "column": 26,
-          "message": "GPIO001: Register is outside the verified GPIO A/B set",
+          "message": "GPIO001: Register is outside the verified GPIO set for this target",
           "diagnosticPath": "<snapshots>\\autonomy-20261206\\GOZ-Window\\UART\\uUSART2DMA.mpas"
         },
         {
@@ -12073,7 +12079,7 @@
           "code": "MP022",
           "line": 48,
           "column": 28,
-          "message": "GPIO001: Register is outside the verified GPIO A/B set",
+          "message": "GPIO001: Register is outside the verified GPIO set for this target",
           "diagnosticPath": "<snapshots>\\autonomy-20261206\\GOZ-Window\\uPerf.mpas"
         }
       ]
@@ -12090,7 +12096,7 @@
           "code": "MP022",
           "line": 48,
           "column": 28,
-          "message": "GPIO001: Register is outside the verified GPIO A/B set",
+          "message": "GPIO001: Register is outside the verified GPIO set for this target",
           "diagnosticPath": "<snapshots>\\autonomy-20261206\\GOZ-Window\\uPerf.mpas"
         }
       ]
@@ -12107,7 +12113,7 @@
           "code": "MP022",
           "line": 127,
           "column": 29,
-          "message": "GPIO001: Register is outside the verified GPIO A/B set",
+          "message": "GPIO001: Register is outside the verified GPIO set for this target",
           "diagnosticPath": "<snapshots>\\autonomy-20261206\\GOZ-G2T\\Navi\\uCANDrive.mpas"
         },
         {
@@ -12118,7 +12124,7 @@
           "code": "MP022",
           "line": 14,
           "column": 26,
-          "message": "GPIO001: Register is outside the verified GPIO A/B set",
+          "message": "GPIO001: Register is outside the verified GPIO set for this target",
           "diagnosticPath": "<snapshots>\\autonomy-20261206\\GOZ-G2T\\UART\\uUART5DMA.mpas"
         },
         {
@@ -12129,7 +12135,7 @@
           "code": "MP022",
           "line": 18,
           "column": 26,
-          "message": "GPIO001: Register is outside the verified GPIO A/B set",
+          "message": "GPIO001: Register is outside the verified GPIO set for this target",
           "diagnosticPath": "<snapshots>\\autonomy-20261206\\GOZ-G2T\\UART\\uUSART2DMA.mpas"
         },
         {
@@ -12151,7 +12157,7 @@
           "code": "MP022",
           "line": 20,
           "column": 27,
-          "message": "GPIO001: Register is outside the verified GPIO A/B set",
+          "message": "GPIO001: Register is outside the verified GPIO set for this target",
           "diagnosticPath": "<snapshots>\\autonomy-20261206\\GOZ-G2T\\uPerf.mpas"
         },
         {
@@ -12162,7 +12168,7 @@
           "code": "MP022",
           "line": 33,
           "column": 16,
-          "message": "GPIO001: Register is outside the verified GPIO A/B set",
+          "message": "GPIO001: Register is outside the verified GPIO set for this target",
           "diagnosticPath": "<snapshots>\\autonomy-20261206\\GOZ-G2T\\VarConst\\uEEPROM.mpas"
         }
       ]
@@ -12179,7 +12185,7 @@
           "code": "MP022",
           "line": 30,
           "column": 20,
-          "message": "GPIO001: Register is outside the verified GPIO A/B set",
+          "message": "GPIO001: Register is outside the verified GPIO set for this target",
           "diagnosticPath": "<snapshots>\\autonomy-20261206\\RFGrountH743\\RFGrountH743.mpas"
         }
       ]
@@ -12213,7 +12219,7 @@
           "code": "MP022",
           "line": 133,
           "column": 28,
-          "message": "GPIO001: Register is outside the verified GPIO A/B set",
+          "message": "GPIO001: Register is outside the verified GPIO set for this target",
           "diagnosticPath": "<snapshots>\\autonomy-20261206\\RoketPas\\ControlRC\\uControlRC.mpas"
         },
         {
@@ -12224,7 +12230,7 @@
           "code": "MP022",
           "line": 160,
           "column": 28,
-          "message": "GPIO001: Register is outside the verified GPIO A/B set",
+          "message": "GPIO001: Register is outside the verified GPIO set for this target",
           "diagnosticPath": "<snapshots>\\autonomy-20261206\\RoketPas\\Flash\\uFlashW25Q64.mpas"
         },
         {
@@ -12235,7 +12241,7 @@
           "code": "MP022",
           "line": 61,
           "column": 43,
-          "message": "GPIO001: Register is outside the verified GPIO A/B set",
+          "message": "GPIO001: Register is outside the verified GPIO set for this target",
           "diagnosticPath": "<snapshots>\\autonomy-20261206\\RoketPas\\I2C\\uI2C1DMA.mpas"
         },
         {
@@ -12246,7 +12252,7 @@
           "code": "MP022",
           "line": 62,
           "column": 43,
-          "message": "GPIO001: Register is outside the verified GPIO A/B set",
+          "message": "GPIO001: Register is outside the verified GPIO set for this target",
           "diagnosticPath": "<snapshots>\\autonomy-20261206\\RoketPas\\I2C\\uI2C2DMA.mpas"
         },
         {
@@ -12257,7 +12263,7 @@
           "code": "MP022",
           "line": 91,
           "column": 29,
-          "message": "GPIO001: Register is outside the verified GPIO A/B set",
+          "message": "GPIO001: Register is outside the verified GPIO set for this target",
           "diagnosticPath": "<snapshots>\\autonomy-20261206\\RoketPas\\Libs\\uMainDiag.mpas"
         },
         {
@@ -12268,7 +12274,7 @@
           "code": "MP022",
           "line": 7,
           "column": 26,
-          "message": "GPIO001: Register is outside the verified GPIO A/B set",
+          "message": "GPIO001: Register is outside the verified GPIO set for this target",
           "diagnosticPath": "<snapshots>\\autonomy-20261206\\RoketPas\\RoketPas.mpas"
         },
         {
@@ -12279,7 +12285,7 @@
           "code": "MP022",
           "line": 97,
           "column": 26,
-          "message": "GPIO001: Register is outside the verified GPIO A/B set",
+          "message": "GPIO001: Register is outside the verified GPIO set for this target",
           "diagnosticPath": "<snapshots>\\autonomy-20261206\\RoketPas\\SDCard\\uSDCardManager.mpas"
         },
         {
@@ -12290,7 +12296,7 @@
           "code": "MP022",
           "line": 17,
           "column": 44,
-          "message": "GPIO001: Register is outside the verified GPIO A/B set",
+          "message": "GPIO001: Register is outside the verified GPIO set for this target",
           "diagnosticPath": "<snapshots>\\autonomy-20261206\\RoketPas\\USART\\uUART4DMA.mpas"
         },
         {
@@ -12301,7 +12307,7 @@
           "code": "MP022",
           "line": 13,
           "column": 44,
-          "message": "GPIO001: Register is outside the verified GPIO A/B set",
+          "message": "GPIO001: Register is outside the verified GPIO set for this target",
           "diagnosticPath": "<snapshots>\\autonomy-20261206\\RoketPas\\USART\\uUART7DMA.mpas"
         },
         {
@@ -12312,7 +12318,7 @@
           "code": "MP022",
           "line": 18,
           "column": 45,
-          "message": "GPIO001: Register is outside the verified GPIO A/B set",
+          "message": "GPIO001: Register is outside the verified GPIO set for this target",
           "diagnosticPath": "<snapshots>\\autonomy-20261206\\RoketPas\\USART\\uUSART1DMA.mpas"
         },
         {
@@ -12323,7 +12329,7 @@
           "code": "MP022",
           "line": 22,
           "column": 45,
-          "message": "GPIO001: Register is outside the verified GPIO A/B set",
+          "message": "GPIO001: Register is outside the verified GPIO set for this target",
           "diagnosticPath": "<snapshots>\\autonomy-20261206\\RoketPas\\USART\\uUSART2DMA.mpas"
         },
         {
@@ -12334,7 +12340,7 @@
           "code": "MP022",
           "line": 17,
           "column": 39,
-          "message": "GPIO001: Register is outside the verified GPIO A/B set",
+          "message": "GPIO001: Register is outside the verified GPIO set for this target",
           "diagnosticPath": "<snapshots>\\autonomy-20261206\\RoketPas\\USART\\uUSART3DMA.mpas"
         },
         {
@@ -12345,13 +12351,13 @@
           "code": "MP022",
           "line": 27,
           "column": 45,
-          "message": "GPIO001: Register is outside the verified GPIO A/B set",
+          "message": "GPIO001: Register is outside the verified GPIO set for this target",
           "diagnosticPath": "<snapshots>\\autonomy-20261206\\RoketPas\\USART\\uUSART6DMA.mpas"
         }
       ]
     }
   },
   "scope": "Local declaration/scope/address binding only. Production sbit MP003 remains. ARM program uses the existing fixture-specific explicit port, with helper bodies derived from parsed bindings. Not automatic expression translation or a full legacy project build.",
-  "corpusMatrixSha256": "4740f1ada4b621039abdf5130f8966159ad85170e25f24156770c5fcf5682b8a",
+  "corpusMatrixSha256": "7a906834b3c8801821b419e3e02f3294f0c11c3240126bddf5348b02a522a60f",
   "includeDependenciesSha256": "9d58ef312f155195e98518a70206f34c5035f4093613adea80d0f44b95998d70"
 }

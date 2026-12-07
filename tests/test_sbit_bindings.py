@@ -38,7 +38,7 @@ class SBitBindingTests(unittest.TestCase):
             'program P;var Led:sbit at GPIOA_ODR.$2;begin end.',
             'program P;var Led:sbit at GPIOA_ODR.N;begin end.',
             'program P;var Led:sbit at GPIOA_ODR.2+1;begin end.',
-            'program P;var Led:sbit at GPIOC_ODR.2;begin end.',
+            'program P;var Led:sbit at GPIOD_ODR.2;begin end.',
             'program P;var Led:sbit at DMA2_HIFCR.B10;begin end.',
             'program P;var Led:sbit at GPIOA_ODR.2;led:sbit at GPIOB_ODR.2;begin end.',
             'program P;var Led:sbit at GPIOA_ODR.2;procedure F(Led:byte);begin end;begin end.',
@@ -72,7 +72,7 @@ class SBitBindingTests(unittest.TestCase):
         self.assertIn('led',bind(source,'unit U;implementation var Led:byte;end.'))
 
     def test_comments_coordinates_and_no_implicit_activation(self):
-        source='program P;\nvar Led: { sbit at GPIOC_ODR.31 } sbit at GPIOA_ODR.B2;\nbegin Led:=1;end.'
+        source='program P;\nvar Led: { sbit at GPIOD_ODR.31 } sbit at GPIOA_ODR.B2;\nbegin Led:=1;end.'
         self.assertIn('led',bind(source))
         with self.assertRaises(CompatibilityError) as c:translate(source)
         self.assertEqual((c.exception.code,c.exception.line),('MP003',2))

@@ -13,10 +13,22 @@ class GPIOTests(unittest.TestCase):
             self.assertEqual(p.resolve('gpioa_odr',2,write=True),0x42400288 if band else base+0x14)
             self.assertEqual(p.resolve('GPIOA_IDR',1),0x42400204 if band else base+0x10)
 
+    def test_f401_port_c_and_other_target_guard(self):
+        for target in ('STM32F401CC','STM32F401RC','STM32F401RE'):
+            p=gpio_profile(target)
+            self.assertEqual(p.registers['GPIOC_IDR'],0x40020810)
+            self.assertEqual(p.registers['GPIOC_ODR'],0x40020814)
+            for bit in range(16):
+                self.assertEqual(p.resolve('GPIOC_ODR',bit,write=True),0x42410280+4*bit)
+                self.assertEqual(p.resolve('GPIOC_IDR',bit),0x42410200+4*bit)
+            with self.assertRaisesRegex(ValueError,'GPIO003'):p.resolve('GPIOC_IDR',1,write=True)
+        for target in ('STM32G030F6','STM32F767ZI','STM32H743VI'):
+            with self.assertRaisesRegex(ValueError,'GPIO001'):gpio_profile(target).resolve('GPIOC_ODR',13)
+
     def test_invalid_binding_rejected(self):
         p=gpio_profile('STM32F401RC')
         for name,bit,write in [('GPIOA_IDR',0,True),('GPIOA_BSRR',1,True),
-            ('RCC_AHB1ENR',1,False),('GPIOC_ODR',1,True),('GPIOA_ODR',16,True),
+            ('RCC_AHB1ENR',1,False),('GPIOD_ODR',1,True),('GPIOA_ODR',16,True),
             ('GPIOA_ODR',-1,True),('GPIOA_ODR',True,False),('GPIOA_ODR','2',False)]:
             with self.subTest(name=name,bit=bit),self.assertRaises(ValueError):p.resolve(name,bit,write=write)
         with self.assertRaises(ValueError):gpio_profile('STM32F103')

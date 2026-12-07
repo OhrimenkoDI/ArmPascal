@@ -887,8 +887,8 @@ def main():
         assert binding['baselineSha256']==hashlib.sha256((ROOT/'reports/bit-investigation.json').read_bytes()).hexdigest()
         assert binding['corpusMatrixSha256']==hashlib.sha256((ROOT/'reports/corpus-matrix.json').read_bytes()).hexdigest()
         lines += ['', '## Области видимости и привязка объявлений sbit', '',
-                  'В копиях восьми проектов: 45 модулей-конфигураций со sbit, пять модулей / 13 объявлений привязаны.',
-                  'Включены семь алиасов uHX711 и три uADXL345Soft. Остальные 40 модулей сохраняют явные пробелы.',
+                  'В копиях восьми проектов: 45 модулей-конфигураций со sbit, шесть модулей / 14 объявлений привязаны.',
+                  'Включены семь алиасов uHX711 и три uADXL345Soft. Остальные 39 модулей сохраняют явные пробелы.',
                   'Это анализ деклараций, не перевод выражений и не сборка старого проекта.',
                   '12 ARM-проб helper-вызовов: 540 значений и 978 упорядоченных событий MMIO совпали с native.',
                   'Пять групп scope-тестов; общий набор 158 тестов. Аппаратных проверок нет.',
@@ -980,6 +980,19 @@ def main():
                   '12 ARM-образов program/unit D/R:39 144 значения,3 888 GPIO-инициализаций;175 общих тестов.',
                   'Проверены конфликты имён, CPU, SHA копии, координаты и удаление старого маркера успеха.',
                   'Команда и границы: [RUNTIME_LIBRARIES.md](../docs/RUNTIME_LIBRARIES.md), [runtime-library-tests.json](runtime-library-tests.json).']
+    if (ROOT/'reports/gpioc-tests.json').exists():
+        port_c=read('gpioc-tests.json')
+        for name,digest in port_c['sourceHashes'].items():
+            assert digest==hashlib.sha256((ROOT/name).read_bytes()).hexdigest(), 'GPIOC report is stale: '+name
+        assert port_c['fpcSha256']==hashlib.sha256((ROOT/'fpc-arm/source/compiler/ppcrossarm.exe').read_bytes()).hexdigest()
+        lines += ['', '## GPIOC F401: текущее расширение', '',
+                  '96 ARM-образов:6 144 значения,11 328 MMIO-событий,4 032 IDR-чтения.',
+                  'Проверены выходные биты0/2/13/15, program/unit, native default/O4+SSA и FPC D/R.',
+                  'Генератор GPIO:132 исполнения и12 отказов CPU;176 общих тестов.',
+                  'Матрица теперь77/231; ServoEEPROM4/8, GozStend6/12. Это не полные сборки.',
+                  'ServoEEPROM остановлен на uTim3DMA401:81 (бит параметра); GozStend на uTimer401:93 (iv).',
+                  'F401 program Release-проба выросла2577→2605 байт; другие CPU этой пробы без изменения размера.',
+                  'Подробности: [GPIOC_F401.md](../docs/GPIOC_F401.md), [gpioc-tests.json](gpioc-tests.json).']
     lines+=['','## Воспроизведение и исходные данные','',
             '```bat',
             'python tools\\build_test_emulator.py',
@@ -1035,6 +1048,7 @@ def main():
             'python tests\\run_sbit_shift.py',
             'python tests\\run_ram_bits.py',
             'python tests\\run_bit_conditions.py',
+            'python tests\\run_gpioc.py',
             'python tests\\run_gpio_library.py',
             'python tests\\run_runtime_libraries.py',
             'python tests\\investigate_ram_parameter.py',
