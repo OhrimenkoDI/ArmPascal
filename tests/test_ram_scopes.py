@@ -63,9 +63,9 @@ class RAMScopeTests(unittest.TestCase):
                 self.convert('program P;var V:word;'+declaration+'begin V.0:=1;end.')
             self.assertEqual(c.exception.code,'MP022')
 
-    def test_interrupt_directives_are_still_rejected(self):
+    def test_unverified_interrupt_context_is_still_rejected(self):
         with self.assertRaises(CompatibilityError) as c:
-            self.convert('unit U;implementation procedure Q;iv IVT_INT_TIM2;ics ICS_AUTO;'
+            self.convert('unit U;implementation procedure Q;iv IVT_INT_TIM2;ics ICS_OFF;'
                          'var V:word;begin V.0:=1;end;end.')
         self.assertEqual(c.exception.code,'MP004')
 

@@ -1,6 +1,6 @@
 """F401 ISR ABI research: real handler code, explicitly host-modeled stacking.
 
-No production iv/ics support and no NVIC/device interrupt delivery. Unicorn
+This explicit harness bypasses production IV/ICS lowering and NVIC delivery. Unicorn
 signals EXC_RETURN through hook 8; the observer checks and models unstacking.
 """
 import hashlib,json,struct
@@ -337,7 +337,7 @@ def main():
             'wrapperBytesPerHandler':18,'observerNegativeControls':len(report['observerNegativeControls'])}
         assert report['summary']=={'images':18,'contexts':1296,'nestedContexts':324,'handlerReturns':1620,
             'independentValues':7776,'wrapperBytesPerHandler':18,'observerNegativeControls':4}
-        report['status']='passed explicit ISR research; production iv/ics still unsupported'
+        report['status']='passed explicit ISR research; production checked separately'
     except Exception as exc:report['status']='failed';report['error']=str(exc);raise
     finally:output.write_text(json.dumps(report,indent=2)+'\n')
 

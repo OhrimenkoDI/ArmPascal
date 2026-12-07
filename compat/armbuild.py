@@ -110,6 +110,10 @@ def validate_image(target, data, symbols):
 
 def build(cfg, profile, backend):
     target = get_target(cfg['target'])
+    if cfg.get('interruptBindings'):
+        from .interrupts import TARGETS as IRQ_TARGETS
+        if target.name not in IRQ_TARGETS:
+            raise ValueError('IRQ001: Interrupt bindings are not supported for this target')
     if target.name == 'STM32G030F6':
         return backend.build(cfg,profile)
     out = Path(cfg['output']).resolve()
@@ -132,6 +136,10 @@ def build(cfg, profile, backend):
     log = out/'build.log'; log.write_text('',encoding='utf-8')
     board = out/'core-board'; board.mkdir(exist_ok=True)
     assembly, unit = board_sources(target)
+    bindings=cfg.get('interruptBindings',[])
+    if bindings:
+        from .interrupts import render_startup
+        assembly=render_startup(target,assembly,bindings)
     (board/'startup.s').write_text(assembly,encoding='ascii')
     unit_file = board/(target.unit+'.pp')
     unit_file.write_bytes(unit.replace('\n','\r\n').encode('ascii'))
@@ -157,12 +165,21 @@ def build(cfg, profile, backend):
     attributes = run([gnu/'arm-none-eabi-readelf.exe','-A',name+'.elf'])
     (out/(name+'.attributes.txt')).write_text(attributes)
     data = (out/(name+'.bin')).read_bytes()
+    for binding in bindings:
+        vector=binding['vectorIndex']
+        entry=symbols['APC_ENTRY_'+str(vector)]
+        if struct.unpack_from('<I',data,vector*4)[0]!=(entry|1):
+            raise ValueError('IRQ002: ISR symbol/vector mismatch')
+        offset=(entry&~1)-target.flash_base
+        if data[offset:offset+10]!=bytes.fromhex('10b56c4624f007008546') or data[offset+14:offset+18]!=bytes.fromhex('a54610bd'):
+            raise ValueError('IRQ002: Unexpected exception wrapper instructions')
     validate_image(target,data,symbols)
     result = {'status':'passed','profile':profile,'target':target.name,'targetProfile':target.report(),
               'elf':str(out/(name+'.elf')),'flashBytes':len(data),
               'staticRamBytes':symbols['_bss_end']-target.ram_base,
               'sha256':hashlib.sha256(data).hexdigest(),'scope':'core-only build; not peripheral validation',
-              'hardwareTested':False,'abi':'soft-float; no FPU initialization'}
+              'hardwareTested':False,'abi':'soft-float; no FPU initialization',
+              'interruptBindings':bindings}
     marker.write_text(json.dumps(result,indent=2)+'\n')
     print(f"BUILD OK: {name}; {target.name}; Flash {len(data)}/{target.flash_bytes}; RAM {result['staticRamBytes']}/{target.ram_bytes}; {profile}")
     return result

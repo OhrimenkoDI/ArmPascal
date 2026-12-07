@@ -280,10 +280,10 @@
                 "MP004": 2
               },
               "frontend": "rejected",
-              "code": "MP016",
-              "line": 2244,
-              "column": 3,
-              "diagnostic": "<snapshot>\\Ethernet\\Drv_Ethernet.mpas(2244,3) Error: MP016: Imported string storage in WITH/object/class scopes is not supported"
+              "code": "MP004",
+              "line": 2215,
+              "column": 29,
+              "diagnostic": "<snapshot>\\Ethernet\\Drv_Ethernet.mpas(2215,29) Error: MP004: Interrupt binding requires STM32F401CC/RC/RE"
             },
             {
               "path": "Ethernet/HAL_Ethernet.mpas",
@@ -789,10 +789,10 @@
                 "MP005": 2
               },
               "frontend": "rejected",
-              "code": "MP016",
-              "line": 19,
-              "column": 19,
-              "diagnostic": "<snapshot>\\SPI\\uSPI.mpas(19,19) Error: MP016: Char buffers require supported nonnegative bounds and capacity 1..65534"
+              "code": "MP004",
+              "line": 31,
+              "column": 32,
+              "diagnostic": "<snapshot>\\SPI\\uSPI.mpas(31,32) Error: MP004: Interrupt binding requires STM32F401CC/RC/RE"
             },
             {
               "path": "Timer/uSSI.mpas",
@@ -824,10 +824,10 @@
                 "MP004": 4
               },
               "frontend": "rejected",
-              "code": "MP022",
-              "line": 39,
-              "column": 23,
-              "diagnostic": "<snapshot>\\Timer\\uSSI.mpas(39,23) Error: MP022: GPIO001: Register is outside the verified GPIO set for this target"
+              "code": "MP004",
+              "line": 48,
+              "column": 25,
+              "diagnostic": "<snapshot>\\Timer\\uSSI.mpas(48,25) Error: MP004: Interrupt binding requires STM32F401CC/RC/RE"
             },
             {
               "path": "Timer/uTimers.mpas",
@@ -860,7 +860,7 @@
               "code": "MP004",
               "line": 13,
               "column": 31,
-              "diagnostic": "<snapshot>\\Timer\\uTimers.mpas(13,31) Error: MP004: Interrupt vector binding is not implemented"
+              "diagnostic": "<snapshot>\\Timer\\uTimers.mpas(13,31) Error: MP004: Interrupt binding requires STM32F401CC/RC/RE"
             },
             {
               "path": "Timer/uTiming.mpas",
@@ -891,10 +891,10 @@
                 "MP003": 3
               },
               "frontend": "rejected",
-              "code": "MP022",
-              "line": 62,
-              "column": 3,
-              "diagnostic": "<snapshot>\\Timer\\uTiming.mpas(62,3) Error: MP022: RAM bit expression needs one visible directly declared scalar; types/constants, missing or ambiguous bindings are not storage"
+              "code": "MP004",
+              "line": 31,
+              "column": 24,
+              "diagnostic": "<snapshot>\\Timer\\uTiming.mpas(31,24) Error: MP004: Interrupt binding requires STM32F401CC/RC/RE"
             },
             {
               "path": "UART/uModBUS.mpas",
@@ -957,10 +957,10 @@
                 "MP004": 4
               },
               "frontend": "rejected",
-              "code": "MP016",
-              "line": 252,
-              "column": 16,
-              "diagnostic": "<snapshot>\\UART\\uUART5DMA.mpas(252,16) Error: MP016: Char buffers require supported nonnegative bounds and capacity 1..65534"
+              "code": "MP004",
+              "line": 22,
+              "column": 24,
+              "diagnostic": "<snapshot>\\UART\\uUART5DMA.mpas(22,24) Error: MP004: Interrupt binding requires STM32F401CC/RC/RE"
             },
             {
               "path": "UART/uUSART2DMA.mpas",
@@ -992,10 +992,10 @@
                 "MP004": 4
               },
               "frontend": "rejected",
-              "code": "MP016",
-              "line": 177,
-              "column": 20,
-              "diagnostic": "<snapshot>\\UART\\uUSART2DMA.mpas(177,20) Error: MP016: Char buffer elements support only BYTE(buffer[index]) reads and constant byte stores; implicit Char arithmetic is unverified"
+              "code": "MP004",
+              "line": 26,
+              "column": 25,
+              "diagnostic": "<snapshot>\\UART\\uUSART2DMA.mpas(26,25) Error: MP004: Interrupt binding requires STM32F401CC/RC/RE"
             },
             {
               "path": "uMainCycle.mpas",
@@ -1128,10 +1128,10 @@
                 "MP004": 8
               },
               "frontend": "rejected",
-              "code": "MP022",
-              "line": 34,
-              "column": 16,
-              "diagnostic": "<snapshot>\\VarConst\\uEEPROM.mpas(34,16) Error: MP022: GPIO001: Register is outside the verified GPIO set for this target"
+              "code": "MP004",
+              "line": 61,
+              "column": 25,
+              "diagnostic": "<snapshot>\\VarConst\\uEEPROM.mpas(61,25) Error: MP004: Interrupt binding requires STM32F401CC/RC/RE"
             },
             {
               "path": "VarConst/uMainConst.mpas",
@@ -1290,10 +1290,10 @@
           "sourceModules": 36,
           "frontendAccepted": 13,
           "firstDiagnosticCounts": {
-            "MP016": 14,
+            "MP016": 10,
+            "MP004": 8,
             "MP007": 2,
-            "MP022": 5,
-            "MP004": 1,
+            "MP022": 2,
             "MP001": 1
           }
         }
@@ -1547,11 +1547,9 @@
                 "MP006": 1,
                 "MP004": 8
               },
-              "frontend": "rejected",
-              "code": "MP004",
-              "line": 96,
-              "column": 25,
-              "diagnostic": "<snapshot>\\uTim3DMA401.mpas(96,25) Error: MP004: Interrupt vector binding is not implemented"
+              "frontend": "accepted",
+              "module": "uTim3DMA401",
+              "kind": "unit"
             },
             {
               "path": "uUSBOTGCDC401.mpas",
@@ -1609,11 +1607,10 @@
             "MP004": 8
           },
           "sourceModules": 8,
-          "frontendAccepted": 4,
+          "frontendAccepted": 5,
           "firstDiagnosticCounts": {
             "MP009": 1,
             "MP016": 1,
-            "MP004": 1,
             "MP018": 1
           }
         }
@@ -1694,11 +1691,9 @@
               "lexicalOccurrences": {
                 "MP004": 6
               },
-              "frontend": "rejected",
-              "code": "MP004",
-              "line": 27,
-              "column": 24,
-              "diagnostic": "<snapshot>\\-uUSART2DMA1p401.mpas(27,24) Error: MP004: Interrupt vector binding is not implemented"
+              "frontend": "accepted",
+              "module": "uUSART2DMA1p401",
+              "kind": "unit"
             },
             {
               "path": "Dev1585 (версия от 29.09.2024 21-46-54).mpas",
@@ -1931,11 +1926,9 @@
                 "MP006": 1,
                 "MP004": 8
               },
-              "frontend": "rejected",
-              "code": "MP004",
-              "line": 96,
-              "column": 25,
-              "diagnostic": "<snapshot>\\uTim3DMA401.mpas(96,25) Error: MP004: Interrupt vector binding is not implemented"
+              "frontend": "accepted",
+              "module": "uTim3DMA401",
+              "kind": "unit"
             },
             {
               "path": "uTimer401.mpas",
@@ -1962,11 +1955,9 @@
               "lexicalOccurrences": {
                 "MP004": 2
               },
-              "frontend": "rejected",
-              "code": "MP004",
-              "line": 93,
-              "column": 31,
-              "diagnostic": "<snapshot>\\uTimer401.mpas(93,31) Error: MP004: Interrupt vector binding is not implemented"
+              "frontend": "accepted",
+              "module": "uTimer401",
+              "kind": "unit"
             },
             {
               "path": "uTiming.mpas",
@@ -2058,9 +2049,8 @@
             "MP006": 30
           },
           "sourceModules": 12,
-          "frontendAccepted": 7,
+          "frontendAccepted": 10,
           "firstDiagnosticCounts": {
-            "MP004": 3,
             "MP022": 2
           }
         }
@@ -2250,10 +2240,10 @@
                 "MP004": 2
               },
               "frontend": "rejected",
-              "code": "MP016",
-              "line": 2604,
-              "column": 3,
-              "diagnostic": "<snapshot>\\Ethernet\\Drv_Ethernet.mpas(2604,3) Error: MP016: Imported string storage in WITH/object/class scopes is not supported"
+              "code": "MP004",
+              "line": 2576,
+              "column": 29,
+              "diagnostic": "<snapshot>\\Ethernet\\Drv_Ethernet.mpas(2576,29) Error: MP004: Interrupt binding requires STM32F401CC/RC/RE"
             },
             {
               "path": "Ethernet/HAL_Ethernet.mpas",
@@ -2445,10 +2435,10 @@
                 "MP004": 4
               },
               "frontend": "rejected",
-              "code": "MP016",
-              "line": 117,
-              "column": 22,
-              "diagnostic": "<snapshot>\\G3D.mpas(117,22) Error: MP016: Imported string variables must be accessed through a supported var string routine"
+              "code": "MP004",
+              "line": 3,
+              "column": 32,
+              "diagnostic": "<snapshot>\\G3D.mpas(3,32) Error: MP004: Interrupt binding requires STM32F401CC/RC/RE"
             },
             {
               "path": "Libs/uADXL345.mpas",
@@ -2640,10 +2630,10 @@
                 "MP004": 6
               },
               "frontend": "rejected",
-              "code": "MP016",
-              "line": 404,
-              "column": 3,
-              "diagnostic": "<snapshot>\\Navi\\uDriveFunMit.mpas(404,3) Error: MP016: WITH needs scoped record-field resolution and is not supported"
+              "code": "MP004",
+              "line": 189,
+              "column": 31,
+              "diagnostic": "<snapshot>\\Navi\\uDriveFunMit.mpas(189,31) Error: MP004: Interrupt binding requires STM32F401CC/RC/RE"
             },
             {
               "path": "Navi/uDriveFunSEW.mpas",
@@ -2897,10 +2887,10 @@
                 "MP003": 3
               },
               "frontend": "rejected",
-              "code": "MP022",
-              "line": 57,
-              "column": 3,
-              "diagnostic": "<snapshot>\\Timer\\uTiming.mpas(57,3) Error: MP022: RAM bit expression needs one visible directly declared scalar; types/constants, missing or ambiguous bindings are not storage"
+              "code": "MP004",
+              "line": 31,
+              "column": 24,
+              "diagnostic": "<snapshot>\\Timer\\uTiming.mpas(31,24) Error: MP004: Interrupt binding requires STM32F401CC/RC/RE"
             },
             {
               "path": "UART/uUSART2DMA.mpas",
@@ -2932,10 +2922,10 @@
                 "MP004": 4
               },
               "frontend": "rejected",
-              "code": "MP016",
-              "line": 253,
-              "column": 16,
-              "diagnostic": "<snapshot>\\UART\\uUSART2DMA.mpas(253,16) Error: MP016: Char buffers require supported nonnegative bounds and capacity 1..65534"
+              "code": "MP004",
+              "line": 25,
+              "column": 24,
+              "diagnostic": "<snapshot>\\UART\\uUSART2DMA.mpas(25,24) Error: MP004: Interrupt binding requires STM32F401CC/RC/RE"
             },
             {
               "path": "uMainCycle.mpas",
@@ -3068,10 +3058,10 @@
                 "MP004": 8
               },
               "frontend": "rejected",
-              "code": "MP022",
-              "line": 40,
-              "column": 16,
-              "diagnostic": "<snapshot>\\VarConst\\uEEPROM.mpas(40,16) Error: MP022: GPIO001: Register is outside the verified GPIO set for this target"
+              "code": "MP004",
+              "line": 67,
+              "column": 25,
+              "diagnostic": "<snapshot>\\VarConst\\uEEPROM.mpas(67,25) Error: MP004: Interrupt binding requires STM32F401CC/RC/RE"
             },
             {
               "path": "VarConst/uMainConst.mpas",
@@ -3201,8 +3191,9 @@
           "sourceModules": 31,
           "frontendAccepted": 8,
           "firstDiagnosticCounts": {
-            "MP016": 16,
-            "MP022": 6,
+            "MP016": 12,
+            "MP004": 6,
+            "MP022": 4,
             "MP001": 1
           }
         }
@@ -3404,10 +3395,10 @@
                 "MP004": 2
               },
               "frontend": "rejected",
-              "code": "MP016",
-              "line": 2507,
-              "column": 3,
-              "diagnostic": "<snapshot>\\Ethernet\\Drv_Ethernet.mpas(2507,3) Error: MP016: Imported string storage in WITH/object/class scopes is not supported"
+              "code": "MP004",
+              "line": 2479,
+              "column": 29,
+              "diagnostic": "<snapshot>\\Ethernet\\Drv_Ethernet.mpas(2479,29) Error: MP004: Interrupt binding requires STM32F401CC/RC/RE"
             },
             {
               "path": "Ethernet/HAL_Ethernet.mpas",
@@ -3626,7 +3617,7 @@
               "code": "MP004",
               "line": 3,
               "column": 31,
-              "diagnostic": "<snapshot>\\GOZWindow.mpas(3,31) Error: MP004: Interrupt vector binding is not implemented"
+              "diagnostic": "<snapshot>\\GOZWindow.mpas(3,31) Error: MP004: Interrupt binding requires STM32F401CC/RC/RE"
             },
             {
               "path": "Libs/uCRC16.mpas",
@@ -3804,7 +3795,7 @@
               "code": "MP004",
               "line": 11,
               "column": 31,
-              "diagnostic": "<snapshot>\\Timer\\uTimers.mpas(11,31) Error: MP004: Interrupt vector binding is not implemented"
+              "diagnostic": "<snapshot>\\Timer\\uTimers.mpas(11,31) Error: MP004: Interrupt binding requires STM32F401CC/RC/RE"
             },
             {
               "path": "Timer/uTiming.mpas",
@@ -3839,10 +3830,10 @@
                 "MP003": 3
               },
               "frontend": "rejected",
-              "code": "MP022",
-              "line": 58,
-              "column": 3,
-              "diagnostic": "<snapshot>\\Timer\\uTiming.mpas(58,3) Error: MP022: RAM bit expression needs one visible directly declared scalar; types/constants, missing or ambiguous bindings are not storage"
+              "code": "MP004",
+              "line": 32,
+              "column": 24,
+              "diagnostic": "<snapshot>\\Timer\\uTiming.mpas(32,24) Error: MP004: Interrupt binding requires STM32F401CC/RC/RE"
             },
             {
               "path": "UART/uModBUS.mpas",
@@ -3915,10 +3906,10 @@
                 "MP004": 4
               },
               "frontend": "rejected",
-              "code": "MP016",
-              "line": 253,
-              "column": 16,
-              "diagnostic": "<snapshot>\\UART\\uUART5DMA.mpas(253,16) Error: MP016: Char buffers require supported nonnegative bounds and capacity 1..65534"
+              "code": "MP004",
+              "line": 22,
+              "column": 24,
+              "diagnostic": "<snapshot>\\UART\\uUART5DMA.mpas(22,24) Error: MP004: Interrupt binding requires STM32F401CC/RC/RE"
             },
             {
               "path": "UART/uUSART2DMA.mpas",
@@ -3954,10 +3945,10 @@
                 "MP004": 4
               },
               "frontend": "rejected",
-              "code": "MP016",
-              "line": 260,
-              "column": 16,
-              "diagnostic": "<snapshot>\\UART\\uUSART2DMA.mpas(260,16) Error: MP016: Char buffers require supported nonnegative bounds and capacity 1..65534"
+              "code": "MP004",
+              "line": 26,
+              "column": 24,
+              "diagnostic": "<snapshot>\\UART\\uUSART2DMA.mpas(26,24) Error: MP004: Interrupt binding requires STM32F401CC/RC/RE"
             },
             {
               "path": "uMainCycle.mpas",
@@ -4245,10 +4236,10 @@
           "sourceModules": 25,
           "frontendAccepted": 6,
           "firstDiagnosticCounts": {
-            "MP016": 10,
+            "MP016": 7,
             "MP001": 4,
-            "MP004": 2,
-            "MP022": 2,
+            "MP004": 6,
+            "MP022": 1,
             "MP006": 1
           }
         },
@@ -4302,11 +4293,9 @@
               "lexicalOccurrences": {
                 "MP004": 2
               },
-              "frontend": "rejected",
-              "code": "MP004",
-              "line": 3,
-              "column": 31,
-              "diagnostic": "<snapshot>\\GOZWindow.mpas(3,31) Error: MP004: Interrupt vector binding is not implemented"
+              "frontend": "accepted",
+              "module": "GozWindow",
+              "kind": "program"
             },
             {
               "path": "uMainCycle.mpas",
@@ -4449,9 +4438,8 @@
             "MP001": 38
           },
           "sourceModules": 5,
-          "frontendAccepted": 2,
+          "frontendAccepted": 3,
           "firstDiagnosticCounts": {
-            "MP004": 1,
             "MP022": 1,
             "MP016": 1
           }
@@ -4661,10 +4649,10 @@
                 "MP004": 2
               },
               "frontend": "rejected",
-              "code": "MP016",
-              "line": 2472,
-              "column": 3,
-              "diagnostic": "<snapshot>\\Ethernet\\Drv_Ethernet.mpas(2472,3) Error: MP016: Imported string storage in WITH/object/class scopes is not supported"
+              "code": "MP004",
+              "line": 2443,
+              "column": 29,
+              "diagnostic": "<snapshot>\\Ethernet\\Drv_Ethernet.mpas(2443,29) Error: MP004: Interrupt binding requires STM32F401CC/RC/RE"
             },
             {
               "path": "Ethernet/HAL_Ethernet.mpas",
@@ -4868,10 +4856,10 @@
                 "MP004": 2
               },
               "frontend": "rejected",
-              "code": "MP016",
-              "line": 247,
-              "column": 22,
-              "diagnostic": "<snapshot>\\G2T.mpas(247,22) Error: MP016: Imported string variables must be accessed through a supported var string routine"
+              "code": "MP004",
+              "line": 6,
+              "column": 31,
+              "diagnostic": "<snapshot>\\G2T.mpas(6,31) Error: MP004: Interrupt binding requires STM32F401CC/RC/RE"
             },
             {
               "path": "Libs/uCRC16.mpas",
@@ -5145,10 +5133,10 @@
                 "MP003": 8
               },
               "frontend": "rejected",
-              "code": "MP022",
-              "line": 55,
-              "column": 6,
-              "diagnostic": "<snapshot>\\Navi\\uDriveFunSEW.mpas(55,6) Error: MP022: RAM bit expression needs one visible directly declared scalar; types/constants, missing or ambiguous bindings are not storage"
+              "code": "MP004",
+              "line": 51,
+              "column": 19,
+              "diagnostic": "<snapshot>\\Navi\\uDriveFunSEW.mpas(51,19) Error: MP004: Interrupt binding requires STM32F401CC/RC/RE"
             },
             {
               "path": "Navi/uIlonModel.mpas",
@@ -5410,10 +5398,10 @@
                 "MP003": 3
               },
               "frontend": "rejected",
-              "code": "MP022",
-              "line": 58,
-              "column": 3,
-              "diagnostic": "<snapshot>\\Timer\\uTiming.mpas(58,3) Error: MP022: RAM bit expression needs one visible directly declared scalar; types/constants, missing or ambiguous bindings are not storage"
+              "code": "MP004",
+              "line": 32,
+              "column": 24,
+              "diagnostic": "<snapshot>\\Timer\\uTiming.mpas(32,24) Error: MP004: Interrupt binding requires STM32F401CC/RC/RE"
             },
             {
               "path": "UART/uUART5DMA.mpas",
@@ -5447,10 +5435,10 @@
                 "MP004": 4
               },
               "frontend": "rejected",
-              "code": "MP016",
-              "line": 253,
-              "column": 16,
-              "diagnostic": "<snapshot>\\UART\\uUART5DMA.mpas(253,16) Error: MP016: Char buffers require supported nonnegative bounds and capacity 1..65534"
+              "code": "MP004",
+              "line": 22,
+              "column": 24,
+              "diagnostic": "<snapshot>\\UART\\uUART5DMA.mpas(22,24) Error: MP004: Interrupt binding requires STM32F401CC/RC/RE"
             },
             {
               "path": "UART/uUSART2DMA.mpas",
@@ -5484,10 +5472,10 @@
                 "MP004": 4
               },
               "frontend": "rejected",
-              "code": "MP016",
-              "line": 260,
-              "column": 16,
-              "diagnostic": "<snapshot>\\UART\\uUSART2DMA.mpas(260,16) Error: MP016: Char buffers require supported nonnegative bounds and capacity 1..65534"
+              "code": "MP004",
+              "line": 26,
+              "column": 24,
+              "diagnostic": "<snapshot>\\UART\\uUSART2DMA.mpas(26,24) Error: MP004: Interrupt binding requires STM32F401CC/RC/RE"
             },
             {
               "path": "uMainCycle.mpas",
@@ -5661,10 +5649,10 @@
                 "MP004": 8
               },
               "frontend": "rejected",
-              "code": "MP022",
-              "line": 33,
-              "column": 16,
-              "diagnostic": "<snapshot>\\VarConst\\uEEPROM.mpas(33,16) Error: MP022: GPIO001: Register is outside the verified GPIO set for this target"
+              "code": "MP004",
+              "line": 60,
+              "column": 25,
+              "diagnostic": "<snapshot>\\VarConst\\uEEPROM.mpas(60,25) Error: MP004: Interrupt binding requires STM32F401CC/RC/RE"
             },
             {
               "path": "VarConst/uMainConst.mpas",
@@ -5800,9 +5788,10 @@
           "sourceModules": 35,
           "frontendAccepted": 9,
           "firstDiagnosticCounts": {
-            "MP016": 17,
+            "MP016": 13,
+            "MP004": 7,
             "MP007": 1,
-            "MP022": 6,
+            "MP022": 3,
             "MP001": 1,
             "MP006": 1
           }
@@ -6257,10 +6246,10 @@
                 "MP004": 4
               },
               "frontend": "rejected",
-              "code": "MP019",
-              "line": 30,
-              "column": 22,
-              "diagnostic": "<snapshot>\\USART\\uUART4DMA.mpas(30,22) Error: MP019: Scalar capacity arrays require a direct declaration; nested shorthand arrays are unverified"
+              "code": "MP004",
+              "line": 76,
+              "column": 24,
+              "diagnostic": "<snapshot>\\USART\\uUART4DMA.mpas(76,24) Error: MP004: Interrupt binding requires STM32F401CC/RC/RE"
             },
             {
               "path": "USART/uUART7DMA.mpas",
@@ -6288,10 +6277,10 @@
                 "MP004": 4
               },
               "frontend": "rejected",
-              "code": "MP019",
-              "line": 18,
-              "column": 22,
-              "diagnostic": "<snapshot>\\USART\\uUART7DMA.mpas(18,22) Error: MP019: Scalar capacity arrays require a direct declaration; nested shorthand arrays are unverified"
+              "code": "MP004",
+              "line": 51,
+              "column": 24,
+              "diagnostic": "<snapshot>\\USART\\uUART7DMA.mpas(51,24) Error: MP004: Interrupt binding requires STM32F401CC/RC/RE"
             },
             {
               "path": "USB/uUSBCDCH743.mpas",
@@ -6446,10 +6435,10 @@
                 "MP004": 2
               },
               "frontend": "rejected",
-              "code": "MP006",
-              "line": 26,
-              "column": 23,
-              "diagnostic": "<snapshot>\\uTicks.mpas(26,23) Error: MP006: Fixed-address placement requires the target memory profile"
+              "code": "MP004",
+              "line": 31,
+              "column": 26,
+              "diagnostic": "<snapshot>\\uTicks.mpas(31,26) Error: MP004: Interrupt binding requires STM32F401CC/RC/RE"
             }
           ],
           "predefinedFlags": [
@@ -6481,10 +6470,10 @@
           "firstDiagnosticCounts": {
             "MP022": 1,
             "MP016": 4,
-            "MP019": 2,
+            "MP004": 3,
             "MP005": 1,
             "MP001": 1,
-            "MP006": 2
+            "MP006": 1
           }
         }
       ],
@@ -6663,7 +6652,7 @@
               "code": "MP004",
               "line": 199,
               "column": 33,
-              "diagnostic": "<snapshot>\\BNO055\\ubno055.mpas(199,33) Error: MP004: Interrupt vector binding is not implemented"
+              "diagnostic": "<snapshot>\\BNO055\\ubno055.mpas(199,33) Error: MP004: Interrupt binding requires STM32F401CC/RC/RE"
             },
             {
               "path": "BNO085/ubno085.mpas",
@@ -7994,7 +7983,7 @@
               "code": "MP004",
               "line": 31,
               "column": 31,
-              "diagnostic": "<snapshot>\\Timers\\uTimers.mpas(31,31) Error: MP004: Interrupt vector binding is not implemented"
+              "diagnostic": "<snapshot>\\Timers\\uTimers.mpas(31,31) Error: MP004: Interrupt binding requires STM32F401CC/RC/RE"
             },
             {
               "path": "uAS5600.mpas",
@@ -8358,10 +8347,10 @@
                 "MP004": 4
               },
               "frontend": "rejected",
-              "code": "MP016",
-              "line": 20,
-              "column": 22,
-              "diagnostic": "<snapshot>\\USART\\uUART4DMA.mpas(20,22) Error: MP016: Char buffer aliases and unsupported compound declarations require typed handling"
+              "code": "MP004",
+              "line": 46,
+              "column": 24,
+              "diagnostic": "<snapshot>\\USART\\uUART4DMA.mpas(46,24) Error: MP004: Interrupt binding requires STM32F401CC/RC/RE"
             },
             {
               "path": "USART/uUART7DMA.mpas",
@@ -8395,10 +8384,10 @@
                 "MP004": 4
               },
               "frontend": "rejected",
-              "code": "MP016",
-              "line": 16,
-              "column": 22,
-              "diagnostic": "<snapshot>\\USART\\uUART7DMA.mpas(16,22) Error: MP016: Char buffer aliases and unsupported compound declarations require typed handling"
+              "code": "MP004",
+              "line": 42,
+              "column": 24,
+              "diagnostic": "<snapshot>\\USART\\uUART7DMA.mpas(42,24) Error: MP004: Interrupt binding requires STM32F401CC/RC/RE"
             },
             {
               "path": "USART/uUSART1DMA.mpas",
@@ -8432,10 +8421,10 @@
                 "MP004": 4
               },
               "frontend": "rejected",
-              "code": "MP016",
-              "line": 21,
-              "column": 23,
-              "diagnostic": "<snapshot>\\USART\\uUSART1DMA.mpas(21,23) Error: MP016: Char buffer aliases and unsupported compound declarations require typed handling"
+              "code": "MP004",
+              "line": 41,
+              "column": 25,
+              "diagnostic": "<snapshot>\\USART\\uUSART1DMA.mpas(41,25) Error: MP004: Interrupt binding requires STM32F401CC/RC/RE"
             },
             {
               "path": "USART/uUSART2DMA.mpas",
@@ -8469,10 +8458,10 @@
                 "MP004": 4
               },
               "frontend": "rejected",
-              "code": "MP016",
-              "line": 25,
-              "column": 23,
-              "diagnostic": "<snapshot>\\USART\\uUSART2DMA.mpas(25,23) Error: MP016: Char buffer aliases and unsupported compound declarations require typed handling"
+              "code": "MP004",
+              "line": 84,
+              "column": 25,
+              "diagnostic": "<snapshot>\\USART\\uUSART2DMA.mpas(84,25) Error: MP004: Interrupt binding requires STM32F401CC/RC/RE"
             },
             {
               "path": "USART/uUSART3DMA.mpas",
@@ -8506,10 +8495,10 @@
                 "MP004": 4
               },
               "frontend": "rejected",
-              "code": "MP016",
-              "line": 20,
-              "column": 23,
-              "diagnostic": "<snapshot>\\USART\\uUSART3DMA.mpas(20,23) Error: MP016: Char buffer aliases and unsupported compound declarations require typed handling"
+              "code": "MP004",
+              "line": 41,
+              "column": 25,
+              "diagnostic": "<snapshot>\\USART\\uUSART3DMA.mpas(41,25) Error: MP004: Interrupt binding requires STM32F401CC/RC/RE"
             },
             {
               "path": "USART/uUSART6DMA.mpas",
@@ -8543,10 +8532,10 @@
                 "MP004": 4
               },
               "frontend": "rejected",
-              "code": "MP016",
-              "line": 30,
-              "column": 23,
-              "diagnostic": "<snapshot>\\USART\\uUSART6DMA.mpas(30,23) Error: MP016: Char buffer aliases and unsupported compound declarations require typed handling"
+              "code": "MP004",
+              "line": 50,
+              "column": 25,
+              "diagnostic": "<snapshot>\\USART\\uUSART6DMA.mpas(50,25) Error: MP004: Interrupt binding requires STM32F401CC/RC/RE"
             },
             {
               "path": "uSystemInit.mpas",
@@ -8645,9 +8634,9 @@
           "sourceModules": 59,
           "frontendAccepted": 20,
           "firstDiagnosticCounts": {
-            "MP004": 2,
+            "MP004": 8,
             "MP022": 3,
-            "MP016": 22,
+            "MP016": 16,
             "MP001": 5,
             "MP009": 1,
             "MP017": 2,

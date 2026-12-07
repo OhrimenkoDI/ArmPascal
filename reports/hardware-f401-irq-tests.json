@@ -1,14 +1,14 @@
 {
   "status": "passed on physical F401",
-  "createdUtc": "2026-12-07T16:54:33.134056+00:00",
+  "createdUtc": "2026-12-07T17:50:08.963369+00:00",
   "hardwareTested": true,
   "productionIvIcsSupported": false,
   "scope": "Software-pended TIM2/TIM3 IRQ slots and SysTick exception; real NVIC priorities, nested/queued delivery, early exit, MSP/PSP, local canaries and return to thread. No timer peripheral, GPIO, FPU or timing claim.",
   "sourceHashes": {
     "tests/run_hardware_f401_irq.py": "1ae37760c96c6ce94779180335c5db7b8f5ed3f3fe546eb9a212dfe031c75ef7",
-    "tests/investigate_f401_isr.py": "777b20994ed86af7d2584721c63c349d2bd8e05189d231e67f04198d34802fd9",
+    "tests/investigate_f401_isr.py": "911b57dfe07dae2c169855b26392fc5b1f0301cfe4a266f0b3358c4f1c2d15a9",
     "tests/f401_flash_runner.py": "d4115a74461a60a48518009c55ff0b90387abab1fe43efd2fad8dd3d2dd4bbbd",
-    "compat/armbuild.py": "d2c45297ba85b4de37bf8fd71b42f0dd913a896ed111f11d0626db3542ca0f62"
+    "compat/armbuild.py": "e81a1151b20644738394c9b9e365ecd57eb8ad2a523ed47584022e192ef0dc0f"
   },
   "reference": "https://www.st.com/resource/en/programming_manual/DM00046982-.pdf",
   "stStartup": {
@@ -415,13 +415,13 @@
           "faults-1.log": "ce070f9d87e0559262cbf4d99d8befe41e109ddce53de85dc84e01aa83ce59c2",
           "faults-2.log": "64f240aba04f272e40033cb6ed01a4310552e582a7983b065e497589181e3e60",
           "identity.log": "e6dd513dcbf816f4796f47abac6c9270be50901ce39502a5c91a6d8dcd345f92",
-          "program-readback-1.log": "26cdc50cfbb903d3560a2478fa2a7ea1cb4a3e206f2d671b9090703993db434e",
-          "program-readback-2.log": "615fa5a67044333dbb49fa0ddf073cfa03b68fb67287ff5d83e27db53d77d795",
+          "program-readback-1.log": "9284b57445a81331374d53ca7b8bec5fab2c5ec612f8057c5927b2272e0a86a4",
+          "program-readback-2.log": "8bd4e22b90b5f278c75a0d4c3ceeeaf040fb24157ca31532e3ada858f162d4e4",
           "program-readback.log": "2a3bced8a70a1cf17fd91623233b3cb82eb8fae9d18aff2a75171883b4f7af91",
-          "program.log": "90a2c2ac92948f539b25e8a4ce4c6d4e9de56b7b1f4f26db45039b802c668a8a",
+          "program.log": "f85845c96d0abe9312def706d02f9db64f1f2ab7312a808aa450d52c5ec56f1c",
           "repeated-program-1.log": "03424effa343bad3c73a609289b0f5ba6d40fa5a15c072563e19e269ba943873",
           "repeated-program-2.log": "f1885274e48c9968b9d174d450c2c4a0dfc16c99380d30f816ba2ac5c6ba113e",
-          "results-1.log": "ae9feae83043da52dc8fb6c53a196220648195097dbddee266aa90a78fe5bb98",
+          "results-1.log": "380851af8eae33fc1a563ad5fa10d8dfb242adf68be3be08117688a048e4291e",
           "results-2.log": "73d6edc353be617dffff24d83298e2ac54703ad38ee79df302f0a753e56cb31d",
           "start.log": "d7663efe3e525487c1f151e5f104fc630b3c78db95f3a576b0f7b2b41da21d83"
         }
@@ -1149,11 +1149,11 @@
           "faults-1.log": "6065b517236d752fa7aa561bec1a9d39094717627a240cdfdad800ee26cc6c02",
           "faults-2.log": "c1c9851eabba2cec3413d4c850cd1cf2c3eb14b127dcb6ca0d4e523cd76ff2c4",
           "identity.log": "e6dd513dcbf816f4796f47abac6c9270be50901ce39502a5c91a6d8dcd345f92",
-          "program-readback-1.log": "0582d606b6255b7aa83128b949f2d46d49f9fecce523a1edfa664e25c3470ba6",
-          "program-readback-2.log": "c074b0fc61454ad3305f1951500ba4415ac342f2292cd649260cc14f9b3b1df7",
-          "program.log": "3fb829c365729b617af2c24cb6449a8c53d3992f30956d523ff9b5db7adfdc86",
+          "program-readback-1.log": "cc6f7d91e330872769d8d1bcd8b457664c8167eaea2913b85f08dacaf57ef4b0",
+          "program-readback-2.log": "e79771d5d6414077820643b7572f3a76e909cee3bb87c8459aaec3f6ebfc3582",
+          "program.log": "7564d84f5b5b0a3fe9e0072037443ab79ddadadb495970648789740f977b3d91",
           "results-1.log": "561ea201998d09c14c6944b4453d57d2609db6466218dce07a8cf4e86a6e5a9d",
-          "results-2.log": "2c92d46a2c0b639ca8d75b29b6542a463672ab57d36271cc0c7599ef545868fe",
+          "results-2.log": "6f77360ea0063350b700e7ace2a97b10af284035cfbd52289eb962e6cf38f5b9",
           "start.log": "e8c1345d32980e7cf1fafde4d820dd05097c5146455efa028450f07589344a9c"
         }
       },

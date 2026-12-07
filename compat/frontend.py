@@ -149,9 +149,12 @@ def findings(tokens, allowed_literals=(), allowed_identifiers=(), allowed_member
     return result
 
 
-def translate(source, path='<source>', *, project_routines=(), project_strings=(), project_string_types=(), project_records=(), project_char_types=(), project_callbacks=None, project_string_storage=None, extra_edits=(), target=None, libraries=()):
+def translate(source, path='<source>', *, project_routines=(), project_strings=(), project_string_types=(), project_records=(), project_char_types=(), project_callbacks=None, project_string_storage=None, project_interrupts=None, extra_edits=(), target=None, libraries=()):
     tokens = tokenize(source, path)
     sig = [t for t in tokens if t.kind not in ('space', 'comment')]
+    from .interrupts import InterruptProject
+    interrupts=project_interrupts or InterruptProject([source],[path],target)
+    irq_edits,irq_allowed,irq_bindings=interrupts.context(source,path,target)
     from .libraries import resolve_libraries,validate_library_names
     library_plan=resolve_libraries(libraries,target)
     validate_library_names(sig,path,library_plan)
@@ -183,7 +186,8 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     from .sbits import lower_sbits
     gpio_edits, gpio_starts, needs_gpio, needs_ram_bits = lower_sbits(sig, path, target, project_string_storage, member_starts)
     string_edits.extend(gpio_edits)
-    issues = findings(tokens, literal_starts, alias_starts | gpio_starts, member_starts | gpio_starts)
+    string_edits.extend(irq_edits)
+    issues = findings(tokens, literal_starts, alias_starts | gpio_starts | irq_allowed, member_starts | gpio_starts)
     if issues:
         t, code, message = issues[0]
         raise CompatibilityError(path, t, code, message)
@@ -251,7 +255,7 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     append(source[old:], old, len(source))
     generated = ''.join(result)
     return generated, {'source': str(path), 'unit': sig[1].text, 'kind': sig[0].text.lower(),
-                       'spans': spans, 'original': source, 'generated': generated, 'requiresGPIO': needs_gpio, 'requiresRAMBits': needs_ram_bits}
+                       'spans': spans, 'original': source, 'generated': generated, 'requiresGPIO': needs_gpio, 'requiresRAMBits': needs_ram_bits, 'interrupts': irq_bindings}
 
 
 def original_location(mapping, line, column):

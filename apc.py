@@ -66,6 +66,8 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
     prepared=[preprocess(text,str(source),flags,include_loader=resolver,known_flags=KNOWN_PREDEFINED) for source,text in zip(inputs,source_texts)]
     source_texts=[text for text,info in prepared]
     try:
+        from compat.interrupts import InterruptProject
+        interrupt_plan=InterruptProject(source_texts,inputs,selected.name)
         from compat.callback_project import CallbackProject
         callbacks = CallbackProject(source_texts, inputs)
         from compat.string_project import StringProject
@@ -80,7 +82,7 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
                                       project_string_types=string_types,
                                       project_records=record_types,
                                       project_char_types=char_types, project_callbacks=callbacks,
-                                      project_string_storage=string_storage,
+                                      project_string_storage=string_storage, project_interrupts=interrupt_plan,
                                       extra_edits=fix_edits.get(source,()), target=selected.name, libraries=libraries)
         except CompatibilityError as exc:raise remap_error(exc,prepared[index][1]) from exc
         mapping['preprocessor']=prepared[index][1]
@@ -112,7 +114,8 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
     cfg = {'root': ROOT, 'name': translated[0][2]['unit'], 'source': translated[0][0],
            'output': output, 'compiler': ROOT/'fpc-arm/source/compiler/ppcrossarm.exe',
            'rtl': rtl, 'board': ROOT/'fpc-arm/board',
-           'unitPaths': [generated, ROOT/'compat/runtime'], 'target':selected.name}
+           'unitPaths': [generated, ROOT/'compat/runtime'], 'target':selected.name,
+           'interruptBindings':interrupt_plan.report()}
     def remap(message):
         def replace(match):
             key = Path(match[1]).stem.lower()

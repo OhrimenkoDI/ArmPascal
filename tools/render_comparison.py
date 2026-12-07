@@ -1001,7 +1001,7 @@ def main():
                   '99 IVT-констант каждого CC/RC/RE совпали с ST;64 CMSIS IRQn сверены с startup каждого варианта.',
                   'ST-файлы закреплены ревизией и SHA. Это297 проверок legacy-констант, не исполнение обработчиков.',
                   'IVT_INT_TIM2=44, CMSIS TIM2_IRQn=28: преобразование необходимо на границе API.',
-                  'iv/ics и NVIC остаются незавершёнными. [Аудит и воспроизведение](../docs/F401_VECTOR_AUDIT.md).']
+                  'Аудит сам по себе не включает iv/ics или NVIC API; production-проверки приведены ниже. [Аудит и воспроизведение](../docs/F401_VECTOR_AUDIT.md).']
     if (ROOT/'reports/ram-scope-tests.json').exists():
         scopes=read('ram-scope-tests.json','passed production controls; native defects recorded')
         chanel=read('save-chanel-tests.json','passed extracted computation; full driver not supported')
@@ -1029,7 +1029,7 @@ def main():
             a,b,c=row['native'],row['native-O5-SSA'],row['release']
             lines += [f"| {name} | {a['flashBytes']} / {b['flashBytes']} / {c['flashBytes']} | {a['staticRamBytes']} / {c['staticRamBytes']} |"]
         lines += ['', 'Это размеры вычислительной пробы со startup/обвязкой. Скорость DShot, таймер/DMA/IRQ и аппаратные тайминги не измерялись.',
-                  'Матрица78/231; GozStend7/12, ServoEEPROM4/8. Оба полных F401-проекта теперь останавливаются на iv/ics.',
+                  'После последующего включения ISR матрица83/231; GozStend10/12, ServoEEPROM5/8. Полные F401 ещё не собираются: SysTick MMIO/record constants.',
                   '[RAM_SCOPES.md](../docs/RAM_SCOPES.md), [ram-scope-tests.json](ram-scope-tests.json), [save-chanel-tests.json](save-chanel-tests.json).']
         if (ROOT/'reports/ram-scope-regression-identity.json').exists():
             identity=read('ram-scope-regression-identity.json')
@@ -1038,7 +1038,7 @@ def main():
                 assert row['reportSha256']==hashlib.sha256((ROOT/'reports'/name).read_bytes()).hexdigest()
             lines += [f"После расширения {identity['identicalImages']} ранее проверенных BIN побайтово совпадают с коммитом0988edc."]
     if (ROOT/'reports/f401-isr-investigation.json').exists():
-        isr=read('f401-isr-investigation.json','passed explicit ISR research; production iv/ics still unsupported')
+        isr=read('f401-isr-investigation.json','passed explicit ISR research; production checked separately')
         for name,digest in isr['sourceHashes'].items():
             assert digest==hashlib.sha256((ROOT/name).read_bytes()).hexdigest(),'ISR research is stale: '+name
         assert isr['fpcSha256']==hashlib.sha256((ROOT/'fpc-arm/source/compiler/ppcrossarm.exe').read_bytes()).hexdigest()
@@ -1047,7 +1047,7 @@ def main():
             f"{summary['images']} образов, {summary['contexts']} сценариев, {summary['nestedContexts']} вложений, {summary['handlerReturns']} возвратов.",
             f"{summary['independentValues']} значений совпали; четыре отрицательных контроля наблюдателя обнаруживают повреждение контекста.",
             'Исполняются настоящие ARM-тела/оболочки, но вход и снятие аппаратного кадра явно моделирует Python: Unicorn сообщает EXC_RETURN через hook8.',
-            'Это исследование: production iv/ics остаётся MP004. В этом исследовательском отчёте NVIC, приоритеты, FPU и аппаратные IRQ не проверялись.',
+            'Этот набор использует явный FPC и исследовательский startup; production-путь проверен отдельно ниже. В этом исследовательском отчёте NVIC, приоритеты, FPU и аппаратные IRQ не проверялись.',
             '| Режим, все три F401 | BIN | Статическая RAM |', '|---|---:|---:|']
         for name,row in isr['targets']['STM32F401CC']['builds'].items():
             lines += [f"| {name} | {row['flashBytes']} | {row['staticRamBytes']} |"]
@@ -1063,9 +1063,31 @@ def main():
             f"Flash: {hardware['summary']['images']} вычислительных образа / {hardware['summary']['checkedValues']} совпавших значений, Debug/Release.",
             f"NVIC: {interrupts['summary']['scenarios']} сценария / {interrupts['summary']['exceptionDeliveries']} аппаратных входов / {interrupts['summary']['checkedValues']} значений.",
             'Это отдельные настоящие аппаратные проверки: IRQ priority, nested/queued, MSP/PSP, local canaries и возврат в Thread mode.',
-            'Периферийные таймеры, USB/DMA/FPU и аппаратная скорость не измерялись. Production iv/ics пока MP004.',
+            'Периферийные таймеры, USB/DMA/FPU и аппаратная скорость не измерялись. Это явная исследовательская NVIC-проба; production-проверка приведена отдельно ниже.',
             'Стенд требует повторных согласованных чтений: наблюдались отдельные ошибки чтения, причина пока не локализована.',
             '[Методика и ограничения](../docs/F401_HARDWARE.md), [Flash](hardware-f401-flash-tests.json), [NVIC](hardware-f401-irq-tests.json).']
+    if (ROOT/'reports/interrupt-tests.json').exists():
+        production=read('interrupt-tests.json','passed production ISR with modeled exception entry/unstacking')
+        physical=read('hardware-f401-interrupt-tests.json','passed production ISR on physical F401')
+        regressions=read('interrupt-regressions.json')
+        for report in (production,physical):
+            for name,digest in report['sourceHashes'].items():
+                assert digest==hashlib.sha256((ROOT/name).read_bytes()).hexdigest(),'Production IRQ report is stale: '+name
+        for row in regressions['jobs']:
+            assert row['reportSha256']==hashlib.sha256((ROOT/'reports'/row['report']).read_bytes()).hexdigest(),'IRQ regression report changed: '+row['report']
+        summary=production['summary'];actual=physical['summary']
+        lines += ['', '## Production iv/ics ICS_AUTO: F401', '',
+            f"{summary['images']} образов через настоящий frontend/startup, {summary['contexts']} моделируемых контекста, {summary['independentValues']} независимых значений.",
+            f"Отдельно на настоящем F401: {actual['images']} образа, {actual['scenarios']} сценария / {actual['exceptionDeliveries']} IRQ / {actual['checkedValues']} совпавших значений.",
+            'Top-level procedure без параметров, SysTick/внешние IRQ; reserved/конфликты/непроверенные формы отклоняются MP004.',
+            'Проверены ранний exit, nested/queued, MSP/PSP и локальные данные. FPU/периферия и аппаратная скорость не измерялись.',
+            '| Production-проба | Debug Flash / RAM | Release Flash / RAM |', '|---|---:|---:|']
+        for label,rows in [('program',production['targets']['STM32F401CC']['builds']),('unit',production['targets']['STM32F401CC']['builds'])]:
+            prefix='unit-' if label=='unit' else '';a,b=rows[prefix+'debug'],rows[prefix+'release']
+            lines += [f"| {label} | {a['flashBytes']} / {a['staticRamBytes']} | {b['flashBytes']} / {b['staticRamBytes']} |"]
+        a,b=physical['cases'];lines += [f"| hardware NVIC | {a['flashBytes']} / {a['staticRamBytes']} | {b['flashBytes']} / {b['staticRamBytes']} |", '',
+            'Предыдущие сравниваемые BIN не изменились. Числа регрессионного отчёта относятся к записям хешей, включая повторные ссылки на один образ.',
+            '[Контракт и оставшиеся блокеры](../docs/INTERRUPTS.md), [регрессии](interrupt-regressions.json), [аппаратура](hardware-f401-interrupt-tests.json).']
     lines+=['','## Воспроизведение и исходные данные','',
             '```bat',
             'python tools\\build_test_emulator.py',

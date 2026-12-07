@@ -1,0 +1,120 @@
+import unittest
+import tempfile
+from pathlib import Path
+import apc
+from compat.frontend import translate,CompatibilityError
+from compat.interrupts import InterruptProject,render_startup,vector_table
+from compat.armbuild import board_sources
+from compat.targets import get_target
+
+
+def handler(name='H',vector='IVT_INT_TIM2',body='begin end;'):
+    return f'procedure {name}(); iv {vector}; ics ICS_AUTO; {body}'
+
+
+class InterruptTests(unittest.TestCase):
+    def plan(self,source,target='STM32F401CC'):
+        return InterruptProject([source],['P.mpas'],target)
+
+    def test_program_comments_case_and_metadata(self):
+        text='program P;'+handler(body='var X:word;begin X:=1;case X of 1:begin X:=2;end;end;end;')+'begin end.'
+        text=text.replace('iv IVT','iV { binding } IVT')
+        plan=self.plan(text);edits,allowed,bindings=plan.context(text,'P.mpas','STM32F401CC')
+        self.assertEqual(len(edits),1);self.assertEqual(len(allowed),2)
+        self.assertEqual(bindings[0]['vectorIndex'],44);self.assertEqual(bindings[0]['symbol'],'APC_ISR_44')
+        with self.assertRaises(ValueError):plan.context(text+' ','P.mpas','STM32F401CC')
+
+    def test_unit_prototype_and_multiple_modules(self):
+        a='program P;uses U;'+handler('T','IVT_INT_SysTick')+'begin end.'
+        b='unit U;procedure H;implementation '+handler()+'end.'
+        plan=InterruptProject([a,b],['P','U'],'STM32F401RE')
+        self.assertEqual([x['vectorIndex'] for x in plan.report()],[15,44])
+
+    def test_local_record_and_unrelated_parameter_function(self):
+        text='program P;function F(X:word):word;begin result:=X;end;'+handler(body='var R:record X:word;end;begin R.X:=F(1);end;')+'begin end.'
+        self.assertEqual(len(self.plan(text).bindings),1)
+
+    def test_rejections(self):
+        bad=[
+            handler(vector='44'),handler(vector='IVT_INT_WRONG'),handler(vector='IVT_INT_RESERVED1'),
+            handler(vector='IVT_INT_NMI'),handler(vector='IVT_INT_HardFault'),handler(vector='IVT_INT_PendSV'),
+            handler().replace('ICS_AUTO','ICS_OFF'),handler().replace('H()','H(X:word)'),
+            handler().replace('procedure H()','function H:word'),
+            handler().replace('ics ICS_AUTO;',''),handler().replace('iv IVT_INT_TIM2;',''),
+            handler()+handler('Other'),handler()+ 'procedure H;begin end;',
+            'procedure Parent;'+handler()+'begin end;',
+            'type R=record '+handler()+'end;',
+            'procedure H;forward;'+handler(),
+            handler().replace('begin end;','procedure Inner;begin end;begin end;'),
+            handler().replace('ics ICS_AUTO;','ics ICS_AUTO; public name \'X\';'),
+            handler().replace('ics ICS_AUTO;','ics ICS_AUTO; nostackframe;'),
+            handler().replace('ics ICS_AUTO;','ics ICS_AUTO; safecall;'),
+            handler().replace('procedure H()','procedure T.H'),
+            handler().replace('begin end;','begin iv IVT_INT_TIM3;end;'),
+        ]
+        for body in bad:
+            with self.subTest(body=body),self.assertRaises(CompatibilityError) as c:self.plan('program P;'+body+'begin end.')
+            self.assertEqual(c.exception.code,'MP004')
+
+    def test_public_binding_and_mismatched_prototype(self):
+        for text in ['unit U;'+handler()+'implementation end;',
+                     'unit U;function H:word;implementation '+handler()+'end;',
+                     'unit U;procedure H;procedure H;implementation '+handler()+'end;']:
+            with self.subTest(text=text),self.assertRaises(CompatibilityError):self.plan(text)
+
+    def test_duplicate_vector_across_units(self):
+        with self.assertRaises(CompatibilityError):
+            InterruptProject(['unit A;implementation '+handler()+'end;',
+                              'unit B;implementation '+handler('B')+'end.'],['A','B'],'STM32F401RC')
+
+    def test_reserved_names_and_shadowed_constants(self):
+        for declaration in ['var APC_ISR_44:word;', 'procedure APC_ENTRY_44;begin end;',
+                            'const IVT_INT_TIM2=45;', 'var IVT_INT_TIM2:word;',
+                            'type E=(IVT_INT_TIM2,Other);','const ICS_AUTO=0;']:
+            with self.subTest(declaration=declaration),self.assertRaises(CompatibilityError):
+                self.plan('program P;'+declaration+handler()+'begin end.')
+        with self.assertRaises(CompatibilityError):
+            InterruptProject(['program P;uses U;'+handler()+'begin end.',
+                              'unit U;const IVT_INT_TIM2=45;implementation end.'],['P','U'],'STM32F401CC')
+
+    def test_wrong_target_and_no_binding(self):
+        for target in (None,'STM32G030F6','STM32H743VI'):
+            with self.subTest(target=target),self.assertRaises(CompatibilityError):self.plan('program P;'+handler()+'begin end.',target)
+        text="program P;{ iv IVT_INT_TIM2; }begin end."
+        self.assertEqual(self.plan(text,None).report(),[])
+
+    def test_actual_frontend_and_scope_lowering(self):
+        text='program P;'+handler(body='var X:word;begin X:=0;X.15:=1;end;')+'begin end.'
+        code,mapping=translate(text,target='STM32F401CC')
+        self.assertIn("public name 'APC_ISR_44';",code)
+        self.assertIn('APCWriteRAMBit',code)
+        self.assertEqual(mapping['interrupts'][0]['vectorIndex'],44)
+
+    def test_table_and_startup_guards(self):
+        for name in ('STM32F401CC','STM32F401RC','STM32F401RE'):
+            rows=vector_table(name);self.assertEqual([r['vectorIndex'] for r in rows],list(range(2,101)))
+        target=get_target('STM32F401CC');source=board_sources(target)[0]
+        bindings=self.plan('program P;'+handler()+'begin end.').report()
+        text=render_startup(target,source,bindings)
+        self.assertIn('.word APC_ENTRY_44',text);self.assertIn('bl APC_ISR_44',text)
+        for field,value in [('vectorIndex',7),('vectorIndex',3),('vectorIndex',True),('symbol','Injected'),('policy','ICS_OFF')]:
+            broken=[dict(bindings[0],**{field:value})]
+            with self.subTest(field=field,value=value),self.assertRaises(ValueError):render_startup(target,source,broken)
+        with self.assertRaises(ValueError):render_startup(target,source,bindings+bindings)
+
+    def test_backend_does_not_ignore_unsupported_target(self):
+        from compat.armbuild import build
+        for target in ('STM32G030F6','STM32H743VI'):
+            with self.subTest(target=target),self.assertRaises(ValueError):
+                build({'target':target,'interruptBindings':[{'vectorIndex':44}]},'release',None)
+
+    def test_failed_project_binding_removes_old_build_marker(self):
+        with tempfile.TemporaryDirectory(dir=apc.ROOT/'build',prefix='irq-negative-') as name:
+            root=Path(name);source=root/'BadIRQ.mpas';out=root/'output';out.mkdir()
+            source.write_bytes(('program BadIRQ;'+handler()+handler('Other')+'begin end.').encode('ascii'))
+            marker=out/'build-result.json';marker.write_text('{"status":"passed"}')
+            with self.assertRaises(CompatibilityError):apc.build(source,[],out,'release',target='STM32F401CC')
+            self.assertFalse(marker.exists());self.assertFalse((out/'generated').exists())
+
+
+if __name__=='__main__':unittest.main()
