@@ -540,9 +540,9 @@
               },
               "frontend": "rejected",
               "code": "MP016",
-              "line": 263,
+              "line": 264,
               "column": 9,
-              "diagnostic": "<snapshot>\\Libs\\uLibProc.mpas(263,9) Error: MP016: String argument requires a declared routine or a supported compatibility function"
+              "diagnostic": "<snapshot>\\Libs\\uLibProc.mpas(264,9) Error: MP016: String argument requires a declared routine or a supported compatibility function"
             },
             {
               "path": "Libs/uPowerGraphUDP.mpas",
@@ -667,10 +667,10 @@
                 "MP007": 1
               },
               "frontend": "rejected",
-              "code": "MP007",
-              "line": 4,
-              "column": 12,
-              "diagnostic": "<snapshot>\\Model\\uModelData.mpas(4,12) Error: MP007: Use the legacy Extended type; Double is not enabled in the compatibility dialect"
+              "code": "MP016",
+              "line": 105,
+              "column": 18,
+              "diagnostic": "<snapshot>\\Model\\uModelData.mpas(105,18) Error: MP016: Char buffer aliases, fields and compound declarations are not supported"
             },
             {
               "path": "Model/uRadioMove.mpas",
@@ -789,10 +789,10 @@
                 "MP005": 2
               },
               "frontend": "rejected",
-              "code": "MP004",
-              "line": 31,
-              "column": 32,
-              "diagnostic": "<snapshot>\\SPI\\uSPI.mpas(31,32) Error: MP004: Interrupt vector binding is not implemented"
+              "code": "MP016",
+              "line": 19,
+              "column": 19,
+              "diagnostic": "<snapshot>\\SPI\\uSPI.mpas(19,19) Error: MP016: Char buffers require array[N] of char with supported capacity 1..65534; ranges are unverified"
             },
             {
               "path": "Timer/uSSI.mpas",
@@ -921,9 +921,11 @@
                 "includes": []
               },
               "lexicalOccurrences": {},
-              "frontend": "accepted",
-              "module": "uModBUS",
-              "kind": "unit"
+              "frontend": "rejected",
+              "code": "MP016",
+              "line": 58,
+              "column": 11,
+              "diagnostic": "<snapshot>\\UART\\uModBUS.mpas(58,11) Error: MP016: Imported string variables must be accessed through a supported var string routine"
             },
             {
               "path": "UART/uUART5DMA.mpas",
@@ -956,9 +958,9 @@
               },
               "frontend": "rejected",
               "code": "MP016",
-              "line": 404,
-              "column": 7,
-              "diagnostic": "<snapshot>\\UART\\uUART5DMA.mpas(404,7) Error: MP016: String return types and compound storage declarations are not supported"
+              "line": 252,
+              "column": 16,
+              "diagnostic": "<snapshot>\\UART\\uUART5DMA.mpas(252,16) Error: MP016: Char buffers require array[N] of char with supported capacity 1..65534; ranges are unverified"
             },
             {
               "path": "UART/uUSART2DMA.mpas",
@@ -990,10 +992,10 @@
                 "MP004": 4
               },
               "frontend": "rejected",
-              "code": "MP003",
-              "line": 18,
-              "column": 18,
-              "diagnostic": "<snapshot>\\UART\\uUSART2DMA.mpas(18,18) Error: MP003: sbit register access is not implemented"
+              "code": "MP016",
+              "line": 177,
+              "column": 20,
+              "diagnostic": "<snapshot>\\UART\\uUSART2DMA.mpas(177,20) Error: MP016: Char buffer elements support only BYTE(buffer[index]) reads and constant byte stores; implicit Char arithmetic is unverified"
             },
             {
               "path": "uMainCycle.mpas",
@@ -1286,12 +1288,12 @@
             "MP007": 10
           },
           "sourceModules": 36,
-          "frontendAccepted": 14,
+          "frontendAccepted": 13,
           "firstDiagnosticCounts": {
-            "MP016": 11,
-            "MP007": 2,
-            "MP004": 3,
-            "MP003": 5,
+            "MP016": 15,
+            "MP007": 1,
+            "MP003": 4,
+            "MP004": 2,
             "MP001": 1
           }
         }
@@ -1401,10 +1403,10 @@
                 "MP001": 32
               },
               "frontend": "rejected",
-              "code": "MP016",
-              "line": 98,
-              "column": 11,
-              "diagnostic": "<snapshot>\\uCLI6.mpas(98,11) Error: MP016: Only literal and decimal ASCII code concatenation is supported; variables require a separate lowering"
+              "code": "MP001",
+              "line": 80,
+              "column": 20,
+              "diagnostic": "<snapshot>\\uCLI6.mpas(80,20) Error: MP001: Literal/character encoding semantics are not implemented"
             },
             {
               "path": "uFlash.mpas",
@@ -1517,10 +1519,10 @@
                 "MP001": 39
               },
               "frontend": "rejected",
-              "code": "MP001",
-              "line": 77,
-              "column": 4,
-              "diagnostic": "<snapshot>\\USBdsc.mpas(77,4) Error: MP001: Literal/character encoding semantics are not implemented"
+              "code": "MP016",
+              "line": 19,
+              "column": 12,
+              "diagnostic": "<snapshot>\\USBdsc.mpas(19,12) Error: MP016: Char array fields require separate typed element tracking"
             },
             {
               "path": "uTim3DMA401.mpas",
@@ -1581,10 +1583,10 @@
                 "MP001": 1
               },
               "frontend": "rejected",
-              "code": "MP001",
-              "line": 236,
-              "column": 13,
-              "diagnostic": "<snapshot>\\uUSBOTGCDC401.mpas(236,13) Error: MP001: Literal/character encoding semantics are not implemented"
+              "code": "MP016",
+              "line": 58,
+              "column": 17,
+              "diagnostic": "<snapshot>\\uUSBOTGCDC401.mpas(58,17) Error: MP016: Char buffers require array[N] of char with supported capacity 1..65534; ranges are unverified"
             }
           ],
           "predefinedFlags": [
@@ -1614,9 +1616,9 @@
           "frontendAccepted": 2,
           "firstDiagnosticCounts": {
             "MP003": 2,
-            "MP016": 1,
+            "MP001": 1,
             "MP009": 1,
-            "MP001": 2
+            "MP016": 2
           }
         }
       ],
@@ -2549,9 +2551,9 @@
               },
               "frontend": "rejected",
               "code": "MP016",
-              "line": 237,
+              "line": 238,
               "column": 9,
-              "diagnostic": "<snapshot>\\Libs\\uLibProc.mpas(237,9) Error: MP016: String argument requires a declared routine or a supported compatibility function"
+              "diagnostic": "<snapshot>\\Libs\\uLibProc.mpas(238,9) Error: MP016: String argument requires a declared routine or a supported compatibility function"
             },
             {
               "path": "Libs/uPowerGraphUDP.mpas",
@@ -2944,9 +2946,9 @@
               },
               "frontend": "rejected",
               "code": "MP016",
-              "line": 405,
-              "column": 7,
-              "diagnostic": "<snapshot>\\UART\\uUSART2DMA.mpas(405,7) Error: MP016: String return types and compound storage declarations are not supported"
+              "line": 253,
+              "column": 16,
+              "diagnostic": "<snapshot>\\UART\\uUSART2DMA.mpas(253,16) Error: MP016: Char buffers require array[N] of char with supported capacity 1..65534; ranges are unverified"
             },
             {
               "path": "uMainCycle.mpas",
@@ -3741,9 +3743,9 @@
               },
               "frontend": "rejected",
               "code": "MP016",
-              "line": 226,
+              "line": 227,
               "column": 9,
-              "diagnostic": "<snapshot>\\Libs\\uLibProc.mpas(226,9) Error: MP016: String argument requires a declared routine or a supported compatibility function"
+              "diagnostic": "<snapshot>\\Libs\\uLibProc.mpas(227,9) Error: MP016: String argument requires a declared routine or a supported compatibility function"
             },
             {
               "path": "Libs/uPowerGraphUDP.mpas",
@@ -3929,9 +3931,9 @@
               },
               "frontend": "rejected",
               "code": "MP016",
-              "line": 405,
-              "column": 7,
-              "diagnostic": "<snapshot>\\UART\\uUART5DMA.mpas(405,7) Error: MP016: String return types and compound storage declarations are not supported"
+              "line": 253,
+              "column": 16,
+              "diagnostic": "<snapshot>\\UART\\uUART5DMA.mpas(253,16) Error: MP016: Char buffers require array[N] of char with supported capacity 1..65534; ranges are unverified"
             },
             {
               "path": "UART/uUSART2DMA.mpas",
@@ -3968,9 +3970,9 @@
               },
               "frontend": "rejected",
               "code": "MP016",
-              "line": 412,
-              "column": 7,
-              "diagnostic": "<snapshot>\\UART\\uUSART2DMA.mpas(412,7) Error: MP016: String return types and compound storage declarations are not supported"
+              "line": 260,
+              "column": 16,
+              "diagnostic": "<snapshot>\\UART\\uUSART2DMA.mpas(260,16) Error: MP016: Char buffers require array[N] of char with supported capacity 1..65534; ranges are unverified"
             },
             {
               "path": "uMainCycle.mpas",
@@ -5015,9 +5017,9 @@
               },
               "frontend": "rejected",
               "code": "MP016",
-              "line": 254,
+              "line": 255,
               "column": 9,
-              "diagnostic": "<snapshot>\\Libs\\uLibProc.mpas(254,9) Error: MP016: String argument requires a declared routine or a supported compatibility function"
+              "diagnostic": "<snapshot>\\Libs\\uLibProc.mpas(255,9) Error: MP016: String argument requires a declared routine or a supported compatibility function"
             },
             {
               "path": "Libs/uMonitor.mpas",
@@ -5461,9 +5463,9 @@
               },
               "frontend": "rejected",
               "code": "MP016",
-              "line": 405,
-              "column": 7,
-              "diagnostic": "<snapshot>\\UART\\uUART5DMA.mpas(405,7) Error: MP016: String return types and compound storage declarations are not supported"
+              "line": 253,
+              "column": 16,
+              "diagnostic": "<snapshot>\\UART\\uUART5DMA.mpas(253,16) Error: MP016: Char buffers require array[N] of char with supported capacity 1..65534; ranges are unverified"
             },
             {
               "path": "UART/uUSART2DMA.mpas",
@@ -5498,9 +5500,9 @@
               },
               "frontend": "rejected",
               "code": "MP016",
-              "line": 412,
-              "column": 7,
-              "diagnostic": "<snapshot>\\UART\\uUSART2DMA.mpas(412,7) Error: MP016: String return types and compound storage declarations are not supported"
+              "line": 260,
+              "column": 16,
+              "diagnostic": "<snapshot>\\UART\\uUSART2DMA.mpas(260,16) Error: MP016: Char buffers require array[N] of char with supported capacity 1..65534; ranges are unverified"
             },
             {
               "path": "uMainCycle.mpas",
@@ -5992,9 +5994,9 @@
               },
               "frontend": "rejected",
               "code": "MP016",
-              "line": 280,
+              "line": 281,
               "column": 9,
-              "diagnostic": "<snapshot>\\uLibProc.mpas(280,9) Error: MP016: String argument requires a declared routine or a supported compatibility function"
+              "diagnostic": "<snapshot>\\uLibProc.mpas(281,9) Error: MP016: String argument requires a declared routine or a supported compatibility function"
             },
             {
               "path": "uMainVar.mpas",
@@ -6332,10 +6334,10 @@
                 "MP001": 1
               },
               "frontend": "rejected",
-              "code": "MP005",
-              "line": 153,
-              "column": 24,
-              "diagnostic": "<snapshot>\\USB\\uUSBCDCH743.mpas(153,24) Error: MP005: Volatile register access must not be discarded"
+              "code": "MP016",
+              "line": 139,
+              "column": 14,
+              "diagnostic": "<snapshot>\\USB\\uUSBCDCH743.mpas(139,14) Error: MP016: Char buffers require array[N] of char with supported capacity 1..65534; ranges are unverified"
             },
             {
               "path": "USB/uUSBDescCDC.mpas",
@@ -6492,9 +6494,8 @@
           "frontendAccepted": 9,
           "firstDiagnosticCounts": {
             "MP003": 1,
-            "MP016": 4,
+            "MP016": 5,
             "MP004": 2,
-            "MP005": 1,
             "MP001": 1,
             "MP006": 2
           }
@@ -6840,9 +6841,9 @@
               },
               "frontend": "rejected",
               "code": "MP016",
-              "line": 2138,
-              "column": 16,
-              "diagnostic": "<snapshot>\\ControlRC\\uControlRC.mpas(2138,16) Error: MP016: Only literal and decimal ASCII code concatenation is supported; variables require a separate lowering"
+              "line": 2086,
+              "column": 20,
+              "diagnostic": "<snapshot>\\ControlRC\\uControlRC.mpas(2086,20) Error: MP016: Char buffer aliases, fields and compound declarations are not supported"
             },
             {
               "path": "ControlRC/uGateNavigation.mpas",
@@ -7104,9 +7105,9 @@
               },
               "frontend": "rejected",
               "code": "MP016",
-              "line": 613,
-              "column": 11,
-              "diagnostic": "<snapshot>\\Flash\\uFlashDATA.mpas(613,11) Error: MP016: Only literal and decimal ASCII code concatenation is supported; variables require a separate lowering"
+              "line": 630,
+              "column": 3,
+              "diagnostic": "<snapshot>\\Flash\\uFlashDATA.mpas(630,3) Error: MP016: Shadowed string names with different types are not supported"
             },
             {
               "path": "Flash/uFlashW25Q64.mpas",
@@ -7281,9 +7282,9 @@
               },
               "frontend": "rejected",
               "code": "MP016",
-              "line": 262,
-              "column": 28,
-              "diagnostic": "<snapshot>\\GPS\\uNMEA.mpas(262,28) Error: MP016: String field access requires a directly declared record variable or var parameter"
+              "line": 143,
+              "column": 8,
+              "diagnostic": "<snapshot>\\GPS\\uNMEA.mpas(143,8) Error: MP016: Char buffer elements support only BYTE(buffer[index]) reads and constant byte stores; implicit Char arithmetic is unverified"
             },
             {
               "path": "GPS/uUBX.mpas",
@@ -7492,9 +7493,9 @@
               },
               "frontend": "rejected",
               "code": "MP016",
-              "line": 280,
+              "line": 281,
               "column": 9,
-              "diagnostic": "<snapshot>\\Libs\\uLibProc.mpas(280,9) Error: MP016: String argument requires a declared routine or a supported compatibility function"
+              "diagnostic": "<snapshot>\\Libs\\uLibProc.mpas(281,9) Error: MP016: String argument requires a declared routine or a supported compatibility function"
             },
             {
               "path": "Libs/uMainDiag.mpas",
@@ -8074,9 +8075,9 @@
               },
               "frontend": "rejected",
               "code": "MP016",
-              "line": 1239,
-              "column": 24,
-              "diagnostic": "<snapshot>\\uCLI6.mpas(1239,24) Error: MP016: Shadowed string names with different types are not supported"
+              "line": 524,
+              "column": 3,
+              "diagnostic": "<snapshot>\\uCLI6.mpas(524,3) Error: MP016: Shadowed string names with different types are not supported"
             },
             {
               "path": "uControlParameters.mpas",
@@ -8370,10 +8371,10 @@
                 "MP004": 4
               },
               "frontend": "rejected",
-              "code": "MP003",
-              "line": 17,
-              "column": 36,
-              "diagnostic": "<snapshot>\\USART\\uUART4DMA.mpas(17,36) Error: MP003: sbit register access is not implemented"
+              "code": "MP016",
+              "line": 20,
+              "column": 22,
+              "diagnostic": "<snapshot>\\USART\\uUART4DMA.mpas(20,22) Error: MP016: Char buffer aliases, fields and compound declarations are not supported"
             },
             {
               "path": "USART/uUART7DMA.mpas",
@@ -8407,10 +8408,10 @@
                 "MP004": 4
               },
               "frontend": "rejected",
-              "code": "MP003",
-              "line": 13,
-              "column": 36,
-              "diagnostic": "<snapshot>\\USART\\uUART7DMA.mpas(13,36) Error: MP003: sbit register access is not implemented"
+              "code": "MP016",
+              "line": 16,
+              "column": 22,
+              "diagnostic": "<snapshot>\\USART\\uUART7DMA.mpas(16,22) Error: MP016: Char buffer aliases, fields and compound declarations are not supported"
             },
             {
               "path": "USART/uUSART1DMA.mpas",
@@ -8444,10 +8445,10 @@
                 "MP004": 4
               },
               "frontend": "rejected",
-              "code": "MP003",
-              "line": 18,
-              "column": 37,
-              "diagnostic": "<snapshot>\\USART\\uUSART1DMA.mpas(18,37) Error: MP003: sbit register access is not implemented"
+              "code": "MP016",
+              "line": 21,
+              "column": 23,
+              "diagnostic": "<snapshot>\\USART\\uUSART1DMA.mpas(21,23) Error: MP016: Char buffer aliases, fields and compound declarations are not supported"
             },
             {
               "path": "USART/uUSART2DMA.mpas",
@@ -8481,10 +8482,10 @@
                 "MP004": 4
               },
               "frontend": "rejected",
-              "code": "MP003",
-              "line": 22,
-              "column": 37,
-              "diagnostic": "<snapshot>\\USART\\uUSART2DMA.mpas(22,37) Error: MP003: sbit register access is not implemented"
+              "code": "MP016",
+              "line": 25,
+              "column": 23,
+              "diagnostic": "<snapshot>\\USART\\uUSART2DMA.mpas(25,23) Error: MP016: Char buffer aliases, fields and compound declarations are not supported"
             },
             {
               "path": "USART/uUSART3DMA.mpas",
@@ -8518,10 +8519,10 @@
                 "MP004": 4
               },
               "frontend": "rejected",
-              "code": "MP003",
-              "line": 17,
-              "column": 31,
-              "diagnostic": "<snapshot>\\USART\\uUSART3DMA.mpas(17,31) Error: MP003: sbit register access is not implemented"
+              "code": "MP016",
+              "line": 20,
+              "column": 23,
+              "diagnostic": "<snapshot>\\USART\\uUSART3DMA.mpas(20,23) Error: MP016: Char buffer aliases, fields and compound declarations are not supported"
             },
             {
               "path": "USART/uUSART6DMA.mpas",
@@ -8555,10 +8556,10 @@
                 "MP004": 4
               },
               "frontend": "rejected",
-              "code": "MP003",
-              "line": 27,
-              "column": 37,
-              "diagnostic": "<snapshot>\\USART\\uUSART6DMA.mpas(27,37) Error: MP003: sbit register access is not implemented"
+              "code": "MP016",
+              "line": 30,
+              "column": 23,
+              "diagnostic": "<snapshot>\\USART\\uUSART6DMA.mpas(30,23) Error: MP016: Char buffer aliases, fields and compound declarations are not supported"
             },
             {
               "path": "uSystemInit.mpas",
@@ -8658,8 +8659,8 @@
           "frontendAccepted": 20,
           "firstDiagnosticCounts": {
             "MP004": 2,
-            "MP003": 11,
-            "MP016": 17,
+            "MP003": 5,
+            "MP016": 23,
             "MP001": 5,
             "MP009": 1,
             "MP006": 3

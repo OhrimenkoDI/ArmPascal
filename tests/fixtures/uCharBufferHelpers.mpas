@@ -1,0 +1,17 @@
+unit uCharBufferHelpers;
+procedure WriteDigits(var Digits:string[7]);
+procedure FormatPulse(var Response:string[80]; PulseValue:word);
+implementation
+procedure WriteDigits(var Digits:string[7]);
+begin
+  WordToStr(42,Digits);
+  Ltrim(Digits);
+end;
+procedure FormatPulse(var Response:string[80]; PulseValue:word);
+var numberText:array[7]of char;
+begin
+  WordToStr(PulseValue,numberText);
+  Ltrim(numberText);
+  Response:='SERVO CH1='+numberText+' us'+#13+#10;
+end;
+end.

@@ -114,6 +114,12 @@ python apc.py build tests\fixtures\CompatProbe.mpas --unit tests\fixtures\legacy
 Отчёт: `reports/variable-concat-tests.json`. Безразмерные входные `var string`
 отклоняются: нативная проба выявила повреждение стека при их конкатенации.
 
+Прямые переменные `array[N] of char` поддержаны как строковые буферы N+1
+с защитой неподтверждённых операций над элементами. Добавлены `WordToStr`
+(пять знаков с ведущими пробелами) и `Ltrim` (удаляет только ASCII-пробелы).
+Проверены 48 значений на шести CPU, в том числе формат ответа ServoEEPROM
+через отдельный модуль: `reports/direct-char-buffer-tests.json`.
+
 Анализ старого проекта (снимок должен быть новым каталогом):
 
 ```bat

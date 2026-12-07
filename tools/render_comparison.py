@@ -132,6 +132,7 @@ def main():
             '- Строковые поля именованных записей, вложенные типизированные пути и var-параметры: 34 нативных совпадения на шести CPU × Debug/Release. Массивы/указатели/with и импорт переменных записей остаются ограничениями; защита with консервативна для всего проекта со строковыми записями.',
             '- Константная конкатенация ASCII-литералов и #1..#127 (например, CR/LF): 31 совпадение на шести CPU × Debug/Release, включая длину 255. Переменные/поля с фиксированной входной ёмкостью: отдельно 45 совпадений, 2..16 частей, результат до 255 байт, проверки границ до записи.',
             '- Безразмерные входы var string в конкатенации отклоняются: нативные пробы с одинаковыми и разными буферами дают сбой на всех CPU. В листинге временная строка занимает SP без выделения памяти; данные в concat-alias-investigation.json. Фиксированные входы, в том числе var-алиасы, проверены.',
+            '- Прямые array[N]ofchar буферы N+1, WordToStr (ширина 5) и Ltrim (только пробел32): 48 совпадений на шести CPU × Debug/Release. Индексированные Char ограничены явным byte-чтением и записью числового байта; общая арифметика Char не включена.',
             '- Полные проекты блокируют строки в сложных структурах, sbit/volatile/размещение, обработчики прерываний и библиотеки. Условные директивы, PLD и include числовых констант уже проверены. Для восьми прямых include созданы отдельные копии внешних файлов; прочие зависимости ещё не полностью разрешены.',
             '- Эти тесты не прошивают платы. Аппаратные измерения для новых CPU не проводились; периферия и механика не проверены.',
             '- Состояние каждой исходной конфигурации и диагностика находятся в corpus-matrix.json. Прохождение отдельных модулей адаптером не означает успешной сборки проекта.','',
@@ -158,6 +159,19 @@ def main():
         for name,m in native_concat['targets'].items():
             r=concat['targets'][name+'-release']
             lines.append(f"| {name} | {m['flashBytes']} / {m['staticRamBytes']} / {m['execution']['observedStackBytes']} | {r['flashBytes']} / {r['staticRamBytes']} / {r['execution']['observedStackBytes']} |")
+    direct_path=ROOT/'reports/direct-char-buffer-tests.json'
+    if direct_path.exists():
+        direct=read('direct-char-buffer-tests.json')
+        lines+=['','## Проба Char-буферов, WordToStr и Ltrim','',
+                '48 совпадений, в том числе формирование ответа ServoEEPROM через отдельный',
+                'модуль. Это тест строки ответа, а не сборка всего проекта или проверка USB/PWM.',
+                'MikroPascal — базовые флаги без явных O/SSA; ARM Pascal — Release O2.',
+                'Наблюдаемый стек относится к этой пробе. Скорость отдельно не измерялась.','',
+                '| CPU | Mikro Flash / RAM | ARM Release Flash / RAM / стек |',
+                '|---|---:|---:|']
+        for name,row in direct['targets'].items():
+            r=row['profiles']['release']
+            lines.append(f"| {name} | {row['nativeFlashBytes']} / {row['nativeStaticRamBytes']} | {r['flashBytes']} / {r['staticRamBytes']} / {r['execution']['observedStackBytes']} |")
     lines+=['','## Воспроизведение и исходные данные','',
             '```bat',
             'python tools\\build_test_emulator.py',
@@ -183,6 +197,7 @@ def main():
             '- [Константная конкатенация и ASCII-коды](constant-string-tests.json)',
             '- [Конкатенация переменных и проверки границ](variable-concat-tests.json)',
             '- [Нативный сбой безразмерной конкатенации](concat-alias-investigation.json)',
+            '- [Прямые Char-буферы и WordToStr/Ltrim](direct-char-buffer-tests.json)',
             '- [Параметры CPU и источники](../docs/CPU_TARGETS.md)','',
             'JSON содержит SHA исходников, прошивок, инструментов и результаты каждого',
             'набора. Оригиналы старых проектов и установленный mikroPascal не изменяются.',

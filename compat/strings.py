@@ -11,6 +11,7 @@ from .capacities import CapacityConstants
 class StringVariable:
     capacity: int | None
     parameter: bool
+    character_array: bool = False
 
 
 def declaration_names(tokens, colon):
@@ -81,10 +82,12 @@ def project_symbols(sources, paths=None, *, with_types=False, with_records=False
         token_sets.append(tokens)
     aliases = resolve_aliases(token_sets)
     for tokens in token_sets:
+        from .chararrays import char_arrays
+        char_positions=char_arrays(tokens)
         for i, t in enumerate(tokens):
             if t.text.lower() in ('procedure', 'function') and i+1 < len(tokens):
                 routines.add(tokens[i+1].text.lower())
-            if (t.text.lower() == 'string' or t.text.lower() in aliases) and i and tokens[i-1].text == ':':
+            if (t.text.lower() == 'string' or t.text.lower() in aliases or i in char_positions) and i and tokens[i-1].text == ':':
                 strings.update(tokens[n].text.lower() for n in declaration_names(tokens, i-1))
     if with_records:
         from .records import collect_records
@@ -102,6 +105,8 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
     def fail(i, message):
         raise CompatibilityError(path, tokens[i], 'MP016', message)
     keys = [t.text.lower() for t in tokens]
+    from .chararrays import char_arrays,validate_index
+    char_positions=char_arrays(tokens)
     constants = CapacityConstants(tokens)
     def fixed_capacity(j):
         try: return constants.string_capacity(j)
@@ -109,9 +114,10 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
     all_string_positions = [i for i,key in enumerate(keys) if key=='string' and tokens[i].kind=='id']
     string_positions = [i for i in all_string_positions if tokens[i].start not in record_members]
     length_positions = [i for i,t in enumerate(tokens) if t.kind=='id' and keys[i]=='length' and t.start not in record_members]
-    if not string_positions and not external_strings and not length_positions and not aliases and not field_accesses:
+    conversion_positions=[i for i,t in enumerate(tokens) if t.kind=='id' and keys[i] in ('wordtostr','ltrim')]
+    if not string_positions and not char_positions and not external_strings and not length_positions and not conversion_positions and not aliases and not field_accesses:
         return edits, handled_literals, fixed_types
-    active_strings = all_string_positions + [i for i,k in enumerate(keys) if k in aliases]
+    active_strings = all_string_positions + list(char_positions) + [i for i,k in enumerate(keys) if k in aliases]
     if active_strings and any(k in ('object', 'class') for k in keys):
         fail(active_strings[0], 'Strings in modules containing objects/classes need a full scope/type checker')
     # Plain records do not change unrelated string storage. Identify their
@@ -123,6 +129,7 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
         if tokens[i].kind != 'id': continue
         if key == 'record': record_stack.append(i)
         if record_stack:
+            if i in char_positions:fail(i,'Char array fields require separate typed element tracking')
             if (key == 'string' or key in aliases) and tokens[i].start not in record_members:
                 fail(i, 'String record fields need typed field access and are not supported yet')
             if key in ('procedure', 'function', 'begin'):
@@ -150,14 +157,23 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
         names = declaration_names(tokens, i)
         if not names or i+1 >= len(tokens): continue
         is_alias = keys[i+1] in aliases
-        if keys[i+1] != 'string' and not is_alias:
+        is_char_array = i+1 in char_positions
+        if keys[i+1] != 'string' and not is_alias and not is_char_array:
             declared_other.update(keys[n] for n in names)
             continue
         j = i+1
         if is_alias and (aliases[keys[j]] is None or not 1 <= aliases[keys[j]] <= 65534):
             fail(j, 'Named string type has an ambiguous or unsupported capacity')
         region = next((r for r in regions if r[0] <= i < r[1]), None)
-        if region and is_alias:
+        if is_char_array:
+            if region:fail(j,'Direct Char array parameters are not supported; use a fixed string parameter')
+            previous_section=next((keys[k] for k in range(names[0]-1,-1,-1)
+                                   if keys[k] in ('var','const','type','begin','implementation','end')),None)
+            if previous_section!='var':fail(j,'Only directly declared Char buffer variables are supported')
+            capacity,end=char_positions[j]
+            if capacity is None:fail(j,'Char buffers require array[N] of char with supported capacity 1..65534; ranges are unverified')
+            replacement=f'array[0..{capacity}] of System.Byte'
+        elif region and is_alias:
             if not region[2]: fail(j, 'Named string parameters require var; value and const forms are unverified')
             capacity, end, replacement = aliases[keys[j]], j, None
         elif region:
@@ -181,7 +197,7 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
         if end+1 >= len(tokens) or keys[end+1] not in (';', ')'):
             fail(j, 'String initializers and compound type declarations are not supported')
         for n in names:
-            var = StringVariable(capacity, region is not None and capacity is None)
+            var = StringVariable(capacity, region is not None and capacity is None,is_char_array)
             if keys[n] in variables and variables[keys[n]] != var:
                 fail(n, 'Shadowed string names with different types are not supported')
             variables[keys[n]] = var
@@ -190,6 +206,8 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
         if replacement is not None: edits.append((tokens[j].start, tokens[end].end, replacement))
     for i in string_positions:
         if i not in declarations: fail(i, 'String return types and compound storage declarations are not supported')
+    for i in char_positions:
+        if i not in declarations:fail(i,'Char buffer aliases, fields and compound declarations are not supported')
     for i, key in enumerate(keys):
         if key not in aliases or i in declarations: continue
         if aliases[key] is None or not 1 <= aliases[key] <= 65534:
@@ -200,8 +218,25 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
     for name in variables.keys() & declared_other:
         fail(next(i for i, k in enumerate(keys) if k == name), 'A string name also declares a non-string value in this module')
 
+    for i in conversion_positions:
+        if i+1>=len(tokens) or keys[i+1]!='(':
+            fail(i,'String conversion requires a direct call')
+        depth,commas,closing=1,[],None
+        for j in range(i+2,len(tokens)):
+            if keys[j]=='(':depth+=1
+            elif keys[j]==')':
+                depth-=1
+                if depth==0:closing=j;break
+            elif keys[j]==',' and depth==1:commas.append(j)
+        if keys[i]=='ltrim':
+            valid=closing==i+3 and not commas and keys[i+2] in variables
+        else:
+            valid=(closing is not None and len(commas)==1 and commas[0]>i+2 and
+                   closing==commas[0]+2 and keys[closing-1] in variables)
+        if not valid:fail(i,'WordToStr/Ltrim require a directly declared string or supported field/buffer destination')
+
     local_routines = {keys[i+1] for i, key in enumerate(keys[:-1]) if key in ('procedure', 'function')}
-    callable_names = set(routines) | local_routines | {'longwordtohex', 'sizeof', 'length'}
+    callable_names = set(routines) | local_routines | {'longwordtohex', 'wordtostr','ltrim','sizeof', 'length'}
     last_index = {i for i in length_positions if i+5 < len(keys) and
                   keys[i+4] == '-' and tokens[i+5].kind == 'number' and keys[i+5] == '1'}
     covered_operators = {i+4 for i in last_index}
@@ -244,7 +279,11 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
         before = keys[i-1] if i else ''
         after = keys[i+1] if i+1 < len(keys) else ''
         if before == '.': fail(i, 'Qualified string access is not supported')
-        if after == '[': continue  # Array indexing already has the required zero origin.
+        if after == '[':
+            if variables[key].character_array:
+                try:validate_index(tokens,i)
+                except ValueError as exc:fail(i,str(exc))
+            continue  # Other legacy string indexing already has the required zero origin.
         if before == '@':
             if variables[key].parameter: fail(i, 'Address of an open string parameter is not supported')
             continue
@@ -310,4 +349,6 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
             fail(i, 'SizeOf an unsized string parameter has not been validated')
         if callee == 'longwordtohex' and variables[key].capacity is not None and variables[key].capacity < 8:
             fail(i, 'LongWordToHex requires room for 8 digits and a zero terminator')
+        if callee == 'wordtostr' and variables[key].capacity is not None and variables[key].capacity < 5:
+            fail(i, 'WordToStr requires room for 5 characters and a zero terminator')
     return edits, handled_literals, fixed_types

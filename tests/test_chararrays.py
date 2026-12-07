@@ -1,0 +1,49 @@
+import unittest
+from compat.frontend import translate,CompatibilityError,original_location
+from compat.strings import project_symbols
+
+
+class DirectCharBufferTests(unittest.TestCase):
+    def test_storage_and_string_operations(self):
+        source="program P; const N=7; var a:array[N]of char; s:string[8]; begin a[0]:=255; n:=byte(a[0]); a:='AB'; s:=a+a; MissingName:=0; end."
+        result,mapping=translate(source)
+        self.assertIn('a:array[0..7] of System.Byte',result)
+        self.assertIn('MikroStringAssignLiteral(a,',result)
+        self.assertIn('__APCConcatSource(a)',result)
+        self.assertEqual(original_location(mapping,1,result.index('MissingName')+1),(1,source.index('MissingName')+1))
+
+    def test_scalar_semantics_and_compound_storage_are_guarded(self):
+        for statement in ['n:=a[0];','n:=a[0]+1;','n:=SizeOf(a[0]+1);','a[0]:=256;','a[0]:=n;','Inc(a[0]);','n:=byte(a[0+1]);']:
+            with self.subTest(statement=statement),self.assertRaisesRegex(CompatibilityError,'MP016'):
+                translate('program P; var a:array[7]of char; begin '+statement+' end.')
+        for declaration in ['var a:array[0..6]of char;','type T=array[7]of char;','var a:record text:array[7]of char;end;',
+                            'var a:array[2]of array[7]of char;','var a:array[0]of char;',
+                            'procedure F(var a:array[7]of char);begin end;']:
+            with self.subTest(declaration=declaration),self.assertRaisesRegex(CompatibilityError,'MP016'):
+                translate('program P; '+declaration+' begin end.')
+
+    def test_imported_buffers_and_name_conflicts(self):
+        routines,strings=project_symbols(['unit U; var a:array[7]of char; implementation end.'])
+        self.assertIn('a',strings)
+        with self.assertRaisesRegex(CompatibilityError,'MP016'):
+            translate('program P; uses U; begin U.a:=U.a; end.',project_strings=strings)
+        with self.assertRaisesRegex(CompatibilityError,'MP016'):
+            translate('program P; var a:array[7]of char; procedure F; var a:string[7]; begin end; begin end.')
+
+    def test_conversion_calls_require_string_destinations(self):
+        source='program P; var s:string[7]; begin WordToStr(GetValue(),s); Ltrim(s); end.'
+        result=translate(source)[0]
+        self.assertIn('MikroWordToStr(GetValue(),s)',result)
+        self.assertIn('MikroLtrim(s)',result)
+        for source in [
+            'program P; var s:string[4]; begin WordToStr(42,s); end.',
+            'program P; var a:array[0..7]of byte; begin WordToStr(42,a); end.',
+            'program P; var a:array[0..7]of byte; begin Ltrim(a); end.',
+            'program P; var s:string[8]; begin Ltrim(s,s); end.',
+            'program P; var s:string[8]; begin WordToStr(1,2,s); end.',
+            'program P; var s:string[8]; begin WordToStr(1,s[0]); end.',
+        ]:
+            with self.subTest(source=source),self.assertRaisesRegex(CompatibilityError,'MP016'):translate(source)
+
+
+if __name__=='__main__':unittest.main()

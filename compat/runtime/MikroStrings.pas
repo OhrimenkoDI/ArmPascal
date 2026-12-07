@@ -7,6 +7,8 @@ interface
 procedure MikroStringAssignLiteral(var Dest: array of Byte; const Value: ShortString);
 procedure MikroStringCopy(var Dest: array of Byte; const Source: array of Byte);
 procedure MikroLongWordToHex(Value: LongWord; var Dest: array of Byte);
+procedure MikroWordToStr(Value: Word; var Dest: array of Byte);
+procedure MikroLtrim(var Dest: array of Byte);
 function MikroStringLength(const Source: array of Byte): LongWord;
 function MikroStringLastIndex(const Source: array of Byte): LongWord;
 
@@ -19,6 +21,30 @@ function __APCConcatLiteral(Data: PChar; Count: LongWord): TMikroConcatPart;
 procedure __APCConcat(var Dest: array of Byte; const Parts: array of TMikroConcatPart);
 
 implementation
+
+procedure MikroWordToStr(Value: Word; var Dest: array of Byte);
+var i: SizeInt;
+begin
+  if Length(Dest) < 6 then Halt(201);
+  for i := 0 to 4 do Dest[i] := 32;
+  i := 4;
+  repeat
+    Dest[i] := 48 + Value mod 10;
+    Value := Value div 10;
+    Dec(i);
+  until Value = 0;
+  Dest[5] := 0;
+end;
+
+procedure MikroLtrim(var Dest: array of Byte);
+var Count, First, i: SizeInt;
+begin
+  Count := MikroStringLength(Dest);
+  First := 0;
+  while (First < Count) and (Dest[First] = 32) do Inc(First);
+  if First = 0 then Exit;
+  for i := 0 to Count-First do Dest[i] := Dest[i+First];
+end;
 
 function __APCConcatSource(const Source: array of Byte): TMikroConcatPart;
 begin
