@@ -9,12 +9,13 @@
     "tests/run_hardware_f401_irq.py": "1ae37760c96c6ce94779180335c5db7b8f5ed3f3fe546eb9a212dfe031c75ef7",
     "tests/f401_flash_runner.py": "d4115a74461a60a48518009c55ff0b90387abab1fe43efd2fad8dd3d2dd4bbbd",
     "libraries/stm32/MikroNVICF401.pas": "cd358736181ea13a3688547b05debab520ec8236307cd29d86e453b57d1aeca8",
-    "compat/libraries.py": "61836c8a46a67fb87643cee78ef29a4e6fd34f0b7d0f13ce60ebe20bac87a647",
+    "compat/libraries.py": "4a006ad94174c2ae5285598d7ff8c2259bcf6a0b39e6f9933136141feaafe298",
     "compat/interrupts.py": "32d9f13eeca1aec1e04bbb28744d606eca57730558189b25851bab38e1f9cebb",
     "compat/data/f401-vectors.json": "fa45af5fa037fc57f385f9a740d4acbf30bf7a80306883d63c64cd541c456f18",
-    "compat/frontend.py": "0a3eff9e472c6bfac7689b52c66059d02cbb0fab9db2d4ff0bb5d3452264a75c",
+    "compat/frontend.py": "4e893704a0496bc74f77167d0da3d3bf1fb05aa93e77a9873e2305727b91242e",
     "compat/armbuild.py": "e81a1151b20644738394c9b9e365ecd57eb8ad2a523ed47584022e192ef0dc0f",
-    "apc.py": "8f10228dff7a6b60951f7c86ae722c57b7f147f17c4c69d75947c36b09adaa48"
+    "apc.py": "8f10228dff7a6b60951f7c86ae722c57b7f147f17c4c69d75947c36b09adaa48",
+    "tests/revalidate_hardware_images.py": "bd078e5931655243d0e240037077b66943837cf043c6b3eb84c7741f8525623e"
   },
   "fpcSha256": "f339dcad7086a6f33da420d60f6f1d938cdbeabe9837bfaddf64290281112ff4",
   "cases": [
@@ -1832,5 +1833,29 @@
     "exceptionDeliveries": 96,
     "disabledPendingChecks": 32,
     "checkedValues": 768
+  },
+  "hardwareRunSourceHashes": {
+    "tests/run_hardware_f401_nvic.py": "78483b952c3b78ee8f11649dab7bd0a015274341c07cc58c347788bdfed9fbf3",
+    "tests/run_hardware_f401_interrupts.py": "2d0646ca8972e324f3d272c53f5101aa2f548c6ec141724d4e98c450beb5fc31",
+    "tests/run_hardware_f401_irq.py": "1ae37760c96c6ce94779180335c5db7b8f5ed3f3fe546eb9a212dfe031c75ef7",
+    "tests/f401_flash_runner.py": "d4115a74461a60a48518009c55ff0b90387abab1fe43efd2fad8dd3d2dd4bbbd",
+    "libraries/stm32/MikroNVICF401.pas": "cd358736181ea13a3688547b05debab520ec8236307cd29d86e453b57d1aeca8",
+    "compat/libraries.py": "61836c8a46a67fb87643cee78ef29a4e6fd34f0b7d0f13ce60ebe20bac87a647",
+    "compat/interrupts.py": "32d9f13eeca1aec1e04bbb28744d606eca57730558189b25851bab38e1f9cebb",
+    "compat/data/f401-vectors.json": "fa45af5fa037fc57f385f9a740d4acbf30bf7a80306883d63c64cd541c456f18",
+    "compat/frontend.py": "0a3eff9e472c6bfac7689b52c66059d02cbb0fab9db2d4ff0bb5d3452264a75c",
+    "compat/armbuild.py": "e81a1151b20644738394c9b9e365ecd57eb8ad2a523ed47584022e192ef0dc0f",
+    "apc.py": "8f10228dff7a6b60951f7c86ae722c57b7f147f17c4c69d75947c36b09adaa48"
+  },
+  "buildRevalidation": {
+    "createdUtc": "2026-12-07T18:47:28.190439+00:00",
+    "hardwareAccessed": false,
+    "previousPhysicalReportSha256": "2e5c7edba3f2cf6f3c2a276d1e950ac625166cb2b5d348ee072cbacda22e668a",
+    "buildOnlyReportSha256": "22422482283b4c51aa19f3fa519ff9db2a2ca89708641408eaf66fac89a3bde8",
+    "scope": "Fresh compilation produced the same complete BINs, expected results and bindings as the prior real hardware run. Hardware was NOT rerun. Original run source hashes retained separately.",
+    "identicalImages": [
+      "e6bccb907dd06b6a3394d94d2c65cbfff607d627bca2215570ec06dd2cc4b53f",
+      "876678382d44a5cb5a5f04e828ab3eba75babc7c1c3336184768d5584b78f4e4"
+    ]
   }
 }

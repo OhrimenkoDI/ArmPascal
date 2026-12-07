@@ -183,6 +183,10 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     alias_starts = allowed_single(sig, path, project_string_storage)
     from .record_members import allowed_members
     member_starts = allowed_members(sig, path, project_string_storage)
+    from .systick import lower_systick
+    core_edits,core_starts=lower_systick(sig,path,libraries)
+    string_edits.extend(core_edits)
+    member_starts.update(core_starts)
     from .sbits import lower_sbits
     gpio_edits, gpio_starts, needs_gpio, needs_ram_bits = lower_sbits(sig, path, target, project_string_storage, member_starts)
     string_edits.extend(gpio_edits)

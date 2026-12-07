@@ -1088,6 +1088,8 @@ def main():
         a,b=physical['cases'];lines += [f"| hardware NVIC | {a['flashBytes']} / {a['staticRamBytes']} | {b['flashBytes']} / {b['staticRamBytes']} |", '',
             'Предыдущие сравниваемые BIN не изменились. Числа регрессионного отчёта относятся к записям хешей, включая повторные ссылки на один образ.',
             '[Контракт и оставшиеся блокеры](../docs/INTERRUPTS.md), [регрессии](interrupt-regressions.json), [аппаратура](hardware-f401-interrupt-tests.json).']
+        if physical.get('buildRevalidation'):
+            lines += ['', 'Аппаратный прогон production IRQ выполнен ранее. При текущем изменении выполнена только повторная сборка: оба полных BIN совпали с образами аппаратного прогона; его исходные хеши сохранены отдельно. Плата повторно не запускалась.']
     if (ROOT/'reports/nvic-tests.json').exists():
         nvic=read('nvic-tests.json');hw=read('hardware-f401-nvic-tests.json','passed on physical F401')
         for report in (nvic,hw):
@@ -1099,6 +1101,40 @@ def main():
             f"На плате: {hw['summary']['scenarios']} сценария / {hw['summary']['checkedValues']} совпавших значений, включая pending отключённого IRQ.",
             'Аппаратная проба использует TIM2/TIM3 через software pending; периферийные таймеры, GPIO и скорость не проверялись.',
             '[Контракт и ограничения](../docs/NVIC_F401.md), [ARM](nvic-tests.json), [плата](hardware-f401-nvic-tests.json).']
+        if hw.get('buildRevalidation'):
+            lines += ['', 'Аппаратный прогон NVIC API выполнен ранее. Текущая повторная сборка дала два идентичных полных BIN; аппаратный прогон не повторялся.']
+    if (ROOT/'reports/systick-tests.json').exists():
+        tick=read('systick-tests.json');legacy=read('systick-legacy-tests.json')
+        attempts=json.loads((ROOT/'reports/systick-project-attempts.json').read_text(encoding='utf-8'))
+        for report in (tick,legacy,attempts):
+            for name,digest in report['sourceHashes'].items():
+                assert digest==hashlib.sha256((ROOT/name).read_bytes()).hexdigest(),'SysTick report is stale: '+name
+        tick_sizes=[]
+        for form in ('program','unit'):
+            pair=[next(r for r in tick['images'] if r['target']=='STM32F401CC' and r['form']==form and r['profile']==profile) for profile in ('debug','release')]
+            tick_sizes.append(('SysTick '+form,*pair))
+        tick_sizes.append(('Производная копия uTiming',*[next(r for r in legacy['images'] if r['target']=='STM32F401CC' and r['profile']==profile) for profile in ('debug','release')]))
+        tick_hardware=json.loads((ROOT/'reports/hardware-f401-systick-tests.json').read_text(encoding='utf-8'))
+        if tick_hardware['status']=='passed on physical F401' and tick_hardware['hardwareTested']:
+            for name,digest in tick_hardware['sourceHashes'].items():
+                assert digest==hashlib.sha256((ROOT/name).read_bytes()).hexdigest(),'Hardware SysTick report is stale: '+name
+            hardware_note=f"Отдельно на F401 проверены {tick_hardware['summary']['scenarios']} сценариев / {tick_hardware['summary']['checkedValues']} значений настоящего SysTick."
+        else:
+            hardware_note='Аппаратная проверка SysTick не подтверждена; подробности в отдельном отчёте попытки. Прежние аппаратные IRQ-пробы не подтверждают поведение таймера.'
+            if 'No debug probe detected' in tick_hardware.get('error',''):
+                hardware_note+=' Последняя попытка: программатор не обнаружен, отказ до записи Flash.'
+        lines += ['', '## SysTick F401: ограниченный MMIO-контракт', '',
+            f"{tick['summary']['images']} ARM-образов / {tick['summary']['cases']} случаев, включая ошибочные входы до MMIO и три отрицательных контроля наблюдателя.",
+            'Проверены word-доступы, CTRL read-to-clear COUNTFLAG, очистка VAL, RMW полей и барьеры. Модель не отсчитывает время и не доставляет IRQ.',
+            f"Настоящий uTiming в производной копии: {legacy['summary']['images']} образов / {legacy['summary']['cases']} случаев / {legacy['summary']['checkedValues']} значений.",
+            'В этой копии только reload изменён с $FFFFFFFF на $00FFFFFF после подтверждения пользователем ошибки исходника; оригинал и снимок неизменны.',
+            '| Проба, все три F401 | Debug BIN / RAM | Release BIN / RAM |', '|---|---:|---:|',
+            *[f"| {label} | {a['flashBytes']} / {a['staticRamBytes']} | {b['flashBytes']} / {b['staticRamBytes']} |"
+              for label,a,b in tick_sizes], '',
+            'Это байты полной пробы, включая runtime/startup/results, не размеры старого приложения. Аппаратная скорость не измерена.',
+            hardware_note,
+            'Полный GozStend с отдельным исправлением reload теперь блокирует USART1_CR2.B11 (uUSART1DMA2p401:40); без исправления — MP024 uTiming:49. ServoEEPROM — MP016 USBdsc:21.',
+            '[Контракт](../docs/SYSTICK_F401.md), [ARM](systick-tests.json), [uTiming](systick-legacy-tests.json), [полные сборки](systick-project-attempts.json), [попытка аппаратной проверки](hardware-f401-systick-tests.json).']
     lines+=['','## Воспроизведение и исходные данные','',
             '```bat',
             'python tools\\build_test_emulator.py',

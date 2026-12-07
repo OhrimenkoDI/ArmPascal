@@ -5,7 +5,7 @@ from .callback_project import Module
 from .scoped_aliases import declared_names
 
 ROOT=Path(__file__).resolve().parents[1]
-LIBRARY_IDS=('gpio-f401','nvic-f401')
+LIBRARY_IDS=('gpio-f401','nvic-f401','systick-f401')
 
 
 @dataclass(frozen=True)
@@ -25,6 +25,11 @@ def resolve_libraries(ids=(),target=None):
         seen.add(name)
         if target not in ('STM32F401CC','STM32F401RC','STM32F401RE'):
             raise ValueError('LIB001: '+name+' requires an explicit STM32F401CC/RC/RE target')
+        if name=='systick-f401':
+            from .systick import OWNED
+            result.append(RuntimeLibrary(name,'MikroSysTickF401',ROOT/'libraries/stm32/MikroSysTickF401.pas',frozenset(OWNED),
+                'Explicit SysTick word MMIO; literal writes and direct reads; checked reserved bits; CTRL read clears COUNTFLAG, VAL write clears current/COUNTFLAG; field RMW is not atomic'))
+            continue
         if name=='nvic-f401':
             from .interrupts import vector_table
             names={r['legacyName'].lower() for r in vector_table(target) if r['vectorIndex']>=16 and r['stHandler']!='0'}

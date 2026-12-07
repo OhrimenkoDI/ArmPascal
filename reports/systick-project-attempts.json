@@ -1,0 +1,126 @@
+{
+  "status": "checked build attempts; see individual outcomes",
+  "hardwareTested": false,
+  "createdUtc": "2026-12-07T18:31:33.171174+00:00",
+  "projects": [
+    {
+      "id": "GozStend",
+      "project": "F401.mppar",
+      "target": "STM32F401RC",
+      "projectClockHz": 84000000,
+      "librarySelection": [
+        "gpio-f401",
+        "nvic-f401",
+        "systick-f401"
+      ],
+      "snapshotVerified": true,
+      "snapshotManifestSha256": "e46482f7bbc5394521fcb5d3cf82c42f49076326dc47794291ba2965086af99e",
+      "sourceHashes": {
+        "F401.mpas": "992f5f29c8eba802b4eb1a320b168d8b980401cb63c76b92559e83b8e6a06f58",
+        "Dev1585.mpas": "2054b5bf4c05695bb17280bca721226f16cbc47ce39bdfb3df2864cad4e4e1e6",
+        "uTimer401.mpas": "306572d1057860456103da381e9f5bb2f24888306c863d6e16518fde865d9433",
+        "uHX711.mpas": "12effd88b3f664492613873558e20b8fe7139a1e395dfb58aa84aad9c8cadc1c",
+        "uADXL345401.mpas": "7166edf2d829c73deb238bb94ae5fc0f1295b9d2901b2e0af2df7b3160b3fe85",
+        "uADXL345Soft.mpas": "ed2d6f475e0e6924c232f9aa69d3befca19818722ffc5dbbf83dfb471b3e5291",
+        "uTim3DMA401.mpas": "7ee60261665499ec895f0d067c43bdc1065f4edfd48b767d12770062e9d51380",
+        "uTim1Ext.mpas": "d85f4c1fbd11ee360c68416ca8510355b79e76c2006c7bfe4017d28579e42f93",
+        "uTiming.mpas": "36c49ad9f5ef4394c0c96d9346b078353d27e8e9f9c6c8da1078ab6e8d038e40",
+        "uUSART1DMA2p401.mpas": "b80e36fe675da1af550b0703bee967df3634028a0448fd1305d43a09bf34bf89"
+      },
+      "derivedCorrection": null,
+      "executed": false,
+      "status": "rejected by compatibility validation",
+      "code": "MP024",
+      "line": 49,
+      "column": 13,
+      "path": "<snapshot>\\uTiming.mpas",
+      "diagnostic": "SysTick value sets reserved bits or exceeds the supported field range",
+      "codeGenerated": false
+    },
+    {
+      "id": "GozStend",
+      "project": "F401.mppar",
+      "target": "STM32F401RC",
+      "projectClockHz": 84000000,
+      "librarySelection": [
+        "gpio-f401",
+        "nvic-f401",
+        "systick-f401"
+      ],
+      "snapshotVerified": true,
+      "snapshotManifestSha256": "e46482f7bbc5394521fcb5d3cf82c42f49076326dc47794291ba2965086af99e",
+      "sourceHashes": {
+        "F401.mpas": "992f5f29c8eba802b4eb1a320b168d8b980401cb63c76b92559e83b8e6a06f58",
+        "Dev1585.mpas": "2054b5bf4c05695bb17280bca721226f16cbc47ce39bdfb3df2864cad4e4e1e6",
+        "uTimer401.mpas": "306572d1057860456103da381e9f5bb2f24888306c863d6e16518fde865d9433",
+        "uHX711.mpas": "12effd88b3f664492613873558e20b8fe7139a1e395dfb58aa84aad9c8cadc1c",
+        "uADXL345401.mpas": "7166edf2d829c73deb238bb94ae5fc0f1295b9d2901b2e0af2df7b3160b3fe85",
+        "uADXL345Soft.mpas": "ed2d6f475e0e6924c232f9aa69d3befca19818722ffc5dbbf83dfb471b3e5291",
+        "uTim3DMA401.mpas": "7ee60261665499ec895f0d067c43bdc1065f4edfd48b767d12770062e9d51380",
+        "uTim1Ext.mpas": "d85f4c1fbd11ee360c68416ca8510355b79e76c2006c7bfe4017d28579e42f93",
+        "uTiming.mpas": "36c49ad9f5ef4394c0c96d9346b078353d27e8e9f9c6c8da1078ab6e8d038e40",
+        "uUSART1DMA2p401.mpas": "b80e36fe675da1af550b0703bee967df3634028a0448fd1305d43a09bf34bf89"
+      },
+      "derivedCorrection": {
+        "originalSha256": "36c49ad9f5ef4394c0c96d9346b078353d27e8e9f9c6c8da1078ab6e8d038e40",
+        "derivedSha256": "dc6fe340d04871068a839b4b0d10dcfe315d16a7fc0122685f36c721ef224464",
+        "line": 49,
+        "before": "STK_LOAD:=0xFFFFFFFF;",
+        "after": "STK_LOAD:=0x00FFFFFF;",
+        "scope": "Explicit derived-copy experiment after user acknowledged source error; assumes intended maximum 24-bit reload. Not an automatic compiler rewrite or confirmation of intended timer period."
+      },
+      "executed": false,
+      "status": "rejected by compatibility validation",
+      "code": "MP022",
+      "line": 40,
+      "column": 40,
+      "path": "<snapshot>\\uUSART1DMA2p401.mpas",
+      "diagnostic": "GPIO001: Register is outside the verified GPIO set for this target",
+      "codeGenerated": false
+    },
+    {
+      "id": "ServoEEPROM",
+      "project": "ServoEEPROM.mppar",
+      "target": "STM32F401CC",
+      "projectClockHz": 84000000,
+      "librarySelection": [
+        "gpio-f401",
+        "nvic-f401",
+        "systick-f401"
+      ],
+      "snapshotVerified": true,
+      "snapshotManifestSha256": "4a4b18889439c9946eafbd1cb01eb104e79be4d9c702ab043048aa24aaed6bd0",
+      "sourceHashes": {
+        "ServoEEPROM.mpas": "af21f97065525dbd28ddcbc96d5900e7bedc108214c9d07b52e5a4a1b2bfce34",
+        "uTim3DMA401.mpas": "8220aa19fd8d9d1f84132a0c7c96d1cafccb49770035e5a3040fb46457e040d8",
+        "USBdsc.mpas": "7ce50223a5982d55b822b3e166b2397865ec8e390c43051a0e85067a2c6cb8bd",
+        "uUSBOTGCDC401.mpas": "40da70676bf0ac983edef12cb17dbd05982a81a6f45e3c401159d6fdcc9f32c5",
+        "uFlash.mpas": "6f77554c7dc4201b0e89bcbba9fa52b88d011ef07389c6bdb38bf034010363f2",
+        "uPWM.mpas": "7f9b75398661c1d28f21ea9d75b394a6a18cbe239ae9c1ee6d6387ba763031e2",
+        "uCLI6.mpas": "4e3dddfa25e3c5cfd2fecf5aeaeeb3866656768f2bc368433b2f60401428e337"
+      },
+      "derivedCorrection": null,
+      "executed": false,
+      "status": "rejected by compatibility validation",
+      "code": "MP016",
+      "line": 21,
+      "column": 22,
+      "path": "<snapshot>\\USBdsc.mpas",
+      "diagnostic": "Only direct record variable and var-parameter declarations are supported",
+      "codeGenerated": false
+    }
+  ],
+  "note": "Explicit source list and owned libraries. Project clock is recorded, not configured. Full images are not run; no source or snapshot is modified.",
+  "sourceHashes": {
+    "tests/check_systick_projects.py": "cb827d173c2f5db4524a3cecfc961c055d8d396f7d9fb17085722696651a8903",
+    "tests/run_systick_legacy.py": "93c32f702b89cd5a0e9d66c66a121a2b73d891b110b45bbbaa333c368431e3b9",
+    "compat/project.py": "ac44085d396565d1418d75fa6c81feee71d05121fac1237922b3b0ad1b5137aa",
+    "apc.py": "8f10228dff7a6b60951f7c86ae722c57b7f147f17c4c69d75947c36b09adaa48",
+    "compat/frontend.py": "4e893704a0496bc74f77167d0da3d3bf1fb05aa93e77a9873e2305727b91242e",
+    "compat/libraries.py": "4a006ad94174c2ae5285598d7ff8c2259bcf6a0b39e6f9933136141feaafe298",
+    "compat/systick.py": "c21a401a739edf5d373b9f50a7589f90594e39687202146887abdc350a8cb2c1",
+    "libraries/stm32/MikroSysTickF401.pas": "9138227f99f6f00a076a8eac07cc04c7a82e4be22eac8ed3620290c16644577a",
+    "libraries/stm32/MikroNVICF401.pas": "cd358736181ea13a3688547b05debab520ec8236307cd29d86e453b57d1aeca8",
+    "libraries/stm32/MikroGPIOF401.pas": "05741f6a710cdf3b7e75aa925b00c8d1a809d8bbd316c380fd66718cc015e107"
+  }
+}
