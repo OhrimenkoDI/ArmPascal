@@ -261,9 +261,12 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
     handled_literals.update(ascii_literals)
 
     from .characters import lower_characters
-    char_edits, char_literals = lower_characters(tokens,variables,path)
+    char_edits, char_literals, char_elements = lower_characters(tokens,variables,path)
     edits.extend(char_edits)
     handled_literals.update(char_literals)
+    from .chararrays import casted_element_stores
+    cast_edits,cast_elements=casted_element_stores(tokens,variables)
+    edits.extend(cast_edits);char_elements.update(cast_elements)
 
     for i in conversion_positions:
         if i+1>=len(tokens) or keys[i+1]!='(':
@@ -327,7 +330,7 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
         after = keys[i+1] if i+1 < len(keys) else ''
         if before == '.': fail(i, 'Qualified string access is not supported')
         if after == '[':
-            if variables[key].character_array:
+            if variables[key].character_array and i not in char_elements:
                 try:validate_index(tokens,i)
                 except ValueError as exc:fail(i,str(exc))
             continue  # Other legacy string indexing already has the required zero origin.

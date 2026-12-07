@@ -80,3 +80,28 @@ def validate_index(tokens,index):
             number=int(value.text[1:] if value.text.startswith('$') else value.text[2:],16) if value.kind=='hex' else int(value.text)
             if 0<=number<=255:return
     raise ValueError('Char buffer elements support only BYTE(buffer[index]) reads and constant byte stores; implicit Char arithmetic is unverified')
+
+
+def simple_char_cast(tokens,start,end):
+    """One explicit Char cast of a scalar or simply indexed value, no arithmetic."""
+    keys=[t.text.lower() for t in tokens]
+    if start+3>=end or keys[start:start+2]!=['char','('] or keys[end-1]!=')':return False
+    inner=tokens[start+2:end-1]
+    if len(inner)==1:return inner[0].kind in ('id','number','hex')
+    return (len(inner)==4 and inner[0].kind=='id' and inner[1].text=='[' and
+            inner[2].kind in ('id','number','hex') and inner[3].text==']')
+
+
+def casted_element_stores(tokens,variables):
+    """Keep the explicit Char conversion, then store its ordinal in byte storage."""
+    keys=[t.text.lower() for t in tokens];edits=[];allowed=set()
+    for i,key in enumerate(keys):
+        if key not in variables or not variables[key].character_array:continue
+        if i+6>=len(tokens) or keys[i+1]!='[' or keys[i+3:i+5]!=[']',':=']:continue
+        if tokens[i+2].kind not in ('id','number','hex'):continue
+        end=next((j for j in range(i+5,len(tokens)) if keys[j] in (';','end','else')),len(tokens))
+        if not simple_char_cast(tokens,i+5,end):continue
+        edits.extend([(tokens[i+5].start,tokens[i+5].start,'System.Byte('),
+                      (tokens[end-1].end,tokens[end-1].end,')')])
+        allowed.add(i)
+    return edits,allowed

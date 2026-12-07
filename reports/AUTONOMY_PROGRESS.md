@@ -824,3 +824,27 @@ WordToStrMikroStringsнеизменён,productionimagesподтверждены
 README/COMPATIBILITY/COMPARISONобновлены.Stagingmemory-opt-20261207-0334.
 Deadline04:46:15UTCнепродлевался. Возможныйследующийэтап: typed Char element
 stores/reads ивыделенныйреальныйUSBqueuekernel;периферия/callbacksпоканеохвачены.
+
+## Типизированные Char elements: проверенный этап к отчёту пользователя
+
+Пользователь проснулся и попросил отчёт; текущий этап доведён до проверяемой
+границы. Добавлены известный Charbuffer→scalarChar/ResultChar, scalarChar→
+Charbuffer, buffer[i]:=char(simple scalar/indexed operand). Реальное хранение
+Byte сохраняется; читаемыйChar оборачиваетсяAnsiChar, storeвSystem.Byte.
+No general implicitChararithmetic. Прямые explicitChar функции: ограниченный
+body begin/end/case, literalResult иknownbufferRead; nestedroutines/сложные
+локальныеtypesнеугадываются. Errorpath дляпустойCharfunction+WITHисправлен.
+
+CharElementProbe:256 valuesallpaths,10DWordnarrowingcases,16observations6×D/R.
+ReleaseFlash/RAM G0301185/464,F4011029/448,F7671129/448,H7431289/448.
+95unittests,run_compat,run_characters(all256),run_cli_module(20scenarios/80results
+6×D/R) прошли. Matrix74/231 unchanged; ServoUSB следующийblockerMP018callback
+вместоChar MP016, RFGrountодинмодульдошёлдоMP005volatile. Это не fullbuild.
+РеальныйUSBqueuekernel покаНЕизвлечён/непроверен; это следующий отдельный шаг.
+Runtimeнеизменён, memoryoptimization/WordToStrguards сохраняютвалидность.
+Новыеtest_char_elements/run_char_elements/CharElementProbe,char-element-tests.
+README/COMPATIBILITY/COMPARISONобновлены.Stagingchar-elements-20261207-0342.
+Пользовательскийотчётсодержитготовуюоснову,реальныемодули,честнуюматрицу,
+размеры/инструкции/стек иremainingMMIO/interrupt/callback/closedlibs.
+Пробуждение пользователя не отменяет разрешённое окно до04:46:15UTC;
+расписание и keepawake не продлеваются.

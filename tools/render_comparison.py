@@ -328,6 +328,17 @@ def main():
         for name,row in char_alias['targets'].items():
             r=row['profiles']['release']
             lines.append(f"| {name} | {row['nativeFlashBytes']} / {row['nativeStaticRamBytes']} | {r['flashBytes']} / {r['staticRamBytes']} |")
+    char_elements_path=ROOT/'reports/char-element-tests.json'
+    if char_elements_path.exists():
+        elements=read('char-element-tests.json')
+        lines+=['','## Типизированные элементы Char и результат функции','',
+                'Все256 значений проходят Char-массив, скалярный Char, поле записи и результат',
+                'Char-функции; ещё10 значений проверяют явное сужение DWord через char(...).',
+                '16 наблюдений совпали на шести CPU в Debug/Release. Перед чтением в Char',
+                'восстанавливается AnsiChar, перед записью в буфер — его порядковый байт.',
+                'По-прежнему отклоняется неподтверждённая арифметика Char. Нельзя считать',
+                'этот тест проверкой USB: следующий барьер полного модуля — callbacks.',
+                'Повтор: python tests/run_char_elements.py; реальные проверки CLI также прошли.']
     scalar_path=ROOT/'reports/scalar-array-tests.json'
     if scalar_path.exists():
         scalar=read('scalar-array-tests.json')
@@ -544,6 +555,7 @@ def main():
             '- [Нативная раскладка Char-диапазонов и полей](char-range-oracle.json)',
             '- [Поддержанные Char-диапазоны и поля записей](char-storage-tests.json)',
             '- [Char aliases, ненулевые диапазоны и VAR](char-alias-tests.json)',
+            '- [Типизированные элементы Char и возврат символа](char-element-tests.json)',
             '- [Фиксированные скалярные массивы](scalar-array-tests.json)',
             '- [Неизменённые CRC16 из Aero15t и GOZ](crc16-tests.json)',
             '- [Инструкции CRC16, включая mikroPascal O5+SSA](crc16-speed.json)',

@@ -1581,10 +1581,10 @@
                 "MP001": 1
               },
               "frontend": "rejected",
-              "code": "MP016",
-              "line": 222,
-              "column": 9,
-              "diagnostic": "<snapshot>\\uUSBOTGCDC401.mpas(222,9) Error: MP016: Char buffer elements support only BYTE(buffer[index]) reads and constant byte stores; implicit Char arithmetic is unverified"
+              "code": "MP018",
+              "line": 8,
+              "column": 22,
+              "diagnostic": "<snapshot>\\uUSBOTGCDC401.mpas(8,22) Error: MP018: Anonymous pointers inside procedural types require separately verified callback ABI"
             }
           ],
           "predefinedFlags": [
@@ -1615,7 +1615,8 @@
           "firstDiagnosticCounts": {
             "MP003": 2,
             "MP009": 1,
-            "MP016": 2
+            "MP016": 1,
+            "MP018": 1
           }
         }
       ],
@@ -6331,10 +6332,10 @@
                 "MP001": 1
               },
               "frontend": "rejected",
-              "code": "MP016",
-              "line": 358,
-              "column": 5,
-              "diagnostic": "<snapshot>\\USB\\uUSBCDCH743.mpas(358,5) Error: MP016: Char buffer elements support only BYTE(buffer[index]) reads and constant byte stores; implicit Char arithmetic is unverified"
+              "code": "MP005",
+              "line": 153,
+              "column": 24,
+              "diagnostic": "<snapshot>\\USB\\uUSBCDCH743.mpas(153,24) Error: MP005: Volatile register access must not be discarded"
             },
             {
               "path": "USB/uUSBDescCDC.mpas",
@@ -6491,8 +6492,9 @@
           "frontendAccepted": 9,
           "firstDiagnosticCounts": {
             "MP003": 1,
-            "MP016": 5,
+            "MP016": 4,
             "MP019": 2,
+            "MP005": 1,
             "MP001": 1,
             "MP006": 2
           }

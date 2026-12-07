@@ -6,6 +6,30 @@ are rejected instead of replacing all Char types with Byte.
 from .ascii import ordinal
 
 
+def char_function_bodies(tokens):
+    """Bounded bodies with an explicit Char result; never infer nested scopes."""
+    keys=[t.text.lower() for t in tokens];result=[]
+    for i,key in enumerate(keys):
+        if key!='function' or i+1>=len(tokens) or tokens[i+1].kind!='id':continue
+        depth=0;header=None
+        for j in range(i+2,len(tokens)):
+            if keys[j]=='(':depth+=1
+            elif keys[j]==')':depth-=1
+            elif keys[j]==';' and depth==0:header=j;break
+        if header is None or keys[header-2:header]!=[':','char']:continue
+        body=next((j for j in range(header+1,len(tokens)) if keys[j] in
+                   ('begin','function','procedure','implementation','end','external','forward')),len(tokens))
+        if body==len(tokens) or keys[body]!='begin':continue
+        depth=1
+        for end in range(body+1,len(tokens)):
+            if keys[end] in ('function','procedure','asm','try','with','class','object'):break
+            if keys[end] in ('begin','case'):depth+=1
+            if keys[end]=='end':depth-=1
+            if depth==0:
+                result.append((body,end));break
+    return result
+
+
 def lower_characters(tokens,strings,path):
     from .frontend import CompatibilityError
     from .strings import declaration_names
@@ -28,10 +52,12 @@ def lower_characters(tokens,strings,path):
             chars.update(keys[n] for n in names)
             declarations.update(names)
         else:other.update(keys[n] for n in names)
-    if not chars:return [],set()
+    result_bodies=char_function_bodies(tokens)
+    def is_char(i):return keys[i] in chars or (keys[i]=='result' and any(a<i<b for a,b in result_bodies))
+    if not chars and not result_bodies:return [],set(),set()
     if chars & other:fail(next(i for i,k in enumerate(keys) if k in chars & other),'Char name has another declaration; scope is ambiguous')
-    if any(k in ('with','class','object') for k in keys):fail(next(i for i,k in enumerate(keys) if k in chars),'Char variables in WITH/object/class modules need a full scope checker')
-    edits,handled,used=[],set(),set()
+    if any(k in ('with','class','object') for k in keys):fail(next((i for i,k in enumerate(keys) if is_char(i)),result_bodies[0][0] if result_bodies else 0),'Char variables in WITH/object/class modules need a full scope checker')
+    edits,handled,used,allowed_elements=[],set(),set(),set()
     relations={'=','<>','<','>','<=','>='}
     ends={')','then','do','and','or',';','end','else'}
     starts={'(',':=','if','while','until','and','or'}
@@ -40,7 +66,7 @@ def lower_characters(tokens,strings,path):
         edits.extend((t.start,t.end,'') for t in tokens[start+1:end])
         handled.add(tokens[start].start)
     for i,key in enumerate(keys):
-        if key not in chars or i in declarations or i in used:continue
+        if not is_char(i) or i in declarations or i in used:continue
         before=keys[i-1] if i else '';after=keys[i+1] if i+1<len(tokens) else ''
         if before=='.':fail(i,'Qualified Char variable access is not supported')
         if after==':=':
@@ -51,9 +77,21 @@ def lower_characters(tokens,strings,path):
             # Preserve type checking for a Char variable or function result. In
             # particular an imported Byte-returning routine is not silently cast.
             rhs=keys[i+2:stop]
+            if (len(rhs)==4 and rhs[0] in strings and strings[rhs[0]].character_array and
+                    rhs[1]=='[' and rhs[3]==']' and tokens[i+4].kind in ('id','number','hex')):
+                edits.extend([(tokens[i+2].start,tokens[i+2].start,'System.AnsiChar('),
+                              (tokens[stop-1].end,tokens[stop-1].end,')')])
+                allowed_elements.add(i+2);continue
+            from .chararrays import simple_char_cast
+            if simple_char_cast(tokens,i+2,stop):
+                if is_char(i+4):used.add(i+4)
+                if keys[i+4] in strings and strings[keys[i+4]].character_array:
+                    # The complete RHS is a single explicit cast, not arithmetic.
+                    allowed_elements.add(i+4)
+                continue
             if (len(rhs)==1 and tokens[i+2].kind=='id') or (
                     len(rhs)==3 and tokens[i+2].kind=='id' and rhs[1:]==['(',')']):
-                if keys[i+2] in chars:used.add(i+2)
+                if is_char(i+2):used.add(i+2)
                 continue
             fail(i,'Char assignment requires one literal, variable or no-argument function result')
         if i>=2 and keys[i-2] in ('byte','sizeof') and before=='(' and after==')':continue
@@ -61,7 +99,7 @@ def lower_characters(tokens,strings,path):
             parsed=ordinal(tokens,i+2) if i+2<len(tokens) else None
             if parsed is not None and parsed[1]<len(tokens) and keys[parsed[1]] in ends:
                 encode(i+2,*parsed);continue
-            if i+3<len(tokens) and keys[i+2] in chars and keys[i+3] in ends:
+            if i+3<len(tokens) and is_char(i+2) and keys[i+3] in ends:
                 used.add(i+2);continue
         if before in relations and after in ends:
             found=False
@@ -72,7 +110,9 @@ def lower_characters(tokens,strings,path):
                     encode(start,*parsed);found=True;break
             if found:continue
         if i>=5 and keys[i-1]==':=' and keys[i-2]==']' and keys[i-4]=='[' and keys[i-5] in strings and after in (';','end','else'):
-            if not strings[keys[i-5]].character_array and tokens[i-3].kind in ('id','number','hex'):
-                edits.append((tokens[i].start,tokens[i].end,'System.Byte('+tokens[i].text+')'));continue
+            if tokens[i-3].kind in ('id','number','hex'):
+                edits.append((tokens[i].start,tokens[i].end,'System.Byte('+tokens[i].text+')'))
+                if strings[keys[i-5]].character_array:allowed_elements.add(i-5)
+                continue
         fail(i,'Char use requires a literal comparison, byte/SizeOf read, or direct string-element store; arithmetic/addresses/calls are unverified')
-    return edits,handled
+    return edits,handled,allowed_elements
