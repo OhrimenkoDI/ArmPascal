@@ -1,0 +1,21 @@
+unit uScalarArrayHelpers;
+function SumBytes(var Values:array[3]of byte):word;
+function SizeBytes(var Values:array[0..2]of byte):word;
+procedure SetBytes(var Values:array[3]of byte);
+function SumWords(var Values:array[3]of word):dword;
+function XorDWords(var Values:array[2]of dword):dword;
+function AddIntegers(var Values:array[2]of integer):integer;
+implementation
+function SumBytes(var Values:array[3]of byte):word;
+begin Result:=word(Values[0])+Values[1]+Values[2];end;
+function SizeBytes(var Values:array[0..2]of byte):word;
+begin Result:=SizeOf(Values);end;
+procedure SetBytes(var Values:array[3]of byte);
+begin Values[0]:=7;Values[1]:=8;Values[2]:=9;end;
+function SumWords(var Values:array[3]of word):dword;
+begin Result:=dword(Values[0])+Values[1]+Values[2];end;
+function XorDWords(var Values:array[2]of dword):dword;
+begin Result:=Values[0] xor Values[1];end;
+function AddIntegers(var Values:array[2]of integer):integer;
+begin Result:=Values[0]+Values[1];end;
+end.

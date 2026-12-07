@@ -151,7 +151,7 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     sig = [t for t in tokens if t.kind not in ('space', 'comment')]
     from .strings import lower_strings
     for t in sig:
-        if t.kind == 'id' and t.text.lower().startswith(('__apcstring','__apcconcat')):
+        if t.kind == 'id' and t.text.lower().startswith(('__apcstring','__apcconcat','__apcarray')):
             raise CompatibilityError(path, t, 'MP015', 'Identifier prefix is reserved for generated string support')
     string_edits, literal_starts, fixed_types = lower_strings(sig, path, project_routines, project_strings, project_string_types, project_records)
     from .ascii import byte_cast_literals
@@ -160,7 +160,11 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     literal_starts.update(ascii_literals)
     from .pointers import lower_pointers
     string_edits.extend(lower_pointers(sig,path))
+    from .arrays import lower_arrays
+    array_edits,array_types=lower_arrays(sig,path)
+    string_edits.extend(array_edits)
     type_declarations = ('type ' + ' '.join(f'__APCString{n} = array[0..{n}] of System.Byte;' for n in sorted(fixed_types)) + ' ') if fixed_types else ''
+    if array_types:type_declarations+='type '+' '.join(array_types[n] for n in sorted(array_types))+' '
     issues = findings(tokens, literal_starts)
     if issues:
         t, code, message = issues[0]

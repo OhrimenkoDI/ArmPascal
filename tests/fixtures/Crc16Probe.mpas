@@ -1,0 +1,25 @@
+program Crc16Probe;
+uses uCRC16;
+const ProbeSizes:array[9]of byte=(0,1,2,9,16,31,64,99,100);
+var Results:array[0..55]of dword;
+    InputBytes:array[100]of byte;
+    PatternIndex,SizeIndex,ResultIndex:word;
+    ByteIndex:word;
+begin
+  ResultIndex:=0;
+  for PatternIndex:=0 to 2 do begin
+    for ByteIndex:=0 to 99 do begin
+      if PatternIndex=0 then InputBytes[ByteIndex]:=0;
+      if PatternIndex=1 then InputBytes[ByteIndex]:=255;
+      if PatternIndex=2 then InputBytes[ByteIndex]:=byte(ByteIndex*37+11);
+    end;
+    for SizeIndex:=0 to 8 do begin
+      Results[ResultIndex]:=crc16(InputBytes,ProbeSizes[SizeIndex]);inc(ResultIndex);
+      Results[ResultIndex]:=crc161(@InputBytes[0],ProbeSizes[SizeIndex]);inc(ResultIndex);
+    end;
+  end;
+  for ByteIndex:=0 to 8 do InputBytes[ByteIndex]:=49+ByteIndex;
+  Results[54]:=crc16(InputBytes,9);
+  Results[55]:=0x600D0048;
+  while True do;
+end.

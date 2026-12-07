@@ -627,3 +627,44 @@ Flash — assembler, main/Timer — sbit. Драйверы не подменен
 reports/char-range-oracle.json и reports/char-storage-tests.json.
 COMPARISON.md обновляется генератором. Новый staging char-ranges-20261207-0201,
 копирование только явным списком. Keepawake здоров, срок04:46:15UTC прежний.
+
+## Фиксированные скалярные массивы и реальные CRC16: завершённый этап
+
+compat/arrays.py: прямые array[N]of byte/word/dword/integer →0..N-1,
+фиксированные VAR параметры →именованные __APCArray типы. Ёмкость1..65534,
+локальные константы по прежней ограниченной грамматике. Integer16 сохранён.
+Новые value/const/callback/nested-shorthand/shadowed-base случаи MP019.
+Обычные диапазоны хранения не переписываются. Prefix зарезервирован MP015.
+84 unit tests, ARM compatibility/maps/stale marker регрессии прошли.
+
+ScalarArrayProbe/uScalarArrayHelpers: 23 наблюдения6CPU×D/R, размеры,
+смещения2/8, record12, aliases, константы, изменение через var между модулями.
+Начальное имя N конфликтовало с native H743: переименовано только в новой пробе.
+Native принимает аргументы2/4 для параметра3, FPC явно отклоняет: две negative
+сборки проверены, build-result.json не остаётся. Это известное ограничение.
+Release Flash/RAM: G0301481/272, F4011345/256, F7671445/256, H7431605/256.
+
+Неизменённые uCRC16 SHA1a375767...77c072(Aero15t) и e2e9b9c0...65c0a8(GOZ-G2T)
+скопированы в build/crc16-tests. GOZ-Window SHA равен GOZ-G2T.
+55 результатов ×2 исходника×6CPU×D/R совпали с native и независимым bitwise oracle.
+Длины0,1,2,9,16,31,64,99,100, три набора и123456789→374B. Оба empty возвращаютFFFF.
+Не обобщать на большие длины/overflow: больше100 и bounds пока не проверены.
+Периферийных моделей нет, это настоящие вычислительные модули.
+
+compare_crc16.py:28 crc16+27 crc161 вход→возврат, без startup/input/result/callerBL.
+Проверены baseline/Debug/Release/O5+SSA, SHA образов и55 результатов при измерении.
+reports/crc16-speed.json привязан SHAкcrc16-tests.json: после пересборки повторить.
+Aero15t и GOZ на выбранном наборе дают одинаковые счётчики.
+G030 crc16 nativeO5SSA26738→FPC21004 инструкций(-21.4%), stack8→72;
+crc16126400→20796(-21.2%),stack4→68. M4/M7 crc1624760→14955(-39.6%),stack4→12;
+crc16124468→14808(-39.5%),stack0→12. Доступов к памяти у FPC больше.
+Flash/RAM всего теста O5SSA→Release: G0301328/332→1821/456;
+F4011616/332→1613/440;F7671728→1713;H7431888→1873, RAM какF401.
+Число инструкций не является аппаратным временем/тактами.
+
+Матрица повторена:74/231, полных проектов нет; теперь часть прежних слабых
+acceptance проверок дополнительно даёт MP019. README/COMPATIBILITY/COMPARISON
+обновлены. Staging новый scalar-arrays-20261207-0220, явные списки копирования.
+Следующее: расширить CRC16 до границ signed16-счётчика и больших размеров на
+крупных CPU; либо Char conversions/callbacks/MMIO с отдельным native эталоном.
+Срок04:46:15UTC не продлевался, keepawake активен.

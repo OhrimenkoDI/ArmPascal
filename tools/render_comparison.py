@@ -312,6 +312,47 @@ def main():
         for name,row in storage['targets'].items():
             r=row['profiles']['release']
             lines.append(f"| {name} | {row['nativeFlashBytes']} / {row['nativeStaticRamBytes']} | {r['flashBytes']} / {r['staticRamBytes']} |")
+    scalar_path=ROOT/'reports/scalar-array-tests.json'
+    if scalar_path.exists():
+        scalar=read('scalar-array-tests.json')
+        lines+=['','## Фиксированные скалярные массивы и реальный CRC16','',
+                'Поддержаны array[N] of byte/word/dword/integer и фиксированные VAR-параметры.',
+                '23 наблюдения совпали на шести CPU × Debug/Release: ёмкость, выравнивание,',
+                'константы, aliases, поля и изменение через другой модуль. Несовпадающие размеры',
+                'аргумента отклоняются FPC; mikroPascal разрешает их, что проверено отдельно.',
+                'Передача по значению/const и callback ABI пока не включены.','']
+        crc=read('crc16-tests.json');crc_speed=read('crc16-speed.json')
+        assert crc_speed['baselineSha256']==hashlib.sha256((ROOT/'reports/crc16-tests.json').read_bytes()).hexdigest(),'CRC16 comparison is stale'
+        lines+=['Две неизменённые версии uCRC16 из Aero15t и GOZ-G2T исполнены на шести CPU.',
+                'GOZ-Window содержит побайтово ту же версию, что GOZ-G2T. Проверены 55 результатов',
+                'на сборку: длины 0,1,2,9,16,31,64,99,100, три набора данных и 123456789.',
+                'Совпали native, FPC и независимый побитовый эталон. Это модульные тесты,',
+                'без периферийных моделей. Большие длины и выход за входной массив не проверены.',
+                'Таблицы ниже для Aero15t; GOZ даёт те же счётчики на этом наборе длин.',
+                'Размер включает всю пробу. mikroPascal -O11111115 -SSA сравнивается с FPC Release -O2.',
+                'Полного перебора нативных флагов для этой пробы не было.','',
+                '| CPU | Mikro O5+SSA Flash / RAM | ARM Release Flash / RAM |',
+                '|---|---:|---:|']
+        for name,row in crc['projects']['Aero15t']['targets'].items():
+            a=row['profiles']['release'];m=crc_speed['projects']['Aero15t'][name]['native-o5-ssa']
+            lines.append(f"| {name} | {m['flashBytes']} / {m['staticRamBytes']} | {a['flashBytes']} / {a['staticRamBytes']} |")
+        lines+=['','Измерены только вход→возврат crc16 (28 вызовов) и crc161 (27 вызовов),',
+                'включая пролог/эпилог. Startup, подготовка входов, запись результата и caller BL исключены.',
+                'Сумма инструкций ниже, но стек и обращения к памяти больше; это не измерение тактов',
+                'или времени на плате. Debug и каждый вызов сохранены в JSON.','',
+                '| CPU | Функция | Инструкции Mikro → ARM | Изменение | Стек Mikro → ARM, байт |',
+                '|---|---|---:|---:|---:|']
+        for name,label in [('STM32G030F6','M0+'),('STM32F401CC','M4/M7')]:
+            row=crc_speed['projects']['Aero15t'][name]
+            for routine in ['crc16','crc161']:
+                m=row['native-o5-ssa']['totals'][routine];a=row['release']['totals'][routine]
+                lines.append(f"| {label} | {routine} | {m['instructions']} → {a['instructions']} | {delta(m['instructions'],a['instructions'])} | {m['observedStackBytes']} → {a['observedStackBytes']} |")
+        lines+=['','| CPU | Функция | Чтения / записи Mikro | Чтения / записи ARM |','|---|---|---:|---:|']
+        for name,label in [('STM32G030F6','M0+'),('STM32F401CC','M4/M7')]:
+            row=crc_speed['projects']['Aero15t'][name]
+            for routine in ['crc16','crc161']:
+                m=row['native-o5-ssa']['totals'][routine];a=row['release']['totals'][routine]
+                lines.append(f"| {label} | {routine} | {m['dataReads']} / {m['dataWrites']} | {a['dataReads']} / {a['dataWrites']} |")
     lines+=['','## Воспроизведение и исходные данные','',
             '```bat',
             'python tools\\build_test_emulator.py',
@@ -331,6 +372,9 @@ def main():
             'python tests\\compare_cli_pwm.py',
             'python tests\\record_char_range_oracle.py',
             'python tests\\run_char_storage.py',
+            'python tests\\run_scalar_arrays.py',
+            'python tests\\run_crc16.py',
+            'python tests\\compare_crc16.py',
             'python tools\\render_comparison.py',
             '```','',
             '- [Все CPU, размеры и вычислительные измерения](target-comparison.json)',
@@ -360,6 +404,9 @@ def main():
             '- [Инструкции CLI+PWM, включая mikroPascal O5+SSA](cli-pwm-speed.json)',
             '- [Нативная раскладка Char-диапазонов и полей](char-range-oracle.json)',
             '- [Поддержанные Char-диапазоны и поля записей](char-storage-tests.json)',
+            '- [Фиксированные скалярные массивы](scalar-array-tests.json)',
+            '- [Неизменённые CRC16 из Aero15t и GOZ](crc16-tests.json)',
+            '- [Инструкции CRC16, включая mikroPascal O5+SSA](crc16-speed.json)',
             '- [Параметры CPU и источники](../docs/CPU_TARGETS.md)','',
             'JSON содержит SHA исходников, прошивок, инструментов и результаты каждого',
             'набора. Оригиналы старых проектов и установленный mikroPascal не изменяются.',

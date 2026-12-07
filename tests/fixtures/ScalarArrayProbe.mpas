@@ -1,0 +1,36 @@
+program ScalarArrayProbe;
+uses uScalarArrayHelpers;
+const ProbeCount=3;
+      ConstantWords:array[ProbeCount]of word=(1,256,65535);
+type TPacket=record Lead:byte;Words:array[3]of word;Tail:dword;end;
+     TByteAlias=array[3]of byte;
+var Results:array[0..23]of dword;
+    Bytes:array[ProbeCount]of byte;Words:array[3]of word;
+    DWords:array[2]of dword;SignedValues:array[2]of integer;
+    Ranged:array[0..2]of byte;AliasValue:TByteAlias;
+    Packet:TPacket;
+begin
+  Results[0]:=SizeOf(Bytes);Results[1]:=SizeOf(Words);
+  Results[2]:=SizeOf(DWords);Results[3]:=SizeOf(SignedValues);
+  Results[4]:=SizeOf(TByteAlias);Results[5]:=SizeOf(TPacket);
+  Results[6]:=dword(@Packet.Words)-dword(@Packet);
+  Results[7]:=dword(@Packet.Tail)-dword(@Packet);
+  Bytes[0]:=1;Bytes[1]:=2;Bytes[2]:=3;
+  Results[8]:=SumBytes(Bytes);Results[9]:=SizeBytes(Bytes);
+  SetBytes(Bytes);Results[10]:=Bytes[0];Results[11]:=Bytes[2];
+  Ranged[0]:=4;Ranged[1]:=5;Ranged[2]:=6;
+  Results[12]:=SumBytes(Ranged);SetBytes(AliasValue);Results[13]:=AliasValue[2];
+  Words[0]:=65535;Words[1]:=256;Words[2]:=1;
+  Results[14]:=SumWords(Words);Results[15]:=ConstantWords[2];
+  DWords[0]:=0x12345678;DWords[1]:=0xFEDCBA98;
+  Results[16]:=XorDWords(DWords);
+  SignedValues[0]:=-1234;SignedValues[1]:=2345;
+  Results[17]:=word(AddIntegers(SignedValues));
+  Packet.Words:=Words;Results[18]:=SumWords(Packet.Words);
+  Results[19]:=dword(@Bytes[2])-dword(@Bytes[0]);
+  Results[20]:=dword(@Words[2])-dword(@Words[0]);
+  Results[21]:=dword(@DWords[1])-dword(@DWords[0]);
+  Results[22]:=dword(@SignedValues[1])-dword(@SignedValues[0]);
+  Results[23]:=0x600D0047;
+  while True do;
+end.

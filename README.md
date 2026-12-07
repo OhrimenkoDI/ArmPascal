@@ -219,3 +219,8 @@ python tests\run_runtime.py
 ```bat
 python tests\run_length.py
 ```
+
+`python tests/run_scalar_arrays.py` проверяет фиксированные скалярные массивы
+и VAR-параметры, включая отказ при несовпадении размеров аргумента.
+`python tests/run_crc16.py` исполняет неизменённые CRC16 из Aero15t и GOZ;
+`python tests/compare_crc16.py` сравнивает инструкции, память и стек с mikroPascal O5+SSA.

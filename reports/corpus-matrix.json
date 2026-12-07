@@ -6268,10 +6268,10 @@
                 "MP004": 4
               },
               "frontend": "rejected",
-              "code": "MP004",
-              "line": 76,
-              "column": 24,
-              "diagnostic": "<snapshot>\\USART\\uUART4DMA.mpas(76,24) Error: MP004: Interrupt vector binding is not implemented"
+              "code": "MP019",
+              "line": 30,
+              "column": 22,
+              "diagnostic": "<snapshot>\\USART\\uUART4DMA.mpas(30,22) Error: MP019: Scalar capacity arrays require a direct declaration; nested shorthand arrays are unverified"
             },
             {
               "path": "USART/uUART7DMA.mpas",
@@ -6299,10 +6299,10 @@
                 "MP004": 4
               },
               "frontend": "rejected",
-              "code": "MP004",
-              "line": 51,
-              "column": 24,
-              "diagnostic": "<snapshot>\\USART\\uUART7DMA.mpas(51,24) Error: MP004: Interrupt vector binding is not implemented"
+              "code": "MP019",
+              "line": 18,
+              "column": 22,
+              "diagnostic": "<snapshot>\\USART\\uUART7DMA.mpas(18,22) Error: MP019: Scalar capacity arrays require a direct declaration; nested shorthand arrays are unverified"
             },
             {
               "path": "USB/uUSBCDCH743.mpas",
@@ -6492,7 +6492,7 @@
           "firstDiagnosticCounts": {
             "MP003": 1,
             "MP016": 5,
-            "MP004": 2,
+            "MP019": 2,
             "MP001": 1,
             "MP006": 2
           }
@@ -7349,10 +7349,10 @@
                 "MP006": 30
               },
               "frontend": "rejected",
-              "code": "MP003",
-              "line": 61,
-              "column": 35,
-              "diagnostic": "<snapshot>\\I2C\\uI2C1DMA.mpas(61,35) Error: MP003: sbit register access is not implemented"
+              "code": "MP019",
+              "line": 102,
+              "column": 20,
+              "diagnostic": "<snapshot>\\I2C\\uI2C1DMA.mpas(102,20) Error: MP019: Scalar capacity arrays require a direct declaration; nested shorthand arrays are unverified"
             },
             {
               "path": "I2C/uI2C2DMA.mpas",
@@ -7386,10 +7386,10 @@
                 "MP005": 2
               },
               "frontend": "rejected",
-              "code": "MP003",
-              "line": 62,
-              "column": 35,
-              "diagnostic": "<snapshot>\\I2C\\uI2C2DMA.mpas(62,35) Error: MP003: sbit register access is not implemented"
+              "code": "MP019",
+              "line": 65,
+              "column": 20,
+              "diagnostic": "<snapshot>\\I2C\\uI2C2DMA.mpas(65,20) Error: MP019: Scalar capacity arrays require a direct declaration; nested shorthand arrays are unverified"
             },
             {
               "path": "I2C/uI2C4DMA.mpas",
@@ -7422,10 +7422,10 @@
                 "MP005": 2
               },
               "frontend": "rejected",
-              "code": "MP006",
-              "line": 92,
-              "column": 25,
-              "diagnostic": "<snapshot>\\I2C\\uI2C4DMA.mpas(92,25) Error: MP006: Fixed-address placement requires the target memory profile"
+              "code": "MP019",
+              "line": 67,
+              "column": 20,
+              "diagnostic": "<snapshot>\\I2C\\uI2C4DMA.mpas(67,20) Error: MP019: Scalar capacity arrays require a direct declaration; nested shorthand arrays are unverified"
             },
             {
               "path": "Libs/uCRC32.mpas",
@@ -8656,12 +8656,13 @@
           "frontendAccepted": 20,
           "firstDiagnosticCounts": {
             "MP004": 2,
-            "MP003": 4,
+            "MP003": 2,
             "MP016": 22,
             "MP001": 5,
             "MP009": 1,
             "MP017": 2,
-            "MP006": 3
+            "MP019": 3,
+            "MP006": 2
           }
         }
       ],
