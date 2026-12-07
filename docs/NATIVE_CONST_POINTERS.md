@@ -107,3 +107,11 @@ Native при смене настроек пересобирает рабочи�
 
 Отчёты: [малые пробы](../reports/const-pointer-investigation.json),
 [полный USBdsc](../reports/legacy-usb-table-investigation.json).
+
+
+## Последующее продвижение: readonly Char
+
+Описанный выше исторический отказ ^const Char снят для проверенной области.
+Полный неизменённый ServoUSBdsc собирается и проверен на шести CPU и реальном
+F401. Контракт, ограничения и точные результаты — [CONST_POINTERS.md](CONST_POINTERS.md).
+Полный USB-драйвер и старое приложение пока не подтверждены.

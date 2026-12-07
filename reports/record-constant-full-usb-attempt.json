@@ -2,15 +2,102 @@
   "hardwareTested": false,
   "sourceSha256": "7ce50223a5982d55b822b3e166b2397865ec8e390c43051a0e85067a2c6cb8bd",
   "scope": "Full immutable USBdsc with a build-only wrapper; no USB or hardware execution.",
-  "status": "rejected",
-  "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\ServoEEPROM\\USBdsc.mpas(95,33) Error: Error in type definition\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\ServoEEPROM\\USBdsc.mpas(95,39) Error: Type identifier expected\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\ServoEEPROM\\USBdsc.mpas(95,39) Fatal: Syntax error, \";\" expected but \"CONST\" found\nFatal: Compilation aborted\n",
-  "exception": "RuntimeError",
+  "build": {
+    "status": "passed",
+    "profile": "release",
+    "target": "STM32F401CC",
+    "targetProfile": {
+      "name": "STM32F401CC",
+      "cpu": "cortex-m4",
+      "arch": "ARMV7EM",
+      "unit": "STM32F401XX",
+      "flash_bytes": 262144,
+      "ram_base": 536870912,
+      "ram_bytes": 65536,
+      "irqs": 85,
+      "ram_region": "SRAM",
+      "flash_base": 134217728,
+      "fpu": "SOFT",
+      "peripheralSupport": "not implied",
+      "hardwareTested": false
+    },
+    "elf": "C:\\Project\\2026-STM\\ArmPascal\\build\\record-constant-tests\\full-unit\\release\\USBDescriptorProbe.elf",
+    "flashBytes": 977,
+    "staticRamBytes": 144,
+    "sha256": "2ba7f2c04cc2007eb04cf286f04e191d57861e7f0bcb6e7f16bc29b93ed16c8f",
+    "scope": "core-only build; not peripheral validation",
+    "hardwareTested": false,
+    "abi": "soft-float; no FPU initialization",
+    "interruptBindings": [],
+    "runtimeLibraries": [],
+    "rtlProfile": "compact",
+    "sourceFixes": [],
+    "preprocessing": {
+      "flags": [
+        "arm",
+        "arm_m4",
+        "stm32",
+        "stm32f401cc",
+        "stm32f4xx"
+      ],
+      "predefinedFlags": [
+        "arm",
+        "arm_m4",
+        "stm32",
+        "stm32f401cc",
+        "stm32f4xx"
+      ],
+      "definesFiles": [],
+      "sources": {
+        "C:\\Project\\2026-STM\\ArmPascal\\build\\record-constant-tests\\full-unit\\USBDescriptorProbe.mpas": {
+          "directives": 0,
+          "initialFlags": [
+            "arm",
+            "arm_m4",
+            "stm32",
+            "stm32f401cc",
+            "stm32f4xx"
+          ],
+          "finalLocalFlags": [
+            "arm",
+            "arm_m4",
+            "stm32",
+            "stm32f401cc",
+            "stm32f4xx"
+          ],
+          "policy": "local flags per source; mapped constant includes",
+          "includes": []
+        },
+        "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\ServoEEPROM\\USBdsc.mpas": {
+          "directives": 0,
+          "initialFlags": [
+            "arm",
+            "arm_m4",
+            "stm32",
+            "stm32f401cc",
+            "stm32f4xx"
+          ],
+          "finalLocalFlags": [
+            "arm",
+            "arm_m4",
+            "stm32",
+            "stm32f401cc",
+            "stm32f4xx"
+          ],
+          "policy": "local flags per source; mapped constant includes",
+          "includes": []
+        }
+      }
+    },
+    "rtlFingerprint": "6e9e9fb0b4363961ceee0cb2568e7f04986c0d21b52613d1c77b45655a2dba49"
+  },
+  "status": "built only",
   "sourceHashes": {
     "tests/check_record_constant_projects.py": "ae35adf10446a610b88442a47852c0d28a9010009a038183945c0c6ca2905919",
     "compat/record_constants.py": "8a4baa1a45d72bbe90698e6b80f1376e6a464c0aeeb0f4c1682b0d715cf7be63",
     "compat/records.py": "d987c11d556270ef7f3f9a4cf96e1759436d7b99c7056955997f16ddf6390b40",
     "compat/strings.py": "793c4fb581e047e723255860f33fa24f4cbfe917573263a6622c8c8db86a130f",
-    "compat/frontend.py": "d01105e6a1bc57a0a2e4b00c9012a31509d63c63004bc398645e845224214128",
+    "compat/frontend.py": "8541fa6faade13eff20ef321906fc8549608cd9232befaf247aa9281efe39a52",
     "apc.py": "8f10228dff7a6b60951f7c86ae722c57b7f147f17c4c69d75947c36b09adaa48"
   }
 }

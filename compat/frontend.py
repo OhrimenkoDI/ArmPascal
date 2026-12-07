@@ -164,6 +164,9 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
             raise CompatibilityError(path, t, 'MP013', 'Identifier is reserved for generated compatibility support')
         if t.kind == 'id' and t.text.lower().startswith(('__apcstring','__apcconcat','__apcarray')):
             raise CompatibilityError(path, t, 'MP015', 'Identifier prefix is reserved for generated string support')
+    for t in sig:
+        if t.kind=='id' and t.text.lower() in ('apcconstpointers','tapcconstcharpointer','apcmakeconstcharpointer','apcincconstcharpointer','apcdecconstcharpointer','apcconstcharaddress'):
+            raise CompatibilityError(path,t,'MP026','Identifier is reserved for readonly pointer support')
     from .record_constants import lower_record_constants
     const_edits,const_literals,const_names,char_constants=lower_record_constants(sig,path,project_string_storage)
     string_edits, literal_starts, fixed_types = lower_strings(sig, path, project_routines, project_strings, project_string_types, project_records, project_char_types,project_string_storage,record_constants=const_names)
@@ -175,6 +178,9 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     from .byte_constants import lower_byte_constants
     byte_edits,byte_literals=lower_byte_constants(sig,path,project_string_storage,char_constants=char_constants)
     string_edits.extend(byte_edits);literal_starts.update(byte_literals)
+    from .const_pointers import lower_const_pointers
+    readonly_edits,needs_const_pointers=lower_const_pointers(sig,path,project_string_storage)
+    string_edits.extend(readonly_edits)
     from .pointers import lower_pointers
     string_edits.extend(lower_pointers(sig,path,project_callbacks))
     from .arrays import lower_arrays
@@ -226,6 +232,7 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
         edits = []
         anchor = sig[2].end
     runtime_uses = 'MikroTypes, MikroCompat, MikroStrings' + (', APCGPIO' if needs_gpio else '') + (', APCRAMBits' if needs_ram_bits else '')
+    if needs_const_pointers:runtime_uses += ', APCConstPointers'
     runtime_uses += ''.join(', '+lib.unit for lib in library_plan)
     if len(sig) > pos and sig[pos].text.lower() == 'uses':
         insertion += 'uses ' + runtime_uses + ', '

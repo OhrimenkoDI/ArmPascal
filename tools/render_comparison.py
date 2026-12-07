@@ -1153,7 +1153,7 @@ def main():
         lines += ['', '## Позиционные константы record', '',
             f"{summary['nativeImages']} образов mikroPascal и {summary['armPascalImages']} ARM Pascal, {summary['checkedValues']} совпавших значений на шести CPU.",
             'Проверены полные байты, выравнивание4/2/1, дополнительный терминатор массива Char, packed-запись и размещение констант во Flash. Три отрицательные сборки подтверждают readonly для поля/Inc/VAR.',
-            'Включены точные объявления hid/device/string-дескрипторов из копии ServoEEPROM/USBdsc. Полный USBdsc пока не собран; последующее продвижение и текущая диагностика описаны в следующем разделе.',
+            'Включены точные объявления hid/device/string-дескрипторов из копии ServoEEPROM/USBdsc. На этом раннем этапе полного USBdsc ещё не было; последующая поддержка readonly-указателей и текущая диагностика описаны ниже.',
             'Обычные записи сравнивались с native default, без перебора SSA/оптимизаций. Packed — собственное расширение, проверенное независимыми байтами. Скорость и USB-аппаратура не измерялись.',
             '', '| CPU, program-проба | Native BIN | Debug BIN | Release BIN | Native RAM | Release RAM |',
             '|---|---:|---:|---:|---:|---:|']
@@ -1166,7 +1166,8 @@ def main():
             '[Контракт](../docs/RECORD_CONSTANTS.md), [проверки констант](record-constant-tests.json), [регрессии](record-constant-regressions.json), [попытка полного USBdsc](record-constant-full-usb-attempt.json), спорный пунктSD23.']
     if (ROOT/'reports/named-byte-constant-tests.json').exists():
         named=read('named-byte-constant-tests.json');legacy_usb=read('legacy-usb-descriptor-tests.json')
-        named_reg=read('named-byte-regressions.json')
+        named_reg_name='const-pointer-regressions.json' if (ROOT/'reports/const-pointer-regressions.json').exists() else 'named-byte-regressions.json'
+        named_reg=read(named_reg_name)
         for report in (named,legacy_usb,named_reg):
             for name,digest in report['sourceHashes'].items():
                 assert digest==hashlib.sha256((ROOT/name).read_bytes()).hexdigest(),'Named Byte report is stale: '+name
@@ -1185,10 +1186,10 @@ def main():
             c,d=legacy_usb['targets'][name]['native'],legacy_usb['targets'][name]['release']
             lines += [f"| {name} | {a['flashBytes']}/{a['staticRamBytes']} | {b['flashBytes']}/{b['staticRamBytes']} | {c['flashBytes']}/{c['staticRamBytes']} | {d['flashBytes']}/{d['staticRamBytes']} |"]
         lines += ['', 'Размеры включают вычислительную обёртку, startup/runtime и результаты. Native — стандартный режим, ARM Pascal — Release. Скорость не измерялась.',
-            'Полный ServoEEPROM/USBdsc прошёл Char→Byte:48 и теперь блокируется ^const char:95. Полный ServoEEPROM по-прежнему требует собственного USB API вместо внешних callbacks uUSBOTGCDC401:37. UART/DMA остаются отдельным блокером GozStend.',
+            'Полный ServoEEPROM/USBdsc прошёл Char→Byte:48; последующий блокер ^const char:95 снят, результаты приведены ниже. Полный ServoEEPROM по-прежнему требует собственного USB API вместо внешних callbacks uUSBOTGCDC401:37. UART/DMA остаются отдельным блокером GozStend.',
             f"Матрица frontend: {accepted}/{total}. Для RFGrountH743 теперь10/20; из новых успехов полный модуль uUSBDescCDC проверен отдельно, но это не полная сборка приложения.",
-            f"Регрессионная сверка: {named_reg['summary']['reports']} отчётов, {named_reg['summary']['baselineImageHashEntriesMatched']} совпавших записей хешей существующих образов против6bb143f; записи включают повторные ссылки. Текущего аппаратного доступа не было.",
-            '[Контракт](../docs/NAMED_BYTE_CONSTANTS.md), [Char→Byte](named-byte-constant-tests.json), [полный модуль](legacy-usb-descriptor-tests.json), [регрессии](named-byte-regressions.json).']
+            f"Регрессионная сверка: {named_reg['summary']['reports']} отчётов, {named_reg['summary']['baselineImageHashEntriesMatched']} совпавших записей хешей существующих образов против {named_reg['baselineCommit'][:7]}; записи включают повторные ссылки. Новые образы и аппаратные результаты описаны отдельно ниже.",
+            f'[Контракт](../docs/NAMED_BYTE_CONSTANTS.md), [Char→Byte](named-byte-constant-tests.json), [полный модуль](legacy-usb-descriptor-tests.json), [регрессии]({named_reg_name}).']
     if (ROOT/'reports/const-pointer-investigation.json').exists():
         cp=read('const-pointer-investigation.json');ct=read('legacy-usb-table-investigation.json')
         for report in (cp,ct):
@@ -1198,12 +1199,35 @@ def main():
         cs=cp['summary'];ts=ct['summary']
         lines += ['', '## Исследование ^const: native-защита неполна', '',
             f"Проверок: {cs['cases']} на 6 CPU в 3 режимах; {cs['compiledImages']} скомпилированных образов, {cs['completedImages']} штатных исполнений, {cs['checkedValues']} проверенных значений, {cs['compileRejections']} отказа прямой записи и {cs['protectedFlashWriteAttempts']} попыток записи во Flash через обход qualifier/VAR.",
-            'Это исследование mikroPascal. Поддержка ^const в ARM Pascal ещё не включена; адаптер и прежние результаты не изменились.',
+            'Это отдельное исследование mikroPascal, выполненное до реализации. Последующая ограниченная поддержка ARM Pascal описана ниже.',
             'Указатель занимает 4 байта в RAM и может менять адрес; const P:^Byte побайтово совпал с var P:^const Byte. Native разрешает адрес RAM в ^const.',
             'Прямое P^:=... запрещено, но присвоение обычному указателю и передача P^ в VAR Byte обходят запрет. В RAM запись исполняется; запись во Flash останавливает защита эмулятора. Это не аппаратный тест реакции Flash и не поведение, которое следует молча повторять.',
             f"Дополнительно полный неизменённый ServoEEPROM/USBdsc проверен native: {ts['images']} образов, {ts['checkedValues']} значения; таблицы 4/16 байт, 5 адресов и все 155 байт дескрипторов. Выполнялось только заполнение адресов и чтение, USB-драйвер/периферия не запускались.",
-            'Следующий шаг — проверенное readonly-представление для таблиц и приведения ^const Char, включая запреты записи и передачи изменяемого VAR. Вопрос потери qualifier записан отдельно в SD24.',
+            'По результатам исследования реализовано ограниченное readonly-представление ^const Char с запретами записи и передачи изменяемого VAR. Различия и ещё не поддержанные формы записаны в SD24.',
             '[Разбор и план](../docs/NATIVE_CONST_POINTERS.md), [малые пробы](const-pointer-investigation.json), [полный USBdsc native](legacy-usb-table-investigation.json).']
+    if (ROOT/'reports/const-pointer-tests.json').exists():
+        readonly=read('const-pointer-tests.json')
+        hardware=read('hardware-f401-const-pointer-tests.json','passed on physical F401')
+        current=read('const-pointer-regressions.json')
+        for report in (readonly,hardware,current):
+            for name,digest in report['sourceHashes'].items():
+                assert digest==hashlib.sha256((ROOT/name).read_bytes()).hexdigest(),'Readonly report is stale: '+name
+        assert hardware['softwareReportSha256']==hashlib.sha256((ROOT/'reports/const-pointer-tests.json').read_bytes()).hexdigest()
+        assert readonly['nativeReferenceSha256']==hashlib.sha256((ROOT/'reports/legacy-usb-table-investigation.json').read_bytes()).hexdigest()
+        rs=readonly['summary'];hs=hardware['summary']
+        lines += ['', '## Реализованы readonly-указатели Char и полный Servo USBdsc', '',
+            f"{rs['images']} ARM-образов Debug/Release на шести CPU, {rs['checkedValues']} проверенных значений, {rs['negativeBuilds']} отрицательных сборок. Полный неизменённый ServoEEPROM/USBdsc входит в эту матрицу.",
+            'Проверены все256 кодов Char, таблицы с шагом4, Inc/Dec, явные приведения, импорт и RAM-представление. Прямые запись/VAR и неявная потеря qualifier отклоняются. Чтение дескрипторов наблюдается как byte-load из Flash.',
+            'Это readonly-представление, не гарантия Flash-происхождения или абсолютной неизменности: RAM может меняться через другой alias. Явное получение числового адреса не является защитой памяти. Не проверенные aliases/локальные объявления/параметры/другие типы отклоняются.',
+            f"Физический F401: {hs['images']} образов, {hs['checkedValues']} совпавших значений с адресами; DeviceID0x423, Flash256КБ, CFSR/HFSR=0. Прочитаны одинаковые копии образа/результатов. Только вычисления и USB_Init_desc; USB-периферия не запускалась.", '',
+            '| CPU | Полный USBdsc Debug BIN/RAM | Release BIN/RAM |', '|---|---:|---:|']
+        for name,profiles in readonly['legacy'].items():
+            a,b=profiles['debug'],profiles['release']
+            lines += [f"| {name} | {a['flashBytes']}/{a['staticRamBytes']} | {b['flashBytes']}/{b['staticRamBytes']} |"]
+        lines += ['', 'Для F401 native default:1488/712байт, ARM Pascal Release:1485/832. Это размер вычислительной пробы с startup/runtime/results, не полного приложения; скорость не измерялась.',
+            f"Текущая регрессия: {current['summary']['reports']} отчётов, {current['summary']['baselineImageHashEntriesMatched']} совпавших записей хешей существующих образов против {current['baselineCommit'][:7]}. Единственное намеренное добавление среди прежних отчётов — ранее отклонённая сборка полного USBdsc. Прежние аппаратные IRQ/NVIC/SysTick образы пересобраны идентично; эта сверка не является новым аппаратным запуском.",
+            'Полный ServoEEPROM остаётся на внешних callbacks uUSBOTGCDC401:37. GozStend с исправленным reload — на USART1_CR2.B11, uUSART1DMA2p401:40. Полных старых приложений пока нет.',
+            '[Контракт](../docs/CONST_POINTERS.md), [ARM](const-pointer-tests.json), [физический F401](hardware-f401-const-pointer-tests.json), [регрессии](const-pointer-regressions.json).']
     lines+=['','## Воспроизведение и исходные данные','',
             '```bat',
             'python tools\\build_test_emulator.py',
@@ -1236,7 +1260,8 @@ def main():
             'python tests\\investigate_packed_alignment.py',
             'python tests\\run_operators.py',
             'python tests\\run_record_constants.py',
-            'python tests\\refresh_named_byte_regressions.py',
+            'python tests\\run_const_pointers.py',
+            'python tests\\refresh_const_pointer_regressions.py',
             'python tests\\run_legacy_usb_descriptors.py',
             'python tests\\investigate_const_pointers.py',
             'python tests\\investigate_legacy_usb_tables.py',
