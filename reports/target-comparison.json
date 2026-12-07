@@ -23,9 +23,13 @@
     "debug": "FPC -O- -CX -XX -CfSOFT",
     "release": "FPC -O2 -CX -XX -CfSOFT"
   },
-  "sourceCommit": "472b156da24236b49736139c751f5263bb7b8432",
+  "sourceCommit": "e97a0f0c4f261e6f69a599421ed80b4672f90cc4",
   "sourceSha256": "ba7cd5e4d3b02d9b6e90eb04ff4d9628bd342ed6d597d722f69b958f3355a18d",
   "unitSha256": "4d219c1d02822d1e5ffef06512ebca3191cfd521e621c1119c58a729cee558df",
+  "measurementScriptsSha256": {
+    "compare_targets.py": "becbd1b43fa3887eb7bbf7e72775582880c478c3d30a01091b7978b97f2e0510",
+    "compare_speed.py": "6d16bd790de4a5aa2a1226b8029d261283fcc31a079b93658ec3cb83af890728"
+  },
   "fpcSha256": "f339dcad7086a6f33da420d60f6f1d938cdbeabe9837bfaddf64290281112ff4",
   "datasets": {
     "zero": {
@@ -130,7 +134,7 @@
             "Uses\\ST M0\\__Lib_MathDouble.emcl": "552b9dd7d227c669152d80284b4f7ba8fc560e16fb703628ccb8a2c61bdcb21b",
             "Uses\\ST M0\\__Lib_Delays.emcl": "d6e49b832f757143853badf502a0421777b9d51ba01226c8ebafc929d5d6b6a1",
             "Uses\\ST M0\\__Lib_System_G0xx.emcl": "24a9fb7593ca0a5222e3fdf2ebf37ddf83ed63e95dcd717225398798da2b3076",
-            "Uses\\ST M0\\__Lib_GPIO_G0xx_Defs.emcl": "f5681f7d9dcfbb89c80e642405689c1d1bfbadb3f553a1661fe04aa442e5c7d4",
+            "Uses\\ST M0\\__Lib_GPIO_G0xx_Defs.emcl": "7df532851b85246b7bcf4909ff6ee8b50a4c2208564f68cbbf20305693536e78",
             "Uses\\ST M0\\__Lib_GPIO_G0xx.emcl": "877f9b637e69acf49a1c92f890d9f94711df9e51959a826e51eeafd547dd5131",
             "Uses\\ST M0\\__Lib_Conversions.emcl": "0b0b3fd44944551c54647e5eddbfc88dbe777a9dc2567018d02592616f094d63"
           },
@@ -619,7 +623,7 @@
             "Uses\\ST M4\\__Lib_MathDouble.emcl": "037a11d7ccb450eadca79beca77b1b4b9cf8899a88d160a9d6722ec368142619",
             "Uses\\ST M4\\__Lib_Delays.emcl": "fca4e3feeef2dd10c46220d1c93aa28e4f96f44205a470bf7d727f57ad9563fe",
             "Uses\\ST M4\\__Lib_System_4XX.emcl": "7ec3c160a1c57dc3dd136eeb1b12e11080def7b0af985ed2ac433a96d4556b22",
-            "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "a4790278ec677eb47626ae47b9d4e71bc0aa5722f649f2552a38010dc20726b5",
+            "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "6035ecd1787b646098c3b296c6ef83a7723bc7385ea3b9a073b18327ffdbe05a",
             "Uses\\ST M4\\__Lib_GPIO_32F4x1.emcl": "97df502f9b7250335dab2b545d9377238430292015fd9987f6e3bf60f08cdd66",
             "Uses\\ST M4\\__Lib_Conversions.emcl": "0aa2dd63016b128bd9ef2ec673e926cbe2cd29477a6b6a372a53e996af5d1e53"
           },
@@ -1108,7 +1112,7 @@
             "Uses\\ST M4\\__Lib_MathDouble.emcl": "037a11d7ccb450eadca79beca77b1b4b9cf8899a88d160a9d6722ec368142619",
             "Uses\\ST M4\\__Lib_Delays.emcl": "b14e2563de2fbbbff76ebdb4568ecbd835a2868063a767920266aa24662500fc",
             "Uses\\ST M4\\__Lib_System_4XX.emcl": "7ec3c160a1c57dc3dd136eeb1b12e11080def7b0af985ed2ac433a96d4556b22",
-            "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "6fc262a8db048b39b69c24b42520e771f751d7d9e6c9cebfa117fa4df7f673ff",
+            "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "60eed86f8701f0da7b3aef9f9a514dcf10580eb21fdcc443133b0ae54184e562",
             "Uses\\ST M4\\__Lib_GPIO_32F4x1.emcl": "97df502f9b7250335dab2b545d9377238430292015fd9987f6e3bf60f08cdd66",
             "Uses\\ST M4\\__Lib_Conversions.emcl": "0aa2dd63016b128bd9ef2ec673e926cbe2cd29477a6b6a372a53e996af5d1e53"
           },
@@ -1597,7 +1601,7 @@
             "Uses\\ST M4\\__Lib_MathDouble.emcl": "037a11d7ccb450eadca79beca77b1b4b9cf8899a88d160a9d6722ec368142619",
             "Uses\\ST M4\\__Lib_Delays.emcl": "508c95fd5731a511bea63504600ab6562e7c487d426c6ee54c944372452909f3",
             "Uses\\ST M4\\__Lib_System_4XX.emcl": "7ec3c160a1c57dc3dd136eeb1b12e11080def7b0af985ed2ac433a96d4556b22",
-            "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "f30fca707cee35e0373b2a1fc52369ff194a66a5350e3d78057ea4a88b18a35f",
+            "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "75c83a360b426bda9680bd04ddd2eb0cffecb2a0bea82fcf9f0d8da0b1c402d0",
             "Uses\\ST M4\\__Lib_GPIO_32F4x1.emcl": "97df502f9b7250335dab2b545d9377238430292015fd9987f6e3bf60f08cdd66",
             "Uses\\ST M4\\__Lib_Conversions.emcl": "0aa2dd63016b128bd9ef2ec673e926cbe2cd29477a6b6a372a53e996af5d1e53"
           },
@@ -2086,7 +2090,7 @@
             "Uses\\ST M7\\__Lib_MathDouble.emcl": "fcdd5d8c866647b92161ee22dcd31ecf251675aff23c0facd13219674aae5671",
             "Uses\\ST M7\\__Lib_Delays.emcl": "3b2f4ce5dce819cbd434ca306bef152edf89778f43e012277be84a3d8c232228",
             "Uses\\ST M7\\__Lib_System_F7xx.emcl": "38dbb7d66bfbfbc061630aaf56d01dfb7d5b423ea2765283fd73bf385e1abe3a",
-            "Uses\\ST M7\\__Lib_GPIO_32F76x_77x_Defs.emcl": "52221dcc20810377a7ba2ac711b8bb4b4984742029766c47c9aee6791af25a9d",
+            "Uses\\ST M7\\__Lib_GPIO_32F76x_77x_Defs.emcl": "ed838e4ea46c6dd4e48837d5fee3fd7149c0f9089d295b2bfe5ba57f69258d4b",
             "Uses\\ST M7\\__Lib_GPIO_32F7xx.emcl": "3ea3d70620a21288aa1870630298e983633a93ce9ccd6730d75e061593eb2069",
             "Uses\\ST M7\\__Lib_Conversions.emcl": "73d19170ca64623d2c06db54a01920cd546687add79da5e49b3594ba87759269"
           },
@@ -2583,7 +2587,7 @@
             "Uses\\ST M7\\__Lib_MathDouble.emcl": "fcdd5d8c866647b92161ee22dcd31ecf251675aff23c0facd13219674aae5671",
             "Uses\\ST M7\\__Lib_Delays.emcl": "0e28cade94c66b8ae6304a43a59b90dc3d8409513f8405e1e80058771f75c8a7",
             "Uses\\ST M7\\__Lib_System_H7xx.emcl": "29a798f8432f6ab27bf67e61a82d443c7a480d8f90388fe9f3a11e8e61d212fa",
-            "Uses\\ST M7\\__Lib_GPIO_32H7xx_Defs.emcl": "dff9cbd8627b024e6284ffe4f38d79584cc73400ed454b56ff384dea072a493a",
+            "Uses\\ST M7\\__Lib_GPIO_32H7xx_Defs.emcl": "77c09181bb8e6557f89296f28cfde5bb53813214297ef0b488e7f3b0117d6f71",
             "Uses\\ST M7\\__Lib_GPIO_32H7xx.emcl": "68733aa3176043d7e03d4160eedb733f35114d5642149a1a48589de4cd3d56d4",
             "Uses\\ST M7\\__Lib_Conversions.emcl": "73d19170ca64623d2c06db54a01920cd546687add79da5e49b3594ba87759269"
           },
@@ -2984,9 +2988,5 @@
         }
       }
     }
-  },
-  "measurementScriptsSha256": {
-    "compare_targets.py": "d60d881a09440a5521e95119cbfcd8b5c966d4274a98e57a0cb2689922b255bf",
-    "compare_speed.py": "6d16bd790de4a5aa2a1226b8029d261283fcc31a079b93658ec3cb83af890728"
   }
 }
