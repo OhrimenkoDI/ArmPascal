@@ -16,6 +16,7 @@ class Expr:
     kind: str
     bits: bool = False
     constant: int | None = None
+    origin: str | None = None
 
 
 def lower_sbits(tokens,path,target,project=None):
@@ -27,7 +28,7 @@ def lower_sbits(tokens,path,target,project=None):
     removed={i for b in bindings.values() for i in range(b.declaration_start,b.declaration_end+1)}
     allowed={tokens[i].start for i in removed};covered=set(removed);edits=[]
     def fail(i,message):raise CompatibilityError(path,tokens[i],'MP022',message)
-    types={'byte':'u8','word':'u16','dword':'u32','longword':'u32','boolean':'bool'}
+    types={'byte':'u8','word':'u16','dword':'u32','longword':'u32','boolean':'bool','integer':'i16','longint':'i32'}
     declarations=declared_names(module);variables={}
     if module.name=='system':fail(1,'System namespace cannot be shadowed in a sbit module')
     for i in declarations:
@@ -47,10 +48,10 @@ def lower_sbits(tokens,path,target,project=None):
                 or len({kind for _,kind in items})!=1
                 or {n for n,_ in items}!={n for n in declarations if keys[n]==name}
                 or i<min(n for n,_ in items)):
-            fail(i,'sbit expression requires an unambiguous directly declared Byte/Word/DWord/Boolean scalar')
+            fail(i,'sbit expression requires an unambiguous directly declared scalar with a supported explicit storage type')
         return items[0][1]
     precedence={'=':1,'<>':1,'<':1,'>':1,'<=':1,'>=':1,
-                '+':2,'or':2,'xor':2,'and':3}
+                '+':2,'or':2,'xor':2,'and':3,'shl':3}
     def parse(first,last):
         cursor=first
         def atom():
@@ -60,7 +61,7 @@ def lower_sbits(tokens,path,target,project=None):
             if key=='(':
                 value=expression(1)
                 if cursor>=last or keys[cursor]!=')':fail(i,'Unbalanced sbit expression')
-                cursor+=1;return Expr('('+value.code+')',value.kind,value.bits,value.constant)
+                cursor+=1;return Expr('('+value.code+')',value.kind,value.bits,value.constant,value.origin)
             if key=='not':
                 value=atom()
                 if value.kind=='bit':return Expr('('+value.code+' xor 1)','bit',True)
@@ -79,18 +80,30 @@ def lower_sbits(tokens,path,target,project=None):
                 cursor+=1;value=expression(1)
                 if cursor>=last or keys[cursor]!=')':fail(i,'Malformed scalar cast in sbit expression')
                 cursor+=1
-                if value.kind=='bool':fail(i,'Boolean numeric casts in sbit expressions need separate verification')
+                if value.kind in ('bool','i16','i32','shift16','shift32','acc16','acc32'):fail(i,'Cast of signed/shift/Boolean expression requires separate verification')
                 cast={'byte':'Byte','word':'Word','dword':'LongWord','longword':'LongWord'}[key]
                 mask={'byte':255,'word':65535,'dword':0xffffffff,'longword':0xffffffff}[key]
                 constant=None if value.constant is None else value.constant & mask
                 return Expr('System.'+cast+'('+value.code+')',types[key],value.bits,constant)
-            if tokens[i].kind=='id':return Expr(tokens[i].text,scalar(i))
+            if tokens[i].kind=='id':return Expr(tokens[i].text,scalar(i),origin=key)
             fail(i,'Unsupported sbit expression operand')
         def expression(minimum):
             nonlocal cursor
             left=atom()
             while cursor<last and precedence.get(keys[cursor],0)>=minimum:
                 i=cursor;op=keys[i];cursor+=1;right=expression(precedence[op]+1)
+                if op=='shl':
+                    if left.kind not in ('i16','i32') or left.origin is None or right.kind!='literal' or right.constant!=1:
+                        fail(i,'Only Integer/LongInt self-accumulator shift by literal 1 is verified')
+                    raw='System.Word('+left.code+')' if left.kind=='i16' else left.code
+                    left=Expr('(System.LongWord('+raw+') shl 1)','shift'+left.kind[1:],origin=left.origin)
+                    continue
+                if op=='or' and left.kind in ('shift16','shift32') and right.kind=='bit':
+                    cast='SmallInt' if left.kind=='shift16' else 'LongInt'
+                    left=Expr('System.'+cast+'('+left.code+' or '+right.code+')','acc'+left.kind[5:],True,origin=left.origin)
+                    continue
+                if left.kind in ('i16','i32','shift16','shift32','acc16','acc32') or right.kind in ('i16','i32','shift16','shift32','acc16','acc32'):
+                    fail(i,'Signed sbit operations require self := (self shl 1) or bit')
                 if left.kind=='bool' or right.kind=='bool':
                     fail(i,'Boolean combinations need a verified short-circuit evaluation policy')
                 if op in ('=','<>','<','>','<=','>='):kind='bool'
@@ -130,7 +143,7 @@ def lower_sbits(tokens,path,target,project=None):
             for k in range(j+1,assign-1):
                 if keys[k] in ('+','-'):continue
                 if tokens[k].kind in ('number','hex'):continue
-                if tokens[k].kind=='id' and keys[k] not in bindings and scalar(k)!='bool':continue
+                if tokens[k].kind=='id' and keys[k] not in bindings and scalar(k) in ('u8','u16','u32'):continue
                 fail(k,'sbit read assignment requires a side-effect-free array index')
             j-=1
         if tokens[j].kind!='id' or (j and keys[j-1] not in (';','begin','then','else','do','repeat',':')):
@@ -148,10 +161,14 @@ def lower_sbits(tokens,path,target,project=None):
                 name=i-1
                 if name==0 or keys[name-1] not in (';','begin','then','else','do','repeat',':'):
                     fail(name,'sbit cannot be a loop counter or complex assignment target')
-            else:validate_lhs(i)
+            else:lhs=validate_lhs(i)
             if last<len(keys) and keys[last] in ('to','downto'):fail(i,'sbit cannot be used in a FOR control assignment')
             value=parse(first,last)
-            if value.kind=='bool':fail(first,'Boolean-to-storage sbit assignments require explicit verified conversion')
+            if value.kind in ('bool','i16','i32','shift16','shift32'):
+                fail(first,'Boolean/signed sbit assignments require a verified storage form')
+            if value.kind in ('acc16','acc32'):
+                if write or lhs+1!=i or keys[lhs]!=value.origin:
+                    fail(first,'Signed shift/OR must assign back to the same direct accumulator')
             if write:
                 if value.constant is not None and value.constant not in (0,1):
                     fail(first,'Constant sbit assignments must be 0 or 1; runtime integer assignments use their low bit')

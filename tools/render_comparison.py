@@ -914,6 +914,23 @@ def main():
                   'Это инструкции эмулятора, не такты/аппаратное время. Полный F401 пока не собран.',
                   'uHX711 теперь упирается в LongInt/сдвиг/бит на строке91; frontend остаётся76/231.',
                   'Контракт: [SBIT_EXPRESSIONS.md](../docs/SBIT_EXPRESSIONS.md). Данные: [sbit-expression-tests.json](sbit-expression-tests.json).']
+    if (ROOT/'reports/sbit-shift-tests.json').exists():
+        shift=read('sbit-shift-tests.json')
+        for name,digest in shift['sourceHashes'].items():
+            assert digest==hashlib.sha256((ROOT/name).read_bytes()).hexdigest(), 'sbit shift report is stale: '+name
+        assert shift['fpcSha256']==hashlib.sha256((ROOT/'fpc-arm/source/compiler/ppcrossarm.exe').read_bytes()).hexdigest()
+        lines += ['', '## Integer/LongInt: сдвиг и добавление входного бита', '',
+                  'Проверенная форма self := (self shl 1) or sbit из HX711/ADXL.',
+                  '24 ARM-образа, 1 056 значений, 1 008 GPIO-чтений; local/global и VAR проверены.',
+                  '166 общих тестов. Frontend77/231, GozStend6/12; uADXL345Soft принят frontend, не собран целиком.',
+                  'uHX711 теперь остановлен на state13.0:95. Размеры ниже — целая синтетическая проба со startup.', '',
+                  '| CPU | Native / Release Flash | Native / Release RAM | Native / Release инструкции | Native / Release стек |',
+                  '|---|---:|---:|---:|---:|']
+        for name,row in shift['targets'].items():
+            n=row['native'];r=row['release']
+            lines += [f"| {name} | {n['flashBytes']} / {r['flashBytes']} | {n['staticRamBytes']} / {r['staticRamBytes']} | {n['execution']['instructions']} / {r['execution']['instructions']} | {n['execution']['observedStackBytes']} / {r['execution']['observedStackBytes']} |"]
+        lines += ['', 'Это исполненные инструкции эмулятора, не такты или аппаратное время.',
+                  'Контракт: [SBIT_SIGNED_SHIFT.md](../docs/SBIT_SIGNED_SHIFT.md). Данные: [sbit-shift-tests.json](sbit-shift-tests.json).']
     lines+=['','## Воспроизведение и исходные данные','',
             '```bat',
             'python tools\\build_test_emulator.py',
@@ -966,6 +983,7 @@ def main():
             'python tests\\run_gpio.py',
             'python tests\\run_sbit_bindings.py',
             'python tests\\run_sbits.py',
+            'python tests\\run_sbit_shift.py',
             'python tools\\render_comparison.py',
             '```','',
             '- [Все CPU, размеры и вычислительные измерения](target-comparison.json)',

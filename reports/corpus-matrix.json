@@ -1845,11 +1845,9 @@
                 "MP003": 3,
                 "MP006": 3
               },
-              "frontend": "rejected",
-              "code": "MP022",
-              "line": 278,
-              "column": 16,
-              "diagnostic": "<snapshot>\\uADXL345Soft.mpas(278,16) Error: MP022: sbit expression requires an unambiguous directly declared Byte/Word/DWord/Boolean scalar"
+              "frontend": "accepted",
+              "module": "uADXL345Soft",
+              "kind": "unit"
             },
             {
               "path": "uHX711.mpas",
@@ -1880,9 +1878,9 @@
               },
               "frontend": "rejected",
               "code": "MP022",
-              "line": 91,
-              "column": 22,
-              "diagnostic": "<snapshot>\\uHX711.mpas(91,22) Error: MP022: sbit expression requires an unambiguous directly declared Byte/Word/DWord/Boolean scalar"
+              "line": 95,
+              "column": 21,
+              "diagnostic": "<snapshot>\\uHX711.mpas(95,21) Error: MP022: Unsupported call, selector or operator in sbit expression"
             },
             {
               "path": "uTim1Ext.mpas",
@@ -2065,10 +2063,10 @@
             "MP006": 30
           },
           "sourceModules": 12,
-          "frontendAccepted": 5,
+          "frontendAccepted": 6,
           "firstDiagnosticCounts": {
             "MP004": 4,
-            "MP022": 3
+            "MP022": 2
           }
         }
       ],

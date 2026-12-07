@@ -2,8 +2,8 @@
 
 **Промежуточный проверенный результат. Разработка совместимости продолжается.**
 
-Обновлено: 2026-12-07T12:08:59+00:00.
-Git на момент формирования: `12443763b96263440a5a44364bebc3ddd89e5512`.
+Обновлено: 2026-12-07T12:24:52+00:00.
+Git на момент формирования: `995f66df4508cb186458fbc62fcf7f04b20ddcb9`.
 
 Проверены вычислительные пробы на шести CPU. Восемь старых проектов сохранены
 в побайтовых копиях; их полная совместимость пока не достигнута. Ни один
@@ -152,7 +152,7 @@ mikroPascal не поддерживает этот же Object Pascal приме
 |---|---|---:|---|
 | Aero15t / Aero15t.mppar | STM32F767ZI | 13 / 36 | Не достигнута |
 | ServoEEPROM / ServoEEPROM.mppar | STM32F401CC | 3 / 8 | Не достигнута |
-| GozStend / F401.mppar | STM32F401RC | 5 / 12 | Не достигнута |
+| GozStend / F401.mppar | STM32F401RC | 6 / 12 | Не достигнута |
 | GOZ-Shuttle / G3D.mppar | STM32F767ZI | 8 / 31 | Не достигнута |
 | GOZ-Window / GOZWindow.mppar | STM32F767ZI | 6 / 25 | Не достигнута |
 | GOZ-Window / MyProject.mppar | STM32F401RE | 2 / 5 | Не достигнута |
@@ -979,6 +979,25 @@ ARM Pascal совпадает с эквивалентным чтением по 
 uHX711 теперь упирается в LongInt/сдвиг/бит на строке91; frontend остаётся76/231.
 Контракт: [SBIT_EXPRESSIONS.md](../docs/SBIT_EXPRESSIONS.md). Данные: [sbit-expression-tests.json](sbit-expression-tests.json).
 
+## Integer/LongInt: сдвиг и добавление входного бита
+
+Проверенная форма self := (self shl 1) or sbit из HX711/ADXL.
+24 ARM-образа, 1 056 значений, 1 008 GPIO-чтений; local/global и VAR проверены.
+166 общих тестов. Frontend77/231, GozStend6/12; uADXL345Soft принят frontend, не собран целиком.
+uHX711 теперь остановлен на state13.0:95. Размеры ниже — целая синтетическая проба со startup.
+
+| CPU | Native / Release Flash | Native / Release RAM | Native / Release инструкции | Native / Release стек |
+|---|---:|---:|---:|---:|
+| STM32G030F6 | 816 / 1477 | 192 / 324 | 1531 / 3796 | 8 / 160 |
+| STM32F401CC | 1056 / 1429 | 192 / 320 | 1348 / 3488 | 8 / 40 |
+| STM32F401RC | 1056 / 1429 | 192 / 320 | 1348 / 3488 | 8 / 40 |
+| STM32F401RE | 1056 / 1429 | 192 / 320 | 1348 / 3488 | 8 / 40 |
+| STM32F767ZI | 1184 / 1517 | 192 / 320 | 1395 / 3362 | 8 / 40 |
+| STM32H743VI | 1344 / 1677 | 192 / 320 | 1395 / 3362 | 8 / 40 |
+
+Это исполненные инструкции эмулятора, не такты или аппаратное время.
+Контракт: [SBIT_SIGNED_SHIFT.md](../docs/SBIT_SIGNED_SHIFT.md). Данные: [sbit-shift-tests.json](sbit-shift-tests.json).
+
 ## Воспроизведение и исходные данные
 
 ```bat
@@ -1032,6 +1051,7 @@ python tests\investigate_bits.py
 python tests\run_gpio.py
 python tests\run_sbit_bindings.py
 python tests\run_sbits.py
+python tests\run_sbit_shift.py
 python tools\render_comparison.py
 ```
 

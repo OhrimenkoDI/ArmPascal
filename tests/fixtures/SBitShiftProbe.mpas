@@ -1,0 +1,29 @@
+program NativeBitProbe;
+const Shorts:array[0..9]of integer=(-32768,-32767,-16384,-1,0,1,16383,16384,32766,32767);
+Longs:array[0..9]of longint=(-2147483648,-2147483647,-1073741824,-1,0,1,1073741823,1073741824,2147483646,2147483647);
+var InputBit:sbit at GPIOA_IDR.B1;
+Results:array[0..44]of dword;Phase:dword;Index:word;Acc16:integer;Acc32:longint;
+procedure SetPhase(Value:dword);
+begin Phase:=Value;end;
+procedure Local16;
+var Acc16:integer;
+begin
+  Acc16:=-16384;Acc16:=(Acc16 shl 1)or InputBit;Results[40]:=Acc16;
+end;
+procedure ByReference(var Value32:longint);
+begin Value32:=(Value32 shl 1)or InputBit;end;
+begin
+  Index:=0;
+  while Index<10 do begin
+    SetPhase(Index+1);
+    Acc16:=Shorts[Index];Acc16:=(Acc16 shl 1)or InputBit;Results[Index*4]:=Acc16;
+    Acc16:=Shorts[Index];Acc16:=(Acc16 shl 1)or InputBit;Results[Index*4+1]:=Acc16;
+    Acc32:=Longs[Index];Acc32:=(Acc32 shl 1)or InputBit;Results[Index*4+2]:=Acc32;
+    Acc32:=Longs[Index];Acc32:=(Acc32 shl 1)or InputBit;Results[Index*4+3]:=Acc32;
+    Inc(Index);
+  end;
+  SetPhase(20);Local16;
+  Acc32:=-1073741824;ByReference(Acc32);Results[41]:=Acc32;
+  Results[42]:=Acc16;Results[43]:=Phase;
+  Results[44]:=$600D0076;while true do;
+end.
