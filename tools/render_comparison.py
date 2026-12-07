@@ -1134,7 +1134,7 @@ def main():
             'Это байты полной пробы, включая runtime/startup/results, не размеры старого приложения. Аппаратная скорость не измерена.',
             hardware_note,
             *[f"Полный {row['id']} ({'производная копия с исправлением reload' if row['derivedCorrection'] else 'исходная копия'}): {row['status']}; {row.get('code','')} {row.get('path','')}:{row.get('line','')} — {row.get('diagnostic','')}" for row in attempts['projects']],
-            '[Контракт](../docs/SYSTICK_F401.md), [ARM](systick-tests.json), [uTiming](systick-legacy-tests.json), [полные сборки](systick-project-attempts.json), [попытка аппаратной проверки](hardware-f401-systick-tests.json).']
+            '[Контракт](../docs/SYSTICK_F401.md), [ARM](systick-tests.json), [uTiming](systick-legacy-tests.json), [полные сборки](systick-project-attempts.json), [аппаратная проверка](hardware-f401-systick-tests.json).']
     if (ROOT/'reports/record-constant-tests.json').exists():
         constants=read('record-constant-tests.json')
         usb=json.loads((ROOT/'reports/record-constant-full-usb-attempt.json').read_text(encoding='utf-8'))

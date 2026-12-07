@@ -2,8 +2,8 @@
 
 **Промежуточный проверенный результат. Разработка совместимости продолжается.**
 
-Обновлено: 2026-12-07T20:46:11+00:00.
-Git на момент формирования: `6243fe985f62e872f6ebe5cc25207cf8fe5d5fcb`.
+Обновлено: 2026-12-07T20:49:58+00:00.
+Git на момент формирования: `739cdc0eb4666ffa41d5480a60f37fdd8ffe2945`.
 
 Проверены вычислительные пробы на шести CPU. Восемь старых проектов сохранены
 в побайтовых копиях; их полная совместимость пока не достигнута. Ни один
@@ -1138,11 +1138,11 @@ Top-level procedure без параметров, SysTick/внешние IRQ; res
 | Производная копия uTiming | 1745 / 176 | 1425 / 176 |
 
 Это байты полной пробы, включая runtime/startup/results, не размеры старого приложения. Аппаратная скорость не измерена.
-Аппаратная проверка SysTick не подтверждена; подробности в отдельном отчёте попытки. Прежние аппаратные IRQ-пробы не подтверждают поведение таймера. Последняя попытка: программатор не обнаружен, отказ до записи Flash.
+Отдельно на F401 проверены 8 сценариев / 104 значений настоящего SysTick.
 Полный GozStend (исходная копия): rejected by compatibility validation; MP024 <snapshot>\uTiming.mpas:49 — SysTick value sets reserved bits or exceeds the supported field range
 Полный GozStend (производная копия с исправлением reload): rejected by compatibility validation; MP022 <snapshot>\uUSART1DMA2p401.mpas:40 — GPIO001: Register is outside the verified GPIO set for this target
 Полный ServoEEPROM (исходная копия): rejected by compatibility validation; MP018 <snapshot>\uUSBOTGCDC401.mpas:37 — Source callbacks cannot be combined with external ABI, assembly, calling conventions or object/WITH scopes
-[Контракт](../docs/SYSTICK_F401.md), [ARM](systick-tests.json), [uTiming](systick-legacy-tests.json), [полные сборки](systick-project-attempts.json), [попытка аппаратной проверки](hardware-f401-systick-tests.json).
+[Контракт](../docs/SYSTICK_F401.md), [ARM](systick-tests.json), [uTiming](systick-legacy-tests.json), [полные сборки](systick-project-attempts.json), [аппаратная проверка](hardware-f401-systick-tests.json).
 
 ## Позиционные константы record
 
