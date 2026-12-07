@@ -12,7 +12,7 @@
     "upstreamArmTestCount": 33
   },
   "legacySha256": "2054b5bf4c05695bb17280bca721226f16cbc47ce39bdfb3df2864cad4e4e1e6",
-  "limitation": "Exact record declarations retained; b0..b17 remain zero because ordinary .bN field access is still rejected as MP003. Other field offsets/sizes and all 72 raw bytes are checked.",
+  "scope": "All 35 record fields including b0..b17 are written; offsets/sizes and all 72 raw bytes checked.",
   "expected": [
     4,
     2,
@@ -41,6 +41,32 @@
     4,
     32,
     4,
+    36,
+    1,
+    37,
+    1,
+    38,
+    1,
+    39,
+    1,
+    40,
+    1,
+    41,
+    1,
+    42,
+    1,
+    43,
+    1,
+    44,
+    1,
+    45,
+    1,
+    46,
+    1,
+    47,
+    1,
+    48,
+    1,
     50,
     2,
     52,
@@ -49,8 +75,18 @@
     2,
     56,
     2,
+    58,
+    1,
+    59,
+    1,
+    60,
+    1,
+    61,
+    1,
     64,
     4,
+    68,
+    1,
     1,
     2,
     3,
@@ -87,19 +123,19 @@
     0,
     56,
     65,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
     0,
     131,
     255,
@@ -109,17 +145,17 @@
     255,
     128,
     255,
-    0,
-    0,
-    0,
-    0,
+    30,
+    31,
+    32,
+    33,
     0,
     0,
     0,
     0,
     6,
     66,
-    0,
+    35,
     0,
     0,
     0,
@@ -358,12 +394,12 @@
     "STM32G030F6": {
       "program": {
         "native": {
-          "binSha256": "a776a8b6133266e7f6e8a88808b4c0a8da1fb71643c8e6b47e5e9e2dbc871f08",
-          "flashBytes": 2832,
-          "staticRamBytes": 602,
-          "observations": 127,
+          "binSha256": "c223d401e04abc5d882886dfa41fd69c106a34834574c42cb55dcec42fbeadec",
+          "flashBytes": 3840,
+          "staticRamBytes": 746,
+          "observations": 163,
           "execution": {
-            "executedInstructions": 6869,
+            "executedInstructions": 7536,
             "note": "Counts include startup, not a speed benchmark.",
             "observedStackBytes": 72
           },
@@ -375,25 +411,25 @@
             "Uses\\ST M0\\__Lib_MathDouble.emcl": "552b9dd7d227c669152d80284b4f7ba8fc560e16fb703628ccb8a2c61bdcb21b",
             "Uses\\ST M0\\__Lib_Delays.emcl": "d6e49b832f757143853badf502a0421777b9d51ba01226c8ebafc929d5d6b6a1",
             "Uses\\ST M0\\__Lib_System_G0xx.emcl": "24a9fb7593ca0a5222e3fdf2ebf37ddf83ed63e95dcd717225398798da2b3076",
-            "Uses\\ST M0\\__Lib_GPIO_G0xx_Defs.emcl": "5bdebed352d4733fc16fb80cc4145cb3691f037994b9275dbce1b90bb18bfcb7",
+            "Uses\\ST M0\\__Lib_GPIO_G0xx_Defs.emcl": "e164cbbb8c791927a326c842fef2ebc245e788bbbedf22d4df6d83aee16fa9aa",
             "Uses\\ST M0\\__Lib_GPIO_G0xx.emcl": "877f9b637e69acf49a1c92f890d9f94711df9e51959a826e51eeafd547dd5131",
             "Uses\\ST M0\\__Lib_Conversions.emcl": "0b0b3fd44944551c54647e5eddbfc88dbe777a9dc2567018d02592616f094d63"
           }
         },
         "debug": {
-          "binSha256": "b0414b578e145da1adcd918597df77d69712b1824e8b3b0431a393aef5cd032d",
-          "flashBytes": 8285,
-          "staticRamBytes": 1124,
-          "observations": 127,
+          "binSha256": "84bb2aff1db4e48e3b6c9d79538d2b57f3c5e0a7bd4afcaa6383af368f967ade",
+          "flashBytes": 9525,
+          "staticRamBytes": 1268,
+          "observations": 163,
           "execution": {
-            "executedInstructions": 18305,
+            "executedInstructions": 19588,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
-              "write1": 1198,
-              "write4": 1431,
+              "write1": 1360,
+              "write4": 1467,
               "read4": 1728,
-              "write2": 323,
-              "read2": 644,
+              "write2": 359,
+              "read2": 716,
               "read1": 91
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
@@ -402,16 +438,16 @@
           }
         },
         "release": {
-          "binSha256": "1bc8b2e67adb662284dbabff11bbe0067f741dcdb5506812aae5c3d32ad222ec",
-          "flashBytes": 7449,
-          "staticRamBytes": 1112,
-          "observations": 127,
+          "binSha256": "ed5c68d1440007af84a9511c1f0da39f255d4a82b3b7862497a7630f37e04624",
+          "flashBytes": 8257,
+          "staticRamBytes": 1256,
+          "observations": 163,
           "execution": {
-            "executedInstructions": 15672,
+            "executedInstructions": 16755,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
-              "write1": 1186,
-              "write4": 1269,
+              "write1": 1348,
+              "write4": 1305,
               "read4": 1350,
               "write2": 40,
               "read1": 91,
@@ -419,18 +455,18 @@
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
             "rawRecordBytes": {},
-            "observedStackBytes": 552
+            "observedStackBytes": 624
           }
         }
       },
       "imported": {
         "native": {
-          "binSha256": "a776a8b6133266e7f6e8a88808b4c0a8da1fb71643c8e6b47e5e9e2dbc871f08",
-          "flashBytes": 2832,
-          "staticRamBytes": 602,
-          "observations": 127,
+          "binSha256": "c223d401e04abc5d882886dfa41fd69c106a34834574c42cb55dcec42fbeadec",
+          "flashBytes": 3840,
+          "staticRamBytes": 746,
+          "observations": 163,
           "execution": {
-            "executedInstructions": 6869,
+            "executedInstructions": 7536,
             "note": "Counts include startup, not a speed benchmark.",
             "observedStackBytes": 72
           },
@@ -442,25 +478,25 @@
             "Uses\\ST M0\\__Lib_MathDouble.emcl": "552b9dd7d227c669152d80284b4f7ba8fc560e16fb703628ccb8a2c61bdcb21b",
             "Uses\\ST M0\\__Lib_Delays.emcl": "d6e49b832f757143853badf502a0421777b9d51ba01226c8ebafc929d5d6b6a1",
             "Uses\\ST M0\\__Lib_System_G0xx.emcl": "24a9fb7593ca0a5222e3fdf2ebf37ddf83ed63e95dcd717225398798da2b3076",
-            "Uses\\ST M0\\__Lib_GPIO_G0xx_Defs.emcl": "e75d00221d41bd7bd34d36a694a263b9a7fd891e06e46ac2c44b2ed75c0269f5",
+            "Uses\\ST M0\\__Lib_GPIO_G0xx_Defs.emcl": "db656a30e4fa2d3beb8b5992d40c1bcb55919b23da43e6a52552bd14e2be448b",
             "Uses\\ST M0\\__Lib_GPIO_G0xx.emcl": "877f9b637e69acf49a1c92f890d9f94711df9e51959a826e51eeafd547dd5131",
             "Uses\\ST M0\\__Lib_Conversions.emcl": "0b0b3fd44944551c54647e5eddbfc88dbe777a9dc2567018d02592616f094d63"
           }
         },
         "debug": {
-          "binSha256": "d40f5e2a4cfef1991f1cd37c0e9f061975b476af5b86c73337a1ccfa3bfd0624",
-          "flashBytes": 8293,
-          "staticRamBytes": 1132,
-          "observations": 127,
+          "binSha256": "c7b31e9c7b398780fd25bf2b78c0aeb76592902398e7340e4663fac320c85f41",
+          "flashBytes": 9533,
+          "staticRamBytes": 1276,
+          "observations": 163,
           "execution": {
-            "executedInstructions": 18361,
+            "executedInstructions": 19644,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
-              "write1": 1206,
-              "write4": 1431,
+              "write1": 1368,
+              "write4": 1467,
               "read4": 1728,
-              "write2": 323,
-              "read2": 644,
+              "write2": 359,
+              "read2": 716,
               "read1": 91
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
@@ -469,16 +505,16 @@
           }
         },
         "release": {
-          "binSha256": "ddd1e64907571f1ce84cda3d977e7aca2d35f8ff9c4d8754f9281028a5354c95",
-          "flashBytes": 7457,
-          "staticRamBytes": 1120,
-          "observations": 127,
+          "binSha256": "93df242bfc328c0cea05b639fd860b1fcb7f7977d94046d74c52c2d031a7618b",
+          "flashBytes": 8265,
+          "staticRamBytes": 1264,
+          "observations": 163,
           "execution": {
-            "executedInstructions": 15728,
+            "executedInstructions": 16811,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
-              "write1": 1194,
-              "write4": 1269,
+              "write1": 1356,
+              "write4": 1305,
               "read4": 1350,
               "write2": 40,
               "read1": 91,
@@ -486,18 +522,18 @@
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
             "rawRecordBytes": {},
-            "observedStackBytes": 552
+            "observedStackBytes": 624
           }
         }
       },
       "private": {
         "native": {
-          "binSha256": "a7dfb07434579b32ad41fb7e369a6bf1c4fa8def9d6513afef63d4f5ebe529c5",
-          "flashBytes": 2944,
-          "staticRamBytes": 1116,
-          "observations": 127,
+          "binSha256": "a594b9bc38f76ffda30939b807539049e97a8fc288a2cd05aedb330f1455f3ed",
+          "flashBytes": 3952,
+          "staticRamBytes": 1404,
+          "observations": 163,
           "execution": {
-            "executedInstructions": 11717,
+            "executedInstructions": 13752,
             "note": "Counts include startup, not a speed benchmark.",
             "observedStackBytes": 80
           },
@@ -509,25 +545,25 @@
             "Uses\\ST M0\\__Lib_MathDouble.emcl": "552b9dd7d227c669152d80284b4f7ba8fc560e16fb703628ccb8a2c61bdcb21b",
             "Uses\\ST M0\\__Lib_Delays.emcl": "d6e49b832f757143853badf502a0421777b9d51ba01226c8ebafc929d5d6b6a1",
             "Uses\\ST M0\\__Lib_System_G0xx.emcl": "24a9fb7593ca0a5222e3fdf2ebf37ddf83ed63e95dcd717225398798da2b3076",
-            "Uses\\ST M0\\__Lib_GPIO_G0xx_Defs.emcl": "650660145507e2aeac4ac74312ac746895de0885c73b4c589a6a9ce9273d2323",
+            "Uses\\ST M0\\__Lib_GPIO_G0xx_Defs.emcl": "7a43205d4200919ccecb9a59a8fcd31142ed9bfaa71ff4cea5e308eb7ffbe6b3",
             "Uses\\ST M0\\__Lib_GPIO_G0xx.emcl": "877f9b637e69acf49a1c92f890d9f94711df9e51959a826e51eeafd547dd5131",
             "Uses\\ST M0\\__Lib_Conversions.emcl": "0b0b3fd44944551c54647e5eddbfc88dbe777a9dc2567018d02592616f094d63"
           }
         },
         "debug": {
-          "binSha256": "50c0f6e579b0f06fdc9fecf90f56e8de2f7fc00cb90d1f41d3e5a135ce9957d6",
-          "flashBytes": 8421,
-          "staticRamBytes": 1648,
-          "observations": 127,
+          "binSha256": "863706edb9784557edce97e844b9c3a05cfacdccad47173a302cc8e92c113a30",
+          "flashBytes": 9661,
+          "staticRamBytes": 1936,
+          "observations": 163,
           "execution": {
-            "executedInstructions": 25152,
+            "executedInstructions": 28343,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
-              "write1": 1722,
-              "write4": 1814,
-              "read4": 2110,
-              "write2": 578,
-              "read2": 1281,
+              "write1": 2028,
+              "write4": 1958,
+              "read4": 2218,
+              "write2": 686,
+              "read2": 1533,
               "read1": 91
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
@@ -536,24 +572,24 @@
           }
         },
         "release": {
-          "binSha256": "784af07c4c4887d9f0baf1d223a249f7e107bcd1a424cb96e6663edf91d85aa3",
-          "flashBytes": 8265,
-          "staticRamBytes": 1644,
-          "observations": 127,
+          "binSha256": "4c631316de729062c9a168877329c557de8b72f485523ad8b64fc977f0c3e368",
+          "flashBytes": 9453,
+          "staticRamBytes": 1932,
+          "observations": 163,
           "execution": {
-            "executedInstructions": 23301,
+            "executedInstructions": 26005,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
-              "write1": 1718,
-              "write4": 1676,
-              "read4": 1905,
-              "write2": 311,
-              "read2": 632,
+              "write1": 2024,
+              "write4": 1784,
+              "read4": 1977,
+              "write2": 347,
+              "read2": 704,
               "read1": 91
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
             "rawRecordBytes": {},
-            "observedStackBytes": 584
+            "observedStackBytes": 656
           }
         }
       }
@@ -561,12 +597,12 @@
     "STM32F401CC": {
       "program": {
         "native": {
-          "binSha256": "345fe7bb43f8fc129ffa21e4a2ebd1db55c400d935b253a98f3c82b663fc84a9",
-          "flashBytes": 2736,
-          "staticRamBytes": 602,
-          "observations": 127,
+          "binSha256": "79c4472863e18537eea5dc6e4fc8612e84a509d44a78b9e86b54647f9f25bd55",
+          "flashBytes": 3744,
+          "staticRamBytes": 746,
+          "observations": 163,
           "execution": {
-            "executedInstructions": 4694,
+            "executedInstructions": 5324,
             "note": "Counts include startup, not a speed benchmark.",
             "observedStackBytes": 24
           },
@@ -578,25 +614,25 @@
             "Uses\\ST M4\\__Lib_MathDouble.emcl": "037a11d7ccb450eadca79beca77b1b4b9cf8899a88d160a9d6722ec368142619",
             "Uses\\ST M4\\__Lib_Delays.emcl": "e61d22e294f8e1a028ee8e90329ee0b9e9cca99a41909175fe3b2d1bc47b8ee4",
             "Uses\\ST M4\\__Lib_System_4XX.emcl": "7ec3c160a1c57dc3dd136eeb1b12e11080def7b0af985ed2ac433a96d4556b22",
-            "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "9cd35252154cf253a9f9182f91f1cec5ce1b6ac887836849533c0c1104c24f29",
+            "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "05c4c7b2853c56bea6506f57d506210bdb18eec82a56c3aa37ae60f738ed2fcd",
             "Uses\\ST M4\\__Lib_GPIO_32F4x1.emcl": "97df502f9b7250335dab2b545d9377238430292015fd9987f6e3bf60f08cdd66",
             "Uses\\ST M4\\__Lib_Conversions.emcl": "0aa2dd63016b128bd9ef2ec673e926cbe2cd29477a6b6a372a53e996af5d1e53"
           }
         },
         "debug": {
-          "binSha256": "013a5f541a36a42fc1e9b53f1db934629f1ba1493862339223128c8f7876e034",
-          "flashBytes": 7253,
-          "staticRamBytes": 1120,
-          "observations": 127,
+          "binSha256": "824abeb920bad178bb5fcf2cb24beeaa2b6c4b1a23de1398ff9a359f655d98d8",
+          "flashBytes": 8669,
+          "staticRamBytes": 1264,
+          "observations": 163,
           "execution": {
-            "executedInstructions": 15430,
+            "executedInstructions": 16636,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
-              "write1": 1194,
-              "write4": 1393,
+              "write1": 1356,
+              "write4": 1429,
               "read4": 1538,
-              "write2": 323,
-              "read2": 644,
+              "write2": 359,
+              "read2": 716,
               "read1": 91
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
@@ -605,16 +641,16 @@
           }
         },
         "release": {
-          "binSha256": "18240a73743b5f9e9679ba217c1542a69bdfa2c792fbc4a301c1cd9a041eebed",
-          "flashBytes": 6053,
-          "staticRamBytes": 1108,
-          "observations": 127,
+          "binSha256": "453ce46408cec033311e93a26f758af3fc5161fe52c51ed15d2d42608c52d272",
+          "flashBytes": 7037,
+          "staticRamBytes": 1252,
+          "observations": 163,
           "execution": {
-            "executedInstructions": 13226,
+            "executedInstructions": 14288,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
-              "write1": 1182,
-              "write4": 1212,
+              "write1": 1344,
+              "write4": 1248,
               "read4": 1142,
               "write2": 40,
               "read1": 91,
@@ -628,12 +664,12 @@
       },
       "imported": {
         "native": {
-          "binSha256": "345fe7bb43f8fc129ffa21e4a2ebd1db55c400d935b253a98f3c82b663fc84a9",
-          "flashBytes": 2736,
-          "staticRamBytes": 602,
-          "observations": 127,
+          "binSha256": "79c4472863e18537eea5dc6e4fc8612e84a509d44a78b9e86b54647f9f25bd55",
+          "flashBytes": 3744,
+          "staticRamBytes": 746,
+          "observations": 163,
           "execution": {
-            "executedInstructions": 4694,
+            "executedInstructions": 5324,
             "note": "Counts include startup, not a speed benchmark.",
             "observedStackBytes": 24
           },
@@ -645,25 +681,25 @@
             "Uses\\ST M4\\__Lib_MathDouble.emcl": "037a11d7ccb450eadca79beca77b1b4b9cf8899a88d160a9d6722ec368142619",
             "Uses\\ST M4\\__Lib_Delays.emcl": "e61d22e294f8e1a028ee8e90329ee0b9e9cca99a41909175fe3b2d1bc47b8ee4",
             "Uses\\ST M4\\__Lib_System_4XX.emcl": "7ec3c160a1c57dc3dd136eeb1b12e11080def7b0af985ed2ac433a96d4556b22",
-            "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "67b89f656de8e84e43286d05ddef9d1bace2c090ef01a5097e094defa5970f41",
+            "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "fb2f596c2f1d8e8527dc3f8156fde7e97ad672bf34360e2af10b05b5cdbcbe5e",
             "Uses\\ST M4\\__Lib_GPIO_32F4x1.emcl": "97df502f9b7250335dab2b545d9377238430292015fd9987f6e3bf60f08cdd66",
             "Uses\\ST M4\\__Lib_Conversions.emcl": "0aa2dd63016b128bd9ef2ec673e926cbe2cd29477a6b6a372a53e996af5d1e53"
           }
         },
         "debug": {
-          "binSha256": "2ef1fd747fa69e809b15d8223910be47ed863f86ebc82f8ff3a0ad91e4fb9ea1",
-          "flashBytes": 7261,
-          "staticRamBytes": 1128,
-          "observations": 127,
+          "binSha256": "3c7d5f31903ad0c55e7ab4da3edcb30e84bf1871722d06a83b4601de705dd3ac",
+          "flashBytes": 8677,
+          "staticRamBytes": 1272,
+          "observations": 163,
           "execution": {
-            "executedInstructions": 15486,
+            "executedInstructions": 16692,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
-              "write1": 1202,
-              "write4": 1393,
+              "write1": 1364,
+              "write4": 1429,
               "read4": 1538,
-              "write2": 323,
-              "read2": 644,
+              "write2": 359,
+              "read2": 716,
               "read1": 91
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
@@ -672,16 +708,16 @@
           }
         },
         "release": {
-          "binSha256": "2f174fe2a9545ebb05a63f459cb320c58e377a48b9ab689b2c54f50d85793097",
-          "flashBytes": 6061,
-          "staticRamBytes": 1116,
-          "observations": 127,
+          "binSha256": "d1f04a0119fb6661d48cdae5e83419487b90322f5b81369dd86ad3eb4fc0146f",
+          "flashBytes": 7045,
+          "staticRamBytes": 1260,
+          "observations": 163,
           "execution": {
-            "executedInstructions": 13282,
+            "executedInstructions": 14344,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
-              "write1": 1190,
-              "write4": 1212,
+              "write1": 1352,
+              "write4": 1248,
               "read4": 1142,
               "write2": 40,
               "read1": 91,
@@ -695,12 +731,12 @@
       },
       "private": {
         "native": {
-          "binSha256": "f3eb4cc5f5331241ef50704beda21c538df015bb4e4bbf09b7a48db2a154c542",
-          "flashBytes": 2864,
-          "staticRamBytes": 1116,
-          "observations": 127,
+          "binSha256": "9eb86af175d3a468a98a3d301a6606d2fac1fe63ef950feb14eea55d64bf2a2b",
+          "flashBytes": 3872,
+          "staticRamBytes": 1404,
+          "observations": 163,
           "execution": {
-            "executedInstructions": 9163,
+            "executedInstructions": 11053,
             "note": "Counts include startup, not a speed benchmark.",
             "observedStackBytes": 32
           },
@@ -712,25 +748,25 @@
             "Uses\\ST M4\\__Lib_MathDouble.emcl": "037a11d7ccb450eadca79beca77b1b4b9cf8899a88d160a9d6722ec368142619",
             "Uses\\ST M4\\__Lib_Delays.emcl": "e61d22e294f8e1a028ee8e90329ee0b9e9cca99a41909175fe3b2d1bc47b8ee4",
             "Uses\\ST M4\\__Lib_System_4XX.emcl": "7ec3c160a1c57dc3dd136eeb1b12e11080def7b0af985ed2ac433a96d4556b22",
-            "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "8cabd96aeea574f9af04bc7569c3fc4d139eedb3a6712dffe90057c710cf5264",
+            "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "b665ef79ddc21f24dc64eb003a9a333d5bdeb4246129146e03fa9bc381ad91c3",
             "Uses\\ST M4\\__Lib_GPIO_32F4x1.emcl": "97df502f9b7250335dab2b545d9377238430292015fd9987f6e3bf60f08cdd66",
             "Uses\\ST M4\\__Lib_Conversions.emcl": "0aa2dd63016b128bd9ef2ec673e926cbe2cd29477a6b6a372a53e996af5d1e53"
           }
         },
         "debug": {
-          "binSha256": "65ec544e8736395df5e4d3e58d4227591d04b35762e86ec25f44f8e6f3886769",
-          "flashBytes": 7409,
-          "staticRamBytes": 1644,
-          "observations": 127,
+          "binSha256": "750a165b590329d4aa14ecf6fd8a1e17cc6a54ed0b77d633cbeec5fe283478b7",
+          "flashBytes": 8829,
+          "staticRamBytes": 1932,
+          "observations": 163,
           "execution": {
-            "executedInstructions": 21898,
+            "executedInstructions": 24904,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
-              "write1": 1718,
-              "write4": 1904,
-              "read4": 2048,
-              "write2": 578,
-              "read2": 1281,
+              "write1": 2024,
+              "write4": 2084,
+              "read4": 2192,
+              "write2": 686,
+              "read2": 1533,
               "read1": 91
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
@@ -739,19 +775,19 @@
           }
         },
         "release": {
-          "binSha256": "4b32a37e43ab0b1bd1cf9cc1bc879ec5bb51d59343d20352205172626910ce44",
-          "flashBytes": 6769,
-          "staticRamBytes": 1640,
-          "observations": 127,
+          "binSha256": "fceed197df9a02a4f57c73ba9d3ca2d9f45241639138ff14e598804a09f85b8c",
+          "flashBytes": 8021,
+          "staticRamBytes": 1928,
+          "observations": 163,
           "execution": {
-            "executedInstructions": 19540,
+            "executedInstructions": 21971,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
-              "write1": 1714,
-              "write4": 1492,
-              "read4": 1570,
-              "write2": 311,
-              "read2": 632,
+              "write1": 2020,
+              "write4": 1564,
+              "read4": 1606,
+              "write2": 347,
+              "read2": 704,
               "read1": 91
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
@@ -764,12 +800,12 @@
     "STM32F401RC": {
       "program": {
         "native": {
-          "binSha256": "345fe7bb43f8fc129ffa21e4a2ebd1db55c400d935b253a98f3c82b663fc84a9",
-          "flashBytes": 2736,
-          "staticRamBytes": 602,
-          "observations": 127,
+          "binSha256": "79c4472863e18537eea5dc6e4fc8612e84a509d44a78b9e86b54647f9f25bd55",
+          "flashBytes": 3744,
+          "staticRamBytes": 746,
+          "observations": 163,
           "execution": {
-            "executedInstructions": 4694,
+            "executedInstructions": 5324,
             "note": "Counts include startup, not a speed benchmark.",
             "observedStackBytes": 24
           },
@@ -781,25 +817,25 @@
             "Uses\\ST M4\\__Lib_MathDouble.emcl": "037a11d7ccb450eadca79beca77b1b4b9cf8899a88d160a9d6722ec368142619",
             "Uses\\ST M4\\__Lib_Delays.emcl": "5dbc84da2de0010046d84877d572e29c4c7f881505564bc88e26a4e67acf428c",
             "Uses\\ST M4\\__Lib_System_4XX.emcl": "7ec3c160a1c57dc3dd136eeb1b12e11080def7b0af985ed2ac433a96d4556b22",
-            "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "8d349e2f1a1b9c385b7ce6646ef5c230b677721cee155a8f5f0eb2596a50afec",
+            "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "8326e22c616a98724873d74ba5596faeff62827ab1dd95aed33e515a3150d4c9",
             "Uses\\ST M4\\__Lib_GPIO_32F4x1.emcl": "97df502f9b7250335dab2b545d9377238430292015fd9987f6e3bf60f08cdd66",
             "Uses\\ST M4\\__Lib_Conversions.emcl": "0aa2dd63016b128bd9ef2ec673e926cbe2cd29477a6b6a372a53e996af5d1e53"
           }
         },
         "debug": {
-          "binSha256": "013a5f541a36a42fc1e9b53f1db934629f1ba1493862339223128c8f7876e034",
-          "flashBytes": 7253,
-          "staticRamBytes": 1120,
-          "observations": 127,
+          "binSha256": "824abeb920bad178bb5fcf2cb24beeaa2b6c4b1a23de1398ff9a359f655d98d8",
+          "flashBytes": 8669,
+          "staticRamBytes": 1264,
+          "observations": 163,
           "execution": {
-            "executedInstructions": 15430,
+            "executedInstructions": 16636,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
-              "write1": 1194,
-              "write4": 1393,
+              "write1": 1356,
+              "write4": 1429,
               "read4": 1538,
-              "write2": 323,
-              "read2": 644,
+              "write2": 359,
+              "read2": 716,
               "read1": 91
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
@@ -808,16 +844,16 @@
           }
         },
         "release": {
-          "binSha256": "18240a73743b5f9e9679ba217c1542a69bdfa2c792fbc4a301c1cd9a041eebed",
-          "flashBytes": 6053,
-          "staticRamBytes": 1108,
-          "observations": 127,
+          "binSha256": "453ce46408cec033311e93a26f758af3fc5161fe52c51ed15d2d42608c52d272",
+          "flashBytes": 7037,
+          "staticRamBytes": 1252,
+          "observations": 163,
           "execution": {
-            "executedInstructions": 13226,
+            "executedInstructions": 14288,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
-              "write1": 1182,
-              "write4": 1212,
+              "write1": 1344,
+              "write4": 1248,
               "read4": 1142,
               "write2": 40,
               "read1": 91,
@@ -831,12 +867,12 @@
       },
       "imported": {
         "native": {
-          "binSha256": "345fe7bb43f8fc129ffa21e4a2ebd1db55c400d935b253a98f3c82b663fc84a9",
-          "flashBytes": 2736,
-          "staticRamBytes": 602,
-          "observations": 127,
+          "binSha256": "79c4472863e18537eea5dc6e4fc8612e84a509d44a78b9e86b54647f9f25bd55",
+          "flashBytes": 3744,
+          "staticRamBytes": 746,
+          "observations": 163,
           "execution": {
-            "executedInstructions": 4694,
+            "executedInstructions": 5324,
             "note": "Counts include startup, not a speed benchmark.",
             "observedStackBytes": 24
           },
@@ -848,25 +884,25 @@
             "Uses\\ST M4\\__Lib_MathDouble.emcl": "037a11d7ccb450eadca79beca77b1b4b9cf8899a88d160a9d6722ec368142619",
             "Uses\\ST M4\\__Lib_Delays.emcl": "5dbc84da2de0010046d84877d572e29c4c7f881505564bc88e26a4e67acf428c",
             "Uses\\ST M4\\__Lib_System_4XX.emcl": "7ec3c160a1c57dc3dd136eeb1b12e11080def7b0af985ed2ac433a96d4556b22",
-            "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "7243c15c13788d1d753d0cd48bc622fe0d32a22f9351f6f46fc03584d7d78f35",
+            "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "a0205cbc1d35d5cc4ad2300f3ad57b0210709bcfc2c91316ecfb4ed722a9d590",
             "Uses\\ST M4\\__Lib_GPIO_32F4x1.emcl": "97df502f9b7250335dab2b545d9377238430292015fd9987f6e3bf60f08cdd66",
             "Uses\\ST M4\\__Lib_Conversions.emcl": "0aa2dd63016b128bd9ef2ec673e926cbe2cd29477a6b6a372a53e996af5d1e53"
           }
         },
         "debug": {
-          "binSha256": "2ef1fd747fa69e809b15d8223910be47ed863f86ebc82f8ff3a0ad91e4fb9ea1",
-          "flashBytes": 7261,
-          "staticRamBytes": 1128,
-          "observations": 127,
+          "binSha256": "3c7d5f31903ad0c55e7ab4da3edcb30e84bf1871722d06a83b4601de705dd3ac",
+          "flashBytes": 8677,
+          "staticRamBytes": 1272,
+          "observations": 163,
           "execution": {
-            "executedInstructions": 15486,
+            "executedInstructions": 16692,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
-              "write1": 1202,
-              "write4": 1393,
+              "write1": 1364,
+              "write4": 1429,
               "read4": 1538,
-              "write2": 323,
-              "read2": 644,
+              "write2": 359,
+              "read2": 716,
               "read1": 91
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
@@ -875,16 +911,16 @@
           }
         },
         "release": {
-          "binSha256": "2f174fe2a9545ebb05a63f459cb320c58e377a48b9ab689b2c54f50d85793097",
-          "flashBytes": 6061,
-          "staticRamBytes": 1116,
-          "observations": 127,
+          "binSha256": "d1f04a0119fb6661d48cdae5e83419487b90322f5b81369dd86ad3eb4fc0146f",
+          "flashBytes": 7045,
+          "staticRamBytes": 1260,
+          "observations": 163,
           "execution": {
-            "executedInstructions": 13282,
+            "executedInstructions": 14344,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
-              "write1": 1190,
-              "write4": 1212,
+              "write1": 1352,
+              "write4": 1248,
               "read4": 1142,
               "write2": 40,
               "read1": 91,
@@ -898,12 +934,12 @@
       },
       "private": {
         "native": {
-          "binSha256": "f3eb4cc5f5331241ef50704beda21c538df015bb4e4bbf09b7a48db2a154c542",
-          "flashBytes": 2864,
-          "staticRamBytes": 1116,
-          "observations": 127,
+          "binSha256": "9eb86af175d3a468a98a3d301a6606d2fac1fe63ef950feb14eea55d64bf2a2b",
+          "flashBytes": 3872,
+          "staticRamBytes": 1404,
+          "observations": 163,
           "execution": {
-            "executedInstructions": 9163,
+            "executedInstructions": 11053,
             "note": "Counts include startup, not a speed benchmark.",
             "observedStackBytes": 32
           },
@@ -915,25 +951,25 @@
             "Uses\\ST M4\\__Lib_MathDouble.emcl": "037a11d7ccb450eadca79beca77b1b4b9cf8899a88d160a9d6722ec368142619",
             "Uses\\ST M4\\__Lib_Delays.emcl": "5dbc84da2de0010046d84877d572e29c4c7f881505564bc88e26a4e67acf428c",
             "Uses\\ST M4\\__Lib_System_4XX.emcl": "7ec3c160a1c57dc3dd136eeb1b12e11080def7b0af985ed2ac433a96d4556b22",
-            "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "826bf3d756aca82b2248e88e89c45e0cbb9e9dc35bfc15c3320d870d7885b4ab",
+            "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "9be443c5074d0ff7da4eae8716de33ad21a087728879045bb436c1c483d431a4",
             "Uses\\ST M4\\__Lib_GPIO_32F4x1.emcl": "97df502f9b7250335dab2b545d9377238430292015fd9987f6e3bf60f08cdd66",
             "Uses\\ST M4\\__Lib_Conversions.emcl": "0aa2dd63016b128bd9ef2ec673e926cbe2cd29477a6b6a372a53e996af5d1e53"
           }
         },
         "debug": {
-          "binSha256": "65ec544e8736395df5e4d3e58d4227591d04b35762e86ec25f44f8e6f3886769",
-          "flashBytes": 7409,
-          "staticRamBytes": 1644,
-          "observations": 127,
+          "binSha256": "750a165b590329d4aa14ecf6fd8a1e17cc6a54ed0b77d633cbeec5fe283478b7",
+          "flashBytes": 8829,
+          "staticRamBytes": 1932,
+          "observations": 163,
           "execution": {
-            "executedInstructions": 21898,
+            "executedInstructions": 24904,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
-              "write1": 1718,
-              "write4": 1904,
-              "read4": 2048,
-              "write2": 578,
-              "read2": 1281,
+              "write1": 2024,
+              "write4": 2084,
+              "read4": 2192,
+              "write2": 686,
+              "read2": 1533,
               "read1": 91
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
@@ -942,19 +978,19 @@
           }
         },
         "release": {
-          "binSha256": "4b32a37e43ab0b1bd1cf9cc1bc879ec5bb51d59343d20352205172626910ce44",
-          "flashBytes": 6769,
-          "staticRamBytes": 1640,
-          "observations": 127,
+          "binSha256": "fceed197df9a02a4f57c73ba9d3ca2d9f45241639138ff14e598804a09f85b8c",
+          "flashBytes": 8021,
+          "staticRamBytes": 1928,
+          "observations": 163,
           "execution": {
-            "executedInstructions": 19540,
+            "executedInstructions": 21971,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
-              "write1": 1714,
-              "write4": 1492,
-              "read4": 1570,
-              "write2": 311,
-              "read2": 632,
+              "write1": 2020,
+              "write4": 1564,
+              "read4": 1606,
+              "write2": 347,
+              "read2": 704,
               "read1": 91
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
@@ -967,12 +1003,12 @@
     "STM32F401RE": {
       "program": {
         "native": {
-          "binSha256": "432b35b12d16e6daf097515ffbc623c6191cba3ced458f7bb12f0f47bf15b76f",
-          "flashBytes": 2736,
-          "staticRamBytes": 602,
-          "observations": 127,
+          "binSha256": "152493493b694431fd03a101b68c522f0ad53fc5a4df2ea42dbea7f7af7aa6ed",
+          "flashBytes": 3744,
+          "staticRamBytes": 746,
+          "observations": 163,
           "execution": {
-            "executedInstructions": 4694,
+            "executedInstructions": 5324,
             "note": "Counts include startup, not a speed benchmark.",
             "observedStackBytes": 24
           },
@@ -984,25 +1020,25 @@
             "Uses\\ST M4\\__Lib_MathDouble.emcl": "037a11d7ccb450eadca79beca77b1b4b9cf8899a88d160a9d6722ec368142619",
             "Uses\\ST M4\\__Lib_Delays.emcl": "508c95fd5731a511bea63504600ab6562e7c487d426c6ee54c944372452909f3",
             "Uses\\ST M4\\__Lib_System_4XX.emcl": "7ec3c160a1c57dc3dd136eeb1b12e11080def7b0af985ed2ac433a96d4556b22",
-            "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "a25ef9c77c50ed0f179413b1810b3e2ecb224e1ff616eeafe10717a1b2cbf1a0",
+            "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "832f0e0bb19fe2470fa66586fdf7831f52c445e348d8c0886696af33f1c1c72e",
             "Uses\\ST M4\\__Lib_GPIO_32F4x1.emcl": "97df502f9b7250335dab2b545d9377238430292015fd9987f6e3bf60f08cdd66",
             "Uses\\ST M4\\__Lib_Conversions.emcl": "0aa2dd63016b128bd9ef2ec673e926cbe2cd29477a6b6a372a53e996af5d1e53"
           }
         },
         "debug": {
-          "binSha256": "a95cc6089554a20aee2bc1e81c30f2e96f8d7b3f258de5334c8fa13a32c8f22b",
-          "flashBytes": 7253,
-          "staticRamBytes": 1120,
-          "observations": 127,
+          "binSha256": "f460b3dd3703e25b7f68b195066d0813bcba168faeb36437e60da939ea2d4193",
+          "flashBytes": 8669,
+          "staticRamBytes": 1264,
+          "observations": 163,
           "execution": {
-            "executedInstructions": 15430,
+            "executedInstructions": 16636,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
-              "write1": 1194,
-              "write4": 1393,
+              "write1": 1356,
+              "write4": 1429,
               "read4": 1538,
-              "write2": 323,
-              "read2": 644,
+              "write2": 359,
+              "read2": 716,
               "read1": 91
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
@@ -1011,16 +1047,16 @@
           }
         },
         "release": {
-          "binSha256": "ae2dae678c19ccd090056bfbb08e31bf9e2d391d0972a3d9fcda11db41badee0",
-          "flashBytes": 6053,
-          "staticRamBytes": 1108,
-          "observations": 127,
+          "binSha256": "ec298cb5971bba1af34a09dd0fb368aa3bda0f5bab5f1b2b44d590e7c7a008e3",
+          "flashBytes": 7037,
+          "staticRamBytes": 1252,
+          "observations": 163,
           "execution": {
-            "executedInstructions": 13226,
+            "executedInstructions": 14288,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
-              "write1": 1182,
-              "write4": 1212,
+              "write1": 1344,
+              "write4": 1248,
               "read4": 1142,
               "write2": 40,
               "read1": 91,
@@ -1034,12 +1070,12 @@
       },
       "imported": {
         "native": {
-          "binSha256": "432b35b12d16e6daf097515ffbc623c6191cba3ced458f7bb12f0f47bf15b76f",
-          "flashBytes": 2736,
-          "staticRamBytes": 602,
-          "observations": 127,
+          "binSha256": "152493493b694431fd03a101b68c522f0ad53fc5a4df2ea42dbea7f7af7aa6ed",
+          "flashBytes": 3744,
+          "staticRamBytes": 746,
+          "observations": 163,
           "execution": {
-            "executedInstructions": 4694,
+            "executedInstructions": 5324,
             "note": "Counts include startup, not a speed benchmark.",
             "observedStackBytes": 24
           },
@@ -1051,25 +1087,25 @@
             "Uses\\ST M4\\__Lib_MathDouble.emcl": "037a11d7ccb450eadca79beca77b1b4b9cf8899a88d160a9d6722ec368142619",
             "Uses\\ST M4\\__Lib_Delays.emcl": "3b4a0af806d806df213655f5f62402ec0984a94f95f3aeb03a6ce976b79118c4",
             "Uses\\ST M4\\__Lib_System_4XX.emcl": "7ec3c160a1c57dc3dd136eeb1b12e11080def7b0af985ed2ac433a96d4556b22",
-            "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "f7f2eb690ce30c64070a859754425bc4926f0ee5c445a9a13742c9596c3eddfd",
+            "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "1f14205ab0e77d9e43680c158e15b82a3c97133e8d463d4a1d2a34748452eed2",
             "Uses\\ST M4\\__Lib_GPIO_32F4x1.emcl": "97df502f9b7250335dab2b545d9377238430292015fd9987f6e3bf60f08cdd66",
             "Uses\\ST M4\\__Lib_Conversions.emcl": "0aa2dd63016b128bd9ef2ec673e926cbe2cd29477a6b6a372a53e996af5d1e53"
           }
         },
         "debug": {
-          "binSha256": "a43c98ddc94b94d083b491fd42ede670b76a96f0f7141b051963d1e4c49b3a4b",
-          "flashBytes": 7261,
-          "staticRamBytes": 1128,
-          "observations": 127,
+          "binSha256": "6142a508b57b2f3731510a31f3e8065459397f40e1e5500080dbe412d3374056",
+          "flashBytes": 8677,
+          "staticRamBytes": 1272,
+          "observations": 163,
           "execution": {
-            "executedInstructions": 15486,
+            "executedInstructions": 16692,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
-              "write1": 1202,
-              "write4": 1393,
+              "write1": 1364,
+              "write4": 1429,
               "read4": 1538,
-              "write2": 323,
-              "read2": 644,
+              "write2": 359,
+              "read2": 716,
               "read1": 91
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
@@ -1078,16 +1114,16 @@
           }
         },
         "release": {
-          "binSha256": "bfc062e69f1153dd0617e8180e202064603946353497ed56ddae55816b85e6a2",
-          "flashBytes": 6061,
-          "staticRamBytes": 1116,
-          "observations": 127,
+          "binSha256": "57af613f18c4a540979d95dc048785975b450e1321529bf9b628d544208a182a",
+          "flashBytes": 7045,
+          "staticRamBytes": 1260,
+          "observations": 163,
           "execution": {
-            "executedInstructions": 13282,
+            "executedInstructions": 14344,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
-              "write1": 1190,
-              "write4": 1212,
+              "write1": 1352,
+              "write4": 1248,
               "read4": 1142,
               "write2": 40,
               "read1": 91,
@@ -1101,12 +1137,12 @@
       },
       "private": {
         "native": {
-          "binSha256": "bcc267be41ce66737f541461d7714aeb9249e078e8f8fda9b33b0c38f9a2c9bf",
-          "flashBytes": 2864,
-          "staticRamBytes": 1116,
-          "observations": 127,
+          "binSha256": "d484486f5f749e2e270dc3a6eaf0c7f540b0d26f2553a4bec7d7191788fabc96",
+          "flashBytes": 3872,
+          "staticRamBytes": 1404,
+          "observations": 163,
           "execution": {
-            "executedInstructions": 9163,
+            "executedInstructions": 11053,
             "note": "Counts include startup, not a speed benchmark.",
             "observedStackBytes": 32
           },
@@ -1118,25 +1154,25 @@
             "Uses\\ST M4\\__Lib_MathDouble.emcl": "037a11d7ccb450eadca79beca77b1b4b9cf8899a88d160a9d6722ec368142619",
             "Uses\\ST M4\\__Lib_Delays.emcl": "508c95fd5731a511bea63504600ab6562e7c487d426c6ee54c944372452909f3",
             "Uses\\ST M4\\__Lib_System_4XX.emcl": "7ec3c160a1c57dc3dd136eeb1b12e11080def7b0af985ed2ac433a96d4556b22",
-            "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "dfb1de7b41e707f35fdb362e3f41fedccf7ff2698699153abade6af98cccff63",
+            "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "278b460474aa3437874686b857720a042db7b309be71edbfd4f5abc7918e2f55",
             "Uses\\ST M4\\__Lib_GPIO_32F4x1.emcl": "97df502f9b7250335dab2b545d9377238430292015fd9987f6e3bf60f08cdd66",
             "Uses\\ST M4\\__Lib_Conversions.emcl": "0aa2dd63016b128bd9ef2ec673e926cbe2cd29477a6b6a372a53e996af5d1e53"
           }
         },
         "debug": {
-          "binSha256": "607bb8f6a79dac159de1de2fc84749351b0a562623e3ee5ffb4b3d0e88c8579a",
-          "flashBytes": 7409,
-          "staticRamBytes": 1644,
-          "observations": 127,
+          "binSha256": "9de2a5f2e791a3d503fef42233cbca4a154730c2e37cffbda8e89b9aa736ce1c",
+          "flashBytes": 8829,
+          "staticRamBytes": 1932,
+          "observations": 163,
           "execution": {
-            "executedInstructions": 21898,
+            "executedInstructions": 24904,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
-              "write1": 1718,
-              "write4": 1904,
-              "read4": 2048,
-              "write2": 578,
-              "read2": 1281,
+              "write1": 2024,
+              "write4": 2084,
+              "read4": 2192,
+              "write2": 686,
+              "read2": 1533,
               "read1": 91
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
@@ -1145,19 +1181,19 @@
           }
         },
         "release": {
-          "binSha256": "3147c3ffbe3dcdd6829af39344871802fb81da39b726168269387044d45f3ecc",
-          "flashBytes": 6769,
-          "staticRamBytes": 1640,
-          "observations": 127,
+          "binSha256": "2a028ccc990c187760424404531a1dace9861de2375ea23ec16324ea7930b014",
+          "flashBytes": 8021,
+          "staticRamBytes": 1928,
+          "observations": 163,
           "execution": {
-            "executedInstructions": 19540,
+            "executedInstructions": 21971,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
-              "write1": 1714,
-              "write4": 1492,
-              "read4": 1570,
-              "write2": 311,
-              "read2": 632,
+              "write1": 2020,
+              "write4": 1564,
+              "read4": 1606,
+              "write2": 347,
+              "read2": 704,
               "read1": 91
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
@@ -1170,12 +1206,12 @@
     "STM32F767ZI": {
       "program": {
         "native": {
-          "binSha256": "1ca6ecb96c77e07c1fda50313b04ade9f950b864a5bfe7021edf8c2f69f1bea8",
-          "flashBytes": 2848,
-          "staticRamBytes": 602,
-          "observations": 127,
+          "binSha256": "cf1067b8cdf022e2628002533c8661bcf06e03fdb180e124511bd44e3baa9e87",
+          "flashBytes": 3856,
+          "staticRamBytes": 746,
+          "observations": 163,
           "execution": {
-            "executedInstructions": 4699,
+            "executedInstructions": 5329,
             "note": "Counts include startup, not a speed benchmark.",
             "observedStackBytes": 24
           },
@@ -1187,25 +1223,25 @@
             "Uses\\ST M7\\__Lib_MathDouble.emcl": "fcdd5d8c866647b92161ee22dcd31ecf251675aff23c0facd13219674aae5671",
             "Uses\\ST M7\\__Lib_Delays.emcl": "208a367b3cc74857f3b2c2208ebd5835b1dd7124c87792cc056cc49874cfff35",
             "Uses\\ST M7\\__Lib_System_F7xx.emcl": "38dbb7d66bfbfbc061630aaf56d01dfb7d5b423ea2765283fd73bf385e1abe3a",
-            "Uses\\ST M7\\__Lib_GPIO_32F76x_77x_Defs.emcl": "0499ec954cbe709234906af6cc59e19df7801b94c70430da9263fad684dd5a2c",
+            "Uses\\ST M7\\__Lib_GPIO_32F76x_77x_Defs.emcl": "2358d4f655a4d1df773916135f12468924087f883af2b16c740e92136a6ae2ac",
             "Uses\\ST M7\\__Lib_GPIO_32F7xx.emcl": "3ea3d70620a21288aa1870630298e983633a93ce9ccd6730d75e061593eb2069",
             "Uses\\ST M7\\__Lib_Conversions.emcl": "73d19170ca64623d2c06db54a01920cd546687add79da5e49b3594ba87759269"
           }
         },
         "debug": {
-          "binSha256": "ba11e3fba3779cacc5747a3064511d8dc03775c96a2e179d3d02dd6340b34ed6",
-          "flashBytes": 7353,
-          "staticRamBytes": 1120,
-          "observations": 127,
+          "binSha256": "510b4cec83da0e152dd2d91f25a07382ccedaa37dceb6d8849ea330e2d5d0159",
+          "flashBytes": 8769,
+          "staticRamBytes": 1264,
+          "observations": 163,
           "execution": {
-            "executedInstructions": 15430,
+            "executedInstructions": 16636,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
-              "write1": 1194,
-              "write4": 1393,
+              "write1": 1356,
+              "write4": 1429,
               "read4": 1538,
-              "write2": 323,
-              "read2": 644,
+              "write2": 359,
+              "read2": 716,
               "read1": 91
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
@@ -1214,16 +1250,16 @@
           }
         },
         "release": {
-          "binSha256": "e2301d6b84eaba27b45d3a8d4820260d83cdecfa0669b5520707d3d9c8af7cca",
-          "flashBytes": 6153,
-          "staticRamBytes": 1108,
-          "observations": 127,
+          "binSha256": "8f094523e9a83a2fb345d87eb94b872eb0894573565d402d74383c5e2c5a13f3",
+          "flashBytes": 7137,
+          "staticRamBytes": 1252,
+          "observations": 163,
           "execution": {
-            "executedInstructions": 13226,
+            "executedInstructions": 14288,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
-              "write1": 1182,
-              "write4": 1212,
+              "write1": 1344,
+              "write4": 1248,
               "read4": 1142,
               "write2": 40,
               "read1": 91,
@@ -1237,12 +1273,12 @@
       },
       "imported": {
         "native": {
-          "binSha256": "1ca6ecb96c77e07c1fda50313b04ade9f950b864a5bfe7021edf8c2f69f1bea8",
-          "flashBytes": 2848,
-          "staticRamBytes": 602,
-          "observations": 127,
+          "binSha256": "cf1067b8cdf022e2628002533c8661bcf06e03fdb180e124511bd44e3baa9e87",
+          "flashBytes": 3856,
+          "staticRamBytes": 746,
+          "observations": 163,
           "execution": {
-            "executedInstructions": 4699,
+            "executedInstructions": 5329,
             "note": "Counts include startup, not a speed benchmark.",
             "observedStackBytes": 24
           },
@@ -1254,25 +1290,25 @@
             "Uses\\ST M7\\__Lib_MathDouble.emcl": "fcdd5d8c866647b92161ee22dcd31ecf251675aff23c0facd13219674aae5671",
             "Uses\\ST M7\\__Lib_Delays.emcl": "3b2f4ce5dce819cbd434ca306bef152edf89778f43e012277be84a3d8c232228",
             "Uses\\ST M7\\__Lib_System_F7xx.emcl": "38dbb7d66bfbfbc061630aaf56d01dfb7d5b423ea2765283fd73bf385e1abe3a",
-            "Uses\\ST M7\\__Lib_GPIO_32F76x_77x_Defs.emcl": "6e1fbb7d663f85cbeb74e9a80c8f58d9275956bafb35631374ffae8fab205c36",
+            "Uses\\ST M7\\__Lib_GPIO_32F76x_77x_Defs.emcl": "7ae87ba69629ef44e6397dd124d3f5a91bde9264addea786f3b9025af3cd04a5",
             "Uses\\ST M7\\__Lib_GPIO_32F7xx.emcl": "3ea3d70620a21288aa1870630298e983633a93ce9ccd6730d75e061593eb2069",
             "Uses\\ST M7\\__Lib_Conversions.emcl": "73d19170ca64623d2c06db54a01920cd546687add79da5e49b3594ba87759269"
           }
         },
         "debug": {
-          "binSha256": "be610d796389f682825593e127b519f3ed416f7a587a7f9c9c032a8213c51d63",
-          "flashBytes": 7361,
-          "staticRamBytes": 1128,
-          "observations": 127,
+          "binSha256": "322c52fe5a819080aab6be3ce69f3f912d188c4e35f47109f539f37fa817fedb",
+          "flashBytes": 8777,
+          "staticRamBytes": 1272,
+          "observations": 163,
           "execution": {
-            "executedInstructions": 15486,
+            "executedInstructions": 16692,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
-              "write1": 1202,
-              "write4": 1393,
+              "write1": 1364,
+              "write4": 1429,
               "read4": 1538,
-              "write2": 323,
-              "read2": 644,
+              "write2": 359,
+              "read2": 716,
               "read1": 91
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
@@ -1281,16 +1317,16 @@
           }
         },
         "release": {
-          "binSha256": "ea9cee6e65921f0b40d2658eaf348e79dbd7b095e129bd8988df418967e236eb",
-          "flashBytes": 6161,
-          "staticRamBytes": 1116,
-          "observations": 127,
+          "binSha256": "35ef6fb5f357247384f301187f54efd4bdb469c6ed00cf4c87a744cc570c99fa",
+          "flashBytes": 7145,
+          "staticRamBytes": 1260,
+          "observations": 163,
           "execution": {
-            "executedInstructions": 13282,
+            "executedInstructions": 14344,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
-              "write1": 1190,
-              "write4": 1212,
+              "write1": 1352,
+              "write4": 1248,
               "read4": 1142,
               "write2": 40,
               "read1": 91,
@@ -1304,12 +1340,12 @@
       },
       "private": {
         "native": {
-          "binSha256": "30f84046dd8657c9c9d1e2f843146fa69355c971e468e30b5bca33a6f270545e",
-          "flashBytes": 2976,
-          "staticRamBytes": 1116,
-          "observations": 127,
+          "binSha256": "2056dc7653fce119ec03cdb43f39e5d30e9402027fd2bf4bcc4f8a090a6bb633",
+          "flashBytes": 3984,
+          "staticRamBytes": 1404,
+          "observations": 163,
           "execution": {
-            "executedInstructions": 9168,
+            "executedInstructions": 11058,
             "note": "Counts include startup, not a speed benchmark.",
             "observedStackBytes": 32
           },
@@ -1321,25 +1357,25 @@
             "Uses\\ST M7\\__Lib_MathDouble.emcl": "fcdd5d8c866647b92161ee22dcd31ecf251675aff23c0facd13219674aae5671",
             "Uses\\ST M7\\__Lib_Delays.emcl": "208a367b3cc74857f3b2c2208ebd5835b1dd7124c87792cc056cc49874cfff35",
             "Uses\\ST M7\\__Lib_System_F7xx.emcl": "38dbb7d66bfbfbc061630aaf56d01dfb7d5b423ea2765283fd73bf385e1abe3a",
-            "Uses\\ST M7\\__Lib_GPIO_32F76x_77x_Defs.emcl": "148a7ccd0cbbfd9ec246f5f6d1dbccd82c6064af341d40e47001c5f2586ed765",
+            "Uses\\ST M7\\__Lib_GPIO_32F76x_77x_Defs.emcl": "05b514716a350b19e635f85f7f5e98cd4d812eb69c5ad3ff7c66c48bd4165c93",
             "Uses\\ST M7\\__Lib_GPIO_32F7xx.emcl": "3ea3d70620a21288aa1870630298e983633a93ce9ccd6730d75e061593eb2069",
             "Uses\\ST M7\\__Lib_Conversions.emcl": "73d19170ca64623d2c06db54a01920cd546687add79da5e49b3594ba87759269"
           }
         },
         "debug": {
-          "binSha256": "d84cc4603f5a6ca8982afa0077e3c13e06c3801a64780e754e7d657604b23aa3",
-          "flashBytes": 7509,
-          "staticRamBytes": 1644,
-          "observations": 127,
+          "binSha256": "84343b69eda915124fe91c26288f81e58911970f7ef01f550892954c550dd21a",
+          "flashBytes": 8929,
+          "staticRamBytes": 1932,
+          "observations": 163,
           "execution": {
-            "executedInstructions": 21898,
+            "executedInstructions": 24904,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
-              "write1": 1718,
-              "write4": 1904,
-              "read4": 2048,
-              "write2": 578,
-              "read2": 1281,
+              "write1": 2024,
+              "write4": 2084,
+              "read4": 2192,
+              "write2": 686,
+              "read2": 1533,
               "read1": 91
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
@@ -1348,19 +1384,19 @@
           }
         },
         "release": {
-          "binSha256": "458dde840ad59b1c7ee98bf1edfc3be6f25fae63b30e1373d053e16526237468",
-          "flashBytes": 6869,
-          "staticRamBytes": 1640,
-          "observations": 127,
+          "binSha256": "ae17fcb6ce2c7d84c2729cb5d98894e78b8250df9006c877fb7001ee28b68fba",
+          "flashBytes": 8121,
+          "staticRamBytes": 1928,
+          "observations": 163,
           "execution": {
-            "executedInstructions": 19540,
+            "executedInstructions": 21971,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
-              "write1": 1714,
-              "write4": 1492,
-              "read4": 1570,
-              "write2": 311,
-              "read2": 632,
+              "write1": 2020,
+              "write4": 1564,
+              "read4": 1606,
+              "write2": 347,
+              "read2": 704,
               "read1": 91
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
@@ -1373,12 +1409,12 @@
     "STM32H743VI": {
       "program": {
         "native": {
-          "binSha256": "36e78e46b82d778851b585a5ee8aa8b5cb83396f2c16da015bc206826a0b99b4",
-          "flashBytes": 3008,
-          "staticRamBytes": 602,
-          "observations": 127,
+          "binSha256": "d52651be48b1d0c98815f666e12a8d0763031acea6d8659240312249b87f6719",
+          "flashBytes": 4016,
+          "staticRamBytes": 746,
+          "observations": 163,
           "execution": {
-            "executedInstructions": 4699,
+            "executedInstructions": 5329,
             "note": "Counts include startup, not a speed benchmark.",
             "observedStackBytes": 24
           },
@@ -1390,25 +1426,25 @@
             "Uses\\ST M7\\__Lib_MathDouble.emcl": "fcdd5d8c866647b92161ee22dcd31ecf251675aff23c0facd13219674aae5671",
             "Uses\\ST M7\\__Lib_Delays.emcl": "0e28cade94c66b8ae6304a43a59b90dc3d8409513f8405e1e80058771f75c8a7",
             "Uses\\ST M7\\__Lib_System_H7xx.emcl": "29a798f8432f6ab27bf67e61a82d443c7a480d8f90388fe9f3a11e8e61d212fa",
-            "Uses\\ST M7\\__Lib_GPIO_32H7xx_Defs.emcl": "3c73219fce34a3f6b86386cfa8492704c8ac7705c0f30109ec0e3beb703d106c",
+            "Uses\\ST M7\\__Lib_GPIO_32H7xx_Defs.emcl": "2ca3f066ec60e1a5d37529de687c1c5b5f5567421343d74f4257647b94bc31ef",
             "Uses\\ST M7\\__Lib_GPIO_32H7xx.emcl": "68733aa3176043d7e03d4160eedb733f35114d5642149a1a48589de4cd3d56d4",
             "Uses\\ST M7\\__Lib_Conversions.emcl": "73d19170ca64623d2c06db54a01920cd546687add79da5e49b3594ba87759269"
           }
         },
         "debug": {
-          "binSha256": "0317e5dfd70af35cc70f89b0d3302057803e7e4ffc1af892c3bbea1de3ea1690",
-          "flashBytes": 7513,
-          "staticRamBytes": 1120,
-          "observations": 127,
+          "binSha256": "a0e4e6e8ee9269d77e71b04c04651161ba6c3b0b00f66e036b20fff5ada77334",
+          "flashBytes": 8929,
+          "staticRamBytes": 1264,
+          "observations": 163,
           "execution": {
-            "executedInstructions": 15430,
+            "executedInstructions": 16636,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
-              "write1": 1194,
-              "write4": 1393,
+              "write1": 1356,
+              "write4": 1429,
               "read4": 1538,
-              "write2": 323,
-              "read2": 644,
+              "write2": 359,
+              "read2": 716,
               "read1": 91
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
@@ -1417,16 +1453,16 @@
           }
         },
         "release": {
-          "binSha256": "ba8f7660eb8a380e0000bf1856178f1cfaf31367c61b7ff92dcf4a0f96a85648",
-          "flashBytes": 6313,
-          "staticRamBytes": 1108,
-          "observations": 127,
+          "binSha256": "121cd52625181acfefc14fbc04622fcff21013a277fd74b0edcf474d498580b2",
+          "flashBytes": 7297,
+          "staticRamBytes": 1252,
+          "observations": 163,
           "execution": {
-            "executedInstructions": 13226,
+            "executedInstructions": 14288,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
-              "write1": 1182,
-              "write4": 1212,
+              "write1": 1344,
+              "write4": 1248,
               "read4": 1142,
               "write2": 40,
               "read1": 91,
@@ -1440,12 +1476,12 @@
       },
       "imported": {
         "native": {
-          "binSha256": "36e78e46b82d778851b585a5ee8aa8b5cb83396f2c16da015bc206826a0b99b4",
-          "flashBytes": 3008,
-          "staticRamBytes": 602,
-          "observations": 127,
+          "binSha256": "d52651be48b1d0c98815f666e12a8d0763031acea6d8659240312249b87f6719",
+          "flashBytes": 4016,
+          "staticRamBytes": 746,
+          "observations": 163,
           "execution": {
-            "executedInstructions": 4699,
+            "executedInstructions": 5329,
             "note": "Counts include startup, not a speed benchmark.",
             "observedStackBytes": 24
           },
@@ -1457,25 +1493,25 @@
             "Uses\\ST M7\\__Lib_MathDouble.emcl": "fcdd5d8c866647b92161ee22dcd31ecf251675aff23c0facd13219674aae5671",
             "Uses\\ST M7\\__Lib_Delays.emcl": "0e28cade94c66b8ae6304a43a59b90dc3d8409513f8405e1e80058771f75c8a7",
             "Uses\\ST M7\\__Lib_System_H7xx.emcl": "29a798f8432f6ab27bf67e61a82d443c7a480d8f90388fe9f3a11e8e61d212fa",
-            "Uses\\ST M7\\__Lib_GPIO_32H7xx_Defs.emcl": "d8165375ef968cc4246ab3f43d1f2b2caf3392e7d0baaa476e691c5ac1fd11eb",
+            "Uses\\ST M7\\__Lib_GPIO_32H7xx_Defs.emcl": "fdbe4c9370b79326722947f839c483274e14cff9581852f6510ed68af6305b6e",
             "Uses\\ST M7\\__Lib_GPIO_32H7xx.emcl": "68733aa3176043d7e03d4160eedb733f35114d5642149a1a48589de4cd3d56d4",
             "Uses\\ST M7\\__Lib_Conversions.emcl": "73d19170ca64623d2c06db54a01920cd546687add79da5e49b3594ba87759269"
           }
         },
         "debug": {
-          "binSha256": "9dd4882fc85c1d895438b55b53995f0358a18f885f74dee1be350f16c01fe01e",
-          "flashBytes": 7521,
-          "staticRamBytes": 1128,
-          "observations": 127,
+          "binSha256": "be7d150d0016611ed1413b42dd8992b6da8dc69590ba2afdf11d86fff7f92ffa",
+          "flashBytes": 8937,
+          "staticRamBytes": 1272,
+          "observations": 163,
           "execution": {
-            "executedInstructions": 15486,
+            "executedInstructions": 16692,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
-              "write1": 1202,
-              "write4": 1393,
+              "write1": 1364,
+              "write4": 1429,
               "read4": 1538,
-              "write2": 323,
-              "read2": 644,
+              "write2": 359,
+              "read2": 716,
               "read1": 91
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
@@ -1484,16 +1520,16 @@
           }
         },
         "release": {
-          "binSha256": "3b341cbb5267a559f77047d13820c39242cdfbb6cba5cfc341bf4cf68cb3f0e3",
-          "flashBytes": 6321,
-          "staticRamBytes": 1116,
-          "observations": 127,
+          "binSha256": "fdcd392fac8368f3f89eafa4480950685c6ffeb42038f29132a9bcea252cab0a",
+          "flashBytes": 7305,
+          "staticRamBytes": 1260,
+          "observations": 163,
           "execution": {
-            "executedInstructions": 13282,
+            "executedInstructions": 14344,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
-              "write1": 1190,
-              "write4": 1212,
+              "write1": 1352,
+              "write4": 1248,
               "read4": 1142,
               "write2": 40,
               "read1": 91,
@@ -1507,12 +1543,12 @@
       },
       "private": {
         "native": {
-          "binSha256": "603036a37be8ac19c6199eb9c8ebd0fe2afce0dafcaf43ca8c65d0edf30e70a1",
-          "flashBytes": 3136,
-          "staticRamBytes": 1116,
-          "observations": 127,
+          "binSha256": "77a96a49f9f61e1ea253ad60790627ad1cf4ed7c32a906e1bfd5ce43031a997a",
+          "flashBytes": 4144,
+          "staticRamBytes": 1404,
+          "observations": 163,
           "execution": {
-            "executedInstructions": 9168,
+            "executedInstructions": 11058,
             "note": "Counts include startup, not a speed benchmark.",
             "observedStackBytes": 32
           },
@@ -1524,25 +1560,25 @@
             "Uses\\ST M7\\__Lib_MathDouble.emcl": "fcdd5d8c866647b92161ee22dcd31ecf251675aff23c0facd13219674aae5671",
             "Uses\\ST M7\\__Lib_Delays.emcl": "0e28cade94c66b8ae6304a43a59b90dc3d8409513f8405e1e80058771f75c8a7",
             "Uses\\ST M7\\__Lib_System_H7xx.emcl": "29a798f8432f6ab27bf67e61a82d443c7a480d8f90388fe9f3a11e8e61d212fa",
-            "Uses\\ST M7\\__Lib_GPIO_32H7xx_Defs.emcl": "c496a93c527e09cf6c4ffa29ccc16b01fe87d53c8999588234b1f9c35b059a4c",
+            "Uses\\ST M7\\__Lib_GPIO_32H7xx_Defs.emcl": "0f30624e6dcfd509c58074567294ab166dae4a3926b9cd5700f11b3c049bed64",
             "Uses\\ST M7\\__Lib_GPIO_32H7xx.emcl": "68733aa3176043d7e03d4160eedb733f35114d5642149a1a48589de4cd3d56d4",
             "Uses\\ST M7\\__Lib_Conversions.emcl": "73d19170ca64623d2c06db54a01920cd546687add79da5e49b3594ba87759269"
           }
         },
         "debug": {
-          "binSha256": "5a0f7ec6a2a1045c03f6631e7955544b766f005d9f57cfeff24769e2d9e923a1",
-          "flashBytes": 7669,
-          "staticRamBytes": 1644,
-          "observations": 127,
+          "binSha256": "7c3ec80f036eea1720af29d708f6adbdbeeb9422004890c94454bd796353c190",
+          "flashBytes": 9089,
+          "staticRamBytes": 1932,
+          "observations": 163,
           "execution": {
-            "executedInstructions": 21898,
+            "executedInstructions": 24904,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
-              "write1": 1718,
-              "write4": 1904,
-              "read4": 2048,
-              "write2": 578,
-              "read2": 1281,
+              "write1": 2024,
+              "write4": 2084,
+              "read4": 2192,
+              "write2": 686,
+              "read2": 1533,
               "read1": 91
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
@@ -1551,19 +1587,19 @@
           }
         },
         "release": {
-          "binSha256": "c530e7cb38eca50d38e620c46406aab2bb7b336223dbddf9c8eba82ea9176904",
-          "flashBytes": 7029,
-          "staticRamBytes": 1640,
-          "observations": 127,
+          "binSha256": "74e4d7901325cd1c57eded8fdef5de724d8131c65313ff47cf6b27a5bf526f52",
+          "flashBytes": 8281,
+          "staticRamBytes": 1928,
+          "observations": 163,
           "execution": {
-            "executedInstructions": 19540,
+            "executedInstructions": 21971,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
-              "write1": 1714,
-              "write4": 1492,
-              "read4": 1570,
-              "write2": 311,
-              "read2": 632,
+              "write1": 2020,
+              "write4": 1564,
+              "read4": 1606,
+              "write2": 347,
+              "read2": 704,
               "read1": 91
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
@@ -1575,16 +1611,18 @@
     }
   },
   "inputHashes": {
-    "AliasProbe.mpas": "3a5b8f8b4955c9a38558a513f5a2dd174551642127bd814bbd4a6b1f078946f6",
+    "AliasProbe.mpas": "2a0aa2de86a1daf261abb33a163c01a993831243080bc00d05138b6efbf7505e",
     "AliasTypes.mpas": "3f1df2b3d6a56f5acf5792ce29d7f436a33dd2e399628cd8f266f37ae03ce2e8",
-    "ImportedAliasProbe.mpas": "70da503a2cf00ee5242b85cad7d8cd71d30b159578544b3a8f20be220676acf1",
-    "PrivateAliases.mpas": "0ae820795f4cfdb321bdc36baec963febf641260e1a09b398586a4ea064d7180",
-    "PrivateAliasProbe.mpas": "3147cdd8e3663dc24eea31e6ee5d18d6ade43adea4965643995107c55db2ab3d"
+    "ImportedAliasProbe.mpas": "9757f126eec79a442f164a0566c2f963e7cfc2b7f76cd4e5a359e43b3d6b2bc8",
+    "PrivateAliases.mpas": "e6587c5959f1356a041115e3cb55f8dad4fd1037866377517846f1255f541b58",
+    "PrivateAliasProbe.mpas": "cdb5efd63be52466f255016b9f462824bdf159cea48bb6e1983f61c4ce63d4e5"
   },
   "sourceHashes": {
-    "tests/run_scoped_aliases.py": "71ed481247663220eb6d16db2ec9a75df910b8c84e561ca9820d522a1bf7fcdd",
+    "tests/run_scoped_aliases.py": "c34d63b310b9183f57b26d1583c50b3ef11147bf22c7b17a936ca76a5466b08f",
     "compat/scoped_aliases.py": "43ad07611720184d6c411844d09781f1534989d4fe380590990ad62e32f373b0",
-    "compat/frontend.py": "379c0f4275fa2beaeca87db05772cce9c6270f3e994585441ca35f1335e22968",
+    "compat/record_members.py": "0fa272e0574bcac231da337f7fb5615612fc6bb91d8575f0c2aa17e3ca8892a7",
+    "compat/records.py": "6ccf90768b6bb9cf8bb3e7e3f656beed9bafe2731235fa6b96e9e7cd51d763cf",
+    "compat/frontend.py": "015f3483bf5f5d8eb8c65d73544cc4f556974ae44034c2fae5c723cd8feff2ec",
     "compat/callback_project.py": "e89d765575f8767c64b4b0b5b7aff960d5dcfc02b9c1ae598a48c3960b6359be",
     "compat/runtime/MikroTypes.pas": "58f71c9d82f52f1928157d69d5f9f693b8c2ee46347326e44870ce48e875161f",
     "tests/run_record_layout.py": "85342917c218b258c745790fafba04a87f56d8154b9e5b35e3b22b3599b84f49",

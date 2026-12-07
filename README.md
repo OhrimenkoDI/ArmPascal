@@ -324,6 +324,11 @@ Char-буферов и строковых const. Проверены типы/ё�
 следующий отказ — FloatToStr на192. [Семантика и проверки](docs/SIGNED_HEX.md).
 
 `python tests/run_scoped_aliases.py`: явный Single=Real с прямой видимостью uses,
-SmallInt=integer и запись tRecBuf из Dev1585. 54 сборки, 6 858 совпадений ARM;
-общий набор144 теста. Следующий отказ Dev1585 — обычное поле b0 на156.
+SmallInt=integer и запись tRecBuf из Dev1585. 54 сборки, 8 802 совпадения ARM;
+все35полей записи проверены, обе версии Dev1585 проходят преобразование.
 [Области видимости и границы проверки](docs/SCOPED_ALIASES.md).
+
+`python tests/run_record_members.py`: настоящие RecBufToBuffer и CalCRC из
+Dev1585 с моделью UART. 36 сборок, 42 660 совпадений: пакет, CRC, буфер и запись.
+Общий набор147 тестов; frontend76/231модулей. Полный F401 ещё не собирается.
+[Поля bN, границы проверки и измерения](docs/RECORD_MEMBERS.md).

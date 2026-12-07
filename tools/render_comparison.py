@@ -750,9 +750,9 @@ def main():
             assert digest==hashlib.sha256((ROOT/name).read_bytes()).hexdigest(), 'Scoped alias report is stale: '+name
         lines += ['', '## Явные псевдонимы типов из Dev1585', '',
                   'Single = Real и SmallInt = integer: 4/2 байта; tRecBuf — 72 байта.',
-                  '54 сборки (program, публичный и приватный unit на шести CPU), 6 858 совпадений.',
-                  'Проверены 17 смещений/размеров полей, все байты записи и вычисления/VAR-вызовы.',
-                  'Поля b0…b17 сохраняются нулевыми: их прямой доступ пока блокирует MP003.',
+                  '54 сборки (program, публичный и приватный unit на шести CPU), 8 802 совпадения.',
+                  'Проверены 35 смещений/размеров полей, все байты записи и вычисления/VAR-вызовы.',
+                  'Поля b0…b17 теперь записываются напрямую; запрет скалярного .bN сохранён.',
                   'Ниже размеры целых тестовых образов со startup и сбором результатов.', '',
                   '| CPU / форма | Native Flash | Release Flash | Native RAM | Release RAM |',
                   '|---|---:|---:|---:|---:|']
@@ -760,9 +760,28 @@ def main():
             for form,row in forms.items():
                 n=row['native'];r=row['release']
                 lines.append(f"| {name} / {form} | {n['flashBytes']} | {r['flashBytes']} | {n['staticRamBytes']} | {r['staticRamBytes']} |")
-        lines += ['', 'В Dev1585 следующий отказ теперь RecBuf.b0 на строке 156; полного F401 нет.',
+        lines += ['', 'Обе версии Dev1585 теперь преобразуются; полного F401 пока нет.',
                   'Данные: [scoped-alias-tests.json](scoped-alias-tests.json).',
                   'Области видимости и ограничения: [SCOPED_ALIASES.md](../docs/SCOPED_ALIASES.md).']
+    if (ROOT/'reports/record-member-tests.json').exists():
+        packets=read('record-member-tests.json')
+        for name,digest in packets['sourceHashes'].items():
+            assert digest==hashlib.sha256((ROOT/name).read_bytes()).hexdigest(), 'Record member report is stale: '+name
+        lines += ['', '## Настоящий пакет Dev1585: RecBufToBuffer и CalCRC', '',
+                  'Исполняемые токены обеих процедур сохранены. UART заменён моделью захвата;',
+                  'датчики представлены тестовыми переменными исходных типов.',
+                  '36 сборок, 42 660 совпадений: 64-байтовый пакет с XOR, буфер/хвост, запись и счётчики.',
+                  'Числа ниже включают startup и тестовую обвязку; это не аппаратное время.', '',
+                  '| CPU / форма | Native Flash | Release Flash | Native RAM | Release RAM | Native / Release инструкции |',
+                  '|---|---:|---:|---:|---:|---:|']
+        for name,forms in packets['targets'].items():
+            for form,row in forms.items():
+                n=row['native'];r=row['release']
+                lines.append(f"| {name} / {form} | {n['flashBytes']} | {r['flashBytes']} | {n['staticRamBytes']} | {r['staticRamBytes']} | {n['execution']['executedInstructions']} / {r['execution']['executedInstructions']} |")
+        lines += ['', 'Обычные поля bN распознаны по типу записи; биты регистров остаются неподдержанными.',
+                  'Frontend принимает 76/231 модулей, GozStend — 5/12; это не сборка всего F401.',
+                  'Данные: [record-member-tests.json](record-member-tests.json).',
+                  'Методика: [RECORD_MEMBERS.md](../docs/RECORD_MEMBERS.md).']
     lines+=['','## Воспроизведение и исходные данные','',
             '```bat',
             'python tools\\build_test_emulator.py',
@@ -802,6 +821,11 @@ def main():
             'python tests\\run_local_lifetimes.py',
             'python tests\\run_string_constants.py',
             'python tests\\run_string_imports.py',
+            'python tests\\run_char_calls.py',
+            'python tests\\run_byte_constants.py',
+            'python tests\\run_signed_hex.py',
+            'python tests\\run_scoped_aliases.py',
+            'python tests\\run_record_members.py',
             'python tools\\render_comparison.py',
             '```','',
             '- [Все CPU, размеры и вычислительные измерения](target-comparison.json)',

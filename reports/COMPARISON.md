@@ -2,8 +2,8 @@
 
 **Промежуточный проверенный результат. Разработка совместимости продолжается.**
 
-Обновлено: 2026-12-07T09:33:40+00:00.
-Git на момент формирования: `8712af0994fd275996d4720e36e720a775bf7342`.
+Обновлено: 2026-12-07T09:46:22+00:00.
+Git на момент формирования: `6692d8a86a2f9c8064c5e63b62a1eb4648e84cdd`.
 
 Проверены вычислительные пробы на шести CPU. Восемь старых проектов сохранены
 в побайтовых копиях; их полная совместимость пока не достигнута. Ни один
@@ -152,7 +152,7 @@ mikroPascal не поддерживает этот же Object Pascal приме
 |---|---|---:|---|
 | Aero15t / Aero15t.mppar | STM32F767ZI | 13 / 36 | Не достигнута |
 | ServoEEPROM / ServoEEPROM.mppar | STM32F401CC | 3 / 8 | Не достигнута |
-| GozStend / F401.mppar | STM32F401RC | 3 / 12 | Не достигнута |
+| GozStend / F401.mppar | STM32F401RC | 5 / 12 | Не достигнута |
 | GOZ-Shuttle / G3D.mppar | STM32F767ZI | 8 / 31 | Не достигнута |
 | GOZ-Window / GOZWindow.mppar | STM32F767ZI | 6 / 25 | Не достигнута |
 | GOZ-Window / MyProject.mppar | STM32F401RE | 2 / 5 | Не достигнута |
@@ -796,35 +796,62 @@ uHX711 теперь проходит пять HEX-вызовов; следующ
 ## Явные псевдонимы типов из Dev1585
 
 Single = Real и SmallInt = integer: 4/2 байта; tRecBuf — 72 байта.
-54 сборки (program, публичный и приватный unit на шести CPU), 6 858 совпадений.
-Проверены 17 смещений/размеров полей, все байты записи и вычисления/VAR-вызовы.
-Поля b0…b17 сохраняются нулевыми: их прямой доступ пока блокирует MP003.
+54 сборки (program, публичный и приватный unit на шести CPU), 8 802 совпадения.
+Проверены 35 смещений/размеров полей, все байты записи и вычисления/VAR-вызовы.
+Поля b0…b17 теперь записываются напрямую; запрет скалярного .bN сохранён.
 Ниже размеры целых тестовых образов со startup и сбором результатов.
 
 | CPU / форма | Native Flash | Release Flash | Native RAM | Release RAM |
 |---|---:|---:|---:|---:|
-| STM32G030F6 / program | 2832 | 7449 | 602 | 1112 |
-| STM32G030F6 / imported | 2832 | 7457 | 602 | 1120 |
-| STM32G030F6 / private | 2944 | 8265 | 1116 | 1644 |
-| STM32F401CC / program | 2736 | 6053 | 602 | 1108 |
-| STM32F401CC / imported | 2736 | 6061 | 602 | 1116 |
-| STM32F401CC / private | 2864 | 6769 | 1116 | 1640 |
-| STM32F401RC / program | 2736 | 6053 | 602 | 1108 |
-| STM32F401RC / imported | 2736 | 6061 | 602 | 1116 |
-| STM32F401RC / private | 2864 | 6769 | 1116 | 1640 |
-| STM32F401RE / program | 2736 | 6053 | 602 | 1108 |
-| STM32F401RE / imported | 2736 | 6061 | 602 | 1116 |
-| STM32F401RE / private | 2864 | 6769 | 1116 | 1640 |
-| STM32F767ZI / program | 2848 | 6153 | 602 | 1108 |
-| STM32F767ZI / imported | 2848 | 6161 | 602 | 1116 |
-| STM32F767ZI / private | 2976 | 6869 | 1116 | 1640 |
-| STM32H743VI / program | 3008 | 6313 | 602 | 1108 |
-| STM32H743VI / imported | 3008 | 6321 | 602 | 1116 |
-| STM32H743VI / private | 3136 | 7029 | 1116 | 1640 |
+| STM32G030F6 / program | 3840 | 8257 | 746 | 1256 |
+| STM32G030F6 / imported | 3840 | 8265 | 746 | 1264 |
+| STM32G030F6 / private | 3952 | 9453 | 1404 | 1932 |
+| STM32F401CC / program | 3744 | 7037 | 746 | 1252 |
+| STM32F401CC / imported | 3744 | 7045 | 746 | 1260 |
+| STM32F401CC / private | 3872 | 8021 | 1404 | 1928 |
+| STM32F401RC / program | 3744 | 7037 | 746 | 1252 |
+| STM32F401RC / imported | 3744 | 7045 | 746 | 1260 |
+| STM32F401RC / private | 3872 | 8021 | 1404 | 1928 |
+| STM32F401RE / program | 3744 | 7037 | 746 | 1252 |
+| STM32F401RE / imported | 3744 | 7045 | 746 | 1260 |
+| STM32F401RE / private | 3872 | 8021 | 1404 | 1928 |
+| STM32F767ZI / program | 3856 | 7137 | 746 | 1252 |
+| STM32F767ZI / imported | 3856 | 7145 | 746 | 1260 |
+| STM32F767ZI / private | 3984 | 8121 | 1404 | 1928 |
+| STM32H743VI / program | 4016 | 7297 | 746 | 1252 |
+| STM32H743VI / imported | 4016 | 7305 | 746 | 1260 |
+| STM32H743VI / private | 4144 | 8281 | 1404 | 1928 |
 
-В Dev1585 следующий отказ теперь RecBuf.b0 на строке 156; полного F401 нет.
+Обе версии Dev1585 теперь преобразуются; полного F401 пока нет.
 Данные: [scoped-alias-tests.json](scoped-alias-tests.json).
 Области видимости и ограничения: [SCOPED_ALIASES.md](../docs/SCOPED_ALIASES.md).
+
+## Настоящий пакет Dev1585: RecBufToBuffer и CalCRC
+
+Исполняемые токены обеих процедур сохранены. UART заменён моделью захвата;
+датчики представлены тестовыми переменными исходных типов.
+36 сборок, 42 660 совпадений: 64-байтовый пакет с XOR, буфер/хвост, запись и счётчики.
+Числа ниже включают startup и тестовую обвязку; это не аппаратное время.
+
+| CPU / форма | Native Flash | Release Flash | Native RAM | Release RAM | Native / Release инструкции |
+|---|---:|---:|---:|---:|---:|
+| STM32G030F6 / program | 4432 | 9437 | 5192 | 5960 | 69385 / 72312 |
+| STM32G030F6 / unit | 4448 | 10109 | 5192 | 5976 | 69387 / 95883 |
+| STM32F401CC / program | 4528 | 7137 | 5192 | 5700 | 60806 / 61753 |
+| STM32F401CC / unit | 4544 | 7661 | 5192 | 5716 | 60809 / 78008 |
+| STM32F401RC / program | 4528 | 7137 | 5192 | 5700 | 60806 / 61753 |
+| STM32F401RC / unit | 4544 | 7661 | 5192 | 5716 | 60809 / 78008 |
+| STM32F401RE / program | 4528 | 7137 | 5192 | 5700 | 60806 / 61753 |
+| STM32F401RE / unit | 4544 | 7661 | 5192 | 5716 | 60809 / 78008 |
+| STM32F767ZI / program | 4624 | 7237 | 5192 | 5700 | 60811 / 61753 |
+| STM32F767ZI / unit | 4656 | 7761 | 5192 | 5716 | 60814 / 78008 |
+| STM32H743VI / program | 4784 | 7397 | 5192 | 5700 | 60811 / 61753 |
+| STM32H743VI / unit | 4816 | 7921 | 5192 | 5716 | 60814 / 78008 |
+
+Обычные поля bN распознаны по типу записи; биты регистров остаются неподдержанными.
+Frontend принимает 76/231 модулей, GozStend — 5/12; это не сборка всего F401.
+Данные: [record-member-tests.json](record-member-tests.json).
+Методика: [RECORD_MEMBERS.md](../docs/RECORD_MEMBERS.md).
 
 ## Воспроизведение и исходные данные
 
@@ -866,6 +893,11 @@ python tests\investigate_with.py
 python tests\run_local_lifetimes.py
 python tests\run_string_constants.py
 python tests\run_string_imports.py
+python tests\run_char_calls.py
+python tests\run_byte_constants.py
+python tests\run_signed_hex.py
+python tests\run_scoped_aliases.py
+python tests\run_record_members.py
 python tools\render_comparison.py
 ```
 

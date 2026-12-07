@@ -131,7 +131,7 @@ DIRECT_FUNCTIONS = {'lo': 'MikroLo32', 'hi': 'MikroHi32',
                     'memcpy': 'MikroMemcpy'}
 
 
-def findings(tokens, allowed_literals=(), allowed_identifiers=()):
+def findings(tokens, allowed_literals=(), allowed_identifiers=(), allowed_members=()):
     result = []
     significant = [t for t in tokens if t.kind not in ('space', 'comment')]
     for i, t in enumerate(significant):
@@ -141,7 +141,7 @@ def findings(tokens, allowed_literals=(), allowed_identifiers=()):
             result.append((t, code, message))
         elif t.kind == 'directive':
             result.append((t, 'MP011', 'Compiler directives need an explicit import policy'))
-        elif t.kind == 'id' and re.fullmatch(r'b\d+', key) and i and significant[i-1].text == '.':
+        elif t.kind == 'id' and re.fullmatch(r'b\d+', key) and i and significant[i-1].text == '.' and t.start not in allowed_members:
             result.append((t, 'MP003', 'Register bit-field access is not implemented'))
         elif (t.kind == 'literal' or t.text == '#') and t.start not in allowed_literals:
             result.append((t, 'MP001', 'Literal/character encoding semantics are not implemented'))
@@ -174,7 +174,9 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     if array_types:type_declarations+='type '+' '.join(array_types[n] for n in sorted(array_types))+' '
     from .scoped_aliases import allowed_single
     alias_starts = allowed_single(sig, path, project_string_storage)
-    issues = findings(tokens, literal_starts, alias_starts)
+    from .record_members import allowed_members
+    member_starts = allowed_members(sig, path, project_string_storage)
+    issues = findings(tokens, literal_starts, alias_starts, member_starts)
     if issues:
         t, code, message = issues[0]
         raise CompatibilityError(path, t, code, message)

@@ -31,9 +31,6 @@ def prepare():
     raw=bytearray(size)
     body+=['Bytes:=@Packet;I:=0;while I<SizeOf(Packet)do begin Bytes^:=0;Inc(Bytes);Inc(I);end;']
     for n,(name,kind,position,width) in enumerate(fields):
-        # Existing .bN guard rejects ordinary fields too; retain their exact
-        # declarations/padding but leave bytes zero, and record this limitation.
-        if re.fullmatch(r'b\d+',name):continue
         value=n+0.5 if kind=='Single' else -100-n if kind=='SmallInt' else n+1
         fmt={'Single':'f','SmallInt':'h','byte':'B'}[kind]
         raw[position:position+width]=struct.pack('<'+fmt,value)
@@ -71,9 +68,9 @@ def prepare():
 
 def main():
     paths,expected,fields=prepare()
-    tracked=['tests/run_scoped_aliases.py','compat/scoped_aliases.py','compat/frontend.py','compat/callback_project.py','compat/runtime/MikroTypes.pas','tests/run_record_layout.py','tests/run_record_strings.py']
+    tracked=['tests/run_scoped_aliases.py','compat/scoped_aliases.py','compat/record_members.py','compat/records.py','compat/frontend.py','compat/callback_project.py','compat/runtime/MikroTypes.pas','tests/run_record_layout.py','tests/run_record_strings.py']
     report={'status':'running','hardwareTested':False,'emulator':engine_info(),'legacySha256':LEGACY_SHA,
-        'limitation':'Exact record declarations retained; b0..b17 remain zero because ordinary .bN field access is still rejected as MP003. Other field offsets/sizes and all 72 raw bytes are checked.',
+        'scope':'All 35 record fields including b0..b17 are written; offsets/sizes and all 72 raw bytes checked.',
         'expected':expected,'fields':fields,'targets':{},'inputHashes':{p.name:native.sizes.sha(p) for p in paths.values()},
         'sourceHashes':{p:native.sizes.sha(ROOT/p) for p in tracked}}
     try:
