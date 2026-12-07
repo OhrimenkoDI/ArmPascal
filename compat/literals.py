@@ -1,7 +1,7 @@
 """Bounded constant-only legacy string expressions; no Char type conversion."""
 
 
-def constant_string(tokens):
+def constant_string(tokens, *, allow_single_code=False):
     values=[]
     part_count=0
     i=0
@@ -29,6 +29,6 @@ def constant_string(tokens):
         if tokens[i].text!='+' or i+1==len(tokens):
             raise ValueError('Constant string parts require a plus separator')
         i+=1
-    if not part_count or (part_count==1 and tokens[0].kind!='literal'):
+    if not part_count or (part_count==1 and tokens[0].kind!='literal' and not allow_single_code):
         raise ValueError('A single character code is not a legacy whole-string assignment')
     return ''.join(values)

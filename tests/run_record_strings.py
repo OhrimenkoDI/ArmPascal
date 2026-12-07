@@ -6,8 +6,8 @@ from arm_emulator import execute_target
 from emulator_version import engine_info
 from compat.targets import TARGETS
 import apc
-from unicorn import Uc, UC_ARCH_ARM, UC_MODE_THUMB, UC_MODE_MCLASS, UC_HOOK_MEM_WRITE, UC_PROT_READ, UC_PROT_EXEC
-from unicorn.arm_const import UC_ARM_REG_SP, UC_ARM_REG_XPSR
+from unicorn import Uc, UC_ARCH_ARM, UC_MODE_THUMB, UC_MODE_MCLASS, UC_HOOK_MEM_WRITE, UC_HOOK_CODE, UC_PROT_READ, UC_PROT_EXEC
+from unicorn.arm_const import UC_ARM_REG_SP, UC_ARM_REG_XPSR, UC_ARM_REG_PC
 
 ROOT = native.ROOT
 WORK = ROOT/'build/record-string-tests'
@@ -15,7 +15,7 @@ MARKER = 0x600D0024
 COUNT = 24
 
 
-def native_values(out, built, target, compiler, name, count, marker):
+def native_values(out, built, target, compiler, name, count, marker, *, include_stats=False):
     config = native.machine(target, compiler)
     cpu = Uc(UC_ARCH_ARM, UC_MODE_THUMB | UC_MODE_MCLASS)
     cpu.ctl_set_cpu_model(config['cpuModel'])
@@ -27,6 +27,13 @@ def native_values(out, built, target, compiler, name, count, marker):
     sp, reset = struct.unpack('<II', data[:8])
     cpu.reg_write(UC_ARM_REG_SP, sp)
     cpu.reg_write(UC_ARM_REG_XPSR, 1 << 24)
+    stats={'executedInstructions':0,'minimumSp':sp,
+           'note':'Counts include startup, not a speed benchmark.'}
+    if include_stats:
+        def code(uc,addr,size,user):
+            stats['executedInstructions']+=1
+            stats['minimumSp']=min(stats['minimumSp'],uc.reg_read(UC_ARM_REG_SP))
+        cpu.hook_add(UC_HOOK_CODE,code)
     address = next(s['address'] for s in built['symbols'] if s['name'] == '_Results')
     done = []
     def hook(uc, access, addr, size, value, user):
@@ -34,9 +41,16 @@ def native_values(out, built, target, compiler, name, count, marker):
             done.append(True)
             uc.emu_stop()
     cpu.hook_add(UC_HOOK_MEM_WRITE, hook)
-    cpu.emu_start(reset, 0, count=2000000)
+    try:cpu.emu_start(reset, 0, count=2000000)
+    except Exception as exc:
+        pc=cpu.reg_read(UC_ARM_REG_PC)
+        nearby=sorted(((s['address'],s['name']) for s in built['symbols'] if s['address']<=pc),reverse=True)[:3]
+        partial=list(struct.unpack('<'+str(count)+'I',cpu.mem_read(address,count*4)))
+        raise RuntimeError(f'{target.name}/{name}: {exc}; PC={pc:#x}; nearby={nearby}; partialResults={partial}') from exc
     assert done, (target.name, name, 'native probe did not finish')
-    return list(struct.unpack('<'+str(count)+'I', cpu.mem_read(address, count*4)))
+    values=list(struct.unpack('<'+str(count)+'I', cpu.mem_read(address, count*4)))
+    stats['observedStackBytes']=sp-stats.pop('minimumSp')
+    return (values,stats) if include_stats else values
 
 
 def main():

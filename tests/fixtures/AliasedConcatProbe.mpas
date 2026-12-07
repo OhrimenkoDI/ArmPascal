@@ -1,0 +1,13 @@
+program AliasedConcatProbe;
+var Results:array[0..2]of dword;
+    TextValue:string[64];
+procedure JoinAlias(var Dest,FirstText,SecondText:string);
+begin Dest:=FirstText+SecondText; end;
+begin
+  TextValue:='AB';
+  Results[0]:=123;
+  JoinAlias(TextValue,TextValue,TextValue);
+  Results[1]:=Length(TextValue);
+  Results[2]:=0x600D0034;
+  while True do;
+end.

@@ -150,8 +150,8 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     sig = [t for t in tokens if t.kind not in ('space', 'comment')]
     from .strings import lower_strings
     for t in sig:
-        if t.kind == 'id' and t.text.lower().startswith('__apcstring'):
-            raise CompatibilityError(path, t, 'MP015', 'Identifier prefix is reserved for generated string parameter types')
+        if t.kind == 'id' and t.text.lower().startswith(('__apcstring','__apcconcat')):
+            raise CompatibilityError(path, t, 'MP015', 'Identifier prefix is reserved for generated string support')
     string_edits, literal_starts, fixed_types = lower_strings(sig, path, project_routines, project_strings, project_string_types, project_records)
     type_declarations = ('type ' + ' '.join(f'__APCString{n} = array[0..{n}] of System.Byte;' for n in sorted(fixed_types)) + ' ') if fixed_types else ''
     issues = findings(tokens, literal_starts)

@@ -10,7 +10,54 @@ procedure MikroLongWordToHex(Value: LongWord; var Dest: array of Byte);
 function MikroStringLength(const Source: array of Byte): LongWord;
 function MikroStringLastIndex(const Source: array of Byte): LongWord;
 
+type TMikroConcatPart = record
+  Data: PByte;
+  Count: LongWord;
+end;
+function __APCConcatSource(const Source: array of Byte): TMikroConcatPart;
+function __APCConcatLiteral(Data: PChar; Count: LongWord): TMikroConcatPart;
+procedure __APCConcat(var Dest: array of Byte; const Parts: array of TMikroConcatPart);
+
 implementation
+
+function __APCConcatSource(const Source: array of Byte): TMikroConcatPart;
+begin
+  Result.Count := MikroStringLength(Source);
+  Result.Data := @Source[0];
+end;
+
+function __APCConcatLiteral(Data: PChar; Count: LongWord): TMikroConcatPart;
+begin
+  { Generated calls pass ASCII string constants, never transient expressions. }
+  Result.Data := PByte(Data);
+  Result.Count := Count;
+end;
+
+procedure __APCConcat(var Dest: array of Byte; const Parts: array of TMikroConcatPart);
+var
+  Buffer: array[0..255] of Byte;
+  Total, Offset, i, j: SizeInt;
+begin
+  Total := 0;
+  for i := 0 to High(Parts) do begin
+    if Parts[i].Count > LongWord(255-Total) then Halt(201);
+    Total := Total + SizeInt(Parts[i].Count);
+  end;
+  if Total >= Length(Dest) then Halt(201);
+  Offset := 0;
+  for i := 0 to High(Parts) do begin
+    j := 0;
+    while j < SizeInt(Parts[i].Count) do begin
+      Buffer[Offset] := Parts[i].Data[j];
+      Inc(Offset);
+      Inc(j);
+    end;
+  end;
+  Buffer[Total] := 0;
+  { Finish all reads before any destination store: direct self-concatenation
+    and equal/overlapping buffers cannot corrupt a later input. No heap. }
+  for i := 0 to Total do Dest[i] := Buffer[i];
+end;
 
 function MikroStringLastIndex(const Source: array of Byte): LongWord;
 begin

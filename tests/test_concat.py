@@ -1,0 +1,37 @@
+import unittest
+from compat.frontend import translate,CompatibilityError,original_location
+
+
+class VariableConcatTests(unittest.TestCase):
+    def test_typed_parts_self_reference_and_maps(self):
+        source="program P; var s,t:string[8]; begin s:=s {a}+ '-' {b}+t+#13+#10; MissingName:=0; end."
+        result,mapping=translate(source)
+        self.assertIn('__APCConcat(s,[__APCConcatSource(s)',result)
+        self.assertIn('__APCConcatLiteral(#45,1)',result)
+        self.assertIn('__APCConcatSource(t)',result)
+        self.assertIn('__APCConcatLiteral(#13,1)',result)
+        self.assertIn('{a}',result);self.assertIn('{b}',result)
+        self.assertEqual(original_location(mapping,1,result.index('MissingName')+1),
+                         (1,source.index('MissingName')+1))
+
+    def test_fields_fixed_inputs_and_open_destination(self):
+        source="program P; type T=record s:string[8]; end; var a:T; input:string[8]; begin a.s:=a.s+input; end."
+        self.assertIn('__APCConcat(a.s,[__APCConcatSource(a.s),',translate(source)[0])
+        source='program P; procedure F(var d:string; var s:string[8]); begin d:=s+s; end; begin end.'
+        self.assertIn('__APCConcat(d,[__APCConcatSource(s),__APCConcatSource(s)])',translate(source)[0])
+
+    def test_unsafe_or_complex_inputs_are_rejected(self):
+        for expression in ['t+unknown','t+Length(t)','t+(t)','t+t[0]',"t+#0", "t+'can''t'",'+'.join(['t']*17)]:
+            with self.subTest(expression=expression),self.assertRaisesRegex(CompatibilityError,'MP016'):
+                translate('program P; var s,t:string[8]; begin s:='+expression+'; end.')
+        for source in [
+            'program P; var s:string[300]; begin s:=s+s; end.',
+            'program P; procedure F(var s,t:string); begin s:=t+t; end; begin end.',
+            "program P; var s:string[2];t:string[8]; begin s:=t+'long';end.",
+        ]:
+            with self.subTest(source=source),self.assertRaisesRegex(CompatibilityError,'MP016'):translate(source)
+        with self.assertRaisesRegex(CompatibilityError,'MP015'):
+            translate('program P; procedure __APCConcat; begin end; begin end.')
+
+
+if __name__=='__main__':unittest.main()
