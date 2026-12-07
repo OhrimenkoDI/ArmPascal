@@ -4,6 +4,7 @@ Only scalar assignments and IF/WHILE/UNTIL comparisons are lowered. Unhandled
 uses fail closed, including VAR/calls/addressing/loop counters. No generic MMIO.
 """
 from dataclasses import dataclass
+import re
 from .sbit_bindings import bind_local_sbits
 from .callback_project import Module
 from .scoped_aliases import declared_names
@@ -19,15 +20,21 @@ class Expr:
     origin: str | None = None
 
 
-def lower_sbits(tokens,path,target,project=None):
+def lower_sbits(tokens,path,target,project=None,record_members=()):
     from .frontend import CompatibilityError
-    if target is None:return [],set(),False
+    if target is None:return [],set(),False,False
     bindings=bind_local_sbits(tokens,path,target,project)
-    if not bindings:return [],set(),False
     keys=[t.text.lower() for t in tokens];module=Module(tokens,path)
     removed={i for b in bindings.values() for i in range(b.declaration_start,b.declaration_end+1)}
     allowed={tokens[i].start for i in removed};covered=set(removed);edits=[]
     def fail(i,message):raise CompatibilityError(path,tokens[i],'MP022',message)
+    candidates=[i for i in range(len(keys)-2) if i not in removed
+        and keys[i+1]=='.'
+        and re.fullmatch(r'b?[0-9]+',keys[i+2])
+        and tokens[i+2].start not in record_members]
+    if not bindings and not candidates:return [],set(),False,False
+    if candidates and any(k in ('with','class','object','label') for k in keys):
+        fail(candidates[0],'RAM bits in WITH/object/class/label scopes require a full scope checker')
     types={'byte':'u8','word':'u16','dword':'u32','longword':'u32','boolean':'bool','integer':'i16','longint':'i32'}
     declarations=declared_names(module);variables={}
     if module.name=='system':fail(1,'System namespace cannot be shadowed in a sbit module')
@@ -39,7 +46,9 @@ def lower_sbits(tokens,path,target,project=None):
         kind=types.get(keys[i+1]) if keys[i+2] in (';',')') else None
         for n in names:variables.setdefault(keys[n],[]).append((n,kind))
     for dep,pos in module.imports:
-        owner=next(m for m in project.modules if m.is_unit and m.name==dep)
+        owners=[m for m in getattr(project,'modules',[]) if m.is_unit and m.name==dep]
+        if len(owners)!=1:fail(pos,'Bit expressions require a unique source for each direct USES unit')
+        owner=owners[0]
         if any(owner.public(i) and owner.keys[i] in types for i in declared_names(owner)):
             fail(pos,'Imported scalar type shadows a sbit expression base type')
     def scalar(i):
@@ -50,6 +59,45 @@ def lower_sbits(tokens,path,target,project=None):
                 or i<min(n for n,_ in items)):
             fail(i,'sbit expression requires an unambiguous directly declared scalar with a supported explicit storage type')
         return items[0][1]
+    from .records import parameter_regions,record_definitions
+    regions=parameter_regions(tokens)
+    record_indices={i for d in record_definitions(tokens,{}) for i in range(d['start'],d['end']+1)}
+    ram={}
+    for i in candidates:
+        if tokens[i].kind!='id':fail(i,'RAM bit storage must be a directly named module variable')
+        kind=scalar(i)
+        if kind not in ('u8','u16','u32','i16','i32'):
+            fail(i,'RAM bits require Byte, Word, DWord/LongWord, Integer or LongInt storage')
+        if i and keys[i-1] in ('.','@','^'):
+            fail(i,'Qualified/addressed RAM bit access is not supported')
+        for n,_ in variables[keys[i]]:
+            region=next((r for r in regions if r[0]<=n<r[1]),None)
+            section=next((keys[j] for j in range(n-1,-1,-1)
+                if keys[j] in ('var','const','type','begin','end','implementation','procedure','function','operator')),None)
+            if n in record_indices or region is not None or section!='var':
+                fail(i,'RAM bits require directly declared stored variables; parameter bit semantics need separate verification')
+            boundary=module.boundary if module.is_unit and not module.public(n) else 0
+            if not module.public(n) and any(k in ('procedure','function','operator','begin') for k in keys[boundary:n]):
+                fail(i,'Local/late RAM bit storage requires separate byte-access and scope verification')
+        for j in range(len(keys)-1):
+            if keys[j:j+2]==['=','(']:
+                end=next((k for k in range(j+2,len(keys)) if keys[k]==')'),len(keys))
+                if keys[i] in keys[j+2:end] or set(keys[j+2:end]) & (set(types)|{'system'}):
+                    fail(i,'Enum/aggregate names may shadow RAM bit storage or base types')
+        for dep,pos in module.imports:
+            owner=next(m for m in project.modules if m.is_unit and m.name==dep)
+            if any(owner.public(n) and owner.keys[n]==keys[i] for n in declared_names(owner)):
+                fail(i,'Imported declaration may shadow RAM bit storage')
+        width=int(kind[1:]);bit=int(keys[i+2].lstrip('b'))
+        if bit>=width:fail(i+2,'RAM bit index exceeds the declared storage width')
+        ram[i]=(tokens[i].text,width,bit)
+        allowed.add(tokens[i+2].start)
+    def ram_read(i):
+        name,width,bit=ram[i]
+        return f'APCReadRAMBit(System.LongWord(@{name}), {width}, {bit})'
+    def ram_write(i,value):
+        name,width,bit=ram[i]
+        return f'APCWriteRAMBit(System.LongWord(@{name}), {width}, {bit}, {value})'
     precedence={'=':1,'<>':1,'<':1,'>':1,'<=':1,'>=':1,
                 '+':2,'or':2,'xor':2,'and':3,'shl':3}
     def parse(first,last):
@@ -69,6 +117,8 @@ def lower_sbits(tokens,path,target,project=None):
                     return Expr('((not System.LongWord('+value.code+')) and 255)','u8',True)
                 if value.kind=='bool' and value.bits:return Expr('(not '+value.code+')','bool',True)
                 fail(i,'NOT supports a sbit, a Byte-cast sbit or a Boolean comparison only')
+            if i in ram:
+                cursor+=2;return Expr(ram_read(i),'bit',True)
             if key in bindings:
                 return Expr(bindings[key].read_expression(),'bit',True)
             if tokens[i].kind in ('number','hex'):
@@ -129,7 +179,7 @@ def lower_sbits(tokens,path,target,project=None):
             elif key in (')',']'):
                 if not stack or stack.pop()!=('(' if key==')' else '['):fail(i,'Unbalanced expression delimiters')
         fail(first,'Unterminated sbit expression')
-    def has_bits(first,last):return any(keys[j] in bindings and j not in removed for j in range(first,last))
+    def has_bits(first,last):return any(j in ram or (keys[j] in bindings and j not in removed) for j in range(first,last))
     def validate_lhs(assign):
         # Side-effect-free stored variable or a directly indexed array only.
         j=assign-1
@@ -155,10 +205,11 @@ def lower_sbits(tokens,path,target,project=None):
         if i in removed:continue
         if key==':=':
             first=i+1;last=end_expression(first)
-            write=i>0 and keys[i-1] in bindings
+            ram_lhs=i-3 if i-3 in ram else None
+            write=(i>0 and keys[i-1] in bindings) or ram_lhs is not None
             if not write and not has_bits(first,last):continue
             if write:
-                name=i-1
+                name=ram_lhs if ram_lhs is not None else i-1
                 if name==0 or keys[name-1] not in (';','begin','then','else','do','repeat',':'):
                     fail(name,'sbit cannot be a loop counter or complex assignment target')
             else:lhs=validate_lhs(i)
@@ -172,7 +223,7 @@ def lower_sbits(tokens,path,target,project=None):
             if write:
                 if value.constant is not None and value.constant not in (0,1):
                     fail(first,'Constant sbit assignments must be 0 or 1; runtime integer assignments use their low bit')
-                try:code=bindings[keys[name]].write_statement(value.code)
+                try:code=ram_write(name,value.code) if ram_lhs is not None else bindings[keys[name]].write_statement(value.code)
                 except ValueError as exc:fail(name,str(exc))
                 edits.append((tokens[name].start,tokens[last-1].end,code));covered.update(range(name,last))
             else:
@@ -184,7 +235,7 @@ def lower_sbits(tokens,path,target,project=None):
             if value.kind!='bool':fail(first,'sbit condition requires an explicit comparison')
             edits.append((tokens[first].start,tokens[last-1].end,value.code));covered.update(range(first,last))
     for i,key in enumerate(keys):
-        if key in bindings and i not in covered:fail(i,'sbit occurrence is outside verified assignment/condition expressions')
+        if (key in bindings or i in ram) and i not in covered:fail(i,'sbit occurrence is outside verified assignment/condition expressions')
     for i in sorted(removed):edits.append((tokens[i].start,tokens[i].end,''))
     # Drop VAR only when all declarations in that section disappeared.
     for i,key in enumerate(keys):
@@ -192,4 +243,4 @@ def lower_sbits(tokens,path,target,project=None):
         next_i=next((j for j in range(i+1,len(keys)) if j not in removed),None)
         if next_i is not None and keys[next_i] in ('var','type','const','procedure','function','operator','implementation','begin','end'):
             edits.append((tokens[i].start,tokens[i].end,''))
-    return edits,allowed,True
+    return edits,allowed,bool(bindings),bool(ram)

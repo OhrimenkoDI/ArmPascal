@@ -99,6 +99,9 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
     if any(mapping['requiresGPIO'] for _, _, mapping in translated):
         from compat.gpio import render_gpio_unit
         (generated/'APCGPIO.pas').write_bytes(render_gpio_unit(selected.name).encode('ascii'))
+    if any(mapping['requiresRAMBits'] for _, _, mapping in translated):
+        from compat.ram_bits import render_ram_bits_unit
+        (generated/'APCRAMBits.pas').write_bytes(render_ram_bits_unit(selected.name).encode('ascii'))
     from compat.rtl import ensure_compact_rtl
     rtl = ensure_compact_rtl(module, selected.arch) if rtl_profile == 'compact' else ROOT/'fpc-arm/source/rtl/units/arm-embedded'
     cfg = {'root': ROOT, 'name': translated[0][2]['unit'], 'source': translated[0][0],

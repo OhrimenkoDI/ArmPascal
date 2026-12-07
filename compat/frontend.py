@@ -154,7 +154,7 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     sig = [t for t in tokens if t.kind not in ('space', 'comment')]
     from .strings import lower_strings
     for t in sig:
-        if t.kind == 'id' and t.text.lower() in ('mikrolonginttohex','mikrofloattostr','apcgpio','apcreadgpiobit','apcwritegpiobit'):
+        if t.kind == 'id' and t.text.lower() in ('mikrolonginttohex','mikrofloattostr','apcgpio','apcreadgpiobit','apcwritegpiobit','apcrambits','apcreadrambit','apcwriterambit'):
             raise CompatibilityError(path, t, 'MP013', 'Identifier is reserved for generated compatibility support')
         if t.kind == 'id' and t.text.lower().startswith(('__apcstring','__apcconcat','__apcarray')):
             raise CompatibilityError(path, t, 'MP015', 'Identifier prefix is reserved for generated string support')
@@ -178,7 +178,7 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     from .record_members import allowed_members
     member_starts = allowed_members(sig, path, project_string_storage)
     from .sbits import lower_sbits
-    gpio_edits, gpio_starts, needs_gpio = lower_sbits(sig, path, target, project_string_storage)
+    gpio_edits, gpio_starts, needs_gpio, needs_ram_bits = lower_sbits(sig, path, target, project_string_storage, member_starts)
     string_edits.extend(gpio_edits)
     issues = findings(tokens, literal_starts, alias_starts | gpio_starts, member_starts | gpio_starts)
     if issues:
@@ -211,7 +211,7 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     else:
         edits = []
         anchor = sig[2].end
-    runtime_uses = 'MikroTypes, MikroCompat, MikroStrings' + (', APCGPIO' if needs_gpio else '')
+    runtime_uses = 'MikroTypes, MikroCompat, MikroStrings' + (', APCGPIO' if needs_gpio else '') + (', APCRAMBits' if needs_ram_bits else '')
     if len(sig) > pos and sig[pos].text.lower() == 'uses':
         insertion += 'uses ' + runtime_uses + ', '
         # Replace only the keyword; preserve the existing unit list and comments.
@@ -247,7 +247,7 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     append(source[old:], old, len(source))
     generated = ''.join(result)
     return generated, {'source': str(path), 'unit': sig[1].text, 'kind': sig[0].text.lower(),
-                       'spans': spans, 'original': source, 'generated': generated, 'requiresGPIO': needs_gpio}
+                       'spans': spans, 'original': source, 'generated': generated, 'requiresGPIO': needs_gpio, 'requiresRAMBits': needs_ram_bits}
 
 
 def original_location(mapping, line, column):

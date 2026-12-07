@@ -931,6 +931,23 @@ def main():
             lines += [f"| {name} | {n['flashBytes']} / {r['flashBytes']} | {n['staticRamBytes']} / {r['staticRamBytes']} | {n['execution']['instructions']} / {r['execution']['instructions']} | {n['execution']['observedStackBytes']} / {r['execution']['observedStackBytes']} |"]
         lines += ['', 'Это исполненные инструкции эмулятора, не такты или аппаратное время.',
                   'Контракт: [SBIT_SIGNED_SHIFT.md](../docs/SBIT_SIGNED_SHIFT.md). Данные: [sbit-shift-tests.json](sbit-shift-tests.json).']
+    if (ROOT/'reports/ram-bit-tests.json').exists():
+        ram=read('ram-bit-tests.json')
+        for name,digest in ram['sourceHashes'].items():
+            assert digest==hashlib.sha256((ROOT/name).read_bytes()).hexdigest(), 'RAM bit report is stale: '+name
+        assert ram['fpcSha256']==hashlib.sha256((ROOT/'fpc-arm/source/compiler/ppcrossarm.exe').read_bytes()).hexdigest()
+        lines += ['', '## Биты переменных RAM: текущий этап', '',
+                  'Byte/Word/DWord/Integer/LongInt уровня модуля, .N/.BN, чтение/запись и GPIO-взаимодействие.',
+                  '48 сравнительных ARM-образов, 12 048 значений; SRAM bit-band F401 сохранён.',
+                  '192 отрицательных исполнения и 12 отказов неподходящего CPU. Общий набор170 тестов.',
+                  'Текущая матрица75/231, GozStend5/12: два ранее пропущенных числовых селектора теперь явно отклоняются.',
+                  'uHX711 продвинулся до Boolean-условия:126. Полная программа F401 не собрана.',
+                  'Функции RAM/GPIO пока существенно дороже native; это очередной этап оптимизации.',
+                  'Локальные биты/VAR/импортированные переменные/элементы массивов не включены.',
+                  'Подробные размеры, инструкции, ширины доступа и ограничения: [RAM_BITS.md](../docs/RAM_BITS.md).',
+                  'Данные: [ram-bit-tests.json](ram-bit-tests.json).',
+                  'Native VAR Integer: чтение бита15 после записи вызывает ошибку линковки G030; это отдельный дефект.',
+                  'Исследование библиотек теперь опирается также на сохранённые [листинги проектов](../docs/LISTING_LIBRARY_NOTES.md).']
     lines+=['','## Воспроизведение и исходные данные','',
             '```bat',
             'python tools\\build_test_emulator.py',
@@ -984,6 +1001,8 @@ def main():
             'python tests\\run_sbit_bindings.py',
             'python tests\\run_sbits.py',
             'python tests\\run_sbit_shift.py',
+            'python tests\\run_ram_bits.py',
+            'python tests\\investigate_ram_parameter.py',
             'python tools\\render_comparison.py',
             '```','',
             '- [Все CPU, размеры и вычислительные измерения](target-comparison.json)',

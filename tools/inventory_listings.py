@@ -14,7 +14,7 @@ def main():
         'files':[]}
     for manifest in sorted((ROOT/'legacy-snapshots/autonomy-20261206').glob('*/corpus-manifest.json')):
         data=json.loads(manifest.read_text(encoding='utf-8'));original=Path(data['original'])
-        search=subprocess.run(['rg','--files','--hidden','-g','*.lst',str(original)],capture_output=True,encoding='utf-8',check=False)
+        search=subprocess.run(['rg','--files','--hidden','--no-ignore','-g','*.lst',str(original)],capture_output=True,encoding='utf-8',check=False)
         if search.returncode not in (0,1):raise RuntimeError(search.stderr)
         for filename in sorted(search.stdout.splitlines()):
             src=Path(filename);rel=src.relative_to(original);dest=DEST/manifest.parent.name/rel

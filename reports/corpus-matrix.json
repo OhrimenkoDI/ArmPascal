@@ -891,10 +891,10 @@
                 "MP003": 3
               },
               "frontend": "rejected",
-              "code": "MP004",
-              "line": 31,
-              "column": 24,
-              "diagnostic": "<snapshot>\\Timer\\uTiming.mpas(31,24) Error: MP004: Interrupt vector binding is not implemented"
+              "code": "MP022",
+              "line": 62,
+              "column": 3,
+              "diagnostic": "<snapshot>\\Timer\\uTiming.mpas(62,3) Error: MP022: sbit expression requires an unambiguous directly declared scalar with a supported explicit storage type"
             },
             {
               "path": "UART/uModBUS.mpas",
@@ -1292,8 +1292,8 @@
           "firstDiagnosticCounts": {
             "MP016": 14,
             "MP007": 2,
-            "MP022": 4,
-            "MP004": 2,
+            "MP022": 5,
+            "MP004": 1,
             "MP001": 1
           }
         }
@@ -1550,10 +1550,10 @@
                 "MP004": 8
               },
               "frontend": "rejected",
-              "code": "MP004",
-              "line": 96,
-              "column": 25,
-              "diagnostic": "<snapshot>\\uTim3DMA401.mpas(96,25) Error: MP004: Interrupt vector binding is not implemented"
+              "code": "MP022",
+              "line": 81,
+              "column": 8,
+              "diagnostic": "<snapshot>\\uTim3DMA401.mpas(81,8) Error: MP022: RAM bits require directly declared stored variables; parameter bit semantics need separate verification"
             },
             {
               "path": "uUSBOTGCDC401.mpas",
@@ -1613,10 +1613,9 @@
           "sourceModules": 8,
           "frontendAccepted": 3,
           "firstDiagnosticCounts": {
-            "MP022": 1,
+            "MP022": 2,
             "MP009": 1,
             "MP016": 1,
-            "MP004": 1,
             "MP018": 1
           }
         }
@@ -1815,9 +1814,11 @@
                 "includes": []
               },
               "lexicalOccurrences": {},
-              "frontend": "accepted",
-              "module": "uADXL345",
-              "kind": "unit"
+              "frontend": "rejected",
+              "code": "MP022",
+              "line": 197,
+              "column": 3,
+              "diagnostic": "<snapshot>\\uADXL345401.mpas(197,3) Error: MP022: Local/late RAM bit storage requires separate byte-access and scope verification"
             },
             {
               "path": "uADXL345Soft.mpas",
@@ -1878,9 +1879,9 @@
               },
               "frontend": "rejected",
               "code": "MP022",
-              "line": 95,
-              "column": 21,
-              "diagnostic": "<snapshot>\\uHX711.mpas(95,21) Error: MP022: Unsupported call, selector or operator in sbit expression"
+              "line": 126,
+              "column": 15,
+              "diagnostic": "<snapshot>\\uHX711.mpas(126,15) Error: MP022: Boolean combinations need a verified short-circuit evaluation policy"
             },
             {
               "path": "uTim1Ext.mpas",
@@ -1937,10 +1938,10 @@
                 "MP004": 8
               },
               "frontend": "rejected",
-              "code": "MP004",
-              "line": 96,
-              "column": 25,
-              "diagnostic": "<snapshot>\\uTim3DMA401.mpas(96,25) Error: MP004: Interrupt vector binding is not implemented"
+              "code": "MP022",
+              "line": 81,
+              "column": 8,
+              "diagnostic": "<snapshot>\\uTim3DMA401.mpas(81,8) Error: MP022: RAM bits require directly declared stored variables; parameter bit semantics need separate verification"
             },
             {
               "path": "uTimer401.mpas",
@@ -2000,10 +2001,10 @@
                 "MP003": 1
               },
               "frontend": "rejected",
-              "code": "MP004",
-              "line": 29,
-              "column": 24,
-              "diagnostic": "<snapshot>\\uTiming.mpas(29,24) Error: MP004: Interrupt vector binding is not implemented"
+              "code": "MP022",
+              "line": 63,
+              "column": 3,
+              "diagnostic": "<snapshot>\\uTiming.mpas(63,3) Error: MP022: sbit expression requires an unambiguous directly declared scalar with a supported explicit storage type"
             },
             {
               "path": "uUSART1DMA2p401.mpas",
@@ -2063,10 +2064,10 @@
             "MP006": 30
           },
           "sourceModules": 12,
-          "frontendAccepted": 6,
+          "frontendAccepted": 5,
           "firstDiagnosticCounts": {
-            "MP004": 4,
-            "MP022": 2
+            "MP004": 2,
+            "MP022": 5
           }
         }
       ],
@@ -2902,10 +2903,10 @@
                 "MP003": 3
               },
               "frontend": "rejected",
-              "code": "MP004",
-              "line": 31,
-              "column": 24,
-              "diagnostic": "<snapshot>\\Timer\\uTiming.mpas(31,24) Error: MP004: Interrupt vector binding is not implemented"
+              "code": "MP022",
+              "line": 57,
+              "column": 3,
+              "diagnostic": "<snapshot>\\Timer\\uTiming.mpas(57,3) Error: MP022: sbit expression requires an unambiguous directly declared scalar with a supported explicit storage type"
             },
             {
               "path": "UART/uUSART2DMA.mpas",
@@ -3207,8 +3208,7 @@
           "frontendAccepted": 8,
           "firstDiagnosticCounts": {
             "MP016": 16,
-            "MP022": 5,
-            "MP004": 1,
+            "MP022": 6,
             "MP001": 1
           }
         }
@@ -3845,10 +3845,10 @@
                 "MP003": 3
               },
               "frontend": "rejected",
-              "code": "MP004",
-              "line": 32,
-              "column": 24,
-              "diagnostic": "<snapshot>\\Timer\\uTiming.mpas(32,24) Error: MP004: Interrupt vector binding is not implemented"
+              "code": "MP022",
+              "line": 58,
+              "column": 3,
+              "diagnostic": "<snapshot>\\Timer\\uTiming.mpas(58,3) Error: MP022: sbit expression requires an unambiguous directly declared scalar with a supported explicit storage type"
             },
             {
               "path": "UART/uModBUS.mpas",
@@ -4253,8 +4253,8 @@
           "firstDiagnosticCounts": {
             "MP016": 10,
             "MP001": 4,
-            "MP004": 3,
-            "MP022": 1,
+            "MP004": 2,
+            "MP022": 2,
             "MP006": 1
           }
         },
@@ -5151,10 +5151,10 @@
                 "MP003": 8
               },
               "frontend": "rejected",
-              "code": "MP004",
-              "line": 51,
-              "column": 19,
-              "diagnostic": "<snapshot>\\Navi\\uDriveFunSEW.mpas(51,19) Error: MP004: Interrupt vector binding is not implemented"
+              "code": "MP022",
+              "line": 55,
+              "column": 6,
+              "diagnostic": "<snapshot>\\Navi\\uDriveFunSEW.mpas(55,6) Error: MP022: sbit expression requires an unambiguous directly declared scalar with a supported explicit storage type"
             },
             {
               "path": "Navi/uIlonModel.mpas",
@@ -5416,10 +5416,10 @@
                 "MP003": 3
               },
               "frontend": "rejected",
-              "code": "MP004",
-              "line": 32,
-              "column": 24,
-              "diagnostic": "<snapshot>\\Timer\\uTiming.mpas(32,24) Error: MP004: Interrupt vector binding is not implemented"
+              "code": "MP022",
+              "line": 58,
+              "column": 3,
+              "diagnostic": "<snapshot>\\Timer\\uTiming.mpas(58,3) Error: MP022: sbit expression requires an unambiguous directly declared scalar with a supported explicit storage type"
             },
             {
               "path": "UART/uUART5DMA.mpas",
@@ -5558,9 +5558,11 @@
                 "includes": []
               },
               "lexicalOccurrences": {},
-              "frontend": "accepted",
-              "module": "uManuale",
-              "kind": "unit"
+              "frontend": "rejected",
+              "code": "MP022",
+              "line": 47,
+              "column": 24,
+              "diagnostic": "<snapshot>\\uManuale.mpas(47,24) Error: MP022: RAM bit storage must be a directly named module variable"
             },
             {
               "path": "uPerf.mpas",
@@ -5802,12 +5804,11 @@
             "MP007": 9
           },
           "sourceModules": 35,
-          "frontendAccepted": 10,
+          "frontendAccepted": 9,
           "firstDiagnosticCounts": {
             "MP016": 17,
             "MP007": 1,
-            "MP022": 3,
-            "MP004": 2,
+            "MP022": 6,
             "MP001": 1,
             "MP006": 1
           }

@@ -2,8 +2,8 @@
 
 **Промежуточный проверенный результат. Разработка совместимости продолжается.**
 
-Обновлено: 2026-12-07T12:24:52+00:00.
-Git на момент формирования: `995f66df4508cb186458fbc62fcf7f04b20ddcb9`.
+Обновлено: 2026-12-07T12:59:48+00:00.
+Git на момент формирования: `67bfa4c4fddd062cdebf4e47a3fed30c6a5291f6`.
 
 Проверены вычислительные пробы на шести CPU. Восемь старых проектов сохранены
 в побайтовых копиях; их полная совместимость пока не достигнута. Ни один
@@ -152,11 +152,11 @@ mikroPascal не поддерживает этот же Object Pascal приме
 |---|---|---:|---|
 | Aero15t / Aero15t.mppar | STM32F767ZI | 13 / 36 | Не достигнута |
 | ServoEEPROM / ServoEEPROM.mppar | STM32F401CC | 3 / 8 | Не достигнута |
-| GozStend / F401.mppar | STM32F401RC | 6 / 12 | Не достигнута |
+| GozStend / F401.mppar | STM32F401RC | 5 / 12 | Не достигнута |
 | GOZ-Shuttle / G3D.mppar | STM32F767ZI | 8 / 31 | Не достигнута |
 | GOZ-Window / GOZWindow.mppar | STM32F767ZI | 6 / 25 | Не достигнута |
 | GOZ-Window / MyProject.mppar | STM32F401RE | 2 / 5 | Не достигнута |
-| GOZ-G2T / G2T.mppar | STM32F767ZI | 10 / 35 | Не достигнута |
+| GOZ-G2T / G2T.mppar | STM32F767ZI | 9 / 35 | Не достигнута |
 | RFGrountH743 / RFGrountH743.mppar | STM32H743VI | 9 / 20 | Не достигнута |
 | RoketPas / RoketPas.mppar | STM32H743VI | 20 / 59 | Не достигнута |
 
@@ -998,6 +998,20 @@ uHX711 теперь остановлен на state13.0:95. Размеры ни�
 Это исполненные инструкции эмулятора, не такты или аппаратное время.
 Контракт: [SBIT_SIGNED_SHIFT.md](../docs/SBIT_SIGNED_SHIFT.md). Данные: [sbit-shift-tests.json](sbit-shift-tests.json).
 
+## Биты переменных RAM: текущий этап
+
+Byte/Word/DWord/Integer/LongInt уровня модуля, .N/.BN, чтение/запись и GPIO-взаимодействие.
+48 сравнительных ARM-образов, 12 048 значений; SRAM bit-band F401 сохранён.
+192 отрицательных исполнения и 12 отказов неподходящего CPU. Общий набор170 тестов.
+Текущая матрица75/231, GozStend5/12: два ранее пропущенных числовых селектора теперь явно отклоняются.
+uHX711 продвинулся до Boolean-условия:126. Полная программа F401 не собрана.
+Функции RAM/GPIO пока существенно дороже native; это очередной этап оптимизации.
+Локальные биты/VAR/импортированные переменные/элементы массивов не включены.
+Подробные размеры, инструкции, ширины доступа и ограничения: [RAM_BITS.md](../docs/RAM_BITS.md).
+Данные: [ram-bit-tests.json](ram-bit-tests.json).
+Native VAR Integer: чтение бита15 после записи вызывает ошибку линковки G030; это отдельный дефект.
+Исследование библиотек теперь опирается также на сохранённые [листинги проектов](../docs/LISTING_LIBRARY_NOTES.md).
+
 ## Воспроизведение и исходные данные
 
 ```bat
@@ -1052,6 +1066,8 @@ python tests\run_gpio.py
 python tests\run_sbit_bindings.py
 python tests\run_sbits.py
 python tests\run_sbit_shift.py
+python tests\run_ram_bits.py
+python tests\investigate_ram_parameter.py
 python tools\render_comparison.py
 ```
 

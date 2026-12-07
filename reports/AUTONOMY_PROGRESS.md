@@ -1760,3 +1760,64 @@ Boolean short-circuit с MMIO, импортированные алиасы, iv/i
 
 Keep-awake PID2412 активен до14:00UTC/17:00МСК. Основной FPC, оригиналы,
 платы и Git remote неизменны. Staging: STM32G/tmp/sbit-shift.
+
+
+## 2026-12-07T12:59:48.370387+00:00 — RAM-биты, листинги и реестр решений
+
+Подключён перевод модульных Byte/Word/DWord/LongWord/Integer/LongInt .N/.BN.
+F401 сохраняет SRAM bit-band; G030/M7 исходную ширину RMW. APCRAMBits
+проверяет CPU/RAM-диапазон/ширину/выравнивание/индекс, Halt204 до доступа.
+Locals/VAR/импортированные переменные/элементы массивов/разыменования пока
+отклоняются MP022. Native локальный LongInt F401 использует байтовый RMW,
+поэтому не считать его автоматически равным глобальному bit-band.
+
+run_ram_bits: 48 сравнительных образов (program/unit, шесть CPU,
+native default/O5+SSA, FPC D/R), 12 048 значений, 240 GPIO-событий,
+22 320 записанных RAM-обращений, из них7 056 bit-band. Совпадают значения
+и GPIO-трасса; bit-band сравнивается по переменной/биту/действию/значению,
+исключая ширину (native STRB и FPC STR разрешены PM0214). Ширина обычных
+RAM-доступов проверена, но число scalar-операций может различаться.
+192 отрицательных ARM-образа и12 отказов неподходящего CPU прошли.
+Новый код имеет существенные накладные расходы; таблица docs/RAM_BITS.md.
+Не называть число инструкций аппаратной скоростью.
+
+Минимальная investigate_ram_parameter воспроизводит native G030 link failure
+bad argument allignment при чтении Param.15 после записи VAR Integer,
+default и O5+SSA. Укороченная запись без чтения собиралась. Это не старый
+дефект TrackFind. Основной FPC не изменён.
+
+run_compat170 + G030 D/R прошли. Повторены run_sbits, run_sbit_shift,
+run_byte_constants, run_char_calls, run_signed_hex, run_scoped_aliases,
+run_record_members, run_float_format, run_soft_rounding_control, run_strings,
+run_string_constants, run_variant_strings, run_string_imports,
+run_callback_units, run_usb_queue, verify_word_format, run_sbit_bindings.
+Старый negative record-тест запрещал любой V.b0; после появления RAM-битов
+он заменён на действительно неверный V.b32 у DWord с посторонним record.b32.
+Все36 ARM record-проб повторно прошли. WordToStr12 BIN идентичны эталону.
+
+Матрица75/231, GozStend5/12. Это уточнение: числовые селекторы в двух ранее
+frontend-accepted модулях теперь явно отвергаются: uADXL345401:197 localbit,
+GOZ-G2T/uManuale:47 array-element bit. Полных сборок этих модулей ранее не было.
+uHX711 проходит state13.0 и LongInt.23 и теперь MP022:126 Boolean-combination.
+Следующий этап — независимая проба полноты/порядка Boolean and/or с MMIO;
+F401.lst:7091 даёт реальный пример. Затем импортированные алиасы, iv/ics,
+GPIO/USART/DMA и связывание полного F401. Lo/Hi LHS ADXL тоже ещё не проверен.
+
+По запросу пользователя сохранены22 LST восьми проектов,94 446 715 байт,
+с SHA в legacy-snapshots/listings-20261207. Первые8 были сохранены коммитом
+67bfa4c; затем включён --no-ignore, найдены F401/ServoEEPROM и вариантыRoket.
+Оригиналы только читались/копировались. Закрытые LST не в Git.
+docs/LISTING_LIBRARY_NOTES.md содержит проверенные ABI-наблюдения F4/F7,
+индекс USB и первичную независимую сверку трёх IRQ-констант F401RC с ST.
+
+В docs/AUTONOMOUS_WORK.md внесено предупреждение пользователя об ошибках
+mikroPascal/констант: native не является единственным эталоном. Создан
+docs/SEMANTIC_DECISIONS.md,18 постоянных пунктов SD01–SD18 для обсуждения;
+отдельно подтверждённые дефекты и невоспроизведённый TrackFind. Новых
+семантических решений пользователя пока нет.
+
+Keep-awake PID2412 подтверждён активным, свежий pulse; срок14:00UTC/17:00МСК
+не менялся. Платы и Git remote не трогались. Staging STM32G/tmp/ram-bits;
+installer/refine/unit_checks/document/finalize уже применены, не повторять.
+Репозиторные файлы авторитетны; ранние staging-копии и native-only отчёты
+могут относиться к промежуточным вариантам пробы.

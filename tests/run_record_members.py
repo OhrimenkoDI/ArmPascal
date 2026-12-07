@@ -113,14 +113,14 @@ def main():
                     assert values==expected,(target.name,form,profile,[(i,a,b) for i,(a,b) in enumerate(zip(values,expected)) if a!=b][:10])
                     row[profile]={'binSha256':built['sha256'],'flashBytes':built['flashBytes'],'staticRamBytes':built['staticRamBytes'],'observations':len(values),'execution':stats}
                 print(target.name,form,len(expected),'actual Dev1585 packet observations match',flush=True)
-        bad=WORK/'BadMember.mpas';bad.write_bytes(b'program BadMember;type R=record b0:byte;end;var V:dword;\r\nbegin V.b0:=1;end.\r\n')
+        bad=WORK/'BadMember.mpas';bad.write_bytes(b'program BadMember;type R=record b32:byte;end;var V:dword;\r\nbegin V.b32:=1;end.\r\n')
         out=WORK/'STM32F401RC/program/release';assert (out/'build-result.json').exists()
         try:apc.build(bad,[],out,'release',target='STM32F401RC')
         except CompatibilityError as exc:
-            assert exc.code=='MP003' and exc.line==2
+            assert exc.code=='MP022' and exc.line==2
             assert not (out/'build-result.json').exists()
-            report['negative']={'case':'scalar bit syntax despite unrelated record b0','code':exc.code,'line':exc.line,'staleMarkerRemoved':True}
-        else:raise AssertionError('Scalar bit syntax accepted')
+            report['negative']={'case':'out-of-range scalar bit despite unrelated record b32','code':exc.code,'line':exc.line,'staleMarkerRemoved':True}
+        else:raise AssertionError('Out-of-range scalar bit accepted')
         assert native.sizes.sha(LEGACY)==SHA
         report['status']='passed'
     except Exception as exc:report['status']='failed';report['error']=str(exc);raise
