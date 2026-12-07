@@ -498,6 +498,30 @@ def main():
                 'Вариант wide-while также проверен: он немного компактнее на M0+, но требует',
                 'больше инструкций Release на M4/M7. Данные до изменения закреплены в Git',
                 'коммите `'+variants['baseCommit']+'`, файле reports/memory-speed.json.']
+    if (ROOT/'reports/record-layout-tests.json').exists():
+        layout=read('record-layout-tests.json');variant=read('variant-string-tests.json')
+        guard=read('packed-alignment-investigation.json')
+        for name,digest in variant['adapterHashes'].items():
+            assert digest==hashlib.sha256((ROOT/'compat'/name).read_bytes()).hexdigest(),'Record adapter verification is stale: '+name
+        assert guard['guardSha256']==hashlib.sha256((ROOT/'compat/packed.py').read_bytes()).hexdigest(),'Packed alignment guard changed'
+        lines+=['','## Record: обычное выравнивание, packed и case','',
+                'Обычные записи: 8 размеров/смещений совпадают с нативным микроPascal на шести CPU.',
+                'Выравнивание полей 1/2/4, включая максимум4 для UInt64/Extended.',
+                'Packed и record case — расширения: установленный mikroPascal отвергает оба синтаксиса.',
+                'Проверены35 наблюдений раскладки и39 строковых/Char/вложенных вариантов на каждом',
+                'CPU в Debug/Release, включая фактические байты наложенных полей.',
+                'Во всех поддержанных пробах невыровненных машинных RAM-доступов:0.',
+                'Прямой VAR-вызов с многобайтным packed-полем теряет сведения о выравнивании:',
+                'опасный ARMv6-M store воспроизведён; рабочий адаптер отклоняет его MP020.',
+                'Сравнения скорости обычных и packed-полей пока нет. Размеры ниже — целые пробы.','',
+                '| CPU | Раскладка: Release Flash/RAM | Строковые варианты: Release Flash/RAM |',
+                '|---|---:|---:|']
+        for name,row in layout['targets'].items():
+            a=row['profiles']['release'];b=variant['targets'][name]['profiles']['release']
+            lines.append(f"| {name} | {a['flashBytes']}/{a['staticRamBytes']} | {b['flashBytes']}/{b['staticRamBytes']} |")
+        lines+=['','Примеры и границы поддержки: [RECORD_LAYOUT.md](../docs/RECORD_LAYOUT.md).',
+                'Данные: [раскладка](record-layout-tests.json), [строковые варианты](variant-string-tests.json),',
+                '[исследование VAR-выравнивания](packed-alignment-investigation.json).']
     lines+=['','## Воспроизведение и исходные данные','',
             '```bat',
             'python tools\\build_test_emulator.py',
@@ -525,6 +549,9 @@ def main():
             'python tests\\record_memory_copy.py',
             'python tests\\run_memory_copy.py',
             'python tests\\run_memory_counts.py',
+            'python tests\\run_record_layout.py',
+            'python tests\\run_variant_strings.py',
+            'python tests\\investigate_packed_alignment.py',
             'python tools\\render_comparison.py',
             '```','',
             '- [Все CPU, размеры и вычислительные измерения](target-comparison.json)',

@@ -106,6 +106,8 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
     aliases = resolve_aliases([tokens], external_types)
     from .chararrays import resolve_char_aliases,char_alias_candidates
     char_aliases=resolve_char_aliases([tokens],external_char_types)
+    from .packed import guard_packed_arguments
+    guard_packed_arguments(tokens,path,aliases,external_records,char_aliases)
     conflicts=aliases.keys()&char_aliases.keys()
     if conflicts:
         token=next((t for t in tokens if t.text.lower() in conflicts),tokens[0])

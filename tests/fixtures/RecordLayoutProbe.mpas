@@ -1,0 +1,65 @@
+program RecordLayoutProbe;
+type TLayoutNormal=record A:byte;B:word;C:byte;D:dword;E:byte;F:uint64;G:byte;H:extended;end;
+     TLayoutPacked=packed record A:byte;B:word;C:byte;D:dword;E:byte;F:uint64;G:byte;H:extended;end;
+     TLayoutOuter=record Prefix:byte;Nested:TLayoutNormal;Tail:word;end;
+     TLayoutPackedOuter=packed record Prefix:byte;Nested:TLayoutNormal;Tail:word;end;
+     TLayoutUnion=record case byte of
+       0:(D:dword);
+       1:(LowPart,HighPart:word);
+       2:(Bytes:array[4]of byte);
+     end;
+     TLayoutTagged=record Prefix:byte;case Kind:byte of
+       0:(W:word);
+       1:(D:dword);
+       2:(Bytes:array[4]of byte);
+     end;
+     TLayoutPackedTagged=packed record Prefix:byte;case Kind:byte of
+       0:(W:word);
+       1:(D:dword);
+       2:(Bytes:array[4]of byte);
+     end;
+var Results:array[0..35]of dword;
+    NormalValue:TLayoutNormal;PackedValue:TLayoutPacked;
+    OuterValue:TLayoutOuter;PackedOuterValue:TLayoutPackedOuter;
+    UnionValue:TLayoutUnion;TaggedValue:TLayoutTagged;
+    PackedTaggedValue:TLayoutPackedTagged;
+begin
+  Results[0]:=SizeOf(TLayoutNormal);
+  Results[1]:=dword(@NormalValue.B)-dword(@NormalValue);
+  Results[2]:=dword(@NormalValue.D)-dword(@NormalValue);
+  Results[3]:=dword(@NormalValue.F)-dword(@NormalValue);
+  Results[4]:=dword(@NormalValue.H)-dword(@NormalValue);
+  Results[5]:=SizeOf(TLayoutPacked);
+  Results[6]:=dword(@PackedValue.B)-dword(@PackedValue);
+  Results[7]:=dword(@PackedValue.D)-dword(@PackedValue);
+  Results[8]:=dword(@PackedValue.F)-dword(@PackedValue);
+  Results[9]:=dword(@PackedValue.H)-dword(@PackedValue);
+  Results[10]:=SizeOf(TLayoutOuter);
+  Results[11]:=dword(@OuterValue.Nested)-dword(@OuterValue);
+  Results[12]:=dword(@OuterValue.Tail)-dword(@OuterValue);
+  Results[13]:=SizeOf(TLayoutPackedOuter);
+  Results[14]:=dword(@PackedOuterValue.Nested)-dword(@PackedOuterValue);
+  Results[15]:=dword(@PackedOuterValue.Tail)-dword(@PackedOuterValue);
+  Results[16]:=SizeOf(TLayoutUnion);
+  Results[17]:=dword(@UnionValue.HighPart)-dword(@UnionValue);
+  Results[18]:=dword(@UnionValue.Bytes)-dword(@UnionValue);
+  UnionValue.D:=0x11223344;UnionValue.HighPart:=0xA1B2;Results[19]:=UnionValue.D;
+  Results[20]:=SizeOf(TLayoutPackedTagged);
+  Results[21]:=dword(@PackedTaggedValue.D)-dword(@PackedTaggedValue);
+  Results[22]:=dword(@PackedTaggedValue.Kind)-dword(@PackedTaggedValue);
+  Results[23]:=SizeOf(TLayoutTagged);
+  Results[24]:=dword(@TaggedValue.D)-dword(@TaggedValue);
+  Results[25]:=dword(@TaggedValue.Kind)-dword(@TaggedValue);
+  PackedTaggedValue.Kind:=77;PackedTaggedValue.D:=0x11223344;
+  Results[26]:=PackedTaggedValue.Kind;
+  Results[27]:=PackedTaggedValue.Bytes[0];Results[28]:=PackedTaggedValue.Bytes[3];
+  PackedValue.B:=0x1122;PackedValue.D:=0x33445566;
+  PackedValue.F:=(uint64(0x778899AA)shl 32) or 0xBBCCDDEE;
+  PackedValue.H:=1.5;
+  Results[29]:=PackedValue.B;Results[30]:=PackedValue.D;
+  Results[31]:=dword(PackedValue.F);Results[32]:=dword(PackedValue.F shr 32);
+  if PackedValue.H=1.5 then Results[33]:=1 else Results[33]:=0;
+  PackedOuterValue.Nested.D:=0xCAFEBABE;Results[34]:=PackedOuterValue.Nested.D;
+  Results[35]:=0x600D0050;
+  while True do;
+end.

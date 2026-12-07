@@ -1,0 +1,31 @@
+unit uVariantRecords;
+interface
+type TVariantText=string[7];
+     TVariantChars=array[1..7]of char;
+     TVariantPlain=record Lead:byte;WordField:word;Text:TVariantText;Tail:dword;end;
+     TVariantPacked=packed record Lead:byte;WordField:word;Text:TVariantText;Tail:dword;end;
+     TVariantUnion=packed record Prefix:byte;case Tag:byte of
+       0:(Text:TVariantText);
+       1:(Bytes:array[8]of byte);
+       2:(LowPart,HighPart:dword);
+       3:(Chars:TVariantChars);
+     end;
+     TVariantNested=packed record Prefix:byte;case byte of
+       0:(Nested:TVariantPacked);
+       1:(case byte of 0:(Raw:array[15]of byte);1:(OtherText:string[14]));
+     end;
+procedure FillPacked(var PackedItem:TVariantPacked);
+procedure FillVariant(var UnionItem:TVariantUnion);
+implementation
+procedure FillPacked(var PackedItem:TVariantPacked);
+begin
+  PackedItem.WordField:=0x1122;
+  PackedItem.Text:='AB';
+  PackedItem.Tail:=0xCAFEBABE;
+end;
+procedure FillVariant(var UnionItem:TVariantUnion);
+begin
+  UnionItem.Tag:=99;
+  UnionItem.Text:='HELLO';
+end;
+end.

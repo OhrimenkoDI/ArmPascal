@@ -1,0 +1,70 @@
+{
+  "status": "passed",
+  "hardwareTested": false,
+  "emulator": {
+    "upstreamRevision": "2bf1098e0defd95dd28553e78f853412e0507958",
+    "dllSha256": "b3e874ddf323d5d2caa4945f24909810fdcb881a4399685f2437455e2c222fee",
+    "architectures": [
+      "arm"
+    ],
+    "reason": "Unicorn #2309: memory hooks corrupt Thumb IT state in released 2.1.4",
+    "upstreamArmTests": "passed",
+    "upstreamArmTestCount": 33
+  },
+  "fpcSha256": "f339dcad7086a6f33da420d60f6f1d938cdbeabe9837bfaddf64290281112ff4",
+  "guardSha256": "caa6ebad7652b6f421968f0ae632513dc34cb10dea2eb5eda2e64cf438c47723",
+  "scriptSha256": "4977cfa96f4fbf00b6823e2351ad68df3896ebab660e777c43eba0e2a1a2e248",
+  "scope": "Ordinary scalar/record VAR loses packed alignment. Production rejects MP020. Private in-process guard bypass demonstrates ARMv6-M unaligned stores; never flashed.",
+  "cases": {
+    "Scalar": {
+      "sourceSha256": "c870e3d06ff211b13449892611be8e738b8ae0fc28ace6ce9511a1918d8069dc",
+      "profiles": {
+        "debug": {
+          "productionDiagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\packed-alignment-investigation\\ScalarVarProbe.mpas(5,16) Error: MP020: Passing a potentially unaligned packed field to a routine loses alignment; pass the whole packed record or copy through an aligned local variable",
+          "unsafeAccess": {
+            "pc": 134217930,
+            "address": 536871025,
+            "bytes": 4,
+            "access": "write4"
+          },
+          "unsafeBinSha256": "6ceae4861ee320443c0dabb16388bc9a80a3c6a804d2b8e37d4b15f8b6b774db"
+        },
+        "release": {
+          "productionDiagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\packed-alignment-investigation\\ScalarVarProbe.mpas(5,16) Error: MP020: Passing a potentially unaligned packed field to a routine loses alignment; pass the whole packed record or copy through an aligned local variable",
+          "unsafeAccess": {
+            "pc": 134217928,
+            "address": 536871025,
+            "bytes": 4,
+            "access": "write4"
+          },
+          "unsafeBinSha256": "c114b81f7ad0d753366c9187eb34036a8df549077dd3384473dcf3990d11d3ce"
+        }
+      }
+    },
+    "Record": {
+      "sourceSha256": "92afb46a42f1283ae0da0169f2125016657377eff1f5e175a33c220e8a84a785",
+      "profiles": {
+        "debug": {
+          "productionDiagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\packed-alignment-investigation\\RecordVarProbe.mpas(5,16) Error: MP020: Passing a potentially unaligned packed field to a routine loses alignment; pass the whole packed record or copy through an aligned local variable",
+          "unsafeAccess": {
+            "pc": 134217930,
+            "address": 536871025,
+            "bytes": 4,
+            "access": "write4"
+          },
+          "unsafeBinSha256": "79e48d4474d6025009487cd5f030cc75775e0f45e621b8bb54aa41caa1d6d642"
+        },
+        "release": {
+          "productionDiagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\packed-alignment-investigation\\RecordVarProbe.mpas(5,16) Error: MP020: Passing a potentially unaligned packed field to a routine loses alignment; pass the whole packed record or copy through an aligned local variable",
+          "unsafeAccess": {
+            "pc": 134217928,
+            "address": 536871025,
+            "bytes": 4,
+            "access": "write4"
+          },
+          "unsafeBinSha256": "ca8e718ddc6e5b61d83e1959f427d200cc56267c29134579f07b533949d02400"
+        }
+      }
+    }
+  }
+}

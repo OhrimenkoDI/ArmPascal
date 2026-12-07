@@ -848,3 +848,48 @@ README/COMPATIBILITY/COMPARISONобновлены.Stagingchar-elements-20261207-
 размеры/инструкции/стек иremainingMMIO/interrupt/callback/closedlibs.
 Пробуждение пользователя не отменяет разрешённое окно до04:46:15UTC;
 расписание и keepawake не продлеваются.
+
+## Record layout, packed и case: завершённый этап по уточнению пользователя
+
+Пользователь подтвердил естественное выравнивание 4/2/1 и попросил packed и
+вариантные record case. Обычная max-4 раскладка сопоставлена с настоящим
+mikroPascal: 8 размеров/смещений на шести CPU. Установленный компилятор отвергает
+packed и record case на всех целях; эти формы оформлены как расширения ARM Pascal.
+
+RecordLayoutProbe: 35 наблюдений на 6 CPU × Debug/Release, UInt64/Extended,
+вложенная обычная запись внутри packed, хранимый/нехранимый тег, наложение
+байтов/Word/DWord. Обычный размер36, packed26; внешний44/39.
+VariantStringProbe: 39 наблюдений на 6 CPU × D/R, строки и Char aliases,
+VAR packed-параметры между модулями, вложенные case, копирование записей.
+Побайтовые эталоны проверены; на всех целях в поддержанных пробах 0 невыровненных
+многобайтных RAM-access. Cortex-M0 observer принудительно отвергает такие accesses.
+
+compat/records.py: разбор поля/ветвей case до16 уровней, packed именованные
+записи, метаданные включают порядок/упаковку/структуру ветвей под пустым ключом
+('layout', packed, tokenTuple). Packed-типы экспортируются в project metadata,
+даже без строк. Не разрешаются неоднозначные типы, duplicate fields, anonymous
+строковые записи/массивы записей/передача по значению/WITH.
+Исправлен обнаруженный interfaceuses: после явного interface нужен пробел при
+вставке uses. Новый импортируемый модуль с interface компилируется и исполняется.
+
+Обнаружен реальный крайний случай FPC: передача невыровненного packed DWord или
+обычной подзаписи в обычный VAR теряет alignment. Четыре private executions
+(2cases × D/R) воспроизводят unaligned write4 на G030. Production guard MP020
+в compat/packed.py отвергает неопределённые вызовы полей/элементов многобайтных
+массивов и выход адресов; целая packed-запись и байтовые буферы допустимы.
+Указатели/массивы/aliases записей с packed не поддержаны. Integer-address
+inspection DWord(@field) допустим для смещений; возврат таких чисел в pointers
+не входит в контракт. Это ограниченный guard, не анализ всей pointer provenance.
+tests/investigate_packed_alignment.py временно отключает guard только внутри
+своего процесса ради воспроизведения дефекта, не меняет файлы компилятора.
+
+106 unit tests + run_compat прошли; повторены record-fields и char-aliases
+6×D/R. Corpus остаётся74/231, полные старые проекты не собраны. Оригиналы не
+менялись, прошивки на плате не менялись. Runtime не изменён; speed guards valid.
+Release Flash/RAM RecordLayout G0303693/564,F4013301/560,F7673401/560,H7433561/560.
+VariantStrings G0302057/368,F4012001/364,F7672101/364,H7432261/364.
+Документы README,COMPATIBILITY,RECORD_LAYOUT и COMPARISON обновлены.
+Staging record-layout-20261207-0353; новый отчёт record-layout-tests,
+variant-string-tests,packed-alignment-investigation. Срок04:46:15UTC не продлён.
+Возможные следующие этапы: измерить накладные расходы packed-доступа отдельными
+ядрами либо вернуться к выделению настоящего USB queuekernel (ещё не сделано).

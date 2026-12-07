@@ -1,6 +1,6 @@
 """Bounded named record fields and typed, side-effect-free dotted accesses.
 
-No WITH, pointers, record arrays, anonymous/variant records or value parameters
+No WITH, pointers, record arrays, anonymous records or value parameters
 are inferred. Unresolved string field names stay guarded by the string adapter.
 """
 from .capacities import CapacityConstants
@@ -22,6 +22,65 @@ def parameter_regions(tokens):
     return regions
 
 
+def field_spans(tokens,start,end):
+    """Field/type spans in a named record, including bounded variant branches.
+
+    The compiler validates selector types, labels and ABI. This parser only
+    resolves unique field names; it never chooses an active variant at runtime.
+    """
+    keys=[t.text.lower() for t in tokens]
+    spans=[]
+    def fields(j,terminator,depth=0):
+        if depth>16:raise ValueError('Record variant nesting exceeds adapter bound')
+        while j<end and keys[j]!=terminator:
+            if keys[j]=='case':return variants(j,terminator,depth)
+            names=[]
+            while j<end and tokens[j].kind=='id':
+                names.append(j);j+=1
+                if j>=end or keys[j]!=',':break
+                j+=1
+            if not names or j>=end or keys[j]!=':':raise ValueError('Field declaration expected')
+            first=j+1;j=first;parens=brackets=0
+            while j<end:
+                key=keys[j]
+                if not parens and not brackets and key in (';',terminator):break
+                if key=='(':parens+=1
+                if key==')':parens-=1
+                if key=='[':brackets+=1
+                if key==']':brackets-=1
+                if parens<0 or brackets<0:raise ValueError('Unbalanced field type')
+                j+=1
+            if first==j or parens or brackets:raise ValueError('Incomplete field type')
+            spans.append((names,first,j))
+            if j<end and keys[j]==';':j+=1
+        return j
+    def variants(j,terminator,depth):
+        j+=1
+        if j>=end or tokens[j].kind!='id':raise ValueError('Variant selector expected')
+        selector=j;j+=1
+        if j<end and keys[j]==':':
+            first=j+1
+            if first+1>=end or tokens[first].kind!='id' or keys[first+1]!='of':raise ValueError('Named selector type expected')
+            spans.append(([selector],first,first+1));j=first+1
+        if j>=end or keys[j]!='of':raise ValueError('Variant OF expected')
+        j+=1;branches=0
+        while j<end and keys[j]!=terminator:
+            label=j
+            while j<end and keys[j]!=':':
+                if keys[j] in ('(',')',';','end','case'):raise ValueError('Invalid variant label')
+                j+=1
+            if j==label or j+1>=end or keys[j+1]!='(':raise ValueError('Variant fields expected')
+            j=fields(j+2,')',depth+1)
+            if j>=end or keys[j]!=')':raise ValueError('Unclosed variant')
+            j+=1;branches+=1
+            if j<end and keys[j]==';':j+=1
+            elif j<end and keys[j]!=terminator:raise ValueError('Variant separator expected')
+        if not branches:raise ValueError('Empty variant part')
+        return j
+    if fields(start+1,'end')!=end:raise ValueError('Unexpected record terminator')
+    return spans
+
+
 def record_definitions(tokens, aliases, char_aliases=()):
     from .chararrays import char_arrays
     keys=[t.text.lower() for t in tokens]
@@ -29,7 +88,10 @@ def record_definitions(tokens, aliases, char_aliases=()):
     char_positions=char_arrays(tokens)
     result=[]
     for start,key in enumerate(keys):
-        if key!='record' or start<2 or keys[start-1]!='=' or tokens[start-2].kind!='id': continue
+        if key!='record' or start<2:continue
+        packed=keys[start-1]=='packed'
+        equals=start-2 if packed else start-1
+        if equals<1 or keys[equals]!='=' or tokens[equals-1].kind!='id':continue
         depth,end=1,start+1
         while end<len(keys):
             if keys[end]=='record': depth+=1
@@ -37,17 +99,11 @@ def record_definitions(tokens, aliases, char_aliases=()):
             if depth==0: break
             end+=1
         fields,edits={},[]
-        j=start+1
         valid=end<len(keys)
-        while valid and j<end:
-            names=[]
-            while j<end and tokens[j].kind=='id':
-                names.append(keys[j]);j+=1
-                if j>=end or keys[j]!=',': break
-                j+=1
-            if not names or j>=end or keys[j]!=':': valid=False;break
-            first=j+1
-            stop=next((k for k in range(first,end) if keys[k]==';'),end)
+        try:spans=field_spans(tokens,start,end) if valid else []
+        except ValueError:valid=False;spans=[]
+        for indices,first,stop in spans:
+            names=[keys[i] for i in indices]
             type_keys=keys[first:stop]
             if not type_keys: valid=False;break
             descriptor=None
@@ -80,8 +136,12 @@ def record_definitions(tokens, aliases, char_aliases=()):
             for name in names:
                 if name in fields: valid=False;break
                 fields[name]=descriptor
-            j=stop+1
-        result.append({'name':keys[start-2],'start':start,'end':end,
+        # Empty string cannot be a Pascal field name. Preserve declaration
+        # structure so equal field maps with different packing/overlays/order
+        # cannot accidentally unify across modules.
+        if valid:fields['']=('layout',packed,tuple(keys[start+1:end]))
+        result.append({'name':keys[equals-1],'start':start,'end':end,
+                       'packed':packed,
                        'fields':fields if valid else None,'edits':edits if valid else [],
                        'references':set(keys[start+1:end]),
                        'directString':any(k=='string' or k in aliases or k in char_aliases for k in keys[start+1:end]) or any(start<c<end for c in char_positions)})
@@ -90,7 +150,7 @@ def record_definitions(tokens, aliases, char_aliases=()):
 
 def collect_records(token_sets, aliases, initial=(), char_aliases=()):
     definitions=[d for tokens in token_sets for d in record_definitions(tokens,aliases,char_aliases)]
-    active=set(dict(initial)) | {d['name'] for d in definitions if d['directString']}
+    active=set(dict(initial)) | {d['name'] for d in definitions if d['directString'] or d['packed']}
     while True:
         expanded=active | {d['name'] for d in definitions if d['references'] & active}
         if expanded==active: break

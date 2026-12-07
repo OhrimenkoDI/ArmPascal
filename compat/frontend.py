@@ -184,7 +184,7 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     insertion = ' {$mode objfpc}{$H-}{$R-}{$Q-}{$J-}{$PACKRECORDS 4} '
     if is_unit:
         if len(sig) > pos and sig[pos].text.lower() == 'interface':
-            insertion = ''
+            insertion = ' '
             edits = [(sig[2].end, sig[2].end, ' {$mode objfpc}{$H-}{$R-}{$Q-}{$J-}{$PACKRECORDS 4} ')]
             pos += 1
             anchor = sig[pos-1].end

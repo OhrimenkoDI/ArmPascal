@@ -1,0 +1,16 @@
+program RecordNaturalProbe;
+type TNormal=record A:byte;B:word;C:byte;D:dword;E:byte;F:uint64;G:byte;H:extended;end;
+     TOuter=record Prefix:byte;Nested:TNormal;Tail:word;end;
+var Results:array[0..8]of dword;NaturalProbeValue:TNormal;OuterProbeValue:TOuter;
+begin
+  Results[0]:=SizeOf(TNormal);
+  Results[1]:=dword(@NaturalProbeValue.B)-dword(@NaturalProbeValue);
+  Results[2]:=dword(@NaturalProbeValue.D)-dword(@NaturalProbeValue);
+  Results[3]:=dword(@NaturalProbeValue.F)-dword(@NaturalProbeValue);
+  Results[4]:=dword(@NaturalProbeValue.H)-dword(@NaturalProbeValue);
+  Results[5]:=SizeOf(TOuter);
+  Results[6]:=dword(@OuterProbeValue.Nested)-dword(@OuterProbeValue);
+  Results[7]:=dword(@OuterProbeValue.Tail)-dword(@OuterProbeValue);
+  Results[8]:=0x600D0051;
+  while True do;
+end.

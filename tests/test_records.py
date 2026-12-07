@@ -4,6 +4,14 @@ from compat.strings import project_symbols
 
 
 class RecordStringTests(unittest.TestCase):
+    def test_explicit_interface_has_separate_uses_keyword(self):
+        for separator in [' ', '\n', '{comment}']:
+            source='unit U; interface'+separator+'type T=packed record head:string[8]; end; implementation end.'
+            generated,mapping=translate(source)
+            self.assertIn('interface uses MikroTypes',generated)
+            self.assertNotIn('interfaceuses',generated)
+            self.assertEqual(original_location(mapping,1,1),(1,1))
+
     def test_typed_fields_keep_comments_and_source_positions(self):
         source=("program P; type T=record lead:byte; head:string[8]; tail:word; end; "
                 "var a,b:T; begin a {first}.head:='ABC'; b.head:=a.head; "
@@ -48,16 +56,58 @@ class RecordStringTests(unittest.TestCase):
         with self.assertRaisesRegex(CompatibilityError,'ambiguous'):
             translate('program P; var a:T; begin a.head:=a.head; end.',project_records=records)
 
-    def test_variant_anonymous_and_compound_fields_still_fail(self):
+    def test_anonymous_and_compound_fields_still_fail(self):
         for source in [
             'program P; var a:record head:string[8]; end; begin end.',
             'program P; type T=record sub:record head:string[8]; end; end; begin end.',
             'program P; type T=record items:array[0..1]of string[8]; end; begin end.',
-            'program P; type T=record case tag:byte of 0:(head:string[8]); end; begin end.',
+            'program P; type T=record case tag:byte of 0:(head:string[8]); 1:(head:string[8]); end; begin end.',
             'program P; type T=record head:string[8]; procedure F; end; begin end.',
         ]:
             with self.subTest(source=source),self.assertRaisesRegex(CompatibilityError,'MP016'):
                 translate(source)
+
+    def test_packed_variant_fields_and_nested_variant(self):
+        source=("program P; type T=packed record lead:byte; case tag:byte of "
+                "0:(head:string[8]); 1:(case byte of 0:(chars:array[1..8]of char); "
+                "1:(raw:array[9]of byte)); end; var a:T; begin "
+                "a.head:='ABC'; a.chars:='XYZ'; n:=Length(a.head); end.")
+        generated=translate(source)[0]
+        self.assertIn('packed record',generated)
+        self.assertIn('case tag:byte of',generated)
+        self.assertIn('head:array[0..8] of System.Byte',generated)
+        self.assertIn('chars:array[1..9] of System.Byte',generated)
+        self.assertIn("MikroStringAssignLiteral(a.head,'ABC')",generated)
+        self.assertIn("MikroStringAssignLiteral(a.chars,'XYZ')",generated)
+        self.assertIn('MikroStringLength(a.head)',generated)
+
+    def test_imported_packed_record_and_variant_paths(self):
+        sources=['unit U; type Text=string[7]; Inner=packed record wordValue:word; textValue:Text; end; '
+                 'Outer=packed record case byte of 0:(packet:Inner); 1:(raw:array[10]of byte); end; implementation end.',
+                 "program P; uses U; var a:Outer; begin a.packet.textValue:='OK'; end."]
+        routines,strings,aliases,records=project_symbols(sources,with_records=True)
+        generated=translate(sources[1],project_routines=routines,project_strings=strings,
+                            project_string_types=aliases,project_records=records)[0]
+        self.assertIn("MikroStringAssignLiteral(a.packet.textValue,'OK')",generated)
+
+    def test_same_fields_with_different_layout_are_ambiguous(self):
+        declarations=['record a:byte; head:string[8]; end',
+                      'packed record a:byte; head:string[8]; end',
+                      'record head:string[8]; a:byte; end',
+                      'record case byte of 0:(a:byte); 1:(head:string[8]); end']
+        for other in declarations[1:]:
+            sources=['unit U; type T='+declarations[0]+'; implementation end.',
+                     'unit V; type T='+other+'; implementation end.']
+            with self.subTest(other=other):
+                self.assertIsNone(project_symbols(sources,with_records=True)[3]['t'])
+
+    def test_incomplete_or_deep_variants_fail_closed(self):
+        for body in ['case byte of', 'case tag:byte of 0:head:string[8]',
+                     'case byte of 0:(head:string[8]',
+                     'case byte of 0:(head:string[8]); tail:word;',
+                     'case byte of 0:('*18+'head:string[8]'+')'*18]:
+            with self.subTest(body=body),self.assertRaisesRegex(CompatibilityError,'MP016'):
+                translate('program P; type T=packed record prefix:string[2]; '+body+'; end; var a:T; begin a.head:=a.head; end.')
 
     def test_field_capacities_do_not_follow_bare_field_name(self):
         source=("program P; type Small=record head:string[2]; end; Large=record head:string[8]; end; "
