@@ -1,0 +1,12 @@
+unit uCharRecordHelpers;
+const CAP=7;
+type TBufferRecord=record
+       Lead:byte;First:array[CAP]of char;Middle:word;
+       Second:array[0..CAP-1]of char;Tail:dword;
+     end;
+     TOuterRecord=record Packet:TBufferRecord;Extra:byte;end;
+procedure FillPacket(var Packet:TBufferRecord);
+implementation
+procedure FillPacket(var Packet:TBufferRecord);
+begin Packet.First:='AB';Packet.Second:=Packet.First;end;
+end.

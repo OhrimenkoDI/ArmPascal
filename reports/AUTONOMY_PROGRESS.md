@@ -599,3 +599,31 @@ Data reads/writes G03013381/4210 vs15333/4548; M4/M710854/2680 vs12790/4073.
 Следующее: Chararrayranges/fields поnativeэталону, callbacks либо MMIO
 с явной сохранённой volatileсемантикой; прежние сложные ограничения остаются.
 Keepawake до04:46:15UTC, срок не продлевался. Stagingновыйpwm-model-20261207-0136.
+
+## Нулевые Char-диапазоны и поля записей: завершённый этап
+
+Добавлены прямые array[0..N] of char и Char-буферы в именованных record,
+в том числе вложенные пути и var-record-параметры между модулями. У диапазона
+0..N ёмкость N+1, хранение N+2: дополнительный нуль подтверждён native.
+Metadata сохраняет Char-природу поля и прежние строгие проверки элементов.
+Ненулевые нижние границы, aliases, константы record, указатели на record,
+массивы записей и импортированные переменные остаются явно ограниченными.
+
+CharRangeProbe: 32 нативных наблюдения на шести CPU, EXPECTED закреплён.
+Исследование также подтвердило нижнюю границу array[2..4] и нулевое
+дополнение record constants; это ещё не означает их поддержку в адаптере.
+CharStorageProbe/uCharRecordHelpers: 32 совпадения native/FPC на6CPU×D/R:
+размеры, смещения, хвосты, whole-record copy, Length, WordToStr/Ltrim, concat.
+Release Flash/RAM: G0302557/360 vs native1248/219; F4012349/356 vs1504/219;
+F7672449/356 vs1616/219; H7432609/356 vs1776/219. Это размеры тестовых образов.
+
+80 unit tests и ARM-регрессии совместимости, record fields, direct Char
+buffers, variable concat прошли. Матрица повторена: 74/231 модулей приняты,
+полных проектов пока нет. ServoEEPROM3/8: uCLI6/uPWM/uMCUConfig приняты;
+USBdsc блокируется record constants, USB-драйвер — операциями Char-элементов,
+Flash — assembler, main/Timer — sbit. Драйверы не подменены пустыми функциями.
+
+Новые файлы tests/record_char_range_oracle.py, tests/run_char_storage.py,
+reports/char-range-oracle.json и reports/char-storage-tests.json.
+COMPARISON.md обновляется генератором. Новый staging char-ranges-20261207-0201,
+копирование только явным списком. Keepawake здоров, срок04:46:15UTC прежний.

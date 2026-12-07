@@ -11,7 +11,14 @@ def char_arrays(tokens):
         of=next((j for j in range(i+1,len(tokens)) if keys[j] in ('of',';','end')),len(tokens))
         if of+1>=len(tokens) or keys[of:of+2]!=['of','char']:continue
         try:
-            capacity,close=constants.string_capacity(i)
+            dots=next((j for j in range(i+2,of) if keys[j]=='..'),None)
+            if dots is not None:
+                close=of-1
+                if keys[i+1]!='[' or keys[close]!=']':raise ValueError('Unclosed Char range')
+                if constants.expression(i+2,dots)!=0:raise ValueError('Only zero-based Char ranges are supported')
+                capacity=constants.expression(dots+1,close)+1
+                if capacity>65534:raise ValueError('Char capacity exceeds 65534')
+            else:capacity,close=constants.string_capacity(i)
             if close+1!=of:capacity=None
         except ValueError:capacity=None
         found[i]=(capacity,of+1)

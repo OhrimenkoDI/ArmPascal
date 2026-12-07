@@ -130,7 +130,8 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
         if tokens[i].kind != 'id': continue
         if key == 'record': record_stack.append(i)
         if record_stack:
-            if i in char_positions:fail(i,'Char array fields require separate typed element tracking')
+            if i in char_positions and tokens[i].start not in record_members:
+                fail(i,'Char array fields require a supported named record type')
             if (key == 'string' or key in aliases) and tokens[i].start not in record_members:
                 fail(i, 'String record fields need typed field access and are not supported yet')
             if key in ('procedure', 'function', 'begin'):
@@ -141,7 +142,7 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
     # Identify routine parameter groups independently of declarations and bodies.
     regions = parameter_regions(tokens)
 
-    variables = {name:StringVariable(capacity,False) for name,capacity in field_accesses.items()}
+    variables = {name:StringVariable(descriptor[1],False,descriptor[0]=='char_array') for name,descriptor in field_accesses.items()}
     declarations = {i for i,t in enumerate(tokens) if t.start in record_members}
     declared_other = set()
     for n, start, end, capacity, parent in alias_candidates(tokens):
@@ -172,7 +173,7 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
                                    if keys[k] in ('var','const','type','begin','implementation','end')),None)
             if previous_section!='var':fail(j,'Only directly declared Char buffer variables are supported')
             capacity,end=char_positions[j]
-            if capacity is None:fail(j,'Char buffers require array[N] of char with supported capacity 1..65534; ranges are unverified')
+            if capacity is None:fail(j,'Char buffers require array[N] or array[0..N] of char with capacity 1..65534')
             replacement=f'array[0..{capacity}] of System.Byte'
         elif region and is_alias:
             if not region[2]: fail(j, 'Named string parameters require var; value and const forms are unverified')
@@ -208,7 +209,7 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
     for i in string_positions:
         if i not in declarations: fail(i, 'String return types and compound storage declarations are not supported')
     for i in char_positions:
-        if i not in declarations:fail(i,'Char buffer aliases, fields and compound declarations are not supported')
+        if i not in declarations:fail(i,'Char buffer aliases and unsupported compound declarations require typed handling')
     for i, key in enumerate(keys):
         if key not in aliases or i in declarations: continue
         if aliases[key] is None or not 1 <= aliases[key] <= 65534:

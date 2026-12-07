@@ -23,8 +23,10 @@ def parameter_regions(tokens):
 
 
 def record_definitions(tokens, aliases):
+    from .chararrays import char_arrays
     keys=[t.text.lower() for t in tokens]
     constants=CapacityConstants(tokens)
+    char_positions=char_arrays(tokens)
     result=[]
     for start,key in enumerate(keys):
         if key!='record' or start<2 or keys[start-1]!='=' or tokens[start-2].kind!='id': continue
@@ -55,6 +57,13 @@ def record_definitions(tokens, aliases):
                 if close!=stop-1: valid=False;break
                 descriptor=('string',capacity)
                 edits.append((tokens[first].start,tokens[close].end,f'array[0..{capacity}] of System.Byte'))
+            elif first in char_positions:
+                capacity,close=char_positions[first]
+                if capacity is None or close!=stop-1:valid=False;break
+                descriptor=('char_array',capacity)
+                edits.append((tokens[first].start,tokens[close].end,f'array[0..{capacity}] of System.Byte'))
+            elif any(first<c<stop for c in char_positions):
+                valid=False;break
             elif len(type_keys)==1 and type_keys[0] in aliases:
                 capacity=aliases[type_keys[0]]
                 if capacity is None or not 1<=capacity<=65534: valid=False;break
@@ -71,7 +80,7 @@ def record_definitions(tokens, aliases):
         result.append({'name':keys[start-2],'start':start,'end':end,
                        'fields':fields if valid else None,'edits':edits if valid else [],
                        'references':set(keys[start+1:end]),
-                       'directString':any(k=='string' or k in aliases for k in keys[start+1:end])})
+                       'directString':any(k=='string' or k in aliases for k in keys[start+1:end]) or any(start<c<end for c in char_positions)})
     return result
 
 
@@ -97,7 +106,7 @@ def prepare_records(tokens,path,aliases,external_records=()):
     def fail(i,message): raise CompatibilityError(path,tokens[i],'MP016',message)
     records=collect_records([tokens],aliases,external_records)
     if not records: return tokens,[],set(),{},set()
-    field_names={name for table in records.values() if table for name,kind in table.items() if kind[0]=='string'}
+    field_names={name for table in records.values() if table for name,kind in table.items() if kind[0] in ('string','char_array')}
     keys=[t.text.lower() for t in tokens]
     if 'with' in keys: fail(keys.index('with'),'WITH needs scoped record-field resolution and is not supported')
     ignored,edits=set(),[]
@@ -140,20 +149,20 @@ def prepare_records(tokens,path,aliases,external_records=()):
         kind=bindings[root]
         j=i
         path_names=[root]
-        capacity=None
+        string_descriptor=None
         while j+2<len(keys) and keys[j+1]=='.' and tokens[j+2].kind=='id':
             field=keys[j+2]
             table=records.get(kind)
             descriptor=table.get(field) if table else None
             if descriptor is None: break
             path_names.append(field);j+=2
-            if descriptor[0]=='string': capacity=descriptor[1];break
+            if descriptor[0] in ('string','char_array'): string_descriptor=descriptor;break
             if descriptor[0]!='named' or descriptor[1] not in records: break
             kind=descriptor[1]
-        if capacity is None:
+        if string_descriptor is None:
             merged.append(tokens[i]);i+=1;continue
         name='.'.join(path_names)
-        accesses[name]=capacity
+        accesses[name]=string_descriptor
         first,last=tokens[i],tokens[j]
         merged.append(Token('id',name,first.start,last.end,first.line,first.column))
         i=j+1

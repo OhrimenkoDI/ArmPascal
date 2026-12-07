@@ -16,7 +16,7 @@ class DirectCharBufferTests(unittest.TestCase):
         for statement in ['n:=a[0];','n:=a[0]+1;','n:=SizeOf(a[0]+1);','a[0]:=256;','a[0]:=n;','Inc(a[0]);','n:=byte(a[0+1]);']:
             with self.subTest(statement=statement),self.assertRaisesRegex(CompatibilityError,'MP016'):
                 translate('program P; var a:array[7]of char; begin '+statement+' end.')
-        for declaration in ['var a:array[0..6]of char;','type T=array[7]of char;','var a:record text:array[7]of char;end;',
+        for declaration in ['var a:array[2..6]of char;','type T=array[7]of char;','var a:record text:array[7]of char;end;',
                             'var a:array[2]of array[7]of char;','var a:array[0]of char;',
                             'procedure F(var a:array[7]of char);begin end;']:
             with self.subTest(declaration=declaration),self.assertRaisesRegex(CompatibilityError,'MP016'):

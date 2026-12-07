@@ -296,6 +296,22 @@ def main():
         for name,label in [('STM32G030F6','M0+'),('STM32F401CC','M4/M7')]:
             row=cli_speed['targets'][name];m=row['native-o5-ssa']['totals'];a=row['release']['totals']
             lines.append(f"| {label} | {m['dataReads']} / {m['dataWrites']} | {a['dataReads']} / {a['dataWrites']} |")
+    char_storage_path=ROOT/'reports/char-storage-tests.json'
+    if char_storage_path.exists():
+        storage=read('char-storage-tests.json')
+        lines+=['','## Char-массивы с диапазонами и поля записей','',
+                '32 совпадения на шести CPU × Debug/Release: размер, смещения, вложенные',
+                'типизированные пути, var-record между модулями, хвост, копирование записи',
+                'и строковые операции. array[0..6]ofchar занимает8 байт, включая нуль;',
+                'byte-массив того же диапазона —7. Тип поля сохраняет защиту от неподтверждённой',
+                'Char-арифметики. Ненулевые начала диапазонов и record constants не включены.',
+                'Размер включает всю пробу; native использует базовые флаги без поиска O/SSA.',
+                'Скорость этой пробы отдельно не измерялась.','',
+                '| CPU | Mikro Flash / RAM | ARM Release Flash / RAM |',
+                '|---|---:|---:|']
+        for name,row in storage['targets'].items():
+            r=row['profiles']['release']
+            lines.append(f"| {name} | {row['nativeFlashBytes']} / {row['nativeStaticRamBytes']} | {r['flashBytes']} / {r['staticRamBytes']} |")
     lines+=['','## Воспроизведение и исходные данные','',
             '```bat',
             'python tools\\build_test_emulator.py',
@@ -313,6 +329,8 @@ def main():
             'python tests\\run_pwm_module.py',
             'python tests\\run_cli_pwm.py',
             'python tests\\compare_cli_pwm.py',
+            'python tests\\record_char_range_oracle.py',
+            'python tests\\run_char_storage.py',
             'python tools\\render_comparison.py',
             '```','',
             '- [Все CPU, размеры и вычислительные измерения](target-comparison.json)',
@@ -340,6 +358,8 @@ def main():
             '- [Настоящий uPWM: запуск и отказы сохранения](pwm-module-tests.json)',
             '- [Совместное исполнение настоящих uCLI6 и uPWM](cli-pwm-tests.json)',
             '- [Инструкции CLI+PWM, включая mikroPascal O5+SSA](cli-pwm-speed.json)',
+            '- [Нативная раскладка Char-диапазонов и полей](char-range-oracle.json)',
+            '- [Поддержанные Char-диапазоны и поля записей](char-storage-tests.json)',
             '- [Параметры CPU и источники](../docs/CPU_TARGETS.md)','',
             'JSON содержит SHA исходников, прошивок, инструментов и результаты каждого',
             'набора. Оригиналы старых проектов и установленный mikroPascal не изменяются.',

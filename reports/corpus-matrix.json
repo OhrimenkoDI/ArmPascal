@@ -670,7 +670,7 @@
               "code": "MP016",
               "line": 105,
               "column": 18,
-              "diagnostic": "<snapshot>\\Model\\uModelData.mpas(105,18) Error: MP016: Char buffer aliases, fields and compound declarations are not supported"
+              "diagnostic": "<snapshot>\\Model\\uModelData.mpas(105,18) Error: MP016: Char buffer aliases and unsupported compound declarations require typed handling"
             },
             {
               "path": "Model/uRadioMove.mpas",
@@ -792,7 +792,7 @@
               "code": "MP016",
               "line": 19,
               "column": 19,
-              "diagnostic": "<snapshot>\\SPI\\uSPI.mpas(19,19) Error: MP016: Char buffers require array[N] of char with supported capacity 1..65534; ranges are unverified"
+              "diagnostic": "<snapshot>\\SPI\\uSPI.mpas(19,19) Error: MP016: Char buffers require array[N] or array[0..N] of char with capacity 1..65534"
             },
             {
               "path": "Timer/uSSI.mpas",
@@ -960,7 +960,7 @@
               "code": "MP016",
               "line": 252,
               "column": 16,
-              "diagnostic": "<snapshot>\\UART\\uUART5DMA.mpas(252,16) Error: MP016: Char buffers require array[N] of char with supported capacity 1..65534; ranges are unverified"
+              "diagnostic": "<snapshot>\\UART\\uUART5DMA.mpas(252,16) Error: MP016: Char buffers require array[N] or array[0..N] of char with capacity 1..65534"
             },
             {
               "path": "UART/uUSART2DMA.mpas",
@@ -1518,9 +1518,9 @@
               },
               "frontend": "rejected",
               "code": "MP016",
-              "line": 19,
-              "column": 12,
-              "diagnostic": "<snapshot>\\USBdsc.mpas(19,12) Error: MP016: Char array fields require separate typed element tracking"
+              "line": 21,
+              "column": 22,
+              "diagnostic": "<snapshot>\\USBdsc.mpas(21,22) Error: MP016: Only direct record variable and var-parameter declarations are supported"
             },
             {
               "path": "uTim3DMA401.mpas",
@@ -1582,9 +1582,9 @@
               },
               "frontend": "rejected",
               "code": "MP016",
-              "line": 58,
-              "column": 17,
-              "diagnostic": "<snapshot>\\uUSBOTGCDC401.mpas(58,17) Error: MP016: Char buffers require array[N] of char with supported capacity 1..65534; ranges are unverified"
+              "line": 222,
+              "column": 9,
+              "diagnostic": "<snapshot>\\uUSBOTGCDC401.mpas(222,9) Error: MP016: Char buffer elements support only BYTE(buffer[index]) reads and constant byte stores; implicit Char arithmetic is unverified"
             }
           ],
           "predefinedFlags": [
@@ -2945,7 +2945,7 @@
               "code": "MP016",
               "line": 253,
               "column": 16,
-              "diagnostic": "<snapshot>\\UART\\uUSART2DMA.mpas(253,16) Error: MP016: Char buffers require array[N] of char with supported capacity 1..65534; ranges are unverified"
+              "diagnostic": "<snapshot>\\UART\\uUSART2DMA.mpas(253,16) Error: MP016: Char buffers require array[N] or array[0..N] of char with capacity 1..65534"
             },
             {
               "path": "uMainCycle.mpas",
@@ -3930,7 +3930,7 @@
               "code": "MP016",
               "line": 253,
               "column": 16,
-              "diagnostic": "<snapshot>\\UART\\uUART5DMA.mpas(253,16) Error: MP016: Char buffers require array[N] of char with supported capacity 1..65534; ranges are unverified"
+              "diagnostic": "<snapshot>\\UART\\uUART5DMA.mpas(253,16) Error: MP016: Char buffers require array[N] or array[0..N] of char with capacity 1..65534"
             },
             {
               "path": "UART/uUSART2DMA.mpas",
@@ -3969,7 +3969,7 @@
               "code": "MP016",
               "line": 260,
               "column": 16,
-              "diagnostic": "<snapshot>\\UART\\uUSART2DMA.mpas(260,16) Error: MP016: Char buffers require array[N] of char with supported capacity 1..65534; ranges are unverified"
+              "diagnostic": "<snapshot>\\UART\\uUSART2DMA.mpas(260,16) Error: MP016: Char buffers require array[N] or array[0..N] of char with capacity 1..65534"
             },
             {
               "path": "uMainCycle.mpas",
@@ -5462,7 +5462,7 @@
               "code": "MP016",
               "line": 253,
               "column": 16,
-              "diagnostic": "<snapshot>\\UART\\uUART5DMA.mpas(253,16) Error: MP016: Char buffers require array[N] of char with supported capacity 1..65534; ranges are unverified"
+              "diagnostic": "<snapshot>\\UART\\uUART5DMA.mpas(253,16) Error: MP016: Char buffers require array[N] or array[0..N] of char with capacity 1..65534"
             },
             {
               "path": "UART/uUSART2DMA.mpas",
@@ -5499,7 +5499,7 @@
               "code": "MP016",
               "line": 260,
               "column": 16,
-              "diagnostic": "<snapshot>\\UART\\uUSART2DMA.mpas(260,16) Error: MP016: Char buffers require array[N] of char with supported capacity 1..65534; ranges are unverified"
+              "diagnostic": "<snapshot>\\UART\\uUSART2DMA.mpas(260,16) Error: MP016: Char buffers require array[N] or array[0..N] of char with capacity 1..65534"
             },
             {
               "path": "uMainCycle.mpas",
@@ -6332,9 +6332,9 @@
               },
               "frontend": "rejected",
               "code": "MP016",
-              "line": 139,
-              "column": 14,
-              "diagnostic": "<snapshot>\\USB\\uUSBCDCH743.mpas(139,14) Error: MP016: Char buffers require array[N] of char with supported capacity 1..65534; ranges are unverified"
+              "line": 358,
+              "column": 5,
+              "diagnostic": "<snapshot>\\USB\\uUSBCDCH743.mpas(358,5) Error: MP016: Char buffer elements support only BYTE(buffer[index]) reads and constant byte stores; implicit Char arithmetic is unverified"
             },
             {
               "path": "USB/uUSBDescCDC.mpas",
@@ -6840,7 +6840,7 @@
               "code": "MP016",
               "line": 2086,
               "column": 20,
-              "diagnostic": "<snapshot>\\ControlRC\\uControlRC.mpas(2086,20) Error: MP016: Char buffer aliases, fields and compound declarations are not supported"
+              "diagnostic": "<snapshot>\\ControlRC\\uControlRC.mpas(2086,20) Error: MP016: Char buffer aliases and unsupported compound declarations require typed handling"
             },
             {
               "path": "ControlRC/uGateNavigation.mpas",
@@ -8371,7 +8371,7 @@
               "code": "MP016",
               "line": 20,
               "column": 22,
-              "diagnostic": "<snapshot>\\USART\\uUART4DMA.mpas(20,22) Error: MP016: Char buffer aliases, fields and compound declarations are not supported"
+              "diagnostic": "<snapshot>\\USART\\uUART4DMA.mpas(20,22) Error: MP016: Char buffer aliases and unsupported compound declarations require typed handling"
             },
             {
               "path": "USART/uUART7DMA.mpas",
@@ -8408,7 +8408,7 @@
               "code": "MP016",
               "line": 16,
               "column": 22,
-              "diagnostic": "<snapshot>\\USART\\uUART7DMA.mpas(16,22) Error: MP016: Char buffer aliases, fields and compound declarations are not supported"
+              "diagnostic": "<snapshot>\\USART\\uUART7DMA.mpas(16,22) Error: MP016: Char buffer aliases and unsupported compound declarations require typed handling"
             },
             {
               "path": "USART/uUSART1DMA.mpas",
@@ -8445,7 +8445,7 @@
               "code": "MP016",
               "line": 21,
               "column": 23,
-              "diagnostic": "<snapshot>\\USART\\uUSART1DMA.mpas(21,23) Error: MP016: Char buffer aliases, fields and compound declarations are not supported"
+              "diagnostic": "<snapshot>\\USART\\uUSART1DMA.mpas(21,23) Error: MP016: Char buffer aliases and unsupported compound declarations require typed handling"
             },
             {
               "path": "USART/uUSART2DMA.mpas",
@@ -8482,7 +8482,7 @@
               "code": "MP016",
               "line": 25,
               "column": 23,
-              "diagnostic": "<snapshot>\\USART\\uUSART2DMA.mpas(25,23) Error: MP016: Char buffer aliases, fields and compound declarations are not supported"
+              "diagnostic": "<snapshot>\\USART\\uUSART2DMA.mpas(25,23) Error: MP016: Char buffer aliases and unsupported compound declarations require typed handling"
             },
             {
               "path": "USART/uUSART3DMA.mpas",
@@ -8519,7 +8519,7 @@
               "code": "MP016",
               "line": 20,
               "column": 23,
-              "diagnostic": "<snapshot>\\USART\\uUSART3DMA.mpas(20,23) Error: MP016: Char buffer aliases, fields and compound declarations are not supported"
+              "diagnostic": "<snapshot>\\USART\\uUSART3DMA.mpas(20,23) Error: MP016: Char buffer aliases and unsupported compound declarations require typed handling"
             },
             {
               "path": "USART/uUSART6DMA.mpas",
@@ -8556,7 +8556,7 @@
               "code": "MP016",
               "line": 30,
               "column": 23,
-              "diagnostic": "<snapshot>\\USART\\uUSART6DMA.mpas(30,23) Error: MP016: Char buffer aliases, fields and compound declarations are not supported"
+              "diagnostic": "<snapshot>\\USART\\uUSART6DMA.mpas(30,23) Error: MP016: Char buffer aliases and unsupported compound declarations require typed handling"
             },
             {
               "path": "uSystemInit.mpas",

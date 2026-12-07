@@ -1,0 +1,36 @@
+program CharStorageProbe;
+uses uCharRecordHelpers;
+var Results:array[0..32]of dword;
+    Ranged:array[0..6]of char;
+    One:array[0..0]of char;
+    Box,CopyBox:TOuterRecord;
+    Reply:string[20];
+begin
+  Results[0]:=SizeOf(Ranged);Results[1]:=SizeOf(One);
+  Results[2]:=SizeOf(TBufferRecord);Results[3]:=SizeOf(TOuterRecord);
+  Results[4]:=dword(@Box.Packet.First)-dword(@Box.Packet);
+  Results[5]:=dword(@Box.Packet.Middle)-dword(@Box.Packet);
+  Results[6]:=dword(@Box.Packet.Second)-dword(@Box.Packet);
+  Results[7]:=dword(@Box.Packet.Tail)-dword(@Box.Packet);
+  Box.Packet.First[6]:=70;Box.Packet.Second[6]:=71;
+  Box.Packet.Lead:=165;Box.Packet.Tail:=0xDEADBEEF;
+  FillPacket(Box.Packet);
+  Results[8]:=Length(Box.Packet.Second);
+  Results[9]:=byte(Box.Packet.First[0]);Results[10]:=byte(Box.Packet.Second[1]);
+  Results[11]:=byte(Box.Packet.First[6]);Results[12]:=byte(Box.Packet.Second[6]);
+  Results[13]:=Box.Packet.Lead;Results[14]:=Box.Packet.Tail;
+  CopyBox:=Box;CopyBox.Packet.First[6]:=99;
+  Results[15]:=byte(CopyBox.Packet.First[6]);Results[16]:=byte(Box.Packet.First[6]);
+  WordToStr(42,CopyBox.Packet.Second);Ltrim(CopyBox.Packet.Second);
+  Results[17]:=Length(CopyBox.Packet.Second);
+  Results[18]:=byte(CopyBox.Packet.Second[0]);Results[19]:=byte(CopyBox.Packet.Second[1]);
+  Results[20]:=byte(CopyBox.Packet.Second[6]);
+  Ranged:='1234567';Results[21]:=Length(Ranged);Results[22]:=byte(Ranged[7]);
+  One:='X';Results[23]:=Length(One);Results[24]:=byte(One[0]);Results[25]:=byte(One[1]);
+  Reply:='['+Box.Packet.First+']';Results[26]:=Length(Reply);
+  Results[27]:=Reply[0];Results[28]:=Reply[3];
+  Box.Packet.Second:=Ranged;Results[29]:=Length(Box.Packet.Second);
+  Results[30]:=byte(Box.Packet.Second[6]);Results[31]:=byte(Box.Packet.Second[7]);
+  Results[32]:=0x600D0046;
+  while True do;
+end.
