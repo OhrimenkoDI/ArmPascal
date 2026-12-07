@@ -1,0 +1,36 @@
+program ScalarCharProbe;
+var Results:array[0..12]of dword;
+    CodeValue:word;
+    Character,CopyChar:char;
+    TextValue:string[2];
+    SumValue,Failures,LineEnds,HighValues:dword;
+
+function NextChar:char;
+begin Result:=char(CodeValue);end;
+
+begin
+  SumValue:=0;Failures:=0;LineEnds:=0;HighValues:=0;
+  for CodeValue:=0 to 255 do begin
+    Character:=NextChar();
+    CopyChar:=Character;
+    TextValue[0]:=Character;
+    TextValue[1]:=#0;
+    SumValue:=SumValue+byte(Character);
+    if byte(TextValue[0])<>CodeValue then inc(Failures);
+    if Character<>CopyChar then inc(Failures);
+    if (Character=#13)or(Character=#10) then inc(LineEnds);
+    if 'A'<=Character then inc(HighValues);
+  end;
+  Results[0]:=SizeOf(Character);
+  Results[1]:=SumValue;Results[2]:=Failures;
+  Results[3]:=LineEnds;Results[4]:=HighValues;
+  Results[5]:=byte(CopyChar);
+  Character:='A';Results[6]:=byte(Character);
+  Character:=#0;Results[7]:=byte(Character);
+  Character:=#127;Results[8]:=byte(Character);
+  Character:=#128;Results[9]:=byte(Character);
+  Character:=#255;Results[10]:=byte(Character);
+  Results[11]:=SizeOf(char);
+  Results[12]:=0x600D0041;
+  while True do;
+end.

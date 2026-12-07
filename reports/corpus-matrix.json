@@ -1402,11 +1402,9 @@
               "lexicalOccurrences": {
                 "MP001": 32
               },
-              "frontend": "rejected",
-              "code": "MP001",
-              "line": 163,
-              "column": 14,
-              "diagnostic": "<snapshot>\\uCLI6.mpas(163,14) Error: MP001: Literal/character encoding semantics are not implemented"
+              "frontend": "accepted",
+              "module": "uCLI6",
+              "kind": "unit"
             },
             {
               "path": "uFlash.mpas",
@@ -1613,10 +1611,9 @@
             "MP004": 8
           },
           "sourceModules": 8,
-          "frontendAccepted": 2,
+          "frontendAccepted": 3,
           "firstDiagnosticCounts": {
             "MP003": 2,
-            "MP001": 1,
             "MP009": 1,
             "MP016": 2
           }
@@ -7281,10 +7278,10 @@
                 "MP001": 51
               },
               "frontend": "rejected",
-              "code": "MP016",
-              "line": 143,
-              "column": 8,
-              "diagnostic": "<snapshot>\\GPS\\uNMEA.mpas(143,8) Error: MP016: Char buffer elements support only BYTE(buffer[index]) reads and constant byte stores; implicit Char arithmetic is unverified"
+              "code": "MP017",
+              "line": 246,
+              "column": 3,
+              "diagnostic": "<snapshot>\\GPS\\uNMEA.mpas(246,3) Error: MP017: Char assignment requires one literal, variable or no-argument function result"
             },
             {
               "path": "GPS/uUBX.mpas",
@@ -7755,10 +7752,10 @@
                 "MP006": 3
               },
               "frontend": "rejected",
-              "code": "MP003",
-              "line": 7,
-              "column": 18,
-              "diagnostic": "<snapshot>\\RoketPas.mpas(7,18) Error: MP003: sbit register access is not implemented"
+              "code": "MP017",
+              "line": 304,
+              "column": 9,
+              "diagnostic": "<snapshot>\\RoketPas.mpas(304,9) Error: MP017: Char assignment requires one literal, variable or no-argument function result"
             },
             {
               "path": "SDCard/uEDFChannelsConfig.mpas",
@@ -8659,10 +8656,11 @@
           "frontendAccepted": 20,
           "firstDiagnosticCounts": {
             "MP004": 2,
-            "MP003": 5,
-            "MP016": 23,
+            "MP003": 4,
+            "MP016": 22,
             "MP001": 5,
             "MP009": 1,
+            "MP017": 2,
             "MP006": 3
           }
         }

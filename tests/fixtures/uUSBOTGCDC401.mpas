@@ -1,0 +1,46 @@
+// Test double only: in-memory byte transport, no USB registers or hardware.
+unit uUSBOTGCDC401;
+type TMockBytePointer=^byte;
+procedure MockFeed(var SourceText:string[80]);
+function USBOTGCDCAvailable:boolean;
+function USBOTGCDCReadByte:char;
+procedure SendBufUSBOTGCDC(p:TMockBytePointer;n:word);
+function MockOutputHash:dword;
+function MockOutputLength:word;
+implementation
+var RxData:string[80];TxData:string[255];RxIndex,RxCount,TxCount:word;
+
+procedure MockFeed(var SourceText:string[80]);
+begin
+  RxData:=SourceText;RxIndex:=0;RxCount:=length(RxData);
+  TxCount:=0;TxData[0]:=0;
+end;
+
+function USBOTGCDCAvailable:boolean;
+begin Result:=RxIndex<RxCount;end;
+
+function USBOTGCDCReadByte:char;
+begin Result:=char(RxData[RxIndex]);inc(RxIndex);end;
+
+procedure SendBufUSBOTGCDC(p:TMockBytePointer;n:word);
+var i:word;
+begin
+  if n>0 then
+    for i:=0 to n-1 do begin
+      TxData[TxCount]:=p^;inc(p);inc(TxCount);
+    end;
+  TxData[TxCount]:=0;
+end;
+
+function MockOutputHash:dword;
+var j:word;h:dword;
+begin
+  h:=0x811C9DC5;
+  if TxCount>0 then
+    for j:=0 to TxCount-1 do h:=(h xor byte(TxData[j]))*16777619;
+  Result:=h;
+end;
+
+function MockOutputLength:word;
+begin Result:=TxCount;end;
+end.

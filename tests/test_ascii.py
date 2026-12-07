@@ -28,7 +28,7 @@ class AsciiByteTests(unittest.TestCase):
                 translate('program P; begin n:='+expression+'; end.')
         for statement in ["s[0]:='A'+1", "if s[0]='A'+1 then n:=0",
                           "if 1+s[0]='A' then n:=0", "if s[i+1]='A' then n:=0",
-                          "if other[0]='A' then n:=0", "c:='A'", "s:=#0"]:
+                          "if other[0]='A' then n:=0", "c:=c+1", "s:=#0"]:
             with self.subTest(statement=statement),self.assertRaises(CompatibilityError):
                 translate('program P; var s:string[5];c:char; begin '+statement+'; end.')
 

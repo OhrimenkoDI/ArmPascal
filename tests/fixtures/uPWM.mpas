@@ -1,0 +1,24 @@
+// Test double only: saved values and injected write failure, no PWM/Flash.
+unit uPWM;
+procedure MockPWMInit;
+procedure MockPWMFail(Value:boolean);
+function MockPWMCalls:word;
+function PWMSet(Value:word):boolean;
+function PWMGet:word;
+implementation
+var SavedValue,CallCount:word;FailWrites:boolean;
+procedure MockPWMInit;
+begin SavedValue:=1500;CallCount:=0;FailWrites:=False;end;
+procedure MockPWMFail(Value:boolean);
+begin FailWrites:=Value;end;
+function MockPWMCalls:word;
+begin Result:=CallCount;end;
+function PWMSet(Value:word):boolean;
+begin
+  inc(CallCount);Result:=False;
+  if FailWrites then exit;
+  SavedValue:=Value;Result:=True;
+end;
+function PWMGet:word;
+begin Result:=SavedValue;end;
+end.

@@ -115,7 +115,8 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
     string_positions = [i for i in all_string_positions if tokens[i].start not in record_members]
     length_positions = [i for i,t in enumerate(tokens) if t.kind=='id' and keys[i]=='length' and t.start not in record_members]
     conversion_positions=[i for i,t in enumerate(tokens) if t.kind=='id' and keys[i] in ('wordtostr','ltrim')]
-    if not string_positions and not char_positions and not external_strings and not length_positions and not conversion_positions and not aliases and not field_accesses:
+    scalar_char_positions=[i for i,k in enumerate(keys) if k=='char' and i and keys[i-1]==':']
+    if not string_positions and not char_positions and not scalar_char_positions and not external_strings and not length_positions and not conversion_positions and not aliases and not field_accesses:
         return edits, handled_literals, fixed_types
     active_strings = all_string_positions + list(char_positions) + [i for i,k in enumerate(keys) if k in aliases]
     if active_strings and any(k in ('object', 'class') for k in keys):
@@ -222,6 +223,11 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
     ascii_edits, ascii_literals = string_index_literals(tokens,variables)
     edits.extend(ascii_edits)
     handled_literals.update(ascii_literals)
+
+    from .characters import lower_characters
+    char_edits, char_literals = lower_characters(tokens,variables,path)
+    edits.extend(char_edits)
+    handled_literals.update(char_literals)
 
     for i in conversion_positions:
         if i+1>=len(tokens) or keys[i+1]!='(':

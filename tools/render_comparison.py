@@ -222,6 +222,26 @@ def main():
         for name,row in ascii_report['targets'].items():
             r=row['profiles']['release']
             lines.append(f"| {name} | {row['nativeFlashBytes']} / {row['nativeStaticRamBytes']} | {r['flashBytes']} / {r['staticRamBytes']} |")
+    cli_path=ROOT/'reports/cli-module-tests.json'
+    if cli_path.exists():
+        cli=read('cli-module-tests.json')
+        chars=read('scalar-char-tests.json')
+        lines+=['','## Полный модуль uCLI6 с тестовым транспортом','',
+                'Неизменённый uCLI6 из копии ServoEEPROM собран и исполнен на шести CPU',
+                'в Debug/Release. 20 сценариев / 80 наблюдений совпали с mikroPascal и',
+                'независимым эталоном ответов: команды, границы, неверный ввод, CR/LF,',
+                'команды по частям, два запроса в пакете, слишком длинная строка и отказ записи.',
+                'USB и PWM/Flash заменены явно обозначенными тестовыми модулями в памяти.',
+                'Поэтому это проверка логики полного модуля, а не аппаратуры или всего проекта.',
+                'Отдельно все 256 значений проходят через Char-функцию, сравнения и запись',
+                'в строковый буфер. Char сохраняется как AnsiChar; общая арифметика отклоняется.',
+                'Нативные флаги базовые, ARM Pascal Release O2. Размер включает обвязку.',
+                'Стек ARM наблюдён при исполнении всей пробы; время обработки команд не измерено.','',
+                '| CPU | Mikro Flash / RAM | ARM Release Flash / RAM / стек |',
+                '|---|---:|---:|']
+        for name,row in cli['targets'].items():
+            r=row['profiles']['release']
+            lines.append(f"| {name} | {row['nativeFlashBytes']} / {row['nativeStaticRamBytes']} | {r['flashBytes']} / {r['staticRamBytes']} / {r['execution']['observedStackBytes']} |")
     lines+=['','## Воспроизведение и исходные данные','',
             '```bat',
             'python tools\\build_test_emulator.py',
@@ -233,6 +253,8 @@ def main():
             'python tests\\compare_word_format.py',
             'python tests\\verify_word_format.py',
             'python tests\\run_ascii.py',
+            'python tests\\run_characters.py',
+            'python tests\\run_cli_module.py',
             'python tools\\render_comparison.py',
             '```','',
             '- [Все CPU, размеры и вычислительные измерения](target-comparison.json)',
@@ -254,6 +276,8 @@ def main():
             '- [Полный диапазон Word и сравнение алгоритмов](word-format-comparison.json)',
             '- [Проверка внедрённой реализации](word-format-production.json)',
             '- [ASCII и неизменённая функция разбора Word из ServoEEPROM](ascii-tests.json)',
+            '- [Сохранённый Char и все 256 значений](scalar-char-tests.json)',
+            '- [Полный uCLI6 с тестовыми USB/PWM](cli-module-tests.json)',
             '- [Параметры CPU и источники](../docs/CPU_TARGETS.md)','',
             'JSON содержит SHA исходников, прошивок, инструментов и результаты каждого',
             'набора. Оригиналы старых проектов и установленный mikroPascal не изменяются.',

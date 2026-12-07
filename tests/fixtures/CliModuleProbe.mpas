@@ -1,0 +1,39 @@
+program CliModuleProbe;
+uses uCLI6,uUSBOTGCDC401,uPWM;
+var Results:array[0..80]of dword;
+    Cursor:byte;
+    InputText:string[80];
+procedure Put(Value:dword);
+begin Results[Cursor]:=Value;inc(Cursor);end;
+procedure Run;
+begin
+  MockFeed(InputText);CLI6Process();
+  Put(MockOutputHash());Put(MockOutputLength());Put(PWMGet());Put(MockPWMCalls());
+end;
+begin
+  Cursor:=0;MockPWMInit();CLI6Init();
+  InputText:='help'+#13;Run();
+  InputText:='servo get'+#10;Run();
+  InputText:='servo 1000'+#13+#10;Run();
+  InputText:='servo 2000'+#13;Run();
+  InputText:='servo 999'+#13;Run();
+  InputText:='servo 2001'+#13;Run();
+  InputText:='servo 65536'+#13;Run();
+  InputText:='servo off'+#13;Run();
+  InputText:='servo get'+#13;Run();
+  InputText:='SERVO 1500'+#13;Run();
+  InputText:='servo 12a'+#13;Run();
+  InputText:=''+#13+#10;Run();
+  InputText:='x'+#13;Run();
+  InputText:='servo ';Run();
+  InputText:='1500'+#10;Run();
+  InputText:='help'+#13+'servo get'+#10;Run();
+  MockPWMFail(True);
+  InputText:='servo 1700'+#13;Run();
+  InputText:='servo off'+#13;Run();
+  MockPWMFail(False);
+  InputText:='AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'+#13;Run();
+  InputText:='servo 1500'+#13;Run();
+  Results[80]:=0x600D0042;
+  while True do;
+end.
