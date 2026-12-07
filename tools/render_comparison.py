@@ -522,6 +522,31 @@ def main():
         lines+=['','Примеры и границы поддержки: [RECORD_LAYOUT.md](../docs/RECORD_LAYOUT.md).',
                 'Данные: [раскладка](record-layout-tests.json), [строковые варианты](variant-string-tests.json),',
                 '[исследование VAR-выравнивания](packed-alignment-investigation.json).']
+    if (ROOT/'reports/operator-tests.json').exists():
+        operators=read('operator-tests.json')
+        assert operators['scriptSha256']==hashlib.sha256((ROOT/'tests/run_operators.py').read_bytes()).hexdigest(),'Operator test changed'
+        assert operators['observerSha256']==hashlib.sha256((ROOT/'tests/run_record_layout.py').read_bytes()).hexdigest(),'Operator observer changed'
+        assert operators['parameterParserSha256']==hashlib.sha256((ROOT/'compat/records.py').read_bytes()).hexdigest(),'Operator parameter parser changed'
+        for name,digest in operators['inputHashes'].items():
+            assert digest==hashlib.sha256((ROOT/name).read_bytes()).hexdigest(),'Operator input verification is stale: '+name
+        lines+=['','## Перегруженные операторы числовых записей','',
+                'ArmMath добавляет TComplex, TQuaternion(W,X,Y,Z), TMatrix3(строка,столбец):',
+                '+, бинарный/унарный -, произведение и масштабирование Real с обеих сторон.',
+                'Это штатные глобальные операторы FPC, Real32/soft-float, без новых правил приоритета.',
+                '735 точных числовых результатов и6 результатов примера на каждом CPU/профиле:',
+                'независимые математические эталоны, скобки/приоритет, самоприсваивание, сохранность',
+                'операндов. Знак нуля не сравнивается; NaN/Inf/denormal отдельно не проверены.',
+                'Во всех прогонах0 невыровненных доступов и0 наблюдавшихся вызовов аллокатора.',
+                'Цифры ниже относятся к полным программам, не к одной математической операции.','',
+                '| CPU | Пример Release Flash/RAM | Стек примера | Проба Release Flash/RAM | Стек пробы |',
+                '|---|---:|---:|---:|---:|']
+        for name,row in operators['targets'].items():
+            a=row['profiles']['release'];b=a['demo']
+            lines.append(f"| {name} | {b['flashBytes']}/{b['staticRamBytes']} | {b['execution']['observedStackBytes']} | {a['flashBytes']}/{a['staticRamBytes']} | {a['execution']['observedStackBytes']} |")
+        lines+=['','На G030 после статических данных и наблюдавшегося стека полной пробы остаётся',
+                '1056 байт RAM. Большой стек включает временные записи длинного тестового main.',
+                'Операторы не сравнивались по времени с mikroPascal; аппаратное FPU не включено.',
+                'Примеры: [OPERATORS.md](../docs/OPERATORS.md). Данные: [operator-tests.json](operator-tests.json).']
     lines+=['','## Воспроизведение и исходные данные','',
             '```bat',
             'python tools\\build_test_emulator.py',
@@ -552,6 +577,7 @@ def main():
             'python tests\\run_record_layout.py',
             'python tests\\run_variant_strings.py',
             'python tests\\investigate_packed_alignment.py',
+            'python tests\\run_operators.py',
             'python tools\\render_comparison.py',
             '```','',
             '- [Все CPU, размеры и вычислительные измерения](target-comparison.json)',

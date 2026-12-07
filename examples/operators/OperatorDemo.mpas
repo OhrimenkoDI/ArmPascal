@@ -1,0 +1,23 @@
+program OperatorDemo;
+uses ArmMath;
+type TRealBits=record case byte of 0:(Number:real);1:(Bits:dword);end;
+var A,B,Z:TComplex; P,Q,R:TQuaternion; M,N,K:TMatrix3;
+    Raw:TRealBits; Results:array[0..6]of dword;
+begin
+  A:=Complex(1.0,2.0); B:=Complex(3.0,4.0);
+  Z:=A+B*A;
+  Raw.Number:=Z.Re; Results[0]:=Raw.Bits;
+  Raw.Number:=Z.Im; Results[1]:=Raw.Bits;
+  P:=Quaternion(0.0,1.0,0.0,0.0);
+  Q:=Quaternion(0.0,0.0,1.0,0.0);
+  R:=P*Q;
+  Raw.Number:=R.Z; Results[2]:=Raw.Bits;
+  R:=Q*P;
+  Raw.Number:=R.Z; Results[3]:=Raw.Bits;
+  M:=MatrixIdentity; N:=2.0*M;
+  K:=M+N*M;
+  Raw.Number:=K.Elements[0,0]; Results[4]:=Raw.Bits;
+  Raw.Number:=K.Elements[0,1]; Results[5]:=Raw.Bits;
+  Results[6]:=0x600D0054;
+  while True do;
+end.

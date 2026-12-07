@@ -10,7 +10,7 @@ def parameter_regions(tokens):
     keys=[t.text.lower() for t in tokens]
     regions=[]
     for i,key in enumerate(keys):
-        if key not in ('procedure','function') or i+2>=len(keys) or keys[i+2]!='(': continue
+        if key not in ('procedure','function','operator') or i+2>=len(keys) or keys[i+2]!='(': continue
         depth,first=1,i+3
         for j in range(first,len(keys)):
             if keys[j]=='(': depth+=1

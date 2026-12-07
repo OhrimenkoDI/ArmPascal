@@ -19,7 +19,7 @@ MARKER=0x600D0050
 NATURAL=[36,2,8,16,28,44,4,40]
 
 
-def observe(out,name,count,marker,target,expected_bytes=()):
+def observe(out,name,count,marker,target,expected_bytes=(),*,watch_symbols=()):
     config=native.machine(target)
     cpu=Uc(UC_ARCH_ARM,UC_MODE_THUMB|UC_MODE_MCLASS)
     cpu.ctl_set_cpu_model(config['cpuModel'])
@@ -31,14 +31,17 @@ def observe(out,name,count,marker,target,expected_bytes=()):
     symbols={p[2]:int(p[0],16) for line in (out/(name+'.symbols.txt')).read_text().splitlines() if len(p:=line.split())==3}
     def address(name):return next(v for k,v in symbols.items() if k.endswith('_$$_'+name.upper()))
     results=address('results')
+    watched={value:key for key,value in symbols.items() if any(fragment in key for fragment in watch_symbols)}
     sp,reset=struct.unpack('<II',image[:8])
     cpu.reg_write(UC_ARM_REG_SP,sp);cpu.reg_write(UC_ARM_REG_XPSR,1<<24)
     done=[]
     stats={'executedInstructions':0,'minimumSp':sp,'unalignedRamAccesses':[],
            'ramAccessWidths':{},'note':'Includes startup; instructions are not cycles or hardware time.'}
+    if watch_symbols:stats['watchedCalls']={key:0 for key in watched.values()}
     def code(uc,pc,size,user):
         stats['executedInstructions']+=1
         stats['minimumSp']=min(stats['minimumSp'],uc.reg_read(UC_ARM_REG_SP))
+        if pc in watched:stats['watchedCalls'][watched[pc]]+=1
     def memory(uc,access,addr,size,value,user):
         if target.ram_base<=addr<target.ram_base+target.ram_bytes:
             key=('read' if access==UC_MEM_READ else 'write')+str(size)

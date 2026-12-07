@@ -1,0 +1,129 @@
+unit ArmMath;
+interface
+type
+  TComplex = record Re, Im: real; end;
+  TQuaternion = record W, X, Y, Z: real; end;
+  TMatrix3 = record Elements: array[0..2,0..2] of real; end;
+
+function Complex(ReValue, ImValue: real): TComplex;
+function Quaternion(WValue, XValue, YValue, ZValue: real): TQuaternion;
+function MatrixIdentity: TMatrix3;
+function ConjugateComplex(const Input: TComplex): TComplex;
+function ConjugateQuaternion(const Input: TQuaternion): TQuaternion;
+
+operator + (const Left, Right: TComplex) Value: TComplex;
+operator - (const Left, Right: TComplex) Value: TComplex;
+operator - (const Input: TComplex) Value: TComplex;
+operator * (const Left, Right: TComplex) Value: TComplex;
+operator * (const Input: TComplex; Scale: real) Value: TComplex;
+operator * (Scale: real; const Input: TComplex) Value: TComplex;
+
+operator + (const Left, Right: TQuaternion) Value: TQuaternion;
+operator - (const Left, Right: TQuaternion) Value: TQuaternion;
+operator - (const Input: TQuaternion) Value: TQuaternion;
+operator * (const Left, Right: TQuaternion) Value: TQuaternion;
+operator * (const Input: TQuaternion; Scale: real) Value: TQuaternion;
+operator * (Scale: real; const Input: TQuaternion) Value: TQuaternion;
+
+operator + (const Left, Right: TMatrix3) Value: TMatrix3;
+operator - (const Left, Right: TMatrix3) Value: TMatrix3;
+operator - (const Input: TMatrix3) Value: TMatrix3;
+operator * (const Left, Right: TMatrix3) Value: TMatrix3;
+operator * (const Input: TMatrix3; Scale: real) Value: TMatrix3;
+operator * (Scale: real; const Input: TMatrix3) Value: TMatrix3;
+
+implementation
+
+function Complex(ReValue, ImValue: real): TComplex;
+begin Result.Re:=ReValue; Result.Im:=ImValue; end;
+
+function Quaternion(WValue, XValue, YValue, ZValue: real): TQuaternion;
+begin Result.W:=WValue; Result.X:=XValue; Result.Y:=YValue; Result.Z:=ZValue; end;
+
+function MatrixIdentity: TMatrix3;
+var RowIndex, ColumnIndex: integer;
+begin
+  for RowIndex:=0 to 2 do
+    for ColumnIndex:=0 to 2 do
+      if RowIndex=ColumnIndex then Result.Elements[RowIndex,ColumnIndex]:=1.0
+      else Result.Elements[RowIndex,ColumnIndex]:=0.0;
+end;
+
+function ConjugateComplex(const Input: TComplex): TComplex;
+begin Result.Re:=Input.Re; Result.Im:=-Input.Im; end;
+
+function ConjugateQuaternion(const Input: TQuaternion): TQuaternion;
+begin Result.W:=Input.W; Result.X:=-Input.X; Result.Y:=-Input.Y; Result.Z:=-Input.Z; end;
+
+operator + (const Left, Right: TComplex) Value: TComplex;
+begin Value.Re:=Left.Re+Right.Re; Value.Im:=Left.Im+Right.Im; end;
+operator - (const Left, Right: TComplex) Value: TComplex;
+begin Value.Re:=Left.Re-Right.Re; Value.Im:=Left.Im-Right.Im; end;
+operator - (const Input: TComplex) Value: TComplex;
+begin Value.Re:=-Input.Re; Value.Im:=-Input.Im; end;
+operator * (const Left, Right: TComplex) Value: TComplex;
+begin
+  Value.Re:=Left.Re*Right.Re-Left.Im*Right.Im;
+  Value.Im:=Left.Re*Right.Im+Left.Im*Right.Re;
+end;
+operator * (const Input: TComplex; Scale: real) Value: TComplex;
+begin Value.Re:=Input.Re*Scale; Value.Im:=Input.Im*Scale; end;
+operator * (Scale: real; const Input: TComplex) Value: TComplex;
+begin Value:=Input*Scale; end;
+
+operator + (const Left, Right: TQuaternion) Value: TQuaternion;
+begin Value.W:=Left.W+Right.W; Value.X:=Left.X+Right.X; Value.Y:=Left.Y+Right.Y; Value.Z:=Left.Z+Right.Z; end;
+operator - (const Left, Right: TQuaternion) Value: TQuaternion;
+begin Value.W:=Left.W-Right.W; Value.X:=Left.X-Right.X; Value.Y:=Left.Y-Right.Y; Value.Z:=Left.Z-Right.Z; end;
+operator - (const Input: TQuaternion) Value: TQuaternion;
+begin Value.W:=-Input.W; Value.X:=-Input.X; Value.Y:=-Input.Y; Value.Z:=-Input.Z; end;
+operator * (const Left, Right: TQuaternion) Value: TQuaternion;
+begin
+  Value.W:=Left.W*Right.W-Left.X*Right.X-Left.Y*Right.Y-Left.Z*Right.Z;
+  Value.X:=Left.W*Right.X+Left.X*Right.W+Left.Y*Right.Z-Left.Z*Right.Y;
+  Value.Y:=Left.W*Right.Y-Left.X*Right.Z+Left.Y*Right.W+Left.Z*Right.X;
+  Value.Z:=Left.W*Right.Z+Left.X*Right.Y-Left.Y*Right.X+Left.Z*Right.W;
+end;
+operator * (const Input: TQuaternion; Scale: real) Value: TQuaternion;
+begin Value.W:=Input.W*Scale; Value.X:=Input.X*Scale; Value.Y:=Input.Y*Scale; Value.Z:=Input.Z*Scale; end;
+operator * (Scale: real; const Input: TQuaternion) Value: TQuaternion;
+begin Value:=Input*Scale; end;
+
+operator + (const Left, Right: TMatrix3) Value: TMatrix3;
+var RowIndex, ColumnIndex: integer;
+begin
+  for RowIndex:=0 to 2 do for ColumnIndex:=0 to 2 do
+    Value.Elements[RowIndex,ColumnIndex]:=Left.Elements[RowIndex,ColumnIndex]+Right.Elements[RowIndex,ColumnIndex];
+end;
+operator - (const Left, Right: TMatrix3) Value: TMatrix3;
+var RowIndex, ColumnIndex: integer;
+begin
+  for RowIndex:=0 to 2 do for ColumnIndex:=0 to 2 do
+    Value.Elements[RowIndex,ColumnIndex]:=Left.Elements[RowIndex,ColumnIndex]-Right.Elements[RowIndex,ColumnIndex];
+end;
+operator - (const Input: TMatrix3) Value: TMatrix3;
+var RowIndex, ColumnIndex: integer;
+begin
+  for RowIndex:=0 to 2 do for ColumnIndex:=0 to 2 do
+    Value.Elements[RowIndex,ColumnIndex]:=-Input.Elements[RowIndex,ColumnIndex];
+end;
+operator * (const Left, Right: TMatrix3) Value: TMatrix3;
+var RowIndex, ColumnIndex, InnerIndex: integer;
+begin
+  for RowIndex:=0 to 2 do for ColumnIndex:=0 to 2 do
+  begin
+    Value.Elements[RowIndex,ColumnIndex]:=0.0;
+    for InnerIndex:=0 to 2 do
+      Value.Elements[RowIndex,ColumnIndex]:=Value.Elements[RowIndex,ColumnIndex]+
+        Left.Elements[RowIndex,InnerIndex]*Right.Elements[InnerIndex,ColumnIndex];
+  end;
+end;
+operator * (const Input: TMatrix3; Scale: real) Value: TMatrix3;
+var RowIndex, ColumnIndex: integer;
+begin
+  for RowIndex:=0 to 2 do for ColumnIndex:=0 to 2 do
+    Value.Elements[RowIndex,ColumnIndex]:=Input.Elements[RowIndex,ColumnIndex]*Scale;
+end;
+operator * (Scale: real; const Input: TMatrix3) Value: TMatrix3;
+begin Value:=Input*Scale; end;
+end.

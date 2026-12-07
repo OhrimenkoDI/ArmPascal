@@ -893,3 +893,43 @@ Staging record-layout-20261207-0353; новый отчёт record-layout-tests,
 variant-string-tests,packed-alignment-investigation. Срок04:46:15UTC не продлён.
 Возможные следующие этапы: измерить накладные расходы packed-доступа отдельными
 ядрами либо вернуться к выделению настоящего USB queuekernel (ещё не сделано).
+
+## Перегрузка операторов и ArmMath: этап по запросу пользователя
+
+Добавлена libraries/math/ArmMath.mpas, обычные числовые record TComplex(Re,Im),
+TQuaternion(W,X,Y,Z), TMatrix3(Elements[0..2,0..2]). Штатные глобальные операторы
+FPC +, binary/unary -, *, scalarReal слева/справа (18 сигнатур), конструкторы,
+сопряжение и MatrixIdentity. Real=Single32, soft-float. Никакой новой подстановки
+выражений/приоритетов и никаких изменений закрытого компилятора. Пользователь
+может объявлять свои глобальные operator по документированному шаблону.
+Общий parameter_regions распознаёт operator, поэтому прежние защиты строковых
+и анонимных array-параметров не обходятся операторной сигнатурой.
+
+tests/run_operators.py: 4 набора конечных точных двоичных дробей, 735 числовых
+результатов для 6CPU×D/R плюс 6 результатов готового OperatorDemo (всего8892).
+Эталон complex через Python complex, quaternion через dot/cross, matrix через
+сумму row/column. Проверены reverse order, noncommutativity, приоритеты/скобки,
+масштабирование в обе стороны, selfAssign, unchanged inputs, constructor/conjugate.
+Знак нуля не сравнивается; NaN/Inf/denormal/FPU/externalABI не заявлены.
+Два compile-negative примера (смешанные типы и неподдержанное деление) отвергнуты
+на исходной строке5, build-result marker отсутствует.
+
+Общий tests/run_record_layout.observe получил опциональный watch_symbols.
+Вызовы найденных FPC_GETMEM/SYSTEM_REALLOCMEM в полной пробе0; невыровненные
+RAM-доступы0. Символы аллокатора связаны через RTL, но не вызываются.
+Проверен запас после фактического стека≥1024; G030Release остаток1056.
+Полная пробаRelease G030Flash14701/RAM3660/stack3476; F40116209/3656/348;
+F76716309/3656/348;H74316469/3656/348. Большой G030stack включает длинныйmain
+с временными record-результатами, не является стеком одной операции.
+ПримерRelease G0307565/740/stack708;F4016169/736/332;F7676269/736/332;
+H7436429/736/332. Инструкции вJSON включаютstartup, не hardwaretime/такты.
+
+109 unit tests +run_compat passed. Из-за изменения параметров и observer повторены
+record-layout и variant-strings на6×D/R; отчёты обновлены. Report operator-tests
+хранит script/observer/parser/library/demo SHA и отдельно SHA генерируемого
+probe вbuild; renderer не требует build-артефактов для отчёта после чистого checkout.
+README,COMPATIBILITY,OPERATORS и COMPARISON обновлены. Runtime не изменён.
+Оригиналы и стенд не менялись, Git не публиковался. Staging operators-20261207-0419.
+Срок по-прежнему04:46:15UTC, keepawakePID13884 активен. Полные старые проекты
+по-прежнему не готовы (последняя матрица74/231 frontend). USBqueuekernel ещё
+не выделен; операторы не устраняют MMIO/interrupt/callback/closedlib блокеры.
