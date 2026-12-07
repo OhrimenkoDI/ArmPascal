@@ -6,6 +6,7 @@ interface
   ABI is private to the translated program, not compatible with MikroE .emcl. }
 procedure MikroStringAssignLiteral(var Dest: array of Byte; const Value: ShortString);
 procedure MikroStringCopy(var Dest: array of Byte; const Source: array of Byte);
+procedure MikroLongIntToHex(Value: System.LongInt; var Dest: array of Byte);
 procedure MikroLongWordToHex(Value: LongWord; var Dest: array of Byte);
 procedure MikroWordToStr(Value: Word; var Dest: array of Byte);
 procedure MikroLtrim(var Dest: array of Byte);
@@ -145,6 +146,13 @@ begin
   Dest[6] := Digits[(Value shr 4) and $F];
   Dest[7] := Digits[Value and $F];
   Dest[8] := 0;
+end;
+
+procedure MikroLongIntToHex(Value: System.LongInt; var Dest: array of Byte);
+begin
+  { Preserve the signed value's 32-bit representation, including MinLongInt.
+    The shared formatter validates destination capacity before its first store. }
+  MikroLongWordToHex(System.LongWord(Value), Dest);
 end;
 
 end.

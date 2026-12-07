@@ -721,9 +721,29 @@ def main():
                   'F401RC program Flash/RAM: mikroPascal4304/3156, Release3485/3256;',
                   'unit4416/6306 и4917/6420. Это пробы, не полное приложение.',
                   'Многоcимвольный literal удаляет старый маркер сборки; запись const отвергнута.',
-                  'Следующий отказ Dev1585: Single=Real на59. uHX711:LongIntToHex на175.',
+                  'На этом этапе Dev1585:Single=Real на59; uHX711:LongIntToHex на175 (закрыт ниже).',
                   'Данные: [byte-constant-tests.json](byte-constant-tests.json).',
                   'Границы: [BYTE_CONSTANTS.md](../docs/BYTE_CONSTANTS.md).']
+    if (ROOT/'reports/signed-hex-tests.json').exists():
+        signed=read('signed-hex-tests.json')
+        assert signed['status']=='passed'
+        for name,digest in signed['sourceHashes'].items():
+            assert digest==hashlib.sha256((ROOT/name).read_bytes()).hexdigest(), 'Signed HEX report is stale: '+name
+        lines += ['', '## LongIntToHex: знаковое HEX-форматирование', '',
+                  '38 входов, три буфера,6 native+12 ARM D/R сборок:21 204 совпавших байта.',
+                  'MinLongInt даёт80000000, -1 даётFFFFFFFF. Проверены NUL и остаток буфера.',
+                  'Короткий var string останавливается до первой записи в Debug/Release.',
+                  'F401RC Flash/RAM: mikroPascal1360/4757, Release1605/4880.',
+                  'Счётчики ниже включают startup и тестовые циклы; это не чистое ядро',
+                  'форматирования, не такты и не измеренное аппаратное время.', '',
+                  '| CPU | Native инструкции | Release инструкции | Native стек | Release стек |',
+                  '|---|---:|---:|---:|---:|']
+        for name,row in signed['targets'].items():
+            n=row['native']['execution'];r=row['release']['execution']
+            lines.append(f"| {name} | {n['executedInstructions']} | {r['executedInstructions']} | {n.get('observedStackBytes','—')} | {r.get('observedStackBytes','—')} |")
+        lines += ['', 'uHX711 теперь проходит пять HEX-вызовов; следующий отказ FloatToStrна192.',
+                  'Полного F401 ещё нет. Данные: [signed-hex-tests.json](signed-hex-tests.json).',
+                  'Методика: [SIGNED_HEX.md](../docs/SIGNED_HEX.md).']
     lines+=['','## Воспроизведение и исходные данные','',
             '```bat',
             'python tools\\build_test_emulator.py',

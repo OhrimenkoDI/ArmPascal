@@ -126,6 +126,7 @@ BLOCKED = {
 DIRECT_FUNCTIONS = {'lo': 'MikroLo32', 'hi': 'MikroHi32',
                     'higher': 'MikroHigher32', 'highest': 'MikroHighest32',
                     'longwordtohex': 'MikroLongWordToHex',
+                    'longinttohex': 'MikroLongIntToHex',
                     'wordtostr': 'MikroWordToStr', 'ltrim': 'MikroLtrim',
                     'memcpy': 'MikroMemcpy'}
 
@@ -152,6 +153,8 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     sig = [t for t in tokens if t.kind not in ('space', 'comment')]
     from .strings import lower_strings
     for t in sig:
+        if t.kind == 'id' and t.text.lower() == 'mikrolonginttohex':
+            raise CompatibilityError(path, t, 'MP013', 'MikroLongIntToHex is reserved for generated signed HEX support')
         if t.kind == 'id' and t.text.lower().startswith(('__apcstring','__apcconcat','__apcarray')):
             raise CompatibilityError(path, t, 'MP015', 'Identifier prefix is reserved for generated string support')
     string_edits, literal_starts, fixed_types = lower_strings(sig, path, project_routines, project_strings, project_string_types, project_records, project_char_types,project_string_storage)

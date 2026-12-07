@@ -129,7 +129,7 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
     all_string_positions = [i for i,key in enumerate(keys) if key=='string' and tokens[i].kind=='id']
     string_positions = [i for i in all_string_positions if tokens[i].start not in record_members]
     length_positions = [i for i,t in enumerate(tokens) if t.kind=='id' and keys[i]=='length' and t.start not in record_members]
-    conversion_positions=[i for i,t in enumerate(tokens) if t.kind=='id' and keys[i] in ('wordtostr','ltrim')]
+    conversion_positions=[i for i,t in enumerate(tokens) if t.kind=='id' and keys[i] in ('wordtostr','ltrim','longinttohex')]
     scalar_char_positions=[i for i,k in enumerate(keys) if k=='char' and i and keys[i-1]==':']
     if not string_positions and not char_positions and not scalar_char_positions and not external_strings and not length_positions and not conversion_positions and not aliases and not char_aliases and not field_accesses and not imported_storage:
         return edits, handled_literals, fixed_types
@@ -315,10 +315,10 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
         else:
             valid=(closing is not None and len(commas)==1 and commas[0]>i+2 and
                    closing==commas[0]+2 and keys[closing-1] in variables)
-        if not valid:fail(i,'WordToStr/Ltrim require a directly declared string or supported field/buffer destination')
+        if not valid:fail(i,'String conversion requires a directly declared string or supported field/buffer destination')
 
     local_routines = {keys[i+1] for i, key in enumerate(keys[:-1]) if key in ('procedure', 'function')}
-    callable_names = set(routines) | local_routines | {'longwordtohex', 'wordtostr','ltrim','sizeof', 'length'}
+    callable_names = set(routines) | local_routines | {'longwordtohex', 'longinttohex', 'wordtostr','ltrim','sizeof', 'length'}
     last_index = {i for i in length_positions if i+5 < len(keys) and
                   keys[i+4] == '-' and tokens[i+5].kind == 'number' and keys[i+5] == '1'}
     covered_operators = {i+4 for i in last_index}
@@ -442,8 +442,8 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
             fail(i,'String constant cannot be passed as a mutable or unverified whole-string argument')
         if callee == 'sizeof' and variables[key].parameter:
             fail(i, 'SizeOf an unsized string parameter has not been validated')
-        if callee == 'longwordtohex' and variables[key].capacity is not None and variables[key].capacity < 8:
-            fail(i, 'LongWordToHex requires room for 8 digits and a zero terminator')
+        if callee in ('longwordtohex','longinttohex') and variables[key].capacity is not None and variables[key].capacity < 8:
+            fail(i, 'LongWordToHex/LongIntToHex require room for 8 digits and a zero terminator')
         if callee == 'wordtostr' and variables[key].capacity is not None and variables[key].capacity < 5:
             fail(i, 'WordToStr requires room for 5 characters and a zero terminator')
     return edits, handled_literals, fixed_types

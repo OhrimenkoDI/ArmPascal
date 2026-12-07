@@ -1351,3 +1351,49 @@ iv/ics,external,библиотеки,связиF401.mpas безuses. Полно�
 Предыдущий этап Charcall закоммичен20d44dd. Оригиналы,платы,Gitremote
 не менялись. KeepawakePID2412 active до14:00UTC; automationACTIVE
 с тем же сроком17:00МСК. Staging STM32G/tmp/byte-constant-stage.
+
+## LongIntToHex: завершённый этап — 2026-12-07T09:18:35+00:00
+
+compat/runtime/MikroStrings.pas: MikroLongIntToHex(System.LongInt,...)
+переиспользует MikroLongWordToHex через System.LongWord(Value), сохраняет
+signed32 bit pattern включая MinLongInt. Никакого abs/переполнения. Проверка
+длины до первого store в прежнем форматтере. Frontend direct mapping,
+strings.py проверяет прямое типизированное назначение/размер/readonly.
+Внутреннее имяMikroLongIntToHex зарезервированоMP013: при review воспроизведено,
+что безguard пользовательская процедура с тем же именем проходила translation.
+Послеguard повторены все зависимые отчёты, тест запрещает этот конфликт.
+
+tests/run_signed_hex.py:38 signed32 значений (26границ+12seeded), exact8,
+wide12 черездругойunitVARstring, Chararray[2..9]. Native6+FPC12D/R=18сборок,
+1178bytesкаждая=21204совпадения, включаяNUL/нетронутыйtail. Первыйсобственный
+тест имел имяLarge, зарезервированное mikroPascal; переименованоWideText,
+nativeматрицаповторена. Не дефект компилятора/не правка legacy.
+FixedshortstringMP016на3 удаляетстарыйbuild-result. Открытыйкороткийбуфер
+наG030D/R останавливаетсяHalt до записи, XYZ сохранены.
+F401RC nativeFlash/RAM1360/4757,Release1605/4880. JSONсодержитинструкции/стек
+nativeиFPC; включаетstartup/обвязку, не чистаяскоростьформаттера/такты.
+
+Общийнабор140тестов; run_strings проверилстарыйHEX/CRC/ошибкибуфера.
+Последовательно run_string_constants,run_byte_constants,run_char_calls,
+run_variant_strings,run_string_imports,run_callback_units,run_usb_queue.
+Послеguard повторены run_compat,run_signed_hex и отчётызависимыеотfrontend.
+SHA обновленыфактическимипрогонами, render_comparison проверяетактуальность.
+CorpusSHAпроверен,74/231 unchanged. uHX711 прошёлвсе5LongIntToHex175..187,
+следующийMP016 FloatToStrна192. Dev1585 MP007 Single=Realна59.
+
+Следующее: bounded scoped user aliasSingle=Real (SmallInt=integer уже не
+вBLOCKED, но ABI нужно проверить вместе), затем FloatToStr с nativeoracle
+формата/округления/границ/особыхзначений. Только послеэтогоsbit/at,iv/ics,
+external,библиотеки,связиF401.mpas безuses. ПолнойсборкиF401нет.
+Оригиналы/платы/Gitremoteнеизменены. KeepawakePID2412 active до14:00UTC,
+тотжесрок17:00МСК; расписаниеACTIVE. StagingSTM32G/tmp/signed-hex-stage.
+
+Дополнительная проверка общей библиотеки: render_comparison обнаружил
+изменение runtimeSha256 для старой оптимизации WordToStr. Верификатор
+теперь допускает добавление независимых помощников только при сохранении
+строгого равенства SHA полных бинарников всем ранее исчерпывающе проверенным
+образам. Пересобраны12образов (6CPU×D/R): все побайтно идентичны; повторные
+выборочные исполнения совпали. Старый exhaustive oracle не переписывался.
+В word-format-production.json записаны текущий/эталонныйSHA исходника,
+runtimeSourceIdentical=false и результаты фактического сравнения бинарников.
+Это не повторное исполнение всех65536значений, а идентичность полных образов.
