@@ -1133,8 +1133,37 @@ def main():
               for label,a,b in tick_sizes], '',
             'Это байты полной пробы, включая runtime/startup/results, не размеры старого приложения. Аппаратная скорость не измерена.',
             hardware_note,
-            'Полный GozStend с отдельным исправлением reload теперь блокирует USART1_CR2.B11 (uUSART1DMA2p401:40); без исправления — MP024 uTiming:49. ServoEEPROM — MP016 USBdsc:21.',
+            *[f"Полный {row['id']} ({'производная копия с исправлением reload' if row['derivedCorrection'] else 'исходная копия'}): {row['status']}; {row.get('code','')} {row.get('path','')}:{row.get('line','')} — {row.get('diagnostic','')}" for row in attempts['projects']],
             '[Контракт](../docs/SYSTICK_F401.md), [ARM](systick-tests.json), [uTiming](systick-legacy-tests.json), [полные сборки](systick-project-attempts.json), [попытка аппаратной проверки](hardware-f401-systick-tests.json).']
+    if (ROOT/'reports/record-constant-tests.json').exists():
+        constants=read('record-constant-tests.json')
+        usb=json.loads((ROOT/'reports/record-constant-full-usb-attempt.json').read_text(encoding='utf-8'))
+        for report in (constants,usb):
+            for name,digest in report['sourceHashes'].items():
+                assert digest==hashlib.sha256((ROOT/name).read_bytes()).hexdigest(),'Record constant report is stale: '+name
+        regression=read('record-constant-regressions.json')
+        for name,digest in regression['sourceHashes'].items():
+            assert digest==hashlib.sha256((ROOT/name).read_bytes()).hexdigest(),'Record regression is stale: '+name
+        assert regression['primaryRegressionSha256']==hashlib.sha256((ROOT/'reports/interrupt-regressions.json').read_bytes()).hexdigest(),'Primary regression manifest changed'
+        for row in regression['jobs']:
+            assert row['reportSha256']==hashlib.sha256((ROOT/'reports'/row['report']).read_bytes()).hexdigest(),'Record regression input changed: '+row['report']
+        summary=constants['summary']
+        accepted=sum(c['frontendAccepted'] for p in corpus['projects'] for c in p['configurations'])
+        total=sum(c['sourceModules'] for p in corpus['projects'] for c in p['configurations'])
+        lines += ['', '## Позиционные константы record', '',
+            f"{summary['nativeImages']} образов mikroPascal и {summary['armPascalImages']} ARM Pascal, {summary['checkedValues']} совпавших значений на шести CPU.",
+            'Проверены полные байты, выравнивание4/2/1, дополнительный терминатор массива Char, packed-запись и размещение констант во Flash. Три отрицательные сборки подтверждают readonly для поля/Inc/VAR.',
+            'Включены точные объявления hid/device/string-дескрипторов из копии ServoEEPROM/USBdsc. Полный USBdsc пока не собран: отдельно остаются Char→Byte в configDescriptor1:48 и ^const char:95.',
+            'Обычные записи сравнивались с native default, без перебора SSA/оптимизаций. Packed — собственное расширение, проверенное независимыми байтами. Скорость и USB-аппаратура не измерялись.',
+            '', '| CPU, program-проба | Native BIN | Debug BIN | Release BIN | Native RAM | Release RAM |',
+            '|---|---:|---:|---:|---:|---:|']
+        for name,target in constants['targets'].items():
+            a,b,c=[target['program'][profile] for profile in ('native','debug','release')]
+            lines += [f"| {name} | {a['flashBytes']} | {b['flashBytes']} | {c['flashBytes']} | {a['staticRamBytes']} | {c['staticRamBytes']} |"]
+        lines += ['', 'Размеры в байтах относятся к целой вычислительной пробе, включая startup/runtime/results; это не размер старого приложения.',
+            f"Повторная инвентаризация: {accepted}/{total} модулей приняты frontend. Полный ServoEEPROM теперь блокирует внешний callback ABI в uUSBOTGCDC401:37 (MP018). Это не аппаратная или полная программная совместимость USB.",
+            f"Дополнительно повторены {regression['summary']['reports']} регрессионных отчётов; число совпавших записей хешей образов — {regression['summary']['baselineImageHashEntriesMatched']} при сравнении с предыдущим этапом (включая повторные ссылки). Локальные переменные, WITH, записи и перегрузки операторов проверены отдельно. Аппаратные IRQ/NVIC образы только пересобраны; новый запуск платы не выполнялся.",
+            '[Контракт](../docs/RECORD_CONSTANTS.md), [проверки констант](record-constant-tests.json), [регрессии](record-constant-regressions.json), [попытка полного USBdsc](record-constant-full-usb-attempt.json), спорный пунктSD23.']
     lines+=['','## Воспроизведение и исходные данные','',
             '```bat',
             'python tools\\build_test_emulator.py',
@@ -1166,6 +1195,10 @@ def main():
             'python tests\\run_variant_strings.py',
             'python tests\\investigate_packed_alignment.py',
             'python tests\\run_operators.py',
+            'python tests\\run_record_constants.py',
+            'python tests\\check_record_constant_projects.py',
+            'python tests\\refresh_interrupt_regressions.py --force',
+            'python tests\\refresh_record_constant_regressions.py',
             'python tests\\run_usb_queue.py',
             'python tests\\investigate_callback_abi.py',
             'python tests\\run_callbacks.py',

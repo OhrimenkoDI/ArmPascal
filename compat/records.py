@@ -164,7 +164,7 @@ def collect_records(token_sets, aliases, initial=(), char_aliases=()):
     return records
 
 
-def prepare_records(tokens,path,aliases,external_records=(),char_aliases=()):
+def prepare_records(tokens,path,aliases,external_records=(),char_aliases=(),*,constant_names=()):
     from .frontend import CompatibilityError,Token
     from .strings import declaration_names
     def fail(i,message): raise CompatibilityError(path,tokens[i],'MP016',message)
@@ -190,6 +190,8 @@ def prepare_records(tokens,path,aliases,external_records=(),char_aliases=()):
             other.update(keys[n] for n in names)
             continue
         if records[kind] is None: fail(i+1,'String-bearing record type is ambiguous or unsupported')
+        if len(names)==1 and tokens[names[0]].start in constant_names and keys[i+2:i+3]==['=']:
+            continue  # Validated separately; never bind a read-only constant as mutable string storage.
         if i+2>=len(keys) or keys[i+2] not in (';',')'):
             fail(i+1,'Only direct record variable and var-parameter declarations are supported')
         region=next((r for r in regions if r[0]<=i<r[1]),None)

@@ -1,0 +1,1682 @@
+{
+  "status": "passed",
+  "hardwareTested": false,
+  "scope": "Actual ARM loads from read-only Flash data; native constants compared with independent expected field/padding bytes. No USB, peripheral or hardware claim.",
+  "sourceHashes": {
+    "tests/run_record_constants.py": "1d0d8cabe21c501b013ee22db87ddc9de99854c4dd1d6682f1783d3126b104d4",
+    "tests/test_record_constants.py": "763236a0c8bd75a0a1a480a3e2c39236a96d0bca6e152c0b9c79d7778e3bd146",
+    "compat/record_constants.py": "aa377b3cf20334c4c2b38fbc553e79d4ec446811a1bb4e0bc083b6a43cff0754",
+    "compat/records.py": "d987c11d556270ef7f3f9a4cf96e1759436d7b99c7056955997f16ddf6390b40",
+    "compat/strings.py": "793c4fb581e047e723255860f33fa24f4cbfe917573263a6622c8c8db86a130f",
+    "compat/frontend.py": "559897f56a9eb5cafc6d47fe8b62b928c8ea444aad4ce1b0ff5b8f24a610febf",
+    "compat/arrays.py": "ee2fd50443dc00d3a6da705d8477a0b4ec34cfbd026f77b782d28f67c25f441e",
+    "compat/chararrays.py": "be30204059495b6801654fd65d960ec3fe19d7db09a0c595772e0984771ceddc",
+    "compat/ascii.py": "6d89080516a8e67adf01c2b221dd2b0570a74eb8f7306de47c2bc4138ebf1133",
+    "compat/runtime/MikroTypes.pas": "58f71c9d82f52f1928157d69d5f9f693b8c2ee46347326e44870ce48e875161f",
+    "compat/armbuild.py": "e81a1151b20644738394c9b9e365ecd57eb8ad2a523ed47584022e192ef0dc0f",
+    "apc.py": "8f10228dff7a6b60951f7c86ae722c57b7f147f17c4c69d75947c36b09adaa48",
+    "tests/run_record_layout.py": "85342917c218b258c745790fafba04a87f56d8154b9e5b35e3b22b3599b84f49",
+    "tests/run_record_strings.py": "c76ff0a28df7fd245213a128ddea7008b24fa31ddd68cd75c8cc066daf6db55f"
+  },
+  "fpcSha256": "f339dcad7086a6f33da420d60f6f1d938cdbeabe9837bfaddf64290281112ff4",
+  "emulator": {
+    "upstreamRevision": "2bf1098e0defd95dd28553e78f853412e0507958",
+    "dllSha256": "b3e874ddf323d5d2caa4945f24909810fdcb881a4399685f2437455e2c222fee",
+    "architectures": [
+      "arm"
+    ],
+    "reason": "Unicorn #2309: memory hooks corrupt Thumb IT state in released 2.1.4",
+    "upstreamArmTests": "passed",
+    "upstreamArmTestCount": 33
+  },
+  "targets": {
+    "STM32G030F6": {
+      "program": {
+        "native": {
+          "binSha256": "f723788a6a6d7d50a47dd62e595cdbc7d0933d4268c6f9a173bb741b1a2413f9",
+          "inputHashes": {
+            "mPARM.exe": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+            "Defs\\STM32G030F6_Experimental.mlk": "3a13ed63959fc953fdcf33414e653d52ccbf8c66013eae6ccc7d09144b2f96d6",
+            "Defs\\STM32G030F6_Experimental.mpas": "df55df50fb07872e0722e8c6b7921bba4f7f3970275b96c29445a9faa2a0043d",
+            "Uses\\ST M0\\__Lib_Math.emcl": "da237b268bc8ba46d9de3f34bb82ca50b5d8502a6e3a8e8626f39d0a03dfd098",
+            "Uses\\ST M0\\__Lib_MathDouble.emcl": "552b9dd7d227c669152d80284b4f7ba8fc560e16fb703628ccb8a2c61bdcb21b",
+            "Uses\\ST M0\\__Lib_Delays.emcl": "d6e49b832f757143853badf502a0421777b9d51ba01226c8ebafc929d5d6b6a1",
+            "Uses\\ST M0\\__Lib_System_G0xx.emcl": "24a9fb7593ca0a5222e3fdf2ebf37ddf83ed63e95dcd717225398798da2b3076",
+            "Uses\\ST M0\\__Lib_GPIO_G0xx_Defs.emcl": "a817323b48ec12b58f64be789b98f7fc70be07c2d638e1eed86a570bb0b31ee6",
+            "Uses\\ST M0\\__Lib_GPIO_G0xx.emcl": "877f9b637e69acf49a1c92f890d9f94711df9e51959a826e51eeafd547dd5131",
+            "Uses\\ST M0\\__Lib_Conversions.emcl": "0b0b3fd44944551c54647e5eddbfc88dbe777a9dc2567018d02592616f094d63"
+          },
+          "flashBytes": 1648,
+          "staticRamBytes": 752,
+          "checkedValues": 175,
+          "flashBase": 134217728,
+          "flashAddresses": {
+            "Base": 134219324,
+            "Wrapped": 134219268,
+            "Numbers": 134219308,
+            "Grouped": 134219336,
+            "hid_rpt_desc": 134217962,
+            "device_dsc": 134219288,
+            "strd1": 134219344,
+            "strd2": 134219246,
+            "strd3": 134219184,
+            "strd4": 134219216
+          }
+        },
+        "debug": {
+          "binSha256": "dd5f23b299248b3717222b10d8224bdef23954e0b519664a3f6bbc35f2a1fc1a",
+          "flashBytes": 2473,
+          "staticRamBytes": 876,
+          "execution": {
+            "executedInstructions": 9903,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 873,
+              "write4": 366,
+              "read4": 335,
+              "write2": 360,
+              "read2": 698
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 124
+          },
+          "checkedValues": 175,
+          "flashBase": 134217728,
+          "flashAddresses": {
+            "Base": 134219940,
+            "Wrapped": 134219952,
+            "Numbers": 134219972,
+            "Grouped": 134219988,
+            "hid_rpt_desc": 134219996,
+            "device_dsc": 134219998,
+            "strd1": 134220016,
+            "strd2": 134220020,
+            "strd3": 134220042,
+            "strd4": 134220074
+          }
+        },
+        "release": {
+          "binSha256": "a71de6fd80c33280a92170c3d59dde90d29118fbeb498bbdd1c5ac6fed621ea2",
+          "flashBytes": 1773,
+          "staticRamBytes": 868,
+          "execution": {
+            "executedInstructions": 7038,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 865,
+              "write4": 194,
+              "read4": 7
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 132
+          },
+          "checkedValues": 175,
+          "flashBase": 134217728,
+          "flashAddresses": {
+            "Base": 134219240,
+            "Wrapped": 134219252,
+            "Numbers": 134219272,
+            "Grouped": 134219288,
+            "hid_rpt_desc": 134219296,
+            "device_dsc": 134219298,
+            "strd1": 134219316,
+            "strd2": 134219320,
+            "strd3": 134219342,
+            "strd4": 134219374
+          }
+        }
+      },
+      "unit": {
+        "native": {
+          "binSha256": "368a4dd1152ae239a4fe16c4ffbb73f9f737af225fb26f3d296261e0b2db92f0",
+          "inputHashes": {
+            "mPARM.exe": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+            "Defs\\STM32G030F6_Experimental.mlk": "3a13ed63959fc953fdcf33414e653d52ccbf8c66013eae6ccc7d09144b2f96d6",
+            "Defs\\STM32G030F6_Experimental.mpas": "df55df50fb07872e0722e8c6b7921bba4f7f3970275b96c29445a9faa2a0043d",
+            "Uses\\ST M0\\__Lib_Math.emcl": "da237b268bc8ba46d9de3f34bb82ca50b5d8502a6e3a8e8626f39d0a03dfd098",
+            "Uses\\ST M0\\__Lib_MathDouble.emcl": "552b9dd7d227c669152d80284b4f7ba8fc560e16fb703628ccb8a2c61bdcb21b",
+            "Uses\\ST M0\\__Lib_Delays.emcl": "d6e49b832f757143853badf502a0421777b9d51ba01226c8ebafc929d5d6b6a1",
+            "Uses\\ST M0\\__Lib_System_G0xx.emcl": "24a9fb7593ca0a5222e3fdf2ebf37ddf83ed63e95dcd717225398798da2b3076",
+            "Uses\\ST M0\\__Lib_GPIO_G0xx_Defs.emcl": "34e9c033b25116f38de058c556a4629693f1b744ba242d5d2a15832db13a891b",
+            "Uses\\ST M0\\__Lib_GPIO_G0xx.emcl": "877f9b637e69acf49a1c92f890d9f94711df9e51959a826e51eeafd547dd5131",
+            "Uses\\ST M0\\__Lib_Conversions.emcl": "0b0b3fd44944551c54647e5eddbfc88dbe777a9dc2567018d02592616f094d63"
+          },
+          "flashBytes": 1760,
+          "staticRamBytes": 1498,
+          "checkedValues": 175,
+          "flashBase": 134217728,
+          "flashAddresses": {
+            "Base": 134219432,
+            "Wrapped": 134219376,
+            "Numbers": 134219416,
+            "Grouped": 134219444,
+            "hid_rpt_desc": 134219194,
+            "device_dsc": 134219396,
+            "strd1": 134219452,
+            "strd2": 134219354,
+            "strd3": 134219292,
+            "strd4": 134219324
+          }
+        },
+        "debug": {
+          "binSha256": "21570eabb73d929ba54d8aa9b6cbd8d6bc34e9fea780529db33bf4419335f93d",
+          "flashBytes": 2609,
+          "staticRamBytes": 1632,
+          "execution": {
+            "executedInstructions": 19816,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 1629,
+              "write4": 923,
+              "read4": 891,
+              "write2": 731,
+              "read2": 1623
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 124
+          },
+          "checkedValues": 175,
+          "flashBase": 134217728,
+          "flashAddresses": {
+            "Base": 134220068,
+            "Wrapped": 134220080,
+            "Numbers": 134220100,
+            "Grouped": 134220116,
+            "hid_rpt_desc": 134220124,
+            "device_dsc": 134220126,
+            "strd1": 134220144,
+            "strd2": 134220148,
+            "strd3": 134220170,
+            "strd4": 134220202
+          }
+        },
+        "release": {
+          "binSha256": "57f4bd9669f52e6d96abfa5a713547f99d25f7527d8d5c2fca17028e8ba73070",
+          "flashBytes": 2541,
+          "staticRamBytes": 1628,
+          "execution": {
+            "executedInstructions": 17529,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 1625,
+              "write4": 739,
+              "read4": 706,
+              "write2": 360,
+              "read2": 698
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 128
+          },
+          "checkedValues": 175,
+          "flashBase": 134217728,
+          "flashAddresses": {
+            "Base": 134220000,
+            "Wrapped": 134220012,
+            "Numbers": 134220032,
+            "Grouped": 134220048,
+            "hid_rpt_desc": 134220056,
+            "device_dsc": 134220058,
+            "strd1": 134220076,
+            "strd2": 134220080,
+            "strd3": 134220102,
+            "strd4": 134220134
+          }
+        }
+      },
+      "packed": {
+        "debug": {
+          "binSha256": "62baa8545c97f59d4caf80cfa018646388893a4682a12e3529bef447438d213e",
+          "flashBytes": 2629,
+          "staticRamBytes": 928,
+          "execution": {
+            "executedInstructions": 10525,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 925,
+              "write4": 391,
+              "read4": 357,
+              "write2": 385,
+              "read2": 746
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 124
+          },
+          "checkedValues": 187,
+          "flashBase": 134217728,
+          "flashAddresses": {
+            "Base": 134220084,
+            "Wrapped": 134220096,
+            "Numbers": 134220116,
+            "Grouped": 134220132,
+            "hid_rpt_desc": 134220140,
+            "device_dsc": 134220142,
+            "strd1": 134220160,
+            "strd2": 134220164,
+            "strd3": 134220186,
+            "strd4": 134220218,
+            "PackedValue": 134220248
+          }
+        },
+        "release": {
+          "binSha256": "f92adbbc96c4594bb5cc05b72fd1cba58c3dd271b56c2cc9718ac7b6aff17542",
+          "flashBytes": 1861,
+          "staticRamBytes": 920,
+          "execution": {
+            "executedInstructions": 7469,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 917,
+              "write4": 207,
+              "read4": 7
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 132
+          },
+          "checkedValues": 187,
+          "flashBase": 134217728,
+          "flashAddresses": {
+            "Base": 134219316,
+            "Wrapped": 134219328,
+            "Numbers": 134219348,
+            "Grouped": 134219364,
+            "hid_rpt_desc": 134219372,
+            "device_dsc": 134219374,
+            "strd1": 134219392,
+            "strd2": 134219396,
+            "strd3": 134219418,
+            "strd4": 134219450,
+            "PackedValue": 134219480
+          }
+        }
+      }
+    },
+    "STM32F401CC": {
+      "program": {
+        "native": {
+          "binSha256": "0bcba08a615adf79eed2580ddb475c9456bed94bc9b40d89f8a8cfd21b6163e6",
+          "inputHashes": {
+            "mPARM.exe": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+            "Defs\\STM32F401CC.mlk": "b11d1fec81719b46de43dfcab42aa89878e4c431a86203d3e3696a1f54dbe2ba",
+            "Defs\\STM32F401CC.mpas": "8e6de78dead27687ed5598ed65231939ac3d9ffb0cd38c46b7b65b7c0d234cea",
+            "Uses\\ST M4\\__Lib_Math.emcl": "3a1b6a559acb30f03db5920720384f2ef654b63e4e1c9bb3f3683e0045c3ffe1",
+            "Uses\\ST M4\\__Lib_MathDouble.emcl": "037a11d7ccb450eadca79beca77b1b4b9cf8899a88d160a9d6722ec368142619",
+            "Uses\\ST M4\\__Lib_Delays.emcl": "e61d22e294f8e1a028ee8e90329ee0b9e9cca99a41909175fe3b2d1bc47b8ee4",
+            "Uses\\ST M4\\__Lib_System_4XX.emcl": "7ec3c160a1c57dc3dd136eeb1b12e11080def7b0af985ed2ac433a96d4556b22",
+            "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "ea4d3f4ef64028c8f0ebca54ea117adc10375a616e3e5ecd1b3a355f26983cde",
+            "Uses\\ST M4\\__Lib_GPIO_32F4x1.emcl": "97df502f9b7250335dab2b545d9377238430292015fd9987f6e3bf60f08cdd66",
+            "Uses\\ST M4\\__Lib_Conversions.emcl": "0aa2dd63016b128bd9ef2ec673e926cbe2cd29477a6b6a372a53e996af5d1e53"
+          },
+          "flashBytes": 1936,
+          "staticRamBytes": 752,
+          "checkedValues": 175,
+          "flashBase": 0,
+          "flashAddresses": {
+            "Base": 1872,
+            "Wrapped": 1816,
+            "Numbers": 1856,
+            "Grouped": 1884,
+            "hid_rpt_desc": 462,
+            "device_dsc": 1836,
+            "strd1": 1892,
+            "strd2": 1794,
+            "strd3": 1732,
+            "strd4": 1764
+          }
+        },
+        "debug": {
+          "binSha256": "6fc11b8a9fbe6184dcb43c3217c6f83df39b878b3674f0c2abbea54d3d8eff2e",
+          "flashBytes": 2605,
+          "staticRamBytes": 872,
+          "execution": {
+            "executedInstructions": 9473,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 869,
+              "write4": 368,
+              "read4": 336,
+              "write2": 360,
+              "read2": 698
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 72
+          },
+          "checkedValues": 175,
+          "flashBase": 134217728,
+          "flashAddresses": {
+            "Base": 134220072,
+            "Wrapped": 134220084,
+            "Numbers": 134220104,
+            "Grouped": 134220120,
+            "hid_rpt_desc": 134220128,
+            "device_dsc": 134220130,
+            "strd1": 134220148,
+            "strd2": 134220152,
+            "strd3": 134220174,
+            "strd4": 134220206
+          }
+        },
+        "release": {
+          "binSha256": "d2ffad84e8b7623520f533be2bad431abb37c3615ad0569f63a6987ec3559779",
+          "flashBytes": 1593,
+          "staticRamBytes": 852,
+          "execution": {
+            "executedInstructions": 6625,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 849,
+              "write4": 195,
+              "read4": 8
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 32
+          },
+          "checkedValues": 175,
+          "flashBase": 134217728,
+          "flashAddresses": {
+            "Base": 134219064,
+            "Wrapped": 134219076,
+            "Numbers": 134219096,
+            "Grouped": 134219112,
+            "hid_rpt_desc": 134219120,
+            "device_dsc": 134219122,
+            "strd1": 134219140,
+            "strd2": 134219144,
+            "strd3": 134219166,
+            "strd4": 134219198
+          }
+        }
+      },
+      "unit": {
+        "native": {
+          "binSha256": "ccb7090ded8d7fd386c5fc1f60118fee7c888c5e1b8bbab8c55e904590ffa711",
+          "inputHashes": {
+            "mPARM.exe": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+            "Defs\\STM32F401CC.mlk": "b11d1fec81719b46de43dfcab42aa89878e4c431a86203d3e3696a1f54dbe2ba",
+            "Defs\\STM32F401CC.mpas": "8e6de78dead27687ed5598ed65231939ac3d9ffb0cd38c46b7b65b7c0d234cea",
+            "Uses\\ST M4\\__Lib_Math.emcl": "3a1b6a559acb30f03db5920720384f2ef654b63e4e1c9bb3f3683e0045c3ffe1",
+            "Uses\\ST M4\\__Lib_MathDouble.emcl": "037a11d7ccb450eadca79beca77b1b4b9cf8899a88d160a9d6722ec368142619",
+            "Uses\\ST M4\\__Lib_Delays.emcl": "e61d22e294f8e1a028ee8e90329ee0b9e9cca99a41909175fe3b2d1bc47b8ee4",
+            "Uses\\ST M4\\__Lib_System_4XX.emcl": "7ec3c160a1c57dc3dd136eeb1b12e11080def7b0af985ed2ac433a96d4556b22",
+            "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "f1952d54dc044003b76e287e2c22165568027c9ac471c26cb65f75c6c4a92545",
+            "Uses\\ST M4\\__Lib_GPIO_32F4x1.emcl": "97df502f9b7250335dab2b545d9377238430292015fd9987f6e3bf60f08cdd66",
+            "Uses\\ST M4\\__Lib_Conversions.emcl": "0aa2dd63016b128bd9ef2ec673e926cbe2cd29477a6b6a372a53e996af5d1e53"
+          },
+          "flashBytes": 2032,
+          "staticRamBytes": 1498,
+          "checkedValues": 175,
+          "flashBase": 0,
+          "flashAddresses": {
+            "Base": 1980,
+            "Wrapped": 1924,
+            "Numbers": 1964,
+            "Grouped": 1992,
+            "hid_rpt_desc": 1694,
+            "device_dsc": 1944,
+            "strd1": 2000,
+            "strd2": 1902,
+            "strd3": 1840,
+            "strd4": 1872
+          }
+        },
+        "debug": {
+          "binSha256": "9e7c6068ba2598b9624e0c0a9c21325121cf53e540b5f7a9e71570915637d234",
+          "flashBytes": 2757,
+          "staticRamBytes": 1628,
+          "execution": {
+            "executedInstructions": 19201,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 1625,
+              "write4": 1111,
+              "read4": 1078,
+              "write2": 731,
+              "read2": 1623
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 112
+          },
+          "checkedValues": 175,
+          "flashBase": 134217728,
+          "flashAddresses": {
+            "Base": 134220216,
+            "Wrapped": 134220228,
+            "Numbers": 134220248,
+            "Grouped": 134220264,
+            "hid_rpt_desc": 134220272,
+            "device_dsc": 134220274,
+            "strd1": 134220292,
+            "strd2": 134220296,
+            "strd3": 134220318,
+            "strd4": 134220350
+          }
+        },
+        "release": {
+          "binSha256": "32b28a53dc22df57c3cc4626c3d1c80ecbbbe0e75eaa9d4cebb935fb09b34079",
+          "flashBytes": 2185,
+          "staticRamBytes": 1612,
+          "execution": {
+            "executedInstructions": 15621,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 1609,
+              "write4": 554,
+              "read4": 521,
+              "write2": 360,
+              "read2": 698
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 28
+          },
+          "checkedValues": 175,
+          "flashBase": 134217728,
+          "flashAddresses": {
+            "Base": 134219648,
+            "Wrapped": 134219660,
+            "Numbers": 134219680,
+            "Grouped": 134219696,
+            "hid_rpt_desc": 134219704,
+            "device_dsc": 134219706,
+            "strd1": 134219724,
+            "strd2": 134219728,
+            "strd3": 134219750,
+            "strd4": 134219782
+          }
+        }
+      },
+      "packed": {
+        "debug": {
+          "binSha256": "10ddc423d2ab94b85dbb98d5d6d6311b3b85cf95373c8d64815782cfeb3b5c30",
+          "flashBytes": 2793,
+          "staticRamBytes": 924,
+          "execution": {
+            "executedInstructions": 10069,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 921,
+              "write4": 393,
+              "read4": 358,
+              "write2": 385,
+              "read2": 746
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 72
+          },
+          "checkedValues": 187,
+          "flashBase": 134217728,
+          "flashAddresses": {
+            "Base": 134220248,
+            "Wrapped": 134220260,
+            "Numbers": 134220280,
+            "Grouped": 134220296,
+            "hid_rpt_desc": 134220304,
+            "device_dsc": 134220306,
+            "strd1": 134220324,
+            "strd2": 134220328,
+            "strd3": 134220350,
+            "strd4": 134220382,
+            "PackedValue": 134220412
+          }
+        },
+        "release": {
+          "binSha256": "36df406aa7883b251eee89e99869a7d04058210e3e93982f47d44462ec3b1f62",
+          "flashBytes": 1673,
+          "staticRamBytes": 904,
+          "execution": {
+            "executedInstructions": 7034,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 901,
+              "write4": 208,
+              "read4": 8
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 32
+          },
+          "checkedValues": 187,
+          "flashBase": 134217728,
+          "flashAddresses": {
+            "Base": 134219132,
+            "Wrapped": 134219144,
+            "Numbers": 134219164,
+            "Grouped": 134219180,
+            "hid_rpt_desc": 134219188,
+            "device_dsc": 134219190,
+            "strd1": 134219208,
+            "strd2": 134219212,
+            "strd3": 134219234,
+            "strd4": 134219266,
+            "PackedValue": 134219296
+          }
+        }
+      }
+    },
+    "STM32F401RC": {
+      "program": {
+        "native": {
+          "binSha256": "0bcba08a615adf79eed2580ddb475c9456bed94bc9b40d89f8a8cfd21b6163e6",
+          "inputHashes": {
+            "mPARM.exe": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+            "Defs\\STM32F401RC.mlk": "92c5b7ffccc91db47c6b2999eef0be7acc6ad9ffa55dd32b9fa8204add1df298",
+            "Defs\\STM32F401RC.mpas": "9075a50a5bd0b2d299aa4b96852a507cf63fed5a9f90263f89c067f41467e9e5",
+            "Uses\\ST M4\\__Lib_Math.emcl": "3a1b6a559acb30f03db5920720384f2ef654b63e4e1c9bb3f3683e0045c3ffe1",
+            "Uses\\ST M4\\__Lib_MathDouble.emcl": "037a11d7ccb450eadca79beca77b1b4b9cf8899a88d160a9d6722ec368142619",
+            "Uses\\ST M4\\__Lib_Delays.emcl": "5dbc84da2de0010046d84877d572e29c4c7f881505564bc88e26a4e67acf428c",
+            "Uses\\ST M4\\__Lib_System_4XX.emcl": "7ec3c160a1c57dc3dd136eeb1b12e11080def7b0af985ed2ac433a96d4556b22",
+            "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "085841e1221c6de62d613529bd542abb439400a8c3808e40b909cb382e23d6d7",
+            "Uses\\ST M4\\__Lib_GPIO_32F4x1.emcl": "97df502f9b7250335dab2b545d9377238430292015fd9987f6e3bf60f08cdd66",
+            "Uses\\ST M4\\__Lib_Conversions.emcl": "0aa2dd63016b128bd9ef2ec673e926cbe2cd29477a6b6a372a53e996af5d1e53"
+          },
+          "flashBytes": 1936,
+          "staticRamBytes": 752,
+          "checkedValues": 175,
+          "flashBase": 0,
+          "flashAddresses": {
+            "Base": 1872,
+            "Wrapped": 1816,
+            "Numbers": 1856,
+            "Grouped": 1884,
+            "hid_rpt_desc": 462,
+            "device_dsc": 1836,
+            "strd1": 1892,
+            "strd2": 1794,
+            "strd3": 1732,
+            "strd4": 1764
+          }
+        },
+        "debug": {
+          "binSha256": "6fc11b8a9fbe6184dcb43c3217c6f83df39b878b3674f0c2abbea54d3d8eff2e",
+          "flashBytes": 2605,
+          "staticRamBytes": 872,
+          "execution": {
+            "executedInstructions": 9473,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 869,
+              "write4": 368,
+              "read4": 336,
+              "write2": 360,
+              "read2": 698
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 72
+          },
+          "checkedValues": 175,
+          "flashBase": 134217728,
+          "flashAddresses": {
+            "Base": 134220072,
+            "Wrapped": 134220084,
+            "Numbers": 134220104,
+            "Grouped": 134220120,
+            "hid_rpt_desc": 134220128,
+            "device_dsc": 134220130,
+            "strd1": 134220148,
+            "strd2": 134220152,
+            "strd3": 134220174,
+            "strd4": 134220206
+          }
+        },
+        "release": {
+          "binSha256": "d2ffad84e8b7623520f533be2bad431abb37c3615ad0569f63a6987ec3559779",
+          "flashBytes": 1593,
+          "staticRamBytes": 852,
+          "execution": {
+            "executedInstructions": 6625,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 849,
+              "write4": 195,
+              "read4": 8
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 32
+          },
+          "checkedValues": 175,
+          "flashBase": 134217728,
+          "flashAddresses": {
+            "Base": 134219064,
+            "Wrapped": 134219076,
+            "Numbers": 134219096,
+            "Grouped": 134219112,
+            "hid_rpt_desc": 134219120,
+            "device_dsc": 134219122,
+            "strd1": 134219140,
+            "strd2": 134219144,
+            "strd3": 134219166,
+            "strd4": 134219198
+          }
+        }
+      },
+      "unit": {
+        "native": {
+          "binSha256": "ccb7090ded8d7fd386c5fc1f60118fee7c888c5e1b8bbab8c55e904590ffa711",
+          "inputHashes": {
+            "mPARM.exe": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+            "Defs\\STM32F401RC.mlk": "92c5b7ffccc91db47c6b2999eef0be7acc6ad9ffa55dd32b9fa8204add1df298",
+            "Defs\\STM32F401RC.mpas": "9075a50a5bd0b2d299aa4b96852a507cf63fed5a9f90263f89c067f41467e9e5",
+            "Uses\\ST M4\\__Lib_Math.emcl": "3a1b6a559acb30f03db5920720384f2ef654b63e4e1c9bb3f3683e0045c3ffe1",
+            "Uses\\ST M4\\__Lib_MathDouble.emcl": "037a11d7ccb450eadca79beca77b1b4b9cf8899a88d160a9d6722ec368142619",
+            "Uses\\ST M4\\__Lib_Delays.emcl": "5dbc84da2de0010046d84877d572e29c4c7f881505564bc88e26a4e67acf428c",
+            "Uses\\ST M4\\__Lib_System_4XX.emcl": "7ec3c160a1c57dc3dd136eeb1b12e11080def7b0af985ed2ac433a96d4556b22",
+            "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "883ee32aaf9b6ce0c468eb095b2b7095f992f8701b7901f30d70a8584d47fcf1",
+            "Uses\\ST M4\\__Lib_GPIO_32F4x1.emcl": "97df502f9b7250335dab2b545d9377238430292015fd9987f6e3bf60f08cdd66",
+            "Uses\\ST M4\\__Lib_Conversions.emcl": "0aa2dd63016b128bd9ef2ec673e926cbe2cd29477a6b6a372a53e996af5d1e53"
+          },
+          "flashBytes": 2032,
+          "staticRamBytes": 1498,
+          "checkedValues": 175,
+          "flashBase": 0,
+          "flashAddresses": {
+            "Base": 1980,
+            "Wrapped": 1924,
+            "Numbers": 1964,
+            "Grouped": 1992,
+            "hid_rpt_desc": 1694,
+            "device_dsc": 1944,
+            "strd1": 2000,
+            "strd2": 1902,
+            "strd3": 1840,
+            "strd4": 1872
+          }
+        },
+        "debug": {
+          "binSha256": "9e7c6068ba2598b9624e0c0a9c21325121cf53e540b5f7a9e71570915637d234",
+          "flashBytes": 2757,
+          "staticRamBytes": 1628,
+          "execution": {
+            "executedInstructions": 19201,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 1625,
+              "write4": 1111,
+              "read4": 1078,
+              "write2": 731,
+              "read2": 1623
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 112
+          },
+          "checkedValues": 175,
+          "flashBase": 134217728,
+          "flashAddresses": {
+            "Base": 134220216,
+            "Wrapped": 134220228,
+            "Numbers": 134220248,
+            "Grouped": 134220264,
+            "hid_rpt_desc": 134220272,
+            "device_dsc": 134220274,
+            "strd1": 134220292,
+            "strd2": 134220296,
+            "strd3": 134220318,
+            "strd4": 134220350
+          }
+        },
+        "release": {
+          "binSha256": "32b28a53dc22df57c3cc4626c3d1c80ecbbbe0e75eaa9d4cebb935fb09b34079",
+          "flashBytes": 2185,
+          "staticRamBytes": 1612,
+          "execution": {
+            "executedInstructions": 15621,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 1609,
+              "write4": 554,
+              "read4": 521,
+              "write2": 360,
+              "read2": 698
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 28
+          },
+          "checkedValues": 175,
+          "flashBase": 134217728,
+          "flashAddresses": {
+            "Base": 134219648,
+            "Wrapped": 134219660,
+            "Numbers": 134219680,
+            "Grouped": 134219696,
+            "hid_rpt_desc": 134219704,
+            "device_dsc": 134219706,
+            "strd1": 134219724,
+            "strd2": 134219728,
+            "strd3": 134219750,
+            "strd4": 134219782
+          }
+        }
+      },
+      "packed": {
+        "debug": {
+          "binSha256": "10ddc423d2ab94b85dbb98d5d6d6311b3b85cf95373c8d64815782cfeb3b5c30",
+          "flashBytes": 2793,
+          "staticRamBytes": 924,
+          "execution": {
+            "executedInstructions": 10069,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 921,
+              "write4": 393,
+              "read4": 358,
+              "write2": 385,
+              "read2": 746
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 72
+          },
+          "checkedValues": 187,
+          "flashBase": 134217728,
+          "flashAddresses": {
+            "Base": 134220248,
+            "Wrapped": 134220260,
+            "Numbers": 134220280,
+            "Grouped": 134220296,
+            "hid_rpt_desc": 134220304,
+            "device_dsc": 134220306,
+            "strd1": 134220324,
+            "strd2": 134220328,
+            "strd3": 134220350,
+            "strd4": 134220382,
+            "PackedValue": 134220412
+          }
+        },
+        "release": {
+          "binSha256": "36df406aa7883b251eee89e99869a7d04058210e3e93982f47d44462ec3b1f62",
+          "flashBytes": 1673,
+          "staticRamBytes": 904,
+          "execution": {
+            "executedInstructions": 7034,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 901,
+              "write4": 208,
+              "read4": 8
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 32
+          },
+          "checkedValues": 187,
+          "flashBase": 134217728,
+          "flashAddresses": {
+            "Base": 134219132,
+            "Wrapped": 134219144,
+            "Numbers": 134219164,
+            "Grouped": 134219180,
+            "hid_rpt_desc": 134219188,
+            "device_dsc": 134219190,
+            "strd1": 134219208,
+            "strd2": 134219212,
+            "strd3": 134219234,
+            "strd4": 134219266,
+            "PackedValue": 134219296
+          }
+        }
+      }
+    },
+    "STM32F401RE": {
+      "program": {
+        "native": {
+          "binSha256": "1e69a43ddd409d76ee60636ba9b26e2dad2214059c62c2e25479a94f2069ec7c",
+          "inputHashes": {
+            "mPARM.exe": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+            "Defs\\STM32F401RE.mlk": "8aeb2843ec84ddfcfc1dba7c4076081a6b7c74f08bf878a469688af787ce18e7",
+            "Defs\\STM32F401RE.mpas": "b5a43c885fbd109a7377ec4013cf33b816018c4c5dbaf36042f9d6e31dcaf7d9",
+            "Uses\\ST M4\\__Lib_Math.emcl": "3a1b6a559acb30f03db5920720384f2ef654b63e4e1c9bb3f3683e0045c3ffe1",
+            "Uses\\ST M4\\__Lib_MathDouble.emcl": "037a11d7ccb450eadca79beca77b1b4b9cf8899a88d160a9d6722ec368142619",
+            "Uses\\ST M4\\__Lib_Delays.emcl": "3b4a0af806d806df213655f5f62402ec0984a94f95f3aeb03a6ce976b79118c4",
+            "Uses\\ST M4\\__Lib_System_4XX.emcl": "7ec3c160a1c57dc3dd136eeb1b12e11080def7b0af985ed2ac433a96d4556b22",
+            "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "e6c85a53de7636ae50d4bce577ffa5ebadfe24b4e0371169d60ea20b5d71bee5",
+            "Uses\\ST M4\\__Lib_GPIO_32F4x1.emcl": "97df502f9b7250335dab2b545d9377238430292015fd9987f6e3bf60f08cdd66",
+            "Uses\\ST M4\\__Lib_Conversions.emcl": "0aa2dd63016b128bd9ef2ec673e926cbe2cd29477a6b6a372a53e996af5d1e53"
+          },
+          "flashBytes": 1936,
+          "staticRamBytes": 752,
+          "checkedValues": 175,
+          "flashBase": 0,
+          "flashAddresses": {
+            "Base": 1872,
+            "Wrapped": 1816,
+            "Numbers": 1856,
+            "Grouped": 1884,
+            "hid_rpt_desc": 462,
+            "device_dsc": 1836,
+            "strd1": 1892,
+            "strd2": 1794,
+            "strd3": 1732,
+            "strd4": 1764
+          }
+        },
+        "debug": {
+          "binSha256": "542193435ec2c6fc22ef7c85ac42dc04697383435f553a92cdd71ffe5dc6a16b",
+          "flashBytes": 2605,
+          "staticRamBytes": 872,
+          "execution": {
+            "executedInstructions": 9473,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 869,
+              "write4": 368,
+              "read4": 336,
+              "write2": 360,
+              "read2": 698
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 72
+          },
+          "checkedValues": 175,
+          "flashBase": 134217728,
+          "flashAddresses": {
+            "Base": 134220072,
+            "Wrapped": 134220084,
+            "Numbers": 134220104,
+            "Grouped": 134220120,
+            "hid_rpt_desc": 134220128,
+            "device_dsc": 134220130,
+            "strd1": 134220148,
+            "strd2": 134220152,
+            "strd3": 134220174,
+            "strd4": 134220206
+          }
+        },
+        "release": {
+          "binSha256": "96889d25e51ae5489aa4a14ef0c955f8042432fe82eaf6534aa9179248236fa1",
+          "flashBytes": 1593,
+          "staticRamBytes": 852,
+          "execution": {
+            "executedInstructions": 6625,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 849,
+              "write4": 195,
+              "read4": 8
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 32
+          },
+          "checkedValues": 175,
+          "flashBase": 134217728,
+          "flashAddresses": {
+            "Base": 134219064,
+            "Wrapped": 134219076,
+            "Numbers": 134219096,
+            "Grouped": 134219112,
+            "hid_rpt_desc": 134219120,
+            "device_dsc": 134219122,
+            "strd1": 134219140,
+            "strd2": 134219144,
+            "strd3": 134219166,
+            "strd4": 134219198
+          }
+        }
+      },
+      "unit": {
+        "native": {
+          "binSha256": "792b9475a26f2a40cb28cdd664f9b949d387ccd688ae76759c7a16f4cb92e269",
+          "inputHashes": {
+            "mPARM.exe": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+            "Defs\\STM32F401RE.mlk": "8aeb2843ec84ddfcfc1dba7c4076081a6b7c74f08bf878a469688af787ce18e7",
+            "Defs\\STM32F401RE.mpas": "b5a43c885fbd109a7377ec4013cf33b816018c4c5dbaf36042f9d6e31dcaf7d9",
+            "Uses\\ST M4\\__Lib_Math.emcl": "3a1b6a559acb30f03db5920720384f2ef654b63e4e1c9bb3f3683e0045c3ffe1",
+            "Uses\\ST M4\\__Lib_MathDouble.emcl": "037a11d7ccb450eadca79beca77b1b4b9cf8899a88d160a9d6722ec368142619",
+            "Uses\\ST M4\\__Lib_Delays.emcl": "3b4a0af806d806df213655f5f62402ec0984a94f95f3aeb03a6ce976b79118c4",
+            "Uses\\ST M4\\__Lib_System_4XX.emcl": "7ec3c160a1c57dc3dd136eeb1b12e11080def7b0af985ed2ac433a96d4556b22",
+            "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "0a8b86bbbef4ed883460d505e986c66aa0878b52c9a40aebdfceb325f229c2fb",
+            "Uses\\ST M4\\__Lib_GPIO_32F4x1.emcl": "97df502f9b7250335dab2b545d9377238430292015fd9987f6e3bf60f08cdd66",
+            "Uses\\ST M4\\__Lib_Conversions.emcl": "0aa2dd63016b128bd9ef2ec673e926cbe2cd29477a6b6a372a53e996af5d1e53"
+          },
+          "flashBytes": 2032,
+          "staticRamBytes": 1498,
+          "checkedValues": 175,
+          "flashBase": 0,
+          "flashAddresses": {
+            "Base": 1980,
+            "Wrapped": 1924,
+            "Numbers": 1964,
+            "Grouped": 1992,
+            "hid_rpt_desc": 1694,
+            "device_dsc": 1944,
+            "strd1": 2000,
+            "strd2": 1902,
+            "strd3": 1840,
+            "strd4": 1872
+          }
+        },
+        "debug": {
+          "binSha256": "17b1eaf52491bf01e7ffbb4233c97c0453c481f0c88f0decd88fd0dd81bddacc",
+          "flashBytes": 2757,
+          "staticRamBytes": 1628,
+          "execution": {
+            "executedInstructions": 19201,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 1625,
+              "write4": 1111,
+              "read4": 1078,
+              "write2": 731,
+              "read2": 1623
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 112
+          },
+          "checkedValues": 175,
+          "flashBase": 134217728,
+          "flashAddresses": {
+            "Base": 134220216,
+            "Wrapped": 134220228,
+            "Numbers": 134220248,
+            "Grouped": 134220264,
+            "hid_rpt_desc": 134220272,
+            "device_dsc": 134220274,
+            "strd1": 134220292,
+            "strd2": 134220296,
+            "strd3": 134220318,
+            "strd4": 134220350
+          }
+        },
+        "release": {
+          "binSha256": "1826fbc55977e8888388e40d3a8255b80bfc65126ffb7cbd8e18f4c7f6a22059",
+          "flashBytes": 2185,
+          "staticRamBytes": 1612,
+          "execution": {
+            "executedInstructions": 15621,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 1609,
+              "write4": 554,
+              "read4": 521,
+              "write2": 360,
+              "read2": 698
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 28
+          },
+          "checkedValues": 175,
+          "flashBase": 134217728,
+          "flashAddresses": {
+            "Base": 134219648,
+            "Wrapped": 134219660,
+            "Numbers": 134219680,
+            "Grouped": 134219696,
+            "hid_rpt_desc": 134219704,
+            "device_dsc": 134219706,
+            "strd1": 134219724,
+            "strd2": 134219728,
+            "strd3": 134219750,
+            "strd4": 134219782
+          }
+        }
+      },
+      "packed": {
+        "debug": {
+          "binSha256": "03159314e851e122c3177d3f6dc111024aead9aa9adb7682ab9697227c029297",
+          "flashBytes": 2793,
+          "staticRamBytes": 924,
+          "execution": {
+            "executedInstructions": 10069,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 921,
+              "write4": 393,
+              "read4": 358,
+              "write2": 385,
+              "read2": 746
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 72
+          },
+          "checkedValues": 187,
+          "flashBase": 134217728,
+          "flashAddresses": {
+            "Base": 134220248,
+            "Wrapped": 134220260,
+            "Numbers": 134220280,
+            "Grouped": 134220296,
+            "hid_rpt_desc": 134220304,
+            "device_dsc": 134220306,
+            "strd1": 134220324,
+            "strd2": 134220328,
+            "strd3": 134220350,
+            "strd4": 134220382,
+            "PackedValue": 134220412
+          }
+        },
+        "release": {
+          "binSha256": "cae3e448305234013c92ae28cd68f6e008b677260b8bfb0d0b92d16be9e5d9d5",
+          "flashBytes": 1673,
+          "staticRamBytes": 904,
+          "execution": {
+            "executedInstructions": 7034,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 901,
+              "write4": 208,
+              "read4": 8
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 32
+          },
+          "checkedValues": 187,
+          "flashBase": 134217728,
+          "flashAddresses": {
+            "Base": 134219132,
+            "Wrapped": 134219144,
+            "Numbers": 134219164,
+            "Grouped": 134219180,
+            "hid_rpt_desc": 134219188,
+            "device_dsc": 134219190,
+            "strd1": 134219208,
+            "strd2": 134219212,
+            "strd3": 134219234,
+            "strd4": 134219266,
+            "PackedValue": 134219296
+          }
+        }
+      }
+    },
+    "STM32F767ZI": {
+      "program": {
+        "native": {
+          "binSha256": "a3d60f07bdd5ad969794b612dafee945224e58756d459bf40ae7d46658e3fcbd",
+          "inputHashes": {
+            "mPARM.exe": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+            "Defs\\STM32F767ZI.mlk": "777d575d5949179ee2b79d155b56942cd1f5e75b2b79b4fba453fd426adffa82",
+            "Defs\\STM32F767ZI.mpas": "4f2f9a5a7d6e621a5f1066dc5c16a8fdd4dd1bd1552fe94949d43523347e04ad",
+            "Uses\\ST M7\\__Lib_Math.emcl": "d823496a33fb3ffc2c3d949ea42adf60be5e437d72b1f14c38aec787dbd4f5ba",
+            "Uses\\ST M7\\__Lib_MathDouble.emcl": "fcdd5d8c866647b92161ee22dcd31ecf251675aff23c0facd13219674aae5671",
+            "Uses\\ST M7\\__Lib_Delays.emcl": "3b2f4ce5dce819cbd434ca306bef152edf89778f43e012277be84a3d8c232228",
+            "Uses\\ST M7\\__Lib_System_F7xx.emcl": "38dbb7d66bfbfbc061630aaf56d01dfb7d5b423ea2765283fd73bf385e1abe3a",
+            "Uses\\ST M7\\__Lib_GPIO_32F76x_77x_Defs.emcl": "df6b57ee977a33c81dc896e54526dbf2f2dd4105cd8ba32f9ae678d60410807e",
+            "Uses\\ST M7\\__Lib_GPIO_32F7xx.emcl": "3ea3d70620a21288aa1870630298e983633a93ce9ccd6730d75e061593eb2069",
+            "Uses\\ST M7\\__Lib_Conversions.emcl": "73d19170ca64623d2c06db54a01920cd546687add79da5e49b3594ba87759269"
+          },
+          "flashBytes": 2032,
+          "staticRamBytes": 752,
+          "checkedValues": 175,
+          "flashBase": 134217728,
+          "flashAddresses": {
+            "Base": 134219708,
+            "Wrapped": 134219652,
+            "Numbers": 134219692,
+            "Grouped": 134219720,
+            "hid_rpt_desc": 134218290,
+            "device_dsc": 134219672,
+            "strd1": 134219728,
+            "strd2": 134219630,
+            "strd3": 134219568,
+            "strd4": 134219600
+          }
+        },
+        "debug": {
+          "binSha256": "6a5a0d874c66cb46156117ff02543d04b567b619832b90398dda9484eeac2588",
+          "flashBytes": 2705,
+          "staticRamBytes": 872,
+          "execution": {
+            "executedInstructions": 9473,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 869,
+              "write4": 368,
+              "read4": 336,
+              "write2": 360,
+              "read2": 698
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 72
+          },
+          "checkedValues": 175,
+          "flashBase": 134217728,
+          "flashAddresses": {
+            "Base": 134220172,
+            "Wrapped": 134220184,
+            "Numbers": 134220204,
+            "Grouped": 134220220,
+            "hid_rpt_desc": 134220228,
+            "device_dsc": 134220230,
+            "strd1": 134220248,
+            "strd2": 134220252,
+            "strd3": 134220274,
+            "strd4": 134220306
+          }
+        },
+        "release": {
+          "binSha256": "ec4af98521050be93cf12cc9635efcbdd0070010396c7e9a9107eb3c0bba2d06",
+          "flashBytes": 1693,
+          "staticRamBytes": 852,
+          "execution": {
+            "executedInstructions": 6625,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 849,
+              "write4": 195,
+              "read4": 8
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 32
+          },
+          "checkedValues": 175,
+          "flashBase": 134217728,
+          "flashAddresses": {
+            "Base": 134219164,
+            "Wrapped": 134219176,
+            "Numbers": 134219196,
+            "Grouped": 134219212,
+            "hid_rpt_desc": 134219220,
+            "device_dsc": 134219222,
+            "strd1": 134219240,
+            "strd2": 134219244,
+            "strd3": 134219266,
+            "strd4": 134219298
+          }
+        }
+      },
+      "unit": {
+        "native": {
+          "binSha256": "008ffc72d1ce8801682c02837e5a96713b26824ec91b3cdaca0dbd58daedaf32",
+          "inputHashes": {
+            "mPARM.exe": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+            "Defs\\STM32F767ZI.mlk": "777d575d5949179ee2b79d155b56942cd1f5e75b2b79b4fba453fd426adffa82",
+            "Defs\\STM32F767ZI.mpas": "4f2f9a5a7d6e621a5f1066dc5c16a8fdd4dd1bd1552fe94949d43523347e04ad",
+            "Uses\\ST M7\\__Lib_Math.emcl": "d823496a33fb3ffc2c3d949ea42adf60be5e437d72b1f14c38aec787dbd4f5ba",
+            "Uses\\ST M7\\__Lib_MathDouble.emcl": "fcdd5d8c866647b92161ee22dcd31ecf251675aff23c0facd13219674aae5671",
+            "Uses\\ST M7\\__Lib_Delays.emcl": "d6f8278aff95f40a980d27e21c22df0eb40f146c7166c7332d17767d849e849a",
+            "Uses\\ST M7\\__Lib_System_F7xx.emcl": "38dbb7d66bfbfbc061630aaf56d01dfb7d5b423ea2765283fd73bf385e1abe3a",
+            "Uses\\ST M7\\__Lib_GPIO_32F76x_77x_Defs.emcl": "833e2818e554755d22ddf05aa615b8524a433f6d45a219c58c2877dfade6e50f",
+            "Uses\\ST M7\\__Lib_GPIO_32F7xx.emcl": "3ea3d70620a21288aa1870630298e983633a93ce9ccd6730d75e061593eb2069",
+            "Uses\\ST M7\\__Lib_Conversions.emcl": "73d19170ca64623d2c06db54a01920cd546687add79da5e49b3594ba87759269"
+          },
+          "flashBytes": 2144,
+          "staticRamBytes": 1498,
+          "checkedValues": 175,
+          "flashBase": 134217728,
+          "flashAddresses": {
+            "Base": 134219816,
+            "Wrapped": 134219760,
+            "Numbers": 134219800,
+            "Grouped": 134219828,
+            "hid_rpt_desc": 134219522,
+            "device_dsc": 134219780,
+            "strd1": 134219836,
+            "strd2": 134219738,
+            "strd3": 134219676,
+            "strd4": 134219708
+          }
+        },
+        "debug": {
+          "binSha256": "3ef358c87072a5a23a373aeda9217c8bb4415398d9124a522808427ca3493a15",
+          "flashBytes": 2857,
+          "staticRamBytes": 1628,
+          "execution": {
+            "executedInstructions": 19201,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 1625,
+              "write4": 1111,
+              "read4": 1078,
+              "write2": 731,
+              "read2": 1623
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 112
+          },
+          "checkedValues": 175,
+          "flashBase": 134217728,
+          "flashAddresses": {
+            "Base": 134220316,
+            "Wrapped": 134220328,
+            "Numbers": 134220348,
+            "Grouped": 134220364,
+            "hid_rpt_desc": 134220372,
+            "device_dsc": 134220374,
+            "strd1": 134220392,
+            "strd2": 134220396,
+            "strd3": 134220418,
+            "strd4": 134220450
+          }
+        },
+        "release": {
+          "binSha256": "f4a441a98b97e902bc5ba6d11291f01f802f4a6dd746d60b2d5ceb3ee4742bb6",
+          "flashBytes": 2285,
+          "staticRamBytes": 1612,
+          "execution": {
+            "executedInstructions": 15621,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 1609,
+              "write4": 554,
+              "read4": 521,
+              "write2": 360,
+              "read2": 698
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 28
+          },
+          "checkedValues": 175,
+          "flashBase": 134217728,
+          "flashAddresses": {
+            "Base": 134219748,
+            "Wrapped": 134219760,
+            "Numbers": 134219780,
+            "Grouped": 134219796,
+            "hid_rpt_desc": 134219804,
+            "device_dsc": 134219806,
+            "strd1": 134219824,
+            "strd2": 134219828,
+            "strd3": 134219850,
+            "strd4": 134219882
+          }
+        }
+      },
+      "packed": {
+        "debug": {
+          "binSha256": "94e8f78b4a83647cab88f0f3195f263051e0919aec0c3759088ff9d9537bef91",
+          "flashBytes": 2893,
+          "staticRamBytes": 924,
+          "execution": {
+            "executedInstructions": 10069,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 921,
+              "write4": 393,
+              "read4": 358,
+              "write2": 385,
+              "read2": 746
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 72
+          },
+          "checkedValues": 187,
+          "flashBase": 134217728,
+          "flashAddresses": {
+            "Base": 134220348,
+            "Wrapped": 134220360,
+            "Numbers": 134220380,
+            "Grouped": 134220396,
+            "hid_rpt_desc": 134220404,
+            "device_dsc": 134220406,
+            "strd1": 134220424,
+            "strd2": 134220428,
+            "strd3": 134220450,
+            "strd4": 134220482,
+            "PackedValue": 134220512
+          }
+        },
+        "release": {
+          "binSha256": "cb854bc3f2cf03f7c2076f667560e8418cd670581dd1199413816bf537865c1c",
+          "flashBytes": 1773,
+          "staticRamBytes": 904,
+          "execution": {
+            "executedInstructions": 7034,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 901,
+              "write4": 208,
+              "read4": 8
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 32
+          },
+          "checkedValues": 187,
+          "flashBase": 134217728,
+          "flashAddresses": {
+            "Base": 134219232,
+            "Wrapped": 134219244,
+            "Numbers": 134219264,
+            "Grouped": 134219280,
+            "hid_rpt_desc": 134219288,
+            "device_dsc": 134219290,
+            "strd1": 134219308,
+            "strd2": 134219312,
+            "strd3": 134219334,
+            "strd4": 134219366,
+            "PackedValue": 134219396
+          }
+        }
+      }
+    },
+    "STM32H743VI": {
+      "program": {
+        "native": {
+          "binSha256": "6d54b4ada4cd24b18a172b1e051d07d52cc3a1c7160a62175cb3a15922e72ef4",
+          "inputHashes": {
+            "mPARM.exe": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+            "Defs\\STM32H743VI.mlk": "0e2e842954eea6f463f558424fec782a9b8bde340b82c93a464fd28ce9024041",
+            "Defs\\STM32H743VI.mpas": "ba3870216f25984b40dec1d11ca23ced46fa7a4596ae22405599f30025f7377d",
+            "Uses\\ST M7\\__Lib_Math.emcl": "d823496a33fb3ffc2c3d949ea42adf60be5e437d72b1f14c38aec787dbd4f5ba",
+            "Uses\\ST M7\\__Lib_MathDouble.emcl": "fcdd5d8c866647b92161ee22dcd31ecf251675aff23c0facd13219674aae5671",
+            "Uses\\ST M7\\__Lib_Delays.emcl": "0e28cade94c66b8ae6304a43a59b90dc3d8409513f8405e1e80058771f75c8a7",
+            "Uses\\ST M7\\__Lib_System_H7xx.emcl": "29a798f8432f6ab27bf67e61a82d443c7a480d8f90388fe9f3a11e8e61d212fa",
+            "Uses\\ST M7\\__Lib_GPIO_32H7xx_Defs.emcl": "c496a93c527e09cf6c4ffa29ccc16b01fe87d53c8999588234b1f9c35b059a4c",
+            "Uses\\ST M7\\__Lib_GPIO_32H7xx.emcl": "68733aa3176043d7e03d4160eedb733f35114d5642149a1a48589de4cd3d56d4",
+            "Uses\\ST M7\\__Lib_Conversions.emcl": "73d19170ca64623d2c06db54a01920cd546687add79da5e49b3594ba87759269"
+          },
+          "flashBytes": 2192,
+          "staticRamBytes": 752,
+          "checkedValues": 175,
+          "flashBase": 134217728,
+          "flashAddresses": {
+            "Base": 134219868,
+            "Wrapped": 134219812,
+            "Numbers": 134219852,
+            "Grouped": 134219880,
+            "hid_rpt_desc": 134218450,
+            "device_dsc": 134219832,
+            "strd1": 134219888,
+            "strd2": 134219790,
+            "strd3": 134219728,
+            "strd4": 134219760
+          }
+        },
+        "debug": {
+          "binSha256": "f21708acf345f214d5ec57e8e54edf9944118c88ae79a8488fe9cce1f0a26440",
+          "flashBytes": 2865,
+          "staticRamBytes": 872,
+          "execution": {
+            "executedInstructions": 9473,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 869,
+              "write4": 368,
+              "read4": 336,
+              "write2": 360,
+              "read2": 698
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 72
+          },
+          "checkedValues": 175,
+          "flashBase": 134217728,
+          "flashAddresses": {
+            "Base": 134220332,
+            "Wrapped": 134220344,
+            "Numbers": 134220364,
+            "Grouped": 134220380,
+            "hid_rpt_desc": 134220388,
+            "device_dsc": 134220390,
+            "strd1": 134220408,
+            "strd2": 134220412,
+            "strd3": 134220434,
+            "strd4": 134220466
+          }
+        },
+        "release": {
+          "binSha256": "63f5ddc0af3607910a8f7864e84ec8cdd6f20ea88fc2827596e1056a527e3840",
+          "flashBytes": 1853,
+          "staticRamBytes": 852,
+          "execution": {
+            "executedInstructions": 6625,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 849,
+              "write4": 195,
+              "read4": 8
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 32
+          },
+          "checkedValues": 175,
+          "flashBase": 134217728,
+          "flashAddresses": {
+            "Base": 134219324,
+            "Wrapped": 134219336,
+            "Numbers": 134219356,
+            "Grouped": 134219372,
+            "hid_rpt_desc": 134219380,
+            "device_dsc": 134219382,
+            "strd1": 134219400,
+            "strd2": 134219404,
+            "strd3": 134219426,
+            "strd4": 134219458
+          }
+        }
+      },
+      "unit": {
+        "native": {
+          "binSha256": "2a16b2ee14a782e1e7441737c414f37f0ae30e035183827300188f2f6c06eb9f",
+          "inputHashes": {
+            "mPARM.exe": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+            "Defs\\STM32H743VI.mlk": "0e2e842954eea6f463f558424fec782a9b8bde340b82c93a464fd28ce9024041",
+            "Defs\\STM32H743VI.mpas": "ba3870216f25984b40dec1d11ca23ced46fa7a4596ae22405599f30025f7377d",
+            "Uses\\ST M7\\__Lib_Math.emcl": "d823496a33fb3ffc2c3d949ea42adf60be5e437d72b1f14c38aec787dbd4f5ba",
+            "Uses\\ST M7\\__Lib_MathDouble.emcl": "fcdd5d8c866647b92161ee22dcd31ecf251675aff23c0facd13219674aae5671",
+            "Uses\\ST M7\\__Lib_Delays.emcl": "0e28cade94c66b8ae6304a43a59b90dc3d8409513f8405e1e80058771f75c8a7",
+            "Uses\\ST M7\\__Lib_System_H7xx.emcl": "29a798f8432f6ab27bf67e61a82d443c7a480d8f90388fe9f3a11e8e61d212fa",
+            "Uses\\ST M7\\__Lib_GPIO_32H7xx_Defs.emcl": "27ba0af55f7d4402adccf720f9740fc5d783c7b1e22e98a6ab71fbecdb397d37",
+            "Uses\\ST M7\\__Lib_GPIO_32H7xx.emcl": "68733aa3176043d7e03d4160eedb733f35114d5642149a1a48589de4cd3d56d4",
+            "Uses\\ST M7\\__Lib_Conversions.emcl": "73d19170ca64623d2c06db54a01920cd546687add79da5e49b3594ba87759269"
+          },
+          "flashBytes": 2304,
+          "staticRamBytes": 1498,
+          "checkedValues": 175,
+          "flashBase": 134217728,
+          "flashAddresses": {
+            "Base": 134219976,
+            "Wrapped": 134219920,
+            "Numbers": 134219960,
+            "Grouped": 134219988,
+            "hid_rpt_desc": 134219682,
+            "device_dsc": 134219940,
+            "strd1": 134219996,
+            "strd2": 134219898,
+            "strd3": 134219836,
+            "strd4": 134219868
+          }
+        },
+        "debug": {
+          "binSha256": "e95ff468c866073fad502515504a87fddf1c57c8e3404fc417a4d5d717c3966c",
+          "flashBytes": 3017,
+          "staticRamBytes": 1628,
+          "execution": {
+            "executedInstructions": 19201,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 1625,
+              "write4": 1111,
+              "read4": 1078,
+              "write2": 731,
+              "read2": 1623
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 112
+          },
+          "checkedValues": 175,
+          "flashBase": 134217728,
+          "flashAddresses": {
+            "Base": 134220476,
+            "Wrapped": 134220488,
+            "Numbers": 134220508,
+            "Grouped": 134220524,
+            "hid_rpt_desc": 134220532,
+            "device_dsc": 134220534,
+            "strd1": 134220552,
+            "strd2": 134220556,
+            "strd3": 134220578,
+            "strd4": 134220610
+          }
+        },
+        "release": {
+          "binSha256": "83ce14fc54eb8f341bdaf64dd69870b111007899bffbfcb673998b10907218a9",
+          "flashBytes": 2445,
+          "staticRamBytes": 1612,
+          "execution": {
+            "executedInstructions": 15621,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 1609,
+              "write4": 554,
+              "read4": 521,
+              "write2": 360,
+              "read2": 698
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 28
+          },
+          "checkedValues": 175,
+          "flashBase": 134217728,
+          "flashAddresses": {
+            "Base": 134219908,
+            "Wrapped": 134219920,
+            "Numbers": 134219940,
+            "Grouped": 134219956,
+            "hid_rpt_desc": 134219964,
+            "device_dsc": 134219966,
+            "strd1": 134219984,
+            "strd2": 134219988,
+            "strd3": 134220010,
+            "strd4": 134220042
+          }
+        }
+      },
+      "packed": {
+        "debug": {
+          "binSha256": "78548f366cabbc9e813a216d5b78778abc2473150f7d624aec04317eabeaa022",
+          "flashBytes": 3053,
+          "staticRamBytes": 924,
+          "execution": {
+            "executedInstructions": 10069,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 921,
+              "write4": 393,
+              "read4": 358,
+              "write2": 385,
+              "read2": 746
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 72
+          },
+          "checkedValues": 187,
+          "flashBase": 134217728,
+          "flashAddresses": {
+            "Base": 134220508,
+            "Wrapped": 134220520,
+            "Numbers": 134220540,
+            "Grouped": 134220556,
+            "hid_rpt_desc": 134220564,
+            "device_dsc": 134220566,
+            "strd1": 134220584,
+            "strd2": 134220588,
+            "strd3": 134220610,
+            "strd4": 134220642,
+            "PackedValue": 134220672
+          }
+        },
+        "release": {
+          "binSha256": "d82b1808b69a9948dba161bc1183fb209f0a87116f4ec779795318796eb51493",
+          "flashBytes": 1933,
+          "staticRamBytes": 904,
+          "execution": {
+            "executedInstructions": 7034,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 901,
+              "write4": 208,
+              "read4": 8
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 32
+          },
+          "checkedValues": 187,
+          "flashBase": 134217728,
+          "flashAddresses": {
+            "Base": 134219392,
+            "Wrapped": 134219404,
+            "Numbers": 134219424,
+            "Grouped": 134219440,
+            "hid_rpt_desc": 134219448,
+            "device_dsc": 134219450,
+            "strd1": 134219468,
+            "strd2": 134219472,
+            "strd3": 134219494,
+            "strd4": 134219526,
+            "PackedValue": 134219556
+          }
+        }
+      }
+    }
+  },
+  "rejections": [
+    {
+      "statement": "C.A:=2;",
+      "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\record-constant-tests\\negative\\Readonly.mpas(1,105) Error: Can't assign values to const variable\nC:\\Project\\2026-STM\\ArmPascal\\build\\record-constant-tests\\negative\\Readonly.mpas(1,129) Fatal: There were 1 errors compiling module, stopping\nFatal: Compilation aborted\n"
+    },
+    {
+      "statement": "Inc(C.A);",
+      "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\record-constant-tests\\negative\\Readonly.mpas(1,109) Error: Can't assign values to const variable\nC:\\Project\\2026-STM\\ArmPascal\\build\\record-constant-tests\\negative\\Readonly.mpas(1,131) Fatal: There were 1 errors compiling module, stopping\nFatal: Compilation aborted\n"
+    },
+    {
+      "statement": "Touch(C);",
+      "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\record-constant-tests\\negative\\Readonly.mpas(1,112) Error: Can't assign values to const variable\nC:\\Project\\2026-STM\\ArmPascal\\build\\record-constant-tests\\negative\\Readonly.mpas(1,131) Fatal: There were 1 errors compiling module, stopping\nFatal: Compilation aborted\n"
+    }
+  ],
+  "extraction": {
+    "legacySha256": "7ce50223a5982d55b822b3e166b2397865ec8e390c43051a0e85067a2c6cb8bd",
+    "extractedByteSha256": "926f435cea987fb582ad01a0a914bf17c8a914b1fa1a5e08e7ebb2c67a9e4196",
+    "rangesInNewlineNormalizedSource": [
+      [
+        124,
+        199
+      ],
+      [
+        574,
+        1207
+      ],
+      [
+        1856,
+        2523
+      ]
+    ],
+    "scope": "Exact descriptor declarations/initializers and two required ID constants. Excludes configuration Byte array, pointer tables, USB routines and hardware."
+  },
+  "specification": {
+    "Base": "07002211665544335a00ff00",
+    "Wrapped": "0900000007002211665544335a00ff0088770000",
+    "Numbers": "80ff0080ffff0000ffffffff00000080",
+    "Grouped": "010002004f00ff00",
+    "hid_rpt_desc": "0000",
+    "device_dsc": "1201000202000040bc2d0204000101020301",
+    "strd1": "04030904",
+    "strd2": "16034f006b006800720069006d0065006e006b006f00",
+    "strd3": "200353006500720076006f0045004500500052004f004d002000560043005000",
+    "strd4": "1e0346003400300031002d004300440043002d0030003000300030003100"
+  },
+  "summary": {
+    "images": 48,
+    "nativeImages": 12,
+    "armPascalImages": 36,
+    "checkedValues": 8544,
+    "readOnlyRejections": 3
+  }
+}

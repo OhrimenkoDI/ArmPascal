@@ -87,11 +87,13 @@ def hashes(value,path=''):
 
 
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument('--hardware',action='store_true');args=parser.parse_args()
+    parser=argparse.ArgumentParser();parser.add_argument('--hardware',action='store_true')
+    parser.add_argument('--force',action='store_true',help='Rebuild all selected jobs, including newly added frontend dependencies absent from older reports')
+    args=parser.parse_args()
     logs=ROOT/'build/interrupt-tests/regression-logs';logs.mkdir(parents=True,exist_ok=True)
     report={'status':'running','createdUtc':datetime.now(timezone.utc).isoformat(),'baselineCommit':BASE,
         'scope':'Rerun only reports whose declared source hashes changed; compare image hashes with the pre-ISR commit. Hardware jobs require explicit --hardware.',
-        'hardwareRequested':args.hardware,'jobs':[]}
+        'hardwareRequested':args.hardware,'forcedRebuild':args.force,'jobs':[]}
     output=ROOT/'reports/interrupt-regressions.json'
     previous={}
     translations={};normalizations=[]
@@ -117,7 +119,7 @@ def main():
         for name,script,extra in JOBS+(HARDWARE if args.hardware else []):
             path=ROOT/'reports'/name;data=json.loads(path.read_text(encoding='utf-8'))
             stale=[p for p,h in declared_hashes(data).items() if sha(ROOT/p)!=h]
-            if stale or not accepted(name,data):
+            if args.force or stale or not accepted(name,data):
                 print(script,'rerun for',','.join(stale),flush=True)
                 log=logs/(name+'.log')
                 with log.open('wb') as stream:
@@ -136,7 +138,7 @@ def main():
                 assert a==b,(name,'image changed',[(k,a.get(k),b.get(k)) for k in set(a)|set(b) if a.get(k)!=b.get(k)][:8])
                 count=len(a)
             report['jobs'].append({'report':name,'script':script,'arguments':extra,
-                'rerun':bool(stale) or previous.get(name,{}).get('rerun',False),
+                'rerun':args.force or bool(stale) or previous.get(name,{}).get('rerun',False),
                 'reportSha256':sha(path),'baselineImageHashEntriesMatched':count,'status':data['status']})
             output.write_bytes((json.dumps(report,indent=2)+'\n').encode())
             print(script,'passed;',count,'baseline image hash entries unchanged',flush=True)

@@ -2,8 +2,8 @@
 
 **Промежуточный проверенный результат. Разработка совместимости продолжается.**
 
-Обновлено: 2026-12-07T18:48:52+00:00.
-Git на момент формирования: `a6e2fdc6aabf1a8da648ec971afbe69d0370dbe7`.
+Обновлено: 2026-12-07T19:48:30+00:00.
+Git на момент формирования: `53801339b91ddf26e1bb64f150325a3270451c56`.
 
 Проверены вычислительные пробы на шести CPU. Восемь старых проектов сохранены
 в побайтовых копиях; их полная совместимость пока не достигнута. Ни один
@@ -151,7 +151,7 @@ mikroPascal не поддерживает этот же Object Pascal приме
 | Проект / конфигурация | CPU | Модули приняты / проверены | Полная сборка |
 |---|---|---:|---|
 | Aero15t / Aero15t.mppar | STM32F767ZI | 13 / 36 | Не достигнута |
-| ServoEEPROM / ServoEEPROM.mppar | STM32F401CC | 5 / 8 | Не достигнута |
+| ServoEEPROM / ServoEEPROM.mppar | STM32F401CC | 6 / 8 | Не достигнута |
 | GozStend / F401.mppar | STM32F401RC | 10 / 12 | Не достигнута |
 | GOZ-Shuttle / G3D.mppar | STM32F767ZI | 8 / 31 | Не достигнута |
 | GOZ-Window / GOZWindow.mppar | STM32F767ZI | 6 / 25 | Не достигнута |
@@ -1139,8 +1139,31 @@ Top-level procedure без параметров, SysTick/внешние IRQ; res
 
 Это байты полной пробы, включая runtime/startup/results, не размеры старого приложения. Аппаратная скорость не измерена.
 Аппаратная проверка SysTick не подтверждена; подробности в отдельном отчёте попытки. Прежние аппаратные IRQ-пробы не подтверждают поведение таймера. Последняя попытка: программатор не обнаружен, отказ до записи Flash.
-Полный GozStend с отдельным исправлением reload теперь блокирует USART1_CR2.B11 (uUSART1DMA2p401:40); без исправления — MP024 uTiming:49. ServoEEPROM — MP016 USBdsc:21.
+Полный GozStend (исходная копия): rejected by compatibility validation; MP024 <snapshot>\uTiming.mpas:49 — SysTick value sets reserved bits or exceeds the supported field range
+Полный GozStend (производная копия с исправлением reload): rejected by compatibility validation; MP022 <snapshot>\uUSART1DMA2p401.mpas:40 — GPIO001: Register is outside the verified GPIO set for this target
+Полный ServoEEPROM (исходная копия): rejected by compatibility validation; MP018 <snapshot>\uUSBOTGCDC401.mpas:37 — Source callbacks cannot be combined with external ABI, assembly, calling conventions or object/WITH scopes
 [Контракт](../docs/SYSTICK_F401.md), [ARM](systick-tests.json), [uTiming](systick-legacy-tests.json), [полные сборки](systick-project-attempts.json), [попытка аппаратной проверки](hardware-f401-systick-tests.json).
+
+## Позиционные константы record
+
+12 образов mikroPascal и 36 ARM Pascal, 8544 совпавших значений на шести CPU.
+Проверены полные байты, выравнивание4/2/1, дополнительный терминатор массива Char, packed-запись и размещение констант во Flash. Три отрицательные сборки подтверждают readonly для поля/Inc/VAR.
+Включены точные объявления hid/device/string-дескрипторов из копии ServoEEPROM/USBdsc. Полный USBdsc пока не собран: отдельно остаются Char→Byte в configDescriptor1:48 и ^const char:95.
+Обычные записи сравнивались с native default, без перебора SSA/оптимизаций. Packed — собственное расширение, проверенное независимыми байтами. Скорость и USB-аппаратура не измерялись.
+
+| CPU, program-проба | Native BIN | Debug BIN | Release BIN | Native RAM | Release RAM |
+|---|---:|---:|---:|---:|---:|
+| STM32G030F6 | 1648 | 2473 | 1773 | 752 | 868 |
+| STM32F401CC | 1936 | 2605 | 1593 | 752 | 852 |
+| STM32F401RC | 1936 | 2605 | 1593 | 752 | 852 |
+| STM32F401RE | 1936 | 2605 | 1593 | 752 | 852 |
+| STM32F767ZI | 2032 | 2705 | 1693 | 752 | 852 |
+| STM32H743VI | 2192 | 2865 | 1853 | 752 | 852 |
+
+Размеры в байтах относятся к целой вычислительной пробе, включая startup/runtime/results; это не размер старого приложения.
+Повторная инвентаризация: 84/231 модулей приняты frontend. Полный ServoEEPROM теперь блокирует внешний callback ABI в uUSBOTGCDC401:37 (MP018). Это не аппаратная или полная программная совместимость USB.
+Дополнительно повторены 13 регрессионных отчётов; число совпавших записей хешей образов — 233 при сравнении с предыдущим этапом (включая повторные ссылки). Локальные переменные, WITH, записи и перегрузки операторов проверены отдельно. Аппаратные IRQ/NVIC образы только пересобраны; новый запуск платы не выполнялся.
+[Контракт](../docs/RECORD_CONSTANTS.md), [проверки констант](record-constant-tests.json), [регрессии](record-constant-regressions.json), [попытка полного USBdsc](record-constant-full-usb-attempt.json), спорный пунктSD23.
 
 ## Воспроизведение и исходные данные
 
@@ -1174,6 +1197,10 @@ python tests\run_record_layout.py
 python tests\run_variant_strings.py
 python tests\investigate_packed_alignment.py
 python tests\run_operators.py
+python tests\run_record_constants.py
+python tests\check_record_constant_projects.py
+python tests\refresh_interrupt_regressions.py --force
+python tests\refresh_record_constant_regressions.py
 python tests\run_usb_queue.py
 python tests\investigate_callback_abi.py
 python tests\run_callbacks.py

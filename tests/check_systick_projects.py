@@ -46,7 +46,7 @@ def main():
             row.update(status='build rejected',diagnostic=str(exc).replace(str(snapshot),'<snapshot>').replace(str(derived.parent),'<derived-copy>'),codeGenerated=(out/'generated').exists())
         verify_snapshot(snapshot);report['projects'].append(row)
         print(project_id,'derived' if use_correction else 'original',row['status'],row.get('code',''),row.get('line',''),row.get('diagnostic','')[:700],flush=True)
-    tracked=['tests/check_systick_projects.py','tests/run_systick_legacy.py','compat/project.py','apc.py','compat/frontend.py','compat/libraries.py','compat/systick.py','libraries/stm32/MikroSysTickF401.pas','libraries/stm32/MikroNVICF401.pas','libraries/stm32/MikroGPIOF401.pas']
+    tracked=['tests/check_systick_projects.py','tests/run_systick_legacy.py','compat/project.py','apc.py','compat/frontend.py','compat/record_constants.py','compat/records.py','compat/strings.py','compat/libraries.py','compat/systick.py','libraries/stm32/MikroSysTickF401.pas','libraries/stm32/MikroNVICF401.pas','libraries/stm32/MikroGPIOF401.pas']
     report['sourceHashes']={p:sha(ROOT/p) for p in tracked}
     (ROOT/'reports/systick-project-attempts.json').write_bytes((json.dumps(report,indent=2,ensure_ascii=False)+'\n').encode())
 

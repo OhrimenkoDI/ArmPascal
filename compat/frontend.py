@@ -164,7 +164,10 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
             raise CompatibilityError(path, t, 'MP013', 'Identifier is reserved for generated compatibility support')
         if t.kind == 'id' and t.text.lower().startswith(('__apcstring','__apcconcat','__apcarray')):
             raise CompatibilityError(path, t, 'MP015', 'Identifier prefix is reserved for generated string support')
-    string_edits, literal_starts, fixed_types = lower_strings(sig, path, project_routines, project_strings, project_string_types, project_records, project_char_types,project_string_storage)
+    from .record_constants import lower_record_constants
+    const_edits,const_literals,const_names=lower_record_constants(sig,path,project_string_storage)
+    string_edits, literal_starts, fixed_types = lower_strings(sig, path, project_routines, project_strings, project_string_types, project_records, project_char_types,project_string_storage,record_constants=const_names)
+    string_edits.extend(const_edits);literal_starts.update(const_literals)
     from .ascii import byte_cast_literals
     ascii_edits, ascii_literals = byte_cast_literals(sig)
     string_edits.extend(ascii_edits)

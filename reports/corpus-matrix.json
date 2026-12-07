@@ -1514,11 +1514,9 @@
               "lexicalOccurrences": {
                 "MP001": 39
               },
-              "frontend": "rejected",
-              "code": "MP016",
-              "line": 21,
-              "column": 22,
-              "diagnostic": "<snapshot>\\USBdsc.mpas(21,22) Error: MP016: Only direct record variable and var-parameter declarations are supported"
+              "frontend": "accepted",
+              "module": "USBdsc",
+              "kind": "unit"
             },
             {
               "path": "uTim3DMA401.mpas",
@@ -1607,10 +1605,9 @@
             "MP004": 8
           },
           "sourceModules": 8,
-          "frontendAccepted": 5,
+          "frontendAccepted": 6,
           "firstDiagnosticCounts": {
             "MP009": 1,
-            "MP016": 1,
             "MP018": 1
           }
         }
@@ -6882,10 +6879,10 @@
                 "MP001": 2
               },
               "frontend": "rejected",
-              "code": "MP001",
-              "line": 9,
-              "column": 22,
-              "diagnostic": "<snapshot>\\ControlRC\\uMainVar.mpas(9,22) Error: MP001: Literal/character encoding semantics are not implemented"
+              "code": "MP025",
+              "line": 42,
+              "column": 11,
+              "diagnostic": "<snapshot>\\ControlRC\\uMainVar.mpas(42,11) Error: MP025: Record constants require a unique local named record, not an imported type or alias"
             },
             {
               "path": "ControlRC/uMainVarStream.mpas",
@@ -8637,7 +8634,8 @@
             "MP004": 8,
             "MP022": 3,
             "MP016": 16,
-            "MP001": 5,
+            "MP025": 1,
+            "MP001": 4,
             "MP009": 1,
             "MP017": 2,
             "MP019": 3,

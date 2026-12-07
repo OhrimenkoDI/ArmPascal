@@ -101,7 +101,7 @@ def project_symbols(sources, paths=None, *, with_types=False, with_records=False
     return (routines, strings, aliases) if with_types else (routines, strings)
 
 
-def lower_strings(tokens, path, routines=(), external_strings=(), external_types=(), external_records=(), external_char_types=(), project_storage=None):
+def lower_strings(tokens, path, routines=(), external_strings=(), external_types=(), external_records=(), external_char_types=(), project_storage=None, *, record_constants=()):
     from .frontend import CompatibilityError
     from .records import prepare_records, parameter_regions
     imported_storage=project_storage.context(tokens,path) if project_storage is not None else {}
@@ -114,7 +114,7 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
     if conflicts:
         token=next((t for t in tokens if t.text.lower() in conflicts),tokens[0])
         raise CompatibilityError(path,token,'MP016','Named type is ambiguous between string and Char array')
-    tokens, edits, record_members, field_accesses, field_names = prepare_records(tokens,path,aliases,external_records,char_aliases)
+    tokens, edits, record_members, field_accesses, field_names = prepare_records(tokens,path,aliases,external_records,char_aliases,constant_names=record_constants)
     external_strings = set(external_strings) | field_names
     handled_literals, fixed_types = set(), set()
     def fail(i, message):

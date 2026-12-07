@@ -25,9 +25,8 @@ class CharStorageTests(unittest.TestCase):
             with self.subTest(statement=statement),self.assertRaisesRegex(CompatibilityError,'MP016'):
                 translate('program P;uses U;var a:R;begin '+statement+';end.',project_records=records)
 
-    def test_record_constants_and_compound_fields_still_fail(self):
+    def test_compound_fields_still_fail(self):
         for source in [
-            'program P;type R=record s:array[1]of char;end;const a:R=((0));begin end.',
             'program P;type R=record s:array[2]of array[7]of char;end;begin end.',
             'program P;type R=record s:array[4..2]of char;end;var a:R;begin end.',
             'program P;type R=record s:array[7]of char;end;var p:^R;begin p^.s:=p^.s;end.',

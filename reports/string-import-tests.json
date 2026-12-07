@@ -15,8 +15,8 @@
   "sourceHashes": {
     "tests\\run_string_imports.py": "6281829906a23c2f8ce0a10b019eeb7a5b36d40b70710c977ade6ef0e496ee6c",
     "compat\\string_project.py": "b282da231c43cf87930815fb017f38e367e1c9f04146e4267d5415556ebfee65",
-    "compat\\strings.py": "e486b6888c8c2c27da3f959e2d8841d7b757824909680cb03a71c3c684c13b96",
-    "compat\\frontend.py": "4e893704a0496bc74f77167d0da3d3bf1fb05aa93e77a9873e2305727b91242e",
+    "compat\\strings.py": "793c4fb581e047e723255860f33fa24f4cbfe917573263a6622c8c8db86a130f",
+    "compat\\frontend.py": "559897f56a9eb5cafc6d47fe8b62b928c8ea444aad4ce1b0ff5b8f24a610febf",
     "compat\\callback_project.py": "e89d765575f8767c64b4b0b5b7aff960d5dcfc02b9c1ae598a48c3960b6359be",
     "apc.py": "8f10228dff7a6b60951f7c86ae722c57b7f147f17c4c69d75947c36b09adaa48",
     "tests\\run_record_layout.py": "85342917c218b258c745790fafba04a87f56d8154b9e5b35e3b22b3599b84f49",
@@ -125,7 +125,7 @@
           "Uses\\ST M0\\__Lib_MathDouble.emcl": "552b9dd7d227c669152d80284b4f7ba8fc560e16fb703628ccb8a2c61bdcb21b",
           "Uses\\ST M0\\__Lib_Delays.emcl": "d6e49b832f757143853badf502a0421777b9d51ba01226c8ebafc929d5d6b6a1",
           "Uses\\ST M0\\__Lib_System_G0xx.emcl": "24a9fb7593ca0a5222e3fdf2ebf37ddf83ed63e95dcd717225398798da2b3076",
-          "Uses\\ST M0\\__Lib_GPIO_G0xx_Defs.emcl": "fe164ac3209ee76d0ac48d76f9511ec41203d7db0d19aed1bad437703da954ad",
+          "Uses\\ST M0\\__Lib_GPIO_G0xx_Defs.emcl": "b02a0d0db567fba6612cf067cd7e62fe992ea3dcdb8f4de37c2655da46ae3b8d",
           "Uses\\ST M0\\__Lib_GPIO_G0xx.emcl": "877f9b637e69acf49a1c92f890d9f94711df9e51959a826e51eeafd547dd5131",
           "Uses\\ST M0\\__Lib_Conversions.emcl": "0b0b3fd44944551c54647e5eddbfc88dbe777a9dc2567018d02592616f094d63",
           "Uses\\ST M0\\__Lib_String.emcl": "d8697204e70d90cdd858756627b2d926f84592f63243260fc743c99280993741"
@@ -426,7 +426,7 @@
           "Uses\\ST M4\\__Lib_MathDouble.emcl": "037a11d7ccb450eadca79beca77b1b4b9cf8899a88d160a9d6722ec368142619",
           "Uses\\ST M4\\__Lib_Delays.emcl": "e61d22e294f8e1a028ee8e90329ee0b9e9cca99a41909175fe3b2d1bc47b8ee4",
           "Uses\\ST M4\\__Lib_System_4XX.emcl": "7ec3c160a1c57dc3dd136eeb1b12e11080def7b0af985ed2ac433a96d4556b22",
-          "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "483e8c057b73b9009d585b15ad0586ea0dee92597d0c818f42c500f5db7c54e4",
+          "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "d5b96e20aff6fdeb70e848b7f3b2c6384fb1a8c5e273b36ae9857f1b2936217a",
           "Uses\\ST M4\\__Lib_GPIO_32F4x1.emcl": "97df502f9b7250335dab2b545d9377238430292015fd9987f6e3bf60f08cdd66",
           "Uses\\ST M4\\__Lib_Conversions.emcl": "0aa2dd63016b128bd9ef2ec673e926cbe2cd29477a6b6a372a53e996af5d1e53",
           "Uses\\ST M4\\__Lib_String.emcl": "70514fdb99957473062aaaa792fcfe162bca5becd0079f53ca1513768fc589ac"
@@ -727,7 +727,7 @@
           "Uses\\ST M4\\__Lib_MathDouble.emcl": "037a11d7ccb450eadca79beca77b1b4b9cf8899a88d160a9d6722ec368142619",
           "Uses\\ST M4\\__Lib_Delays.emcl": "5dbc84da2de0010046d84877d572e29c4c7f881505564bc88e26a4e67acf428c",
           "Uses\\ST M4\\__Lib_System_4XX.emcl": "7ec3c160a1c57dc3dd136eeb1b12e11080def7b0af985ed2ac433a96d4556b22",
-          "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "9798ea16b264f52b5d54c2f6ece1eef830467683f6e1629d860e8852f358938b",
+          "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "2a3b6a0505c8d0a7b50d015b5ff657b7404f26e8ac83e812a283897a7453a88e",
           "Uses\\ST M4\\__Lib_GPIO_32F4x1.emcl": "97df502f9b7250335dab2b545d9377238430292015fd9987f6e3bf60f08cdd66",
           "Uses\\ST M4\\__Lib_Conversions.emcl": "0aa2dd63016b128bd9ef2ec673e926cbe2cd29477a6b6a372a53e996af5d1e53",
           "Uses\\ST M4\\__Lib_String.emcl": "70514fdb99957473062aaaa792fcfe162bca5becd0079f53ca1513768fc589ac"
@@ -1028,7 +1028,7 @@
           "Uses\\ST M4\\__Lib_MathDouble.emcl": "037a11d7ccb450eadca79beca77b1b4b9cf8899a88d160a9d6722ec368142619",
           "Uses\\ST M4\\__Lib_Delays.emcl": "3b4a0af806d806df213655f5f62402ec0984a94f95f3aeb03a6ce976b79118c4",
           "Uses\\ST M4\\__Lib_System_4XX.emcl": "7ec3c160a1c57dc3dd136eeb1b12e11080def7b0af985ed2ac433a96d4556b22",
-          "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "aa5e11e195f166a96efa7fe76368b149034ba736e4bdce15c76132fc426e8f1e",
+          "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "48d969e6347cbc56d3b30aa93df2b7c4bc0598d3e97fbc6d739a7aca8b0129ab",
           "Uses\\ST M4\\__Lib_GPIO_32F4x1.emcl": "97df502f9b7250335dab2b545d9377238430292015fd9987f6e3bf60f08cdd66",
           "Uses\\ST M4\\__Lib_Conversions.emcl": "0aa2dd63016b128bd9ef2ec673e926cbe2cd29477a6b6a372a53e996af5d1e53",
           "Uses\\ST M4\\__Lib_String.emcl": "70514fdb99957473062aaaa792fcfe162bca5becd0079f53ca1513768fc589ac"
@@ -1329,7 +1329,7 @@
           "Uses\\ST M7\\__Lib_MathDouble.emcl": "fcdd5d8c866647b92161ee22dcd31ecf251675aff23c0facd13219674aae5671",
           "Uses\\ST M7\\__Lib_Delays.emcl": "3b2f4ce5dce819cbd434ca306bef152edf89778f43e012277be84a3d8c232228",
           "Uses\\ST M7\\__Lib_System_F7xx.emcl": "38dbb7d66bfbfbc061630aaf56d01dfb7d5b423ea2765283fd73bf385e1abe3a",
-          "Uses\\ST M7\\__Lib_GPIO_32F76x_77x_Defs.emcl": "45109abc80b296218145a8c4a30915a66a21f6c2226b36b6809300b3398a4a9b",
+          "Uses\\ST M7\\__Lib_GPIO_32F76x_77x_Defs.emcl": "9e59d310380fcd32266b309195862cb23f2001a2627e784c385f790afb594283",
           "Uses\\ST M7\\__Lib_GPIO_32F7xx.emcl": "3ea3d70620a21288aa1870630298e983633a93ce9ccd6730d75e061593eb2069",
           "Uses\\ST M7\\__Lib_Conversions.emcl": "73d19170ca64623d2c06db54a01920cd546687add79da5e49b3594ba87759269",
           "Uses\\ST M7\\__Lib_String.emcl": "ebbb46dcadeb9ee3c26a4f1829c94a0d64d0ee91dc52186fa43d0e0cf17184c7"
@@ -1630,7 +1630,7 @@
           "Uses\\ST M7\\__Lib_MathDouble.emcl": "fcdd5d8c866647b92161ee22dcd31ecf251675aff23c0facd13219674aae5671",
           "Uses\\ST M7\\__Lib_Delays.emcl": "0e28cade94c66b8ae6304a43a59b90dc3d8409513f8405e1e80058771f75c8a7",
           "Uses\\ST M7\\__Lib_System_H7xx.emcl": "29a798f8432f6ab27bf67e61a82d443c7a480d8f90388fe9f3a11e8e61d212fa",
-          "Uses\\ST M7\\__Lib_GPIO_32H7xx_Defs.emcl": "87f49d6076da87eb7995657cebbcc823b617add6e2811f22f6060d62e8a90b11",
+          "Uses\\ST M7\\__Lib_GPIO_32H7xx_Defs.emcl": "e57b5003c998ef88329020001270da97a62424bba213bc7233ede8308b052c0e",
           "Uses\\ST M7\\__Lib_GPIO_32H7xx.emcl": "68733aa3176043d7e03d4160eedb733f35114d5642149a1a48589de4cd3d56d4",
           "Uses\\ST M7\\__Lib_Conversions.emcl": "73d19170ca64623d2c06db54a01920cd546687add79da5e49b3594ba87759269",
           "Uses\\ST M7\\__Lib_String.emcl": "ebbb46dcadeb9ee3c26a4f1829c94a0d64d0ee91dc52186fa43d0e0cf17184c7"

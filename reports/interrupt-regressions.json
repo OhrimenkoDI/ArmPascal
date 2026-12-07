@@ -4,13 +4,14 @@
   "baselineCommit": "5c4b876",
   "scope": "Rerun only reports whose declared source hashes changed; compare image hashes with the pre-ISR commit. Hardware jobs require explicit --hardware.",
   "hardwareRequested": false,
+  "forcedRebuild": true,
   "jobs": [
     {
       "report": "variant-string-tests.json",
       "script": "run_variant_strings.py",
       "arguments": [],
       "rerun": true,
-      "reportSha256": "1c7f745e79a89584355c08d1a541a244049045492190426b38d546dea7e98fa6",
+      "reportSha256": "64f11a5b83d2031be3e76c2f89a643ec656f9705784c900994c97bf645cfed2c",
       "baselineImageHashEntriesMatched": 12,
       "status": "passed"
     },
@@ -19,7 +20,7 @@
       "script": "run_usb_queue.py",
       "arguments": [],
       "rerun": true,
-      "reportSha256": "9ea4ad776374e71757ee37842da478d563eb0cfde7a2d4bcea88b8b736a3cb84",
+      "reportSha256": "4a2ac8a57b84366b3de8ff2101f3840d3887a651f852d2b60905ab54354c5e8d",
       "baselineImageHashEntriesMatched": 60,
       "status": "passed"
     },
@@ -28,7 +29,7 @@
       "script": "run_callback_units.py",
       "arguments": [],
       "rerun": true,
-      "reportSha256": "b3f6b510aa71d030bcd8b109416a3726cfedd2591bb32652b990cb7651c264ef",
+      "reportSha256": "8e7ce314e5c503d8a7b7927603bea71e252f5bbdf46c7f5bbf4e440df38dd983",
       "baselineImageHashEntriesMatched": 30,
       "status": "passed"
     },
@@ -37,7 +38,7 @@
       "script": "run_string_imports.py",
       "arguments": [],
       "rerun": true,
-      "reportSha256": "b286a2340cc605eb14c076c76cb6a37d84294aa3373240db9ca122e2fb1244ff",
+      "reportSha256": "43bc1ada0fd9645184f9d54d55531204315bca8dc17347fe9280722c94a8d32d",
       "baselineImageHashEntriesMatched": 30,
       "status": "passed"
     },
@@ -46,7 +47,7 @@
       "script": "run_char_calls.py",
       "arguments": [],
       "rerun": true,
-      "reportSha256": "2ba01cf6c0d2719a34244893861fbdc652294db90955449bd9975d239e42f9e5",
+      "reportSha256": "99c1270840e4a253bde1cb18f0650ae6ba19fd47b2c27ad7b5e8a6864fe161dd",
       "baselineImageHashEntriesMatched": 36,
       "status": "passed"
     },
@@ -55,7 +56,7 @@
       "script": "run_byte_constants.py",
       "arguments": [],
       "rerun": true,
-      "reportSha256": "c6abb84e8102b94e14b81dffcf87dad9fd5875f8a8ac41db68b53baca667bc01",
+      "reportSha256": "065d0dce9fad84d203a19e1214f556aa42926715728ef0569a048909b332adc4",
       "baselineImageHashEntriesMatched": 36,
       "status": "passed"
     },
@@ -64,7 +65,7 @@
       "script": "run_signed_hex.py",
       "arguments": [],
       "rerun": true,
-      "reportSha256": "e2326efe4d26a137742019302d044993edd05ef577ce0d653d06e0921090577e",
+      "reportSha256": "196c4aae345eeb7e39bc2b068a410d6ac5d7ec92c82d18b9efd90fbd28d01779",
       "baselineImageHashEntriesMatched": 18,
       "status": "passed"
     },
@@ -73,7 +74,7 @@
       "script": "run_scoped_aliases.py",
       "arguments": [],
       "rerun": true,
-      "reportSha256": "748a7cfb7f6cffb88654698525f306a4d3ef9d2cf142867c76e34402e3cd5ccf",
+      "reportSha256": "fd9698f54feaa43b279aa60b01512cda88af8a68eaca8373155abcee37f804f7",
       "baselineImageHashEntriesMatched": 54,
       "status": "passed"
     },
@@ -82,7 +83,7 @@
       "script": "run_record_members.py",
       "arguments": [],
       "rerun": true,
-      "reportSha256": "63db824b40fe627a65105a6bc21c923790c722bb5239db02f5a58d2777bc21ed",
+      "reportSha256": "373d0a0d0a9b9e62b140bcb82e50862dec3e00a367fe69f44bf5ca4e9cdd6378",
       "baselineImageHashEntriesMatched": 36,
       "status": "passed"
     },
@@ -91,7 +92,7 @@
       "script": "run_float_format.py",
       "arguments": [],
       "rerun": true,
-      "reportSha256": "66c2b5222bff0c0a28b2f1edd863ef9439dd38e9bc4c93b5a4f7ad84753beb22",
+      "reportSha256": "0744ceac15489996f1944a9fddc40587176dcad2433464b08576060d1f41a2b4",
       "baselineImageHashEntriesMatched": 24,
       "status": "passed"
     },
@@ -100,7 +101,7 @@
       "script": "run_soft_rounding_control.py",
       "arguments": [],
       "rerun": true,
-      "reportSha256": "ec1347be24872b88bff09155bfe6dce8499dd0be35bec5347ca7bc4e3722bb17",
+      "reportSha256": "f1309e7de0edfedb404cf22822f7ac8e9a2a684b43121de3288e3d4183337358",
       "baselineImageHashEntriesMatched": 12,
       "status": "passed"
     },
@@ -108,8 +109,8 @@
       "report": "bit-investigation.json",
       "script": "investigate_bits.py",
       "arguments": [],
-      "rerun": false,
-      "reportSha256": "c4227b4bd9ee82f3d68c6e22e23579cf0bde64fc9fa9032406b8e812b48b37cd",
+      "rerun": true,
+      "reportSha256": "e4393c0ffdd903fa76250a99d0772449090ca7a5d7a2df2dc829be7267ac303a",
       "baselineImageHashEntriesMatched": 36,
       "status": "passed"
     },
@@ -117,8 +118,8 @@
       "report": "gpio-layer-tests.json",
       "script": "run_gpio.py",
       "arguments": [],
-      "rerun": false,
-      "reportSha256": "834dc9ff07f3c1c41af492d25540e540c962bebad9cab250dacecae455811414",
+      "rerun": true,
+      "reportSha256": "5d658c97dd77a6a263af5125fa28ffeb898f0ff936a02e733e031107355b308b",
       "baselineImageHashEntriesMatched": 132,
       "status": "passed"
     },
@@ -126,8 +127,8 @@
       "report": "gpio-library-tests.json",
       "script": "run_gpio_library.py",
       "arguments": [],
-      "rerun": false,
-      "reportSha256": "37eba73c7c51cc518bacd77c760982fed37945c75a151516ada71d49890a1f4a",
+      "rerun": true,
+      "reportSha256": "c34f2e9eab66531b4a311d65cf75323794135c681cba98ebc0f245ee6a368727",
       "baselineImageHashEntriesMatched": 111,
       "status": "passed"
     },
@@ -135,8 +136,8 @@
       "report": "sbit-binding-tests.json",
       "script": "run_sbit_bindings.py",
       "arguments": [],
-      "rerun": false,
-      "reportSha256": "9ced266da9321e94aec1d17a4be719cd8c92629b0bcadbd3f0547f2c08f7750d",
+      "rerun": true,
+      "reportSha256": "ce65797e2003d8ee827c0b5dcb930aa6b86914c0c56ecedd3a26df35195b9853",
       "baselineImageHashEntriesMatched": 12,
       "status": "passed"
     },
@@ -145,7 +146,7 @@
       "script": "run_sbits.py",
       "arguments": [],
       "rerun": true,
-      "reportSha256": "b6816cbd353d262274d6a677ef1e39a05d9c510ae4764184d18a61c132c3db09",
+      "reportSha256": "d962312034c972ab491efb39d4d395fdb5fe27896be16f1e8d1787e0c6826b12",
       "baselineImageHashEntriesMatched": 72,
       "status": "passed"
     },
@@ -154,7 +155,7 @@
       "script": "run_sbit_shift.py",
       "arguments": [],
       "rerun": true,
-      "reportSha256": "26d03f3388a28a640c09caa45b0511a6ff6085b6dd2b1a3f00e6ec1f0f55286c",
+      "reportSha256": "ec2496ad3e6924d1b9b2d4576834f7de8a8731cbcb0a99fb1bb64ad57474732a",
       "baselineImageHashEntriesMatched": 24,
       "status": "passed"
     },
@@ -163,7 +164,7 @@
       "script": "run_ram_bits.py",
       "arguments": [],
       "rerun": true,
-      "reportSha256": "e65968eb8cedbd1aab3607775264024945422b2d9c69dcb44f9c8329864089d2",
+      "reportSha256": "a51b032d74857c1abce4ec07b182863a1c9f497c76cf5b68d2e133bffc92b84c",
       "baselineImageHashEntriesMatched": 240,
       "status": "passed"
     },
@@ -172,7 +173,7 @@
       "script": "run_bit_conditions.py",
       "arguments": [],
       "rerun": true,
-      "reportSha256": "92423797094fa5c8077cb31c7d9faf9ade6d75f98d288362ec63869c4776a059",
+      "reportSha256": "16764714e74fef2c404ba8d9c42e6723cdb3de879559acee36540f750227dcc4",
       "baselineImageHashEntriesMatched": 72,
       "status": "passed"
     },
@@ -181,7 +182,7 @@
       "script": "run_gpioc.py",
       "arguments": [],
       "rerun": true,
-      "reportSha256": "c667b81ee8860c71fb87fdf830d25deb3f055b8aaf7109b03713da8552b0ad53",
+      "reportSha256": "c801b6a509742c065a0c612bf36cc80332c4d9b4ae503ca5760929cae2f768a5",
       "baselineImageHashEntriesMatched": 96,
       "status": "passed"
     },
@@ -189,8 +190,8 @@
       "report": "ram-scope-investigation.json",
       "script": "investigate_ram_scopes.py",
       "arguments": [],
-      "rerun": false,
-      "reportSha256": "8a0bbb0cf7af1c11fa5975cae6ec8a7059c8d39eb82794f7292786835e55bd10",
+      "rerun": true,
+      "reportSha256": "9cd46f3e42e22cc13e878177179706a0be6c78fb49555083849f69fd2d40df4f",
       "baselineImageHashEntriesMatched": 352,
       "status": "completed investigation"
     },
@@ -199,7 +200,7 @@
       "script": "run_ram_scopes.py",
       "arguments": [],
       "rerun": true,
-      "reportSha256": "7208a5d9d10643b029ac9ff42414e7c145294d166f35038d9621ff247db89ae7",
+      "reportSha256": "dff6ae7bdc0b13a03a7bcb82c39f8614d9aaa2b2a2db37e8cd08a15e726745cc",
       "baselineImageHashEntriesMatched": 544,
       "status": "passed production controls; native defects recorded"
     },
@@ -208,7 +209,7 @@
       "script": "run_save_chanel.py",
       "arguments": [],
       "rerun": true,
-      "reportSha256": "d5a849b2f1b7223a1a6523aa0d1acc50c00c3c47b3d531e913dcf9047872bf1c",
+      "reportSha256": "6da0886db3e82b23b59c3b20e9929870f6d676a3b3efd4ce4f2f9c851c326774",
       "baselineImageHashEntriesMatched": 12,
       "status": "passed extracted computation; full driver not supported"
     },
@@ -217,7 +218,7 @@
       "script": "run_runtime_libraries.py",
       "arguments": [],
       "rerun": true,
-      "reportSha256": "2fa8592017148d2c6ab2127d45c9a6bf9f4f08edbb105e7c36ac6b71404e68c0",
+      "reportSha256": "fc2a3b8591bc5e44d5962946c0915969560a92667d48c91cf87873f27c2d1154",
       "baselineImageHashEntriesMatched": 12,
       "status": "passed"
     },
@@ -225,8 +226,8 @@
       "report": "f401-isr-investigation.json",
       "script": "investigate_f401_isr.py",
       "arguments": [],
-      "rerun": false,
-      "reportSha256": "1431bbc9c736433ce11fedae46e36f0cb6f3e2b795b60fc0a4974ca63da22d9a",
+      "rerun": true,
+      "reportSha256": "a089be0c39555a819289267a2ef2068941002d637784523e031b25e611ab16e4",
       "baselineImageHashEntriesMatched": 18,
       "status": "passed explicit ISR research; production checked separately"
     },
@@ -235,13 +236,14 @@
       "script": "run_interrupts.py",
       "arguments": [],
       "rerun": true,
-      "reportSha256": "e08a029e6ddc555b0496da1c4958321577d2c55c4b44a0144980582aa3f3d17e",
+      "reportSha256": "ca7f716e2ebe14541f8383aa2aea000331846137fbc8b913965d1ece760492b9",
       "baselineImageHashEntriesMatched": null,
       "status": "passed production ISR with modeled exception entry/unstacking"
     }
   ],
+  "resumedUtc": "2026-12-07T19:24:06.167515+00:00",
   "sourceHashes": {
-    "tests/refresh_interrupt_regressions.py": "60fe521f0d9e6a27b8bf3a5dd0808c7917ddb94581095a356b784f3a1d18f7ac"
+    "tests/refresh_interrupt_regressions.py": "7a5a9026afa45032a4be3733c457e161b38b9de7fc4afdeddcb2d5abb5d086fa"
   },
   "normalizations": [
     {
@@ -356,6 +358,270 @@
       "report": "runtime-library-tests.json",
       "beforeSha256": "f6828672acfaa95132352a7378369d3a377060d0b7fb065c16469f907ebca34d",
       "afterSha256": "2fa8592017148d2c6ab2127d45c9a6bf9f4f08edbb105e7c36ac6b71404e68c0",
+      "fingerprintsUpdated": 0
+    },
+    {
+      "report": "corpus-matrix.json",
+      "beforeSha256": "2ea3fdb20c2af5112a6c1694bad363035a0146f5ca84170a98ba0a8743d3b481",
+      "afterSha256": "6667e291a13df6d4613084a9792da7e4228d8a0d68b125b1f6c6f269991436fe",
+      "fingerprintsUpdated": 0
+    },
+    {
+      "report": "variant-string-tests.json",
+      "beforeSha256": "ee4a47610649441fdb0f015d46df82704c360e83a80fddda6e94d4a2cefee03c",
+      "afterSha256": "64f11a5b83d2031be3e76c2f89a643ec656f9705784c900994c97bf645cfed2c",
+      "fingerprintsUpdated": 0
+    },
+    {
+      "report": "usb-queue-tests.json",
+      "beforeSha256": "2bd64351370ca141c1d6ece9355cce454d693189e866c4c8f13e4a76bc1fda30",
+      "afterSha256": "5395a5cebfe56e0e76f33a6f5b182c6a37f34d24c1bc6d63b33a6f4df0ecad01",
+      "fingerprintsUpdated": 0
+    },
+    {
+      "report": "callback-unit-tests.json",
+      "beforeSha256": "be336bb1aee91e74d9708b1d27849c78a5d860f3220854926c8e8f8c6ec38614",
+      "afterSha256": "dcff9ca7b399daa4e309bc643e0be9d150ef6cb02e68cfc7dfb8990b960961d8",
+      "fingerprintsUpdated": 0
+    },
+    {
+      "report": "string-import-tests.json",
+      "beforeSha256": "7bfbadbd32cd5100366337b748482ad0465beef8819b8097cd505329b4f5265f",
+      "afterSha256": "42ba63c91d4e2a645da38dcab8780d053820eaf3e25950943d7c6a7c1b8681d4",
+      "fingerprintsUpdated": 0
+    },
+    {
+      "report": "char-call-tests.json",
+      "beforeSha256": "9c1d0c5828f1910a25eaa74df5869b0387a037873528077ee37c7a61bad98800",
+      "afterSha256": "0806c659a94a1ed1ed42269b17611dffeba9e4fa2593952ef1b7081965cd8930",
+      "fingerprintsUpdated": 0
+    },
+    {
+      "report": "byte-constant-tests.json",
+      "beforeSha256": "b71592f5f93478d03c0ff43889a6e96566cf883d3f2d2bfb55d55eb55e1b0809",
+      "afterSha256": "29e74947174e5aed0d72108fed3c09e30873c3239f9f342b2b0ad4e08ca35e33",
+      "fingerprintsUpdated": 0
+    },
+    {
+      "report": "signed-hex-tests.json",
+      "beforeSha256": "17288b6483ad81a8b0e55288b6ad1a6b0522b01aa2753ff716532018518fdd5e",
+      "afterSha256": "170ce979c18fd210b55edc2360cec3715c296f22a3d1d42133abfd5ab7a5fcff",
+      "fingerprintsUpdated": 0
+    },
+    {
+      "report": "scoped-alias-tests.json",
+      "beforeSha256": "3271054d9d65000ab5f8c9bf35774f4f14d4ba93da89ad94cf03a52c7039691c",
+      "afterSha256": "51fe1f811f2967a39b12da241c9828bede6447c00b8ee6b598410d1fba2e2ef8",
+      "fingerprintsUpdated": 0
+    },
+    {
+      "report": "record-member-tests.json",
+      "beforeSha256": "da0f24a6757472f78ea4bfb736d61d93d38695e29d21f58c7854abc8659c8e8d",
+      "afterSha256": "b0d90665160ba28f867a3fc7e1bde724589154b18b2191e142cd7415c8abd5ed",
+      "fingerprintsUpdated": 0
+    },
+    {
+      "report": "float-format-tests.json",
+      "beforeSha256": "79a13596684124c195c03b529f5d4994dde5df592e07a997e55e18a2550690f8",
+      "afterSha256": "0744ceac15489996f1944a9fddc40587176dcad2433464b08576060d1f41a2b4",
+      "fingerprintsUpdated": 0
+    },
+    {
+      "report": "soft-rounding-control.json",
+      "beforeSha256": "2c386a2accbadc3979bb6b5d6930eff025f9955ee41749c445474ce7eed22d4c",
+      "afterSha256": "f1309e7de0edfedb404cf22822f7ac8e9a2a684b43121de3288e3d4183337358",
+      "fingerprintsUpdated": 0
+    },
+    {
+      "report": "sbit-binding-tests.json",
+      "beforeSha256": "90a45cc68eac4eea7b3044bc39b276041446ccc9063afd17441154c0eae6ca45",
+      "afterSha256": "e1226ae0a64c0e1ea61770970285e91ad9d4e2a02011ec38d7fc95a755935a90",
+      "fingerprintsUpdated": 0
+    },
+    {
+      "report": "sbit-expression-tests.json",
+      "beforeSha256": "95d08187f3b9cc3f03a80a38ff0ddbb7c06114da63ea3285785bbd0169e57693",
+      "afterSha256": "b1e3e29fa2b28521324004bbc467d415b1628a5d505512ac81f519595f0e4496",
+      "fingerprintsUpdated": 0
+    },
+    {
+      "report": "sbit-shift-tests.json",
+      "beforeSha256": "fe359d76da70d1c50e352a059dcfada1db1714a56d2dbcd33fd4405f6e37a1f4",
+      "afterSha256": "879cee18e0d49f48115e98385753a5ba0e779628d6474707896695ac5a76cb26",
+      "fingerprintsUpdated": 0
+    },
+    {
+      "report": "ram-bit-tests.json",
+      "beforeSha256": "2d0215ad4af314985f324866978d2dd906209f6249b30fe37f8fe9525e189096",
+      "afterSha256": "36e924a851068d8eda67056157db978d0ed578080a62518f7328b05630f83a45",
+      "fingerprintsUpdated": 0
+    },
+    {
+      "report": "bit-condition-tests.json",
+      "beforeSha256": "dd8626ae5522efbf1063e01816b6252d2250c9e7c5f4725a72a359712835683a",
+      "afterSha256": "424aa26073504b8197ee4314fd210d4e1fecc618df581baccd4d980793e37eb6",
+      "fingerprintsUpdated": 0
+    },
+    {
+      "report": "gpioc-tests.json",
+      "beforeSha256": "56ce07c721bc2fcc2187b2ced920c620392c2c493ecb9c9b7386b575529a0e3e",
+      "afterSha256": "1eb7de2138912707e5b0e067a56caac0ffb56ac68e752829bcbb8d8b60e1d4e7",
+      "fingerprintsUpdated": 0
+    },
+    {
+      "report": "corpus-matrix.json",
+      "beforeSha256": "2ea3fdb20c2af5112a6c1694bad363035a0146f5ca84170a98ba0a8743d3b481",
+      "afterSha256": "6667e291a13df6d4613084a9792da7e4228d8a0d68b125b1f6c6f269991436fe",
+      "fingerprintsUpdated": 0
+    },
+    {
+      "report": "variant-string-tests.json",
+      "beforeSha256": "ee4a47610649441fdb0f015d46df82704c360e83a80fddda6e94d4a2cefee03c",
+      "afterSha256": "64f11a5b83d2031be3e76c2f89a643ec656f9705784c900994c97bf645cfed2c",
+      "fingerprintsUpdated": 0
+    },
+    {
+      "report": "usb-queue-tests.json",
+      "beforeSha256": "dafb5cb71bab94e9ff07cfeb01e6776034da5f8661271aa708e07bcb1a6fe4b9",
+      "afterSha256": "4a2ac8a57b84366b3de8ff2101f3840d3887a651f852d2b60905ab54354c5e8d",
+      "fingerprintsUpdated": 0
+    },
+    {
+      "report": "callback-unit-tests.json",
+      "beforeSha256": "242067ac1e439a8afb12f670a1453d7024c8e539a82e9c9e760109f782cbbfb4",
+      "afterSha256": "8e7ce314e5c503d8a7b7927603bea71e252f5bbdf46c7f5bbf4e440df38dd983",
+      "fingerprintsUpdated": 0
+    },
+    {
+      "report": "string-import-tests.json",
+      "beforeSha256": "22616aded3da879ef16d7356b6858f15658009a196da12eb00e8a1127e126a9a",
+      "afterSha256": "43bc1ada0fd9645184f9d54d55531204315bca8dc17347fe9280722c94a8d32d",
+      "fingerprintsUpdated": 0
+    },
+    {
+      "report": "char-call-tests.json",
+      "beforeSha256": "6e47115e1afc785264cf1511f52dfbf2041f411663825137f2e77ede69b4b9c8",
+      "afterSha256": "99c1270840e4a253bde1cb18f0650ae6ba19fd47b2c27ad7b5e8a6864fe161dd",
+      "fingerprintsUpdated": 0
+    },
+    {
+      "report": "byte-constant-tests.json",
+      "beforeSha256": "338dba14f70bf0bd13275ed5a4aff913d5bde273af91e281652d413f6ae4bb6d",
+      "afterSha256": "065d0dce9fad84d203a19e1214f556aa42926715728ef0569a048909b332adc4",
+      "fingerprintsUpdated": 0
+    },
+    {
+      "report": "signed-hex-tests.json",
+      "beforeSha256": "f6392c1d01e319edceb1d2b444908230279a869bf2b770acc5696cf865c14b43",
+      "afterSha256": "196c4aae345eeb7e39bc2b068a410d6ac5d7ec92c82d18b9efd90fbd28d01779",
+      "fingerprintsUpdated": 0
+    },
+    {
+      "report": "scoped-alias-tests.json",
+      "beforeSha256": "eb1fe26757776301f31a7f6dde20703f7f064d04246ab6c8f97b626bf7bb7896",
+      "afterSha256": "fd9698f54feaa43b279aa60b01512cda88af8a68eaca8373155abcee37f804f7",
+      "fingerprintsUpdated": 0
+    },
+    {
+      "report": "record-member-tests.json",
+      "beforeSha256": "190c6acb6f969476c2777e5a8305eaf76319fea99ac9f284382ad3bad4b147f5",
+      "afterSha256": "373d0a0d0a9b9e62b140bcb82e50862dec3e00a367fe69f44bf5ca4e9cdd6378",
+      "fingerprintsUpdated": 0
+    },
+    {
+      "report": "float-format-tests.json",
+      "beforeSha256": "79a13596684124c195c03b529f5d4994dde5df592e07a997e55e18a2550690f8",
+      "afterSha256": "0744ceac15489996f1944a9fddc40587176dcad2433464b08576060d1f41a2b4",
+      "fingerprintsUpdated": 0
+    },
+    {
+      "report": "soft-rounding-control.json",
+      "beforeSha256": "2c386a2accbadc3979bb6b5d6930eff025f9955ee41749c445474ce7eed22d4c",
+      "afterSha256": "f1309e7de0edfedb404cf22822f7ac8e9a2a684b43121de3288e3d4183337358",
+      "fingerprintsUpdated": 0
+    },
+    {
+      "report": "bit-investigation.json",
+      "beforeSha256": "b35dfdcfeaa81cf786fdd5a198c0cda1ff2ba29ed3eb871e73287ae7eac4bc82",
+      "afterSha256": "e4393c0ffdd903fa76250a99d0772449090ca7a5d7a2df2dc829be7267ac303a",
+      "fingerprintsUpdated": 0
+    },
+    {
+      "report": "gpio-layer-tests.json",
+      "beforeSha256": "9e2393e090d526c38aa91004da6de8d0a74f036e049fcb9830226460f536c4bb",
+      "afterSha256": "5d658c97dd77a6a263af5125fa28ffeb898f0ff936a02e733e031107355b308b",
+      "fingerprintsUpdated": 0
+    },
+    {
+      "report": "gpio-library-tests.json",
+      "beforeSha256": "44cc24d9b7078739d75b7f45e58d92e49381c2577af3cd91e1f6a99075b79e69",
+      "afterSha256": "c34f2e9eab66531b4a311d65cf75323794135c681cba98ebc0f245ee6a368727",
+      "fingerprintsUpdated": 0
+    },
+    {
+      "report": "sbit-binding-tests.json",
+      "beforeSha256": "d0022d7bd4dcfa8a05577ea26b293fdc7a8d52cb7e173b60ad1be860727c5fc2",
+      "afterSha256": "ce65797e2003d8ee827c0b5dcb930aa6b86914c0c56ecedd3a26df35195b9853",
+      "fingerprintsUpdated": 0
+    },
+    {
+      "report": "sbit-expression-tests.json",
+      "beforeSha256": "c4b0af7a4985fd6df1dd951139ea534cce5c4d45bd2c144464b4faf264e62d3c",
+      "afterSha256": "d962312034c972ab491efb39d4d395fdb5fe27896be16f1e8d1787e0c6826b12",
+      "fingerprintsUpdated": 0
+    },
+    {
+      "report": "sbit-shift-tests.json",
+      "beforeSha256": "737a9e9ef5b5f16a2ac0a3f9b06f21ca369d2a884341e9b98e2021e86cc7fa3b",
+      "afterSha256": "ec2496ad3e6924d1b9b2d4576834f7de8a8731cbcb0a99fb1bb64ad57474732a",
+      "fingerprintsUpdated": 0
+    },
+    {
+      "report": "ram-bit-tests.json",
+      "beforeSha256": "5c3ad7c08e77553aa78ca9c9ba212d863249b947a47ff896406308baba95ea34",
+      "afterSha256": "a51b032d74857c1abce4ec07b182863a1c9f497c76cf5b68d2e133bffc92b84c",
+      "fingerprintsUpdated": 0
+    },
+    {
+      "report": "bit-condition-tests.json",
+      "beforeSha256": "51b33d616bf81d2125e24e878b9b253ccc4f4ad58a4558c335928877f0b77d67",
+      "afterSha256": "16764714e74fef2c404ba8d9c42e6723cdb3de879559acee36540f750227dcc4",
+      "fingerprintsUpdated": 0
+    },
+    {
+      "report": "gpioc-tests.json",
+      "beforeSha256": "949229ae1e259c6adce211b7824c6489a3be6916095b6ef8d3cac8de095253c1",
+      "afterSha256": "c801b6a509742c065a0c612bf36cc80332c4d9b4ae503ca5760929cae2f768a5",
+      "fingerprintsUpdated": 0
+    },
+    {
+      "report": "ram-scope-investigation.json",
+      "beforeSha256": "668ec927ed36cabb9604708841fd00c093e90360d42623384dcb5b0faedec177",
+      "afterSha256": "9cd46f3e42e22cc13e878177179706a0be6c78fb49555083849f69fd2d40df4f",
+      "fingerprintsUpdated": 0
+    },
+    {
+      "report": "ram-scope-tests.json",
+      "beforeSha256": "60c6ca0aea25197508ba4f0e036584e7d4c7339e506697d3e6b8ca4041c85f7d",
+      "afterSha256": "dff6ae7bdc0b13a03a7bcb82c39f8614d9aaa2b2a2db37e8cd08a15e726745cc",
+      "fingerprintsUpdated": 0
+    },
+    {
+      "report": "save-chanel-tests.json",
+      "beforeSha256": "aaad782f98f0dfa5ff57913c2f01695db56dce07a19f78a7804d2c9aa274f1ca",
+      "afterSha256": "6da0886db3e82b23b59c3b20e9929870f6d676a3b3efd4ce4f2f9c851c326774",
+      "fingerprintsUpdated": 0
+    },
+    {
+      "report": "runtime-library-tests.json",
+      "beforeSha256": "f54b9d974b9475fc9741098a122557b86ae8df9c48aa425f73f31204f3e0a35d",
+      "afterSha256": "fc2a3b8591bc5e44d5962946c0915969560a92667d48c91cf87873f27c2d1154",
+      "fingerprintsUpdated": 0
+    },
+    {
+      "report": "f401-isr-investigation.json",
+      "beforeSha256": "e30f3772d984a3399dce5b44e809db9a8f35bc4ccba4b0906848a4b1640b2516",
+      "afterSha256": "a089be0c39555a819289267a2ef2068941002d637784523e031b25e611ab16e4",
       "fingerprintsUpdated": 0
     }
   ],

@@ -83,12 +83,14 @@ F401: четыре сценария реального истечения SysTic
 - GozStend без правок: uTiming:49, MP024 — подтверждённая ошибка reload.
 - GozStend с единственной заменой в производной копии: uUSART1DMA2p401:40,
   MP022 — sbit at USART1_CR2.B11; USART/DMA требуют своих MMIO-контрактов.
-- ServoEEPROM: USBdsc:21, MP016 — позиционная константная запись.
+- На момент SysTick-этапа ServoEEPROM: USBdsc:21, MP016 — позиционная
+  константная запись. Последующее продвижение и текущие USB-блокеры описаны
+  в [RECORD_CONSTANTS.md](RECORD_CONSTANTS.md).
 
 Ни одна полная программа не собрана и не запущена на плате.
 Отчёты: systick-tests.json, systick-legacy-tests.json,
 systick-project-attempts.json, hardware-f401-systick-tests.json.
-Следующее: независимо реализовать record constants и проверить USART/DMA
+Продолжение: проверенные record constants описаны отдельно; проверить USART/DMA
 по документации точного CPU; после появления программатора выполнить
 подготовленный тест SysTick. Не запускать старые приложения на стенде.
 
