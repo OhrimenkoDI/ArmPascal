@@ -1,0 +1,200 @@
+{
+  "status": "completed static audit",
+  "createdUtc": "2026-12-07T21:22:34.896547+00:00",
+  "hardwareTested": false,
+  "codeGenerated": false,
+  "scope": "Read-only copied sources and saved listing; independently identify required API and semantic gaps. This is not a USB implementation, ARM execution or proof of a historical build matching all current inputs.",
+  "sourceHashes": {
+    "tools/audit_usb_replacement.py": "eb5c9dbbe64eb8e3c09fcde49209706706669fe424a0618363eeb1f377042574",
+    "legacy-snapshots/autonomy-20261206/ServoEEPROM/uUSBOTGCDC401.mpas": "40da70676bf0ac983edef12cb17dbd05982a81a6f45e3c401159d6fdcc9f32c5",
+    "legacy-snapshots/listings-20261207/ServoEEPROM/ServoEEPROM.lst": "a9c92f39c57e1dd9833b17e3e8c9cdfdc424121d8ab85f6d91905a21a227cfe1",
+    "legacy-snapshots/autonomy-20261206/ServoEEPROM/ServoEEPROM.mpas": "af21f97065525dbd28ddcbc96d5900e7bedc108214c9d07b52e5a4a1b2bfce34",
+    "legacy-snapshots/autonomy-20261206/ServoEEPROM/uCLI6.mpas": "4e3dddfa25e3c5cfd2fecf5aeaeeb3866656768f2bc368433b2f60401428e337"
+  },
+  "publicAPI": [
+    {
+      "name": "USBOTGCDCInit",
+      "declaration": "procedure USBOTGCDCInit;",
+      "line": 25,
+      "callSites": [
+        {
+          "file": "ServoEEPROM.mpas",
+          "line": 29
+        }
+      ]
+    },
+    {
+      "name": "USBOTGCDCProcess",
+      "declaration": "procedure USBOTGCDCProcess;",
+      "line": 26,
+      "callSites": [
+        {
+          "file": "ServoEEPROM.mpas",
+          "line": 36
+        }
+      ]
+    },
+    {
+      "name": "USBOTGCDCAvailable",
+      "declaration": "function USBOTGCDCAvailable : boolean;",
+      "line": 27,
+      "callSites": [
+        {
+          "file": "uCLI6.mpas",
+          "line": 161
+        }
+      ]
+    },
+    {
+      "name": "USBOTGCDCReadByte",
+      "declaration": "function USBOTGCDCReadByte : char;",
+      "line": 28,
+      "callSites": [
+        {
+          "file": "uCLI6.mpas",
+          "line": 162
+        }
+      ]
+    },
+    {
+      "name": "USBOTGCDCConfigured",
+      "declaration": "function USBOTGCDCConfigured : boolean;",
+      "line": 29,
+      "callSites": [
+        {
+          "file": "ServoEEPROM.mpas",
+          "line": 40
+        }
+      ]
+    },
+    {
+      "name": "SendBufUSBOTGCDC",
+      "declaration": "procedure SendBufUSBOTGCDC(p : ^byte;",
+      "line": 30,
+      "callSites": [
+        {
+          "file": "uCLI6.mpas",
+          "line": 34
+        }
+      ]
+    }
+  ],
+  "externals": [
+    {
+      "name": "_Lib_USB_32F4xx_USBD_GEN_cb",
+      "kind": "variable",
+      "line": 37
+    },
+    {
+      "name": "_Lib_USB_32F4xx__USB_Stop_Waiting",
+      "kind": "variable",
+      "line": 38
+    },
+    {
+      "name": "_Lib_USB_32F4xx_USBD_CtlSendData",
+      "kind": "function",
+      "line": 40
+    },
+    {
+      "name": "_Lib_USB_32F4xx_USBD_CtlPrepareRx",
+      "kind": "function",
+      "line": 42
+    },
+    {
+      "name": "_Lib_USB_32F4xx_USBD_GEN_Init",
+      "kind": "function",
+      "line": 44
+    },
+    {
+      "name": "_Lib_USB_32F4xx_USBD_GEN_DeInit",
+      "kind": "function",
+      "line": 46
+    },
+    {
+      "name": "_Lib_USB_32F4xx_DCD_EP_Open",
+      "kind": "function",
+      "line": 48
+    },
+    {
+      "name": "_Lib_USB_32F4xx_DCD_EP_Close",
+      "kind": "function",
+      "line": 50
+    }
+  ],
+  "listingEntries": [
+    {
+      "label": "_Gen_Enable",
+      "firstLine": 5326,
+      "lastLine": 5447,
+      "normalizedTextSha256": "ef79ac373b5238c1249f87ba7da76de046f9a2b3d339fb1f25a15e064a350ded"
+    },
+    {
+      "label": "_Gen_Read",
+      "firstLine": 14874,
+      "lastLine": 14950,
+      "normalizedTextSha256": "980c166109887cc233c9dc7864d2e3e409144834553dc551b7c54855f606dcc2"
+    },
+    {
+      "label": "_Gen_Write",
+      "firstLine": 15777,
+      "lastLine": 15853,
+      "normalizedTextSha256": "9555e2c65d68c4050654436393b311c4913c6b3f5761f5a74b9e5f56b8787de3"
+    },
+    {
+      "label": "_USB_Polling_Proc",
+      "firstLine": 14860,
+      "lastLine": 14873,
+      "normalizedTextSha256": "c20e5c0ecd8bf564e77b7f761a3fe08250f0a0353cddc59f0a7cdd9268b33f5c"
+    },
+    {
+      "label": "_USBOTGCDCConfigured",
+      "firstLine": 16383,
+      "lastLine": 16403,
+      "normalizedTextSha256": "e9bf0e86bfa73375753062b9a0796dfccf3a60567caec0d12ea136664fae6e15"
+    },
+    {
+      "label": "__Lib_USB_32F4xx_USBD_SetAddress",
+      "firstLine": 9718,
+      "lastLine": 9817,
+      "normalizedTextSha256": "202600d3c34e45f8be1d6f2e5e384250ebd5ab38dc95c87367eab14914cb67ea"
+    },
+    {
+      "label": "__Lib_USB_32F4xx_USBD_SetConfig",
+      "firstLine": 9851,
+      "lastLine": 10031,
+      "normalizedTextSha256": "19e9cfa24fbaadf5724831bc52805c9740ae74047e05994184c1eca09acbf2ff"
+    }
+  ],
+  "configuredPredicate": {
+    "sourceLine": 248,
+    "expression": "result := ((OTG_FS_DEVICE_FS_DCFG shr 4) and 0x7F) <> 0;",
+    "classification": "Application API semantic mismatch, not a demonstrated compiler defect",
+    "registerField": "OTG_FS_DCFG.DAD bits 10:4 are device address, not configuration state",
+    "observedCaller": "ServoEEPROM uses this function for its status LED; intended LED meaning remains a user decision",
+    "counterexample": {
+      "address": 5,
+      "configuration": 0,
+      "rawDcfgAddressBits": 80,
+      "legacyPredicate": true,
+      "configured": false
+    },
+    "evidence": "Source and saved listing implement the address predicate. ST documentation and middleware distinguish Addressed from Configured. The counterexample is a model, not an observed USB session."
+  },
+  "sources": [
+    {
+      "url": "https://www.st.com/resource/en/reference_manual/dm00096844-stm32f401xb-c-and-stm32f401xd-e-advanced-arm-based-32-bit-mcus-stmicroelectronics.pdf#page=731",
+      "locator": "RM0368 Rev6, section22.16.4, DCFG.DAD bits10:4"
+    },
+    {
+      "url": "https://github.com/STMicroelectronics/stm32-mw-usb-device/blob/master/Core/Src/usbd_ctlreq.c",
+      "locator": "USBD_SetAddress / USBD_SetConfig; reference inspected 2026-12-07; mutable upstream URL, not a vendored dependency"
+    }
+  ],
+  "notes": [
+    "Do not expose or emulate closed _Lib_USB symbols in the replacement. Preserve the six application-facing calls through an explicit owned-unit selection.",
+    "The saved Gen_Read/Gen_Write listing checks a software state byte equal to3 before transfer; USBOTGCDCConfigured only checks DCFG address. Saved label locations are evidence, not a stable ABI contract.",
+    "SendBufUSBOTGCDC retries while sent=0 without a timeout/disconnect result. Record this policy choice rather than silently changing the immutable source.",
+    "Hardware test access is currently compute/core IRQ only; full application also drives PWM/DMA. Do not execute it just because it links.",
+    "ST-Link connection does not establish a USB data connection to the target, a known oscillator, or valid48MHz USB clock. These remain bring-up prerequisites."
+  ]
+}

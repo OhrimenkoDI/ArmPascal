@@ -1,0 +1,63 @@
+unit ArmUSBDeviceState;
+
+{ Protocol state only. The caller validates setup packets and performs the
+  endpoint/transfer operations before reporting a confirmed event here.
+  This unit does not configure clocks, pins, USB registers or interrupts. }
+
+type TUSBDeviceState = record
+  DeviceAddress : byte;
+  Configuration : byte;
+end;
+
+procedure USBStateReset(var State : TUSBDeviceState);
+function USBStateValid(State : TUSBDeviceState) : boolean;
+function USBStateConfigured(State : TUSBDeviceState) : boolean;
+function USBStateConfirmAddress(var State : TUSBDeviceState;
+  NewAddress : word) : boolean;
+function USBStateConfirmConfiguration(var State : TUSBDeviceState;
+  NewConfiguration : word; ClassOperationSucceeded : boolean) : boolean;
+
+implementation
+
+procedure USBStateReset(var State : TUSBDeviceState);
+begin
+  State.DeviceAddress := 0;
+  State.Configuration := 0;
+end;
+
+function USBStateValid(State : TUSBDeviceState) : boolean;
+begin
+  result := (State.DeviceAddress <= 127) and
+    (State.Configuration <= 1) and
+    ((State.DeviceAddress <> 0) or (State.Configuration = 0));
+end;
+
+function USBStateConfigured(State : TUSBDeviceState) : boolean;
+begin
+  result := USBStateValid(State) and (State.Configuration = 1);
+end;
+
+function USBStateConfirmAddress(var State : TUSBDeviceState;
+  NewAddress : word) : boolean;
+begin
+  result := false;
+  if not USBStateValid(State) then exit;
+  if State.Configuration <> 0 then exit;
+  if NewAddress > 127 then exit;
+  State.DeviceAddress := byte(NewAddress);
+  result := true;
+end;
+
+function USBStateConfirmConfiguration(var State : TUSBDeviceState;
+  NewConfiguration : word; ClassOperationSucceeded : boolean) : boolean;
+begin
+  result := false;
+  if not USBStateValid(State) then exit;
+  if State.DeviceAddress = 0 then exit;
+  if NewConfiguration > 1 then exit;
+  if not ClassOperationSucceeded then exit;
+  State.Configuration := byte(NewConfiguration);
+  result := true;
+end;
+
+end.

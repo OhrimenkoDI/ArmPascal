@@ -1228,6 +1228,20 @@ def main():
             f"Текущая регрессия: {current['summary']['reports']} отчётов, {current['summary']['baselineImageHashEntriesMatched']} совпавших записей хешей существующих образов против {current['baselineCommit'][:7]}. Единственное намеренное добавление среди прежних отчётов — ранее отклонённая сборка полного USBdsc. Прежние аппаратные IRQ/NVIC/SysTick образы пересобраны идентично; эта сверка не является новым аппаратным запуском.",
             'Полный ServoEEPROM остаётся на внешних callbacks uUSBOTGCDC401:37. GozStend с исправленным reload — на USART1_CR2.B11, uUSART1DMA2p401:40. Полных старых приложений пока нет.',
             '[Контракт](../docs/CONST_POINTERS.md), [ARM](const-pointer-tests.json), [физический F401](hardware-f401-const-pointer-tests.json), [регрессии](const-pointer-regressions.json).']
+    if (ROOT/'reports/usb-device-state-tests.json').exists():
+        state=read('usb-device-state-tests.json')
+        physical=read('hardware-f401-usb-state-tests.json','passed on physical F401')
+        for report in (state,physical):
+            for name,digest in report['sourceHashes'].items():
+                assert digest==hashlib.sha256((ROOT/name).read_bytes()).hexdigest(),'USB state report is stale: '+name
+        assert physical['softwareReportSha256']==hashlib.sha256((ROOT/'reports/usb-device-state-tests.json').read_bytes()).hexdigest()
+        ss=state['summary'];ps=physical['summary']
+        lines += ['', '## Первый компонент собственного USB-unit: состояние устройства', '',
+            f"{ss['images']} ARM-образов, {ss['transitionsPerImage']} переходов на образ, {ss['checkedValues']} значений на шести CPU. Физический F401: {ps['images']} образа, {ps['checkedValues']} совпавших значений, CFSR/HFSR=0.",
+            'Проверены reset/address/configuration после подтверждённых событий, сохранение состояния при отказе и проверка полного Word до сужения. Это вычислительный модуль, не USB-драйвер: EP0, периферия и обмен с хостом ещё не реализованы. Старый LED-предикат автоматически не заменён.',
+            'F401 полная тестовая проба: Debug4673/5708, Release4049/5684байт BIN/RAM, включая входные данные и1390 результатов. Эти размеры не относятся к готовому USB-стеку; скорость не измерялась.',
+            'В исходном USB API отдельно записаны AUD02 (адрес против конфигурации) и AUD03 (неограниченное ожидание отправки). Они не объявлены дефектами компилятора. Сохранены ссылки на исходники и семь участков листинга.',
+            '[Контракт](../docs/USB_DEVICE_STATE.md), [аудит и план](../docs/USB_REPLACEMENT_PLAN.md), [ARM](usb-device-state-tests.json), [физический F401](hardware-f401-usb-state-tests.json).']
     lines+=['','## Воспроизведение и исходные данные','',
             '```bat',
             'python tools\\build_test_emulator.py',
@@ -1261,6 +1275,8 @@ def main():
             'python tests\\run_operators.py',
             'python tests\\run_record_constants.py',
             'python tests\\run_const_pointers.py',
+            'python tools\\audit_usb_replacement.py',
+            'python tests\\run_usb_device_state.py',
             'python tests\\refresh_const_pointer_regressions.py',
             'python tests\\run_legacy_usb_descriptors.py',
             'python tests\\investigate_const_pointers.py',
