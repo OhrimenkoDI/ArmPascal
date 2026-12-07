@@ -1,0 +1,45 @@
+program AsciiIndexProbe;
+uses uReadWord;
+var Results:array[0..40]of dword;
+    Cursor:byte;
+    InputText:string[40];
+
+procedure Put(Scalar:dword);
+begin Results[Cursor]:=Scalar;inc(Cursor);end;
+
+procedure Parse(var Value:string[40]; First:byte);
+var NumberValue:word;
+begin
+  NumberValue:=4242;
+  if CLI6ReadWord(Value,First,NumberValue) then Put(1) else Put(0);
+  Put(NumberValue);
+end;
+
+begin
+  Cursor:=0;
+  Put(byte('0')); Put(byte('A')); Put(byte(#0)); Put(byte(#127));
+  Put(byte(#128)); Put(byte(#255)); Put(SizeOf(byte));
+  InputText[0]:='A'; InputText[1]:=#0;
+  Put(byte(InputText[0])); Put(length(InputText));
+  if InputText[0]='A' then Put(1) else Put(0);
+  InputText[0]:=#255;
+  if InputText[0]>#127 then Put(1) else Put(0);
+  if #128<=InputText[0] then Put(1) else Put(0);
+  if InputText[0]<='z' then Put(1) else Put(0);
+  InputText[1]:=#13; InputText[2]:=#10; InputText[3]:=#0;
+  Put(length(InputText)); Put(byte(InputText[1])); Put(byte(InputText[2]));
+  InputText:=''; Parse(InputText,0);
+  InputText:='0'; Parse(InputText,0);
+  InputText:='65535'; Parse(InputText,0);
+  InputText:='65536'; Parse(InputText,0);
+  InputText:='999999'; Parse(InputText,0);
+  InputText:='12a'; Parse(InputText,0);
+  InputText:='-1'; Parse(InputText,0);
+  InputText:=' 1'; Parse(InputText,0);
+  InputText:='00042'; Parse(InputText,0);
+  InputText:='servo 1500'; Parse(InputText,6);
+  InputText:='1'; Parse(InputText,1);
+  InputText:='1'; Parse(InputText,2);
+  Results[40]:=0x600D0040;
+  while True do;
+end.

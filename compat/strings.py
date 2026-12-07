@@ -218,6 +218,11 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
     for name in variables.keys() & declared_other:
         fail(next(i for i, k in enumerate(keys) if k == name), 'A string name also declares a non-string value in this module')
 
+    from .ascii import string_index_literals
+    ascii_edits, ascii_literals = string_index_literals(tokens,variables)
+    edits.extend(ascii_edits)
+    handled_literals.update(ascii_literals)
+
     for i in conversion_positions:
         if i+1>=len(tokens) or keys[i+1]!='(':
             fail(i,'String conversion requires a direct call')

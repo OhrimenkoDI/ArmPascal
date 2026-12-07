@@ -205,6 +205,23 @@ def main():
                 'На M4/M7 инструкций −3,6%, но Flash и наблюдаемый стек +4 байта.',
                 'Нативная библиотека M4/M7 остаётся меньше и требует меньше инструкций.',
                 'Проверка ёмкости перед записью сохранена: переполнение завершается Halt(201).']
+    ascii_path=ROOT/'reports/ascii-tests.json'
+    if ascii_path.exists():
+        ascii_report=read('ascii-tests.json')
+        lines+=['','## ASCII и разбор числа из ServoEEPROM','',
+                '40 наблюдений совпали с mikroPascal на шести CPU × Debug/Release.',
+                'В тестовый модуль побайтово скопировано тело CLI6ReadWord из снимка uCLI6;',
+                'проверены 12 случаев: пустота, неверные символы, смещение начала, ведущие нули,',
+                '65535 и переполнение. SHA исходного снимка закреплён в tests/run_ascii.py.',
+                'Это исполнение настоящей функции проекта, но не полный uCLI6 и не USB/PWM.',
+                'Поддержаны byte(ASCII/#0..255) и простые сравнения/записи литералов в',
+                'элементы известных строк. Общий scalar Char, апостроф и не-ASCII не включены.',
+                'Размер всей пробы ниже; скорость парсера отдельно не измерялась.','',
+                '| CPU | Mikro Flash / RAM | ARM Release Flash / RAM |',
+                '|---|---:|---:|']
+        for name,row in ascii_report['targets'].items():
+            r=row['profiles']['release']
+            lines.append(f"| {name} | {row['nativeFlashBytes']} / {row['nativeStaticRamBytes']} | {r['flashBytes']} / {r['staticRamBytes']} |")
     lines+=['','## Воспроизведение и исходные данные','',
             '```bat',
             'python tools\\build_test_emulator.py',
@@ -215,6 +232,7 @@ def main():
             'python tests\\compare_native_optimization.py',
             'python tests\\compare_word_format.py',
             'python tests\\verify_word_format.py',
+            'python tests\\run_ascii.py',
             'python tools\\render_comparison.py',
             '```','',
             '- [Все CPU, размеры и вычислительные измерения](target-comparison.json)',
@@ -235,6 +253,7 @@ def main():
             '- [Прямые Char-буферы и WordToStr/Ltrim](direct-char-buffer-tests.json)',
             '- [Полный диапазон Word и сравнение алгоритмов](word-format-comparison.json)',
             '- [Проверка внедрённой реализации](word-format-production.json)',
+            '- [ASCII и неизменённая функция разбора Word из ServoEEPROM](ascii-tests.json)',
             '- [Параметры CPU и источники](../docs/CPU_TARGETS.md)','',
             'JSON содержит SHA исходников, прошивок, инструментов и результаты каждого',
             'набора. Оригиналы старых проектов и установленный mikroPascal не изменяются.',

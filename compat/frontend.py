@@ -154,6 +154,10 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
         if t.kind == 'id' and t.text.lower().startswith(('__apcstring','__apcconcat')):
             raise CompatibilityError(path, t, 'MP015', 'Identifier prefix is reserved for generated string support')
     string_edits, literal_starts, fixed_types = lower_strings(sig, path, project_routines, project_strings, project_string_types, project_records)
+    from .ascii import byte_cast_literals
+    ascii_edits, ascii_literals = byte_cast_literals(sig)
+    string_edits.extend(ascii_edits)
+    literal_starts.update(ascii_literals)
     type_declarations = ('type ' + ' '.join(f'__APCString{n} = array[0..{n}] of System.Byte;' for n in sorted(fixed_types)) + ' ') if fixed_types else ''
     issues = findings(tokens, literal_starts)
     if issues:
