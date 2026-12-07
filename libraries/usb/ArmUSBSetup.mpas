@@ -1,0 +1,118 @@
+unit ArmUSBSetup;
+
+uses ArmUSBDeviceState;
+
+{ Pure decoding/planning. No endpoint, MMIO or state mutation occurs here.
+  Unknown recipient/class/vendor requests are outside this bounded planner. }
+const
+  USB_CTRL_STALL = 0;
+  USB_CTRL_DATA = 1;
+  USB_CTRL_ADDRESS_AFTER_STATUS = 2;
+  USB_CTRL_CONFIG_BEFORE_STATUS = 3;
+  USB_CTRL_LOOKUP_DESCRIPTOR = 4;
+
+type TUSBSetupPacket = record
+  RequestType : byte;
+  Request : byte;
+  Value : word;
+  Index : word;
+  RequestedLength : word;
+end;
+
+type TUSBControlPlan = record
+  Action : byte;
+  ResponseLength : word;
+  ResponseValue : word;
+  DescriptorLanguage : word;
+end;
+
+function USBDecodeSetup(Raw : ^byte; Count : word;
+  var Setup : TUSBSetupPacket) : boolean;
+function USBPlanStandardDevice(State : TUSBDeviceState;
+  Setup : TUSBSetupPacket; DeviceStatus : word;
+  var Plan : TUSBControlPlan) : boolean;
+
+implementation
+
+function USBDecodeSetup(Raw : ^byte; Count : word;
+  var Setup : TUSBSetupPacket) : boolean;
+var P : ^byte;
+    LowPart : word;
+begin
+  result := false;
+  if Count <> 8 then exit;
+  if Raw = nil then exit;
+  P := Raw;
+  Setup.RequestType := P^; inc(P);
+  Setup.Request := P^; inc(P);
+  LowPart := word(P^); inc(P);
+  Setup.Value := LowPart or (word(P^) shl 8); inc(P);
+  LowPart := word(P^); inc(P);
+  Setup.Index := LowPart or (word(P^) shl 8); inc(P);
+  LowPart := word(P^); inc(P);
+  Setup.RequestedLength := LowPart or (word(P^) shl 8);
+  result := true;
+end;
+
+function USBPlanStandardDevice(State : TUSBDeviceState;
+  Setup : TUSBSetupPacket; DeviceStatus : word;
+  var Plan : TUSBControlPlan) : boolean;
+var DescriptorType, DescriptorIndex : byte;
+begin
+  result := false;
+  Plan.Action := USB_CTRL_STALL;
+  Plan.ResponseLength := 0;
+  Plan.ResponseValue := 0;
+  Plan.DescriptorLanguage := 0;
+  if not USBStateValid(State) then exit;
+
+  case Setup.Request of
+    0: begin { GET_STATUS, device recipient only }
+      if Setup.RequestType <> 0x80 then exit;
+      if State.DeviceAddress = 0 then exit;
+      if (Setup.Value <> 0) or (Setup.Index <> 0) or (Setup.RequestedLength <> 2) then exit;
+      if DeviceStatus > 3 then exit;
+      Plan.Action := USB_CTRL_DATA;
+      Plan.ResponseLength := 2;
+      Plan.ResponseValue := DeviceStatus;
+    end;
+    5: begin { SET_ADDRESS: commit only AFTER successful status IN }
+      if Setup.RequestType <> 0 then exit;
+      if State.Configuration <> 0 then exit;
+      if (Setup.Value > 127) or (Setup.Index <> 0) or (Setup.RequestedLength <> 0) then exit;
+      Plan.Action := USB_CTRL_ADDRESS_AFTER_STATUS;
+      Plan.ResponseValue := Setup.Value;
+    end;
+    6: begin { GET_DESCRIPTOR: existence/language/length resolved separately }
+      if Setup.RequestType <> 0x80 then exit;
+      DescriptorType := byte(Setup.Value shr 8);
+      DescriptorIndex := byte(Setup.Value and 255);
+      if (DescriptorType <> 1) and (DescriptorType <> 2) and (DescriptorType <> 3) then exit;
+      if DescriptorType <> 3 then begin
+        if (DescriptorIndex <> 0) or (Setup.Index <> 0) then exit;
+      end;
+      Plan.Action := USB_CTRL_LOOKUP_DESCRIPTOR;
+      Plan.ResponseLength := Setup.RequestedLength;
+      Plan.ResponseValue := Setup.Value;
+      Plan.DescriptorLanguage := Setup.Index;
+    end;
+    8: begin { GET_CONFIGURATION }
+      if Setup.RequestType <> 0x80 then exit;
+      if State.DeviceAddress = 0 then exit;
+      if (Setup.Value <> 0) or (Setup.Index <> 0) or (Setup.RequestedLength <> 1) then exit;
+      Plan.Action := USB_CTRL_DATA;
+      Plan.ResponseLength := 1;
+      Plan.ResponseValue := State.Configuration;
+    end;
+    9: begin { SET_CONFIGURATION: class operation BEFORE status IN }
+      if Setup.RequestType <> 0 then exit;
+      if State.DeviceAddress = 0 then exit;
+      if (Setup.Value > 1) or (Setup.Index <> 0) or (Setup.RequestedLength <> 0) then exit;
+      Plan.Action := USB_CTRL_CONFIG_BEFORE_STATUS;
+      Plan.ResponseValue := Setup.Value;
+    end;
+  end;
+  result := Plan.Action <> USB_CTRL_STALL;
+end;
+
+end.

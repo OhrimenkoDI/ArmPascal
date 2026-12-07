@@ -1,3 +1,43 @@
+diff --git a/compiler/arm/aoptcpu.pas b/compiler/arm/aoptcpu.pas
+index bbb50a32..3031f071 100644
+--- a/compiler/arm/aoptcpu.pas
++++ b/compiler/arm/aoptcpu.pas
+@@ -1968,6 +1968,8 @@ Implementation
+                       strb reg1,[...]
+                     }
+                     if MatchInstruction(p, taicpu(p).opcode, [C_None], [PF_None]) and
++                      { Preserve optional rotation when deleting UXTx. }
++                      (taicpu(p).ops=2) and
+                       GetNextInstructionUsingReg(p,hp1,taicpu(p).oper[0]^.reg) and
+                       MatchInstruction(hp1, A_STR, [C_None], [PF_B]) and
+                       assigned(FindRegDealloc(taicpu(p).oper[0]^.reg,tai(hp1.Next))) and
+@@ -2075,6 +2077,8 @@ Implementation
+                       strh reg1,[...]
+                     }
+                     if MatchInstruction(p, taicpu(p).opcode, [C_None], [PF_None]) and
++                      { Preserve optional rotation when deleting UXTx. }
++                      (taicpu(p).ops=2) and
+                       GetNextInstructionUsingReg(p,hp1,taicpu(p).oper[0]^.reg) and
+                       MatchInstruction(hp1, A_STR, [C_None], [PF_H]) and
+                       RegEndofLife(taicpu(p).oper[0]^.reg,taicpu(hp1)) and
+@@ -2100,6 +2104,8 @@ Implementation
+                       uxth reg3,reg1
+                     }
+                     else if MatchInstruction(p, A_UXTH, [C_None], [PF_None]) and
++                      { Preserve optional rotation when deleting UXTx. }
++                      (taicpu(p).ops=2) and
+                       GetNextInstructionUsingReg(p,hp1,taicpu(p).oper[0]^.reg) and
+                       MatchInstruction(hp1, A_UXTH, [C_None], [PF_None]) and
+                       (taicpu(hp1).ops=2) and
+@@ -2126,6 +2132,8 @@ Implementation
+                       uxth reg3,reg1
+                     }
+                     else if MatchInstruction(p, A_UXTH, [C_None], [PF_None]) and
++                      { Preserve optional rotation when deleting UXTx. }
++                      (taicpu(p).ops=2) and
+                       GetNextInstructionUsingReg(p,hp1,taicpu(p).oper[0]^.reg) and
+                       MatchInstruction(hp1, A_AND, [C_None], [PF_None]) and
+                       (taicpu(hp1).ops=3) and
 diff --git a/compiler/arm/cpuinfo.pas b/compiler/arm/cpuinfo.pas
 index 467655fb..1075571b 100644
 --- a/compiler/arm/cpuinfo.pas

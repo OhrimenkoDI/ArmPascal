@@ -11,8 +11,8 @@
     "upstreamArmTests": "passed",
     "upstreamArmTestCount": 33
   },
-  "baselineSha256": "b7d70b9d30cb83c90b400d459351de347a1592d40ca2ef78dc0880767ea706c7",
-  "fpcSha256": "f339dcad7086a6f33da420d60f6f1d938cdbeabe9837bfaddf64290281112ff4",
+  "baselineSha256": "48e5e228305e40d1d7db2cf79bc8c39d42e5385ddea59cdff5480ca4702c93a5",
+  "fpcSha256": "400e8a169773aa86a4326c5996ffcbb0feaaab6e1d71675ba6cdf5a22643cd0f",
   "sourceHashes": {
     "tests/run_gpio.py": "0bdd5e62bf5b6195d1c43e162bdeb1138c8164016858ac9abfc7f92c07286c29",
     "compat/gpio.py": "911f59ff4099352b2a0caf5a91bf693f3cd600420e3e59ca7bbcffbf0b566a7a",
@@ -25,7 +25,7 @@
       "definitionsSha256": "df55df50fb07872e0722e8c6b7921bba4f7f3970275b96c29445a9faa2a0043d",
       "positive": {
         "A-debug": {
-          "binSha256": "e0706173a608478ac102d08f4a419adfb72958b106e5eeed2ec92a1a726890cf",
+          "binSha256": "160d34014b8dddf82e446f1bd7d820d8225eb611a7c33f4055850dc899906395",
           "flashBytes": 2269,
           "staticRamBytes": 320,
           "sourceSha256": "e427d922f76954b7988291217c8b38d8471a69fb5330ede6ac8fcb5632e9251e",
@@ -1102,7 +1102,7 @@
           }
         },
         "A-edges-debug": {
-          "binSha256": "a74a3f8b88ca6d9b9855c24aa55d3f8093f79ccfe2aa1fb834997b04d66e3eef",
+          "binSha256": "339a74c295f4260712773482ab26e27a6e953810f5a539d6f67a8ba35323eefd",
           "flashBytes": 1237,
           "staticRamBytes": 300,
           "sourceSha256": "e439d848ac88db722fc0da926f705cd17239c51e7a7a516bd2b2ef1f4299ef8f",
@@ -1266,7 +1266,7 @@
           }
         },
         "A-release": {
-          "binSha256": "7732e9374bee26cb4eaedf83448209c70bdc555a2913983c2a582d7b925eff02",
+          "binSha256": "bee123f943874c29f95d7091d57b5cd5460032b8755c7e9d2d874c9aa99c11de",
           "flashBytes": 1957,
           "staticRamBytes": 308,
           "sourceSha256": "e427d922f76954b7988291217c8b38d8471a69fb5330ede6ac8fcb5632e9251e",
@@ -2343,7 +2343,7 @@
           }
         },
         "A-edges-release": {
-          "binSha256": "15f251b33787776f3bf57a3b4d173ce3d4039ac17b472adfcde96bf1b7ff63b9",
+          "binSha256": "ec884dd7d85017ade85418dc506666ba7d234483e228e73796db18fe55919762",
           "flashBytes": 1201,
           "staticRamBytes": 300,
           "sourceSha256": "e439d848ac88db722fc0da926f705cd17239c51e7a7a516bd2b2ef1f4299ef8f",
@@ -2507,7 +2507,7 @@
           }
         },
         "B-debug": {
-          "binSha256": "de75863e7df5b84a7383f8203d6cffa47dcacb769c89ba0d6dc662eb0b7ed601",
+          "binSha256": "04c5eb0e684f38e069063aa4425f6256d556160816bc4410994579f3195385ee",
           "flashBytes": 2269,
           "staticRamBytes": 320,
           "sourceSha256": "828a3bbf9cb0c5261f2db1c2f18530ebb2b5d613d8e089be9ebb5225413a4cc7",
@@ -3584,7 +3584,7 @@
           }
         },
         "B-edges-debug": {
-          "binSha256": "05abd1b003c8bc0d2ca2fb5f456c3ac5b9ed7f3f22b97cdfc9c671e9bac9103c",
+          "binSha256": "d564e7ec497da1c0d39d88cc1a2549d3594264da7a92abbca8e8690e1bd1bd7f",
           "flashBytes": 1237,
           "staticRamBytes": 300,
           "sourceSha256": "232642ca9e307756333a3e06651e4dada332eb51bc3b218dac498e26e853f24d",
@@ -3748,7 +3748,7 @@
           }
         },
         "B-release": {
-          "binSha256": "1715e9ec66c6a2979c07d7fe894fbb215910221a8bd74d0b310797ed7d6024df",
+          "binSha256": "b3efbb1b5ce3d0bcd428bdc9af0d083a9c672f60e7462ccf0e08dc4329e11f2f",
           "flashBytes": 1957,
           "staticRamBytes": 308,
           "sourceSha256": "828a3bbf9cb0c5261f2db1c2f18530ebb2b5d613d8e089be9ebb5225413a4cc7",
@@ -4825,7 +4825,7 @@
           }
         },
         "B-edges-release": {
-          "binSha256": "2748b93b0ca9d128a4f916113132b003024ad3b42ec98d3831fd946fa0059bea",
+          "binSha256": "1e30d9cbba98fdba3d513acc175c5fb3e717da428b8edba88c2add54763e4e15",
           "flashBytes": 1201,
           "staticRamBytes": 300,
           "sourceSha256": "232642ca9e307756333a3e06651e4dada332eb51bc3b218dac498e26e853f24d",
@@ -4994,7 +4994,7 @@
           "case": "read-bit16",
           "profile": "debug",
           "haltedBeforeGPIOAccess": true,
-          "binSha256": "78b38fafa57eda1f724d3412c528a288c3a983a834e4505ad2ae6d8014477b2f",
+          "binSha256": "88de6779c2f589103842e87eb4a377495f84650459509fb7e36e4bb80df5e929",
           "flashBytes": 1025,
           "staticRamBytes": 124,
           "sourceSha256": "8aab69a7e5a778ced34577001b3e8fff51b1478d58507e6d19ef4587452af1f5",
@@ -5004,7 +5004,7 @@
           "case": "read-bit16",
           "profile": "release",
           "haltedBeforeGPIOAccess": true,
-          "binSha256": "617e885b334db202310ad40176a6e466da57d36622f33d24ea75c9882f49dfcf",
+          "binSha256": "7a157b78ae351410e033cc78e652324306d04ba1af11c503c8e6bd4fb2e9b38d",
           "flashBytes": 1009,
           "staticRamBytes": 124,
           "sourceSha256": "8aab69a7e5a778ced34577001b3e8fff51b1478d58507e6d19ef4587452af1f5",
@@ -5014,7 +5014,7 @@
           "case": "write-bit16",
           "profile": "debug",
           "haltedBeforeGPIOAccess": true,
-          "binSha256": "14a018c1e63a2fb159a098cd5b39f19a3abd3640c2141ccd589807e3a9692672",
+          "binSha256": "7ad6394606a3985b10f52bc477691de15256427a14c4e3ee034102d3998d8dd3",
           "flashBytes": 1013,
           "staticRamBytes": 124,
           "sourceSha256": "a2cbee1109ee6067ba62e530e18bd849bfaa7296beaa9de1d6524d557d69516e",
@@ -5024,7 +5024,7 @@
           "case": "write-bit16",
           "profile": "release",
           "haltedBeforeGPIOAccess": true,
-          "binSha256": "afc907d1cc65bad7282a5c19c43b2842a75d5bb00dc28822b15fb00500a8ecf4",
+          "binSha256": "720220ded5c89ee9f221c9f3d3bc69b9e05aa70de1d3066e070c8a8abe62f05c",
           "flashBytes": 993,
           "staticRamBytes": 124,
           "sourceSha256": "a2cbee1109ee6067ba62e530e18bd849bfaa7296beaa9de1d6524d557d69516e",
@@ -5034,7 +5034,7 @@
           "case": "read-misaligned",
           "profile": "debug",
           "haltedBeforeGPIOAccess": true,
-          "binSha256": "3574b8d2e9b70af8c7081abfa67b9d10cdd3c7aac56638ae95159699100a18ee",
+          "binSha256": "0247c81fff6b2a6527e0461565ccfcb5f31e0e02c09c1d8c16050e9043451925",
           "flashBytes": 1025,
           "staticRamBytes": 124,
           "sourceSha256": "1c193fec43584d5b389c1aa9e66e8c28af08012e7e1ee58419f3fc20386bee60",
@@ -5044,7 +5044,7 @@
           "case": "read-misaligned",
           "profile": "release",
           "haltedBeforeGPIOAccess": true,
-          "binSha256": "108a8863b8c6a83830f7fabda68dcab61519a30231e34092b6393c2a7ed91aef",
+          "binSha256": "5ad2b7d3a8ca0a2c6807bb417bd6b83fd4887cbb747bc24aec5e753d218565d1",
           "flashBytes": 1009,
           "staticRamBytes": 124,
           "sourceSha256": "1c193fec43584d5b389c1aa9e66e8c28af08012e7e1ee58419f3fc20386bee60",
@@ -5054,7 +5054,7 @@
           "case": "write-input",
           "profile": "debug",
           "haltedBeforeGPIOAccess": true,
-          "binSha256": "34e9a43952724089feac8bed865c26491cb457f47afe90cfe886799d8b99c4e8",
+          "binSha256": "2a630c20be25cbcb08b51f622bf505636d31fe0de7c279aa869f55d72eed36e9",
           "flashBytes": 1013,
           "staticRamBytes": 124,
           "sourceSha256": "706958b02aff26540ae8159fcbc634d1703f558fd10c6651ec2f0a9b728ea42d",
@@ -5064,7 +5064,7 @@
           "case": "write-input",
           "profile": "release",
           "haltedBeforeGPIOAccess": true,
-          "binSha256": "fcb6d0ac76054d6459f7b85135a4c94fc625b96f2171f76bc844cc2f9c581a18",
+          "binSha256": "f51be7e7842f4e162ed9ce9941c25fbbed61a02df2c4362e601c53f92c8c489d",
           "flashBytes": 993,
           "staticRamBytes": 124,
           "sourceSha256": "706958b02aff26540ae8159fcbc634d1703f558fd10c6651ec2f0a9b728ea42d",
@@ -5074,7 +5074,7 @@
           "case": "write-other-register",
           "profile": "debug",
           "haltedBeforeGPIOAccess": true,
-          "binSha256": "ae602daec3ae0de13ba7a8fbc45a06df5a075c11e3184dada1a6b9c251407361",
+          "binSha256": "a3f1187721ff14fde601b8e4f272dc0d6c351968905e6a686ca0dfd9c13f2b73",
           "flashBytes": 1013,
           "staticRamBytes": 124,
           "sourceSha256": "83cba2a7b9a579190d66a5c39d38b718e8cf465a07168b43013453d0ce26c5b2",
@@ -5084,7 +5084,7 @@
           "case": "write-other-register",
           "profile": "release",
           "haltedBeforeGPIOAccess": true,
-          "binSha256": "16ccd7ca9c2b361ca59cf40390b2b9372aca8fff2a128027a7e836dceb610ee8",
+          "binSha256": "5a6ad1d10587e8f0c1f2e5a727a7513672347f3df5a738eafaf86d7348e4d6ac",
           "flashBytes": 993,
           "staticRamBytes": 124,
           "sourceSha256": "83cba2a7b9a579190d66a5c39d38b718e8cf465a07168b43013453d0ce26c5b2",
@@ -5094,7 +5094,7 @@
           "case": "read-negative-bit",
           "profile": "debug",
           "haltedBeforeGPIOAccess": true,
-          "binSha256": "9719d258ccf2904817163fbb1d9bb560cbf22f4a5027f57364b4089b5822fb25",
+          "binSha256": "eead73bb870adc37ed4f83eb618cd4bfadc112b33f957b5f2aa912ab2ba35811",
           "flashBytes": 1029,
           "staticRamBytes": 124,
           "sourceSha256": "df2215bde361fff04171637e444f0e724101e7825aa2c247832a76409616d6f3",
@@ -5104,7 +5104,7 @@
           "case": "read-negative-bit",
           "profile": "release",
           "haltedBeforeGPIOAccess": true,
-          "binSha256": "9f198f81e243b8939433e7352a1275bd4c59605f6e0fb0faf9f25502532dd246",
+          "binSha256": "072c3025aeff240fd97e19c8d3d8f2b4925a3aa9307bce11a47857c23041c5f4",
           "flashBytes": 1013,
           "staticRamBytes": 124,
           "sourceSha256": "df2215bde361fff04171637e444f0e724101e7825aa2c247832a76409616d6f3",
@@ -5128,7 +5128,7 @@
       "definitionsSha256": "8e6de78dead27687ed5598ed65231939ac3d9ffb0cd38c46b7b65b7c0d234cea",
       "positive": {
         "A-debug": {
-          "binSha256": "96f9d0d3b923ae12cb6b46c981faedc4169e3612f26ed8b5c5c246038e3001d0",
+          "binSha256": "378f6c0d9d32697fbb97b97bde941515fa09fa1f1cac3d94b02f826d464392ad",
           "flashBytes": 2417,
           "staticRamBytes": 316,
           "sourceSha256": "391653de833ff214024e7816bb9f8c0f1bd515910aaf67b743b044497db29016",
@@ -5974,7 +5974,7 @@
           }
         },
         "A-edges-debug": {
-          "binSha256": "aea2c58ac239a795d3b24f27492542098cac23d8912219e80bdeda86e1a01a52",
+          "binSha256": "8788a51405b751450c983659ec370fb536a0bf1366920a7165ef501306c527b4",
           "flashBytes": 1377,
           "staticRamBytes": 296,
           "sourceSha256": "709492d5211db5d45b20eccac6d8ecc2add8ed05f1b6035d746c3e5a947ee591",
@@ -6116,7 +6116,7 @@
           }
         },
         "A-release": {
-          "binSha256": "6e7accf693518ae6ef0aacfaedc6895ecd9e8fc252e78769aa677cff16872447",
+          "binSha256": "314a046f17464a402366431b55b610a890ecd0e2fc813fd261942d8f03ef6bc6",
           "flashBytes": 1845,
           "staticRamBytes": 304,
           "sourceSha256": "391653de833ff214024e7816bb9f8c0f1bd515910aaf67b743b044497db29016",
@@ -6962,7 +6962,7 @@
           }
         },
         "A-edges-release": {
-          "binSha256": "f34fca0ce9823255c9e2ba16689ad5914fafe3a6f3707705ac29968288ccc7cb",
+          "binSha256": "53bdf4a0442c9cb99b0a2143069581fe9a471d65c07b13718c4fcf50a0c06d2a",
           "flashBytes": 1193,
           "staticRamBytes": 296,
           "sourceSha256": "709492d5211db5d45b20eccac6d8ecc2add8ed05f1b6035d746c3e5a947ee591",
@@ -7104,7 +7104,7 @@
           }
         },
         "B-debug": {
-          "binSha256": "6be1ac653305f315925b26b64f205ae3c5ae5f3a651467825df2159fccdda9f1",
+          "binSha256": "e9ef44470749eeade6a66797ed4649db83c5205e0d8236b8a2f3e7400cb2f17e",
           "flashBytes": 2417,
           "staticRamBytes": 316,
           "sourceSha256": "d44e723b4cb46961a3f05b1c03d679b65a418f8999a6f409a37da4033ccd0e93",
@@ -7950,7 +7950,7 @@
           }
         },
         "B-edges-debug": {
-          "binSha256": "eadaaea6ba7d19325434ff64b19ebb691ad6b63be1d37523b14db7c0a311bbc1",
+          "binSha256": "3ef5cac06b8d0c2ac1790198ca908d6b64f81d3e3ca4495aaba37c8e3af70bfc",
           "flashBytes": 1377,
           "staticRamBytes": 296,
           "sourceSha256": "513997eb3af02c71893eb37b05bc3ffa26e3cc94f8e6692b32b84c9a5b0f27df",
@@ -8092,7 +8092,7 @@
           }
         },
         "B-release": {
-          "binSha256": "2bc39efe5c659bb4293a0cd3b32addc0d2ff84dea32586153c60b5f478165fcd",
+          "binSha256": "8bb599dd0e61a7d338bc6a256a8820d12e778a3b1221dd2925ba6a0bfa15ef6f",
           "flashBytes": 1845,
           "staticRamBytes": 304,
           "sourceSha256": "d44e723b4cb46961a3f05b1c03d679b65a418f8999a6f409a37da4033ccd0e93",
@@ -8938,7 +8938,7 @@
           }
         },
         "B-edges-release": {
-          "binSha256": "7917f22c6cfe1c4e68819d2b3cdbfe32c9a92b3a59602486dcbd5341348f9483",
+          "binSha256": "80d9234d42bccc8fd4050dc9f7c4d7252ea110467fe40ecc0732d37e52989f5f",
           "flashBytes": 1193,
           "staticRamBytes": 296,
           "sourceSha256": "513997eb3af02c71893eb37b05bc3ffa26e3cc94f8e6692b32b84c9a5b0f27df",
@@ -9080,7 +9080,7 @@
           }
         },
         "C-debug": {
-          "binSha256": "154d69a9103072046db8d87802285f249b56302b7060f11d8df337b4d65183f8",
+          "binSha256": "d13be2319ec247fcaf34c8085eff26457cdf3e0bf5cacc67cb4bca15aa994e0e",
           "flashBytes": 2417,
           "staticRamBytes": 316,
           "sourceSha256": "329dc1b31d4da09a0f7763ae68e8ff385f12e89ba521248c7c005381b4bb0268",
@@ -9926,7 +9926,7 @@
           }
         },
         "C-edges-debug": {
-          "binSha256": "02bd0851349873f1efd9fef7907eec91ffbbb076cfad70188e887eefb1f199ae",
+          "binSha256": "48dc7234051cfdd04688e7963c309ee7e30700066a2dc95946c488066eb24ec3",
           "flashBytes": 1377,
           "staticRamBytes": 296,
           "sourceSha256": "19e297120e3ce6d9424d6c2b463609fd86d146217d24500aad29f992ab4e4285",
@@ -10068,7 +10068,7 @@
           }
         },
         "C-release": {
-          "binSha256": "a6149657fce3c16b60be081ae3430f45704843bfb1778f572581477ccb2fc156",
+          "binSha256": "f9179231934f79582bf60b02e2b27b1fe669a8e3d2018aa47c9f8a288c5eb19f",
           "flashBytes": 1845,
           "staticRamBytes": 304,
           "sourceSha256": "329dc1b31d4da09a0f7763ae68e8ff385f12e89ba521248c7c005381b4bb0268",
@@ -10914,7 +10914,7 @@
           }
         },
         "C-edges-release": {
-          "binSha256": "3c42bc507a7d976f6f1623749142a671a11d8ca9469ad1e2f5f6b13d60309b37",
+          "binSha256": "42db616483f9db8cffcf2010222f2d68ed83808973585123a984441727ecc55e",
           "flashBytes": 1193,
           "staticRamBytes": 296,
           "sourceSha256": "19e297120e3ce6d9424d6c2b463609fd86d146217d24500aad29f992ab4e4285",
@@ -11061,7 +11061,7 @@
           "case": "read-bit16",
           "profile": "debug",
           "haltedBeforeGPIOAccess": true,
-          "binSha256": "7dcb339d3e2f96807b06d02e9d7f07498b96638cd5c7cdd5c4c79155306fb74a",
+          "binSha256": "87f167035d4cd09bc6e6d62e7fb89bf7d9df11a97ea9f00b99807f9f514e9b99",
           "flashBytes": 1145,
           "staticRamBytes": 120,
           "sourceSha256": "795c7f83d55d0818c96fb69761780a806fdf55f4bcb5776f9773598759872c77",
@@ -11071,7 +11071,7 @@
           "case": "read-bit16",
           "profile": "release",
           "haltedBeforeGPIOAccess": true,
-          "binSha256": "4d3fb9c2ef65a22fdd0fe83c06c88b4762bc3894159902abf66851146ca38020",
+          "binSha256": "186170a2f324250c03c99b90c200b539c8e3f6c15fa61fd3ac01fb3c4836c903",
           "flashBytes": 1037,
           "staticRamBytes": 120,
           "sourceSha256": "795c7f83d55d0818c96fb69761780a806fdf55f4bcb5776f9773598759872c77",
@@ -11081,7 +11081,7 @@
           "case": "write-bit16",
           "profile": "debug",
           "haltedBeforeGPIOAccess": true,
-          "binSha256": "a4e085992c42a8e3eed30bf236013d07999772d5f00ebff8727e5aaea7f42813",
+          "binSha256": "e29eb95fe36e64519206a184043a4e98ce9d1f7697d8f74cbdc5d5c7592646ad",
           "flashBytes": 1093,
           "staticRamBytes": 120,
           "sourceSha256": "230917debdce780e76a82b25a0f589ce5d1ad0c9750d009f050d1aac6426a9f5",
@@ -11091,7 +11091,7 @@
           "case": "write-bit16",
           "profile": "release",
           "haltedBeforeGPIOAccess": true,
-          "binSha256": "d99630c23ee4dd85940627d0452be637ab970e4ba804daacfc671d20df67b55c",
+          "binSha256": "e839d58fe621e80d2d142fa95f993fb2a257ff4af9a9494171611f7f1a0f52b0",
           "flashBytes": 1001,
           "staticRamBytes": 120,
           "sourceSha256": "230917debdce780e76a82b25a0f589ce5d1ad0c9750d009f050d1aac6426a9f5",
@@ -11101,7 +11101,7 @@
           "case": "read-misaligned",
           "profile": "debug",
           "haltedBeforeGPIOAccess": true,
-          "binSha256": "b0e7c594987e6e1c8015171b56423174e522e12b253bf0d48a08672c7458b6fe",
+          "binSha256": "1a8fc7378cf2039ad5a603b01ee87867dfef4b69a784152493e21175c0e5e2ea",
           "flashBytes": 1145,
           "staticRamBytes": 120,
           "sourceSha256": "33ad4cbb98cbcdb43ca038d45448ec117bc90801609758b6d224afe497c85439",
@@ -11111,7 +11111,7 @@
           "case": "read-misaligned",
           "profile": "release",
           "haltedBeforeGPIOAccess": true,
-          "binSha256": "bcbcad35120898c0b9ad4ce1e0e91db451f56716d9f739f6306238cba740db7f",
+          "binSha256": "28de94b52b1cfe562161cf0681e52d967cc36c3186e2c750055a9af6f36a108d",
           "flashBytes": 1037,
           "staticRamBytes": 120,
           "sourceSha256": "33ad4cbb98cbcdb43ca038d45448ec117bc90801609758b6d224afe497c85439",
@@ -11121,7 +11121,7 @@
           "case": "write-input",
           "profile": "debug",
           "haltedBeforeGPIOAccess": true,
-          "binSha256": "2b387c98425d5e5e7f89f140815be45934b2964afd3344fc6db6c5697e07a700",
+          "binSha256": "daee4c3aa42b7b2622952bc7c2810851e9da88fba3c5a935cac66aa8a74bb865",
           "flashBytes": 1093,
           "staticRamBytes": 120,
           "sourceSha256": "67768452f1f469e55581676cded5e8392bc8e37241dd07226cf6acd313b960f3",
@@ -11131,7 +11131,7 @@
           "case": "write-input",
           "profile": "release",
           "haltedBeforeGPIOAccess": true,
-          "binSha256": "eafcc78fe7d99391422f382af496b26f843d5b8796a1ecb74c223e1da3780325",
+          "binSha256": "43f9cbeb7522534b06d9083fb19c525a0f38c5bc01fada2fa217ed8b87c64fa5",
           "flashBytes": 1001,
           "staticRamBytes": 120,
           "sourceSha256": "67768452f1f469e55581676cded5e8392bc8e37241dd07226cf6acd313b960f3",
@@ -11141,7 +11141,7 @@
           "case": "write-other-register",
           "profile": "debug",
           "haltedBeforeGPIOAccess": true,
-          "binSha256": "e87a749ca37e8108e3a8eeb3ae82ed7548a8291141125a1c75951f4f2cfc3401",
+          "binSha256": "9873e972a5dc03d9bd853f7f19e1a1021488c7ac2a666435c9ac0a1cee09ba0b",
           "flashBytes": 1093,
           "staticRamBytes": 120,
           "sourceSha256": "3f2b54d2ed5a20222b302ac2716b1569bf5293686a2f35bc067e4de69e86fe10",
@@ -11151,7 +11151,7 @@
           "case": "write-other-register",
           "profile": "release",
           "haltedBeforeGPIOAccess": true,
-          "binSha256": "ac6672fd946b9f56d9ec49c37de9ddfdeccd9b64632a55094593e309b0658603",
+          "binSha256": "dc83e49b9b1df5ace173022875f75878d4ee10fc14df5916b15e54868a596ccb",
           "flashBytes": 1001,
           "staticRamBytes": 120,
           "sourceSha256": "3f2b54d2ed5a20222b302ac2716b1569bf5293686a2f35bc067e4de69e86fe10",
@@ -11161,7 +11161,7 @@
           "case": "read-negative-bit",
           "profile": "debug",
           "haltedBeforeGPIOAccess": true,
-          "binSha256": "a1b92643eb197dd285eddce77e836a433b4de2455bd9bcb113cf661dfa84bc72",
+          "binSha256": "c2b1a98647e539ddbc18f97bf2fbe04f0bf9798d7fd3f922c83c992bcd447f57",
           "flashBytes": 1145,
           "staticRamBytes": 120,
           "sourceSha256": "4b5112598bed757427c1a2791a4af9c2e57c02504e9a10f383dfc07e66f66d2e",
@@ -11171,7 +11171,7 @@
           "case": "read-negative-bit",
           "profile": "release",
           "haltedBeforeGPIOAccess": true,
-          "binSha256": "9ab6a3d4d0483a9122b480fb3fd8bda5f89d3c200240f8063b6d29b90c53d58d",
+          "binSha256": "0655f9071f4a74dd7f0763fca1351780d46dac4768c0efdcc5ab235f69a144f2",
           "flashBytes": 1037,
           "staticRamBytes": 120,
           "sourceSha256": "4b5112598bed757427c1a2791a4af9c2e57c02504e9a10f383dfc07e66f66d2e",
@@ -11195,7 +11195,7 @@
       "definitionsSha256": "9075a50a5bd0b2d299aa4b96852a507cf63fed5a9f90263f89c067f41467e9e5",
       "positive": {
         "A-debug": {
-          "binSha256": "96f9d0d3b923ae12cb6b46c981faedc4169e3612f26ed8b5c5c246038e3001d0",
+          "binSha256": "378f6c0d9d32697fbb97b97bde941515fa09fa1f1cac3d94b02f826d464392ad",
           "flashBytes": 2417,
           "staticRamBytes": 316,
           "sourceSha256": "391653de833ff214024e7816bb9f8c0f1bd515910aaf67b743b044497db29016",
@@ -12041,7 +12041,7 @@
           }
         },
         "A-edges-debug": {
-          "binSha256": "aea2c58ac239a795d3b24f27492542098cac23d8912219e80bdeda86e1a01a52",
+          "binSha256": "8788a51405b751450c983659ec370fb536a0bf1366920a7165ef501306c527b4",
           "flashBytes": 1377,
           "staticRamBytes": 296,
           "sourceSha256": "709492d5211db5d45b20eccac6d8ecc2add8ed05f1b6035d746c3e5a947ee591",
@@ -12183,7 +12183,7 @@
           }
         },
         "A-release": {
-          "binSha256": "6e7accf693518ae6ef0aacfaedc6895ecd9e8fc252e78769aa677cff16872447",
+          "binSha256": "314a046f17464a402366431b55b610a890ecd0e2fc813fd261942d8f03ef6bc6",
           "flashBytes": 1845,
           "staticRamBytes": 304,
           "sourceSha256": "391653de833ff214024e7816bb9f8c0f1bd515910aaf67b743b044497db29016",
@@ -13029,7 +13029,7 @@
           }
         },
         "A-edges-release": {
-          "binSha256": "f34fca0ce9823255c9e2ba16689ad5914fafe3a6f3707705ac29968288ccc7cb",
+          "binSha256": "53bdf4a0442c9cb99b0a2143069581fe9a471d65c07b13718c4fcf50a0c06d2a",
           "flashBytes": 1193,
           "staticRamBytes": 296,
           "sourceSha256": "709492d5211db5d45b20eccac6d8ecc2add8ed05f1b6035d746c3e5a947ee591",
@@ -13171,7 +13171,7 @@
           }
         },
         "B-debug": {
-          "binSha256": "6be1ac653305f315925b26b64f205ae3c5ae5f3a651467825df2159fccdda9f1",
+          "binSha256": "e9ef44470749eeade6a66797ed4649db83c5205e0d8236b8a2f3e7400cb2f17e",
           "flashBytes": 2417,
           "staticRamBytes": 316,
           "sourceSha256": "d44e723b4cb46961a3f05b1c03d679b65a418f8999a6f409a37da4033ccd0e93",
@@ -14017,7 +14017,7 @@
           }
         },
         "B-edges-debug": {
-          "binSha256": "eadaaea6ba7d19325434ff64b19ebb691ad6b63be1d37523b14db7c0a311bbc1",
+          "binSha256": "3ef5cac06b8d0c2ac1790198ca908d6b64f81d3e3ca4495aaba37c8e3af70bfc",
           "flashBytes": 1377,
           "staticRamBytes": 296,
           "sourceSha256": "513997eb3af02c71893eb37b05bc3ffa26e3cc94f8e6692b32b84c9a5b0f27df",
@@ -14159,7 +14159,7 @@
           }
         },
         "B-release": {
-          "binSha256": "2bc39efe5c659bb4293a0cd3b32addc0d2ff84dea32586153c60b5f478165fcd",
+          "binSha256": "8bb599dd0e61a7d338bc6a256a8820d12e778a3b1221dd2925ba6a0bfa15ef6f",
           "flashBytes": 1845,
           "staticRamBytes": 304,
           "sourceSha256": "d44e723b4cb46961a3f05b1c03d679b65a418f8999a6f409a37da4033ccd0e93",
@@ -15005,7 +15005,7 @@
           }
         },
         "B-edges-release": {
-          "binSha256": "7917f22c6cfe1c4e68819d2b3cdbfe32c9a92b3a59602486dcbd5341348f9483",
+          "binSha256": "80d9234d42bccc8fd4050dc9f7c4d7252ea110467fe40ecc0732d37e52989f5f",
           "flashBytes": 1193,
           "staticRamBytes": 296,
           "sourceSha256": "513997eb3af02c71893eb37b05bc3ffa26e3cc94f8e6692b32b84c9a5b0f27df",
@@ -15147,7 +15147,7 @@
           }
         },
         "C-debug": {
-          "binSha256": "154d69a9103072046db8d87802285f249b56302b7060f11d8df337b4d65183f8",
+          "binSha256": "d13be2319ec247fcaf34c8085eff26457cdf3e0bf5cacc67cb4bca15aa994e0e",
           "flashBytes": 2417,
           "staticRamBytes": 316,
           "sourceSha256": "329dc1b31d4da09a0f7763ae68e8ff385f12e89ba521248c7c005381b4bb0268",
@@ -15993,7 +15993,7 @@
           }
         },
         "C-edges-debug": {
-          "binSha256": "02bd0851349873f1efd9fef7907eec91ffbbb076cfad70188e887eefb1f199ae",
+          "binSha256": "48dc7234051cfdd04688e7963c309ee7e30700066a2dc95946c488066eb24ec3",
           "flashBytes": 1377,
           "staticRamBytes": 296,
           "sourceSha256": "19e297120e3ce6d9424d6c2b463609fd86d146217d24500aad29f992ab4e4285",
@@ -16135,7 +16135,7 @@
           }
         },
         "C-release": {
-          "binSha256": "a6149657fce3c16b60be081ae3430f45704843bfb1778f572581477ccb2fc156",
+          "binSha256": "f9179231934f79582bf60b02e2b27b1fe669a8e3d2018aa47c9f8a288c5eb19f",
           "flashBytes": 1845,
           "staticRamBytes": 304,
           "sourceSha256": "329dc1b31d4da09a0f7763ae68e8ff385f12e89ba521248c7c005381b4bb0268",
@@ -16981,7 +16981,7 @@
           }
         },
         "C-edges-release": {
-          "binSha256": "3c42bc507a7d976f6f1623749142a671a11d8ca9469ad1e2f5f6b13d60309b37",
+          "binSha256": "42db616483f9db8cffcf2010222f2d68ed83808973585123a984441727ecc55e",
           "flashBytes": 1193,
           "staticRamBytes": 296,
           "sourceSha256": "19e297120e3ce6d9424d6c2b463609fd86d146217d24500aad29f992ab4e4285",
@@ -17128,7 +17128,7 @@
           "case": "read-bit16",
           "profile": "debug",
           "haltedBeforeGPIOAccess": true,
-          "binSha256": "7dcb339d3e2f96807b06d02e9d7f07498b96638cd5c7cdd5c4c79155306fb74a",
+          "binSha256": "87f167035d4cd09bc6e6d62e7fb89bf7d9df11a97ea9f00b99807f9f514e9b99",
           "flashBytes": 1145,
           "staticRamBytes": 120,
           "sourceSha256": "795c7f83d55d0818c96fb69761780a806fdf55f4bcb5776f9773598759872c77",
@@ -17138,7 +17138,7 @@
           "case": "read-bit16",
           "profile": "release",
           "haltedBeforeGPIOAccess": true,
-          "binSha256": "4d3fb9c2ef65a22fdd0fe83c06c88b4762bc3894159902abf66851146ca38020",
+          "binSha256": "186170a2f324250c03c99b90c200b539c8e3f6c15fa61fd3ac01fb3c4836c903",
           "flashBytes": 1037,
           "staticRamBytes": 120,
           "sourceSha256": "795c7f83d55d0818c96fb69761780a806fdf55f4bcb5776f9773598759872c77",
@@ -17148,7 +17148,7 @@
           "case": "write-bit16",
           "profile": "debug",
           "haltedBeforeGPIOAccess": true,
-          "binSha256": "a4e085992c42a8e3eed30bf236013d07999772d5f00ebff8727e5aaea7f42813",
+          "binSha256": "e29eb95fe36e64519206a184043a4e98ce9d1f7697d8f74cbdc5d5c7592646ad",
           "flashBytes": 1093,
           "staticRamBytes": 120,
           "sourceSha256": "230917debdce780e76a82b25a0f589ce5d1ad0c9750d009f050d1aac6426a9f5",
@@ -17158,7 +17158,7 @@
           "case": "write-bit16",
           "profile": "release",
           "haltedBeforeGPIOAccess": true,
-          "binSha256": "d99630c23ee4dd85940627d0452be637ab970e4ba804daacfc671d20df67b55c",
+          "binSha256": "e839d58fe621e80d2d142fa95f993fb2a257ff4af9a9494171611f7f1a0f52b0",
           "flashBytes": 1001,
           "staticRamBytes": 120,
           "sourceSha256": "230917debdce780e76a82b25a0f589ce5d1ad0c9750d009f050d1aac6426a9f5",
@@ -17168,7 +17168,7 @@
           "case": "read-misaligned",
           "profile": "debug",
           "haltedBeforeGPIOAccess": true,
-          "binSha256": "b0e7c594987e6e1c8015171b56423174e522e12b253bf0d48a08672c7458b6fe",
+          "binSha256": "1a8fc7378cf2039ad5a603b01ee87867dfef4b69a784152493e21175c0e5e2ea",
           "flashBytes": 1145,
           "staticRamBytes": 120,
           "sourceSha256": "33ad4cbb98cbcdb43ca038d45448ec117bc90801609758b6d224afe497c85439",
@@ -17178,7 +17178,7 @@
           "case": "read-misaligned",
           "profile": "release",
           "haltedBeforeGPIOAccess": true,
-          "binSha256": "bcbcad35120898c0b9ad4ce1e0e91db451f56716d9f739f6306238cba740db7f",
+          "binSha256": "28de94b52b1cfe562161cf0681e52d967cc36c3186e2c750055a9af6f36a108d",
           "flashBytes": 1037,
           "staticRamBytes": 120,
           "sourceSha256": "33ad4cbb98cbcdb43ca038d45448ec117bc90801609758b6d224afe497c85439",
@@ -17188,7 +17188,7 @@
           "case": "write-input",
           "profile": "debug",
           "haltedBeforeGPIOAccess": true,
-          "binSha256": "2b387c98425d5e5e7f89f140815be45934b2964afd3344fc6db6c5697e07a700",
+          "binSha256": "daee4c3aa42b7b2622952bc7c2810851e9da88fba3c5a935cac66aa8a74bb865",
           "flashBytes": 1093,
           "staticRamBytes": 120,
           "sourceSha256": "67768452f1f469e55581676cded5e8392bc8e37241dd07226cf6acd313b960f3",
@@ -17198,7 +17198,7 @@
           "case": "write-input",
           "profile": "release",
           "haltedBeforeGPIOAccess": true,
-          "binSha256": "eafcc78fe7d99391422f382af496b26f843d5b8796a1ecb74c223e1da3780325",
+          "binSha256": "43f9cbeb7522534b06d9083fb19c525a0f38c5bc01fada2fa217ed8b87c64fa5",
           "flashBytes": 1001,
           "staticRamBytes": 120,
           "sourceSha256": "67768452f1f469e55581676cded5e8392bc8e37241dd07226cf6acd313b960f3",
@@ -17208,7 +17208,7 @@
           "case": "write-other-register",
           "profile": "debug",
           "haltedBeforeGPIOAccess": true,
-          "binSha256": "e87a749ca37e8108e3a8eeb3ae82ed7548a8291141125a1c75951f4f2cfc3401",
+          "binSha256": "9873e972a5dc03d9bd853f7f19e1a1021488c7ac2a666435c9ac0a1cee09ba0b",
           "flashBytes": 1093,
           "staticRamBytes": 120,
           "sourceSha256": "3f2b54d2ed5a20222b302ac2716b1569bf5293686a2f35bc067e4de69e86fe10",
@@ -17218,7 +17218,7 @@
           "case": "write-other-register",
           "profile": "release",
           "haltedBeforeGPIOAccess": true,
-          "binSha256": "ac6672fd946b9f56d9ec49c37de9ddfdeccd9b64632a55094593e309b0658603",
+          "binSha256": "dc83e49b9b1df5ace173022875f75878d4ee10fc14df5916b15e54868a596ccb",
           "flashBytes": 1001,
           "staticRamBytes": 120,
           "sourceSha256": "3f2b54d2ed5a20222b302ac2716b1569bf5293686a2f35bc067e4de69e86fe10",
@@ -17228,7 +17228,7 @@
           "case": "read-negative-bit",
           "profile": "debug",
           "haltedBeforeGPIOAccess": true,
-          "binSha256": "a1b92643eb197dd285eddce77e836a433b4de2455bd9bcb113cf661dfa84bc72",
+          "binSha256": "c2b1a98647e539ddbc18f97bf2fbe04f0bf9798d7fd3f922c83c992bcd447f57",
           "flashBytes": 1145,
           "staticRamBytes": 120,
           "sourceSha256": "4b5112598bed757427c1a2791a4af9c2e57c02504e9a10f383dfc07e66f66d2e",
@@ -17238,7 +17238,7 @@
           "case": "read-negative-bit",
           "profile": "release",
           "haltedBeforeGPIOAccess": true,
-          "binSha256": "9ab6a3d4d0483a9122b480fb3fd8bda5f89d3c200240f8063b6d29b90c53d58d",
+          "binSha256": "0655f9071f4a74dd7f0763fca1351780d46dac4768c0efdcc5ab235f69a144f2",
           "flashBytes": 1037,
           "staticRamBytes": 120,
           "sourceSha256": "4b5112598bed757427c1a2791a4af9c2e57c02504e9a10f383dfc07e66f66d2e",
@@ -17262,7 +17262,7 @@
       "definitionsSha256": "b5a43c885fbd109a7377ec4013cf33b816018c4c5dbaf36042f9d6e31dcaf7d9",
       "positive": {
         "A-debug": {
-          "binSha256": "f20949edd6dd02bfe0d4f348c1c862f0ec52095a80872f28442d19a52299d57d",
+          "binSha256": "e0323f24831526fd7ff8099611706593632d0cf47da331521e76003bc8452e0d",
           "flashBytes": 2417,
           "staticRamBytes": 316,
           "sourceSha256": "391653de833ff214024e7816bb9f8c0f1bd515910aaf67b743b044497db29016",
@@ -18108,7 +18108,7 @@
           }
         },
         "A-edges-debug": {
-          "binSha256": "ff2fd191f2eb18f31760fd07dd4d983da49f0b4723536d7855129333859fbcfb",
+          "binSha256": "41b5b59b847dca31a444b64195ba4ca609fdd92e576ca69429d47b7106c6ccdf",
           "flashBytes": 1377,
           "staticRamBytes": 296,
           "sourceSha256": "709492d5211db5d45b20eccac6d8ecc2add8ed05f1b6035d746c3e5a947ee591",
@@ -18250,7 +18250,7 @@
           }
         },
         "A-release": {
-          "binSha256": "d635aee01cebc0ea4c3ca79b2419776336709dbe2ba7e858933afd8fd7129af1",
+          "binSha256": "85c5ee6ecc3db78ef97206853165bbfcd68a965cb6d2c3da8e1f3ada8561e7e4",
           "flashBytes": 1845,
           "staticRamBytes": 304,
           "sourceSha256": "391653de833ff214024e7816bb9f8c0f1bd515910aaf67b743b044497db29016",
@@ -19096,7 +19096,7 @@
           }
         },
         "A-edges-release": {
-          "binSha256": "e5f9a34ebdcea7c9ae1f8e7a9006d02ffa6af2b6f358e78ad95874cff9d10b4a",
+          "binSha256": "fe3e564f26a76ddf1bf409aea5f4baac0c54224c6ab5d0984fc26ece046aff0c",
           "flashBytes": 1193,
           "staticRamBytes": 296,
           "sourceSha256": "709492d5211db5d45b20eccac6d8ecc2add8ed05f1b6035d746c3e5a947ee591",
@@ -19238,7 +19238,7 @@
           }
         },
         "B-debug": {
-          "binSha256": "5aec296122f486f8367e22d1f0ffab8b3fb1ca9f92258b5021b1aff435a9fcc0",
+          "binSha256": "d2cdaa1cdc55d039676a93620def778235a955f901700fe9f046e976ce1981d8",
           "flashBytes": 2417,
           "staticRamBytes": 316,
           "sourceSha256": "d44e723b4cb46961a3f05b1c03d679b65a418f8999a6f409a37da4033ccd0e93",
@@ -20084,7 +20084,7 @@
           }
         },
         "B-edges-debug": {
-          "binSha256": "07466df8982d520ebab3ee81df82d669a547a526805fd2524cd58cef68a927b5",
+          "binSha256": "584a11724d54ffcc8c729ea9e1525c7a1d6ff53c3ce67080933e6894c2ea6997",
           "flashBytes": 1377,
           "staticRamBytes": 296,
           "sourceSha256": "513997eb3af02c71893eb37b05bc3ffa26e3cc94f8e6692b32b84c9a5b0f27df",
@@ -20226,7 +20226,7 @@
           }
         },
         "B-release": {
-          "binSha256": "eb6932e323dc18cb2ec02afc852316147e9d34583c00d8ef9e66a7c5c23c0ca1",
+          "binSha256": "92973aede7878ecfa5d7d7f1dc5c75bc462cc3c04992862f97f60784e6c06962",
           "flashBytes": 1845,
           "staticRamBytes": 304,
           "sourceSha256": "d44e723b4cb46961a3f05b1c03d679b65a418f8999a6f409a37da4033ccd0e93",
@@ -21072,7 +21072,7 @@
           }
         },
         "B-edges-release": {
-          "binSha256": "778424b1f5f77520a28b69513a60611677df3e8f9fa1ac66c7dafeeb11909b67",
+          "binSha256": "46054be4f0b11efb65d77fafd1e6954f96799ae2bddfdaa35dc32f5057049d9b",
           "flashBytes": 1193,
           "staticRamBytes": 296,
           "sourceSha256": "513997eb3af02c71893eb37b05bc3ffa26e3cc94f8e6692b32b84c9a5b0f27df",
@@ -21214,7 +21214,7 @@
           }
         },
         "C-debug": {
-          "binSha256": "14d8487c5de2d1e35784da5ef100600b0dbcb68d00182ad3c6816e671733895d",
+          "binSha256": "47652a043f7c17fb204bb2f1a802ef7d48c633df950c7d1031a76d216362813b",
           "flashBytes": 2417,
           "staticRamBytes": 316,
           "sourceSha256": "329dc1b31d4da09a0f7763ae68e8ff385f12e89ba521248c7c005381b4bb0268",
@@ -22060,7 +22060,7 @@
           }
         },
         "C-edges-debug": {
-          "binSha256": "63b56a971f118edc682c7cea2789d5ffb3cef296fe3856da6f76810c126d723a",
+          "binSha256": "98729a1a2a24ae1f252afde41359669da8fb7d7f16ba11a4c314003cb819c1a5",
           "flashBytes": 1377,
           "staticRamBytes": 296,
           "sourceSha256": "19e297120e3ce6d9424d6c2b463609fd86d146217d24500aad29f992ab4e4285",
@@ -22202,7 +22202,7 @@
           }
         },
         "C-release": {
-          "binSha256": "1cd0a451b0e48e10a9d33507e9660733934c7d13f47caeadf5b9333061b42024",
+          "binSha256": "ad69397d8004a2629b9a523637ba09d33dbd5826d5ba8885945c10c3d79f63c0",
           "flashBytes": 1845,
           "staticRamBytes": 304,
           "sourceSha256": "329dc1b31d4da09a0f7763ae68e8ff385f12e89ba521248c7c005381b4bb0268",
@@ -23048,7 +23048,7 @@
           }
         },
         "C-edges-release": {
-          "binSha256": "23325f225ce9e0d93d18d78e6cb8278e05d44a5e8b1758499d28f85555f6ddb5",
+          "binSha256": "64bc2bf05e72edb4651826aecb2df0002d5d81dfb59b4863e9ec35f74eae7753",
           "flashBytes": 1193,
           "staticRamBytes": 296,
           "sourceSha256": "19e297120e3ce6d9424d6c2b463609fd86d146217d24500aad29f992ab4e4285",
@@ -23195,7 +23195,7 @@
           "case": "read-bit16",
           "profile": "debug",
           "haltedBeforeGPIOAccess": true,
-          "binSha256": "3c1174b915187147be0718db77497506b4095e857c982e7a25e1a9eb263437a4",
+          "binSha256": "3405cce3614cd8387fb41a9939caa5c31f29fc37fb09d0c7455e6d86bf7293e4",
           "flashBytes": 1145,
           "staticRamBytes": 120,
           "sourceSha256": "795c7f83d55d0818c96fb69761780a806fdf55f4bcb5776f9773598759872c77",
@@ -23205,7 +23205,7 @@
           "case": "read-bit16",
           "profile": "release",
           "haltedBeforeGPIOAccess": true,
-          "binSha256": "465f5b6806706a63d165bc34ce1a14d4e0233e04e8bfbf9e69be7f913ffa624c",
+          "binSha256": "a2e076b88b63703c177748799a28f5dd2e5230144e7b639fd9f12e833c1327f5",
           "flashBytes": 1037,
           "staticRamBytes": 120,
           "sourceSha256": "795c7f83d55d0818c96fb69761780a806fdf55f4bcb5776f9773598759872c77",
@@ -23215,7 +23215,7 @@
           "case": "write-bit16",
           "profile": "debug",
           "haltedBeforeGPIOAccess": true,
-          "binSha256": "b1a5d1b7fcf48668e57fe6b42466a9e33d129eb0c9ba3aeed84ba8c54887848a",
+          "binSha256": "cccf8424ed1d332eb36f4c581d5d9663c78cf4e4dc58bbfbcb5239bded331f4f",
           "flashBytes": 1093,
           "staticRamBytes": 120,
           "sourceSha256": "230917debdce780e76a82b25a0f589ce5d1ad0c9750d009f050d1aac6426a9f5",
@@ -23225,7 +23225,7 @@
           "case": "write-bit16",
           "profile": "release",
           "haltedBeforeGPIOAccess": true,
-          "binSha256": "4cd8532496c3b07a702c92accbdc669c7bbe86cf881e80bd76836866fdce2455",
+          "binSha256": "817f3952f2a4646e1f82cd56a06e444b1d955572275006fecc0561b65f336d72",
           "flashBytes": 1001,
           "staticRamBytes": 120,
           "sourceSha256": "230917debdce780e76a82b25a0f589ce5d1ad0c9750d009f050d1aac6426a9f5",
@@ -23235,7 +23235,7 @@
           "case": "read-misaligned",
           "profile": "debug",
           "haltedBeforeGPIOAccess": true,
-          "binSha256": "e72f339350c49d0abe8d0f13eada5401fdb1988e0b361b7c406e2c5d96883db5",
+          "binSha256": "d7e11ded04650c5202bd4e2d0056dab1e1b39e893ed8e48bb8a4200fe2ef62ac",
           "flashBytes": 1145,
           "staticRamBytes": 120,
           "sourceSha256": "33ad4cbb98cbcdb43ca038d45448ec117bc90801609758b6d224afe497c85439",
@@ -23245,7 +23245,7 @@
           "case": "read-misaligned",
           "profile": "release",
           "haltedBeforeGPIOAccess": true,
-          "binSha256": "cf1a1336caee623bf4cd959f52f58126aa564c369a522f2589bb05b8bf520b14",
+          "binSha256": "298857f7f07d4794cfea5db94e439b1e8bd95e920eb29a7391518a54960286f6",
           "flashBytes": 1037,
           "staticRamBytes": 120,
           "sourceSha256": "33ad4cbb98cbcdb43ca038d45448ec117bc90801609758b6d224afe497c85439",
@@ -23255,7 +23255,7 @@
           "case": "write-input",
           "profile": "debug",
           "haltedBeforeGPIOAccess": true,
-          "binSha256": "cc44b41c78f8a225a677fdc836d7deb8864b209df7911fbaeca43220f4337885",
+          "binSha256": "b8f176de31d6146d915e69b0322a327183fb02512de3f623be2de62a0673dd7d",
           "flashBytes": 1093,
           "staticRamBytes": 120,
           "sourceSha256": "67768452f1f469e55581676cded5e8392bc8e37241dd07226cf6acd313b960f3",
@@ -23265,7 +23265,7 @@
           "case": "write-input",
           "profile": "release",
           "haltedBeforeGPIOAccess": true,
-          "binSha256": "ff3e320102b8a3680e37cc55f94d5e5bd9ebfcc85de214afe6330982fbfcaeea",
+          "binSha256": "7f88368a93099f717b79b0ff078a4482ce945042fea74f3096e18a7b4f489376",
           "flashBytes": 1001,
           "staticRamBytes": 120,
           "sourceSha256": "67768452f1f469e55581676cded5e8392bc8e37241dd07226cf6acd313b960f3",
@@ -23275,7 +23275,7 @@
           "case": "write-other-register",
           "profile": "debug",
           "haltedBeforeGPIOAccess": true,
-          "binSha256": "c53110e279bf1876639c78ed51a773de5834a4167c89935a2de1e83dbb1627d3",
+          "binSha256": "54c90540ecc6a7b1b93c3573112ebb9c909838242826df3678be1c34995efc21",
           "flashBytes": 1093,
           "staticRamBytes": 120,
           "sourceSha256": "3f2b54d2ed5a20222b302ac2716b1569bf5293686a2f35bc067e4de69e86fe10",
@@ -23285,7 +23285,7 @@
           "case": "write-other-register",
           "profile": "release",
           "haltedBeforeGPIOAccess": true,
-          "binSha256": "993a441128bf344c0ada6947f0e0a91a41a0d5d7e52fc1648cdde93c0eb65084",
+          "binSha256": "f90a2114146165d1b0317528b672ee45a68ed73cf867afd732e8d2ca3ffacec5",
           "flashBytes": 1001,
           "staticRamBytes": 120,
           "sourceSha256": "3f2b54d2ed5a20222b302ac2716b1569bf5293686a2f35bc067e4de69e86fe10",
@@ -23295,7 +23295,7 @@
           "case": "read-negative-bit",
           "profile": "debug",
           "haltedBeforeGPIOAccess": true,
-          "binSha256": "c101dab08d28ec8fd3a5bab9655876df0362fe2815daf2382ccfacf2d52cd895",
+          "binSha256": "f31a3ba54771ccbd05f0f33c9f92ad11c845c6ed67d7921957d6bf46e33ff94c",
           "flashBytes": 1145,
           "staticRamBytes": 120,
           "sourceSha256": "4b5112598bed757427c1a2791a4af9c2e57c02504e9a10f383dfc07e66f66d2e",
@@ -23305,7 +23305,7 @@
           "case": "read-negative-bit",
           "profile": "release",
           "haltedBeforeGPIOAccess": true,
-          "binSha256": "2f216234c315d6758db0f0e2b0706a5493e90029e9f2a49cc392e88e35a653f4",
+          "binSha256": "76cdcba15ef6581c39763dc8e578606faedcffe1604746752984e7b560e9d16d",
           "flashBytes": 1037,
           "staticRamBytes": 120,
           "sourceSha256": "4b5112598bed757427c1a2791a4af9c2e57c02504e9a10f383dfc07e66f66d2e",
@@ -23329,7 +23329,7 @@
       "definitionsSha256": "4f2f9a5a7d6e621a5f1066dc5c16a8fdd4dd1bd1552fe94949d43523347e04ad",
       "positive": {
         "A-debug": {
-          "binSha256": "bbf18f6e82401b0b5f3ca62e149aa7c64da6138aa1b46540fc2d212926c85409",
+          "binSha256": "0d3a06e8ef945c1b339c9efe9809fdca7e6977e23841cee6f9ac6ec55aebfc8c",
           "flashBytes": 2485,
           "staticRamBytes": 316,
           "sourceSha256": "391653de833ff214024e7816bb9f8c0f1bd515910aaf67b743b044497db29016",
@@ -24406,7 +24406,7 @@
           }
         },
         "A-edges-debug": {
-          "binSha256": "1af23e326957255a7e5f8e0957b89cea9be83d011ac4f6f5478802944c82c97c",
+          "binSha256": "fa125ce7ee890faaf74d178ed5fd0005ced7305cf534112a2e797d55b030887c",
           "flashBytes": 1445,
           "staticRamBytes": 296,
           "sourceSha256": "709492d5211db5d45b20eccac6d8ecc2add8ed05f1b6035d746c3e5a947ee591",
@@ -24570,7 +24570,7 @@
           }
         },
         "A-release": {
-          "binSha256": "b5b55671d77502c655a67d8e37a0831c1585f589ff1093207925e1fe04705b6c",
+          "binSha256": "c467ef642a9af6a01242b02a582ff2a0439c44eb09ca35d999ababbb94b47a05",
           "flashBytes": 1909,
           "staticRamBytes": 304,
           "sourceSha256": "391653de833ff214024e7816bb9f8c0f1bd515910aaf67b743b044497db29016",
@@ -25647,7 +25647,7 @@
           }
         },
         "A-edges-release": {
-          "binSha256": "f225b8f8c5ce26ef8c5cfc7cf9813432dd4c7b6471296c9a5fa7237ac758a96e",
+          "binSha256": "15cfffb6e1eae3bf8bb2d3b7cdbad34d1423eb16f80f807d088746887b496946",
           "flashBytes": 1257,
           "staticRamBytes": 296,
           "sourceSha256": "709492d5211db5d45b20eccac6d8ecc2add8ed05f1b6035d746c3e5a947ee591",
@@ -25811,7 +25811,7 @@
           }
         },
         "B-debug": {
-          "binSha256": "47d6f103b85e6faa83ac277c58373b8a57949ee201722a049df17b473fb9f875",
+          "binSha256": "fd730ac94825cc3274cf8eb2dad6d422a492c7ae532b0b76aba1ef3231055d98",
           "flashBytes": 2485,
           "staticRamBytes": 316,
           "sourceSha256": "d44e723b4cb46961a3f05b1c03d679b65a418f8999a6f409a37da4033ccd0e93",
@@ -26888,7 +26888,7 @@
           }
         },
         "B-edges-debug": {
-          "binSha256": "a5534bc5d0b26fc23874c45a3d4088a7bdfbdc79b072679dd95aab5dc88ca45e",
+          "binSha256": "de285ecc0e1bd2fce04f43caa8e233144db337046fed849bfb34da27bfb221d4",
           "flashBytes": 1445,
           "staticRamBytes": 296,
           "sourceSha256": "513997eb3af02c71893eb37b05bc3ffa26e3cc94f8e6692b32b84c9a5b0f27df",
@@ -27052,7 +27052,7 @@
           }
         },
         "B-release": {
-          "binSha256": "026141cccce9b50e5eefb0a4d9f185bb042bc0dbcc5561bf6896690d99178854",
+          "binSha256": "63758ee8aab007fe46bad8123d808b862dfa70c3b486d0f103892a77b9c2075c",
           "flashBytes": 1909,
           "staticRamBytes": 304,
           "sourceSha256": "d44e723b4cb46961a3f05b1c03d679b65a418f8999a6f409a37da4033ccd0e93",
@@ -28129,7 +28129,7 @@
           }
         },
         "B-edges-release": {
-          "binSha256": "33a7cfaf681ff44943adaa5389de30648b0f49d9718560b7bf988f32894a3f97",
+          "binSha256": "63e69cc6bdcb61258e33e5be0ddfb75a4fa8288b5ed8ee057af43baac06658d0",
           "flashBytes": 1257,
           "staticRamBytes": 296,
           "sourceSha256": "513997eb3af02c71893eb37b05bc3ffa26e3cc94f8e6692b32b84c9a5b0f27df",
@@ -28298,7 +28298,7 @@
           "case": "read-bit16",
           "profile": "debug",
           "haltedBeforeGPIOAccess": true,
-          "binSha256": "a80d5d02826ae79f581fc553b80cf34590e8b8fa5b2c680c3c6a9fdb38a9068d",
+          "binSha256": "8316ec321f93ea58514959a2d12f2603f458eb18a845e45ebc69148cc48f49ef",
           "flashBytes": 1197,
           "staticRamBytes": 120,
           "sourceSha256": "795c7f83d55d0818c96fb69761780a806fdf55f4bcb5776f9773598759872c77",
@@ -28308,7 +28308,7 @@
           "case": "read-bit16",
           "profile": "release",
           "haltedBeforeGPIOAccess": true,
-          "binSha256": "44e78122d94d80bae234d849fec959e8945b636cc73f6bddd4174b6d9953d9dc",
+          "binSha256": "5f27b8ef2c20536e76645b04d661574f007013c5eb661aebb067683c698267e9",
           "flashBytes": 1105,
           "staticRamBytes": 120,
           "sourceSha256": "795c7f83d55d0818c96fb69761780a806fdf55f4bcb5776f9773598759872c77",
@@ -28318,7 +28318,7 @@
           "case": "write-bit16",
           "profile": "debug",
           "haltedBeforeGPIOAccess": true,
-          "binSha256": "faa702cf044aec8f0c70963d2be173986daff0a7d7cca57c85f87d81d6b38dfd",
+          "binSha256": "51d99703ba57c1d9872bd9c25101d80474a4041bc48f41fa5772ba241a349548",
           "flashBytes": 1213,
           "staticRamBytes": 120,
           "sourceSha256": "230917debdce780e76a82b25a0f589ce5d1ad0c9750d009f050d1aac6426a9f5",
@@ -28328,7 +28328,7 @@
           "case": "write-bit16",
           "profile": "release",
           "haltedBeforeGPIOAccess": true,
-          "binSha256": "d446be502afbc666619df0015fee36fc5fbb65435413fd747c466be9f3466a40",
+          "binSha256": "419f2937af2714936ebb1b91e128c1a74248ddd9c819b1e37bb74c7e71b7e651",
           "flashBytes": 1101,
           "staticRamBytes": 120,
           "sourceSha256": "230917debdce780e76a82b25a0f589ce5d1ad0c9750d009f050d1aac6426a9f5",
@@ -28338,7 +28338,7 @@
           "case": "read-misaligned",
           "profile": "debug",
           "haltedBeforeGPIOAccess": true,
-          "binSha256": "eeda3a163dd9d89613c532ffaa79321302fd7ecd00d11896535f600ede95c728",
+          "binSha256": "14b3b3349cf6fa70878df103558cf82cc4637946180e44a7cfd8bc8b5c2f8abc",
           "flashBytes": 1197,
           "staticRamBytes": 120,
           "sourceSha256": "33ad4cbb98cbcdb43ca038d45448ec117bc90801609758b6d224afe497c85439",
@@ -28348,7 +28348,7 @@
           "case": "read-misaligned",
           "profile": "release",
           "haltedBeforeGPIOAccess": true,
-          "binSha256": "e64073f148c2a43ee61fcdc596e22c4fe439184da3636312a27b3a87917c9a01",
+          "binSha256": "a03eaf4fa4e325d8e61a8d87c627c1567b82282950916112dae5a8e90fc5d217",
           "flashBytes": 1105,
           "staticRamBytes": 120,
           "sourceSha256": "33ad4cbb98cbcdb43ca038d45448ec117bc90801609758b6d224afe497c85439",
@@ -28358,7 +28358,7 @@
           "case": "write-input",
           "profile": "debug",
           "haltedBeforeGPIOAccess": true,
-          "binSha256": "47ccc82c5bcd3c6f6b64910ac09321fb44e223171272479c0f3ce890ff7e560f",
+          "binSha256": "6c72d55d76c7ed8717ab7b152845f31d297750b09e7937c8436da85eb86cc282",
           "flashBytes": 1213,
           "staticRamBytes": 120,
           "sourceSha256": "67768452f1f469e55581676cded5e8392bc8e37241dd07226cf6acd313b960f3",
@@ -28368,7 +28368,7 @@
           "case": "write-input",
           "profile": "release",
           "haltedBeforeGPIOAccess": true,
-          "binSha256": "cd79e2d638ae17651507c141dc23c5b1edad4062ce1e16bc80dc228436d1b468",
+          "binSha256": "df2900b29a55a457e2830a0fcb002a3fddeff978267bc91f5d28468f288126ff",
           "flashBytes": 1101,
           "staticRamBytes": 120,
           "sourceSha256": "67768452f1f469e55581676cded5e8392bc8e37241dd07226cf6acd313b960f3",
@@ -28378,7 +28378,7 @@
           "case": "write-other-register",
           "profile": "debug",
           "haltedBeforeGPIOAccess": true,
-          "binSha256": "f621f3fe2f98f69fa1cc05fa42693fdddc6244be2eb9d26d6e54781a29a77295",
+          "binSha256": "38dddcf259d0b7b17d6ecdfa07e0b5f5cab179a459fb48810315a6794654dd70",
           "flashBytes": 1213,
           "staticRamBytes": 120,
           "sourceSha256": "3f2b54d2ed5a20222b302ac2716b1569bf5293686a2f35bc067e4de69e86fe10",
@@ -28388,7 +28388,7 @@
           "case": "write-other-register",
           "profile": "release",
           "haltedBeforeGPIOAccess": true,
-          "binSha256": "72d4524bf76f8a230f5919530b9f891e21b464a61150dcbf8fa059082bd2b416",
+          "binSha256": "b7642c56e765a03345a4172267011ff921f44a8e6f9d4d648edb3173e168f8a7",
           "flashBytes": 1101,
           "staticRamBytes": 120,
           "sourceSha256": "3f2b54d2ed5a20222b302ac2716b1569bf5293686a2f35bc067e4de69e86fe10",
@@ -28398,7 +28398,7 @@
           "case": "read-negative-bit",
           "profile": "debug",
           "haltedBeforeGPIOAccess": true,
-          "binSha256": "eb476d06eef1037f2e9efdb6aa306e507dcdc2f7db5ebb590993d50e5b935ad1",
+          "binSha256": "6a034cb20a983641fd21b6af9c0f265e8366bd269798f5d7a0294107add69ee9",
           "flashBytes": 1197,
           "staticRamBytes": 120,
           "sourceSha256": "4b5112598bed757427c1a2791a4af9c2e57c02504e9a10f383dfc07e66f66d2e",
@@ -28408,7 +28408,7 @@
           "case": "read-negative-bit",
           "profile": "release",
           "haltedBeforeGPIOAccess": true,
-          "binSha256": "998405585650daf929e9659055f551e27961098f5674b62533988c2fa07538fd",
+          "binSha256": "c6c18b048e7db5b238fd2b52e3a178c646602dd14681e924e0bb196167dcb1ca",
           "flashBytes": 1105,
           "staticRamBytes": 120,
           "sourceSha256": "4b5112598bed757427c1a2791a4af9c2e57c02504e9a10f383dfc07e66f66d2e",
@@ -28432,7 +28432,7 @@
       "definitionsSha256": "ba3870216f25984b40dec1d11ca23ced46fa7a4596ae22405599f30025f7377d",
       "positive": {
         "A-debug": {
-          "binSha256": "40fcd284717c808549d8f358d2ac2e78893c4d5d3e3252b134ddb78669f5c74d",
+          "binSha256": "b2c2bde5836b36e18779cd99a94cac8a72eccbd23ac78d8e448582588830db29",
           "flashBytes": 2645,
           "staticRamBytes": 316,
           "sourceSha256": "9db68a5aac417ea3d1bf86ae99539da5a9b15da2ff0801a9f35625034d78eeba",
@@ -29509,7 +29509,7 @@
           }
         },
         "A-edges-debug": {
-          "binSha256": "1be59ca9977affe2cbbf9f212d99a08373b4efdda0866b0179094179b9df1143",
+          "binSha256": "a900e45c0fe251ef1b22ed9ac96a6746ab43797e2ed32cfa70b2983d0ea8e556",
           "flashBytes": 1605,
           "staticRamBytes": 296,
           "sourceSha256": "8122473db923ad2d224d549d6dd33d2ef1970cf7d0ea910b5f5551ad03b8c208",
@@ -29673,7 +29673,7 @@
           }
         },
         "A-release": {
-          "binSha256": "e90555dd808c5215192956bec958162aa8555743d8d918aeae7529cd9d33c7bd",
+          "binSha256": "941f899a053d60032dcc043cbf2967c1ab8b7c8f1f23048bc51bb9ac5e3849aa",
           "flashBytes": 2069,
           "staticRamBytes": 304,
           "sourceSha256": "9db68a5aac417ea3d1bf86ae99539da5a9b15da2ff0801a9f35625034d78eeba",
@@ -30750,7 +30750,7 @@
           }
         },
         "A-edges-release": {
-          "binSha256": "8f5dd9863698afb54f642484ec0d9456437181461f59cc4816f3201c08f772c8",
+          "binSha256": "aa6459f3fc25bef81b2443a196c77741f30972406dff5e5c1d800c6e6ec7e149",
           "flashBytes": 1417,
           "staticRamBytes": 296,
           "sourceSha256": "8122473db923ad2d224d549d6dd33d2ef1970cf7d0ea910b5f5551ad03b8c208",
@@ -30914,7 +30914,7 @@
           }
         },
         "B-debug": {
-          "binSha256": "1ec513022de17bc9573b57d6bf7cb0e372d0b414b4e96f5c0aeb8d78681f0822",
+          "binSha256": "ba3c36059558734403f1f45201db708d1f101d7a3e181fb2e6653c69c96da76d",
           "flashBytes": 2645,
           "staticRamBytes": 316,
           "sourceSha256": "b64fc539eff4169133863ad76cb2a9bb3371c1d00d377effa3d76fcc07a2bce2",
@@ -31991,7 +31991,7 @@
           }
         },
         "B-edges-debug": {
-          "binSha256": "28c5f067f0717bfd3344859bf9431841f77793e49cd94c68b632ceeb55da87cc",
+          "binSha256": "f5a57fb9d876651ea5472951a146aeaf90e0ae8be728d736626fef2bee9e8e52",
           "flashBytes": 1605,
           "staticRamBytes": 296,
           "sourceSha256": "0f82c9e5f0820c674ab3acbdbe6ba906e85b482ae7d2f66a723b5a500f3aa5ee",
@@ -32155,7 +32155,7 @@
           }
         },
         "B-release": {
-          "binSha256": "ed773f7cb2d0fb7e681462a6cf8f966635a193bf89c0f4c73d52d87c71f7d028",
+          "binSha256": "b8a3198f89fbc6dd55b08904b133040c4c4062c410d3224db47f5515653342d7",
           "flashBytes": 2069,
           "staticRamBytes": 304,
           "sourceSha256": "b64fc539eff4169133863ad76cb2a9bb3371c1d00d377effa3d76fcc07a2bce2",
@@ -33232,7 +33232,7 @@
           }
         },
         "B-edges-release": {
-          "binSha256": "1f37b59be7be3c9dbde8a9ae37ff47fc0c96dd33edea9464def5a7eb5f12a9b2",
+          "binSha256": "fb872d37a00d8ae25947503d20bf209233204f761113768a3b15307b72bc5713",
           "flashBytes": 1417,
           "staticRamBytes": 296,
           "sourceSha256": "0f82c9e5f0820c674ab3acbdbe6ba906e85b482ae7d2f66a723b5a500f3aa5ee",
@@ -33401,7 +33401,7 @@
           "case": "read-bit16",
           "profile": "debug",
           "haltedBeforeGPIOAccess": true,
-          "binSha256": "e76d218bed3939afb71ca60c631190a6be05ad714e4ad6544a1115d28749a8ab",
+          "binSha256": "3e93e83ac208f0eae76fba9b535b99b2440eb75d531ee9d3a59931c2ff972fa1",
           "flashBytes": 1357,
           "staticRamBytes": 120,
           "sourceSha256": "65c0c05bc92a100c8934bc45aba7dc3f0f2694a6cebd67c7541bb245a4f48c0f",
@@ -33411,7 +33411,7 @@
           "case": "read-bit16",
           "profile": "release",
           "haltedBeforeGPIOAccess": true,
-          "binSha256": "d5828cb788955b544143bac8dd46666b30ed0609e5660bf835fc8193593c02a5",
+          "binSha256": "6f28cd40c19861d368b063df3dc34a7f3a94d3978788e677c9563f6e5d0b11af",
           "flashBytes": 1265,
           "staticRamBytes": 120,
           "sourceSha256": "65c0c05bc92a100c8934bc45aba7dc3f0f2694a6cebd67c7541bb245a4f48c0f",
@@ -33421,7 +33421,7 @@
           "case": "write-bit16",
           "profile": "debug",
           "haltedBeforeGPIOAccess": true,
-          "binSha256": "f8a835d0c46b90b657dcfedbb728de175c9b701d6158933bf738e8d960cfd39a",
+          "binSha256": "138f7e0acb0453e8c5a0993726ea71a8c607a9bbc88c12681b4ae7336f6522a9",
           "flashBytes": 1373,
           "staticRamBytes": 120,
           "sourceSha256": "c1be1d035277f168c972bc0d72b146cf34ed64d7bec10409988c29edf83bb7f9",
@@ -33431,7 +33431,7 @@
           "case": "write-bit16",
           "profile": "release",
           "haltedBeforeGPIOAccess": true,
-          "binSha256": "0ca0c7a99a1d74506f6959c61381dae64469307894db119309ac0d8e61f96e0c",
+          "binSha256": "5e9db2e0500b1053779c365d42f565175a85fea66dcfde856bd5f10c8475c91a",
           "flashBytes": 1261,
           "staticRamBytes": 120,
           "sourceSha256": "c1be1d035277f168c972bc0d72b146cf34ed64d7bec10409988c29edf83bb7f9",
@@ -33441,7 +33441,7 @@
           "case": "read-misaligned",
           "profile": "debug",
           "haltedBeforeGPIOAccess": true,
-          "binSha256": "f1b1f9fe997ee559a7e93621a1fb09fb1e45a2abf1f3b42c30b80320261b80f5",
+          "binSha256": "f49b872cd4b0d721ca83c67facaa64bdd70cad46fa1a7b71d64fcab3facd12a6",
           "flashBytes": 1357,
           "staticRamBytes": 120,
           "sourceSha256": "5a2e55f81bfdd7395f669d1a06294ec767073eef959417c8d092a379fe67926a",
@@ -33451,7 +33451,7 @@
           "case": "read-misaligned",
           "profile": "release",
           "haltedBeforeGPIOAccess": true,
-          "binSha256": "3409ccc91641a6da056b9cbde57cd6eb49a6dca6f322b1bd029f1d35e4fa8577",
+          "binSha256": "415839999d0fb7246f4e1f0df54c8609a211871169beff0557696da06c642404",
           "flashBytes": 1265,
           "staticRamBytes": 120,
           "sourceSha256": "5a2e55f81bfdd7395f669d1a06294ec767073eef959417c8d092a379fe67926a",
@@ -33461,7 +33461,7 @@
           "case": "write-input",
           "profile": "debug",
           "haltedBeforeGPIOAccess": true,
-          "binSha256": "28160aa0ee5d0840e4ae0ff82df9d7307e73a88ba384e43f4c919c4627384eae",
+          "binSha256": "4a23410dfc7a0e316022fb5275cca2bb0a1a8515b16ffc4e1be5edc6b3795adf",
           "flashBytes": 1373,
           "staticRamBytes": 120,
           "sourceSha256": "8874694d03fdc77885aa929b6fb97a45cb33f5ce24a5f5229cbc5f3abbf19efe",
@@ -33471,7 +33471,7 @@
           "case": "write-input",
           "profile": "release",
           "haltedBeforeGPIOAccess": true,
-          "binSha256": "77b563bbf868ae91cef9a93c3893446e2ae76a20cac198eb953a32595c83d2fa",
+          "binSha256": "de135b301bfa7dde3a544b3b2c90391c87e7857c253f4d1df5df6b9b657a3274",
           "flashBytes": 1261,
           "staticRamBytes": 120,
           "sourceSha256": "8874694d03fdc77885aa929b6fb97a45cb33f5ce24a5f5229cbc5f3abbf19efe",
@@ -33481,7 +33481,7 @@
           "case": "write-other-register",
           "profile": "debug",
           "haltedBeforeGPIOAccess": true,
-          "binSha256": "df47be306d9ff1ddcb7eae7ddafd67df07a0f24c16bcd3e95c4d08045d401cd6",
+          "binSha256": "2aaf8648955990e7a8638cd9f1e99c2c727e1e92e7388c23c5cb7fceb4fb13e1",
           "flashBytes": 1373,
           "staticRamBytes": 120,
           "sourceSha256": "9446733cb77a1fbc2f9ff52191c6eceb7addd064721b6017d15e58b135ad7525",
@@ -33491,7 +33491,7 @@
           "case": "write-other-register",
           "profile": "release",
           "haltedBeforeGPIOAccess": true,
-          "binSha256": "7f95152526aeddad137f912e0c005baeddc308b779ea0afed0eea1870680a31c",
+          "binSha256": "49c7e9fb305000120c622e5f2422528280a96fa721f1087d5dc3f81765a9d2ae",
           "flashBytes": 1261,
           "staticRamBytes": 120,
           "sourceSha256": "9446733cb77a1fbc2f9ff52191c6eceb7addd064721b6017d15e58b135ad7525",
@@ -33501,7 +33501,7 @@
           "case": "read-negative-bit",
           "profile": "debug",
           "haltedBeforeGPIOAccess": true,
-          "binSha256": "f66b33f9ae87feae3175e6c5a7a492f88a24409f406e31d40ad0fca126a242b4",
+          "binSha256": "1cce699b41e016faa072e4f65756b6a7cceb219e879a4b0a70dbdeb3b988f273",
           "flashBytes": 1357,
           "staticRamBytes": 120,
           "sourceSha256": "e7e10650be31512012f5632039fe6c893aa455c606777403aaf975afab64acaf",
@@ -33511,7 +33511,7 @@
           "case": "read-negative-bit",
           "profile": "release",
           "haltedBeforeGPIOAccess": true,
-          "binSha256": "14eb7a7af4a85efd26cbe0a735a4f8ad898cd9d93b57a9c162e4af12d3f9427f",
+          "binSha256": "2462bc263882024d8b2ffd0b607913f22a9b483beb2a34e797b2afc09b0aca65",
           "flashBytes": 1265,
           "staticRamBytes": 120,
           "sourceSha256": "e7e10650be31512012f5632039fe6c893aa455c606777403aaf975afab64acaf",

@@ -1,0 +1,25 @@
+{
+  "status": "passed",
+  "hardwareAccessed": false,
+  "scope": "Read-only audit of existing actual hardware evidence; no new execution.",
+  "sourceHashes": {
+    "tests/verify_extraction_evidence.py": "a3ba82bee94cba8eb4e9a46c66a2dfc4fec4f9dd6865f30d80bfbe4a385ed77e"
+  },
+  "inputReports": {
+    "hardware-record-extract-before.json": "5d43b5864861ef180517157a8df83548d394acedce238fdf6af5b181497dbd8d",
+    "record-extraction-after.json": "244f8aaceda0d0cb584403d61bb14d02231f118ad07dffa3b6a5fa22b0ce91b8",
+    "usb-setup-tests.json": "11645ca730ec238fbce6ad02a9abab42a0d14c3fabb7e03f3ea87d91262b4ea4",
+    "hardware-f401-usb-setup-tests.json": "0351142b3f83348819191e0b6a5aafdff95f812bd5b98e263d173bfe569e4d5f",
+    "extraction-regressions.json": "b3332e890337dd92f5c04f2cbcc7ad53c2aa26f48960eba564dbcfbd104448c0",
+    "hardware-f401-interrupt-tests.json": "c66e58ddf2747b4526123b7f525ed7223becb67e087d38a6a6c1f9beabbfc32e",
+    "hardware-f401-nvic-tests.json": "23820afbb8980f521513dcc1daa4c43987a5f6523b9462ee6fd1eab7716ed6b4",
+    "hardware-f401-systick-tests.json": "6d0af7a20b5d1a84d5999804621aa641717209a2e574ec3ab54a35847f52576b",
+    "hardware-f401-const-pointer-tests.json": "d06858654c9e70cecfca5c88ae79b4d886df8fce3b93ccde24f1436454895c66",
+    "hardware-f401-usb-state-tests.json": "1a0b3a622b883cbc9bc2393943448f47e9230ca5a33504b3dd6f787667843e49"
+  },
+  "summary": {
+    "imageReferencesChecked": 429,
+    "physicalRunsAudited": 21,
+    "hardwareLogsChecked": 210
+  }
+}

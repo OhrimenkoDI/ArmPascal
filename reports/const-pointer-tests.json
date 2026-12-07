@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "createdUtc": "2026-12-07T21:05:40.414092+00:00",
+  "createdUtc": "2026-12-07T22:37:04.350223+00:00",
   "hardwareTested": false,
   "scope": "Production readonly-pointer lowering on six CPU profiles, program and imported tables, all 256 codes, mutable RAM views, negative escape checks; full unchanged Servo USBdsc address setup and descriptor data only. No USB runtime/peripheral.",
   "sourceHashes": {
@@ -23,7 +23,7 @@
     "tests/run_record_constants.py": "1d0d8cabe21c501b013ee22db87ddc9de99854c4dd1d6682f1783d3126b104d4",
     "tests/run_named_byte_constants.py": "2ddd81560332b796dff5292c5784472e67749c8b7e9c8bf14c19b1dce2d90d7f"
   },
-  "fpcSha256": "f339dcad7086a6f33da420d60f6f1d938cdbeabe9837bfaddf64290281112ff4",
+  "fpcSha256": "400e8a169773aa86a4326c5996ffcbb0feaaab6e1d71675ba6cdf5a22643cd0f",
   "emulator": {
     "upstreamRevision": "2bf1098e0defd95dd28553e78f853412e0507958",
     "dllSha256": "b3e874ddf323d5d2caa4945f24909810fdcb881a4399685f2437455e2c222fee",
@@ -38,7 +38,7 @@
     "STM32G030F6": {
       "program": {
         "debug": {
-          "binSha256": "cc48f114b92ee0ef597f8edb0a7358b9890f9dacc9314989eb9382763ff98d2a",
+          "binSha256": "1438e65946dc388c2fa5f36813e49415edbd91b50005b58dcdc461b03f03d5d1",
           "flashBytes": 1609,
           "staticRamBytes": 1232,
           "checkedValues": 265,
@@ -67,7 +67,7 @@
           }
         },
         "release": {
-          "binSha256": "9b83e124c3c03c08248236fe3deff5d6cc88b0ddd3e9700424a6e36007e00a49",
+          "binSha256": "99bcc5f2f4c117f7ca28570e47f0f917cd0000b3a9befbc28ba498dc99416c26",
           "flashBytes": 1457,
           "staticRamBytes": 1228,
           "checkedValues": 265,
@@ -96,7 +96,7 @@
       },
       "unit": {
         "debug": {
-          "binSha256": "f93487f3e8a2aa8f77a9d147c020a0d9b63c5d4824e80f884ca85ba94506a6fc",
+          "binSha256": "f0e7b46cfd801f4ceb0abe6677d6d40e9baf0cd33523d08cd8ed423586e051bd",
           "flashBytes": 1617,
           "staticRamBytes": 1240,
           "checkedValues": 265,
@@ -125,7 +125,7 @@
           }
         },
         "release": {
-          "binSha256": "10eac92e0c8e9a8a9cae4813064bf3bf75418bdbbd57217b778b61dbd04ba85d",
+          "binSha256": "6b4123b2baec828b7ef07923d3e1bf48e4b2875bbba54447b351fbecd706e94b",
           "flashBytes": 1465,
           "staticRamBytes": 1236,
           "checkedValues": 265,
@@ -156,7 +156,7 @@
     "STM32F401CC": {
       "program": {
         "debug": {
-          "binSha256": "c6ccb67adaf81353d5c1f9484c0b228d3d6579dc4bb60f2a32c08f01358e85d7",
+          "binSha256": "81528e2e104891e3f8c7fdd2a7cc04c5c70b1d651567df3c60ec8a4bf9f1fd81",
           "flashBytes": 1729,
           "staticRamBytes": 1228,
           "checkedValues": 265,
@@ -185,7 +185,7 @@
           }
         },
         "release": {
-          "binSha256": "739105c8fb440e7bbe2bc1b6b77bc5615c1fc0a4568c4e5af21c7657938337af",
+          "binSha256": "137c749459b734304c049482567fb34b4be55557bdd1a7ca0e18ee50fa0d54d1",
           "flashBytes": 1353,
           "staticRamBytes": 1212,
           "checkedValues": 265,
@@ -214,7 +214,7 @@
       },
       "unit": {
         "debug": {
-          "binSha256": "e07811bd9fe45ba6a65b9e862e860f4fe9d56879be34f578b228c7eed4705f14",
+          "binSha256": "485aa812f790ae447d65decb03d330f78215337459bb0f0871b3553348f2705e",
           "flashBytes": 1737,
           "staticRamBytes": 1236,
           "checkedValues": 265,
@@ -243,7 +243,7 @@
           }
         },
         "release": {
-          "binSha256": "4d33023f16a0bee779a95cf73a9367f4a964f1f56c29d0031644129a8e148cbf",
+          "binSha256": "02f27e94715477a4249ee8493c71ce87622eebec7477ae829af2ee066ab8a282",
           "flashBytes": 1361,
           "staticRamBytes": 1220,
           "checkedValues": 265,
@@ -274,7 +274,7 @@
     "STM32F401RC": {
       "program": {
         "debug": {
-          "binSha256": "c6ccb67adaf81353d5c1f9484c0b228d3d6579dc4bb60f2a32c08f01358e85d7",
+          "binSha256": "81528e2e104891e3f8c7fdd2a7cc04c5c70b1d651567df3c60ec8a4bf9f1fd81",
           "flashBytes": 1729,
           "staticRamBytes": 1228,
           "checkedValues": 265,
@@ -303,7 +303,7 @@
           }
         },
         "release": {
-          "binSha256": "739105c8fb440e7bbe2bc1b6b77bc5615c1fc0a4568c4e5af21c7657938337af",
+          "binSha256": "137c749459b734304c049482567fb34b4be55557bdd1a7ca0e18ee50fa0d54d1",
           "flashBytes": 1353,
           "staticRamBytes": 1212,
           "checkedValues": 265,
@@ -332,7 +332,7 @@
       },
       "unit": {
         "debug": {
-          "binSha256": "e07811bd9fe45ba6a65b9e862e860f4fe9d56879be34f578b228c7eed4705f14",
+          "binSha256": "485aa812f790ae447d65decb03d330f78215337459bb0f0871b3553348f2705e",
           "flashBytes": 1737,
           "staticRamBytes": 1236,
           "checkedValues": 265,
@@ -361,7 +361,7 @@
           }
         },
         "release": {
-          "binSha256": "4d33023f16a0bee779a95cf73a9367f4a964f1f56c29d0031644129a8e148cbf",
+          "binSha256": "02f27e94715477a4249ee8493c71ce87622eebec7477ae829af2ee066ab8a282",
           "flashBytes": 1361,
           "staticRamBytes": 1220,
           "checkedValues": 265,
@@ -392,7 +392,7 @@
     "STM32F401RE": {
       "program": {
         "debug": {
-          "binSha256": "d712ed0bd3b141ca170592c08c2df8193fefc185d6c1c68eb5f79e2a7e282e9d",
+          "binSha256": "b8c13610e9ba4bb150315ee6b2c4d5bef32f19e8bf97f9f9878279740c54f6bc",
           "flashBytes": 1729,
           "staticRamBytes": 1228,
           "checkedValues": 265,
@@ -421,7 +421,7 @@
           }
         },
         "release": {
-          "binSha256": "4f876450d8321b5ceebcb24e42382fbaf954032a3988cfca81bd22e5f56d561e",
+          "binSha256": "6afc27aef43ee36a0fef8849ca02a65f8169754840b8ac5684e0a4923a4affcd",
           "flashBytes": 1353,
           "staticRamBytes": 1212,
           "checkedValues": 265,
@@ -450,7 +450,7 @@
       },
       "unit": {
         "debug": {
-          "binSha256": "f4cd6ac6bce853d8e078faef90b58b2281812bc6d754b377269b90b35bae4ddb",
+          "binSha256": "02ee8d3e961e2c54844814a7ca41a3cbe1dd01e9fa8b82daf31f3eca11d03430",
           "flashBytes": 1737,
           "staticRamBytes": 1236,
           "checkedValues": 265,
@@ -479,7 +479,7 @@
           }
         },
         "release": {
-          "binSha256": "db5d79010a66b62e91bad0d5aafba8a37bdaf35780893fd186a86ac5cb751fd5",
+          "binSha256": "2d83ef2ccfa44f21b9491afe04f8808884814cb729cdeeb58c3207b1d134f5e2",
           "flashBytes": 1361,
           "staticRamBytes": 1220,
           "checkedValues": 265,
@@ -510,7 +510,7 @@
     "STM32F767ZI": {
       "program": {
         "debug": {
-          "binSha256": "c01d21b94728f219d8aeb63db5a3a8746de108b993fa1d928a821b1be2c23f14",
+          "binSha256": "a2866c93ec5547826eba6a236e1679a68a3c64303270869c6e0b19013e430f39",
           "flashBytes": 1829,
           "staticRamBytes": 1228,
           "checkedValues": 265,
@@ -539,7 +539,7 @@
           }
         },
         "release": {
-          "binSha256": "70037227ace2a9746ddab64be583bb1fcd5be1c48e55ac51ac93f0175917d0a6",
+          "binSha256": "ac990b5a21ce2ecb590049c4f95e4fb50146e9f2a169a2eb9213f332550800e1",
           "flashBytes": 1453,
           "staticRamBytes": 1212,
           "checkedValues": 265,
@@ -568,7 +568,7 @@
       },
       "unit": {
         "debug": {
-          "binSha256": "8b62f1c75b509705d6ca097fa99a399850bf4d752c7d16df783d7407b41e4741",
+          "binSha256": "0ef3075c993a88cdeaa719127ceab74c3bce1fd7668bdd67fd28b626c50eb3e1",
           "flashBytes": 1837,
           "staticRamBytes": 1236,
           "checkedValues": 265,
@@ -597,7 +597,7 @@
           }
         },
         "release": {
-          "binSha256": "3fc0360554d52eaa2328a0c36e63b9052203fbb9118f9db1b063a0e663ee48f6",
+          "binSha256": "a4b18d5977f9f399732e2fe8f3de3588fe7697a8b502f1f3de59a394bb644bf1",
           "flashBytes": 1461,
           "staticRamBytes": 1220,
           "checkedValues": 265,
@@ -628,7 +628,7 @@
     "STM32H743VI": {
       "program": {
         "debug": {
-          "binSha256": "260894226571744284dfb2d59b21cbc7bd330f8836b083accf510c7724ceb92f",
+          "binSha256": "290e4624a50da37d1d31a4148a0116ea4615c361c0f95d5999bf05652aeada20",
           "flashBytes": 1989,
           "staticRamBytes": 1228,
           "checkedValues": 265,
@@ -657,7 +657,7 @@
           }
         },
         "release": {
-          "binSha256": "8b299e22e0d91868e5623801e2196e25f75d99964c08204922e9e7784d9ecf1f",
+          "binSha256": "ce081360d160296d5524d4dd3d1f09dc177971ef9dd6c9a543b71128cecccc0c",
           "flashBytes": 1613,
           "staticRamBytes": 1212,
           "checkedValues": 265,
@@ -686,7 +686,7 @@
       },
       "unit": {
         "debug": {
-          "binSha256": "d674e6a046a50f6e870406b5de2d8887855c7775009fcf7575a796d13f48d07c",
+          "binSha256": "5a8b658ac0409f52d47f831e87411beec361393141cb6d67e2e2462cba24f504",
           "flashBytes": 1997,
           "staticRamBytes": 1236,
           "checkedValues": 265,
@@ -715,7 +715,7 @@
           }
         },
         "release": {
-          "binSha256": "c480e6dc9350a4789eb75ff82bf01c559c8b332d2253ba42e7e6f3e7b528bd32",
+          "binSha256": "15c4fe7b098751301dc7d7922c4921103fd8c73374ebec49c53296ef507075f1",
           "flashBytes": 1621,
           "staticRamBytes": 1220,
           "checkedValues": 265,
@@ -747,7 +747,7 @@
   "legacy": {
     "STM32G030F6": {
       "debug": {
-        "binSha256": "a846183d96bb4c52fcc5641768340076170ca8d6c256402d2a73132c1ca3446d",
+        "binSha256": "970a4ee63de6796ef106d12382f009093700754e09593cf11f44251a9f6b398a",
         "flashBytes": 1925,
         "staticRamBytes": 852,
         "checkedValues": 163,
@@ -805,7 +805,7 @@
         }
       },
       "release": {
-        "binSha256": "09ea285d15350f4e10b3b939ceca9c9075ee6eebf3406ffce76be51ecfd04bae",
+        "binSha256": "d017ba99a5a62e204f3f8fe86b3329064e055a8c22c9f250ee24af3999366f08",
         "flashBytes": 1613,
         "staticRamBytes": 848,
         "checkedValues": 163,
@@ -863,7 +863,7 @@
     },
     "STM32F401CC": {
       "debug": {
-        "binSha256": "cabfca950bcf649e46c2118e9a6e0c7a6bc3dfbe962b0bed391ae05cadc92d08",
+        "binSha256": "246699d5167677fcec13e68d77bd2b004725c3da40e93286e1ff8b4fd322afed",
         "flashBytes": 2041,
         "staticRamBytes": 848,
         "checkedValues": 163,
@@ -921,7 +921,7 @@
         }
       },
       "release": {
-        "binSha256": "8551d21bb95e4209a189be58bf15f623d30db88035264844e17a890955b7ed07",
+        "binSha256": "b0e785bf14d1d7cfd95fce00dff952ae4a5856b27b20c3442e3a648aa880f503",
         "flashBytes": 1485,
         "staticRamBytes": 832,
         "checkedValues": 163,
@@ -979,7 +979,7 @@
     },
     "STM32F401RC": {
       "debug": {
-        "binSha256": "cabfca950bcf649e46c2118e9a6e0c7a6bc3dfbe962b0bed391ae05cadc92d08",
+        "binSha256": "246699d5167677fcec13e68d77bd2b004725c3da40e93286e1ff8b4fd322afed",
         "flashBytes": 2041,
         "staticRamBytes": 848,
         "checkedValues": 163,
@@ -1037,7 +1037,7 @@
         }
       },
       "release": {
-        "binSha256": "8551d21bb95e4209a189be58bf15f623d30db88035264844e17a890955b7ed07",
+        "binSha256": "b0e785bf14d1d7cfd95fce00dff952ae4a5856b27b20c3442e3a648aa880f503",
         "flashBytes": 1485,
         "staticRamBytes": 832,
         "checkedValues": 163,
@@ -1095,7 +1095,7 @@
     },
     "STM32F401RE": {
       "debug": {
-        "binSha256": "e80d39153e9edd9d5b99170c05ad556e2c3d8f358394060b30930421caa914ed",
+        "binSha256": "af619a2fd077782d516a92fa2e3f6247a30be207dd4c10e9cb488d1185fac6e3",
         "flashBytes": 2041,
         "staticRamBytes": 848,
         "checkedValues": 163,
@@ -1153,7 +1153,7 @@
         }
       },
       "release": {
-        "binSha256": "7fec51a2a6e1d121194ad848658ca858901fee9e37ad9b43dd526515de52880e",
+        "binSha256": "4f2d98b9ad7f9eee4fcdf78b11be0a45c525c22b9a3b05756527ec7b16481ace",
         "flashBytes": 1485,
         "staticRamBytes": 832,
         "checkedValues": 163,
@@ -1211,7 +1211,7 @@
     },
     "STM32F767ZI": {
       "debug": {
-        "binSha256": "4db1ed061b7357e151f20a545b5f5dcc95a336f44b46d5adf17ab3caa831c365",
+        "binSha256": "7beeed7df0d4c8eea65b53c5396007f9433404861cc08cd404e29f005412f0e9",
         "flashBytes": 2141,
         "staticRamBytes": 848,
         "checkedValues": 163,
@@ -1269,7 +1269,7 @@
         }
       },
       "release": {
-        "binSha256": "e0e2a218d08d7016069ebb84a5886bd00daa44fb2229ba4163b8a345268adef0",
+        "binSha256": "57f6b9960e355ab214b15258ceac36cd6f1fd79cb4279c062ce36c1304100c76",
         "flashBytes": 1585,
         "staticRamBytes": 832,
         "checkedValues": 163,
@@ -1327,7 +1327,7 @@
     },
     "STM32H743VI": {
       "debug": {
-        "binSha256": "46a2674fc97f8c3cf3d66b1e1e1e951ed6d6a919bc31bc7a3565621a19e502e6",
+        "binSha256": "15320cce0b360db7dcb4a407361ee2e58f6b729f61ff74710526fe9b83d8fdbb",
         "flashBytes": 2301,
         "staticRamBytes": 848,
         "checkedValues": 163,
@@ -1385,7 +1385,7 @@
         }
       },
       "release": {
-        "binSha256": "73744e1e41542695f842019d71f2d0af6ba07e6e2b7438c0b93c120c927b3cb5",
+        "binSha256": "f4db96c4d291a82869cd255b1e20155016e9c0649259cbd7f72b46d6d86c3ae3",
         "flashBytes": 1745,
         "staticRamBytes": 832,
         "checkedValues": 163,

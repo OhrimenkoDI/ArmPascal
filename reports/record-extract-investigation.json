@@ -1,0 +1,990 @@
+{
+  "status": "investigation complete; mismatches recorded",
+  "createdUtc": "2026-12-07T22:03:20.680111+00:00",
+  "hardwareTested": false,
+  "compilerSha256": "f339dcad7086a6f33da420d60f6f1d938cdbeabe9837bfaddf64290281112ff4",
+  "expected": [
+    4386,
+    13124,
+    21862,
+    30600,
+    1,
+    1,
+    4386,
+    13124,
+    21862,
+    30600,
+    13124,
+    30600,
+    18,
+    52,
+    86,
+    120,
+    52,
+    86,
+    120,
+    1,
+    1,
+    1,
+    52,
+    86,
+    120,
+    8,
+    4
+  ],
+  "sourceSha256": "0430e8cfe62bc3d88dfa804757b025bfaae083c0b1bd3c1d2c425138a02fc06f",
+  "images": [
+    {
+      "target": "STM32G030F6",
+      "mode": "debug",
+      "extraOptions": [],
+      "imageSha256": "bff842fed41c6dbdb60e608c598a586e3bf27bfbce61426efec814b15f84577e",
+      "actual": [
+        4386,
+        13124,
+        21862,
+        30600,
+        1,
+        1,
+        4386,
+        13124,
+        21862,
+        30600,
+        13124,
+        30600,
+        18,
+        52,
+        86,
+        120,
+        52,
+        86,
+        120,
+        1,
+        1,
+        1,
+        52,
+        86,
+        120,
+        8,
+        4
+      ],
+      "matchesExpected": true,
+      "mismatches": [],
+      "flashBytes": 1729,
+      "staticRamBytes": 248,
+      "execution": {
+        "executedInstructions": 1815,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 252,
+          "write4": 58,
+          "read4": 19,
+          "write2": 6,
+          "read2": 26,
+          "read1": 32
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 124
+      }
+    },
+    {
+      "target": "STM32G030F6",
+      "mode": "release",
+      "extraOptions": [],
+      "imageSha256": "1627c5cbcded7d1852ff0fad7dcdbbc5f84d55700bd2f7b5c2f9b3167a4ea5fa",
+      "actual": [
+        4386,
+        13124,
+        21862,
+        30600,
+        1,
+        1,
+        4386,
+        13124,
+        21862,
+        30600,
+        13124,
+        30600,
+        18,
+        52,
+        86,
+        120,
+        52,
+        86,
+        120,
+        1,
+        1,
+        1,
+        52,
+        86,
+        120,
+        8,
+        4
+      ],
+      "matchesExpected": true,
+      "mismatches": [],
+      "flashBytes": 1741,
+      "staticRamBytes": 248,
+      "execution": {
+        "executedInstructions": 1817,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 249,
+          "write4": 47,
+          "read4": 15,
+          "write2": 4,
+          "read2": 16,
+          "read1": 16
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 124
+      }
+    },
+    {
+      "target": "STM32G030F6",
+      "mode": "nopeephole",
+      "extraOptions": [
+        "-OoNOPEEPHOLE"
+      ],
+      "imageSha256": "eaa43b565884820b71b81d1002220f7e7194343e99594324fbdabe1a2838d336",
+      "actual": [
+        4386,
+        13124,
+        21862,
+        30600,
+        1,
+        1,
+        4386,
+        13124,
+        21862,
+        30600,
+        13124,
+        30600,
+        18,
+        52,
+        86,
+        120,
+        52,
+        86,
+        120,
+        1,
+        1,
+        1,
+        52,
+        86,
+        120,
+        8,
+        4
+      ],
+      "matchesExpected": true,
+      "mismatches": [],
+      "flashBytes": 1773,
+      "staticRamBytes": 248,
+      "execution": {
+        "executedInstructions": 1832,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 249,
+          "write4": 47,
+          "read4": 15,
+          "write2": 4,
+          "read2": 16,
+          "read1": 16
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 124
+      }
+    },
+    {
+      "target": "STM32G030F6",
+      "mode": "noregvar",
+      "extraOptions": [
+        "-OoNOREGVAR"
+      ],
+      "imageSha256": "898509c7c88803f1243a345526bf85016c3a9a07f8489e2ed967195b3b0ee58b",
+      "actual": [
+        4386,
+        13124,
+        21862,
+        30600,
+        1,
+        1,
+        4386,
+        13124,
+        21862,
+        30600,
+        13124,
+        30600,
+        18,
+        52,
+        86,
+        120,
+        52,
+        86,
+        120,
+        1,
+        1,
+        1,
+        52,
+        86,
+        120,
+        8,
+        4
+      ],
+      "matchesExpected": true,
+      "mismatches": [],
+      "flashBytes": 1717,
+      "staticRamBytes": 248,
+      "execution": {
+        "executedInstructions": 1810,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 252,
+          "write4": 58,
+          "read4": 18,
+          "write2": 6,
+          "read2": 26,
+          "read1": 32
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 124
+      }
+    },
+    {
+      "target": "STM32G030F6",
+      "mode": "level1",
+      "extraOptions": [
+        "-O1"
+      ],
+      "imageSha256": "1627c5cbcded7d1852ff0fad7dcdbbc5f84d55700bd2f7b5c2f9b3167a4ea5fa",
+      "actual": [
+        4386,
+        13124,
+        21862,
+        30600,
+        1,
+        1,
+        4386,
+        13124,
+        21862,
+        30600,
+        13124,
+        30600,
+        18,
+        52,
+        86,
+        120,
+        52,
+        86,
+        120,
+        1,
+        1,
+        1,
+        52,
+        86,
+        120,
+        8,
+        4
+      ],
+      "matchesExpected": true,
+      "mismatches": [],
+      "flashBytes": 1741,
+      "staticRamBytes": 248,
+      "execution": {
+        "executedInstructions": 1817,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 249,
+          "write4": 47,
+          "read4": 15,
+          "write2": 4,
+          "read2": 16,
+          "read1": 16
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 124
+      }
+    },
+    {
+      "target": "STM32F401CC",
+      "mode": "debug",
+      "extraOptions": [],
+      "imageSha256": "7174f6e4f8b7eddc8d0ad0e5db796abcd570ffc46b4488a526c8c632cb2388a2",
+      "actual": [
+        4386,
+        13124,
+        21862,
+        30600,
+        1,
+        1,
+        4386,
+        13124,
+        21862,
+        30600,
+        13124,
+        30600,
+        18,
+        52,
+        86,
+        120,
+        52,
+        86,
+        120,
+        1,
+        1,
+        1,
+        52,
+        86,
+        120,
+        8,
+        4
+      ],
+      "matchesExpected": true,
+      "mismatches": [],
+      "flashBytes": 1861,
+      "staticRamBytes": 244,
+      "execution": {
+        "executedInstructions": 1725,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 248,
+          "write4": 68,
+          "read4": 28,
+          "write2": 6,
+          "read2": 26,
+          "read1": 32
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 116
+      }
+    },
+    {
+      "target": "STM32F401CC",
+      "mode": "release",
+      "extraOptions": [],
+      "imageSha256": "0f47a39c9de576d418bc866432e89548ab4f5282e4700535abba81c21d3dbaf0",
+      "actual": [
+        4386,
+        4386,
+        21862,
+        21862,
+        0,
+        0,
+        4386,
+        13124,
+        21862,
+        30600,
+        4386,
+        21862,
+        18,
+        52,
+        86,
+        120,
+        52,
+        86,
+        120,
+        1,
+        1,
+        1,
+        52,
+        86,
+        120,
+        8,
+        4
+      ],
+      "matchesExpected": false,
+      "mismatches": [
+        [
+          1,
+          4386,
+          13124
+        ],
+        [
+          3,
+          21862,
+          30600
+        ],
+        [
+          4,
+          0,
+          1
+        ],
+        [
+          5,
+          0,
+          1
+        ],
+        [
+          10,
+          4386,
+          13124
+        ],
+        [
+          11,
+          21862,
+          30600
+        ]
+      ],
+      "flashBytes": 1401,
+      "staticRamBytes": 232,
+      "execution": {
+        "executedInstructions": 1583,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 233,
+          "write4": 38,
+          "read4": 8,
+          "write2": 4,
+          "read2": 16,
+          "read1": 16
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 24
+      }
+    },
+    {
+      "target": "STM32F401CC",
+      "mode": "nopeephole",
+      "extraOptions": [
+        "-OoNOPEEPHOLE"
+      ],
+      "imageSha256": "edac079f6844f18443c209db61b5f3e71e9fe4aff12055f7d3e7c6758a7e0d2d",
+      "actual": [
+        4386,
+        13124,
+        21862,
+        30600,
+        1,
+        1,
+        4386,
+        13124,
+        21862,
+        30600,
+        13124,
+        30600,
+        18,
+        52,
+        86,
+        120,
+        52,
+        86,
+        120,
+        1,
+        1,
+        1,
+        52,
+        86,
+        120,
+        8,
+        4
+      ],
+      "matchesExpected": true,
+      "mismatches": [],
+      "flashBytes": 1781,
+      "staticRamBytes": 244,
+      "execution": {
+        "executedInstructions": 1708,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 245,
+          "write4": 40,
+          "read4": 8,
+          "write2": 4,
+          "read2": 16,
+          "read1": 16
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 24
+      }
+    },
+    {
+      "target": "STM32F401CC",
+      "mode": "noregvar",
+      "extraOptions": [
+        "-OoNOREGVAR"
+      ],
+      "imageSha256": "57a66e4bc711a68e6077fab23dbdbaa85a009d3a6e65dfc47395929b197a66e3",
+      "actual": [
+        4386,
+        13124,
+        21862,
+        30600,
+        1,
+        1,
+        4386,
+        13124,
+        21862,
+        30600,
+        13124,
+        30600,
+        18,
+        52,
+        86,
+        120,
+        52,
+        86,
+        120,
+        1,
+        1,
+        1,
+        52,
+        86,
+        120,
+        8,
+        4
+      ],
+      "matchesExpected": true,
+      "mismatches": [],
+      "flashBytes": 1517,
+      "staticRamBytes": 232,
+      "execution": {
+        "executedInstructions": 1629,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 236,
+          "write4": 51,
+          "read4": 11,
+          "write2": 6,
+          "read2": 26,
+          "read1": 32
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 24
+      }
+    },
+    {
+      "target": "STM32F401CC",
+      "mode": "level1",
+      "extraOptions": [
+        "-O1"
+      ],
+      "imageSha256": "0f47a39c9de576d418bc866432e89548ab4f5282e4700535abba81c21d3dbaf0",
+      "actual": [
+        4386,
+        4386,
+        21862,
+        21862,
+        0,
+        0,
+        4386,
+        13124,
+        21862,
+        30600,
+        4386,
+        21862,
+        18,
+        52,
+        86,
+        120,
+        52,
+        86,
+        120,
+        1,
+        1,
+        1,
+        52,
+        86,
+        120,
+        8,
+        4
+      ],
+      "matchesExpected": false,
+      "mismatches": [
+        [
+          1,
+          4386,
+          13124
+        ],
+        [
+          3,
+          21862,
+          30600
+        ],
+        [
+          4,
+          0,
+          1
+        ],
+        [
+          5,
+          0,
+          1
+        ],
+        [
+          10,
+          4386,
+          13124
+        ],
+        [
+          11,
+          21862,
+          30600
+        ]
+      ],
+      "flashBytes": 1401,
+      "staticRamBytes": 232,
+      "execution": {
+        "executedInstructions": 1583,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 233,
+          "write4": 38,
+          "read4": 8,
+          "write2": 4,
+          "read2": 16,
+          "read1": 16
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 24
+      }
+    },
+    {
+      "target": "STM32H743VI",
+      "mode": "debug",
+      "extraOptions": [],
+      "imageSha256": "78d6f3bcee023e3ccf9d05a4e76d1abe5b0c4df27fe0f1edd14096ad8153db4e",
+      "actual": [
+        4386,
+        13124,
+        21862,
+        30600,
+        1,
+        1,
+        4386,
+        13124,
+        21862,
+        30600,
+        13124,
+        30600,
+        18,
+        52,
+        86,
+        120,
+        52,
+        86,
+        120,
+        1,
+        1,
+        1,
+        52,
+        86,
+        120,
+        8,
+        4
+      ],
+      "matchesExpected": true,
+      "mismatches": [],
+      "flashBytes": 2121,
+      "staticRamBytes": 244,
+      "execution": {
+        "executedInstructions": 1725,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 248,
+          "write4": 68,
+          "read4": 28,
+          "write2": 6,
+          "read2": 26,
+          "read1": 32
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 116
+      }
+    },
+    {
+      "target": "STM32H743VI",
+      "mode": "release",
+      "extraOptions": [],
+      "imageSha256": "51ba034fecabbd9d62e7e5936f8a885545301d63208f903343f21ca01465e2d7",
+      "actual": [
+        4386,
+        4386,
+        21862,
+        21862,
+        0,
+        0,
+        4386,
+        13124,
+        21862,
+        30600,
+        4386,
+        21862,
+        18,
+        52,
+        86,
+        120,
+        52,
+        86,
+        120,
+        1,
+        1,
+        1,
+        52,
+        86,
+        120,
+        8,
+        4
+      ],
+      "matchesExpected": false,
+      "mismatches": [
+        [
+          1,
+          4386,
+          13124
+        ],
+        [
+          3,
+          21862,
+          30600
+        ],
+        [
+          4,
+          0,
+          1
+        ],
+        [
+          5,
+          0,
+          1
+        ],
+        [
+          10,
+          4386,
+          13124
+        ],
+        [
+          11,
+          21862,
+          30600
+        ]
+      ],
+      "flashBytes": 1661,
+      "staticRamBytes": 232,
+      "execution": {
+        "executedInstructions": 1583,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 233,
+          "write4": 38,
+          "read4": 8,
+          "write2": 4,
+          "read2": 16,
+          "read1": 16
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 24
+      }
+    },
+    {
+      "target": "STM32H743VI",
+      "mode": "nopeephole",
+      "extraOptions": [
+        "-OoNOPEEPHOLE"
+      ],
+      "imageSha256": "31513c08211dcdd5f1a61e4bece165da7be051f98fbdd275a6b77acd8add70a8",
+      "actual": [
+        4386,
+        13124,
+        21862,
+        30600,
+        1,
+        1,
+        4386,
+        13124,
+        21862,
+        30600,
+        13124,
+        30600,
+        18,
+        52,
+        86,
+        120,
+        52,
+        86,
+        120,
+        1,
+        1,
+        1,
+        52,
+        86,
+        120,
+        8,
+        4
+      ],
+      "matchesExpected": true,
+      "mismatches": [],
+      "flashBytes": 2041,
+      "staticRamBytes": 244,
+      "execution": {
+        "executedInstructions": 1708,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 245,
+          "write4": 40,
+          "read4": 8,
+          "write2": 4,
+          "read2": 16,
+          "read1": 16
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 24
+      }
+    },
+    {
+      "target": "STM32H743VI",
+      "mode": "noregvar",
+      "extraOptions": [
+        "-OoNOREGVAR"
+      ],
+      "imageSha256": "3d32a5d88daba1e8b1f2ba32551e84962d2da7c832b8d99de5ccadbf4093629c",
+      "actual": [
+        4386,
+        13124,
+        21862,
+        30600,
+        1,
+        1,
+        4386,
+        13124,
+        21862,
+        30600,
+        13124,
+        30600,
+        18,
+        52,
+        86,
+        120,
+        52,
+        86,
+        120,
+        1,
+        1,
+        1,
+        52,
+        86,
+        120,
+        8,
+        4
+      ],
+      "matchesExpected": true,
+      "mismatches": [],
+      "flashBytes": 1777,
+      "staticRamBytes": 232,
+      "execution": {
+        "executedInstructions": 1629,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 236,
+          "write4": 51,
+          "read4": 11,
+          "write2": 6,
+          "read2": 26,
+          "read1": 32
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 24
+      }
+    },
+    {
+      "target": "STM32H743VI",
+      "mode": "level1",
+      "extraOptions": [
+        "-O1"
+      ],
+      "imageSha256": "51ba034fecabbd9d62e7e5936f8a885545301d63208f903343f21ca01465e2d7",
+      "actual": [
+        4386,
+        4386,
+        21862,
+        21862,
+        0,
+        0,
+        4386,
+        13124,
+        21862,
+        30600,
+        4386,
+        21862,
+        18,
+        52,
+        86,
+        120,
+        52,
+        86,
+        120,
+        1,
+        1,
+        1,
+        52,
+        86,
+        120,
+        8,
+        4
+      ],
+      "matchesExpected": false,
+      "mismatches": [
+        [
+          1,
+          4386,
+          13124
+        ],
+        [
+          3,
+          21862,
+          30600
+        ],
+        [
+          4,
+          0,
+          1
+        ],
+        [
+          5,
+          0,
+          1
+        ],
+        [
+          10,
+          4386,
+          13124
+        ],
+        [
+          11,
+          21862,
+          30600
+        ]
+      ],
+      "flashBytes": 1661,
+      "staticRamBytes": 232,
+      "execution": {
+        "executedInstructions": 1583,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 233,
+          "write4": 38,
+          "read4": 8,
+          "write2": 4,
+          "read2": 16,
+          "read1": 16
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 24
+      }
+    }
+  ]
+}

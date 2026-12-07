@@ -11,7 +11,7 @@
     "upstreamArmTests": "passed",
     "upstreamArmTestCount": 33
   },
-  "fpcSha256": "f339dcad7086a6f33da420d60f6f1d938cdbeabe9837bfaddf64290281112ff4",
+  "fpcSha256": "400e8a169773aa86a4326c5996ffcbb0feaaab6e1d71675ba6cdf5a22643cd0f",
   "bitBandModelSource": "https://www.st.com/web/en/resource/technical/document/reference_manual/DM00096844.pdf#page=40",
   "scope": "Native and fixture-specific explicit FPC ports; not automatic sbit support. Explicit M4 SRAM/peripheral bit-band alias model. GPIO input alternates per bus read; no peripheral, concurrency or electrical validation. Instructions/stack include startup and observation code; not cycles or board time.",
   "sourceHashes": {
@@ -40,7 +40,7 @@
           "Uses\\ST M0\\__Lib_MathDouble.emcl": "552b9dd7d227c669152d80284b4f7ba8fc560e16fb703628ccb8a2c61bdcb21b",
           "Uses\\ST M0\\__Lib_Delays.emcl": "d6e49b832f757143853badf502a0421777b9d51ba01226c8ebafc929d5d6b6a1",
           "Uses\\ST M0\\__Lib_System_G0xx.emcl": "24a9fb7593ca0a5222e3fdf2ebf37ddf83ed63e95dcd717225398798da2b3076",
-          "Uses\\ST M0\\__Lib_GPIO_G0xx_Defs.emcl": "45e05ea88ebee219cc490edfa0c6d41d5521bb9455325a1e5272e43f291413a4",
+          "Uses\\ST M0\\__Lib_GPIO_G0xx_Defs.emcl": "8d8dd013001fcc24fb068cc4c9881e32860befcf795a933760e0353934813a76",
           "Uses\\ST M0\\__Lib_GPIO_G0xx.emcl": "877f9b637e69acf49a1c92f890d9f94711df9e51959a826e51eeafd547dd5131",
           "Uses\\ST M0\\__Lib_Conversions.emcl": "0b0b3fd44944551c54647e5eddbfc88dbe777a9dc2567018d02592616f094d63"
         },
@@ -1127,7 +1127,7 @@
           "Uses\\ST M0\\__Lib_MathDouble.emcl": "552b9dd7d227c669152d80284b4f7ba8fc560e16fb703628ccb8a2c61bdcb21b",
           "Uses\\ST M0\\__Lib_Delays.emcl": "529de661da89a920adaad6d73d6611d48a7a7de41f43ba006bcb67f815904f6b",
           "Uses\\ST M0\\__Lib_System_G0xx.emcl": "24a9fb7593ca0a5222e3fdf2ebf37ddf83ed63e95dcd717225398798da2b3076",
-          "Uses\\ST M0\\__Lib_GPIO_G0xx_Defs.emcl": "f343b40de3750fa0f65536f450792726f4e76166d836542160e2df95231333e9",
+          "Uses\\ST M0\\__Lib_GPIO_G0xx_Defs.emcl": "943bb9a3de9ff258250635e2afbc8e5737b985c0912bec64fffd9e3a1dd05f3d",
           "Uses\\ST M0\\__Lib_GPIO_G0xx.emcl": "877f9b637e69acf49a1c92f890d9f94711df9e51959a826e51eeafd547dd5131",
           "Uses\\ST M0\\__Lib_Conversions.emcl": "0b0b3fd44944551c54647e5eddbfc88dbe777a9dc2567018d02592616f094d63"
         },
@@ -2207,7 +2207,7 @@
       "explicitPort": {
         "sourceSha256": "fe6ca153e54367b269769133d18d0ea09a3f5a610fe3d85a385d3ef7d4115b48",
         "debug": {
-          "binSha256": "32783e8fe708e953853a4e9d98c1f24a1da1f25f18d8b4afd4fe4802a30aa9d7",
+          "binSha256": "20eabd893af6ec0fa17f33ef5ff03f8f52ffd87618f66d5e0d2f251eb3a13d7a",
           "flashBytes": 2009,
           "staticRamBytes": 324,
           "execution": {
@@ -3282,7 +3282,7 @@
           }
         },
         "release": {
-          "binSha256": "058d6ba961571b4b97e739523ab685cabeee08fedd3aee3680dec898b85cab9b",
+          "binSha256": "2ac4a6614871b582b7ba7929e0169fd0a187dac05c79793f1c6738afed9dca07",
           "flashBytes": 1729,
           "staticRamBytes": 312,
           "execution": {
@@ -4363,7 +4363,7 @@
         "fpcValue": 4294967295,
         "note": "ARMv6-M NOT Byte widening control. Explicit port masks to 8 bits; production adapter unchanged.",
         "debug": {
-          "binSha256": "ee82a175d3cb113ef04fbebcf28a6e1f299bbfb9aed621597143063389d0603d",
+          "binSha256": "f9553d4579d3b0a8a527a1b8c94de708866bc134cc4f316e00b2bf85c0fb2cfc",
           "execution": {
             "instructions": 3377,
             "observedStackBytes": 128
@@ -5436,7 +5436,7 @@
           }
         },
         "release": {
-          "binSha256": "49863b4f4ef439eafc6b8a8f0221916ffe148dfa5c0b9806ee88ffdd4dfb4bb8",
+          "binSha256": "346c6a938e19d3f14b6408d79ede6d2b659fba011f0cea26b1cc9d43ffceec94",
           "execution": {
             "instructions": 2990,
             "observedStackBytes": 132
@@ -6521,7 +6521,7 @@
           "Uses\\ST M4\\__Lib_MathDouble.emcl": "037a11d7ccb450eadca79beca77b1b4b9cf8899a88d160a9d6722ec368142619",
           "Uses\\ST M4\\__Lib_Delays.emcl": "e61d22e294f8e1a028ee8e90329ee0b9e9cca99a41909175fe3b2d1bc47b8ee4",
           "Uses\\ST M4\\__Lib_System_4XX.emcl": "7ec3c160a1c57dc3dd136eeb1b12e11080def7b0af985ed2ac433a96d4556b22",
-          "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "30c15801064522c47c1f2f1e00a00906091670b2f5be3792cedb92f89f28f986",
+          "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "59c218312b55945d0331a110c783b142f3b057feeb6ade9efafbb208ef29a915",
           "Uses\\ST M4\\__Lib_GPIO_32F4x1.emcl": "97df502f9b7250335dab2b545d9377238430292015fd9987f6e3bf60f08cdd66",
           "Uses\\ST M4\\__Lib_Conversions.emcl": "0aa2dd63016b128bd9ef2ec673e926cbe2cd29477a6b6a372a53e996af5d1e53"
         },
@@ -7377,7 +7377,7 @@
           "Uses\\ST M4\\__Lib_MathDouble.emcl": "037a11d7ccb450eadca79beca77b1b4b9cf8899a88d160a9d6722ec368142619",
           "Uses\\ST M4\\__Lib_Delays.emcl": "d4def85cceb839049dfe240b2449f666ed0eec86cc822e9ce754189912ce4c38",
           "Uses\\ST M4\\__Lib_System_4XX.emcl": "7ec3c160a1c57dc3dd136eeb1b12e11080def7b0af985ed2ac433a96d4556b22",
-          "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "07d8cbb078a819e5a25862768ff9fa286f16bf85812367b01cae480abcc47437",
+          "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "baaa8dcab7c251a7ddbf553a6988a005809c32298f22ae21b1ea754a26722050",
           "Uses\\ST M4\\__Lib_GPIO_32F4x1.emcl": "97df502f9b7250335dab2b545d9377238430292015fd9987f6e3bf60f08cdd66",
           "Uses\\ST M4\\__Lib_Conversions.emcl": "0aa2dd63016b128bd9ef2ec673e926cbe2cd29477a6b6a372a53e996af5d1e53"
         },
@@ -8226,7 +8226,7 @@
       "explicitPort": {
         "sourceSha256": "b916c8fbff696ba6a46f794f119aff5650d41462260f0fc63a18e33656c3886a",
         "debug": {
-          "binSha256": "386cb00ad7fb8b23d579941b12fa2af3c52d3fda8049c8164f3436c0d3118d6f",
+          "binSha256": "b592ce4c67692deaf2eafa4ec0490ba0dea41129f49a3e607e3ea8c8847b870c",
           "flashBytes": 2065,
           "staticRamBytes": 320,
           "execution": {
@@ -9070,7 +9070,7 @@
           }
         },
         "release": {
-          "binSha256": "b219125aa448ac2505b00d4a7cea28bfcd28ffd1748f428de5b7a89678a475ed",
+          "binSha256": "86230a999862265adae67d04da136bd6c2fa1064e4d83bac8d40cc404e92cb91",
           "flashBytes": 1501,
           "staticRamBytes": 296,
           "execution": {
@@ -9920,7 +9920,7 @@
         "fpcValue": 255,
         "note": "ARMv6-M NOT Byte widening control. Explicit port masks to 8 bits; production adapter unchanged.",
         "debug": {
-          "binSha256": "3fd368ceb7aaf4bd6f42f2b1f6cd6302e57e4f0f7fd88e4e158e982965a4664a",
+          "binSha256": "59768fa220d87fb59129ffc9ba4003275cade5518cfc42f14a3e74522a819dca",
           "execution": {
             "instructions": 3002,
             "observedStackBytes": 112
@@ -10762,7 +10762,7 @@
           }
         },
         "release": {
-          "binSha256": "fa5f0ee3e5ce226427f11428f90613d4c7b1923b5dc955051394bec4af0598e9",
+          "binSha256": "55a2d4ae7ddb5dd7154a41d8b294ab1576c71a1eba2818487bf014b839bb198e",
           "execution": {
             "instructions": 2443,
             "observedStackBytes": 32
@@ -11616,7 +11616,7 @@
           "Uses\\ST M4\\__Lib_MathDouble.emcl": "037a11d7ccb450eadca79beca77b1b4b9cf8899a88d160a9d6722ec368142619",
           "Uses\\ST M4\\__Lib_Delays.emcl": "5dbc84da2de0010046d84877d572e29c4c7f881505564bc88e26a4e67acf428c",
           "Uses\\ST M4\\__Lib_System_4XX.emcl": "7ec3c160a1c57dc3dd136eeb1b12e11080def7b0af985ed2ac433a96d4556b22",
-          "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "8f0ab38107e8a6eac91eb831d294c58c16359063057ab2c9799671304b06364b",
+          "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "21ccb098907dd04fa3b271be48def5c73594233c6ac977e8cfab1900104c8fea",
           "Uses\\ST M4\\__Lib_GPIO_32F4x1.emcl": "97df502f9b7250335dab2b545d9377238430292015fd9987f6e3bf60f08cdd66",
           "Uses\\ST M4\\__Lib_Conversions.emcl": "0aa2dd63016b128bd9ef2ec673e926cbe2cd29477a6b6a372a53e996af5d1e53"
         },
@@ -13321,7 +13321,7 @@
       "explicitPort": {
         "sourceSha256": "b916c8fbff696ba6a46f794f119aff5650d41462260f0fc63a18e33656c3886a",
         "debug": {
-          "binSha256": "386cb00ad7fb8b23d579941b12fa2af3c52d3fda8049c8164f3436c0d3118d6f",
+          "binSha256": "b592ce4c67692deaf2eafa4ec0490ba0dea41129f49a3e607e3ea8c8847b870c",
           "flashBytes": 2065,
           "staticRamBytes": 320,
           "execution": {
@@ -14165,7 +14165,7 @@
           }
         },
         "release": {
-          "binSha256": "b219125aa448ac2505b00d4a7cea28bfcd28ffd1748f428de5b7a89678a475ed",
+          "binSha256": "86230a999862265adae67d04da136bd6c2fa1064e4d83bac8d40cc404e92cb91",
           "flashBytes": 1501,
           "staticRamBytes": 296,
           "execution": {
@@ -15015,7 +15015,7 @@
         "fpcValue": 255,
         "note": "ARMv6-M NOT Byte widening control. Explicit port masks to 8 bits; production adapter unchanged.",
         "debug": {
-          "binSha256": "3fd368ceb7aaf4bd6f42f2b1f6cd6302e57e4f0f7fd88e4e158e982965a4664a",
+          "binSha256": "59768fa220d87fb59129ffc9ba4003275cade5518cfc42f14a3e74522a819dca",
           "execution": {
             "instructions": 3002,
             "observedStackBytes": 112
@@ -15857,7 +15857,7 @@
           }
         },
         "release": {
-          "binSha256": "fa5f0ee3e5ce226427f11428f90613d4c7b1923b5dc955051394bec4af0598e9",
+          "binSha256": "55a2d4ae7ddb5dd7154a41d8b294ab1576c71a1eba2818487bf014b839bb198e",
           "execution": {
             "instructions": 2443,
             "observedStackBytes": 32
@@ -16711,7 +16711,7 @@
           "Uses\\ST M4\\__Lib_MathDouble.emcl": "037a11d7ccb450eadca79beca77b1b4b9cf8899a88d160a9d6722ec368142619",
           "Uses\\ST M4\\__Lib_Delays.emcl": "2af6e17508f21ca16a9f61a0bc846f23995f87183aa30c952b192900f288bd76",
           "Uses\\ST M4\\__Lib_System_4XX.emcl": "7ec3c160a1c57dc3dd136eeb1b12e11080def7b0af985ed2ac433a96d4556b22",
-          "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "a8394cfe10eb26b3d493c386472a81e7a19852d0cb2b6b926f69721648808a5b",
+          "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "f18d39a4915427d9e478e003a4d11aff19ef972ed341f9270fee3727d38683ef",
           "Uses\\ST M4\\__Lib_GPIO_32F4x1.emcl": "97df502f9b7250335dab2b545d9377238430292015fd9987f6e3bf60f08cdd66",
           "Uses\\ST M4\\__Lib_Conversions.emcl": "0aa2dd63016b128bd9ef2ec673e926cbe2cd29477a6b6a372a53e996af5d1e53"
         },
@@ -17567,7 +17567,7 @@
           "Uses\\ST M4\\__Lib_MathDouble.emcl": "037a11d7ccb450eadca79beca77b1b4b9cf8899a88d160a9d6722ec368142619",
           "Uses\\ST M4\\__Lib_Delays.emcl": "5b1ebb9000bcec4336ab4946a5b5adbad359836258da59163974a538ace64f40",
           "Uses\\ST M4\\__Lib_System_4XX.emcl": "7ec3c160a1c57dc3dd136eeb1b12e11080def7b0af985ed2ac433a96d4556b22",
-          "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "fa6051ea5b3cfea7eaf700c032ea1ba7e31f8be0b90ec6dd1b9a917a08751880",
+          "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "a8e736ec342e7eca43936029ee1af11d62fb9a6cb146b49da5298f5bc679fbc3",
           "Uses\\ST M4\\__Lib_GPIO_32F4x1.emcl": "97df502f9b7250335dab2b545d9377238430292015fd9987f6e3bf60f08cdd66",
           "Uses\\ST M4\\__Lib_Conversions.emcl": "0aa2dd63016b128bd9ef2ec673e926cbe2cd29477a6b6a372a53e996af5d1e53"
         },
@@ -18416,7 +18416,7 @@
       "explicitPort": {
         "sourceSha256": "b916c8fbff696ba6a46f794f119aff5650d41462260f0fc63a18e33656c3886a",
         "debug": {
-          "binSha256": "a0a0fbe1b211d3e49f77631796477c576b52e782e9c2dee8f33643d27b92fe57",
+          "binSha256": "d9b86eeb76d4baa0075735c864910026a67a1656cce66c45be52246add4283a1",
           "flashBytes": 2065,
           "staticRamBytes": 320,
           "execution": {
@@ -19260,7 +19260,7 @@
           }
         },
         "release": {
-          "binSha256": "a575d03b2f3e589ecfd28f53ba43ea27055507ac4bff469b1725c5fb98db5985",
+          "binSha256": "f1400b6d99b5c4c0b82a4a21fa16f6a63aca0a841e4796fc2d176683c8817670",
           "flashBytes": 1501,
           "staticRamBytes": 296,
           "execution": {
@@ -20110,7 +20110,7 @@
         "fpcValue": 255,
         "note": "ARMv6-M NOT Byte widening control. Explicit port masks to 8 bits; production adapter unchanged.",
         "debug": {
-          "binSha256": "3d6c8b5b4e92a414b5ee1224e584636d58b3cbeafd577e2b977e726a1d37a7ec",
+          "binSha256": "0125e9bf9d874507d9f6278f311a9bd2135055013fba3452c3efc7d09da389ec",
           "execution": {
             "instructions": 3002,
             "observedStackBytes": 112
@@ -20952,7 +20952,7 @@
           }
         },
         "release": {
-          "binSha256": "3ddf89fcb7dd2217b438f091bcbdbfa57c28403c8016abf8d7bba20631ac82f5",
+          "binSha256": "b2a87e64af37cb288af6f9f248f59e000d21ed00adab4df59ee0f4e4ab0af7b9",
           "execution": {
             "instructions": 2443,
             "observedStackBytes": 32
@@ -21806,7 +21806,7 @@
           "Uses\\ST M7\\__Lib_MathDouble.emcl": "fcdd5d8c866647b92161ee22dcd31ecf251675aff23c0facd13219674aae5671",
           "Uses\\ST M7\\__Lib_Delays.emcl": "208a367b3cc74857f3b2c2208ebd5835b1dd7124c87792cc056cc49874cfff35",
           "Uses\\ST M7\\__Lib_System_F7xx.emcl": "38dbb7d66bfbfbc061630aaf56d01dfb7d5b423ea2765283fd73bf385e1abe3a",
-          "Uses\\ST M7\\__Lib_GPIO_32F76x_77x_Defs.emcl": "ccf09333017e97fb813fd166c9256be5ad365c1a4c4439b3ff4ed06a8ca3658d",
+          "Uses\\ST M7\\__Lib_GPIO_32F76x_77x_Defs.emcl": "e21ade1fc450eb92c0714cc5a8fc564c3503241bbbf9982f149a15fc4597a828",
           "Uses\\ST M7\\__Lib_GPIO_32F7xx.emcl": "3ea3d70620a21288aa1870630298e983633a93ce9ccd6730d75e061593eb2069",
           "Uses\\ST M7\\__Lib_Conversions.emcl": "73d19170ca64623d2c06db54a01920cd546687add79da5e49b3594ba87759269"
         },
@@ -22893,7 +22893,7 @@
           "Uses\\ST M7\\__Lib_MathDouble.emcl": "fcdd5d8c866647b92161ee22dcd31ecf251675aff23c0facd13219674aae5671",
           "Uses\\ST M7\\__Lib_Delays.emcl": "be1acf7dd50172572d5010acca7f65f8962a13a961b20ad567fe79de57b53905",
           "Uses\\ST M7\\__Lib_System_F7xx.emcl": "38dbb7d66bfbfbc061630aaf56d01dfb7d5b423ea2765283fd73bf385e1abe3a",
-          "Uses\\ST M7\\__Lib_GPIO_32F76x_77x_Defs.emcl": "880082f72e204cd094f28174595142d9118819336321cc6493599b2b166c4f2c",
+          "Uses\\ST M7\\__Lib_GPIO_32F76x_77x_Defs.emcl": "1a53253bce32e773ccc0a8ebe1c5082f0525106ae64a50972d98e2a5beda0b8e",
           "Uses\\ST M7\\__Lib_GPIO_32F7xx.emcl": "3ea3d70620a21288aa1870630298e983633a93ce9ccd6730d75e061593eb2069",
           "Uses\\ST M7\\__Lib_Conversions.emcl": "73d19170ca64623d2c06db54a01920cd546687add79da5e49b3594ba87759269"
         },
@@ -23973,7 +23973,7 @@
       "explicitPort": {
         "sourceSha256": "0cbe5c1b325ee24b3c314e053ed7abfd6940934fc13f15cb9ee1289a9ef9d681",
         "debug": {
-          "binSha256": "7b8ce036751b380510d0c5d1e86abd166e752658ff010b50a4d5dcc8594c8d98",
+          "binSha256": "0db8bc04504bd62767f27e27fe649ce44ba2720bac04d48ce8effc06741d40bb",
           "flashBytes": 2209,
           "staticRamBytes": 320,
           "execution": {
@@ -25048,7 +25048,7 @@
           }
         },
         "release": {
-          "binSha256": "523af4ed0f07515c558cc201628cd2285624da6df6791528833617a1e86ecd78",
+          "binSha256": "9eaa7db77972d9522bc43af5f0431bceeee444938e71fe67f9cf0965c35eef7f",
           "flashBytes": 1629,
           "staticRamBytes": 296,
           "execution": {
@@ -26129,7 +26129,7 @@
         "fpcValue": 255,
         "note": "ARMv6-M NOT Byte widening control. Explicit port masks to 8 bits; production adapter unchanged.",
         "debug": {
-          "binSha256": "384a55b5390d4572a9c6dee58d7ce22a4ee8fc5f2c5e77bd716d7772b0eb4fe7",
+          "binSha256": "b08435abe479d942f7bb818052a32faf6afc60055f5798c3e2603d0e678d047a",
           "execution": {
             "instructions": 3236,
             "observedStackBytes": 116
@@ -27202,7 +27202,7 @@
           }
         },
         "release": {
-          "binSha256": "f1a2031389d20883e3d6b84aab6f9a51607f725e688d9f80160b01858e051d79",
+          "binSha256": "32909540aef233729a448cf7b9e19386a55b4a01c0f10edfa3d2f4b240aa8e64",
           "execution": {
             "instructions": 2656,
             "observedStackBytes": 32
@@ -28287,7 +28287,7 @@
           "Uses\\ST M7\\__Lib_MathDouble.emcl": "fcdd5d8c866647b92161ee22dcd31ecf251675aff23c0facd13219674aae5671",
           "Uses\\ST M7\\__Lib_Delays.emcl": "0e28cade94c66b8ae6304a43a59b90dc3d8409513f8405e1e80058771f75c8a7",
           "Uses\\ST M7\\__Lib_System_H7xx.emcl": "29a798f8432f6ab27bf67e61a82d443c7a480d8f90388fe9f3a11e8e61d212fa",
-          "Uses\\ST M7\\__Lib_GPIO_32H7xx_Defs.emcl": "7f2fd2b65c879be3b77e7d74a18abf636f177af6e9ef78a2772d2d3f0ef5ace3",
+          "Uses\\ST M7\\__Lib_GPIO_32H7xx_Defs.emcl": "1468abc7b3ee682e5013c6e08d1200e0c380908c4ca7f1cf80ee6502c4df4150",
           "Uses\\ST M7\\__Lib_GPIO_32H7xx.emcl": "68733aa3176043d7e03d4160eedb733f35114d5642149a1a48589de4cd3d56d4",
           "Uses\\ST M7\\__Lib_Conversions.emcl": "73d19170ca64623d2c06db54a01920cd546687add79da5e49b3594ba87759269"
         },
@@ -29374,7 +29374,7 @@
           "Uses\\ST M7\\__Lib_MathDouble.emcl": "fcdd5d8c866647b92161ee22dcd31ecf251675aff23c0facd13219674aae5671",
           "Uses\\ST M7\\__Lib_Delays.emcl": "a402b6f6cce7f5d188f3157560c54e0cf121183a9308acb7a172d4314cc04aef",
           "Uses\\ST M7\\__Lib_System_H7xx.emcl": "29a798f8432f6ab27bf67e61a82d443c7a480d8f90388fe9f3a11e8e61d212fa",
-          "Uses\\ST M7\\__Lib_GPIO_32H7xx_Defs.emcl": "6bcea0da4650078723116e52b43c412426eb88059a4cbc1a70b2d7c6a9b79cf6",
+          "Uses\\ST M7\\__Lib_GPIO_32H7xx_Defs.emcl": "234467fbc380e63b25236e7e5f70461c1a69f23bff19ffab10117a9e1574c1fa",
           "Uses\\ST M7\\__Lib_GPIO_32H7xx.emcl": "68733aa3176043d7e03d4160eedb733f35114d5642149a1a48589de4cd3d56d4",
           "Uses\\ST M7\\__Lib_Conversions.emcl": "73d19170ca64623d2c06db54a01920cd546687add79da5e49b3594ba87759269"
         },
@@ -30454,7 +30454,7 @@
       "explicitPort": {
         "sourceSha256": "0516f9c71af738f8ee45e3c4fc669ba1e2ce6a9a8763061621acbd08b3950bb5",
         "debug": {
-          "binSha256": "d274bc4ddc0501fdcd945d088b83567544365c9c23adf30116c3a35989a7ea2c",
+          "binSha256": "f51446999075a29ee24c51b2228e0f28c095ad623e8c94d3d4f218f65b8b80bc",
           "flashBytes": 2369,
           "staticRamBytes": 320,
           "execution": {
@@ -31529,7 +31529,7 @@
           }
         },
         "release": {
-          "binSha256": "9fc47dc20798748f20ef9df5aade84c48b35b202c95d69299788c831a05c9e2e",
+          "binSha256": "89e5d69736d40444207f012a5ae73f200d8d8887f7e067e7787753c6496d8f88",
           "flashBytes": 1789,
           "staticRamBytes": 296,
           "execution": {
@@ -32610,7 +32610,7 @@
         "fpcValue": 255,
         "note": "ARMv6-M NOT Byte widening control. Explicit port masks to 8 bits; production adapter unchanged.",
         "debug": {
-          "binSha256": "a3c95b6769b7ee108ef3c98217f25f1c7e099d68c6d2dcc18627ad40770dc844",
+          "binSha256": "4c8ad470930b18091e313699d9e66b6e0415a02aee252e773c65228ddc823daa",
           "execution": {
             "instructions": 3236,
             "observedStackBytes": 116
@@ -33683,7 +33683,7 @@
           }
         },
         "release": {
-          "binSha256": "bc926d7206d05561f16adbd4d71100042d53fbe7de37b59f0ccc96c47b828d7b",
+          "binSha256": "62c85d044af8e42162c88798c6500b8e8118fd195ba49aca78e246063d93956f",
           "execution": {
             "instructions": 2656,
             "observedStackBytes": 32

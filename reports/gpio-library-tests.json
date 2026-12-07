@@ -12,7 +12,7 @@
     "upstreamArmTests": "passed",
     "upstreamArmTestCount": 33
   },
-  "fpcSha256": "f339dcad7086a6f33da420d60f6f1d938cdbeabe9837bfaddf64290281112ff4",
+  "fpcSha256": "400e8a169773aa86a4326c5996ffcbb0feaaab6e1d71675ba6cdf5a22643cd0f",
   "sourceHashes": {
     "tests/run_gpio_library.py": "e56595ae9046ec287a89e88f89c883f4115310848994e9402a258f7d45198682",
     "tests/fixtures/GPIOConfigurationProbe.mpas": "b39c165b20ecc96e39af059b425d034c18af34691b10b4999df99f232192c607",
@@ -34,7 +34,7 @@
           "Uses\\ST M4\\__Lib_MathDouble.emcl": "037a11d7ccb450eadca79beca77b1b4b9cf8899a88d160a9d6722ec368142619",
           "Uses\\ST M4\\__Lib_Delays.emcl": "e61d22e294f8e1a028ee8e90329ee0b9e9cca99a41909175fe3b2d1bc47b8ee4",
           "Uses\\ST M4\\__Lib_System_4XX.emcl": "7ec3c160a1c57dc3dd136eeb1b12e11080def7b0af985ed2ac433a96d4556b22",
-          "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "bb1cd161f05d950344cf09e9946cd6df9992d21e0192dcaf3c22c4fe752b48b2",
+          "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "7174fb53c37d1c82c811b46d092fe5907c2ca6d8faf9a228e082a90b16d1be39",
           "Uses\\ST M4\\__Lib_GPIO_32F4x1.emcl": "97df502f9b7250335dab2b545d9377238430292015fd9987f6e3bf60f08cdd66",
           "Uses\\ST M4\\__Lib_Conversions.emcl": "0aa2dd63016b128bd9ef2ec673e926cbe2cd29477a6b6a372a53e996af5d1e53"
         },
@@ -242,7 +242,7 @@
           "Uses\\ST M4\\__Lib_MathDouble.emcl": "037a11d7ccb450eadca79beca77b1b4b9cf8899a88d160a9d6722ec368142619",
           "Uses\\ST M4\\__Lib_Delays.emcl": "d4def85cceb839049dfe240b2449f666ed0eec86cc822e9ce754189912ce4c38",
           "Uses\\ST M4\\__Lib_System_4XX.emcl": "7ec3c160a1c57dc3dd136eeb1b12e11080def7b0af985ed2ac433a96d4556b22",
-          "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "61675181bc8f20a9bf851567ded9f122e0bf1b4ca5fd8959e3a303ae3d4802e1",
+          "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "9e296a11c3cc0d8f9db16016068651654f0f56b59ec143f61bc1a806a9b37deb",
           "Uses\\ST M4\\__Lib_GPIO_32F4x1.emcl": "97df502f9b7250335dab2b545d9377238430292015fd9987f6e3bf60f08cdd66",
           "Uses\\ST M4\\__Lib_Conversions.emcl": "0aa2dd63016b128bd9ef2ec673e926cbe2cd29477a6b6a372a53e996af5d1e53"
         },
@@ -450,7 +450,7 @@
           "Uses\\ST M4\\__Lib_MathDouble.emcl": "037a11d7ccb450eadca79beca77b1b4b9cf8899a88d160a9d6722ec368142619",
           "Uses\\ST M4\\__Lib_Delays.emcl": "d4def85cceb839049dfe240b2449f666ed0eec86cc822e9ce754189912ce4c38",
           "Uses\\ST M4\\__Lib_System_4XX.emcl": "7ec3c160a1c57dc3dd136eeb1b12e11080def7b0af985ed2ac433a96d4556b22",
-          "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "7616ff9d8c4a673464084a7f147c439dd83a1388633d901890c5989d0dd8c482",
+          "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "830ac1e5d9696ee3bbf17d8ddca4b6b88261a224ecaeda328d16bdc02e63299e",
           "Uses\\ST M4\\__Lib_GPIO_32F4x1.emcl": "97df502f9b7250335dab2b545d9377238430292015fd9987f6e3bf60f08cdd66",
           "Uses\\ST M4\\__Lib_Conversions.emcl": "0aa2dd63016b128bd9ef2ec673e926cbe2cd29477a6b6a372a53e996af5d1e53"
         },
@@ -647,7 +647,7 @@
         "haltedBeforeMMIO": false
       },
       "debug": {
-        "binSha256": "dcbf4fc6913e3c4f741b11cf4e2085678cf42404b46409e222bc0e26abe8cca4",
+        "binSha256": "7c79cf5b0b66b20e55274db72ad789a34a7800d88456acf15cb17e52efc7e2e3",
         "flashBytes": 2417,
         "staticRamBytes": 13236,
         "execution": {
@@ -662,7 +662,7 @@
         "haltedBeforeMMIO": false
       },
       "release": {
-        "binSha256": "b4483977ad608adc0656e94a016cbf649746ca93f168ed21baa63865cc2edd6b",
+        "binSha256": "1b2d103181ed7f1f7e352a8a608c3314f6c1755d7d523934204cefd64c93e5a9",
         "flashBytes": 1821,
         "staticRamBytes": 13220,
         "execution": {
@@ -682,7 +682,7 @@
           "mask": 1,
           "operation": "Input",
           "profile": "debug",
-          "binSha256": "1484a7049aaccc872831bca73db6621062a9ecb52c9f9347c2f3b92351a51f1f",
+          "binSha256": "f444701811f08f7b07b954d1e01498cf5e529d2c42a8e3741f88b95bfbc6c916",
           "execution": {
             "instructions": 874,
             "observedStackBytes": 220
@@ -699,7 +699,7 @@
           "mask": 1,
           "operation": "Input",
           "profile": "release",
-          "binSha256": "da504b7feeb89c1da49cbf9d6aae0584828876d261f9084278a9aa7e21745bcb",
+          "binSha256": "a60447273455e5fd951b4120845449ddc6c53b1085b8bcc6ba32910ba1037774",
           "execution": {
             "instructions": 836,
             "observedStackBytes": 56
@@ -716,7 +716,7 @@
           "mask": 1,
           "operation": "Output",
           "profile": "debug",
-          "binSha256": "dfeea13aa5d8b1b5c7e9c3edd9d80e26541f5da53655670faa9479bd2f7ad3c7",
+          "binSha256": "f7c0ecd61a91345d1c1ea804f92c3375b76a0bcb0b22bacc4605273bed9a9c9b",
           "execution": {
             "instructions": 874,
             "observedStackBytes": 220
@@ -733,7 +733,7 @@
           "mask": 1,
           "operation": "Output",
           "profile": "release",
-          "binSha256": "30c6712e74b2b00fb9891fb218d014dd3aa9383144484785d38e6b5490bb06b1",
+          "binSha256": "5a95bc5da730e830b57fbe063934806e64103d43f86e9ff1e81486bcf88be323",
           "execution": {
             "instructions": 836,
             "observedStackBytes": 56
@@ -750,7 +750,7 @@
           "mask": 1,
           "operation": "Input",
           "profile": "debug",
-          "binSha256": "426267f2375d86f01cf5e5839669ef8406a62bb40c8989607d0b5d0cac6b9ecd",
+          "binSha256": "de67bcdc7939f04a72b754c6a9d6c77804713eb7e566926593e612667d17afd9",
           "execution": {
             "instructions": 882,
             "observedStackBytes": 220
@@ -767,7 +767,7 @@
           "mask": 1,
           "operation": "Input",
           "profile": "release",
-          "binSha256": "ed3074d67481f84b86ffb692141c543520e26bd6ee083591f3730e5e687450e3",
+          "binSha256": "1753c38b037381d9955e63c450210b70d1fd210f7fd9d8470da3a71caa4c1533",
           "execution": {
             "instructions": 844,
             "observedStackBytes": 56
@@ -784,7 +784,7 @@
           "mask": 1,
           "operation": "Output",
           "profile": "debug",
-          "binSha256": "051700406d53d0ccba35b5a785241340a7d8e6a4dac08689237d416c8960ec17",
+          "binSha256": "f795a49c02b2e06911fdb875090a9eeaa7721be9de2688beefddb9d3723fde42",
           "execution": {
             "instructions": 882,
             "observedStackBytes": 220
@@ -801,7 +801,7 @@
           "mask": 1,
           "operation": "Output",
           "profile": "release",
-          "binSha256": "ee81057021da6b3723b7688df0b6bc959569dcf5881bd0d6be36bf6e542c2552",
+          "binSha256": "495417e10e08830421d3ae4c61089a05ffe5ad675635e67c173d5d5f9a00114b",
           "execution": {
             "instructions": 844,
             "observedStackBytes": 56
@@ -818,7 +818,7 @@
           "mask": 1,
           "operation": "Input",
           "profile": "debug",
-          "binSha256": "608dd3eb5a356d73734264a942ffcb1c33731755b7085071b1ad1b458fb68cb0",
+          "binSha256": "cad189c9cc6fa48133acbc76dd64af504ca25ffc165ac003c9711144358a743b",
           "execution": {
             "instructions": 882,
             "observedStackBytes": 220
@@ -835,7 +835,7 @@
           "mask": 1,
           "operation": "Input",
           "profile": "release",
-          "binSha256": "4cb421ea91c8d8a931f84329f09464252b29fc37f4ff2d85e13771a1114cc39c",
+          "binSha256": "32625ec35ec572df9413e640d1d04da7b3c8653fd1c16bd8d82fa122e4163868",
           "execution": {
             "instructions": 844,
             "observedStackBytes": 56
@@ -852,7 +852,7 @@
           "mask": 1,
           "operation": "Output",
           "profile": "debug",
-          "binSha256": "c2d7a8dd9e3949c9d4461566ccbc05b30dc2958b798b7a258f35bbe5e57f14c8",
+          "binSha256": "18003566461c6a5c5869294a8ee54a5987e1cf243f2ed2907700c68645a70609",
           "execution": {
             "instructions": 882,
             "observedStackBytes": 220
@@ -869,7 +869,7 @@
           "mask": 1,
           "operation": "Output",
           "profile": "release",
-          "binSha256": "dd03b01733e015683000aad146bf9870ff228ea430b887297f0bfe0269a281de",
+          "binSha256": "b41d8d114c336a4c72f1e50bf34c204c7a2d3033fca916109000c08e679b687a",
           "execution": {
             "instructions": 844,
             "observedStackBytes": 56
@@ -886,7 +886,7 @@
           "mask": 1,
           "operation": "Input",
           "profile": "debug",
-          "binSha256": "feb473114f4d96898b2b9822a0b14fcd3820e44e45df4e6355c22739aaeefae4",
+          "binSha256": "7998d6ba7edb4467aec43d0d9c566ac9c7b886f65ef76976557f230826bf942d",
           "execution": {
             "instructions": 882,
             "observedStackBytes": 220
@@ -903,7 +903,7 @@
           "mask": 1,
           "operation": "Input",
           "profile": "release",
-          "binSha256": "c6611e8ce8610ebbf7b174a1a361730bb499c79db0331b304752df67a1eb404c",
+          "binSha256": "1b7c7e9e5701ec9457f49388fc318d028f8c442cf4b3087b7fb9a2e87c73b99c",
           "execution": {
             "instructions": 844,
             "observedStackBytes": 56
@@ -920,7 +920,7 @@
           "mask": 1,
           "operation": "Output",
           "profile": "debug",
-          "binSha256": "debd29de3e26347f5d33f34f143ceb737be201c27405cb24d975a890d7fe92e2",
+          "binSha256": "d2f775afc5462c7ecefa77e5d032622980c5d85235b31d237254ddfcef36a34b",
           "execution": {
             "instructions": 882,
             "observedStackBytes": 220
@@ -937,7 +937,7 @@
           "mask": 1,
           "operation": "Output",
           "profile": "release",
-          "binSha256": "e4bc6dc2228ddca85e84b2abca2b26ef543028362258491e87afd5b66fbf686f",
+          "binSha256": "518ecc6a271ab6c9465eb46aaf5821233a48126a6777554ee7d139233472530a",
           "execution": {
             "instructions": 844,
             "observedStackBytes": 56
@@ -954,7 +954,7 @@
           "mask": 1,
           "operation": "Input",
           "profile": "debug",
-          "binSha256": "92476f5480fb7b42c1aee8a90b330240c3877a5288d01ae0085d30bfb1ab9c67",
+          "binSha256": "d47d852ff8c166c25228432008c39830bc5d96013540fc8abfe27c5fb9c31d7a",
           "execution": {
             "instructions": 874,
             "observedStackBytes": 220
@@ -971,7 +971,7 @@
           "mask": 1,
           "operation": "Input",
           "profile": "release",
-          "binSha256": "a54ebbab234700596855d18efdb9ca0efd33347b030b2852e812adf17d392dad",
+          "binSha256": "95d8a86e49aac9724aeeb235891612003c570d1817997f42de022209741ef06d",
           "execution": {
             "instructions": 836,
             "observedStackBytes": 56
@@ -988,7 +988,7 @@
           "mask": 1,
           "operation": "Output",
           "profile": "debug",
-          "binSha256": "b5a3450983b85ce0315c804cdb9f629929ebcf91882fcc90bb919d5faef0c930",
+          "binSha256": "66f9429f39c126c3177939af515f4a2f6da6b1f0d78338042b0282c2d2a49052",
           "execution": {
             "instructions": 874,
             "observedStackBytes": 220
@@ -1005,7 +1005,7 @@
           "mask": 1,
           "operation": "Output",
           "profile": "release",
-          "binSha256": "cd5181a8358e7af7998bdc47faeee727e79ad0a858d0724045f188e3272c1f76",
+          "binSha256": "8c07cd79084ed5d4380ad4f29fdb1fd9f319bdb9d385c319c5c7e29f4a2628fc",
           "execution": {
             "instructions": 836,
             "observedStackBytes": 56
@@ -1022,7 +1022,7 @@
           "mask": 65536,
           "operation": "Input",
           "profile": "debug",
-          "binSha256": "67f59acae06e2244db098228006d77930b7e23c5dd41f1be62e3f409ec60b2e5",
+          "binSha256": "adbc07e0c4efa1d9c3b98f1c9db7d54e2ba712ae2461145915263a598da8c283",
           "execution": {
             "instructions": 884,
             "observedStackBytes": 220
@@ -1039,7 +1039,7 @@
           "mask": 65536,
           "operation": "Input",
           "profile": "release",
-          "binSha256": "140f5bd1d5974714f0fc8a5aeeee3931280a56f8d5b5e8d9303b2cd81fec93f0",
+          "binSha256": "416881b8395776d544cad2ade180299584bb219763621124c5796151a68d8542",
           "execution": {
             "instructions": 844,
             "observedStackBytes": 56
@@ -1056,7 +1056,7 @@
           "mask": 65536,
           "operation": "Output",
           "profile": "debug",
-          "binSha256": "b70580e00bd6d9f06379d7859e4ca20efc841c91c1708cc36643aee58b1420ce",
+          "binSha256": "c51f679a17cce1aabb9bb6a4a18b43f25922d8996855b0a165dbaf2f37691833",
           "execution": {
             "instructions": 884,
             "observedStackBytes": 220
@@ -1073,7 +1073,7 @@
           "mask": 65536,
           "operation": "Output",
           "profile": "release",
-          "binSha256": "a949ba1123585734623e5460cdda63c2e1327de8e86c3fefcb445b9374d3c555",
+          "binSha256": "ca8f0ebea7db799c75d5b07708056204595d407a4e85ea0d3a5d6818b23511ae",
           "execution": {
             "instructions": 844,
             "observedStackBytes": 56
@@ -1090,7 +1090,7 @@
           "mask": 4294901760,
           "operation": "Input",
           "profile": "debug",
-          "binSha256": "38edf63c8cd73b0e436f4f161a4a8656e0a3cfa83873d92b4f20ceae48f0ae40",
+          "binSha256": "a0e7e12908f93c619282018faca8e93a9dcb59bb0e2742600a4bcb792df1acb4",
           "execution": {
             "instructions": 884,
             "observedStackBytes": 220
@@ -1107,7 +1107,7 @@
           "mask": 4294901760,
           "operation": "Input",
           "profile": "release",
-          "binSha256": "6a33e5aa1d653a381376525b9cb7afabd66a3f1df63f0a46b674b4b4f3d82473",
+          "binSha256": "acb470a06dc6905699a3fdd993a1f2bece5145bf495a312c324386d015474673",
           "execution": {
             "instructions": 844,
             "observedStackBytes": 56
@@ -1124,7 +1124,7 @@
           "mask": 4294901760,
           "operation": "Output",
           "profile": "debug",
-          "binSha256": "6e0354bb0b27637053231fa2ffe57dec91d12006b7ff6050716b4699a2dbb4da",
+          "binSha256": "703cdbf6b63ca7a8fbdf451fe34403b40f4fc6137ef414b2a145642e09bc1302",
           "execution": {
             "instructions": 884,
             "observedStackBytes": 220
@@ -1141,7 +1141,7 @@
           "mask": 4294901760,
           "operation": "Output",
           "profile": "release",
-          "binSha256": "9a328681ca3d4076cfee0f8545fa76656211ae3b3d348175d408e122ef6199f8",
+          "binSha256": "e00afafee534b524c5ccbe520675258a65afcbff189036373176d6ea8e250a3c",
           "execution": {
             "instructions": 844,
             "observedStackBytes": 56
@@ -1158,7 +1158,7 @@
           "mask": 4294967295,
           "operation": "Input",
           "profile": "debug",
-          "binSha256": "b8fbb03233d56445891c24cb9845df5875ed2631792876122847995c8094fa55",
+          "binSha256": "708d763c78eed9f7825642dd0994964eb14c533a02e37a942a74f78809753a11",
           "execution": {
             "instructions": 884,
             "observedStackBytes": 220
@@ -1175,7 +1175,7 @@
           "mask": 4294967295,
           "operation": "Input",
           "profile": "release",
-          "binSha256": "11037778fae5658318adca10d9f18803080e1dd89dbb401ef90a029aabb37948",
+          "binSha256": "37a4bc69761620147b2964268df3101ffdde5ca3a47b4ebf1cc516983bd9a99f",
           "execution": {
             "instructions": 844,
             "observedStackBytes": 56
@@ -1192,7 +1192,7 @@
           "mask": 4294967295,
           "operation": "Output",
           "profile": "debug",
-          "binSha256": "4ab89941d64ff416959af7d636ad0d8a246b3384e3f2654049923f4a584fdd2d",
+          "binSha256": "e5563252d18c78d4151205d878ea0ad89cc64b8e7e2a870d9ffdcb59111206c0",
           "execution": {
             "instructions": 884,
             "observedStackBytes": 220
@@ -1209,7 +1209,7 @@
           "mask": 4294967295,
           "operation": "Output",
           "profile": "release",
-          "binSha256": "c66c06fad9639b8a845088e55ed01a41f42c2bd1621383744eb124b7114e6271",
+          "binSha256": "076b48efd7adff47786427550ca7725a792fa3e2800067db2149ff4e93fa58f0",
           "execution": {
             "instructions": 844,
             "observedStackBytes": 56
@@ -1236,7 +1236,7 @@
           "Uses\\ST M4\\__Lib_MathDouble.emcl": "037a11d7ccb450eadca79beca77b1b4b9cf8899a88d160a9d6722ec368142619",
           "Uses\\ST M4\\__Lib_Delays.emcl": "5dbc84da2de0010046d84877d572e29c4c7f881505564bc88e26a4e67acf428c",
           "Uses\\ST M4\\__Lib_System_4XX.emcl": "7ec3c160a1c57dc3dd136eeb1b12e11080def7b0af985ed2ac433a96d4556b22",
-          "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "1fa54597bace495adbd775102360738476a6325931c0e9a68757b4111a800d4e",
+          "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "8e72872b837eb2aff54b14e52bcbe9a2ac7545ef6f572272f84c856b0fa41def",
           "Uses\\ST M4\\__Lib_GPIO_32F4x1.emcl": "97df502f9b7250335dab2b545d9377238430292015fd9987f6e3bf60f08cdd66",
           "Uses\\ST M4\\__Lib_Conversions.emcl": "0aa2dd63016b128bd9ef2ec673e926cbe2cd29477a6b6a372a53e996af5d1e53"
         },
@@ -1433,6 +1433,214 @@
         "haltedBeforeMMIO": false
       },
       "native-O4-SSA": {
+        "binSha256": "28e27649d11036e85cd950073b70dc077c45cab3cffadce002ba545c6dca1e57",
+        "flashBytes": 2304,
+        "staticRamBytes": 13072,
+        "compilerInputs": {
+          "mPARM.exe": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "Defs\\STM32F401RC.mlk": "92c5b7ffccc91db47c6b2999eef0be7acc6ad9ffa55dd32b9fa8204add1df298",
+          "Defs\\STM32F401RC.mpas": "9075a50a5bd0b2d299aa4b96852a507cf63fed5a9f90263f89c067f41467e9e5",
+          "Uses\\ST M4\\__Lib_Math.emcl": "3a1b6a559acb30f03db5920720384f2ef654b63e4e1c9bb3f3683e0045c3ffe1",
+          "Uses\\ST M4\\__Lib_MathDouble.emcl": "037a11d7ccb450eadca79beca77b1b4b9cf8899a88d160a9d6722ec368142619",
+          "Uses\\ST M4\\__Lib_Delays.emcl": "523011ddea356dd866f44f48dd5abde0955482d8fd4245c6d50f96851cf08ed5",
+          "Uses\\ST M4\\__Lib_System_4XX.emcl": "7ec3c160a1c57dc3dd136eeb1b12e11080def7b0af985ed2ac433a96d4556b22",
+          "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "1f8be1810e439ca41f8a92a7b841caeabddd8c333c84c33bbf438a89d986017b",
+          "Uses\\ST M4\\__Lib_GPIO_32F4x1.emcl": "97df502f9b7250335dab2b545d9377238430292015fd9987f6e3bf60f08cdd66",
+          "Uses\\ST M4\\__Lib_Conversions.emcl": "0aa2dd63016b128bd9ef2ec673e926cbe2cd29477a6b6a372a53e996af5d1e53"
+        },
+        "execution": {
+          "instructions": 176151,
+          "observedStackBytes": 20
+        },
+        "caseCount": 324,
+        "observationCount": 3262,
+        "gpioEvents": 13800,
+        "gpioTraceSha256": "2fee52b68dea2ac59579daca45c8e33dd025fd679e5c8c9b096559a9d76994b2",
+        "knownNativeDeviations": [
+          {
+            "case": 44,
+            "port": 1073872896,
+            "mask": 255,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 1431633920
+          },
+          {
+            "case": 45,
+            "port": 1073872896,
+            "mask": 65280,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 43690
+          },
+          {
+            "case": 46,
+            "port": 1073872896,
+            "mask": 65535,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 0
+          },
+          {
+            "case": 98,
+            "port": 1073872896,
+            "mask": 255,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 1431633920
+          },
+          {
+            "case": 99,
+            "port": 1073872896,
+            "mask": 65280,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 43690
+          },
+          {
+            "case": 100,
+            "port": 1073872896,
+            "mask": 65535,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 0
+          },
+          {
+            "case": 152,
+            "port": 1073873920,
+            "mask": 255,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 1431633920
+          },
+          {
+            "case": 153,
+            "port": 1073873920,
+            "mask": 65280,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 43690
+          },
+          {
+            "case": 154,
+            "port": 1073873920,
+            "mask": 65535,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 0
+          },
+          {
+            "case": 206,
+            "port": 1073873920,
+            "mask": 255,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 1431633920
+          },
+          {
+            "case": 207,
+            "port": 1073873920,
+            "mask": 65280,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 43690
+          },
+          {
+            "case": 208,
+            "port": 1073873920,
+            "mask": 65535,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 0
+          },
+          {
+            "case": 260,
+            "port": 1073874944,
+            "mask": 255,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 1431633920
+          },
+          {
+            "case": 261,
+            "port": 1073874944,
+            "mask": 65280,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 43690
+          },
+          {
+            "case": 262,
+            "port": 1073874944,
+            "mask": 65535,
+            "output": false,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 0
+          },
+          {
+            "case": 314,
+            "port": 1073874944,
+            "mask": 255,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 1431633920
+          },
+          {
+            "case": 315,
+            "port": 1073874944,
+            "mask": 65280,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 43690
+          },
+          {
+            "case": 316,
+            "port": 1073874944,
+            "mask": 65535,
+            "output": true,
+            "seed": 1,
+            "register": "PUPDR",
+            "actual": 1431677610,
+            "expected": 0
+          }
+        ],
+        "haltedBeforeMMIO": false
+      },
+      "native-O5-SSA": {
         "binSha256": "28e27649d11036e85cd950073b70dc077c45cab3cffadce002ba545c6dca1e57",
         "flashBytes": 2304,
         "staticRamBytes": 13072,
@@ -1640,216 +1848,8 @@
         ],
         "haltedBeforeMMIO": false
       },
-      "native-O5-SSA": {
-        "binSha256": "28e27649d11036e85cd950073b70dc077c45cab3cffadce002ba545c6dca1e57",
-        "flashBytes": 2304,
-        "staticRamBytes": 13072,
-        "compilerInputs": {
-          "mPARM.exe": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
-          "Defs\\STM32F401RC.mlk": "92c5b7ffccc91db47c6b2999eef0be7acc6ad9ffa55dd32b9fa8204add1df298",
-          "Defs\\STM32F401RC.mpas": "9075a50a5bd0b2d299aa4b96852a507cf63fed5a9f90263f89c067f41467e9e5",
-          "Uses\\ST M4\\__Lib_Math.emcl": "3a1b6a559acb30f03db5920720384f2ef654b63e4e1c9bb3f3683e0045c3ffe1",
-          "Uses\\ST M4\\__Lib_MathDouble.emcl": "037a11d7ccb450eadca79beca77b1b4b9cf8899a88d160a9d6722ec368142619",
-          "Uses\\ST M4\\__Lib_Delays.emcl": "523011ddea356dd866f44f48dd5abde0955482d8fd4245c6d50f96851cf08ed5",
-          "Uses\\ST M4\\__Lib_System_4XX.emcl": "7ec3c160a1c57dc3dd136eeb1b12e11080def7b0af985ed2ac433a96d4556b22",
-          "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "3650c84aff4c61c6ad0e90938d39d4b66228b9276a95ddee0449899af6a43d59",
-          "Uses\\ST M4\\__Lib_GPIO_32F4x1.emcl": "97df502f9b7250335dab2b545d9377238430292015fd9987f6e3bf60f08cdd66",
-          "Uses\\ST M4\\__Lib_Conversions.emcl": "0aa2dd63016b128bd9ef2ec673e926cbe2cd29477a6b6a372a53e996af5d1e53"
-        },
-        "execution": {
-          "instructions": 176151,
-          "observedStackBytes": 20
-        },
-        "caseCount": 324,
-        "observationCount": 3262,
-        "gpioEvents": 13800,
-        "gpioTraceSha256": "2fee52b68dea2ac59579daca45c8e33dd025fd679e5c8c9b096559a9d76994b2",
-        "knownNativeDeviations": [
-          {
-            "case": 44,
-            "port": 1073872896,
-            "mask": 255,
-            "output": false,
-            "seed": 1,
-            "register": "PUPDR",
-            "actual": 1431677610,
-            "expected": 1431633920
-          },
-          {
-            "case": 45,
-            "port": 1073872896,
-            "mask": 65280,
-            "output": false,
-            "seed": 1,
-            "register": "PUPDR",
-            "actual": 1431677610,
-            "expected": 43690
-          },
-          {
-            "case": 46,
-            "port": 1073872896,
-            "mask": 65535,
-            "output": false,
-            "seed": 1,
-            "register": "PUPDR",
-            "actual": 1431677610,
-            "expected": 0
-          },
-          {
-            "case": 98,
-            "port": 1073872896,
-            "mask": 255,
-            "output": true,
-            "seed": 1,
-            "register": "PUPDR",
-            "actual": 1431677610,
-            "expected": 1431633920
-          },
-          {
-            "case": 99,
-            "port": 1073872896,
-            "mask": 65280,
-            "output": true,
-            "seed": 1,
-            "register": "PUPDR",
-            "actual": 1431677610,
-            "expected": 43690
-          },
-          {
-            "case": 100,
-            "port": 1073872896,
-            "mask": 65535,
-            "output": true,
-            "seed": 1,
-            "register": "PUPDR",
-            "actual": 1431677610,
-            "expected": 0
-          },
-          {
-            "case": 152,
-            "port": 1073873920,
-            "mask": 255,
-            "output": false,
-            "seed": 1,
-            "register": "PUPDR",
-            "actual": 1431677610,
-            "expected": 1431633920
-          },
-          {
-            "case": 153,
-            "port": 1073873920,
-            "mask": 65280,
-            "output": false,
-            "seed": 1,
-            "register": "PUPDR",
-            "actual": 1431677610,
-            "expected": 43690
-          },
-          {
-            "case": 154,
-            "port": 1073873920,
-            "mask": 65535,
-            "output": false,
-            "seed": 1,
-            "register": "PUPDR",
-            "actual": 1431677610,
-            "expected": 0
-          },
-          {
-            "case": 206,
-            "port": 1073873920,
-            "mask": 255,
-            "output": true,
-            "seed": 1,
-            "register": "PUPDR",
-            "actual": 1431677610,
-            "expected": 1431633920
-          },
-          {
-            "case": 207,
-            "port": 1073873920,
-            "mask": 65280,
-            "output": true,
-            "seed": 1,
-            "register": "PUPDR",
-            "actual": 1431677610,
-            "expected": 43690
-          },
-          {
-            "case": 208,
-            "port": 1073873920,
-            "mask": 65535,
-            "output": true,
-            "seed": 1,
-            "register": "PUPDR",
-            "actual": 1431677610,
-            "expected": 0
-          },
-          {
-            "case": 260,
-            "port": 1073874944,
-            "mask": 255,
-            "output": false,
-            "seed": 1,
-            "register": "PUPDR",
-            "actual": 1431677610,
-            "expected": 1431633920
-          },
-          {
-            "case": 261,
-            "port": 1073874944,
-            "mask": 65280,
-            "output": false,
-            "seed": 1,
-            "register": "PUPDR",
-            "actual": 1431677610,
-            "expected": 43690
-          },
-          {
-            "case": 262,
-            "port": 1073874944,
-            "mask": 65535,
-            "output": false,
-            "seed": 1,
-            "register": "PUPDR",
-            "actual": 1431677610,
-            "expected": 0
-          },
-          {
-            "case": 314,
-            "port": 1073874944,
-            "mask": 255,
-            "output": true,
-            "seed": 1,
-            "register": "PUPDR",
-            "actual": 1431677610,
-            "expected": 1431633920
-          },
-          {
-            "case": 315,
-            "port": 1073874944,
-            "mask": 65280,
-            "output": true,
-            "seed": 1,
-            "register": "PUPDR",
-            "actual": 1431677610,
-            "expected": 43690
-          },
-          {
-            "case": 316,
-            "port": 1073874944,
-            "mask": 65535,
-            "output": true,
-            "seed": 1,
-            "register": "PUPDR",
-            "actual": 1431677610,
-            "expected": 0
-          }
-        ],
-        "haltedBeforeMMIO": false
-      },
       "debug": {
-        "binSha256": "dcbf4fc6913e3c4f741b11cf4e2085678cf42404b46409e222bc0e26abe8cca4",
+        "binSha256": "7c79cf5b0b66b20e55274db72ad789a34a7800d88456acf15cb17e52efc7e2e3",
         "flashBytes": 2417,
         "staticRamBytes": 13236,
         "execution": {
@@ -1864,7 +1864,7 @@
         "haltedBeforeMMIO": false
       },
       "release": {
-        "binSha256": "b4483977ad608adc0656e94a016cbf649746ca93f168ed21baa63865cc2edd6b",
+        "binSha256": "1b2d103181ed7f1f7e352a8a608c3314f6c1755d7d523934204cefd64c93e5a9",
         "flashBytes": 1821,
         "staticRamBytes": 13220,
         "execution": {
@@ -1884,7 +1884,7 @@
           "mask": 1,
           "operation": "Input",
           "profile": "debug",
-          "binSha256": "1484a7049aaccc872831bca73db6621062a9ecb52c9f9347c2f3b92351a51f1f",
+          "binSha256": "f444701811f08f7b07b954d1e01498cf5e529d2c42a8e3741f88b95bfbc6c916",
           "execution": {
             "instructions": 874,
             "observedStackBytes": 220
@@ -1901,7 +1901,7 @@
           "mask": 1,
           "operation": "Input",
           "profile": "release",
-          "binSha256": "da504b7feeb89c1da49cbf9d6aae0584828876d261f9084278a9aa7e21745bcb",
+          "binSha256": "a60447273455e5fd951b4120845449ddc6c53b1085b8bcc6ba32910ba1037774",
           "execution": {
             "instructions": 836,
             "observedStackBytes": 56
@@ -1918,7 +1918,7 @@
           "mask": 1,
           "operation": "Output",
           "profile": "debug",
-          "binSha256": "dfeea13aa5d8b1b5c7e9c3edd9d80e26541f5da53655670faa9479bd2f7ad3c7",
+          "binSha256": "f7c0ecd61a91345d1c1ea804f92c3375b76a0bcb0b22bacc4605273bed9a9c9b",
           "execution": {
             "instructions": 874,
             "observedStackBytes": 220
@@ -1935,7 +1935,7 @@
           "mask": 1,
           "operation": "Output",
           "profile": "release",
-          "binSha256": "30c6712e74b2b00fb9891fb218d014dd3aa9383144484785d38e6b5490bb06b1",
+          "binSha256": "5a95bc5da730e830b57fbe063934806e64103d43f86e9ff1e81486bcf88be323",
           "execution": {
             "instructions": 836,
             "observedStackBytes": 56
@@ -1952,7 +1952,7 @@
           "mask": 1,
           "operation": "Input",
           "profile": "debug",
-          "binSha256": "426267f2375d86f01cf5e5839669ef8406a62bb40c8989607d0b5d0cac6b9ecd",
+          "binSha256": "de67bcdc7939f04a72b754c6a9d6c77804713eb7e566926593e612667d17afd9",
           "execution": {
             "instructions": 882,
             "observedStackBytes": 220
@@ -1969,7 +1969,7 @@
           "mask": 1,
           "operation": "Input",
           "profile": "release",
-          "binSha256": "ed3074d67481f84b86ffb692141c543520e26bd6ee083591f3730e5e687450e3",
+          "binSha256": "1753c38b037381d9955e63c450210b70d1fd210f7fd9d8470da3a71caa4c1533",
           "execution": {
             "instructions": 844,
             "observedStackBytes": 56
@@ -1986,7 +1986,7 @@
           "mask": 1,
           "operation": "Output",
           "profile": "debug",
-          "binSha256": "051700406d53d0ccba35b5a785241340a7d8e6a4dac08689237d416c8960ec17",
+          "binSha256": "f795a49c02b2e06911fdb875090a9eeaa7721be9de2688beefddb9d3723fde42",
           "execution": {
             "instructions": 882,
             "observedStackBytes": 220
@@ -2003,7 +2003,7 @@
           "mask": 1,
           "operation": "Output",
           "profile": "release",
-          "binSha256": "ee81057021da6b3723b7688df0b6bc959569dcf5881bd0d6be36bf6e542c2552",
+          "binSha256": "495417e10e08830421d3ae4c61089a05ffe5ad675635e67c173d5d5f9a00114b",
           "execution": {
             "instructions": 844,
             "observedStackBytes": 56
@@ -2020,7 +2020,7 @@
           "mask": 1,
           "operation": "Input",
           "profile": "debug",
-          "binSha256": "608dd3eb5a356d73734264a942ffcb1c33731755b7085071b1ad1b458fb68cb0",
+          "binSha256": "cad189c9cc6fa48133acbc76dd64af504ca25ffc165ac003c9711144358a743b",
           "execution": {
             "instructions": 882,
             "observedStackBytes": 220
@@ -2037,7 +2037,7 @@
           "mask": 1,
           "operation": "Input",
           "profile": "release",
-          "binSha256": "4cb421ea91c8d8a931f84329f09464252b29fc37f4ff2d85e13771a1114cc39c",
+          "binSha256": "32625ec35ec572df9413e640d1d04da7b3c8653fd1c16bd8d82fa122e4163868",
           "execution": {
             "instructions": 844,
             "observedStackBytes": 56
@@ -2054,7 +2054,7 @@
           "mask": 1,
           "operation": "Output",
           "profile": "debug",
-          "binSha256": "c2d7a8dd9e3949c9d4461566ccbc05b30dc2958b798b7a258f35bbe5e57f14c8",
+          "binSha256": "18003566461c6a5c5869294a8ee54a5987e1cf243f2ed2907700c68645a70609",
           "execution": {
             "instructions": 882,
             "observedStackBytes": 220
@@ -2071,7 +2071,7 @@
           "mask": 1,
           "operation": "Output",
           "profile": "release",
-          "binSha256": "dd03b01733e015683000aad146bf9870ff228ea430b887297f0bfe0269a281de",
+          "binSha256": "b41d8d114c336a4c72f1e50bf34c204c7a2d3033fca916109000c08e679b687a",
           "execution": {
             "instructions": 844,
             "observedStackBytes": 56
@@ -2088,7 +2088,7 @@
           "mask": 1,
           "operation": "Input",
           "profile": "debug",
-          "binSha256": "feb473114f4d96898b2b9822a0b14fcd3820e44e45df4e6355c22739aaeefae4",
+          "binSha256": "7998d6ba7edb4467aec43d0d9c566ac9c7b886f65ef76976557f230826bf942d",
           "execution": {
             "instructions": 882,
             "observedStackBytes": 220
@@ -2105,7 +2105,7 @@
           "mask": 1,
           "operation": "Input",
           "profile": "release",
-          "binSha256": "c6611e8ce8610ebbf7b174a1a361730bb499c79db0331b304752df67a1eb404c",
+          "binSha256": "1b7c7e9e5701ec9457f49388fc318d028f8c442cf4b3087b7fb9a2e87c73b99c",
           "execution": {
             "instructions": 844,
             "observedStackBytes": 56
@@ -2122,7 +2122,7 @@
           "mask": 1,
           "operation": "Output",
           "profile": "debug",
-          "binSha256": "debd29de3e26347f5d33f34f143ceb737be201c27405cb24d975a890d7fe92e2",
+          "binSha256": "d2f775afc5462c7ecefa77e5d032622980c5d85235b31d237254ddfcef36a34b",
           "execution": {
             "instructions": 882,
             "observedStackBytes": 220
@@ -2139,7 +2139,7 @@
           "mask": 1,
           "operation": "Output",
           "profile": "release",
-          "binSha256": "e4bc6dc2228ddca85e84b2abca2b26ef543028362258491e87afd5b66fbf686f",
+          "binSha256": "518ecc6a271ab6c9465eb46aaf5821233a48126a6777554ee7d139233472530a",
           "execution": {
             "instructions": 844,
             "observedStackBytes": 56
@@ -2156,7 +2156,7 @@
           "mask": 1,
           "operation": "Input",
           "profile": "debug",
-          "binSha256": "92476f5480fb7b42c1aee8a90b330240c3877a5288d01ae0085d30bfb1ab9c67",
+          "binSha256": "d47d852ff8c166c25228432008c39830bc5d96013540fc8abfe27c5fb9c31d7a",
           "execution": {
             "instructions": 874,
             "observedStackBytes": 220
@@ -2173,7 +2173,7 @@
           "mask": 1,
           "operation": "Input",
           "profile": "release",
-          "binSha256": "a54ebbab234700596855d18efdb9ca0efd33347b030b2852e812adf17d392dad",
+          "binSha256": "95d8a86e49aac9724aeeb235891612003c570d1817997f42de022209741ef06d",
           "execution": {
             "instructions": 836,
             "observedStackBytes": 56
@@ -2190,7 +2190,7 @@
           "mask": 1,
           "operation": "Output",
           "profile": "debug",
-          "binSha256": "b5a3450983b85ce0315c804cdb9f629929ebcf91882fcc90bb919d5faef0c930",
+          "binSha256": "66f9429f39c126c3177939af515f4a2f6da6b1f0d78338042b0282c2d2a49052",
           "execution": {
             "instructions": 874,
             "observedStackBytes": 220
@@ -2207,7 +2207,7 @@
           "mask": 1,
           "operation": "Output",
           "profile": "release",
-          "binSha256": "cd5181a8358e7af7998bdc47faeee727e79ad0a858d0724045f188e3272c1f76",
+          "binSha256": "8c07cd79084ed5d4380ad4f29fdb1fd9f319bdb9d385c319c5c7e29f4a2628fc",
           "execution": {
             "instructions": 836,
             "observedStackBytes": 56
@@ -2224,7 +2224,7 @@
           "mask": 65536,
           "operation": "Input",
           "profile": "debug",
-          "binSha256": "67f59acae06e2244db098228006d77930b7e23c5dd41f1be62e3f409ec60b2e5",
+          "binSha256": "adbc07e0c4efa1d9c3b98f1c9db7d54e2ba712ae2461145915263a598da8c283",
           "execution": {
             "instructions": 884,
             "observedStackBytes": 220
@@ -2241,7 +2241,7 @@
           "mask": 65536,
           "operation": "Input",
           "profile": "release",
-          "binSha256": "140f5bd1d5974714f0fc8a5aeeee3931280a56f8d5b5e8d9303b2cd81fec93f0",
+          "binSha256": "416881b8395776d544cad2ade180299584bb219763621124c5796151a68d8542",
           "execution": {
             "instructions": 844,
             "observedStackBytes": 56
@@ -2258,7 +2258,7 @@
           "mask": 65536,
           "operation": "Output",
           "profile": "debug",
-          "binSha256": "b70580e00bd6d9f06379d7859e4ca20efc841c91c1708cc36643aee58b1420ce",
+          "binSha256": "c51f679a17cce1aabb9bb6a4a18b43f25922d8996855b0a165dbaf2f37691833",
           "execution": {
             "instructions": 884,
             "observedStackBytes": 220
@@ -2275,7 +2275,7 @@
           "mask": 65536,
           "operation": "Output",
           "profile": "release",
-          "binSha256": "a949ba1123585734623e5460cdda63c2e1327de8e86c3fefcb445b9374d3c555",
+          "binSha256": "ca8f0ebea7db799c75d5b07708056204595d407a4e85ea0d3a5d6818b23511ae",
           "execution": {
             "instructions": 844,
             "observedStackBytes": 56
@@ -2292,7 +2292,7 @@
           "mask": 4294901760,
           "operation": "Input",
           "profile": "debug",
-          "binSha256": "38edf63c8cd73b0e436f4f161a4a8656e0a3cfa83873d92b4f20ceae48f0ae40",
+          "binSha256": "a0e7e12908f93c619282018faca8e93a9dcb59bb0e2742600a4bcb792df1acb4",
           "execution": {
             "instructions": 884,
             "observedStackBytes": 220
@@ -2309,7 +2309,7 @@
           "mask": 4294901760,
           "operation": "Input",
           "profile": "release",
-          "binSha256": "6a33e5aa1d653a381376525b9cb7afabd66a3f1df63f0a46b674b4b4f3d82473",
+          "binSha256": "acb470a06dc6905699a3fdd993a1f2bece5145bf495a312c324386d015474673",
           "execution": {
             "instructions": 844,
             "observedStackBytes": 56
@@ -2326,7 +2326,7 @@
           "mask": 4294901760,
           "operation": "Output",
           "profile": "debug",
-          "binSha256": "6e0354bb0b27637053231fa2ffe57dec91d12006b7ff6050716b4699a2dbb4da",
+          "binSha256": "703cdbf6b63ca7a8fbdf451fe34403b40f4fc6137ef414b2a145642e09bc1302",
           "execution": {
             "instructions": 884,
             "observedStackBytes": 220
@@ -2343,7 +2343,7 @@
           "mask": 4294901760,
           "operation": "Output",
           "profile": "release",
-          "binSha256": "9a328681ca3d4076cfee0f8545fa76656211ae3b3d348175d408e122ef6199f8",
+          "binSha256": "e00afafee534b524c5ccbe520675258a65afcbff189036373176d6ea8e250a3c",
           "execution": {
             "instructions": 844,
             "observedStackBytes": 56
@@ -2360,7 +2360,7 @@
           "mask": 4294967295,
           "operation": "Input",
           "profile": "debug",
-          "binSha256": "b8fbb03233d56445891c24cb9845df5875ed2631792876122847995c8094fa55",
+          "binSha256": "708d763c78eed9f7825642dd0994964eb14c533a02e37a942a74f78809753a11",
           "execution": {
             "instructions": 884,
             "observedStackBytes": 220
@@ -2377,7 +2377,7 @@
           "mask": 4294967295,
           "operation": "Input",
           "profile": "release",
-          "binSha256": "11037778fae5658318adca10d9f18803080e1dd89dbb401ef90a029aabb37948",
+          "binSha256": "37a4bc69761620147b2964268df3101ffdde5ca3a47b4ebf1cc516983bd9a99f",
           "execution": {
             "instructions": 844,
             "observedStackBytes": 56
@@ -2394,7 +2394,7 @@
           "mask": 4294967295,
           "operation": "Output",
           "profile": "debug",
-          "binSha256": "4ab89941d64ff416959af7d636ad0d8a246b3384e3f2654049923f4a584fdd2d",
+          "binSha256": "e5563252d18c78d4151205d878ea0ad89cc64b8e7e2a870d9ffdcb59111206c0",
           "execution": {
             "instructions": 884,
             "observedStackBytes": 220
@@ -2411,7 +2411,7 @@
           "mask": 4294967295,
           "operation": "Output",
           "profile": "release",
-          "binSha256": "c66c06fad9639b8a845088e55ed01a41f42c2bd1621383744eb124b7114e6271",
+          "binSha256": "076b48efd7adff47786427550ca7725a792fa3e2800067db2149ff4e93fa58f0",
           "execution": {
             "instructions": 844,
             "observedStackBytes": 56
@@ -2438,7 +2438,7 @@
           "Uses\\ST M4\\__Lib_MathDouble.emcl": "037a11d7ccb450eadca79beca77b1b4b9cf8899a88d160a9d6722ec368142619",
           "Uses\\ST M4\\__Lib_Delays.emcl": "3b4a0af806d806df213655f5f62402ec0984a94f95f3aeb03a6ce976b79118c4",
           "Uses\\ST M4\\__Lib_System_4XX.emcl": "7ec3c160a1c57dc3dd136eeb1b12e11080def7b0af985ed2ac433a96d4556b22",
-          "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "43e0d8bf1f6f5ba8f1a1a88c0172d5136147e623f0bcea04ef52695057b0b128",
+          "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "61c0ba8d57cc9fa282d9b723bc145c0a9e67e7dbe4fed4b6ca5fac39206f8663",
           "Uses\\ST M4\\__Lib_GPIO_32F4x1.emcl": "97df502f9b7250335dab2b545d9377238430292015fd9987f6e3bf60f08cdd66",
           "Uses\\ST M4\\__Lib_Conversions.emcl": "0aa2dd63016b128bd9ef2ec673e926cbe2cd29477a6b6a372a53e996af5d1e53"
         },
@@ -2646,7 +2646,7 @@
           "Uses\\ST M4\\__Lib_MathDouble.emcl": "037a11d7ccb450eadca79beca77b1b4b9cf8899a88d160a9d6722ec368142619",
           "Uses\\ST M4\\__Lib_Delays.emcl": "5b1ebb9000bcec4336ab4946a5b5adbad359836258da59163974a538ace64f40",
           "Uses\\ST M4\\__Lib_System_4XX.emcl": "7ec3c160a1c57dc3dd136eeb1b12e11080def7b0af985ed2ac433a96d4556b22",
-          "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "0216ea154e497b70bde81cebd2675a3dac83f5289ccf5de98500baf0f4ef2721",
+          "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "45bb178f4eefe3bf3c03b34d5694f843969f14651f72ea3457e6501714af2c7d",
           "Uses\\ST M4\\__Lib_GPIO_32F4x1.emcl": "97df502f9b7250335dab2b545d9377238430292015fd9987f6e3bf60f08cdd66",
           "Uses\\ST M4\\__Lib_Conversions.emcl": "0aa2dd63016b128bd9ef2ec673e926cbe2cd29477a6b6a372a53e996af5d1e53"
         },
@@ -2854,7 +2854,7 @@
           "Uses\\ST M4\\__Lib_MathDouble.emcl": "037a11d7ccb450eadca79beca77b1b4b9cf8899a88d160a9d6722ec368142619",
           "Uses\\ST M4\\__Lib_Delays.emcl": "5b1ebb9000bcec4336ab4946a5b5adbad359836258da59163974a538ace64f40",
           "Uses\\ST M4\\__Lib_System_4XX.emcl": "7ec3c160a1c57dc3dd136eeb1b12e11080def7b0af985ed2ac433a96d4556b22",
-          "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "d52edd67ee0db7580ba504b33be2db0423571528924c24cc873ecb9bf2e0285c",
+          "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "eebd2be3b53d5bc3b7b93c1e40fa0f66e96914cd24a2ff3650960147829140bf",
           "Uses\\ST M4\\__Lib_GPIO_32F4x1.emcl": "97df502f9b7250335dab2b545d9377238430292015fd9987f6e3bf60f08cdd66",
           "Uses\\ST M4\\__Lib_Conversions.emcl": "0aa2dd63016b128bd9ef2ec673e926cbe2cd29477a6b6a372a53e996af5d1e53"
         },
@@ -3051,7 +3051,7 @@
         "haltedBeforeMMIO": false
       },
       "debug": {
-        "binSha256": "46df7cefe46d3d24b314f744594857dc17cb9c6101ea7373259d98ddb130907a",
+        "binSha256": "3cd19af106376e90aa80921433da173d5c8b37ec04e9466d40fd98c722bd33e8",
         "flashBytes": 2417,
         "staticRamBytes": 13236,
         "execution": {
@@ -3066,7 +3066,7 @@
         "haltedBeforeMMIO": false
       },
       "release": {
-        "binSha256": "41f21fa74f9d03686f07854b00bcc129fb0d3ce6d7404c261dd2ba30fdbd26a3",
+        "binSha256": "2075741548ed3bd4aa45af1e6c743fc39e28e93561233c456d77a7907f80a6f8",
         "flashBytes": 1821,
         "staticRamBytes": 13220,
         "execution": {
@@ -3086,7 +3086,7 @@
           "mask": 1,
           "operation": "Input",
           "profile": "debug",
-          "binSha256": "63140f588405b9e4ec955633350b03078774bb6a078cf434e87e3ceb5242abcd",
+          "binSha256": "88e5bb31ba551bcc8a2b4b69b9a3a5e688eb3485a04d691b3e038c59795526e2",
           "execution": {
             "instructions": 874,
             "observedStackBytes": 220
@@ -3103,7 +3103,7 @@
           "mask": 1,
           "operation": "Input",
           "profile": "release",
-          "binSha256": "b2e6ff929979e7968b932e5bfe3a98f4d031bec31b0aee4fe3cfec02ff9ee5f6",
+          "binSha256": "4b09815243c027cb7799d65574fc5ed338bcd78acc4a4df5d1f95f2d51d2019b",
           "execution": {
             "instructions": 836,
             "observedStackBytes": 56
@@ -3120,7 +3120,7 @@
           "mask": 1,
           "operation": "Output",
           "profile": "debug",
-          "binSha256": "ed8f3316cc0e6755abd54021b5d5ff269fe8a176519cae24f9b87538a066c956",
+          "binSha256": "b7c1d8859f5d243f5f7377535cb9f7bd16b8f32f5bd4eb481a7a198cdc1042ac",
           "execution": {
             "instructions": 874,
             "observedStackBytes": 220
@@ -3137,7 +3137,7 @@
           "mask": 1,
           "operation": "Output",
           "profile": "release",
-          "binSha256": "2d89ebca8a14015305775da433bd132bd6aa5acb8740b48a4ef986c7b4af1987",
+          "binSha256": "188e298250a0d3c971f92a1775dd126fd353b9fe8c1908081e168aa6929a7b81",
           "execution": {
             "instructions": 836,
             "observedStackBytes": 56
@@ -3154,7 +3154,7 @@
           "mask": 1,
           "operation": "Input",
           "profile": "debug",
-          "binSha256": "9ee953533f1ac059cae9074d6c4e8f8ec1a588007bdda07d4b6cc08e840ae4ec",
+          "binSha256": "90531969c1a968c88a59d70b9daf8099a59cc2e7e75709bdaf04a0aaad2a78bc",
           "execution": {
             "instructions": 882,
             "observedStackBytes": 220
@@ -3171,7 +3171,7 @@
           "mask": 1,
           "operation": "Input",
           "profile": "release",
-          "binSha256": "315886834ddd4ebf7337e350e7d8324b6973df0e7169ae49acde38d86c8036a9",
+          "binSha256": "650ff9e6ce79ac86bd0319b462bfad78a0f160b28c9fba8c66eed5cb23a31ca7",
           "execution": {
             "instructions": 844,
             "observedStackBytes": 56
@@ -3188,7 +3188,7 @@
           "mask": 1,
           "operation": "Output",
           "profile": "debug",
-          "binSha256": "91255fa14a75d0d94f8f677d86d44734fc090f9fb25a282ecc83ee9d42e7fa87",
+          "binSha256": "ccc843319f27b3bef39dbc1f583bac598b3bd8c549a75ff6677eb8d8ba670f1b",
           "execution": {
             "instructions": 882,
             "observedStackBytes": 220
@@ -3205,7 +3205,7 @@
           "mask": 1,
           "operation": "Output",
           "profile": "release",
-          "binSha256": "0dc1320c9ee647345d01df9d9c05242dfaa0a4a2df2ba237e39eb6030438a361",
+          "binSha256": "426007084aa2a18aedbb3155ce47ba2c997700092ae6edb7b40b871f232be208",
           "execution": {
             "instructions": 844,
             "observedStackBytes": 56
@@ -3222,7 +3222,7 @@
           "mask": 1,
           "operation": "Input",
           "profile": "debug",
-          "binSha256": "5c807c495e36252ea4b5f49100bb0e216cb5e3dd4a9fda7d60b6dd0b74f5b498",
+          "binSha256": "748791f26195a28626353559a428096fe3b388d33cde271acf7e8c6c36357143",
           "execution": {
             "instructions": 882,
             "observedStackBytes": 220
@@ -3239,7 +3239,7 @@
           "mask": 1,
           "operation": "Input",
           "profile": "release",
-          "binSha256": "e90eaf47cf719112cb13cdcea4ecd6c1bfe10e102e021d9abfff27e8fd8d6eae",
+          "binSha256": "3586f6977d307573f415246b555690d6643c820f534e07142a8d1f0e8128690a",
           "execution": {
             "instructions": 844,
             "observedStackBytes": 56
@@ -3256,7 +3256,7 @@
           "mask": 1,
           "operation": "Output",
           "profile": "debug",
-          "binSha256": "3dd81c61e35577cef20f84f1e7ae37657aaf3e226036e04aa09cc690b6af38c9",
+          "binSha256": "db9773a6624e0d5e864cb715618cab5df89f6dc587a2981f0fc1eabef8927553",
           "execution": {
             "instructions": 882,
             "observedStackBytes": 220
@@ -3273,7 +3273,7 @@
           "mask": 1,
           "operation": "Output",
           "profile": "release",
-          "binSha256": "69f3fd05d1911c949cd092d5143d8c893ae42f0cd5b43c5be0a2a95b44b168a9",
+          "binSha256": "073dce83bb687c957b2d082404de314dc020bc9cd4c68d3213bc72dba687af08",
           "execution": {
             "instructions": 844,
             "observedStackBytes": 56
@@ -3290,7 +3290,7 @@
           "mask": 1,
           "operation": "Input",
           "profile": "debug",
-          "binSha256": "502dfd3a820b9c395c410b5398bdd973ea8e8972b594bab1a9285741cbc57e4a",
+          "binSha256": "ea61f3e2655ea1a9e70c988ef6f2419df884aaa0307619eaf85e6bfe4b13a50f",
           "execution": {
             "instructions": 882,
             "observedStackBytes": 220
@@ -3307,7 +3307,7 @@
           "mask": 1,
           "operation": "Input",
           "profile": "release",
-          "binSha256": "0a07e05479f5cd48583ee34d38399f27ab5238c45a41f71cbbbe063ea1531f88",
+          "binSha256": "b96b1077cd34d3ce476fb8416b264c3e2d877417762dcfd1311376b83ef60d09",
           "execution": {
             "instructions": 844,
             "observedStackBytes": 56
@@ -3324,7 +3324,7 @@
           "mask": 1,
           "operation": "Output",
           "profile": "debug",
-          "binSha256": "7e7abfd2045733693932445f078ea5f22e494167092a40c0ed4f7e529e5ec714",
+          "binSha256": "1c73ffe62b4349ef9be148ec6b13be834351871cbeea4960de0e2cdb22bd0377",
           "execution": {
             "instructions": 882,
             "observedStackBytes": 220
@@ -3341,7 +3341,7 @@
           "mask": 1,
           "operation": "Output",
           "profile": "release",
-          "binSha256": "3e437bcbe72e7bf6936dad608ade5fdc10446bf4274a6b24e2842b33ffbcda08",
+          "binSha256": "e6a4453dc0fe436247cf7dc1df157c7e7aca320ee60baa554ca5dee57acda1b5",
           "execution": {
             "instructions": 844,
             "observedStackBytes": 56
@@ -3358,7 +3358,7 @@
           "mask": 1,
           "operation": "Input",
           "profile": "debug",
-          "binSha256": "8ba94338a3ccbdbaf30396df0bd0cce2fbb3330219b9839669582a2e9bf7f389",
+          "binSha256": "5c6084adec013a81cee373d030942543c2049beca4a89e05de49d9412c73531e",
           "execution": {
             "instructions": 874,
             "observedStackBytes": 220
@@ -3375,7 +3375,7 @@
           "mask": 1,
           "operation": "Input",
           "profile": "release",
-          "binSha256": "79f7c0a1f89d3800a3873fad7571c3f6d7812a8abccd606b9d247777be55e3a7",
+          "binSha256": "d7c7a2e3323b6fe829c3da1be2e7ea08a5b2b54ccf3a830c1b37300f7653d128",
           "execution": {
             "instructions": 836,
             "observedStackBytes": 56
@@ -3392,7 +3392,7 @@
           "mask": 1,
           "operation": "Output",
           "profile": "debug",
-          "binSha256": "0e7c1f55658ac1df533e57d497aeef4716b4709300de528eef6d0d2f4d1c0256",
+          "binSha256": "bd7c996447eae01904c4d06a68683d737f3c1de3e94e2c9e7acb63f76efa8703",
           "execution": {
             "instructions": 874,
             "observedStackBytes": 220
@@ -3409,7 +3409,7 @@
           "mask": 1,
           "operation": "Output",
           "profile": "release",
-          "binSha256": "7459c470b65b2da5dba3f392720cfbd2633d88e33c367a87a72c2e546d2328be",
+          "binSha256": "a58954199a740a4ec6adadf86f8ffd55b3f4b2471d9f58485f2f39beb31b2b26",
           "execution": {
             "instructions": 836,
             "observedStackBytes": 56
@@ -3426,7 +3426,7 @@
           "mask": 65536,
           "operation": "Input",
           "profile": "debug",
-          "binSha256": "fc3f8d8d06619e36d19a0023cfb16ac0f1a524c1c9565e0ac55875236b815860",
+          "binSha256": "393c20d798247e522ee48a71c08ff238440cb91194e3085661abdba352446217",
           "execution": {
             "instructions": 884,
             "observedStackBytes": 220
@@ -3443,7 +3443,7 @@
           "mask": 65536,
           "operation": "Input",
           "profile": "release",
-          "binSha256": "9aa43382fe7fca8f49d95816fb75e3aac355320360854f318e5ce1228e63a2f2",
+          "binSha256": "e3b533522a50811fa0a9787fd7f403e14a0fca6d977e4153dcc72d6d4aaecf5c",
           "execution": {
             "instructions": 844,
             "observedStackBytes": 56
@@ -3460,7 +3460,7 @@
           "mask": 65536,
           "operation": "Output",
           "profile": "debug",
-          "binSha256": "4be6e8e1c63235c7d78500852940695dbe9ebf354201ce7079f39695ed3fc812",
+          "binSha256": "68613e25b09b0873c3bf77c461eebad981eba73bbc23689d947f9bfc61fca2f7",
           "execution": {
             "instructions": 884,
             "observedStackBytes": 220
@@ -3477,7 +3477,7 @@
           "mask": 65536,
           "operation": "Output",
           "profile": "release",
-          "binSha256": "a542be3d8ff18a8b7d90b03097fea354c4923c9a721ab34d502757fb89e260da",
+          "binSha256": "a916d5438a96af954211f3b4e434743ff75ce64a027670b99fdd7c8c0b051607",
           "execution": {
             "instructions": 844,
             "observedStackBytes": 56
@@ -3494,7 +3494,7 @@
           "mask": 4294901760,
           "operation": "Input",
           "profile": "debug",
-          "binSha256": "3e56a4f9a87d838d70f627639b7f3b2adf154f2d259ae1f1e64db550dc8edceb",
+          "binSha256": "e3b5218819ad21751b99de46e95c08480e65818704e820d3986c1bbcd3cb0dfe",
           "execution": {
             "instructions": 884,
             "observedStackBytes": 220
@@ -3511,7 +3511,7 @@
           "mask": 4294901760,
           "operation": "Input",
           "profile": "release",
-          "binSha256": "18f24400fb33ef370a7066441abf9a05fc6bd38769163dc99b6ac1925e5d69c6",
+          "binSha256": "f3892b1f43864828befcb563e7486d909bc5c8b184846ab758956cc95d27dbee",
           "execution": {
             "instructions": 844,
             "observedStackBytes": 56
@@ -3528,7 +3528,7 @@
           "mask": 4294901760,
           "operation": "Output",
           "profile": "debug",
-          "binSha256": "cfd9ddc098830e1ee5fcdadfcc746df6eecfd405ab85f36a17b63ea827e42a66",
+          "binSha256": "b75038ff4424d8b17cd5bc85b956027ff4e4559070da2e780d4feb61fc6042d8",
           "execution": {
             "instructions": 884,
             "observedStackBytes": 220
@@ -3545,7 +3545,7 @@
           "mask": 4294901760,
           "operation": "Output",
           "profile": "release",
-          "binSha256": "f9ee632bc185d9aa50a73db02456072d5c34578a8a39ec18e4dd7cf2ae3ce396",
+          "binSha256": "393114dd35fd03ece276793b9c519a708fa2aea7ff8d335d83b4185286a4f319",
           "execution": {
             "instructions": 844,
             "observedStackBytes": 56
@@ -3562,7 +3562,7 @@
           "mask": 4294967295,
           "operation": "Input",
           "profile": "debug",
-          "binSha256": "c5818bfa55ee237003e3170861cd4ac1798987eb2022a6da65b779c02128a60e",
+          "binSha256": "e9215fa5944e1317bf019824081f70b27e5f9746e45f7762d7e7eecaa28c24c1",
           "execution": {
             "instructions": 884,
             "observedStackBytes": 220
@@ -3579,7 +3579,7 @@
           "mask": 4294967295,
           "operation": "Input",
           "profile": "release",
-          "binSha256": "7a64b5617667f89fcd380816cfb3bae740a4e6cd524115eeb9ef46316b48e42a",
+          "binSha256": "6c6a560c6f5a1e2887c0f627419c3de76d69500710e51eeee1add7f39fe08be5",
           "execution": {
             "instructions": 844,
             "observedStackBytes": 56
@@ -3596,7 +3596,7 @@
           "mask": 4294967295,
           "operation": "Output",
           "profile": "debug",
-          "binSha256": "553597d7d5908b8b103f6d8849468603c4f6156f6f08ce3235cf485f9fac42a2",
+          "binSha256": "9b81629f07ffe78f375f0eafc88103370bcc353ee6a895b337f556d9a3face64",
           "execution": {
             "instructions": 884,
             "observedStackBytes": 220
@@ -3613,7 +3613,7 @@
           "mask": 4294967295,
           "operation": "Output",
           "profile": "release",
-          "binSha256": "c4e11666411e8232e4328dffd6ddff1d6c4c286f98d22f2d0abac8d7948d6304",
+          "binSha256": "a845ed4220d93bd91b0e24355caa90fd5e04950310e3edffbb8c021541bdec87",
           "execution": {
             "instructions": 844,
             "observedStackBytes": 56

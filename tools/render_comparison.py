@@ -13,6 +13,17 @@ def main():
         value=json.loads((ROOT/'reports'/name).read_text(encoding='utf-8'))
         if value['status']!=status:raise ValueError(name+' has not passed: '+value['status'])
         return value
+    compiler_regression=None
+    if (ROOT/'reports/extraction-regressions.json').exists():
+        compiler_regression=read('extraction-regressions.json')
+        assert compiler_regression['fpcSha256']==hashlib.sha256((ROOT/'fpc-arm/source/compiler/ppcrossarm.exe').read_bytes()).hexdigest()
+        for path,digest in compiler_regression['sourceHashes'].items():
+            assert digest==hashlib.sha256((ROOT/path).read_bytes()).hexdigest(),('Compiler regression source stale',path)
+        for row in compiler_regression['reports']:
+            assert row['reportSha256']==hashlib.sha256((ROOT/'reports'/row['report']).read_bytes()).hexdigest(),('Compiler regression report stale',row['report'])
+        compiler_regression['jobs']=compiler_regression['reports']
+    def regression_read(name):
+        return compiler_regression if compiler_regression is not None else read(name)
     target=read('target-comparison.json')
     optimization=read('native-optimization.json') if (ROOT/'reports/native-optimization.json').exists() else None
     if optimization:
@@ -45,6 +56,9 @@ def main():
            'Все числа в байтах; изменение Flash — Release относительно mikroPascal.','',
            '| CPU | Mikro Flash | Debug Flash | Release Flash | Изменение | Mikro RAM | Release RAM |',
            '|---|---:|---:|---:|---:|---:|---:|']
+    if compiler_regression:
+        at=lines.index('## Условия сравнения')
+        lines[at:at]=['В этом этапе заново выполнены53 задания, перечисленные в [актуальном манифесте](extraction-regressions.json). Остальные разделы сохраняют ранее полученные измерения; они не являются новым прогоном текущего компилятора. Аппаратные результаты и моделирование разделены в исходных отчётах.', '']
     if optimization:
         section=['## Сравнение с лучшим проверенным режимом mikroPascal','',
                  'Дополнительно выполнены **48 сборок и 144 исполнения** mikroPascal:',
@@ -1031,7 +1045,7 @@ def main():
         lines += ['', 'Это размеры вычислительной пробы со startup/обвязкой. Скорость DShot, таймер/DMA/IRQ и аппаратные тайминги не измерялись.',
                   'После последующего включения ISR матрица83/231; GozStend10/12, ServoEEPROM5/8. Полные F401 ещё не собираются: SysTick MMIO/record constants.',
                   '[RAM_SCOPES.md](../docs/RAM_SCOPES.md), [ram-scope-tests.json](ram-scope-tests.json), [save-chanel-tests.json](save-chanel-tests.json).']
-        if (ROOT/'reports/ram-scope-regression-identity.json').exists():
+        if compiler_regression is None and (ROOT/'reports/ram-scope-regression-identity.json').exists():
             identity=read('ram-scope-regression-identity.json')
             assert identity['status']=='passed'
             for name,row in identity['reports'].items():
@@ -1069,7 +1083,7 @@ def main():
     if (ROOT/'reports/interrupt-tests.json').exists():
         production=read('interrupt-tests.json','passed production ISR with modeled exception entry/unstacking')
         physical=read('hardware-f401-interrupt-tests.json','passed production ISR on physical F401')
-        regressions=read('interrupt-regressions.json')
+        regressions=regression_read('interrupt-regressions.json')
         for report in (production,physical):
             for name,digest in report['sourceHashes'].items():
                 assert digest==hashlib.sha256((ROOT/name).read_bytes()).hexdigest(),'Production IRQ report is stale: '+name
@@ -1086,7 +1100,7 @@ def main():
             prefix='unit-' if label=='unit' else '';a,b=rows[prefix+'debug'],rows[prefix+'release']
             lines += [f"| {label} | {a['flashBytes']} / {a['staticRamBytes']} | {b['flashBytes']} / {b['staticRamBytes']} |"]
         a,b=physical['cases'];lines += [f"| hardware NVIC | {a['flashBytes']} / {a['staticRamBytes']} | {b['flashBytes']} / {b['staticRamBytes']} |", '',
-            'Предыдущие сравниваемые BIN не изменились. Числа регрессионного отчёта относятся к записям хешей, включая повторные ссылки на один образ.',
+            ('Изменения BIN после исправления компилятора перечислены в extraction-regressions.json; аппаратные IRQ/NVIC/SysTick повторены.' if compiler_regression else 'Предыдущие сравниваемые BIN не изменились. Числа регрессионного отчёта относятся к записям хешей, включая повторные ссылки на один образ.'),
             '[Контракт и оставшиеся блокеры](../docs/INTERRUPTS.md), [регрессии](interrupt-regressions.json), [аппаратура](hardware-f401-interrupt-tests.json).']
         if physical.get('buildRevalidation'):
             lines += ['', 'Аппаратный прогон production IRQ выполнен ранее. При текущем изменении выполнена только повторная сборка: оба полных BIN совпали с образами аппаратного прогона; его исходные хеши сохранены отдельно. Плата повторно не запускалась.']
@@ -1141,10 +1155,10 @@ def main():
         for report in (constants,usb):
             for name,digest in report['sourceHashes'].items():
                 assert digest==hashlib.sha256((ROOT/name).read_bytes()).hexdigest(),'Record constant report is stale: '+name
-        regression=read('record-constant-regressions.json')
+        regression=regression_read('record-constant-regressions.json')
         for name,digest in regression['sourceHashes'].items():
             assert digest==hashlib.sha256((ROOT/name).read_bytes()).hexdigest(),'Record regression is stale: '+name
-        assert regression['primaryRegressionSha256']==hashlib.sha256((ROOT/'reports/interrupt-regressions.json').read_bytes()).hexdigest(),'Primary regression manifest changed'
+        if compiler_regression is None:assert regression['primaryRegressionSha256']==hashlib.sha256((ROOT/'reports/interrupt-regressions.json').read_bytes()).hexdigest(),'Primary regression manifest changed'
         for row in regression['jobs']:
             assert row['reportSha256']==hashlib.sha256((ROOT/'reports'/row['report']).read_bytes()).hexdigest(),'Record regression input changed: '+row['report']
         summary=constants['summary']
@@ -1162,12 +1176,12 @@ def main():
             lines += [f"| {name} | {a['flashBytes']} | {b['flashBytes']} | {c['flashBytes']} | {a['staticRamBytes']} | {c['staticRamBytes']} |"]
         lines += ['', 'Размеры в байтах относятся к целой вычислительной пробе, включая startup/runtime/results; это не размер старого приложения.',
             f"Повторная инвентаризация: {accepted}/{total} модулей приняты frontend. Полный ServoEEPROM теперь блокирует внешний callback ABI в uUSBOTGCDC401:37 (MP018). Это не аппаратная или полная программная совместимость USB.",
-            f"Дополнительно повторены {regression['summary']['reports']} регрессионных отчётов; число совпавших записей хешей образов — {regression['summary']['baselineImageHashEntriesMatched']} при сравнении с предыдущим этапом (включая повторные ссылки). Локальные переменные, WITH, записи и перегрузки операторов проверены отдельно. Аппаратные IRQ/NVIC образы только пересобраны; новый запуск платы не выполнялся.",
+            f"Дополнительно повторены {regression['summary']['reports']} регрессионных отчётов; число совпавших записей хешей образов — {regression['summary']['baselineImageHashEntriesMatched']} при сравнении с предыдущим этапом (включая повторные ссылки). Локальные переменные, WITH, записи и перегрузки операторов проверены отдельно. Способ актуальной аппаратной проверки указан в соответствующих аппаратных отчётах и в текущем регрессионном манифесте.",
             '[Контракт](../docs/RECORD_CONSTANTS.md), [проверки констант](record-constant-tests.json), [регрессии](record-constant-regressions.json), [попытка полного USBdsc](record-constant-full-usb-attempt.json), спорный пунктSD23.']
     if (ROOT/'reports/named-byte-constant-tests.json').exists():
         named=read('named-byte-constant-tests.json');legacy_usb=read('legacy-usb-descriptor-tests.json')
-        named_reg_name='const-pointer-regressions.json' if (ROOT/'reports/const-pointer-regressions.json').exists() else 'named-byte-regressions.json'
-        named_reg=read(named_reg_name)
+        named_reg_name='extraction-regressions.json' if compiler_regression else ('const-pointer-regressions.json' if (ROOT/'reports/const-pointer-regressions.json').exists() else 'named-byte-regressions.json')
+        named_reg=regression_read(named_reg_name)
         for report in (named,legacy_usb,named_reg):
             for name,digest in report['sourceHashes'].items():
                 assert digest==hashlib.sha256((ROOT/name).read_bytes()).hexdigest(),'Named Byte report is stale: '+name
@@ -1208,7 +1222,7 @@ def main():
     if (ROOT/'reports/const-pointer-tests.json').exists():
         readonly=read('const-pointer-tests.json')
         hardware=read('hardware-f401-const-pointer-tests.json','passed on physical F401')
-        current=read('const-pointer-regressions.json')
+        current=regression_read('const-pointer-regressions.json')
         for report in (readonly,hardware,current):
             for name,digest in report['sourceHashes'].items():
                 assert digest==hashlib.sha256((ROOT/name).read_bytes()).hexdigest(),'Readonly report is stale: '+name
@@ -1225,7 +1239,7 @@ def main():
             a,b=profiles['debug'],profiles['release']
             lines += [f"| {name} | {a['flashBytes']}/{a['staticRamBytes']} | {b['flashBytes']}/{b['staticRamBytes']} |"]
         lines += ['', 'Для F401 native default:1488/712байт, ARM Pascal Release:1485/832. Это размер вычислительной пробы с startup/runtime/results, не полного приложения; скорость не измерялась.',
-            f"Текущая регрессия: {current['summary']['reports']} отчётов, {current['summary']['baselineImageHashEntriesMatched']} совпавших записей хешей существующих образов против {current['baselineCommit'][:7]}. Единственное намеренное добавление среди прежних отчётов — ранее отклонённая сборка полного USBdsc. Прежние аппаратные IRQ/NVIC/SysTick образы пересобраны идентично; эта сверка не является новым аппаратным запуском.",
+            f"Текущая регрессия: {current['summary']['reports']} отчётов, {current['summary']['baselineImageHashEntriesMatched']} совпавших записей хешей существующих образов против {current['baselineCommit'][:7]}. Исходный этап добавил сборку полного USBdsc. Текущий манифест отдельно учитывает совпавшие и изменившиеся BIN; факт новых аппаратных запусков указан для каждого задания.",
             'Полный ServoEEPROM остаётся на внешних callbacks uUSBOTGCDC401:37. GozStend с исправленным reload — на USART1_CR2.B11, uUSART1DMA2p401:40. Полных старых приложений пока нет.',
             '[Контракт](../docs/CONST_POINTERS.md), [ARM](const-pointer-tests.json), [физический F401](hardware-f401-const-pointer-tests.json), [регрессии](const-pointer-regressions.json).']
     if (ROOT/'reports/usb-device-state-tests.json').exists():
@@ -1242,6 +1256,30 @@ def main():
             'F401 полная тестовая проба: Debug4673/5708, Release4049/5684байт BIN/RAM, включая входные данные и1390 результатов. Эти размеры не относятся к готовому USB-стеку; скорость не измерялась.',
             'В исходном USB API отдельно записаны AUD02 (адрес против конфигурации) и AUD03 (неограниченное ожидание отправки). Они не объявлены дефектами компилятора. Сохранены ссылки на исходники и семь участков листинга.',
             '[Контракт](../docs/USB_DEVICE_STATE.md), [аудит и план](../docs/USB_REPLACEMENT_PLAN.md), [ARM](usb-device-state-tests.json), [физический F401](hardware-f401-usb-state-tests.json).']
+    if (ROOT/'reports/hardware-f401-usb-setup-tests.json').exists():
+        setup=read('usb-setup-tests.json');physical=read('hardware-f401-usb-setup-tests.json','passed on physical F401')
+        for report in (setup,physical):
+            assert report['fpcSha256']==hashlib.sha256((ROOT/'fpc-arm/source/compiler/ppcrossarm.exe').read_bytes()).hexdigest()
+            for name,digest in report['sourceHashes'].items():
+                assert digest==hashlib.sha256((ROOT/name).read_bytes()).hexdigest(),('USB SETUP source stale',name)
+        assert physical['softwareReportSha256']==hashlib.sha256((ROOT/'reports/usb-setup-tests.json').read_bytes()).hexdigest()
+        ss=setup['summary'];hs=physical['summary']
+        lines += ['', '## Декодер USB SETUP и план стандартных запросов', '',
+            f"{ss['images']} ARM-образов, {ss['casesPerProfile']} различных случаев на профиль, {ss['checkedValues']} проверенных значений. На физическом F401 отдельно {hs['images']} образа/{hs['checkedValues']} значений.",
+            'Проверены восемь отдельных byte-load, неверная длина/nil, состояния и планы GET_STATUS/SET_ADDRESS/GET_DESCRIPTOR/GET_CONFIGURATION/SET_CONFIGURATION. Адрес применяется после Status, конфигурация до Status; здесь формируется только план.',
+            'Это чистые вычисления, не обмен USB. Поиск дескрипторов, EP0, CDC и аппаратный OTG FS слой ещё предстоит закончить. Скорость USB не измерялась.',
+            '[Контракт](../docs/USB_SETUP.md), [ARM](usb-setup-tests.json), [физический F401](hardware-f401-usb-setup-tests.json).']
+    if compiler_regression:
+        fix=read('record-extraction-after.json');fs=fix['summary'];rs=compiler_regression['summary']
+        classification=read('extraction-image-classification.json','classified')
+        assert classification['regressionReportSha256']==hashlib.sha256((ROOT/'reports/extraction-regressions.json').read_bytes()).hexdigest()
+        assert fix['fpcSha256']==compiler_regression['fpcSha256']
+        lines += ['', '## Исправление извлечения полей Word в оптимизаторе ARM', '',
+            'FPC 3.2.2 терял ROR при объединении UXTH. Неверный выбор соседнего Word воспроизведён на физическом F401; это отдельный подтверждённый дефект FPC, не приписывается mikroPascal.',
+            f"После исправления: {fs['images']} образов, {fs['checkedValues']} значений в эмуляции, {fs['hardwareValues']} на плате; расхождений нет. До исправления расширенный набор находил560 расхождений.",
+            f"Актуальная регрессия нового компилятора: {rs['reports']} отчётов, {rs['baselineImageHashEntriesMatched']} совпавших и {rs['changedImageHashEntries']} изменившихся записей хешей образов. Повторено {rs['physicalJobs']} аппаратных заданий. Старые interrupt/record-constant/const-pointer-regressions.json сохраняют историю предыдущих этапов; текущие связи проверяются по extraction-regressions.json.",
+            f"Побайтово проверены все{classification['summary']['changedEntries']} изменившихся записей: в прежних пробах отличается только дата идентификации компилятора. Исполняемый код этих прежних проб не изменился. У нового регрессионного примера изменились инструкции, исправляющие результат. Полные SHA образов сохраняются.",
+            '[Разбор](../docs/ARM_EXTRACTION_FIX.md), [проверка после исправления](record-extraction-after.json), [текущие регрессии](extraction-regressions.json).']
     lines+=['','## Воспроизведение и исходные данные','',
             '```bat',
             'python tools\\build_test_emulator.py',

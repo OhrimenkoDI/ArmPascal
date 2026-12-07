@@ -1,6 +1,6 @@
 {
   "status": "passed on physical F401",
-  "createdUtc": "2026-12-07T20:48:10.738768+00:00",
+  "createdUtc": "2026-12-07T22:39:54.716889+00:00",
   "hardwareTested": true,
   "scope": "Physical SysTick expiry and production IV/ICS handler; CTRL/COUNTFLAG read, CTRL field RMW, VAL clearing and 24-bit LOAD boundaries. Core only; no GPIO/peripheral timer/FPU or measured-speed claim.",
   "sourceHashes": {
@@ -15,18 +15,16 @@
     "compat/interrupts.py": "32d9f13eeca1aec1e04bbb28744d606eca57730558189b25851bab38e1f9cebb",
     "compat/data/f401-vectors.json": "fa45af5fa037fc57f385f9a740d4acbf30bf7a80306883d63c64cd541c456f18",
     "compat/armbuild.py": "e81a1151b20644738394c9b9e365ecd57eb8ad2a523ed47584022e192ef0dc0f",
-    "apc.py": "8f10228dff7a6b60951f7c86ae722c57b7f147f17c4c69d75947c36b09adaa48",
-    "tests/revalidate_systick_hardware.py": "c4b891caab12f98800fa05f69f1f5053d31ef7505c317b4702264a22f33f99f9",
-    "compat/const_pointers.py": "f9ddaa19effbfb12048e198e6d4b956682a1b7142e9f6b9f673aff2094dad988"
+    "apc.py": "8f10228dff7a6b60951f7c86ae722c57b7f147f17c4c69d75947c36b09adaa48"
   },
-  "fpcSha256": "f339dcad7086a6f33da420d60f6f1d938cdbeabe9837bfaddf64290281112ff4",
+  "fpcSha256": "400e8a169773aa86a4326c5996ffcbb0feaaab6e1d71675ba6cdf5a22643cd0f",
   "cases": [
     {
       "profile": "debug",
       "flashBytes": 2161,
       "staticRamBytes": 368,
       "sourceSha256": "cc24612d8d6298ee1aee9cab7dcb0d82ee3f769704504846ccb07030e35ff64c",
-      "imageSha256": "78577168bb3b6749e0765864966468d044cd31710b00cf513455238f1ceac53b",
+      "imageSha256": "270170aae18107a30b98e0b1289b53f6df918b6b19d3a4885957f7a4580a1741",
       "bindings": [
         {
           "module": "hardwaresystickprobe",
@@ -113,22 +111,22 @@
         },
         "hardwareTested": true,
         "flashWritten": true,
-        "imageSha256": "78577168bb3b6749e0765864966468d044cd31710b00cf513455238f1ceac53b",
+        "imageSha256": "270170aae18107a30b98e0b1289b53f6df918b6b19d3a4885957f7a4580a1741",
         "imageBytes": 2161,
         "loadAddress": 134217728,
-        "programReadbackSha256": "78577168bb3b6749e0765864966468d044cd31710b00cf513455238f1ceac53b",
+        "programReadbackSha256": "270170aae18107a30b98e0b1289b53f6df918b6b19d3a4885957f7a4580a1741",
         "resultSha256": "fa5da986ecf77e11cdc4493ed2e381bd48677caa4a0311c202585127290c26b9",
         "readbackAttempts": {
           "program": [
             {
               "file": "program-readback-1.bin",
-              "sha256": "78577168bb3b6749e0765864966468d044cd31710b00cf513455238f1ceac53b",
+              "sha256": "270170aae18107a30b98e0b1289b53f6df918b6b19d3a4885957f7a4580a1741",
               "bytes": 2161,
               "matchesExpected": true
             },
             {
               "file": "program-readback-2.bin",
-              "sha256": "78577168bb3b6749e0765864966468d044cd31710b00cf513455238f1ceac53b",
+              "sha256": "270170aae18107a30b98e0b1289b53f6df918b6b19d3a4885957f7a4580a1741",
               "bytes": 2161,
               "matchesExpected": true
             }
@@ -173,11 +171,11 @@
           "faults-1.log": "8437b748355ada81c8b3ee356379bfb4ad6a63d6d55bdb9e54a963832b7f2db8",
           "faults-2.log": "470b0d49b558b55ff34ddd8e2e5f9444e78a8b9af61c52393e3bd661cf6aced2",
           "identity.log": "8acee652d49db927fa19b1f5ecb484f7d24e121277642f73575dc5c9fda1161e",
-          "program-readback-1.log": "6d9201cacdab93bba428e974fd0d1145b831431a053bb8fcc75a9ab07b70ca06",
-          "program-readback-2.log": "129863629c93d8861c56ce5387d094e850d6fc5841f054e67ec40f8e132bf9c3",
-          "program.log": "ade6ac7be864a91884a07b0d9b59e18f59e4d950badbc20f9e31e0e874735ce0",
-          "results-1.log": "795a96879f231f2103f303f1d233b40be216257bd0e3a60ae1b4dba091cb5e75",
-          "results-2.log": "43e1d13c8398afa0a2c5babca20199019df820da0993441dc9c5ecf0eda835c2",
+          "program-readback-1.log": "a7f3a84ea3e7c2df0650dd79fd297b999bb5923b6f6a7b3d520c19ae72a37142",
+          "program-readback-2.log": "019e2cdc26539b7e660f026e1e7e2388393294b1593c74732c32e060e0faa818",
+          "program.log": "f4e6212feab6b1f678a44c6818b67bd745f17a34b6223dc4b5dc0016785d343e",
+          "results-1.log": "7ca1108a165f62b4aeeb2ee442932d5913f6152d3edc301a54a075ad35ca5377",
+          "results-2.log": "9ecb46d498daa077f169c1bbcd2a55df9079a9f9d9685d3813f4d5f11f7ade94",
           "start.log": "51df1b9031ee14ae62a53f55775c7c55c5d082356a74230dab404cac11045be6"
         }
       },
@@ -242,7 +240,7 @@
       "flashBytes": 1697,
       "staticRamBytes": 368,
       "sourceSha256": "cc24612d8d6298ee1aee9cab7dcb0d82ee3f769704504846ccb07030e35ff64c",
-      "imageSha256": "6e6e939c2eaf56eeb419f88a253b0dcc4e0e42df42477cbfe36beb460fffc273",
+      "imageSha256": "9dbd96991ba0df9092ddb8a1035f80fe69d6e9bd05324f4873b5d7eb8390d67a",
       "bindings": [
         {
           "module": "hardwaresystickprobe",
@@ -329,22 +327,22 @@
         },
         "hardwareTested": true,
         "flashWritten": true,
-        "imageSha256": "6e6e939c2eaf56eeb419f88a253b0dcc4e0e42df42477cbfe36beb460fffc273",
+        "imageSha256": "9dbd96991ba0df9092ddb8a1035f80fe69d6e9bd05324f4873b5d7eb8390d67a",
         "imageBytes": 1697,
         "loadAddress": 134217728,
-        "programReadbackSha256": "6e6e939c2eaf56eeb419f88a253b0dcc4e0e42df42477cbfe36beb460fffc273",
+        "programReadbackSha256": "9dbd96991ba0df9092ddb8a1035f80fe69d6e9bd05324f4873b5d7eb8390d67a",
         "resultSha256": "fa5da986ecf77e11cdc4493ed2e381bd48677caa4a0311c202585127290c26b9",
         "readbackAttempts": {
           "program": [
             {
               "file": "program-readback-1.bin",
-              "sha256": "6e6e939c2eaf56eeb419f88a253b0dcc4e0e42df42477cbfe36beb460fffc273",
+              "sha256": "9dbd96991ba0df9092ddb8a1035f80fe69d6e9bd05324f4873b5d7eb8390d67a",
               "bytes": 1697,
               "matchesExpected": true
             },
             {
               "file": "program-readback-2.bin",
-              "sha256": "6e6e939c2eaf56eeb419f88a253b0dcc4e0e42df42477cbfe36beb460fffc273",
+              "sha256": "9dbd96991ba0df9092ddb8a1035f80fe69d6e9bd05324f4873b5d7eb8390d67a",
               "bytes": 1697,
               "matchesExpected": true
             }
@@ -386,13 +384,13 @@
         "runMode": "Flash program/verify/readback; reset/run; halt and two matching result reads",
         "logs": {
           "core-registers.log": "b13fb4fe31b9f33a9728807a3a142c54e3f0e5b1431aa783c67195e77f76a9ce",
-          "faults-1.log": "5792f815b65a93d9c9a8313290907562e1572ccd7c45c0cf349606c582987eab",
+          "faults-1.log": "32343e69933acce66c0b2d20ebc4fd03211a9adb64157d12ddd676549ac976ca",
           "faults-2.log": "6f34b5f45d7c037f55e10195404401bb6ac3ff8e313df1f2dfe8696bd4aaf77b",
           "identity.log": "8acee652d49db927fa19b1f5ecb484f7d24e121277642f73575dc5c9fda1161e",
-          "program-readback-1.log": "0cd89c62b1a30d731343073c8bf763bdac75e14d75f34b8aedaff51c5b607831",
-          "program-readback-2.log": "457deeeded485a2920fcb582e0cd21c44102556741deaefbb790ea8a7feff41c",
-          "program.log": "95bc82e9c9b3213d70a13636307b452c46930d9bff4ea0c4ea8c71113facbf08",
-          "results-1.log": "c03a2278addc6a1f4da12f7037f0adaf4d2424dca5110c97c9e87328a8901f09",
+          "program-readback-1.log": "bb8ece656a5aa08f76121b7a52f08f72698fdda52981ed87770faba7ceb36050",
+          "program-readback-2.log": "d5e85528e913caa8d10164372401441cb30e17a78299d243edd00df5924a8b0b",
+          "program.log": "633586b9fb1a97af40845b1e3d328b7425f9b981063d7817e6019ebe850097db",
+          "results-1.log": "e24ddb5c6ad5498e95206822f497bb589ff7d9fa803efdaa13e5d520dcee3c74",
           "results-2.log": "8c69593929b8359c3ed85e9a067ea595b7ce6c95cbde5d22fc87e6538086d342",
           "start.log": "51df1b9031ee14ae62a53f55775c7c55c5d082356a74230dab404cac11045be6"
         }
@@ -462,30 +460,5 @@
     "scenarios": 8,
     "exceptionDeliveries": 8,
     "checkedValues": 104
-  },
-  "hardwareRunSourceHashes": {
-    "tests/run_hardware_f401_systick.py": "9806f1fbeb22066dfb967f64b6356235a3052809640cbf0030a9af77b1286b95",
-    "tests/run_nvic.py": "9d08382447255b481d199b2628153d4622112de5a03dcbbdaa1246724be47417",
-    "tests/f401_flash_runner.py": "d4115a74461a60a48518009c55ff0b90387abab1fe43efd2fad8dd3d2dd4bbbd",
-    "tests/f401_ram_runner.py": "4e51bafafc52e48a14779b919e9c70e91707c3f29606d45352256bb425aed4ff",
-    "libraries/stm32/MikroSysTickF401.pas": "9138227f99f6f00a076a8eac07cc04c7a82e4be22eac8ed3620290c16644577a",
-    "compat/systick.py": "c21a401a739edf5d373b9f50a7589f90594e39687202146887abdc350a8cb2c1",
-    "compat/libraries.py": "4a006ad94174c2ae5285598d7ff8c2259bcf6a0b39e6f9933136141feaafe298",
-    "compat/frontend.py": "d01105e6a1bc57a0a2e4b00c9012a31509d63c63004bc398645e845224214128",
-    "compat/interrupts.py": "32d9f13eeca1aec1e04bbb28744d606eca57730558189b25851bab38e1f9cebb",
-    "compat/data/f401-vectors.json": "fa45af5fa037fc57f385f9a740d4acbf30bf7a80306883d63c64cd541c456f18",
-    "compat/armbuild.py": "e81a1151b20644738394c9b9e365ecd57eb8ad2a523ed47584022e192ef0dc0f",
-    "apc.py": "8f10228dff7a6b60951f7c86ae722c57b7f147f17c4c69d75947c36b09adaa48"
-  },
-  "buildRevalidation": {
-    "createdUtc": "2026-12-07T21:34:20.983503+00:00",
-    "hardwareAccessed": false,
-    "previousPhysicalReportSha256": "68c1dac6d13e71c51385d8bb6f1cfc9ace674822c09ab0ee12b5626ff64e18e5",
-    "buildOnlyReportSha256": "95abe2989bfcc8d3f088f8dfaddcc46389811e1123b9f132dfbe1bba980954ae",
-    "scope": "Both complete BINs, expected results, production bindings and runtime sources match the earlier physical test. This step did NOT access hardware; original hardware-run source hashes and results retained.",
-    "identicalImages": [
-      "78577168bb3b6749e0765864966468d044cd31710b00cf513455238f1ceac53b",
-      "6e6e939c2eaf56eeb419f88a253b0dcc4e0e42df42477cbfe36beb460fffc273"
-    ]
   }
 }
