@@ -1189,3 +1189,53 @@ F401.mpas не имеет uses, обращается к символам дру�
 регрессия защищает известный пользователю риск, но не закрывает эти задачи.
 Keepawake PID2412 active, срок прежний14:00UTC/17:00МСК. Git только локальный.
 Staging STM32G/tmp/local-lifetimes-20261207. AUTONOMY_FINAL.md исторический.
+
+## Строковые константы Dev1585: завершённый этап — 2026-12-07T07:58:41+00:00
+
+Продолжен приоритет полной сборки GozStend/F401 (STM32F401RC).
+В compat/strings.py поддержаны direct module const Name:string[N]=...:
+readonly-массив N+1 Byte, нулевой терминатор/остаток, J- и Flash.
+ASCII literal + #decimal/#$hex, одиночный код;1..127,32parts/255bytes;
+capacity использует прежний проверенный механизм1..65534. Проверена300.
+compat/literals.py allow_hex_codes opt-in только для этих const;
+прежние строковые присваивания не получили новых непроверенных форм.
+Local/aliased const, нулевые/nonASCII коды, #0x, неуникальные имена,
+запись/Inc/Dec и mutable/unverified whole-string calls отклоняются.
+Length/SizeOf/index/copy/concat/@ для чтения поддержаны. Это не pointer
+alias analysis: сохранён обычный Pascal pointer, адрес const нельзя писать.
+
+tests/run_string_constants.py:6 неизменённых объявлений cInit0..5 из
+Dev1585 SHA2054b5bf4c05695bb17280bca721226f16cbc47ce39bdfb3df2864cad4e4e1e6,
+6 собственных граничных случаев. Program + private unit,6CPU×D/R:
+12native+24FPC сборки,564значения/сборку=20304 совпадения. Дополнительно
+12Flashадресов/сборку=432проверки диапазона и bytes бинарника.
+RAM A5/Flash RX; DMA/железо не проверены. F401RC program native3696/2327
+Flash/RAM, FPC Release3477/2444; это обвязка теста, не полныйDev1585.
+Первоначальный счётчик RI конфликтовал с device H743; переименован
+в OutputIndex, полная матрица заново прошла. Native Length требует
+__Lib_String.emcl: библиотека подключена из приватной копии.
+
+tests/test_string_constants.py:4группы, общийнабор124. run_compat,
+run_strings,run_constant_strings,run_variable_concat,run_variant_strings,
+run_usb_queue прошли последовательно. Обновлены SHA зависимых отчётов
+через фактические прогоны, render_comparison прошёл проверки свежести.
+Матрица копий снова проверенаSHA,74/231 unchanged. Теперь Dev1585 проходит
+const: прежняя ошибка6:12 сместилась на378:32 — импортированный StrRegRab.
+Он объявлен string[50] в uTim3DMA401:26; используется LongWordToHex,
+конкатенацией на379, передачей адреса на420. Backup Dev1585 тоже теперь
+останавливается на импортированной строке381. Это прогресс внутри модуля,
+а не полная сборка или увеличение числа принятых модулей.
+
+Следующее: scoped project metadata для импортированных строк/Char буферов
+по прямому uses, с interface/private distinction, конфликтами имён и
+проверенными capacity/lower-bound. Не брать тип из плоского объединения
+всех модулей. Использовать опыт compat/callback_project.py. Первая цель:
+Dev1585 StrRegRab; затем UART1ResiveBuf (Char-buffer) и uHX711 stringcall.
+Не снимать общий guard imported_names без знания области и типа.
+После строк остаются sbit/at, iv/ics, external и библиотечные функции;
+F401.mpas без uses требует отдельной совместимости модели проекта.
+
+Документ docs/STRING_CONSTANTS.md, JSON reports/string-constant-tests.json,
+README/COMPATIBILITY/COMPARISON обновлены. Оригиналы,платы,Gitremote
+не менялись. KeepawakePID2412 active до14:00UTC; срок не продлевался.
+Staging STM32G/tmp/string-constants-20261207. AUTONOMY_FINAL.md сохранён.

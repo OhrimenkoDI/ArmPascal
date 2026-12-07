@@ -2,8 +2,8 @@
 
 **Промежуточный проверенный результат. Разработка совместимости продолжается.**
 
-Обновлено: 2026-12-07T07:43:24+00:00.
-Git на момент формирования: `6b6dbde34740fe11403ee16a325fe4d7c852bd42`.
+Обновлено: 2026-12-07T07:57:44+00:00.
+Git на момент формирования: `31ebff7740d0ca2cfa1f4d9e15bab603f9097505`.
 
 Проверены вычислительные пробы на шести CPU. Восемь старых проектов сохранены
 в побайтовых копиях; их полная совместимость пока не достигнута. Ни один
@@ -705,6 +705,28 @@ mikroPascal следует за изменённым Ptr внутри with Ptr^,
 Методика: [LOCAL_LIFETIMES.md](../docs/LOCAL_LIFETIMES.md).
 Данные: [local-lifetime-tests.json](local-lifetime-tests.json).
 
+## Строковые константы Dev1585 / F401
+
+Шесть неизменённых объявлений cInit и шесть граничных примеров:
+пустые/полные строки, нулевой остаток, ASCII-коды и 255 байт содержимого.
+12 native + 24 FPC-сборки:20304 совпадения и432 проверки размещения во Flash.
+Тесты program и unit на шести CPU. Полный Dev1585 этим не собран.
+
+| CPU | Native Flash/RAM | ARM Pascal Release Flash/RAM |
+|---|---:|---:|
+| STM32G030F6 | 3408 / 2327 | 3809 / 2448 |
+| STM32F401CC | 3696 / 2327 | 3477 / 2444 |
+| STM32F401RC | 3696 / 2327 | 3477 / 2444 |
+| STM32F401RE | 3696 / 2327 | 3477 / 2444 |
+| STM32F767ZI | 3808 / 2327 | 3577 / 2444 |
+| STM32H743VI | 3968 / 2327 | 3737 / 2444 |
+
+Размеры в байтах включают startup и обвязку program-пробы.
+Первая диагностика настоящего Dev1585 переместилась со строки6 на378:
+дальше требуется поддержка импортированной строки StrRegRab.
+Данные: [string-constant-tests.json](string-constant-tests.json).
+Методика: [STRING_CONSTANTS.md](../docs/STRING_CONSTANTS.md).
+
 ## Воспроизведение и исходные данные
 
 ```bat
@@ -743,6 +765,7 @@ python tests\run_callbacks.py
 python tests\run_callback_units.py
 python tests\investigate_with.py
 python tests\run_local_lifetimes.py
+python tests\run_string_constants.py
 python tools\render_comparison.py
 ```
 

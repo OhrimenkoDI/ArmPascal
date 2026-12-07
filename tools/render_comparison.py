@@ -658,6 +658,25 @@ def main():
                   'между вызовами, которое нельзя автоматически переносить в локальные.',
                   'Методика: [LOCAL_LIFETIMES.md](../docs/LOCAL_LIFETIMES.md).',
                   'Данные: [local-lifetime-tests.json](local-lifetime-tests.json).']
+    if (ROOT/'reports/string-constant-tests.json').exists():
+        constants=read('string-constant-tests.json')
+        for name,digest in constants['sourceHashes'].items():
+            assert digest==hashlib.sha256((ROOT/name).read_bytes()).hexdigest(), 'String constants report is stale: '+name
+        lines += ['', '## Строковые константы Dev1585 / F401', '',
+                  'Шесть неизменённых объявлений cInit и шесть граничных примеров:',
+                  'пустые/полные строки, нулевой остаток, ASCII-коды и 255 байт содержимого.',
+                  '12 native + 24 FPC-сборки:20304 совпадения и432 проверки размещения во Flash.',
+                  'Тесты program и unit на шести CPU. Полный Dev1585 этим не собран.', '',
+                  '| CPU | Native Flash/RAM | ARM Pascal Release Flash/RAM |',
+                  '|---|---:|---:|']
+        for name,row in constants['targets'].items():
+            n=row['program']['native'];f=row['program']['profiles']['release']
+            lines.append(f"| {name} | {n['flashBytes']} / {n['staticRamBytes']} | {f['flashBytes']} / {f['staticRamBytes']} |")
+        lines += ['', 'Размеры в байтах включают startup и обвязку program-пробы.',
+                  'Первая диагностика настоящего Dev1585 переместилась со строки6 на378:',
+                  'дальше требуется поддержка импортированной строки StrRegRab.',
+                  'Данные: [string-constant-tests.json](string-constant-tests.json).',
+                  'Методика: [STRING_CONSTANTS.md](../docs/STRING_CONSTANTS.md).']
     lines+=['','## Воспроизведение и исходные данные','',
             '```bat',
             'python tools\\build_test_emulator.py',
@@ -695,6 +714,7 @@ def main():
             'python tests\\run_callback_units.py',
             'python tests\\investigate_with.py',
             'python tests\\run_local_lifetimes.py',
+            'python tests\\run_string_constants.py',
             'python tools\\render_comparison.py',
             '```','',
             '- [Все CPU, размеры и вычислительные измерения](target-comparison.json)',

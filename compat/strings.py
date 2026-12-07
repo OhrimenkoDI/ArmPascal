@@ -13,6 +13,7 @@ class StringVariable:
     parameter: bool
     character_array: bool = False
     lower_bound: int = 0
+    readonly: bool = False
 
 
 def declaration_names(tokens, colon):
@@ -188,6 +189,7 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
             continue
         j = i+1
         lower=0
+        readonly=False
         if is_alias and (aliases[keys[j]] is None or not 1 <= aliases[keys[j]] <= 65534):
             fail(j, 'Named string type has an ambiguous or unsupported capacity')
         region = next((r for r in regions if r[0] <= i < r[1]), None)
@@ -222,16 +224,39 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
         else:
             previous_section = next((keys[k] for k in range(names[0]-1, -1, -1)
                                      if keys[k] in ('var', 'const', 'type', 'begin', 'implementation', 'end')), None)
-            if previous_section != 'var': fail(j, 'Only direct string variable declarations are supported')
+            if previous_section == 'const':
+                # First scope is deliberately bounded: module constants with
+                # direct string[N] types, not local/static or aliased constants.
+                boundary=max((k for k in range(names[0]) if keys[k] in ('program','unit','implementation')),default=0)
+                if is_alias or len(names)!=1 or any(k in ('procedure','function','begin') for k in keys[boundary:names[0]]):
+                    fail(j,'String constants require a unique module-level direct string[N] declaration')
+                readonly=True
+            elif previous_section != 'var': fail(j, 'Only direct string variable declarations are supported')
             if is_alias:
                 capacity, end, replacement = aliases[keys[j]], j, None
             else:
                 capacity, end = fixed_capacity(j)
                 replacement = f'array[0..{capacity}] of System.Byte'
-        if end+1 >= len(tokens) or keys[end+1] not in (';', ')'):
+        if readonly:
+            if end+1>=len(tokens) or keys[end+1]!='=':fail(j,'String constant requires a constant ASCII initializer')
+            stop=next((k for k in range(end+2,len(tokens)) if keys[k]==';'),len(tokens))
+            if stop==len(tokens):fail(j,'Unterminated string constant')
+            from .literals import constant_string
+            expression=tokens[end+2:stop]
+            try:value=constant_string(expression,allow_single_code=True,allow_hex_codes=True)
+            except ValueError as exc:fail(j,str(exc))
+            if len(value)>capacity:fail(j,'String constant exceeds declared capacity')
+            raw=[ord(c) for c in value]+[0]*(capacity+1-len(value))
+            encoded='('+','.join(map(str,raw))+')'
+            edits.append((expression[0].start,expression[0].end,encoded))
+            edits.extend((t.start,t.end,'') for t in expression[1:])
+            handled_literals.update(t.start for t in expression if t.kind=='literal' or t.text=='#')
+            declarations.update(range(end+1,stop))
+        elif end+1 >= len(tokens) or keys[end+1] not in (';', ')'):
             fail(j, 'String initializers and compound type declarations are not supported')
         for n in names:
-            var = StringVariable(capacity, region is not None and capacity is None,is_char_array or is_char_alias,lower)
+            var = StringVariable(capacity, region is not None and capacity is None,is_char_array or is_char_alias,lower,readonly)
+            if readonly and keys[n] in variables:fail(n,'String constant name is shadowed or duplicated')
             if keys[n] in variables and variables[keys[n]] != var:
                 fail(n, 'Shadowed string names with different types are not supported')
             variables[keys[n]] = var
@@ -332,6 +357,16 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
         after = keys[i+1] if i+1 < len(keys) else ''
         if before == '.': fail(i, 'Qualified string access is not supported')
         if after == '[':
+            if variables[key].readonly:
+                depth=1;end=i+2
+                while end<len(tokens) and depth:
+                    if keys[end]=='[':depth+=1
+                    elif keys[end]==']':depth-=1
+                    end+=1
+                if end<len(tokens) and keys[end]==':=':
+                    fail(i,'String constant is read-only')
+                if i>=2 and keys[i-1]=='(' and keys[i-2] in ('inc','dec'):
+                    fail(i,'String constant is read-only')
             if variables[key].character_array and i not in char_elements:
                 try:validate_index(tokens,i)
                 except ValueError as exc:fail(i,str(exc))
@@ -340,6 +375,7 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
             if variables[key].parameter: fail(i, 'Address of an open string parameter is not supported')
             continue
         if after == ':=':
+            if variables[key].readonly:fail(i,'String constant is read-only')
             stop=next((j for j in range(i+2,len(tokens)) if keys[j] in (';','end','else')),len(tokens))
             if stop==len(tokens):fail(i,'Unterminated string assignment')
             rhs = tokens[i+2]
@@ -397,6 +433,8 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
         callee = keys[opening-1] if opening and tokens[opening-1].kind == 'id' else ''
         if callee not in callable_names or callee in forbidden_calls:
             fail(i, 'String argument requires a declared routine or a supported compatibility function')
+        if variables[key].readonly and callee not in ('sizeof','length'):
+            fail(i,'String constant cannot be passed as a mutable or unverified whole-string argument')
         if callee == 'sizeof' and variables[key].parameter:
             fail(i, 'SizeOf an unsized string parameter has not been validated')
         if callee == 'longwordtohex' and variables[key].capacity is not None and variables[key].capacity < 8:
