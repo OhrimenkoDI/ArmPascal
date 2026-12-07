@@ -145,6 +145,8 @@ def analyse_project(project, snapshot, include_dirs=()):
                                    'diagnostic':'Unsupported unmarked source encoding: '+str(exc)})
     # Preprocessing has already tokenized each retained source successfully.
     routines, strings, string_types, record_types, char_types = project_symbols(list(sources.values()), list(sources), with_char_types=True)
+    from .callback_project import CallbackProject
+    callbacks = CallbackProject(list(sources.values()), list(sources))
     counts = Counter()
     for path, text in sources.items():
         entry = {'path': path.relative_to(snapshot).as_posix(), 'sha256': sha(path),
@@ -155,7 +157,7 @@ def analyse_project(project, snapshot, include_dirs=()):
             entry['lexicalOccurrences'] = dict(lexical)
             counts.update(lexical)
             _, mapping = translate(text, str(path), project_routines=routines, project_strings=strings,
-                                   project_string_types=string_types, project_records=record_types, project_char_types=char_types)
+                                   project_string_types=string_types, project_records=record_types, project_char_types=char_types, project_callbacks=callbacks)
             entry.update(frontend='accepted', module=mapping['unit'], kind=mapping['kind'])
         except CompatibilityError as exc:
             exc=remap_error(exc,preprocessing[path])

@@ -147,7 +147,7 @@ def findings(tokens, allowed_literals=()):
     return result
 
 
-def translate(source, path='<source>', *, project_routines=(), project_strings=(), project_string_types=(), project_records=(), project_char_types=(), extra_edits=()):
+def translate(source, path='<source>', *, project_routines=(), project_strings=(), project_string_types=(), project_records=(), project_char_types=(), project_callbacks=None, extra_edits=()):
     tokens = tokenize(source, path)
     sig = [t for t in tokens if t.kind not in ('space', 'comment')]
     from .strings import lower_strings
@@ -160,7 +160,7 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     string_edits.extend(ascii_edits)
     literal_starts.update(ascii_literals)
     from .pointers import lower_pointers
-    string_edits.extend(lower_pointers(sig,path))
+    string_edits.extend(lower_pointers(sig,path,project_callbacks))
     from .arrays import lower_arrays
     array_edits,array_types=lower_arrays(sig,path)
     string_edits.extend(array_edits)

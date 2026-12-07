@@ -1582,9 +1582,9 @@
               },
               "frontend": "rejected",
               "code": "MP018",
-              "line": 8,
-              "column": 22,
-              "diagnostic": "<snapshot>\\uUSBOTGCDC401.mpas(8,22) Error: MP018: Source callbacks currently require one program module; exported/imported callback types are not verified"
+              "line": 37,
+              "column": 54,
+              "diagnostic": "<snapshot>\\uUSBOTGCDC401.mpas(37,54) Error: MP018: Source callbacks cannot be combined with external ABI, assembly, calling conventions or object/WITH scopes"
             }
           ],
           "predefinedFlags": [

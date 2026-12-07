@@ -182,9 +182,12 @@ def main():
     spans = extract()
     # Keep the full driver rejected: extraction does not implement callbacks/MMIO.
     try:
-        translate(SNAPSHOT.read_text(encoding='ascii'), str(SNAPSHOT))
+        from compat.callback_project import CallbackProject
+        source_text = SNAPSHOT.read_text(encoding='ascii')
+        callbacks = CallbackProject([source_text], [SNAPSHOT])
+        translate(source_text, str(SNAPSHOT), project_callbacks=callbacks)
     except CompatibilityError as exc:
-        assert exc.code == 'MP018', str(exc)
+        assert exc.code == 'MP018' and exc.line == 37 and 'external ABI' in str(exc), str(exc)
         blocked = {'code': exc.code, 'line': exc.line, 'message': str(exc)}
     else:
         raise AssertionError('Full USB module unexpectedly accepted; revisit scope')
@@ -192,7 +195,7 @@ def main():
     measured = [Path(__file__), ROOT/'tests/run_record_strings.py',
                 ROOT/'tests/run_record_layout.py', ROOT/'tests/compare_targets.py',
                 ROOT/'compat/strings.py', ROOT/'compat/frontend.py',
-                ROOT/'compat/records.py']
+                ROOT/'compat/records.py', ROOT/'compat/callbacks.py', ROOT/'compat/callback_project.py']
     report = {'status': 'running', 'hardwareTested': False, 'emulator': engine_info(),
         'scope': 'Three byte-identical RX queue routines and original constants/variables extracted into a program. Gen_Read and USB_Polling_Proc are deterministic in-memory test models. Not a complete driver, project or hardware test; no interrupt/concurrency claim.',
         'snapshot': str(SNAPSHOT.relative_to(ROOT)), 'snapshotSha256': SNAPSHOT_SHA,

@@ -597,10 +597,29 @@ def main():
                   'дали174совпадающих наблюдения. Нативная ошибка удаления функции',
                   'в этой конкретной пробе не воспроизведена.',
                   'Неверная сигнатура и несовместимый адрес функции отклоняются.',
-                  'Callback-экспорт/импорт через unit, иные сигнатуры и внешний ABI',
-                  'по-прежнему не поддержаны. Полный USB-драйвер ещё не переносится.',
+                  'Экспорт/импорт unit проверен отдельной пробой ниже. Иные сигнатуры',
+                  'и внешний ABI остаются ограничены; полный USB-драйвер ещё не переносится.',
                   'Методика: [SOURCE_CALLBACKS.md](../docs/SOURCE_CALLBACKS.md).',
                   'Данные: [callback-source-tests.json](callback-source-tests.json).']
+    if (ROOT/'reports/callback-unit-tests.json').exists():
+        callbacks = read('callback-unit-tests.json')
+        assert callbacks['status'] == 'passed'
+        for name, digest in callbacks['sourceHashes'].items():
+            assert digest == hashlib.sha256((ROOT/name).read_bytes()).hexdigest(), 'Callback units report is stale: '+name
+        lines += ['', '## Callback между исходными unit', '',
+                  'Прямой uses, экспорт типов/таблицы/переменной и внутреннее хранилище.',
+                  '24 FPC-сборки: 408 наблюдений; 9216 машинных входов в функции.',
+                  '6 native-сборок: 102 совпадающих значения. Все шесть CPU, Debug/Release.',
+                  'implementation uses проверен отдельно как расширение: native G030',
+                  'отклоняет такой синтаксис. Закрытые/транзитивные типы, неоднозначные',
+                  'имена и затенение отклоняются. Внешний бинарный ABI не поддержан.', '',
+                  '| CPU | Native Flash/RAM | ARM Pascal Release Flash/RAM |',
+                  '|---|---:|---:|']
+        for name, row in callbacks['targets'].items():
+            n=row['native']; f=row['profiles']['release']
+            lines.append(f"| {name} | {n['flashBytes']} / {n['staticRamBytes']} | {f['flashBytes']} / {f['staticRamBytes']} |")
+        lines += ['', 'Размеры включают startup и тестовую обвязку; аппаратное время не измерялось.',
+                  'Данные: [callback-unit-tests.json](callback-unit-tests.json).']
     lines+=['','## Воспроизведение и исходные данные','',
             '```bat',
             'python tools\\build_test_emulator.py',
@@ -635,6 +654,7 @@ def main():
             'python tests\\run_usb_queue.py',
             'python tests\\investigate_callback_abi.py',
             'python tests\\run_callbacks.py',
+            'python tests\\run_callback_units.py',
             'python tools\\render_comparison.py',
             '```','',
             '- [Все CPU, размеры и вычислительные измерения](target-comparison.json)',

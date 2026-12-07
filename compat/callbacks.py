@@ -1,40 +1,34 @@
-"""Bounded source-only native callback types in a single program module.
+"""Bounded source-only native callback types with explicit project visibility.
 
 Native ^TFunction is a code pointer, not FPC's pointer to a procedural variable.
 All code must be rebuilt; this deliberately provides no native binary ABI bridge.
 """
 
 
-def lower_callbacks(tokens, path):
+def lower_callbacks(tokens, path, project=None):
     from .frontend import CompatibilityError
     from .strings import declaration_names
     from .records import parameter_regions
     keys = [t.text.lower() for t in tokens]
-    headers = []
-    for i, key in enumerate(keys[:-1]):
-        if key in ('function', 'procedure') and keys[i+1] == '(':
-            depth = 1
-            close = i+2
-            while close < len(keys) and depth:
-                if keys[close] == '(': depth += 1
-                if keys[close] == ')': depth -= 1
-                if depth: close += 1
-            end = next((j for j in range(close+1, len(keys)) if keys[j] == ';'), len(keys))
-            headers.append((i, close, end))
-    if not headers:
-        return [], set()
+    from .callback_project import headers as find_headers
+    headers = find_headers(tokens)
+    imported_types, imported_vars, imported_decls, all_types, modules = {}, {}, {}, set(), set()
+    if project is not None and project.all_types:
+        imported_types, imported_vars, imported_decls, all_types, modules = project.context(tokens, path)
     named = {keys[i-2] for i, _, _ in headers if i >= 2 and keys[i-1] == '='}
     native_form = any('^' in keys[i:end] for i, _, end in headers) or any(
         keys[i] == '^' and keys[i+1] in named for i in range(len(keys)-1))
-    if not native_form:
+    imported_use = any(k in imported_types or k in imported_vars for k in keys)
+    hidden_use = any(keys[i] == '^' and keys[i+1] in all_types for i in range(len(keys)-1))
+    if not native_form and not imported_use and not hidden_use:
         # Existing ordinary Object Pascal procedural types keep their own syntax.
         return [], set()
 
     def fail(i, message):
         raise CompatibilityError(path, tokens[i], 'MP018', message)
 
-    if not keys or keys[0] != 'program':
-        fail(headers[0][0], 'Source callbacks currently require one program module; exported/imported callback types are not verified')
+    if not keys or keys[0] not in ('program', 'unit') or (keys[0] == 'unit' and project is None):
+        fail(headers[0][0] if headers else 0, 'Callback units require the complete source project and explicit USES metadata')
     for i, key in enumerate(keys):
         if key in ('external', 'asm', 'with', 'class', 'object', 'cdecl', 'stdcall',
                    'safecall', 'register', 'pascal', 'interrupt'):
@@ -66,10 +60,31 @@ def lower_callbacks(tokens, path):
         definitions[name] = i-2
         verified.add(i)
 
+    # Imports are not transitive, and implementation-only imports cannot leak
+    # into the interface. Reject conflicts instead of guessing Pascal precedence.
+    for i, key in enumerate(keys):
+        if key == 'byte' and any(c[2] <= i for c in imported_decls.get('byte', [])):
+            fail(i, 'Imported declaration shadows the verified Byte callback type')
+        if key in imported_types or key in imported_vars:
+            candidates = imported_types.get(key, []) + imported_vars.get(key, [])
+            visible = [c for c in candidates if c[2] <= i]
+            if len(visible) != 1:
+                fail(i, 'Callback import is ambiguous or not visible in this section')
+            if i >= 2 and keys[i-1] == '.' and keys[i-2] in modules:
+                fail(i, 'Unit-qualified callback names are not yet verified; use an unambiguous direct import')
+            competing = [c for c in imported_decls.get(key, []) if c[2] <= i]
+            if len(competing) != 1:
+                fail(i, 'Imported callback name conflicts with another exported declaration')
+        if i and keys[i-1] == '^' and key in all_types and key not in definitions and key not in imported_types:
+            fail(i, 'Callback type is private, missing from USES, or only transitively imported')
+    for name in imported_types:
+        if name in definitions:
+            fail(definitions[name], 'Local callback type shadows an imported callback type')
+    definitions.update({name: -1 for name in imported_types})
     regions = parameter_regions(tokens)
     edits = []
     declarations = set()
-    variables = set()
+    variables = set(imported_vars)
     for i, key in enumerate(keys):
         if key not in definitions or i == definitions[key]:
             continue
@@ -86,6 +101,8 @@ def lower_callbacks(tokens, path):
         if i+1 >= len(keys) or keys[i+1] != ';':
             fail(i, 'Callback declarations require an ordinary field/variable terminator')
         for index in names:
+            if any(c[2] <= index for c in imported_decls.get(keys[index], [])):
+                fail(index, 'Local callback variable/field shadows an imported declaration')
             if keys[index] in variables:
                 fail(index, 'Callback variable/field names must be unambiguous in this module')
             variables.add(keys[index])
@@ -98,6 +115,8 @@ def lower_callbacks(tokens, path):
             if keys[index] in variables and index not in declarations:
                 fail(index, 'Callback name is shadowed by another declaration')
     for i, key in enumerate(keys[:-1]):
+        if key in definitions and definitions[key] == i and any(c[2] <= i for c in imported_decls.get(key, [])):
+            fail(i, 'Local callback type shadows an imported declaration')
         if key in ('function', 'procedure', 'operator') and keys[i+1] in variables:
             fail(i+1, 'Callback name is also a routine name')
         if (key in variables and keys[i+1] == '=' and i > 0 and

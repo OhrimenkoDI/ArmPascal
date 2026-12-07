@@ -4,11 +4,11 @@ POINTERS={'byte':'System.PByte','word':'System.PWord',
           'dword':'System.PLongWord','integer':'System.PSmallInt'}
 
 
-def lower_pointers(tokens,path):
+def lower_pointers(tokens,path,project_callbacks=None):
     from .frontend import CompatibilityError
     keys=[t.text.lower() for t in tokens]
     from .callbacks import lower_callbacks
-    edits, verified_callbacks = lower_callbacks(tokens,path)
+    edits, verified_callbacks = lower_callbacks(tokens,path,project_callbacks)
     candidates=[i for i in range(1,len(tokens)-1) if keys[i]=='^' and
                 keys[i-1] in (':','=') and keys[i+1] in POINTERS]
     if not candidates:return edits
