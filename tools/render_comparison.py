@@ -993,6 +993,15 @@ def main():
                   'ServoEEPROM остановлен на uTim3DMA401:81 (бит параметра); GozStend на uTimer401:93 (iv).',
                   'F401 program Release-проба выросла2577→2605 байт; другие CPU этой пробы без изменения размера.',
                   'Подробности: [GPIOC_F401.md](../docs/GPIOC_F401.md), [gpioc-tests.json](gpioc-tests.json).']
+    if (ROOT/'reports/f401-vector-audit.json').exists():
+        vectors=read('f401-vector-audit.json')
+        for name,digest in vectors['sourceHashes'].items():
+            assert digest==hashlib.sha256((ROOT/name).read_bytes()).hexdigest(), 'Vector audit is stale: '+name
+        lines += ['', '## Независимый аудит констант векторов F401', '',
+                  '99 IVT-констант каждого CC/RC/RE совпали с ST;64 CMSIS IRQn сверены с startup каждого варианта.',
+                  'ST-файлы закреплены ревизией и SHA. Это297 проверок legacy-констант, не исполнение обработчиков.',
+                  'IVT_INT_TIM2=44, CMSIS TIM2_IRQn=28: преобразование необходимо на границе API.',
+                  'iv/ics и NVIC остаются незавершёнными. [Аудит и воспроизведение](../docs/F401_VECTOR_AUDIT.md).']
     lines+=['','## Воспроизведение и исходные данные','',
             '```bat',
             'python tools\\build_test_emulator.py',
