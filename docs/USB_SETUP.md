@@ -67,4 +67,6 @@ python tests/run_hardware_f401_usb_setup.py --execute
 
 Отчёты: [ARM](../reports/usb-setup-tests.json),
 [физический F401](../reports/hardware-f401-usb-setup-tests.json).
-Далее: поиск дескрипторов, EP0 data/status/short/ZLP, CDC и отдельный OTG FS слой.
+Вычислительная модель EP0 control-read/no-data теперь проверена отдельно:
+[USB_EP0.md](USB_EP0.md). Далее: поиск дескрипторов, связка компонентов,
+control-write, CDC и отдельный OTG FS слой.

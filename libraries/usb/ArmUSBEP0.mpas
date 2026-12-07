@@ -1,0 +1,173 @@
+unit ArmUSBEP0;
+
+{ Pure full-speed control-read/no-data flow. No buffers, registers or callbacks.
+  Callers serialize events, initialize once, and cancel hardware on new SETUP. }
+const
+  USB_EP0_IDLE = 0;
+  USB_EP0_DATA_IN = 1;
+  USB_EP0_STATUS_OUT = 2;
+  USB_EP0_STATUS_IN = 3;
+  USB_EP0_COMPLETE = 4;
+  USB_EP0_STALLED = 5;
+  USB_EP0_PACKET_DATA = 1;
+  USB_EP0_PACKET_STATUS = 2;
+
+type TUSBEP0Flow = record
+  Phase, Pending, NeedZLP, NextPID : byte;
+  MaxPacket, Requested, Total, Sent, PendingLength : word;
+  Generation : dword;
+end;
+type TUSBEP0Packet = record
+  Kind, PID : byte;
+  Offset, Count : word;
+  Generation : dword;
+end;
+
+procedure USBEP0Init(var Flow : TUSBEP0Flow);
+procedure USBEP0Abort(var Flow : TUSBEP0Flow);
+procedure USBEP0Stall(var Flow : TUSBEP0Flow);
+function USBEP0Valid(Flow : TUSBEP0Flow) : boolean;
+function USBEP0StartRead(var Flow : TUSBEP0Flow; Requested : word;
+  Available : dword; MaxPacket : word) : boolean;
+function USBEP0NextIN(var Flow : TUSBEP0Flow; var Packet : TUSBEP0Packet) : boolean;
+function USBEP0AckIN(var Flow : TUSBEP0Flow; Packet : TUSBEP0Packet) : boolean;
+function USBEP0StatusOUT(var Flow : TUSBEP0Flow; Generation : dword;
+  Count : word) : boolean;
+
+implementation
+
+function PacketSizeValid(Value : word) : boolean;
+begin result := (Value = 8) or (Value = 16) or (Value = 32) or (Value = 64); end;
+
+procedure USBEP0Abort(var Flow : TUSBEP0Flow);
+begin
+  if Flow.Generation = $FFFFFFFF then Flow.Generation := 1 else inc(Flow.Generation);
+  Flow.Phase := USB_EP0_IDLE; Flow.Pending := 0; Flow.NeedZLP := 0; Flow.NextPID := 1;
+  Flow.MaxPacket := 64; Flow.Requested := 0; Flow.Total := 0;
+  Flow.Sent := 0; Flow.PendingLength := 0;
+end;
+
+procedure USBEP0Init(var Flow : TUSBEP0Flow);
+begin Flow.Generation := 0; USBEP0Abort(Flow); end;
+
+procedure USBEP0Stall(var Flow : TUSBEP0Flow);
+begin USBEP0Abort(Flow); Flow.Phase := USB_EP0_STALLED; end;
+
+function USBEP0Valid(Flow : TUSBEP0Flow) : boolean;
+var Remaining, ExpectedCount : word;
+begin
+  result := false;
+  if (Flow.Generation = 0) or not PacketSizeValid(Flow.MaxPacket) then exit;
+  if (Flow.Phase > USB_EP0_STALLED) or (Flow.Pending > 1) or
+    (Flow.NeedZLP > 1) or (Flow.NextPID > 1) then exit;
+  if (Flow.Sent > Flow.Total) or (Flow.Total > Flow.Requested) then exit;
+  if (Flow.PendingLength > Flow.MaxPacket) then exit;
+  if (Flow.Pending = 0) and (Flow.PendingLength <> 0) then exit;
+  case Flow.Phase of
+    USB_EP0_IDLE, USB_EP0_STALLED:
+      if (Flow.Requested <> 0) or (Flow.Total <> 0) or (Flow.Sent <> 0) or
+        (Flow.Pending <> 0) or (Flow.NeedZLP <> 0) then exit;
+    USB_EP0_DATA_IN: begin
+      if Flow.Requested = 0 then exit;
+      if Flow.Sent mod Flow.MaxPacket <> 0 then exit;
+      Remaining := Flow.Total - Flow.Sent;
+      if (Remaining = 0) and (Flow.NeedZLP = 0) then exit;
+      if Flow.NeedZLP <> 0 then begin
+        if (Flow.Total >= Flow.Requested) or (Flow.Total mod Flow.MaxPacket <> 0) then exit;
+      end;
+      if (Flow.Total < Flow.Requested) and (Flow.Total mod Flow.MaxPacket = 0) and
+        (Flow.NeedZLP = 0) then exit;
+      ExpectedCount := Remaining;
+      if ExpectedCount > Flow.MaxPacket then ExpectedCount := Flow.MaxPacket;
+      if (Flow.Pending <> 0) and (Flow.PendingLength <> ExpectedCount) then exit;
+    end;
+    USB_EP0_STATUS_IN:
+      if (Flow.Requested <> 0) or (Flow.Total <> 0) or (Flow.Sent <> 0) or
+        (Flow.PendingLength <> 0) or (Flow.NeedZLP <> 0) or (Flow.NextPID <> 1) then exit;
+    USB_EP0_STATUS_OUT, USB_EP0_COMPLETE:
+      if (Flow.Sent <> Flow.Total) or (Flow.Pending <> 0) or (Flow.NeedZLP <> 0) then exit;
+  end;
+  if (Flow.Phase = USB_EP0_STATUS_OUT) and (Flow.Requested = 0) then exit;
+  result := true;
+end;
+
+function USBEP0StartRead(var Flow : TUSBEP0Flow; Requested : word;
+  Available : dword; MaxPacket : word) : boolean;
+begin
+  result := false;
+  if not PacketSizeValid(MaxPacket) or not USBEP0Valid(Flow) then exit;
+  USBEP0Abort(Flow); Flow.MaxPacket := MaxPacket; Flow.Requested := Requested;
+  if Available < dword(Requested) then Flow.Total := word(Available) else Flow.Total := Requested;
+  if Requested = 0 then Flow.Phase := USB_EP0_STATUS_IN
+  else begin
+    Flow.Phase := USB_EP0_DATA_IN;
+    if (Flow.Total < Requested) and (Flow.Total mod MaxPacket = 0) then Flow.NeedZLP := 1;
+  end;
+  result := true;
+end;
+
+function USBEP0NextIN(var Flow : TUSBEP0Flow; var Packet : TUSBEP0Packet) : boolean;
+var Remaining : word;
+begin
+  result := false;
+  if not USBEP0Valid(Flow) then exit;
+  if (Flow.Phase <> USB_EP0_DATA_IN) and (Flow.Phase <> USB_EP0_STATUS_IN) then exit;
+  if Flow.Pending = 0 then begin
+    Flow.PendingLength := 0;
+    if Flow.Phase = USB_EP0_DATA_IN then begin
+      Remaining := Flow.Total - Flow.Sent;
+      if Remaining > Flow.MaxPacket then Flow.PendingLength := Flow.MaxPacket
+      else Flow.PendingLength := Remaining;
+    end;
+    Flow.Pending := 1;
+  end;
+  Packet.Generation := Flow.Generation; Packet.Offset := Flow.Sent;
+  Packet.Count := Flow.PendingLength; Packet.PID := Flow.NextPID;
+  if Flow.Phase = USB_EP0_DATA_IN then Packet.Kind := USB_EP0_PACKET_DATA
+  else Packet.Kind := USB_EP0_PACKET_STATUS;
+  result := true;
+end;
+
+function USBEP0AckIN(var Flow : TUSBEP0Flow; Packet : TUSBEP0Packet) : boolean;
+begin
+  result := false;
+  if not USBEP0Valid(Flow) or (Flow.Pending = 0) then exit;
+  if (Packet.Generation <> Flow.Generation) or (Packet.Offset <> Flow.Sent) or
+    (Packet.Count <> Flow.PendingLength) or (Packet.PID <> Flow.NextPID) then exit;
+  if Flow.Phase = USB_EP0_STATUS_IN then begin
+    if Packet.Kind <> USB_EP0_PACKET_STATUS then exit;
+    Flow.Phase := USB_EP0_COMPLETE;
+  end
+  else begin
+    if (Flow.Phase <> USB_EP0_DATA_IN) or (Packet.Kind <> USB_EP0_PACKET_DATA) then exit;
+    Flow.Sent := Flow.Sent + Flow.PendingLength;
+    if Flow.PendingLength = 0 then Flow.NeedZLP := 0;
+    Flow.NextPID := Flow.NextPID xor 1;
+    if (Flow.Sent = Flow.Total) and (Flow.NeedZLP = 0) then Flow.Phase := USB_EP0_STATUS_OUT;
+  end;
+  Flow.Pending := 0; Flow.PendingLength := 0;
+  result := true;
+end;
+
+function USBEP0StatusOUT(var Flow : TUSBEP0Flow; Generation : dword;
+  Count : word) : boolean;
+var Packet : TUSBEP0Packet;
+begin
+  result := false;
+  if (Count <> 0) or not USBEP0Valid(Flow) or (Generation <> Flow.Generation) then exit;
+  if (Flow.Phase = USB_EP0_COMPLETE) and (Flow.Requested <> 0) then begin
+    result := true; exit; { Repeated status OUT after a lost device ACK. }
+  end;
+  if (Flow.Phase = USB_EP0_DATA_IN) and (Flow.Pending <> 0) then begin
+    if (Flow.Sent + Flow.PendingLength <> Flow.Total) or
+      ((Flow.PendingLength <> 0) and (Flow.NeedZLP <> 0)) then exit;
+    { Status OUT confirms receipt of the final IN even if its ACK was lost. }
+    if not USBEP0NextIN(Flow,Packet) then exit;
+    if not USBEP0AckIN(Flow,Packet) then exit;
+  end;
+  if Flow.Phase <> USB_EP0_STATUS_OUT then exit;
+  Flow.Phase := USB_EP0_COMPLETE;
+  result := true;
+end;
+
+end.

@@ -1269,6 +1269,24 @@ def main():
             'Проверены восемь отдельных byte-load, неверная длина/nil, состояния и планы GET_STATUS/SET_ADDRESS/GET_DESCRIPTOR/GET_CONFIGURATION/SET_CONFIGURATION. Адрес применяется после Status, конфигурация до Status; здесь формируется только план.',
             'Это чистые вычисления, не обмен USB. Поиск дескрипторов, EP0, CDC и аппаратный OTG FS слой ещё предстоит закончить. Скорость USB не измерялась.',
             '[Контракт](../docs/USB_SETUP.md), [ARM](usb-setup-tests.json), [физический F401](hardware-f401-usb-setup-tests.json).']
+    if (ROOT/'reports/hardware-f401-usb-ep0-tests.json').exists():
+        ep0=read('usb-ep0-tests.json');physical=read('hardware-f401-usb-ep0-tests.json','passed on physical F401')
+        audit=read('usb-ep0-evidence-audit.json')
+        for report in (ep0,physical):
+            assert report['fpcSha256']==hashlib.sha256((ROOT/'fpc-arm/source/compiler/ppcrossarm.exe').read_bytes()).hexdigest()
+            for name,digest in report['sourceHashes'].items():
+                assert digest==hashlib.sha256((ROOT/name).read_bytes()).hexdigest(),('USB EP0 source stale',name)
+        for name,digest in audit['inputReports'].items():
+            assert digest==hashlib.sha256((ROOT/'reports'/name).read_bytes()).hexdigest(),('USB EP0 audit stale',name)
+        for name,digest in audit['sourceHashes'].items():
+            assert digest==hashlib.sha256((ROOT/name).read_bytes()).hexdigest(),('USB EP0 auditor stale',name)
+        assert physical['softwareReportSha256']==hashlib.sha256((ROOT/'reports/usb-ep0-tests.json').read_bytes()).hexdigest()
+        es=ep0['summary'];hs=physical['summary']
+        lines += ['', '## Вычислительная модель USB EP0', '',
+            f"{es['images']} ARM-образа, {es['casesPerProfile']} сценария на профиль, {es['checkedValues']} проверенных значений. Физический F401: {hs['images']} образа, {hs['checkedValues']} значений; все поля каждого пакета сверены с независимым списком-эталоном.",
+            'Проверены короткие/ZLP ответы, повтор без ACK, ошибочные и устаревшие токены, потеря последнего ACK, отмена/STALL, границы Word и переполнение поколения. Пограничные тесты задают Sent около конца и не выполняют все предыдущие пакеты длинной передачи.',
+            'Это RAM-вычисления, без USB-регистров и передачи байтов по шине. Control-write, дескрипторный поиск, CDC и OTG FS ещё предстоят. Такты и скорость USB не измерялись.',
+            '[Контракт](../docs/USB_EP0.md), [ARM](usb-ep0-tests.json), [физический F401](hardware-f401-usb-ep0-tests.json), [аудит](usb-ep0-evidence-audit.json).']
     if compiler_regression:
         fix=read('record-extraction-after.json');fs=fix['summary'];rs=compiler_regression['summary']
         classification=read('extraction-image-classification.json','classified')
