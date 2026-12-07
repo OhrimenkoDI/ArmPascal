@@ -744,6 +744,25 @@ def main():
         lines += ['', 'uHX711 теперь проходит пять HEX-вызовов; следующий отказ FloatToStrна192.',
                   'Полного F401 ещё нет. Данные: [signed-hex-tests.json](signed-hex-tests.json).',
                   'Методика: [SIGNED_HEX.md](../docs/SIGNED_HEX.md).']
+    if (ROOT/'reports/scoped-alias-tests.json').exists():
+        aliases=read('scoped-alias-tests.json')
+        for name,digest in aliases['sourceHashes'].items():
+            assert digest==hashlib.sha256((ROOT/name).read_bytes()).hexdigest(), 'Scoped alias report is stale: '+name
+        lines += ['', '## Явные псевдонимы типов из Dev1585', '',
+                  'Single = Real и SmallInt = integer: 4/2 байта; tRecBuf — 72 байта.',
+                  '54 сборки (program, публичный и приватный unit на шести CPU), 6 858 совпадений.',
+                  'Проверены 17 смещений/размеров полей, все байты записи и вычисления/VAR-вызовы.',
+                  'Поля b0…b17 сохраняются нулевыми: их прямой доступ пока блокирует MP003.',
+                  'Ниже размеры целых тестовых образов со startup и сбором результатов.', '',
+                  '| CPU / форма | Native Flash | Release Flash | Native RAM | Release RAM |',
+                  '|---|---:|---:|---:|---:|']
+        for name,forms in aliases['targets'].items():
+            for form,row in forms.items():
+                n=row['native'];r=row['release']
+                lines.append(f"| {name} / {form} | {n['flashBytes']} | {r['flashBytes']} | {n['staticRamBytes']} | {r['staticRamBytes']} |")
+        lines += ['', 'В Dev1585 следующий отказ теперь RecBuf.b0 на строке 156; полного F401 нет.',
+                  'Данные: [scoped-alias-tests.json](scoped-alias-tests.json).',
+                  'Области видимости и ограничения: [SCOPED_ALIASES.md](../docs/SCOPED_ALIASES.md).']
     lines+=['','## Воспроизведение и исходные данные','',
             '```bat',
             'python tools\\build_test_emulator.py',

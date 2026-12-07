@@ -131,12 +131,12 @@ DIRECT_FUNCTIONS = {'lo': 'MikroLo32', 'hi': 'MikroHi32',
                     'memcpy': 'MikroMemcpy'}
 
 
-def findings(tokens, allowed_literals=()):
+def findings(tokens, allowed_literals=(), allowed_identifiers=()):
     result = []
     significant = [t for t in tokens if t.kind not in ('space', 'comment')]
     for i, t in enumerate(significant):
         key = t.text.lower()
-        if t.kind == 'id' and key in BLOCKED:
+        if t.kind == 'id' and key in BLOCKED and t.start not in allowed_identifiers:
             code, message = BLOCKED[key]
             result.append((t, code, message))
         elif t.kind == 'directive':
@@ -172,7 +172,9 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     string_edits.extend(array_edits)
     type_declarations = ('type ' + ' '.join(f'__APCString{n} = array[0..{n}] of System.Byte;' for n in sorted(fixed_types)) + ' ') if fixed_types else ''
     if array_types:type_declarations+='type '+' '.join(array_types[n] for n in sorted(array_types))+' '
-    issues = findings(tokens, literal_starts)
+    from .scoped_aliases import allowed_single
+    alias_starts = allowed_single(sig, path, project_string_storage)
+    issues = findings(tokens, literal_starts, alias_starts)
     if issues:
         t, code, message = issues[0]
         raise CompatibilityError(path, t, code, message)

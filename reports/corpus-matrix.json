@@ -1730,10 +1730,10 @@
                 "MP003": 24
               },
               "frontend": "rejected",
-              "code": "MP007",
-              "line": 36,
-              "column": 3,
-              "diagnostic": "<snapshot>\\Dev1585 (версия от 29.09.2024 21-46-54).mpas(36,3) Error: MP007: Use the legacy Real type; Single is not enabled in the compatibility dialect"
+              "code": "MP003",
+              "line": 128,
+              "column": 10,
+              "diagnostic": "<snapshot>\\Dev1585 (версия от 29.09.2024 21-46-54).mpas(128,10) Error: MP003: Register bit-field access is not implemented"
             },
             {
               "path": "Dev1585.mpas",
@@ -1763,10 +1763,10 @@
                 "MP003": 54
               },
               "frontend": "rejected",
-              "code": "MP007",
-              "line": 59,
-              "column": 3,
-              "diagnostic": "<snapshot>\\Dev1585.mpas(59,3) Error: MP007: Use the legacy Real type; Single is not enabled in the compatibility dialect"
+              "code": "MP003",
+              "line": 156,
+              "column": 10,
+              "diagnostic": "<snapshot>\\Dev1585.mpas(156,10) Error: MP003: Register bit-field access is not implemented"
             },
             {
               "path": "F401.mpas",
@@ -2071,8 +2071,7 @@
           "frontendAccepted": 3,
           "firstDiagnosticCounts": {
             "MP004": 3,
-            "MP007": 2,
-            "MP003": 3,
+            "MP003": 5,
             "MP016": 1
           }
         }
