@@ -297,6 +297,8 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
     from .chararrays import casted_element_stores
     cast_edits,cast_elements=casted_element_stores(tokens,variables)
     edits.extend(cast_edits);char_elements.update(cast_elements)
+    from .char_calls import byte_call_elements
+    char_elements.update(byte_call_elements(tokens,variables,path,project_storage))
 
     for i in conversion_positions:
         if i+1>=len(tokens) or keys[i+1]!='(':

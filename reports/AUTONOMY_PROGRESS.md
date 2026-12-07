@@ -1285,3 +1285,36 @@ VAR/const/unknown/shadowing). Проверить все256байтов native/FP
 README/COMPATIBILITY,STRING_IMPORTS,STRING_CONSTANTS,COMPARISON обновлены.
 Keepawake2412 active до14:00UTC; расписание не менялось. Git только локальный,
 платы не прошивались. Staging STM32G/tmp/string-imports-20261207.
+
+## Char-буфер → Byte-параметр: завершённый этап — 2026-12-07T08:57:22+00:00
+
+compat/char_calls.py разрешает полный Char-элемент в прямом вызове
+source-local процедуры с Byte value параметрами. Проверяются совпадающие
+unit prototype/body, видимость, конфликты/затенение, импортированные типы.
+Несколько Byte-параметров и grouped declarations поддержаны. Imported
+callee/VAR/const/out/external/forward/nested/overloaded/unknown остаются MP016.
+WITH/class/object/asm/try и неоднозначные scopes не угадываются. В strings.py
+добавлен только набор проверенных позиций; существующее Byte-хранилище
+не требует дополнительного cast. Широкого разрешения Char arithmetic нет.
+
+tests/run_char_calls.py: все256 значений, zero/nonzero lower bounds,
+program и unit с прямым импортом буферов;12 native +24 FPC D/R сборки,
+768 результатов/сборку=27648 совпадений на6CPU. RAM A5/Flash RX,
+hardwareTested false. F401RC program nativeFlash/RAM784/3088, Release897/3196;
+unit896/6166 vs977/6288. Это только собственная тестовая обвязка.
+Неизвестный вызовMP016строка3 удаляет прежний build-result. Пять групп
+test_char_calls включены в общий набор134. Регрессии run_compat,
+run_string_constants,run_variant_strings,run_string_imports,run_usb_queue
+выполнены последовательно. SHA отчётов обновлены фактическими прогонами.
+
+Снимки corpus провереныSHA, frontend74/231 unchanged. Настоящий Dev1585
+прошёл string pass включая479; затем lexical pass отверг literalна28:41
+в constBytearray. Это новый барьер, не регрессия строки479. BackupDev1585
+теперьMP007на36: Single=Real. uHX711 всё ещё LongIntToHexна175.
+Следующее: bounded ASCII литералы в typedBytearray constants и native
+проверка раскладки/данных; LongIntToHex; scoped aliasesSingle/SmallInt.
+Далееsbit/at,iv/ics,external,библиотеки,проектF401.mpas безuses.
+Полного F401 нет, плату не прошивали, оригиналы не изменялись.
+
+KeepawakePID2412 подтверждён активным, срок14:00UTC/17:00МСК прежний.
+Staging STM32G/tmp/char-call-stage. Git только локальный.

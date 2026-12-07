@@ -693,9 +693,23 @@ def main():
             lines.append(f"| {name} | {n['flashBytes']} / {n['staticRamBytes']} | {f['flashBytes']} / {f['staticRamBytes']} |")
         lines += ['', 'Размеры в байтах включают startup и тестовую обвязку, не полный Dev1585.',
                   'Настоящий Dev1585 теперь останавливается на строке479: Char-элемент',
-                  'UART-буфера передаётся процедуре с Byte-параметром. Это следующая задача.',
+                  'UART-буфера передавался процедуре с Byte-параметром; этот этап закрыт ниже.',
                   'Данные: [string-import-tests.json](string-import-tests.json).',
                   'Методика: [STRING_IMPORTS.md](../docs/STRING_IMPORTS.md).']
+    if (ROOT/'reports/char-call-tests.json').exists():
+        calls=read('char-call-tests.json')
+        assert calls['status']=='passed'
+        for name,digest in calls['sourceHashes'].items():
+            assert digest==hashlib.sha256((ROOT/name).read_bytes()).hexdigest(), 'Char call report is stale: '+name
+        lines += ['', '## Char-буфер в Byte-параметре процедуры', '',
+                  'Все256 значений:12 native и24 FPC Debug/Release сборки на6CPU,',
+                  '27 648 совпавших результатов. Program и unit с импортированным буфером.',
+                  'F401RC program Flash/RAM: mikroPascal784/3088, Release897/3196;',
+                  'unit:896/6166 и977/6288. Это тестовые программы, не полный F401.',
+                  'В Dev1585 снят отказ479; следующий проход обнаружил MP001на28:',
+                  'символы в константных Byte-массивах. Полной сборки пока нет.',
+                  'Данные: [char-call-tests.json](char-call-tests.json).',
+                  'Границы: [CHAR_ARGUMENTS.md](../docs/CHAR_ARGUMENTS.md).']
     lines+=['','## Воспроизведение и исходные данные','',
             '```bat',
             'python tools\\build_test_emulator.py',

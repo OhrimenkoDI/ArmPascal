@@ -1730,10 +1730,10 @@
                 "MP003": 24
               },
               "frontend": "rejected",
-              "code": "MP016",
-              "line": 381,
-              "column": 22,
-              "diagnostic": "<snapshot>\\Dev1585 (версия от 29.09.2024 21-46-54).mpas(381,22) Error: MP016: Char buffer elements support only BYTE(buffer[index]) reads and constant byte stores; implicit Char arithmetic is unverified"
+              "code": "MP007",
+              "line": 36,
+              "column": 3,
+              "diagnostic": "<snapshot>\\Dev1585 (версия от 29.09.2024 21-46-54).mpas(36,3) Error: MP007: Use the legacy Real type; Single is not enabled in the compatibility dialect"
             },
             {
               "path": "Dev1585.mpas",
@@ -1763,10 +1763,10 @@
                 "MP003": 54
               },
               "frontend": "rejected",
-              "code": "MP016",
-              "line": 479,
-              "column": 22,
-              "diagnostic": "<snapshot>\\Dev1585.mpas(479,22) Error: MP016: Char buffer elements support only BYTE(buffer[index]) reads and constant byte stores; implicit Char arithmetic is unverified"
+              "code": "MP001",
+              "line": 28,
+              "column": 41,
+              "diagnostic": "<snapshot>\\Dev1585.mpas(28,41) Error: MP001: Literal/character encoding semantics are not implemented"
             },
             {
               "path": "F401.mpas",
@@ -2071,8 +2071,10 @@
           "frontendAccepted": 3,
           "firstDiagnosticCounts": {
             "MP004": 3,
-            "MP016": 3,
-            "MP003": 3
+            "MP007": 1,
+            "MP001": 1,
+            "MP003": 3,
+            "MP016": 1
           }
         }
       ],
