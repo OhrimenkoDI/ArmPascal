@@ -833,6 +833,31 @@ def main():
                   'Шесть произведений при целевом режиме совпадают с native. Глобальный startup не менялся.',
                   'Нужны проверки остальных операций и преобразований; общая Real-совместимость остаётся открытой.',
                   'Данные: [soft-rounding-control.json](soft-rounding-control.json).']
+    if (ROOT/'reports/bit-investigation.json').exists():
+        bits=read('bit-investigation.json')
+        for name,digest in bits['sourceHashes'].items():
+            assert digest==hashlib.sha256((ROOT/name).read_bytes()).hexdigest(), 'Bit investigation is stale: '+name
+        assert bits['fpcSha256']==hashlib.sha256((ROOT/'fpc-arm/source/compiler/ppcrossarm.exe').read_bytes()).hexdigest(), 'Bit investigation compiler is stale'
+        lines += ['', '## sbit и обращения к регистрам: исследование перед автоматическим переносом', '',
+                  '36 образов: native default/O5+SSA, явный FPC-порт Debug/Release, контроль NOT Byte.',
+                  '1 620 наблюдений значений и 2 934 событий MMIO проверены, включая ожидаемый дефект G030.',
+                  'Native и исправленный явный порт: 1 080 совпадений значений, 1 956 событий MMIO.',
+                  'Сравниваются порядок, адрес, ширина и значение каждого обращения; вход изменяется при чтении.',
+                  'F401 использует bit-band; G030/M7 — чтение и запись регистра. В Unicorn bit-band явно моделируется только для M4.',
+                  'Присваивание биту использует младший бит числа. NOT бита и NOT Byte различаются.',
+                  '', '| CPU | Native default Flash/RAM | Явный порт Release Flash/RAM | Native / порт: инструкции | Native / порт: стек |',
+                  '|---|---:|---:|---:|---:|']
+        for name,row in bits['targets'].items():
+            n=row['default'];f=row['explicitPort']['release']
+            lines += [f"| {name} | {n['flashBytes']} / {n['staticRamBytes']} | {f['flashBytes']} / {f['staticRamBytes']} | {n['execution']['instructions']} / {f['execution']['instructions']} | {n['execution']['observedStackBytes']} / {f['execution']['observedStackBytes']} |"]
+        lines += ['', 'Включены startup и наблюдение результатов; в FPC фазовые метки пишутся через Write32.',
+                  'Это не чистое измерение скорости битовых операций, не такты и не проверка платы.',
+                  'На G030 обнаружено NOT Byte -> DWord: FPC даёт $FFFFFFFF вместо 255 при нулевом входе.',
+                  'Контроль воспроизведён в D/R; на M4/M7 данная проба совпадает. Явная маска исправляет исследовательский порт.',
+                  'Production FPC и адаптер ещё не изменены; автоматический sbit сохраняет MP003.',
+                  'Матрица остаётся76/231; полный F401 не собран.',
+                  'Подробности и первичные источники: [BIT_ACCESS.md](../docs/BIT_ACCESS.md).',
+                  'Данные: [bit-investigation.json](bit-investigation.json).']
     lines+=['','## Воспроизведение и исходные данные','',
             '```bat',
             'python tools\\build_test_emulator.py',
@@ -881,6 +906,7 @@ def main():
             'python tests\\investigate_float_rounding.py',
             'python tests\\run_float_format.py',
             'python tests\\run_soft_rounding_control.py',
+            'python tests\\investigate_bits.py',
             'python tools\\render_comparison.py',
             '```','',
             '- [Все CPU, размеры и вычислительные измерения](target-comparison.json)',
