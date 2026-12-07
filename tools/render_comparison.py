@@ -1189,6 +1189,21 @@ def main():
             f"Матрица frontend: {accepted}/{total}. Для RFGrountH743 теперь10/20; из новых успехов полный модуль uUSBDescCDC проверен отдельно, но это не полная сборка приложения.",
             f"Регрессионная сверка: {named_reg['summary']['reports']} отчётов, {named_reg['summary']['baselineImageHashEntriesMatched']} совпавших записей хешей существующих образов против6bb143f; записи включают повторные ссылки. Текущего аппаратного доступа не было.",
             '[Контракт](../docs/NAMED_BYTE_CONSTANTS.md), [Char→Byte](named-byte-constant-tests.json), [полный модуль](legacy-usb-descriptor-tests.json), [регрессии](named-byte-regressions.json).']
+    if (ROOT/'reports/const-pointer-investigation.json').exists():
+        cp=read('const-pointer-investigation.json');ct=read('legacy-usb-table-investigation.json')
+        for report in (cp,ct):
+            for name,digest in report['sourceHashes'].items():
+                assert digest==hashlib.sha256((ROOT/name).read_bytes()).hexdigest(),'Const-pointer investigation is stale: '+name
+        assert ct['legacyUnitSha256']==hashlib.sha256((ROOT/ct['legacyUnit']).read_bytes()).hexdigest()
+        cs=cp['summary'];ts=ct['summary']
+        lines += ['', '## Исследование ^const: native-защита неполна', '',
+            f"Проверок: {cs['cases']} на 6 CPU в 3 режимах; {cs['compiledImages']} скомпилированных образов, {cs['completedImages']} штатных исполнений, {cs['checkedValues']} проверенных значений, {cs['compileRejections']} отказа прямой записи и {cs['protectedFlashWriteAttempts']} попыток записи во Flash через обход qualifier/VAR.",
+            'Это исследование mikroPascal. Поддержка ^const в ARM Pascal ещё не включена; адаптер и прежние результаты не изменились.',
+            'Указатель занимает 4 байта в RAM и может менять адрес; const P:^Byte побайтово совпал с var P:^const Byte. Native разрешает адрес RAM в ^const.',
+            'Прямое P^:=... запрещено, но присвоение обычному указателю и передача P^ в VAR Byte обходят запрет. В RAM запись исполняется; запись во Flash останавливает защита эмулятора. Это не аппаратный тест реакции Flash и не поведение, которое следует молча повторять.',
+            f"Дополнительно полный неизменённый ServoEEPROM/USBdsc проверен native: {ts['images']} образов, {ts['checkedValues']} значения; таблицы 4/16 байт, 5 адресов и все 155 байт дескрипторов. Выполнялось только заполнение адресов и чтение, USB-драйвер/периферия не запускались.",
+            'Следующий шаг — проверенное readonly-представление для таблиц и приведения ^const Char, включая запреты записи и передачи изменяемого VAR. Вопрос потери qualifier записан отдельно в SD24.',
+            '[Разбор и план](../docs/NATIVE_CONST_POINTERS.md), [малые пробы](const-pointer-investigation.json), [полный USBdsc native](legacy-usb-table-investigation.json).']
     lines+=['','## Воспроизведение и исходные данные','',
             '```bat',
             'python tools\\build_test_emulator.py',
@@ -1223,6 +1238,8 @@ def main():
             'python tests\\run_record_constants.py',
             'python tests\\refresh_named_byte_regressions.py',
             'python tests\\run_legacy_usb_descriptors.py',
+            'python tests\\investigate_const_pointers.py',
+            'python tests\\investigate_legacy_usb_tables.py',
             'python tests\\check_record_constant_projects.py',
             'python tests\\refresh_interrupt_regressions.py --force',
             'python tests\\refresh_record_constant_regressions.py',

@@ -2,8 +2,8 @@
 
 **Промежуточный проверенный результат. Разработка совместимости продолжается.**
 
-Обновлено: 2026-12-07T20:27:33+00:00.
-Git на момент формирования: `6bb143f27248d08f6bdb248d71676d1635b8f890`.
+Обновлено: 2026-12-07T20:46:11+00:00.
+Git на момент формирования: `6243fe985f62e872f6ebe5cc25207cf8fe5d5fcb`.
 
 Проверены вычислительные пробы на шести CPU. Восемь старых проектов сохранены
 в побайтовых копиях; их полная совместимость пока не достигнута. Ни один
@@ -1187,6 +1187,16 @@ Char сохраняет свой тип; числовой код подстав�
 Регрессионная сверка: 47 отчётов, 2404 совпавших записей хешей существующих образов против6bb143f; записи включают повторные ссылки. Текущего аппаратного доступа не было.
 [Контракт](../docs/NAMED_BYTE_CONSTANTS.md), [Char→Byte](named-byte-constant-tests.json), [полный модуль](legacy-usb-descriptor-tests.json), [регрессии](named-byte-regressions.json).
 
+## Исследование ^const: native-защита неполна
+
+Проверок: 324 на 6 CPU в 3 режимах; 270 скомпилированных образов, 234 штатных исполнений, 1404 проверенных значений, 54 отказа прямой записи и 36 попыток записи во Flash через обход qualifier/VAR.
+Это исследование mikroPascal. Поддержка ^const в ARM Pascal ещё не включена; адаптер и прежние результаты не изменились.
+Указатель занимает 4 байта в RAM и может менять адрес; const P:^Byte побайтово совпал с var P:^const Byte. Native разрешает адрес RAM в ^const.
+Прямое P^:=... запрещено, но присвоение обычному указателю и передача P^ в VAR Byte обходят запрет. В RAM запись исполняется; запись во Flash останавливает защита эмулятора. Это не аппаратный тест реакции Flash и не поведение, которое следует молча повторять.
+Дополнительно полный неизменённый ServoEEPROM/USBdsc проверен native: 18 образов, 2934 значения; таблицы 4/16 байт, 5 адресов и все 155 байт дескрипторов. Выполнялось только заполнение адресов и чтение, USB-драйвер/периферия не запускались.
+Следующий шаг — проверенное readonly-представление для таблиц и приведения ^const Char, включая запреты записи и передачи изменяемого VAR. Вопрос потери qualifier записан отдельно в SD24.
+[Разбор и план](../docs/NATIVE_CONST_POINTERS.md), [малые пробы](const-pointer-investigation.json), [полный USBdsc native](legacy-usb-table-investigation.json).
+
 ## Воспроизведение и исходные данные
 
 ```bat
@@ -1222,6 +1232,8 @@ python tests\run_operators.py
 python tests\run_record_constants.py
 python tests\refresh_named_byte_regressions.py
 python tests\run_legacy_usb_descriptors.py
+python tests\investigate_const_pointers.py
+python tests\investigate_legacy_usb_tables.py
 python tests\check_record_constant_projects.py
 python tests\refresh_interrupt_regressions.py --force
 python tests\refresh_record_constant_regressions.py
