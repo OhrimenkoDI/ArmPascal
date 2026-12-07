@@ -492,6 +492,27 @@ tests/investigate_concat_aliasing.py. Отчёты: variable-concat-oracle.json,
 variable-concat-tests.json, concat-alias-investigation.json. Матрица 74/231:
 в ServoEEPROM numberText объявлен array[7] of char и пока не распознан
 как поддержанная строка. WordToStr/Ltrim также остаются отдельной работой.
+
+## Исследование Char-массивов и WordToStr/Ltrim
+
+CharArrayProbe выполнен нативным mikroPascal на шести CPU, по 48 наблюдений.
+`array[N] of char` имеет специальное строковое хранение N+1: для N=1/2/4/7/8
+SizeOf=2/3/5/8/9. Это НЕ общее правило array[N]: array[7] of byte занимает
+7 байт, array[7] of word — 14. Массиву char[7] можно присвоить 7 символов;
+последний нуль наблюдается в элементе [7]. Присваивание char-array↔string
+и char-array↔char-array копирует до нуля, сохраняя хвост назначения.
+
+WordToStr выдаёт ширину 5 с ведущими ASCII-пробелами (проверены 0, 1500,
+65535). Ltrim удаляет ведущие пробелы 32, но оставляет TAB=9 и CR=13;
+строка из трёх пробелов становится пустой, хвост буфера сохраняется.
+LongWordToHex и конкатенация принимают такой массив как строку.
+
+Индексированный Char сохраняет тонкость скалярного Char: при значении 255
+выражение элемент+1 даёт 256, но SizeOf этого выражения равен 1. Поэтому
+нельзя безусловно заменить Char-массив Byte-массивом и заявить полную
+совместимость арифметики. Этот этап — нативный эталон; производственная
+поддержка array[N] of char, WordToStr и Ltrim ещё не включена.
+Повтор: tests/record_char_array_oracle.py; отчёт char-array-oracle.json.
 Данные: reports/character-oracle.json и reports/character-investigation.json.
 Преобразованный эксперимент создаётся только в build/character-investigation;
 исходный fixture и старые проекты не переписываются экспериментом.
