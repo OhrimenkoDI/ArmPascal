@@ -620,6 +620,22 @@ def main():
             lines.append(f"| {name} | {n['flashBytes']} / {n['staticRamBytes']} | {f['flashBytes']} / {f['staticRamBytes']} |")
         lines += ['', 'Размеры включают startup и тестовую обвязку; аппаратное время не измерялось.',
                   'Данные: [callback-unit-tests.json](callback-unit-tests.json).']
+    if (ROOT/'reports/with-investigation.json').exists():
+        scoped = read('with-investigation.json')
+        assert scoped['status'] == 'passed'
+        for name, digest in scoped['sourceHashes'].items():
+            assert digest == hashlib.sha256((ROOT/name).read_bytes()).hexdigest(), 'WITH investigation is stale: '+name
+        lines += ['', '## Различие WITH при изменении указателя', '',
+                  'mikroPascal следует за изменённым Ptr внутри with Ptr^, FPC сохраняет',
+                  'исходную запись. MP021 теперь явно отклоняет такую цель WITH.',
+                  '6 native-сборок/120 наблюдений; 12 исследовательских FPC-сборок/240',
+                  'наблюдений воспроизводят различие; 12 явных портов/240 наблюдений',
+                  'совпадают с native. Все шесть CPU, Debug/Release, без аппаратных тестов.',
+                  'Обход защиты используется только в отдельном исследовательском процессе.',
+                  'Индекс массива в WITH вычисляется один раз у обоих компиляторов в пробе.',
+                  'Общий WITH со строковыми записями пока ограничен MP016.',
+                  'Методика: [WITH_SEMANTICS.md](../docs/WITH_SEMANTICS.md).',
+                  'Данные: [with-investigation.json](with-investigation.json).']
     lines+=['','## Воспроизведение и исходные данные','',
             '```bat',
             'python tools\\build_test_emulator.py',
@@ -655,6 +671,7 @@ def main():
             'python tests\\investigate_callback_abi.py',
             'python tests\\run_callbacks.py',
             'python tests\\run_callback_units.py',
+            'python tests\\investigate_with.py',
             'python tools\\render_comparison.py',
             '```','',
             '- [Все CPU, размеры и вычислительные измерения](target-comparison.json)',

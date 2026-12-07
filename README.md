@@ -286,3 +286,7 @@ VAR-аргументов FPC отклоняет, хотя mikroPascal прини
 прямой uses, экспорт таблицы/переменной и закрытое хранилище. 24 FPC-сборки
 Debug/Release на шести CPU; отдельный вариант implementation uses является
 расширением. Закрытые библиотеки и полные USB-драйверы этим не поддержаны.
+
+`python tests/investigate_with.py`: воспроизводимое различие pointer WITH
+между mikroPascal и FPC, защита MP021 и проверенный явный перенос собственной
+пробы. [Различия областей WITH](docs/WITH_SEMANTICS.md).

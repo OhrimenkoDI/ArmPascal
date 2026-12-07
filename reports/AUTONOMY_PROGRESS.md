@@ -1089,3 +1089,53 @@ COMPATIBILITY,CALLBACK_ABI,USB_QUEUE,README,COMPARISON и JSON доказате�
 keep-awake PID2412 подтверждён, статус active, срок14:00UTC(17:00Москва).
 Расписание arm-pascal ACTIVE до того же срока. Staging:
 STM32G/tmp/callback-units-20261207. Срок самостоятельно не продлевался.
+
+## WITH: найдено различие pointer rebinding, защита MP021 — 2026-12-07T07:29:25.777148+00:00
+
+Начат следующий этап WITH. Простые scalar WITH ранее уже проходили при
+отсутствии строковых записей; prepare_records запрещает WITH целиком,
+когда присутствуют чувствительные записи. Перед снятием этого запрета
+проверена реальная семантика микроPascal/FPC, обнаружено расхождение:
+with Ptr^ при смене Ptr в теле использует новый адрес в native, старый
+адрес в FPC. После Ptr:=@A;Value:=31;Ptr:=@B;Count:=32 native меняет
+A.Value/B.Count, FPC меняет A.Value/A.Count. Это не аппаратный эффект.
+
+compat/with_scopes.py guard_pointer_with подключён через lower_pointers:
+любая каретка в цели WITH до DO отклоняется MP021. Включая индекс массива
+с pointer dereference (консервативно), но не разыменование в теле WITH.
+Диагностика сохраняет исходные line/column. Общий MP016 для string WITH
+не снят, поэтому более ранняя диагностика может остаться MP016.
+
+tests/investigate_with.py, собственный WithScalarProbe20наблюдений:
+6native/120значений;12FPCresearch/240значений воспроизводят2различия;
+12FPC explicit-port/240значений совпадают с native. Все6CPU×D/R.
+Research-only временно отключает только guard в своём процессе с finally;
+никаких модификаций установленного компилятора/RTL. ExplicitPort —
+фиксированная правка собственной пробы вbuild, не автоматический sourcefix.
+12productionотказов MP021 на строке25 удаляют старый успешный marker.
+Индекс массива-функция вычисляется ровно1раз; изменение index в WITH
+не меняет выбранную запись. Проверены shadowing,if/while/repeat,nestedWITH.
+
+Грамматика проверена отдельноG030: with Ptr do отвергнут обоими; список
+with A,B do отвергнут native, принят FPC,ещё20значений проверены какextension.
+Нативные сообщения и SHA сохранены with-investigation.json.
+120unit tests+run_compat passed. Указатели,programcallbacks,unitcallbacks
+прошли на6CPU×D/R. Один параллельный набор unitcallbacks был прерван
+штатным RTL-lock; после завершения других прогонов повторён последовательно
+и завершился успешно. Не отключать lock; ARM-runners запускать последовательно,
+даже если outputs различны: у них общая ensure_compact_rtl.
+
+Матрица74/231 unchanged, SHA снимков проверены. Оригиналы,платы,Gitremote
+не изменялись. Обновлены WITH_SEMANTICS,COMPATIBILITY,README,COMPARISON.
+Сохранён исторический AUTONOMY_FINAL.md. keepawakePID2412 active до14:00UTC,
+расписание arm-pascal active, срок не продлевался. Staging:
+STM32G/tmp/with-scopes-20261207.
+
+Следующее: после доказанной pointer-границы продолжить scoped scalar WITH
+при наличии посторонних строковых записей. Сохранять сам WITH для однократного
+вычисления target; типизированно скрывать скалярные поля от глобального
+string resolver, не делать многократную подстановку array[index].field.
+Затем импортированные переменные/массивы записей и string-поля. Примеры
+в копиях: Aero15t/Compile/uCompile.mpas:73 (arPrograms[index]),
+GOZ-Shuttle/uTranslate.mpas:274 (TrSt), Navi/uDriveFunMit.mpas (srdL/srdR).
+Общий WITH ещё не реализован; не представлять MP021 как полную поддержку.

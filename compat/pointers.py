@@ -6,6 +6,8 @@ POINTERS={'byte':'System.PByte','word':'System.PWord',
 
 def lower_pointers(tokens,path,project_callbacks=None):
     from .frontend import CompatibilityError
+    from .with_scopes import guard_pointer_with
+    guard_pointer_with(tokens,path)
     keys=[t.text.lower() for t in tokens]
     from .callbacks import lower_callbacks
     edits, verified_callbacks = lower_callbacks(tokens,path,project_callbacks)

@@ -1,0 +1,1385 @@
+{
+  "status": "passed",
+  "hardwareTested": false,
+  "emulator": {
+    "upstreamRevision": "2bf1098e0defd95dd28553e78f853412e0507958",
+    "dllSha256": "b3e874ddf323d5d2caa4945f24909810fdcb881a4399685f2437455e2c222fee",
+    "architectures": [
+      "arm"
+    ],
+    "reason": "Unicorn #2309: memory hooks corrupt Thumb IT state in released 2.1.4",
+    "upstreamArmTests": "passed",
+    "upstreamArmTestCount": 33
+  },
+  "scope": "Pointer WITH follows rebinding in mikroPascal but captures initial record in FPC. Production MP021 rejection; private in-process bypass demonstrates the mismatch. Fixture-specific explicit field port agrees. Arrays, shadowing, control flow and nested scalar scopes also observed. Not general string-record WITH support.",
+  "sourceHashes": {
+    "tests\\investigate_with.py": "e0fdf4a9021126bbbec1d55b74572e86fd1561319c987830fef59666e71209a0",
+    "tests\\fixtures\\WithScalarProbe.mpas": "c02eb421ef865f00c6a6bd1d3e4a73d8ffea75e3426176d3ddb4cdcad99a9d9c",
+    "compat\\with_scopes.py": "b52dfed9588bf7a96edde4591ca238e638d74316f4025a5157eef9dcd50fd5f8",
+    "compat\\pointers.py": "c3ac45d0b75b82add4e618ab9cd9f9b75fe4691da382e05ee3ed3f3754557dde",
+    "tests\\run_record_layout.py": "85342917c218b258c745790fafba04a87f56d8154b9e5b35e3b22b3599b84f49",
+    "tests\\run_record_strings.py": "c76ff0a28df7fd245213a128ddea7008b24fa31ddd68cd75c8cc066daf6db55f"
+  },
+  "fpcSha256": "f339dcad7086a6f33da420d60f6f1d938cdbeabe9837bfaddf64290281112ff4",
+  "explicitPortSha256": "ad2628becfa5e3a57cef425b557e0badf915262b094af61eb432a152f354c671",
+  "expectedFpc": [
+    1,
+    11,
+    20,
+    3,
+    4,
+    77,
+    88,
+    31,
+    32,
+    3,
+    4,
+    7,
+    9,
+    77,
+    88,
+    31,
+    41,
+    51,
+    53,
+    52
+  ],
+  "expectedNative": [
+    1,
+    11,
+    20,
+    3,
+    4,
+    77,
+    88,
+    31,
+    20,
+    3,
+    32,
+    7,
+    9,
+    77,
+    88,
+    31,
+    41,
+    51,
+    53,
+    52
+  ],
+  "targets": {
+    "STM32G030F6": {
+      "native": {
+        "values": [
+          1,
+          11,
+          20,
+          3,
+          4,
+          77,
+          88,
+          31,
+          20,
+          3,
+          32,
+          7,
+          9,
+          77,
+          88,
+          31,
+          41,
+          51,
+          53,
+          52
+        ],
+        "binSha256": "f10b35f2b1de9f36ca3f617148adcc574e1ecadd7d20c56668215579e1f8c9dc",
+        "flashBytes": 832,
+        "staticRamBytes": 98,
+        "inputs": {
+          "mPARM.exe": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "Defs\\STM32G030F6_Experimental.mlk": "3a13ed63959fc953fdcf33414e653d52ccbf8c66013eae6ccc7d09144b2f96d6",
+          "Defs\\STM32G030F6_Experimental.mpas": "df55df50fb07872e0722e8c6b7921bba4f7f3970275b96c29445a9faa2a0043d",
+          "Uses\\ST M0\\__Lib_Math.emcl": "da237b268bc8ba46d9de3f34bb82ca50b5d8502a6e3a8e8626f39d0a03dfd098",
+          "Uses\\ST M0\\__Lib_MathDouble.emcl": "552b9dd7d227c669152d80284b4f7ba8fc560e16fb703628ccb8a2c61bdcb21b",
+          "Uses\\ST M0\\__Lib_Delays.emcl": "d6e49b832f757143853badf502a0421777b9d51ba01226c8ebafc929d5d6b6a1",
+          "Uses\\ST M0\\__Lib_System_G0xx.emcl": "24a9fb7593ca0a5222e3fdf2ebf37ddf83ed63e95dcd717225398798da2b3076",
+          "Uses\\ST M0\\__Lib_GPIO_G0xx_Defs.emcl": "60a1475c08815256ca679e51a24618132ff46732083a2cca4b339478622e50ff",
+          "Uses\\ST M0\\__Lib_GPIO_G0xx.emcl": "877f9b637e69acf49a1c92f890d9f94711df9e51959a826e51eeafd547dd5131",
+          "Uses\\ST M0\\__Lib_Conversions.emcl": "0b0b3fd44944551c54647e5eddbfc88dbe777a9dc2567018d02592616f094d63"
+        }
+      },
+      "profiles": {
+        "debug": {
+          "researchOnlyValues": [
+            1,
+            11,
+            20,
+            3,
+            4,
+            77,
+            88,
+            31,
+            32,
+            3,
+            4,
+            7,
+            9,
+            77,
+            88,
+            31,
+            41,
+            51,
+            53,
+            52
+          ],
+          "execution": {
+            "executedInstructions": 1598,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 251,
+              "write4": 30,
+              "read4": 9,
+              "read1": 36
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 132
+          },
+          "flashBytes": 1405,
+          "staticRamBytes": 224,
+          "binSha256": "9c3022ec9de602482d716ec09234d377945ced48ab305e0887ff484220e5cdf9",
+          "explicitPort": {
+            "values": [
+              1,
+              11,
+              20,
+              3,
+              4,
+              77,
+              88,
+              31,
+              20,
+              3,
+              32,
+              7,
+              9,
+              77,
+              88,
+              31,
+              41,
+              51,
+              53,
+              52
+            ],
+            "execution": {
+              "executedInstructions": 1597,
+              "unalignedRamAccesses": [],
+              "ramAccessWidths": {
+                "write1": 251,
+                "write4": 30,
+                "read4": 10,
+                "read1": 36
+              },
+              "note": "Includes startup; instructions are not cycles or hardware time.",
+              "rawRecordBytes": {},
+              "observedStackBytes": 132
+            },
+            "flashBytes": 1405,
+            "staticRamBytes": 224,
+            "binSha256": "907b75ad13cd2bc436f920c0830dc457eb5a2439b96c5e24542609db86152cd8"
+          },
+          "productionRejection": {
+            "code": "MP021",
+            "line": 25,
+            "staleMarkerRemoved": true
+          }
+        },
+        "release": {
+          "researchOnlyValues": [
+            1,
+            11,
+            20,
+            3,
+            4,
+            77,
+            88,
+            31,
+            32,
+            3,
+            4,
+            7,
+            9,
+            77,
+            88,
+            31,
+            41,
+            51,
+            53,
+            52
+          ],
+          "execution": {
+            "executedInstructions": 1536,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 240,
+              "write4": 30,
+              "read4": 8,
+              "read1": 31
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 140
+          },
+          "flashBytes": 1353,
+          "staticRamBytes": 216,
+          "binSha256": "e41d42f2b0b3cb5f929953a0b46209ab2f1a6622f4a63720ed62f3eeabe27549",
+          "explicitPort": {
+            "values": [
+              1,
+              11,
+              20,
+              3,
+              4,
+              77,
+              88,
+              31,
+              20,
+              3,
+              32,
+              7,
+              9,
+              77,
+              88,
+              31,
+              41,
+              51,
+              53,
+              52
+            ],
+            "execution": {
+              "executedInstructions": 1536,
+              "unalignedRamAccesses": [],
+              "ramAccessWidths": {
+                "write1": 240,
+                "write4": 30,
+                "read4": 8,
+                "read1": 31
+              },
+              "note": "Includes startup; instructions are not cycles or hardware time.",
+              "rawRecordBytes": {},
+              "observedStackBytes": 140
+            },
+            "flashBytes": 1353,
+            "staticRamBytes": 216,
+            "binSha256": "00a9a2200139de73fdcf40dd4c318e7fde34fabee3235a7ea02708797de9ef86"
+          },
+          "productionRejection": {
+            "code": "MP021",
+            "line": 25,
+            "staleMarkerRemoved": true
+          }
+        }
+      }
+    },
+    "STM32F401CC": {
+      "native": {
+        "values": [
+          1,
+          11,
+          20,
+          3,
+          4,
+          77,
+          88,
+          31,
+          20,
+          3,
+          32,
+          7,
+          9,
+          77,
+          88,
+          31,
+          41,
+          51,
+          53,
+          52
+        ],
+        "binSha256": "8e9ba80db9ea2640ced908f113f6f8ab38c1c87bc6c66b9c737832ae51092515",
+        "flashBytes": 1120,
+        "staticRamBytes": 98,
+        "inputs": {
+          "mPARM.exe": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "Defs\\STM32F401CC.mlk": "b11d1fec81719b46de43dfcab42aa89878e4c431a86203d3e3696a1f54dbe2ba",
+          "Defs\\STM32F401CC.mpas": "8e6de78dead27687ed5598ed65231939ac3d9ffb0cd38c46b7b65b7c0d234cea",
+          "Uses\\ST M4\\__Lib_Math.emcl": "3a1b6a559acb30f03db5920720384f2ef654b63e4e1c9bb3f3683e0045c3ffe1",
+          "Uses\\ST M4\\__Lib_MathDouble.emcl": "037a11d7ccb450eadca79beca77b1b4b9cf8899a88d160a9d6722ec368142619",
+          "Uses\\ST M4\\__Lib_Delays.emcl": "e61d22e294f8e1a028ee8e90329ee0b9e9cca99a41909175fe3b2d1bc47b8ee4",
+          "Uses\\ST M4\\__Lib_System_4XX.emcl": "7ec3c160a1c57dc3dd136eeb1b12e11080def7b0af985ed2ac433a96d4556b22",
+          "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "c98ea6f971fdf5e079b4a4a695a22a53caa23e6c4c0d48bf087bbd8f298857ab",
+          "Uses\\ST M4\\__Lib_GPIO_32F4x1.emcl": "97df502f9b7250335dab2b545d9377238430292015fd9987f6e3bf60f08cdd66",
+          "Uses\\ST M4\\__Lib_Conversions.emcl": "0aa2dd63016b128bd9ef2ec673e926cbe2cd29477a6b6a372a53e996af5d1e53"
+        }
+      },
+      "profiles": {
+        "debug": {
+          "researchOnlyValues": [
+            1,
+            11,
+            20,
+            3,
+            4,
+            77,
+            88,
+            31,
+            32,
+            3,
+            4,
+            7,
+            9,
+            77,
+            88,
+            31,
+            41,
+            51,
+            53,
+            52
+          ],
+          "execution": {
+            "executedInstructions": 1559,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 247,
+              "write4": 33,
+              "read4": 11,
+              "read1": 36
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 108
+          },
+          "flashBytes": 1525,
+          "staticRamBytes": 220,
+          "binSha256": "5ccb7d6b55162286ac0df6a6276d3f9281dd5d957c52ff7c564112748e629d24",
+          "explicitPort": {
+            "values": [
+              1,
+              11,
+              20,
+              3,
+              4,
+              77,
+              88,
+              31,
+              20,
+              3,
+              32,
+              7,
+              9,
+              77,
+              88,
+              31,
+              41,
+              51,
+              53,
+              52
+            ],
+            "execution": {
+              "executedInstructions": 1561,
+              "unalignedRamAccesses": [],
+              "ramAccessWidths": {
+                "write1": 247,
+                "write4": 33,
+                "read4": 12,
+                "read1": 36
+              },
+              "note": "Includes startup; instructions are not cycles or hardware time.",
+              "rawRecordBytes": {},
+              "observedStackBytes": 108
+            },
+            "flashBytes": 1529,
+            "staticRamBytes": 220,
+            "binSha256": "2082e18e97fbdbe8ce2426fd3cbdaeca4e563f68bc191f1065a2a7cca0589464"
+          },
+          "productionRejection": {
+            "code": "MP021",
+            "line": 25,
+            "staleMarkerRemoved": true
+          }
+        },
+        "release": {
+          "researchOnlyValues": [
+            1,
+            11,
+            20,
+            3,
+            4,
+            77,
+            88,
+            31,
+            32,
+            3,
+            4,
+            7,
+            9,
+            77,
+            88,
+            31,
+            41,
+            51,
+            53,
+            52
+          ],
+          "execution": {
+            "executedInstructions": 1414,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 224,
+              "write4": 30,
+              "read4": 8,
+              "read1": 31
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 32
+          },
+          "flashBytes": 1209,
+          "staticRamBytes": 200,
+          "binSha256": "8a178692f3ce1c3b6c22d677c56fc289d1aba4f192416df83b9bcc2fc1515dfa",
+          "explicitPort": {
+            "values": [
+              1,
+              11,
+              20,
+              3,
+              4,
+              77,
+              88,
+              31,
+              20,
+              3,
+              32,
+              7,
+              9,
+              77,
+              88,
+              31,
+              41,
+              51,
+              53,
+              52
+            ],
+            "execution": {
+              "executedInstructions": 1414,
+              "unalignedRamAccesses": [],
+              "ramAccessWidths": {
+                "write1": 224,
+                "write4": 30,
+                "read4": 8,
+                "read1": 31
+              },
+              "note": "Includes startup; instructions are not cycles or hardware time.",
+              "rawRecordBytes": {},
+              "observedStackBytes": 32
+            },
+            "flashBytes": 1209,
+            "staticRamBytes": 200,
+            "binSha256": "a398ce7f193c5b8ae901ed070ba9c606998a39e715582cd2a2a188fd12da4868"
+          },
+          "productionRejection": {
+            "code": "MP021",
+            "line": 25,
+            "staleMarkerRemoved": true
+          }
+        }
+      }
+    },
+    "STM32F401RC": {
+      "native": {
+        "values": [
+          1,
+          11,
+          20,
+          3,
+          4,
+          77,
+          88,
+          31,
+          20,
+          3,
+          32,
+          7,
+          9,
+          77,
+          88,
+          31,
+          41,
+          51,
+          53,
+          52
+        ],
+        "binSha256": "8e9ba80db9ea2640ced908f113f6f8ab38c1c87bc6c66b9c737832ae51092515",
+        "flashBytes": 1120,
+        "staticRamBytes": 98,
+        "inputs": {
+          "mPARM.exe": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "Defs\\STM32F401RC.mlk": "92c5b7ffccc91db47c6b2999eef0be7acc6ad9ffa55dd32b9fa8204add1df298",
+          "Defs\\STM32F401RC.mpas": "9075a50a5bd0b2d299aa4b96852a507cf63fed5a9f90263f89c067f41467e9e5",
+          "Uses\\ST M4\\__Lib_Math.emcl": "3a1b6a559acb30f03db5920720384f2ef654b63e4e1c9bb3f3683e0045c3ffe1",
+          "Uses\\ST M4\\__Lib_MathDouble.emcl": "037a11d7ccb450eadca79beca77b1b4b9cf8899a88d160a9d6722ec368142619",
+          "Uses\\ST M4\\__Lib_Delays.emcl": "5dbc84da2de0010046d84877d572e29c4c7f881505564bc88e26a4e67acf428c",
+          "Uses\\ST M4\\__Lib_System_4XX.emcl": "7ec3c160a1c57dc3dd136eeb1b12e11080def7b0af985ed2ac433a96d4556b22",
+          "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "e3c1f021bc8a33372bea5dc8bdfc2f0a713d94ecf2e69c295790cc283fa6885f",
+          "Uses\\ST M4\\__Lib_GPIO_32F4x1.emcl": "97df502f9b7250335dab2b545d9377238430292015fd9987f6e3bf60f08cdd66",
+          "Uses\\ST M4\\__Lib_Conversions.emcl": "0aa2dd63016b128bd9ef2ec673e926cbe2cd29477a6b6a372a53e996af5d1e53"
+        }
+      },
+      "profiles": {
+        "debug": {
+          "researchOnlyValues": [
+            1,
+            11,
+            20,
+            3,
+            4,
+            77,
+            88,
+            31,
+            32,
+            3,
+            4,
+            7,
+            9,
+            77,
+            88,
+            31,
+            41,
+            51,
+            53,
+            52
+          ],
+          "execution": {
+            "executedInstructions": 1559,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 247,
+              "write4": 33,
+              "read4": 11,
+              "read1": 36
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 108
+          },
+          "flashBytes": 1525,
+          "staticRamBytes": 220,
+          "binSha256": "5ccb7d6b55162286ac0df6a6276d3f9281dd5d957c52ff7c564112748e629d24",
+          "explicitPort": {
+            "values": [
+              1,
+              11,
+              20,
+              3,
+              4,
+              77,
+              88,
+              31,
+              20,
+              3,
+              32,
+              7,
+              9,
+              77,
+              88,
+              31,
+              41,
+              51,
+              53,
+              52
+            ],
+            "execution": {
+              "executedInstructions": 1561,
+              "unalignedRamAccesses": [],
+              "ramAccessWidths": {
+                "write1": 247,
+                "write4": 33,
+                "read4": 12,
+                "read1": 36
+              },
+              "note": "Includes startup; instructions are not cycles or hardware time.",
+              "rawRecordBytes": {},
+              "observedStackBytes": 108
+            },
+            "flashBytes": 1529,
+            "staticRamBytes": 220,
+            "binSha256": "2082e18e97fbdbe8ce2426fd3cbdaeca4e563f68bc191f1065a2a7cca0589464"
+          },
+          "productionRejection": {
+            "code": "MP021",
+            "line": 25,
+            "staleMarkerRemoved": true
+          }
+        },
+        "release": {
+          "researchOnlyValues": [
+            1,
+            11,
+            20,
+            3,
+            4,
+            77,
+            88,
+            31,
+            32,
+            3,
+            4,
+            7,
+            9,
+            77,
+            88,
+            31,
+            41,
+            51,
+            53,
+            52
+          ],
+          "execution": {
+            "executedInstructions": 1414,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 224,
+              "write4": 30,
+              "read4": 8,
+              "read1": 31
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 32
+          },
+          "flashBytes": 1209,
+          "staticRamBytes": 200,
+          "binSha256": "8a178692f3ce1c3b6c22d677c56fc289d1aba4f192416df83b9bcc2fc1515dfa",
+          "explicitPort": {
+            "values": [
+              1,
+              11,
+              20,
+              3,
+              4,
+              77,
+              88,
+              31,
+              20,
+              3,
+              32,
+              7,
+              9,
+              77,
+              88,
+              31,
+              41,
+              51,
+              53,
+              52
+            ],
+            "execution": {
+              "executedInstructions": 1414,
+              "unalignedRamAccesses": [],
+              "ramAccessWidths": {
+                "write1": 224,
+                "write4": 30,
+                "read4": 8,
+                "read1": 31
+              },
+              "note": "Includes startup; instructions are not cycles or hardware time.",
+              "rawRecordBytes": {},
+              "observedStackBytes": 32
+            },
+            "flashBytes": 1209,
+            "staticRamBytes": 200,
+            "binSha256": "a398ce7f193c5b8ae901ed070ba9c606998a39e715582cd2a2a188fd12da4868"
+          },
+          "productionRejection": {
+            "code": "MP021",
+            "line": 25,
+            "staleMarkerRemoved": true
+          }
+        }
+      }
+    },
+    "STM32F401RE": {
+      "native": {
+        "values": [
+          1,
+          11,
+          20,
+          3,
+          4,
+          77,
+          88,
+          31,
+          20,
+          3,
+          32,
+          7,
+          9,
+          77,
+          88,
+          31,
+          41,
+          51,
+          53,
+          52
+        ],
+        "binSha256": "498e27c7baa1943a78203c477db9f99a2c72a5a0a3e0435daeae260e6c0f7cac",
+        "flashBytes": 1120,
+        "staticRamBytes": 98,
+        "inputs": {
+          "mPARM.exe": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "Defs\\STM32F401RE.mlk": "8aeb2843ec84ddfcfc1dba7c4076081a6b7c74f08bf878a469688af787ce18e7",
+          "Defs\\STM32F401RE.mpas": "b5a43c885fbd109a7377ec4013cf33b816018c4c5dbaf36042f9d6e31dcaf7d9",
+          "Uses\\ST M4\\__Lib_Math.emcl": "3a1b6a559acb30f03db5920720384f2ef654b63e4e1c9bb3f3683e0045c3ffe1",
+          "Uses\\ST M4\\__Lib_MathDouble.emcl": "037a11d7ccb450eadca79beca77b1b4b9cf8899a88d160a9d6722ec368142619",
+          "Uses\\ST M4\\__Lib_Delays.emcl": "508c95fd5731a511bea63504600ab6562e7c487d426c6ee54c944372452909f3",
+          "Uses\\ST M4\\__Lib_System_4XX.emcl": "7ec3c160a1c57dc3dd136eeb1b12e11080def7b0af985ed2ac433a96d4556b22",
+          "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "1cdca4e7064d6e3976c821369c8a1771ee36a95fd27ed97f5269086f8d225ec9",
+          "Uses\\ST M4\\__Lib_GPIO_32F4x1.emcl": "97df502f9b7250335dab2b545d9377238430292015fd9987f6e3bf60f08cdd66",
+          "Uses\\ST M4\\__Lib_Conversions.emcl": "0aa2dd63016b128bd9ef2ec673e926cbe2cd29477a6b6a372a53e996af5d1e53"
+        }
+      },
+      "profiles": {
+        "debug": {
+          "researchOnlyValues": [
+            1,
+            11,
+            20,
+            3,
+            4,
+            77,
+            88,
+            31,
+            32,
+            3,
+            4,
+            7,
+            9,
+            77,
+            88,
+            31,
+            41,
+            51,
+            53,
+            52
+          ],
+          "execution": {
+            "executedInstructions": 1559,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 247,
+              "write4": 33,
+              "read4": 11,
+              "read1": 36
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 108
+          },
+          "flashBytes": 1525,
+          "staticRamBytes": 220,
+          "binSha256": "02c10afad27ac7e844dfde8cd5491efc14b32d23f407f110b5ad1ab9b3a8c4f3",
+          "explicitPort": {
+            "values": [
+              1,
+              11,
+              20,
+              3,
+              4,
+              77,
+              88,
+              31,
+              20,
+              3,
+              32,
+              7,
+              9,
+              77,
+              88,
+              31,
+              41,
+              51,
+              53,
+              52
+            ],
+            "execution": {
+              "executedInstructions": 1561,
+              "unalignedRamAccesses": [],
+              "ramAccessWidths": {
+                "write1": 247,
+                "write4": 33,
+                "read4": 12,
+                "read1": 36
+              },
+              "note": "Includes startup; instructions are not cycles or hardware time.",
+              "rawRecordBytes": {},
+              "observedStackBytes": 108
+            },
+            "flashBytes": 1529,
+            "staticRamBytes": 220,
+            "binSha256": "ae4bd216121f8f2e8c47ec295ff772e8773887214c8ff86d4b5d28203ee3d063"
+          },
+          "productionRejection": {
+            "code": "MP021",
+            "line": 25,
+            "staleMarkerRemoved": true
+          }
+        },
+        "release": {
+          "researchOnlyValues": [
+            1,
+            11,
+            20,
+            3,
+            4,
+            77,
+            88,
+            31,
+            32,
+            3,
+            4,
+            7,
+            9,
+            77,
+            88,
+            31,
+            41,
+            51,
+            53,
+            52
+          ],
+          "execution": {
+            "executedInstructions": 1414,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 224,
+              "write4": 30,
+              "read4": 8,
+              "read1": 31
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 32
+          },
+          "flashBytes": 1209,
+          "staticRamBytes": 200,
+          "binSha256": "808cb0e647ede39e79d47107c6197f753688d71b589893232453a1922b5b9ca3",
+          "explicitPort": {
+            "values": [
+              1,
+              11,
+              20,
+              3,
+              4,
+              77,
+              88,
+              31,
+              20,
+              3,
+              32,
+              7,
+              9,
+              77,
+              88,
+              31,
+              41,
+              51,
+              53,
+              52
+            ],
+            "execution": {
+              "executedInstructions": 1414,
+              "unalignedRamAccesses": [],
+              "ramAccessWidths": {
+                "write1": 224,
+                "write4": 30,
+                "read4": 8,
+                "read1": 31
+              },
+              "note": "Includes startup; instructions are not cycles or hardware time.",
+              "rawRecordBytes": {},
+              "observedStackBytes": 32
+            },
+            "flashBytes": 1209,
+            "staticRamBytes": 200,
+            "binSha256": "9f093190048d9c2e1d50d49facd5f17d16c666d2dab04802f01f40f24831aa18"
+          },
+          "productionRejection": {
+            "code": "MP021",
+            "line": 25,
+            "staleMarkerRemoved": true
+          }
+        }
+      }
+    },
+    "STM32F767ZI": {
+      "native": {
+        "values": [
+          1,
+          11,
+          20,
+          3,
+          4,
+          77,
+          88,
+          31,
+          20,
+          3,
+          32,
+          7,
+          9,
+          77,
+          88,
+          31,
+          41,
+          51,
+          53,
+          52
+        ],
+        "binSha256": "edbbdbc454d4713a5a4c7007e10a1ded0abeb1297dfbbebaa5e2c768d6fbb826",
+        "flashBytes": 1232,
+        "staticRamBytes": 98,
+        "inputs": {
+          "mPARM.exe": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "Defs\\STM32F767ZI.mlk": "777d575d5949179ee2b79d155b56942cd1f5e75b2b79b4fba453fd426adffa82",
+          "Defs\\STM32F767ZI.mpas": "4f2f9a5a7d6e621a5f1066dc5c16a8fdd4dd1bd1552fe94949d43523347e04ad",
+          "Uses\\ST M7\\__Lib_Math.emcl": "d823496a33fb3ffc2c3d949ea42adf60be5e437d72b1f14c38aec787dbd4f5ba",
+          "Uses\\ST M7\\__Lib_MathDouble.emcl": "fcdd5d8c866647b92161ee22dcd31ecf251675aff23c0facd13219674aae5671",
+          "Uses\\ST M7\\__Lib_Delays.emcl": "208a367b3cc74857f3b2c2208ebd5835b1dd7124c87792cc056cc49874cfff35",
+          "Uses\\ST M7\\__Lib_System_F7xx.emcl": "38dbb7d66bfbfbc061630aaf56d01dfb7d5b423ea2765283fd73bf385e1abe3a",
+          "Uses\\ST M7\\__Lib_GPIO_32F76x_77x_Defs.emcl": "5763e5a705d21abb4c55a7d98835929048fbec060e4e0043d7aeee64745b654a",
+          "Uses\\ST M7\\__Lib_GPIO_32F7xx.emcl": "3ea3d70620a21288aa1870630298e983633a93ce9ccd6730d75e061593eb2069",
+          "Uses\\ST M7\\__Lib_Conversions.emcl": "73d19170ca64623d2c06db54a01920cd546687add79da5e49b3594ba87759269"
+        }
+      },
+      "profiles": {
+        "debug": {
+          "researchOnlyValues": [
+            1,
+            11,
+            20,
+            3,
+            4,
+            77,
+            88,
+            31,
+            32,
+            3,
+            4,
+            7,
+            9,
+            77,
+            88,
+            31,
+            41,
+            51,
+            53,
+            52
+          ],
+          "execution": {
+            "executedInstructions": 1559,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 247,
+              "write4": 33,
+              "read4": 11,
+              "read1": 36
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 108
+          },
+          "flashBytes": 1625,
+          "staticRamBytes": 220,
+          "binSha256": "b7ae346d2ad410efceca98eb35c50d6737402c93b0b5e8a1cb2539c650327931",
+          "explicitPort": {
+            "values": [
+              1,
+              11,
+              20,
+              3,
+              4,
+              77,
+              88,
+              31,
+              20,
+              3,
+              32,
+              7,
+              9,
+              77,
+              88,
+              31,
+              41,
+              51,
+              53,
+              52
+            ],
+            "execution": {
+              "executedInstructions": 1561,
+              "unalignedRamAccesses": [],
+              "ramAccessWidths": {
+                "write1": 247,
+                "write4": 33,
+                "read4": 12,
+                "read1": 36
+              },
+              "note": "Includes startup; instructions are not cycles or hardware time.",
+              "rawRecordBytes": {},
+              "observedStackBytes": 108
+            },
+            "flashBytes": 1629,
+            "staticRamBytes": 220,
+            "binSha256": "57b2de44a5583dec60a0e4d61f5b240c710fa83f967dab5a249cc016addeef1e"
+          },
+          "productionRejection": {
+            "code": "MP021",
+            "line": 25,
+            "staleMarkerRemoved": true
+          }
+        },
+        "release": {
+          "researchOnlyValues": [
+            1,
+            11,
+            20,
+            3,
+            4,
+            77,
+            88,
+            31,
+            32,
+            3,
+            4,
+            7,
+            9,
+            77,
+            88,
+            31,
+            41,
+            51,
+            53,
+            52
+          ],
+          "execution": {
+            "executedInstructions": 1414,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 224,
+              "write4": 30,
+              "read4": 8,
+              "read1": 31
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 32
+          },
+          "flashBytes": 1309,
+          "staticRamBytes": 200,
+          "binSha256": "38b57f89eb29a4d500b06d93bd86e5a4d02f9b08d171998933bc6eb985a7329c",
+          "explicitPort": {
+            "values": [
+              1,
+              11,
+              20,
+              3,
+              4,
+              77,
+              88,
+              31,
+              20,
+              3,
+              32,
+              7,
+              9,
+              77,
+              88,
+              31,
+              41,
+              51,
+              53,
+              52
+            ],
+            "execution": {
+              "executedInstructions": 1414,
+              "unalignedRamAccesses": [],
+              "ramAccessWidths": {
+                "write1": 224,
+                "write4": 30,
+                "read4": 8,
+                "read1": 31
+              },
+              "note": "Includes startup; instructions are not cycles or hardware time.",
+              "rawRecordBytes": {},
+              "observedStackBytes": 32
+            },
+            "flashBytes": 1309,
+            "staticRamBytes": 200,
+            "binSha256": "fbbb7a9c4357fed2d205f61324bcaec1ae49820b6c0530a826cbe0c804136620"
+          },
+          "productionRejection": {
+            "code": "MP021",
+            "line": 25,
+            "staleMarkerRemoved": true
+          }
+        }
+      }
+    },
+    "STM32H743VI": {
+      "native": {
+        "values": [
+          1,
+          11,
+          20,
+          3,
+          4,
+          77,
+          88,
+          31,
+          20,
+          3,
+          32,
+          7,
+          9,
+          77,
+          88,
+          31,
+          41,
+          51,
+          53,
+          52
+        ],
+        "binSha256": "8fecd1bb2f2eea2267b428a9f7dc35b4e3cd0b22f4c5e5ca1016b5d109a6b599",
+        "flashBytes": 1392,
+        "staticRamBytes": 98,
+        "inputs": {
+          "mPARM.exe": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "Defs\\STM32H743VI.mlk": "0e2e842954eea6f463f558424fec782a9b8bde340b82c93a464fd28ce9024041",
+          "Defs\\STM32H743VI.mpas": "ba3870216f25984b40dec1d11ca23ced46fa7a4596ae22405599f30025f7377d",
+          "Uses\\ST M7\\__Lib_Math.emcl": "d823496a33fb3ffc2c3d949ea42adf60be5e437d72b1f14c38aec787dbd4f5ba",
+          "Uses\\ST M7\\__Lib_MathDouble.emcl": "fcdd5d8c866647b92161ee22dcd31ecf251675aff23c0facd13219674aae5671",
+          "Uses\\ST M7\\__Lib_Delays.emcl": "0e28cade94c66b8ae6304a43a59b90dc3d8409513f8405e1e80058771f75c8a7",
+          "Uses\\ST M7\\__Lib_System_H7xx.emcl": "29a798f8432f6ab27bf67e61a82d443c7a480d8f90388fe9f3a11e8e61d212fa",
+          "Uses\\ST M7\\__Lib_GPIO_32H7xx_Defs.emcl": "baceee75a8fcf4c1d239d0bce4778c5e67fabb99995e07674d001f55e1adb993",
+          "Uses\\ST M7\\__Lib_GPIO_32H7xx.emcl": "68733aa3176043d7e03d4160eedb733f35114d5642149a1a48589de4cd3d56d4",
+          "Uses\\ST M7\\__Lib_Conversions.emcl": "73d19170ca64623d2c06db54a01920cd546687add79da5e49b3594ba87759269"
+        }
+      },
+      "profiles": {
+        "debug": {
+          "researchOnlyValues": [
+            1,
+            11,
+            20,
+            3,
+            4,
+            77,
+            88,
+            31,
+            32,
+            3,
+            4,
+            7,
+            9,
+            77,
+            88,
+            31,
+            41,
+            51,
+            53,
+            52
+          ],
+          "execution": {
+            "executedInstructions": 1559,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 247,
+              "write4": 33,
+              "read4": 11,
+              "read1": 36
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 108
+          },
+          "flashBytes": 1785,
+          "staticRamBytes": 220,
+          "binSha256": "669da87ab374e8a24f55cbc7b5b8419f54dec132bca25093836d40ad1e15fc14",
+          "explicitPort": {
+            "values": [
+              1,
+              11,
+              20,
+              3,
+              4,
+              77,
+              88,
+              31,
+              20,
+              3,
+              32,
+              7,
+              9,
+              77,
+              88,
+              31,
+              41,
+              51,
+              53,
+              52
+            ],
+            "execution": {
+              "executedInstructions": 1561,
+              "unalignedRamAccesses": [],
+              "ramAccessWidths": {
+                "write1": 247,
+                "write4": 33,
+                "read4": 12,
+                "read1": 36
+              },
+              "note": "Includes startup; instructions are not cycles or hardware time.",
+              "rawRecordBytes": {},
+              "observedStackBytes": 108
+            },
+            "flashBytes": 1789,
+            "staticRamBytes": 220,
+            "binSha256": "f8278645af12dc90a9241d27d59cbbfb33e59c7a69f049b552a06e7589924df6"
+          },
+          "productionRejection": {
+            "code": "MP021",
+            "line": 25,
+            "staleMarkerRemoved": true
+          }
+        },
+        "release": {
+          "researchOnlyValues": [
+            1,
+            11,
+            20,
+            3,
+            4,
+            77,
+            88,
+            31,
+            32,
+            3,
+            4,
+            7,
+            9,
+            77,
+            88,
+            31,
+            41,
+            51,
+            53,
+            52
+          ],
+          "execution": {
+            "executedInstructions": 1414,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 224,
+              "write4": 30,
+              "read4": 8,
+              "read1": 31
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 32
+          },
+          "flashBytes": 1469,
+          "staticRamBytes": 200,
+          "binSha256": "b561c7bfb463c8a5ac10ded9dc175ca2c6c04bac2cd1becc83f9505854e25c6d",
+          "explicitPort": {
+            "values": [
+              1,
+              11,
+              20,
+              3,
+              4,
+              77,
+              88,
+              31,
+              20,
+              3,
+              32,
+              7,
+              9,
+              77,
+              88,
+              31,
+              41,
+              51,
+              53,
+              52
+            ],
+            "execution": {
+              "executedInstructions": 1414,
+              "unalignedRamAccesses": [],
+              "ramAccessWidths": {
+                "write1": 224,
+                "write4": 30,
+                "read4": 8,
+                "read1": 31
+              },
+              "note": "Includes startup; instructions are not cycles or hardware time.",
+              "rawRecordBytes": {},
+              "observedStackBytes": 32
+            },
+            "flashBytes": 1469,
+            "staticRamBytes": 200,
+            "binSha256": "30d376eebcc4cb3f7fd3e3d547126c1d89997050442afcb588e53ecd0a832ae4"
+          },
+          "productionRejection": {
+            "code": "MP021",
+            "line": 25,
+            "staleMarkerRemoved": true
+          }
+        }
+      }
+    }
+  },
+  "grammar": {
+    "WithImplicitProbe": {
+      "sourceSha256": "bc5246abe487703e412e67015eb869f88d1a8c7c3a66cd83a22612aa005e9a95",
+      "nativeRejection": "order to match declared size (27)\u044f\r\n1017\t674/33\t__Lib_GPIO_G0xx_Defs.mpas\tWarning: Aggregate padded with zeros (11) in order to match declared size (13)\u044f\r\n1017\t675/38\t__Lib_GPIO_G0xx_Defs.mpas\tWarning: Aggregate padded with zeros (11) in order to match declared size (13)\u044f\r\n1017\t676/3\t__Lib_GPIO_G0xx_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t676/3\t__Lib_GPIO_G0xx_Defs.mpas\tWarning: Aggregate padded with zeros (23) in order to match declared size (27)\u044f\r\n1017\t680/33\t__Lib_GPIO_G0xx_Defs.mpas\tWarning: Aggregate padded with zeros (11) in order to match declared size (13)\u044f\r\n1017\t681/38\t__Lib_GPIO_G0xx_Defs.mpas\tWarning: Aggregate padded with zeros (11) in order to match declared size (13)\u044f\r\n1017\t682/3\t__Lib_GPIO_G0xx_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t682/3\t__Lib_GPIO_G0xx_Defs.mpas\tWarning: Aggregate padded with zeros (23) in order to match declared size (27)\u044f\r\n1010\t684/4\t__Lib_GPIO_G0xx_Defs.mpas\tHint: Unit \"__Lib_GPIO_G0xx_Defs.mpas\" has been recompiled\u044f\r\n134\t0/0\tC:\\Project\\2026-STM\\ArmPascal\\build\\with-investigation\\native-grammar\\compiler\\Uses\\ST M0\\__Lib_GPIO_G0xx_Defs.mpas\tCompiled Successfully\u044f\r\n133\t0/0\tC:\\Project\\2026-STM\\ArmPascal\\build\\with-investigation\\native-grammar\\STM32G030F6\\mikroPascal\\WithImplicitProbe.mpas\tCompilation Started\u044f\r\n1015\t1/1\tWithImplicitProbe.mpas\tHint: Compiling unit \"C:\\Project\\2026-STM\\ArmPascal\\build\\with-investigation\\native-grammar\\STM32G030F6\\mikroPascal\\WithImplicitProbe.mpas\"\u044f\r\n371\t25/8\tWithImplicitProbe.mpas\tWith statment cannot be used with this argument \"pointer\"\u044f\r\n304\t25/19\tWithImplicitProbe.mpas\tSyntax error: Expected \"end\" but \"do\" found\u044f\r\n304\t25/22\tWithImplicitProbe.mpas\tSyntax error: Expected \".\" but \"begin\" found\u044f\r\n",
+      "fpcRejection": "C:\\Project\\2026-STM\\ArmPascal\\build\\with-investigation\\inputs\\WithImplicitProbe.mpas(25,19) Error: Expression type must be class or record type, got ^TCell\nC:\\Project\\2026-STM\\ArmPascal\\build\\with-investigation\\inputs\\WithImplicitProbe.mpas(51) Fatal: There were 1 errors compiling module, stopping\nFatal: Compilation aborted\n"
+    },
+    "WithCommaProbe": {
+      "sourceSha256": "8b53bb1bf95e9e7b1920f4255695c6d869845bbf9f70e1a6fd75fd9b28b437c2",
+      "nativeRejection": "regate padded with zeros (23) in order to match declared size (27)\u044f\r\n1017\t674/33\t__Lib_GPIO_G0xx_Defs.mpas\tWarning: Aggregate padded with zeros (11) in order to match declared size (13)\u044f\r\n1017\t675/38\t__Lib_GPIO_G0xx_Defs.mpas\tWarning: Aggregate padded with zeros (11) in order to match declared size (13)\u044f\r\n1017\t676/3\t__Lib_GPIO_G0xx_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t676/3\t__Lib_GPIO_G0xx_Defs.mpas\tWarning: Aggregate padded with zeros (23) in order to match declared size (27)\u044f\r\n1017\t680/33\t__Lib_GPIO_G0xx_Defs.mpas\tWarning: Aggregate padded with zeros (11) in order to match declared size (13)\u044f\r\n1017\t681/38\t__Lib_GPIO_G0xx_Defs.mpas\tWarning: Aggregate padded with zeros (11) in order to match declared size (13)\u044f\r\n1017\t682/3\t__Lib_GPIO_G0xx_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t682/3\t__Lib_GPIO_G0xx_Defs.mpas\tWarning: Aggregate padded with zeros (23) in order to match declared size (27)\u044f\r\n1010\t684/4\t__Lib_GPIO_G0xx_Defs.mpas\tHint: Unit \"__Lib_GPIO_G0xx_Defs.mpas\" has been recompiled\u044f\r\n134\t0/0\tC:\\Project\\2026-STM\\ArmPascal\\build\\with-investigation\\native-grammar\\compiler\\Uses\\ST M0\\__Lib_GPIO_G0xx_Defs.mpas\tCompiled Successfully\u044f\r\n133\t0/0\tC:\\Project\\2026-STM\\ArmPascal\\build\\with-investigation\\native-grammar\\STM32G030F6\\mikroPascal\\WithCommaProbe.mpas\tCompilation Started\u044f\r\n1015\t1/1\tWithCommaProbe.mpas\tHint: Compiling unit \"C:\\Project\\2026-STM\\ArmPascal\\build\\with-investigation\\native-grammar\\STM32G030F6\\mikroPascal\\WithCommaProbe.mpas\"\u044f\r\n304\t37/21\tWithCommaProbe.mpas\tSyntax error: Expected \"do\" but \",\" found\u044f\r\n304\t37/36\tWithCommaProbe.mpas\tSyntax error: Expected \"end\" but \"do\" found\u044f\r\n304\t37/39\tWithCommaProbe.mpas\tSyntax error: Expected \".\" but \"begin\" found\u044f\r\n",
+      "fpcExtension": {
+        "values": [
+          1,
+          11,
+          20,
+          3,
+          4,
+          77,
+          88,
+          31,
+          20,
+          3,
+          32,
+          7,
+          9,
+          77,
+          88,
+          31,
+          41,
+          51,
+          53,
+          52
+        ],
+        "binSha256": "00a9a2200139de73fdcf40dd4c318e7fde34fabee3235a7ea02708797de9ef86"
+      }
+    }
+  }
+}

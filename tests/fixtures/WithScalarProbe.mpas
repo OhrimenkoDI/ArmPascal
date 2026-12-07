@@ -1,0 +1,50 @@
+program WithScalarProbe;
+type TCell=record ShadowValue,ShadowCount:byte;end;
+     PCell=^TCell;
+var ProbeCells:array[0..1]of TCell;
+    PlainCell:TCell;
+    ChosenCell:PCell;
+    ShadowValue,ShadowCount,ProbeIndex,SelectCalls:byte;
+    Results:array[0..20]of dword;
+
+function SelectIndex:byte;
+begin Inc(SelectCalls);result:=ProbeIndex;end;
+
+begin
+  ShadowValue:=77;ShadowCount:=88;SelectCalls:=0;ProbeIndex:=0;
+  ProbeCells[0].ShadowValue:=1;ProbeCells[0].ShadowCount:=2;
+  ProbeCells[1].ShadowValue:=3;ProbeCells[1].ShadowCount:=4;
+  with ProbeCells[SelectIndex()] do begin
+    ShadowValue:=10;ProbeIndex:=1;ShadowCount:=20;Inc(ShadowValue);
+  end;
+  Results[0]:=SelectCalls;
+  Results[1]:=ProbeCells[0].ShadowValue;Results[2]:=ProbeCells[0].ShadowCount;
+  Results[3]:=ProbeCells[1].ShadowValue;Results[4]:=ProbeCells[1].ShadowCount;
+  Results[5]:=ShadowValue;Results[6]:=ShadowCount;
+  ChosenCell:=@ProbeCells[0];
+  with ChosenCell^ do begin
+    ShadowValue:=31;ChosenCell:=@ProbeCells[1];ShadowCount:=32;
+  end;
+  Results[7]:=ProbeCells[0].ShadowValue;Results[8]:=ProbeCells[0].ShadowCount;
+  Results[9]:=ProbeCells[1].ShadowValue;Results[10]:=ProbeCells[1].ShadowCount;
+  PlainCell.ShadowValue:=0;PlainCell.ShadowCount:=0;
+  with PlainCell do begin
+    ShadowValue:=5;
+    if ShadowValue=5 then begin ShadowCount:=6;end else ShadowCount:=99;
+    while ShadowCount<9 do Inc(ShadowCount);
+    repeat Inc(ShadowValue);until ShadowValue=7;
+  end;
+  Results[11]:=PlainCell.ShadowValue;Results[12]:=PlainCell.ShadowCount;
+  Results[13]:=ShadowValue;Results[14]:=ShadowCount;
+  with ProbeCells[1] do begin ShadowValue:=41;ShadowCount:=42;end;
+  Results[15]:=ProbeCells[0].ShadowValue;Results[16]:=ProbeCells[1].ShadowValue;
+  with ProbeCells[0] do begin
+    ShadowValue:=51;
+    with ProbeCells[1] do begin ShadowValue:=52;end;
+    ShadowCount:=53;
+  end;
+  Results[17]:=ProbeCells[0].ShadowValue;Results[18]:=ProbeCells[0].ShadowCount;
+  Results[19]:=ProbeCells[1].ShadowValue;
+  Results[20]:=0x600D0058;
+  while true do;
+end.
