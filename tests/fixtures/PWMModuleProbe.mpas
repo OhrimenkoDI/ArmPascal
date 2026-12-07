@@ -1,0 +1,31 @@
+program PWMModuleProbe;
+uses uPWM,uFlash,uTim3DMA401;
+var Results:array[0..108]of dword;Cursor:byte;
+procedure Put(Value:dword);
+begin Results[Cursor]:=Value;inc(Cursor);end;
+procedure Snapshot(Status:dword);
+begin
+  Put(Status);Put(PWMGet());Put(MockTimerFirst());Put(MockTimerRegCalls());
+  Put(MockTimerCalls());Put(MockFlashCalls());Put(MockFlashStored());
+  Put(MockFlashLast());Put(MockTimerFailures());
+end;
+procedure ResetModels;
+begin MockFlashReset();MockTimerReset();end;
+begin
+  Cursor:=0;
+  ResetModels();PWMInit();Snapshot(99);
+  ResetModels();MockFlashSeed(1850,0x5653,True);PWMInit();Snapshot(99);
+  ResetModels();MockFlashSeed(1150,0x5653,True);PWMInit();Snapshot(99);
+  ResetModels();MockFlashSeed(1500,0x5653,True);PWMInit();Snapshot(99);
+  ResetModels();MockFlashSeed(1850,0x1234,True);PWMInit();Snapshot(99);
+  ResetModels();MockFlashSeed(1850,0x5653,False);PWMInit();Snapshot(99);
+  ResetModels();MockFlashSeed(1850,0x5653,True);MockFlashFail(True);PWMInit();Snapshot(99);
+  ResetModels();MockFlashFail(True);PWMInit();Snapshot(99);
+  ResetModels();if PWMSet(1500)then Snapshot(1)else Snapshot(0);
+  if PWMSet(0)then Snapshot(1)else Snapshot(0);
+  MockFlashFail(True);
+  if PWMSet(1700)then Snapshot(1)else Snapshot(0);
+  if PWMSet(0)then Snapshot(1)else Snapshot(0);
+  Results[108]:=0x600D0044;
+  while True do;
+end.

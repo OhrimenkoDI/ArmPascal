@@ -1,0 +1,52 @@
+// Test double only. Four stored bytes, no Flash controller or erase/program.
+unit uFlash;
+type TFlashData=array[0..3]of byte;
+function FlashRead(var Buffer:TFlashData):boolean;
+function FlashWrite(var Buffer:TFlashData):boolean;
+procedure MockFlashReset;
+procedure MockFlashSeed(Value,Signature:word;Readable:boolean);
+procedure MockFlashFail(Value:boolean);
+function MockFlashCalls:word;
+function MockFlashStored:dword;
+function MockFlashLast:dword;
+implementation
+var Stored,LastAttempt:TFlashData;
+    HasData,FailWrites:boolean;
+    WriteCount:word;
+procedure MockFlashReset;
+var i:byte;
+begin
+  for i:=0 to 3 do begin Stored[i]:=0;LastAttempt[i]:=0;end;
+  HasData:=False;FailWrites:=False;WriteCount:=0;
+end;
+procedure MockFlashSeed(Value,Signature:word;Readable:boolean);
+begin
+  Stored[0]:=lo(Value);Stored[1]:=hi(Value);
+  Stored[2]:=lo(Signature);Stored[3]:=hi(Signature);HasData:=Readable;
+end;
+procedure MockFlashFail(Value:boolean);
+begin FailWrites:=Value;end;
+function FlashRead(var Buffer:TFlashData):boolean;
+var i:byte;
+begin
+  Result:=HasData;if not HasData then exit;
+  for i:=0 to 3 do Buffer[i]:=Stored[i];
+end;
+function FlashWrite(var Buffer:TFlashData):boolean;
+var i:byte;
+begin
+  inc(WriteCount);
+  for i:=0 to 3 do LastAttempt[i]:=Buffer[i];
+  Result:=False;if FailWrites then exit;
+  for i:=0 to 3 do Stored[i]:=Buffer[i];
+  HasData:=True;Result:=True;
+end;
+function MockFlashCalls:word;
+begin Result:=WriteCount;end;
+function MockFlashStored:dword;
+begin Result:=dword(Stored[0]) or (dword(Stored[1]) shl 8) or
+              (dword(Stored[2]) shl 16) or (dword(Stored[3]) shl 24);end;
+function MockFlashLast:dword;
+begin Result:=dword(LastAttempt[0]) or (dword(LastAttempt[1]) shl 8) or
+              (dword(LastAttempt[2]) shl 16) or (dword(LastAttempt[3]) shl 24);end;
+end.

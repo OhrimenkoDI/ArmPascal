@@ -1,0 +1,30 @@
+// Test double only. Observe timer requests, no DMA, MMIO or pulse generation.
+unit uTim3DMA401;
+const cReg_PWM50=0x00320109;
+procedure SetRegTimer(NewRegRab:dword);
+procedure SetPWMTimer(W1,W2,W3,W4:word);
+procedure MockTimerReset;
+function MockTimerFirst:word;
+function MockTimerRegCalls:word;
+function MockTimerCalls:word;
+function MockTimerFailures:word;
+implementation
+var FirstPulse,RegCount,PWMCount,Failures:word;
+procedure MockTimerReset;
+begin FirstPulse:=0;RegCount:=0;PWMCount:=0;Failures:=0;end;
+procedure SetRegTimer(NewRegRab:dword);
+begin inc(RegCount);if NewRegRab<>cReg_PWM50 then inc(Failures);end;
+procedure SetPWMTimer(W1,W2,W3,W4:word);
+begin
+  FirstPulse:=W1;inc(PWMCount);
+  if(W2<>0xFFFF)or(W3<>0xFFFF)or(W4<>0xFFFF)then inc(Failures);
+end;
+function MockTimerFirst:word;
+begin Result:=FirstPulse;end;
+function MockTimerRegCalls:word;
+begin Result:=RegCount;end;
+function MockTimerCalls:word;
+begin Result:=PWMCount;end;
+function MockTimerFailures:word;
+begin Result:=Failures;end;
+end.

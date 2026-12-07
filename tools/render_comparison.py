@@ -257,6 +257,45 @@ def main():
         for name,row in pointers['targets'].items():
             r=row['profiles']['release']
             lines.append(f"| {name} | {row['nativeFlashBytes']} / {row['nativeStaticRamBytes']} | {r['flashBytes']} / {r['staticRamBytes']} |")
+    cli_pwm_path=ROOT/'reports/cli-pwm-tests.json'
+    if cli_pwm_path.exists():
+        cli_pwm=read('cli-pwm-tests.json')
+        pwm=read('pwm-module-tests.json')
+        cli_speed=read('cli-pwm-speed.json')
+        assert cli_speed['baselineSha256']==hashlib.sha256(cli_pwm_path.read_bytes()).hexdigest(),'CLI speed comparison is stale'
+        lines+=['','## Два настоящих модуля вместе: CLI + PWM','',
+                'Побайтовые копии uCLI6 и uPWM из ServoEEPROM работают совместно:',
+                '20 сценариев / 80 совпадений на шести CPU × Debug/Release. Отдельно uPWM',
+                'прошёл 12 сценариев / 108 наблюдений: пустое сохранение, сигнатура,',
+                'чередование 1850/1150 при запуске, выключение, отказы чтения и записи.',
+                'Тестовыми остаются только USB-транспорт, Flash и Timer; реальные импульсы,',
+                'DMA, задержки записи, износ Flash и потеря питания не проверены.',
+                'Сохранено поведение исходника: PWMSet применяет значение до FlashWrite.',
+                'При отказе записи возвращается ошибка, но текущее значение уже изменено.',
+                'Это отличается от прежнего простого PWM-макета в отдельном CLI-тесте;',
+                'совместный тест проверяет именно фактическую логику двух модулей.','',
+                'Ниже mikroPascal с -O11111115 -SSA и ARM Pascal Release O2.',
+                'Все результаты снова проверены после включения SSA. Базовые флаги,',
+                'Debug и отдельные 20 вызовов также сохранены в cli-pwm-speed.json.',
+                'Подсчёт внутри CLI6Process включает вложенные вызовы и модели периферии;',
+                'startup, подготовка входов, тестовый хеш и вызывающий BL исключены.',
+                'Flash/RAM — вся программа с обвязкой. Стек — максимум внутри измеренных вызовов.',
+                'Это число инструкций, а не аппаратные такты или время.','',
+                '| CPU | Mikro O5+SSA Flash / RAM | ARM Flash / RAM | Mikro инструкции / стек | ARM инструкции / стек |',
+                '|---|---:|---:|---:|---:|']
+        for name,row in cli_pwm['targets'].items():
+            r=row['profiles']['release'];m=cli_speed['targets'][name]['native-o5-ssa']
+            a=cli_speed['targets'][name]['release']['totals'];b=m['totals']
+            lines.append(f"| {name} | {m['flashBytes']} / {m['staticRamBytes']} | {r['flashBytes']} / {r['staticRamBytes']} | {b['instructions']} / {b['observedStackBytes']} | {a['instructions']} / {a['observedStackBytes']} |")
+        lines+=['','ARM Pascal исполняет на этой выборке на 3,2% меньше инструкций на G030',
+                'и на 4,0% меньше на M4/M7, однако использует больше RAM, стека и обращений',
+                'к данным. По этим числам нельзя заключать, что он быстрее на аппаратуре.',
+                'На G030 Flash больше на 509 байт; на F401 меньше на 575 байт.','',
+                '| Ядро | Mikro чтения / записи данных | ARM чтения / записи данных |',
+                '|---|---:|---:|']
+        for name,label in [('STM32G030F6','M0+'),('STM32F401CC','M4/M7')]:
+            row=cli_speed['targets'][name];m=row['native-o5-ssa']['totals'];a=row['release']['totals']
+            lines.append(f"| {label} | {m['dataReads']} / {m['dataWrites']} | {a['dataReads']} / {a['dataWrites']} |")
     lines+=['','## Воспроизведение и исходные данные','',
             '```bat',
             'python tools\\build_test_emulator.py',
@@ -271,6 +310,9 @@ def main():
             'python tests\\run_characters.py',
             'python tests\\run_cli_module.py',
             'python tests\\run_pointers.py',
+            'python tests\\run_pwm_module.py',
+            'python tests\\run_cli_pwm.py',
+            'python tests\\compare_cli_pwm.py',
             'python tools\\render_comparison.py',
             '```','',
             '- [Все CPU, размеры и вычислительные измерения](target-comparison.json)',
@@ -295,6 +337,9 @@ def main():
             '- [Сохранённый Char и все 256 значений](scalar-char-tests.json)',
             '- [Полный uCLI6 с тестовыми USB/PWM](cli-module-tests.json)',
             '- [Скалярные указатели между модулями](pointer-tests.json)',
+            '- [Настоящий uPWM: запуск и отказы сохранения](pwm-module-tests.json)',
+            '- [Совместное исполнение настоящих uCLI6 и uPWM](cli-pwm-tests.json)',
+            '- [Инструкции CLI+PWM, включая mikroPascal O5+SSA](cli-pwm-speed.json)',
             '- [Параметры CPU и источники](../docs/CPU_TARGETS.md)','',
             'JSON содержит SHA исходников, прошивок, инструментов и результаты каждого',
             'набора. Оригиналы старых проектов и установленный mikroPascal не изменяются.',
