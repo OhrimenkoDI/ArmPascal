@@ -457,6 +457,36 @@ def main():
                 'они не входят. Их размещение и резерв под стек проверяются отдельно.',
                 'На M0+ FPC резервирует стек в Thumb1-функциях; большой резерв подтверждён',
                 'дизассемблированием. На M4/M7 Release обходится меньшим стеком.']
+    memory_variants_path=ROOT/'reports/memory-variants.json'
+    if memory_variants_path.exists():
+        variants=read('memory-variants.json');production=read('memory-production.json')
+        baseline_bytes=subprocess.check_output(['git','show',variants['baseCommit']+':reports/memory-speed.json'],cwd=ROOT)
+        assert hashlib.sha256(baseline_bytes).hexdigest()==variants['baselineSha256'],'Memory variant baseline changed'
+        assert production['runtimeSha256']==variants['runtimeSha256']['wide-repeat']==hashlib.sha256((ROOT/'compat/runtime/MikroCompat.pas').read_bytes()).hexdigest(),'Memory optimization production mismatch'
+        assert production['variantsSha256']==hashlib.sha256(memory_variants_path.read_bytes()).hexdigest(),'Memory optimization verification is stale'
+        assert production['speedSha256']==hashlib.sha256(memory_speed_path.read_bytes()).hexdigest(),'Memory speed verification is stale'
+        baseline=json.loads(baseline_bytes)
+        lines+=['','## Оптимизация memcpy без изменения внешней семантики','',
+                'Внешняя длина остаётся Word. Внутренний счётчик расширен до LongWord:',
+                'это убирает лишнее сужение при каждом декременте. Нулевая длина выходит',
+                'до цикла repeat, а положительная выполняет ровно Count байтовых копирований.',
+                'Проверены два варианта в отдельных копиях RTL; выбран wide-repeat.',
+                'Длины вплоть до65535 проверены там, где помещаются два буфера, пересечения',
+                'и сужение DWord сохранены. Рабочие прошивки побайтово совпадают с проверенным',
+                'вариантом на шести CPU в Debug/Release. Результат — меньше инструкций;',
+                'аппаратное ускорение пока не измерено.','',
+                '| CPU | Release инструкций до → после | Изменение | Flash до → после | Стек Release до → после |',
+                '|---|---:|---:|---:|---:|']
+        for name,row in variants['targets'].items():
+            old=baseline['targets'][name]['release'];new=row['wide-repeat']['release']
+            lines.append(f"| {name} | {old['totals']['instructions']} → {new['totals']['instructions']} | {delta(old['totals']['instructions'],new['totals']['instructions'])} | {old['flashBytes']} → {new['flashBytes']} | {old['totals']['observedStackBytes']} → {new['totals']['observedStackBytes']} |")
+        lines+=['','Компромисс Debug: на M4/M7 стек вырос124→128 байт, а чтение/запись',
+                '32-битного временного счётчика увеличивает байтовый трафик. На M0+ стек',
+                'остался96 байт; резерв Thumb1-компилятора этим изменением не устранён.',
+                'На M0+ Release вырос на12 байт Flash, на M4/M7 уменьшился на4 байта.',
+                'Вариант wide-while также проверен: он немного компактнее на M0+, но требует',
+                'больше инструкций Release на M4/M7. Данные до изменения закреплены в Git',
+                'коммите `'+variants['baseCommit']+'`, файле reports/memory-speed.json.']
     lines+=['','## Воспроизведение и исходные данные','',
             '```bat',
             'python tools\\build_test_emulator.py',
@@ -523,6 +553,8 @@ def main():
             '- [memcpy и неизменённый ControllerFinite](memory-copy-tests.json)',
             '- [Границы счётчика и байтовые обращения memcpy](memory-count-tests.json)',
             '- [Инструкции memcpy, длины и смещения](memory-speed.json)',
+            '- [Два проверенных варианта memcpy](memory-variants.json)',
+            '- [Проверка установленной оптимизации memcpy](memory-production.json)',
             '- [Параметры CPU и источники](../docs/CPU_TARGETS.md)','',
             'JSON содержит SHA исходников, прошивок, инструментов и результаты каждого',
             'набора. Оригиналы старых проектов и установленный mikroPascal не изменяются.',

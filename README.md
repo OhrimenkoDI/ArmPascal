@@ -244,3 +244,9 @@ VAR-аргументов FPC отклоняет, хотя mikroPascal прини
 из шести CPU, baseline/O5+SSA/Debug/Release. Измерены ARM-инструкции, обращения
 к памяти и стек; побайтная корректность проверяется в каждом запуске.
 Данные `reports/memory-speed.json`; таблицы в `reports/COMPARISON.md`.
+
+Оптимизация memcpy включена после проверки двух вариантов: Word API сохранён,
+внутри LongWord-счётчик и repeat. Release требует на11% меньше инструкций
+наM0+ и на25% наM4/M7 в проверенной выборке; аппаратное время не измерялось.
+Сравнение компромиссов Flash/Debug/стека: `reports/memory-variants.json`;
+проверка рабочего бинарника: `python tests/verify_memory_optimization.py`.

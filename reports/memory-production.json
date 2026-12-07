@@ -1,0 +1,1006 @@
+{
+  "status": "passed",
+  "hardwareTested": false,
+  "variant": "wide-repeat",
+  "runtimeSha256": "6d0bc9a74ccafd786bf8156d1554f38747411f34ebcaa1e4cefa3d0101d443da",
+  "variantsSha256": "a86373f6282e58006e1373a25da1402502ed877d08727075a2daeda35f88fa1d",
+  "speedSha256": "6113ba12aba653fd7c428ae251324dbe2f5eae0a1ae5d20b15e2ec4dc200fa47",
+  "targets": {
+    "STM32G030F6-debug": {
+      "identicalToVerifiedVariant": true,
+      "binSha256": "6b1191590dba8352785101fee5d4ecf66f9003cf82cf71fe6c20709b5e2c187d",
+      "sampledCases": [
+        {
+          "count": 0,
+          "sourceOffset": 3,
+          "destinationOffset": 1,
+          "instructions": 31,
+          "dataReads": 12,
+          "dataWrites": 8,
+          "readBytes": 44,
+          "writeBytes": 30,
+          "observedStackBytes": 96
+        },
+        {
+          "count": 1,
+          "sourceOffset": 3,
+          "destinationOffset": 1,
+          "instructions": 47,
+          "dataReads": 19,
+          "dataWrites": 12,
+          "readBytes": 69,
+          "writeBytes": 43,
+          "observedStackBytes": 96
+        },
+        {
+          "count": 7,
+          "sourceOffset": 3,
+          "destinationOffset": 1,
+          "instructions": 149,
+          "dataReads": 61,
+          "dataWrites": 36,
+          "readBytes": 219,
+          "writeBytes": 121,
+          "observedStackBytes": 96
+        },
+        {
+          "count": 16,
+          "sourceOffset": 3,
+          "destinationOffset": 1,
+          "instructions": 302,
+          "dataReads": 124,
+          "dataWrites": 72,
+          "readBytes": 444,
+          "writeBytes": 238,
+          "observedStackBytes": 96
+        },
+        {
+          "count": 64,
+          "sourceOffset": 3,
+          "destinationOffset": 1,
+          "instructions": 1118,
+          "dataReads": 460,
+          "dataWrites": 264,
+          "readBytes": 1644,
+          "writeBytes": 862,
+          "observedStackBytes": 96
+        },
+        {
+          "count": 256,
+          "sourceOffset": 3,
+          "destinationOffset": 1,
+          "instructions": 4382,
+          "dataReads": 1804,
+          "dataWrites": 1032,
+          "readBytes": 6444,
+          "writeBytes": 3358,
+          "observedStackBytes": 96
+        },
+        {
+          "count": 1024,
+          "sourceOffset": 3,
+          "destinationOffset": 1,
+          "instructions": 17438,
+          "dataReads": 7180,
+          "dataWrites": 4104,
+          "readBytes": 25644,
+          "writeBytes": 13342,
+          "observedStackBytes": 96
+        }
+      ]
+    },
+    "STM32G030F6-release": {
+      "identicalToVerifiedVariant": true,
+      "binSha256": "857abede059d9dd9fb35e84befde047ebd48f909cfc11181d0c3c1f00c80d502",
+      "sampledCases": [
+        {
+          "count": 0,
+          "sourceOffset": 3,
+          "destinationOffset": 1,
+          "instructions": 20,
+          "dataReads": 8,
+          "dataWrites": 2,
+          "readBytes": 30,
+          "writeBytes": 8,
+          "observedStackBytes": 96
+        },
+        {
+          "count": 1,
+          "sourceOffset": 3,
+          "destinationOffset": 1,
+          "instructions": 28,
+          "dataReads": 9,
+          "dataWrites": 3,
+          "readBytes": 31,
+          "writeBytes": 9,
+          "observedStackBytes": 96
+        },
+        {
+          "count": 7,
+          "sourceOffset": 3,
+          "destinationOffset": 1,
+          "instructions": 76,
+          "dataReads": 15,
+          "dataWrites": 9,
+          "readBytes": 37,
+          "writeBytes": 15,
+          "observedStackBytes": 96
+        },
+        {
+          "count": 16,
+          "sourceOffset": 3,
+          "destinationOffset": 1,
+          "instructions": 148,
+          "dataReads": 24,
+          "dataWrites": 18,
+          "readBytes": 46,
+          "writeBytes": 24,
+          "observedStackBytes": 96
+        },
+        {
+          "count": 64,
+          "sourceOffset": 3,
+          "destinationOffset": 1,
+          "instructions": 532,
+          "dataReads": 72,
+          "dataWrites": 66,
+          "readBytes": 94,
+          "writeBytes": 72,
+          "observedStackBytes": 96
+        },
+        {
+          "count": 256,
+          "sourceOffset": 3,
+          "destinationOffset": 1,
+          "instructions": 2068,
+          "dataReads": 264,
+          "dataWrites": 258,
+          "readBytes": 286,
+          "writeBytes": 264,
+          "observedStackBytes": 96
+        },
+        {
+          "count": 1024,
+          "sourceOffset": 3,
+          "destinationOffset": 1,
+          "instructions": 8212,
+          "dataReads": 1032,
+          "dataWrites": 1026,
+          "readBytes": 1054,
+          "writeBytes": 1032,
+          "observedStackBytes": 96
+        }
+      ]
+    },
+    "STM32F401CC-debug": {
+      "identicalToVerifiedVariant": true,
+      "binSha256": "c1bb60d3dfef18a0587bc104d0258f7bab70deaf2520aaa3f3e8d736a16aafd7",
+      "sampledCases": [
+        {
+          "count": 0,
+          "sourceOffset": 3,
+          "destinationOffset": 1,
+          "instructions": 32,
+          "dataReads": 14,
+          "dataWrites": 10,
+          "readBytes": 52,
+          "writeBytes": 38,
+          "observedStackBytes": 128
+        },
+        {
+          "count": 1,
+          "sourceOffset": 3,
+          "destinationOffset": 1,
+          "instructions": 48,
+          "dataReads": 21,
+          "dataWrites": 14,
+          "readBytes": 77,
+          "writeBytes": 51,
+          "observedStackBytes": 128
+        },
+        {
+          "count": 7,
+          "sourceOffset": 3,
+          "destinationOffset": 1,
+          "instructions": 150,
+          "dataReads": 63,
+          "dataWrites": 38,
+          "readBytes": 227,
+          "writeBytes": 129,
+          "observedStackBytes": 128
+        },
+        {
+          "count": 16,
+          "sourceOffset": 3,
+          "destinationOffset": 1,
+          "instructions": 303,
+          "dataReads": 126,
+          "dataWrites": 74,
+          "readBytes": 452,
+          "writeBytes": 246,
+          "observedStackBytes": 128
+        },
+        {
+          "count": 64,
+          "sourceOffset": 3,
+          "destinationOffset": 1,
+          "instructions": 1119,
+          "dataReads": 462,
+          "dataWrites": 266,
+          "readBytes": 1652,
+          "writeBytes": 870,
+          "observedStackBytes": 128
+        },
+        {
+          "count": 256,
+          "sourceOffset": 3,
+          "destinationOffset": 1,
+          "instructions": 4383,
+          "dataReads": 1806,
+          "dataWrites": 1034,
+          "readBytes": 6452,
+          "writeBytes": 3366,
+          "observedStackBytes": 128
+        },
+        {
+          "count": 1024,
+          "sourceOffset": 3,
+          "destinationOffset": 1,
+          "instructions": 17439,
+          "dataReads": 7182,
+          "dataWrites": 4106,
+          "readBytes": 25652,
+          "writeBytes": 13350,
+          "observedStackBytes": 128
+        }
+      ]
+    },
+    "STM32F401CC-release": {
+      "identicalToVerifiedVariant": true,
+      "binSha256": "c44b5f869cffc83c0c9ee8ac5aa342419fbd7c145959f26bc5156e3740aa37bd",
+      "sampledCases": [
+        {
+          "count": 0,
+          "sourceOffset": 3,
+          "destinationOffset": 1,
+          "instructions": 12,
+          "dataReads": 7,
+          "dataWrites": 1,
+          "readBytes": 26,
+          "writeBytes": 4,
+          "observedStackBytes": 4
+        },
+        {
+          "count": 1,
+          "sourceOffset": 3,
+          "destinationOffset": 1,
+          "instructions": 18,
+          "dataReads": 8,
+          "dataWrites": 2,
+          "readBytes": 27,
+          "writeBytes": 5,
+          "observedStackBytes": 4
+        },
+        {
+          "count": 7,
+          "sourceOffset": 3,
+          "destinationOffset": 1,
+          "instructions": 54,
+          "dataReads": 14,
+          "dataWrites": 8,
+          "readBytes": 33,
+          "writeBytes": 11,
+          "observedStackBytes": 4
+        },
+        {
+          "count": 16,
+          "sourceOffset": 3,
+          "destinationOffset": 1,
+          "instructions": 108,
+          "dataReads": 23,
+          "dataWrites": 17,
+          "readBytes": 42,
+          "writeBytes": 20,
+          "observedStackBytes": 4
+        },
+        {
+          "count": 64,
+          "sourceOffset": 3,
+          "destinationOffset": 1,
+          "instructions": 396,
+          "dataReads": 71,
+          "dataWrites": 65,
+          "readBytes": 90,
+          "writeBytes": 68,
+          "observedStackBytes": 4
+        },
+        {
+          "count": 256,
+          "sourceOffset": 3,
+          "destinationOffset": 1,
+          "instructions": 1548,
+          "dataReads": 263,
+          "dataWrites": 257,
+          "readBytes": 282,
+          "writeBytes": 260,
+          "observedStackBytes": 4
+        },
+        {
+          "count": 1024,
+          "sourceOffset": 3,
+          "destinationOffset": 1,
+          "instructions": 6156,
+          "dataReads": 1031,
+          "dataWrites": 1025,
+          "readBytes": 1050,
+          "writeBytes": 1028,
+          "observedStackBytes": 4
+        }
+      ]
+    },
+    "STM32F401RC-debug": {
+      "identicalToVerifiedVariant": true,
+      "binSha256": "c1bb60d3dfef18a0587bc104d0258f7bab70deaf2520aaa3f3e8d736a16aafd7",
+      "sampledCases": [
+        {
+          "count": 0,
+          "sourceOffset": 3,
+          "destinationOffset": 1,
+          "instructions": 32,
+          "dataReads": 14,
+          "dataWrites": 10,
+          "readBytes": 52,
+          "writeBytes": 38,
+          "observedStackBytes": 128
+        },
+        {
+          "count": 1,
+          "sourceOffset": 3,
+          "destinationOffset": 1,
+          "instructions": 48,
+          "dataReads": 21,
+          "dataWrites": 14,
+          "readBytes": 77,
+          "writeBytes": 51,
+          "observedStackBytes": 128
+        },
+        {
+          "count": 7,
+          "sourceOffset": 3,
+          "destinationOffset": 1,
+          "instructions": 150,
+          "dataReads": 63,
+          "dataWrites": 38,
+          "readBytes": 227,
+          "writeBytes": 129,
+          "observedStackBytes": 128
+        },
+        {
+          "count": 16,
+          "sourceOffset": 3,
+          "destinationOffset": 1,
+          "instructions": 303,
+          "dataReads": 126,
+          "dataWrites": 74,
+          "readBytes": 452,
+          "writeBytes": 246,
+          "observedStackBytes": 128
+        },
+        {
+          "count": 64,
+          "sourceOffset": 3,
+          "destinationOffset": 1,
+          "instructions": 1119,
+          "dataReads": 462,
+          "dataWrites": 266,
+          "readBytes": 1652,
+          "writeBytes": 870,
+          "observedStackBytes": 128
+        },
+        {
+          "count": 256,
+          "sourceOffset": 3,
+          "destinationOffset": 1,
+          "instructions": 4383,
+          "dataReads": 1806,
+          "dataWrites": 1034,
+          "readBytes": 6452,
+          "writeBytes": 3366,
+          "observedStackBytes": 128
+        },
+        {
+          "count": 1024,
+          "sourceOffset": 3,
+          "destinationOffset": 1,
+          "instructions": 17439,
+          "dataReads": 7182,
+          "dataWrites": 4106,
+          "readBytes": 25652,
+          "writeBytes": 13350,
+          "observedStackBytes": 128
+        }
+      ]
+    },
+    "STM32F401RC-release": {
+      "identicalToVerifiedVariant": true,
+      "binSha256": "c44b5f869cffc83c0c9ee8ac5aa342419fbd7c145959f26bc5156e3740aa37bd",
+      "sampledCases": [
+        {
+          "count": 0,
+          "sourceOffset": 3,
+          "destinationOffset": 1,
+          "instructions": 12,
+          "dataReads": 7,
+          "dataWrites": 1,
+          "readBytes": 26,
+          "writeBytes": 4,
+          "observedStackBytes": 4
+        },
+        {
+          "count": 1,
+          "sourceOffset": 3,
+          "destinationOffset": 1,
+          "instructions": 18,
+          "dataReads": 8,
+          "dataWrites": 2,
+          "readBytes": 27,
+          "writeBytes": 5,
+          "observedStackBytes": 4
+        },
+        {
+          "count": 7,
+          "sourceOffset": 3,
+          "destinationOffset": 1,
+          "instructions": 54,
+          "dataReads": 14,
+          "dataWrites": 8,
+          "readBytes": 33,
+          "writeBytes": 11,
+          "observedStackBytes": 4
+        },
+        {
+          "count": 16,
+          "sourceOffset": 3,
+          "destinationOffset": 1,
+          "instructions": 108,
+          "dataReads": 23,
+          "dataWrites": 17,
+          "readBytes": 42,
+          "writeBytes": 20,
+          "observedStackBytes": 4
+        },
+        {
+          "count": 64,
+          "sourceOffset": 3,
+          "destinationOffset": 1,
+          "instructions": 396,
+          "dataReads": 71,
+          "dataWrites": 65,
+          "readBytes": 90,
+          "writeBytes": 68,
+          "observedStackBytes": 4
+        },
+        {
+          "count": 256,
+          "sourceOffset": 3,
+          "destinationOffset": 1,
+          "instructions": 1548,
+          "dataReads": 263,
+          "dataWrites": 257,
+          "readBytes": 282,
+          "writeBytes": 260,
+          "observedStackBytes": 4
+        },
+        {
+          "count": 1024,
+          "sourceOffset": 3,
+          "destinationOffset": 1,
+          "instructions": 6156,
+          "dataReads": 1031,
+          "dataWrites": 1025,
+          "readBytes": 1050,
+          "writeBytes": 1028,
+          "observedStackBytes": 4
+        }
+      ]
+    },
+    "STM32F401RE-debug": {
+      "identicalToVerifiedVariant": true,
+      "binSha256": "ea9eb51127b4ac095a171994fc54de540740f81decc2f9c1c45290aab9acf349",
+      "sampledCases": [
+        {
+          "count": 0,
+          "sourceOffset": 3,
+          "destinationOffset": 1,
+          "instructions": 32,
+          "dataReads": 14,
+          "dataWrites": 10,
+          "readBytes": 52,
+          "writeBytes": 38,
+          "observedStackBytes": 128
+        },
+        {
+          "count": 1,
+          "sourceOffset": 3,
+          "destinationOffset": 1,
+          "instructions": 48,
+          "dataReads": 21,
+          "dataWrites": 14,
+          "readBytes": 77,
+          "writeBytes": 51,
+          "observedStackBytes": 128
+        },
+        {
+          "count": 7,
+          "sourceOffset": 3,
+          "destinationOffset": 1,
+          "instructions": 150,
+          "dataReads": 63,
+          "dataWrites": 38,
+          "readBytes": 227,
+          "writeBytes": 129,
+          "observedStackBytes": 128
+        },
+        {
+          "count": 16,
+          "sourceOffset": 3,
+          "destinationOffset": 1,
+          "instructions": 303,
+          "dataReads": 126,
+          "dataWrites": 74,
+          "readBytes": 452,
+          "writeBytes": 246,
+          "observedStackBytes": 128
+        },
+        {
+          "count": 64,
+          "sourceOffset": 3,
+          "destinationOffset": 1,
+          "instructions": 1119,
+          "dataReads": 462,
+          "dataWrites": 266,
+          "readBytes": 1652,
+          "writeBytes": 870,
+          "observedStackBytes": 128
+        },
+        {
+          "count": 256,
+          "sourceOffset": 3,
+          "destinationOffset": 1,
+          "instructions": 4383,
+          "dataReads": 1806,
+          "dataWrites": 1034,
+          "readBytes": 6452,
+          "writeBytes": 3366,
+          "observedStackBytes": 128
+        },
+        {
+          "count": 1024,
+          "sourceOffset": 3,
+          "destinationOffset": 1,
+          "instructions": 17439,
+          "dataReads": 7182,
+          "dataWrites": 4106,
+          "readBytes": 25652,
+          "writeBytes": 13350,
+          "observedStackBytes": 128
+        }
+      ]
+    },
+    "STM32F401RE-release": {
+      "identicalToVerifiedVariant": true,
+      "binSha256": "7d7eb6f62c1a5099bb6a3b1d416be30fab5c6f88c2bb62208f16782ccdc2a434",
+      "sampledCases": [
+        {
+          "count": 0,
+          "sourceOffset": 3,
+          "destinationOffset": 1,
+          "instructions": 12,
+          "dataReads": 7,
+          "dataWrites": 1,
+          "readBytes": 26,
+          "writeBytes": 4,
+          "observedStackBytes": 4
+        },
+        {
+          "count": 1,
+          "sourceOffset": 3,
+          "destinationOffset": 1,
+          "instructions": 18,
+          "dataReads": 8,
+          "dataWrites": 2,
+          "readBytes": 27,
+          "writeBytes": 5,
+          "observedStackBytes": 4
+        },
+        {
+          "count": 7,
+          "sourceOffset": 3,
+          "destinationOffset": 1,
+          "instructions": 54,
+          "dataReads": 14,
+          "dataWrites": 8,
+          "readBytes": 33,
+          "writeBytes": 11,
+          "observedStackBytes": 4
+        },
+        {
+          "count": 16,
+          "sourceOffset": 3,
+          "destinationOffset": 1,
+          "instructions": 108,
+          "dataReads": 23,
+          "dataWrites": 17,
+          "readBytes": 42,
+          "writeBytes": 20,
+          "observedStackBytes": 4
+        },
+        {
+          "count": 64,
+          "sourceOffset": 3,
+          "destinationOffset": 1,
+          "instructions": 396,
+          "dataReads": 71,
+          "dataWrites": 65,
+          "readBytes": 90,
+          "writeBytes": 68,
+          "observedStackBytes": 4
+        },
+        {
+          "count": 256,
+          "sourceOffset": 3,
+          "destinationOffset": 1,
+          "instructions": 1548,
+          "dataReads": 263,
+          "dataWrites": 257,
+          "readBytes": 282,
+          "writeBytes": 260,
+          "observedStackBytes": 4
+        },
+        {
+          "count": 1024,
+          "sourceOffset": 3,
+          "destinationOffset": 1,
+          "instructions": 6156,
+          "dataReads": 1031,
+          "dataWrites": 1025,
+          "readBytes": 1050,
+          "writeBytes": 1028,
+          "observedStackBytes": 4
+        }
+      ]
+    },
+    "STM32F767ZI-debug": {
+      "identicalToVerifiedVariant": true,
+      "binSha256": "793e9c56519e2c6a46f6775f39168e72c8f5df8fc3baa0e74e2c2c5794236a7d",
+      "sampledCases": [
+        {
+          "count": 0,
+          "sourceOffset": 3,
+          "destinationOffset": 1,
+          "instructions": 32,
+          "dataReads": 14,
+          "dataWrites": 10,
+          "readBytes": 52,
+          "writeBytes": 38,
+          "observedStackBytes": 128
+        },
+        {
+          "count": 1,
+          "sourceOffset": 3,
+          "destinationOffset": 1,
+          "instructions": 48,
+          "dataReads": 21,
+          "dataWrites": 14,
+          "readBytes": 77,
+          "writeBytes": 51,
+          "observedStackBytes": 128
+        },
+        {
+          "count": 7,
+          "sourceOffset": 3,
+          "destinationOffset": 1,
+          "instructions": 150,
+          "dataReads": 63,
+          "dataWrites": 38,
+          "readBytes": 227,
+          "writeBytes": 129,
+          "observedStackBytes": 128
+        },
+        {
+          "count": 16,
+          "sourceOffset": 3,
+          "destinationOffset": 1,
+          "instructions": 303,
+          "dataReads": 126,
+          "dataWrites": 74,
+          "readBytes": 452,
+          "writeBytes": 246,
+          "observedStackBytes": 128
+        },
+        {
+          "count": 64,
+          "sourceOffset": 3,
+          "destinationOffset": 1,
+          "instructions": 1119,
+          "dataReads": 462,
+          "dataWrites": 266,
+          "readBytes": 1652,
+          "writeBytes": 870,
+          "observedStackBytes": 128
+        },
+        {
+          "count": 256,
+          "sourceOffset": 3,
+          "destinationOffset": 1,
+          "instructions": 4383,
+          "dataReads": 1806,
+          "dataWrites": 1034,
+          "readBytes": 6452,
+          "writeBytes": 3366,
+          "observedStackBytes": 128
+        },
+        {
+          "count": 1024,
+          "sourceOffset": 3,
+          "destinationOffset": 1,
+          "instructions": 17439,
+          "dataReads": 7182,
+          "dataWrites": 4106,
+          "readBytes": 25652,
+          "writeBytes": 13350,
+          "observedStackBytes": 128
+        }
+      ]
+    },
+    "STM32F767ZI-release": {
+      "identicalToVerifiedVariant": true,
+      "binSha256": "97619e7776f69ab5d94a3f622389863b1191247694503afb7fc01d7e2030b633",
+      "sampledCases": [
+        {
+          "count": 0,
+          "sourceOffset": 3,
+          "destinationOffset": 1,
+          "instructions": 12,
+          "dataReads": 7,
+          "dataWrites": 1,
+          "readBytes": 26,
+          "writeBytes": 4,
+          "observedStackBytes": 4
+        },
+        {
+          "count": 1,
+          "sourceOffset": 3,
+          "destinationOffset": 1,
+          "instructions": 18,
+          "dataReads": 8,
+          "dataWrites": 2,
+          "readBytes": 27,
+          "writeBytes": 5,
+          "observedStackBytes": 4
+        },
+        {
+          "count": 7,
+          "sourceOffset": 3,
+          "destinationOffset": 1,
+          "instructions": 54,
+          "dataReads": 14,
+          "dataWrites": 8,
+          "readBytes": 33,
+          "writeBytes": 11,
+          "observedStackBytes": 4
+        },
+        {
+          "count": 16,
+          "sourceOffset": 3,
+          "destinationOffset": 1,
+          "instructions": 108,
+          "dataReads": 23,
+          "dataWrites": 17,
+          "readBytes": 42,
+          "writeBytes": 20,
+          "observedStackBytes": 4
+        },
+        {
+          "count": 64,
+          "sourceOffset": 3,
+          "destinationOffset": 1,
+          "instructions": 396,
+          "dataReads": 71,
+          "dataWrites": 65,
+          "readBytes": 90,
+          "writeBytes": 68,
+          "observedStackBytes": 4
+        },
+        {
+          "count": 256,
+          "sourceOffset": 3,
+          "destinationOffset": 1,
+          "instructions": 1548,
+          "dataReads": 263,
+          "dataWrites": 257,
+          "readBytes": 282,
+          "writeBytes": 260,
+          "observedStackBytes": 4
+        },
+        {
+          "count": 1024,
+          "sourceOffset": 3,
+          "destinationOffset": 1,
+          "instructions": 6156,
+          "dataReads": 1031,
+          "dataWrites": 1025,
+          "readBytes": 1050,
+          "writeBytes": 1028,
+          "observedStackBytes": 4
+        }
+      ]
+    },
+    "STM32H743VI-debug": {
+      "identicalToVerifiedVariant": true,
+      "binSha256": "999533d708aea916890c1c2188333d555f122f77eff7e1c6091d33653b757acb",
+      "sampledCases": [
+        {
+          "count": 0,
+          "sourceOffset": 3,
+          "destinationOffset": 1,
+          "instructions": 32,
+          "dataReads": 14,
+          "dataWrites": 10,
+          "readBytes": 52,
+          "writeBytes": 38,
+          "observedStackBytes": 128
+        },
+        {
+          "count": 1,
+          "sourceOffset": 3,
+          "destinationOffset": 1,
+          "instructions": 48,
+          "dataReads": 21,
+          "dataWrites": 14,
+          "readBytes": 77,
+          "writeBytes": 51,
+          "observedStackBytes": 128
+        },
+        {
+          "count": 7,
+          "sourceOffset": 3,
+          "destinationOffset": 1,
+          "instructions": 150,
+          "dataReads": 63,
+          "dataWrites": 38,
+          "readBytes": 227,
+          "writeBytes": 129,
+          "observedStackBytes": 128
+        },
+        {
+          "count": 16,
+          "sourceOffset": 3,
+          "destinationOffset": 1,
+          "instructions": 303,
+          "dataReads": 126,
+          "dataWrites": 74,
+          "readBytes": 452,
+          "writeBytes": 246,
+          "observedStackBytes": 128
+        },
+        {
+          "count": 64,
+          "sourceOffset": 3,
+          "destinationOffset": 1,
+          "instructions": 1119,
+          "dataReads": 462,
+          "dataWrites": 266,
+          "readBytes": 1652,
+          "writeBytes": 870,
+          "observedStackBytes": 128
+        },
+        {
+          "count": 256,
+          "sourceOffset": 3,
+          "destinationOffset": 1,
+          "instructions": 4383,
+          "dataReads": 1806,
+          "dataWrites": 1034,
+          "readBytes": 6452,
+          "writeBytes": 3366,
+          "observedStackBytes": 128
+        },
+        {
+          "count": 1024,
+          "sourceOffset": 3,
+          "destinationOffset": 1,
+          "instructions": 17439,
+          "dataReads": 7182,
+          "dataWrites": 4106,
+          "readBytes": 25652,
+          "writeBytes": 13350,
+          "observedStackBytes": 128
+        }
+      ]
+    },
+    "STM32H743VI-release": {
+      "identicalToVerifiedVariant": true,
+      "binSha256": "8fe0decb1f586fe9befccf958b008bfd6240aa795583d67aca6ce66bb0ca7de2",
+      "sampledCases": [
+        {
+          "count": 0,
+          "sourceOffset": 3,
+          "destinationOffset": 1,
+          "instructions": 12,
+          "dataReads": 7,
+          "dataWrites": 1,
+          "readBytes": 26,
+          "writeBytes": 4,
+          "observedStackBytes": 4
+        },
+        {
+          "count": 1,
+          "sourceOffset": 3,
+          "destinationOffset": 1,
+          "instructions": 18,
+          "dataReads": 8,
+          "dataWrites": 2,
+          "readBytes": 27,
+          "writeBytes": 5,
+          "observedStackBytes": 4
+        },
+        {
+          "count": 7,
+          "sourceOffset": 3,
+          "destinationOffset": 1,
+          "instructions": 54,
+          "dataReads": 14,
+          "dataWrites": 8,
+          "readBytes": 33,
+          "writeBytes": 11,
+          "observedStackBytes": 4
+        },
+        {
+          "count": 16,
+          "sourceOffset": 3,
+          "destinationOffset": 1,
+          "instructions": 108,
+          "dataReads": 23,
+          "dataWrites": 17,
+          "readBytes": 42,
+          "writeBytes": 20,
+          "observedStackBytes": 4
+        },
+        {
+          "count": 64,
+          "sourceOffset": 3,
+          "destinationOffset": 1,
+          "instructions": 396,
+          "dataReads": 71,
+          "dataWrites": 65,
+          "readBytes": 90,
+          "writeBytes": 68,
+          "observedStackBytes": 4
+        },
+        {
+          "count": 256,
+          "sourceOffset": 3,
+          "destinationOffset": 1,
+          "instructions": 1548,
+          "dataReads": 263,
+          "dataWrites": 257,
+          "readBytes": 282,
+          "writeBytes": 260,
+          "observedStackBytes": 4
+        },
+        {
+          "count": 1024,
+          "sourceOffset": 3,
+          "destinationOffset": 1,
+          "instructions": 6156,
+          "dataReads": 1031,
+          "dataWrites": 1025,
+          "readBytes": 1050,
+          "writeBytes": 1028,
+          "observedStackBytes": 4
+        }
+      ]
+    }
+  }
+}

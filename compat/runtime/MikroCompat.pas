@@ -35,16 +35,18 @@ implementation
 
 procedure MikroMemcpy(Destination, Source: Pointer; Count: Word);
 var DestByte, SourceByte: PByte;
+    Remaining: LongWord;
 begin
   DestByte := PByte(Destination);
   SourceByte := PByte(Source);
-  while Count <> 0 do
-  begin
+  Remaining := Count;
+  if Remaining = 0 then Exit;
+  repeat
     DestByte^ := SourceByte^;
     Inc(DestByte);
     Inc(SourceByte);
-    Dec(Count);
-  end;
+    Dec(Remaining);
+  until Remaining = 0;
 end;
 
 function MikroLo32(Value: LongWord): Byte;

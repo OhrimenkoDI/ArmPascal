@@ -795,3 +795,32 @@ Stack baseline/O5/Debug/Release G03012/16/96/96; M4/M78/12/124/4.
 Stagingmemory-speed-20261207-0335. Следующийэксперимент: внутреннийLongWord
 counter либоrepeat вместоwhile вprivate runtimeкопиях, затемсемантические
 регрессии до включения. Deadline04:46:15UTC не менялся.
+
+## Оптимизация memcpy: проверенный wide-repeat включён
+
+Сравнены2 private Pascal-варианта из закреплённого коммита3aa49d5:
+wide-while иwide-repeat. Для каждого6CPU×D/R,112memorycases,крупныеcountbounds
+сRAMskip,7overlap/narrowingresults. 2688измеренныхvariantcases +244валидных
+largecountcases (по122наvariant), не все длины физически помещаютсянаG030.
+Базовыйspeedreport берётсячерезgit show, поэтому текущийmemory-speed.json
+можетпересчитыватьсяпослеproductiondeploy безпотериэталона.
+
+Выбранwide-repeat:API CountWord неизменён, внутреннийRemainingLongWord,
+ifRemaining=0thenExit;repeat bytecopy/decrement until0. Нетasm/Move/wordcopies.
+Убираетсяuxthнаитерацию;M4/M7repeat такжеубираетотдельнуюпроверкуwhile.
+ReleaseG030199344→177344instructions(-11.0%),Flash913→925,stack96unchanged.
+M4/M7176560→132672(-24.9%),Flash809→805(F401),909→905(F767),1069→1065(H743),
+stack4unchanged. DebugM4/M7stack124→128 ивышебайтовыйтрафик32-bitlocal;
+M0Debugstack96unchanged. Thumb1резервстека96неисправленэтимэтапом.
+
+ТекущаяRTLпересобранаcompare_memory_speed:2688проверенныхcasesall4profiles;
+verify_memory_optimization подтвердил12productionBINSHA==selectedvariant,
+счётчикиtotalsсовпадают,плюс84повторныхunalignedsampleexecutions.
+Повтореныrun_memory_copy(129+7+20observations6×D/R),run_memory_counts(183cases),
+run_types,run_compat92tests,verify_word_format. РазмерControllerFiniteRelease
+обновлён:G0301117/224,F401973/208,F7671073/208,H7431233/208.
+Reportguardsmemory-copy/count/speed теперьнановыйMikroCompatSHA;
+WordToStrMikroStringsнеизменён,productionimagesподтверждены.
+README/COMPATIBILITY/COMPARISONобновлены.Stagingmemory-opt-20261207-0334.
+Deadline04:46:15UTCнепродлевался. Возможныйследующийэтап: typed Char element
+stores/reads ивыделенныйреальныйUSBqueuekernel;периферия/callbacksпоканеохвачены.
