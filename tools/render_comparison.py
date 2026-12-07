@@ -547,6 +547,27 @@ def main():
                 '1056 байт RAM. Большой стек включает временные записи длинного тестового main.',
                 'Операторы не сравнивались по времени с mikroPascal; аппаратное FPU не включено.',
                 'Примеры: [OPERATORS.md](../docs/OPERATORS.md). Данные: [operator-tests.json](operator-tests.json).']
+    if (ROOT/'reports/usb-queue-tests.json').exists():
+        queue = read('usb-queue-tests.json')
+        for name, digest in queue['sourceHashes'].items():
+            assert digest == hashlib.sha256((ROOT/name).read_bytes()).hexdigest(), 'USB queue report is stale: '+name
+        lines += ['', '## Приёмная очередь USB из ServoEEPROM', '',
+                  'Три неизменённых тела процедур, 92 операции и3470 побайтных/state наблюдений',
+                  'на каждую сборку: совпали независимая модель, mikroPascal и ARM Pascal',
+                  'Debug/Release на всех6CPU. Проверены пустота, заполнение127из128 ячеек,',
+                  'отбрасывание новых байтов при переполнении, оборачивание индексов,',
+                  'все256 значения и ограничение длины пакета64 байт.',
+                  'Gen_Read и USB_Polling_Proc — модели. Полный драйвер остаётся отклонён',
+                  'MP018(callbacks); аппаратная работа USB и IRQ не проверялась.', '',
+                  'Размеры полной пробы EmptyClampFull, включая startup, модели и массив результатов:', '',
+                  '| CPU | Native Flash/RAM | Native стек | Release Flash/RAM | Release стек |',
+                  '|---|---:|---:|---:|---:|']
+        for name, datasets in queue['targets'].items():
+            row = datasets['EmptyClampFull']; release = row['profiles']['release']
+            lines.append(f"| {name} | {row['nativeFlashBytes']}/{row['nativeStaticRamBytes']} | {row['nativeExecution']['observedStackBytes']} | {release['flashBytes']}/{release['staticRamBytes']} | {release['execution']['observedStackBytes']} |")
+        lines += ['', 'Это не размеры полного драйвера. Инструкции вJSON включаютstartup;',
+                  'время на аппаратуре и скорость отдельных процедур не измерялись.',
+                  'Методика: [USB_QUEUE.md](../docs/USB_QUEUE.md). Данные: [usb-queue-tests.json](usb-queue-tests.json).']
     lines+=['','## Воспроизведение и исходные данные','',
             '```bat',
             'python tools\\build_test_emulator.py',
@@ -578,6 +599,7 @@ def main():
             'python tests\\run_variant_strings.py',
             'python tests\\investigate_packed_alignment.py',
             'python tests\\run_operators.py',
+            'python tests\\run_usb_queue.py',
             'python tools\\render_comparison.py',
             '```','',
             '- [Все CPU, размеры и вычислительные измерения](target-comparison.json)',
