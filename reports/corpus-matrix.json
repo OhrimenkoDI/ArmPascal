@@ -283,7 +283,7 @@
               "code": "MP016",
               "line": 2244,
               "column": 3,
-              "diagnostic": "<snapshot>\\Ethernet\\Drv_Ethernet.mpas(2244,3) Error: MP016: WITH needs scoped record-field resolution and is not supported"
+              "diagnostic": "<snapshot>\\Ethernet\\Drv_Ethernet.mpas(2244,3) Error: MP016: Imported string storage in WITH/object/class scopes is not supported"
             },
             {
               "path": "Ethernet/HAL_Ethernet.mpas",
@@ -925,7 +925,7 @@
               "code": "MP016",
               "line": 58,
               "column": 11,
-              "diagnostic": "<snapshot>\\UART\\uModBUS.mpas(58,11) Error: MP016: Imported string variables must be accessed through a supported var string routine"
+              "diagnostic": "<snapshot>\\UART\\uModBUS.mpas(58,11) Error: MP016: Char buffer elements support only BYTE(buffer[index]) reads and constant byte stores; implicit Char arithmetic is unverified"
             },
             {
               "path": "UART/uUART5DMA.mpas",
@@ -1733,7 +1733,7 @@
               "code": "MP016",
               "line": 381,
               "column": 22,
-              "diagnostic": "<snapshot>\\Dev1585 (версия от 29.09.2024 21-46-54).mpas(381,22) Error: MP016: Imported string variables must be accessed through a supported var string routine"
+              "diagnostic": "<snapshot>\\Dev1585 (версия от 29.09.2024 21-46-54).mpas(381,22) Error: MP016: Char buffer elements support only BYTE(buffer[index]) reads and constant byte stores; implicit Char arithmetic is unverified"
             },
             {
               "path": "Dev1585.mpas",
@@ -1764,9 +1764,9 @@
               },
               "frontend": "rejected",
               "code": "MP016",
-              "line": 378,
-              "column": 32,
-              "diagnostic": "<snapshot>\\Dev1585.mpas(378,32) Error: MP016: Imported string variables must be accessed through a supported var string routine"
+              "line": 479,
+              "column": 22,
+              "diagnostic": "<snapshot>\\Dev1585.mpas(479,22) Error: MP016: Char buffer elements support only BYTE(buffer[index]) reads and constant byte stores; implicit Char arithmetic is unverified"
             },
             {
               "path": "F401.mpas",
@@ -2264,7 +2264,7 @@
               "code": "MP016",
               "line": 2604,
               "column": 3,
-              "diagnostic": "<snapshot>\\Ethernet\\Drv_Ethernet.mpas(2604,3) Error: MP016: WITH needs scoped record-field resolution and is not supported"
+              "diagnostic": "<snapshot>\\Ethernet\\Drv_Ethernet.mpas(2604,3) Error: MP016: Imported string storage in WITH/object/class scopes is not supported"
             },
             {
               "path": "Ethernet/HAL_Ethernet.mpas",
@@ -3047,7 +3047,7 @@
               "code": "MP016",
               "line": 274,
               "column": 9,
-              "diagnostic": "<snapshot>\\uTranslate.mpas(274,9) Error: MP016: WITH needs scoped record-field resolution and is not supported"
+              "diagnostic": "<snapshot>\\uTranslate.mpas(274,9) Error: MP016: Imported string storage in WITH/object/class scopes is not supported"
             },
             {
               "path": "VarConst/uEEPROM.mpas",
@@ -3420,7 +3420,7 @@
               "code": "MP016",
               "line": 2507,
               "column": 3,
-              "diagnostic": "<snapshot>\\Ethernet\\Drv_Ethernet.mpas(2507,3) Error: MP016: WITH needs scoped record-field resolution and is not supported"
+              "diagnostic": "<snapshot>\\Ethernet\\Drv_Ethernet.mpas(2507,3) Error: MP016: Imported string storage in WITH/object/class scopes is not supported"
             },
             {
               "path": "Ethernet/HAL_Ethernet.mpas",
@@ -4677,7 +4677,7 @@
               "code": "MP016",
               "line": 2472,
               "column": 3,
-              "diagnostic": "<snapshot>\\Ethernet\\Drv_Ethernet.mpas(2472,3) Error: MP016: WITH needs scoped record-field resolution and is not supported"
+              "diagnostic": "<snapshot>\\Ethernet\\Drv_Ethernet.mpas(2472,3) Error: MP016: Imported string storage in WITH/object/class scopes is not supported"
             },
             {
               "path": "Ethernet/HAL_Ethernet.mpas",
@@ -5638,7 +5638,7 @@
               "code": "MP016",
               "line": 315,
               "column": 9,
-              "diagnostic": "<snapshot>\\uTranslate.mpas(315,9) Error: MP016: WITH needs scoped record-field resolution and is not supported"
+              "diagnostic": "<snapshot>\\uTranslate.mpas(315,9) Error: MP016: Imported string storage in WITH/object/class scopes is not supported"
             },
             {
               "path": "VarConst/uEEPROM.mpas",
@@ -8142,7 +8142,7 @@
               "code": "MP016",
               "line": 74,
               "column": 29,
-              "diagnostic": "<snapshot>\\uIdentity.mpas(74,29) Error: MP016: Imported string variables must be accessed through a supported var string routine"
+              "diagnostic": "<snapshot>\\uIdentity.mpas(74,29) Error: MP016: String argument requires a declared routine or a supported compatibility function"
             },
             {
               "path": "uLinkDiag.mpas",

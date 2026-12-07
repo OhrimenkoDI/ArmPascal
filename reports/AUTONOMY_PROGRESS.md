@@ -1239,3 +1239,49 @@ F401.mpas без uses требует отдельной совместимост
 README/COMPATIBILITY/COMPARISON обновлены. Оригиналы,платы,Gitremote
 не менялись. KeepawakePID2412 active до14:00UTC; срок не продлевался.
 Staging STM32G/tmp/string-constants-20261207. AUTONOMY_FINAL.md сохранён.
+
+## Прямые импорты строк/Char: завершённый этап — 2026-12-07T08:13:29+00:00
+
+Продолжен путь GozStend/F401. compat/string_project.py StringProject
+строит отдельные метаданные видимого хранилища по прямому uses. Использует
+Module из callback_project для имён/публичной границы/деклараций; экспорты
+ограничены прямым string[N], const string[N] и Chararray. Capacity/lowerbound/
+readonly берутся у владельца, локальные integer const размеров поддержаны.
+Не используются типы из плоского project_strings union. Новый optional
+project_string_storage в translate/lower_strings; apc.build и corpus
+передают полный подготовленный набор источников. Без метаданных прежний
+запрет imported_strings остаётся. Alias storage/qualified names/скрытые/
+транзитивные импорты не включены, local shadowing и конфликты отвергаются.
+WITH/class/object с используемым импортом также failclosed MP016.
+Implementation uses видим только послеimplementation; это FPCextension.
+
+tests/test_string_imports.py:5групп (видимость,read-only,conflicts,capacity,
+scope/maps), общийнабор129 passed. tests/run_string_imports.py:3unit,
+string[50],conststring[4],Chararray[2..8],локальныйChar255,private string
+черезaccessor,format/concat/pointerread;6native234наблюдения,
+24FPC936наблюдений,6CPU×D/R+implementationuses. Unitinputorder reversed.
+Транзитивный импорт отвергнутMP016настроке3, прежний build-result удалён.
+Начальный ожидаемыйSizeOf(string[4]) в собственной пробе ошибочно4;
+исправленна5 (N+1), затем все native/FPC проверки прошли.
+F401RC nativeFlash/RAM1568/236, FPCRelease2237/376 — только эта проба.
+HardwareTested false, исходные проекты и снимки не изменялись.
+
+Регрессии:run_compat129,run_string_constants,run_variant_strings,
+run_callback_units,run_usb_queue прошли последовательно. SHA отчётов
+обновлены фактическими прогонами; render_comparison проверяет актуальность.
+Корпус SHAchecked,74/231 unchanged. Теперь Dev1585 проходит StrRegRab
+строка378 и concat379, первыйотказ479:22 — Charbuffer элемент в Bytearg:
+TransDev1585Data(UART1ResiveBuf[UART1EndBuf]);. Сигнатура brw:byte на115,
+реализацияна325. Backup Dev1585 отказ381тожеCharbuffer, не импортстроки.
+
+Следующее: bounded типизированная передача Char-элемента в заведомый
+Byte value parameter (локальная/экспортированная сигнатура, строгие guards
+VAR/const/unknown/shadowing). Проверить все256байтов native/FPC, не разрешать
+произвольную Charарифметику и не подставлять casts без типаcallee.
+Вторая простая границаuHX711:175 — LongIntToHex(HX711Res1,str1), пока нет
+совместимой функции (есть LongWordToHex). Далееsbit/at,iv/ics,external,
+аппаратные определения и проект безuses F401.mpas. Полного приложениянет.
+
+README/COMPATIBILITY,STRING_IMPORTS,STRING_CONSTANTS,COMPARISON обновлены.
+Keepawake2412 active до14:00UTC; расписание не менялось. Git только локальный,
+платы не прошивались. Staging STM32G/tmp/string-imports-20261207.

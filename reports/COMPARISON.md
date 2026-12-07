@@ -2,8 +2,8 @@
 
 **Промежуточный проверенный результат. Разработка совместимости продолжается.**
 
-Обновлено: 2026-12-07T07:57:44+00:00.
-Git на момент формирования: `31ebff7740d0ca2cfa1f4d9e15bab603f9097505`.
+Обновлено: 2026-12-07T08:12:11+00:00.
+Git на момент формирования: `e615b655ec9dbfddd64028988e4b391b0d0514b6`.
 
 Проверены вычислительные пробы на шести CPU. Восемь старых проектов сохранены
 в побайтовых копиях; их полная совместимость пока не достигнута. Ни один
@@ -727,6 +727,28 @@ mikroPascal следует за изменённым Ptr внутри with Ptr^,
 Данные: [string-constant-tests.json](string-constant-tests.json).
 Методика: [STRING_CONSTANTS.md](../docs/STRING_CONSTANTS.md).
 
+## Строки между модулями: StrRegRab
+
+Прямой uses для string[N], Char-буфера и read-only константы.
+6 native-сборок/234 наблюдения;24 FPC-сборки/936 наблюдений.
+Проверены Debug/Release, три unit и расширение implementation uses.
+Неверный косвенный импорт отклонён с удалением старого маркера сборки.
+
+| CPU | Native Flash/RAM | ARM Pascal Release Flash/RAM |
+|---|---:|---:|
+| STM32G030F6 | 1216 / 236 | 2461 / 380 |
+| STM32F401CC | 1568 / 236 | 2237 / 376 |
+| STM32F401RC | 1568 / 236 | 2237 / 376 |
+| STM32F401RE | 1568 / 236 | 2237 / 376 |
+| STM32F767ZI | 1680 / 236 | 2337 / 376 |
+| STM32H743VI | 1840 / 236 | 2497 / 376 |
+
+Размеры в байтах включают startup и тестовую обвязку, не полный Dev1585.
+Настоящий Dev1585 теперь останавливается на строке479: Char-элемент
+UART-буфера передаётся процедуре с Byte-параметром. Это следующая задача.
+Данные: [string-import-tests.json](string-import-tests.json).
+Методика: [STRING_IMPORTS.md](../docs/STRING_IMPORTS.md).
+
 ## Воспроизведение и исходные данные
 
 ```bat
@@ -766,6 +788,7 @@ python tests\run_callback_units.py
 python tests\investigate_with.py
 python tests\run_local_lifetimes.py
 python tests\run_string_constants.py
+python tests\run_string_imports.py
 python tools\render_comparison.py
 ```
 

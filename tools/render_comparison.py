@@ -677,6 +677,25 @@ def main():
                   'дальше требуется поддержка импортированной строки StrRegRab.',
                   'Данные: [string-constant-tests.json](string-constant-tests.json).',
                   'Методика: [STRING_CONSTANTS.md](../docs/STRING_CONSTANTS.md).']
+    if (ROOT/'reports/string-import-tests.json').exists():
+        imported=read('string-import-tests.json')
+        for name,digest in imported['sourceHashes'].items():
+            assert digest==hashlib.sha256((ROOT/name).read_bytes()).hexdigest(), 'String import report is stale: '+name
+        lines += ['', '## Строки между модулями: StrRegRab', '',
+                  'Прямой uses для string[N], Char-буфера и read-only константы.',
+                  '6 native-сборок/234 наблюдения;24 FPC-сборки/936 наблюдений.',
+                  'Проверены Debug/Release, три unit и расширение implementation uses.',
+                  'Неверный косвенный импорт отклонён с удалением старого маркера сборки.', '',
+                  '| CPU | Native Flash/RAM | ARM Pascal Release Flash/RAM |',
+                  '|---|---:|---:|']
+        for name,row in imported['targets'].items():
+            n=row['native'];f=row['profiles']['release']
+            lines.append(f"| {name} | {n['flashBytes']} / {n['staticRamBytes']} | {f['flashBytes']} / {f['staticRamBytes']} |")
+        lines += ['', 'Размеры в байтах включают startup и тестовую обвязку, не полный Dev1585.',
+                  'Настоящий Dev1585 теперь останавливается на строке479: Char-элемент',
+                  'UART-буфера передаётся процедуре с Byte-параметром. Это следующая задача.',
+                  'Данные: [string-import-tests.json](string-import-tests.json).',
+                  'Методика: [STRING_IMPORTS.md](../docs/STRING_IMPORTS.md).']
     lines+=['','## Воспроизведение и исходные данные','',
             '```bat',
             'python tools\\build_test_emulator.py',
@@ -715,6 +734,7 @@ def main():
             'python tests\\investigate_with.py',
             'python tests\\run_local_lifetimes.py',
             'python tests\\run_string_constants.py',
+            'python tests\\run_string_imports.py',
             'python tools\\render_comparison.py',
             '```','',
             '- [Все CPU, размеры и вычислительные измерения](target-comparison.json)',

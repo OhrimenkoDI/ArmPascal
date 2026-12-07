@@ -65,6 +65,8 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
     try:
         from compat.callback_project import CallbackProject
         callbacks = CallbackProject(source_texts, inputs)
+        from compat.string_project import StringProject
+        string_storage = StringProject(source_texts, inputs)
         routines, strings, string_types, record_types, char_types = project_symbols(source_texts, paths=inputs, with_char_types=True)
     except CompatibilityError as exc:
         index=next(i for i,p in enumerate(inputs) if str(p)==exc.path)
@@ -75,6 +77,7 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
                                       project_string_types=string_types,
                                       project_records=record_types,
                                       project_char_types=char_types, project_callbacks=callbacks,
+                                      project_string_storage=string_storage,
                                       extra_edits=fix_edits.get(source,()))
         except CompatibilityError as exc:raise remap_error(exc,prepared[index][1]) from exc
         mapping['preprocessor']=prepared[index][1]

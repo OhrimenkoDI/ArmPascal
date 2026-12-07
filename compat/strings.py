@@ -101,9 +101,10 @@ def project_symbols(sources, paths=None, *, with_types=False, with_records=False
     return (routines, strings, aliases) if with_types else (routines, strings)
 
 
-def lower_strings(tokens, path, routines=(), external_strings=(), external_types=(), external_records=(), external_char_types=()):
+def lower_strings(tokens, path, routines=(), external_strings=(), external_types=(), external_records=(), external_char_types=(), project_storage=None):
     from .frontend import CompatibilityError
     from .records import prepare_records, parameter_regions
+    imported_storage=project_storage.context(tokens,path) if project_storage is not None else {}
     aliases = resolve_aliases([tokens], external_types)
     from .chararrays import resolve_char_aliases,char_alias_candidates
     char_aliases=resolve_char_aliases([tokens],external_char_types)
@@ -130,7 +131,7 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
     length_positions = [i for i,t in enumerate(tokens) if t.kind=='id' and keys[i]=='length' and t.start not in record_members]
     conversion_positions=[i for i,t in enumerate(tokens) if t.kind=='id' and keys[i] in ('wordtostr','ltrim')]
     scalar_char_positions=[i for i,k in enumerate(keys) if k=='char' and i and keys[i-1]==':']
-    if not string_positions and not char_positions and not scalar_char_positions and not external_strings and not length_positions and not conversion_positions and not aliases and not char_aliases and not field_accesses:
+    if not string_positions and not char_positions and not scalar_char_positions and not external_strings and not length_positions and not conversion_positions and not aliases and not char_aliases and not field_accesses and not imported_storage:
         return edits, handled_literals, fixed_types
     active_strings = all_string_positions + list(char_positions) + [i for i,k in enumerate(keys) if k in aliases or k in char_aliases]
     if active_strings and any(k in ('object', 'class') for k in keys):
@@ -157,6 +158,8 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
     regions = parameter_regions(tokens)
 
     variables = {name:StringVariable(descriptor[1],False,descriptor[0]=='char_array',descriptor[2] if len(descriptor)>2 else 0) for name,descriptor in field_accesses.items()}
+    for name,descriptor in imported_storage.items():
+        variables[name]=StringVariable(descriptor.capacity,False,descriptor.character_array,descriptor.lower_bound,descriptor.readonly)
     declarations = {i for i,t in enumerate(tokens) if t.start in record_members}
     declared_other = set()
     for n,start,end,descriptor,parent in char_alias_candidates(tokens):

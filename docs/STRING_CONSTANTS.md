@@ -82,3 +82,7 @@ python tools\render_comparison.py
 ```
 
 Измерения и SHA: [string-constant-tests.json](../reports/string-constant-tests.json).
+
+Следующим этапом добавлен прямой импорт поддержанных констант с сохранением
+read-only и ёмкости. Ограничения квалифицированных имён, косвенного импорта
+и затенения сохранены. [Подробности](STRING_IMPORTS.md).
