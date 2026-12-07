@@ -1037,6 +1037,22 @@ def main():
             for name,row in identity['reports'].items():
                 assert row['reportSha256']==hashlib.sha256((ROOT/'reports'/name).read_bytes()).hexdigest()
             lines += [f"После расширения {identity['identicalImages']} ранее проверенных BIN побайтово совпадают с коммитом0988edc."]
+    if (ROOT/'reports/f401-isr-investigation.json').exists():
+        isr=read('f401-isr-investigation.json','passed explicit ISR research; production iv/ics still unsupported')
+        for name,digest in isr['sourceHashes'].items():
+            assert digest==hashlib.sha256((ROOT/name).read_bytes()).hexdigest(),'ISR research is stale: '+name
+        assert isr['fpcSha256']==hashlib.sha256((ROOT/'fpc-arm/source/compiler/ppcrossarm.exe').read_bytes()).hexdigest()
+        summary=isr['summary']
+        lines += ['', '## Исследование оболочки ISR F401', '',
+            f"{summary['images']} образов, {summary['contexts']} сценариев, {summary['nestedContexts']} вложений, {summary['handlerReturns']} возвратов.",
+            f"{summary['independentValues']} значений совпали; четыре отрицательных контроля наблюдателя обнаруживают повреждение контекста.",
+            'Исполняются настоящие ARM-тела/оболочки, но вход и снятие аппаратного кадра явно моделирует Python: Unicorn сообщает EXC_RETURN через hook8.',
+            'Это исследование: production iv/ics остаётся MP004. NVIC, приоритеты, FPU и аппаратные IRQ не проверялись.',
+            '| Режим, все три F401 | BIN | Статическая RAM |', '|---|---:|---:|']
+        for name,row in isr['targets']['STM32F401CC']['builds'].items():
+            lines += [f"| {name} | {row['flashBytes']} | {row['staticRamBytes']} |"]
+        lines += ['', 'Размеры целой пробы. Текущий FPC использует внутреннее выравнивание стека4; оболочка обеспечивает8 на входе в тело, без общего обещания EABI.',
+            '[Методика и ограничения](../docs/ISR_ABI_INVESTIGATION.md), [данные](f401-isr-investigation.json), спорный пунктSD21.']
     lines+=['','## Воспроизведение и исходные данные','',
             '```bat',
             'python tools\\build_test_emulator.py',
