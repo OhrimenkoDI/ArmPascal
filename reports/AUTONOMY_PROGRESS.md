@@ -1999,3 +1999,20 @@ automation arm-pascal обновлена: ACTIVE, каждые30мин, UNTIL202
 Следующий этап: ограниченная поддержка RAM-битов параметров/локальных
 переменных с проверкой реального ARM-кода, областей и сохранности соседей.
 Оригиналы, платы и удалённый Git не трогаем.
+
+## 2026-12-07T15:35:34.870664+00:00 — RAM scopes: проверка до включения синтаксиса
+
+Добавлен investigate_ram_scopes.py:5типов×local/value/VAR×6CPU×4режима.
+350 корректных ARM-исполнений/75 600 значений, из них180FPC/38 880.
+G030 native:8 link failures (Word/Integer/DWord/LongInt VAR);2ByteVAR
+образа с48невыровненными LDR/STR каждый, не засчитаны несмотря на значения.
+BUG06 подтверждён LST и независимым PM0223; экспериментальный nativeG030
+профиль явно указан. BUG02 расширен; старый TrackFind не воспроизведён.
+F401CC/RC/RE,F767,H743 все исследованные случаи совпали сPython-эталоном.
+Это явные FPC-контроли, production-lowering не добавлен, MP022 сохраняется.
+Следующий этап: ограниченный resolver local/parameter scopes, unit-прототипы,
+негативные конфликты имён; пропуск этой же пробы через настоящий frontend,
+затем SaveChanel копииServoEEPROM. Не снимать MP022 простым удалением guard.
+Документ RAM_SCOPE_INVESTIGATION.md, JSONram-scope-investigation.json.
+РасписаниеACTIVE до2026-12-08T04:00Z; keep-awake PID18012 с тем же сроком.
+Оригиналы/платы/remoteнеизменны. Staging ram-scope-stage/document применены.
