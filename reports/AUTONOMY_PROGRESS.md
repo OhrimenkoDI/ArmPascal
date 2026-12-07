@@ -1979,3 +1979,13 @@ compare_native_optimization повторил48режимов/144исполнен
 (G030,F401CC,F767,H743),перепроверил актуальные Releaseобразы ARM Pascal.
 Ошибок нет; лучший SSAрезультат и таблица размеров/инструкций подтверждены.
 render_comparison прошёл. Аппаратное время не измерялось.
+
+## 2026-12-07T14:00:40.044726+00:00 — Закрытие продлённого срока
+
+Срок14:00UTC/17:00МСК истёк. automation arm-pascal PAUSED подтверждён;
+keep-awake PID2412 status expired. Перед закрытием Git чистый, HEAD a8cabfc77bbf05ca6d9a5246eb3d373f14f8cabe.
+Повторные compare_targets/native_optimization прошли; SHA актуальных
+sourceHashes/inputHashes/adapterHashes сверены. Итог и точные SHA отчётов:
+AUTONOMY_FINAL_20261207_1700.md,autonomy-checkpoint-20261207-1700.json.
+Полная цель не завершена:77/231frontend,полных8проектовнет. После срока
+новые этапы не начинались; только сохранение состояния. Оригиналы,платы,remote не трогались.
