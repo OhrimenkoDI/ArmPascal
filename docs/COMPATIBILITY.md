@@ -993,5 +993,6 @@ IRQ, конфликты и reserved-отказы, реальные экспор�
 непроверенные aliases/импорты и выражения не включены. Константы остаются J-.
 Сопоставлены точные байты извлечённых USB-дескрипторов из копии ServoEEPROM
 на шести CPU. [Границы поддержки и актуальные блокеры](RECORD_CONSTANTS.md).
-Полный USBdsc требует ещё Char→Byte в configDescriptor1 и ^const char;
+Char→Byte в configDescriptor1 затем проверен, см.[NAMED_BYTE_CONSTANTS.md](NAMED_BYTE_CONSTANTS.md).
+Полный USBdsc требует ещё ^const char;
 полный ServoEEPROM — собственного USB API вместо внешних callbacks .emcl.

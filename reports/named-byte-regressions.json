@@ -1,0 +1,348 @@
+{
+  "status": "passed",
+  "createdUtc": "2026-12-07T20:22:12.313286+00:00",
+  "hardwareAccessed": false,
+  "baselineCommit": "6bb143f27248d08f6bdb248d71676d1635b8f890",
+  "scope": "Byte/Char matrix, full copy-based project attempts, current software regressions and identical rebuilds of historical physical IRQ/NVIC images. No physical test is repeated.",
+  "sourceHashes": {
+    "apc.py": "8f10228dff7a6b60951f7c86ae722c57b7f147f17c4c69d75947c36b09adaa48",
+    "compat/__init__.py": "a492ae3881504fdd28321c6c430ff8e7abbf47e0166e5af0d9228c7a025127ad",
+    "compat/armbuild.py": "e81a1151b20644738394c9b9e365ecd57eb8ad2a523ed47584022e192ef0dc0f",
+    "compat/arrays.py": "ee2fd50443dc00d3a6da705d8477a0b4ec34cfbd026f77b782d28f67c25f441e",
+    "compat/ascii.py": "6d89080516a8e67adf01c2b221dd2b0570a74eb8f7306de47c2bc4138ebf1133",
+    "compat/byte_constants.py": "040d32563af73fad6108183c96140ef3faf31ffa61e919381b7f4bf646e0af07",
+    "compat/callback_project.py": "e89d765575f8767c64b4b0b5b7aff960d5dcfc02b9c1ae598a48c3960b6359be",
+    "compat/callbacks.py": "f5131cf49eca8b76a2ef0e7aad60d08e632b9851d08de5879b596c7dce5bf42c",
+    "compat/capacities.py": "714a2e35ec99c2ab6ad80cb868f88192c49628c8fdc26398898d555859057270",
+    "compat/char_calls.py": "4bf106b38b8eae7c47cc5b639992ac60ec6362682360325b91e43f324b60f60e",
+    "compat/characters.py": "894c70b72ce1c7bf106b30430ec60511d385905d1592e60e5dc68fc067f454c5",
+    "compat/chararrays.py": "be30204059495b6801654fd65d960ec3fe19d7db09a0c595772e0984771ceddc",
+    "compat/concat.py": "4289483366b0e67bba359bdea301c799dfc0dc3b38ef861901a734fe2090ef95",
+    "compat/corpus.py": "f1c89987fac827f60da6bf6b23c07e01744be6a7b0b133df76e440fe0eff1746",
+    "compat/device_flags.py": "1fb0891b8abdea1219457281eef0b266011628042c96d40b01460f015ff6122e",
+    "compat/fixes.py": "e9dcbedc9bd9b0a7853b963ae71e571a1e2fa2410e19bfcc092ee0240cb01b26",
+    "compat/frontend.py": "d01105e6a1bc57a0a2e4b00c9012a31509d63c63004bc398645e845224214128",
+    "compat/gpio.py": "911f59ff4099352b2a0caf5a91bf693f3cd600420e3e59ca7bbcffbf0b566a7a",
+    "compat/includes.py": "e2c711b9b273b71a24e177410259cb1a1a454a601a3619d09f5fbe67c421ddf8",
+    "compat/interrupts.py": "32d9f13eeca1aec1e04bbb28744d606eca57730558189b25851bab38e1f9cebb",
+    "compat/libraries.py": "4a006ad94174c2ae5285598d7ff8c2259bcf6a0b39e6f9933136141feaafe298",
+    "compat/literals.py": "3e4ab4d8c2cc7b9290dbdd3eeff1ac802e5921f363074d33df00ebc1092608fd",
+    "compat/packed.py": "caa6ebad7652b6f421968f0ae632513dc34cb10dea2eb5eda2e64cf438c47723",
+    "compat/pointers.py": "c3ac45d0b75b82add4e618ab9cd9f9b75fe4691da382e05ee3ed3f3754557dde",
+    "compat/preprocessor.py": "aa29e23b184daf11f8dd080cd486a1be24993b2a37f37917b19ddb3ce7074e48",
+    "compat/project.py": "ac44085d396565d1418d75fa6c81feee71d05121fac1237922b3b0ad1b5137aa",
+    "compat/ram_bits.py": "6844a37f49f37eff120ac0896b07ea17dff4b2000c8802f9d2352ed9a210fbb0",
+    "compat/ram_scopes.py": "c13b6aa1748d5f77e2b7b26419a60ab228983d5456f47cbfd6ec23bb8da86bb5",
+    "compat/record_constants.py": "8a4baa1a45d72bbe90698e6b80f1376e6a464c0aeeb0f4c1682b0d715cf7be63",
+    "compat/record_members.py": "0fa272e0574bcac231da337f7fb5615612fc6bb91d8575f0c2aa17e3ca8892a7",
+    "compat/records.py": "d987c11d556270ef7f3f9a4cf96e1759436d7b99c7056955997f16ddf6390b40",
+    "compat/rtl.py": "4afb3ead3c0a4682f83c1a2e8036f9b569e8313c76a838108c99bb9556f911c7",
+    "compat/sbit_bindings.py": "eeafa83d1fd74e47e79b0edd550daeef668a9d4a930710bd7ea5e6fc6a9d01d0",
+    "compat/sbits.py": "f79946b0c20fd4f8fea855c4035c604b425c053acd9f5dc4756635670e95d9a7",
+    "compat/scoped_aliases.py": "43ad07611720184d6c411844d09781f1534989d4fe380590990ad62e32f373b0",
+    "compat/string_project.py": "b282da231c43cf87930815fb017f38e367e1c9f04146e4267d5415556ebfee65",
+    "compat/strings.py": "793c4fb581e047e723255860f33fa24f4cbfe917573263a6622c8c8db86a130f",
+    "compat/systick.py": "c21a401a739edf5d373b9f50a7589f90594e39687202146887abdc350a8cb2c1",
+    "compat/targets.py": "1deaffac0d0f783c7e2dddf56e5712e5b02d32820483fb74191ca3e60ee70889",
+    "compat/with_scopes.py": "b52dfed9588bf7a96edde4591ca238e638d74316f4025a5157eef9dcd50fd5f8",
+    "tests/refresh_named_byte_regressions.py": "875d16417e82b3c9b8cc7cf4071e1f0bac15913d7b473ccef3304d62cf9c43af",
+    "tests/run_named_byte_constants.py": "2ddd81560332b796dff5292c5784472e67749c8b7e9c8bf14c19b1dce2d90d7f",
+    "tests/test_named_byte_constants.py": "ceb53a949f3ffb6ca635aba64f9f7f5d2d20274f6eead34f6daf041ad73e28ff"
+  },
+  "completedScripts": [
+    "run_named_byte_constants.py",
+    "check_record_constant_projects.py",
+    "run_corpus.py",
+    "refresh_interrupt_regressions.py",
+    "refresh_record_constant_regressions.py",
+    "run_record_constants.py"
+  ],
+  "reports": [
+    {
+      "report": "bit-condition-tests.json",
+      "reportSha256": "05cf2f7bb2c37e5aec743d29cdf74cb23850abd3ce87ac5076f21194d67ac797",
+      "baselineImageHashEntriesMatched": 72,
+      "status": "passed"
+    },
+    {
+      "report": "bit-investigation.json",
+      "reportSha256": "e4393c0ffdd903fa76250a99d0772449090ca7a5d7a2df2dc829be7267ac303a",
+      "baselineImageHashEntriesMatched": 36,
+      "status": "passed"
+    },
+    {
+      "report": "byte-constant-tests.json",
+      "reportSha256": "da497343a963b58c19ea695f81e680b449e533c09c97a7aa463c480a012e32cf",
+      "baselineImageHashEntriesMatched": 36,
+      "status": "passed"
+    },
+    {
+      "report": "callback-unit-tests.json",
+      "reportSha256": "b0f5757913af7116150a8c3515252c74b39741b2510a684fcdc01cc8548cbfc5",
+      "baselineImageHashEntriesMatched": 30,
+      "status": "passed"
+    },
+    {
+      "report": "char-call-tests.json",
+      "reportSha256": "835e7fe0a0668c7c68c3aea0e0a4bfc698edba3cf11ae1b4ed41d15bc303f89e",
+      "baselineImageHashEntriesMatched": 36,
+      "status": "passed"
+    },
+    {
+      "report": "corpus-matrix.json",
+      "reportSha256": "dd15b8afbdcd6aae291c0e45363031c9d46519e99b4946e25ae51cd20d6c1593",
+      "baselineImageHashEntriesMatched": 0,
+      "status": "passed inventory; full projects not yet built"
+    },
+    {
+      "report": "f401-isr-investigation.json",
+      "reportSha256": "a089be0c39555a819289267a2ef2068941002d637784523e031b25e611ab16e4",
+      "baselineImageHashEntriesMatched": 18,
+      "status": "passed explicit ISR research; production checked separately"
+    },
+    {
+      "report": "float-format-tests.json",
+      "reportSha256": "f531e7ad80670f7a51eb0e842d8fac32296f485b10887213da3fdb4f3bcd6e88",
+      "baselineImageHashEntriesMatched": 24,
+      "status": "passed"
+    },
+    {
+      "report": "gpio-layer-tests.json",
+      "reportSha256": "5d658c97dd77a6a263af5125fa28ffeb898f0ff936a02e733e031107355b308b",
+      "baselineImageHashEntriesMatched": 132,
+      "status": "passed"
+    },
+    {
+      "report": "gpio-library-tests.json",
+      "reportSha256": "c34f2e9eab66531b4a311d65cf75323794135c681cba98ebc0f245ee6a368727",
+      "baselineImageHashEntriesMatched": 111,
+      "status": "passed"
+    },
+    {
+      "report": "gpioc-tests.json",
+      "reportSha256": "e2220d3b34f3086bf2e663d72f1cb3add91982cb0bdc50a70f6afa5c44df8b5c",
+      "baselineImageHashEntriesMatched": 96,
+      "status": "passed"
+    },
+    {
+      "report": "hardware-f401-interrupt-tests.json",
+      "reportSha256": "d22e9d4a0482b886998d221578026509f4268ff691d309f9d644658425a30ebc",
+      "baselineImageHashEntriesMatched": 4,
+      "status": "passed production ISR on physical F401"
+    },
+    {
+      "report": "hardware-f401-nvic-tests.json",
+      "reportSha256": "a9c6a54494abeabaaff69b025186f2591bc7ba38531bcd4fda129027602e1f16",
+      "baselineImageHashEntriesMatched": 4,
+      "status": "passed on physical F401"
+    },
+    {
+      "report": "hardware-f401-systick-builds.json",
+      "reportSha256": "0551430c95a88fffa3a927bfec76d07c999c82ac130efa414ae20491987cad35",
+      "baselineImageHashEntriesMatched": 2,
+      "status": "built; hardware not accessed"
+    },
+    {
+      "report": "interrupt-regressions.json",
+      "reportSha256": "9f75c7e1799a09c62c3db2815b05f7205a171479160f70ab223b442d02b51920",
+      "baselineImageHashEntriesMatched": 0,
+      "status": "passed"
+    },
+    {
+      "report": "interrupt-tests.json",
+      "reportSha256": "f49c4176ede1cf1c569ccb9e355dc21f627c0733e9f65928d8d566b9c300c7d4",
+      "baselineImageHashEntriesMatched": 12,
+      "status": "passed production ISR with modeled exception entry/unstacking"
+    },
+    {
+      "report": "local-lifetime-tests.json",
+      "reportSha256": "16b8c8f8c335d90a122b27cfd4ef132efcf4365ed0f1965180086e9a87d49d5b",
+      "baselineImageHashEntriesMatched": 72,
+      "status": "passed"
+    },
+    {
+      "report": "named-byte-constant-tests.json",
+      "reportSha256": "3b4eb8f4b2122dbd68143f0c04c881f1b17344802738ad15ef0cc969c377f815",
+      "baselineImageHashEntriesMatched": null,
+      "status": "passed"
+    },
+    {
+      "report": "nvic-tests.json",
+      "reportSha256": "d125db75bb0d84c31a8be7e05cc07e9c8ccedcf35886f2c5037c3bde4bb3bb1d",
+      "baselineImageHashEntriesMatched": 12,
+      "status": "passed"
+    },
+    {
+      "report": "operator-tests.json",
+      "reportSha256": "872f1a0fc72ea1cd9c2290ee7b64c222a98973fa5038a3c4534c25aac45dc79c",
+      "baselineImageHashEntriesMatched": 24,
+      "status": "passed"
+    },
+    {
+      "report": "owned-library-project-attempts.json",
+      "reportSha256": "7722586732c542dee8590cd4dbded38a1aab21fac97d7735dd9a8d6af178208c",
+      "baselineImageHashEntriesMatched": 0,
+      "status": "checked build attempts; see individual outcomes"
+    },
+    {
+      "report": "ram-bit-tests.json",
+      "reportSha256": "690a61d0c140747638e73729a121c5d86a3bd652f98ed06ead6b4edf928b0d13",
+      "baselineImageHashEntriesMatched": 240,
+      "status": "passed"
+    },
+    {
+      "report": "ram-scope-investigation.json",
+      "reportSha256": "9cd46f3e42e22cc13e878177179706a0be6c78fb49555083849f69fd2d40df4f",
+      "baselineImageHashEntriesMatched": 352,
+      "status": "completed investigation"
+    },
+    {
+      "report": "ram-scope-regression-identity.json",
+      "reportSha256": "15c1d01ef0f5cf698dd0b12a5be0d23bb3dfc46ababcf311e3b105ebe63c089b",
+      "baselineImageHashEntriesMatched": 0,
+      "status": "passed"
+    },
+    {
+      "report": "ram-scope-tests.json",
+      "reportSha256": "06d00d83e8ced09de1ed7532a69a74a252126b7d9e8bd00e9b0df26aa2fc2ad8",
+      "baselineImageHashEntriesMatched": 544,
+      "status": "passed production controls; native defects recorded"
+    },
+    {
+      "report": "record-constant-full-usb-attempt.json",
+      "reportSha256": "bbe764ee4bb4009ca99c1edc882970290839b7fd6777d913f2f77728f66ce667",
+      "baselineImageHashEntriesMatched": 0,
+      "status": "rejected"
+    },
+    {
+      "report": "record-constant-regressions.json",
+      "reportSha256": "8a366a4161ab96b9b39e7254e6358ac9ad8e22f4418c25b7c416797e08edcbfb",
+      "baselineImageHashEntriesMatched": 0,
+      "status": "passed"
+    },
+    {
+      "report": "record-constant-tests.json",
+      "reportSha256": "8e323c5d41c1fd8bd599b3a1eeffd2a463d06fa01c4a0ebc3253f17e7bdd6aa3",
+      "baselineImageHashEntriesMatched": 48,
+      "status": "passed"
+    },
+    {
+      "report": "record-layout-tests.json",
+      "reportSha256": "339d0f321b52be05b002b7ecd69bc59f939dbd6b967fcc52c94915a98673e23a",
+      "baselineImageHashEntriesMatched": 12,
+      "status": "passed"
+    },
+    {
+      "report": "record-member-tests.json",
+      "reportSha256": "4b4cdddc834f24496439ad721602af69a6d4d7244d0ad0ecb25c0a590bf3eb4b",
+      "baselineImageHashEntriesMatched": 36,
+      "status": "passed"
+    },
+    {
+      "report": "record-string-tests.json",
+      "reportSha256": "4ac4ebdfff2e36c0a64ad44e713f70b5e4bc12df334b837a9a90dbd281da8960",
+      "baselineImageHashEntriesMatched": 18,
+      "status": "passed"
+    },
+    {
+      "report": "runtime-library-tests.json",
+      "reportSha256": "355422b1cc42b035bd5b82612438726300b5cc2c6ed57230325ddaab4b3e71fc",
+      "baselineImageHashEntriesMatched": 12,
+      "status": "passed"
+    },
+    {
+      "report": "save-chanel-tests.json",
+      "reportSha256": "6a6a19543e27467b270966275b0e094c7c6df9a3816845c5ec223e67dac540db",
+      "baselineImageHashEntriesMatched": 12,
+      "status": "passed extracted computation; full driver not supported"
+    },
+    {
+      "report": "sbit-binding-tests.json",
+      "reportSha256": "d369736dc0ac3cfc88de08040cc35048215bc1d4528ea15c3b5ca86fe7f16e25",
+      "baselineImageHashEntriesMatched": 12,
+      "status": "passed"
+    },
+    {
+      "report": "sbit-expression-tests.json",
+      "reportSha256": "29ff9a2867adcb588eec9ed0a313d68c79cf88c16fd2750658b9b96077cf0ca2",
+      "baselineImageHashEntriesMatched": 72,
+      "status": "passed"
+    },
+    {
+      "report": "sbit-shift-tests.json",
+      "reportSha256": "9cf7aeacad09f5fc240aad7a8ba2ee24714ff635576dd03ab3f59814b666f213",
+      "baselineImageHashEntriesMatched": 24,
+      "status": "passed"
+    },
+    {
+      "report": "scoped-alias-tests.json",
+      "reportSha256": "47a0b3e844095ac8eb28e51fec9add8d741e46291ef24e1222be039f530e4426",
+      "baselineImageHashEntriesMatched": 54,
+      "status": "passed"
+    },
+    {
+      "report": "signed-hex-tests.json",
+      "reportSha256": "e0d72047bf2ed5efcff53a36640d9a26719effdeb0c5f1fb5fee89fefd935567",
+      "baselineImageHashEntriesMatched": 18,
+      "status": "passed"
+    },
+    {
+      "report": "soft-rounding-control.json",
+      "reportSha256": "680d0269e6f0385a9bbdacc52c4339e9cf872d0ee4f3b82a63533f7dd6909ae7",
+      "baselineImageHashEntriesMatched": 12,
+      "status": "passed"
+    },
+    {
+      "report": "string-constant-tests.json",
+      "reportSha256": "733872c4391488578b4d861601ffabe5339e33141113a5eee91814321c99926e",
+      "baselineImageHashEntriesMatched": 36,
+      "status": "passed"
+    },
+    {
+      "report": "string-import-tests.json",
+      "reportSha256": "95d31479cda40bfdfbe02fa42a04efff6969da1654251600acbaf134a8090334",
+      "baselineImageHashEntriesMatched": 30,
+      "status": "passed"
+    },
+    {
+      "report": "systick-legacy-tests.json",
+      "reportSha256": "f7f030a6ea86dbfef658eeebf9941dd720156bab824e852b61115dc9e5663c75",
+      "baselineImageHashEntriesMatched": 6,
+      "status": "passed"
+    },
+    {
+      "report": "systick-project-attempts.json",
+      "reportSha256": "1ab5819f2459f501b0c7a8f44d1dbfb00d99a8747cd47dcbf8c3941e86d3c2dc",
+      "baselineImageHashEntriesMatched": 0,
+      "status": "checked build attempts; see individual outcomes"
+    },
+    {
+      "report": "systick-tests.json",
+      "reportSha256": "5c73d3f0dcdd1c719189359c76b0b1e5b29419a96033c69c42eaff9c908d823a",
+      "baselineImageHashEntriesMatched": 12,
+      "status": "passed"
+    },
+    {
+      "report": "usb-queue-tests.json",
+      "reportSha256": "bc551e92a63be8d89ff304c9f7cd668b1d5ebdeacb502b99481d71ddd203074d",
+      "baselineImageHashEntriesMatched": 90,
+      "status": "passed"
+    },
+    {
+      "report": "variant-string-tests.json",
+      "reportSha256": "3c70d28c46e3143d466668384c5d75a945a7dcebd3df1e8bcbf67011206b59d8",
+      "baselineImageHashEntriesMatched": 12,
+      "status": "passed"
+    },
+    {
+      "report": "with-investigation.json",
+      "reportSha256": "630e94a047e39256ce746b6d9aabbe45a4e068eb751ef717665a5c43d91011cb",
+      "baselineImageHashEntriesMatched": 31,
+      "status": "passed"
+    }
+  ],
+  "summary": {
+    "reports": 47,
+    "baselineImageHashEntriesMatched": 2404
+  }
+}

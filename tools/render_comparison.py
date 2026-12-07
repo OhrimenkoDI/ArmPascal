@@ -1153,7 +1153,7 @@ def main():
         lines += ['', '## Позиционные константы record', '',
             f"{summary['nativeImages']} образов mikroPascal и {summary['armPascalImages']} ARM Pascal, {summary['checkedValues']} совпавших значений на шести CPU.",
             'Проверены полные байты, выравнивание4/2/1, дополнительный терминатор массива Char, packed-запись и размещение констант во Flash. Три отрицательные сборки подтверждают readonly для поля/Inc/VAR.',
-            'Включены точные объявления hid/device/string-дескрипторов из копии ServoEEPROM/USBdsc. Полный USBdsc пока не собран: отдельно остаются Char→Byte в configDescriptor1:48 и ^const char:95.',
+            'Включены точные объявления hid/device/string-дескрипторов из копии ServoEEPROM/USBdsc. Полный USBdsc пока не собран; последующее продвижение и текущая диагностика описаны в следующем разделе.',
             'Обычные записи сравнивались с native default, без перебора SSA/оптимизаций. Packed — собственное расширение, проверенное независимыми байтами. Скорость и USB-аппаратура не измерялись.',
             '', '| CPU, program-проба | Native BIN | Debug BIN | Release BIN | Native RAM | Release RAM |',
             '|---|---:|---:|---:|---:|---:|']
@@ -1164,6 +1164,31 @@ def main():
             f"Повторная инвентаризация: {accepted}/{total} модулей приняты frontend. Полный ServoEEPROM теперь блокирует внешний callback ABI в uUSBOTGCDC401:37 (MP018). Это не аппаратная или полная программная совместимость USB.",
             f"Дополнительно повторены {regression['summary']['reports']} регрессионных отчётов; число совпавших записей хешей образов — {regression['summary']['baselineImageHashEntriesMatched']} при сравнении с предыдущим этапом (включая повторные ссылки). Локальные переменные, WITH, записи и перегрузки операторов проверены отдельно. Аппаратные IRQ/NVIC образы только пересобраны; новый запуск платы не выполнялся.",
             '[Контракт](../docs/RECORD_CONSTANTS.md), [проверки констант](record-constant-tests.json), [регрессии](record-constant-regressions.json), [попытка полного USBdsc](record-constant-full-usb-attempt.json), спорный пунктSD23.']
+    if (ROOT/'reports/named-byte-constant-tests.json').exists():
+        named=read('named-byte-constant-tests.json');legacy_usb=read('legacy-usb-descriptor-tests.json')
+        named_reg=read('named-byte-regressions.json')
+        for report in (named,legacy_usb,named_reg):
+            for name,digest in report['sourceHashes'].items():
+                assert digest==hashlib.sha256((ROOT/name).read_bytes()).hexdigest(),'Named Byte report is stale: '+name
+        for row in named_reg['reports']:
+            assert row['reportSha256']==hashlib.sha256((ROOT/'reports'/row['report']).read_bytes()).hexdigest(),'Named Byte regression input changed: '+row['report']
+        ns=named['summary'];ls=legacy_usb['summary']
+        lines += ['', '## Char-константы в Byte-массивах и полный модуль дескрипторов H743', '',
+            f"{ns['images']} образов ({ns['nativeImages']} native +{ns['armPascalImages']} ARM Pascal), {ns['checkedValues']} совпавших значений: все256 Char-кодов, массивы с ёмкостью/диапазоном и67 байт configDescriptor1 из копии ServoEEPROM.",
+            'Char сохраняет свой тип; числовой код подставляется только в проверенном Byte-инициализаторе. Проверены readonly-отказы и отсутствие подстановки непроверенного импортированного значения.',
+            f"Отдельно целиком собран неизменённый RFGrountH743/USB/uUSBDescCDC: {ls['images']} образов, {ls['checkedValues']} значений, шесть массивов и адреса Flash на всех шести целях.",
+            'Этот модуль содержит только данные. USB-драйвер, протокол и физическая периферия не исполнялись; полные старые приложения пока не собраны.', '',
+            '| CPU | Char→Byte native BIN/RAM | Char→Byte Release BIN/RAM | Полный unit native BIN/RAM | Полный unit Release BIN/RAM |',
+            '|---|---:|---:|---:|---:|']
+        for name,target in named['targets'].items():
+            a,b=target['program']['native'],target['program']['release']
+            c,d=legacy_usb['targets'][name]['native'],legacy_usb['targets'][name]['release']
+            lines += [f"| {name} | {a['flashBytes']}/{a['staticRamBytes']} | {b['flashBytes']}/{b['staticRamBytes']} | {c['flashBytes']}/{c['staticRamBytes']} | {d['flashBytes']}/{d['staticRamBytes']} |"]
+        lines += ['', 'Размеры включают вычислительную обёртку, startup/runtime и результаты. Native — стандартный режим, ARM Pascal — Release. Скорость не измерялась.',
+            'Полный ServoEEPROM/USBdsc прошёл Char→Byte:48 и теперь блокируется ^const char:95. Полный ServoEEPROM по-прежнему требует собственного USB API вместо внешних callbacks uUSBOTGCDC401:37. UART/DMA остаются отдельным блокером GozStend.',
+            f"Матрица frontend: {accepted}/{total}. Для RFGrountH743 теперь10/20; из новых успехов полный модуль uUSBDescCDC проверен отдельно, но это не полная сборка приложения.",
+            f"Регрессионная сверка: {named_reg['summary']['reports']} отчётов, {named_reg['summary']['baselineImageHashEntriesMatched']} совпавших записей хешей существующих образов против6bb143f; записи включают повторные ссылки. Текущего аппаратного доступа не было.",
+            '[Контракт](../docs/NAMED_BYTE_CONSTANTS.md), [Char→Byte](named-byte-constant-tests.json), [полный модуль](legacy-usb-descriptor-tests.json), [регрессии](named-byte-regressions.json).']
     lines+=['','## Воспроизведение и исходные данные','',
             '```bat',
             'python tools\\build_test_emulator.py',
@@ -1196,6 +1221,8 @@ def main():
             'python tests\\investigate_packed_alignment.py',
             'python tests\\run_operators.py',
             'python tests\\run_record_constants.py',
+            'python tests\\refresh_named_byte_regressions.py',
+            'python tests\\run_legacy_usb_descriptors.py',
             'python tests\\check_record_constant_projects.py',
             'python tests\\refresh_interrupt_regressions.py --force',
             'python tests\\refresh_record_constant_regressions.py',
@@ -1273,7 +1300,7 @@ def main():
             'JSON содержит SHA исходников, прошивок, инструментов и результаты каждого',
             'набора. Оригиналы старых проектов и установленный mikroPascal не изменяются.',
             'Для тестов компилятор, определения и закрытые библиотеки копируются в build/.','']
-    (ROOT/'reports/COMPARISON.md').write_text('\n'.join(lines),encoding='utf-8')
+    (ROOT/'reports/COMPARISON.md').write_bytes('\n'.join(lines).encode('utf-8'))
 
 
 if __name__=='__main__':main()

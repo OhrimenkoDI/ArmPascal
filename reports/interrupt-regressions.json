@@ -4,14 +4,14 @@
   "baselineCommit": "5c4b876",
   "scope": "Rerun only reports whose declared source hashes changed; compare image hashes with the pre-ISR commit. Hardware jobs require explicit --hardware.",
   "hardwareRequested": false,
-  "forcedRebuild": true,
+  "forcedRebuild": false,
   "jobs": [
     {
       "report": "variant-string-tests.json",
       "script": "run_variant_strings.py",
       "arguments": [],
       "rerun": true,
-      "reportSha256": "64f11a5b83d2031be3e76c2f89a643ec656f9705784c900994c97bf645cfed2c",
+      "reportSha256": "3c70d28c46e3143d466668384c5d75a945a7dcebd3df1e8bcbf67011206b59d8",
       "baselineImageHashEntriesMatched": 12,
       "status": "passed"
     },
@@ -20,7 +20,7 @@
       "script": "run_usb_queue.py",
       "arguments": [],
       "rerun": true,
-      "reportSha256": "4a2ac8a57b84366b3de8ff2101f3840d3887a651f852d2b60905ab54354c5e8d",
+      "reportSha256": "bc551e92a63be8d89ff304c9f7cd668b1d5ebdeacb502b99481d71ddd203074d",
       "baselineImageHashEntriesMatched": 60,
       "status": "passed"
     },
@@ -29,7 +29,7 @@
       "script": "run_callback_units.py",
       "arguments": [],
       "rerun": true,
-      "reportSha256": "8e7ce314e5c503d8a7b7927603bea71e252f5bbdf46c7f5bbf4e440df38dd983",
+      "reportSha256": "b0f5757913af7116150a8c3515252c74b39741b2510a684fcdc01cc8548cbfc5",
       "baselineImageHashEntriesMatched": 30,
       "status": "passed"
     },
@@ -38,7 +38,7 @@
       "script": "run_string_imports.py",
       "arguments": [],
       "rerun": true,
-      "reportSha256": "43bc1ada0fd9645184f9d54d55531204315bca8dc17347fe9280722c94a8d32d",
+      "reportSha256": "95d31479cda40bfdfbe02fa42a04efff6969da1654251600acbaf134a8090334",
       "baselineImageHashEntriesMatched": 30,
       "status": "passed"
     },
@@ -47,7 +47,7 @@
       "script": "run_char_calls.py",
       "arguments": [],
       "rerun": true,
-      "reportSha256": "99c1270840e4a253bde1cb18f0650ae6ba19fd47b2c27ad7b5e8a6864fe161dd",
+      "reportSha256": "835e7fe0a0668c7c68c3aea0e0a4bfc698edba3cf11ae1b4ed41d15bc303f89e",
       "baselineImageHashEntriesMatched": 36,
       "status": "passed"
     },
@@ -56,7 +56,7 @@
       "script": "run_byte_constants.py",
       "arguments": [],
       "rerun": true,
-      "reportSha256": "065d0dce9fad84d203a19e1214f556aa42926715728ef0569a048909b332adc4",
+      "reportSha256": "da497343a963b58c19ea695f81e680b449e533c09c97a7aa463c480a012e32cf",
       "baselineImageHashEntriesMatched": 36,
       "status": "passed"
     },
@@ -65,7 +65,7 @@
       "script": "run_signed_hex.py",
       "arguments": [],
       "rerun": true,
-      "reportSha256": "196c4aae345eeb7e39bc2b068a410d6ac5d7ec92c82d18b9efd90fbd28d01779",
+      "reportSha256": "e0d72047bf2ed5efcff53a36640d9a26719effdeb0c5f1fb5fee89fefd935567",
       "baselineImageHashEntriesMatched": 18,
       "status": "passed"
     },
@@ -74,7 +74,7 @@
       "script": "run_scoped_aliases.py",
       "arguments": [],
       "rerun": true,
-      "reportSha256": "fd9698f54feaa43b279aa60b01512cda88af8a68eaca8373155abcee37f804f7",
+      "reportSha256": "47a0b3e844095ac8eb28e51fec9add8d741e46291ef24e1222be039f530e4426",
       "baselineImageHashEntriesMatched": 54,
       "status": "passed"
     },
@@ -83,7 +83,7 @@
       "script": "run_record_members.py",
       "arguments": [],
       "rerun": true,
-      "reportSha256": "373d0a0d0a9b9e62b140bcb82e50862dec3e00a367fe69f44bf5ca4e9cdd6378",
+      "reportSha256": "4b4cdddc834f24496439ad721602af69a6d4d7244d0ad0ecb25c0a590bf3eb4b",
       "baselineImageHashEntriesMatched": 36,
       "status": "passed"
     },
@@ -92,7 +92,7 @@
       "script": "run_float_format.py",
       "arguments": [],
       "rerun": true,
-      "reportSha256": "0744ceac15489996f1944a9fddc40587176dcad2433464b08576060d1f41a2b4",
+      "reportSha256": "f531e7ad80670f7a51eb0e842d8fac32296f485b10887213da3fdb4f3bcd6e88",
       "baselineImageHashEntriesMatched": 24,
       "status": "passed"
     },
@@ -101,7 +101,7 @@
       "script": "run_soft_rounding_control.py",
       "arguments": [],
       "rerun": true,
-      "reportSha256": "f1309e7de0edfedb404cf22822f7ac8e9a2a684b43121de3288e3d4183337358",
+      "reportSha256": "680d0269e6f0385a9bbdacc52c4339e9cf872d0ee4f3b82a63533f7dd6909ae7",
       "baselineImageHashEntriesMatched": 12,
       "status": "passed"
     },
@@ -137,7 +137,7 @@
       "script": "run_sbit_bindings.py",
       "arguments": [],
       "rerun": true,
-      "reportSha256": "ce65797e2003d8ee827c0b5dcb930aa6b86914c0c56ecedd3a26df35195b9853",
+      "reportSha256": "d369736dc0ac3cfc88de08040cc35048215bc1d4528ea15c3b5ca86fe7f16e25",
       "baselineImageHashEntriesMatched": 12,
       "status": "passed"
     },
@@ -146,7 +146,7 @@
       "script": "run_sbits.py",
       "arguments": [],
       "rerun": true,
-      "reportSha256": "d962312034c972ab491efb39d4d395fdb5fe27896be16f1e8d1787e0c6826b12",
+      "reportSha256": "29ff9a2867adcb588eec9ed0a313d68c79cf88c16fd2750658b9b96077cf0ca2",
       "baselineImageHashEntriesMatched": 72,
       "status": "passed"
     },
@@ -155,7 +155,7 @@
       "script": "run_sbit_shift.py",
       "arguments": [],
       "rerun": true,
-      "reportSha256": "ec2496ad3e6924d1b9b2d4576834f7de8a8731cbcb0a99fb1bb64ad57474732a",
+      "reportSha256": "9cf7aeacad09f5fc240aad7a8ba2ee24714ff635576dd03ab3f59814b666f213",
       "baselineImageHashEntriesMatched": 24,
       "status": "passed"
     },
@@ -164,7 +164,7 @@
       "script": "run_ram_bits.py",
       "arguments": [],
       "rerun": true,
-      "reportSha256": "a51b032d74857c1abce4ec07b182863a1c9f497c76cf5b68d2e133bffc92b84c",
+      "reportSha256": "690a61d0c140747638e73729a121c5d86a3bd652f98ed06ead6b4edf928b0d13",
       "baselineImageHashEntriesMatched": 240,
       "status": "passed"
     },
@@ -173,7 +173,7 @@
       "script": "run_bit_conditions.py",
       "arguments": [],
       "rerun": true,
-      "reportSha256": "16764714e74fef2c404ba8d9c42e6723cdb3de879559acee36540f750227dcc4",
+      "reportSha256": "05cf2f7bb2c37e5aec743d29cdf74cb23850abd3ce87ac5076f21194d67ac797",
       "baselineImageHashEntriesMatched": 72,
       "status": "passed"
     },
@@ -182,7 +182,7 @@
       "script": "run_gpioc.py",
       "arguments": [],
       "rerun": true,
-      "reportSha256": "c801b6a509742c065a0c612bf36cc80332c4d9b4ae503ca5760929cae2f768a5",
+      "reportSha256": "e2220d3b34f3086bf2e663d72f1cb3add91982cb0bdc50a70f6afa5c44df8b5c",
       "baselineImageHashEntriesMatched": 96,
       "status": "passed"
     },
@@ -200,7 +200,7 @@
       "script": "run_ram_scopes.py",
       "arguments": [],
       "rerun": true,
-      "reportSha256": "dff6ae7bdc0b13a03a7bcb82c39f8614d9aaa2b2a2db37e8cd08a15e726745cc",
+      "reportSha256": "06d00d83e8ced09de1ed7532a69a74a252126b7d9e8bd00e9b0df26aa2fc2ad8",
       "baselineImageHashEntriesMatched": 544,
       "status": "passed production controls; native defects recorded"
     },
@@ -209,7 +209,7 @@
       "script": "run_save_chanel.py",
       "arguments": [],
       "rerun": true,
-      "reportSha256": "6da0886db3e82b23b59c3b20e9929870f6d676a3b3efd4ce4f2f9c851c326774",
+      "reportSha256": "6a6a19543e27467b270966275b0e094c7c6df9a3816845c5ec223e67dac540db",
       "baselineImageHashEntriesMatched": 12,
       "status": "passed extracted computation; full driver not supported"
     },
@@ -218,7 +218,7 @@
       "script": "run_runtime_libraries.py",
       "arguments": [],
       "rerun": true,
-      "reportSha256": "fc2a3b8591bc5e44d5962946c0915969560a92667d48c91cf87873f27c2d1154",
+      "reportSha256": "355422b1cc42b035bd5b82612438726300b5cc2c6ed57230325ddaab4b3e71fc",
       "baselineImageHashEntriesMatched": 12,
       "status": "passed"
     },
@@ -236,14 +236,14 @@
       "script": "run_interrupts.py",
       "arguments": [],
       "rerun": true,
-      "reportSha256": "ca7f716e2ebe14541f8383aa2aea000331846137fbc8b913965d1ece760492b9",
+      "reportSha256": "f49c4176ede1cf1c569ccb9e355dc21f627c0733e9f65928d8d566b9c300c7d4",
       "baselineImageHashEntriesMatched": null,
       "status": "passed production ISR with modeled exception entry/unstacking"
     }
   ],
-  "resumedUtc": "2026-12-07T19:24:06.167515+00:00",
+  "resumedUtc": "2026-12-07T20:22:57.641765+00:00",
   "sourceHashes": {
-    "tests/refresh_interrupt_regressions.py": "7a5a9026afa45032a4be3733c457e161b38b9de7fc4afdeddcb2d5abb5d086fa"
+    "tests/refresh_interrupt_regressions.py": "85c379d18a770b23c185e8122e5ad6f499f45ee63def9d817ea7470bfbe0f9a3"
   },
   "normalizations": [
     {
@@ -622,6 +622,138 @@
       "report": "f401-isr-investigation.json",
       "beforeSha256": "e30f3772d984a3399dce5b44e809db9a8f35bc4ccba4b0906848a4b1640b2516",
       "afterSha256": "a089be0c39555a819289267a2ef2068941002d637784523e031b25e611ab16e4",
+      "fingerprintsUpdated": 0
+    },
+    {
+      "report": "corpus-matrix.json",
+      "beforeSha256": "98f1f434672151d3a1324ad3bbc49484be1ac27ce9b2cacfc82da8e96d4eb4f2",
+      "afterSha256": "dd15b8afbdcd6aae291c0e45363031c9d46519e99b4946e25ae51cd20d6c1593",
+      "fingerprintsUpdated": 0
+    },
+    {
+      "report": "variant-string-tests.json",
+      "beforeSha256": "93a47680a7a21b85caea4a32a2733619862c8fd16c3dc0777373a1968618a9b2",
+      "afterSha256": "3c70d28c46e3143d466668384c5d75a945a7dcebd3df1e8bcbf67011206b59d8",
+      "fingerprintsUpdated": 0
+    },
+    {
+      "report": "usb-queue-tests.json",
+      "beforeSha256": "56c71f14fd30bb4460e6b0a21af8a24fe7df104b2b16a5b6d32696ef5f5b751d",
+      "afterSha256": "bc551e92a63be8d89ff304c9f7cd668b1d5ebdeacb502b99481d71ddd203074d",
+      "fingerprintsUpdated": 0
+    },
+    {
+      "report": "callback-unit-tests.json",
+      "beforeSha256": "13c151fc9c79c8bba86831511e0ba6f1a4526f0a8327d9851370c31f6e6e69cf",
+      "afterSha256": "b0f5757913af7116150a8c3515252c74b39741b2510a684fcdc01cc8548cbfc5",
+      "fingerprintsUpdated": 0
+    },
+    {
+      "report": "string-import-tests.json",
+      "beforeSha256": "f0339caaf4c1bed8dffff584b70c722c48fd1848ee4f717c7571d5d85d59cd82",
+      "afterSha256": "95d31479cda40bfdfbe02fa42a04efff6969da1654251600acbaf134a8090334",
+      "fingerprintsUpdated": 0
+    },
+    {
+      "report": "char-call-tests.json",
+      "beforeSha256": "af7a99afc51e4be7c650b32cdbe5bc072bbf9995e4ac668e09d4b4dc6f95ead3",
+      "afterSha256": "835e7fe0a0668c7c68c3aea0e0a4bfc698edba3cf11ae1b4ed41d15bc303f89e",
+      "fingerprintsUpdated": 0
+    },
+    {
+      "report": "byte-constant-tests.json",
+      "beforeSha256": "44e35cb2ffb6eafd1a08c7cf1ea750cc44c5a61410ffb78e392b0c0b282b88bc",
+      "afterSha256": "da497343a963b58c19ea695f81e680b449e533c09c97a7aa463c480a012e32cf",
+      "fingerprintsUpdated": 0
+    },
+    {
+      "report": "signed-hex-tests.json",
+      "beforeSha256": "4a42a82a986adf0e7d5bd1b4db098968f56fe5066c0cae9ef3d4973bcb2f4818",
+      "afterSha256": "e0d72047bf2ed5efcff53a36640d9a26719effdeb0c5f1fb5fee89fefd935567",
+      "fingerprintsUpdated": 0
+    },
+    {
+      "report": "scoped-alias-tests.json",
+      "beforeSha256": "2b3df060349c0aed385358eab4708575b4766d33605307a5a78f86e166569e33",
+      "afterSha256": "47a0b3e844095ac8eb28e51fec9add8d741e46291ef24e1222be039f530e4426",
+      "fingerprintsUpdated": 0
+    },
+    {
+      "report": "record-member-tests.json",
+      "beforeSha256": "b4250f172decb5da8ec3efb7c3c82235f1857095491f8e202a180cb7d91eedc0",
+      "afterSha256": "4b4cdddc834f24496439ad721602af69a6d4d7244d0ad0ecb25c0a590bf3eb4b",
+      "fingerprintsUpdated": 0
+    },
+    {
+      "report": "float-format-tests.json",
+      "beforeSha256": "202d00486358cbb8bd4a104df58daed0ecc8d5326fba87dccb44df15f3ea7418",
+      "afterSha256": "f531e7ad80670f7a51eb0e842d8fac32296f485b10887213da3fdb4f3bcd6e88",
+      "fingerprintsUpdated": 0
+    },
+    {
+      "report": "soft-rounding-control.json",
+      "beforeSha256": "fe528fcd89ccc4a07bea86f3580049317240f36340908685a12cfe1b3e06ef75",
+      "afterSha256": "680d0269e6f0385a9bbdacc52c4339e9cf872d0ee4f3b82a63533f7dd6909ae7",
+      "fingerprintsUpdated": 0
+    },
+    {
+      "report": "sbit-expression-tests.json",
+      "beforeSha256": "bddc0f8031847ba94f7adba20ba005ddd19567be5d5696c49f1428eae5512542",
+      "afterSha256": "29ff9a2867adcb588eec9ed0a313d68c79cf88c16fd2750658b9b96077cf0ca2",
+      "fingerprintsUpdated": 0
+    },
+    {
+      "report": "sbit-shift-tests.json",
+      "beforeSha256": "c55612c7fbe74bba71286adde30dabecd2a4a5d241fc3d05ae464a257446a810",
+      "afterSha256": "9cf7aeacad09f5fc240aad7a8ba2ee24714ff635576dd03ab3f59814b666f213",
+      "fingerprintsUpdated": 0
+    },
+    {
+      "report": "ram-bit-tests.json",
+      "beforeSha256": "db8e56bdea50843bdf6ab6c96aa892d54fda19b4e17edd864b3390dd45453d76",
+      "afterSha256": "690a61d0c140747638e73729a121c5d86a3bd652f98ed06ead6b4edf928b0d13",
+      "fingerprintsUpdated": 0
+    },
+    {
+      "report": "bit-condition-tests.json",
+      "beforeSha256": "10c8e8b45b54911c67cd2a2d37f6254fe4858c446ed4a3863d64800a8e18cd93",
+      "afterSha256": "05cf2f7bb2c37e5aec743d29cdf74cb23850abd3ce87ac5076f21194d67ac797",
+      "fingerprintsUpdated": 0
+    },
+    {
+      "report": "gpioc-tests.json",
+      "beforeSha256": "3b6bd70739ed9c3077bed7baec90fc56484e31c254de8ce8bba3599abcdfeff7",
+      "afterSha256": "e2220d3b34f3086bf2e663d72f1cb3add91982cb0bdc50a70f6afa5c44df8b5c",
+      "fingerprintsUpdated": 0
+    },
+    {
+      "report": "ram-scope-tests.json",
+      "beforeSha256": "6f52ba1eb450a2a3c7b8326180e50c0632bcdaa0e0829a168305a2167d038ad0",
+      "afterSha256": "06d00d83e8ced09de1ed7532a69a74a252126b7d9e8bd00e9b0df26aa2fc2ad8",
+      "fingerprintsUpdated": 0
+    },
+    {
+      "report": "save-chanel-tests.json",
+      "beforeSha256": "98092c76d91d9be32f675ce769b05e4bece7befd90b31bf7bfc249c49c7b9eab",
+      "afterSha256": "6a6a19543e27467b270966275b0e094c7c6df9a3816845c5ec223e67dac540db",
+      "fingerprintsUpdated": 0
+    },
+    {
+      "report": "runtime-library-tests.json",
+      "beforeSha256": "4c41865f0e027b95efc5d488b913413220e20db0238e584b96b0c4484239ab49",
+      "afterSha256": "355422b1cc42b035bd5b82612438726300b5cc2c6ed57230325ddaab4b3e71fc",
+      "fingerprintsUpdated": 0
+    },
+    {
+      "report": "corpus-matrix.json",
+      "beforeSha256": "98f1f434672151d3a1324ad3bbc49484be1ac27ce9b2cacfc82da8e96d4eb4f2",
+      "afterSha256": "dd15b8afbdcd6aae291c0e45363031c9d46519e99b4946e25ae51cd20d6c1593",
+      "fingerprintsUpdated": 0
+    },
+    {
+      "report": "sbit-binding-tests.json",
+      "beforeSha256": "f6735b52d3eb34a23811211473208d57add83b44fd444e33f6c0ef059f1aca46",
+      "afterSha256": "d369736dc0ac3cfc88de08040cc35048215bc1d4528ea15c3b5ca86fe7f16e25",
       "fingerprintsUpdated": 0
     }
   ],

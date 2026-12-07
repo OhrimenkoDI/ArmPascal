@@ -48,9 +48,16 @@ def accepted(name,data):
     return data['status'].startswith('passed') or (name=='ram-scope-investigation.json' and data['status']=='completed investigation')
 
 
-def declared_hashes(data):
+REPORT_INPUTS={'sbit-binding-tests.json':{
+    'baselineSha256':'reports/bit-investigation.json',
+    'corpusMatrixSha256':'reports/corpus-matrix.json',
+    'includeDependenciesSha256':'reports/include-dependencies.json'}}
+
+
+def declared_hashes(data,name=None):
     result=dict(data.get('sourceHashes',{}))
     result.update({'compat/'+name:digest for name,digest in data.get('adapterHashes',{}).items()})
+    result.update({path:data[field] for field,path in REPORT_INPUTS.get(name,{}).items()})
     assert result,'Report has no declared source fingerprints'
     return result
 
@@ -118,7 +125,7 @@ def main():
             if normalized['beforeSha256']!=normalized['afterSha256']:normalizations.append(normalized)
         for name,script,extra in JOBS+(HARDWARE if args.hardware else []):
             path=ROOT/'reports'/name;data=json.loads(path.read_text(encoding='utf-8'))
-            stale=[p for p,h in declared_hashes(data).items() if sha(ROOT/p)!=h]
+            stale=[p for p,h in declared_hashes(data,name).items() if sha(ROOT/p)!=h]
             if args.force or stale or not accepted(name,data):
                 print(script,'rerun for',','.join(stale),flush=True)
                 log=logs/(name+'.log')
@@ -130,7 +137,7 @@ def main():
             data,normalized=canonical_report(path,translations)
             if normalized['beforeSha256']!=normalized['afterSha256']:normalizations.append(normalized)
             assert accepted(name,data),(name,data['status'])
-            assert all(sha(ROOT/p)==h for p,h in declared_hashes(data).items()),name+' stale after rerun'
+            assert all(sha(ROOT/p)==h for p,h in declared_hashes(data,name).items()),name+' stale after rerun'
             before=subprocess.run(['git','show',BASE+':reports/'+name],cwd=ROOT,capture_output=True)
             count=None
             if not before.returncode:

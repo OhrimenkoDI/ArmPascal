@@ -2,8 +2,8 @@
 
 **Промежуточный проверенный результат. Разработка совместимости продолжается.**
 
-Обновлено: 2026-12-07T19:48:30+00:00.
-Git на момент формирования: `53801339b91ddf26e1bb64f150325a3270451c56`.
+Обновлено: 2026-12-07T20:27:33+00:00.
+Git на момент формирования: `6bb143f27248d08f6bdb248d71676d1635b8f890`.
 
 Проверены вычислительные пробы на шести CPU. Восемь старых проектов сохранены
 в побайтовых копиях; их полная совместимость пока не достигнута. Ни один
@@ -157,7 +157,7 @@ mikroPascal не поддерживает этот же Object Pascal приме
 | GOZ-Window / GOZWindow.mppar | STM32F767ZI | 6 / 25 | Не достигнута |
 | GOZ-Window / MyProject.mppar | STM32F401RE | 3 / 5 | Не достигнута |
 | GOZ-G2T / G2T.mppar | STM32F767ZI | 9 / 35 | Не достигнута |
-| RFGrountH743 / RFGrountH743.mppar | STM32H743VI | 9 / 20 | Не достигнута |
+| RFGrountH743 / RFGrountH743.mppar | STM32H743VI | 10 / 20 | Не достигнута |
 | RoketPas / RoketPas.mppar | STM32H743VI | 20 / 59 | Не достигнута |
 
 ## Дополнительная проба конкатенации переменных
@@ -1148,7 +1148,7 @@ Top-level procedure без параметров, SysTick/внешние IRQ; res
 
 12 образов mikroPascal и 36 ARM Pascal, 8544 совпавших значений на шести CPU.
 Проверены полные байты, выравнивание4/2/1, дополнительный терминатор массива Char, packed-запись и размещение констант во Flash. Три отрицательные сборки подтверждают readonly для поля/Inc/VAR.
-Включены точные объявления hid/device/string-дескрипторов из копии ServoEEPROM/USBdsc. Полный USBdsc пока не собран: отдельно остаются Char→Byte в configDescriptor1:48 и ^const char:95.
+Включены точные объявления hid/device/string-дескрипторов из копии ServoEEPROM/USBdsc. Полный USBdsc пока не собран; последующее продвижение и текущая диагностика описаны в следующем разделе.
 Обычные записи сравнивались с native default, без перебора SSA/оптимизаций. Packed — собственное расширение, проверенное независимыми байтами. Скорость и USB-аппаратура не измерялись.
 
 | CPU, program-проба | Native BIN | Debug BIN | Release BIN | Native RAM | Release RAM |
@@ -1161,9 +1161,31 @@ Top-level procedure без параметров, SysTick/внешние IRQ; res
 | STM32H743VI | 2192 | 2865 | 1853 | 752 | 852 |
 
 Размеры в байтах относятся к целой вычислительной пробе, включая startup/runtime/results; это не размер старого приложения.
-Повторная инвентаризация: 84/231 модулей приняты frontend. Полный ServoEEPROM теперь блокирует внешний callback ABI в uUSBOTGCDC401:37 (MP018). Это не аппаратная или полная программная совместимость USB.
+Повторная инвентаризация: 85/231 модулей приняты frontend. Полный ServoEEPROM теперь блокирует внешний callback ABI в uUSBOTGCDC401:37 (MP018). Это не аппаратная или полная программная совместимость USB.
 Дополнительно повторены 13 регрессионных отчётов; число совпавших записей хешей образов — 233 при сравнении с предыдущим этапом (включая повторные ссылки). Локальные переменные, WITH, записи и перегрузки операторов проверены отдельно. Аппаратные IRQ/NVIC образы только пересобраны; новый запуск платы не выполнялся.
 [Контракт](../docs/RECORD_CONSTANTS.md), [проверки констант](record-constant-tests.json), [регрессии](record-constant-regressions.json), [попытка полного USBdsc](record-constant-full-usb-attempt.json), спорный пунктSD23.
+
+## Char-константы в Byte-массивах и полный модуль дескрипторов H743
+
+36 образов (12 native +24 ARM Pascal), 12168 совпавших значений: все256 Char-кодов, массивы с ёмкостью/диапазоном и67 байт configDescriptor1 из копии ServoEEPROM.
+Char сохраняет свой тип; числовой код подставляется только в проверенном Byte-инициализаторе. Проверены readonly-отказы и отсутствие подстановки непроверенного импортированного значения.
+Отдельно целиком собран неизменённый RFGrountH743/USB/uUSBDescCDC: 18 образов, 3258 значений, шесть массивов и адреса Flash на всех шести целях.
+Этот модуль содержит только данные. USB-драйвер, протокол и физическая периферия не исполнялись; полные старые приложения пока не собраны.
+
+| CPU | Char→Byte native BIN/RAM | Char→Byte Release BIN/RAM | Полный unit native BIN/RAM | Полный unit Release BIN/RAM |
+|---|---:|---:|---:|---:|
+| STM32G030F6 | 1168/1380 | 1525/1496 | 1168/760 | 1441/884 |
+| STM32F401CC | 1456/1380 | 1413/1480 | 1440/760 | 1325/868 |
+| STM32F401RC | 1456/1380 | 1413/1480 | 1440/760 | 1325/868 |
+| STM32F401RE | 1456/1380 | 1413/1480 | 1440/760 | 1325/868 |
+| STM32F767ZI | 1568/1380 | 1513/1480 | 1552/760 | 1425/868 |
+| STM32H743VI | 1728/1380 | 1673/1480 | 1712/760 | 1585/868 |
+
+Размеры включают вычислительную обёртку, startup/runtime и результаты. Native — стандартный режим, ARM Pascal — Release. Скорость не измерялась.
+Полный ServoEEPROM/USBdsc прошёл Char→Byte:48 и теперь блокируется ^const char:95. Полный ServoEEPROM по-прежнему требует собственного USB API вместо внешних callbacks uUSBOTGCDC401:37. UART/DMA остаются отдельным блокером GozStend.
+Матрица frontend: 85/231. Для RFGrountH743 теперь10/20; из новых успехов полный модуль uUSBDescCDC проверен отдельно, но это не полная сборка приложения.
+Регрессионная сверка: 47 отчётов, 2404 совпавших записей хешей существующих образов против6bb143f; записи включают повторные ссылки. Текущего аппаратного доступа не было.
+[Контракт](../docs/NAMED_BYTE_CONSTANTS.md), [Char→Byte](named-byte-constant-tests.json), [полный модуль](legacy-usb-descriptor-tests.json), [регрессии](named-byte-regressions.json).
 
 ## Воспроизведение и исходные данные
 
@@ -1198,6 +1220,8 @@ python tests\run_variant_strings.py
 python tests\investigate_packed_alignment.py
 python tests\run_operators.py
 python tests\run_record_constants.py
+python tests\refresh_named_byte_regressions.py
+python tests\run_legacy_usb_descriptors.py
 python tests\check_record_constant_projects.py
 python tests\refresh_interrupt_regressions.py --force
 python tests\refresh_record_constant_regressions.py

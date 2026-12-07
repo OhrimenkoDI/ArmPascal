@@ -165,7 +165,7 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
         if t.kind == 'id' and t.text.lower().startswith(('__apcstring','__apcconcat','__apcarray')):
             raise CompatibilityError(path, t, 'MP015', 'Identifier prefix is reserved for generated string support')
     from .record_constants import lower_record_constants
-    const_edits,const_literals,const_names=lower_record_constants(sig,path,project_string_storage)
+    const_edits,const_literals,const_names,char_constants=lower_record_constants(sig,path,project_string_storage)
     string_edits, literal_starts, fixed_types = lower_strings(sig, path, project_routines, project_strings, project_string_types, project_records, project_char_types,project_string_storage,record_constants=const_names)
     string_edits.extend(const_edits);literal_starts.update(const_literals)
     from .ascii import byte_cast_literals
@@ -173,7 +173,7 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     string_edits.extend(ascii_edits)
     literal_starts.update(ascii_literals)
     from .byte_constants import lower_byte_constants
-    byte_edits,byte_literals=lower_byte_constants(sig,path,project_string_storage)
+    byte_edits,byte_literals=lower_byte_constants(sig,path,project_string_storage,char_constants=char_constants)
     string_edits.extend(byte_edits);literal_starts.update(byte_literals)
     from .pointers import lower_pointers
     string_edits.extend(lower_pointers(sig,path,project_callbacks))

@@ -26,7 +26,7 @@ class ByteConstantTests(unittest.TestCase):
             "B:array[0..0]of byte=(#256);", "B:array[0..0]of byte=(#01);",
             "B:array[0..0]of byte=(#$41);", "B:array[0..0]of byte=('A'+1);",
             "B:array[0..0]of byte=('A',);", "B:array[0..1]of byte=('A',256);",
-            "B:array[-1..-1]of byte=('A');", "B:array[1]of byte=('A');",
+            "B:array[-1..-1]of byte=('A');",
             "B:array[0..0]of word=('A');", "B:array[0..0]of byte=(('A'));",
         ]:
             with self.subTest(declaration=declaration),self.assertRaises(CompatibilityError):

@@ -28,7 +28,7 @@ def lower_record_constants(tokens,path,project=None):
             imported_records.update(r['name'] for r in definitions(owner) if owner.public(r['nameIndex']) and r['name'] not in local_names)
     candidates=[i for i in range(len(keys)-4) if tokens[i].kind=='id' and keys[i+1]==':' and
         keys[i+2] in record_names|imported_records|{'char'} and keys[i+3]=='=']
-    if not candidates:return [],set(),set()
+    if not candidates:return [],set(),set(),{}
     def fail(i,message):raise CompatibilityError(path,tokens[i],'MP025',message)
     sections={};scope={};section=None;at_module=True
     for i,key in enumerate(keys):
@@ -119,7 +119,7 @@ def lower_record_constants(tokens,path,project=None):
                 if not low<=result<=high:fail(index,'Referenced typed constant is outside its declared range')
             return sign*result
         fail(first,'Only ASCII characters, #0..#255 and integer constants are supported')
-    edits=[];handled=set();accepted=set()
+    edits=[];handled=set();accepted=set();char_values={}
     def encode(spec,first,stop,at,depth=0):
         if depth>16:fail(first,'Aggregate initializer nesting exceeds supported bound')
         if spec[0]=='scalar':
@@ -154,4 +154,5 @@ def lower_record_constants(tokens,path,project=None):
         edits.append((tokens[first].start,tokens[stop-1].end,code))
         handled.update(t.start for t in tokens[first:stop] if t.kind=='literal' or t.text=='#')
         if kind!='char':accepted.add(tokens[i].start)
-    return edits,handled,accepted
+        else:char_values[keys[i]]=(tokens[i].start,value(first,stop,i))
+    return edits,handled,accepted,char_values

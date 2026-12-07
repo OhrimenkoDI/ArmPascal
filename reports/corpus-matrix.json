@@ -6336,11 +6336,9 @@
               "lexicalOccurrences": {
                 "MP001": 40
               },
-              "frontend": "rejected",
-              "code": "MP001",
-              "line": 66,
-              "column": 24,
-              "diagnostic": "<snapshot>\\USB\\uUSBDescCDC.mpas(66,24) Error: MP001: Byte array constant requires a bounded nonnegative explicit range: '..' is not in list"
+              "frontend": "accepted",
+              "module": "uUSBDescCDC",
+              "kind": "unit"
             },
             {
               "path": "uSystemInit.mpas",
@@ -6463,13 +6461,12 @@
             "MP005": 9
           },
           "sourceModules": 20,
-          "frontendAccepted": 9,
+          "frontendAccepted": 10,
           "firstDiagnosticCounts": {
             "MP022": 1,
             "MP016": 4,
             "MP004": 3,
             "MP005": 1,
-            "MP001": 1,
             "MP006": 1
           }
         }
