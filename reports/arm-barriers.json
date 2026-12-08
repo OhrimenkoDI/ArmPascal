@@ -1,0 +1,154 @@
+{
+  "status": "passed",
+  "hardwareAccessed": false,
+  "images": [
+    {
+      "target": "STM32G030F6",
+      "profile": "release",
+      "imageSha256": "97dd677c0ec173b12c8bbab918f00580ce16f4c293ad7f3f8fa2fe09851345d8",
+      "barriers": [
+        "DSB",
+        "ISB",
+        "DMB"
+      ],
+      "mmioChecked": false
+    },
+    {
+      "target": "STM32G030F6",
+      "profile": "debug",
+      "imageSha256": "97dd677c0ec173b12c8bbab918f00580ce16f4c293ad7f3f8fa2fe09851345d8",
+      "barriers": [
+        "DSB",
+        "ISB",
+        "DMB"
+      ],
+      "mmioChecked": false
+    },
+    {
+      "target": "STM32F401CC",
+      "profile": "release",
+      "imageSha256": "04e8e913aec4b23e955650a9c511eff446309ca20e2df68a6fa924278ed28210",
+      "barriers": [
+        "DSB",
+        "ISB",
+        "DMB"
+      ],
+      "mmioChecked": true
+    },
+    {
+      "target": "STM32F401CC",
+      "profile": "debug",
+      "imageSha256": "ea98ff6548fd1f18cdf82be8f69fcaa194ff95e405bda5dd325a45cf68f0fde3",
+      "barriers": [
+        "DSB",
+        "ISB",
+        "DMB"
+      ],
+      "mmioChecked": true
+    },
+    {
+      "target": "STM32F401RC",
+      "profile": "release",
+      "imageSha256": "04e8e913aec4b23e955650a9c511eff446309ca20e2df68a6fa924278ed28210",
+      "barriers": [
+        "DSB",
+        "ISB",
+        "DMB"
+      ],
+      "mmioChecked": true
+    },
+    {
+      "target": "STM32F401RC",
+      "profile": "debug",
+      "imageSha256": "ea98ff6548fd1f18cdf82be8f69fcaa194ff95e405bda5dd325a45cf68f0fde3",
+      "barriers": [
+        "DSB",
+        "ISB",
+        "DMB"
+      ],
+      "mmioChecked": true
+    },
+    {
+      "target": "STM32F401RE",
+      "profile": "release",
+      "imageSha256": "32a25b092da254a8fcf90baad2e4e0b12f5d14cd963bf153384523d1bbacb609",
+      "barriers": [
+        "DSB",
+        "ISB",
+        "DMB"
+      ],
+      "mmioChecked": true
+    },
+    {
+      "target": "STM32F401RE",
+      "profile": "debug",
+      "imageSha256": "5c02aca04181da8d5de4f2516c6bff636d5205a59e59099a44a524c66b014c48",
+      "barriers": [
+        "DSB",
+        "ISB",
+        "DMB"
+      ],
+      "mmioChecked": true
+    },
+    {
+      "target": "STM32F767ZI",
+      "profile": "release",
+      "imageSha256": "9cc8d68037c381738c0e2b2a5cccfa74a5f3bdb6dfbb908d054ba8f4c396cb24",
+      "barriers": [
+        "DSB",
+        "ISB",
+        "DMB"
+      ],
+      "mmioChecked": false
+    },
+    {
+      "target": "STM32F767ZI",
+      "profile": "debug",
+      "imageSha256": "bdde13570d87ba6995b1b8e39b0e28045d94c892528e1f94733c1482ec9c9cbe",
+      "barriers": [
+        "DSB",
+        "ISB",
+        "DMB"
+      ],
+      "mmioChecked": false
+    },
+    {
+      "target": "STM32H743VI",
+      "profile": "release",
+      "imageSha256": "d9a10f24181b08daf6e11c7c57ab646fe623bbed2a942fee8540064bc664adb4",
+      "barriers": [
+        "DSB",
+        "ISB",
+        "DMB"
+      ],
+      "mmioChecked": false
+    },
+    {
+      "target": "STM32H743VI",
+      "profile": "debug",
+      "imageSha256": "0ad8e84df1b69d30fd2b8abd0b841319e55f7f4fd80a36fe6aff780e49a21ff0",
+      "barriers": [
+        "DSB",
+        "ISB",
+        "DMB"
+      ],
+      "mmioChecked": false
+    }
+  ],
+  "unsupportedAsm": [
+    "operand",
+    "label",
+    "call",
+    "mixed",
+    "same-line",
+    "empty"
+  ],
+  "servoEEPROM": {
+    "accepted": 7,
+    "modules": 8,
+    "diagnostics": {
+      "uUSBOTGCDC401.mpas": "<snapshot>\\uUSBOTGCDC401.mpas(37,54) Error: MP018: Source callbacks cannot be combined with external ABI, assembly, calling conventions or object/WITH scopes"
+    },
+    "sourceSha256": "6f77554c7dc4201b0e89bcbba9fa52b88d011ef07389c6bdb38bf034010363f2"
+  }
+}

@@ -236,9 +236,11 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     from .dma1_config import lower_dma1_config
     string_edits.extend(lower_dma1_config(sig, path, libraries))
     string_edits.extend(irq_edits)
+    from .barriers import barrier_blocks
+    barrier_starts = barrier_blocks(sig, target)
     from .nop import lower_nop
-    string_edits.extend(lower_nop(sig,path,project_string_storage))
-    issues = findings(tokens, literal_starts, alias_starts | gpio_starts | irq_allowed | sfr_starts,
+    string_edits.extend(lower_nop(sig,path,project_string_storage,barrier_starts))
+    issues = findings(tokens, literal_starts, alias_starts | gpio_starts | irq_allowed | sfr_starts | barrier_starts,
                       member_starts | gpio_starts)
     if issues:
         t, code, message = issues[0]

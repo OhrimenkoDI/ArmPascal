@@ -1,11 +1,12 @@
 """Bounded parameterless NOP statements lowered to a fixed trusted ASM block."""
 from .callback_project import Module
 
-def lower_nop(tokens,path,project=None):
+def lower_nop(tokens,path,project=None,approved_assembly=()):
     from .frontend import CompatibilityError
     keys=[t.text.lower() for t in tokens]
     positions=[i for i,t in enumerate(tokens) if t.kind=='id' and keys[i]=='nop']
-    if not positions or 'asm' in keys:return []  # Original ASM retains MP009.
+    if not positions or any(key=='asm' and token.start not in approved_assembly for key,token in zip(keys,tokens)):
+        return []  # Unsupported original ASM retains MP009.
     preceding={'begin',';','then','else','do','repeat'}
     following={';','end','else','until'}
     candidates=[i for i in positions if i and keys[i-1] in preceding and i+1<len(keys)
