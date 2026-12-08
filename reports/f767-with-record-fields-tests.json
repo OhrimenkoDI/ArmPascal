@@ -1,0 +1,108 @@
+{
+  "target": "STM32F767ZI",
+  "hardwareTested": false,
+  "mPARM": {
+    "values": [
+      7,
+      9,
+      500,
+      0,
+      4660,
+      0,
+      2111,
+      0,
+      49001,
+      4001,
+      10,
+      0,
+      12,
+      0,
+      15,
+      15,
+      6,
+      73,
+      80
+    ],
+    "binSha256": "57532f4fed8d9218435edfabf568127fce445f14959b1d6bee288c27124dfaa5"
+  },
+  "profiles": {
+    "debug": {
+      "values": [
+        7,
+        9,
+        500,
+        0,
+        4660,
+        0,
+        2111,
+        0,
+        49001,
+        4001,
+        10,
+        0,
+        12,
+        0,
+        15,
+        15,
+        6,
+        73,
+        80
+      ],
+      "execution": {
+        "executedInstructions": 2010,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 307,
+          "write4": 56,
+          "read4": 71,
+          "write2": 9,
+          "read1": 14,
+          "read2": 8
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 132
+      },
+      "binSha256": "ae836a924ee6fb8e1031ca54bba6426a32c04b4f86835a2fb31af3a433a0cf99"
+    },
+    "release": {
+      "values": [
+        7,
+        9,
+        500,
+        0,
+        4660,
+        0,
+        2111,
+        0,
+        49001,
+        4001,
+        10,
+        0,
+        12,
+        0,
+        15,
+        15,
+        6,
+        73,
+        80
+      ],
+      "execution": {
+        "executedInstructions": 1903,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 303,
+          "write4": 42,
+          "read4": 20,
+          "write2": 8,
+          "read1": 14,
+          "read2": 7
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 76
+      },
+      "binSha256": "d5f4549034afdea16d8a62dcb1b66118796f33a04e5792ac967bb3c9c60bdee5"
+    }
+  }
+}

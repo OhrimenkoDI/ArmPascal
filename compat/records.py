@@ -1,7 +1,7 @@
 """Bounded named record fields and typed, side-effect-free dotted accesses.
 
-No WITH, pointers, record arrays, anonymous records or value parameters
-are inferred. Unresolved string field names stay guarded by the string adapter.
+Plain WITH initialization can be proved from a local direct record declaration.
+Unresolved string field names stay guarded by the string adapter.
 """
 from .capacities import CapacityConstants
 
@@ -164,6 +164,93 @@ def collect_records(token_sets, aliases, initial=(), char_aliases=()):
     return records
 
 
+def plain_with_fields(tokens, keys, path, definitions, records, positions):
+    """Prove field ownership for constant-only initialization of direct records."""
+    from .callback_project import Module
+    from .const_pointers import enum_declarations
+    from .frontend import CompatibilityError
+    from .record_constants import RANGES
+    from .scoped_aliases import declared_names
+    from .with_scopes import structured_with_end
+
+    module = Module(tokens, path)
+    header_end = next((i for i,k in enumerate(keys)
+                       if k in ('procedure','function','operator','begin','implementation')), len(keys))
+    declarations = {}
+    for i in declared_names(module) | enum_declarations(module):
+        declarations.setdefault(keys[i], set()).add(i)
+    local_records = {d['name']:d for d in definitions
+                     if d['end']<header_end and d['name'] not in records
+                     and d['fields'] is not None and not d['packed'] and not d['directString']
+                     and 'case' not in d['references']}
+    constants = CapacityConstants(tokens)
+    field_positions = set()
+
+    def fail(i, reason):
+        raise CompatibilityError(path, tokens[i], 'MP016', 'WITH needs scoped record-field resolution: '+reason)
+
+    def numeric(position):
+        token = tokens[position]
+        if token.kind=='number' and len(token.text)<=10:
+            return int(token.text, 10)
+        if token.kind=='hex' and len(token.text)<=10:
+            return int(token.text[1:] if token.text.startswith('$') else token.text[2:], 16)
+        return None
+
+    def constant_value(first, stop, field_type):
+        bound = 0 if field_type=='char' else RANGES.get(field_type, (0,0))[1]
+        if stop-first==1:
+            value = numeric(first)
+            if value is not None:
+                return 0<bound and value<=bound
+            name = keys[first]
+            local = constants.definitions.get(name, ())
+            if len(local)!=1:
+                return False
+            index, _ = local[0]
+            if index>=header_end or declarations.get(name)!={index}:
+                return False
+            if keys[index+1]==':':
+                return keys[index+2:index+4]==[field_type,'=']
+            try:
+                return 0<bound and constants.name_value(name, (), first)<=bound
+            except ValueError:
+                return False
+        if stop-first==3 and keys[first+1]=='*':
+            left, right = numeric(first), numeric(first+2)
+            return (0<bound and left is not None and right is not None
+                    and max(left,right,left*right)<=min(bound,65535))
+        return False
+
+    for i in positions:
+        end = structured_with_end(tokens, keys, i)
+        if end is None:
+            fail(i, 'expected WITH Name DO BEGIN ... END')
+        owners = declarations.get(keys[i+1], ())
+        if len(owners)!=1:
+            fail(i+1, 'target must be one unshadowed module variable')
+        owner, = owners
+        if (owner>=header_end or keys[owner+1:owner+2]!=[':']
+                or keys[owner+3:owner+4]!=[';'] or keys[owner-1] not in ('var',';')):
+            fail(i+1, 'target must be a direct module VAR declaration')
+        section = next((keys[j] for j in range(owner-1,-1,-1) if keys[j] in ('var','const','type')),None)
+        kind = keys[owner+2]
+        record = local_records.get(kind)
+        if section!='var' or record is None or declarations.get(kind)!={record['start']-2}:
+            fail(i+1, 'target requires one locally declared plain record type')
+        fields = record['fields']
+        first = i+4
+        while first<end:
+            stop = next((j for j in range(first,end) if keys[j]==';'),end)
+            field = fields.get(keys[first])
+            if (field is None or field[0]!='named' or keys[first+1:first+2]!=[':=']
+                    or not constant_value(first+2,stop,field[1])):
+                fail(first, 'expected a direct field assignment from an integer or a matching local constant')
+            field_positions.add(tokens[first].start)
+            first = stop+1
+    return field_positions
+
+
 def prepare_records(tokens,path,aliases,external_records=(),char_aliases=(),*,constant_names=()):
     from .frontend import CompatibilityError,Token
     from .strings import declaration_names
@@ -172,9 +259,13 @@ def prepare_records(tokens,path,aliases,external_records=(),char_aliases=(),*,co
     if not records: return tokens,[],set(),{},set()
     field_names={name for table in records.values() if table for name,kind in table.items() if kind[0] in ('string','char_array')}
     keys=[t.text.lower() for t in tokens]
-    if 'with' in keys: fail(keys.index('with'),'WITH needs scoped record-field resolution and is not supported')
-    ignored,edits=set(),[]
-    for d in record_definitions(tokens,aliases,char_aliases):
+    definitions=record_definitions(tokens,aliases,char_aliases)
+    positions=[i for i,k in enumerate(keys) if k=='with']
+    # Verified plain field assignments cannot refer to string record members
+    # or a same-named string variable outside the WITH scope.
+    ignored=plain_with_fields(tokens,keys,path,definitions,records,positions) if positions else set()
+    edits=[]
+    for d in definitions:
         if d['name'] not in records: continue
         if records[d['name']] is None: fail(d['start'],'String-bearing record type is ambiguous or has an unsupported field layout')
         ignored.update(t.start for t in tokens[d['start']+1:d['end']])

@@ -122,5 +122,40 @@ class RecordStringTests(unittest.TestCase):
         with self.assertRaisesRegex(CompatibilityError,'WITH needs scoped'):
             translate(source,project_records=records)
 
+    def test_scoped_with_preserves_plain_record_initialization(self):
+        source=("program P;type TBytes=array[0..1]of byte;"
+                "T=record Value:word;AddressBytes:TBytes;end;"
+                "TText=record Head:string[4];end;"
+                "const Expected:TBytes=(4,9); A=6;"
+                "var Item:T;GlobalText:string[4];LabelRec:TText;"
+                "begin GlobalText:='AB';with Item do begin Value:=10*50;AddressBytes:=Expected;Value:=A;end;"
+                "LabelRec.Head:=GlobalText;end.")
+        generated,_=translate(source)
+        self.assertIn('with Item do begin Value:=10*50;AddressBytes:=Expected;Value:=A;end;',generated)
+        self.assertIn('MikroStringCopy(LabelRec.Head,GlobalText)',generated)
+
+    def test_scoped_with_rejects_unverified_record_initialization(self):
+        prefix=("program P;type R=record Field:word;end; T=record Head:string[4];end;"
+                "A=R; U=record case byte of 0:(Field:word);end;"
+                "const OtherType:dword=2; var Item:R; AliasItem:A; Variant:U; PointerItem:^R; TextItem:T;")
+        for target,statement in (
+            ('Item','Missing:=0'),
+            ('Item','Field:=4*20000'),
+            ('Item','Field:=OtherType'),
+            ('Item','Field:=ReadNow()'),
+            ('Item','Field:=Field'),
+            ('Item','with Item do begin Field:=0;end'),
+            ('Variant','Field:=3'),
+            ('AliasItem','Field:=3'),
+            ('PointerItem^','Field:=3'),
+            ('TextItem',"Head:='A'"),
+        ):
+            source=prefix+f'begin with {target} do begin {statement};end;end.'
+            with self.subTest(target=target,statement=statement), self.assertRaisesRegex(CompatibilityError,'WITH needs scoped'):
+                translate(source)
+        shadow=prefix+'procedure Run(Item:byte);begin with Item do begin Field:=3;end;end;begin end.'
+        with self.assertRaisesRegex(CompatibilityError,'unshadowed module variable'):
+            translate(shadow)
+
 
 if __name__=='__main__':unittest.main()
