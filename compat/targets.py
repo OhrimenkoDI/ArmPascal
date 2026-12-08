@@ -17,6 +17,11 @@ class Target:
     fpu: str = 'SOFT'
     hardware_fpu: str = 'SOFT'
     reserved_irqs: tuple[int, ...] = ()
+    fpc_device: str | None = None
+
+    @property
+    def linker_device(self):
+        return self.fpc_device or self.name
 
     @property
     def stack_top(self):
@@ -32,6 +37,8 @@ class Target:
 
 TARGETS = {t.name:t for t in [
     Target('STM32G030F6','cortex-m0plus','ARMV6M','STM32G030',0x8000,0x20000000,0x2000,32,'SRAM'),
+    Target('STM32F103RB','cortex-m3','ARMV7M','STM32F10X_MD',0x20000,0x20000000,0x5000,43,
+           'SRAM',fpc_device='STM32F103XB'),
     Target('STM32F401CC','cortex-m4','ARMV7EM','STM32F401XX',0x40000,0x20000000,0x10000,85,'SRAM',hardware_fpu='FPV4_S16'),
     Target('STM32F401RC','cortex-m4','ARMV7EM','STM32F401XX',0x40000,0x20000000,0x10000,85,'SRAM',hardware_fpu='FPV4_S16'),
     Target('STM32F401RE','cortex-m4','ARMV7EM','STM32F401XX',0x80000,0x20000000,0x18000,85,'SRAM',hardware_fpu='FPV4_S16'),

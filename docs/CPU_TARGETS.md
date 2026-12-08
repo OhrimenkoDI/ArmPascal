@@ -8,6 +8,7 @@
 | Цель | Архитектура | Flash | Используемая RAM | IRQ |
 |---|---|---:|---|---:|
 | STM32G030F6 | ARMv6-M / M0+ | 32 KiB | 0x20000000, 8 KiB | 32 |
+| STM32F103RB | ARMv7-M / M3 | 128 KiB | 0x20000000, 20 KiB | 43 |
 | STM32F401CC | ARMv7E-M / M4 | 256 KiB | 0x20000000, 64 KiB | 85 |
 | STM32F401RC | ARMv7E-M / M4 | 256 KiB | 0x20000000, 64 KiB | 85 |
 | STM32F401RE | ARMv7E-M / M4 | 512 KiB | 0x20000000, 96 KiB | 85 |
@@ -17,13 +18,13 @@
 
 Обычные данные и стек размещаются в SRAM1+SRAM2 у F767 и в AXI SRAM у H743.
 У F767 проверено фиксированное окно MainVar в DTCM. [Раскладка и запуск](../reports/F767_MAINVAR_LAYOUT_2026-12-08.md).
-F401 и F407 профили были в FPC. У F407 CCM не входит в область линковки, зарезервированный слот IRQ 79 равен нулю. F767/H743 добавлены воспроизводимым патчем таблиц
+Для F103RB используется селектор FPC STM32F103XB. F401 и F407 профили были в FPC. У F407 CCM не входит в область линковки, зарезервированный слот IRQ 79 равен нулю. F767/H743 добавлены воспроизводимым патчем таблиц
 компилятора и линковщика. G030 использует прежний backend.
 
 По умолчанию CLI выбирает аппаратный FPU, если он доступен. На STM32F401 и STM32F407 используется
 `FPV4_S16` для 32-битного `Real`. На F767/H743 используется совместимое
 подмножество `VFPV3_D16` для `Real` и 64-битного `Extended`.
-STM32G030 работает программно. `--fpu soft` и директива
+STM32G030 и STM32F103 работают программно. `--fpu soft` и директива
 `{$FPUTYPE SOFT}` выбирают программный режим для всего проекта.
 Конфликт настроек диагностируется. Все модули и RTL используют одну
 конфигурацию, вызовы передают вещественные аргументы через регистры ядра.
@@ -44,7 +45,7 @@ ELF/BIN проверяются на границы Flash/RAM, Thumb-адреса
 
 | STM32 | Ядро | До, МГц | Real, 32 бита | Extended, 64 бита | Статус ARM Pascal | Источник |
 |---|---|---:|---|---|---|---|
-| F103 | Cortex-M3 | 72 | Программно | Программно | [RB проверен в эмуляторе](../reports/STM32F103RB_FLOAT_ORACLE_2026-12-08.md), профиль CLI запланирован | [ST](https://www.st.com/en/microcontrollers-microprocessors/stm32f103.html), [Arm](https://developer.arm.com/Additional%20Resources/Compare%20IP%20for%20Cortex-A%20premium%20CPUs) |
+| F103 | Cortex-M3 | 72 | Программно | Программно | RB в CLI и `.mppar`, [Debug/Release в эмуляторе](../reports/STM32F103RB_FLOAT_ORACLE_2026-12-08.md) | [ST](https://www.st.com/resource/en/datasheet/stm32f103rb.pdf) |
 | F401 | Cortex-M4 | 84 | Аппаратно | Программно | CC/RC/RE, Debug/Release в эмуляторе | [ST](https://www.st.com/en/microcontrollers-microprocessors/stm32f401rb.html) |
 | F405 | Cortex-M4 | 168 | Аппаратно | Программно | Эталон F405RG mPARM, профиль запланирован | [ST](https://www.st.com/en/microcontrollers-microprocessors/stm32f405rg.html) |
 | F407 | Cortex-M4 | 168 | Аппаратно | Программно | VG в CLI и `.mppar`, [Debug/Release в эмуляторе](../reports/STM32F407VG_FLOAT_ORACLE_2026-12-08.md) | [ST](https://www.st.com/en/microcontrollers-microprocessors/STM32F407vg.html) |
@@ -63,7 +64,7 @@ STM32G030F6 остаётся действующим полностью прог�
 
 ## Результат проверки
 
-`python tests/run_targets.py` выполнил **84 сборки и исполнения** на семи профилях CPU в Debug/Release, по шесть проб на пару. [Регрессия с STM32F407VG](../reports/target-tests-20261208-f407vg.json). Проверены 119 значений в каждой паре CPU/профиль:
+`python tests/run_targets.py` выполнил **96 сборок и исполнений** на восьми профилях CPU в Debug/Release, по шесть проб на пару. [Регрессия с STM32F103RB](../reports/target-tests-20261208-f103rb.json). Проверены 119 значений в каждой паре CPU/профиль:
 типы, длина строк, CRC с явным исправлением границ, два MMIO-значения,
 классы/виртуальные методы/деструкторы/исключения/управляемые строки/массивы,
 инициализация и финализация модулей. Для типов сохранены два ранее описанных
@@ -118,6 +119,8 @@ Visual Studio 2022 C++ Build Tools. Глобальные пакеты Python н�
 
 ## Источники параметров
 
+- [STM32F103RB datasheet](https://www.st.com/resource/en/datasheet/stm32f103rb.pdf)
+  и [CMSIS F103xB](https://raw.githubusercontent.com/STMicroelectronics/cmsis-device-f1/master/Include/stm32f103xb.h#L75-L118).
 - [STM32F401 reference manual](https://www.st.com/resource/en/reference_manual/dm00096844-stm32f401xbc-and-stm32f401xde-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)
   и [CMSIS F401xC](https://github.com/STMicroelectronics/cmsis-device-f4/blob/master/Include/stm32f401xc.h).
 - [STM32F407VG datasheet](https://www.st.com/resource/en/datasheet/stm32f407vg.pdf#page=20)

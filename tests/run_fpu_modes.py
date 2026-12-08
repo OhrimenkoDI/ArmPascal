@@ -1,7 +1,10 @@
 """Verify the selected FPU, cross-call arithmetic, and explicit software mode."""
 import re
+from pathlib import Path
+import sys
 from unittest.mock import patch
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import apc
 import arm_emulator as emulator
 from compat.targets import TARGETS
@@ -15,6 +18,7 @@ MARKER = 0x600D00F1
 EXPECTED = [27, 6, 16777217]
 EXPECTED_DEFAULTS = {
     'STM32G030F6': 'SOFT',
+    'STM32F103RB': 'SOFT',
     'STM32F401CC': 'FPV4_S16',
     'STM32F401RC': 'FPV4_S16',
     'STM32F401RE': 'FPV4_S16',
@@ -110,6 +114,8 @@ def main():
     build_and_check(inactive, WORK/f401.name/'inactive', 'release', f401)
     bad = config.write(WORK/'inputs'/'UnavailableDirective.mpas', '{$FPUTYPE VFPV3_D16}\n'+PROGRAM)
     reject(source, 'STM32G030F6', request='hardware')
+    reject(source, 'STM32F103RB', request='hardware')
+    reject(bad, 'STM32F103RB')
     reject(directive, f401.name, request='hardware')
     reject(bad, f401.name)
     print('FPU defaults and overrides passed; Single, Extended and cross-call preservation verified.')

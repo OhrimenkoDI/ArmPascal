@@ -200,7 +200,7 @@ def build(cfg, profile, backend):
              '-Fu'+str(out),'-Fo'+str(out),'-FU'+str(out),'-FE'+str(out)]
     flags += ['-Fu'+str(p) for p in [cfg['source'].parent,*cfg['unitPaths']]]
     run(flags+['-B','-Ur',unit_file])
-    run(flags+['-B','-Wp'+target.name,'-o'+name,cfg['source']])
+    run(flags+['-B','-Wp'+target.linker_device,'-o'+name,cfg['source']])
     for fmt,suffix in [('binary','bin'),('ihex','hex')]:
         run([gnu/'arm-none-eabi-objcopy.exe','-O',fmt,name+'.elf',name+'.'+suffix])
     nm = run([gnu/'arm-none-eabi-nm.exe','-n',name+'.elf'])

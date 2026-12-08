@@ -1,7 +1,7 @@
 {
   "status": "passed",
   "hardwareTested": false,
-  "cliEnabled": false,
+  "cliEnabled": true,
   "target": {
     "name": "STM32F103RB",
     "cpu": "cortex-m3",
@@ -15,10 +15,13 @@
     "flash_base": 134217728,
     "fpu": "SOFT",
     "hardware_fpu": "SOFT",
+    "reserved_irqs": [],
+    "fpc_device": "STM32F103XB",
     "peripheralSupport": "not implied",
     "hardwareTested": false
   },
   "linkerSelector": "STM32F103XB",
+  "projectSha256": "74c237d93f4376af4fe29d802384d10f6747bc10176f2704b6a9cd26638e0b4b",
   "emulator": {
     "upstreamRevision": "2bf1098e0defd95dd28553e78f853412e0507958",
     "dllSha256": "b3e874ddf323d5d2caa4945f24909810fdcb881a4399685f2437455e2c222fee",
@@ -41,11 +44,11 @@
       "Uses\\ST M3\\__Lib_MathDouble.emcl": "451d4c8973df005e16879e9b278c500002a8f16ecd8ca2d7be71f77c60a4fc2f",
       "Uses\\ST M3\\__Lib_Delays.emcl": "6b2725accfd072dd281df518bb8ac10b462c231fb6bf023f0cd16e31b8a13a5a",
       "Uses\\ST M3\\__Lib_System_101_102_103.emcl": "dd9fc8d679f8ee9ef87587b8c71f1985eb5272f423cdda0117dd50152e217862",
-      "Uses\\ST M3\\__Lib_GPIO_32F10x_Defs.emcl": "e17f0d1486873198d95291baa805d5366a5d1102f351493ddbc4cd3afdb52481",
+      "Uses\\ST M3\\__Lib_GPIO_32F10x_Defs.emcl": "26bb49d8b8a47e841272d4fd8070e87b3d43701cdd5fabd331421623e9101447",
       "Uses\\ST M3\\__Lib_GPIO_32F10x.emcl": "53125fd5c2d8c59b0937e6d4e0db244f6be0f0f0b389e4611b5569de726fcc46",
       "Uses\\ST M3\\__Lib_Conversions.emcl": "60d769cd25dc2d4dac165a7e4b48f6b2933685816e2a0252e71952659f15aaf8"
     },
-    "listingSha256": "ba416e3676de3172fc6637935182358efb16a72579779598c41e8dd9fa16a390",
+    "listingSha256": "b95d512c41f1289f16bc10a4671bec9ea99febac45d884c500d02816156fac63",
     "values": [
       27,
       6,
@@ -74,6 +77,14 @@
       ],
       "flashBytes": 8605,
       "staticRamBytes": 576,
+      "predefinedFlags": [
+        "arm",
+        "arm_m3",
+        "stm32",
+        "stm32f103rb",
+        "stm32f1xx"
+      ],
+      "stackTop": 536891392,
       "execution": {
         "executedInstructions": 5089,
         "mmio": [],
@@ -92,6 +103,14 @@
       ],
       "flashBytes": 8553,
       "staticRamBytes": 576,
+      "predefinedFlags": [
+        "arm",
+        "arm_m3",
+        "stm32",
+        "stm32f103rb",
+        "stm32f1xx"
+      ],
+      "stackTop": 536891392,
       "execution": {
         "executedInstructions": 5085,
         "mmio": [],

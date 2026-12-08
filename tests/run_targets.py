@@ -30,8 +30,9 @@ def main():
                 ['TypeProbe.mpas','StringLengthProbe.mpas','CpuMmioProbe.mpas','LegacyCrcProbe.mpas','RuntimeProbe.pp','LifecycleProbe.pp']}}
     crc_expected=None
     try:
-        rtls={arch:ensure_compact_rtl(backend,arch) for arch in ['ARMV6M','ARMV7EM']}
-        assert rtls['ARMV6M']!=rtls['ARMV7EM']
+        architectures = sorted({target.arch for target in TARGETS.values()})
+        rtls = {arch: ensure_compact_rtl(backend, arch) for arch in architectures}
+        assert len(set(rtls.values())) == len(architectures)
         for arch,path in rtls.items():
             stamp=(path/'rtl-result.json').stat().st_mtime_ns
             assert ensure_compact_rtl(backend,arch)==path

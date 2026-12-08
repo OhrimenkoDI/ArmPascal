@@ -7,7 +7,7 @@ from compat.gpio import gpio_profile
 
 class TargetTests(unittest.TestCase):
     def test_explicit_target_profiles(self):
-        self.assertEqual(len(TARGETS),7)
+        self.assertEqual(len(TARGETS),8)
         self.assertEqual(get_target('stm32h743vi').ram_base,0x24000000)
         self.assertEqual(get_target('STM32F767ZI').ram_base,0x20020000)
         for value in ['STM32F405RG','unknown','',None]:
@@ -22,6 +22,14 @@ class TargetTests(unittest.TestCase):
         self.assertIn('unit STM32H743;',unit)
         self.assertIn('ldr r0, [r0]',unit)
         self.assertNotIn('BoardInit',unit)
+
+    def test_f103_profile_uses_the_medium_density_fpc_device(self):
+        target = get_target('stm32f103rb')
+        self.assertEqual((target.arch, target.unit, target.linker_device),
+                         ('ARMV7M', 'STM32F10X_MD', 'STM32F103XB'))
+        self.assertEqual((target.flash_bytes, target.ram_bytes, target.stack_top),
+                         (0x20000, 0x5000, 0x20005000))
+        self.assertEqual((target.hardware_fpu, target.irqs), ('SOFT', 43))
 
     def test_f407_layout_and_reserved_irq(self):
         target = get_target('stm32f407vg')

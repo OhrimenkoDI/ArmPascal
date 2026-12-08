@@ -1,16 +1,16 @@
-"""Verify the candidate STM32F103RB core profile without enabling it in the CLI."""
-from dataclasses import replace
+"""Verify the STM32F103RB project profile and compare software arithmetic with mPARM."""
 import json
 import re
-from unittest.mock import patch
+import struct
+from pathlib import Path
+import sys
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import apc
 import compare_targets as native
 from arm_emulator import execute_target
-from compat import armbuild
-from compat.frontend import translate
-from compat.rtl import ensure_compact_rtl, sha
-from compat.targets import Target
+from compat.rtl import sha
+from compat.targets import get_target
 from emulator_version import engine_info
 from run_fpu_modes import EXPECTED, MARKER, PROGRAM
 from run_record_strings import native_values
@@ -18,9 +18,7 @@ from run_record_strings import native_values
 
 ROOT = apc.ROOT
 WORK = ROOT / 'build/f103rb-oracle'
-TARGET = Target('STM32F103RB', 'cortex-m3', 'ARMV7M', 'STM32F10X_MD',
-                0x20000, 0x20000000, 0x5000, 43, 'SRAM')
-LINKER = replace(TARGET, name='STM32F103XB')
+TARGET = get_target('STM32F103RB')
 FLAGS = ('ARM', 'ARM_M0', 'ARM_M3', 'ARM_M4', 'ARM_M7', 'HW_DEBUG', 'STM32',
          'STM32F0XX', 'STM32F1XX', 'STM32F4XX', 'STM32F7XX', 'STM32G0XX',
          'STM32H7XX', 'STM32F103', 'STM32F103RB', 'STM32F103XB')
@@ -61,25 +59,27 @@ def main():
     native_out, built = native.build_native(compiler, TARGET, source, [])
     values = native_values(native_out, built, TARGET, compiler, source.stem, len(EXPECTED), MARKER)
     assert values == EXPECTED
-    report = {'status': 'passed', 'hardwareTested': False, 'cliEnabled': False,
-              'target': TARGET.report(), 'linkerSelector': LINKER.name, 'emulator': engine_info(),
+    project_lines = ('[DEVICE]', 'Name=STM32F103RB', 'Clock=72000000',
+                     '[FILES]', 'Count=1', 'File0=FpuModes.mpas', '')
+    project = write(source.with_suffix('.mppar'), '\n'.join(project_lines))
+    native_flags = flags_probe(compiler)
+    report = {'status': 'passed', 'hardwareTested': False, 'cliEnabled': True,
+              'target': TARGET.report(), 'linkerSelector': TARGET.linker_device,
+              'projectSha256': sha(project), 'emulator': engine_info(),
               'sourceSha256': sha(source), 'fpcSha256': sha(ROOT/'fpc-arm/source/compiler/ppcrossarm.exe'),
               'native': {'binSha256': built['sha256'], 'inputs': built['inputHashes'],
                          'listingSha256': sha(native_out / 'FpuModes.lst'), 'values': values,
-                         'flags': flags_probe(compiler)}, 'profiles': {}}
+                         'flags': native_flags}, 'profiles': {}}
 
-    generated, mapping = translate(source.read_text(), str(source), target=TARGET.name)
-    code = write(WORK / 'generated/FpuModes.pas', generated)
-    backend = apc.backend()
-    rtl = ensure_compact_rtl(backend, TARGET.arch)
     for profile in ('debug', 'release'):
         out = WORK / profile
-        cfg = {'root': ROOT, 'name': mapping['unit'], 'source': code,
-               'output': out, 'compiler': ROOT/'fpc-arm/source/compiler/ppcrossarm.exe',
-               'rtl': rtl, 'board': ROOT/'fpc-arm/board', 'unitPaths': [ROOT/'compat/runtime'],
-               'target': LINKER.name}
-        with backend.project_lock(out), patch.object(armbuild, 'get_target', return_value=LINKER):
-            result = armbuild.build(cfg, profile, backend)
+        result = apc.build(project, [], out, profile)
+        assert result['target'] == TARGET.name and result['fpu'] == 'SOFT'
+        flags = result['preprocessing']['predefinedFlags']
+        assert set(flags) == {flag.lower() for flag in native_flags['defined']}
+        image = out / 'FpuModes.bin'
+        vectors = struct.unpack_from(f'<{TARGET.irqs+16}I', image.read_bytes())
+        assert vectors[0] == 0x20005000 and vectors[16+42] != 0
         asm_path = out / 'FpuModes.disasm.txt'
         asm = asm_path.read_text(encoding='ascii')
         for bits in (32, 64):
@@ -87,10 +87,11 @@ def main():
         assert not re.search(r'\bvmul\.|\bvmov\.|\bvcvt\.|e000ed88|e000ef34', asm), profile
         actual, stats = execute_target(out, 'FpuModes', len(EXPECTED), MARKER, TARGET)
         assert actual == values, (profile, actual, values)
-        assert sha(out / 'FpuModes.bin') == result['sha256']
+        assert sha(image) == result['sha256']
         report['profiles'][profile] = {
             'binSha256': result['sha256'], 'disasmSha256': sha(asm_path), 'values': actual,
-            'flashBytes': result['flashBytes'], 'staticRamBytes': result['staticRamBytes'], 'execution': stats,
+            'flashBytes': result['flashBytes'], 'staticRamBytes': result['staticRamBytes'],
+            'predefinedFlags': flags, 'stackTop': vectors[0], 'execution': stats,
         }
         print(f'{TARGET.name} {profile}: software Real and Extended match mPARM', flush=True)
     (ROOT / 'reports/f103rb-float-oracle.json').write_text(json.dumps(report, indent=2)+'\n', encoding='utf-8')
