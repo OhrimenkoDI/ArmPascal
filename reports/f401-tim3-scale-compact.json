@@ -1,0 +1,841 @@
+{
+  "status": "passed",
+  "hardwareAccessed": false,
+  "gozstend": [
+    {
+      "profile": "release",
+      "flashBytes": 22393,
+      "staticRamBytes": 6340,
+      "imageSha256": "afb6e2eba9787b1909b138389be6b3d5166545d4c24ab738bc6b32e43eecd484",
+      "traceSha256": "589b2d3a81e156365428478da991945d52c1f5fff80a1905ae0c1b462549d950",
+      "initEvents": 279,
+      "matchedTransitions": 196,
+      "pulseInputsPerTransition": 3,
+      "functions": {
+        "TIM3DMAINIT": 672,
+        "SETREGTIMER$LONGWORD": 1116,
+        "SETPWMTIMER$WORD$WORD$WORD$WORD": 580
+      },
+      "clockCases": [
+        "success",
+        "already-active",
+        "pwr-gate",
+        "voltage-write",
+        "flash",
+        "prescalers",
+        "pll-write",
+        "hse",
+        "pll",
+        "voltage-ready",
+        "sysclk"
+      ],
+      "adxlFrames": 2,
+      "oldFlashBytes": 22413,
+      "oldImageSha256": "b9ebf1d3fed218b55ae05591c4395723068885b4c4460887f39671858f081aef",
+      "oldScaledCount": {
+        "instructionBytes": 134,
+        "kernelInstructionBytes": 0,
+        "totalInstructionBytes": 134,
+        "directCalls": [
+          "SYSTEM_$$_MOVE$formal$formal$LONGINT",
+          "SYSTEM_$$_HALT$LONGINT",
+          "SYSTEM_$$_HALT$LONGINT",
+          "fpc_shr_qword",
+          "SYSTEM_$$_HALT$LONGINT"
+        ]
+      },
+      "scaledCount": {
+        "instructionBytes": 88,
+        "kernelInstructionBytes": 26,
+        "totalInstructionBytes": 114,
+        "directCalls": [
+          "MIKROTIM3REGISTERSF401_$$_SHIFTPRODUCT40$LONGWORD$LONGWORD$LONGWORD$$LONGWORD",
+          "SYSTEM_$$_HALT$LONGINT"
+        ]
+      }
+    },
+    {
+      "profile": "debug",
+      "flashBytes": 32993,
+      "staticRamBytes": 6340,
+      "imageSha256": "b7dcf0615c340738f4f5f6647cdaf70df425dae74206fd529e75b44a3aa55eec",
+      "traceSha256": "589b2d3a81e156365428478da991945d52c1f5fff80a1905ae0c1b462549d950",
+      "initEvents": 279,
+      "matchedTransitions": 196,
+      "pulseInputsPerTransition": 3,
+      "functions": {
+        "TIM3DMAINIT": 936,
+        "SETREGTIMER$LONGWORD": 1136,
+        "SETPWMTIMER$WORD$WORD$WORD$WORD": 812
+      },
+      "clockCases": [
+        "success",
+        "already-active",
+        "pwr-gate",
+        "voltage-write",
+        "flash",
+        "prescalers",
+        "pll-write",
+        "hse",
+        "pll",
+        "voltage-ready",
+        "sysclk"
+      ],
+      "adxlFrames": 2,
+      "oldFlashBytes": 33037,
+      "oldImageSha256": "bfde010dfa3042a65fe15bde6ea0f6d11355ff4c5b78d3f235798f9814136a82",
+      "oldScaledCount": {
+        "instructionBytes": 256,
+        "kernelInstructionBytes": 0,
+        "totalInstructionBytes": 256,
+        "directCalls": [
+          "SYSTEM_$$_MOVE$formal$formal$LONGINT",
+          "SYSTEM_$$_HALT$LONGINT",
+          "SYSTEM_$$_HALT$LONGINT",
+          "fpc_shr_qword",
+          "SYSTEM_$$_HALT$LONGINT"
+        ]
+      },
+      "scaledCount": {
+        "instructionBytes": 184,
+        "kernelInstructionBytes": 26,
+        "totalInstructionBytes": 210,
+        "directCalls": [
+          "MIKROTIM3REGISTERSF401_$$_SHIFTPRODUCT40$LONGWORD$LONGWORD$LONGWORD$$LONGWORD",
+          "SYSTEM_$$_HALT$LONGINT"
+        ]
+      }
+    }
+  ],
+  "probes": {
+    "images": [
+      {
+        "target": "STM32F401CC",
+        "profile": "debug",
+        "imageSha256": "3fe3f23e670923686ae9d4846c0c7ad54491b4ef91ddf5fc4f3d1d5026fe7e1d",
+        "disasmSha256": "acdb31032e8e4f6be62a375fb66efc8b2ec18b792ebe185ed26ba998a2841900",
+        "staticRamBytes": 168,
+        "flashBytes": 2069,
+        "execution": {
+          "executedInstructions": 3897,
+          "unalignedRamAccesses": [],
+          "ramAccessWidths": {
+            "write1": 165,
+            "write4": 391,
+            "read4": 656,
+            "write2": 12,
+            "read2": 48
+          },
+          "note": "Includes startup; instructions are not cycles or hardware time.",
+          "rawRecordBytes": {},
+          "observedStackBytes": 184
+        },
+        "accepted": 1837,
+        "rejected": 1383
+      },
+      {
+        "target": "STM32F401CC",
+        "profile": "release",
+        "imageSha256": "76b723beaf4f4fa7b15011c6c26494354336236a5fb1909783c884450ca472f6",
+        "disasmSha256": "3a52525c9756c84a73aa0f908dee72011cb1a9c37ebd77ce9d5b622ddac645b8",
+        "staticRamBytes": 152,
+        "flashBytes": 1729,
+        "execution": {
+          "executedInstructions": 2907,
+          "unalignedRamAccesses": [],
+          "ramAccessWidths": {
+            "write1": 149,
+            "write4": 173,
+            "read4": 165
+          },
+          "note": "Includes startup; instructions are not cycles or hardware time.",
+          "rawRecordBytes": {},
+          "observedStackBytes": 88
+        },
+        "accepted": 1837,
+        "rejected": 1383
+      },
+      {
+        "target": "STM32F401RC",
+        "profile": "debug",
+        "imageSha256": "3fe3f23e670923686ae9d4846c0c7ad54491b4ef91ddf5fc4f3d1d5026fe7e1d",
+        "disasmSha256": "acdb31032e8e4f6be62a375fb66efc8b2ec18b792ebe185ed26ba998a2841900",
+        "staticRamBytes": 168,
+        "flashBytes": 2069,
+        "execution": {
+          "executedInstructions": 3897,
+          "unalignedRamAccesses": [],
+          "ramAccessWidths": {
+            "write1": 165,
+            "write4": 391,
+            "read4": 656,
+            "write2": 12,
+            "read2": 48
+          },
+          "note": "Includes startup; instructions are not cycles or hardware time.",
+          "rawRecordBytes": {},
+          "observedStackBytes": 184
+        },
+        "accepted": 1837,
+        "rejected": 1383
+      },
+      {
+        "target": "STM32F401RC",
+        "profile": "release",
+        "imageSha256": "76b723beaf4f4fa7b15011c6c26494354336236a5fb1909783c884450ca472f6",
+        "disasmSha256": "3a52525c9756c84a73aa0f908dee72011cb1a9c37ebd77ce9d5b622ddac645b8",
+        "staticRamBytes": 152,
+        "flashBytes": 1729,
+        "execution": {
+          "executedInstructions": 2907,
+          "unalignedRamAccesses": [],
+          "ramAccessWidths": {
+            "write1": 149,
+            "write4": 173,
+            "read4": 165
+          },
+          "note": "Includes startup; instructions are not cycles or hardware time.",
+          "rawRecordBytes": {},
+          "observedStackBytes": 88
+        },
+        "accepted": 1837,
+        "rejected": 1383
+      },
+      {
+        "target": "STM32F401RE",
+        "profile": "debug",
+        "imageSha256": "af14368f51d45023455bc66aaf257b9c6c8ad600db648bda0a539629e5c1d3a1",
+        "disasmSha256": "27f48568b40772b156b6f0fc71e76880c62240f8997bdf729ad215f10bd161a5",
+        "staticRamBytes": 168,
+        "flashBytes": 2069,
+        "execution": {
+          "executedInstructions": 3897,
+          "unalignedRamAccesses": [],
+          "ramAccessWidths": {
+            "write1": 165,
+            "write4": 391,
+            "read4": 656,
+            "write2": 12,
+            "read2": 48
+          },
+          "note": "Includes startup; instructions are not cycles or hardware time.",
+          "rawRecordBytes": {},
+          "observedStackBytes": 184
+        },
+        "accepted": 1837,
+        "rejected": 1383
+      },
+      {
+        "target": "STM32F401RE",
+        "profile": "release",
+        "imageSha256": "fa0d374e72ccff8641103338c699ad820e4017f0621af39efb2a04a00efd8e5c",
+        "disasmSha256": "be7a6dd5c99f5ab07aa10de5b63220b94cd6c3a50c660396514b46a2122692ac",
+        "staticRamBytes": 152,
+        "flashBytes": 1729,
+        "execution": {
+          "executedInstructions": 2907,
+          "unalignedRamAccesses": [],
+          "ramAccessWidths": {
+            "write1": 149,
+            "write4": 173,
+            "read4": 165
+          },
+          "note": "Includes startup; instructions are not cycles or hardware time.",
+          "rawRecordBytes": {},
+          "observedStackBytes": 88
+        },
+        "accepted": 1837,
+        "rejected": 1383
+      }
+    ],
+    "negative": [
+      {
+        "case": "reserved-bits",
+        "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\parallel-f401-size\\tim3-scale\\registers\\negative\\reserved-bits.mpas(1,47) Error: MP035: TIM3 control write requires the supported literal 0"
+      },
+      {
+        "case": "unsupported-read",
+        "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\parallel-f401-size\\tim3-scale\\registers\\negative\\unsupported-read.mpas(1,50) Error: MP035: Expected a direct supported TIM3 write or matching DMA1 PAR assignment"
+      },
+      {
+        "case": "zero-event",
+        "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\parallel-f401-size\\tim3-scale\\registers\\negative\\zero-event.mpas(1,47) Error: MP035: Expected a literal 0 or 1 for a TIM3 bit, or 1 for the EGR update event"
+      },
+      {
+        "case": "wrong-dma-stream",
+        "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\parallel-f401-size\\tim3-scale\\registers\\negative\\wrong-dma-stream.mpas(1,60) Error: MP035: Expected a direct supported TIM3 write or matching DMA1 PAR assignment"
+      },
+      {
+        "case": "direct-alias",
+        "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\parallel-f401-size\\tim3-scale\\registers\\negative\\direct-alias.mpas(1,70) Error: MP035: Expected a direct supported TIM3 write or matching DMA1 PAR assignment"
+      },
+      {
+        "case": "float-counter",
+        "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\parallel-f401-size\\tim3-scale\\registers\\negative\\float-counter.mpas(1,47) Error: MP035: Expected a scalar integer expression or a single-precision compare product"
+      },
+      {
+        "case": "overflow",
+        "profile": "debug",
+        "imageSha256": "c1f64ed77c85001f0e06befbf8aeac92d3c1fb4d445e02c63c8dc52ff0a027bc",
+        "haltBeforeMMIO": true
+      },
+      {
+        "case": "overflow",
+        "profile": "release",
+        "imageSha256": "f1eeb26073dd58ce2923e31056205485bc6c91fbc2941a5168649cfa87ec2bf3",
+        "haltBeforeMMIO": true
+      },
+      {
+        "case": "literal-overflow",
+        "profile": "debug",
+        "imageSha256": "807bd59e19db949aeeaefd6baec88676c3dbee5ccf6a34937d7eb50d5defd08c",
+        "haltBeforeMMIO": true
+      },
+      {
+        "case": "literal-overflow",
+        "profile": "release",
+        "imageSha256": "c09d5ae97421762f57fb6e7fa93fc1884794c07af640c7c68f0e2c6abcebb91c",
+        "haltBeforeMMIO": true
+      },
+      {
+        "case": "signed-underflow",
+        "profile": "debug",
+        "imageSha256": "92b07e117736808bdcf072d8e7de5cd39ce18d4117fb0238b4a8deb3e61a78fe",
+        "haltBeforeMMIO": true
+      },
+      {
+        "case": "signed-underflow",
+        "profile": "release",
+        "imageSha256": "1059bb0cfcd74c9841a55ee0fb9d8195ae47db4f5cf106c3d645c874598742a6",
+        "haltBeforeMMIO": true
+      },
+      {
+        "case": "scaled-overflow",
+        "profile": "debug",
+        "imageSha256": "c9487f4222bcc6ecdb3a0434b60eb43c2c71b7e494ac7fdb313e467191af643d",
+        "haltBeforeMMIO": true
+      },
+      {
+        "case": "scaled-overflow",
+        "profile": "release",
+        "imageSha256": "1ee89fe3e1c61c9bcf9bf3de53c1ce8fb110eb7a7b479b6b4bea4da9fd885e82",
+        "haltBeforeMMIO": true
+      }
+    ],
+    "expectedTrace": [
+      [
+        "write",
+        1111951364,
+        4,
+        1
+      ],
+      [
+        "dsb"
+      ],
+      [
+        "write",
+        1073742848,
+        4,
+        0
+      ],
+      [
+        "write",
+        1073742848,
+        4,
+        0
+      ],
+      [
+        "write",
+        1073742852,
+        4,
+        0
+      ],
+      [
+        "write",
+        1073742860,
+        4,
+        0
+      ],
+      [
+        "write",
+        1073742872,
+        4,
+        26728
+      ],
+      [
+        "write",
+        1073742876,
+        4,
+        26728
+      ],
+      [
+        "write",
+        1073742880,
+        4,
+        0
+      ],
+      [
+        "write",
+        1073742884,
+        4,
+        0
+      ],
+      [
+        "write",
+        1073742888,
+        4,
+        27
+      ],
+      [
+        "write",
+        1073742892,
+        4,
+        59999
+      ],
+      [
+        "write",
+        1073742900,
+        4,
+        65535
+      ],
+      [
+        "write",
+        1073742904,
+        4,
+        0
+      ],
+      [
+        "write",
+        1073742908,
+        4,
+        0
+      ],
+      [
+        "write",
+        1073742912,
+        4,
+        0
+      ],
+      [
+        "write",
+        1107329024,
+        4,
+        0
+      ],
+      [
+        "write",
+        1107329024,
+        4,
+        0
+      ],
+      [
+        "write",
+        1107329028,
+        4,
+        0
+      ],
+      [
+        "write",
+        1107329032,
+        4,
+        1
+      ],
+      [
+        "write",
+        1107329040,
+        4,
+        0
+      ],
+      [
+        "write",
+        1107329052,
+        4,
+        1
+      ],
+      [
+        "write",
+        1107329164,
+        4,
+        1
+      ],
+      [
+        "write",
+        1107329412,
+        4,
+        1
+      ],
+      [
+        "write",
+        1107329416,
+        4,
+        1
+      ],
+      [
+        "write",
+        1107329420,
+        4,
+        1
+      ],
+      [
+        "write",
+        1107329424,
+        4,
+        1
+      ],
+      [
+        "write",
+        1107329444,
+        4,
+        1
+      ],
+      [
+        "write",
+        1107329448,
+        4,
+        1
+      ],
+      [
+        "write",
+        1107329452,
+        4,
+        1
+      ],
+      [
+        "write",
+        1107329456,
+        4,
+        1
+      ],
+      [
+        "write",
+        1107330048,
+        4,
+        1
+      ],
+      [
+        "write",
+        1107330064,
+        4,
+        1
+      ],
+      [
+        "write",
+        1107330080,
+        4,
+        1
+      ],
+      [
+        "write",
+        1107330096,
+        4,
+        1
+      ],
+      [
+        "write",
+        1073742868,
+        4,
+        1
+      ],
+      [
+        "write",
+        1107329024,
+        4,
+        1
+      ],
+      [
+        "write",
+        1107329024,
+        4,
+        0
+      ],
+      [
+        "write",
+        1073742900,
+        4,
+        0
+      ],
+      [
+        "write",
+        1073742904,
+        4,
+        0
+      ],
+      [
+        "write",
+        1073742908,
+        4,
+        0
+      ],
+      [
+        "write",
+        1073742912,
+        4,
+        0
+      ],
+      [
+        "write",
+        1073742900,
+        4,
+        3
+      ],
+      [
+        "write",
+        1073742904,
+        4,
+        10
+      ],
+      [
+        "write",
+        1073742908,
+        4,
+        3
+      ],
+      [
+        "write",
+        1073742912,
+        4,
+        1
+      ],
+      [
+        "write",
+        1073742900,
+        4,
+        7
+      ],
+      [
+        "write",
+        1073742904,
+        4,
+        21
+      ],
+      [
+        "write",
+        1073742908,
+        4,
+        6
+      ],
+      [
+        "write",
+        1073742912,
+        4,
+        2
+      ],
+      [
+        "write",
+        1073742900,
+        4,
+        10
+      ],
+      [
+        "write",
+        1073742904,
+        4,
+        31
+      ],
+      [
+        "write",
+        1073742908,
+        4,
+        9
+      ],
+      [
+        "write",
+        1073742912,
+        4,
+        3
+      ],
+      [
+        "write",
+        1073742900,
+        4,
+        35
+      ],
+      [
+        "write",
+        1073742904,
+        4,
+        105
+      ],
+      [
+        "write",
+        1073742908,
+        4,
+        30
+      ],
+      [
+        "write",
+        1073742912,
+        4,
+        12
+      ],
+      [
+        "write",
+        1073742900,
+        4,
+        59
+      ],
+      [
+        "write",
+        1073742904,
+        4,
+        178
+      ],
+      [
+        "write",
+        1073742908,
+        4,
+        51
+      ],
+      [
+        "write",
+        1073742912,
+        4,
+        22
+      ],
+      [
+        "write",
+        1073742900,
+        4,
+        448
+      ],
+      [
+        "write",
+        1073742904,
+        4,
+        1333
+      ],
+      [
+        "write",
+        1073742908,
+        4,
+        381
+      ],
+      [
+        "write",
+        1073742912,
+        4,
+        165
+      ],
+      [
+        "write",
+        1073742900,
+        4,
+        1323
+      ],
+      [
+        "write",
+        1073742904,
+        4,
+        3937
+      ],
+      [
+        "write",
+        1073742908,
+        4,
+        1125
+      ],
+      [
+        "write",
+        1073742912,
+        4,
+        487
+      ],
+      [
+        "write",
+        1073742900,
+        4,
+        2205
+      ],
+      [
+        "write",
+        1073742904,
+        4,
+        6562
+      ],
+      [
+        "write",
+        1073742908,
+        4,
+        1875
+      ],
+      [
+        "write",
+        1073742912,
+        4,
+        812
+      ],
+      [
+        "write",
+        1073742900,
+        4,
+        7052
+      ],
+      [
+        "write",
+        1073742904,
+        4,
+        20989
+      ],
+      [
+        "write",
+        1073742908,
+        4,
+        5997
+      ],
+      [
+        "write",
+        1073742912,
+        4,
+        2598
+      ],
+      [
+        "write",
+        1073742900,
+        4,
+        7056
+      ],
+      [
+        "write",
+        1073742904,
+        4,
+        21000
+      ],
+      [
+        "write",
+        1073742908,
+        4,
+        6000
+      ],
+      [
+        "write",
+        1073742912,
+        4,
+        2599
+      ],
+      [
+        "write",
+        1073742900,
+        4,
+        21168
+      ],
+      [
+        "write",
+        1073742904,
+        4,
+        63000
+      ],
+      [
+        "write",
+        1073742908,
+        4,
+        18000
+      ],
+      [
+        "write",
+        1073742912,
+        4,
+        7799
+      ]
+    ]
+  }
+}

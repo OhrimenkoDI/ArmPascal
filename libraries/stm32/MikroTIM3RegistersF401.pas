@@ -76,24 +76,38 @@ begin
   end;
 end;
 
+{ The 16-bit operand times the 24-bit significand fits in 40 bits.
+  Shifting right by 8..39 fits in 32 bits and truncates without FPSCR. }
+function ShiftProduct40(Operand, Mantissa, Shift: LongWord): LongWord; assembler; nostackframe;
+asm
+  umull r0, r1, r0, r1
+  subs r3, r2, #32
+  bpl .LUpperWord
+  lsrs r0, r2
+  rsbs r2, r3, #0
+  lsls r1, r2
+  orrs r0, r1
+  bx lr
+.LUpperWord:
+  lsr r0, r1, r3
+end;
+
 function APCTIM3ScaledCount(Operand: LongWord; Factor: Single): LongWord;
-var Bits, Exponent: LongWord;
-    Product: QWord;
+var FactorBits: record case Byte of 0: (Value: Single); 1: (Raw: LongWord); end;
+    Bits, Exponent: LongWord;
 begin
-  Move(Factor, Bits, SizeOf(Bits));
-  Exponent := (Bits shr 23) and $FF;
-  if (Operand > 65535) or ((Bits and $80000000) <> 0) or (Exponent = $FF) then Halt(214);
-  Result := 0;
-  if (Operand <> 0) and (Exponent > 110) then begin
-    if Exponent >= 143 then Halt(214);
-    { Operand is exactly representable. Truncating the positive binary32
-      product and then truncating to an integer gives the same floor as the
-      dyadic product, without touching SOFT rounding state or FPSCR. }
-    Product := QWord(Operand) * ((Bits and $7FFFFF) or $800000);
-    Product := Product shr (150-Exponent);
-    if Product > 65535 then Halt(214);
-    Result := LongWord(Product);
+  FactorBits.Value := Factor;
+  Bits := FactorBits.Raw;
+  { This unsigned comparison excludes the sign bit, infinities and NaNs. }
+  if (Operand <= 65535) and (Bits < $7F800000) then begin
+    Exponent := Bits shr 23;
+    if (Operand = 0) or (Exponent <= 110) then Exit(0);
+    if Exponent < 143 then begin
+      Result := ShiftProduct40(Operand, (Bits and $7FFFFF) or $800000, 150-Exponent);
+      if Result <= 65535 then Exit;
+    end;
   end;
+  Halt(214);
 end;
 
 procedure APCTIM3WriteScaledCompare(Offset, Operand: LongWord; Factor: Single);
