@@ -1,0 +1,83 @@
+{
+  "status": "passed",
+  "samplesXYZVibration": [
+    [
+      28,
+      187,
+      174,
+      102
+    ],
+    [
+      26,
+      186,
+      177,
+      152
+    ],
+    [
+      28,
+      188,
+      177,
+      190
+    ],
+    [
+      27,
+      187,
+      177,
+      221
+    ],
+    [
+      27,
+      188,
+      175,
+      248
+    ],
+    [
+      29,
+      183,
+      179,
+      251
+    ],
+    [
+      36,
+      194,
+      188,
+      250
+    ],
+    [
+      28,
+      189,
+      179,
+      251
+    ]
+  ],
+  "normLSB": [
+    256.96,
+    258.07,
+    259.72,
+    258.9,
+    258.26,
+    257.63,
+    272.54,
+    261.81
+  ],
+  "logs": "build/goz-f401-bench/20261208T104122Z/sensor",
+  "probeSerial": "37FF71064E57343649991E43",
+  "loadAddress": 536870912,
+  "entry": 536880249,
+  "imageSha256": "1774a50b8fcc1b1c06cdeded49691a9083e3e38f4c0d2fc0548cc7d556b599a2",
+  "resultSha256": "bd1139a70ade3a1a1fc08ad10ec04a34bff86438048e33275e3f3543a60650e7",
+  "openocdSha256": "1bd69b7a3fd93da15ae4de96a91eea8ff9b125dfd67fa8ed0e512c47cf3167fb",
+  "logSha256": "62d9364b0ea0f0ab53461e3c7d9ea01479774b500742a62dd7c5e517a35ae286",
+  "scriptSha256": "9b9545cc5c42f329773f697b3c147aab1424f93a96ec339cbc237e14676a6bff",
+  "resultReadbackCrossToolMatched": true,
+  "runMode": "RAM-only load, software reset/halt, 1000 ms run, halted for readout",
+  "flashWritten": false,
+  "hardwareTested": true,
+  "flashReadback": {
+    "reader": "CubeProgrammer; two matching reads per snapshot",
+    "bytes": 262144,
+    "beforeSha256": "b86cb1e34a6814d1ce9ec105d2a618cc8a37f9148d087bf9eecaa75671c712ff",
+    "afterSha256": "b86cb1e34a6814d1ce9ec105d2a618cc8a37f9148d087bf9eecaa75671c712ff",
+    "unchanged": true
+  }
+}

@@ -13,27 +13,35 @@ from compat.targets import get_target
 
 ROOT=apc.ROOT
 SERIAL='37FF71064E573436A69C1B43'
-RAM_TARGET=replace(get_target('STM32F401CC'),flash_base=0x20000000,flash_bytes=0x8000,
-                   ram_base=0x20008000,ram_bytes=0x8000,ram_region='SRAM upper half; lower half holds RAM code')
+def ram_target(name='STM32F401CC',code_bytes=0x8000):
+    target=get_target(name)
+    if name not in ('STM32F401CC','STM32F401RC') or not 0<code_bytes<target.ram_bytes:
+        raise ValueError('RAM execution requires disjoint F401xC SRAM code and data regions')
+    return replace(target,flash_base=target.ram_base,flash_bytes=code_bytes,
+                   ram_base=target.ram_base+code_bytes,ram_bytes=target.ram_bytes-code_bytes,
+                   ram_region='SRAM data, above SRAM code')
+
+
+RAM_TARGET=ram_target()
 
 
 def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def ram_backend(backend):
+def ram_backend(backend, target=RAM_TARGET):
     original=backend.checked
     def checked(args,cwd,log=None):
-        if '-WpSTM32F401CC' not in args:return original(args,cwd,log)
+        if '-Wp'+target.name not in args:return original(args,cwd,log)
         previous={p:p.stat().st_mtime_ns for p in Path(cwd).glob('link*.res')}
         result=original([*args,'-Cn'],cwd,log)
         links=[p for p in Path(cwd).glob('link*.res') if previous.get(p)!=p.stat().st_mtime_ns]
         assert len(links)==1,links
         link=links[0];text=link.read_text()
         text,n=re.subn(r'flash\s*:\s*ORIGIN\s*=\s*0x08000000,\s*LENGTH\s*=\s*0x00040000',
-            'flash : ORIGIN = 0x20000000, LENGTH = 0x00008000',text,flags=re.I)
+            f'flash : ORIGIN = {target.flash_base:#010x}, LENGTH = {target.flash_bytes:#010x}',text,flags=re.I)
         assert n==1,'Unexpected Flash linker region'
         text,n=re.subn(r'ram\s*:\s*ORIGIN\s*=\s*0x20000000,\s*LENGTH\s*=\s*0x00010000',
-            'ram : ORIGIN = 0x20008000, LENGTH = 0x00008000',text,flags=re.I)
+            f'ram : ORIGIN = {target.ram_base:#010x}, LENGTH = {target.ram_bytes:#010x}',text,flags=re.I)
         assert n==1,'Unexpected SRAM linker region'
         link.write_text(text)
         name=next(str(a)[2:] for a in args if str(a).startswith('-o'))
@@ -44,12 +52,13 @@ def ram_backend(backend):
     return backend
 
 
-def build(main,units,out,profile,*,libraries=()):
-    backend=ram_backend(apc.backend())
-    with patch.object(apc,'backend',lambda:backend),patch.object(armbuild,'get_target',lambda name:RAM_TARGET if name=='STM32F401CC' else get_target(name)):
-        result=apc.build(main,units,out,profile,target='STM32F401CC',libraries=libraries)
-    image=Path(out)/(Path(main).stem+'.bin')
-    symbols={p[2]:int(p[0],16) for line in (Path(out)/(Path(main).stem+'.symbols.txt')).read_text().splitlines() if len(p:=line.split())==3}
+def build(main,units,out,profile,*,libraries=(),fixes=(),target_name='STM32F401CC',code_bytes=0x8000):
+    target=ram_target(target_name,code_bytes)
+    backend=ram_backend(apc.backend(),target)
+    with patch.object(apc,'backend',lambda:backend),patch.object(armbuild,'get_target',lambda name:target if name==target_name else get_target(name)):
+        result=apc.build(main,units,out,profile,target=target_name,libraries=libraries,fixes=fixes)
+    image=Path(result['elf']).with_suffix('.bin')
+    symbols={p[2]:int(p[0],16) for line in image.with_suffix('.symbols.txt').read_text().splitlines() if len(p:=line.split())==3}
     result['executionLocation']='SRAM only; linker region named flash is mapped to SRAM 0x20000000'
     result['loadAddress']=RAM_TARGET.flash_base
     return image,symbols,result

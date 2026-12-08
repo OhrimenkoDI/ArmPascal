@@ -11,45 +11,58 @@ CRC_SHA256 = '4d219c1d02822d1e5ffef06512ebca3191cfd521e621c1119c58a729cee558df'
 CRC16_AERO_SHA256 = '1a3757677a9c8922f48902a772402be20bb2000e3ecc5d213b5384a6da77c072'
 GOZ_TIMING_SHA256 = '36c49ad9f5ef4394c0c96d9346b078353d27e8e9f9c6c8da1078ab6e8d038e40'
 GOZ_ADXL_SHA256 = '7166edf2d829c73deb238bb94ae5fc0f1295b9d2901b2e0af2df7b3160b3fe85'
-FIX_NAMES = ('crc32-bounds','crc16-word-count','goz-systick-reload','goz-adxl-hardware-i2c')
+GOZ_MAIN_SHA256 = '992f5f29c8eba802b4eb1a320b168d8b980401cb63c76b92559e83b8e6a06f58'
+FIX_NAMES = ('crc32-bounds','crc16-word-count','goz-systick-reload','goz-adxl-hardware-i2c','goz-uart-startup')
+
+
+def fixed_width_edit(source, start, end, lines=()):
+    lines = iter(lines)
+
+    def pad(match):
+        line = next(lines, '')
+        assert len(line) <= len(match[0])
+        return line.ljust(len(match[0]))
+
+    replacement = re.sub(r'[^\r\n]+', pad, source[start:end])
+    assert next(lines, None) is None
+    return start, end, replacement
 
 
 def goz_adxl_edits(source):
     """Keep offsets stable while removing the obsolete DMA implementation."""
     edits = []
 
-    def replace(start, end, lines=()):
-        original = source[start:end]
-        lines = iter(lines)
-
-        def pad(match):
-            line = next(lines, '')
-            assert len(line) <= len(match[0])
-            return line.ljust(len(match[0]))
-
-        replacement = re.sub(r'[^\r\n]+', pad, original)
-        assert next(lines, None) is None
-        edits.append((start, end, replacement))
-
     def remove_block(first, next_block):
         start = source.index(first)
-        replace(start, source.index(next_block, start))
+        edits.append(fixed_width_edit(source, start, source.index(next_block, start)))
 
     remove_block('Function WaitLast:boolean;', 'Procedure ADXL345Init;')
     start = source.index('Procedure I2C1_Write_DMA(')
-    replace(start, source.index('end;', start)+4, (
+    edits.append(fixed_width_edit(source, start, source.index('end;', start)+4, (
         'Procedure WriteADXLPage(addr: word; buf: ^byte; cnt: byte);',
         'begin',
         '  if APCI2C1Write(addr,',
         '      buf, cnt) <> i2c1Ok',
         '  then Halt(211);',
         'end;',
-    ))
+    )))
     remove_block('  I2C_Set_Active(', '  ADXL345DevAddr :=')
     call = 'I2C1_Write_DMA(ADXL345DevAddr'
     start = source.index(call)
-    replace(start, start+len('I2C1_Write_DMA'), ('WriteADXLPage ',))
+    edits.append(fixed_width_edit(source, start, start+len('I2C1_Write_DMA'), ('WriteADXLPage ',)))
     return edits
+
+
+def goz_uart_startup_edits(source):
+    """Start the UART/DMA before RecBufToBuffer submits the first frame."""
+    lines = (
+        ('  RecBufToBuffer(RecBuf,Buffer);', '  InitMainTimer();'),
+        ('/////////////////////////////////////////////', '  USART1DMA2init();'),
+        ('  InitMainTimer();', '  RecBufToBuffer('),
+        ('  USART1DMA2init();', '    RecBuf,Buffer);'),
+    )
+    return [fixed_width_edit(source, source.index(before), source.index(before)+len(before), (after,))
+            for before, after in lines]
 
 
 def plan_fixes(inputs, source_texts, requested):
@@ -132,6 +145,19 @@ def plan_fixes(inputs, source_texts, requested):
         applied.append({'id': 'goz-adxl-hardware-i2c', 'version': 1, 'source': str(path), 'sha256': GOZ_ADXL_SHA256,
                         'stage': 'before-preprocess',
                         'behavior': 'Write the ADXL345 configuration through the F401 I2C1 polling driver; Halt(211) on error'})
+    if 'goz-uart-startup' in requested:
+        matches = [(path, text) for path, text in zip(inputs, source_texts)
+                   if hashlib.sha256(path.read_bytes()).hexdigest() == GOZ_MAIN_SHA256]
+        if len(matches) != 1:
+            raise ValueError('FIX001: goz-uart-startup requires exactly one unchanged GozStend F401 source, SHA-256 '
+                             + GOZ_MAIN_SHA256)
+        path, source = matches[0]
+        if path.read_bytes().decode('cp1251') != source:
+            raise ValueError('FIX001: Source changed while planning goz-uart-startup')
+        edits[path] = goz_uart_startup_edits(source)
+        applied.append({'id': 'goz-uart-startup', 'version': 1, 'source': str(path), 'sha256': GOZ_MAIN_SHA256,
+                        'stage': 'before-preprocess',
+                        'behavior': 'Initialize USART1 and DMA2 before the first RecBufToBuffer transmission'})
     return edits, applied
 
 

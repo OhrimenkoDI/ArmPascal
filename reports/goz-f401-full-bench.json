@@ -1,0 +1,135 @@
+{
+  "status": "passed",
+  "probeSerial": "37FF71064E57343649991E43",
+  "port": "COM8",
+  "baud": 250000,
+  "request": "24 52 3c 00 00 00",
+  "armReply": "24 52 3e 0c 00 00 00 00 00 00 00 00 00 00 00 00 00 0c",
+  "nativeReplyBefore": "24 52 3e 0c 00 00 00 00 00 00 00 00 00 00 00 00 00 0c",
+  "nativeReplyAfter": "24 52 3e 0c 00 00 00 00 00 00 00 00 00 00 00 00 00 0c 24 52 3e 0c 00 00 00 00 00 00 00 00 00 00 00 00 00 0c",
+  "project": {
+    "path": "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\F401.mppar",
+    "sha256": "d70025bd69f1e1d5770723952a337b45b4b9530a11a669be68568c9129f021eb",
+    "device": "STM32F401RC",
+    "clockHz": 84000000,
+    "sources": [
+      "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\F401.mpas",
+      "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\Dev1585.mpas",
+      "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTimer401.mpas",
+      "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uHX711.mpas",
+      "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uADXL345401.mpas",
+      "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uADXL345Soft.mpas",
+      "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas",
+      "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim1Ext.mpas",
+      "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTiming.mpas",
+      "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uUSART1DMA2p401.mpas"
+    ],
+    "excludedUnits": [],
+    "legacyLibraries": [
+      "Button",
+      "UART",
+      "String",
+      "Conversions",
+      "Trigon",
+      "I2C"
+    ],
+    "searchPaths": [],
+    "missingSearchPaths": [
+      "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\2024-ODI\\00-\u041c\u043e\u0442\u043e\u0440\\00-\u0420\u0435\u0432\u0435\u0440\u0441\u0418\u043d\u0436\u0438\u043d\u0438\u0440\u0438\u043d\u0433",
+      "C:\\Project\\2026-STM\\ArmPascal\\2021-ODI\\2021-STM\\03-GOZ\\GOZ-G2T\\Timer"
+    ],
+    "additionalSources": []
+  },
+  "loadAddress": 536870912,
+  "memoryMode": "SRAM link and execution",
+  "imageSha256": "305eb940c8ff28675dfe5dd09e45cb8dc550373561341754dcd35845a21e5545",
+  "imageBytes": 36813,
+  "samples": [
+    {
+      "axesXYZVibration": [
+        35,
+        191,
+        188,
+        153
+      ],
+      "cfsr": 0,
+      "hfsr": 0,
+      "vtor": 536870912,
+      "rccCfgr": 4106,
+      "usart1Brr": 336,
+      "tim3Ccr": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "axesXYZVibration": [
+        32,
+        193,
+        180,
+        7
+      ],
+      "cfsr": 0,
+      "hfsr": 0,
+      "vtor": 536870912,
+      "rccCfgr": 4106,
+      "usart1Brr": 336,
+      "tim3Ccr": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "axesXYZVibration": [
+        31,
+        190,
+        185,
+        7
+      ],
+      "cfsr": 0,
+      "hfsr": 0,
+      "vtor": 536870912,
+      "rccCfgr": 4106,
+      "usart1Brr": 336,
+      "tim3Ccr": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "axesXYZVibration": [
+        26,
+        188,
+        186,
+        2
+      ],
+      "cfsr": 0,
+      "hfsr": 0,
+      "vtor": 536870912,
+      "rccCfgr": 4106,
+      "usart1Brr": 336,
+      "tim3Ccr": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "normLSB": [
+    270.28,
+    265.84,
+    266.99,
+    265.74
+  ],
+  "flashWritten": false,
+  "flashVerifiedBeforeAndAfter": true,
+  "flashSha256": "b86cb1e34a6814d1ce9ec105d2a618cc8a37f9148d087bf9eecaa75671c712ff",
+  "logs": "build/goz-f401-bench/20261208T104649Z/full"
+}

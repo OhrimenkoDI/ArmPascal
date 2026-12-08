@@ -1,18 +1,19 @@
 {
   "status": "passed",
-  "createdUtc": "2026-12-08T10:39:39.054417+00:00",
+  "createdUtc": "2026-12-08T10:49:12.487242+00:00",
   "hardwareAccessed": false,
   "sourceHashes": {
-    "tests/run_goz_f401_full.py": "abd8b29cf95e3b9ec6fb5cf4a319833652c60e52077edfe1a7068b3d67b89f08",
-    "compat/fixes.py": "8d2bfb6bb22e9e8232744ea201861edd8d0594ed1e0eea2a299d19e2bb61e4fc",
-    "legacy-snapshots/autonomy-20261206/GozStend/uADXL345401.mpas": "7166edf2d829c73deb238bb94ae5fc0f1295b9d2901b2e0af2df7b3160b3fe85"
+    "tests/run_goz_f401_full.py": "b258963f2329d171ec3b3429eb4ce9fb41feb7dfbf0b15537bf1b4152b297660",
+    "compat/fixes.py": "d3f6df0ff469608ca2551a25e6b5f864e2901d417e51bc97d5e7dbe975cf3174",
+    "legacy-snapshots/autonomy-20261206/GozStend/uADXL345401.mpas": "7166edf2d829c73deb238bb94ae5fc0f1295b9d2901b2e0af2df7b3160b3fe85",
+    "legacy-snapshots/autonomy-20261206/GozStend/F401.mpas": "992f5f29c8eba802b4eb1a320b168d8b980401cb63c76b92559e83b8e6a06f58"
   },
   "images": [
     {
       "profile": "debug",
       "image": "build/goz-full/debug/MyProject.bin",
-      "binSha256": "77dcb408bd8aeed6a5a45c05994d17286f7a955bcc7770eb713f9525d71918d0",
-      "disasmSha256": "35d2312a80277817700bfc7e4ec5e7a8cd67f6864437dfaf088f926f8c732aee",
+      "binSha256": "d8b9e2dbf59aef10111fb0b8e5110c02ec43979fa61637bf0d84c4c206268b58",
+      "disasmSha256": "46145351cd026e6054a94552f5857a85406a45978e33d9174d46271f5657c4e0",
       "flashBytes": 48909,
       "staticRamBytes": 6740,
       "project": {
@@ -64,6 +65,14 @@
           "sha256": "7166edf2d829c73deb238bb94ae5fc0f1295b9d2901b2e0af2df7b3160b3fe85",
           "stage": "before-preprocess",
           "behavior": "Write the ADXL345 configuration through the F401 I2C1 polling driver; Halt(211) on error"
+        },
+        {
+          "id": "goz-uart-startup",
+          "version": 1,
+          "source": "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\F401.mpas",
+          "sha256": "992f5f29c8eba802b4eb1a320b168d8b980401cb63c76b92559e83b8e6a06f58",
+          "stage": "before-preprocess",
+          "behavior": "Initialize USART1 and DMA2 before the first RecBufToBuffer transmission"
         }
       ],
       "clockStartup": {
@@ -1382,6 +1391,11 @@
           "nominalClockRates": {}
         }
       },
+      "startupCalls": [
+        "UTIMING_$$_INITMAINTIMER",
+        "UUSART1DMA2P401_$$_USART1DMA2INIT",
+        "DEV1585_$$_RECBUFTOBUFFER$TRECBUF$TBUFFER"
+      ],
       "adxl": {
         "startup": {
           "stepAfterInit": 0,
@@ -2063,8 +2077,8 @@
     {
       "profile": "release",
       "image": "build/goz-full/release/MyProject.bin",
-      "binSha256": "9bf9928b8cc6a4d34901bae143296f7a1b660423a882b53a984b63c4cdaaa1a8",
-      "disasmSha256": "cc216c42851da3258982c8ea04120e1af2c56be33f6768bd1e4e529f035017bc",
+      "binSha256": "c4b7276f6468580780f82e82e81f91981451f57d082f05ea8a30093457d149e3",
+      "disasmSha256": "0155f59bc7415de337538fb60b4de42aacbe6c883af1178c911fb999de10e6bb",
       "flashBytes": 36813,
       "staticRamBytes": 6740,
       "project": {
@@ -2116,6 +2130,14 @@
           "sha256": "7166edf2d829c73deb238bb94ae5fc0f1295b9d2901b2e0af2df7b3160b3fe85",
           "stage": "before-preprocess",
           "behavior": "Write the ADXL345 configuration through the F401 I2C1 polling driver; Halt(211) on error"
+        },
+        {
+          "id": "goz-uart-startup",
+          "version": 1,
+          "source": "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\F401.mpas",
+          "sha256": "992f5f29c8eba802b4eb1a320b168d8b980401cb63c76b92559e83b8e6a06f58",
+          "stage": "before-preprocess",
+          "behavior": "Initialize USART1 and DMA2 before the first RecBufToBuffer transmission"
         }
       ],
       "clockStartup": {
@@ -3434,6 +3456,11 @@
           "nominalClockRates": {}
         }
       },
+      "startupCalls": [
+        "UTIMING_$$_INITMAINTIMER",
+        "UUSART1DMA2P401_$$_USART1DMA2INIT",
+        "DEV1585_$$_RECBUFTOBUFFER$TRECBUF$TBUFFER"
+      ],
       "adxl": {
         "startup": {
           "stepAfterInit": 0,
