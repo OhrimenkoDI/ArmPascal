@@ -1,0 +1,52 @@
+{
+  "status": "passed",
+  "board": "NUCLEO-F767ZI",
+  "probeSerial": "0672FF3035344E5043214925",
+  "deviceRegister": "10016451",
+  "flashSha256": "2a8c4be1db79cb293ab8677991bcc99ce9fa326fe16f36d56ee10f6b3ce10d0e",
+  "sourceSha256": "1535ca2b48de14344b0d0f4f4bd590e8284ff56a049310ef294154eb50824e33",
+  "fpu": "VFPV3_D16",
+  "codeAddress": 537001984,
+  "ramDataAddress": 537034752,
+  "images": [
+    {
+      "profile": "release",
+      "image": "build/f767-ram-fpu/release/FpuModes.bin",
+      "bytes": 1813,
+      "sha256": "60cf7494069be92c944ba87fa898dac9b4b6a62b48175628cc6b95adba2557d8",
+      "stack": 537395200,
+      "entry": 537003537,
+      "resultsAddress": 537034872,
+      "values": [
+        27,
+        6,
+        16777217,
+        1611464945
+      ],
+      "readbackSha256": "60cf7494069be92c944ba87fa898dac9b4b6a62b48175628cc6b95adba2557d8",
+      "resultsSha256": "95cb1a487b0811c18281b8dc2fde7c868a9f3701b2e9f85f69a4916c82652f78",
+      "cfsr": 0,
+      "hfsr": 0
+    },
+    {
+      "profile": "debug",
+      "image": "build/f767-ram-fpu/debug/FpuModes.bin",
+      "bytes": 2025,
+      "sha256": "235ac7a303f5ba4b0bbca5368b4f116089ca34869b0a95dd76a6be3ecb60265b",
+      "stack": 537395200,
+      "entry": 537003745,
+      "resultsAddress": 537034920,
+      "values": [
+        27,
+        6,
+        16777217,
+        1611464945
+      ],
+      "readbackSha256": "235ac7a303f5ba4b0bbca5368b4f116089ca34869b0a95dd76a6be3ecb60265b",
+      "resultsSha256": "95cb1a487b0811c18281b8dc2fde7c868a9f3701b2e9f85f69a4916c82652f78",
+      "cfsr": 0,
+      "hfsr": 0
+    }
+  ],
+  "logs": "build/f767-ram-fpu/hardware"
+}

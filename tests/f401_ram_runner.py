@@ -30,6 +30,14 @@ def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 def ram_backend(backend, target=RAM_TARGET):
     original=backend.checked
+    native=get_target(target.name)
+
+    def relocate(text,region,old_base,old_size,base,size):
+        pattern=rf'{region}\s*:\s*ORIGIN\s*=\s*0x0*{old_base:x},\s*LENGTH\s*=\s*0x0*{old_size:x}\b'
+        text,count=re.subn(pattern,f'{region} : ORIGIN = {base:#010x}, LENGTH = {size:#010x}',text,flags=re.I)
+        assert count==1,f'Unexpected {region} linker region'
+        return text
+
     def checked(args,cwd,log=None):
         if '-Wp'+target.name not in args:return original(args,cwd,log)
         previous={p:p.stat().st_mtime_ns for p in Path(cwd).glob('link*.res')}
@@ -37,12 +45,8 @@ def ram_backend(backend, target=RAM_TARGET):
         links=[p for p in Path(cwd).glob('link*.res') if previous.get(p)!=p.stat().st_mtime_ns]
         assert len(links)==1,links
         link=links[0];text=link.read_text()
-        text,n=re.subn(r'flash\s*:\s*ORIGIN\s*=\s*0x08000000,\s*LENGTH\s*=\s*0x00040000',
-            f'flash : ORIGIN = {target.flash_base:#010x}, LENGTH = {target.flash_bytes:#010x}',text,flags=re.I)
-        assert n==1,'Unexpected Flash linker region'
-        text,n=re.subn(r'ram\s*:\s*ORIGIN\s*=\s*0x20000000,\s*LENGTH\s*=\s*0x00010000',
-            f'ram : ORIGIN = {target.ram_base:#010x}, LENGTH = {target.ram_bytes:#010x}',text,flags=re.I)
-        assert n==1,'Unexpected SRAM linker region'
+        text=relocate(text,'flash',native.flash_base,native.flash_bytes,target.flash_base,target.flash_bytes)
+        text=relocate(text,'ram',native.ram_base,native.ram_bytes,target.ram_base,target.ram_bytes)
         link.write_text(text)
         name=next(str(a)[2:] for a in args if str(a).startswith('-o'))
         gnu=Path(backend.tools({'root':ROOT})['armGnuBin'])
