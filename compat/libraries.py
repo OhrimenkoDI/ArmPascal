@@ -5,7 +5,7 @@ from .callback_project import Module
 from .scoped_aliases import declared_names
 
 ROOT=Path(__file__).resolve().parents[1]
-LIBRARY_IDS=('gpio-f401','nvic-f401','systick-f401','serial-reads-f401','dma-config-f401','dma-buffers-f401','uart1-f401','timer-input-f401','dma1-flags-f401','tim3-pins-f401','tim3-registers-f401','dma1-config-f401','dma1-buffers-f401','dma1-start-f401','timer-tick-f401')
+LIBRARY_IDS=('gpio-f401','nvic-f401','systick-f401','serial-reads-f401','dma-config-f401','dma-buffers-f401','uart1-f401','timer-input-f401','dma1-flags-f401','tim3-pins-f401','tim3-registers-f401','dma1-config-f401','dma1-buffers-f401','dma1-start-f401','timer-tick-f401','delay-f401','clock-f401')
 
 
 @dataclass(frozen=True)
@@ -19,6 +19,8 @@ class RuntimeLibrary:
 
 def resolve_libraries(ids=(),target=None):
     ids=tuple(ids)
+    if {'uart1-f401','delay-f401'}.intersection(ids) and 'clock-f401' not in ids:
+        ids=('clock-f401', *ids)
     result=[];seen=set()
     for name in ids:
         if name not in LIBRARY_IDS:raise ValueError('LIB001: Unknown owned runtime library: '+str(name))
@@ -26,6 +28,14 @@ def resolve_libraries(ids=(),target=None):
         seen.add(name)
         if target not in ('STM32F401CC','STM32F401RC','STM32F401RE'):
             raise ValueError('LIB001: '+name+' requires an explicit STM32F401CC/RC/RE target')
+        if name=='clock-f401':
+            result.append(RuntimeLibrary(name,'MikroClockF401',ROOT/'libraries/stm32/MikroClockF401.pas',
+                frozenset({'apcreadf401clock'}), 'Read nominal active HSI or PLL from HSI and decode AHB/APB prescalers'))
+            continue
+        if name=='delay-f401':
+            result.append(RuntimeLibrary(name,'MikroDelayF401',ROOT/'libraries/stm32/MikroDelayF401.pas',
+                frozenset({'delay_1ms'}), 'One millisecond from nominal active F401 HCLK via the DWT cycle counter'))
+            continue
         if name=='timer-tick-f401':
             from .timer_tick import OWNED
             if 'nvic-f401' not in ids:

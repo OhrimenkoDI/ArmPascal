@@ -82,7 +82,8 @@ def observe(out, target, events, *, halt=False, image_name='DMAConfigProbe', res
         'MIKRODMACONFIGF401_$$_COMPLETECLOCKENABLE', 'MIKRODMABUFFERSF401_$$_COMPLETESTREAMSETUP',
         'MIKROUART1F401_$$_COMPLETECLOCKENABLE', 'MIKROTIMERINPUTSF401_$$_COMPLETECLOCKENABLE',
         'MIKROTIM3PINSF401_$$_COMPLETECLOCKENABLE', 'MIKRODMA1CONFIGF401_$$_COMPLETECLOCKENABLE',
-        'MIKRODMA1STARTF401_$$_COMPLETEDMA1START', 'MIKROTIMERTICKF401_$$_COMPLETECLOCKENABLE'}}
+        'MIKRODMA1STARTF401_$$_COMPLETEDMA1START', 'MIKROTIMERTICKF401_$$_COMPLETECLOCKENABLE',
+        'MIKRODELAYF401_$$_COMPLETEDWTENABLE'}}
     halted = []
 
     def factory(*args):
@@ -117,6 +118,10 @@ def observe(out, target, events, *, halt=False, image_name='DMAConfigProbe', res
             cpu.mem_map(0x42000000, 0x1000000)
             if any(len(event) > 1 and 0xE000E100 <= event[1] < 0xE000E180 for event in events):
                 cpu.hook_add(UC_HOOK_MEM_READ | UC_HOOK_MEM_WRITE, peripheral, begin=0xE000E100, end=0xE000E17F)
+            if any(len(event) > 1 and event[1] == 0xE000EDFC for event in events):
+                cpu.mem_map(0xE0001000, 0x1000)
+                cpu.hook_add(UC_HOOK_MEM_READ | UC_HOOK_MEM_WRITE, peripheral, begin=0xE000EDFC, end=0xE000EDFF)
+                cpu.hook_add(UC_HOOK_MEM_READ | UC_HOOK_MEM_WRITE, peripheral, begin=0xE0001000, end=0xE0001007)
             cpu.hook_add(UC_HOOK_MEM_READ | UC_HOOK_MEM_WRITE, peripheral, begin=0x40000000, end=0x5FFFFFFF)
             cpu.hook_add(UC_HOOK_CODE, instruction)
             return run(*args, **kwargs)
