@@ -1,0 +1,91 @@
+{
+  "target": "STM32F767ZI",
+  "hardwareTested": false,
+  "mPARM": {
+    "values": [
+      0,
+      42,
+      0
+    ],
+    "binSha256": "948997225735959e2ae92bcca203e8db145e60a6be736b9171956490a050df88"
+  },
+  "armFixtureCompilerFlag": "-Sg",
+  "profiles": {
+    "debug": {
+      "binSha256": "fe4e42b6cb0281527f1f4a7961c181edf979bb43faee2147f9d0164576e34b9a",
+      "scenarios": [
+        {
+          "mode": 0,
+          "initialCtrl": 0,
+          "values": [
+            0,
+            45,
+            0
+          ],
+          "mmioAccesses": 2,
+          "controlBarrierPairs": 0
+        },
+        {
+          "mode": 0,
+          "initialCtrl": 0,
+          "values": [
+            1193046,
+            59,
+            1193046
+          ],
+          "mmioAccesses": 2,
+          "controlBarrierPairs": 0
+        },
+        {
+          "mode": 1,
+          "initialCtrl": 0,
+          "values": [
+            16777215,
+            100,
+            16777215
+          ],
+          "mmioAccesses": 2,
+          "controlBarrierPairs": 0
+        }
+      ]
+    },
+    "release": {
+      "binSha256": "20567fd156e2b34daf2f8852280de4d86b8489fcf176624b103b8f5ce792f4d7",
+      "scenarios": [
+        {
+          "mode": 0,
+          "initialCtrl": 0,
+          "values": [
+            0,
+            45,
+            0
+          ],
+          "mmioAccesses": 2,
+          "controlBarrierPairs": 0
+        },
+        {
+          "mode": 0,
+          "initialCtrl": 0,
+          "values": [
+            1193046,
+            59,
+            1193046
+          ],
+          "mmioAccesses": 2,
+          "controlBarrierPairs": 0
+        },
+        {
+          "mode": 1,
+          "initialCtrl": 0,
+          "values": [
+            16777215,
+            100,
+            16777215
+          ],
+          "mmioAccesses": 2,
+          "controlBarrierPairs": 0
+        }
+      ]
+    }
+  }
+}

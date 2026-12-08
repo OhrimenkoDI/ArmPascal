@@ -172,6 +172,28 @@ def validate_library_names(tokens,path,libraries):
             end=next((j for j in range(i+2,len(keys)) if keys[j]==')'),len(keys))
             for j in range(i+2,end):
                 if keys[j] in owned:fail(j,'Enum/aggregate names may shadow a selected runtime library identifier')
-    if owned.intersection(keys) and any(k in ('with','class','object','label') for k in keys):
-        i=next(i for i,k in enumerate(keys) if k in ('with','class','object','label'))
-        fail(i,'Runtime library names in WITH/object/class/label scopes require a full scope checker')
+    if not owned.intersection(keys):
+        return
+
+    from .with_scopes import structured_with_end
+
+    for i,key in enumerate(keys):
+        if key in ('class','object'):
+            fail(i,'Runtime library names in object/class scopes require a full scope checker')
+        if key=='label':
+            end = next((j for j in range(i+1,len(keys)) if keys[j]==';'),len(keys))
+            names = range(i+1,end,2)
+            if (end==len(keys) or (end-i)%2 or not names
+                    or any(tokens[j].kind!='id' for j in names)
+                    or any(keys[j]!=',' for j in range(i+2,end,2))):
+                fail(i,'Runtime libraries require an explicit list of named labels')
+            for j in names:
+                if keys[j] in owned:
+                    fail(j,'Label shadows a selected runtime library identifier: '+tokens[j].text)
+        if key=='with':
+            end = structured_with_end(tokens,keys,i)
+            if end is None:
+                fail(i,'Runtime libraries require a structured WITH Name DO BEGIN ... END scope')
+            for j in range(i+1,end):
+                if keys[j] in owned:
+                    fail(j,'Runtime library identifier may be shadowed inside WITH: '+tokens[j].text)
