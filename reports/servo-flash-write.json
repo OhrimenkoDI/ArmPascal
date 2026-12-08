@@ -1,0 +1,1027 @@
+{
+  "status": "passed",
+  "images": [
+    {
+      "target": "STM32F401CC",
+      "profile": "debug",
+      "imageSha256": "8f1b2c7cb849079b501467151fd5d9c4782e78dd79eb224c10ce6f84161465d2",
+      "cases": [
+        {
+          "case": "first-write",
+          "error": 0,
+          "sector": 5,
+          "operations": [
+            [
+              "program",
+              134348800,
+              1
+            ],
+            [
+              "program",
+              134348804,
+              270544960
+            ],
+            [
+              "program",
+              134348808,
+              1908451022
+            ],
+            [
+              "program",
+              134348812,
+              1177825329
+            ]
+          ],
+          "busyReads": 8,
+          "unlocks": 1,
+          "validCopies": 1,
+          "value": 270544960
+        },
+        {
+          "case": "append",
+          "error": 0,
+          "sector": 5,
+          "operations": [
+            [
+              "program",
+              134348816,
+              8
+            ],
+            [
+              "program",
+              134348820,
+              270544960
+            ],
+            [
+              "program",
+              134348824,
+              1908447822
+            ],
+            [
+              "program",
+              134348828,
+              1177825329
+            ]
+          ],
+          "busyReads": 8,
+          "unlocks": 1,
+          "validCopies": 2,
+          "value": 270544960
+        },
+        {
+          "case": "erase-full",
+          "error": 0,
+          "sector": 5,
+          "operations": [
+            [
+              "erase",
+              134348800
+            ],
+            [
+              "program",
+              134348800,
+              92
+            ],
+            [
+              "program",
+              134348804,
+              270544960
+            ],
+            [
+              "program",
+              134348808,
+              1909420110
+            ],
+            [
+              "program",
+              134348812,
+              1177825329
+            ]
+          ],
+          "busyReads": 10,
+          "unlocks": 2,
+          "validCopies": 1,
+          "value": 270544960
+        },
+        {
+          "case": "program-error",
+          "error": 4,
+          "sector": 5,
+          "operations": [
+            [
+              "program",
+              134348816,
+              8
+            ],
+            [
+              "program",
+              134348820,
+              270544960
+            ],
+            [
+              "program",
+              134348824,
+              1908447822
+            ]
+          ],
+          "busyReads": 6,
+          "unlocks": 1,
+          "validCopies": 1,
+          "value": 1903326068
+        },
+        {
+          "case": "erase-error",
+          "error": 3,
+          "sector": 5,
+          "operations": [
+            [
+              "erase",
+              134348800
+            ]
+          ],
+          "busyReads": 2,
+          "unlocks": 1,
+          "validCopies": 1,
+          "value": 1903326068
+        }
+      ]
+    },
+    {
+      "target": "STM32F401CC",
+      "profile": "release",
+      "imageSha256": "651a3141194444d21363807d0cfa888dcb6ebd297872d451719b53c84b35244c",
+      "cases": [
+        {
+          "case": "first-write",
+          "error": 0,
+          "sector": 5,
+          "operations": [
+            [
+              "program",
+              134348800,
+              1
+            ],
+            [
+              "program",
+              134348804,
+              270544960
+            ],
+            [
+              "program",
+              134348808,
+              1908451022
+            ],
+            [
+              "program",
+              134348812,
+              1177825329
+            ]
+          ],
+          "busyReads": 8,
+          "unlocks": 1,
+          "validCopies": 1,
+          "value": 270544960
+        },
+        {
+          "case": "append",
+          "error": 0,
+          "sector": 5,
+          "operations": [
+            [
+              "program",
+              134348816,
+              8
+            ],
+            [
+              "program",
+              134348820,
+              270544960
+            ],
+            [
+              "program",
+              134348824,
+              1908447822
+            ],
+            [
+              "program",
+              134348828,
+              1177825329
+            ]
+          ],
+          "busyReads": 8,
+          "unlocks": 1,
+          "validCopies": 2,
+          "value": 270544960
+        },
+        {
+          "case": "erase-full",
+          "error": 0,
+          "sector": 5,
+          "operations": [
+            [
+              "erase",
+              134348800
+            ],
+            [
+              "program",
+              134348800,
+              92
+            ],
+            [
+              "program",
+              134348804,
+              270544960
+            ],
+            [
+              "program",
+              134348808,
+              1909420110
+            ],
+            [
+              "program",
+              134348812,
+              1177825329
+            ]
+          ],
+          "busyReads": 10,
+          "unlocks": 2,
+          "validCopies": 1,
+          "value": 270544960
+        },
+        {
+          "case": "program-error",
+          "error": 4,
+          "sector": 5,
+          "operations": [
+            [
+              "program",
+              134348816,
+              8
+            ],
+            [
+              "program",
+              134348820,
+              270544960
+            ],
+            [
+              "program",
+              134348824,
+              1908447822
+            ]
+          ],
+          "busyReads": 6,
+          "unlocks": 1,
+          "validCopies": 1,
+          "value": 1903326068
+        },
+        {
+          "case": "erase-error",
+          "error": 3,
+          "sector": 5,
+          "operations": [
+            [
+              "erase",
+              134348800
+            ]
+          ],
+          "busyReads": 2,
+          "unlocks": 1,
+          "validCopies": 1,
+          "value": 1903326068
+        }
+      ]
+    },
+    {
+      "target": "STM32F401RC",
+      "profile": "debug",
+      "imageSha256": "8f1b2c7cb849079b501467151fd5d9c4782e78dd79eb224c10ce6f84161465d2",
+      "cases": [
+        {
+          "case": "first-write",
+          "error": 0,
+          "sector": 5,
+          "operations": [
+            [
+              "program",
+              134348800,
+              1
+            ],
+            [
+              "program",
+              134348804,
+              270544960
+            ],
+            [
+              "program",
+              134348808,
+              1908451022
+            ],
+            [
+              "program",
+              134348812,
+              1177825329
+            ]
+          ],
+          "busyReads": 8,
+          "unlocks": 1,
+          "validCopies": 1,
+          "value": 270544960
+        },
+        {
+          "case": "append",
+          "error": 0,
+          "sector": 5,
+          "operations": [
+            [
+              "program",
+              134348816,
+              8
+            ],
+            [
+              "program",
+              134348820,
+              270544960
+            ],
+            [
+              "program",
+              134348824,
+              1908447822
+            ],
+            [
+              "program",
+              134348828,
+              1177825329
+            ]
+          ],
+          "busyReads": 8,
+          "unlocks": 1,
+          "validCopies": 2,
+          "value": 270544960
+        },
+        {
+          "case": "erase-full",
+          "error": 0,
+          "sector": 5,
+          "operations": [
+            [
+              "erase",
+              134348800
+            ],
+            [
+              "program",
+              134348800,
+              92
+            ],
+            [
+              "program",
+              134348804,
+              270544960
+            ],
+            [
+              "program",
+              134348808,
+              1909420110
+            ],
+            [
+              "program",
+              134348812,
+              1177825329
+            ]
+          ],
+          "busyReads": 10,
+          "unlocks": 2,
+          "validCopies": 1,
+          "value": 270544960
+        },
+        {
+          "case": "program-error",
+          "error": 4,
+          "sector": 5,
+          "operations": [
+            [
+              "program",
+              134348816,
+              8
+            ],
+            [
+              "program",
+              134348820,
+              270544960
+            ],
+            [
+              "program",
+              134348824,
+              1908447822
+            ]
+          ],
+          "busyReads": 6,
+          "unlocks": 1,
+          "validCopies": 1,
+          "value": 1903326068
+        },
+        {
+          "case": "erase-error",
+          "error": 3,
+          "sector": 5,
+          "operations": [
+            [
+              "erase",
+              134348800
+            ]
+          ],
+          "busyReads": 2,
+          "unlocks": 1,
+          "validCopies": 1,
+          "value": 1903326068
+        }
+      ]
+    },
+    {
+      "target": "STM32F401RC",
+      "profile": "release",
+      "imageSha256": "651a3141194444d21363807d0cfa888dcb6ebd297872d451719b53c84b35244c",
+      "cases": [
+        {
+          "case": "first-write",
+          "error": 0,
+          "sector": 5,
+          "operations": [
+            [
+              "program",
+              134348800,
+              1
+            ],
+            [
+              "program",
+              134348804,
+              270544960
+            ],
+            [
+              "program",
+              134348808,
+              1908451022
+            ],
+            [
+              "program",
+              134348812,
+              1177825329
+            ]
+          ],
+          "busyReads": 8,
+          "unlocks": 1,
+          "validCopies": 1,
+          "value": 270544960
+        },
+        {
+          "case": "append",
+          "error": 0,
+          "sector": 5,
+          "operations": [
+            [
+              "program",
+              134348816,
+              8
+            ],
+            [
+              "program",
+              134348820,
+              270544960
+            ],
+            [
+              "program",
+              134348824,
+              1908447822
+            ],
+            [
+              "program",
+              134348828,
+              1177825329
+            ]
+          ],
+          "busyReads": 8,
+          "unlocks": 1,
+          "validCopies": 2,
+          "value": 270544960
+        },
+        {
+          "case": "erase-full",
+          "error": 0,
+          "sector": 5,
+          "operations": [
+            [
+              "erase",
+              134348800
+            ],
+            [
+              "program",
+              134348800,
+              92
+            ],
+            [
+              "program",
+              134348804,
+              270544960
+            ],
+            [
+              "program",
+              134348808,
+              1909420110
+            ],
+            [
+              "program",
+              134348812,
+              1177825329
+            ]
+          ],
+          "busyReads": 10,
+          "unlocks": 2,
+          "validCopies": 1,
+          "value": 270544960
+        },
+        {
+          "case": "program-error",
+          "error": 4,
+          "sector": 5,
+          "operations": [
+            [
+              "program",
+              134348816,
+              8
+            ],
+            [
+              "program",
+              134348820,
+              270544960
+            ],
+            [
+              "program",
+              134348824,
+              1908447822
+            ]
+          ],
+          "busyReads": 6,
+          "unlocks": 1,
+          "validCopies": 1,
+          "value": 1903326068
+        },
+        {
+          "case": "erase-error",
+          "error": 3,
+          "sector": 5,
+          "operations": [
+            [
+              "erase",
+              134348800
+            ]
+          ],
+          "busyReads": 2,
+          "unlocks": 1,
+          "validCopies": 1,
+          "value": 1903326068
+        }
+      ]
+    },
+    {
+      "target": "STM32F401RE",
+      "profile": "debug",
+      "imageSha256": "da366d8c53af20a16581fe24ab0c0e8d205d3216241fcb9882e075932f4d3c73",
+      "cases": [
+        {
+          "case": "first-write",
+          "error": 0,
+          "sector": 7,
+          "operations": [
+            [
+              "program",
+              134610944,
+              1
+            ],
+            [
+              "program",
+              134610948,
+              270544960
+            ],
+            [
+              "program",
+              134610952,
+              1908451022
+            ],
+            [
+              "program",
+              134610956,
+              1177825329
+            ]
+          ],
+          "busyReads": 8,
+          "unlocks": 1,
+          "validCopies": 1,
+          "value": 270544960
+        },
+        {
+          "case": "append",
+          "error": 0,
+          "sector": 7,
+          "operations": [
+            [
+              "program",
+              134610960,
+              8
+            ],
+            [
+              "program",
+              134610964,
+              270544960
+            ],
+            [
+              "program",
+              134610968,
+              1908447822
+            ],
+            [
+              "program",
+              134610972,
+              1177825329
+            ]
+          ],
+          "busyReads": 8,
+          "unlocks": 1,
+          "validCopies": 2,
+          "value": 270544960
+        },
+        {
+          "case": "erase-full",
+          "error": 0,
+          "sector": 7,
+          "operations": [
+            [
+              "erase",
+              134610944
+            ],
+            [
+              "program",
+              134610944,
+              92
+            ],
+            [
+              "program",
+              134610948,
+              270544960
+            ],
+            [
+              "program",
+              134610952,
+              1909420110
+            ],
+            [
+              "program",
+              134610956,
+              1177825329
+            ]
+          ],
+          "busyReads": 10,
+          "unlocks": 2,
+          "validCopies": 1,
+          "value": 270544960
+        },
+        {
+          "case": "program-error",
+          "error": 4,
+          "sector": 7,
+          "operations": [
+            [
+              "program",
+              134610960,
+              8
+            ],
+            [
+              "program",
+              134610964,
+              270544960
+            ],
+            [
+              "program",
+              134610968,
+              1908447822
+            ]
+          ],
+          "busyReads": 6,
+          "unlocks": 1,
+          "validCopies": 1,
+          "value": 1903326068
+        },
+        {
+          "case": "erase-error",
+          "error": 3,
+          "sector": 7,
+          "operations": [
+            [
+              "erase",
+              134610944
+            ]
+          ],
+          "busyReads": 2,
+          "unlocks": 1,
+          "validCopies": 1,
+          "value": 1903326068
+        }
+      ]
+    },
+    {
+      "target": "STM32F401RE",
+      "profile": "release",
+      "imageSha256": "d411d47fb827b3833b5cd8f8f3e3ede83fdb055e0b670adf35d99634a4a88fc8",
+      "cases": [
+        {
+          "case": "first-write",
+          "error": 0,
+          "sector": 7,
+          "operations": [
+            [
+              "program",
+              134610944,
+              1
+            ],
+            [
+              "program",
+              134610948,
+              270544960
+            ],
+            [
+              "program",
+              134610952,
+              1908451022
+            ],
+            [
+              "program",
+              134610956,
+              1177825329
+            ]
+          ],
+          "busyReads": 8,
+          "unlocks": 1,
+          "validCopies": 1,
+          "value": 270544960
+        },
+        {
+          "case": "append",
+          "error": 0,
+          "sector": 7,
+          "operations": [
+            [
+              "program",
+              134610960,
+              8
+            ],
+            [
+              "program",
+              134610964,
+              270544960
+            ],
+            [
+              "program",
+              134610968,
+              1908447822
+            ],
+            [
+              "program",
+              134610972,
+              1177825329
+            ]
+          ],
+          "busyReads": 8,
+          "unlocks": 1,
+          "validCopies": 2,
+          "value": 270544960
+        },
+        {
+          "case": "erase-full",
+          "error": 0,
+          "sector": 7,
+          "operations": [
+            [
+              "erase",
+              134610944
+            ],
+            [
+              "program",
+              134610944,
+              92
+            ],
+            [
+              "program",
+              134610948,
+              270544960
+            ],
+            [
+              "program",
+              134610952,
+              1909420110
+            ],
+            [
+              "program",
+              134610956,
+              1177825329
+            ]
+          ],
+          "busyReads": 10,
+          "unlocks": 2,
+          "validCopies": 1,
+          "value": 270544960
+        },
+        {
+          "case": "program-error",
+          "error": 4,
+          "sector": 7,
+          "operations": [
+            [
+              "program",
+              134610960,
+              8
+            ],
+            [
+              "program",
+              134610964,
+              270544960
+            ],
+            [
+              "program",
+              134610968,
+              1908447822
+            ]
+          ],
+          "busyReads": 6,
+          "unlocks": 1,
+          "validCopies": 1,
+          "value": 1903326068
+        },
+        {
+          "case": "erase-error",
+          "error": 3,
+          "sector": 7,
+          "operations": [
+            [
+              "erase",
+              134610944
+            ]
+          ],
+          "busyReads": 2,
+          "unlocks": 1,
+          "validCopies": 1,
+          "value": 1903326068
+        }
+      ]
+    }
+  ],
+  "reference": {
+    "imageSha256": "80e694f9f626e5987639801cd97c020d96b3f5be2d589ebbf1ef3c05e8db7e50",
+    "cases": [
+      {
+        "case": "first-write",
+        "error": 0,
+        "sector": 5,
+        "operations": [
+          [
+            "program",
+            134348800,
+            1
+          ],
+          [
+            "program",
+            134348804,
+            270544960
+          ],
+          [
+            "program",
+            134348808,
+            1908451022
+          ],
+          [
+            "program",
+            134348812,
+            1177825329
+          ]
+        ],
+        "busyReads": 8,
+        "unlocks": 1,
+        "validCopies": 1,
+        "value": 270544960
+      },
+      {
+        "case": "append",
+        "error": 0,
+        "sector": 5,
+        "operations": [
+          [
+            "program",
+            134348816,
+            8
+          ],
+          [
+            "program",
+            134348820,
+            270544960
+          ],
+          [
+            "program",
+            134348824,
+            1908447822
+          ],
+          [
+            "program",
+            134348828,
+            1177825329
+          ]
+        ],
+        "busyReads": 8,
+        "unlocks": 1,
+        "validCopies": 2,
+        "value": 270544960
+      },
+      {
+        "case": "erase-full",
+        "error": 0,
+        "sector": 5,
+        "operations": [
+          [
+            "erase",
+            134348800
+          ],
+          [
+            "program",
+            134348800,
+            92
+          ],
+          [
+            "program",
+            134348804,
+            270544960
+          ],
+          [
+            "program",
+            134348808,
+            1909420110
+          ],
+          [
+            "program",
+            134348812,
+            1177825329
+          ]
+        ],
+        "busyReads": 10,
+        "unlocks": 2,
+        "validCopies": 1,
+        "value": 270544960
+      },
+      {
+        "case": "program-error",
+        "error": 4,
+        "sector": 5,
+        "operations": [
+          [
+            "program",
+            134348816,
+            8
+          ],
+          [
+            "program",
+            134348820,
+            270544960
+          ],
+          [
+            "program",
+            134348824,
+            1908447822
+          ],
+          [
+            "program",
+            134348828,
+            1177825329
+          ]
+        ],
+        "busyReads": 8,
+        "unlocks": 1,
+        "validCopies": 2,
+        "value": 270544960
+      },
+      {
+        "case": "erase-error",
+        "error": 3,
+        "sector": 5,
+        "operations": [
+          [
+            "erase",
+            134348800
+          ]
+        ],
+        "busyReads": 2,
+        "unlocks": 1,
+        "validCopies": 1,
+        "value": 1903326068
+      }
+    ],
+    "differingCases": [
+      "program-error"
+    ]
+  },
+  "hardwareAccessed": false
+}

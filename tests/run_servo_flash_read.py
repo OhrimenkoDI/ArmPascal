@@ -50,9 +50,8 @@ CASES = (
 )
 
 
-def main():
-    verify_snapshot(SERVO)
-    source = write(WORK / 'inputs' / (NAME + '.mpas'), f"""
+def probe_source(work):
+    return write(work / 'inputs' / (NAME + '.mpas'), f"""
 program {NAME};
 uses uFlash;
 var
@@ -74,6 +73,11 @@ begin
   while true do;
 end.
 """)
+
+
+def main():
+    verify_snapshot(SERVO)
+    source = probe_source(WORK)
     images = []
     units = [SERVO / 'uFlash.mpas', SERVO / 'uMCUConfig.mpas']
     for name in ('STM32F401CC', 'STM32F401RC', 'STM32F401RE'):
