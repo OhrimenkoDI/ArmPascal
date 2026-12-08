@@ -1,5 +1,6 @@
 import unittest
 from compat.frontend import translate,CompatibilityError,original_location
+from test_string_imports import convert
 
 
 class ScalarArrayTests(unittest.TestCase):
@@ -36,6 +37,35 @@ class ScalarArrayTests(unittest.TestCase):
         source='program P;var a:array[2..4]of word;b:array[0..2]of real;begin end.'
         result=translate(source)[0]
         self.assertIn('a:array[2..4]of word;b:array[0..2]of real',result)
+
+    def test_imported_typed_integer_literal_is_a_scalar_array_count(self):
+        sizes='unit FrameSizes;const PacketCount:DWord=1524;implementation end.'
+        source=('program P;uses FrameSizes;'
+                'type Packet=record Len:dword;Buf:array[PacketCount]of byte;end;begin end.')
+        code,_=convert(source,sizes)
+        self.assertIn('Buf:array[0..1523]of byte',code)
+        code,_=convert(source.replace('type Packet','const PacketCount=4;type Packet'),sizes)
+        self.assertIn('Buf:array[0..3]of byte',code)
+        implemented='unit Worker;implementation uses FrameSizes;var A:array[PacketCount]of byte;end.'
+        self.assertIn('A:array[0..1523]of byte',convert(implemented,sizes)[0])
+
+    def test_imported_count_preserves_literal_type_and_visibility_checks(self):
+        sizes='unit FrameSizes;const PacketCount:DWord=1524;implementation end.'
+        main='program P;uses FrameSizes;var A:array[PacketCount]of byte;begin end.'
+        candidates=(
+            (main,[sizes.replace('DWord=1524','Byte=300')]),
+            (main,[sizes.replace('DWord=1524','Word=65535')]),
+            (main,[sizes.replace('DWord=1524','DWord=1500+24')]),
+            (main,[sizes.replace('const PacketCount:DWord=1524;implementation','implementation const PacketCount:DWord=1524;')]),
+            (main.replace('uses FrameSizes','uses FrameSizes,Alternate'),
+             [sizes,sizes.replace('FrameSizes','Alternate')]),
+            (main.replace('uses FrameSizes','uses AliasUnit'),[sizes,'unit AliasUnit;uses FrameSizes;implementation end.']),
+            (main.replace('var A:','var PacketCount:word; A:'),[sizes]),
+            ('unit Worker;var A:array[PacketCount]of byte;implementation uses FrameSizes;end.',[sizes]),
+        )
+        for source,units in candidates:
+            with self.subTest(source=source,units=units),self.assertRaisesRegex(CompatibilityError,'MP019'):
+                convert(source,*units)
 
 
 if __name__=='__main__':unittest.main()

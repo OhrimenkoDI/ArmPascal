@@ -198,7 +198,7 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     from .integer_sqrt import lower_integer_sqrt
     string_edits.extend(lower_integer_sqrt(sig, path, libraries, project_callbacks))
     from .arrays import lower_arrays
-    array_edits,array_types=lower_arrays(sig,path)
+    array_edits,array_types=lower_arrays(sig,path,project_string_storage)
     string_edits.extend(array_edits)
     type_declarations = ('type ' + ' '.join(f'__APCString{n} = array[0..{n}] of System.Byte;' for n in sorted(fixed_types)) + ' ') if fixed_types else ''
     if array_types:type_declarations+='type '+' '.join(array_types[n] for n in sorted(array_types))+' '

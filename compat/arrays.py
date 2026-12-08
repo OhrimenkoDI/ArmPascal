@@ -6,7 +6,48 @@ SCALARS={'byte':'System.Byte','word':'System.Word',
          'dword':'System.LongWord','integer':'System.SmallInt'}
 
 
-def lower_arrays(tokens,path):
+def imported_array_count(tokens,path,project,index):
+    """Resolve one visible public integer literal used as a scalar array count."""
+    if project is None:return None
+    from .callback_project import Module
+    from .const_pointers import enum_declarations
+    from .record_constants import RANGES
+    from .scoped_aliases import declared_names
+
+    module=Module(tokens,path)
+    name=module.keys[index]
+    if any(module.keys[i]==name for i in declared_names(module)|enum_declarations(module)):
+        return None
+    imports={dependency for dependency,position in module.imports
+             if not module.public(index) or module.public(position)}
+    visible=[]
+    for dependency in sorted(imports):
+        owners=[m for m in project.modules if m.is_unit and m.name==dependency]
+        if len(owners)!=1:return None
+        owner,=owners
+        names={i for i in declared_names(owner)|enum_declarations(owner) if owner.public(i)}
+        visible.extend((owner,i,names) for i in names if owner.keys[i]==name)
+    if len(visible)!=1:return None
+    owner,declaration,names=visible[0]
+    keys=owner.keys
+    constants=CapacityConstants(owner.tokens)
+    if (declaration not in constants.constant_names
+            or {'procedure','function','operator','begin'}.intersection(keys[:declaration])
+            or keys[declaration+1:declaration+2]!=[':']
+            or keys[declaration+3:declaration+4]!=['=']
+            or keys[declaration+5:declaration+6]!=[';']):
+        return None
+    kind=keys[declaration+2]
+    if kind=='char' or kind not in RANGES or any(keys[i]==kind for i in names):
+        return None
+    value=owner.tokens[declaration+4]
+    if value.kind not in ('number','hex'):return None
+    count=constants.expression(declaration+4,declaration+5)
+    if not 1<=count<=RANGES[kind][1]:return None
+    return count
+
+
+def lower_arrays(tokens,path,project=None):
     from .frontend import CompatibilityError
     keys=[t.text.lower() for t in tokens]
     constants=CapacityConstants(tokens)
@@ -34,7 +75,13 @@ def lower_arrays(tokens,path):
                 if constants.expression(i+2,dots)!=0:raise ValueError('Fixed array parameters require zero lower bound')
                 count=constants.expression(dots+1,close)+1
                 if count>65534:raise ValueError('Array capacity exceeds 65534')
-            else:count,_=constants.string_capacity(i)
+            else:
+                try:
+                    count,_=constants.string_capacity(i)
+                except ValueError:
+                    count=(imported_array_count(tokens,path,project,i+2)
+                           if close==i+3 and tokens[i+2].kind=='id' else None)
+                    if count is None:raise
         except ValueError as exc:fail(i,str(exc))
         if region:
             if not region[2]:fail(i,'Fixed scalar array parameters require VAR; value/const ABI is unverified')
