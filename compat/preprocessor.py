@@ -37,7 +37,7 @@ def preprocess(source,path='<source>',defines=(),*,include_loader=None,known_fla
         raise ValueError('PP005: Include cycle or nesting limit: '+path)
     flags=normalize_flags(defines)
     known=normalize_flags(known_flags)|flags
-    stack=[];active=True;chunks=[];count=0;segments=[];size=0;includes=[];origins={path:source}
+    stack=[];active=True;chunks=[];count=0;segments=[];size=0;includes=[];fpu_directives=[];origins={path:source}
     def append(text,file,start,end):
         nonlocal size
         if not text:return
@@ -66,6 +66,13 @@ def preprocess(source,path='<source>',defines=(),*,include_loader=None,known_fla
                 error(token,'Implicit device/compiler flags require an explicit --define: '+args[0],'PP004')
         elif name in ('else','endif'):
             if args:error(token,'Unexpected argument after '+name)
+        elif name == 'fputype':
+            if active:
+                if len(args)!=1 or not IDENTIFIER.fullmatch(args[0]):
+                    error(token,'Expected one FPUTYPE mode','TARGET003')
+                fpu_directives.append({'mode':args[0].upper(),'path':path,'line':token.line,'column':token.column})
+            append(blank(token.text),path,token.start,token.end)
+            continue
         elif name in ('include','i'):
             append(blank(token.text),path,token.start,token.end)
             if not active:continue
@@ -90,6 +97,7 @@ def preprocess(source,path='<source>',defines=(),*,include_loader=None,known_fla
             includes.append({'path':str(child_path),'sourceSha256':hashlib.sha256(child_source.encode('utf-8')).hexdigest(),
                              'includedFrom':path,'line':token.line})
             includes.extend(info['includes'])
+            fpu_directives.extend(info.get('fpuDirectives',()))
             flags=set(info['finalLocalFlags'])
             known=set(info['knownFlags'])
             continue
@@ -118,7 +126,8 @@ def preprocess(source,path='<source>',defines=(),*,include_loader=None,known_fla
     if not includes:assert len(text)==len(source)
     return text,{'directives':count,'initialFlags':sorted(normalize_flags(defines)),
                  'finalLocalFlags':sorted(flags),'policy':'local flags per source; mapped constant includes',
-                 'includes':includes,'segments':segments,'origins':origins,'text':text,'knownFlags':sorted(known)}
+                 'includes':includes,'segments':segments,'origins':origins,'text':text,'knownFlags':sorted(known),
+                 **({'fpuDirectives':fpu_directives} if fpu_directives else {})}
 
 
 def validate_constants(text,path):

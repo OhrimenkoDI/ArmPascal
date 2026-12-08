@@ -94,7 +94,7 @@ def main():
     steps = adxl.source_audit()
     for profile in ('debug', 'release'):
         explicit_profile = [] if profile == 'debug' else ['--profile', 'release']
-        out, result, log = run_driver(profile, legacy, '--fpc-settings', *explicit_profile,
+        out, result, log = run_driver(profile, legacy, '--fpc-settings', '--fpu', 'soft', *explicit_profile,
                                       '--exclude-unit', 'uADXL345401.mpas', '--fix', 'goz-systick-reload', *LIBRARY_ARGS)
         previous_image, = [item for item in previous if item['profile'] == profile]
         assert result['status'] == 'passed' and result['profile'] == profile

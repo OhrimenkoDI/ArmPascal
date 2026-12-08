@@ -15,6 +15,7 @@ class Target:
     ram_region: str
     flash_base: int = 0x08000000
     fpu: str = 'SOFT'
+    hardware_fpu: str = 'SOFT'
 
     @property
     def stack_top(self):
@@ -30,11 +31,11 @@ class Target:
 
 TARGETS = {t.name:t for t in [
     Target('STM32G030F6','cortex-m0plus','ARMV6M','STM32G030',0x8000,0x20000000,0x2000,32,'SRAM'),
-    Target('STM32F401CC','cortex-m4','ARMV7EM','STM32F401XX',0x40000,0x20000000,0x10000,85,'SRAM'),
-    Target('STM32F401RC','cortex-m4','ARMV7EM','STM32F401XX',0x40000,0x20000000,0x10000,85,'SRAM'),
-    Target('STM32F401RE','cortex-m4','ARMV7EM','STM32F401XX',0x80000,0x20000000,0x18000,85,'SRAM'),
-    Target('STM32F767ZI','cortex-m7','ARMV7EM','STM32F767',0x200000,0x20020000,0x60000,110,'SRAM1 + SRAM2; DTCM excluded'),
-    Target('STM32H743VI','cortex-m7','ARMV7EM','STM32H743',0x200000,0x24000000,0x80000,150,'AXI SRAM; DTCM and D2/D3 excluded'),
+    Target('STM32F401CC','cortex-m4','ARMV7EM','STM32F401XX',0x40000,0x20000000,0x10000,85,'SRAM',hardware_fpu='FPV4_S16'),
+    Target('STM32F401RC','cortex-m4','ARMV7EM','STM32F401XX',0x40000,0x20000000,0x10000,85,'SRAM',hardware_fpu='FPV4_S16'),
+    Target('STM32F401RE','cortex-m4','ARMV7EM','STM32F401XX',0x80000,0x20000000,0x18000,85,'SRAM',hardware_fpu='FPV4_S16'),
+    Target('STM32F767ZI','cortex-m7','ARMV7EM','STM32F767',0x200000,0x20020000,0x60000,110,'SRAM1 + SRAM2; DTCM excluded',hardware_fpu='VFPV3_D16'),
+    Target('STM32H743VI','cortex-m7','ARMV7EM','STM32H743',0x200000,0x24000000,0x80000,150,'AXI SRAM; DTCM and D2/D3 excluded',hardware_fpu='VFPV3_D16'),
 ]}
 
 
@@ -43,3 +44,20 @@ def get_target(name):
         return TARGETS[name.upper()]
     except (KeyError, AttributeError):
         raise ValueError('TARGET001: Unsupported target '+str(name)) from None
+
+
+def select_fpu(target, requested, directives):
+    allowed = {'SOFT', target.hardware_fpu}
+    modes = {'soft': 'SOFT', 'hardware': target.hardware_fpu}
+    selected = None if requested == 'auto' else modes.get(requested)
+    if requested not in ('auto', *modes) or (requested == 'hardware' and selected == 'SOFT'):
+        raise ValueError(f'TARGET003: FPU mode {requested!r} is unavailable on {target.name}')
+    for directive in directives:
+        mode = directive['mode']
+        location = f"{directive['path']}({directive['line']},{directive['column']})"
+        if mode not in allowed:
+            raise ValueError(f'{location}: TARGET003: FPUTYPE {mode} is unavailable on {target.name}')
+        if selected is not None and selected != mode:
+            raise ValueError(f'{location}: TARGET003: Conflicting project-wide FPU modes {selected} and {mode}')
+        selected = mode
+    return selected or target.hardware_fpu

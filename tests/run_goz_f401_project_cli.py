@@ -108,7 +108,7 @@ def full_application():
     images = []
     for profile in ('debug', 'release'):
         out = WORK/profile
-        result = build_cli(manifest, out, '--profile', profile, *LIBRARY_ARGS, *exclusion, *fix)
+        result = build_cli(manifest, out, '--profile', profile, '--fpu', 'soft', *LIBRARY_ARGS, *exclusion, *fix)
         expected, = [item for item in reference if item['profile'] == profile]
         assert result['sha256'] == expected['files']['bin']['sha256']
         assert result['target'] == 'STM32F401RC' and result['legacyProject']['clockHz'] == 84000000

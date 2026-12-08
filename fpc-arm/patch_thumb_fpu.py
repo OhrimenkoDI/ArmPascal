@@ -1,0 +1,77 @@
+"""Correct Thumb-2 floating-point code generation in FPC 3.2.2."""
+from pathlib import Path
+import re
+
+
+ROOT = Path(__file__).resolve().parent
+CONDITION = r'(if \(current_settings\.fputype in \[fpu_vfpv3,fpu_vfpv4,fpu_vfpv3_d16,fpu_fpv4_s16\]\) and\n)( +)'
+GUARD = '((current_settings.fputype<>fpu_fpv4_s16) or (tfloatdef(resultdef).floattype=s32real)) and'
+
+
+def patch_immediates(source):
+    def replace(match):
+        prefix, indent = match.groups()
+        return prefix+indent+GUARD+'\n'+indent
+
+    updated, count = re.subn(CONDITION+r'(?=IsVFPFloatImmediate)', replace, source)
+    if count not in (0, 2) or updated.count(GUARD) != 2:
+        raise ValueError('Unexpected ARM real-constant generation source')
+    return updated
+
+
+def patch_double_moves(source):
+    instructions = {
+        'reg_reg': 'list,fromsize,tosize,reg1,reg2,shuffle',
+        'ref_reg': 'list,fromsize,tosize,ref,reg,shuffle',
+        'reg_ref': 'list,fromsize,tosize,reg,ref,shuffle',
+    }
+    for form, args in instructions.items():
+        name = f'a_loadmm_{form}'
+        header = f'    procedure tthumb2cgarm.{name}('
+        assert source.count(header) == 1
+        body = source.index('\n      begin\n', source.index(header))+len('\n      begin\n')
+        # The Thumb-2 overrides only handle the single-precision subset.
+        # The base implementation has all scalar moves and conversions.
+        guard = ('        if current_settings.fputype=fpu_vfpv3_d16 then\n'
+                 '          begin\n'
+                 f'            inherited {name}({args});\n'
+                 '            exit;\n'
+                 '          end;\n')
+        if not source.startswith(guard, body):
+            source = source[:body]+guard+source[body:]
+    return source
+
+
+def patch_thumb2_fpu(source):
+    source = patch_double_moves(source)
+    start = source.index('    procedure tthumb2cgarm.init_register_allocators;')
+    end = source.index('    procedure tthumb2cgarm.done_register_allocators;', start)
+    original = ('        else if current_settings.fputype in [fpu_fpv4_s16,fpu_vfpv3_d16] then\n'
+                '          rg[R_MMREGISTER]:=trgcpu.create(R_MMREGISTER,R_SUBFD,\n'
+                '              [RS_D0,RS_D1,RS_D2,RS_D3,RS_D4,RS_D5,RS_D6,RS_D7,\n'
+                '               RS_D8,RS_D9,RS_D10,RS_D11,RS_D12,RS_D13,RS_D14,RS_D15\n'
+                '              ],first_mm_imreg,[])')
+    # Thumb-2 saves the old FPA bank but has no prologue/epilogue for D8..D15.
+    # Allocate only caller-saved VFP registers until that support exists.
+    replacement = ('        else if current_settings.fputype in [fpu_fpv4_s16,fpu_vfpv3_d16] then\n'
+                   '          rg[R_MMREGISTER]:=trgcpu.create(R_MMREGISTER,R_SUBFD,\n'
+                   '              [RS_D0,RS_D1,RS_D2,RS_D3,RS_D4,RS_D5,RS_D6,RS_D7],first_mm_imreg,[])')
+    body = source[start:end]
+    if body.count(original)+body.count(replacement) != 1:
+        raise ValueError('Unexpected Thumb-2 VFP register allocation')
+    return source[:start]+body.replace(original, replacement)+source[end:]
+
+
+def main():
+    for file, patch in (('narmcon.pas', patch_immediates), ('cgcpu.pas', patch_thumb2_fpu)):
+        path = ROOT/'source/compiler/arm'/file
+        original = path.read_bytes()
+        newline = b'\r\n' if b'\r\n' in original else b'\n'
+        source = original.decode('ascii').replace('\r\n','\n')
+        updated = patch(source)
+        if updated != source:
+            path.write_bytes(updated.encode('ascii').replace(b'\n', newline))
+
+
+if __name__ == '__main__':
+    main()

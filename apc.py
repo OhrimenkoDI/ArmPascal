@@ -20,7 +20,8 @@ def backend():
 
 
 def build(main, units, output, profile, *, rtl_profile='compact', fixes=(), target=None, defines=(),
-          defines_files=(), include_dirs=(), libraries=(), legacy_cli_scope=False, exclude_units=(), mparm=None):
+          defines_files=(), include_dirs=(), libraries=(), legacy_cli_scope=False, exclude_units=(), mparm=None,
+          fpu='auto'):
     if rtl_profile not in ('compact', 'full'):
         raise ValueError('RTL profile must be compact or full')
     libraries=tuple(libraries)
@@ -51,14 +52,14 @@ def build(main, units, output, profile, *, rtl_profile='compact', fixes=(), targ
             legacy_cli_scope = True
         target = 'STM32G030F6' if target is None else target
         return build_locked(inputs, output, profile, module, rtl_profile, fixes, target, defines, defines_files,
-                            include_dirs, libraries, legacy_cli_scope, project, mparm)
+                            include_dirs, libraries, legacy_cli_scope, project, mparm, fpu)
 
 
 def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, defines, defines_files,
-                 include_dirs, libraries=(), legacy_cli_scope=False, project=None, mparm=None):
+                 include_dirs, libraries=(), legacy_cli_scope=False, project=None, mparm=None, fpu='auto'):
     marker = output/'build-result.json'
     marker.unlink(missing_ok=True)
-    from compat.targets import get_target
+    from compat.targets import get_target, select_fpu
     selected = get_target(target)
     from compat.libraries import resolve_libraries
     library_plan=resolve_libraries(libraries,selected.name)
@@ -84,6 +85,7 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
         flag_files.append({'path':str(file),'sha256':sha(file)})
     resolver=IncludeResolver({p.parent for p in inputs},include_dirs)
     prepared=[preprocess(text,str(source),flags,include_loader=resolver,known_flags=KNOWN_PREDEFINED) for source,text in zip(inputs,source_texts)]
+    fpu = select_fpu(selected, fpu, (directive for _, info in prepared for directive in info.get('fpuDirectives', ())))
     source_texts=[text for text,info in prepared]
     try:
         if legacy_cli_scope:
@@ -141,11 +143,11 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
     for lib in library_plan:
         (generated/(lib.unit+'.pas')).write_bytes(lib.source.read_bytes())
     from compat.rtl import ensure_compact_rtl
-    rtl = ensure_compact_rtl(module, selected.arch) if rtl_profile == 'compact' else ROOT/'fpc-arm/source/rtl/units/arm-embedded'
+    rtl = ensure_compact_rtl(module, selected.arch, fpu) if rtl_profile == 'compact' else ROOT/'fpc-arm/source/rtl/units/arm-embedded'
     cfg = {'root': ROOT, 'name': translated[0][2]['unit'], 'source': translated[0][0],
            'output': output, 'compiler': ROOT/'fpc-arm/source/compiler/ppcrossarm.exe',
            'rtl': rtl, 'board': ROOT/'fpc-arm/board',
-           'unitPaths': [generated, ROOT/'compat/runtime'], 'target':selected.name,
+           'unitPaths': [generated, ROOT/'compat/runtime'], 'target':selected.name, 'fpu':fpu,
            'interruptBindings':interrupt_plan.report()}
     def remap(message):
         def replace(match):
@@ -164,6 +166,7 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
         raise RuntimeError(remap(str(exc))) from exc
     result['runtimeLibraries']=[{'id':lib.id,'unit':lib.unit,'source':str(lib.source),'sha256':sha(generated/(lib.unit+'.pas')),'contract':lib.contract} for lib in library_plan]
     result['rtlProfile'] = rtl_profile
+    result['fpu'] = fpu
     result['target'] = selected.name
     result['sourceFixes'] = applied_fixes
     if legacy_cli_scope:
@@ -198,6 +201,8 @@ def main(argv=None):
                              help='Expose the public interfaces of listed --unit sources in the main program')
     compile_cmd.add_argument('--output', type=Path, default=ROOT/'build/compat')
     compile_cmd.add_argument('--profile', choices=['debug', 'release'], default='debug')
+    compile_cmd.add_argument('--fpu', choices=('auto','soft','hardware'), default='auto',
+                             help='Floating-point mode for the project (default: target hardware when available)')
     from compat.targets import TARGETS
     compile_cmd.add_argument('--target', choices=list(TARGETS),
                              help='Override the target declared by the project; default for a source is STM32G030F6')
@@ -214,6 +219,8 @@ def main(argv=None):
     mparm_cmd = commands.add_parser('mparm', help='Build using legacy mPARM arguments after --')
     mparm_cmd.add_argument('--output', type=Path, default=ROOT/'build/compat')
     mparm_cmd.add_argument('--profile', choices=('debug', 'release'))
+    mparm_cmd.add_argument('--fpu', choices=('auto','soft','hardware'), default='auto',
+                           help='Floating-point mode for the project (default: target hardware when available)')
     mparm_cmd.add_argument('--library', choices=LIBRARY_IDS, action='append', default=[])
     mparm_cmd.add_argument('--exclude-unit', action='append', default=[])
     mparm_cmd.add_argument('--fix', choices=FIX_NAMES, action='append', default=[])
@@ -243,14 +250,16 @@ def main(argv=None):
                                                              info['vendorLibrariesReplaced']), file=sys.stderr)
             profile = args.profile or ('debug' if '-DBG' in info['translatedFlags'] else 'release')
             result = build(project, [], args.output, profile, fixes=args.fix, include_dirs=include_dirs,
-                           defines_files=plds, libraries=args.library, exclude_units=args.exclude_unit, mparm=info)
+                           defines_files=plds, libraries=args.library, exclude_units=args.exclude_unit, mparm=info,
+                           fpu=args.fpu)
             if '-MSF' not in info['translatedFlags']:
                 print(json.dumps(result, indent=2))
         else:
             result = build(args.source, args.unit, args.output, args.profile,
                            rtl_profile=args.rtl_profile, fixes=args.fix, target=args.target,
                            defines=args.define, defines_files=args.defines_file, include_dirs=args.include_dir,
-                           libraries=args.library, legacy_cli_scope=args.legacy_cli_scope, exclude_units=args.exclude_unit)
+                           libraries=args.library, legacy_cli_scope=args.legacy_cli_scope, exclude_units=args.exclude_unit,
+                           fpu=args.fpu)
             print(json.dumps(result, indent=2))
     except (ValueError, RuntimeError, OSError) as exc:
         print(str(exc), file=sys.stderr)

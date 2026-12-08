@@ -1,4 +1,5 @@
 """Core-only F401/F767/H743 builds. No flash, PLL, DMA, cache or IRQ driver setup."""
+from dataclasses import replace
 import hashlib
 import json
 from pathlib import Path
@@ -9,6 +10,22 @@ from .targets import get_target
 
 
 def board_sources(target):
+    fpu_start = ''
+    if target.fpu != 'SOFT':
+        fpu_start = '''  ldr r0, =0xe000ed88
+  ldr r1, [r0]
+  orr r1, r1, #0x00f00000
+  str r1, [r0]
+  dsb
+  isb
+  ldr r0, =0xe000ef34
+  ldr r1, [r0]
+  orr r1, r1, #0x80000000
+  bic r1, r1, #0x40000000
+  str r1, [r0]
+  dsb
+  isb
+'''
     startup = f'''.syntax unified
 .cpu {target.cpu}
 .thumb
@@ -56,7 +73,7 @@ _START:
   str r1, [r0]
   dsb
   isb
-  cpsie i
+{fpu_start}  cpsie i
   bl PASCALMAIN
   b _haltproc
 .size _START, .-_START
@@ -110,6 +127,7 @@ def validate_image(target, data, symbols):
 
 def build(cfg, profile, backend):
     target = get_target(cfg['target'])
+    target = replace(target,fpu=cfg.get('fpu',target.fpu))
     if cfg.get('interruptBindings'):
         from .interrupts import TARGETS as IRQ_TARGETS
         if target.name not in IRQ_TARGETS:
@@ -178,7 +196,8 @@ def build(cfg, profile, backend):
               'elf':str(out/(name+'.elf')),'flashBytes':len(data),
               'staticRamBytes':symbols['_bss_end']-target.ram_base,
               'sha256':hashlib.sha256(data).hexdigest(),'scope':'core-only build; not peripheral validation',
-              'hardwareTested':False,'abi':'soft-float; no FPU initialization',
+              'hardwareTested':False,
+              'abi':'soft-float; no FPU initialization' if target.fpu=='SOFT' else 'core-register float arguments; hardware FPU initialized',
               'interruptBindings':bindings}
     marker.write_text(json.dumps(result,indent=2)+'\n')
     print(f"BUILD OK: {name}; {target.name}; Flash {len(data)}/{target.flash_bytes}; RAM {result['staticRamBytes']}/{target.ram_bytes}; {profile}")

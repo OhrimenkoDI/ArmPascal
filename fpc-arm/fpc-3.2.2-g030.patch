@@ -39,7 +39,7 @@ index bbb50a32..3031f071 100644
                        MatchInstruction(hp1, A_AND, [C_None], [PF_None]) and
                        (taicpu(hp1).ops=3) and
 diff --git a/compiler/arm/cgcpu.pas b/compiler/arm/cgcpu.pas
-index 48d4cd94..2fb1000d 100644
+index 48d4cd94..a7458fd3 100644
 --- a/compiler/arm/cgcpu.pas
 +++ b/compiler/arm/cgcpu.pas
 @@ -1281,18 +1281,11 @@ unit cgcpu;
@@ -143,6 +143,52 @@ index 48d4cd94..2fb1000d 100644
  
              if (current_procinfo.framepointer=NR_STACK_POINTER_REG) or
                 (target_info.system in systems_darwin) then
+@@ -4239,9 +4227,7 @@ unit cgcpu;
+               ],first_mm_imreg,[])
+         else if current_settings.fputype in [fpu_fpv4_s16,fpu_vfpv3_d16] then
+           rg[R_MMREGISTER]:=trgcpu.create(R_MMREGISTER,R_SUBFD,
+-              [RS_D0,RS_D1,RS_D2,RS_D3,RS_D4,RS_D5,RS_D6,RS_D7,
+-               RS_D8,RS_D9,RS_D10,RS_D11,RS_D12,RS_D13,RS_D14,RS_D15
+-              ],first_mm_imreg,[])
++              [RS_D0,RS_D1,RS_D2,RS_D3,RS_D4,RS_D5,RS_D6,RS_D7],first_mm_imreg,[])
+         else
+           rg[R_MMREGISTER]:=trgcpu.create(R_MMREGISTER,R_SUBNONE,
+               [RS_S0,RS_S1,RS_R2,RS_R3,RS_R4,RS_S31],first_mm_imreg,[]);
+@@ -5133,6 +5119,11 @@ unit cgcpu;
+       var
+         instr: taicpu;
+       begin
++        if current_settings.fputype=fpu_vfpv3_d16 then
++          begin
++            inherited a_loadmm_reg_reg(list,fromsize,tosize,reg1,reg2,shuffle);
++            exit;
++          end;
+         if (fromsize=OS_F32) and
+           (tosize=OS_F32) then
+           begin
+@@ -5158,12 +5149,22 @@ unit cgcpu;
+ 
+     procedure tthumb2cgarm.a_loadmm_ref_reg(list: TAsmList; fromsize, tosize: tcgsize; const ref: treference; reg: tregister; shuffle: pmmshuffle);
+       begin
++        if current_settings.fputype=fpu_vfpv3_d16 then
++          begin
++            inherited a_loadmm_ref_reg(list,fromsize,tosize,ref,reg,shuffle);
++            exit;
++          end;
+         handle_load_store(list,A_VLDR,PF_None,reg,ref);
+       end;
+ 
+ 
+     procedure tthumb2cgarm.a_loadmm_reg_ref(list: TAsmList; fromsize, tosize: tcgsize; reg: tregister; const ref: treference; shuffle: pmmshuffle);
+       begin
++        if current_settings.fputype=fpu_vfpv3_d16 then
++          begin
++            inherited a_loadmm_reg_ref(list,fromsize,tosize,reg,ref,shuffle);
++            exit;
++          end;
+         handle_load_store(list,A_VSTR,PF_None,reg,ref);
+         maybe_check_for_fpu_exception(list);
+       end;
 diff --git a/compiler/arm/cpuinfo.pas b/compiler/arm/cpuinfo.pas
 index 467655fb..1075571b 100644
 --- a/compiler/arm/cpuinfo.pas
@@ -215,6 +261,26 @@ index 4474dec2..a75a5d3f 100644
            result:=stackframesize
          else
            begin
+diff --git a/compiler/arm/narmcon.pas b/compiler/arm/narmcon.pas
+index 31843142..9e75e4cb 100644
+--- a/compiler/arm/narmcon.pas
++++ b/compiler/arm/narmcon.pas
+@@ -55,6 +55,7 @@ interface
+       begin
+         result:=nil;
+         if (current_settings.fputype in [fpu_vfpv3,fpu_vfpv4,fpu_vfpv3_d16,fpu_fpv4_s16]) and
++           ((current_settings.fputype<>fpu_fpv4_s16) or (tfloatdef(resultdef).floattype=s32real)) and
+            IsVFPFloatImmediate(tfloatdef(resultdef).floattype,value_real) then
+            expectloc:=LOC_MMREGISTER
+          else
+@@ -76,6 +77,7 @@ interface
+ 
+       begin
+         if (current_settings.fputype in [fpu_vfpv3,fpu_vfpv4,fpu_vfpv3_d16,fpu_fpv4_s16]) and
++          ((current_settings.fputype<>fpu_fpv4_s16) or (tfloatdef(resultdef).floattype=s32real)) and
+           IsVFPFloatImmediate(tfloatdef(resultdef).floattype,value_real) then
+           begin
+             location_reset(location,LOC_MMREGISTER,def_cgsize(resultdef));
 diff --git a/compiler/hlcgobj.pas b/compiler/hlcgobj.pas
 index e4ca5bcb..b2cbf775 100644
 --- a/compiler/hlcgobj.pas

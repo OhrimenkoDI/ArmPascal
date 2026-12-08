@@ -1,0 +1,144 @@
+{
+  "status": "passed",
+  "probeSerial": "37FF71064E57343649991E43",
+  "port": "COM8",
+  "baud": 250000,
+  "request": "24 52 3c 00 00 00",
+  "armReply": "24 52 3e 0c 00 00 00 00 00 00 00 00 00 00 00 00 00 0c",
+  "referenceReplyBefore": "24 52 3e 0c 00 00 00 00 00 00 00 00 00 00 00 00 00 0c",
+  "referenceReplyAfter": "24 52 3e 0c 00 00 00 00 00 00 00 00 00 00 00 00 00 0c 24 52 3e 0c 00 00 00 00 00 00 00 00 00 00 00 00 00 0c",
+  "fpu": "FPV4_S16",
+  "project": {
+    "path": "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\F401.mppar",
+    "sha256": "d70025bd69f1e1d5770723952a337b45b4b9530a11a669be68568c9129f021eb",
+    "device": "STM32F401RC",
+    "clockHz": 84000000,
+    "sources": [
+      "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\F401.mpas",
+      "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\Dev1585.mpas",
+      "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTimer401.mpas",
+      "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uHX711.mpas",
+      "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uADXL345401.mpas",
+      "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uADXL345Soft.mpas",
+      "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas",
+      "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim1Ext.mpas",
+      "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTiming.mpas",
+      "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uUSART1DMA2p401.mpas"
+    ],
+    "excludedUnits": [],
+    "legacyLibraries": [
+      "Button",
+      "UART",
+      "String",
+      "Conversions",
+      "Trigon",
+      "I2C"
+    ],
+    "searchPaths": [],
+    "missingSearchPaths": [
+      "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\2024-ODI\\00-\u041c\u043e\u0442\u043e\u0440\\00-\u0420\u0435\u0432\u0435\u0440\u0441\u0418\u043d\u0436\u0438\u043d\u0438\u0440\u0438\u043d\u0433",
+      "C:\\Project\\2026-STM\\ArmPascal\\2021-ODI\\2021-STM\\03-GOZ\\GOZ-G2T\\Timer"
+    ],
+    "additionalSources": []
+  },
+  "loadAddress": 536870912,
+  "memoryMode": "SRAM link and execution",
+  "imageSha256": "b16655457ac8949060a210b49717a90f4a74a35b4b5a34a0be77669e67028ed1",
+  "imageBytes": 35065,
+  "samples": [
+    {
+      "axesXYZVibration": [
+        29,
+        194,
+        184,
+        174
+      ],
+      "cfsr": 0,
+      "hfsr": 0,
+      "vtor": 536870912,
+      "rccCfgr": 4106,
+      "usart1Brr": 336,
+      "tim3Ccr": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "cpacr": 15728640,
+      "fpccr": 2147483648
+    },
+    {
+      "axesXYZVibration": [
+        29,
+        192,
+        181,
+        6
+      ],
+      "cfsr": 0,
+      "hfsr": 0,
+      "vtor": 536870912,
+      "rccCfgr": 4106,
+      "usart1Brr": 336,
+      "tim3Ccr": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "cpacr": 15728640,
+      "fpccr": 2147483648
+    },
+    {
+      "axesXYZVibration": [
+        21,
+        186,
+        182,
+        5
+      ],
+      "cfsr": 0,
+      "hfsr": 0,
+      "vtor": 536870912,
+      "rccCfgr": 4106,
+      "usart1Brr": 336,
+      "tim3Ccr": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "cpacr": 15728640,
+      "fpccr": 2147483648
+    },
+    {
+      "axesXYZVibration": [
+        26,
+        187,
+        180,
+        6
+      ],
+      "cfsr": 0,
+      "hfsr": 0,
+      "vtor": 536870912,
+      "rccCfgr": 4106,
+      "usart1Brr": 336,
+      "tim3Ccr": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "cpacr": 15728640,
+      "fpccr": 2147483648
+    }
+  ],
+  "normLSB": [
+    268.95,
+    265.45,
+    261.08,
+    260.85
+  ],
+  "flashWritten": false,
+  "flashVerifiedBeforeAndAfter": true,
+  "flashSha256": "1fd75bb3b2ce68774fae8cbf7ac4ac6f6ad67738ff0ad5008e16d98b84803d42",
+  "logs": "build/goz-f401-bench/20261208T111344Z/full"
+}

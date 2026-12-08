@@ -48,7 +48,7 @@ end.
         for target in TARGETS.values():
             row=report['targets'][target.name]={}
             for profile in ('debug','release'):
-                out=WORK/target.name/profile;built=apc.build(entry,[],out,profile,target=target.name)
+                out=WORK/target.name/profile;built=apc.build(entry,[],out,profile,target=target.name,fpu='soft')
                 values,stats=observe(out,entry.stem,21,MARKER,target)
                 assert values==expected,(target.name,profile,values,expected)
                 offset=0 if target.cpu=='cortex-m0plus' else 6

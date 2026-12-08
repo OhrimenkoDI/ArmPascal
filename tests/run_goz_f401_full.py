@@ -94,9 +94,9 @@ def startup_calls(disassembly):
     return [calls[index] for index in (timer, uart, transmit)]
 
 
-def full_application(profile):
-    out = WORK/profile
-    result = cli.build_cli(goz.SNAPSHOT/'F401.mppar', out, '--profile', profile, *build_options())
+def full_application(profile, *, fpu='auto', work=None):
+    out = (WORK if work is None else work)/profile
+    result = cli.build_cli(goz.SNAPSHOT/'F401.mppar', out, '--profile', profile, '--fpu', fpu, *build_options())
     project = result['legacyProject']
     assert result['target'] == TARGET.name and project['clockHz'] == 84000000
     assert len(project['sources']) == 10 and project['excludedUnits'] == []
@@ -111,7 +111,7 @@ def full_application(profile):
     reference = json.loads((ROOT/'reports/goz-f401-adxl-init.json').read_bytes())['images']
     expected, = [item for item in reference if item['profile'] == profile]
     assert replay == expected['emulatorStartup']
-    return {'profile': profile, 'image': image.relative_to(ROOT).as_posix(), 'binSha256': result['sha256'],
+    return {'profile': profile, 'fpu': result['fpu'], 'image': image.relative_to(ROOT).as_posix(), 'binSha256': result['sha256'],
             'disasmSha256': sha(disassembly), 'flashBytes': result['flashBytes'],
             'staticRamBytes': result['staticRamBytes'], 'project': project, 'sourceFixes': result['sourceFixes'],
             'clockStartup': clock.startup_checks(data, TARGET, symbols), 'startupCalls': startup_calls(disassembly),

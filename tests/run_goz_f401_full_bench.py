@@ -61,7 +61,7 @@ def openocd(folder, label, sn, commands):
     return log
 
 
-def snapshot(folder, sn, symbols, index, verify=None):
+def snapshot(folder, sn, symbols, index, verify=None, *, fpu='SOFT'):
     axes = [symbols[f'U_$UADXL345SOFT_$$_ACC{axis}'] for axis in ('X', 'Y', 'Z', 'VIB')]
     raw_axes = ' '.join(f'[mrh {address:#x}]' for address in axes)
     capture = [
@@ -70,6 +70,7 @@ def snapshot(folder, sn, symbols, index, verify=None):
         f'echo [format "APC_AXES %04x %04x %04x %04x" {raw_axes}]',
         'echo [format "APC_STATE %08x %08x %08x %08x %08x" [mrw 0xE000ED28] '
         '[mrw 0xE000ED2C] [mrw 0xE000ED08] [mrw 0x40023808] [mrw 0x40011008]]',
+        'echo [format "APC_FPU %08x %08x" [mrw 0xE000ED88] [mrw 0xE000EF34]]',
         'echo [format "APC_CCR %d %d %d %d" [mrw 0x40000434] [mrw 0x40000438] '
         '[mrw 0x4000043C] [mrw 0x40000440]]',
     ]
@@ -77,15 +78,19 @@ def snapshot(folder, sn, symbols, index, verify=None):
     match = re.search(r'APC_AXES ([0-9a-f]{4}(?: [0-9a-f]{4}){3})', log, re.I)
     state = re.search(r'APC_STATE ([0-9a-f]{8}(?: [0-9a-f]{8}){4})', log, re.I)
     pwm = re.search(r'APC_CCR (\d+(?: \d+){3})', log)
-    assert match and state and pwm, log
+    active_fpu = re.search(r'APC_FPU ([0-9a-f]{8}) ([0-9a-f]{8})', log, re.I)
+    assert match and state and pwm and active_fpu, log
     cfsr, hfsr, vtor, cfgr, brr = [int(value, 16) for value in state[1].split()]
     values = [int(value, 16) for value in match[1].split()]
     axes = list(struct.unpack('<4h', struct.pack('<4H', *values)))
     assert cfsr == hfsr == 0 and vtor == 0x20000000, (cfsr, hfsr, vtor)
     assert cfgr & 0xFCFF == 0x100A and brr == 336, (cfgr, brr)
     assert pwm[1] == '0 0 0 0', pwm[1]
+    cpacr, fpccr = [int(value, 16) for value in active_fpu.groups()]
+    if fpu != 'SOFT':
+        assert cpacr & 0x00F00000 == 0x00F00000 and fpccr & 0xC0000000 == 0x80000000
     return {'axesXYZVibration': axes, 'cfsr': cfsr, 'hfsr': hfsr, 'vtor': vtor,
-            'rccCfgr': cfgr, 'usart1Brr': brr, 'tim3Ccr': [0]*4}
+            'rccCfgr': cfgr, 'usart1Brr': brr, 'tim3Ccr': [0]*4, 'cpacr': cpacr, 'fpccr': fpccr}
 
 
 def main():
@@ -116,7 +121,7 @@ def main():
         port.port = args.port
         port.dtr = port.rts = False
         port.open()
-        native_before = exchange(port)
+        reference_before = exchange(port)
         try:
             openocd(folder, 'start', args.probe_serial, [
                 verify, 'reset halt',
@@ -129,23 +134,26 @@ def main():
             samples = []
             for index in range(4):
                 time.sleep(0.1)
-                samples.append(snapshot(folder, args.probe_serial, symbols, index, verify if index == 3 else None))
+                samples.append(snapshot(folder, args.probe_serial, symbols, index,
+                                        verify if index == 3 else None, fpu=result['fpu']))
             response = exchange(port)
         finally:
             with patch.object(cube, 'SERIAL', args.probe_serial):
                 restore(folder)
-        native_after = exchange(port)
+        reference_after = exchange(port)
     norms = [round(math.hypot(*row['axesXYZVibration'][:3]), 2) for row in samples]
     assert all(128 < norm < 384 for norm in norms), samples
     assert len({tuple(row['axesXYZVibration'][:3]) for row in samples}) > 1, samples
     report = {'status': 'passed', 'probeSerial': args.probe_serial, 'port': args.port, 'baud': BAUD,
               'request': REQUEST.hex(' '), 'armReply': response.hex(' '),
-              'nativeReplyBefore': native_before.hex(' '), 'nativeReplyAfter': native_after.hex(' '),
+              'referenceReplyBefore': reference_before.hex(' '), 'referenceReplyAfter': reference_after.hex(' '),
+              'fpu': result['fpu'],
               'project': project, 'loadAddress': 0x20000000, 'memoryMode': 'SRAM link and execution',
               'imageSha256': ram.sha(image), 'imageBytes': len(data), 'samples': samples, 'normLSB': norms,
               'flashWritten': False, 'flashVerifiedBeforeAndAfter': True, 'flashSha256': ram.sha(backup),
               'logs': folder.relative_to(full.ROOT).as_posix()}
-    (full.ROOT/'reports/goz-f401-full-bench.json').write_text(json.dumps(report, indent=2)+'\n', encoding='utf-8')
+    name = 'goz-f401-full-bench.json' if result['fpu']=='SOFT' else 'goz-f401-fpu-bench.json'
+    (full.ROOT/'reports'/name).write_text(json.dumps(report, indent=2)+'\n', encoding='utf-8')
     print(json.dumps({key: value for key, value in report.items() if key != 'project'}, indent=2))
 
 
