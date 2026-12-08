@@ -5,7 +5,7 @@ from .callback_project import Module
 from .scoped_aliases import declared_names
 
 ROOT=Path(__file__).resolve().parents[1]
-LIBRARY_IDS=('gpio-f401','nvic-f401','systick-f401','serial-reads-f401','dma-config-f401','dma-buffers-f401','uart1-f401','timer-input-f401','dma1-flags-f401','tim3-pins-f401','tim3-registers-f401','dma1-config-f401')
+LIBRARY_IDS=('gpio-f401','nvic-f401','systick-f401','serial-reads-f401','dma-config-f401','dma-buffers-f401','uart1-f401','timer-input-f401','dma1-flags-f401','tim3-pins-f401','tim3-registers-f401','dma1-config-f401','dma1-buffers-f401')
 
 
 @dataclass(frozen=True)
@@ -26,6 +26,13 @@ def resolve_libraries(ids=(),target=None):
         seen.add(name)
         if target not in ('STM32F401CC','STM32F401RC','STM32F401RE'):
             raise ValueError('LIB001: '+name+' requires an explicit STM32F401CC/RC/RE target')
+        if name=='dma1-buffers-f401':
+            from .dma1_buffers import OWNED
+            if 'dma1-config-f401' not in ids:
+                raise ValueError('LIB001: dma1-buffers-f401 requires dma1-config-f401')
+            result.append(RuntimeLibrary(name,'MikroDMA1BuffersF401',ROOT/'libraries/stm32/MikroDMA1BuffersF401.pas',frozenset(OWNED),
+                'Paired M0AR/NDTR for static zero-based Word arrays and disabled DMA1 streams'))
+            continue
         if name=='dma1-config-f401':
             from .dma1_config import OWNED
             result.append(RuntimeLibrary(name,'MikroDMA1ConfigF401',ROOT/'libraries/stm32/MikroDMA1ConfigF401.pas',frozenset(OWNED),
