@@ -1,0 +1,77 @@
+{
+  "status": "passed",
+  "hardwareTested": true,
+  "compilerSha256": "c9eb701dbec207f0748c0e740020af88e4a364b49dffafea0d1aaf1e17ef7db0",
+  "sourceSha256": "91e007e456451311975ef8af7d750485654035a235b18ce477cfd40863fb6fbe",
+  "imageSha256": "863349ac558bcbe35051df9c454aaa8ed4fb87b35a27dfcbfe1dd91d4923ea6b",
+  "disassemblySha256": "bc9eb39dd6385c78b7a9769ac7225d66b0fecb118187f6c8d7334d4689d6a118",
+  "payloadBytes": 130,
+  "emulatorMatched": true,
+  "logs": "build/f401-dma-copy-cycles/20261208T224821Z",
+  "identity": {
+    "deviceIdRegister": 91171,
+    "flashKiB": 256,
+    "package": "not determined"
+  },
+  "hardware": {
+    "probeSerial": "37FF71064E573436A69C1B43",
+    "loadAddress": 536870912,
+    "entry": 536872065,
+    "imageSha256": "863349ac558bcbe35051df9c454aaa8ed4fb87b35a27dfcbfe1dd91d4923ea6b",
+    "resultSha256": "b54f54223ca7ac8df116f7eedd89bb524eaac14c7aaccc581e0011f8daa20af8",
+    "openocdSha256": "1bd69b7a3fd93da15ae4de96a91eea8ff9b125dfd67fa8ed0e512c47cf3167fb",
+    "logSha256": "572040e41c1d6906360e739cdad5c887e5f4320dcf560b3b78e62e773c49d82a",
+    "scriptSha256": "47dc664c7fa18fba718d1c2074e344a65b8af9df5acb18d868d7a96850d5399d",
+    "resultReadbackCrossToolMatched": true,
+    "runMode": "RAM-only load, software reset/halt, 100 ms run, halted for readout",
+    "flashWritten": false,
+    "hardwareTested": true,
+    "flashReadback": {
+      "reader": "CubeProgrammer; two matching reads per snapshot",
+      "bytes": 262144,
+      "beforeSha256": "bb222a1408eae451e270f32acae1732b2b38820223523f49d82a854a35bc4464",
+      "afterSha256": "bb222a1408eae451e270f32acae1732b2b38820223523f49d82a854a35bc4464",
+      "unchanged": true
+    }
+  },
+  "cfsr": 0,
+  "hfsr": 0,
+  "cycles": {
+    "byteCopy": [
+      1324,
+      1324,
+      1324,
+      1324,
+      1324
+    ],
+    "unalignedMove": [
+      1092,
+      1092,
+      1092,
+      1092,
+      1092
+    ],
+    "alignedMove": [
+      450,
+      450,
+      450,
+      450,
+      450
+    ]
+  },
+  "medianCycles": {
+    "byteCopy": 1324,
+    "unalignedMove": 1092,
+    "alignedMove": 450
+  },
+  "afterResetUsb": {
+    "port": "COM20",
+    "hwid": "USB VID:PID=2DBC:0402 SER= LOCATION=1-13",
+    "replies": {
+      "help": "servo 1000..2000 | servo get | servo off",
+      "servo get": "SERVO CH1=1150 us"
+    }
+  },
+  "sourceAddress": 536903764,
+  "destinationAddress": 536903900
+}
