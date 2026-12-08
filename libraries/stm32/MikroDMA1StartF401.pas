@@ -19,7 +19,6 @@ const
   CCMask = $1E00;
   CCR1 = $40000434;
   StreamOrder: array[0..3] of Byte = (4, 5, 7, 2);
-  StreamAliasStride = $18 * 8;
   StreamConfig = $0A002D40;  { Channel 5, circular incrementing halfwords to peripheral. }
   Stream4HalfTransfer = $08;
   LowErrors = $0D shl 16;
@@ -32,8 +31,6 @@ var
   DMA1StatusHigh: LongWord absolute $40026004;
   DMA1ClearLow: LongWord absolute $40026008;
   DMA1ClearHigh: LongWord absolute $4002600C;
-  { The first element is S0CR.EN in the peripheral bit-band alias range. }
-  DMA1Aliases: array[0..7*StreamAliasStride] of LongWord absolute $424C0200;
 
 procedure CompleteDMA1Start; assembler; nostackframe;
 asm
@@ -76,7 +73,7 @@ begin
   DMA1ClearHigh := HighFlags;
   CompleteDMA1Start;
   for Index := 0 to 3 do
-    DMA1Aliases[StreamOrder[Index]*StreamAliasStride] := 1;
+    APCDMA1BitAliases[StreamOrder[Index]*APCDMA1AliasStride] := 1;
   CompleteDMA1Start;
   APCTIM3Registers[TIM3DIER] := Requests;
   CompleteDMA1Start;

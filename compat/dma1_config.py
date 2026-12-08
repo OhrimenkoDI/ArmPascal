@@ -15,6 +15,7 @@ BITS = {f'{name}_{register}_bit': (stream, bit) for register, stream in CONTROL.
 CLOCK = 'dma1en_bit'
 HELPERS = {'apcenabledma1clock', 'apczerodma1stream', 'apcstopdma1stream',
            'apcstopdma1streamat', 'apcdma1streams', 'tdma1streamregisters',
+           'apcdma1bitaliases', 'apcdma1aliasstride',
            'apcwritedma1configbit', 'apcwritedma1configbits', 'apcdma1setdirectmode',
            'apcdma1bindtimer3peripheral', 'apcreaddma1streamenable'}
 OWNED = {CLOCK} | set(CONTROL) | set(FIFO) | set(PERIPHERAL) | set(BITS) | HELPERS

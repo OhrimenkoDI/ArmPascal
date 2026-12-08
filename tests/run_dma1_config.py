@@ -1,4 +1,5 @@
 """Check real GozStend DMA1 statements against Defs, CMSIS and a modeled MMIO bus."""
+import argparse
 from datetime import datetime, timezone
 import json
 from pathlib import Path
@@ -155,8 +156,16 @@ def native_check(report, source, statements, registers, bits):
 
 
 def arm_check(report, source, statements, registers, bits):
-    traces = {'disabled': trace(statements, registers, bits), 'draining': trace(statements, registers, bits, delay=3),
-              'timeout': trace(statements, registers, bits, timeout=True)}
+    disabled = trace(statements, registers, bits)
+    control = registers['DMA1_S4CR']
+    alias = config.alias(control, 27)
+    check = next(index-1 for index, event in enumerate(disabled) if event[:3] == ('write', alias, 4))
+    assert disabled[check][:3] == ('read', control, 4)
+    becomes_active = [*disabled[:check], ('read', control, 4, disabled[check][3] | 1)]
+    traces = {'disabled': disabled, 'draining': trace(statements, registers, bits, delay=3),
+              'timeout': trace(statements, registers, bits, timeout=True),
+              'active-during-config': becomes_active}
+    failures = {'timeout', 'active-during-config'}
     report['expectedTraces'] = traces
     for name in ('STM32F401CC', 'STM32F401RC', 'STM32F401RE'):
         for profile in ('debug', 'release'):
@@ -165,13 +174,13 @@ def arm_check(report, source, statements, registers, bits):
             assert sha(out/(NAME+'.bin')) == built['sha256']
             checks = []
             for case, events in traces.items():
-                outcome = config.observe(out, TARGETS[name], events, image_name=NAME, halt=(case == 'timeout'))
+                outcome = config.observe(out, TARGETS[name], events, image_name=NAME, halt=case in failures)
                 if outcome is None:
-                    assert case == 'timeout'
+                    assert case in failures
                     checks.append({'case': case, 'halted': True})
                 else:
                     values, execution = outcome
-                    assert values == [0] and case != 'timeout'
+                    assert values == [0] and case not in failures
                     checks.append({'case': case, 'execution': execution})
             report['images'].append({'target': name, 'profile': profile, 'imageSha256': built['sha256'],
                                      'disasmSha256': sha(out/(NAME+'.disasm.txt')), 'staticRamBytes': built['staticRamBytes'],
@@ -181,7 +190,8 @@ def arm_check(report, source, statements, registers, bits):
 def negative(report):
     for name, body in [('clock-off', 'DMA1EN_bit:=0;'), ('full-cr', 'DMA1_S4CR:=1;'), ('fifo-config', 'DMA1_S4FCR:=1;'),
                        ('wrong-peripheral', 'DMA1_S4PAR:=@USART1_DR;'), ('dynamic-bit', 'HTIE_DMA1_S4CR_bit:=X;'),
-                       ('direct-stream-storage', 'APCDMA1Streams[4].NDTR:=1;')]:
+                       ('direct-stream-storage', 'APCDMA1Streams[4].NDTR:=1;'),
+                       ('direct-alias-storage', 'APCDMA1BitAliases[0]:=1;')]:
         path = config.write(WORK/'negative'/f'{name}.mpas', f'program Negative;var X:DWord;begin {body} end.\n')
         try:
             apc.build(path, [], WORK/'negative-out'/name, 'debug', target='STM32F401RC', libraries=LIBRARIES)
@@ -193,6 +203,13 @@ def negative(report):
 
 
 def main():
+    global WORK
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output', type=Path, default=WORK)
+    parser.add_argument('--report', type=Path, default=ROOT/'reports/dma1-config-validation.json')
+    parser.add_argument('--probes-only', action='store_true', help='Run native and ARM probes without the archived import attempt')
+    args = parser.parse_args()
+    WORK = args.output.resolve()
     source, statements = build_input()
     tracked = [Path(__file__), ROOT/'tests/run_dma_config.py', ROOT/'tests/audit_f401_serial_requirements.py',
                ROOT/'tests/investigate_native_uart1.py', ROOT/'tests/run_serial_reads.py', ROOT/'apc.py',
@@ -206,17 +223,18 @@ def main():
         native_check(report, source, statements, registers, bits)
         arm_check(report, source, statements, registers, bits)
         negative(report)
-        with patch.object(serial, 'WORK', WORK/'project-attempt'):
-            serial.project_attempt(report, extra_libraries=[config.LIBRARY, 'dma-buffers-f401', 'uart1-f401',
-                                    'timer-input-f401', 'dma1-flags-f401', 'tim3-pins-f401', *LIBRARIES],
-                                   expected=(None, 274, 'Identifier not found "DMA1_S4M0AR"'))
-        assert 'uTim3DMA401.mpas(274,3)' in report['projectAttempt']['diagnostic']
+        if not args.probes_only:
+            with patch.object(serial, 'WORK', WORK/'project-attempt'):
+                serial.project_attempt(report, extra_libraries=[config.LIBRARY, 'dma-buffers-f401', 'uart1-f401',
+                                        'timer-input-f401', 'dma1-flags-f401', 'tim3-pins-f401', *LIBRARIES],
+                                       expected=(None, 274, 'Identifier not found "DMA1_S4M0AR"'))
+            assert 'uTim3DMA401.mpas(274,3)' in report['projectAttempt']['diagnostic']
         report['status'] = 'passed'
     except Exception as exc:
         report.update(status='failed', failure=str(exc))
         raise
     finally:
-        (ROOT/'reports/dma1-config-validation.json').write_bytes((json.dumps(report, indent=2)+'\n').encode())
+        args.report.write_bytes((json.dumps(report, indent=2)+'\n').encode())
     print(len(report['images']), 'images passed', len(report['negative']), 'frontend rejections')
 
 

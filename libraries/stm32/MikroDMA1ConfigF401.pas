@@ -11,9 +11,13 @@ type
     CR, NDTR, PAR, M0AR, M1AR, FCR: LongWord;
   end;
 
+const
+  APCDMA1AliasStride = SizeOf(TDMA1StreamRegisters) * 8;
+
 var
   { Numeric absolute references preserve volatile accesses in the pinned compiler. }
   APCDMA1Streams: array[0..7] of TDMA1StreamRegisters absolute $40026010;
+  APCDMA1BitAliases: array[0..7*APCDMA1AliasStride+31] of LongWord absolute $424C0200;
 
 procedure APCEnableDMA1Clock;
 procedure APCZeroDMA1Stream(Stream: LongWord);
@@ -29,6 +33,7 @@ implementation
 
 const
   DisablePollLimit = 256;
+  ConfigWritableBits = $0E007DC8; { HTIE, DIR, CIRC, MINC, PSIZE/MSIZE and CHSEL. }
 
 function LoadRegister(Address: LongWord): LongWord; assembler; nostackframe;
 asm
@@ -50,13 +55,19 @@ begin
   StoreRegister($42000000 + (Address-$40000000)*32 + 4*BitIndex, Value);
 end;
 
-function ControlAddress(Stream: LongWord): LongWord;
+procedure CheckStreamIndex(Stream: LongWord); inline;
 begin
   case Stream of
-    2, 4, 5, 7: Result := PtrUInt(@APCDMA1Streams[Stream].CR);
+    2, 4, 5, 7: ;
   else
     Halt(215);
   end;
+end;
+
+function ControlAddress(Stream: LongWord): LongWord;
+begin
+  CheckStreamIndex(Stream);
+  Result := PtrUInt(@APCDMA1Streams[Stream].CR);
 end;
 
 function DisabledControlAddress(Stream: LongWord): LongWord;
@@ -99,26 +110,36 @@ begin
   StoreRegister(Address, 0);
 end;
 
+procedure CheckConfigBit(BitIndex: LongWord); inline;
+begin
+  if (BitIndex > 31) or (ConfigWritableBits and (LongWord(1) shl BitIndex) = 0) then Halt(215);
+end;
+
 procedure APCWriteDMA1ConfigBit(Stream, BitIndex, Value: LongWord);
 begin
   if Value > 1 then Halt(215);
-  case BitIndex of
-    3, 6..8, 10..14, 25..27: ;
-  else
-    Halt(215);
-  end;
+  CheckConfigBit(BitIndex);
   WriteBit(DisabledControlAddress(Stream), BitIndex, Value);
 end;
 
 procedure APCWriteDMA1ConfigBits(Stream: LongWord; Steps: QWord);
-var Step: LongWord;
+var LowSteps, HighSteps, AliasBase, Step, BitIndex: LongWord;
 begin
-  { Low bits encode the next bit position and value. Zero ends the sequence. }
-  while Steps <> 0 do begin
-    Step := LongWord(Steps) and $3F;
-    APCWriteDMA1ConfigBit(Stream, Step and $1F, Step shr 5);
-    Steps := Steps shr 6;
-  end;
+  if Steps = 0 then Exit;
+  CheckStreamIndex(Stream);
+  AliasBase := Stream * APCDMA1AliasStride;
+  LowSteps := LongWord(Steps);
+  HighSteps := LongWord(Steps shr 32);
+  { Each six-bit step holds a bit position and a value; consume in source order. }
+  repeat
+    Step := LowSteps and $3F;
+    BitIndex := Step and $1F;
+    CheckConfigBit(BitIndex);
+    if APCDMA1Streams[Stream].CR and 1 <> 0 then Halt(215);
+    APCDMA1BitAliases[AliasBase+BitIndex] := Step shr 5;
+    LowSteps := (LowSteps shr 6) or (HighSteps shl 26);
+    HighSteps := HighSteps shr 6;
+  until (LowSteps or HighSteps) = 0;
 end;
 
 procedure APCDMA1SetDirectMode(Stream: LongWord);
