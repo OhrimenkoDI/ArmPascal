@@ -12,11 +12,11 @@
     "upstreamArmTestCount": 33
   },
   "fpcSha256": "4591e5beb2bdbb278248ebd05bb259ba1a3b297c785a2662e34b9a9902897d3f",
-  "baselineSha256": "a31abb6f3e564731175e86878721fbda0d06f8bde9725879c68e010d589d99b4",
+  "baselineSha256": "f2ca282edbf69f9f6ec7c00ed01c22b9d600a25ec06b6e7227d958784be8c7fb",
   "sourceHashes": {
     "tests/run_sbit_bindings.py": "694204c00f934cbb5b65ec2f3af21874910b2df1193a54f7b10ec3b86ec0fe1b",
-    "tests/test_sbit_bindings.py": "37967651e277339a93ed375c9ca56ee894f6b07b3b1f2b352f391d30437e931e",
-    "compat/sbit_bindings.py": "eeafa83d1fd74e47e79b0edd550daeef668a9d4a930710bd7ea5e6fc6a9d01d0",
+    "tests/test_sbit_bindings.py": "5fd1de54edb4401ddde1815ef83ce7b4d1aea08201bf61c533b46e53cba60099",
+    "compat/sbit_bindings.py": "42f983c877fc8137ce4df73652d850745183e183a6c509f9aaa1e97cf9e9be5e",
     "compat/gpio.py": "911f59ff4099352b2a0caf5a91bf693f3cd600420e3e59ca7bbcffbf0b566a7a",
     "compat/callback_project.py": "e89d765575f8767c64b4b0b5b7aff960d5dcfc02b9c1ae598a48c3960b6359be",
     "compat/scoped_aliases.py": "43ad07611720184d6c411844d09781f1534989d4fe380590990ad62e32f373b0",
@@ -36,7 +36,8 @@
           "address": 1342177300,
           "declaration_start": 34,
           "declaration_end": 41,
-          "public": false
+          "public": false,
+          "serial": false
         },
         "inputbit": {
           "name": "inputbit",
@@ -45,7 +46,8 @@
           "address": 1342177296,
           "declaration_start": 42,
           "declaration_end": 49,
-          "public": false
+          "public": false,
+          "serial": false
         }
       },
       "debug": {
@@ -2212,7 +2214,8 @@
           "address": 1073872916,
           "declaration_start": 34,
           "declaration_end": 41,
-          "public": false
+          "public": false,
+          "serial": false
         },
         "inputbit": {
           "name": "inputbit",
@@ -2221,7 +2224,8 @@
           "address": 1073872912,
           "declaration_start": 42,
           "declaration_end": 49,
-          "public": false
+          "public": false,
+          "serial": false
         }
       },
       "debug": {
@@ -3926,7 +3930,8 @@
           "address": 1073872916,
           "declaration_start": 34,
           "declaration_end": 41,
-          "public": false
+          "public": false,
+          "serial": false
         },
         "inputbit": {
           "name": "inputbit",
@@ -3935,7 +3940,8 @@
           "address": 1073872912,
           "declaration_start": 42,
           "declaration_end": 49,
-          "public": false
+          "public": false,
+          "serial": false
         }
       },
       "debug": {
@@ -5640,7 +5646,8 @@
           "address": 1073872916,
           "declaration_start": 34,
           "declaration_end": 41,
-          "public": false
+          "public": false,
+          "serial": false
         },
         "inputbit": {
           "name": "inputbit",
@@ -5649,7 +5656,8 @@
           "address": 1073872912,
           "declaration_start": 42,
           "declaration_end": 49,
-          "public": false
+          "public": false,
+          "serial": false
         }
       },
       "debug": {
@@ -7354,7 +7362,8 @@
           "address": 1073872916,
           "declaration_start": 34,
           "declaration_end": 41,
-          "public": false
+          "public": false,
+          "serial": false
         },
         "inputbit": {
           "name": "inputbit",
@@ -7363,7 +7372,8 @@
           "address": 1073872912,
           "declaration_start": 42,
           "declaration_end": 49,
-          "public": false
+          "public": false,
+          "serial": false
         }
       },
       "debug": {
@@ -9530,7 +9540,8 @@
           "address": 1476526100,
           "declaration_start": 34,
           "declaration_end": 41,
-          "public": false
+          "public": false,
+          "serial": false
         },
         "inputbit": {
           "name": "inputbit",
@@ -9539,7 +9550,8 @@
           "address": 1476526096,
           "declaration_start": 42,
           "declaration_end": 49,
-          "public": false
+          "public": false,
+          "serial": false
         }
       },
       "debug": {
@@ -11788,7 +11800,8 @@
               "address": 1073874964,
               "declaration_start": 4,
               "declaration_end": 11,
-              "public": false
+              "public": false,
+              "serial": false
             }
           }
         },
@@ -11805,7 +11818,8 @@
               "address": 1073873940,
               "declaration_start": 82,
               "declaration_end": 89,
-              "public": true
+              "public": true,
+              "serial": false
             }
           }
         }
@@ -11828,7 +11842,8 @@
               "address": 1073872912,
               "declaration_start": 1075,
               "declaration_end": 1082,
-              "public": false
+              "public": false,
+              "serial": false
             },
             "sdao": {
               "name": "sdao",
@@ -11837,7 +11852,8 @@
               "address": 1073872916,
               "declaration_start": 1083,
               "declaration_end": 1090,
-              "public": false
+              "public": false,
+              "serial": false
             },
             "sclo": {
               "name": "sclo",
@@ -11846,7 +11862,8 @@
               "address": 1073872916,
               "declaration_start": 1091,
               "declaration_end": 1098,
-              "public": false
+              "public": false,
+              "serial": false
             }
           }
         },
@@ -11863,7 +11880,8 @@
               "address": 1073872916,
               "declaration_start": 18,
               "declaration_end": 25,
-              "public": true
+              "public": true,
+              "serial": false
             },
             "adsk26": {
               "name": "adsk26",
@@ -11872,7 +11890,8 @@
               "address": 1073872916,
               "declaration_start": 26,
               "declaration_end": 33,
-              "public": true
+              "public": true,
+              "serial": false
             },
             "addo1": {
               "name": "addo1",
@@ -11881,7 +11900,8 @@
               "address": 1073872912,
               "declaration_start": 34,
               "declaration_end": 41,
-              "public": true
+              "public": true,
+              "serial": false
             },
             "addo2": {
               "name": "addo2",
@@ -11890,7 +11910,8 @@
               "address": 1073873936,
               "declaration_start": 42,
               "declaration_end": 49,
-              "public": true
+              "public": true,
+              "serial": false
             },
             "addo3": {
               "name": "addo3",
@@ -11899,7 +11920,8 @@
               "address": 1073873936,
               "declaration_start": 50,
               "declaration_end": 57,
-              "public": true
+              "public": true,
+              "serial": false
             },
             "addo_i": {
               "name": "addo_i",
@@ -11908,7 +11930,8 @@
               "address": 1073872912,
               "declaration_start": 58,
               "declaration_end": 65,
-              "public": true
+              "public": true,
+              "serial": false
             },
             "addo_u": {
               "name": "addo_u",
@@ -11917,7 +11940,8 @@
               "address": 1073873936,
               "declaration_start": 66,
               "declaration_end": 73,
-              "public": true
+              "public": true,
+              "serial": false
             }
           }
         },
@@ -11934,7 +11958,8 @@
               "address": 1073873940,
               "declaration_start": 82,
               "declaration_end": 89,
-              "public": true
+              "public": true,
+              "serial": false
             }
           }
         },
@@ -11942,12 +11967,199 @@
           "path": "uUSART1DMA2p401.mpas",
           "sha256": "b80e36fe675da1af550b0703bee967df3634028a0448fd1305d43a09bf34bf89",
           "sbitTokens": 19,
-          "status": "rejected",
-          "code": "MP022",
-          "line": 40,
-          "column": 40,
-          "message": "GPIO001: Register is outside the verified GPIO set for this target",
-          "diagnosticPath": "<snapshots>\\autonomy-20261206\\GozStend\\uUSART1DMA2p401.mpas"
+          "status": "bound declarations only",
+          "bindings": {
+            "ledb": {
+              "name": "ledb",
+              "register": "GPIOC_ODR",
+              "bit": 13,
+              "address": 1073874964,
+              "declaration_start": 13,
+              "declaration_end": 20,
+              "public": true,
+              "serial": false
+            },
+            "dtr": {
+              "name": "dtr",
+              "register": "GPIOB_IDR",
+              "bit": 8,
+              "address": 1073873936,
+              "declaration_start": 51,
+              "declaration_end": 58,
+              "public": true,
+              "serial": false
+            },
+            "local_clken_usart1_cr2_bit": {
+              "name": "local_clken_usart1_cr2_bit",
+              "register": "USART1_CR2",
+              "bit": 11,
+              "address": 1073811472,
+              "declaration_start": 87,
+              "declaration_end": 94,
+              "public": false,
+              "serial": true
+            },
+            "local_dmat_usart1_cr3_bit": {
+              "name": "local_dmat_usart1_cr3_bit",
+              "register": "USART1_CR3",
+              "bit": 7,
+              "address": 1073811476,
+              "declaration_start": 95,
+              "declaration_end": 102,
+              "public": false,
+              "serial": true
+            },
+            "local_dmar_usart1_cr3_bit": {
+              "name": "local_dmar_usart1_cr3_bit",
+              "register": "USART1_CR3",
+              "bit": 6,
+              "address": 1073811476,
+              "declaration_start": 103,
+              "declaration_end": 110,
+              "public": false,
+              "serial": true
+            },
+            "local_tc_usart1_sr_bit": {
+              "name": "local_tc_usart1_sr_bit",
+              "register": "USART1_SR",
+              "bit": 6,
+              "address": 1073811456,
+              "declaration_start": 111,
+              "declaration_end": 118,
+              "public": false,
+              "serial": true
+            },
+            "local_idleie_usart1_cr1_bit": {
+              "name": "local_idleie_usart1_cr1_bit",
+              "register": "USART1_CR1",
+              "bit": 4,
+              "address": 1073811468,
+              "declaration_start": 119,
+              "declaration_end": 126,
+              "public": false,
+              "serial": true
+            },
+            "local_htif5_bit": {
+              "name": "local_htif5_bit",
+              "register": "DMA2_HISR",
+              "bit": 10,
+              "address": 1073898500,
+              "declaration_start": 127,
+              "declaration_end": 134,
+              "public": false,
+              "serial": true
+            },
+            "local_tcif5_bit": {
+              "name": "local_tcif5_bit",
+              "register": "DMA2_HISR",
+              "bit": 11,
+              "address": 1073898500,
+              "declaration_start": 135,
+              "declaration_end": 142,
+              "public": false,
+              "serial": true
+            },
+            "local_feif5_bit": {
+              "name": "local_feif5_bit",
+              "register": "DMA2_HISR",
+              "bit": 6,
+              "address": 1073898500,
+              "declaration_start": 143,
+              "declaration_end": 150,
+              "public": false,
+              "serial": true
+            },
+            "local_chtif5_bit": {
+              "name": "local_chtif5_bit",
+              "register": "DMA2_HIFCR",
+              "bit": 10,
+              "address": 1073898508,
+              "declaration_start": 151,
+              "declaration_end": 158,
+              "public": false,
+              "serial": true
+            },
+            "local_ctcif5_bit": {
+              "name": "local_ctcif5_bit",
+              "register": "DMA2_HIFCR",
+              "bit": 11,
+              "address": 1073898508,
+              "declaration_start": 159,
+              "declaration_end": 166,
+              "public": false,
+              "serial": true
+            },
+            "local_cfeif5_bit": {
+              "name": "local_cfeif5_bit",
+              "register": "DMA2_HIFCR",
+              "bit": 6,
+              "address": 1073898508,
+              "declaration_start": 167,
+              "declaration_end": 174,
+              "public": false,
+              "serial": true
+            },
+            "local_htif7_bit": {
+              "name": "local_htif7_bit",
+              "register": "DMA2_HISR",
+              "bit": 26,
+              "address": 1073898500,
+              "declaration_start": 175,
+              "declaration_end": 182,
+              "public": false,
+              "serial": true
+            },
+            "local_tcif7_bit": {
+              "name": "local_tcif7_bit",
+              "register": "DMA2_HISR",
+              "bit": 27,
+              "address": 1073898500,
+              "declaration_start": 183,
+              "declaration_end": 190,
+              "public": false,
+              "serial": true
+            },
+            "local_feif7_bit": {
+              "name": "local_feif7_bit",
+              "register": "DMA2_HISR",
+              "bit": 22,
+              "address": 1073898500,
+              "declaration_start": 191,
+              "declaration_end": 198,
+              "public": false,
+              "serial": true
+            },
+            "local_chtif7_bit": {
+              "name": "local_chtif7_bit",
+              "register": "DMA2_HIFCR",
+              "bit": 26,
+              "address": 1073898508,
+              "declaration_start": 199,
+              "declaration_end": 206,
+              "public": false,
+              "serial": true
+            },
+            "local_ctcif7_bit": {
+              "name": "local_ctcif7_bit",
+              "register": "DMA2_HIFCR",
+              "bit": 27,
+              "address": 1073898508,
+              "declaration_start": 207,
+              "declaration_end": 214,
+              "public": false,
+              "serial": true
+            },
+            "local_cfeif7_bit": {
+              "name": "local_cfeif7_bit",
+              "register": "DMA2_HIFCR",
+              "bit": 22,
+              "address": 1073898508,
+              "declaration_start": 215,
+              "declaration_end": 222,
+              "public": false,
+              "serial": true
+            }
+          }
         }
       ]
     },
@@ -12207,7 +12419,8 @@
               "address": 1476527120,
               "declaration_start": 383,
               "declaration_end": 390,
-              "public": false
+              "public": false,
+              "serial": false
             }
           }
         },
@@ -12358,6 +12571,6 @@
     }
   },
   "scope": "Local declaration/scope/address binding only. Production sbit MP003 remains. ARM program uses the existing fixture-specific explicit port, with helper bodies derived from parsed bindings. Not automatic expression translation or a full legacy project build.",
-  "corpusMatrixSha256": "dd15b8afbdcd6aae291c0e45363031c9d46519e99b4946e25ae51cd20d6c1593",
+  "corpusMatrixSha256": "4887b6cb09757014237bac535df3d882924bd1de496a00dce595d8df37c39792",
   "includeDependenciesSha256": "9d58ef312f155195e98518a70206f34c5035f4093613adea80d0f44b95998d70"
 }

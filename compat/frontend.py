@@ -160,7 +160,7 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     validate_library_names(sig,path,library_plan)
     from .strings import lower_strings
     for t in sig:
-        if t.kind == 'id' and t.text.lower() in ('mikrolonginttohex','mikrofloattostr','apcgpio','apcreadgpiobit','apcwritegpiobit','apcrambits','apcreadrambit','apcwriterambit'):
+        if t.kind == 'id' and t.text.lower() in ('mikrolonginttohex','mikrofloattostr','apcgpio','apcreadgpiobit','apcwritegpiobit','apcrambits','apcreadrambit','apcwriterambit','apcserialbits','apcreadserialbit','apcwriteserialbit','armserialbitsf401'):
             raise CompatibilityError(path, t, 'MP013', 'Identifier is reserved for generated compatibility support')
         if t.kind == 'id' and t.text.lower().startswith(('__apcstring','__apcconcat','__apcarray')):
             raise CompatibilityError(path, t, 'MP015', 'Identifier prefix is reserved for generated string support')
@@ -197,7 +197,7 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     string_edits.extend(core_edits)
     member_starts.update(core_starts)
     from .sbits import lower_sbits
-    gpio_edits, gpio_starts, needs_gpio, needs_ram_bits = lower_sbits(sig, path, target, project_string_storage, member_starts)
+    gpio_edits, gpio_starts, needs_gpio, needs_ram_bits, needs_serial_bits = lower_sbits(sig, path, target, project_string_storage, member_starts)
     string_edits.extend(gpio_edits)
     string_edits.extend(irq_edits)
     issues = findings(tokens, literal_starts, alias_starts | gpio_starts | irq_allowed, member_starts | gpio_starts)
@@ -232,6 +232,7 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
         edits = []
         anchor = sig[2].end
     runtime_uses = 'MikroTypes, MikroCompat, MikroStrings' + (', APCGPIO' if needs_gpio else '') + (', APCRAMBits' if needs_ram_bits else '')
+    if needs_serial_bits:runtime_uses += ', APCSerialBits'
     if needs_const_pointers:runtime_uses += ', APCConstPointers'
     runtime_uses += ''.join(', '+lib.unit for lib in library_plan)
     if len(sig) > pos and sig[pos].text.lower() == 'uses':
@@ -269,7 +270,7 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     append(source[old:], old, len(source))
     generated = ''.join(result)
     return generated, {'source': str(path), 'unit': sig[1].text, 'kind': sig[0].text.lower(),
-                       'spans': spans, 'original': source, 'generated': generated, 'requiresGPIO': needs_gpio, 'requiresRAMBits': needs_ram_bits, 'interrupts': irq_bindings}
+                       'spans': spans, 'original': source, 'generated': generated, 'requiresGPIO': needs_gpio, 'requiresRAMBits': needs_ram_bits, 'requiresSerialBits': needs_serial_bits, 'interrupts': irq_bindings}
 
 
 def original_location(mapping, line, column):

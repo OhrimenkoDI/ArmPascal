@@ -1,6 +1,6 @@
 {
   "status": "passed production ISR on physical F401",
-  "createdUtc": "2026-12-08T01:14:10.946184+00:00",
+  "createdUtc": "2026-12-08T02:37:39.492869+00:00",
   "hardwareTested": true,
   "productionFrontend": true,
   "productionStartup": true,
@@ -11,9 +11,9 @@
     "tests/f401_flash_runner.py": "d4115a74461a60a48518009c55ff0b90387abab1fe43efd2fad8dd3d2dd4bbbd",
     "compat/interrupts.py": "32d9f13eeca1aec1e04bbb28744d606eca57730558189b25851bab38e1f9cebb",
     "compat/data/f401-vectors.json": "fa45af5fa037fc57f385f9a740d4acbf30bf7a80306883d63c64cd541c456f18",
-    "compat/frontend.py": "8541fa6faade13eff20ef321906fc8549608cd9232befaf247aa9281efe39a52",
+    "compat/frontend.py": "d9f0c232b005561d748176859255133257bcf1efe1bb0994a4e90cd6ad68c60d",
     "compat/armbuild.py": "e81a1151b20644738394c9b9e365ecd57eb8ad2a523ed47584022e192ef0dc0f",
-    "apc.py": "8f10228dff7a6b60951f7c86ae722c57b7f147f17c4c69d75947c36b09adaa48"
+    "apc.py": "6aff0872ef18ebb0051ef066dda2d494732752104d32802d63aeab38fafde38d"
   },
   "fpcSha256": "4591e5beb2bdbb278248ebd05bb259ba1a3b297c785a2662e34b9a9902897d3f",
   "cases": [
@@ -452,11 +452,11 @@
           "faults-1.log": "4ccc4244218a85e76144182a50b715a7a9434255ae53e16d6f2661ac37d78408",
           "faults-2.log": "03f959cbba9cdff626747bda3707b9bcf5cf5bd92895389ffafe5c932e4463f1",
           "identity.log": "8acee652d49db927fa19b1f5ecb484f7d24e121277642f73575dc5c9fda1161e",
-          "program-readback-1.log": "c224920285a45ed2b7b8081a3793347817e4b463f5a5f5a6db1522d3d0abb6dc",
-          "program-readback-2.log": "b0917c8c056cc7395d82fac2c30e394efe9d075960139abeaf192ec3822f98e4",
-          "program.log": "abdaf629bc3b4f5357ee489de97373a7a64342c2715ba605a082345173b1498e",
-          "results-1.log": "c1e6340cd1df637328eb194cb645b1e6641f1b86d3d9027c7e7722288c4ede53",
-          "results-2.log": "be8b691bd7ab329a11f1600bd3a64e77d073622da7ff4495fbdb9510e61098af",
+          "program-readback-1.log": "b60c5db4fc9b0b0cb5b1e3e85fd4256409730e96a0d129fd083125a76344b8b4",
+          "program-readback-2.log": "a1d4e07ea816de959d669d5857bd43022297aa10a34cfececbc0aa6fe15ea8ee",
+          "program.log": "2a409617cef8f711f23ed7f467556801e9a8868aaad93f8703fa5296414d6b7d",
+          "results-1.log": "80df528335b19358b513e0668096fa11c55ede966d8fea619b1b0f7f7faf92bc",
+          "results-2.log": "dba85726be56f7ca9b3392dd29f610ff74bc8821d024e579d7aa36421507e525",
           "start.log": "50df93d91b03223f90c5b0a4d05b45579cd2739b7a2db42a4f314a148ebb439e"
         }
       },
@@ -1219,11 +1219,11 @@
           "faults-1.log": "601dada8908e193c67ec22220bdc6ed41d349f581bdae01beb38ec45109185eb",
           "faults-2.log": "cc18eb26fc6966938b688001ee7db624001705cd8da53e090a1953aede8abe9f",
           "identity.log": "8acee652d49db927fa19b1f5ecb484f7d24e121277642f73575dc5c9fda1161e",
-          "program-readback-1.log": "3afd6b880374a14ec3ab1a8fa33d595d4243f2a0e564b1fdeab86ff3610567e1",
-          "program-readback-2.log": "d4bddcfa4c6eda93528661725f21bf3a12fde452d5f98ff3c3f956f2d5e36f92",
-          "program.log": "257119952138b3d030b79fe29e5a8f7023fbd9290fad1735bc8e483a0156894f",
-          "results-1.log": "2c32696b16ec4f2cc68d2061fcab7736f5439dda7cc8e17f8e578d9b1e5587bc",
-          "results-2.log": "1410e9a2bc92074ec2a25944d24cc3da6b23809fa18e72263aefeefc143f6ae5",
+          "program-readback-1.log": "a5cbe5813ec8e234db290858ee6b4b6b6b203882e3112dbd387ba2f4a6ed91d4",
+          "program-readback-2.log": "b6b820b2b2695f89c70294d21498dd2eea458715fed4a56540d83146dca23abf",
+          "program.log": "1cec691ed8617dd7f706aadd4ffb88c8997e674ba4677c4d4ff87e011e722ef5",
+          "results-1.log": "239b3772ab150ea1ae8789a26faae8a4b2eb72e6651f2b215a764edb7ee46657",
+          "results-2.log": "7785d9283b5c486f5ea0ae8755ef1e19bfd9635426984d7d153c0bcfd41894d5",
           "start.log": "0c7131f84ee0c89a3e71b0b311b48e142a5b61148b30ff96b389296f0b685784"
         }
       },

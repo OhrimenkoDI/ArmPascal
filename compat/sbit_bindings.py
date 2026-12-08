@@ -7,6 +7,7 @@ from dataclasses import dataclass
 import re
 from .callback_project import Module
 from .gpio import gpio_profile
+from .serial_bits import REGISTERS as SERIAL_REGISTERS, SUPPORT as SERIAL_SUPPORT, resolve as resolve_serial
 from .records import parameter_regions
 from .scoped_aliases import declared_names
 
@@ -20,8 +21,12 @@ class SBitBinding:
     declaration_start: int  # significant-token indices, inclusive
     declaration_end: int
     public: bool
+    serial: bool = False
 
     def read_expression(self):
+        if self.serial:
+            if self.bit not in SERIAL_REGISTERS[self.register][1]:raise ValueError('SER003: Serial flag clear register is write-only')
+            return f'APCReadSerialBit(${self.address:08X}, {self.bit})'
         return f'APCReadGPIOBit(${self.address:08X}, {self.bit})'
 
     def inverted_expression(self):
@@ -29,6 +34,9 @@ class SBitBinding:
         return '('+self.read_expression()+' xor 1)'
 
     def write_statement(self, value):
+        if self.serial:
+            if self.bit not in SERIAL_REGISTERS[self.register][2]:raise ValueError('SER004: Serial status register is read-only')
+            return f'APCWriteSerialBit(${self.address:08X}, {self.bit}, {value})'
         if not self.register.endswith('_ODR'):
             raise ValueError('GPIO003: Input register is read-only')
         return f'APCWriteGPIOBit(${self.address:08X}, {self.bit}, {value})'
@@ -59,6 +67,10 @@ def bind_local_sbits(tokens, path, target, project=None):
         if record_depth:record_indices.add(i)
         if key=='end' and record_depth:record_depth-=1
     result={}
+    serial_present=any(i+2<len(keys) and keys[i+2].upper() in SERIAL_REGISTERS for i in candidates)
+    register_names={n.lower() for n in profile.registers}
+    if serial_present:register_names.update(n.lower() for n in SERIAL_REGISTERS)
+    support_names={'sbit','apcgpio','apcreadgpiobit','apcwritegpiobit'}|SERIAL_SUPPORT
     for i in candidates:
         # Exactly one name and a literal bit: x: sbit at GPIOA_ODR.2;
         start=i-2;end=i+5
@@ -80,15 +92,18 @@ def bind_local_sbits(tokens, path, target, project=None):
         elif tokens[i+4].kind=='id' and re.fullmatch(r'b[0-9]+',bit_text):bit=int(bit_text[1:])
         else:fail(i+4,'sbit bit number must be a decimal literal or Bn')
         register=tokens[i+2].text.upper()
-        try:profile.resolve(register,bit)
+        serial=register in SERIAL_REGISTERS
+        try:
+            if serial:address=resolve_serial(profile.target,register,bit)
+            else:profile.resolve(register,bit);address=profile.registers[register]
         except ValueError as exc:fail(i+2,str(exc))
         name=keys[start]
-        if name in {n.lower() for n in profile.registers}|{'sbit','apcgpio','apcreadgpiobit','apcwritegpiobit'}:
+        if name in register_names|support_names:
             fail(start,'sbit alias name conflicts with a register or generated support')
         if name in result:fail(start,'Duplicate sbit alias')
-        result[name]=SBitBinding(name,register,bit,profile.registers[register],start,end,module.public(start))
+        result[name]=SBitBinding(name,register,bit,address,start,end,module.public(start),serial)
     declarations=declared_names(module)
-    protected=set(result)|{name.lower() for name in profile.registers}|{'sbit','apcgpio','apcreadgpiobit','apcwritegpiobit'}
+    protected=set(result)|register_names|support_names
     starts={b.declaration_start for b in result.values()}
     for i in sorted(declarations):
         if keys[i] in protected and i not in starts:

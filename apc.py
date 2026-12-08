@@ -104,6 +104,10 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
     if any(mapping['requiresGPIO'] for _, _, mapping in translated):
         from compat.gpio import render_gpio_unit
         (generated/'APCGPIO.pas').write_bytes(render_gpio_unit(selected.name).encode('ascii'))
+    if any(mapping['requiresSerialBits'] for _, _, mapping in translated):
+        from compat.serial_bits import render_serial_unit
+        (generated/'APCSerialBits.pas').write_bytes(render_serial_unit(selected.name).encode('ascii'))
+        (generated/'ArmSerialBitsF401.pas').write_bytes((ROOT/'libraries/stm32/ArmSerialBitsF401.pas').read_bytes())
     if any(mapping['requiresRAMBits'] for _, _, mapping in translated):
         from compat.ram_bits import render_ram_bits_unit
         (generated/'APCRAMBits.pas').write_bytes(render_ram_bits_unit(selected.name).encode('ascii'))

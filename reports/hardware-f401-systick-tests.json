@@ -1,6 +1,6 @@
 {
   "status": "passed on physical F401",
-  "createdUtc": "2026-12-08T01:14:37.294374+00:00",
+  "createdUtc": "2026-12-08T02:38:05.337290+00:00",
   "hardwareTested": true,
   "scope": "Physical SysTick expiry and production IV/ICS handler; CTRL/COUNTFLAG read, CTRL field RMW, VAL clearing and 24-bit LOAD boundaries. Core only; no GPIO/peripheral timer/FPU or measured-speed claim.",
   "sourceHashes": {
@@ -11,11 +11,11 @@
     "libraries/stm32/MikroSysTickF401.pas": "9138227f99f6f00a076a8eac07cc04c7a82e4be22eac8ed3620290c16644577a",
     "compat/systick.py": "c21a401a739edf5d373b9f50a7589f90594e39687202146887abdc350a8cb2c1",
     "compat/libraries.py": "4a006ad94174c2ae5285598d7ff8c2259bcf6a0b39e6f9933136141feaafe298",
-    "compat/frontend.py": "8541fa6faade13eff20ef321906fc8549608cd9232befaf247aa9281efe39a52",
+    "compat/frontend.py": "d9f0c232b005561d748176859255133257bcf1efe1bb0994a4e90cd6ad68c60d",
     "compat/interrupts.py": "32d9f13eeca1aec1e04bbb28744d606eca57730558189b25851bab38e1f9cebb",
     "compat/data/f401-vectors.json": "fa45af5fa037fc57f385f9a740d4acbf30bf7a80306883d63c64cd541c456f18",
     "compat/armbuild.py": "e81a1151b20644738394c9b9e365ecd57eb8ad2a523ed47584022e192ef0dc0f",
-    "apc.py": "8f10228dff7a6b60951f7c86ae722c57b7f147f17c4c69d75947c36b09adaa48"
+    "apc.py": "6aff0872ef18ebb0051ef066dda2d494732752104d32802d63aeab38fafde38d"
   },
   "fpcSha256": "4591e5beb2bdbb278248ebd05bb259ba1a3b297c785a2662e34b9a9902897d3f",
   "cases": [
@@ -171,11 +171,11 @@
           "faults-1.log": "8437b748355ada81c8b3ee356379bfb4ad6a63d6d55bdb9e54a963832b7f2db8",
           "faults-2.log": "470b0d49b558b55ff34ddd8e2e5f9444e78a8b9af61c52393e3bd661cf6aced2",
           "identity.log": "8acee652d49db927fa19b1f5ecb484f7d24e121277642f73575dc5c9fda1161e",
-          "program-readback-1.log": "6d9201cacdab93bba428e974fd0d1145b831431a053bb8fcc75a9ab07b70ca06",
-          "program-readback-2.log": "f5eccbbc4b129ec889bdeefa014313bc0da391c2599d319ae52b83ac91f332b0",
-          "program.log": "92fcc37564497504e7ce674413790ed755bc0680f9fb617c4bcdee633e70b543",
-          "results-1.log": "795a96879f231f2103f303f1d233b40be216257bd0e3a60ae1b4dba091cb5e75",
-          "results-2.log": "90059c258dfce11514069d9d131bfd89ded83015bfe4fe964699cb72f2275000",
+          "program-readback-1.log": "a7f3a84ea3e7c2df0650dd79fd297b999bb5923b6f6a7b3d520c19ae72a37142",
+          "program-readback-2.log": "60b05c787591c3f85e24efd33dcc69386d8ab2f75a77560c78eb3c48c17be6e5",
+          "program.log": "f7c734a4c29947e3d2040d6fc9867c20897d24b0bd134ddec8ba257e5df51782",
+          "results-1.log": "2e6ade4979d3b09192fea3f8fcaaa7b5de5adec6b099a574b55abf042976142f",
+          "results-2.log": "43e1d13c8398afa0a2c5babca20199019df820da0993441dc9c5ecf0eda835c2",
           "start.log": "51df1b9031ee14ae62a53f55775c7c55c5d082356a74230dab404cac11045be6"
         }
       },
@@ -387,10 +387,10 @@
           "faults-1.log": "5792f815b65a93d9c9a8313290907562e1572ccd7c45c0cf349606c582987eab",
           "faults-2.log": "6f34b5f45d7c037f55e10195404401bb6ac3ff8e313df1f2dfe8696bd4aaf77b",
           "identity.log": "8acee652d49db927fa19b1f5ecb484f7d24e121277642f73575dc5c9fda1161e",
-          "program-readback-1.log": "0cd89c62b1a30d731343073c8bf763bdac75e14d75f34b8aedaff51c5b607831",
-          "program-readback-2.log": "befb34f2ed0ed74102354b1d3469af900d7fa7d821ce35a9705013b25c7f3a56",
-          "program.log": "0bedd1003e21068b8dd80f54dd3932a08f1863df45dfe1ed9285ac381477148d",
-          "results-1.log": "c03a2278addc6a1f4da12f7037f0adaf4d2424dca5110c97c9e87328a8901f09",
+          "program-readback-1.log": "bb8ece656a5aa08f76121b7a52f08f72698fdda52981ed87770faba7ceb36050",
+          "program-readback-2.log": "d0c550511a9bb007229c5715ef4bbc3d7004acf34cf2529e4901def9fe0248c2",
+          "program.log": "de57e09c52739e3e3707eb775c12db2e9d593410dfb2373efc55be9499767ad9",
+          "results-1.log": "e24ddb5c6ad5498e95206822f497bb589ff7d9fa803efdaa13e5d520dcee3c74",
           "results-2.log": "8c69593929b8359c3ed85e9a067ea595b7ce6c95cbde5d22fc87e6538086d342",
           "start.log": "51df1b9031ee14ae62a53f55775c7c55c5d082356a74230dab404cac11045be6"
         }

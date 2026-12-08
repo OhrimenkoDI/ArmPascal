@@ -1,0 +1,70 @@
+{
+  "status": "classified",
+  "sourceHashes": {
+    "tests/classify_serial_sbit_images.py": "d07ba36cbeace76b6a33a5243b7f8e333171056e41fce4f5a682c023537d7c13"
+  },
+  "regressionReportSha256": "fdc9d5369af541c72458428cd2503ef2e93a37aa8c4f2704ed9ab96c3cae4c25",
+  "scope": "Whole BIN hashes/bytes. Changed code is never relabelled as identical; old physical results are not transferred to a changed image.",
+  "rows": [
+    {
+      "report": "serial-sbit-tests.json",
+      "key": "/images/0/imageSha256",
+      "before": null,
+      "after": "8b563dec7d1e8ce3d10035684d14e3749bcdd47f83df8c56ff04171f6a1d4651",
+      "classification": "new measurement",
+      "path": "build/serial-sbit-tests/STM32F401CC/debug/SerialBitProbe.bin",
+      "afterBytes": 87997
+    },
+    {
+      "report": "serial-sbit-tests.json",
+      "key": "/images/1/imageSha256",
+      "before": null,
+      "after": "8fbf8f0bed80633b345c0042f1460677868f51fb88bb7b1c12ff3f669c82c975",
+      "classification": "new measurement",
+      "path": "build/serial-sbit-tests/STM32F401CC/release/SerialBitProbe.bin",
+      "afterBytes": 68957
+    },
+    {
+      "report": "serial-sbit-tests.json",
+      "key": "/images/2/imageSha256",
+      "before": null,
+      "after": "8b563dec7d1e8ce3d10035684d14e3749bcdd47f83df8c56ff04171f6a1d4651",
+      "classification": "new measurement",
+      "path": "build/serial-sbit-tests/STM32F401CC/debug/SerialBitProbe.bin",
+      "afterBytes": 87997
+    },
+    {
+      "report": "serial-sbit-tests.json",
+      "key": "/images/3/imageSha256",
+      "before": null,
+      "after": "8fbf8f0bed80633b345c0042f1460677868f51fb88bb7b1c12ff3f669c82c975",
+      "classification": "new measurement",
+      "path": "build/serial-sbit-tests/STM32F401CC/release/SerialBitProbe.bin",
+      "afterBytes": 68957
+    },
+    {
+      "report": "serial-sbit-tests.json",
+      "key": "/images/4/imageSha256",
+      "before": null,
+      "after": "d05343484ca049fe0896a84363215918b4fa80bf147f3a58f0f4d887ae21eeb7",
+      "classification": "new measurement",
+      "path": "build/serial-sbit-tests/STM32F401RE/debug/SerialBitProbe.bin",
+      "afterBytes": 87997
+    },
+    {
+      "report": "serial-sbit-tests.json",
+      "key": "/images/5/imageSha256",
+      "before": null,
+      "after": "bbe671ada2b0e4d632b3c4925e7674568c65595a7fc13d1b941d9d99731707ee",
+      "classification": "new measurement",
+      "path": "build/serial-sbit-tests/STM32F401RE/release/SerialBitProbe.bin",
+      "afterBytes": 68957
+    }
+  ],
+  "summary": {
+    "changedEntries": 6,
+    "newMeasurements": 6,
+    "pairedBinariesCompared": 0,
+    "missingBaselineImages": 0
+  }
+}

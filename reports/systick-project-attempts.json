@@ -1,7 +1,7 @@
 {
   "status": "checked build attempts; see individual outcomes",
   "hardwareTested": false,
-  "createdUtc": "2026-12-08T01:10:41.800128+00:00",
+  "createdUtc": "2026-12-08T02:34:06.988461+00:00",
   "projects": [
     {
       "id": "GozStend",
@@ -70,13 +70,9 @@
         "scope": "Explicit derived-copy experiment after user acknowledged source error; assumes intended maximum 24-bit reload. Not an automatic compiler rewrite or confirmation of intended timer period."
       },
       "executed": false,
-      "status": "rejected by compatibility validation",
-      "code": "MP022",
-      "line": 40,
-      "column": 40,
-      "path": "<snapshot>\\uUSART1DMA2p401.mpas",
-      "diagnostic": "GPIO001: Register is outside the verified GPIO set for this target",
-      "codeGenerated": false
+      "status": "build rejected",
+      "diagnostic": "<snapshot>\\F401.mpas(14,3) Error: Identifier not found \"HX711Realtime\"\n<snapshot>\\F401.mpas(20,3) Error: Identifier not found \"ADXL34Realtime\"\n<snapshot>\\F401.mpas(25,3) Error: Identifier not found \"RecBufToBuffer\"\n<snapshot>\\F401.mpas(25,18) Error: Identifier not found \"RecBuf\"\n<snapshot>\\F401.mpas(25,25) Error: Identifier not found \"Buffer\"\n<snapshot>\\F401.mpas(29,3) Error: Identifier not found \"InitMainTimer\"\n<snapshot>\\F401.mpas(30,3) Error: Identifier not found \"USART1DMA2init\"\n<snapshot>\\F401.mpas(32,3) Error: Identifier not found \"Dev1585Init\"\n<snapshot>\\F401.mpas(33,3) Error: Identifier not found \"TimersInit\"\n<snapshot>\\F401.mpas(34,3) Error: Identifier not found \"HX711Init\"\n<snapshot>\\F401.mpas(35,3) Error: Identifier not found \"ADXL34SottInit\"\n<snapshot>\\F401.mpas(36,3) Error: Identifier not found \"InitTim1Ext\"\n<snapshot>\\F401.mpas(37,3) Error: Identifier not found \"Tim3DMAInit\"\n<snapshot>\\F401.mpas(101,28) Fatal: Unexpected end of file\nFatal: Compilation aborted\n",
+      "codeGenerated": true
     },
     {
       "id": "ServoEEPROM",
@@ -115,8 +111,8 @@
     "tests/check_systick_projects.py": "dedd623d92cd7b09c7e061c5c249b229d47ca298625bf5e1a03eec77c2d5ae4e",
     "tests/run_systick_legacy.py": "93c32f702b89cd5a0e9d66c66a121a2b73d891b110b45bbbaa333c368431e3b9",
     "compat/project.py": "ac44085d396565d1418d75fa6c81feee71d05121fac1237922b3b0ad1b5137aa",
-    "apc.py": "8f10228dff7a6b60951f7c86ae722c57b7f147f17c4c69d75947c36b09adaa48",
-    "compat/frontend.py": "8541fa6faade13eff20ef321906fc8549608cd9232befaf247aa9281efe39a52",
+    "apc.py": "6aff0872ef18ebb0051ef066dda2d494732752104d32802d63aeab38fafde38d",
+    "compat/frontend.py": "d9f0c232b005561d748176859255133257bcf1efe1bb0994a4e90cd6ad68c60d",
     "compat/record_constants.py": "8a4baa1a45d72bbe90698e6b80f1376e6a464c0aeeb0f4c1682b0d715cf7be63",
     "compat/records.py": "d987c11d556270ef7f3f9a4cf96e1759436d7b99c7056955997f16ddf6390b40",
     "compat/strings.py": "793c4fb581e047e723255860f33fa24f4cbfe917573263a6622c8c8db86a130f",

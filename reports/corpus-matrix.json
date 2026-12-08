@@ -2015,11 +2015,9 @@
                 "MP006": 19,
                 "MP004": 6
               },
-              "frontend": "rejected",
-              "code": "MP022",
-              "line": 40,
-              "column": 40,
-              "diagnostic": "<snapshot>\\uUSART1DMA2p401.mpas(40,40) Error: MP022: GPIO001: Register is outside the verified GPIO set for this target"
+              "frontend": "accepted",
+              "module": "uUSART1DMA2p401",
+              "kind": "unit"
             }
           ],
           "predefinedFlags": [
@@ -2046,9 +2044,9 @@
             "MP006": 30
           },
           "sourceModules": 12,
-          "frontendAccepted": 10,
+          "frontendAccepted": 11,
           "firstDiagnosticCounts": {
-            "MP022": 2
+            "MP022": 1
           }
         }
       ],

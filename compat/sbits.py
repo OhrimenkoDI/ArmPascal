@@ -23,7 +23,7 @@ class Expr:
 
 def lower_sbits(tokens,path,target,project=None,record_members=()):
     from .frontend import CompatibilityError
-    if target is None:return [],set(),False,False
+    if target is None:return [],set(),False,False,False
     bindings=bind_local_sbits(tokens,path,target,project)
     keys=[t.text.lower() for t in tokens];module=Module(tokens,path)
     removed={i for b in bindings.values() for i in range(b.declaration_start,b.declaration_end+1)}
@@ -33,7 +33,7 @@ def lower_sbits(tokens,path,target,project=None,record_members=()):
         and keys[i+1]=='.'
         and re.fullmatch(r'b?[0-9]+',keys[i+2])
         and tokens[i+2].start not in record_members]
-    if not bindings and not candidates:return [],set(),False,False
+    if not bindings and not candidates:return [],set(),False,False,False
     if candidates and any(k in ('with','class','object','label') for k in keys):
         fail(candidates[0],'RAM bits in WITH/object/class/label scopes require a full scope checker')
     types={'byte':'u8','word':'u16','dword':'u32','longword':'u32','boolean':'bool','integer':'i16','longint':'i32'}
@@ -104,7 +104,7 @@ def lower_sbits(tokens,path,target,project=None,record_members=()):
                 cursor+=1;return Expr('('+value.code+')',value.kind,value.bits,value.constant,value.origin,value.canonical)
             if key=='not':
                 value=atom()
-                if value.kind=='bit':return Expr('('+value.code+' xor 1)','bit',True)
+                if value.kind=='bit':return Expr('('+value.code+' xor 1)','bit',True,origin=value.origin)
                 if value.bits and value.kind=='u8':
                     return Expr('((not System.LongWord('+value.code+')) and 255)','u8',True)
                 if value.kind=='bool' and value.bits:return Expr('(not '+value.code+')','bool',True,canonical=value.canonical)
@@ -112,7 +112,9 @@ def lower_sbits(tokens,path,target,project=None,record_members=()):
             if i in ram:
                 cursor+=2;return Expr(ram_read(i),'bit',True)
             if key in bindings:
-                return Expr(bindings[key].read_expression(),'bit',True)
+                try:code=bindings[key].read_expression()
+                except ValueError as exc:fail(i,str(exc))
+                return Expr(code,'bit',True,origin=key if bindings[key].serial else None)
             if tokens[i].kind in ('number','hex'):
                 try:number=int(key[1:],16) if key.startswith('$') else int(key,16 if key.startswith('0x') else 10)
                 except ValueError:fail(i,'Invalid integer in sbit expression')
@@ -233,6 +235,8 @@ def lower_sbits(tokens,path,target,project=None,record_members=()):
             first=i+1;last=end_expression(first)
             if not has_bits(first,last):continue
             value=parse(first,last)
+            if value.kind=='bit' and value.origin in bindings and bindings[value.origin].serial:
+                value=Expr('('+value.code+' <> 0)','bool',True,canonical=True)
             if value.kind!='bool':fail(first,'sbit condition requires an explicit comparison')
             edits.append((tokens[first].start,tokens[last-1].end,value.code));covered.update(range(first,last))
     for i,key in enumerate(keys):
@@ -244,4 +248,4 @@ def lower_sbits(tokens,path,target,project=None,record_members=()):
         next_i=next((j for j in range(i+1,len(keys)) if j not in removed),None)
         if next_i is not None and keys[next_i] in ('var','type','const','procedure','function','operator','implementation','begin','end'):
             edits.append((tokens[i].start,tokens[i].end,''))
-    return edits,allowed,bool(bindings),bool(ram)
+    return edits,allowed,any(not b.serial for b in bindings.values()),bool(ram),any(b.serial for b in bindings.values())

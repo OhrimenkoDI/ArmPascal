@@ -14,7 +14,7 @@ def main():
         if value['status']!=status:raise ValueError(name+' has not passed: '+value['status'])
         return value
     compiler_regression=None
-    regression_name='thumb-regressions.json' if (ROOT/'reports/thumb-regressions.json').exists() else 'extraction-regressions.json'
+    regression_name=next((name for name in ('serial-sbit-regressions.json','thumb-regressions.json','extraction-regressions.json') if (ROOT/'reports'/name).exists()),'extraction-regressions.json')
     if (ROOT/'reports'/regression_name).exists():
         compiler_regression=read(regression_name)
         assert compiler_regression['fpcSha256']==hashlib.sha256((ROOT/'fpc-arm/source/compiler/ppcrossarm.exe').read_bytes()).hexdigest()
@@ -1071,10 +1071,17 @@ def main():
     if (ROOT/'reports/hardware-f401-flash-tests.json').exists():
         hardware=read('hardware-f401-flash-tests.json','passed on physical F401 from Flash')
         interrupts=read('hardware-f401-irq-tests.json','passed on physical F401')
-        for report in (hardware,interrupts):
-            for name,digest in report['sourceHashes'].items():
-                assert digest==hashlib.sha256((ROOT/name).read_bytes()).hexdigest(),'Hardware report is stale: '+name
-        lines += ['', '## Реальная плата STM32F401xC', '',
+        historical_hardware=any(digest!=hashlib.sha256((ROOT/name).read_bytes()).hexdigest()
+            for report in (hardware,interrupts) for name,digest in report['sourceHashes'].items())
+        if historical_hardware:
+            assert compiler_regression is not None, 'Historical hardware reports need an explicit regression baseline'
+            current_reports={row['report'] for row in compiler_regression['reports']}
+            for filename in ('hardware-f401-flash-tests.json','hardware-f401-irq-tests.json'):
+                assert filename not in current_reports, 'A current hardware job must never be treated as historical'
+                archived=subprocess.check_output(['git','show',compiler_regression['baselineCommit']+':reports/'+filename],cwd=ROOT)
+                assert json.loads(archived)==json.loads((ROOT/'reports'/filename).read_bytes()), 'Historical hardware evidence changed'
+        lines += ['', ('## Исторические аппаратные пробы STM32F401xC' if historical_hardware else '## Реальная плата STM32F401xC'), '',
+            ('Эти два старых исследовательских отчёта сохранены из базового коммита. Их исходники отличаются от текущих; результаты ниже не являются новым прогоном и не подтверждают изменённые образы. Свежие production-проверки приведены отдельно.' if historical_hardware else 'Исходники этих аппаратных проб совпадают с текущими.'), '',
             f"Flash: {hardware['summary']['images']} вычислительных образа / {hardware['summary']['checkedValues']} совпавших значений, Debug/Release.",
             f"NVIC: {interrupts['summary']['scenarios']} сценария / {interrupts['summary']['exceptionDeliveries']} аппаратных входов / {interrupts['summary']['checkedValues']} значений.",
             'Это отдельные настоящие аппаратные проверки: IRQ priority, nested/queued, MSP/PSP, local canaries и возврат в Thread mode.',
@@ -1241,7 +1248,7 @@ def main():
             lines += [f"| {name} | {a['flashBytes']}/{a['staticRamBytes']} | {b['flashBytes']}/{b['staticRamBytes']} |"]
         lines += ['', 'Для F401 native default:1488/712байт, ARM Pascal Release:1485/832. Это размер вычислительной пробы с startup/runtime/results, не полного приложения; скорость не измерялась.',
             f"Текущая регрессия: {current['summary']['reports']} отчётов, {current['summary']['baselineImageHashEntriesMatched']} совпавших записей хешей существующих образов против {current['baselineCommit'][:7]}. Исходный этап добавил сборку полного USBdsc. Текущий манифест отдельно учитывает совпавшие и изменившиеся BIN; факт новых аппаратных запусков указан для каждого задания.",
-            'Полный ServoEEPROM остаётся на внешних callbacks uUSBOTGCDC401:37. GozStend с исправленным reload — на USART1_CR2.B11, uUSART1DMA2p401:40. Полных старых приложений пока нет.',
+            'Полный ServoEEPROM остаётся на внешних callbacks uUSBOTGCDC401:37. Актуальная попытка GozStend приведена в разделе интеграции serial sbit ниже. Полных старых приложений пока нет.',
             '[Контракт](../docs/CONST_POINTERS.md), [ARM](const-pointer-tests.json), [физический F401](hardware-f401-const-pointer-tests.json), [регрессии](const-pointer-regressions.json).']
     if (ROOT/'reports/usb-device-state-tests.json').exists():
         state=read('usb-device-state-tests.json')
@@ -1339,9 +1346,10 @@ def main():
             f"Актуальная регрессия нового компилятора: {rs['reports']} отчётов, {rs['baselineImageHashEntriesMatched']} совпавших и {rs['changedImageHashEntries']} изменившихся записей хешей образов. Повторено {rs['physicalJobs']} аппаратных заданий. Старые interrupt/record-constant/const-pointer-regressions.json сохраняют историю предыдущих этапов; текущие связи проверяются по extraction-regressions.json.",
             f"Побайтово проверены все{classification['summary']['changedEntries']} изменившихся записей: в прежних пробах отличается только дата идентификации компилятора. Исполняемый код этих прежних проб не изменился. У нового регрессионного примера изменились инструкции, исправляющие результат. Полные SHA образов сохраняются.",
             '[Разбор](../docs/ARM_EXTRACTION_FIX.md), [проверка после исправления](record-extraction-after.json), [текущие регрессии](extraction-regressions.json).']
-    if compiler_regression and regression_name=='thumb-regressions.json':
+    if compiler_regression and regression_name in ('thumb-regressions.json','serial-sbit-regressions.json'):
         fixed=read('thumb-stack-tests.json');physical=read('hardware-f401-thumb-stack-tests.json','passed on physical F401')
-        classification=read('thumb-image-classification.json','classified');audit=read('thumb-evidence-audit.json')
+        evidence_prefix='serial-sbit' if regression_name=='serial-sbit-regressions.json' else 'thumb'
+        classification=read(evidence_prefix+'-image-classification.json','classified');audit=read(evidence_prefix+'-evidence-audit.json')
         assert classification['regressionReportSha256']==hashlib.sha256((ROOT/'reports'/regression_name).read_bytes()).hexdigest()
         for name,digest in audit['inputReports'].items():assert hashlib.sha256((ROOT/'reports'/name).read_bytes()).hexdigest()==digest,name
         for report in (fixed,physical):
@@ -1355,7 +1363,7 @@ def main():
           f"{fs['images']} новых ARM-образов/{fs['checkedValues']} выходных значений; Debug/Release, шесть CPU. Проверены длинные процедуры, рекурсия, большой локальный массив, UInt64/VAR/record и возврат записи. Физический F401: {physical['summary']['images']} контрольных образов. Физический G030 не проверялся.",
           f"Новая регрессия: {rs['reports']} отчётов, {rs['physicalJobs']} аппаратных заданий, {rs['baselineImageHashEntriesMatched']} совпавших и {rs['changedImageHashEntries']} изменившихся записей хешей. Сопоставлены {cs['pairedBinariesCompared']} пары полных BIN; отсутствующих baseline-образов: {cs['missingBaselineImages']}. Изменения кода не выдаются за тождественные старым образам.",
           'Предыдущее исправление UXTH также повторно проверено в record-extraction-after.json. extraction-regressions.json и его классификация сохраняют исторические результаты предыдущего компилятора.',
-          '[Разбор](../docs/THUMB_STACK_FIX.md), [регрессии](thumb-regressions.json), [образы](thumb-image-classification.json), [аудит](thumb-evidence-audit.json).']
+          f'[Разбор](../docs/THUMB_STACK_FIX.md), [регрессии]({regression_name}), [образы]({evidence_prefix}-image-classification.json), [аудит]({evidence_prefix}-evidence-audit.json).']
     if (ROOT/'reports/hardware-f401-usb-standard-control-tests.json').exists():
         software=read('usb-standard-control-tests.json');physical=read('hardware-f401-usb-standard-control-tests.json','passed on physical F401');audit=read('usb-standard-control-evidence-audit.json')
         assert physical['softwareReportSha256']==hashlib.sha256((ROOT/'reports/usb-standard-control-tests.json').read_bytes()).hexdigest()
@@ -1377,8 +1385,19 @@ def main():
                 assert digest==hashlib.sha256((ROOT/path).read_bytes()).hexdigest(),('Serial register evidence stale',path)
         lines += ['', '## Ограниченный слой USART1/DMA2 F401', '',
           f"{serial['summary']['scenarios']} сценария в каждом из {serial['summary']['images']} образов F401CC/RC/RE Debug/Release; {serial['summary']['checkedValues']} проверенных значений. Шесть неподдержанных сборок отклонены; две намеренно ошибочные копии обнаружены моделью.",
-          'Проверены ARM-транзакции чтения, bit-band RW, W1C DMA и W0C USART. Это эмуляция MMIO, не аппаратный UART/DMA. Слой ещё не подключён к legacy sbit; блокер полной сборки GozStend пока остаётся.',
+          'Проверены ARM-транзакции чтения, bit-band RW, W1C DMA и W0C USART. Это эмуляция MMIO, не аппаратный UART/DMA. Интеграция в legacy sbit и повторная полная попытка сборки приведены отдельно ниже.',
           '[Контракт](../docs/SERIAL_BITS_F401.md), [отчёт](serial-bit-tests.json).']
+    if (ROOT/'reports/serial-sbit-tests.json').exists():
+        serial=read('serial-sbit-tests.json')
+        assert not serial['hardwareTested']
+        assert serial['fpcSha256']==hashlib.sha256((ROOT/'fpc-arm/source/compiler/ppcrossarm.exe').read_bytes()).hexdigest()
+        for path,digest in serial['sourceHashes'].items():
+            assert digest==hashlib.sha256((ROOT/path).read_bytes()).hexdigest(),('Serial sbit evidence stale',path)
+        lines += ['', '## Старый синтаксис sbit для USART1/DMA2', '',
+          f"{serial['summary']['scenarios']} сценария в каждом из {serial['summary']['images']} ARM-образов; {serial['summary']['checkedValues']} проверенных значений. Чтения, IF/NOT/WHILE/UNTIL, все256 значения Byte и граничные DWord проверены моделью транзакций.",
+          'Доступ к неизвестным битам, чтение HIFCR и запись HISR отклоняются. Защита областей видимости сохранена. USART/DMA на физической плате не запускались.',
+          'GozStend с явной производной поправкой SysTick прошёл прежний MP022 и дошёл до FPC: главный модуль не видит HX711Realtime и другие имена; также выдан Unexpected end of file. Требуются отдельные пробы видимости модулей и комментариев, а не неявное исправление оригинала.',
+          '[Контракт](../docs/SERIAL_SBIT_INTEGRATION.md), [ARM](serial-sbit-tests.json), [полные попытки](systick-project-attempts.json).']
     lines+=['','## Воспроизведение и исходные данные','',
             '```bat',
             'python tools\\build_test_emulator.py',

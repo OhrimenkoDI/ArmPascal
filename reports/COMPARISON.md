@@ -2,14 +2,14 @@
 
 **Промежуточный проверенный результат. Разработка совместимости продолжается.**
 
-Обновлено: 2026-12-08T01:57:14+00:00.
-Git на момент формирования: `7daf980b988b6cb5e0f4fa4292ca5a65d79f755f`.
+Обновлено: 2026-12-08T03:14:11+00:00.
+Git на момент формирования: `7cbde43f1f51c6358ce398791328a5139dbad354`.
 
 Проверены вычислительные пробы на шести CPU. Восемь старых проектов сохранены
 в побайтовых копиях; их полная совместимость пока не достигнута. Ни один
 размер и показатель скорости ниже не выдаётся за результат полной старой программы.
 
-В этом этапе заново выполнены70 заданий, перечисленных в [актуальном манифесте](thumb-regressions.json). Остальные разделы сохраняют ранее полученные измерения; они не являются новым прогоном текущего компилятора. Аппаратные результаты и моделирование разделены в исходных отчётах.
+В этом этапе заново выполнены72 заданий, перечисленных в [актуальном манифесте](serial-sbit-regressions.json). Остальные разделы сохраняют ранее полученные измерения; они не являются новым прогоном текущего компилятора. Аппаратные результаты и моделирование разделены в исходных отчётах.
 
 ## Условия сравнения
 
@@ -154,7 +154,7 @@ mikroPascal не поддерживает этот же Object Pascal приме
 |---|---|---:|---|
 | Aero15t / Aero15t.mppar | STM32F767ZI | 13 / 36 | Не достигнута |
 | ServoEEPROM / ServoEEPROM.mppar | STM32F401CC | 6 / 8 | Не достигнута |
-| GozStend / F401.mppar | STM32F401RC | 10 / 12 | Не достигнута |
+| GozStend / F401.mppar | STM32F401RC | 11 / 12 | Не достигнута |
 | GOZ-Shuttle / G3D.mppar | STM32F767ZI | 8 / 31 | Не достигнута |
 | GOZ-Window / GOZWindow.mppar | STM32F767ZI | 6 / 25 | Не достигнута |
 | GOZ-Window / MyProject.mppar | STM32F401RE | 3 / 5 | Не достигнута |
@@ -1090,7 +1090,9 @@ IVT_INT_TIM2=44, CMSIS TIM2_IRQn=28: преобразование необход
 Размеры целой пробы. Текущий FPC использует внутреннее выравнивание стека4; оболочка обеспечивает8 на входе в тело, без общего обещания EABI.
 [Методика и ограничения](../docs/ISR_ABI_INVESTIGATION.md), [данные](f401-isr-investigation.json), спорный пунктSD21.
 
-## Реальная плата STM32F401xC
+## Исторические аппаратные пробы STM32F401xC
+
+Эти два старых исследовательских отчёта сохранены из базового коммита. Их исходники отличаются от текущих; результаты ниже не являются новым прогоном и не подтверждают изменённые образы. Свежие production-проверки приведены отдельно.
 
 Flash: 34 вычислительных образа / 6944 совпавших значений, Debug/Release.
 NVIC: 32 сценария / 96 аппаратных входов / 640 значений.
@@ -1111,7 +1113,7 @@ Top-level procedure без параметров, SysTick/внешние IRQ; res
 | unit | 1437 / 156 | 1065 / 144 |
 | hardware NVIC | 2833 / 1488 | 2133 / 1460 |
 
-Изменения BIN после исправления компилятора перечислены в thumb-regressions.json; аппаратные IRQ/NVIC/SysTick повторены.
+Изменения BIN после исправления компилятора перечислены в serial-sbit-regressions.json; аппаратные IRQ/NVIC/SysTick повторены.
 [Контракт и оставшиеся блокеры](../docs/INTERRUPTS.md), [регрессии](interrupt-regressions.json), [аппаратура](hardware-f401-interrupt-tests.json).
 
 ## Собственный NVIC API F401
@@ -1137,7 +1139,22 @@ Top-level procedure без параметров, SysTick/внешние IRQ; res
 Это байты полной пробы, включая runtime/startup/results, не размеры старого приложения. Аппаратная скорость не измерена.
 Отдельно на F401 проверены 8 сценариев / 104 значений настоящего SysTick.
 Полный GozStend (исходная копия): rejected by compatibility validation; MP024 <snapshot>\uTiming.mpas:49 — SysTick value sets reserved bits or exceeds the supported field range
-Полный GozStend (производная копия с исправлением reload): rejected by compatibility validation; MP022 <snapshot>\uUSART1DMA2p401.mpas:40 — GPIO001: Register is outside the verified GPIO set for this target
+Полный GozStend (производная копия с исправлением reload): build rejected;  : — <snapshot>\F401.mpas(14,3) Error: Identifier not found "HX711Realtime"
+<snapshot>\F401.mpas(20,3) Error: Identifier not found "ADXL34Realtime"
+<snapshot>\F401.mpas(25,3) Error: Identifier not found "RecBufToBuffer"
+<snapshot>\F401.mpas(25,18) Error: Identifier not found "RecBuf"
+<snapshot>\F401.mpas(25,25) Error: Identifier not found "Buffer"
+<snapshot>\F401.mpas(29,3) Error: Identifier not found "InitMainTimer"
+<snapshot>\F401.mpas(30,3) Error: Identifier not found "USART1DMA2init"
+<snapshot>\F401.mpas(32,3) Error: Identifier not found "Dev1585Init"
+<snapshot>\F401.mpas(33,3) Error: Identifier not found "TimersInit"
+<snapshot>\F401.mpas(34,3) Error: Identifier not found "HX711Init"
+<snapshot>\F401.mpas(35,3) Error: Identifier not found "ADXL34SottInit"
+<snapshot>\F401.mpas(36,3) Error: Identifier not found "InitTim1Ext"
+<snapshot>\F401.mpas(37,3) Error: Identifier not found "Tim3DMAInit"
+<snapshot>\F401.mpas(101,28) Fatal: Unexpected end of file
+Fatal: Compilation aborted
+
 Полный ServoEEPROM (исходная копия): rejected by compatibility validation; MP018 <snapshot>\uUSBOTGCDC401.mpas:37 — Source callbacks cannot be combined with external ABI, assembly, calling conventions or object/WITH scopes
 [Контракт](../docs/SYSTICK_F401.md), [ARM](systick-tests.json), [uTiming](systick-legacy-tests.json), [полные сборки](systick-project-attempts.json), [аппаратная проверка](hardware-f401-systick-tests.json).
 
@@ -1158,8 +1175,8 @@ Top-level procedure без параметров, SysTick/внешние IRQ; res
 | STM32H743VI | 2192 | 2865 | 1853 | 752 | 852 |
 
 Размеры в байтах относятся к целой вычислительной пробе, включая startup/runtime/results; это не размер старого приложения.
-Повторная инвентаризация: 85/231 модулей приняты frontend. Полный ServoEEPROM теперь блокирует внешний callback ABI в uUSBOTGCDC401:37 (MP018). Это не аппаратная или полная программная совместимость USB.
-Дополнительно повторены 70 регрессионных отчётов; число совпавших записей хешей образов — 3279 при сравнении с предыдущим этапом (включая повторные ссылки). Локальные переменные, WITH, записи и перегрузки операторов проверены отдельно. Способ актуальной аппаратной проверки указан в соответствующих аппаратных отчётах и в текущем регрессионном манифесте.
+Повторная инвентаризация: 86/231 модулей приняты frontend. Полный ServoEEPROM теперь блокирует внешний callback ABI в uUSBOTGCDC401:37 (MP018). Это не аппаратная или полная программная совместимость USB.
+Дополнительно повторены 72 регрессионных отчётов; число совпавших записей хешей образов — 4111 при сравнении с предыдущим этапом (включая повторные ссылки). Локальные переменные, WITH, записи и перегрузки операторов проверены отдельно. Способ актуальной аппаратной проверки указан в соответствующих аппаратных отчётах и в текущем регрессионном манифесте.
 [Контракт](../docs/RECORD_CONSTANTS.md), [проверки констант](record-constant-tests.json), [регрессии](record-constant-regressions.json), [попытка полного USBdsc](record-constant-full-usb-attempt.json), спорный пунктSD23.
 
 ## Char-константы в Byte-массивах и полный модуль дескрипторов H743
@@ -1180,9 +1197,9 @@ Char сохраняет свой тип; числовой код подстав�
 
 Размеры включают вычислительную обёртку, startup/runtime и результаты. Native — стандартный режим, ARM Pascal — Release. Скорость не измерялась.
 Полный ServoEEPROM/USBdsc прошёл Char→Byte:48; последующий блокер ^const char:95 снят, результаты приведены ниже. Полный ServoEEPROM по-прежнему требует собственного USB API вместо внешних callbacks uUSBOTGCDC401:37. UART/DMA остаются отдельным блокером GozStend.
-Матрица frontend: 85/231. Для RFGrountH743 теперь10/20; из новых успехов полный модуль uUSBDescCDC проверен отдельно, но это не полная сборка приложения.
-Регрессионная сверка: 70 отчётов, 3279 совпавших записей хешей существующих образов против 05af1c1; записи включают повторные ссылки. Новые образы и аппаратные результаты описаны отдельно ниже.
-[Контракт](../docs/NAMED_BYTE_CONSTANTS.md), [Char→Byte](named-byte-constant-tests.json), [полный модуль](legacy-usb-descriptor-tests.json), [регрессии](thumb-regressions.json).
+Матрица frontend: 86/231. Для RFGrountH743 теперь10/20; из новых успехов полный модуль uUSBDescCDC проверен отдельно, но это не полная сборка приложения.
+Регрессионная сверка: 72 отчётов, 4111 совпавших записей хешей существующих образов против 1209108; записи включают повторные ссылки. Новые образы и аппаратные результаты описаны отдельно ниже.
+[Контракт](../docs/NAMED_BYTE_CONSTANTS.md), [Char→Byte](named-byte-constant-tests.json), [полный модуль](legacy-usb-descriptor-tests.json), [регрессии](serial-sbit-regressions.json).
 
 ## Исследование ^const: native-защита неполна
 
@@ -1211,8 +1228,8 @@ Char сохраняет свой тип; числовой код подстав�
 | STM32H743VI | 2301/848 | 1745/832 |
 
 Для F401 native default:1488/712байт, ARM Pascal Release:1485/832. Это размер вычислительной пробы с startup/runtime/results, не полного приложения; скорость не измерялась.
-Текущая регрессия: 70 отчётов, 3279 совпавших записей хешей существующих образов против 05af1c1. Исходный этап добавил сборку полного USBdsc. Текущий манифест отдельно учитывает совпавшие и изменившиеся BIN; факт новых аппаратных запусков указан для каждого задания.
-Полный ServoEEPROM остаётся на внешних callbacks uUSBOTGCDC401:37. GozStend с исправленным reload — на USART1_CR2.B11, uUSART1DMA2p401:40. Полных старых приложений пока нет.
+Текущая регрессия: 72 отчётов, 4111 совпавших записей хешей существующих образов против 1209108. Исходный этап добавил сборку полного USBdsc. Текущий манифест отдельно учитывает совпавшие и изменившиеся BIN; факт новых аппаратных запусков указан для каждого задания.
+Полный ServoEEPROM остаётся на внешних callbacks uUSBOTGCDC401:37. Актуальная попытка GozStend приведена в разделе интеграции serial sbit ниже. Полных старых приложений пока нет.
 [Контракт](../docs/CONST_POINTERS.md), [ARM](const-pointer-tests.json), [физический F401](hardware-f401-const-pointer-tests.json), [регрессии](const-pointer-regressions.json).
 
 ## Первый компонент собственного USB-unit: состояние устройства
@@ -1257,9 +1274,9 @@ SETUP, выбор неизменённых дескрипторов ServoEEPROM,
 Выявлены два независимых дефекта FPC3.2.2: недооценка стека после распределения регистров и потеря постоянного смещения при индексировании локального массива. В первом случае повреждался адрес возврата, во втором — соседняя переменная.
 Кадр Thumb1 теперь выделяется по фактическому размеру. Для входных стековых параметров сохраняется R7 с исходным SP. Исправленная ссылка массива сохраняет вычисленное смещение.
 120 новых ARM-образов/372 выходных значений; Debug/Release, шесть CPU. Проверены длинные процедуры, рекурсия, большой локальный массив, UInt64/VAR/record и возврат записи. Физический F401: 20 контрольных образов. Физический G030 не проверялся.
-Новая регрессия: 70 отчётов, 12 аппаратных заданий, 3279 совпавших и 824 изменившихся записей хешей. Сопоставлены 424 пары полных BIN; отсутствующих baseline-образов: 0. Изменения кода не выдаются за тождественные старым образам.
+Новая регрессия: 72 отчётов, 12 аппаратных заданий, 4111 совпавших и 6 изменившихся записей хешей. Сопоставлены 0 пары полных BIN; отсутствующих baseline-образов: 0. Изменения кода не выдаются за тождественные старым образам.
 Предыдущее исправление UXTH также повторно проверено в record-extraction-after.json. extraction-regressions.json и его классификация сохраняют исторические результаты предыдущего компилятора.
-[Разбор](../docs/THUMB_STACK_FIX.md), [регрессии](thumb-regressions.json), [образы](thumb-image-classification.json), [аудит](thumb-evidence-audit.json).
+[Разбор](../docs/THUMB_STACK_FIX.md), [регрессии](serial-sbit-regressions.json), [образы](serial-sbit-image-classification.json), [аудит](serial-sbit-evidence-audit.json).
 
 ## Стандартные запросы и отложенные изменения состояния USB
 
@@ -1271,8 +1288,15 @@ GET_STATUS/GET_CONFIGURATION используют постоянный буфе�
 ## Ограниченный слой USART1/DMA2 F401
 
 632 сценария в каждом из 6 образов F401CC/RC/RE Debug/Release; 7584 проверенных значений. Шесть неподдержанных сборок отклонены; две намеренно ошибочные копии обнаружены моделью.
-Проверены ARM-транзакции чтения, bit-band RW, W1C DMA и W0C USART. Это эмуляция MMIO, не аппаратный UART/DMA. Слой ещё не подключён к legacy sbit; блокер полной сборки GozStend пока остаётся.
+Проверены ARM-транзакции чтения, bit-band RW, W1C DMA и W0C USART. Это эмуляция MMIO, не аппаратный UART/DMA. Интеграция в legacy sbit и повторная полная попытка сборки приведены отдельно ниже.
 [Контракт](../docs/SERIAL_BITS_F401.md), [отчёт](serial-bit-tests.json).
+
+## Старый синтаксис sbit для USART1/DMA2
+
+1142 сценария в каждом из 6 ARM-образов; 13704 проверенных значений. Чтения, IF/NOT/WHILE/UNTIL, все256 значения Byte и граничные DWord проверены моделью транзакций.
+Доступ к неизвестным битам, чтение HIFCR и запись HISR отклоняются. Защита областей видимости сохранена. USART/DMA на физической плате не запускались.
+GozStend с явной производной поправкой SysTick прошёл прежний MP022 и дошёл до FPC: главный модуль не видит HX711Realtime и другие имена; также выдан Unexpected end of file. Требуются отдельные пробы видимости модулей и комментариев, а не неявное исправление оригинала.
+[Контракт](../docs/SERIAL_SBIT_INTEGRATION.md), [ARM](serial-sbit-tests.json), [полные попытки](systick-project-attempts.json).
 
 ## Воспроизведение и исходные данные
 

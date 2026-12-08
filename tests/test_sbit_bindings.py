@@ -39,7 +39,7 @@ class SBitBindingTests(unittest.TestCase):
             'program P;var Led:sbit at GPIOA_ODR.N;begin end.',
             'program P;var Led:sbit at GPIOA_ODR.2+1;begin end.',
             'program P;var Led:sbit at GPIOD_ODR.2;begin end.',
-            'program P;var Led:sbit at DMA2_HIFCR.B10;begin end.',
+            'program P;var Led:sbit at DMA2_HIFCR.B9;begin end.',
             'program P;var Led:sbit at GPIOA_ODR.2;led:sbit at GPIOB_ODR.2;begin end.',
             'program P;var Led:sbit at GPIOA_ODR.2;procedure F(Led:byte);begin end;begin end.',
             'program P;var Led:sbit at GPIOA_ODR.2;procedure F;var Led:byte;begin end;begin end.',
@@ -76,7 +76,7 @@ class SBitBindingTests(unittest.TestCase):
         self.assertIn('led',bind(source))
         with self.assertRaises(CompatibilityError) as c:translate(source)
         self.assertEqual((c.exception.code,c.exception.line),('MP003',2))
-        bad='program P;\nvar Led:sbit at DMA2_HIFCR.B10;begin end.'
+        bad='program P;\nvar Led:sbit at DMA2_HIFCR.B9;begin end.'
         with self.assertRaises(CompatibilityError) as c:bind(bad)
         self.assertEqual((c.exception.code,c.exception.line,c.exception.column),('MP022',2,17))
         self.assertEqual(bind('program P;begin end.',target='unknown'),{})
