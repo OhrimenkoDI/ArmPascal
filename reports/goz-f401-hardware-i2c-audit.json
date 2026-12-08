@@ -10,10 +10,53 @@
     "TIM3_CCR3"
   ],
   "nativeRoutineInSavedListing": false,
+  "requestMappingSource": "https://www.st.com/resource/en/reference_manual/DM00096844.pdf#page=170",
+  "manifestDma1NamedStreamUse": {
+    "0": [],
+    "5": [
+      "uTim3DMA401.mpas"
+    ],
+    "6": [],
+    "7": [
+      "uADXL345401.mpas",
+      "uTim3DMA401.mpas"
+    ]
+  },
+  "candidateI2C1Dma": {
+    "rx": {
+      "stream": 0,
+      "channel": 1
+    },
+    "tx": {
+      "stream": 6,
+      "channel": 1
+    }
+  },
+  "nonManifestStream6User": "-uUSART2DMA1p401.mpas",
+  "commentedOutRxStream0Channel": 2,
+  "requestedI2C1": {
+    "frequencyHz": 100000,
+    "scl": "PB8",
+    "sda": "PB9"
+  },
+  "softwareI2CPins": {
+    "scl": "PA5",
+    "sda": "PA4"
+  },
   "hardwareAccessed": false,
   "sourceHashes": {
+    "legacy-snapshots/autonomy-20261206/GozStend/F401.mppar": "d70025bd69f1e1d5770723952a337b45b4b9530a11a669be68568c9129f021eb",
+    "legacy-snapshots/autonomy-20261206/GozStend/F401.mpas": "992f5f29c8eba802b4eb1a320b168d8b980401cb63c76b92559e83b8e6a06f58",
+    "legacy-snapshots/autonomy-20261206/GozStend/Dev1585.mpas": "2054b5bf4c05695bb17280bca721226f16cbc47ce39bdfb3df2864cad4e4e1e6",
+    "legacy-snapshots/autonomy-20261206/GozStend/uTimer401.mpas": "306572d1057860456103da381e9f5bb2f24888306c863d6e16518fde865d9433",
+    "legacy-snapshots/autonomy-20261206/GozStend/uHX711.mpas": "12effd88b3f664492613873558e20b8fe7139a1e395dfb58aa84aad9c8cadc1c",
     "legacy-snapshots/autonomy-20261206/GozStend/uADXL345401.mpas": "7166edf2d829c73deb238bb94ae5fc0f1295b9d2901b2e0af2df7b3160b3fe85",
+    "legacy-snapshots/autonomy-20261206/GozStend/uADXL345Soft.mpas": "ed2d6f475e0e6924c232f9aa69d3befca19818722ffc5dbbf83dfb471b3e5291",
     "legacy-snapshots/autonomy-20261206/GozStend/uTim3DMA401.mpas": "7ee60261665499ec895f0d067c43bdc1065f4edfd48b767d12770062e9d51380",
+    "legacy-snapshots/autonomy-20261206/GozStend/uTim1Ext.mpas": "d85f4c1fbd11ee360c68416ca8510355b79e76c2006c7bfe4017d28579e42f93",
+    "legacy-snapshots/autonomy-20261206/GozStend/uTiming.mpas": "36c49ad9f5ef4394c0c96d9346b078353d27e8e9f9c6c8da1078ab6e8d038e40",
+    "legacy-snapshots/autonomy-20261206/GozStend/uUSART1DMA2p401.mpas": "b80e36fe675da1af550b0703bee967df3634028a0448fd1305d43a09bf34bf89",
+    "legacy-snapshots/autonomy-20261206/GozStend/-uUSART2DMA1p401.mpas": "e18dd31b7a48f296aa878a6eec72b1b0858a856e5d19a0fc6dda5da0733c2519",
     "build/f401-irq-audit/stm32f401xc.h": "f0c3703e752098314383eded7b0ba23e83edfe779f9fa1da9d8aa3f185dc4fb0",
     "tests/reference/f401-vector-sources.json": "9601dcf34e1aca88e32f778e4d9f6c32137a37e353da029e61a8f954eb1399c6",
     "legacy-snapshots/listings-20261207/GozStend/F401.lst": "386b04626516c51d22c126af45685ab5cd4269bdb954698ad2c93782fc455dde"
