@@ -31,5 +31,15 @@
     "description": "Устройство с последовательным интерфейсом USB (COM20)",
     "hwid": "USB VID:PID=2DBC:0402 SER= LOCATION=1-9"
   },
-  "logs": "build/servo-eeprom-usb-bench/20261208T152312Z"
+  "logs": "build/servo-eeprom-usb-bench/20261208T152312Z",
+  "readOnlyCdcCommands": [
+    {
+      "request": "help\r",
+      "reply": "servo 1000..2000 | servo get | servo off\r\n"
+    },
+    {
+      "request": "servo get\r",
+      "reply": "SERVO CH1=1850 us\r\n"
+    }
+  ]
 }
