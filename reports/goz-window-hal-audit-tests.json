@@ -1,0 +1,218 @@
+{
+  "target": "STM32F767ZI",
+  "nativeImageSha256": "8c86c51621dd6968481dc88dccd0e72e3882e563095d056e3862dded187e7570",
+  "hardwareTested": false,
+  "emulator": {
+    "upstreamRevision": "2bf1098e0defd95dd28553e78f853412e0507958",
+    "dllSha256": "b3e874ddf323d5d2caa4945f24909810fdcb881a4399685f2437455e2c222fee",
+    "architectures": [
+      "arm"
+    ],
+    "reason": "Unicorn #2309: memory hooks corrupt Thumb IT state in released 2.1.4",
+    "upstreamArmTests": "passed",
+    "upstreamArmTestCount": 33
+  },
+  "manifest": {
+    "modules": 25,
+    "flags": [
+      "arm",
+      "arm_m7",
+      "extplc",
+      "stm32",
+      "stm32f767zi",
+      "stm32f7xx",
+      "w3d",
+      "w7"
+    ],
+    "remainingAssembly": [
+      {
+        "module": "HAL_STM32F7xx.mpas",
+        "line": 2737,
+        "routine": "EndianWord",
+        "labelInNativeListing": false
+      },
+      {
+        "module": "HAL_STM32F7xx.mpas",
+        "line": 2747,
+        "routine": "EndianDWord",
+        "labelInNativeListing": false
+      },
+      {
+        "module": "HAL_STM32F7xx.mpas",
+        "line": 2757,
+        "routine": "GetByte",
+        "labelInNativeListing": true
+      },
+      {
+        "module": "HAL_STM32F7xx.mpas",
+        "line": 2766,
+        "routine": "SetByte",
+        "labelInNativeListing": true
+      },
+      {
+        "module": "HAL_STM32F7xx.mpas",
+        "line": 2774,
+        "routine": "GetWord_",
+        "labelInNativeListing": true
+      },
+      {
+        "module": "HAL_STM32F7xx.mpas",
+        "line": 2784,
+        "routine": "SetWord_",
+        "labelInNativeListing": true
+      },
+      {
+        "module": "HAL_STM32F7xx.mpas",
+        "line": 2793,
+        "routine": "GetDWord",
+        "labelInNativeListing": true
+      },
+      {
+        "module": "HAL_STM32F7xx.mpas",
+        "line": 2802,
+        "routine": "SetDWord",
+        "labelInNativeListing": true
+      },
+      {
+        "module": "HAL_STM32F7xx.mpas",
+        "line": 2810,
+        "routine": "GetDWord_",
+        "labelInNativeListing": true
+      },
+      {
+        "module": "HAL_STM32F7xx.mpas",
+        "line": 2820,
+        "routine": "SetDWord_",
+        "labelInNativeListing": true
+      },
+      {
+        "module": "HAL_STM32F7xx.mpas",
+        "line": 2834,
+        "routine": "FillChar",
+        "labelInNativeListing": true
+      },
+      {
+        "module": "HAL_STM32F7xx.mpas",
+        "line": 2904,
+        "routine": "MoveEx",
+        "labelInNativeListing": false
+      },
+      {
+        "module": "HAL_STM32F7xx.mpas",
+        "line": 2917,
+        "routine": "Delay_Cycle",
+        "labelInNativeListing": false
+      },
+      {
+        "module": "HAL_STM32F7xx.mpas",
+        "line": 2951,
+        "routine": "SQRT_F4",
+        "labelInNativeListing": false
+      },
+      {
+        "module": "HAL_STM32F7xx.mpas",
+        "line": 2956,
+        "routine": "SQRT_F4",
+        "labelInNativeListing": false
+      },
+      {
+        "module": "HAL_STM32F7xx.mpas",
+        "line": 4096,
+        "routine": "__DSB",
+        "labelInNativeListing": false
+      },
+      {
+        "module": "HAL_STM32F7xx.mpas",
+        "line": 4104,
+        "routine": "__ISB",
+        "labelInNativeListing": false
+      },
+      {
+        "module": "HAL_STM32F7xx.mpas",
+        "line": 4112,
+        "routine": "__Set",
+        "labelInNativeListing": false
+      }
+    ]
+  },
+  "barrierOpcodes": {
+    "DSB": [],
+    "DMB": [],
+    "ISB": []
+  },
+  "fillCharEntry": "0x08003888",
+  "fillChar": [
+    {
+      "size": 0,
+      "returned": false,
+      "instructionBudget": 64,
+      "writes": {
+        "write1": 20
+      },
+      "remainingTail": "0xFFFFFFED",
+      "filledBytes": 20
+    },
+    {
+      "size": 1,
+      "returned": true,
+      "instructionBudget": 300,
+      "writes": {
+        "write1": 1
+      },
+      "remainingTail": "0x00000000",
+      "filledBytes": 1
+    },
+    {
+      "size": 15,
+      "returned": true,
+      "instructionBudget": 300,
+      "writes": {
+        "write1": 15
+      },
+      "remainingTail": "0x00000000",
+      "filledBytes": 15
+    },
+    {
+      "size": 16,
+      "returned": true,
+      "instructionBudget": 300,
+      "writes": {
+        "write4": 4
+      },
+      "remainingTail": "0x00000000",
+      "filledBytes": 16
+    },
+    {
+      "size": 17,
+      "returned": true,
+      "instructionBudget": 300,
+      "writes": {
+        "write4": 4,
+        "write1": 1
+      },
+      "remainingTail": "0x00000000",
+      "filledBytes": 17
+    },
+    {
+      "size": 32,
+      "returned": true,
+      "instructionBudget": 300,
+      "writes": {
+        "write4": 8
+      },
+      "remainingTail": "0x00000000",
+      "filledBytes": 32
+    },
+    {
+      "size": 36,
+      "returned": true,
+      "instructionBudget": 300,
+      "writes": {
+        "write4": 8,
+        "write1": 4
+      },
+      "remainingTail": "0x00000000",
+      "filledBytes": 36
+    }
+  ]
+}
