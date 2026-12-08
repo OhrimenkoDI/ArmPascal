@@ -16,6 +16,8 @@ procedure MikroRtrim(var Dest: array of Byte);
 function MikroStrToWord(const Source: array of Byte): Word;
 function MikroStrToInt(const Source: array of Byte): System.SmallInt;
 function MikroHexToLong(const Source: array of Byte): LongWord;
+function MikroStrStr(const Source, Pattern: array of Byte): LongWord; overload;
+function MikroStrStr(const Source: array of Byte; const Pattern: ShortString): LongWord; overload;
 function MikroStringLength(const Source: array of Byte): LongWord;
 function MikroStringLastIndex(const Source: array of Byte): LongWord;
 
@@ -153,6 +155,31 @@ begin
     if (UpperDigit >= 0) and (LowerDigit >= 0) then
       Result := Result or (LongWord((UpperDigit shl 4) + LowerDigit) shl (24 - 8*i));
   end;
+end;
+
+function SearchBytes(const Source: array of Byte; Pattern: PByte; PatternLength: SizeInt): LongWord;
+var SourceLength, Start, Matched: SizeInt;
+begin
+  SourceLength := MikroStringLength(Source);
+  if (PatternLength > 0) and (PatternLength <= SourceLength) then
+    for Start := 0 to SourceLength - PatternLength do begin
+      Matched := 0;
+      while (Matched < PatternLength) and (Source[Start+Matched] = Pattern[Matched]) do Inc(Matched);
+      if Matched = PatternLength then Exit(LongWord(Start));
+    end;
+  Result := High(LongWord);
+end;
+
+function MikroStrStr(const Source, Pattern: array of Byte): LongWord;
+var PatternLength: SizeInt;
+begin
+  PatternLength := MikroStringLength(Pattern);
+  Result := SearchBytes(Source, @Pattern[0], PatternLength);
+end;
+
+function MikroStrStr(const Source: array of Byte; const Pattern: ShortString): LongWord;
+begin
+  Result := SearchBytes(Source, @Pattern[1], Length(Pattern));
 end;
 
 function __APCConcatSource(const Source: array of Byte): TMikroConcatPart;

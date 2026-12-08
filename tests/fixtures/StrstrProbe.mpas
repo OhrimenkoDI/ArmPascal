@@ -1,0 +1,49 @@
+program StrstrProbe;
+const FixedText: string[3]='x.y';
+      FixedPattern: string[1]='.';
+var Results: array[0..29] of dword;
+    Text: string[320];
+    Pattern: string[8];
+    Buffer: array[8] of Char;
+    i: Word;
+
+function Find(var Haystack, Needle: string): DWord;
+begin
+  Result:=strstr(Haystack,Needle);
+end;
+
+begin
+  Text:='1.25'; Results[0]:=strstr(Text,'.');
+  Text:='125'; Results[1]:=strstr(Text,'.');
+  Text:='.125'; Results[2]:=strstr(Text,'.');
+  Text:='125.'; Results[3]:=strstr(Text,'.');
+  Text:='ababa'; Results[4]:=strstr(Text,'aba');
+  Text:='aababa'; Results[5]:=strstr(Text,'aba');
+  Text:='aaaaab'; Results[6]:=strstr(Text,'aaab');
+  Text:='ABCabc'; Results[7]:=strstr(Text,'abc');
+  Text:='abc'; Results[8]:=strstr(Text,'ABC');
+  Text:='abc'; Results[9]:=strstr(Text,'abcd');
+  Text:='xxab'; Results[10]:=strstr(Text,'abc');
+  Text:='abc'; Results[11]:=strstr(Text,'');
+  Text:=''; Results[12]:=strstr(Text,'abc');
+  Text:=''; Results[13]:=strstr(Text,'');
+
+  Text:='ZABC'; Pattern:='AB'; Results[14]:=Find(Text,Pattern);
+  Results[15]:=strstr(Text,Text);
+  Buffer:='a.b'; Results[16]:=strstr(Buffer,'.');
+  Text:='abc.X'; Text[3]:=0; Results[17]:=strstr(Text,'X');
+  Text:='ZAB'; Pattern:='AZ'; Pattern[1]:=0; Results[18]:=Find(Text,Pattern);
+  Text:='XY'; Text[0]:=255; Pattern:='X'; Pattern[0]:=255; Results[19]:=Find(Text,Pattern);
+  for i:=0 to 299 do Text[i]:=65; Text[300]:=46; Text[301]:=0;
+  Results[20]:=strstr(Text,'.');
+  if strstr(Text,'Z')=DWord(-1) then Results[21]:=1;
+  Results[22]:=Text[300];
+  Results[23]:=Text[301];
+  Results[24]:=SizeOf(strstr(Text,'.'));
+  Results[25]:=Pattern[0];
+  Results[26]:=Pattern[1];
+  Results[27]:=strstr(FixedText,FixedPattern);
+  Results[28]:=strstr(FixedText,'.');
+  Results[29]:=0x600D0079;
+  while True do;
+end.
