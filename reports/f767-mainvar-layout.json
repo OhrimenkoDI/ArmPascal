@@ -14,7 +14,7 @@
     "upstreamArmTests": "passed",
     "upstreamArmTestCount": 33
   },
-  "scope": "Compiler layout of a normally allocated instance and native fixed-address oracle",
+  "scope": "Normal and fixed DTCM layout, startup writes and cross-unit scalar aliasing",
   "mPARM": {
     "binSha256": "8991009fbc75df67f1a4ea7b25cb209c90ad76952e5988ee00e1e47f3facc650",
     "inputs": {
@@ -25,11 +25,11 @@
       "Uses\\ST M7\\__Lib_MathDouble.emcl": "fcdd5d8c866647b92161ee22dcd31ecf251675aff23c0facd13219674aae5671",
       "Uses\\ST M7\\__Lib_Delays.emcl": "3b2f4ce5dce819cbd434ca306bef152edf89778f43e012277be84a3d8c232228",
       "Uses\\ST M7\\__Lib_System_F7xx.emcl": "38dbb7d66bfbfbc061630aaf56d01dfb7d5b423ea2765283fd73bf385e1abe3a",
-      "Uses\\ST M7\\__Lib_GPIO_32F76x_77x_Defs.emcl": "b521ac73b29fdb5d0eae705bfe52ea89236855679cb6b4e5225beae7dcffb6d6",
+      "Uses\\ST M7\\__Lib_GPIO_32F76x_77x_Defs.emcl": "148a7ccd0cbbfd9ec246f5f6d1dbccd82c6064af341d40e47001c5f2586ed765",
       "Uses\\ST M7\\__Lib_GPIO_32F7xx.emcl": "3ea3d70620a21288aa1870630298e983633a93ce9ccd6730d75e061593eb2069",
       "Uses\\ST M7\\__Lib_Conversions.emcl": "73d19170ca64623d2c06db54a01920cd546687add79da5e49b3594ba87759269"
     },
-    "listingSha256": "36aae37405f7486af16742df1e6f9bc671e33bd0e03ed9860a8bd83792bf1b5a"
+    "listingSha256": "91b5f70987ba7fd02a688c70455d2a61ceb2c28949f5977ba0c42ff00e018696"
   },
   "mPARMFixed": {
     "binSha256": "0ff415b1743a17911ac260e52945f52116a5c38d9763b1b1cd8986d1c8ea0dd4",
@@ -39,13 +39,13 @@
       "Defs\\STM32F767ZI.mpas": "4f2f9a5a7d6e621a5f1066dc5c16a8fdd4dd1bd1552fe94949d43523347e04ad",
       "Uses\\ST M7\\__Lib_Math.emcl": "d823496a33fb3ffc2c3d949ea42adf60be5e437d72b1f14c38aec787dbd4f5ba",
       "Uses\\ST M7\\__Lib_MathDouble.emcl": "fcdd5d8c866647b92161ee22dcd31ecf251675aff23c0facd13219674aae5671",
-      "Uses\\ST M7\\__Lib_Delays.emcl": "208a367b3cc74857f3b2c2208ebd5835b1dd7124c87792cc056cc49874cfff35",
+      "Uses\\ST M7\\__Lib_Delays.emcl": "3b2f4ce5dce819cbd434ca306bef152edf89778f43e012277be84a3d8c232228",
       "Uses\\ST M7\\__Lib_System_F7xx.emcl": "38dbb7d66bfbfbc061630aaf56d01dfb7d5b423ea2765283fd73bf385e1abe3a",
-      "Uses\\ST M7\\__Lib_GPIO_32F76x_77x_Defs.emcl": "f3ffb1c3509360616eb63fa80df7b581926e7bf3f6c1d0c0abab117adfca6f53",
+      "Uses\\ST M7\\__Lib_GPIO_32F76x_77x_Defs.emcl": "62f05e40dbab0fb9ef2b263e8373ddc2125bcb6d98f94425af057478af7c0c22",
       "Uses\\ST M7\\__Lib_GPIO_32F7xx.emcl": "3ea3d70620a21288aa1870630298e983633a93ce9ccd6730d75e061593eb2069",
       "Uses\\ST M7\\__Lib_Conversions.emcl": "73d19170ca64623d2c06db54a01920cd546687add79da5e49b3594ba87759269"
     },
-    "listingSha256": "a0548a730534b9882d19100d7cad8048f361a685d60f6550f67dc31b4dbc23c7",
+    "listingSha256": "c107d663390bb2a3dac0903e4cf50a25c04b6d6d43ff6eb84ca83da551705726",
     "probeSha256": "7ee6d1ba05f7bfa4d0c9deb56561d39beacc47ed1f35eff5e3adfca154732a21",
     "additionalChecks": {
       "DWord(@Probe)": 536932352,
@@ -155,5 +155,42 @@
         "cpuModel": "cortex-m7"
       }
     }
+  },
+  "armPascalFixed": {
+    "debug": {
+      "binSha256": "29b7e65c8516407e66267ce242316c6e18058ef9a0364b851d7b22244280dc10",
+      "disasmSha256": "bb7a78294b35336f27a14edff20e94a15ffdd776835d8e355c74acced19770cc",
+      "execution": {
+        "executedInstructions": 2969,
+        "mmio": [],
+        "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+        "observedStackBytes": 120,
+        "cpuModel": "cortex-m7"
+      },
+      "startupWrites": 60,
+      "adjacentGuardsStayedA5": true
+    },
+    "release": {
+      "binSha256": "f4d8f7ab36ad4458cfa7b144b37c7f4bd082d84a1fdd1502736b897fd978c8f0",
+      "disasmSha256": "ad851c6e65b3a4e2284bff60d6945e220e9bace390a6ffa3b134476fae0b9eca",
+      "execution": {
+        "executedInstructions": 2878,
+        "mmio": [],
+        "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+        "observedStackBytes": 72,
+        "cpuModel": "cortex-m7"
+      },
+      "startupWrites": 60,
+      "adjacentGuardsStayedA5": true
+    }
+  },
+  "armPascalFixedInputs": {
+    "MainVarFixedProbe.mpas": "33ffd99bc1c08e1a0c7625162eb73667f71bbc5d8f0101512e2ebf561c23336d",
+    "FixedMainBlock.mpas": "51b33532ac237f99b4cde53588c123e26a455ad6aaeeb79920f71371f8eec49b",
+    "FixedMainAliases.mpas": "598dc4b6e3d516810e5469773613213cd18ddcaac80bd94ecb9193b2edddadd0"
+  },
+  "negative": {
+    "236": "MP006: Fixed DTCM record must fill the 240-byte application window",
+    "244": "MP006: Fixed DTCM record must fill the 240-byte application window"
   }
 }

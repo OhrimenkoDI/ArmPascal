@@ -203,7 +203,7 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     sfr_edits, sfr_starts = lower_absolute_sfr(sig, path, target)
     string_edits.extend(sfr_edits)
     from .absolute_ram import bind_absolute_ram
-    _, ram_edits, absolute_ram_starts = bind_absolute_ram(sig, path, target)
+    _, ram_edits, absolute_ram_starts, dtcm_record = bind_absolute_ram(sig, path, target)
     string_edits.extend(ram_edits)
     from .systick import lower_systick
     core_edits,core_starts=lower_systick(sig,path,libraries)
@@ -323,7 +323,7 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     generated = ''.join(result)
     return generated, {'source': str(path), 'unit': sig[1].text, 'kind': sig[0].text.lower(),
                        'spans': spans, 'original': source, 'generated': generated, 'requiresGPIO': needs_gpio, 'requiresRAMBits': needs_ram_bits, 'requiresSerialBits': needs_serial_bits,
-                       'requiresDeviceMemory': needs_device_memory, 'interrupts': irq_bindings}
+                       'requiresDeviceMemory': needs_device_memory, 'interrupts': irq_bindings, 'fixedDTCMRecord': dtcm_record}
 
 
 def original_location(mapping, line, column):

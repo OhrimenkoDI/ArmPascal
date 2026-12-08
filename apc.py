@@ -160,7 +160,8 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
            'output': output, 'compiler': ROOT/'fpc-arm/source/compiler/ppcrossarm.exe',
            'rtl': rtl, 'board': ROOT/'fpc-arm/board',
            'unitPaths': [generated, ROOT/'compat/runtime'], 'target':selected.name, 'fpu':fpu,
-           'interruptBindings':interrupt_plan.report(), 'deferStatistics':True}
+           'interruptBindings':interrupt_plan.report(), 'deferStatistics':True,
+           'fixedDTCMRecord': any(mapping['fixedDTCMRecord'] for mapping in maps.values())}
     def remap(message):
         def replace(match):
             key = Path(match[1]).stem.lower()

@@ -5,6 +5,7 @@ import json
 import apc
 import compare_targets as native
 from arm_emulator import execute_target
+from compat.absolute_ram import WINDOW_START, WINDOW_END
 from compat.targets import TARGETS
 from emulator_version import engine_info
 from run_record_strings import native_values
@@ -40,7 +41,7 @@ def expected_offsets():
     return fields
 
 
-def make_probe(source, fields, *, fixed=False):
+def make_probe(source, fields, *, fixed=False, units=()):
     assert native.sizes.sha(INPUT) == INPUT_SHA
     raw = INPUT.read_bytes().decode('cp1251')
     start = raw.index('const\r\n')
@@ -65,13 +66,25 @@ def make_probe(source, fields, *, fixed=False):
         statements.extend(('  Probe.MainStatus := 0xC1102051;',
                            f'  Results[{len(checks)}] := MainStatusAlias;'))
         checks['MainStatusAlias after write to Probe.MainStatus'] = 0xC1102051
+    if units:
+        block, aliases = units
+        write_pascal(block, [f'unit {block.stem};', *declarations, variables[0], 'implementation', 'end.', ''])
+        write_pascal(aliases, [f'unit {aliases.stem};', 'var ' + variables[1].strip(),
+                               'implementation', 'end.', ''])
+        declarations = [f'uses {block.stem}, {aliases.stem};']
+        variables = []
+    results_prefix = '    ' if variables else 'var '
     code = [f'program {source.stem};', *declarations, *variables,
-            f'    Results: array [0..{len(checks)}] of DWord;',
+            f'{results_prefix}Results: array [0..{len(checks)}] of DWord;',
             'begin', *statements, f'  Results[{len(checks)}] := {chr(36)}{MARKER:X};',
             '  while true do;', 'end.', '']
-    source.parent.mkdir(parents=True, exist_ok=True)
-    source.write_bytes('\r\n'.join(code).encode('ascii'))
+    write_pascal(source, code)
     return checks
+
+
+def write_pascal(source, lines):
+    source.parent.mkdir(parents=True, exist_ok=True)
+    source.write_bytes('\r\n'.join(lines).encode('ascii'))
 
 
 def check(values, checks, label):
@@ -89,6 +102,27 @@ def run_native(target, compiler, source, checks):
     print(f'mPARM {source.stem}: {len(checks)} layout checks passed', flush=True)
     return {'binSha256': built['sha256'], 'inputs': built['inputHashes'],
             'listingSha256': native.sizes.sha(out / (source.stem + '.lst'))}
+
+
+def reject_wrong_sizes(target):
+    source = WORK / 'probe/WrongMainVarSize.mpas'
+    diagnostics = {}
+    for size in (236, 244):
+        write_pascal(source, [f'program {source.stem};',
+                              f'type T = record Payload: array[0..{size-1}] of Byte; end;',
+                              'var Probe: T; absolute 0x2000F000;',
+                              'begin end.', ''])
+        out = WORK / f'wrong-size-{size}'
+        try:
+            apc.build(source, [], out, 'release', target=target.name)
+        except RuntimeError as err:
+            expected = 'MP006: Fixed DTCM record must fill the 240-byte application window'
+            assert expected in str(err), str(err)
+            assert not (out / 'build-result.json').exists()
+            diagnostics[str(size)] = expected
+        else:
+            raise AssertionError(f'Unexpected fixed DTCM acceptance for {size} bytes')
+    return diagnostics
 
 
 def main():
@@ -112,8 +146,13 @@ def main():
     report = {'source': INPUT.relative_to(ROOT).as_posix(), 'sourceSha256': INPUT_SHA,
               'probeSha256': native.sizes.sha(source), 'target': target.name,
               'hardwareTested': False, 'emulator': engine_info(),
-              'scope': 'Compiler layout of a normally allocated instance and native fixed-address oracle',
+              'scope': 'Normal and fixed DTCM layout, startup writes and cross-unit scalar aliasing',
               'mPARM': native_report, 'mPARMFixed': fixed_report, 'checks': checks, 'armPascal': {}}
+    arm_source = WORK / 'probe/MainVarFixedProbe.mpas'
+    units = [arm_source.with_name(name + '.mpas') for name in ('FixedMainBlock', 'FixedMainAliases')]
+    assert make_probe(arm_source, fields, fixed=True, units=units) == fixed_checks
+    report['armPascalFixed'] = {}
+    report['armPascalFixedInputs'] = {path.name: native.sizes.sha(path) for path in (arm_source, *units)}
     for profile in ('debug', 'release'):
         out = WORK / profile
         result = apc.build(source, [], out, profile, target=target.name)
@@ -123,6 +162,28 @@ def main():
                                       'disasmSha256': native.sizes.sha(out / (source.stem + '.disasm.txt')),
                                       'fpu': result['fpu'], 'execution': stats}
         print(f'ARM Pascal {profile}: {len(checks)} layout checks passed', flush=True)
+        fixed_out = out / 'fixed'
+        result = apc.build(arm_source, units, fixed_out, profile, target=target.name)
+        actual, stats = execute_target(fixed_out, arm_source.stem, len(fixed_checks), MARKER, target,
+                                       inspect_dtcm=True)
+        check(actual, fixed_checks, profile + ' fixed DTCM')
+        assert result['fixedDTCMRecord'] == {'address': WINDOW_START, 'bytes': WINDOW_END-WINDOW_START}
+        statistics = json.loads((fixed_out / 'build-statistics.json').read_bytes())
+        assert statistics['memory']['fixedDTCMRecord'] == result['fixedDTCMRecord']
+        assert '240 bytes at 0x2000F000' in (fixed_out / 'build-statistics.md').read_text(encoding='utf-8')
+        stores = stats.pop('dtcmWrites')
+        zero_stores = [(address, 4, 0) for address in range(WINDOW_START, WINDOW_END, 4)]
+        assert stores == zero_stores + [(WINDOW_START, 4, 0xC1102051)], stores
+        memory = bytes.fromhex(stats.pop('dtcmWithGuards'))
+        expected = b'\xa5'*4 + bytes.fromhex('512010c1') + bytes(WINDOW_END-WINDOW_START-4) + b'\xa5'*4
+        assert memory == expected, memory.hex()
+        report['armPascalFixed'][profile] = {
+            'binSha256': result['sha256'],
+            'disasmSha256': native.sizes.sha(fixed_out / (arm_source.stem + '.disasm.txt')),
+            'execution': stats, 'startupWrites': len(zero_stores), 'adjacentGuardsStayedA5': True,
+        }
+        print(f'ARM Pascal {profile}: {len(fixed_checks)} fixed DTCM checks passed', flush=True)
+    report['negative'] = reject_wrong_sizes(target)
     assert native.sizes.sha(INPUT) == INPUT_SHA
     (ROOT / 'reports/f767-mainvar-layout.json').write_text(
         json.dumps(report, indent=2) + '\n', encoding='utf-8'

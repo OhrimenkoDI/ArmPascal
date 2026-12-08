@@ -119,7 +119,7 @@ def rejections():
         ('bit-range', 'program Bad;var X:Word;absolute $2000F000;Flag:sbit at X.16;begin end.', TARGET.name, 'MP022'),
         ('real-bit', 'program Bad;var X:Real;absolute $2000F000;Flag:sbit at X.3;begin end.', TARGET.name, 'MP022'),
         ('non-absolute-bit', 'program Bad;var X:DWord;Flag:sbit at X.3;begin end.', TARGET.name, 'MP022'),
-        ('named-record', 'program Bad;type T=record A:DWord;end;var X:T;absolute $2000F000;begin end.', TARGET.name, 'MP006'),
+        ('record-wrong-base', 'program Bad;type T=record A:DWord;end;var X:T;absolute $2000F004;begin end.', TARGET.name, 'MP006'),
     )
     errors = {}
     for case, source, target, code in cases:

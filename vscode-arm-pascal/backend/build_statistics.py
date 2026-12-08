@@ -153,6 +153,8 @@ def extract(report, run, *, sfr=(), source_location=None):
               'ramBase':layout.get('ram_base',0x20000000), 'ramCapacity':layout.get('ram_bytes',8192),
               'flashUsed':report['flashBytes'], 'ramStatic':report['staticRamBytes']}
     memory['ramAvailable'] = memory['ramCapacity']-memory['ramStatic']
+    if 'fixedDTCMRecord' in report:
+        memory['fixedDTCMRecord'] = report['fixedDTCMRecord']
     elf = name+'.elf'
     sections = linked_sections(run('objdump','-h',elf))
     if not sections or not any(section['loaded'] for section in sections):
@@ -184,6 +186,9 @@ def markdown(data):
     lines += ['', f"Thumb instructions occupy **{memory['instructions']:,} bytes**.",
               f"Data and padding in the BIN occupy **{memory['flashDataAndPadding']:,} bytes**.",
               f"RAM available for stack and heap is **{memory['ramAvailable']:,} bytes**.", '']
+    fixed = memory.get('fixedDTCMRecord')
+    if fixed:
+        lines += [f"Fixed DTCM record occupies **{fixed['bytes']:,} bytes at 0x{fixed['address']:08X}**.", '']
     lines += ['## Sections', '', '| Section | Address | Size | Load address |',
               '| --- | ---: | ---: | ---: |']
     for section in data['sections']:

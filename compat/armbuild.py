@@ -9,7 +9,19 @@ import struct
 from .targets import get_target
 
 
-def board_sources(target):
+def board_sources(target, *, fixed_dtcm_record=False):
+    dtcm_startup = ''
+    if fixed_dtcm_record:
+        from .absolute_ram import TARGET, WINDOW_START, WINDOW_END
+        if target.name != TARGET:
+            raise ValueError('MP006: Fixed DTCM record requires STM32F767ZI')
+        dtcm_startup = f"""  ldr r1, ={WINDOW_START:#010x}
+  ldr r2, ={WINDOW_END:#010x}
+6:
+  str r3, [r1], #4
+  cmp r1, r2
+  bne 6b
+"""
     fpu_start = ''
     if target.fpu != 'SOFT':
         fpu_start = '''  ldr r0, =0xe000ed88
@@ -68,7 +80,7 @@ _START:
   adds r1, #1
   b 3b
 4:
-  ldr r0, =0xe000ed08
+{dtcm_startup}  ldr r0, =0xe000ed08
   ldr r1, =g_vectors
   str r1, [r0]
   dsb
@@ -153,7 +165,8 @@ def build(cfg, profile, backend):
         (out/(name+suffix)).unlink(missing_ok=True)
     log = out/'build.log'; log.write_text('',encoding='utf-8')
     board = out/'core-board'; board.mkdir(exist_ok=True)
-    assembly, unit = board_sources(target)
+    fixed_dtcm_record = cfg.get('fixedDTCMRecord', False)
+    assembly, unit = board_sources(target, fixed_dtcm_record=fixed_dtcm_record)
     bindings=cfg.get('interruptBindings',[])
     if bindings:
         from .interrupts import render_startup
@@ -199,6 +212,9 @@ def build(cfg, profile, backend):
               'hardwareTested':False,
               'abi':'soft-float; no FPU initialization' if target.fpu=='SOFT' else 'core-register float arguments; hardware FPU initialized',
               'interruptBindings':bindings}
+    if fixed_dtcm_record:
+        from .absolute_ram import WINDOW_START, WINDOW_END
+        result['fixedDTCMRecord'] = {'address': WINDOW_START, 'bytes': WINDOW_END - WINDOW_START}
     marker.write_text(json.dumps(result,indent=2)+'\n')
     print(f"BUILD OK: {name}; {target.name}; Flash {len(data)}/{target.flash_bytes}; RAM {result['staticRamBytes']}/{target.ram_bytes}; {profile}")
     return result

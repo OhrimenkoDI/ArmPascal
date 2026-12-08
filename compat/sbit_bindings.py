@@ -77,7 +77,7 @@ def bind_local_sbits(tokens, path, target, project=None):
         if record_depth:record_indices.add(i)
         if key=='end' and record_depth:record_depth-=1
     from .absolute_ram import bind_absolute_ram
-    scalar_ram, _, _ = bind_absolute_ram(tokens, path, target)
+    scalar_ram, _, _, _ = bind_absolute_ram(tokens, path, target)
     result={}
     serial_present=any(i+2<len(keys) and keys[i+2].upper() in SERIAL_REGISTERS for i in candidates)
     register_names={n.lower() for n in profile.registers}

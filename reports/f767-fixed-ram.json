@@ -162,7 +162,7 @@
     "bit-range": "<source>(1,58) Error: MP022: sbit bit exceeds the fixed integer RAM storage width",
     "real-bit": "<source>(1,58) Error: MP022: sbit bit exceeds the fixed integer RAM storage width",
     "non-absolute-bit": "<source>(1,38) Error: MP022: GPIO001: Register is outside the verified GPIO set for this target",
-    "named-record": "<source>(1,47) Error: MP006: Fixed-address placement requires the target memory profile"
+    "record-wrong-base": "<source>(1,56) Error: MP006: A fixed DTCM record must begin at the application window base"
   },
   "inputs": {
     "FixedRamProbe.mpas": "1ba6b3974307f0539f3e4e6ba2ebce1928a1409e27ad252f0a040792183c2d1f",

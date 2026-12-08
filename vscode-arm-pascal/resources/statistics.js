@@ -54,7 +54,12 @@ function summary() {
         card.append(node('h2',title),node('p',metric),meter,node('p',note));
         layout.append(card);
     }
-    main.append(layout,node('h2','Sections'));
+    main.append(layout);
+    if (data.fixedDTCMRecord) {
+        const {address, bytes} = data.fixedDTCMRecord;
+        main.append(node('p','Fixed DTCM record · '+number.format(bytes)+' bytes at '+hex(address)));
+    }
+    main.append(node('h2','Sections'));
     const table = node('table');
     tableHeader(table,['Section','Address','Size','Load address']);
     const body = node('tbody');
