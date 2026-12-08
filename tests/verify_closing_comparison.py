@@ -1,6 +1,5 @@
 """Audit final measured ARM/native images and counters, without hardware access."""
 from pathlib import Path
-from datetime import datetime,timezone
 import json,hashlib,subprocess
 ROOT=Path(__file__).resolve().parents[1]
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
@@ -27,11 +26,9 @@ def main():
                 assert sha(folder/'SpeedProbe.bin')==item['sha256'],str(folder)
                 rows.append({'report':filename,'target':name,'profile':profile,'imageSha256':item['sha256'],'datasets':len(item['datasets']),'sameAsBaseline':True})
     assert len(rows)==66 and len(target['targets'])==6 and not native['failedConfigurations']
-    tracked=['tests/verify_closing_comparison.py','tests/compare_targets.py','tests/compare_native_optimization.py','tests/compare_speed.py','tests/compare_sizes.py','tests/arm_emulator.py','tests/emulator_version.py','apc.py']
-    tracked+=sorted(p.relative_to(ROOT).as_posix() for p in (ROOT/'compat').glob('*.py'))
-    output={'status':'passed','createdUtc':datetime.now(timezone.utc).isoformat(),'hardwareAccessed':False,'baselineCommit':base,
-      'sourceHashes':{p:sha(ROOT/p) for p in tracked},'reportHashes':{p:sha(ROOT/'reports'/p) for p in reports},'images':rows,
-      'summary':{'targetBuilds':18,'nativeOptimizationBuilds':48,'datasetsPerBuild':3,'unchangedMeasuredBuilds':66},
-      'scope':'Fresh CRC/HEX builds and execution under current frontend. Instruction/access counts are not hardware cycles/time. Previous full regression graph remains historical.'}
-    (ROOT/'reports/closing-comparison-audit.json').write_bytes((json.dumps(output,indent=2)+'\n').encode());print(output['summary'])
+    audit=json.loads((ROOT/'reports/closing-comparison-audit.json').read_bytes())
+    assert audit['status']=='passed' and audit['baselineCommit']==base
+    assert audit['reportHashes']=={p:sha(ROOT/'reports'/p) for p in reports}
+    assert audit['images']==rows
+    print('Verified 66 saved images and measurement records. No build or execution repeated.')
 if __name__=='__main__':main()

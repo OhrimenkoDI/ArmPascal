@@ -19,7 +19,7 @@ def backend():
     return module
 
 
-def build(main, units, output, profile, *, rtl_profile='compact', fixes=(), target='STM32G030F6', defines=(), defines_files=(), include_dirs=(), libraries=()):
+def build(main, units, output, profile, *, rtl_profile='compact', fixes=(), target='STM32G030F6', defines=(), defines_files=(), include_dirs=(), libraries=(), legacy_cli_scope=False):
     if rtl_profile not in ('compact', 'full'):
         raise ValueError('RTL profile must be compact or full')
     libraries=tuple(libraries)
@@ -32,10 +32,10 @@ def build(main, units, output, profile, *, rtl_profile='compact', fixes=(), targ
         raise ValueError('Input files must not be in the output directory')
     module = backend()
     with module.project_lock(output):
-        return build_locked(inputs, output, profile, module, rtl_profile, fixes, target, defines, defines_files, include_dirs, libraries)
+        return build_locked(inputs, output, profile, module, rtl_profile, fixes, target, defines, defines_files, include_dirs, libraries, legacy_cli_scope)
 
 
-def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, defines, defines_files, include_dirs, libraries=()):
+def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, defines, defines_files, include_dirs, libraries=(), legacy_cli_scope=False):
     marker = output/'build-result.json'
     marker.unlink(missing_ok=True)
     from compat.targets import get_target
@@ -66,6 +66,13 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
     prepared=[preprocess(text,str(source),flags,include_loader=resolver,known_flags=KNOWN_PREDEFINED) for source,text in zip(inputs,source_texts)]
     source_texts=[text for text,info in prepared]
     try:
+        if legacy_cli_scope:
+            from compat.project_scope import plan_imports
+            from compat.preprocessor import insert_mapped_text
+            offset, addition, implicit_units = plan_imports(source_texts, inputs)
+            if addition:
+                prepared[0] = insert_mapped_text(prepared[0][1], offset, addition)
+                source_texts[0] = prepared[0][0]
         from compat.interrupts import InterruptProject
         interrupt_plan=InterruptProject(source_texts,inputs,selected.name)
         from compat.callback_project import CallbackProject
@@ -139,6 +146,8 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
     result['rtlProfile'] = rtl_profile
     result['target'] = selected.name
     result['sourceFixes'] = applied_fixes
+    if legacy_cli_scope:
+        result['moduleScope'] = {'mode': 'legacy-cli', 'implicitMainUnits': implicit_units}
     result['preprocessing']={'flags':sorted(flags),'predefinedFlags':sorted(automatic_flags),'definesFiles':flag_files,
                              'sources':{str(p):public_info(info) for p,(text,info) in zip(inputs,prepared)}}
     for fix in applied_fixes:
@@ -159,6 +168,8 @@ def main(argv=None):
     compile_cmd = commands.add_parser('build', help='Compile the experimental compatibility subset for a supported ARM target')
     compile_cmd.add_argument('source', type=Path)
     compile_cmd.add_argument('--unit', type=Path, action='append', default=[])
+    compile_cmd.add_argument('--legacy-cli-scope', action='store_true',
+                             help='Expose the public interfaces of listed --unit sources in the main program')
     compile_cmd.add_argument('--output', type=Path, default=ROOT/'build/compat')
     compile_cmd.add_argument('--profile', choices=['debug', 'release'], default='debug')
     from compat.targets import TARGETS
@@ -189,7 +200,8 @@ def main(argv=None):
         else:
             result = build(args.source, args.unit, args.output, args.profile,
                            rtl_profile=args.rtl_profile, fixes=args.fix, target=args.target,
-                           defines=args.define, defines_files=args.defines_file, include_dirs=args.include_dir, libraries=args.library)
+                           defines=args.define, defines_files=args.defines_file, include_dirs=args.include_dir,
+                           libraries=args.library, legacy_cli_scope=args.legacy_cli_scope)
             print(json.dumps(result, indent=2))
     except (ValueError, RuntimeError, OSError) as exc:
         print(str(exc), file=sys.stderr)

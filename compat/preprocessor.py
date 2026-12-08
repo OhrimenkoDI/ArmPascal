@@ -149,6 +149,28 @@ def public_info(info):
     return {k:v for k,v in info.items() if k not in ('segments','origins','text','knownFlags')}
 
 
+def insert_mapped_text(info, offset, addition):
+    """Insert generated text anchored at the preceding source character."""
+    before, after = [], []
+    width = len(addition)
+    anchor = None
+    for start, end, path, original, original_end in info['segments']:
+        if end <= offset:
+            before.append([start, end, path, original, original_end])
+            anchor = (path, original_end)
+        elif start >= offset:
+            after.append([start + width, end + width, path, original, original_end])
+        else:
+            mapped = original + offset - start if end - start == original_end - original else original
+            before.append([start, offset, path, original, mapped])
+            after.append([offset + width, end + width, path, mapped, original_end])
+            anchor = (path, mapped)
+    path, original = anchor
+    text = info['text'][:offset] + addition + info['text'][offset:]
+    segments = [*before, [offset, offset + width, path, original, original], *after]
+    return text, {**info, 'text': text, 'segments': segments}
+
+
 def remap_error(exc,info):
     path,line,column=source_location(info,exc.line,exc.column)
     return CompatibilityError(path,Token('','',0,0,line,column),exc.code,exc.message)
