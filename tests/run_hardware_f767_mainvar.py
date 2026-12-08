@@ -19,10 +19,10 @@ ROOT = apc.ROOT
 WORK = ROOT / 'build/f767-mainvar-hardware'
 
 
-def build(source, units, profile, result_words):
+def build(source, units, profile, result_words, *, output_root=WORK, libraries=()):
     backend = ram_backend(apc.backend(), RAM)
     with patch.object(apc, 'backend', return_value=backend), patch.object(armbuild, 'get_target', return_value=RAM):
-        result = apc.build(source, units, WORK / profile, profile, target=NATIVE.name)
+        result = apc.build(source, units, output_root / profile, profile, target=NATIVE.name, libraries=libraries)
     image = Path(result['elf']).with_suffix('.bin')
     data = image.read_bytes()
     sp, pc = struct.unpack_from('<II', data)
@@ -57,6 +57,16 @@ def ping(folder, name, address):
     return len(re.findall(rb'TTL=\d+', data, flags=re.I))
 
 
+def reference_flash():
+    reference = json.loads((ROOT / 'reports/goz-window-f767-reference.json').read_bytes())
+    original_hash = reference['flashSha256']
+    reference_folder = ROOT / reference['logs']
+    for index in (1, 2):
+        backup = reference_folder / f'flash-{index}.bin'
+        assert backup.stat().st_size == NATIVE.flash_bytes and sha(backup) == original_hash
+    return original_hash, reference['boardIPv4']
+
+
 def main():
     source = WORK / 'probe/MainVarFixedHardware.mpas'
     units = [source.with_name(name + '.mpas') for name in ('FixedMainBlock', 'FixedMainAliases')]
@@ -64,16 +74,10 @@ def main():
     expected = (*checks.values(), MARKER)
     images = [build(source, units, profile, len(expected)) for profile in ('release', 'debug')]
 
-    reference = json.loads((ROOT / 'reports/goz-window-f767-reference.json').read_bytes())
-    original_hash = reference['flashSha256']
-    reference_folder = ROOT / reference['logs']
-    for index in (1, 2):
-        backup = reference_folder / f'flash-{index}.bin'
-        assert backup.stat().st_size == NATIVE.flash_bytes and sha(backup) == original_hash
+    original_hash, board_ip = reference_flash()
     folder = WORK / datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')
     folder.mkdir(parents=True)
     read_flash(folder, 'flash-before', original_hash)
-    board_ip = reference['boardIPv4']
     before_ping = ping(folder, 'ping-before', board_ip)
     final_dtcm = b'\xa5'*4 + struct.pack('<I', 0xC1102051) + bytes(WINDOW_END-WINDOW_START-4) + b'\xa5'*4
     device = run(images, folder, expected=expected, dtcm_guard_check=(WINDOW_START-4, final_dtcm))

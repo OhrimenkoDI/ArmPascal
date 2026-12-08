@@ -98,6 +98,15 @@ def oracle(mode, control, high, current):
     return values, accesses
 
 
+
+def mainvar_fixture(path):
+    raw = read_source(INPUT)[0].replace('\r\n', '\n')
+    start = raw.index('const\n')
+    end = raw.index('\nvar\n', raw.index('  tMainVar = record'))
+    types = '\n'.join(line.partition('//')[0].rstrip() for line in raw[start:end].splitlines())
+    return write(path,
+                    'unit uMainVar;\n' + types + '\nvar MainVar:tMainVar; absolute 0x2000F000;\nimplementation\nend.\n')
+
 def compare_f401():
     commit = 'd026a59'
     probe, units = prepare('program')
@@ -136,12 +145,7 @@ def main():
     args = parser.parse_args()
     assert sha(INPUT) == INPUT_SHA and sha(TIMING) == TIMING_SHA
     source = write(WORK / 'inputs/SysTickProbe.mpas', PROBE)
-    raw = read_source(INPUT)[0].replace('\r\n', '\n')
-    start = raw.index('const\n')
-    end = raw.index('\nvar\n', raw.index('  tMainVar = record'))
-    types = '\n'.join(line.partition('//')[0].rstrip() for line in raw[start:end].splitlines())
-    mainvar = write(WORK / 'inputs/uMainVar.mpas',
-                    'unit uMainVar;\n' + types + '\nvar MainVar:tMainVar; absolute 0x2000F000;\nimplementation\nend.\n')
+    mainvar = mainvar_fixture(WORK / 'inputs/uMainVar.mpas')
     report = {'status': 'passed', 'hardwareTested': False,
               'timingSourceSha256': TIMING_SHA, 'mainVarSourceSha256': INPUT_SHA,
               'probeSha256': sha(source), 'mainVarFixtureSha256': sha(mainvar), 'profiles': {}}
