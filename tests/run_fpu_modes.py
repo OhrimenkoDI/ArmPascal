@@ -13,6 +13,14 @@ from unicorn.arm_const import UC_ARM_REG_C1_C0_2, UC_ARM_REG_FPEXC, UC_CPU_ARM_C
 WORK = apc.ROOT/'build/fpu-modes'
 MARKER = 0x600D00F1
 EXPECTED = [27, 6, 16777217]
+EXPECTED_DEFAULTS = {
+    'STM32G030F6': 'SOFT',
+    'STM32F401CC': 'FPV4_S16',
+    'STM32F401RC': 'FPV4_S16',
+    'STM32F401RE': 'FPV4_S16',
+    'STM32F767ZI': 'VFPV3_D16',
+    'STM32H743VI': 'VFPV3_D16',
+}
 PROGRAM = '''program FpuModes;
 var Left32, Right32, Product32: Real;
     Left64, Right64, Product64, Large64: Extended;
@@ -24,7 +32,7 @@ begin
   Results[1]:=Round(Product64*8.0);
   Large64:=16777216.0;
   Results[2]:=Round(Large64+1.0);
-  Results[3]:=$600D00F1;
+  if (SizeOf(Product32)=4) and (SizeOf(Product64)=8) then Results[3]:=$600D00F1;
   while true do;
 end.
 '''
@@ -45,24 +53,29 @@ def vfpv3_model(arch, mode):
 
 
 def build_and_check(source, out, profile, target, request='auto', expected_mode=None):
-    expected_mode = expected_mode or target.hardware_fpu
+    expected_mode = expected_mode or EXPECTED_DEFAULTS[target.name]
     result = apc.build(source, [], out, profile, target=target.name, fpu=request)
     assert result['fpu'] == expected_mode
     asm = (out/'FpuModes.disasm.txt').read_text()
     attrs = (out/'FpuModes.attributes.txt')
-    if expected_mode == 'SOFT':
-        assert not re.search(r'\bvmul\.f(?:32|64)\b', asm)
-        observer = Uc
-    else:
-        assert 'e000ed88' in asm and 'e000ef34' in asm
-        assert re.search(r'\bvmul\.f32\b', asm)
-        assert ('Tag_ABI_VFP_args' not in attrs.read_text())
-        if expected_mode == 'FPV4_S16':
-            assert '<float64_mul>:' in asm and not re.search(r'\bvmul\.f64\b', asm)
-            observer = Uc
-        else:
-            assert re.search(r'\bvmul\.f64\b', asm) and re.search(r'\bvcvt\.f64\.f32\b', asm)
-            observer = vfpv3_model
+    mul32 = re.search(r'\bvmul\.f32\b', asm) is not None
+    mul64 = re.search(r'\bvmul\.f64\b', asm) is not None
+    soft32 = re.search(r'\bblx?\s+\w+\s+<float32_mul>', asm) is not None
+    soft64 = re.search(r'\bblx?\s+\w+\s+<float64_mul>', asm) is not None
+    assert (mul32, mul64, soft32, soft64) == {
+        'SOFT': (False, False, True, True),
+        'FPV4_S16': (True, False, False, True),
+        'VFPV3_D16': (True, True, False, False),
+    }[expected_mode], (target.name, profile, expected_mode)
+    observer = Uc
+    if expected_mode != 'SOFT':
+        startup = asm.split('<_START>:', 1)[1].split('<_haltproc>:', 1)[0]
+        assert 'e000ed88' in startup and 'e000ef34' in startup
+        assert re.search(r'\bdsb\b[^\n]*\n[^\n]*\bisb\b', startup)
+        assert 'Tag_ABI_VFP_args' not in attrs.read_text()
+    if expected_mode == 'VFPV3_D16':
+        assert re.search(r'\bvcvt\.f64\.f32\b', asm)
+        observer = vfpv3_model
     with patch.object(emulator, 'Uc', observer):
         values, _ = emulator.execute_target(out, 'FpuModes', len(EXPECTED), MARKER, target)
     assert values == EXPECTED, (target.name, profile, expected_mode, values)
@@ -79,16 +92,19 @@ def reject(source, target, *, request='auto'):
 
 def main():
     source = config.write(WORK/'inputs'/'FpuModes.mpas', PROGRAM)
+    assert set(TARGETS) == set(EXPECTED_DEFAULTS), 'Update the documented FPU target matrix'
     for target in TARGETS.values():
         for profile in ('debug', 'release'):
             build_and_check(source, WORK/target.name/profile, profile, target)
     f401 = TARGETS['STM32F401RC']
     directive = config.write(WORK/'inputs'/'SoftDirective.mpas', '{$FPUTYPE SOFT}\n'+PROGRAM)
-    cmd = WORK/f401.name/'cli-soft'
-    build_and_check(source, cmd, 'release', f401, 'soft', 'SOFT')
-    out = WORK/f401.name/'directive-soft'
-    build_and_check(directive, out, 'release', f401, expected_mode='SOFT')
-    assert (out/'FpuModes.bin').read_bytes() == (cmd/'FpuModes.bin').read_bytes()
+    for name in ('STM32F401RC', 'STM32F767ZI', 'STM32H743VI'):
+        target = TARGETS[name]
+        cmd = WORK/name/'cli-soft'
+        build_and_check(source, cmd, 'release', target, 'soft', 'SOFT')
+        out = WORK/name/'directive-soft'
+        build_and_check(directive, out, 'release', target, expected_mode='SOFT')
+        assert (out/'FpuModes.bin').read_bytes() == (cmd/'FpuModes.bin').read_bytes()
     inactive = config.write(WORK/'inputs'/'InactiveDirective.mpas', '{$ifdef UNSET}{$FPUTYPE SOFT}{$endif}\n'+PROGRAM)
     build_and_check(inactive, WORK/f401.name/'inactive', 'release', f401)
     bad = config.write(WORK/'inputs'/'UnavailableDirective.mpas', '{$FPUTYPE VFPV3_D16}\n'+PROGRAM)

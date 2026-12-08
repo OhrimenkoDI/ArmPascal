@@ -14,8 +14,8 @@
 | STM32F767ZI | ARMv7E-M / M7 | 2 MiB | 0x20020000, 384 KiB SRAM1+2 | 110 |
 | STM32H743VI | ARMv7E-M / M7 | 2 MiB | 0x24000000, 512 KiB AXI SRAM | 150 |
 
-F767 исключает DTCM, H743 исключает DTCM и банки D2/D3. Это выбор области
-данных тестового ядра, а не утверждение о доступности этой RAM для любого DMA.
+Обычные данные и стек размещаются в SRAM1+SRAM2 у F767 и в AXI SRAM у H743.
+У F767 проверено фиксированное окно MainVar в DTCM. [Раскладка и запуск](../reports/F767_MAINVAR_LAYOUT_2026-12-08.md).
 F401 профили были в FPC; F767/H743 добавлены воспроизводимым патчем таблиц
 компилятора и линковщика. G030 использует прежний backend.
 
@@ -36,6 +36,29 @@ PLL, частоты, кэши, DMA и периферия новых целей �
 ELF/BIN проверяются на границы Flash/RAM, Thumb-адреса векторов, начальный SP
 и запас RAM не менее 1 KiB после статических данных. Это не доказывает
 отсутствие переполнения стека при произвольной программе или рекурсии.
+
+## Матрица одинарной и двойной точности STM32
+
+В исходниках mikroPascal и ARM Pascal одинарная точность задаётся типом Real (32 бита), двойная — типом Extended (64 бита). Максимальная частота в таблице относится к микроконтроллеру и не задаёт частоту тестового образа.
+
+| STM32 | Ядро | До, МГц | Real, 32 бита | Extended, 64 бита | Статус ARM Pascal | Источник |
+|---|---|---:|---|---|---|---|
+| F103 | Cortex-M3 | 72 | Программно | Программно | Профиль запланирован | [ST](https://www.st.com/en/microcontrollers-microprocessors/stm32f103.html), [Arm](https://developer.arm.com/Additional%20Resources/Compare%20IP%20for%20Cortex-A%20premium%20CPUs) |
+| F401 | Cortex-M4 | 84 | Аппаратно | Программно | CC/RC/RE, Debug/Release в эмуляторе | [ST](https://www.st.com/en/microcontrollers-microprocessors/stm32f401rb.html) |
+| F405 | Cortex-M4 | 168 | Аппаратно | Программно | Профиль запланирован | [ST](https://www.st.com/en/microcontrollers-microprocessors/stm32f405rg.html) |
+| F407 | Cortex-M4 | 168 | Аппаратно | Программно | Профиль запланирован | [ST](https://www.st.com/en/microcontrollers-microprocessors/STM32F407vg.html) |
+| F767 | Cortex-M7 | 216 | Аппаратно | Аппаратно | ZI, Debug/Release в эмуляторе и из SRAM Nucleo | [ST](https://www.st.com/en/microcontrollers-microprocessors/stm32f767zi.html) |
+| H743 | Cortex-M7 | 480 | Аппаратно | Аппаратно | VI, Debug/Release в эмуляторе | [ST](https://www.st.com/resource/en/datasheet/stm32h743ig.pdf) |
+| H723 | Cortex-M7 | 550 | Аппаратно | Аппаратно | Профиль запланирован | [ST](https://www.st.com/en/microcontrollers-microprocessors/stm32h723-733.html) |
+
+Для включения нового профиля в матрицу `tests/run_fpu_modes.py` задать ожидаемый режим независимо от настроек backend и прогнать один и тот же тест в Debug и Release.
+
+- Проверить размеры Real/Extended и арифметику, включая точное вычисление 16 777 216 + 1 в Extended.
+- По дизассемблированию проверить `VMUL.F32` в одинарном аппаратном режиме, вызов `float64_mul` для двойной точности на M4 и `VMUL.F64` на поддерживаемых M7. Для полностью программного режима проверить оба вызова RTL.
+- Проверить эквивалентность `--fpu soft` и `{$FPUTYPE SOFT}`, диагностику недоступных режимов и конфликтов, а также настройки CP10/CP11 и барьеры запуска аппаратного FPU.
+- Для подключённой платы выполнить ту же числовую пробу, проверить результаты и CFSR/HFSR. Статус исполнения на плате отмечать отдельно от анализа ELF и эмуляции.
+
+STM32G030F6 остаётся действующим полностью программным эталоном. [Воспроизводимые проверки](../reports/ARM_FPU_2026-12-08.md)
 
 ## Результат проверки
 
