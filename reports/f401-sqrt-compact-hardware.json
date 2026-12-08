@@ -1,0 +1,85 @@
+{
+  "status": "passed",
+  "hardwareTested": true,
+  "images": [
+    {
+      "profile": "release",
+      "imageSha256": "27faa9855e88c49a72ecc23b6e250b34c4686b5d5c4b6621e7869e37b615f311",
+      "imageBytes": 19425,
+      "resultAddress": 536903792,
+      "checkedValues": 4584,
+      "hardware": {
+        "probeSerial": "37FF71064E573436A69C1B43",
+        "loadAddress": 536870912,
+        "entry": 536871617,
+        "imageSha256": "27faa9855e88c49a72ecc23b6e250b34c4686b5d5c4b6621e7869e37b615f311",
+        "resultSha256": "2ee729ce73f29e8c720c56aefbafb1c2978c7d80a31e888eb12aa3395fbe7cf2",
+        "openocdSha256": "1bd69b7a3fd93da15ae4de96a91eea8ff9b125dfd67fa8ed0e512c47cf3167fb",
+        "logSha256": "1a37b76550886736aa0d8e58bd4b123a1944d69bcd356e885b25af507403182f",
+        "scriptSha256": "5fce695f4a0beb9151f715fa741e6d981d5ac329b1bef0ab50bef0516db36d8a",
+        "resultReadbackCrossToolMatched": true,
+        "runMode": "RAM-only load, software reset/halt, 750 ms run, halted for readout",
+        "flashWritten": false,
+        "hardwareTested": true
+      }
+    },
+    {
+      "profile": "debug",
+      "imageSha256": "51715aa43f9f39a7abb7d79518ce35f293af6d16631ad07bac4fac2ba772c49e",
+      "imageBytes": 19865,
+      "resultAddress": 536903804,
+      "checkedValues": 4584,
+      "hardware": {
+        "probeSerial": "37FF71064E573436A69C1B43",
+        "loadAddress": 536870912,
+        "entry": 536871833,
+        "imageSha256": "51715aa43f9f39a7abb7d79518ce35f293af6d16631ad07bac4fac2ba772c49e",
+        "resultSha256": "2ee729ce73f29e8c720c56aefbafb1c2978c7d80a31e888eb12aa3395fbe7cf2",
+        "openocdSha256": "1bd69b7a3fd93da15ae4de96a91eea8ff9b125dfd67fa8ed0e512c47cf3167fb",
+        "logSha256": "b783fe7dbfa2281f6d0dc10e3ee0adeea413d6936ea5f0dfc4231300aa43fffe",
+        "scriptSha256": "824511f1f05b1ac494bc5ff973eab9d0b220293b313acd41cac0f7a6018c39ad",
+        "resultReadbackCrossToolMatched": true,
+        "runMode": "RAM-only load, software reset/halt, 750 ms run, halted for readout",
+        "flashWritten": false,
+        "hardwareTested": true
+      }
+    }
+  ],
+  "hardware": {
+    "identity": {
+      "deviceIdRegister": 91171,
+      "flashKiB": 256,
+      "package": "not determined"
+    },
+    "logs": "build/f401-sqrt-compact-hardware/hardware/20261208T191735Z",
+    "flashSha256": "6df420c14035f3e6c91e66e08c28d173f30c3c9668dcc1121752ee205c5786e0",
+    "before": [
+      {
+        "file": "flash-before-1.bin",
+        "sha256": "6df420c14035f3e6c91e66e08c28d173f30c3c9668dcc1121752ee205c5786e0",
+        "bytes": 262144,
+        "matchesExpected": null
+      },
+      {
+        "file": "flash-before-2.bin",
+        "sha256": "6df420c14035f3e6c91e66e08c28d173f30c3c9668dcc1121752ee205c5786e0",
+        "bytes": 262144,
+        "matchesExpected": null
+      }
+    ],
+    "after": [
+      {
+        "file": "flash-after-1.bin",
+        "sha256": "6df420c14035f3e6c91e66e08c28d173f30c3c9668dcc1121752ee205c5786e0",
+        "bytes": 262144,
+        "matchesExpected": true
+      },
+      {
+        "file": "flash-after-2.bin",
+        "sha256": "6df420c14035f3e6c91e66e08c28d173f30c3c9668dcc1121752ee205c5786e0",
+        "bytes": 262144,
+        "matchesExpected": true
+      }
+    ]
+  }
+}
