@@ -32,7 +32,7 @@ GOZ_TELEMETRY_SHA256 = '2054b5bf4c05695bb17280bca721226f16cbc47ce39bdfb3df2864ca
 GOZ_WINDOW_ETH_SHA256 = 'b970e9371e4f1deddb83876e46bde060b4b0d2a5f7d24b90792e5426cd456047'
 SERVO_FLASH_SHA256 = '6f77554c7dc4201b0e89bcbba9fa52b88d011ef07389c6bdb38bf034010363f2'
 FIX_NAMES = ('crc32-bounds','crc16-word-count','goz-systick-reload','goz-adxl-hardware-i2c',
-             'goz-uart-startup','goz-real32','goz-share-pwm-cases','goz-pack-telemetry','goz-window-ether-addresses',
+             'goz-uart-startup','goz-real32','goz-share-pwm-cases','goz-pack-telemetry','goz-share-mode-reply','goz-window-ether-addresses',
              'servo-flash-addresses')
 
 
@@ -146,6 +146,66 @@ def goz_pack_telemetry_edits(source):
     return [fixed_width_edit(source, local, local + len(declaration), ('  st:word;',)),
             fixed_width_edit(source, init_at, init_at + len(init)),
             fixed_width_edit(source, start, stop, statements)]
+
+
+def goz_share_mode_reply_edits(source):
+    """Use one packed table for the pinned mode reply bytes and key lookup."""
+    routine = source.rindex('Procedure TransDev1585Data(brw:byte);')
+    start = source.index('          case RegRab of', routine)
+    stop = source.index('          SendBufUSART1DMA2(@StrRegRab,SizeOf(StrRegRab));', start)
+    body = source[start:stop]
+    arm = (r'(?m)^            cReg_(\w+):begin\r?\n'
+           r'              SendBufUSART1DMA2\(@(cFUN6_\1),SizeOf\(\2\)\);\r?\n'
+           r'            end;')
+    cases = list(re.finditer(arm, body))
+    names = [case[1] for case in cases]
+    assert names == [
+        'PWM50', 'PWM100', 'PWM200', 'PWM300', 'PWM400', 'PWM500',
+        'DShot150', 'DShot300', 'DShot600', 'MultiShot', 'OneShot42', 'OneShot125',
+    ]
+    assert re.sub(arm, '', body).split() == ['case', 'RegRab', 'of', 'end;']
+
+    declaration = r'(?m)^  cFUN6_(\w+):\s*array\[0\.\.(\d+)\] of byte = \(([^\r\n]+)\);'
+    arrays = list(re.finditer(declaration, source[:routine]))
+    assert [entry[1] for entry in arrays] == names
+    table_start, table_end = arrays[0].start(), arrays[-1].end()
+    assert re.sub(declaration, '', source[table_start:table_end]).strip() == ''
+    offsets, packets = [0], []
+    for name, bound, contents in (entry.groups() for entry in arrays):
+        # The arrays have no uses beyond their declarations and the replaced sends.
+        assert len(re.findall(rf'\bcFUN6_{name}\b', source)) == 3
+        parts = [token for token in tokenize(contents) if token.kind != 'space']
+        assert all(token.text == ',' for token in parts[1::2])
+        values = [ord(token.text[1]) if token.kind == 'literal' and len(token.text) == 3
+                  else int(token.text, 0) for token in parts[::2]]
+        assert len(values) == int(bound) + 1 and all(0 <= value <= 255 for value in values)
+        packets.append(','.join(map(str, values)))
+        offsets.append(offsets[-1] + len(values))
+
+    keys = [f'cReg_{name}' for name in names]
+    table = [f'  ModeKey: array[0..{len(keys)-1}] of DWord = (',
+             '    ' + ','.join(keys[:6]) + ',',
+             '    ' + ','.join(keys[6:]) + ');',
+             f'  ModePos: array[0..{len(keys)}] of Word = ({",".join(map(str, offsets))});',
+             f'  ModeData: array[0..{offsets[-1]-1}] of Byte = (']
+    table.extend('    ' + ','.join(packets[i:i+2]) + (',' if i+2 < len(packets) else ');')
+                 for i in range(0, len(packets), 2))
+    local = '  dw:dword;'
+    index = source.index(local, routine, start)
+    return [
+        fixed_width_edit(source, table_start, table_end, table),
+        fixed_width_edit(source, index, index + len(local), ('  i:dword;',)),
+        fixed_width_edit(source, start, stop, (
+            f'    for i:=0 to {len(keys)-1} do',
+            '      if RegRab=ModeKey[i]',
+            '      then begin',
+            '',
+            '        SendBufUSART1DMA2(',
+            '          @ModeData[ModePos[i]], ModePos[i+1]-ModePos[i]);',
+            '        Break;',
+            '      end;',
+        )),
+    ]
 
 
 def goz_window_ether_address_edits(source):
@@ -288,6 +348,19 @@ def plan_fixes(inputs, source_texts, requested):
         applied.append({'id': 'goz-pack-telemetry', 'version': 1, 'source': str(path),
                         'sha256': GOZ_TELEMETRY_SHA256, 'stage': 'before-preprocess',
                         'behavior': 'Pack four contiguous record spans, skipping the three alignment gaps'})
+    if 'goz-share-mode-reply' in requested:
+        matches = [(path, source) for path, source in zip(inputs, source_texts)
+                   if hashlib.sha256(path.read_bytes()).hexdigest() == GOZ_TELEMETRY_SHA256]
+        if len(matches) != 1:
+            raise ValueError('FIX001: goz-share-mode-reply requires the unchanged GozStend Dev1585 source, SHA-256 '
+                             + GOZ_TELEMETRY_SHA256)
+        path, source = matches[0]
+        if path.read_bytes().decode('cp1251') != source:
+            raise ValueError('FIX001: Source changed while planning goz-share-mode-reply')
+        edits.setdefault(path, []).extend(goz_share_mode_reply_edits(source))
+        applied.append({'id': 'goz-share-mode-reply', 'version': 1, 'source': str(path),
+                        'sha256': GOZ_TELEMETRY_SHA256, 'stage': 'before-preprocess',
+                        'behavior': 'Use one shared send for supported modes; keep the text and timer update'})
     if 'goz-window-ether-addresses' in requested:
         matches = [(path, source) for path, source in zip(inputs, source_texts)
                    if hashlib.sha256(path.read_bytes()).hexdigest() == GOZ_WINDOW_ETH_SHA256]
