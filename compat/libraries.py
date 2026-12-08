@@ -39,7 +39,7 @@ def resolve_libraries(ids=(),target=None):
             continue
         if name=='delay-f401':
             result.append(RuntimeLibrary(name,'MikroDelayF401',ROOT/'libraries/stm32/MikroDelayF401.pas',
-                frozenset({'delay_1ms'}), 'One millisecond from nominal active F401 HCLK via the DWT cycle counter'))
+                frozenset({'delay_1ms','delay_ms'}), 'Millisecond delays from nominal active F401 HCLK via the DWT cycle counter'))
             continue
         if name=='timer-tick-f401':
             from .timer_tick import OWNED

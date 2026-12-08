@@ -7,6 +7,7 @@ unit MikroDelayF401;
 interface
 
 procedure Delay_1ms;
+procedure Delay_ms(Milliseconds: Int64);
 
 implementation
 
@@ -35,24 +36,9 @@ asm
   dsb
 end;
 
-procedure Delay_1ms;
-var AhbHz, Apb2Hz, Control, Required, Start, Last, Current, Stalled: LongWord;
+procedure WaitCycles(Required: LongWord);
+var Start, Last, Current, Stalled: LongWord;
 begin
-  APCReadF401Clock(AhbHz, Apb2Hz);
-  if AhbHz = 0 then Halt(219);
-  { Allow for the fractional Hz discarded when decoding RCC. }
-  Required := AhbHz div 1000 + 1;
-  Control := LoadRegister(Demcr);
-  if Control and TraceEnable = 0 then begin
-    StoreRegister(Demcr, Control or TraceEnable);
-    CompleteDWTEnable;
-  end;
-  Control := LoadRegister(DwtControl);
-  if Control and NoCycleCounter <> 0 then Halt(219);
-  if Control and CycleCounterEnable = 0 then begin
-    StoreRegister(DwtControl, Control or CycleCounterEnable);
-    CompleteDWTEnable;
-  end;
   Start := LoadRegister(DwtCycleCount);
   Last := Start;
   Stalled := 0;
@@ -66,6 +52,38 @@ begin
       Stalled := 0;
     end;
   until LongWord(Current-Start) >= Required;
+end;
+
+procedure Delay_ms(Milliseconds: Int64);
+var AhbHz, Apb2Hz, Control: LongWord;
+begin
+  if (Milliseconds < 0) or (Milliseconds > High(LongWord)) then Halt(219);
+  if Milliseconds = 0 then Exit;
+  APCReadF401Clock(AhbHz, Apb2Hz);
+  if AhbHz = 0 then Halt(219);
+  Control := LoadRegister(Demcr);
+  if Control and TraceEnable = 0 then begin
+    StoreRegister(Demcr, Control or TraceEnable);
+    CompleteDWTEnable;
+  end;
+  Control := LoadRegister(DwtControl);
+  if Control and NoCycleCounter <> 0 then Halt(219);
+  if Control and CycleCounterEnable = 0 then begin
+    StoreRegister(DwtControl, Control or CycleCounterEnable);
+    CompleteDWTEnable;
+  end;
+  { Round the decoded rate upward. Keep each interval below a counter wrap. }
+  Inc(AhbHz);
+  while Milliseconds > 1000 do begin
+    WaitCycles(AhbHz);
+    Dec(Milliseconds, 1000);
+  end;
+  WaitCycles(LongWord((QWord(AhbHz)*QWord(Milliseconds)+999) div 1000));
+end;
+
+procedure Delay_1ms;
+begin
+  Delay_ms(1);
 end;
 
 end.
