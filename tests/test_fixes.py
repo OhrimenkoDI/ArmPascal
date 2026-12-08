@@ -1,12 +1,13 @@
 from pathlib import Path
 import tempfile
 import unittest
-from compat.fixes import plan_fixes
+from compat.fixes import plan_fixes,prepare_fixed_sources
 from compat.frontend import translate, original_location
 from compat.project import read_source
 
 LEGACY = Path(__file__).resolve().parent/'fixtures/legacy/uCRC32.mpas'
 CRC16 = Path(__file__).resolve().parent/'fixtures/legacy/uCRC16.mpas'
+WINDOW_HAL = Path(__file__).resolve().parents[1]/'legacy-snapshots/autonomy-20261206/GOZ-Window/Ethernet/HAL_STM32F7xx.mpas'
 
 
 class SourceFixTests(unittest.TestCase):
@@ -64,3 +65,21 @@ class SourceFixTests(unittest.TestCase):
         edits,applied=plan_fixes(inputs,texts,['crc32-bounds','crc16-word-count'])
         self.assertEqual(set(edits),set(inputs))
         self.assertEqual({a['id'] for a in applied},{'crc32-bounds','crc16-word-count'})
+
+    @unittest.skipUnless(WINDOW_HAL.is_file(),'GOZ-Window snapshot is not installed')
+    def test_move_fix_is_pinned_and_preserves_surrounding_source(self):
+        source=read_source(WINDOW_HAL)[0]
+        self.assertEqual(plan_fixes([WINDOW_HAL],[source],[]),({},[]))
+        repaired,remaining,applied=prepare_fixed_sources([WINDOW_HAL],[source],['goz-window-move'])
+        self.assertFalse(remaining)
+        self.assertEqual(applied[0]['stage'],'before-preprocess')
+        self.assertEqual(len(repaired[0]),len(source))
+        self.assertEqual(repaired[0].count('if Size=0 then Exit;'),1)
+        self.assertEqual(repaired[0].count('  asm'),source.count('  asm')-1)
+        original_tail=source.index('Procedure MoveEx (')
+        self.assertEqual(repaired[0][original_tail:],source[original_tail:])
+        with tempfile.TemporaryDirectory() as temp:
+            changed=Path(temp)/WINDOW_HAL.name
+            changed.write_bytes(WINDOW_HAL.read_bytes()+b' ')
+            with self.assertRaisesRegex(ValueError,'FIX001.*goz-window-move'):
+                plan_fixes([changed],[read_source(changed)[0]],['goz-window-move'])

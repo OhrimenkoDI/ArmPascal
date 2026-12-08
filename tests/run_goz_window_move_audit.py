@@ -7,7 +7,8 @@ from pathlib import Path
 from unicorn import (Uc, UC_ARCH_ARM, UC_HOOK_CODE, UC_HOOK_MEM_READ, UC_HOOK_MEM_WRITE,
                      UC_MEM_WRITE, UC_MODE_MCLASS, UC_MODE_THUMB)
 from unicorn.arm_const import (UC_CPU_ARM_CORTEX_M7, UC_ARM_REG_LR, UC_ARM_REG_R0,
-                               UC_ARM_REG_R1, UC_ARM_REG_R2, UC_ARM_REG_R5, UC_ARM_REG_XPSR)
+                               UC_ARM_REG_R1, UC_ARM_REG_R2, UC_ARM_REG_R5, UC_ARM_REG_SP,
+                               UC_ARM_REG_XPSR)
 
 from emulator_version import engine_info
 
@@ -22,7 +23,7 @@ MOVE_END = 0x08004D08
 INPUT = bytes(range(0x10,0x60))
 
 
-def observe(image, size, delta):
+def observe(image, size, delta, *, entry=MOVE, end=MOVE_END, budget=None):
     cpu = Uc(UC_ARCH_ARM, UC_MODE_THUMB | UC_MODE_MCLASS)
     cpu.ctl_set_cpu_model(UC_CPU_ARM_CORTEX_M7)
     cpu.mem_map(FLASH_BASE, 0x10000)
@@ -33,7 +34,7 @@ def observe(image, size, delta):
     dst = src+delta
     cpu.mem_write(src, INPUT)
     for register,value in ((UC_ARM_REG_R0,src),(UC_ARM_REG_R1,dst),(UC_ARM_REG_R2,size),
-                           (UC_ARM_REG_LR,RETURN|1),(UC_ARM_REG_XPSR,1<<24)):
+                           (UC_ARM_REG_LR,RETURN|1),(UC_ARM_REG_SP,RAM_BASE+0xFF0),(UC_ARM_REG_XPSR,1<<24)):
         cpu.reg_write(register,value)
     accesses = {}
     returned = []
@@ -43,16 +44,19 @@ def observe(image, size, delta):
             returned.append(True)
             current.emu_stop()
         else:
-            assert MOVE<=address<MOVE_END,hex(address)
+            assert entry<=address<end,hex(address)
 
-    def memory(_cpu,access,_address,width,_value,_user):
+    def memory(_cpu,access,address,width,_value,_user):
+        if not RAM_BASE<=address<RAM_BASE+0x800:
+            return
         key=('write' if access==UC_MEM_WRITE else 'read')+str(width)
         accesses[key]=accesses.get(key,0)+1
 
     cpu.hook_add(UC_HOOK_CODE,code)
     cpu.hook_add(UC_HOOK_MEM_READ | UC_HOOK_MEM_WRITE,memory)
-    budget=64 if size==0 else 300
-    cpu.emu_start(MOVE|1,0,count=budget)
+    if budget is None:
+        budget=64 if size==0 else 300
+    cpu.emu_start(entry|1,0,count=budget)
     return {'size':size,'destinationDelta':delta,'returned':bool(returned),
             'instructionBudget':budget,'remainingTail':f'0x{cpu.reg_read(UC_ARM_REG_R5):08X}',
             'accesses':accesses,'destinationHex':cpu.mem_read(dst,max(size,1)).hex()}

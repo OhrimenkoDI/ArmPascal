@@ -30,6 +30,8 @@ GOZ_REAL32 = {
 GOZ_TIM3_PWM_SHA256 = '7ee60261665499ec895f0d067c43bdc1065f4edfd48b767d12770062e9d51380'
 GOZ_TELEMETRY_SHA256 = '2054b5bf4c05695bb17280bca721226f16cbc47ce39bdfb3df2864cad4e4e1e6'
 GOZ_WINDOW_ETH_SHA256 = 'b970e9371e4f1deddb83876e46bde060b4b0d2a5f7d24b90792e5426cd456047'
+GOZ_WINDOW_HAL_MOVE_SHA256 = '73e9c2a117cfaf74a231ecead46694e882e5f136546b45c03eea8a463d013588'
+GOZ_WINDOW_MOVE_HEADER = 'Procedure Move(Src,Tgt : ^Byte; Size : DWord );'
 ETH_ADDRESS_SOURCES = (
     GOZ_WINDOW_ETH_SHA256,
     'f37cd0620c5116b9c074e2ac5cdefab4b89cc34d750b395d2c9c7df2091a7ab5',  # Aero15t
@@ -41,7 +43,7 @@ FIX_NAMES = ('crc32-bounds','crc16-word-count','goz-systick-reload','goz-adxl-ha
              'goz-uart-startup','goz-real32','goz-share-pwm-cases','goz-pack-telemetry','goz-share-mode-reply',
              'goz-share-greeting','goz-clear-tim3-buffers','goz-direct-command-bytes',
              'goz-share-timer-mode-setup','goz-share-pwm-scales','goz-window-ether-addresses',
-             'ether-address-copies','servo-flash-addresses')
+             'ether-address-copies','goz-window-move','servo-flash-addresses')
 
 
 def fixed_width_edit(source, start, end, lines=()):
@@ -462,6 +464,34 @@ def ether_address_edits(source):
     return edits
 
 
+def goz_window_move_edits(source):
+    routine = source.index(GOZ_WINDOW_MOVE_HEADER)
+    start = source.index(' begin',routine)
+    asm_end = source.index('  end;',start)+len('  end;')
+    stop = source.index(' end;',asm_end)+len(' end;')
+    lines = (
+        'var Words:DWord;',
+        'begin',
+        'if Size=0 then Exit;',
+        'Words:=(Size shr 4) shl 2;',
+        'Size:=Size and 15;',
+        'while Words<>0 do begin',
+        'System.PLongWord(Tgt)^:=',
+        'System.PLongWord(Src)^;',
+        'Inc(Tgt,4);',
+        'Inc(Src,4);',
+        'Dec(Words);',
+        'end;',
+        'while Size<>0 do begin',
+        'Tgt^:=Src^;',
+        'Inc(Tgt); Inc(Src);',
+        'Dec(Size);',
+        'end;',
+        'end;',
+    )
+    return [fit_fixed_width_edit(source,start,stop,lines)]
+
+
 def plan_fixes(inputs, source_texts, requested):
     requested = tuple(requested)
     if len(set(requested)) != len(requested):
@@ -692,6 +722,19 @@ def plan_fixes(inputs, source_texts, requested):
         applied.append({'id': fix, 'version': 1, 'source': str(path),
                         'sha256': digest, 'stage': 'before-preprocess',
                         'behavior': 'Copy four-byte IPv4 and four-plus-two-byte MAC addresses in the native order'})
+    if 'goz-window-move' in requested:
+        matches = [(path,source) for path,source in zip(inputs,source_texts)
+                   if hashlib.sha256(path.read_bytes()).hexdigest()==GOZ_WINDOW_HAL_MOVE_SHA256]
+        if len(matches)!=1:
+            raise ValueError('FIX001: goz-window-move requires the unchanged HAL_STM32F7xx source, SHA-256 '
+                             +GOZ_WINDOW_HAL_MOVE_SHA256)
+        path,source = matches[0]
+        if path.read_bytes().decode('cp1251')!=source:
+            raise ValueError('FIX001: Source changed while planning goz-window-move')
+        edits.setdefault(path,[]).extend(goz_window_move_edits(source))
+        applied.append({'id':'goz-window-move','version':1,'source':str(path),
+                        'sha256':GOZ_WINDOW_HAL_MOVE_SHA256,'stage':'before-preprocess',
+                        'behavior':'Return at zero length and preserve forward word and byte copies for positive lengths'})
     if 'servo-flash-addresses' in requested:
         matches = [(path, source) for path, source in zip(inputs, source_texts)
                    if hashlib.sha256(path.read_bytes()).hexdigest() == SERVO_FLASH_SHA256]
