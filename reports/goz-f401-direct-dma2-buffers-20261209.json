@@ -1,0 +1,444 @@
+{
+  "status": "passed",
+  "hardwareAccessed": false,
+  "profiles": [
+    {
+      "profile": "release",
+      "before": {
+        "binSha256": "ee7ccb36d089f1f728856ff2ff66112f119a23aee96a9747bd970000b21033ba",
+        "disasmSha256": "cbfd183e37d81b7ef2c21cc9e882fa1fb8d74896fc144cb1e7b13a3f134d30e1",
+        "flashBytes": 19041
+      },
+      "after": {
+        "binSha256": "a8af4894a57e8440c3be5e3cf13623e11278e4b1b76de3e367bc324c0854f9f3",
+        "disasmSha256": "001dd63171129b6e8b55bf506f7b038e86ebaea127e6955a7b1ff7d41db32ad4",
+        "flashBytes": 19045
+      },
+      "scenarios": [
+        {
+          "bytes": 1,
+          "events": 16,
+          "before": 358,
+          "after": 342
+        },
+        {
+          "bytes": 2,
+          "events": 16,
+          "before": 364,
+          "after": 348
+        },
+        {
+          "bytes": 63,
+          "events": 16,
+          "before": 730,
+          "after": 714
+        },
+        {
+          "bytes": 130,
+          "events": 16,
+          "before": 1132,
+          "after": 1116
+        }
+      ]
+    },
+    {
+      "profile": "debug",
+      "before": {
+        "binSha256": "3186f6e41feb55f20331c3e6d96942af49c00acdf5bf27d39ec78e2d3b0e5c14",
+        "disasmSha256": "eb99ac3010fdbf8589250e5bb161b9f9aa9060c0bab5528d5524d2c52cf3135a",
+        "flashBytes": 27765
+      },
+      "after": {
+        "binSha256": "18f07e2a4667a29d27fc23a4ddda794941446785a6db879a40521914d76d2eab",
+        "disasmSha256": "e3abb239a82c4f3287142879313ae972c3cedab6a308041a9e44f1124640f696",
+        "flashBytes": 27773
+      },
+      "scenarios": [
+        {
+          "bytes": 1,
+          "events": 16,
+          "before": 615,
+          "after": 598
+        },
+        {
+          "bytes": 2,
+          "events": 16,
+          "before": 632,
+          "after": 615
+        },
+        {
+          "bytes": 63,
+          "events": 16,
+          "before": 1669,
+          "after": 1652
+        },
+        {
+          "bytes": 130,
+          "events": 16,
+          "before": 2808,
+          "after": 2791
+        }
+      ]
+    }
+  ],
+  "probes": {
+    "hardwareAccessed": false,
+    "images": [
+      {
+        "target": "STM32F401CC",
+        "profile": "debug",
+        "binSha256": "bc9a6e5ed744d93965bc8262db5ae649849c9a0e5331e8e0fe885bc651713b77",
+        "disasmSha256": "07e4cfc56f10e3549a7bed808009989e011a2e26fcda11573bef28b322c264d6",
+        "previousBinSha256": "2d35a9009f704ee5f70a7a71888bf7e72570ed2eb34ed41e7be58bbdc512691c",
+        "previousFlashBytes": 2645,
+        "flashBytes": 2697,
+        "staticRamBytes": 412,
+        "scenarios": 14,
+        "previousExecution": {
+          "executedInstructions": 3369,
+          "unalignedRamAccesses": [],
+          "ramAccessWidths": {
+            "write1": 429,
+            "write4": 165,
+            "read4": 235,
+            "read1": 9,
+            "read2": 3,
+            "write2": 2
+          },
+          "note": "Includes startup; instructions are not cycles or hardware time.",
+          "rawRecordBytes": {},
+          "observedStackBytes": 340
+        },
+        "execution": {
+          "executedInstructions": 3310,
+          "unalignedRamAccesses": [],
+          "ramAccessWidths": {
+            "write1": 421,
+            "write4": 161,
+            "read4": 231,
+            "read1": 9,
+            "read2": 3,
+            "write2": 2
+          },
+          "note": "Includes startup; instructions are not cycles or hardware time.",
+          "rawRecordBytes": {},
+          "observedStackBytes": 336
+        }
+      },
+      {
+        "target": "STM32F401CC",
+        "profile": "release",
+        "binSha256": "7746df598b714f61096dcc6ad8edad2ad5a10900f35be66c1740da273ca7273c",
+        "disasmSha256": "dd20d2c7a07c08ce1a237dd446785746d298edf5d38932324f6b229c7e052fa3",
+        "previousBinSha256": "520879ee592a6e30ea68221db672c837b56e7ce444f31cabfb24e92b2e650689",
+        "previousFlashBytes": 1849,
+        "flashBytes": 1897,
+        "staticRamBytes": 412,
+        "scenarios": 14,
+        "previousExecution": {
+          "executedInstructions": 2962,
+          "unalignedRamAccesses": [],
+          "ramAccessWidths": {
+            "write1": 421,
+            "write4": 68,
+            "read4": 67,
+            "read1": 3
+          },
+          "note": "Includes startup; instructions are not cycles or hardware time.",
+          "rawRecordBytes": {},
+          "observedStackBytes": 60
+        },
+        "execution": {
+          "executedInstructions": 2905,
+          "unalignedRamAccesses": [],
+          "ramAccessWidths": {
+            "write1": 413,
+            "write4": 68,
+            "read4": 67,
+            "read1": 3
+          },
+          "note": "Includes startup; instructions are not cycles or hardware time.",
+          "rawRecordBytes": {},
+          "observedStackBytes": 72
+        }
+      },
+      {
+        "target": "STM32F401RC",
+        "profile": "debug",
+        "binSha256": "bc9a6e5ed744d93965bc8262db5ae649849c9a0e5331e8e0fe885bc651713b77",
+        "disasmSha256": "07e4cfc56f10e3549a7bed808009989e011a2e26fcda11573bef28b322c264d6",
+        "previousBinSha256": "2d35a9009f704ee5f70a7a71888bf7e72570ed2eb34ed41e7be58bbdc512691c",
+        "previousFlashBytes": 2645,
+        "flashBytes": 2697,
+        "staticRamBytes": 412,
+        "scenarios": 14,
+        "previousExecution": {
+          "executedInstructions": 3369,
+          "unalignedRamAccesses": [],
+          "ramAccessWidths": {
+            "write1": 429,
+            "write4": 165,
+            "read4": 235,
+            "read1": 9,
+            "read2": 3,
+            "write2": 2
+          },
+          "note": "Includes startup; instructions are not cycles or hardware time.",
+          "rawRecordBytes": {},
+          "observedStackBytes": 340
+        },
+        "execution": {
+          "executedInstructions": 3310,
+          "unalignedRamAccesses": [],
+          "ramAccessWidths": {
+            "write1": 421,
+            "write4": 161,
+            "read4": 231,
+            "read1": 9,
+            "read2": 3,
+            "write2": 2
+          },
+          "note": "Includes startup; instructions are not cycles or hardware time.",
+          "rawRecordBytes": {},
+          "observedStackBytes": 336
+        }
+      },
+      {
+        "target": "STM32F401RC",
+        "profile": "release",
+        "binSha256": "7746df598b714f61096dcc6ad8edad2ad5a10900f35be66c1740da273ca7273c",
+        "disasmSha256": "dd20d2c7a07c08ce1a237dd446785746d298edf5d38932324f6b229c7e052fa3",
+        "previousBinSha256": "520879ee592a6e30ea68221db672c837b56e7ce444f31cabfb24e92b2e650689",
+        "previousFlashBytes": 1849,
+        "flashBytes": 1897,
+        "staticRamBytes": 412,
+        "scenarios": 14,
+        "previousExecution": {
+          "executedInstructions": 2962,
+          "unalignedRamAccesses": [],
+          "ramAccessWidths": {
+            "write1": 421,
+            "write4": 68,
+            "read4": 67,
+            "read1": 3
+          },
+          "note": "Includes startup; instructions are not cycles or hardware time.",
+          "rawRecordBytes": {},
+          "observedStackBytes": 60
+        },
+        "execution": {
+          "executedInstructions": 2905,
+          "unalignedRamAccesses": [],
+          "ramAccessWidths": {
+            "write1": 413,
+            "write4": 68,
+            "read4": 67,
+            "read1": 3
+          },
+          "note": "Includes startup; instructions are not cycles or hardware time.",
+          "rawRecordBytes": {},
+          "observedStackBytes": 72
+        }
+      },
+      {
+        "target": "STM32F401RE",
+        "profile": "debug",
+        "binSha256": "4c8ab41ef75df1e4b8e648c5afb393c55f3405e5fcbf802ffdd0b2ccb2259510",
+        "disasmSha256": "15d3e9e5dcf9a23d70bdb27d3d949756863266bbe514c9296ab003c4ca6d05b4",
+        "previousBinSha256": "87dcb38319053c67d8e3e9dae03deeb1fb86b4f2a07b19216b19cceba91ad219",
+        "previousFlashBytes": 2645,
+        "flashBytes": 2697,
+        "staticRamBytes": 412,
+        "scenarios": 14,
+        "previousExecution": {
+          "executedInstructions": 3369,
+          "unalignedRamAccesses": [],
+          "ramAccessWidths": {
+            "write1": 429,
+            "write4": 165,
+            "read4": 235,
+            "read1": 9,
+            "read2": 3,
+            "write2": 2
+          },
+          "note": "Includes startup; instructions are not cycles or hardware time.",
+          "rawRecordBytes": {},
+          "observedStackBytes": 340
+        },
+        "execution": {
+          "executedInstructions": 3310,
+          "unalignedRamAccesses": [],
+          "ramAccessWidths": {
+            "write1": 421,
+            "write4": 161,
+            "read4": 231,
+            "read1": 9,
+            "read2": 3,
+            "write2": 2
+          },
+          "note": "Includes startup; instructions are not cycles or hardware time.",
+          "rawRecordBytes": {},
+          "observedStackBytes": 336
+        }
+      },
+      {
+        "target": "STM32F401RE",
+        "profile": "release",
+        "binSha256": "2a4f9bd1dc867a89c86ef83dc9c5c821ed4af1e5e1492f3b0d745fc9a4db875d",
+        "disasmSha256": "d535fe12dc783a66044919e379ef08843fe2adc73465b44935f6263b1e0a572f",
+        "previousBinSha256": "72e2625959971b466708e72242ddb0af578ec9c48df3fe69443d1f0e22090e20",
+        "previousFlashBytes": 1849,
+        "flashBytes": 1897,
+        "staticRamBytes": 412,
+        "scenarios": 14,
+        "previousExecution": {
+          "executedInstructions": 2962,
+          "unalignedRamAccesses": [],
+          "ramAccessWidths": {
+            "write1": 421,
+            "write4": 68,
+            "read4": 67,
+            "read1": 3
+          },
+          "note": "Includes startup; instructions are not cycles or hardware time.",
+          "rawRecordBytes": {},
+          "observedStackBytes": 60
+        },
+        "execution": {
+          "executedInstructions": 2905,
+          "unalignedRamAccesses": [],
+          "ramAccessWidths": {
+            "write1": 413,
+            "write4": 68,
+            "read4": 67,
+            "read1": 3
+          },
+          "note": "Includes startup; instructions are not cycles or hardware time.",
+          "rawRecordBytes": {},
+          "observedStackBytes": 72
+        }
+      }
+    ],
+    "negative": [
+      {
+        "case": "bare-enable",
+        "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\f401-direct-dma2-buffers\\start\\negative\\bare-enable.mpas(2,7) Error: MP030: Starting a DMA stream requires a validated address and transfer-count policy"
+      },
+      {
+        "case": "split-path",
+        "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\f401-direct-dma2-buffers\\start\\negative\\split-path.mpas(2,48) Error: MP030: Starting a DMA stream requires a validated address and transfer-count policy"
+      },
+      {
+        "case": "changed-count",
+        "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\f401-direct-dma2-buffers\\start\\negative\\changed-count.mpas(2,43) Error: MP030: Starting a DMA stream requires a validated address and transfer-count policy"
+      },
+      {
+        "case": "different-stream",
+        "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\f401-direct-dma2-buffers\\start\\negative\\different-stream.mpas(2,38) Error: MP030: Starting a DMA stream requires a validated address and transfer-count policy"
+      }
+    ],
+    "bufferScenarios": 60,
+    "bufferImages": [
+      {
+        "target": "STM32F401CC",
+        "profile": "debug",
+        "imageSha256": "924d3722ca4672fbccd3d4ace75fa4e7291f2cd4ecf18c4bc8923e2e5de0e972",
+        "flashBytes": 2205,
+        "staticRamBytes": 556
+      },
+      {
+        "target": "STM32F401CC",
+        "profile": "release",
+        "imageSha256": "e73e913ed7d4a505165c8a4d3b7f7cf318d835f1c0f69c60d97fa9a029f08b91",
+        "flashBytes": 1585,
+        "staticRamBytes": 556
+      },
+      {
+        "target": "STM32F401RC",
+        "profile": "debug",
+        "imageSha256": "924d3722ca4672fbccd3d4ace75fa4e7291f2cd4ecf18c4bc8923e2e5de0e972",
+        "flashBytes": 2205,
+        "staticRamBytes": 556
+      },
+      {
+        "target": "STM32F401RC",
+        "profile": "release",
+        "imageSha256": "e73e913ed7d4a505165c8a4d3b7f7cf318d835f1c0f69c60d97fa9a029f08b91",
+        "flashBytes": 1585,
+        "staticRamBytes": 556
+      },
+      {
+        "target": "STM32F401RE",
+        "profile": "debug",
+        "imageSha256": "eea56d6f0e5dbf9abbfa22f6cf90cd7555928bb38c07deab61afa046850579e0",
+        "flashBytes": 2205,
+        "staticRamBytes": 556
+      },
+      {
+        "target": "STM32F401RE",
+        "profile": "release",
+        "imageSha256": "d3acadb756e58c2b98686dcde12da0fc12f195ea0ef1f240e7b4e9dea3ad20b9",
+        "flashBytes": 1585,
+        "staticRamBytes": 556
+      }
+    ],
+    "bufferNegative": [
+      {
+        "case": "missing-address",
+        "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\f401-direct-dma2-buffers\\buffers\\negatives\\missing-address.mpas(2,7) Error: MP031: DMA NDTR writes require an adjacent M0AR buffer binding"
+      },
+      {
+        "case": "wrong-stream",
+        "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\f401-direct-dma2-buffers\\buffers\\negatives\\wrong-stream.mpas(2,7) Error: MP031: Expected consecutive whole-buffer M0AR and single-count NDTR assignments in one block"
+      },
+      {
+        "case": "scalar-buffer",
+        "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\f401-direct-dma2-buffers\\buffers\\negatives\\scalar-buffer.mpas(2,21) Error: MP031: DMA memory binding requires a directly declared module-level Char buffer"
+      },
+      {
+        "case": "local-buffer",
+        "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\f401-direct-dma2-buffers\\buffers\\negatives\\local-buffer.mpas(1,82) Error: MP031: DMA memory binding requires a directly declared module-level Char buffer"
+      },
+      {
+        "case": "oversize-constant",
+        "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\f401-direct-dma2-buffers\\buffers\\negatives\\oversize-constant.mpas(2,36) Error: MP031: DMA count is outside the static buffer capacity"
+      },
+      {
+        "case": "unstable-tx-count",
+        "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\f401-direct-dma2-buffers\\buffers\\negatives\\unstable-tx-count.mpas(2,36) Error: MP031: TX DMA count requires a by-value DWord parameter or constant shared by copy and transfer"
+      },
+      {
+        "case": "no-copy",
+        "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\f401-direct-dma2-buffers\\buffers\\negatives\\no-copy.mpas(2,7) Error: MP031: TX DMA binding requires an adjacent memcpy to the same buffer with the same count"
+      },
+      {
+        "case": "direct-helper",
+        "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\f401-direct-dma2-buffers\\buffers\\negatives\\direct-helper.mpas(2,7) Error: MP031: DMA buffer helpers are reserved for validated source lowering"
+      }
+    ],
+    "status": "passed"
+  },
+  "fullRegression": [
+    {
+      "profile": "release",
+      "imageSha256": "a8af4894a57e8440c3be5e3cf13623e11278e4b1b76de3e367bc324c0854f9f3",
+      "traceSha256": "589b2d3a81e156365428478da991945d52c1f5fff80a1905ae0c1b462549d950",
+      "staticRamBytes": 6340,
+      "matchedTransitions": 196,
+      "adxlFrames": 2
+    },
+    {
+      "profile": "debug",
+      "imageSha256": "18f07e2a4667a29d27fc23a4ddda794941446785a6db879a40521914d76d2eab",
+      "traceSha256": "589b2d3a81e156365428478da991945d52c1f5fff80a1905ae0c1b462549d950",
+      "staticRamBytes": 6340,
+      "matchedTransitions": 196,
+      "adxlFrames": 2
+    }
+  ],
+  "referenceReportHashes": {
+    "dma-start-validation.json": "0c39b7a6e89a2bbc5a30889cf508f4ed1722974df80f7aa56c0fe6b57423b727",
+    "dma-buffers-validation.json": "e2cd9823ffc3e8c8058d259e68dfe524178347e7d2e966b958b82880c0d59b62",
+    "goz-f401-direct-dma2-flags-20261209.json": "1818bc4bae147a882ea77937401e39b1179dee273d3dabc076c1d47bfed74d21"
+  }
+}

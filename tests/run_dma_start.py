@@ -1,4 +1,5 @@
 """Verify F401 DMA2 USART1 start against ordered ARM MMIO and DSB evidence."""
+import argparse
 from datetime import datetime, timezone
 import json
 from pathlib import Path
@@ -134,15 +135,112 @@ def regressions(report):
     current = {'images': [], 'inputHashes': {}}
     with patch.object(buffers, 'WORK', WORK/'buffer-regressions'):
         buffers.positive(current)
-    assert old['images'] == json.loads(json.dumps(current['images']))
-    report['bufferRegression'] = {'baselineSha256': sha(baseline), 'unchangedImages': len(current['images']),
+    references = {(image['target'], image['profile']): image for image in old['images']}
+    assert references.keys() == {(image['target'], image['profile']) for image in current['images']}
+    for image in current['images']:
+        reference = references[image['target'], image['profile']]
+        for before, after in zip(reference['scenarios'], image['scenarios'], strict=True):
+            for key in ('case', 'trace', 'copiedBytes', 'values'):
+                assert json.dumps(after[key]) == json.dumps(before[key]), (image['target'], image['profile'], key)
+    report['bufferRegression'] = {'baselineSha256': sha(baseline), 'imagesCompared': len(current['images']),
                                   'scenariosRepeated': sum(len(row['scenarios']) for row in current['images'])}
     with patch.object(serial, 'WORK', WORK/'project-attempt'):
         serial.project_attempt(report, extra_libraries=[config.LIBRARY, buffers.LIBRARY],
                                expected=(None, 108, 'Identifier not found "UART1_Init_Advanced"'))
 
 
+
+def goz_send_trace(image, count):
+    from run_goz_f401_tim3 import TARGET, full
+    from unicorn import UC_HOOK_CODE, UC_HOOK_MEM_READ, UC_HOOK_MEM_WRITE, UC_MEM_READ
+    from unicorn.arm_const import UC_ARM_REG_LR, UC_ARM_REG_PC, UC_ARM_REG_R0, UC_ARM_REG_R1, UC_ARM_REG_SP
+
+    symbols = full.symbols_at(image.with_suffix('.symbols.txt'))
+    stop = symbols['PASCALMAIN']
+    cpu, _ = full.adxl.prepare_image(
+        image.read_bytes(), TARGET, flash_base=TARGET.flash_base, stop_before=stop)
+    send = symbols['UUSART1DMA2P401_$$_SENDBUFUSART1DMA2$PBYTE$LONGWORD']
+    barrier = symbols['MIKRODMABUFFERSF401_$$_COMPLETESTREAMSETUP']
+    destination = symbols['U_$UUSART1DMA2P401_$$_UART1SENDBUFSEND']
+    source = TARGET.ram_base + 0x8000
+    payload = bytes((7 + index * 149) & 255 for index in range(count))
+    cpu.mem_write(source, payload)
+    cpu.mem_write(destination, b'\xA5' * 130)
+    start = uart_stream_events(CR7, destination, count, False)
+    expected = [
+        *([start[0]] * 3),
+        ('write', CR7+12, 4, destination), ('write', CR7+4, 4, count),
+        *start,
+    ]
+    events = []
+    steps = 0
+
+    def observe(uc, access, address, width, value, _):
+        assert len(events) < len(expected), (hex(address), width, value)
+        event = expected[len(events)]
+        if access == UC_MEM_READ:
+            assert event[:3] == ('read', address, width), (event, hex(address), width)
+            uc.mem_write(address, event[3].to_bytes(4, 'little'))
+        else:
+            assert event == ('write', address, width, value), (event, hex(address), width, value)
+        events.append(event)
+
+    def executed(uc, pc, width, _):
+        nonlocal steps
+        steps += 1
+        if pc == barrier:
+            assert bytes(uc.mem_read(pc, width)) == b'\xbf\xf3\x4f\x8f'
+            events.append(('dsb',))
+
+    cpu.hook_add(UC_HOOK_MEM_READ | UC_HOOK_MEM_WRITE, observe,
+                 begin=0x40000000, end=0x42FFFFFF)
+    cpu.hook_add(UC_HOOK_CODE, executed)
+    stack = cpu.reg_read(UC_ARM_REG_SP)
+    cpu.reg_write(UC_ARM_REG_LR, stop | 1)
+    cpu.reg_write(UC_ARM_REG_R0, source)
+    cpu.reg_write(UC_ARM_REG_R1, count)
+    cpu.emu_start(send | 1, stop, count=20000)
+    assert cpu.reg_read(UC_ARM_REG_PC) == stop and cpu.reg_read(UC_ARM_REG_SP) == stack
+    assert events == expected
+    assert cpu.mem_read(destination, 130) == payload + b'\xA5' * (130 - count)
+    return events, steps
+
+
+def compare_goz_sends(baseline, candidate, report):
+    profiles = []
+    for profile in ('release', 'debug'):
+        images = [out / profile / 'MyProject.bin' for out in (baseline, candidate)]
+        comparison = []
+        for image in images:
+            report_data = json.loads((image.parent / 'build-statistics.json').read_bytes())
+            assert sha(image) == report_data['sha256']
+            comparison.append({'binSha256': report_data['sha256'],
+                               'disasmSha256': sha(image.with_suffix('.disasm.txt')),
+                               'flashBytes': report_data['memory']['flashUsed']})
+        scenarios = []
+        for count in (1, 2, 63, 130):
+            before, after = (goz_send_trace(image, count) for image in images)
+            assert before[0] == after[0]
+            assert after[1] < before[1], (profile, count, before[1], after[1])
+            scenarios.append({'bytes': count, 'events': len(after[0]), 'before': before[1], 'after': after[1]})
+        profiles.append({'profile': profile, 'before': comparison[0], 'after': comparison[1],
+                         'scenarios': scenarios})
+        print(profile, scenarios)
+    report.write_text(json.dumps({'status': 'passed', 'hardwareAccessed': False,
+                                  'profiles': profiles}, indent=2)+'\n', encoding='utf-8')
+
+
 def main():
+    global WORK
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output', type=Path, default=WORK)
+    parser.add_argument('--report', type=Path)
+    parser.add_argument('--compare-goz', type=Path, nargs=2, metavar=('BEFORE', 'AFTER'))
+    args = parser.parse_args()
+    if args.compare_goz:
+        return compare_goz_sends(*args.compare_goz, args.report or ROOT/'reports/goz-f401-dma2-buffer-paths.json')
+    WORK = args.output.resolve()
+    report_path = args.report or ROOT/'reports/dma-start-validation.json'
     tracked = [Path(__file__), ROOT/'tests/run_dma_config.py', ROOT/'tests/run_dma_buffers.py',
                ROOT/'tests/run_serial_reads.py', ROOT/'tests/run_record_layout.py', ROOT/'apc.py',
                ROOT/'libraries/stm32/MikroDMABuffersF401.pas', *(ROOT/'compat').glob('*.py')]
@@ -171,7 +269,7 @@ def main():
         report.update(status='failed', failure=str(exc))
         raise
     finally:
-        (ROOT/'reports/dma-start-validation.json').write_bytes((json.dumps(report, indent=2)+'\n').encode())
+        report_path.write_bytes((json.dumps(report, indent=2)+'\n').encode())
     print(len(report['images']), 'images passed', len(report['negative']), 'frontend rejections')
 
 
