@@ -1,0 +1,214 @@
+{
+  "status": "passed",
+  "hardwareAccessed": false,
+  "fix": "goz-share-pwm-scales",
+  "sourceSha256": "7ee60261665499ec895f0d067c43bdc1065f4edfd48b767d12770062e9d51380",
+  "roundingModes": {
+    "nearest": 0,
+    "up": 4194304,
+    "down": 8388608,
+    "zero": 12582912
+  },
+  "fixedPointScales": [
+    {
+      "limit": 2000,
+      "numerator": 3,
+      "denominator": 1,
+      "multiplier": 3,
+      "shift": 0
+    },
+    {
+      "limit": 300,
+      "numerator": 7,
+      "denominator": 1,
+      "multiplier": 7,
+      "shift": 0
+    },
+    {
+      "limit": 2000,
+      "numerator": 441,
+      "denominator": 125,
+      "multiplier": 924845,
+      "shift": 18
+    },
+    {
+      "limit": 2000,
+      "numerator": 21,
+      "denominator": 2,
+      "multiplier": 21,
+      "shift": 1
+    }
+  ],
+  "profiles": [
+    {
+      "profile": "release",
+      "flashBytes": 19365,
+      "staticRamBytes": 6340,
+      "imageSha256": "975ad7bd718a4164770b263a3a8de90861b476f59282fa7f5993208fc016b77f",
+      "traceSha256": "589b2d3a81e156365428478da991945d52c1f5fff80a1905ae0c1b462549d950",
+      "initEvents": 279,
+      "matchedTransitions": 196,
+      "pulseInputsPerTransition": 3,
+      "functions": {
+        "TIM3DMAINIT": 600,
+        "SETREGTIMER$LONGWORD": 412,
+        "SETPWMTIMER$WORD$WORD$WORD$WORD": 220
+      },
+      "clockCases": [
+        "success",
+        "already-active",
+        "pwr-gate",
+        "voltage-write",
+        "flash",
+        "prescalers",
+        "pll-write",
+        "hse",
+        "pll",
+        "voltage-ready",
+        "sysclk"
+      ],
+      "adxlFrames": 2,
+      "previousStatistics": {
+        "flashBytes": 19853,
+        "instructionBytes": 580,
+        "scaledCountSites": 8,
+        "counterValueSites": 8,
+        "scaledCountLinked": true
+      },
+      "statistics": {
+        "flashBytes": 19365,
+        "instructionBytes": 220,
+        "scaledCountSites": 0,
+        "counterValueSites": 0,
+        "scaledCountLinked": false
+      },
+      "previousPwmTrace": {
+        "matchedValues": 101616,
+        "compareSha256": {
+          "nearest": "eb8264ac1848a8441ef2bbbc68bf07788bb2428fccdbfc0af70282f2d1fc273a",
+          "up": "eb8264ac1848a8441ef2bbbc68bf07788bb2428fccdbfc0af70282f2d1fc273a",
+          "down": "eb8264ac1848a8441ef2bbbc68bf07788bb2428fccdbfc0af70282f2d1fc273a",
+          "zero": "eb8264ac1848a8441ef2bbbc68bf07788bb2428fccdbfc0af70282f2d1fc273a"
+        },
+        "instructionCounts": {
+          "00320109": 88,
+          "00000108": 71,
+          "00000106": 153,
+          "00000107": 158,
+          "00000102": 21,
+          "FFFFFFFF": 37
+        }
+      },
+      "pwmTrace": {
+        "matchedValues": 101616,
+        "compareSha256": {
+          "nearest": "eb8264ac1848a8441ef2bbbc68bf07788bb2428fccdbfc0af70282f2d1fc273a",
+          "up": "eb8264ac1848a8441ef2bbbc68bf07788bb2428fccdbfc0af70282f2d1fc273a",
+          "down": "eb8264ac1848a8441ef2bbbc68bf07788bb2428fccdbfc0af70282f2d1fc273a",
+          "zero": "eb8264ac1848a8441ef2bbbc68bf07788bb2428fccdbfc0af70282f2d1fc273a"
+        },
+        "instructionCounts": {
+          "00320109": 48,
+          "00000108": 43,
+          "00000106": 42,
+          "00000107": 44,
+          "00000102": 19,
+          "FFFFFFFF": 34
+        }
+      }
+    },
+    {
+      "profile": "debug",
+      "flashBytes": 28493,
+      "staticRamBytes": 6340,
+      "imageSha256": "c89ad2b02641b43aac77b9eac08dea4f87e695790d6fc2b40b16313687ea5803",
+      "traceSha256": "589b2d3a81e156365428478da991945d52c1f5fff80a1905ae0c1b462549d950",
+      "initEvents": 279,
+      "matchedTransitions": 196,
+      "pulseInputsPerTransition": 3,
+      "functions": {
+        "TIM3DMAINIT": 768,
+        "SETREGTIMER$LONGWORD": 584,
+        "SETPWMTIMER$WORD$WORD$WORD$WORD": 476
+      },
+      "clockCases": [
+        "success",
+        "already-active",
+        "pwr-gate",
+        "voltage-write",
+        "flash",
+        "prescalers",
+        "pll-write",
+        "hse",
+        "pll",
+        "voltage-ready",
+        "sysclk"
+      ],
+      "adxlFrames": 2,
+      "previousStatistics": {
+        "flashBytes": 29053,
+        "instructionBytes": 812,
+        "scaledCountSites": 8,
+        "counterValueSites": 8,
+        "scaledCountLinked": true
+      },
+      "statistics": {
+        "flashBytes": 28493,
+        "instructionBytes": 476,
+        "scaledCountSites": 0,
+        "counterValueSites": 0,
+        "scaledCountLinked": false
+      },
+      "previousPwmTrace": {
+        "matchedValues": 101616,
+        "compareSha256": {
+          "nearest": "eb8264ac1848a8441ef2bbbc68bf07788bb2428fccdbfc0af70282f2d1fc273a",
+          "up": "eb8264ac1848a8441ef2bbbc68bf07788bb2428fccdbfc0af70282f2d1fc273a",
+          "down": "eb8264ac1848a8441ef2bbbc68bf07788bb2428fccdbfc0af70282f2d1fc273a",
+          "zero": "eb8264ac1848a8441ef2bbbc68bf07788bb2428fccdbfc0af70282f2d1fc273a"
+        },
+        "instructionCounts": {
+          "00320109": 145,
+          "00000108": 112,
+          "00000106": 222,
+          "00000107": 227,
+          "00000102": 30,
+          "FFFFFFFF": 42
+        }
+      },
+      "pwmTrace": {
+        "matchedValues": 101616,
+        "compareSha256": {
+          "nearest": "eb8264ac1848a8441ef2bbbc68bf07788bb2428fccdbfc0af70282f2d1fc273a",
+          "up": "eb8264ac1848a8441ef2bbbc68bf07788bb2428fccdbfc0af70282f2d1fc273a",
+          "down": "eb8264ac1848a8441ef2bbbc68bf07788bb2428fccdbfc0af70282f2d1fc273a",
+          "zero": "eb8264ac1848a8441ef2bbbc68bf07788bb2428fccdbfc0af70282f2d1fc273a"
+        },
+        "instructionCounts": {
+          "00320109": 88,
+          "00000108": 80,
+          "00000106": 83,
+          "00000107": 85,
+          "00000102": 32,
+          "FFFFFFFF": 45
+        }
+      }
+    }
+  ],
+  "native": {
+    "matchedValues": 25404,
+    "compareSha256": {
+      "zero": "eb8264ac1848a8441ef2bbbc68bf07788bb2428fccdbfc0af70282f2d1fc273a"
+    },
+    "instructionCounts": {
+      "00320109": 31,
+      "00000108": 61,
+      "00000106": 80,
+      "00000107": 82,
+      "00000102": 67,
+      "FFFFFFFF": 58
+    },
+    "nearestOverrideOneShot42AtOne": 4
+  },
+  "fpcSha256": "c9eb701dbec207f0748c0e740020af88e4a364b49dffafea0d1aaf1e17ef7db0"
+}

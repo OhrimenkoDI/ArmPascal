@@ -247,21 +247,22 @@ def goz_share_pwm_scales_edits(source):
     dshot = arms[-1][2].split('{', 1)[0].split()
     assert dshot == [f'gvarW{i}:=varW{i};' for i in range(1, 5)]
 
-    lines = [header, 'var Limit, Factor, Denominator: Word;', 'begin',
-             '  Denominator:=1;', '  case RegRab of',
+    # For 0..2000, floor(x * 441/125) = (x * 924845) shr 18.
+    lines = [header, 'var Limit, Shift: Word; Factor: DWord;', 'begin',
+             '  Shift:=0;', '  case RegRab of',
              *(f'    cReg_PWM{rate},' for rate in (50, 100, 200, 300, 400)),
              '    cReg_PWM500:begin Limit:=2000; Factor:=3; end;',
              '    cReg_MultiShot:begin Limit:=300; Factor:=7; end;',
              '    cReg_OneShot42:begin',
-             '      Limit:=2000; Factor:=441; Denominator:=125;', '    end;',
+             '      Limit:=2000; Factor:=924845; Shift:=18;', '    end;',
              '    cReg_OneShot125:begin',
-             '      Limit:=2000; Factor:=21; Denominator:=2;', '    end;',
+             '      Limit:=2000; Factor:=21; Shift:=1;', '    end;',
              '    cReg_DShot150, cReg_DShot300, cReg_DShot600:begin',
              *(f'      gvarW{i}:=varW{i};' for i in range(1, 5)),
              '      Exit;', '    end;', '  else Exit;', '  end;']
     for i in range(1, 5):
         lines.extend((f'  if varW{i}>Limit then varW{i}:=0 else',
-                      f'    varW{i}:=Word(DWord(varW{i})*Factor div Denominator);',
+                      f'    varW{i}:=Word((DWord(varW{i})*Factor) shr Shift);',
                       f'  TIM3_CCR{i}:=System.Word(varW{i});'))
     lines.append('end;')
     return [fit_fixed_width_edit(source, start, stop, lines)]
@@ -599,7 +600,7 @@ def plan_fixes(inputs, source_texts, requested):
         if path.read_bytes().decode('cp1251') != source:
             raise ValueError('FIX001: Source changed while planning goz-share-pwm-scales')
         edits.setdefault(path, []).extend(goz_share_pwm_scales_edits(source))
-        applied.append({'id': 'goz-share-pwm-scales', 'version': 2, 'source': str(path),
+        applied.append({'id': 'goz-share-pwm-scales', 'version': 3, 'source': str(path),
                         'sha256': GOZ_TIM3_PWM_SHA256, 'stage': 'before-preprocess',
                         'supersedes': 'goz-share-pwm-cases',
                         'behavior': 'Use one compare update with bounded integer scales and preserve DShot commands'})

@@ -183,6 +183,12 @@ def main():
     for numerator, denominator, bits in ((441,125,0x4061CAC1), (21,2,0x41280000)):
         actual = Fraction(struct.unpack('<f', struct.pack('<I', bits))[0])
         assert all(int(value*actual) == value*numerator//denominator for value in range(2001))
+    fixed_point = ((2000, 3, 1, 3, 0), (300, 7, 1, 7, 0),
+                   (2000, 441, 125, 924845, 18), (2000, 21, 2, 21, 1))
+    for limit, numerator, denominator, multiplier, shift in fixed_point:
+        assert limit*multiplier <= 0xFFFFFFFF
+        assert all((value*multiplier) >> shift == value*numerator//denominator
+                   for value in range(limit+1))
     reference = trace(native(oracle['runs'][0]), native_startup=True)
     previous = json.loads((ROOT / 'reports/goz-f401-timer-mode-setup.json').read_bytes())
     baseline = {}
@@ -212,6 +218,10 @@ def main():
         assert old['statistics']['scaledCountSites'] == 8 and stats['scaledCountSites'] == 0
         assert not stats['scaledCountLinked']
         assert stats['counterValueSites'] == 0
+        listing = after.with_suffix('.disasm.txt').read_text(encoding='ascii')
+        routine = listing.split(f'<{ENTRY}>:\n', 1)[1].split('\n\n', 1)[0]
+        assert not re.search(r'\b(?:u|s)div\w*\b', routine)
+        assert len(re.findall(r'\blsr\w*\b', routine)) == 4
         assert result['traceSha256'] == old['traceSha256'] and result['staticRamBytes'] == old['staticRamBytes']
         assert modes.arm_trace(after) == modes.arm_trace(before)
         assert dma2.arm_trace(after) == dma2.arm_trace(before)
@@ -227,7 +237,11 @@ def main():
                       previousPwmTrace=old['pwmTrace'], pwmTrace=measured)
         print(profile, stats, measured['instructionCounts'], flush=True)
     report = {'status': 'passed', 'hardwareAccessed': False, 'fix': FIX, 'sourceSha256': GOZ_TIM3_PWM_SHA256,
-              'roundingModes': ROUNDING, 'profiles': profiles, 'native': reference,
+              'roundingModes': ROUNDING, 'fixedPointScales': [
+                  {'limit': limit, 'numerator': numerator, 'denominator': denominator,
+                   'multiplier': multiplier, 'shift': shift}
+                  for limit, numerator, denominator, multiplier, shift in fixed_point],
+              'profiles': profiles, 'native': reference,
               'fpcSha256': sha(ROOT/'fpc-arm/source/compiler/ppcrossarm.exe')}
     args.report.write_text(json.dumps(report, indent=2)+'\n', encoding='utf-8')
 
