@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "createdUtc": "2026-12-08T09:57:00.923691+00:00",
+  "createdUtc": "2026-12-08T10:21:56.566910+00:00",
   "emulator": {
     "upstreamRevision": "2bf1098e0defd95dd28553e78f853412e0507958",
     "dllSha256": "b3e874ddf323d5d2caa4945f24909810fdcb881a4399685f2437455e2c222fee",
@@ -14,9 +14,10 @@
   "hardwareAccessed": false,
   "compilerSha256": "4591e5beb2bdbb278248ebd05bb259ba1a3b297c785a2662e34b9a9902897d3f",
   "sourceHashes": {
-    "tests\\run_absolute_sfr_f401.py": "656fbb30f418684203a5feea03d6ae7d26f3506e930e5a55eb6ae76d9aa3b196",
+    "tests\\run_absolute_sfr_f401.py": "51d350e469fae987900274ee30420603a4cc6a04a88c02ba48204482f4f375b9",
     "compat\\absolute_sfr.py": "d4f1125e1c82988708ef4dd4fc871482d8fde93991e0036936503a0bfd449fa4",
     "compat\\frontend.py": "d539fd4ca6f2ffc832771b384d255ab7493dbf48b1e5a19274e264d783e6582e",
+    "compat\\sbits.py": "83265c12381c8eb1af47a4e6b86af89fa12338b6f3440044a9c4c10a851d4be2",
     "fpc-arm\\source\\compiler\\ncgld.pas": "c2f5e67621a464416a29591e5321e8d3de9a185897c17e8721e89233d062c09e"
   },
   "inputs": {
@@ -103,7 +104,8 @@
     "unsupported-type": "<source>(1,26) Error: MP005: Declared SFRs require Byte, Word or DWord",
     "other-target": "<source>(1,42) Error: MP005: Declared SFR placement requires an STM32F401 target",
     "address-expression": "<source>(1,42) Error: MP005: Declared SFRs require a literal MMIO address",
-    "ordinary-absolute": "<source>(1,33) Error: MP006: Fixed-address placement requires the target memory profile"
+    "ordinary-absolute": "<source>(1,33) Error: MP006: Fixed-address placement requires the target memory profile",
+    "sfr-bit-is-not-ram": "<source>(1,74) Error: MP022: A fixed-address SFR bit requires a peripheral register access rule"
   },
   "images": [
     {

@@ -37,6 +37,14 @@ def rejection_checks():
             diagnostics[label] = str(error)
         else:
             raise AssertionError(f'Unsupported SFR declaration accepted: {label}')
+    fixed_bit = 'program BadSFR; var Reg: dword; absolute $40000400; volatile; sfr; begin Reg.b0 := 1; end.'
+    try:
+        translate(fixed_bit, target='STM32F401RC')
+    except CompatibilityError as error:
+        assert error.code == 'MP022' and 'peripheral register access rule' in str(error), error
+        diagnostics['sfr-bit-is-not-ram'] = str(error)
+    else:
+        raise AssertionError('A fixed-address SFR bit was accepted as an ordinary RAM bit')
     return diagnostics
 
 
@@ -80,7 +88,7 @@ end.
               ('read', CR1, 4, 0x10), ('read', CR1, 4, 0x12), ('read', CR1, 4, 0x13),
               ('read', CR1, 4, 0x5)]
     expected = [0xFFAB0040, 0xABC01280, 0x81, 0xFEDC, 5, 123]
-    tracked = [Path(__file__), ROOT/'compat/absolute_sfr.py', ROOT/'compat/frontend.py',
+    tracked = [Path(__file__), ROOT/'compat/absolute_sfr.py', ROOT/'compat/frontend.py', ROOT/'compat/sbits.py',
                ROOT/'fpc-arm/source/compiler/ncgld.pas']
     report = {'status': 'passed', 'createdUtc': datetime.now(timezone.utc).isoformat(),
               'emulator': engine_info(), 'hardwareAccessed': False,

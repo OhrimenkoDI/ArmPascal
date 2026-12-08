@@ -67,7 +67,10 @@ def lower_sbits(tokens,path,target,project=None,record_members=()):
     ram={}
     for i in candidates:
         if tokens[i].kind!='id':fail(i,'RAM bit storage must be a directly named stored variable')
-        kind=scalar(i)
+        binding=scopes.resolve(i)
+        if keys[binding.declaration+4:binding.declaration+5] == ['absolute']:
+            fail(i,'A fixed-address SFR bit requires a peripheral register access rule')
+        kind=binding.kind
         if kind not in ('u8','u16','u32','i16','i32'):
             fail(i,'RAM bits require Byte, Word, DWord/LongWord, Integer or LongInt storage')
         if i and keys[i-1] in ('.','@','^'):
