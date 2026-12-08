@@ -119,11 +119,26 @@
     "openocd.log": "9a91ca41c4ad69589d45687060125489f6fc8105237e93763d8ac2ee3f30e724",
     "peripheral-1.log": "0b556ec3aee742a720bc54e58c3645e6ade04892730e14269a8421865982cb3a",
     "peripheral-2.log": "0b556ec3aee742a720bc54e58c3645e6ade04892730e14269a8421865982cb3a",
-    "pins-released.log": "e6a3f154c52d523e3eac57c4b4141355d6c0fea98c56430fe7d9b0a751daa8cd"
+    "pins-released.log": "e6a3f154c52d523e3eac57c4b4141355d6c0fea98c56430fe7d9b0a751daa8cd",
+    "passive-clocks.log": "6e742bbd28a0cfe4a33e2006f735b1efcf3367ca752fd70ccb828b2614074a2b",
+    "passive-disable-gpioa.log": "d268e79df09f3bcb53fa1b2f02e1bef37de2792e0a85e979261d13cbb5112d4a",
+    "passive-enable-gpioa.log": "c2d01bca2ff6fe0d51e5731e61de71f502fec3496d0637867c30a47348c288f4",
+    "passive-inputs-1.log": "bbf517fa9c2c7083c7382df62222d76216b1a879c6ac5d622b85111621465693",
+    "passive-inputs-2.log": "bbf517fa9c2c7083c7382df62222d76216b1a879c6ac5d622b85111621465693"
   },
   "parked": {
     "coreHalted": true,
     "i2c1Cr1": 0,
     "gpioBModer": 640
-  }
+  },
+  "passiveGpioSamples": [
+    {
+      "pa4Pa5": 3,
+      "pb8Pb9": 1
+    },
+    {
+      "pa4Pa5": 3,
+      "pb8Pb9": 1
+    }
+  ]
 }
