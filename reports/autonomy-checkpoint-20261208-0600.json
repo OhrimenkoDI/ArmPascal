@@ -1,0 +1,63 @@
+{
+  "createdUtc": "2026-12-08T04:00:44.296604+00:00",
+  "deadlineUtc": "2026-12-08T04:00:00+00:00",
+  "status": "paused at authorized deadline; development incomplete",
+  "lastCompletedStageCommit": "87707828e50100978703778c3e6fa1d3856a9a3d",
+  "cleanBeforeClosing": true,
+  "automation": {
+    "id": "arm-pascal",
+    "status": "PAUSED",
+    "configSha256": "62d5ae00ad13814b875c0b449d21e8877c85e3d83acddb46338a0513f1a44282",
+    "updatedThroughApp": true
+  },
+  "keepAwake": {
+    "pid": 18012,
+    "startedUtc": "2026-12-07T15:27:03.570068+00:00",
+    "expiresUtc": "2026-12-08T04:00:00+00:00",
+    "displayRequired": false,
+    "status": "expired",
+    "lastPulseUtc": "2026-12-08T04:00:00.011136+00:00"
+  },
+  "compilerSha256": "4591e5beb2bdbb278248ebd05bb259ba1a3b297c785a2662e34b9a9902897d3f",
+  "physicalBoard": {
+    "serial": "37FF71064E573436A69C1B43",
+    "identity": {
+      "deviceIdRegister": 91171,
+      "flashKiB": 256,
+      "package": "not determined"
+    },
+    "imageSha256": "5b1117ece463345a374da971c1a53fb9035d8bd2ba274b16e9b023c1fbee39e1",
+    "probe": "NopImportProbe",
+    "profile": "release",
+    "state": "halted after last verified run",
+    "originalBackupSha256": "b86cb1e34a6814d1ce9ec105d2a618cc8a37f9148d087bf9eecaa75671c712ff",
+    "originalRestored": false
+  },
+  "reportHashes": {
+    "nop-tests.json": "59ca7cfbd23b28be0e77f4050eb2b8dec3a233f9386b9653612fe00f8527bd4a",
+    "nop-validation.json": "6b2f09a89a9ab7fdc06b6321063c7afae141d1ad90a0d910b597aca9ec9c36f9",
+    "nop-evidence-audit.json": "56df4231dcc163138969d15fc04d2241ba450da2100a0c0f3442d2a71548fb18",
+    "hardware-f401-nop-tests.json": "26b7ced2e15de318f5f5c407f1c8030ae7572c12e41f8c300114291f1af0bdf4",
+    "final-inventory-audit.json": "37bcc2e4cb09887fe21a1c81ba2eb6f87be5de04b4e7283238237f626737be6c",
+    "closing-comparison-audit.json": "6bedd1cefd4ea03deab3b53e87445a0a30a4eceabb68cf5487f25a14e1243c83",
+    "closure-preflight.json": "ba494501d6831875ec07a77a3f6b4208f91e66f2dba9dfabf0a8dd1e8db20a8b",
+    "f401-serial-requirements.json": "c215e5aee25e51c1e9c336f123d51bb44bde7fa301909b6193b70ee0b3a1542a",
+    "corpus-matrix.json": "66eefa209601aea80f1362a94603170e75175dec5a4cd50d1f15f78cd4818186",
+    "systick-project-attempts.json": "e444e89ccc0fcee73a7f5e72dd030fdcf6d90186b1e47b256f6085170762840b",
+    "f401-explicit-imports-investigation.json": "7a9783efd8129cd6ad09fb5d07ca36f57841330de11702fa42548aab641c1e6f",
+    "target-comparison.json": "c1df7cbd48f8d528cceb9c918651c27adb612c8f1afaeb36bba8207d50c79209",
+    "native-optimization.json": "ce8aaa97714578d9728853f5377a6f0b5a9bf58bad97cb5ce8fab5a57d010050",
+    "COMPARISON.md": "37eae0b39b0226741ff47d7227ef06cf4d2efc6cfd4b83cfcf92d9a0dc1d6177",
+    "AUTONOMY_FINAL_20261208_0600.md": "98c844fce1e4845fc2732ef24cb0fc9aae2fc66f43ae921d1aa6273d93e01f1c",
+    "AUTONOMY_PROGRESS.md": "aca8713b8403cb13f26b1da97c28bd0a2380e58a0416a5e48273907dd930dc27"
+  },
+  "planSha256": "cb3863ff363c06849fd11da695c32417b262b83119603fb912e457959d83da12",
+  "nextStepsSha256": "70c058b3b6da2a7dcd4c758702906db84c7f308465c5347d9feba106f0c3e49c",
+  "fullReset": {
+    "alreadyUsed": true,
+    "secondUsed": false,
+    "idempotencyKey": "9b386de7-2fca-4aed-988c-213a574306f8"
+  },
+  "pushed": false,
+  "originalProjectsModified": false
+}
