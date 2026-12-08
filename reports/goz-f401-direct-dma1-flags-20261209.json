@@ -1,0 +1,520 @@
+{
+  "status": "passed",
+  "hardwareAccessed": false,
+  "profiles": [
+    {
+      "profile": "debug",
+      "before": {
+        "binSha256": "636c6c55d840a799aba25ed0bf4d38319cbab20b722e22f0e6ea8858f89aad2a",
+        "flashBytes": 28465,
+        "disasmSha256": "5f85cfcc3b8c8f8558475cd74e426b2f1c00e6d89d8469979d185dd2c8587bb0",
+        "flagCallSites": 24,
+        "handlerInstructionBytes": 656
+      },
+      "after": {
+        "binSha256": "c8a51c4ada8892b3ab4b31f7e6530fd534ff26f0ee54e62699ac4eae67032598",
+        "flashBytes": 28057,
+        "disasmSha256": "ebabc61ff885ee1b1370bf051ebde6a3b9985a79a3a8fbb3f2388d949c71d320",
+        "flagCallSites": 0,
+        "handlerInstructionBytes": 512
+      },
+      "scenarios": [
+        {
+          "stream": 2,
+          "pending": 0,
+          "changedChannels": false,
+          "before": 183,
+          "after": 24
+        },
+        {
+          "stream": 2,
+          "pending": 1,
+          "changedChannels": false,
+          "before": 240,
+          "after": 26
+        },
+        {
+          "stream": 2,
+          "pending": 2,
+          "changedChannels": false,
+          "before": 240,
+          "after": 26
+        },
+        {
+          "stream": 2,
+          "pending": 3,
+          "changedChannels": false,
+          "before": 297,
+          "after": 28
+        },
+        {
+          "stream": 2,
+          "pending": 4,
+          "changedChannels": false,
+          "before": 240,
+          "after": 26
+        },
+        {
+          "stream": 2,
+          "pending": 5,
+          "changedChannels": false,
+          "before": 297,
+          "after": 28
+        },
+        {
+          "stream": 2,
+          "pending": 6,
+          "changedChannels": false,
+          "before": 297,
+          "after": 28
+        },
+        {
+          "stream": 2,
+          "pending": 7,
+          "changedChannels": false,
+          "before": 354,
+          "after": 30
+        },
+        {
+          "stream": 4,
+          "pending": 0,
+          "changedChannels": false,
+          "before": 183,
+          "after": 24
+        },
+        {
+          "stream": 4,
+          "pending": 1,
+          "changedChannels": false,
+          "before": 240,
+          "after": 26
+        },
+        {
+          "stream": 4,
+          "pending": 2,
+          "changedChannels": false,
+          "before": 240,
+          "after": 26
+        },
+        {
+          "stream": 4,
+          "pending": 3,
+          "changedChannels": false,
+          "before": 297,
+          "after": 28
+        },
+        {
+          "stream": 4,
+          "pending": 4,
+          "changedChannels": false,
+          "before": 446,
+          "after": 232
+        },
+        {
+          "stream": 4,
+          "pending": 5,
+          "changedChannels": false,
+          "before": 503,
+          "after": 234
+        },
+        {
+          "stream": 4,
+          "pending": 6,
+          "changedChannels": false,
+          "before": 503,
+          "after": 234
+        },
+        {
+          "stream": 4,
+          "pending": 7,
+          "changedChannels": false,
+          "before": 560,
+          "after": 236
+        },
+        {
+          "stream": 4,
+          "pending": 4,
+          "changedChannels": true,
+          "before": 5528,
+          "after": 5314
+        },
+        {
+          "stream": 4,
+          "pending": 7,
+          "changedChannels": true,
+          "before": 5642,
+          "after": 5318
+        },
+        {
+          "stream": 5,
+          "pending": 0,
+          "changedChannels": false,
+          "before": 183,
+          "after": 24
+        },
+        {
+          "stream": 5,
+          "pending": 1,
+          "changedChannels": false,
+          "before": 240,
+          "after": 26
+        },
+        {
+          "stream": 5,
+          "pending": 2,
+          "changedChannels": false,
+          "before": 240,
+          "after": 26
+        },
+        {
+          "stream": 5,
+          "pending": 3,
+          "changedChannels": false,
+          "before": 297,
+          "after": 28
+        },
+        {
+          "stream": 5,
+          "pending": 4,
+          "changedChannels": false,
+          "before": 240,
+          "after": 26
+        },
+        {
+          "stream": 5,
+          "pending": 5,
+          "changedChannels": false,
+          "before": 297,
+          "after": 28
+        },
+        {
+          "stream": 5,
+          "pending": 6,
+          "changedChannels": false,
+          "before": 297,
+          "after": 28
+        },
+        {
+          "stream": 5,
+          "pending": 7,
+          "changedChannels": false,
+          "before": 354,
+          "after": 30
+        },
+        {
+          "stream": 7,
+          "pending": 0,
+          "changedChannels": false,
+          "before": 183,
+          "after": 24
+        },
+        {
+          "stream": 7,
+          "pending": 1,
+          "changedChannels": false,
+          "before": 240,
+          "after": 26
+        },
+        {
+          "stream": 7,
+          "pending": 2,
+          "changedChannels": false,
+          "before": 240,
+          "after": 26
+        },
+        {
+          "stream": 7,
+          "pending": 3,
+          "changedChannels": false,
+          "before": 297,
+          "after": 28
+        },
+        {
+          "stream": 7,
+          "pending": 4,
+          "changedChannels": false,
+          "before": 240,
+          "after": 26
+        },
+        {
+          "stream": 7,
+          "pending": 5,
+          "changedChannels": false,
+          "before": 297,
+          "after": 28
+        },
+        {
+          "stream": 7,
+          "pending": 6,
+          "changedChannels": false,
+          "before": 297,
+          "after": 28
+        },
+        {
+          "stream": 7,
+          "pending": 7,
+          "changedChannels": false,
+          "before": 354,
+          "after": 30
+        }
+      ]
+    },
+    {
+      "profile": "release",
+      "before": {
+        "binSha256": "cce0bf44e34d36dbcf745e2fcbbb281b7c77fd5e2f64c1e684efb0d3ae6ca305",
+        "flashBytes": 19369,
+        "disasmSha256": "45421fa9e492f621eba834b8f935f4edd55735093148a2bbaafaab1fcbd4c1ec",
+        "flagCallSites": 24,
+        "handlerInstructionBytes": 442
+      },
+      "after": {
+        "binSha256": "9886cc38849adf280982099617cd07a5786df126f51963aa702cae391da67b73",
+        "flashBytes": 19185,
+        "disasmSha256": "286e4db9ae4b0cbee82af86417dca02d41aad8907e13913d89fabcdc8fbed61e",
+        "flagCallSites": 0,
+        "handlerInstructionBytes": 380
+      },
+      "scenarios": [
+        {
+          "stream": 2,
+          "pending": 0,
+          "changedChannels": false,
+          "before": 104,
+          "after": 13
+        },
+        {
+          "stream": 2,
+          "pending": 1,
+          "changedChannels": false,
+          "before": 139,
+          "after": 16
+        },
+        {
+          "stream": 2,
+          "pending": 2,
+          "changedChannels": false,
+          "before": 139,
+          "after": 16
+        },
+        {
+          "stream": 2,
+          "pending": 3,
+          "changedChannels": false,
+          "before": 174,
+          "after": 19
+        },
+        {
+          "stream": 2,
+          "pending": 4,
+          "changedChannels": false,
+          "before": 139,
+          "after": 16
+        },
+        {
+          "stream": 2,
+          "pending": 5,
+          "changedChannels": false,
+          "before": 174,
+          "after": 19
+        },
+        {
+          "stream": 2,
+          "pending": 6,
+          "changedChannels": false,
+          "before": 174,
+          "after": 19
+        },
+        {
+          "stream": 2,
+          "pending": 7,
+          "changedChannels": false,
+          "before": 209,
+          "after": 22
+        },
+        {
+          "stream": 4,
+          "pending": 0,
+          "changedChannels": false,
+          "before": 104,
+          "after": 14
+        },
+        {
+          "stream": 4,
+          "pending": 1,
+          "changedChannels": false,
+          "before": 139,
+          "after": 17
+        },
+        {
+          "stream": 4,
+          "pending": 2,
+          "changedChannels": false,
+          "before": 139,
+          "after": 17
+        },
+        {
+          "stream": 4,
+          "pending": 3,
+          "changedChannels": false,
+          "before": 174,
+          "after": 20
+        },
+        {
+          "stream": 4,
+          "pending": 4,
+          "changedChannels": false,
+          "before": 277,
+          "after": 155
+        },
+        {
+          "stream": 4,
+          "pending": 5,
+          "changedChannels": false,
+          "before": 312,
+          "after": 158
+        },
+        {
+          "stream": 4,
+          "pending": 6,
+          "changedChannels": false,
+          "before": 312,
+          "after": 158
+        },
+        {
+          "stream": 4,
+          "pending": 7,
+          "changedChannels": false,
+          "before": 347,
+          "after": 161
+        },
+        {
+          "stream": 4,
+          "pending": 4,
+          "changedChannels": true,
+          "before": 3697,
+          "after": 3575
+        },
+        {
+          "stream": 4,
+          "pending": 7,
+          "changedChannels": true,
+          "before": 3767,
+          "after": 3581
+        },
+        {
+          "stream": 5,
+          "pending": 0,
+          "changedChannels": false,
+          "before": 104,
+          "after": 13
+        },
+        {
+          "stream": 5,
+          "pending": 1,
+          "changedChannels": false,
+          "before": 139,
+          "after": 16
+        },
+        {
+          "stream": 5,
+          "pending": 2,
+          "changedChannels": false,
+          "before": 139,
+          "after": 16
+        },
+        {
+          "stream": 5,
+          "pending": 3,
+          "changedChannels": false,
+          "before": 174,
+          "after": 19
+        },
+        {
+          "stream": 5,
+          "pending": 4,
+          "changedChannels": false,
+          "before": 139,
+          "after": 16
+        },
+        {
+          "stream": 5,
+          "pending": 5,
+          "changedChannels": false,
+          "before": 174,
+          "after": 19
+        },
+        {
+          "stream": 5,
+          "pending": 6,
+          "changedChannels": false,
+          "before": 174,
+          "after": 19
+        },
+        {
+          "stream": 5,
+          "pending": 7,
+          "changedChannels": false,
+          "before": 209,
+          "after": 22
+        },
+        {
+          "stream": 7,
+          "pending": 0,
+          "changedChannels": false,
+          "before": 104,
+          "after": 13
+        },
+        {
+          "stream": 7,
+          "pending": 1,
+          "changedChannels": false,
+          "before": 139,
+          "after": 16
+        },
+        {
+          "stream": 7,
+          "pending": 2,
+          "changedChannels": false,
+          "before": 139,
+          "after": 16
+        },
+        {
+          "stream": 7,
+          "pending": 3,
+          "changedChannels": false,
+          "before": 174,
+          "after": 19
+        },
+        {
+          "stream": 7,
+          "pending": 4,
+          "changedChannels": false,
+          "before": 139,
+          "after": 16
+        },
+        {
+          "stream": 7,
+          "pending": 5,
+          "changedChannels": false,
+          "before": 174,
+          "after": 19
+        },
+        {
+          "stream": 7,
+          "pending": 6,
+          "changedChannels": false,
+          "before": 174,
+          "after": 19
+        },
+        {
+          "stream": 7,
+          "pending": 7,
+          "changedChannels": false,
+          "before": 209,
+          "after": 22
+        }
+      ]
+    }
+  ]
+}

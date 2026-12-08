@@ -11,7 +11,8 @@ for stream in range(8):
         bit = START_BITS[stream % 4] + offset
         STATUS[f'{flag}{stream}_dma1_{register}isr_bit'] = (high, bit)
         CLEAR[f'c{flag}{stream}_dma1_{register}ifcr_bit'] = (high, bit)
-HELPERS = {'apcdma1testflag', 'apcdma1clearflag'}
+RUNTIME = 'MikroDMA1FlagsF401'
+HELPERS = {'apcdma1testflag', 'apcdma1clearflag', 'apcdma1statusregisters', 'apcdma1clearregisters'}
 OWNED = set(STATUS) | set(CLEAR) | HELPERS
 
 
@@ -36,11 +37,14 @@ def lower_dma1_flags(tokens, path, libraries):
             if not condition or keys[i+1:i+2] != ['then']:
                 fail('DMA1 status aliases support a single flag in an IF condition')
             high, bit = STATUS[name]
-            edits.append((tokens[i].start, tokens[i].end, f'APCDMA1TestFlag({high}, {bit})'))
+            expression = f'(({RUNTIME}.APCDMA1StatusRegisters[{high}] and ${1 << bit:X}) <> 0)'
+            edits.append((tokens[i].start, tokens[i].end, expression))
         else:
             if (keys[i+1:i+2] != [':='] or keys[i+2:i+3] not in (['0'], ['1'])
                     or keys[i+3:i+4] not in ([';'], ['end'], ['else'], ['until'])):
                 fail('DMA1 flag-clear aliases require assignment of the literal 0 or 1')
             high, bit = CLEAR[name]
-            edits.append((tokens[i].start, tokens[i+2].end, f'APCDMA1ClearFlag({high}, {bit}, {keys[i+2]})'))
+            statement = (f'{RUNTIME}.APCDMA1ClearRegisters[{high}] := ${1 << bit:X}'
+                         if keys[i+2] == '1' else 'begin end')
+            edits.append((tokens[i].start, tokens[i+2].end, statement))
     return edits
