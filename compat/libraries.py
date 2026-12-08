@@ -5,7 +5,7 @@ from .callback_project import Module
 from .scoped_aliases import declared_names
 
 ROOT=Path(__file__).resolve().parents[1]
-LIBRARY_IDS=('gpio-f401','nvic-f401','systick-f401','serial-reads-f401','dma-config-f401','dma-buffers-f401','uart1-f401','timer-input-f401','dma1-flags-f401','tim3-pins-f401','tim3-registers-f401','dma1-config-f401','dma1-buffers-f401','dma1-start-f401','timer-tick-f401','delay-f401','clock-f401','clock-hse25-f401','integer-sqrt-f401')
+LIBRARY_IDS=('gpio-f401','nvic-f401','systick-f401','serial-reads-f401','dma-config-f401','dma-buffers-f401','uart1-f401','i2c1-f401','timer-input-f401','dma1-flags-f401','tim3-pins-f401','tim3-registers-f401','dma1-config-f401','dma1-buffers-f401','dma1-start-f401','timer-tick-f401','delay-f401','clock-f401','clock-hse25-f401','integer-sqrt-f401')
 
 
 @dataclass(frozen=True)
@@ -19,7 +19,7 @@ class RuntimeLibrary:
 
 def resolve_libraries(ids=(),target=None):
     ids=tuple(ids)
-    if {'uart1-f401','delay-f401','clock-hse25-f401'}.intersection(ids) and 'clock-f401' not in ids:
+    if {'uart1-f401','i2c1-f401','delay-f401','clock-hse25-f401'}.intersection(ids) and 'clock-f401' not in ids:
         ids=('clock-f401', *ids)
     result=[];seen=set()
     for name in ids:
@@ -35,8 +35,13 @@ def resolve_libraries(ids=(),target=None):
             continue
         if name=='clock-f401':
             result.append(RuntimeLibrary(name,'MikroClockF401',ROOT/'libraries/stm32/MikroClockF401.pas',
-                frozenset({'apcreadf401clock','apcsetf401hsefrequency'}),
-                'Read nominal active HSI, configured HSE, or PLL and decode AHB/APB2 prescalers'))
+                frozenset({'apcreadf401clock','apcreadf401apb1clock','apcsetf401hsefrequency'}),
+                'Read nominal active HSI, configured HSE, or PLL and decode AHB/APB prescalers'))
+            continue
+        if name=='i2c1-f401':
+            result.append(RuntimeLibrary(name,'MikroI2C1F401',ROOT/'libraries/stm32/MikroI2C1F401.pas',
+                frozenset({'i2c1_init_advanced', '_gpio_module_i2c1_pb89'}),
+                'I2C1 controller initialization on PB8/PB9 AF4 for 100 kHz from the active APB1 clock'))
             continue
         if name=='clock-hse25-f401':
             result.append(RuntimeLibrary(name,'MikroClockHse25F401',ROOT/'libraries/stm32/MikroClockHse25F401.pas',

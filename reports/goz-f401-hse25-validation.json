@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "createdUtc": "2026-12-08T08:46:07.001465+00:00",
+  "createdUtc": "2026-12-08T09:03:59.511301+00:00",
   "hardwareAccessed": false,
   "profileLibrary": "clock-hse25-f401",
   "inputHashes": {
@@ -19,8 +19,8 @@
   "sourceHashes": {
     "tests/run_goz_f401_clock_startup.py": "e5c8a534312c2f39b17d5c2984a118bdea82b580915aed5c718369052b4ce0b9",
     "tests/run_goz_f401_soft_i2c.py": "3537c3cf8fc8ddac70161915bcaef7ea6f04260cb5ee3c91fdd121054d728b1c",
-    "compat/libraries.py": "84703dd62a85aaee13d8f137a967ab9db50d4a5a00f53c3eb1d4b14ade26b59d",
-    "libraries/stm32/MikroClockF401.pas": "6a2a78ec283778649ab3af465bd5fd8b69d8368541a4031272bd8b04e0c0f52b",
+    "compat/libraries.py": "3dbdc7405ebd6cdf5fc4de766424845f0296971a8d7161b405e4900e761a5ad2",
+    "libraries/stm32/MikroClockF401.pas": "e7715fd7c3d176f2ba6a15dde283f309bd5499d3cf7633b24ae235f50903eec7",
     "libraries/stm32/MikroClockHse25F401.pas": "4739634fa32167f9eb2e4c9e8d32c8c067be1344731540706746f6dd45da3f33"
   },
   "compilerSha256": "4591e5beb2bdbb278248ebd05bb259ba1a3b297c785a2662e34b9a9902897d3f",
@@ -48,8 +48,8 @@
     {
       "target": "STM32F401CC",
       "profile": "debug",
-      "binSha256": "fa6a118fddd6384cac1b2c7e3726da094e01f54c1e34ca31517caa9c2593d8fa",
-      "disasmSha256": "a0fe803737a7b31a04c2bd5dbb75b13278882fc0e2a7fe6a6414ddda9c6fd01a",
+      "binSha256": "453eb7bb709ecf540c53e39218b737ff9d4ce48b70b1bf3655c66a0cfdb77318",
+      "disasmSha256": "8d3986b516c21cde1ab9bdfe972b3b04eb806f83b4c0183cf5f139830a0c17fc",
       "cases": {
         "hsi": {
           "values": [
@@ -73,17 +73,17 @@
             ]
           ],
           "execution": {
-            "executedInstructions": 2035,
+            "executedInstructions": 2055,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
               "write1": 293,
-              "write4": 35,
-              "read4": 37,
+              "write4": 41,
+              "read4": 45,
               "read1": 4
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
             "rawRecordBytes": {},
-            "observedStackBytes": 152
+            "observedStackBytes": 212
           }
         },
         "hse-half": {
@@ -108,17 +108,17 @@
             ]
           ],
           "execution": {
-            "executedInstructions": 2036,
+            "executedInstructions": 2066,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
               "write1": 293,
-              "write4": 33,
-              "read4": 35,
-              "read1": 2
+              "write4": 40,
+              "read4": 47,
+              "read1": 3
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
             "rawRecordBytes": {},
-            "observedStackBytes": 152
+            "observedStackBytes": 212
           }
         },
         "hse-pll": {
@@ -155,17 +155,17 @@
             ]
           ],
           "execution": {
-            "executedInstructions": 3413,
+            "executedInstructions": 3443,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
               "write1": 293,
-              "write4": 250,
-              "read4": 274,
-              "read1": 2
+              "write4": 257,
+              "read4": 286,
+              "read1": 3
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
             "rawRecordBytes": {},
-            "observedStackBytes": 256
+            "observedStackBytes": 316
           }
         },
         "hse-pll-dividers": {
@@ -202,17 +202,17 @@
             ]
           ],
           "execution": {
-            "executedInstructions": 3413,
+            "executedInstructions": 3443,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
               "write1": 293,
-              "write4": 250,
-              "read4": 274,
-              "read1": 2
+              "write4": 257,
+              "read4": 286,
+              "read1": 3
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
             "rawRecordBytes": {},
-            "observedStackBytes": 256
+            "observedStackBytes": 316
           }
         },
         "hse-pll-input-out-of-range": {
@@ -249,16 +249,17 @@
             ]
           ],
           "execution": {
-            "executedInstructions": 2108,
+            "executedInstructions": 2148,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
               "write1": 293,
-              "write4": 41,
-              "read4": 47
+              "write4": 49,
+              "read4": 63,
+              "read1": 2
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
             "rawRecordBytes": {},
-            "observedStackBytes": 152
+            "observedStackBytes": 212
           }
         },
         "hse-pll-n-below-minimum": {
@@ -295,16 +296,17 @@
             ]
           ],
           "execution": {
-            "executedInstructions": 2051,
+            "executedInstructions": 2091,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
               "write1": 293,
-              "write4": 37,
-              "read4": 33
+              "write4": 45,
+              "read4": 49,
+              "read1": 2
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
             "rawRecordBytes": {},
-            "observedStackBytes": 152
+            "observedStackBytes": 212
           }
         },
         "hse-pll-vco-over-limit": {
@@ -341,16 +343,17 @@
             ]
           ],
           "execution": {
-            "executedInstructions": 2159,
+            "executedInstructions": 2199,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
               "write1": 293,
-              "write4": 53,
-              "read4": 65
+              "write4": 61,
+              "read4": 81,
+              "read1": 2
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
             "rawRecordBytes": {},
-            "observedStackBytes": 172
+            "observedStackBytes": 232
           }
         },
         "hse-pll-sysclk-over-limit": {
@@ -387,16 +390,17 @@
             ]
           ],
           "execution": {
-            "executedInstructions": 2189,
+            "executedInstructions": 2229,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
               "write1": 293,
-              "write4": 58,
-              "read4": 74
+              "write4": 66,
+              "read4": 90,
+              "read1": 2
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
             "rawRecordBytes": {},
-            "observedStackBytes": 172
+            "observedStackBytes": 232
           }
         },
         "reserved-sws": {
@@ -421,16 +425,17 @@
             ]
           ],
           "execution": {
-            "executedInstructions": 2003,
+            "executedInstructions": 2043,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
               "write1": 293,
-              "write4": 29,
-              "read4": 23
+              "write4": 37,
+              "read4": 39,
+              "read1": 2
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
             "rawRecordBytes": {},
-            "observedStackBytes": 152
+            "observedStackBytes": 212
           }
         }
       }
@@ -438,8 +443,8 @@
     {
       "target": "STM32F401CC",
       "profile": "release",
-      "binSha256": "b63bea7c01500cea1e3d83c158474505e1ee93a2587dbf9398cef8c24e1e1ee8",
-      "disasmSha256": "09a4038916021288768f9b41b8aa33ba2196675582c97b2cf19915ccb252c37b",
+      "binSha256": "da7e387c960d9ebeea535d7557b9accd6520564ccca2913aa565d6a69a0e8172",
+      "disasmSha256": "e925e1ea1dbfccfc144e18f47b9d4d0f95b2e51605dfddf49c562b7257a166b9",
       "cases": {
         "hsi": {
           "values": [
@@ -463,17 +468,17 @@
             ]
           ],
           "execution": {
-            "executedInstructions": 2004,
+            "executedInstructions": 2012,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
               "write1": 293,
-              "write4": 35,
-              "read4": 30,
+              "write4": 37,
+              "read4": 36,
               "read1": 4
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
             "rawRecordBytes": {},
-            "observedStackBytes": 40
+            "observedStackBytes": 52
           }
         },
         "hse-half": {
@@ -498,17 +503,17 @@
             ]
           ],
           "execution": {
-            "executedInstructions": 2003,
+            "executedInstructions": 2018,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
               "write1": 293,
-              "write4": 33,
-              "read4": 30,
-              "read1": 2
+              "write4": 37,
+              "read4": 37,
+              "read1": 3
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
             "rawRecordBytes": {},
-            "observedStackBytes": 40
+            "observedStackBytes": 52
           }
         },
         "hse-pll": {
@@ -545,17 +550,17 @@
             ]
           ],
           "execution": {
-            "executedInstructions": 3329,
+            "executedInstructions": 3344,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
               "write1": 293,
-              "write4": 237,
-              "read4": 234,
-              "read1": 2
+              "write4": 241,
+              "read4": 241,
+              "read1": 3
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
             "rawRecordBytes": {},
-            "observedStackBytes": 144
+            "observedStackBytes": 156
           }
         },
         "hse-pll-dividers": {
@@ -592,17 +597,17 @@
             ]
           ],
           "execution": {
-            "executedInstructions": 3329,
+            "executedInstructions": 3344,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
               "write1": 293,
-              "write4": 237,
-              "read4": 234,
-              "read1": 2
+              "write4": 241,
+              "read4": 241,
+              "read1": 3
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
             "rawRecordBytes": {},
-            "observedStackBytes": 144
+            "observedStackBytes": 156
           }
         },
         "hse-pll-input-out-of-range": {
@@ -639,16 +644,17 @@
             ]
           ],
           "execution": {
-            "executedInstructions": 2042,
+            "executedInstructions": 2064,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
               "write1": 293,
-              "write4": 31,
-              "read4": 28
+              "write4": 37,
+              "read4": 36,
+              "read1": 2
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
             "rawRecordBytes": {},
-            "observedStackBytes": 40
+            "observedStackBytes": 52
           }
         },
         "hse-pll-n-below-minimum": {
@@ -685,16 +691,17 @@
             ]
           ],
           "execution": {
-            "executedInstructions": 2010,
+            "executedInstructions": 2032,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
               "write1": 293,
-              "write4": 31,
-              "read4": 26
+              "write4": 37,
+              "read4": 34,
+              "read1": 2
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
             "rawRecordBytes": {},
-            "observedStackBytes": 40
+            "observedStackBytes": 52
           }
         },
         "hse-pll-vco-over-limit": {
@@ -731,16 +738,17 @@
             ]
           ],
           "execution": {
-            "executedInstructions": 2085,
+            "executedInstructions": 2107,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
               "write1": 293,
-              "write4": 41,
-              "read4": 38
+              "write4": 47,
+              "read4": 46,
+              "read1": 2
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
             "rawRecordBytes": {},
-            "observedStackBytes": 60
+            "observedStackBytes": 72
           }
         },
         "hse-pll-sysclk-over-limit": {
@@ -777,16 +785,17 @@
             ]
           ],
           "execution": {
-            "executedInstructions": 2112,
+            "executedInstructions": 2134,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
               "write1": 293,
-              "write4": 46,
-              "read4": 43
+              "write4": 52,
+              "read4": 51,
+              "read1": 2
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
             "rawRecordBytes": {},
-            "observedStackBytes": 60
+            "observedStackBytes": 72
           }
         },
         "reserved-sws": {
@@ -811,16 +820,17 @@
             ]
           ],
           "execution": {
-            "executedInstructions": 1982,
+            "executedInstructions": 2004,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
               "write1": 293,
-              "write4": 31,
-              "read4": 26
+              "write4": 37,
+              "read4": 34,
+              "read1": 2
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
             "rawRecordBytes": {},
-            "observedStackBytes": 40
+            "observedStackBytes": 52
           }
         }
       }
@@ -828,8 +838,8 @@
     {
       "target": "STM32F401RC",
       "profile": "debug",
-      "binSha256": "fa6a118fddd6384cac1b2c7e3726da094e01f54c1e34ca31517caa9c2593d8fa",
-      "disasmSha256": "a0fe803737a7b31a04c2bd5dbb75b13278882fc0e2a7fe6a6414ddda9c6fd01a",
+      "binSha256": "453eb7bb709ecf540c53e39218b737ff9d4ce48b70b1bf3655c66a0cfdb77318",
+      "disasmSha256": "8d3986b516c21cde1ab9bdfe972b3b04eb806f83b4c0183cf5f139830a0c17fc",
       "cases": {
         "hsi": {
           "values": [
@@ -853,17 +863,17 @@
             ]
           ],
           "execution": {
-            "executedInstructions": 2035,
+            "executedInstructions": 2055,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
               "write1": 293,
-              "write4": 35,
-              "read4": 37,
+              "write4": 41,
+              "read4": 45,
               "read1": 4
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
             "rawRecordBytes": {},
-            "observedStackBytes": 152
+            "observedStackBytes": 212
           }
         },
         "hse-half": {
@@ -888,17 +898,17 @@
             ]
           ],
           "execution": {
-            "executedInstructions": 2036,
+            "executedInstructions": 2066,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
               "write1": 293,
-              "write4": 33,
-              "read4": 35,
-              "read1": 2
+              "write4": 40,
+              "read4": 47,
+              "read1": 3
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
             "rawRecordBytes": {},
-            "observedStackBytes": 152
+            "observedStackBytes": 212
           }
         },
         "hse-pll": {
@@ -935,17 +945,17 @@
             ]
           ],
           "execution": {
-            "executedInstructions": 3413,
+            "executedInstructions": 3443,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
               "write1": 293,
-              "write4": 250,
-              "read4": 274,
-              "read1": 2
+              "write4": 257,
+              "read4": 286,
+              "read1": 3
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
             "rawRecordBytes": {},
-            "observedStackBytes": 256
+            "observedStackBytes": 316
           }
         },
         "hse-pll-dividers": {
@@ -982,17 +992,17 @@
             ]
           ],
           "execution": {
-            "executedInstructions": 3413,
+            "executedInstructions": 3443,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
               "write1": 293,
-              "write4": 250,
-              "read4": 274,
-              "read1": 2
+              "write4": 257,
+              "read4": 286,
+              "read1": 3
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
             "rawRecordBytes": {},
-            "observedStackBytes": 256
+            "observedStackBytes": 316
           }
         },
         "hse-pll-input-out-of-range": {
@@ -1029,16 +1039,17 @@
             ]
           ],
           "execution": {
-            "executedInstructions": 2108,
+            "executedInstructions": 2148,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
               "write1": 293,
-              "write4": 41,
-              "read4": 47
+              "write4": 49,
+              "read4": 63,
+              "read1": 2
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
             "rawRecordBytes": {},
-            "observedStackBytes": 152
+            "observedStackBytes": 212
           }
         },
         "hse-pll-n-below-minimum": {
@@ -1075,16 +1086,17 @@
             ]
           ],
           "execution": {
-            "executedInstructions": 2051,
+            "executedInstructions": 2091,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
               "write1": 293,
-              "write4": 37,
-              "read4": 33
+              "write4": 45,
+              "read4": 49,
+              "read1": 2
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
             "rawRecordBytes": {},
-            "observedStackBytes": 152
+            "observedStackBytes": 212
           }
         },
         "hse-pll-vco-over-limit": {
@@ -1121,16 +1133,17 @@
             ]
           ],
           "execution": {
-            "executedInstructions": 2159,
+            "executedInstructions": 2199,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
               "write1": 293,
-              "write4": 53,
-              "read4": 65
+              "write4": 61,
+              "read4": 81,
+              "read1": 2
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
             "rawRecordBytes": {},
-            "observedStackBytes": 172
+            "observedStackBytes": 232
           }
         },
         "hse-pll-sysclk-over-limit": {
@@ -1167,16 +1180,17 @@
             ]
           ],
           "execution": {
-            "executedInstructions": 2189,
+            "executedInstructions": 2229,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
               "write1": 293,
-              "write4": 58,
-              "read4": 74
+              "write4": 66,
+              "read4": 90,
+              "read1": 2
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
             "rawRecordBytes": {},
-            "observedStackBytes": 172
+            "observedStackBytes": 232
           }
         },
         "reserved-sws": {
@@ -1201,16 +1215,17 @@
             ]
           ],
           "execution": {
-            "executedInstructions": 2003,
+            "executedInstructions": 2043,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
               "write1": 293,
-              "write4": 29,
-              "read4": 23
+              "write4": 37,
+              "read4": 39,
+              "read1": 2
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
             "rawRecordBytes": {},
-            "observedStackBytes": 152
+            "observedStackBytes": 212
           }
         }
       }
@@ -1218,8 +1233,8 @@
     {
       "target": "STM32F401RC",
       "profile": "release",
-      "binSha256": "b63bea7c01500cea1e3d83c158474505e1ee93a2587dbf9398cef8c24e1e1ee8",
-      "disasmSha256": "09a4038916021288768f9b41b8aa33ba2196675582c97b2cf19915ccb252c37b",
+      "binSha256": "da7e387c960d9ebeea535d7557b9accd6520564ccca2913aa565d6a69a0e8172",
+      "disasmSha256": "e925e1ea1dbfccfc144e18f47b9d4d0f95b2e51605dfddf49c562b7257a166b9",
       "cases": {
         "hsi": {
           "values": [
@@ -1243,17 +1258,17 @@
             ]
           ],
           "execution": {
-            "executedInstructions": 2004,
+            "executedInstructions": 2012,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
               "write1": 293,
-              "write4": 35,
-              "read4": 30,
+              "write4": 37,
+              "read4": 36,
               "read1": 4
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
             "rawRecordBytes": {},
-            "observedStackBytes": 40
+            "observedStackBytes": 52
           }
         },
         "hse-half": {
@@ -1278,17 +1293,17 @@
             ]
           ],
           "execution": {
-            "executedInstructions": 2003,
+            "executedInstructions": 2018,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
               "write1": 293,
-              "write4": 33,
-              "read4": 30,
-              "read1": 2
+              "write4": 37,
+              "read4": 37,
+              "read1": 3
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
             "rawRecordBytes": {},
-            "observedStackBytes": 40
+            "observedStackBytes": 52
           }
         },
         "hse-pll": {
@@ -1325,17 +1340,17 @@
             ]
           ],
           "execution": {
-            "executedInstructions": 3329,
+            "executedInstructions": 3344,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
               "write1": 293,
-              "write4": 237,
-              "read4": 234,
-              "read1": 2
+              "write4": 241,
+              "read4": 241,
+              "read1": 3
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
             "rawRecordBytes": {},
-            "observedStackBytes": 144
+            "observedStackBytes": 156
           }
         },
         "hse-pll-dividers": {
@@ -1372,17 +1387,17 @@
             ]
           ],
           "execution": {
-            "executedInstructions": 3329,
+            "executedInstructions": 3344,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
               "write1": 293,
-              "write4": 237,
-              "read4": 234,
-              "read1": 2
+              "write4": 241,
+              "read4": 241,
+              "read1": 3
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
             "rawRecordBytes": {},
-            "observedStackBytes": 144
+            "observedStackBytes": 156
           }
         },
         "hse-pll-input-out-of-range": {
@@ -1419,16 +1434,17 @@
             ]
           ],
           "execution": {
-            "executedInstructions": 2042,
+            "executedInstructions": 2064,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
               "write1": 293,
-              "write4": 31,
-              "read4": 28
+              "write4": 37,
+              "read4": 36,
+              "read1": 2
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
             "rawRecordBytes": {},
-            "observedStackBytes": 40
+            "observedStackBytes": 52
           }
         },
         "hse-pll-n-below-minimum": {
@@ -1465,16 +1481,17 @@
             ]
           ],
           "execution": {
-            "executedInstructions": 2010,
+            "executedInstructions": 2032,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
               "write1": 293,
-              "write4": 31,
-              "read4": 26
+              "write4": 37,
+              "read4": 34,
+              "read1": 2
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
             "rawRecordBytes": {},
-            "observedStackBytes": 40
+            "observedStackBytes": 52
           }
         },
         "hse-pll-vco-over-limit": {
@@ -1511,16 +1528,17 @@
             ]
           ],
           "execution": {
-            "executedInstructions": 2085,
+            "executedInstructions": 2107,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
               "write1": 293,
-              "write4": 41,
-              "read4": 38
+              "write4": 47,
+              "read4": 46,
+              "read1": 2
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
             "rawRecordBytes": {},
-            "observedStackBytes": 60
+            "observedStackBytes": 72
           }
         },
         "hse-pll-sysclk-over-limit": {
@@ -1557,16 +1575,17 @@
             ]
           ],
           "execution": {
-            "executedInstructions": 2112,
+            "executedInstructions": 2134,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
               "write1": 293,
-              "write4": 46,
-              "read4": 43
+              "write4": 52,
+              "read4": 51,
+              "read1": 2
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
             "rawRecordBytes": {},
-            "observedStackBytes": 60
+            "observedStackBytes": 72
           }
         },
         "reserved-sws": {
@@ -1591,16 +1610,17 @@
             ]
           ],
           "execution": {
-            "executedInstructions": 1982,
+            "executedInstructions": 2004,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
               "write1": 293,
-              "write4": 31,
-              "read4": 26
+              "write4": 37,
+              "read4": 34,
+              "read1": 2
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
             "rawRecordBytes": {},
-            "observedStackBytes": 40
+            "observedStackBytes": 52
           }
         }
       }
@@ -1608,8 +1628,8 @@
     {
       "target": "STM32F401RE",
       "profile": "debug",
-      "binSha256": "af1bcadc403a7a32478a36b788c07d8e84392778099f2fab2a820bf0dacef7f6",
-      "disasmSha256": "4123539e4907ddcd030d70bd8b6c552a8f99e5e47e1c53b8bf411c34c74e1084",
+      "binSha256": "d92f5bf9403a45e3a36c6d6e6ecb34f06ac53f5f4945173cc8d746542d2a8028",
+      "disasmSha256": "fa599f4175281bdea7b83415035ccb83f7bf76bc37abccc093c370d303da13bc",
       "cases": {
         "hsi": {
           "values": [
@@ -1633,17 +1653,17 @@
             ]
           ],
           "execution": {
-            "executedInstructions": 2035,
+            "executedInstructions": 2055,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
               "write1": 293,
-              "write4": 35,
-              "read4": 37,
+              "write4": 41,
+              "read4": 45,
               "read1": 4
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
             "rawRecordBytes": {},
-            "observedStackBytes": 152
+            "observedStackBytes": 212
           }
         },
         "hse-half": {
@@ -1668,17 +1688,17 @@
             ]
           ],
           "execution": {
-            "executedInstructions": 2036,
+            "executedInstructions": 2066,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
               "write1": 293,
-              "write4": 33,
-              "read4": 35,
-              "read1": 2
+              "write4": 40,
+              "read4": 47,
+              "read1": 3
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
             "rawRecordBytes": {},
-            "observedStackBytes": 152
+            "observedStackBytes": 212
           }
         },
         "hse-pll": {
@@ -1715,17 +1735,17 @@
             ]
           ],
           "execution": {
-            "executedInstructions": 3413,
+            "executedInstructions": 3443,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
               "write1": 293,
-              "write4": 250,
-              "read4": 274,
-              "read1": 2
+              "write4": 257,
+              "read4": 286,
+              "read1": 3
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
             "rawRecordBytes": {},
-            "observedStackBytes": 256
+            "observedStackBytes": 316
           }
         },
         "hse-pll-dividers": {
@@ -1762,17 +1782,17 @@
             ]
           ],
           "execution": {
-            "executedInstructions": 3413,
+            "executedInstructions": 3443,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
               "write1": 293,
-              "write4": 250,
-              "read4": 274,
-              "read1": 2
+              "write4": 257,
+              "read4": 286,
+              "read1": 3
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
             "rawRecordBytes": {},
-            "observedStackBytes": 256
+            "observedStackBytes": 316
           }
         },
         "hse-pll-input-out-of-range": {
@@ -1809,16 +1829,17 @@
             ]
           ],
           "execution": {
-            "executedInstructions": 2108,
+            "executedInstructions": 2148,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
               "write1": 293,
-              "write4": 41,
-              "read4": 47
+              "write4": 49,
+              "read4": 63,
+              "read1": 2
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
             "rawRecordBytes": {},
-            "observedStackBytes": 152
+            "observedStackBytes": 212
           }
         },
         "hse-pll-n-below-minimum": {
@@ -1855,16 +1876,17 @@
             ]
           ],
           "execution": {
-            "executedInstructions": 2051,
+            "executedInstructions": 2091,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
               "write1": 293,
-              "write4": 37,
-              "read4": 33
+              "write4": 45,
+              "read4": 49,
+              "read1": 2
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
             "rawRecordBytes": {},
-            "observedStackBytes": 152
+            "observedStackBytes": 212
           }
         },
         "hse-pll-vco-over-limit": {
@@ -1901,16 +1923,17 @@
             ]
           ],
           "execution": {
-            "executedInstructions": 2159,
+            "executedInstructions": 2199,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
               "write1": 293,
-              "write4": 53,
-              "read4": 65
+              "write4": 61,
+              "read4": 81,
+              "read1": 2
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
             "rawRecordBytes": {},
-            "observedStackBytes": 172
+            "observedStackBytes": 232
           }
         },
         "hse-pll-sysclk-over-limit": {
@@ -1947,16 +1970,17 @@
             ]
           ],
           "execution": {
-            "executedInstructions": 2189,
+            "executedInstructions": 2229,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
               "write1": 293,
-              "write4": 58,
-              "read4": 74
+              "write4": 66,
+              "read4": 90,
+              "read1": 2
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
             "rawRecordBytes": {},
-            "observedStackBytes": 172
+            "observedStackBytes": 232
           }
         },
         "reserved-sws": {
@@ -1981,16 +2005,17 @@
             ]
           ],
           "execution": {
-            "executedInstructions": 2003,
+            "executedInstructions": 2043,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
               "write1": 293,
-              "write4": 29,
-              "read4": 23
+              "write4": 37,
+              "read4": 39,
+              "read1": 2
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
             "rawRecordBytes": {},
-            "observedStackBytes": 152
+            "observedStackBytes": 212
           }
         }
       }
@@ -1998,8 +2023,8 @@
     {
       "target": "STM32F401RE",
       "profile": "release",
-      "binSha256": "1752e2236951ce882a20752311280176fc597431d6e7dc8d2787ebee1fe804c6",
-      "disasmSha256": "31074783fa953da2688f4b4c94c6ebd83b7e420c357f3195c3c11a7b0feede71",
+      "binSha256": "c52bcdea9941b458ff13f356a6ee0523137e73a4dcc258850e1f1f4f08aa0085",
+      "disasmSha256": "f2b23364037e51b31bd759df43c435d1a8037eb1f19af391ad55cc065b9f3214",
       "cases": {
         "hsi": {
           "values": [
@@ -2023,17 +2048,17 @@
             ]
           ],
           "execution": {
-            "executedInstructions": 2004,
+            "executedInstructions": 2012,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
               "write1": 293,
-              "write4": 35,
-              "read4": 30,
+              "write4": 37,
+              "read4": 36,
               "read1": 4
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
             "rawRecordBytes": {},
-            "observedStackBytes": 40
+            "observedStackBytes": 52
           }
         },
         "hse-half": {
@@ -2058,17 +2083,17 @@
             ]
           ],
           "execution": {
-            "executedInstructions": 2003,
+            "executedInstructions": 2018,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
               "write1": 293,
-              "write4": 33,
-              "read4": 30,
-              "read1": 2
+              "write4": 37,
+              "read4": 37,
+              "read1": 3
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
             "rawRecordBytes": {},
-            "observedStackBytes": 40
+            "observedStackBytes": 52
           }
         },
         "hse-pll": {
@@ -2105,17 +2130,17 @@
             ]
           ],
           "execution": {
-            "executedInstructions": 3329,
+            "executedInstructions": 3344,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
               "write1": 293,
-              "write4": 237,
-              "read4": 234,
-              "read1": 2
+              "write4": 241,
+              "read4": 241,
+              "read1": 3
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
             "rawRecordBytes": {},
-            "observedStackBytes": 144
+            "observedStackBytes": 156
           }
         },
         "hse-pll-dividers": {
@@ -2152,17 +2177,17 @@
             ]
           ],
           "execution": {
-            "executedInstructions": 3329,
+            "executedInstructions": 3344,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
               "write1": 293,
-              "write4": 237,
-              "read4": 234,
-              "read1": 2
+              "write4": 241,
+              "read4": 241,
+              "read1": 3
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
             "rawRecordBytes": {},
-            "observedStackBytes": 144
+            "observedStackBytes": 156
           }
         },
         "hse-pll-input-out-of-range": {
@@ -2199,16 +2224,17 @@
             ]
           ],
           "execution": {
-            "executedInstructions": 2042,
+            "executedInstructions": 2064,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
               "write1": 293,
-              "write4": 31,
-              "read4": 28
+              "write4": 37,
+              "read4": 36,
+              "read1": 2
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
             "rawRecordBytes": {},
-            "observedStackBytes": 40
+            "observedStackBytes": 52
           }
         },
         "hse-pll-n-below-minimum": {
@@ -2245,16 +2271,17 @@
             ]
           ],
           "execution": {
-            "executedInstructions": 2010,
+            "executedInstructions": 2032,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
               "write1": 293,
-              "write4": 31,
-              "read4": 26
+              "write4": 37,
+              "read4": 34,
+              "read1": 2
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
             "rawRecordBytes": {},
-            "observedStackBytes": 40
+            "observedStackBytes": 52
           }
         },
         "hse-pll-vco-over-limit": {
@@ -2291,16 +2318,17 @@
             ]
           ],
           "execution": {
-            "executedInstructions": 2085,
+            "executedInstructions": 2107,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
               "write1": 293,
-              "write4": 41,
-              "read4": 38
+              "write4": 47,
+              "read4": 46,
+              "read1": 2
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
             "rawRecordBytes": {},
-            "observedStackBytes": 60
+            "observedStackBytes": 72
           }
         },
         "hse-pll-sysclk-over-limit": {
@@ -2337,16 +2365,17 @@
             ]
           ],
           "execution": {
-            "executedInstructions": 2112,
+            "executedInstructions": 2134,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
               "write1": 293,
-              "write4": 46,
-              "read4": 43
+              "write4": 52,
+              "read4": 51,
+              "read1": 2
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
             "rawRecordBytes": {},
-            "observedStackBytes": 60
+            "observedStackBytes": 72
           }
         },
         "reserved-sws": {
@@ -2371,16 +2400,17 @@
             ]
           ],
           "execution": {
-            "executedInstructions": 1982,
+            "executedInstructions": 2004,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
               "write1": 293,
-              "write4": 31,
-              "read4": 26
+              "write4": 37,
+              "read4": 34,
+              "read1": 2
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
             "rawRecordBytes": {},
-            "observedStackBytes": 40
+            "observedStackBytes": 52
           }
         }
       }
@@ -2413,28 +2443,28 @@
   "images": [
     {
       "profile": "debug",
-      "flashBytes": 48861,
+      "flashBytes": 48893,
       "staticRamBytes": 6724,
       "files": {
         "elf": {
           "path": "build/goz-f401-hse25/project/debug/MyProject.elf",
-          "sha256": "d2975ef15f7cba5719da535de8a826213663ee652844d75fa2a905c0e178ceb5"
+          "sha256": "ae0488341da202dade050e6bd8e49ed3b8f48928260eec588d081c03f4022f0e"
         },
         "hex": {
           "path": "build/goz-f401-hse25/project/debug/MyProject.hex",
-          "sha256": "c29f4cd475077a9a3ff118ca955097640da8d8745c6818ad34dbd18048329d9c"
+          "sha256": "8fb4307730d8448415897908e7ee37308bee6d8fde01e02e122d9fa30b5ae2e9"
         },
         "bin": {
           "path": "build/goz-f401-hse25/project/debug/MyProject.bin",
-          "sha256": "bc90c38bfb412ddf9d9ddbde05106dfdfbd6156f748a649b7d89b8e2206eb48b"
+          "sha256": "793e9f547bc65ca4a7bf3a43ce176347709ce94d36b132057cf75cffc1e7b8e8"
         },
         "disasm.txt": {
           "path": "build/goz-f401-hse25/project/debug/MyProject.disasm.txt",
-          "sha256": "e6ad984d9f2eae5b9c56e0e8d94ad2dd8d7b61b3f5d8bb07f129b75829cd2ab9"
+          "sha256": "7f60b9e2e5efc564ab9ef147131c365dac4cb21f5b7333ba7be5f6bc8b724421"
         }
       },
       "runtimeUnits": {
-        "clock-f401": "6a2a78ec283778649ab3af465bd5fd8b69d8368541a4031272bd8b04e0c0f52b",
+        "clock-f401": "e7715fd7c3d176f2ba6a15dde283f309bd5499d3cf7633b24ae235f50903eec7",
         "gpio-f401": "f941fc876150059b58bbce02c9bac771449cdd82a5f1cfa401d15920e8f45d58",
         "nvic-f401": "cd358736181ea13a3688547b05debab520ec8236307cd29d86e453b57d1aeca8",
         "systick-f401": "9138227f99f6f00a076a8eac07cc04c7a82e4be22eac8ed3620290c16644577a",
@@ -3790,23 +3820,23 @@
       "files": {
         "elf": {
           "path": "build/goz-f401-hse25/project/release/MyProject.elf",
-          "sha256": "cdf01a4e0ca28b79b323968027317b2c518528f6be0450cc83f893a0298acc07"
+          "sha256": "18eefba130a0228787cb6c5ee83dbedb25f8b44d7d24fa8826607bcc09f55525"
         },
         "hex": {
           "path": "build/goz-f401-hse25/project/release/MyProject.hex",
-          "sha256": "397b7c961c3e70cf4a5dbadc9884334897bb1b43fe49e4d8cc3980c3cc98fba2"
+          "sha256": "cafa18175a1d54982d58bea17e67c5e57e36de34affbc87b70df9145c054f393"
         },
         "bin": {
           "path": "build/goz-f401-hse25/project/release/MyProject.bin",
-          "sha256": "6012e37705f38db90956ed73ca36625446ce2fa0791ddc9629ff08adf1eaa307"
+          "sha256": "89e71094accda62e93f12ba45249fd98c3c7484265fe8a1e3043b2f6df10ea93"
         },
         "disasm.txt": {
           "path": "build/goz-f401-hse25/project/release/MyProject.disasm.txt",
-          "sha256": "36d8547bbfb9adf71a70695a2a1a80c0e8faad86bd5b28e0c109d27efd2a5de3"
+          "sha256": "cb134b333165aef84dce4d239102505daf371a99b73e0c6519c2f0796c59472b"
         }
       },
       "runtimeUnits": {
-        "clock-f401": "6a2a78ec283778649ab3af465bd5fd8b69d8368541a4031272bd8b04e0c0f52b",
+        "clock-f401": "e7715fd7c3d176f2ba6a15dde283f309bd5499d3cf7633b24ae235f50903eec7",
         "gpio-f401": "f941fc876150059b58bbce02c9bac771449cdd82a5f1cfa401d15920e8f45d58",
         "nvic-f401": "cd358736181ea13a3688547b05debab520ec8236307cd29d86e453b57d1aeca8",
         "systick-f401": "9138227f99f6f00a076a8eac07cc04c7a82e4be22eac8ed3620290c16644577a",

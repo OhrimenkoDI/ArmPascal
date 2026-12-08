@@ -8,6 +8,7 @@ interface
 
 procedure APCSetF401HseFrequency(Hz: LongWord);
 procedure APCReadF401Clock(out AhbHz, Apb2Hz: LongWord);
+function APCReadF401Apb1Clock: LongWord;
 
 implementation
 
@@ -30,12 +31,11 @@ asm
   ldr r0, [r0]
 end;
 
-procedure APCReadF401Clock(out AhbHz, Apb2Hz: LongWord);
-var Config, Pll, M, N, P, PllInput, SysClock: LongWord;
+function ReadAhbClock(out Config: LongWord): LongWord;
+var Pll, M, N, P, PllInput, SysClock: LongWord;
     VcoNumerator: QWord;
 begin
-  AhbHz := 0;
-  Apb2Hz := 0;
+  Result := 0;
   Config := LoadRegister(RccCfg);
   case (Config shr 2) and 3 of { SWS: active source. }
     0: SysClock := HsiHz;
@@ -63,8 +63,21 @@ begin
   else
     Exit;
   end;
-  AhbHz := SysClock shr AhbShift[(Config shr 4) and $F];
+  Result := SysClock shr AhbShift[(Config shr 4) and $F];
+end;
+
+procedure APCReadF401Clock(out AhbHz, Apb2Hz: LongWord);
+var Config: LongWord;
+begin
+  AhbHz := ReadAhbClock(Config);
   Apb2Hz := AhbHz shr ApbShift[(Config shr 13) and 7];
+end;
+
+function APCReadF401Apb1Clock: LongWord;
+var AhbHz, Config: LongWord;
+begin
+  AhbHz := ReadAhbClock(Config);
+  Result := AhbHz shr ApbShift[(Config shr 10) and 7];
 end;
 
 end.
