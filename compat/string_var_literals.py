@@ -1,24 +1,33 @@
-"""Writable temporary literals for the legacy compare and packet headers."""
+"""Writable temporary literals for proven legacy VAR string calls."""
 
+from .ascii import ordinal
 from .literals import constant_string
 from .ram_scopes import ScalarScopes
 from .sbit_calls import argument_spans
 
 
+def matches_header(module, index, expected):
+    start = index-1
+    return 0<=start<=len(module.keys)-len(expected) and all(
+        module.tokens[j].kind=='id' if key is None else module.keys[j]==key
+        for j,key in enumerate(expected,start))
+
+
 def header(module, index):
-    keys, tokens = module.keys, module.tokens
-    signatures = {
-        'function': (('(', None, ':', 'byte', ';', 'var', None, ',', None, ':', 'string', ')', ':', 'boolean', ';'), 7, 1),
-        'procedure': (('(', 'var', None, ':', 'string', ';', None, ':', '^', 'byte', ';', None, ':', 'dword', ')', ';'), 3, 0),
-    }
-    kind = keys[index-1]
-    if kind not in signatures:
-        return None
-    expected, parameter, argument = signatures[kind]
-    if index+len(expected)<len(keys) and all(tokens[j].kind=='id' if key is None else keys[j]==key
-                                            for j,key in enumerate(expected,index+1)):
-        return kind, index+parameter, argument
+    signatures = (
+        ('function', ('function', None, '(', None, ':', 'byte', ';', 'var', None, ',', None, ':', 'string', ')', ':', 'boolean', ';'), 7, 1),
+        ('procedure', ('procedure', None, '(', 'var', None, ':', 'string', ';', None, ':', '^', 'byte', ';', None, ':', 'dword', ')', ';'), 3, 0),
+        ('scanner', ('procedure', None, '(', 'var', None, ':', 'string', ')', ';'), 3, 0),
+    )
+    for kind, expected, parameter, argument in signatures:
+        if matches_header(module,index,expected):
+            return kind, index+parameter, argument
     return None
+
+
+def char_sink_header(module, index):
+    pattern = ('function', None, '(', None, ':', 'char', ')', ':', 'byte', ';')
+    return ('char-value',) if matches_header(module,index,pattern) else None
 
 
 def local_counter(scopes, routine, name, kind):
@@ -122,11 +131,14 @@ def wrapper(name, callee, kind, size):
         return (f'function {name}(Count: System.Byte; const Literal: System.ShortString; '
                 'var Text: array of System.Byte): System.LongBool; '
                 +buffer+copy+f'Result := {callee}(Count, Buffer, Text); end; ')
+    if kind == 'scanner':
+        return (f'procedure {name}(const Literal: System.ShortString); '
+                +buffer+copy+f'{callee}(Buffer); end; ')
     return (f'procedure {name}(const Literal: System.ShortString; Payload: System.PByte; Count: System.LongWord); '
             +buffer+copy+f'{callee}(Buffer, Payload, Count); end; ')
 
 
-def local_callee(module, scopes, name, call):
+def local_callee(module, scopes, name, call, signature_at=header):
     bindings = scopes.names[name]
     caller = scopes.owners[call]
     if caller and any(binding.scope==caller for binding in bindings):
@@ -136,19 +148,40 @@ def local_callee(module, scopes, name, call):
     if len(definitions)!=1 or len(declarations)>2:
         return None
     routine = definitions[0]
-    signature = header(module,routine)
+    signature = signature_at(module,routine)
     if signature is None:
         return None
     for index in declarations:
         if index==routine:
             continue
-        previous = header(module,index)
+        previous = signature_at(module,index)
         if not module.public(index) or previous is None or previous[0]!=signature[0]:
             return None
     # Private procedures are visible to generated code after their complete
     # body. A recursive or earlier call cannot use that insertion point.
     end = scopes.bodies[routine][1]+1
     return (routine,end) if end<call and scopes.owners[call]!=routine else None
+
+
+def single_string_scan(owner, scopes, routine, parameter, first, last, imports):
+    keys = owner.keys
+    # The counter starts at zero and grows by one only after a nonzero byte.
+    # The value argument cannot expose the temporary buffer to the sink.
+    call = first+14
+    if call>=last:
+        return False
+    index, sink = keys[first+1], keys[call]
+    prefix = ['begin',index,':=','0',';','while',parameter,'[',index,']','>','0','do','begin',
+              sink,'(',parameter,'[',index,']',')',';','inc','(',index,')',';','end',';',sink,'(']
+    suffix = first+len(prefix)
+    if suffix>=last or keys[first:suffix]!=prefix or not local_counter(scopes,routine,index,'integer'):
+        return False
+    literal = ordinal(owner.tokens,suffix)
+    if literal is None or keys[literal[1]:last+1]!=[')',';','end']:
+        return False
+    if any(sink in names for _,_,names in imports.values()) or sink not in scopes.names:
+        return False
+    return local_callee(owner,scopes,sink,call,char_sink_header) is not None
 
 
 def lower_var_string_literals(module, project, strings):
@@ -159,12 +192,12 @@ def lower_var_string_literals(module, project, strings):
                 or keys[i-1] not in ('begin',';','then','else','do','if',':=')):
             continue
         spans = argument_spans(keys,i+1)
-        if len(spans)==3 and any(end==start+1 and tokens[start].kind=='literal' for start,end in spans[:2]):
+        if len(spans) in (1,3) and any(end==start+1 and tokens[start].kind=='literal' for start,end in spans[:2]):
             candidates.append((i,spans))
     if not candidates or any(key in ('with','class','object','label','overload') for key in keys):
         return [],set()
     try:
-        scopes = ScalarScopes(module,{'byte':'byte','word':'word'},unsupported)
+        scopes = ScalarScopes(module,{'byte':'byte','word':'word','integer':'integer'},unsupported)
     except ValueError:
         return [],set()
 
@@ -207,6 +240,11 @@ def lower_var_string_literals(module, project, strings):
         if signature is None:
             continue
         kind,_,argument = signature
+        if kind == 'scanner':
+            if owner is not module or len(spans)!=1 or keys[i-1] in (':=','if'):
+                continue
+        elif len(spans)!=3:
+            continue
         first,last = spans[argument]
         if last!=first+1 or tokens[first].kind!='literal':
             continue
@@ -214,7 +252,7 @@ def lower_var_string_literals(module, project, strings):
             value = constant_string(tokens[first:last])
         except ValueError:
             continue
-        if len(value)<2:
+        if kind != 'scanner' and len(value)<2:
             continue
         if kind == 'function':
             n,end = spans[0]
@@ -236,12 +274,19 @@ def lower_var_string_literals(module, project, strings):
         parameter = owner.keys[body_header[1]]
         verifier = compare_indices if kind=='function' else terminated_indices
         builtins = {'byte','word','inc'}
+        if kind == 'scanner':
+            builtins.update(('char','integer','string'))
         explicit_types = not (builtins & actual.names.keys()) and all(
             len(units.get(dependency,()))==1 and not (builtins & public_names(units[dependency][0]))
             for dependency,_ in owner.imports)
-        bounded = verifier(owner,actual,bodies[0],parameter,body_start,body_end) if explicit_types else set()
-        if ({'absolute','goto','label','with'}.intersection(owner.keys[bodies[0]:body_end])
-                or not only_local_storage(owner.keys,owner.tokens,parameter,body_start,body_end,len(value),bounded)):
+        verified = False
+        if explicit_types and not {'absolute','goto','label','with'}.intersection(owner.keys[bodies[0]:body_end]):
+            if kind == 'scanner':
+                verified = single_string_scan(owner,actual,bodies[0],parameter,body_start,body_end,exports)
+            else:
+                bounded = verifier(owner,actual,bodies[0],parameter,body_start,body_end)
+                verified = only_local_storage(owner.keys,owner.tokens,parameter,body_start,body_end,len(value),bounded)
+        if not verified:
             raise CompatibilityError(module.path,tokens[first],'MP016','VAR string literal requires bounded accesses without address escape')
         binding = (name,len(value))
         if binding not in wrappers:

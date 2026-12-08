@@ -99,5 +99,61 @@ class VarStringLiteralTests(unittest.TestCase):
                 translate(prefix+body+call)
 
 
+class SingleVarStringLiteralTests(unittest.TestCase):
+    sink = 'function Sink(Value:char):byte;'
+    scan = 'procedure EmitText(var Text:string);'
+    body = ('var I,Unused:integer; begin I:=0; while Text[I]>0 do begin '
+            'Sink(Text[I]); Inc(I); end; Sink(#13); end; ')
+
+    def convert(self, body=None, sink=None, scan=None, public=True, competing=False):
+        sink = self.sink if sink is None else sink
+        scan = self.scan if scan is None else scan
+        body = self.body if body is None else body
+        exported = self.sink+self.scan if public else ''
+        imports = 'uses Conflict; ' if competing else ''
+        source = (f'unit Probe; {imports}{exported}procedure Send; implementation '
+                  +sink+' begin Result:=0; end; '+scan+body
+                  +"procedure Send; begin EmitText(''); EmitText('Z'); EmitText('ABC'); EmitText('DEF'); end; end.")
+        paths = ['Probe.mpas', 'Conflict.mpas']
+        sources = [source, 'unit Conflict; '+self.sink+'implementation '+self.sink+'begin Result:=0; end; end.']
+        return translate(source, paths[0], project_string_storage=StringProject(sources,paths))[0]
+
+    def test_exact_capacity_including_empty_and_single_byte(self):
+        code = self.convert()
+        for capacity in (0,1,3):
+            self.assertIn(f'var Buffer: array[0..{capacity}] of System.Byte',code)
+        self.assertIn("__APCStringLiteral0('')",code)
+        self.assertIn("__APCStringLiteral1('Z')",code)
+        self.assertIn("__APCStringLiteral2('ABC'); __APCStringLiteral2('DEF');",code)
+        self.assertEqual(code.count('procedure __APCStringLiteral'),3)
+
+    def test_reject_unproven_scan(self):
+        for body in (self.body.replace('I:=0;', 'I:=1;'),
+                     self.body.replace('integer', 'byte'),
+                     self.body.replace('Inc(I);', 'Inc(I); Inc(I);'),
+                     self.body.replace('Text[I]>0', 'Text[I]>=0'),
+                     self.body.replace('Sink(Text[I])', 'Sink(Text[I+1])'),
+                     self.body.replace('Sink(Text[I])', 'Sink(@Text[I])'),
+                     self.body.replace('Sink(Text[I])', 'Text[I]:=32; Sink(Text[I])'),
+                     self.body.replace('I:=0;', 'if Ready then I:=0;')):
+            with self.subTest(body=body), self.assertRaisesRegex(CompatibilityError,'MP016.*bounded accesses'):
+                self.convert(body=body)
+
+    def test_reject_non_value_or_ambiguous_sink(self):
+        for sink in ('function Sink(var Value:char):byte;',
+                     'function Sink(Value:byte):byte;',
+                     'function Sink(Value:char):word;'):
+            with self.subTest(sink=sink), self.assertRaisesRegex(CompatibilityError,'MP016.*bounded accesses'):
+                self.convert(sink=sink)
+        with self.assertRaisesRegex(CompatibilityError,'MP016.*bounded accesses'):
+            self.convert(competing=True)
+        with self.assertRaisesRegex(CompatibilityError,'MP016.*bounded accesses'):
+            self.convert(body=self.body.replace('I,Unused:integer','I,Sink:integer'))
+
+    def test_mismatched_scanner_header_keeps_literal_guard(self):
+        with self.assertRaisesRegex(CompatibilityError,'MP016.*String parameters require var'):
+            self.convert(scan='procedure EmitText(Text:string);')
+
+
 if __name__ == '__main__':
     unittest.main()
