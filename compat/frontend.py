@@ -312,7 +312,8 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
         if t.kind == 'hex' and t.text[:2].lower() == '0x':
             if not any(start <= t.start and t.end <= end for start,end,_ in string_edits if start < end):
                 edits.append((t.start, t.end, '$' + t.text[2:]))
-        elif t.kind == 'id' and t.text.lower() in DIRECT_FUNCTIONS and t.start not in byte_destinations:
+        elif (t.kind == 'id' and t.text.lower() in DIRECT_FUNCTIONS
+              and t.start not in byte_destinations and t.start not in buffer_starts):
             edits.append((t.start, t.end, DIRECT_FUNCTIONS[t.text.lower()]))
     result, spans, old, size = [], [], 0, 0
     def append(text, start, end):

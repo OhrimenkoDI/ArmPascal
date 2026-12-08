@@ -127,10 +127,14 @@ def observe(out, target, rx_count, tx_count, mode, *, active=0, stop_at=None):
     assert trace == expected and bool(halted) == (stop_at is not None)
     if stop_at is None:
         assert values == [130, 130], values
-        assert used == [(i, 1, DATA[i]) for i in range(tx_count)], used
+        copied = bytearray()
+        for offset, width, value in used:
+            assert offset == len(copied) and width in (1, 4), (offset, width)
+            copied.extend(value.to_bytes(width, 'little'))
+        assert copied == DATA[:tx_count], used
     else:
         assert not used, used
-    return {'trace': trace, 'copiedBytes': len(used), 'values': values, 'execution': stats}
+    return {'trace': trace, 'copiedBytes': sum(width for _, width, _ in used), 'values': values, 'execution': stats}
 
 
 def positive(report):
@@ -166,6 +170,7 @@ def negative(report):
         ('unstable-tx-count', 'var B:array[16] of Char; N:DWord;', 'DMA2_S7M0AR:=@B;DMA2_S7NDTR:=N;', 'by-value DWord'),
         ('no-copy', 'var B:array[16] of Char;', 'DMA2_S7M0AR:=@B;DMA2_S7NDTR:=1;', 'adjacent memcpy'),
         ('direct-helper', '', 'APCProgramDMA2Buffer(5,nil,4,1);', 'reserved'),
+        ('direct-copy-helper', '', 'APCCopyDMA2Buffer(nil,nil,4,1);', 'reserved'),
     ]
     for case, decls, body, diagnostic in variants:
         source = config.write(WORK/'negatives'/f'{case}.mpas', f'program Negative; {decls}\nbegin {body} end.\n')

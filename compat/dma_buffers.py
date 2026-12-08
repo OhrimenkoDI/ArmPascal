@@ -8,7 +8,7 @@ from .ram_scopes import ScalarScopes
 LIBRARY = 'dma-buffers-f401'
 ADDRESS = {f'dma2_s{stream}m0ar': stream for stream in (5, 7)}
 COUNT = {f'dma2_s{stream}ndtr': stream for stream in (5, 7)}
-HELPERS = {'apcprogramdma2buffer', 'apccheckdma2copycount', 'apcstartdma2buffer'}
+HELPERS = {'apcprogramdma2buffer', 'apccheckdma2copycount', 'apcstartdma2buffer', 'apccopydma2buffer'}
 OWNED = set(ADDRESS) | set(COUNT) | HELPERS
 END = {';', 'end', 'else', 'until'}
 
@@ -92,8 +92,7 @@ def lower_dma_buffers(tokens, path, libraries):
         if stream == 7:
             if declared_count and declared_count.kind == 'count' and declared_count.storage != 'value-parameter':
                 fail(count_index, 'TX DMA count requires a by-value DWord parameter or constant shared by copy and transfer')
-            # Keep the one legacy copy in place; check the original DWord
-            # before MikroMemcpy could narrow it to its Word ABI.
+            # The guarded copy keeps the original DWord count until validation.
             copy = i-10
             if (copy < 1 or keys[copy-1] not in {';', 'begin'}
                     or keys[copy:i] != ['memcpy', '(', '@', keys[i+3], ',', keys[copy+5], ',', keys[count_index], ')', ';']):
@@ -102,9 +101,10 @@ def lower_dma_buffers(tokens, path, libraries):
             colon = colon_after(pointer.declaration) if pointer else -1
             if not pointer or pointer.storage != 'value-parameter' or keys[colon+1:colon+3] != ['^', 'byte']:
                 fail(copy+5, 'TX DMA copy requires a directly declared byte-pointer value parameter')
-            argument = tokens[copy+7]
-            helper = f'APCCheckDMA2CopyCount({address}, {tokens[copy+5].text}, {size}, {count_code})'
-            edits.append((argument.start, argument.end, helper))
+            copy_name, count_argument = tokens[copy], tokens[copy+7]
+            edits.append((copy_name.start, copy_name.end, 'APCCopyDMA2Buffer'))
+            edits.append((count_argument.start, count_argument.start, size+', '))
+            covered.add(copy_name.start)
 
         # Preserve whitespace/comments and source coordinates between the
         # two original statements. The helper validates both before storing.

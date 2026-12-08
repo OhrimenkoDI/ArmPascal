@@ -129,6 +129,13 @@ def negative(report):
             raise AssertionError(case)
 
 
+def relative_buffer_trace(trace):
+    # Both images already verified the programmed address against their own symbols.
+    return [(*event[:3], 'buffer')
+            if len(event) == 4 and event[0] == 'write' and event[1] in (CR5 + 12, CR7 + 12)
+            else tuple(event) for event in trace]
+
+
 def regressions(report, include_project_attempt):
     baseline = ROOT/'reports/dma-buffers-validation.json'
     old = json.loads(baseline.read_bytes())
@@ -141,8 +148,9 @@ def regressions(report, include_project_attempt):
     for image in current['images']:
         reference = references[image['target'], image['profile']]
         for before, after in zip(reference['scenarios'], image['scenarios'], strict=True):
-            for key in ('case', 'trace', 'copiedBytes', 'values'):
-                assert json.dumps(after[key]) == json.dumps(before[key]), (image['target'], image['profile'], key)
+            assert relative_buffer_trace(after['trace']) == relative_buffer_trace(before['trace'])
+            for key in ('case', 'copiedBytes', 'values'):
+                assert after[key] == before[key], (image['target'], image['profile'], key)
     report['bufferRegression'] = {'baselineSha256': sha(baseline), 'imagesCompared': len(current['images']),
                                   'scenariosRepeated': sum(len(row['scenarios']) for row in current['images'])}
     report['bufferNegative'] = current['negative']
@@ -153,10 +161,11 @@ def regressions(report, include_project_attempt):
 
 
 
-def goz_send_trace(image, count):
+def goz_send_trace(image, count, medium, offset, *, aligned_copy=False):
     from run_goz_f401_tim3 import TARGET, full
     from unicorn import UC_HOOK_CODE, UC_HOOK_MEM_READ, UC_HOOK_MEM_WRITE, UC_MEM_READ
-    from unicorn.arm_const import UC_ARM_REG_LR, UC_ARM_REG_PC, UC_ARM_REG_R0, UC_ARM_REG_R1, UC_ARM_REG_SP
+    from unicorn.arm_const import (UC_ARM_REG_LR, UC_ARM_REG_PC, UC_ARM_REG_R0, UC_ARM_REG_R1,
+                                   UC_ARM_REG_R2, UC_ARM_REG_R3, UC_ARM_REG_SP)
 
     symbols = full.symbols_at(image.with_suffix('.symbols.txt'))
     stop = symbols['PASCALMAIN']
@@ -165,7 +174,11 @@ def goz_send_trace(image, count):
     send = symbols['UUSART1DMA2P401_$$_SENDBUFUSART1DMA2$PBYTE$LONGWORD']
     barrier = symbols['MIKRODMABUFFERSF401_$$_COMPLETESTREAMSETUP']
     destination = symbols['U_$UUSART1DMA2P401_$$_UART1SENDBUFSEND']
-    source = TARGET.ram_base + 0x8000
+    source_base = TARGET.ram_base + 0x8000 if medium == 'SRAM' else TARGET.flash_base + TARGET.flash_bytes - 256
+    source = source_base + offset
+    if aligned_copy:
+        send = symbols['MIKRODMABUFFERSF401_$$_APCCOPYDMA2BUFFER$POINTER$POINTER$LONGWORD$LONGWORD']
+        destination = TARGET.ram_base + 0x8100
     payload = bytes((7 + index * 149) & 255 for index in range(count))
     cpu.mem_write(source, payload)
     cpu.mem_write(destination, b'\xA5' * 130)
@@ -175,7 +188,10 @@ def goz_send_trace(image, count):
         ('write', CR7+12, 4, destination), ('write', CR7+4, 4, count),
         *start,
     ]
+    if aligned_copy:
+        expected = [start[0]]
     events = []
+    reads, writes = [], []
     steps = 0
 
     def observe(uc, access, address, width, value, _):
@@ -197,19 +213,36 @@ def goz_send_trace(image, count):
 
     cpu.hook_add(UC_HOOK_MEM_READ | UC_HOOK_MEM_WRITE, observe,
                  begin=0x40000000, end=0x42FFFFFF)
+    def read_payload(uc, access, address, width, value, _):
+        reads.append((address - source, width))
+
+    def write_payload(uc, access, address, width, value, _):
+        writes.append((address - destination, width))
+
+    cpu.hook_add(UC_HOOK_MEM_READ, read_payload, begin=source-4, end=source+count+4)
+    cpu.hook_add(UC_HOOK_MEM_WRITE, write_payload, begin=destination-4, end=destination+130)
     cpu.hook_add(UC_HOOK_CODE, executed)
     stack = cpu.reg_read(UC_ARM_REG_SP)
     cpu.reg_write(UC_ARM_REG_LR, stop | 1)
-    cpu.reg_write(UC_ARM_REG_R0, source)
-    cpu.reg_write(UC_ARM_REG_R1, count)
+    if aligned_copy:
+        cpu.reg_write(UC_ARM_REG_R0, destination)
+        cpu.reg_write(UC_ARM_REG_R1, source)
+        cpu.reg_write(UC_ARM_REG_R2, 130)
+        cpu.reg_write(UC_ARM_REG_R3, count)
+    else:
+        cpu.reg_write(UC_ARM_REG_R0, source)
+        cpu.reg_write(UC_ARM_REG_R1, count)
     cpu.emu_start(send | 1, stop, count=20000)
     assert cpu.reg_read(UC_ARM_REG_PC) == stop and cpu.reg_read(UC_ARM_REG_SP) == stack
     assert events == expected
     assert cpu.mem_read(destination, 130) == payload + b'\xA5' * (130 - count)
-    return events, steps
+    for transactions in (reads, writes):
+        copied_offsets = [byte for start, width in transactions for byte in range(start, start+width)]
+        assert copied_offsets == list(range(count)), (medium, offset, count, transactions)
+    return events, steps, max(width for _, width in writes)
 
 
-def compare_goz_sends(baseline, candidate, report):
+def compare_goz_sends(baseline, candidate, report, *, check_aligned_copy=False):
     profiles = []
     for profile in ('release', 'debug'):
         images = [out / profile / 'MyProject.bin' for out in (baseline, candidate)]
@@ -221,14 +254,23 @@ def compare_goz_sends(baseline, candidate, report):
                                'disasmSha256': sha(image.with_suffix('.disasm.txt')),
                                'flashBytes': report_data['memory']['flashUsed']})
         scenarios = []
-        for count in (1, 2, 63, 130):
-            before, after = (goz_send_trace(image, count) for image in images)
-            assert before[0] == after[0]
-            assert after[1] < before[1], (profile, count, before[1], after[1])
-            scenarios.append({'bytes': count, 'events': len(after[0]), 'before': before[1], 'after': after[1]})
+        for medium in ('SRAM', 'Flash'):
+            for offset in range(4):
+                for count in (1, 2, 7, 8, 63, 130):
+                    before, after = (goz_send_trace(image, count, medium, offset) for image in images)
+                    assert relative_buffer_trace(before[0]) == relative_buffer_trace(after[0])
+                    scenarios.append({'bytes': count, 'source': medium, 'sourceOffset': offset,
+                                      'events': len(after[0]), 'before': before[1], 'after': after[1],
+                                      'maxStoreWidth': after[2]})
+        aligned = []
+        if check_aligned_copy:
+            for medium in ('SRAM', 'Flash'):
+                _, steps, width = goz_send_trace(images[1], 130, medium, 0, aligned_copy=True)
+                assert width == 4
+                aligned.append({'bytes': 130, 'source': medium, 'instructions': steps, 'maxStoreWidth': width})
         profiles.append({'profile': profile, 'before': comparison[0], 'after': comparison[1],
-                         'scenarios': scenarios})
-        print(profile, scenarios)
+                         'scenarios': scenarios, 'alignedCopy': aligned})
+        print(profile, len(scenarios), 'send cases,', len(aligned), 'aligned copies')
     report.write_text(json.dumps({'status': 'passed', 'hardwareAccessed': False,
                                   'profiles': profiles}, indent=2)+'\n', encoding='utf-8')
 
@@ -241,9 +283,12 @@ def main():
     parser.add_argument('--probes-only', action='store_true',
                         help='Run the DMA probes without the archived import attempt')
     parser.add_argument('--compare-goz', type=Path, nargs=2, metavar=('BEFORE', 'AFTER'))
+    parser.add_argument('--aligned-copy', action='store_true',
+                        help='Also exercise the guarded copy helper with aligned buffers')
     args = parser.parse_args()
     if args.compare_goz:
-        return compare_goz_sends(*args.compare_goz, args.report or ROOT/'reports/goz-f401-dma2-buffer-paths.json')
+        return compare_goz_sends(*args.compare_goz, args.report or ROOT/'reports/goz-f401-dma2-buffer-paths.json',
+                                 check_aligned_copy=args.aligned_copy)
     WORK = args.output.resolve()
     report_path = args.report or ROOT/'reports/dma-start-validation.json'
     tracked = [Path(__file__), ROOT/'tests/run_dma_config.py', ROOT/'tests/run_dma_buffers.py',

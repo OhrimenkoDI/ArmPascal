@@ -8,7 +8,8 @@ interface
 
 { Used by validated legacy lowering with a module-level Char buffer. }
 procedure APCProgramDMA2Buffer(Stream: LongWord; Buffer: Pointer; Capacity, Count: LongWord);
-function APCCheckDMA2CopyCount(Destination, Source: Pointer; Capacity, Count: LongWord): Word;
+function APCCheckDMA2CopyCount(Destination, Source: Pointer; Capacity, Count: LongWord): Word; inline;
+procedure APCCopyDMA2Buffer(Destination, Source: Pointer; Capacity, Count: LongWord);
 procedure APCStartDMA2Buffer(Stream: LongWord; Buffer: Pointer; Capacity, Count: LongWord);
 
 implementation
@@ -71,7 +72,7 @@ begin
   DMA2Streams[Stream].NDTR := Count;
 end;
 
-function APCCheckDMA2CopyCount(Destination, Source: Pointer; Capacity, Count: LongWord): Word;
+function APCCheckDMA2CopyCount(Destination, Source: Pointer; Capacity, Count: LongWord): Word; inline;
 var DestAddress, SourceAddress: LongWord;
 begin
   DestAddress := PtrUInt(Destination);
@@ -82,6 +83,14 @@ begin
   if (SourceAddress < DestAddress+Count) and (DestAddress < SourceAddress+Count) then Halt(209);
   if APCReadDMA2StreamEnable(7) <> 0 then Halt(209);
   Result := Word(Count);
+end;
+
+procedure APCCopyDMA2Buffer(Destination, Source: Pointer; Capacity, Count: LongWord);
+var CheckedCount: Word;
+begin
+  CheckedCount := APCCheckDMA2CopyCount(Destination, Source, Capacity, Count);
+  { The guard proves ordinary SRAM/Flash ranges and disjoint buffers. }
+  System.Move(PByte(Source)^, PByte(Destination)^, CheckedCount);
 end;
 
 procedure APCStartDMA2Buffer(Stream: LongWord; Buffer: Pointer; Capacity, Count: LongWord);
