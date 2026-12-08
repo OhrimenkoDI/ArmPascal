@@ -1,0 +1,106 @@
+{
+  "status": "passed",
+  "hardwareAccessed": false,
+  "images": [
+    {
+      "target": "STM32G030F6",
+      "profile": "release",
+      "cases": 28,
+      "valuesChecked": 169,
+      "imageSha256": "68cbf4e7a4344882236e4407b48a6ded48fd8a90108c5997a1480e6609dd248e"
+    },
+    {
+      "target": "STM32G030F6",
+      "profile": "debug",
+      "cases": 28,
+      "valuesChecked": 169,
+      "imageSha256": "769e5a9bf92b9b7bc83f8d49f2a7d3f569a7a524924bb804282a8ad9a3cbce7d"
+    },
+    {
+      "target": "STM32F401CC",
+      "profile": "release",
+      "cases": 28,
+      "valuesChecked": 169,
+      "imageSha256": "b18ae71d765d3c8871c6ffacd185f56d500ab67644cd3d2294429fea029c99bb"
+    },
+    {
+      "target": "STM32F401CC",
+      "profile": "debug",
+      "cases": 28,
+      "valuesChecked": 169,
+      "imageSha256": "afe1362d55620497b0be8a696d504ed2d0dc338af32928e2afe226373c048421"
+    },
+    {
+      "target": "STM32F401RC",
+      "profile": "release",
+      "cases": 28,
+      "valuesChecked": 169,
+      "imageSha256": "b18ae71d765d3c8871c6ffacd185f56d500ab67644cd3d2294429fea029c99bb"
+    },
+    {
+      "target": "STM32F401RC",
+      "profile": "debug",
+      "cases": 28,
+      "valuesChecked": 169,
+      "imageSha256": "afe1362d55620497b0be8a696d504ed2d0dc338af32928e2afe226373c048421"
+    },
+    {
+      "target": "STM32F401RE",
+      "profile": "release",
+      "cases": 28,
+      "valuesChecked": 169,
+      "imageSha256": "7c9e14492c8dd28b60b4b03980d7e9b62d232ebcdedba866513bb776067434e8"
+    },
+    {
+      "target": "STM32F401RE",
+      "profile": "debug",
+      "cases": 28,
+      "valuesChecked": 169,
+      "imageSha256": "9f045fa53f646c79b0c4f5b1ffa64efd043edd151b3189acdca63f2002b23ef4"
+    },
+    {
+      "target": "STM32F767ZI",
+      "profile": "release",
+      "cases": 28,
+      "valuesChecked": 169,
+      "imageSha256": "d952fec01916e8e5c49bbfbecb6de496286f4b8586fca7e93c43e84b632a4189"
+    },
+    {
+      "target": "STM32F767ZI",
+      "profile": "debug",
+      "cases": 28,
+      "valuesChecked": 169,
+      "imageSha256": "b054eb81df7820fc6ac7cca283aefe9660e15586927281d4f94cc0c8c6be3755"
+    },
+    {
+      "target": "STM32H743VI",
+      "profile": "release",
+      "cases": 28,
+      "valuesChecked": 169,
+      "imageSha256": "686db99543657478450390dfbae4deb903fc21c2c40035e550aec6a93687a1bf"
+    },
+    {
+      "target": "STM32H743VI",
+      "profile": "debug",
+      "cases": 28,
+      "valuesChecked": 169,
+      "imageSha256": "b2f8afc35256917359c6ab32f0dff49074f2d1cf4148457dfd4b36d76351174e"
+    }
+  ],
+  "inputsSha256": "abe3a7dca61c261a6c082ed2e439fc27ffaf9fd877652fe108408e51b3cedb3e",
+  "ep0Sha256": "eb1abdd855fc70daaff966054c673c7b94bd5af9d8f140c5799e67bbbcc07ca2",
+  "regression": {
+    "controlRead": {
+      "images": 132,
+      "valuesChecked": 19272
+    },
+    "descriptorRead": {
+      "images": 132,
+      "valuesChecked": 39384
+    },
+    "standardControl": {
+      "images": 180,
+      "valuesChecked": 62100
+    }
+  }
+}

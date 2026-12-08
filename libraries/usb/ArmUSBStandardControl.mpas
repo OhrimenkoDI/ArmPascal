@@ -59,6 +59,7 @@ function USBStandardValid(Control:TUSBStandardControl):boolean;
 begin
   result:=false;
   if not USBStateValid(Control.State) or not USBEP0Valid(Control.Transfer.Flow) then exit;
+  if Control.Transfer.Flow.WriteRequest <> 0 then exit;
   if (Control.AddressPending>1)or(Control.ConfigurationPending>1) then exit;
   if (Control.AddressPending<>0)and(Control.ConfigurationPending<>0) then exit;
   if Control.AddressPending<>0 then begin

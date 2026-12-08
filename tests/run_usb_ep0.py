@@ -47,7 +47,8 @@ begin inc(Checks);if not Value then begin inc(Errors);if FirstError=0 then First
 function SameFlow(A,B:TUSBEP0Flow):boolean;
 begin result:=(A.Phase=B.Phase)and(A.Pending=B.Pending)and(A.NeedZLP=B.NeedZLP)and
  (A.NextPID=B.NextPID)and(A.MaxPacket=B.MaxPacket)and(A.Requested=B.Requested)and
- (A.Total=B.Total)and(A.Sent=B.Sent)and(A.PendingLength=B.PendingLength)and(A.Generation=B.Generation);end;
+ (A.Total=B.Total)and(A.Sent=B.Sent)and(A.PendingLength=B.PendingLength)and
+ (A.Generation=B.Generation)and(A.WriteRequest=B.WriteRequest);end;
 function SamePacket(A,B:TUSBEP0Packet):boolean;
 begin result:=(A.Kind=B.Kind)and(A.PID=B.PID)and(A.Offset=B.Offset)and(A.Count=B.Count)and(A.Generation=B.Generation);end;
 procedure Mix(V:dword);begin Hash:=Hash*33+V;end;
