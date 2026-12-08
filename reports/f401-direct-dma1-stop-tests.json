@@ -1,0 +1,35 @@
+{
+  "status": "passed",
+  "hardwareAccessed": false,
+  "target": "STM32F401RC",
+  "sourceSha256": "2307eb6388cfe2c1fab8ece808bfb5f6e4ba3ef62e7da2335a0c1e0d6084c05e",
+  "scenarios": {
+    "disabled": {
+      "events": 2,
+      "halted": false
+    },
+    "draining": {
+      "events": 6,
+      "halted": false
+    },
+    "timeout": {
+      "events": 258,
+      "halted": true
+    }
+  },
+  "profiles": [
+    {
+      "profile": "debug",
+      "binSha256": "795d3f3c22c8f303dcde900cbfebe742310a322c5a6d4e36a4048cedadf7d440",
+      "disasmSha256": "d3ff7aee08474481ca7de27c25bcd2f48c9281bddb5d5d72e555bb00d4e1021f",
+      "flashBytes": 1217
+    },
+    {
+      "profile": "release",
+      "binSha256": "d1a53b8845e421ace5a3b59a48d1a7f8e9ce89edb268dab7fbe19571bed648b6",
+      "disasmSha256": "389cf6f9e636cb82ed298a0c2bc8e24d134c63a0f305d625581b3eeb3cca6137",
+      "flashBytes": 1093
+    }
+  ],
+  "directHelperRejected": true
+}

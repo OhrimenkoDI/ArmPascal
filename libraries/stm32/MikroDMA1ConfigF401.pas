@@ -9,6 +9,7 @@ interface
 procedure APCEnableDMA1Clock;
 procedure APCZeroDMA1Stream(Stream: LongWord);
 procedure APCStopDMA1Stream(Stream: LongWord);
+procedure APCStopDMA1StreamAt(Address: LongWord);
 function APCReadDMA1StreamEnable(Stream: LongWord): LongWord;
 procedure APCWriteDMA1ConfigBit(Stream, BitIndex, Value: LongWord);
 procedure APCWriteDMA1ConfigBits(Stream: LongWord; Steps: QWord);
@@ -63,7 +64,7 @@ begin
   CompleteClockEnable;
 end;
 
-procedure StopStream(Address: LongWord);
+procedure APCStopDMA1StreamAt(Address: LongWord);
 var Attempt: LongWord;
 begin
   if LoadRegister(Address) and 1 = 0 then Exit;
@@ -75,7 +76,7 @@ end;
 
 procedure APCStopDMA1Stream(Stream: LongWord);
 begin
-  StopStream(ControlAddress(Stream));
+  APCStopDMA1StreamAt(ControlAddress(Stream));
 end;
 
 function APCReadDMA1StreamEnable(Stream: LongWord): LongWord;
@@ -87,7 +88,7 @@ procedure APCZeroDMA1Stream(Stream: LongWord);
 var Address: LongWord;
 begin
   Address := ControlAddress(Stream);
-  StopStream(Address);
+  APCStopDMA1StreamAt(Address);
   StoreRegister(Address, 0);
 end;
 

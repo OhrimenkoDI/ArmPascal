@@ -223,7 +223,18 @@ def main():
         assert not re.search(r'\b(?:u|s)div\w*\b', routine)
         assert len(re.findall(r'\blsr\w*\b', routine)) == 4
         assert result['traceSha256'] == old['traceSha256'] and result['staticRamBytes'] == old['staticRamBytes']
-        assert modes.arm_trace(after) == modes.arm_trace(before)
+        previous_modes, observed_modes = modes.arm_trace(before), modes.arm_trace(after)
+        assert observed_modes.keys() == previous_modes.keys()
+        for mode, observed in observed_modes.items():
+            expected = previous_modes[mode]
+            assert observed['events'] == expected['events'], (profile, mode)
+            assert observed['registerAndDShotValues'] == expected['registerAndDShotValues'], (profile, mode)
+        result['previousModeInstructionCounts'] = {
+            mode: trace['instructionCount'] for mode, trace in previous_modes.items()
+        }
+        result['modeInstructionCounts'] = {
+            mode: trace['instructionCount'] for mode, trace in observed_modes.items()
+        }
         assert dma2.arm_trace(after) == dma2.arm_trace(before)
         assert greeting.trace(greeting.arm(after)) == greeting.trace(greeting.arm(before))
         assert clear.arm(after) == clear.arm(before)

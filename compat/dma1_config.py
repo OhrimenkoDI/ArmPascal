@@ -2,6 +2,8 @@
 
 LIBRARY = 'dma1-config-f401'
 STREAMS = (2, 4, 5, 7)
+DMA1_STREAM0 = 0x40026010
+STREAM_REGISTER_BYTES = 0x18
 CONTROL = {f'dma1_s{stream}cr': stream for stream in STREAMS}
 FIFO = {f'dma1_s{stream}fcr': stream for stream in STREAMS}
 PERIPHERAL = {f'dma1_s{stream}par': stream for stream in STREAMS}
@@ -12,6 +14,7 @@ BITS = {f'{name}_{register}_bit': (stream, bit) for register, stream in CONTROL.
         for name, bit in FIELD_OFFSETS.items()}
 CLOCK = 'dma1en_bit'
 HELPERS = {'apcenabledma1clock', 'apczerodma1stream', 'apcstopdma1stream',
+           'apcstopdma1streamat',
            'apcwritedma1configbit', 'apcwritedma1configbits', 'apcdma1setdirectmode',
            'apcdma1bindtimer3peripheral', 'apcreaddma1streamenable'}
 OWNED = {CLOCK} | set(CONTROL) | set(FIFO) | set(PERIPHERAL) | set(BITS) | HELPERS
@@ -93,7 +96,8 @@ def lower_dma1_config(tokens, path, libraries):
             if value == 1:
                 # Keep the unresolved alias until the transfer validation can own it.
                 continue
-            replacement = f'APCStopDMA1Stream({stream_enable})'
+            address = DMA1_STREAM0 + STREAM_REGISTER_BYTES * stream_enable
+            replacement = f'APCStopDMA1StreamAt(${address:08X})'
         elif name in CONTROL or name in FIFO:
             if value != 0:
                 fail('Whole DMA1 configuration writes are supported only with zero')
