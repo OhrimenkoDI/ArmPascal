@@ -1,0 +1,27 @@
+{
+  "status": "passed static audit",
+  "projectClockHz": 84000000,
+  "pllSource": "HSE",
+  "pllM": 25,
+  "pllN": 336,
+  "pllP": 4,
+  "pllQ": 7,
+  "inferredHseHz": 25000000,
+  "ahbDivider": 1,
+  "apb1Divider": 2,
+  "apb2Divider": 1,
+  "nativeDelay1msLoopIterations": 27998,
+  "nativeDelay1msTrailingNops": 5,
+  "mcuFlagEntries": {
+    "0x400FE060": "0x05010080",
+    "0x40023804": "0x07415419",
+    "0x40023808": "0x00001002",
+    "0x400FE070": "0x00000003"
+  },
+  "inputSha256": {
+    "legacy-snapshots/autonomy-20261206/GozStend/F401.mppar": "d70025bd69f1e1d5770723952a337b45b4b9530a11a669be68568c9129f021eb",
+    "legacy-snapshots/autonomy-20261206/GozStend/F401.cfg": "173f49303b952fc05a1c521b694e0439a59faa83994a97f92ae78de9dd60d18e",
+    "legacy-snapshots/listings-20261207/GozStend/F401.lst": "386b04626516c51d22c126af45685ab5cd4269bdb954698ad2c93782fc455dde"
+  },
+  "hardwareClockMeasured": false
+}
