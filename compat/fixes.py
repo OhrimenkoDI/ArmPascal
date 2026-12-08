@@ -28,9 +28,10 @@ GOZ_REAL32 = {
     ),
 }
 GOZ_TIM3_PWM_SHA256 = '7ee60261665499ec895f0d067c43bdc1065f4edfd48b767d12770062e9d51380'
+GOZ_WINDOW_ETH_SHA256 = 'b970e9371e4f1deddb83876e46bde060b4b0d2a5f7d24b90792e5426cd456047'
 SERVO_FLASH_SHA256 = '6f77554c7dc4201b0e89bcbba9fa52b88d011ef07389c6bdb38bf034010363f2'
 FIX_NAMES = ('crc32-bounds','crc16-word-count','goz-systick-reload','goz-adxl-hardware-i2c',
-             'goz-uart-startup','goz-real32','goz-share-pwm-cases','servo-flash-addresses')
+             'goz-uart-startup','goz-real32','goz-share-pwm-cases','goz-window-ether-addresses','servo-flash-addresses')
 
 
 def fixed_width_edit(source, start, end, lines=()):
@@ -118,6 +119,25 @@ def goz_share_pwm_cases_edits(source):
                for left, right in zip(pwm_cases, pwm_cases[1:]))
     return [fixed_width_edit(source, start + case.start(), start + case.end(), (f'    {case[1]},',))
             for case in pwm_cases[:-1]]
+
+
+def goz_window_ether_address_edits(source):
+    """Keep the original word/halfword copy order even when RAM spans overlap."""
+    routines = {
+        'GetMAC': ('', 'System.Move(Src^,', 'Byte6[0],4);', 'System.Move(',
+                   'Src[4],Byte6[4],', '2);'),
+        'SetMAC': ('', 'System.Move(MAC[0],', 'Src^,4);', 'System.Move(',
+                   'MAC[4],Src[4],', '2);'),
+        'GetIP': ('', 'System.Move(', 'Src^,IP[0],4);'),
+        'SetIP': ('', 'System.Move(', 'IP[0],Src^,4);'),
+    }
+    edits = []
+    for name, lines in routines.items():
+        routine = source.index(f'Procedure {name}')
+        start = source.index('  asm', routine)
+        stop = source.index('  end;', start) + len('  end;')
+        edits.append(fixed_width_edit(source, start, stop, lines))
+    return edits
 
 
 def plan_fixes(inputs, source_texts, requested):
@@ -228,6 +248,19 @@ def plan_fixes(inputs, source_texts, requested):
         applied.append({'id': 'goz-share-pwm-cases', 'version': 1, 'source': str(path),
                         'sha256': GOZ_TIM3_PWM_SHA256, 'stage': 'before-preprocess',
                         'behavior': 'Use one shared SetPWMTimer body for the six identical PWM CASE arms'})
+    if 'goz-window-ether-addresses' in requested:
+        matches = [(path, source) for path, source in zip(inputs, source_texts)
+                   if hashlib.sha256(path.read_bytes()).hexdigest() == GOZ_WINDOW_ETH_SHA256]
+        if len(matches) != 1:
+            raise ValueError('FIX001: goz-window-ether-addresses requires the unchanged GOZ-Window Ethernet source, SHA-256 '
+                             + GOZ_WINDOW_ETH_SHA256)
+        path, source = matches[0]
+        if path.read_bytes().decode('cp1251') != source:
+            raise ValueError('FIX001: Source changed while planning goz-window-ether-addresses')
+        edits[path] = goz_window_ether_address_edits(source)
+        applied.append({'id': 'goz-window-ether-addresses', 'version': 1, 'source': str(path),
+                        'sha256': GOZ_WINDOW_ETH_SHA256, 'stage': 'before-preprocess',
+                        'behavior': 'Copy four-byte IPv4 and four-plus-two-byte MAC addresses in the native order'})
     if 'servo-flash-addresses' in requested:
         matches = [(path, source) for path, source in zip(inputs, source_texts)
                    if hashlib.sha256(path.read_bytes()).hexdigest() == SERVO_FLASH_SHA256]

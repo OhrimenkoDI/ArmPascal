@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "hardwareTested": false,
+  "fix": "goz-window-ether-addresses",
+  "sourceSha256": "b970e9371e4f1deddb83876e46bde060b4b0d2a5f7d24b90792e5426cd456047",
+  "nativeImageSha256": "8c86c51621dd6968481dc88dccd0e72e3882e563095d056e3862dded187e7570",
+  "nativeListingSha256": "4feda7e74d9b3863251d89f43f446bf9a22554c9a619ed0e6856cc3a90d226f0",
+  "profiles": [
+    {
+      "profile": "release",
+      "imageSha256": "ceb693ae4213414a97062cf007d5e1afd8c67e1e1c07a873d1bec93524dc880e",
+      "comparisons": 576,
+      "disasmSha256": "bebc4f5990557d906822bdbcde74e2e838fc73ab13eedba556b9bfb31a02915d"
+    },
+    {
+      "profile": "debug",
+      "imageSha256": "9a6c4665220cf3f225579112a03a2906c47fdfa415c61f221adaa0c9936f4928",
+      "comparisons": 576,
+      "disasmSha256": "d45debc19ed009992a45d8635c981a08020dc59e1e528a0515df357598ed8c69"
+    }
+  ],
+  "unitTestsPassed": 258
+}
