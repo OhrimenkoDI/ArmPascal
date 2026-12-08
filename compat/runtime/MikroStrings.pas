@@ -13,6 +13,7 @@ procedure MikroLongWordToHex(Value: LongWord; var Dest: array of Byte);
 procedure MikroWordToStr(Value: Word; var Dest: array of Byte);
 procedure MikroLtrim(var Dest: array of Byte);
 procedure MikroRtrim(var Dest: array of Byte);
+function MikroStrToWord(const Source: array of Byte): Word;
 function MikroStringLength(const Source: array of Byte): LongWord;
 function MikroStringLastIndex(const Source: array of Byte): LongWord;
 
@@ -64,6 +65,30 @@ begin
   Count := MikroStringLength(Dest);
   while (Count > 0) and (Dest[Count-1] = 32) do Dec(Count);
   Dest[Count] := 0;
+end;
+
+function MikroStrToWord(const Source: array of Byte): Word;
+var Count, Digits, i: SizeInt;
+    Value: LongInt;
+    Digit: Byte;
+begin
+  Count := MikroStringLength(Source);
+  Digits := Count;
+  if Count > 5 then begin
+    { Only the first five bytes have weight. Legacy divides 65541-Count
+      times after its 16-bit counter wraps; nine divisions already yield zero. }
+    if Count < 65533 then Exit(0);
+    Digits := 5;
+  end;
+  Value := 0;
+  for i := 0 to Digits-1 do begin
+    Digit := Source[i];
+    Value := Value * 10;
+    if Digit <> 32 then Value := Value + Word(LongInt(Digit) - 48);
+  end;
+  if Count > 5 then
+    for i := 1 to 65541-Count do Value := Value div 10;
+  Result := Word(Value);
 end;
 
 function __APCConcatSource(const Source: array of Byte): TMikroConcatPart;

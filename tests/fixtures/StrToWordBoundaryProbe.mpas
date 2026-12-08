@@ -1,0 +1,15 @@
+program StrToWordBoundaryProbe;
+var Results: array[0..3] of dword;
+    Text: string[65534];
+    i: Word;
+begin
+  for i:=0 to 65533 do Text[i]:=45;
+  Text[65534]:=0;
+  Results[0]:=StrToWord(Text);
+  Text[65533]:=0;
+  Results[1]:=StrToWord(Text);
+  Text[65532]:=0;
+  Results[2]:=StrToWord(Text);
+  Results[3]:=0x600D0073;
+  while True do;
+end.

@@ -15,7 +15,7 @@ MARKER = 0x600D0024
 COUNT = 24
 
 
-def native_values(out, built, target, compiler, name, count, marker, *, include_stats=False):
+def native_values(out, built, target, compiler, name, count, marker, *, include_stats=False, instruction_limit=2_000_000):
     config = native.machine(target, compiler)
     cpu = Uc(UC_ARCH_ARM, UC_MODE_THUMB | UC_MODE_MCLASS)
     cpu.ctl_set_cpu_model(config['cpuModel'])
@@ -41,7 +41,7 @@ def native_values(out, built, target, compiler, name, count, marker, *, include_
             done.append(True)
             uc.emu_stop()
     cpu.hook_add(UC_HOOK_MEM_WRITE, hook)
-    try:cpu.emu_start(reset, 0, count=2000000)
+    try:cpu.emu_start(reset, 0, count=instruction_limit)
     except Exception as exc:
         pc=cpu.reg_read(UC_ARM_REG_PC)
         nearby=sorted(((s['address'],s['name']) for s in built['symbols'] if s['address']<=pc),reverse=True)[:3]

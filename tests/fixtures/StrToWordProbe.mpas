@@ -1,0 +1,54 @@
+program StrToWordProbe;
+var Results: array[0..31] of dword;
+    ShortText: string[5];
+    WideText: string[50];
+    Buffer: array[8] of Char;
+    i: Byte;
+
+function Parse(var Text: string): Word;
+begin
+  Result:=StrToWord(Text);
+end;
+
+begin
+  WideText:='';      Results[0]:=StrToWord(WideText);
+  WideText:='0';     Results[1]:=StrToWord(WideText);
+  WideText:='9';     Results[2]:=StrToWord(WideText);
+  WideText:='42';    Results[3]:=StrToWord(WideText);
+  ShortText:='65535'; Results[4]:=StrToWord(ShortText);
+  WideText:='65536'; Results[5]:=StrToWord(WideText);
+  WideText:='99999'; Results[6]:=StrToWord(WideText);
+  WideText:='00001'; Results[7]:=StrToWord(WideText);
+  WideText:='  42';  Results[8]:=StrToWord(WideText);
+  WideText:='42  ';  Results[9]:=StrToWord(WideText);
+  WideText:='4 2';   Results[10]:=StrToWord(WideText);
+  WideText:='1234 '; Results[11]:=StrToWord(WideText);
+  WideText:='12x34'; Results[12]:=StrToWord(WideText);
+  WideText:='12#';   Results[13]:=StrToWord(WideText);
+  WideText:='-1';    Results[14]:=StrToWord(WideText);
+  WideText:='+42';   Results[15]:=StrToWord(WideText);
+  WideText:='a';     Results[16]:=StrToWord(WideText);
+  WideText:='9 9  '; Results[17]:=StrToWord(WideText);
+  WideText:='   ';   Results[18]:=StrToWord(WideText);
+  WideText:='123456'; Results[19]:=StrToWord(WideText);
+  WideText:='000001'; Results[20]:=StrToWord(WideText);
+  WideText:='12345678901234567890123456789012345678901234567890';
+  Results[21]:=StrToWord(WideText);
+  WideText:='12'; WideText[1]:=9;   Results[22]:=StrToWord(WideText);
+  WideText:='12'; WideText[1]:=255; Results[23]:=StrToWord(WideText);
+  WideText:='  65535  '; Ltrim(WideText); Rtrim(WideText);
+  Results[24]:=Parse(WideText);
+  Buffer:='3025'; Results[25]:=StrToWord(Buffer);
+  WideText:='65432'; WideText[6]:=254;
+  Results[26]:=Parse(WideText);
+  Results[27]:=WideText[0];
+  Results[28]:=WideText[4];
+  Results[29]:=WideText[5];
+  Results[30]:=WideText[6];
+  Results[31]:=0x600D0072;
+
+  { The ARM runtime must detect this missing terminator. }
+  for i:=0 to 5 do ShortText[i]:=65;
+  Results[0]:=StrToWord(ShortText);
+  while True do;
+end.
