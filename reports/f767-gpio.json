@@ -1,0 +1,48 @@
+{
+  "status": "passed",
+  "hardwareTested": false,
+  "sourceSha256": "d546d1a95a77baa0c3498822d055625e334ad63be46217dd5562a708e8b70a63",
+  "eventsPerImage": 35,
+  "images": [
+    {
+      "profile": "release",
+      "imageSha256": "0cb7e3a79c366f46e292187bb5193f01937eab1041708895b9c878112fe0fdbc",
+      "disasmSha256": "3629e7c416c8a1ee19217ac12c65e50e1c55fa1203becade5814ad1147055c9d",
+      "values": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "profile": "debug",
+      "imageSha256": "4f3d57c9007b72eaea5bdf5c31b8fb638b0ebd66c13a171f6aa7a3f3c64af705",
+      "disasmSha256": "a158de8980eeb9287d0323cf9d604d67b80f41fc4d886c2490e6577f263bbe48",
+      "values": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0
+      ]
+    }
+  ],
+  "rejectedImport": {
+    "source": "BadPort.mpas",
+    "line": 3,
+    "code": "MP022"
+  },
+  "unitTestsPassed": 259
+}

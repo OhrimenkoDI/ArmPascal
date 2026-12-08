@@ -88,6 +88,13 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
     prepared=[preprocess(text,str(source),flags,include_loader=resolver,known_flags=KNOWN_PREDEFINED) for source,text in zip(inputs,source_texts)]
     fpu = select_fpu(selected, fpu, (directive for _, info in prepared for directive in info.get('fpuDirectives', ())))
     source_texts=[text for text,info in prepared]
+    source_indices = {str(source): index for index, source in enumerate(inputs)}
+
+    def raise_source_error(exc):
+        index = source_indices.get(exc.path)
+        if index is None:
+            raise exc
+        raise remap_error(exc, prepared[index][1]) from exc
     try:
         if legacy_cli_scope:
             from compat.project_scope import plan_imports
@@ -104,8 +111,7 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
         string_storage = StringProject(source_texts, inputs)
         routines, strings, string_types, record_types, char_types = project_symbols(source_texts, paths=inputs, with_char_types=True)
     except CompatibilityError as exc:
-        index=next(i for i,p in enumerate(inputs) if str(p)==exc.path)
-        raise remap_error(exc,prepared[index][1]) from exc
+        raise_source_error(exc)
     for index, (source, text) in enumerate(zip(inputs, source_texts)):
         try:
             code, mapping = translate(text, str(source), project_routines=routines, project_strings=strings,
@@ -114,7 +120,8 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
                                       project_char_types=char_types, project_callbacks=callbacks,
                                       project_string_storage=string_storage, project_interrupts=interrupt_plan,
                                       extra_edits=fix_edits.get(source,()), target=selected.name, libraries=libraries)
-        except CompatibilityError as exc:raise remap_error(exc,prepared[index][1]) from exc
+        except CompatibilityError as exc:
+            raise_source_error(exc)
         mapping['preprocessor']=prepared[index][1]
         expected = 'program' if index == 0 else 'unit'
         if mapping['kind'] != expected:

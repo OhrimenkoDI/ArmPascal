@@ -22,8 +22,20 @@ class GPIOTests(unittest.TestCase):
                 self.assertEqual(p.resolve('GPIOC_ODR',bit,write=True),0x42410280+4*bit)
                 self.assertEqual(p.resolve('GPIOC_IDR',bit),0x42410200+4*bit)
             with self.assertRaisesRegex(ValueError,'GPIO003'):p.resolve('GPIOC_IDR',1,write=True)
-        for target in ('STM32G030F6','STM32F767ZI','STM32H743VI'):
+        for target in ('STM32G030F6','STM32H743VI'):
             with self.assertRaisesRegex(ValueError,'GPIO001'):gpio_profile(target).resolve('GPIOC_ODR',13)
+
+    def test_f767_ports_c_through_g(self):
+        profile = gpio_profile('STM32F767ZI')
+        addresses = {'C': 0x40020800, 'D': 0x40020C00, 'E': 0x40021000,
+                     'F': 0x40021400, 'G': 0x40021800}
+        for port, address in addresses.items():
+            self.assertEqual(profile.resolve(f'GPIO{port}_IDR', 15), address + 0x10)
+            self.assertEqual(profile.resolve(f'GPIO{port}_ODR', 0, write=True), address + 0x14)
+            with self.assertRaisesRegex(ValueError, 'GPIO003'):
+                profile.resolve(f'GPIO{port}_IDR', 0, write=True)
+        with self.assertRaisesRegex(ValueError, 'GPIO001'):
+            profile.resolve('GPIOH_ODR', 13)
 
     def test_invalid_binding_rejected(self):
         p=gpio_profile('STM32F401RC')
