@@ -101,7 +101,7 @@ def project_symbols(sources, paths=None, *, with_types=False, with_records=False
     return (routines, strings, aliases) if with_types else (routines, strings)
 
 
-def lower_strings(tokens, path, routines=(), external_strings=(), external_types=(), external_records=(), external_char_types=(), project_storage=None, *, record_constants=()):
+def lower_strings(tokens, path, routines=(), external_strings=(), external_types=(), external_records=(), external_char_types=(), project_storage=None, *, record_constants=(), checked_char_addresses=()):
     from .frontend import CompatibilityError
     from .records import prepare_records, parameter_regions
     imported_storage=project_storage.context(tokens,path) if project_storage is not None else {}
@@ -405,7 +405,7 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
                     fail(i,'String constant is read-only')
                 if i>=2 and keys[i-1]=='(' and keys[i-2] in ('inc','dec'):
                     fail(i,'String constant is read-only')
-            if variables[key].character_array and i not in char_elements:
+            if variables[key].character_array and i not in char_elements and tokens[i].start not in checked_char_addresses:
                 try:validate_index(tokens,i)
                 except ValueError as exc:fail(i,str(exc))
             continue  # Other legacy string indexing already has the required zero origin.

@@ -9,7 +9,7 @@ import struct
 from .targets import get_target
 
 
-def board_sources(target, *, fixed_dtcm_record=False):
+def board_sources(target, *, fixed_dtcm_record=False, fixed_uart2_rx=False):
     dtcm_startup = ''
     if fixed_dtcm_record:
         from .absolute_ram import TARGET, WINDOW_START, WINDOW_END
@@ -21,6 +21,17 @@ def board_sources(target, *, fixed_dtcm_record=False):
   str r3, [r1], #4
   cmp r1, r2
   bne 6b
+"""
+    if fixed_uart2_rx:
+        from .uart2_rx_dma_f767 import TARGET, WINDOW_START, WINDOW_END
+        if target.name != TARGET:
+            raise ValueError('MP044: Fixed UART2 RX DMA requires STM32F767ZI')
+        dtcm_startup += f"""  ldr r1, ={WINDOW_START:#010x}
+  ldr r2, ={WINDOW_END:#010x}
+7:
+  strb r3, [r1], #1
+  cmp r1, r2
+  bne 7b
 """
     fpu_start = ''
     if target.fpu != 'SOFT':
@@ -166,7 +177,8 @@ def build(cfg, profile, backend):
     log = out/'build.log'; log.write_text('',encoding='utf-8')
     board = out/'core-board'; board.mkdir(exist_ok=True)
     fixed_dtcm_record = cfg.get('fixedDTCMRecord', False)
-    assembly, unit = board_sources(target, fixed_dtcm_record=fixed_dtcm_record)
+    fixed_uart2_rx = cfg.get('fixedUART2RxDMABuffer',False)
+    assembly, unit = board_sources(target, fixed_dtcm_record=fixed_dtcm_record, fixed_uart2_rx=fixed_uart2_rx)
     bindings=cfg.get('interruptBindings',[])
     if bindings:
         from .interrupts import render_startup
@@ -215,6 +227,9 @@ def build(cfg, profile, backend):
     if fixed_dtcm_record:
         from .absolute_ram import WINDOW_START, WINDOW_END
         result['fixedDTCMRecord'] = {'address': WINDOW_START, 'bytes': WINDOW_END - WINDOW_START}
+    if fixed_uart2_rx:
+        from .uart2_rx_dma_f767 import WINDOW_START, BYTES, TRANSFERS
+        result['fixedUART2RxDMABuffer'] = {'address': WINDOW_START, 'bytes': BYTES, 'transferBytes': TRANSFERS}
     marker.write_text(json.dumps(result,indent=2)+'\n')
     print(f"BUILD OK: {name}; {target.name}; Flash {len(data)}/{target.flash_bytes}; RAM {result['staticRamBytes']}/{target.ram_bytes}; {profile}")
     return result

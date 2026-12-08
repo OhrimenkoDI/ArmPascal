@@ -131,6 +131,9 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
         dest = generated/(mapping['unit']+'.pas')
         maps[key] = mapping
         translated.append((dest, code, mapping))
+    fixed_uart2_rx = sum(mapping.get('fixedUART2RxDMABuffer',False) for mapping in maps.values())
+    if fixed_uart2_rx>1:
+        raise ValueError('MP044: The PASCAL project can bind only one fixed USART2 RX DMA buffer')
     generated.mkdir(parents=True, exist_ok=True)
     # Only discard our generated Pascal/PPU files, never user sources.
     for old in generated.glob('*.pas'): old.unlink()
@@ -161,7 +164,8 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
            'rtl': rtl, 'board': ROOT/'fpc-arm/board',
            'unitPaths': [generated, ROOT/'compat/runtime'], 'target':selected.name, 'fpu':fpu,
            'interruptBindings':interrupt_plan.report(), 'deferStatistics':True,
-           'fixedDTCMRecord': any(mapping['fixedDTCMRecord'] for mapping in maps.values())}
+           'fixedDTCMRecord': any(mapping['fixedDTCMRecord'] for mapping in maps.values()),
+           'fixedUART2RxDMABuffer': bool(fixed_uart2_rx)}
     def remap(message):
         def replace(match):
             key = Path(match[1]).stem.lower()

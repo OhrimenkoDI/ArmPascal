@@ -1,0 +1,58 @@
+import unittest
+
+from compat.frontend import CompatibilityError, translate
+from compat.uart2_rx_dma_f767 import LIBRARY, TARGET
+
+
+UNIT = '''unit uUSART2DMA;
+const UART2LengthResiveBuf=128;
+var UART2ResiveBuf:array[UART2LengthResiveBuf+1] of Char;
+    UART2StrBuf,UART2EndBuf:Byte;
+procedure USART2DMAinit;
+function RxRemaining:DWord;
+implementation
+function RxRemaining:DWord;
+begin result:=DMA1_S5NDTR; end;
+procedure USART2DMAinit;
+begin
+  DMA1_S5M0AR:=@UART2ResiveBuf[0];
+  DMA1_S5NDTR:=UART2LengthResiveBuf;
+  UART2StrBuf:=0;
+  UART2EndBuf:=0;
+  DMA1_S5CR.EN:=1;
+end;
+end.
+'''
+
+
+class F767UART2RxDMATests(unittest.TestCase):
+    def test_exact_address_and_order(self):
+        code,metadata = translate(UNIT,target=TARGET,libraries=(LIBRARY,))
+        self.assertTrue(metadata['fixedUART2RxDMABuffer'])
+        self.assertIn('array[0..129] of System.Byte absolute $2000EC82',code)
+        self.assertIn('result:=APCF767ReadUART2RxCount',code)
+        first = code.index('APCF767ProgramUART2Rx(@UART2ResiveBuf[0], System.SizeOf(UART2ResiveBuf), 128)')
+        self.assertLess(first,code.index('UART2StrBuf:=0'))
+        self.assertLess(code.index('UART2EndBuf:=0'),code.index('APCF767StartUART2Rx'))
+
+    def test_unsupported_layouts_and_order_rejected(self):
+        for source in (UNIT.replace('@UART2ResiveBuf[0]','@UART2ResiveBuf[1]'),
+                       UNIT.replace('DMA1_S5NDTR:=UART2LengthResiveBuf','DMA1_S5NDTR:=131'),
+                       UNIT.replace('[UART2LengthResiveBuf+1]','[127]'),
+                       UNIT.replace('[UART2LengthResiveBuf+1]','[1..130]'),
+                       UNIT.replace('UART2EndBuf:=0;','UART2EndBuf:=1;'),
+                       UNIT.replace('DMA1_S5CR.EN:=1','DMA1_S6CR.EN:=1'),
+                       UNIT.replace('procedure USART2DMAinit;\nbegin',
+                                    'procedure USART2DMAinit;\nvar UART2ResiveBuf:array[129] of Char;\nbegin')):
+            with self.subTest(source=source),self.assertRaisesRegex(CompatibilityError,'MP044'):
+                translate(source,target=TARGET,libraries=(LIBRARY,))
+
+    def test_requires_explicit_f767_library(self):
+        with self.assertRaisesRegex(CompatibilityError,'MP016'):
+            translate(UNIT,target=TARGET)
+        with self.assertRaisesRegex(ValueError,'LIB001'):
+            translate(UNIT,target='STM32F401RC',libraries=(LIBRARY,))
+
+
+if __name__ == '__main__':
+    unittest.main()

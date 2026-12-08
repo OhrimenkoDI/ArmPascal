@@ -5,7 +5,7 @@ from .callback_project import Module
 from .scoped_aliases import declared_names
 
 ROOT=Path(__file__).resolve().parents[1]
-LIBRARY_IDS=('gpio-f401','nvic-f401','systick-f401','systick-f767','serial-reads-f401','dma-config-f401','dma-buffers-f401','uart1-f401','i2c1-f401','timer-input-f401','dma1-flags-f401','tim3-pins-f401','tim3-registers-f401','dma1-config-f401','dma1-buffers-f401','dma1-start-f401','timer-tick-f401','delay-f401','clock-f401','clock-hse25-f401','integer-sqrt-f401')
+LIBRARY_IDS=('gpio-f401','nvic-f401','systick-f401','systick-f767','serial-reads-f401','dma-config-f401','dma-buffers-f401','uart1-f401','uart2-rx-dma-f767','i2c1-f401','timer-input-f401','dma1-flags-f401','tim3-pins-f401','tim3-registers-f401','dma1-config-f401','dma1-buffers-f401','dma1-start-f401','timer-tick-f401','delay-f401','clock-f401','clock-hse25-f401','integer-sqrt-f401')
 
 
 @dataclass(frozen=True)
@@ -26,6 +26,13 @@ def resolve_libraries(ids=(),target=None):
         if name not in LIBRARY_IDS:raise ValueError('LIB001: Unknown owned runtime library: '+str(name))
         if name in seen:raise ValueError('LIB001: Duplicate runtime library selection: '+name)
         seen.add(name)
+        if name=='uart2-rx-dma-f767':
+            from .uart2_rx_dma_f767 import OWNED,TARGET
+            if target!=TARGET:
+                raise ValueError(f'LIB001: {name} requires {TARGET}')
+            result.append(RuntimeLibrary(name,'MikroUART2RxDMAF767',ROOT/'libraries/stm32/MikroUART2RxDMAF767.pas',frozenset(OWNED),
+                'USART2 DMA1 Stream 5 circular RX only; reserved non-cacheable DTCM and checked hardware state before M0AR/NDTR and EN'))
+            continue
         if name in ('systick-f401','systick-f767'):
             from .systick import OWNED
             devices = ('STM32F401CC','STM32F401RC','STM32F401RE') if name=='systick-f401' else ('STM32F767ZI',)

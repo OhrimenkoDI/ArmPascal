@@ -1,0 +1,172 @@
+{
+  "target": "STM32F767ZI",
+  "hardwareTested": false,
+  "profiles": {
+    "debug": {
+      "values": [
+        0,
+        0,
+        124,
+        0,
+        0,
+        128,
+        0,
+        0
+      ],
+      "zeroWrites": 130,
+      "recordZeroWrites": 60,
+      "orderedWrites": [
+        [
+          1073897620,
+          4,
+          536931458
+        ],
+        [
+          1073897612,
+          4,
+          128
+        ],
+        [
+          537002152,
+          1,
+          0
+        ],
+        [
+          537002153,
+          1,
+          0
+        ],
+        [
+          1073897608,
+          4,
+          134415633
+        ]
+      ],
+      "binSha256": "02c1b0e65c64ea07db96cd0a93c95ec2dfeffeba86e7afff0eaffa073840411b",
+      "rejected": {
+        "enabled": {
+          "halted": true,
+          "mmioWrites": []
+        },
+        "clock": {
+          "halted": true,
+          "mmioWrites": []
+        },
+        "width": {
+          "halted": true,
+          "mmioWrites": []
+        },
+        "request": {
+          "halted": true,
+          "mmioWrites": []
+        },
+        "peripheral": {
+          "halted": true,
+          "mmioWrites": []
+        },
+        "fifo": {
+          "halted": true,
+          "mmioWrites": []
+        },
+        "destination-readback": {
+          "halted": true,
+          "mmioWrites": [
+            [
+              1073897620,
+              4,
+              536931458
+            ],
+            [
+              1073897612,
+              4,
+              128
+            ]
+          ]
+        }
+      }
+    },
+    "release": {
+      "values": [
+        0,
+        0,
+        124,
+        0,
+        0,
+        128,
+        0,
+        0
+      ],
+      "zeroWrites": 130,
+      "recordZeroWrites": 60,
+      "orderedWrites": [
+        [
+          1073897620,
+          4,
+          536931458
+        ],
+        [
+          1073897612,
+          4,
+          128
+        ],
+        [
+          537002152,
+          1,
+          0
+        ],
+        [
+          537002153,
+          1,
+          0
+        ],
+        [
+          1073897608,
+          4,
+          134415633
+        ]
+      ],
+      "binSha256": "d9665405bb9c345c127179d892d84db612b62e7c6ea91e7ca7500d8146930350",
+      "rejected": {
+        "enabled": {
+          "halted": true,
+          "mmioWrites": []
+        },
+        "clock": {
+          "halted": true,
+          "mmioWrites": []
+        },
+        "width": {
+          "halted": true,
+          "mmioWrites": []
+        },
+        "request": {
+          "halted": true,
+          "mmioWrites": []
+        },
+        "peripheral": {
+          "halted": true,
+          "mmioWrites": []
+        },
+        "fifo": {
+          "halted": true,
+          "mmioWrites": []
+        },
+        "destination-readback": {
+          "halted": true,
+          "mmioWrites": [
+            [
+              1073897620,
+              4,
+              536931458
+            ],
+            [
+              1073897612,
+              4,
+              128
+            ]
+          ]
+        }
+      }
+    }
+  }
+}

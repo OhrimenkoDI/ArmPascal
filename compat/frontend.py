@@ -169,7 +169,10 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
             raise CompatibilityError(path,t,'MP026','Identifier is reserved for readonly pointer support')
     from .record_constants import lower_record_constants
     const_edits,const_literals,const_names,char_constants=lower_record_constants(sig,path,project_string_storage)
-    string_edits, literal_starts, fixed_types = lower_strings(sig, path, project_routines, project_strings, project_string_types, project_records, project_char_types,project_string_storage,record_constants=const_names)
+    from .uart2_rx_dma_f767 import lower_uart2_rx_dma
+    rx_dma_edits,rx_address_starts,dtcm_uart2_rx=lower_uart2_rx_dma(sig,path,libraries)
+    string_edits, literal_starts, fixed_types = lower_strings(sig, path, project_routines, project_strings, project_string_types, project_records, project_char_types,project_string_storage,record_constants=const_names,checked_char_addresses=rx_address_starts)
+    string_edits.extend(rx_dma_edits)
     string_edits.extend(const_edits);literal_starts.update(const_literals)
     from .ascii import byte_cast_literals
     ascii_edits, ascii_literals = byte_cast_literals(sig)
@@ -323,7 +326,8 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     generated = ''.join(result)
     return generated, {'source': str(path), 'unit': sig[1].text, 'kind': sig[0].text.lower(),
                        'spans': spans, 'original': source, 'generated': generated, 'requiresGPIO': needs_gpio, 'requiresRAMBits': needs_ram_bits, 'requiresSerialBits': needs_serial_bits,
-                       'requiresDeviceMemory': needs_device_memory, 'interrupts': irq_bindings, 'fixedDTCMRecord': dtcm_record}
+                       'requiresDeviceMemory': needs_device_memory, 'interrupts': irq_bindings, 'fixedDTCMRecord': dtcm_record,
+                       'fixedUART2RxDMABuffer': dtcm_uart2_rx}
 
 
 def original_location(mapping, line, column):
