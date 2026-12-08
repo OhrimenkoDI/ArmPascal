@@ -1,0 +1,118 @@
+{
+  "status": "passed",
+  "identity": {
+    "deviceIdRegister": 91171,
+    "flashKiB": 256,
+    "package": "not determined"
+  },
+  "probeSerial": "37FF71064E573436A69C1B43",
+  "sectorAddress": 134348800,
+  "appendedSlot": 5,
+  "originalReads": [
+    {
+      "file": "original-1.bin",
+      "sha256": "f0b202d673a338ada7ffbf0eb8146268d9a25e1d8be904b20ac3640567c83b1e",
+      "bytes": 262144,
+      "matchesExpected": true
+    },
+    {
+      "file": "original-2.bin",
+      "sha256": "f0b202d673a338ada7ffbf0eb8146268d9a25e1d8be904b20ac3640567c83b1e",
+      "bytes": 262144,
+      "matchesExpected": true
+    }
+  ],
+  "phases": [
+    {
+      "stage": "append",
+      "probe": {
+        "imageSha256": "0b51799f0d968e59bb6b401b06426fe7dadc18f6c25bb818bcdb0e00e584f78e",
+        "resultSha256": "d14363394487ea2b1dd82437b110ed113c8630377a6fe78c3d18aeba3b15143d",
+        "resultReadbackCrossToolMatched": true,
+        "cfsr": 0,
+        "hfsr": 0,
+        "flashChangedByProbe": true
+      },
+      "readback": [
+        {
+          "file": "after-append-1.bin",
+          "sha256": "8d28f61cc3b0640f7fc28ac615e092e4c454dced79cb216ffd4324eec2cce76c",
+          "bytes": 262144,
+          "matchesExpected": true
+        },
+        {
+          "file": "after-append-2.bin",
+          "sha256": "8d28f61cc3b0640f7fc28ac615e092e4c454dced79cb216ffd4324eec2cce76c",
+          "bytes": 262144,
+          "matchesExpected": true
+        }
+      ]
+    },
+    {
+      "stage": "erase",
+      "probe": {
+        "imageSha256": "aa9fcf7d0c28d9416082db609664fb1373e9cf96927697bf932fdbe19117b14e",
+        "resultSha256": "b77258223f0bc19955f51ee0882dd2ace430fc669230796592db7d2acf175892",
+        "resultReadbackCrossToolMatched": true,
+        "cfsr": 0,
+        "hfsr": 0,
+        "flashChangedByProbe": true
+      },
+      "readback": [
+        {
+          "file": "after-erase-1.bin",
+          "sha256": "9d6c1d3658d2a5aaef06fd5aed90ca8df6e1ecc6631c1cc22da73a6d6ea07a1d",
+          "bytes": 262144,
+          "matchesExpected": true
+        },
+        {
+          "file": "after-erase-2.bin",
+          "sha256": "9d6c1d3658d2a5aaef06fd5aed90ca8df6e1ecc6631c1cc22da73a6d6ea07a1d",
+          "bytes": 262144,
+          "matchesExpected": true
+        }
+      ]
+    }
+  ],
+  "restoration": {
+    "program": {
+      "address": 134348800,
+      "bytes": 80,
+      "skipErase": true
+    },
+    "reads": [
+      {
+        "file": "restored-1.bin",
+        "sha256": "f0b202d673a338ada7ffbf0eb8146268d9a25e1d8be904b20ac3640567c83b1e",
+        "bytes": 262144,
+        "matchesExpected": true
+      },
+      {
+        "file": "restored-2.bin",
+        "sha256": "f0b202d673a338ada7ffbf0eb8146268d9a25e1d8be904b20ac3640567c83b1e",
+        "bytes": 262144,
+        "matchesExpected": true
+      }
+    ],
+    "sha256": "f0b202d673a338ada7ffbf0eb8146268d9a25e1d8be904b20ac3640567c83b1e"
+  },
+  "referenceUsb": {
+    "port": "COM20",
+    "reply": "servo 1000..2000 | servo get | servo off"
+  },
+  "stockBootReads": [
+    {
+      "file": "stock-boot-1.bin",
+      "sha256": "5ecf4af7bfaf3eee682daf67493eee814a537c33a8f409d5c0b9dbb89cc15f9d",
+      "bytes": 262144,
+      "matchesExpected": true
+    },
+    {
+      "file": "stock-boot-2.bin",
+      "sha256": "5ecf4af7bfaf3eee682daf67493eee814a537c33a8f409d5c0b9dbb89cc15f9d",
+      "bytes": 262144,
+      "matchesExpected": true
+    }
+  ],
+  "logs": "build/servo-flash-hardware/20261208T172621Z"
+}
