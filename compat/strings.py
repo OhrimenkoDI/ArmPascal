@@ -416,12 +416,9 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
             expression=tokens[i+2:stop]
             if any(t.text=='+' for t in expression) and any(t.kind=='id' and t.text.lower() in variables for t in expression):
                 from .concat import concat_parts
-                try:concat_edits,allowed,consumed=concat_parts(expression,variables,variables[key].capacity)
+                try:concat_edits,allowed,consumed=concat_parts(expression,variables,tokens[i],tokens[i+1])
                 except ValueError as exc:fail(i+2,str(exc))
                 edits.extend(concat_edits)
-                edits.extend([(tokens[i].start,tokens[i].start,'__APCConcat('),
-                              (tokens[i+1].start,tokens[i+1].end,',['),
-                              (rhs_end,rhs_end,'])')])
                 handled_literals.update(allowed)
                 used.update(j for j in range(i+2,stop) if tokens[j].start in consumed)
                 continue

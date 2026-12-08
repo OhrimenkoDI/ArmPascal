@@ -2,34 +2,71 @@
 from .literals import constant_string
 
 
-def concat_parts(tokens,variables,destination_capacity):
-    parts=[]
-    first=0
-    separators=[]
-    for i,token in enumerate(tokens):
-        if token.text=='+':
-            parts.append(tokens[first:i]);separators.append(token);first=i+1
+def concat_parts(tokens, variables, destination, assignment):
+    parts = []
+    first = 0
+    separators = []
+    for i, token in enumerate(tokens):
+        if token.text == '+':
+            parts.append(tokens[first:i])
+            separators.append(token)
+            first = i + 1
     parts.append(tokens[first:])
-    if not 2<=len(parts)<=16:raise ValueError('Variable concatenation requires 2..16 simple parts')
-    edits=[(t.start,t.end,',') for t in separators]
-    allowed,used=set(),set()
-    literal_length=0
+    if not 2 <= len(parts) <= 16:
+        raise ValueError('Variable concatenation requires 2..16 simple parts')
+
+    allowed, used = set(), set()
+    values = []
     for part in parts:
-        if not part:raise ValueError('Empty concatenation operand')
-        if len(part)==1 and part[0].kind=='id' and part[0].text.lower() in variables:
-            token=part[0]
-            variable=variables[token.text.lower()]
-            if variable.capacity is None or not 1<=variable.capacity<=255:
+        if not part:
+            raise ValueError('Empty concatenation operand')
+        token = part[0]
+        if len(part) == 1 and token.kind == 'id' and token.text.lower() in variables:
+            variable = variables[token.text.lower()]
+            if variable.capacity is None or not 1 <= variable.capacity <= 255:
                 raise ValueError('Concatenation inputs require fixed string capacity 1..255; unsized native inputs are unsafe')
-            edits.extend([(token.start,token.start,'__APCConcatSource('),(token.end,token.end,')')])
+            values.append(None)
             used.add(token.start)
         else:
-            value=constant_string(part,allow_single_code=True)
-            literal_length+=len(value)
-            encoded=''.join('#'+str(ord(c)) for c in value) or "''"
-            edits.append((part[0].start,part[0].end,f'__APCConcatLiteral({encoded},{len(value)})'))
-            edits.extend((t.start,t.end,'') for t in part[1:])
-            allowed.update(t.start for t in part if t.kind=='literal' or t.text=='#')
-    if literal_length>255 or (destination_capacity is not None and literal_length>destination_capacity):
+            values.append(constant_string(part, allow_single_code=True))
+            allowed.update(t.start for t in part if t.kind == 'literal' or t.text == '#')
+
+    name = destination.text.lower()
+    capacity = variables[name].capacity
+    literal_length = sum(len(value) for value in values if value is not None)
+    if literal_length > 255 or (capacity is not None and literal_length > capacity):
         raise ValueError('Constant portion of concatenation exceeds destination or 255-byte limit')
-    return edits,allowed,used
+
+    if (len(parts) >= 3 and parts[0][0].text.lower() == name
+            and values[:2] == [None, None] and None not in values[2:]):
+        # Pass the fixed buffers directly and merge adjacent literal suffixes.
+        # Keep intervening whitespace/comments and their original locations.
+        suffix = parts[2][0]
+        encoded = encode_literal(''.join(values[2:]))
+        edits = [(destination.start, destination.start, '__APCConcatAppend('),
+                 (assignment.start, assignment.end, ','),
+                 (tokens[0].start, tokens[0].end, ''),
+                 (separators[0].start, separators[0].end, ''),
+                 (separators[1].start, separators[1].end, ','),
+                 (suffix.start, suffix.end, encoded),
+                 (tokens[-1].end, tokens[-1].end, ')')]
+        edits.extend((t.start, t.end, '') for t in tokens[tokens.index(suffix)+1:])
+        return edits, allowed, used
+
+    edits = [(destination.start, destination.start, '__APCConcat('),
+             (assignment.start, assignment.end, ',[')]
+    edits.extend((t.start, t.end, ',') for t in separators)
+    for part, value in zip(parts, values):
+        token = part[0]
+        if value is None:
+            edits.extend([(token.start, token.start, '__APCConcatSource('),
+                          (token.end, token.end, ')')])
+        else:
+            edits.append((token.start, token.end, f'__APCConcatLiteral({encode_literal(value)},{len(value)})'))
+            edits.extend((t.start, t.end, '') for t in part[1:])
+    edits.append((tokens[-1].end, tokens[-1].end, '])'))
+    return edits, allowed, used
+
+
+def encode_literal(value):
+    return ''.join('#'+str(ord(c)) for c in value) or "''"

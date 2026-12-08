@@ -14,6 +14,14 @@ class VariableConcatTests(unittest.TestCase):
         self.assertEqual(original_location(mapping,1,result.index('MissingName')+1),
                          (1,source.index('MissingName')+1))
 
+    def test_fixed_self_append_merges_literal_suffix_and_keeps_locations(self):
+        source = ("program P; var s,t:string[8]; begin "
+                  "s:=S {prefix}+t {text}+ ' '+#13+#10; MissingName:=0; end.")
+        result, mapping = translate(source)
+        self.assertRegex(result, r'__APCConcatAppend\(s,\s*\{prefix\}t\s+\{text\},\s*#32#13#10\s*\)')
+        self.assertEqual(original_location(mapping, 1, result.index('MissingName')+1),
+                         (1, source.index('MissingName')+1))
+
     def test_fields_fixed_inputs_and_open_destination(self):
         source="program P; type T=record s:string[8]; end; var a:T; input:string[8]; begin a.s:=a.s+input; end."
         self.assertIn('__APCConcat(a.s,[__APCConcatSource(a.s),',translate(source)[0])

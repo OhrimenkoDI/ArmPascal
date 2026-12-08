@@ -21,6 +21,7 @@ end;
 function __APCConcatSource(const Source: array of Byte): TMikroConcatPart;
 function __APCConcatLiteral(Data: PChar; Count: LongWord): TMikroConcatPart;
 procedure __APCConcat(var Dest: array of Byte; const Parts: array of TMikroConcatPart);
+procedure __APCConcatAppend(var Dest: array of Byte; const Source: array of Byte; const Suffix: ShortString);
 
 implementation
 
@@ -89,6 +90,20 @@ begin
   { Finish all reads before any destination store: direct self-concatenation
     and equal/overlapping buffers cannot corrupt a later input. No heap. }
   for i := 0 to Total do Dest[i] := Buffer[i];
+end;
+
+procedure __APCConcatAppend(var Dest: array of Byte; const Source: array of Byte; const Suffix: ShortString);
+var PrefixLength, SourceLength, SuffixLength, Total: SizeInt;
+begin
+  PrefixLength := MikroStringLength(Dest);
+  SourceLength := MikroStringLength(Source);
+  SuffixLength := Length(Suffix);
+  Total := PrefixLength + SourceLength + SuffixLength;
+  if (Total > 255) or (Total >= Length(Dest)) then Halt(201);
+  { The prefix is already in place. Move preserves overlapping string inputs. }
+  if SourceLength <> 0 then Move(Source[0], Dest[PrefixLength], SourceLength);
+  if SuffixLength <> 0 then Move(Suffix[1], Dest[PrefixLength + SourceLength], SuffixLength);
+  Dest[Total] := 0;
 end;
 
 function MikroStringLastIndex(const Source: array of Byte): LongWord;
