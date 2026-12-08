@@ -28,10 +28,12 @@ GOZ_REAL32 = {
     ),
 }
 GOZ_TIM3_PWM_SHA256 = '7ee60261665499ec895f0d067c43bdc1065f4edfd48b767d12770062e9d51380'
+GOZ_TELEMETRY_SHA256 = '2054b5bf4c05695bb17280bca721226f16cbc47ce39bdfb3df2864cad4e4e1e6'
 GOZ_WINDOW_ETH_SHA256 = 'b970e9371e4f1deddb83876e46bde060b4b0d2a5f7d24b90792e5426cd456047'
 SERVO_FLASH_SHA256 = '6f77554c7dc4201b0e89bcbba9fa52b88d011ef07389c6bdb38bf034010363f2'
 FIX_NAMES = ('crc32-bounds','crc16-word-count','goz-systick-reload','goz-adxl-hardware-i2c',
-             'goz-uart-startup','goz-real32','goz-share-pwm-cases','goz-window-ether-addresses','servo-flash-addresses')
+             'goz-uart-startup','goz-real32','goz-share-pwm-cases','goz-pack-telemetry','goz-window-ether-addresses',
+             'servo-flash-addresses')
 
 
 def fixed_width_edit(source, start, end, lines=()):
@@ -119,6 +121,31 @@ def goz_share_pwm_cases_edits(source):
                for left, right in zip(pwm_cases, pwm_cases[1:]))
     return [fixed_width_edit(source, start + case.start(), start + case.end(), (f'    {case[1]},',))
             for case in pwm_cases[:-1]]
+
+
+def goz_pack_telemetry_edits(source):
+    """Copy the contiguous field spans in the pinned telemetry layout."""
+    start = source.index('  nn:=Sizeof(RecBuf.h0);')
+    stop = source.index('  nn:=Sizeof(RecBuf.b17);', start)
+    stop = source.index('\n', stop)
+    expected_fields = ['h0', 'h1', 'h2', 'len', 'fun',
+                       'Volts', 'Current', 'G1', 'Thrust', 'TorqueLeft', 'RPM_Electr', 'RPM_Opt',
+                       *(f'b{i}' for i in range(13)), 'Gx', 'Gy', 'Gz', 'Vib',
+                       'b13', 'b14', 'b15', 'b16', 'TorqueRight', 'b17']
+    copies = re.findall(r'nn:=Sizeof\(RecBuf\.(\w+)\);\s*memcpy\(@Buffer\[st\],\s*'
+                        r'@RecBuf\.\1,\s*nn\);\s*st:=st\+nn;', source[start:stop])
+    assert copies == expected_fields
+    groups = ((0, 'h0', 5), (5, 'Volts', 41), (46, 'Gx', 12), (58, 'TorqueRight', 5))
+    statements = [f'  memcpy(@Buffer[{offset}], @RecBuf.{field}, {width});'
+                  for offset, field, width in groups]
+    statements.append('  st:=63;')
+    declaration = '  nn,st:word;'
+    init = '  st:=0;'
+    local = source.rindex(declaration, 0, start)
+    init_at = source.index(init, local, start)
+    return [fixed_width_edit(source, local, local + len(declaration), ('  st:word;',)),
+            fixed_width_edit(source, init_at, init_at + len(init)),
+            fixed_width_edit(source, start, stop, statements)]
 
 
 def goz_window_ether_address_edits(source):
@@ -248,6 +275,19 @@ def plan_fixes(inputs, source_texts, requested):
         applied.append({'id': 'goz-share-pwm-cases', 'version': 1, 'source': str(path),
                         'sha256': GOZ_TIM3_PWM_SHA256, 'stage': 'before-preprocess',
                         'behavior': 'Use one shared SetPWMTimer body for the six identical PWM CASE arms'})
+    if 'goz-pack-telemetry' in requested:
+        matches = [(path, source) for path, source in zip(inputs, source_texts)
+                   if hashlib.sha256(path.read_bytes()).hexdigest() == GOZ_TELEMETRY_SHA256]
+        if len(matches) != 1:
+            raise ValueError('FIX001: goz-pack-telemetry requires the unchanged GozStend Dev1585 source, SHA-256 '
+                             + GOZ_TELEMETRY_SHA256)
+        path, source = matches[0]
+        if path.read_bytes().decode('cp1251') != source:
+            raise ValueError('FIX001: Source changed while planning goz-pack-telemetry')
+        edits[path] = goz_pack_telemetry_edits(source)
+        applied.append({'id': 'goz-pack-telemetry', 'version': 1, 'source': str(path),
+                        'sha256': GOZ_TELEMETRY_SHA256, 'stage': 'before-preprocess',
+                        'behavior': 'Pack four contiguous record spans, skipping the three alignment gaps'})
     if 'goz-window-ether-addresses' in requested:
         matches = [(path, source) for path, source in zip(inputs, source_texts)
                    if hashlib.sha256(path.read_bytes()).hexdigest() == GOZ_WINDOW_ETH_SHA256]

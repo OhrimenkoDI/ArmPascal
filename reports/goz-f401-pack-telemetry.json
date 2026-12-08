@@ -1,0 +1,93 @@
+{
+  "status": "passed",
+  "hardwareAccessed": false,
+  "fix": "goz-pack-telemetry",
+  "sourceSha256": "2054b5bf4c05695bb17280bca721226f16cbc47ce39bdfb3df2864cad4e4e1e6",
+  "profiles": [
+    {
+      "profile": "release",
+      "flashBytes": 21669,
+      "staticRamBytes": 6340,
+      "imageSha256": "31dba13e9b9eec36b468aa506f59be0d3034de09aeaf81962f0a17d8f2ab23ab",
+      "traceSha256": "589b2d3a81e156365428478da991945d52c1f5fff80a1905ae0c1b462549d950",
+      "initEvents": 279,
+      "matchedTransitions": 196,
+      "pulseInputsPerTransition": 3,
+      "functions": {
+        "TIM3DMAINIT": 672,
+        "SETREGTIMER$LONGWORD": 1116,
+        "SETPWMTIMER$WORD$WORD$WORD$WORD": 580
+      },
+      "clockCases": [
+        "success",
+        "already-active",
+        "pwr-gate",
+        "voltage-write",
+        "flash",
+        "prescalers",
+        "pll-write",
+        "hse",
+        "pll",
+        "voltage-ready",
+        "sysclk"
+      ],
+      "adxlFrames": 2,
+      "previous": {
+        "sha256": "afb6e2eba9787b1909b138389be6b3d5166545d4c24ab738bc6b32e43eecd484",
+        "flashBytes": 22393,
+        "serializerThumbBytes": 1046,
+        "memcpySites": 35
+      },
+      "statistics": {
+        "flashBytes": 21669,
+        "serializerThumbBytes": 324,
+        "memcpySites": 4
+      },
+      "verifiedPackets": 120,
+      "packetCasesSha256": "7a54ca504cfa699efc221704e19ebc666cd7dd33be8f5851db934dcff169344b"
+    },
+    {
+      "profile": "debug",
+      "flashBytes": 31329,
+      "staticRamBytes": 6340,
+      "imageSha256": "e0f4b8453ab07f127b3f534d5f13bc50b55d1a93027efccd148e152a80f7e12d",
+      "traceSha256": "589b2d3a81e156365428478da991945d52c1f5fff80a1905ae0c1b462549d950",
+      "initEvents": 279,
+      "matchedTransitions": 196,
+      "pulseInputsPerTransition": 3,
+      "functions": {
+        "TIM3DMAINIT": 936,
+        "SETREGTIMER$LONGWORD": 1136,
+        "SETPWMTIMER$WORD$WORD$WORD$WORD": 812
+      },
+      "clockCases": [
+        "success",
+        "already-active",
+        "pwr-gate",
+        "voltage-write",
+        "flash",
+        "prescalers",
+        "pll-write",
+        "hse",
+        "pll",
+        "voltage-ready",
+        "sysclk"
+      ],
+      "adxlFrames": 2,
+      "previous": {
+        "sha256": "b7dcf0615c340738f4f5f6647cdaf70df425dae74206fd529e75b44a3aa55eec",
+        "flashBytes": 32993,
+        "serializerThumbBytes": 2274,
+        "memcpySites": 35
+      },
+      "statistics": {
+        "flashBytes": 31329,
+        "serializerThumbBytes": 612,
+        "memcpySites": 4
+      },
+      "verifiedPackets": 120,
+      "packetCasesSha256": "7a54ca504cfa699efc221704e19ebc666cd7dd33be8f5851db934dcff169344b"
+    }
+  ],
+  "unitTestsPassed": 261
+}
