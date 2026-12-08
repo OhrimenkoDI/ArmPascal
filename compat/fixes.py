@@ -32,7 +32,8 @@ GOZ_TELEMETRY_SHA256 = '2054b5bf4c05695bb17280bca721226f16cbc47ce39bdfb3df2864ca
 GOZ_WINDOW_ETH_SHA256 = 'b970e9371e4f1deddb83876e46bde060b4b0d2a5f7d24b90792e5426cd456047'
 SERVO_FLASH_SHA256 = '6f77554c7dc4201b0e89bcbba9fa52b88d011ef07389c6bdb38bf034010363f2'
 FIX_NAMES = ('crc32-bounds','crc16-word-count','goz-systick-reload','goz-adxl-hardware-i2c',
-             'goz-uart-startup','goz-real32','goz-share-pwm-cases','goz-pack-telemetry','goz-share-mode-reply','goz-window-ether-addresses',
+             'goz-uart-startup','goz-real32','goz-share-pwm-cases','goz-pack-telemetry','goz-share-mode-reply',
+             'goz-share-greeting','goz-window-ether-addresses',
              'servo-flash-addresses')
 
 
@@ -208,6 +209,68 @@ def goz_share_mode_reply_edits(source):
     ]
 
 
+def goz_share_greeting_edits(source):
+    """Reuse the original public Flash strings and send their exact payload lengths."""
+    from .literals import constant_string
+
+    declarations = list(re.finditer(
+        r"(?m)^  (cInit\d) : string\[(\d+)\]\s+= ([^\r\n;]+);", source))
+    names = [entry[1] for entry in declarations]
+    assert names == [f'cInit{i}' for i in range(6)]
+    lengths = []
+    for _, capacity, literal in (entry.groups() for entry in declarations):
+        tokens = [token for token in tokenize(literal) if token.kind != 'space']
+        length = len(constant_string(tokens, allow_hex_codes=True))
+        assert 0 < length <= int(capacity) <= 255
+        lengths.append(length)
+
+    # Reuse the column guide after the original public initializers for the
+    # size table. Keep the pointer table private, ahead of RecBufToBuffer.
+    sizes = source.index(' //   0    1 ', declarations[-1].end())
+    sizes_end = source.index('\r', sizes)
+    guide_start = source.index('//', source.index('end;', source.index('Procedure CalCRC')))
+    guide_end = source.index('Procedure RecBufToBuffer', guide_start)
+    assert all(line.startswith('//') for line in source[guide_start:guide_end].splitlines())
+
+    routine = source.rindex('Procedure Dev1585RealTime;')
+    begin = source.index('begin', routine)
+    receive = source.index('  end else', begin)
+    assert source[begin:receive].count('TransDev1585Data(UART1ResiveBuf[UART1EndBuf]);') == 1
+    send = source.index('    SendBufUSART1DMA2(@cInit0,Length(cInit0));', receive)
+    after = source.index('    TimerHello  := 5000 div 20;', send)
+    expected = [f'SendBufUSART1DMA2(@{name},Length({name}));Delay_ms(10);' for name in names]
+    assert source[send:after].split() == expected
+    return [
+        fixed_width_edit(source, sizes, sizes_end,
+                         (f' HelloSizes: array[0..5] of Byte = ({",".join(map(str, lengths))});',)),
+        fixed_width_edit(source, guide_start, guide_end, (
+            'const HelloPtr:array[0..5] of pointer=(@cInit0,',
+            '  @cInit1,@cInit2,',
+            '  @cInit3,@cInit4,',
+            '  @cInit5);',
+        )),
+        fixed_width_edit(source, begin, receive, (
+            'var',
+            '  i:Byte; begin if UART1StrBuf<>',
+            '  UART1EndBuf then begin TransDev1585Data(',
+            '',
+            '    UART1ResiveBuf[',
+            '    UART1EndBuf]); Inc(UART1EndBuf); if',
+            '    UART1EndBuf>=',
+            '',
+            '    UART1LengthResiveBuf then',
+            ' UART1EndBuf:=0; TimerOnline:=',
+            ' 500 div 20; Demo:=2;',
+        )),
+        fixed_width_edit(source, send, after, (
+            '    for i:=0 to 5 do begin',
+            '      SendBufUSART1DMA2(HelloPtr[i],HelloSizes[i]);',
+            '      Delay_ms(10);',
+            '    end;',
+        )),
+    ]
+
+
 def goz_window_ether_address_edits(source):
     """Keep the original word/halfword copy order even when RAM spans overlap."""
     routines = {
@@ -361,6 +424,19 @@ def plan_fixes(inputs, source_texts, requested):
         applied.append({'id': 'goz-share-mode-reply', 'version': 1, 'source': str(path),
                         'sha256': GOZ_TELEMETRY_SHA256, 'stage': 'before-preprocess',
                         'behavior': 'Use one shared send for supported modes; keep the text and timer update'})
+    if 'goz-share-greeting' in requested:
+        matches = [(path, source) for path, source in zip(inputs, source_texts)
+                   if hashlib.sha256(path.read_bytes()).hexdigest() == GOZ_TELEMETRY_SHA256]
+        if len(matches) != 1:
+            raise ValueError('FIX001: goz-share-greeting requires the unchanged GozStend Dev1585 source, SHA-256 '
+                             + GOZ_TELEMETRY_SHA256)
+        path, source = matches[0]
+        if path.read_bytes().decode('cp1251') != source:
+            raise ValueError('FIX001: Source changed while planning goz-share-greeting')
+        edits.setdefault(path, []).extend(goz_share_greeting_edits(source))
+        applied.append({'id': 'goz-share-greeting', 'version': 1, 'source': str(path),
+                        'sha256': GOZ_TELEMETRY_SHA256, 'stage': 'before-preprocess',
+                        'behavior': 'Use one send site with exact Flash string lengths and retain six delays'})
     if 'goz-window-ether-addresses' in requested:
         matches = [(path, source) for path, source in zip(inputs, source_texts)
                    if hashlib.sha256(path.read_bytes()).hexdigest() == GOZ_WINDOW_ETH_SHA256]

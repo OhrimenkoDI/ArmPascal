@@ -1,0 +1,346 @@
+{
+  "status": "passed",
+  "hardwareAccessed": false,
+  "fix": "goz-share-greeting",
+  "sourceSha256": "2054b5bf4c05695bb17280bca721226f16cbc47ce39bdfb3df2864cad4e4e1e6",
+  "profiles": [
+    {
+      "profile": "release",
+      "flashBytes": 20729,
+      "staticRamBytes": 6340,
+      "imageSha256": "888f9b427e8de9fbea1ad9ac33c504eb097d45b9cb7f7b4e0dc1d861d058da1f",
+      "traceSha256": "589b2d3a81e156365428478da991945d52c1f5fff80a1905ae0c1b462549d950",
+      "initEvents": 279,
+      "matchedTransitions": 196,
+      "pulseInputsPerTransition": 3,
+      "functions": {
+        "TIM3DMAINIT": 672,
+        "SETREGTIMER$LONGWORD": 1116,
+        "SETPWMTIMER$WORD$WORD$WORD$WORD": 580
+      },
+      "clockCases": [
+        "success",
+        "already-active",
+        "pwr-gate",
+        "voltage-write",
+        "flash",
+        "prescalers",
+        "pll-write",
+        "hse",
+        "pll",
+        "voltage-ready",
+        "sysclk"
+      ],
+      "adxlFrames": 2,
+      "previousStatistics": {
+        "flashBytes": 20821,
+        "instructionBytes": 288,
+        "lengthSites": 6,
+        "sendSites": 6,
+        "delaySites": 6
+      },
+      "statistics": {
+        "flashBytes": 20729,
+        "instructionBytes": 180,
+        "lengthSites": 0,
+        "sendSites": 1,
+        "delaySites": 1
+      },
+      "previousInstructions": {
+        "idle": 49,
+        "first_hello": 1302,
+        "last_hello": 1302,
+        "online_delay": 41,
+        "hello_delay": 45,
+        "dtr_suppresses_hello": 47,
+        "input_preempts_dtr": 29,
+        "input_wraps": 32
+      },
+      "instructions": {
+        "idle": 49,
+        "first_hello": 163,
+        "last_hello": 163,
+        "online_delay": 41,
+        "hello_delay": 45,
+        "dtr_suppresses_hello": 47,
+        "input_preempts_dtr": 29,
+        "input_wraps": 32
+      }
+    },
+    {
+      "profile": "debug",
+      "flashBytes": 29941,
+      "staticRamBytes": 6340,
+      "imageSha256": "64eeda0aa61e95f0ca10e2b0a0243bd8df854478ff940219a1d718d840533643",
+      "traceSha256": "589b2d3a81e156365428478da991945d52c1f5fff80a1905ae0c1b462549d950",
+      "initEvents": 279,
+      "matchedTransitions": 196,
+      "pulseInputsPerTransition": 3,
+      "functions": {
+        "TIM3DMAINIT": 936,
+        "SETREGTIMER$LONGWORD": 1136,
+        "SETPWMTIMER$WORD$WORD$WORD$WORD": 812
+      },
+      "clockCases": [
+        "success",
+        "already-active",
+        "pwr-gate",
+        "voltage-write",
+        "flash",
+        "prescalers",
+        "pll-write",
+        "hse",
+        "pll",
+        "voltage-ready",
+        "sysclk"
+      ],
+      "adxlFrames": 2,
+      "previousStatistics": {
+        "flashBytes": 30033,
+        "instructionBytes": 376,
+        "lengthSites": 6,
+        "sendSites": 6,
+        "delaySites": 6
+      },
+      "statistics": {
+        "flashBytes": 29941,
+        "instructionBytes": 268,
+        "lengthSites": 0,
+        "sendSites": 1,
+        "delaySites": 1
+      },
+      "previousInstructions": {
+        "idle": 73,
+        "first_hello": 2826,
+        "last_hello": 2826,
+        "online_delay": 65,
+        "hello_delay": 69,
+        "dtr_suppresses_hello": 69,
+        "input_preempts_dtr": 35,
+        "input_wraps": 37
+      },
+      "instructions": {
+        "idle": 73,
+        "first_hello": 211,
+        "last_hello": 211,
+        "online_delay": 65,
+        "hello_delay": 69,
+        "dtr_suppresses_hello": 69,
+        "input_preempts_dtr": 35,
+        "input_wraps": 37
+      }
+    }
+  ],
+  "nativeInstructionsWithoutDelayLoops": {
+    "idle": 35,
+    "first_hello": 917,
+    "last_hello": 917,
+    "online_delay": 35,
+    "hello_delay": 35,
+    "dtr_suppresses_hello": 24,
+    "input_preempts_dtr": 33,
+    "input_wraps": 36
+  },
+  "scenarios": {
+    "idle": {
+      "events": [],
+      "state": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "first_hello": {
+      "events": [
+        [
+          "send",
+          29,
+          "5a382f89d930da2019824240e9eb90b7f0cc67aa319b8a396f752608da99d633"
+        ],
+        [
+          "delayMs",
+          10
+        ],
+        [
+          "send",
+          42,
+          "4d9cef570ba59867256ab6d4b0632662cdfec9bb747a15f33f6ebc7840c15e54"
+        ],
+        [
+          "delayMs",
+          10
+        ],
+        [
+          "send",
+          10,
+          "3099d6678ac49ecccf506cd2692d979be3ef81618fbd24244e0aa73fafdce819"
+        ],
+        [
+          "delayMs",
+          10
+        ],
+        [
+          "send",
+          24,
+          "fa5c08b38153f0140e835e4ed9145bc05e3f5ae029b885168aa45c427af4f1fe"
+        ],
+        [
+          "delayMs",
+          10
+        ],
+        [
+          "send",
+          66,
+          "b955eae35f1b0f1e526f90b221adc67fa0d8bbe2455f194b889be3ba63726b1d"
+        ],
+        [
+          "delayMs",
+          10
+        ],
+        [
+          "send",
+          9,
+          "52a025461ba77ac9e12d3031391c7f1fbc71dc00b97e2525cc3367bb7756f53d"
+        ],
+        [
+          "delayMs",
+          10
+        ]
+      ],
+      "state": [
+        0,
+        0,
+        0,
+        250,
+        1
+      ]
+    },
+    "last_hello": {
+      "events": [
+        [
+          "send",
+          29,
+          "5a382f89d930da2019824240e9eb90b7f0cc67aa319b8a396f752608da99d633"
+        ],
+        [
+          "delayMs",
+          10
+        ],
+        [
+          "send",
+          42,
+          "4d9cef570ba59867256ab6d4b0632662cdfec9bb747a15f33f6ebc7840c15e54"
+        ],
+        [
+          "delayMs",
+          10
+        ],
+        [
+          "send",
+          10,
+          "3099d6678ac49ecccf506cd2692d979be3ef81618fbd24244e0aa73fafdce819"
+        ],
+        [
+          "delayMs",
+          10
+        ],
+        [
+          "send",
+          24,
+          "fa5c08b38153f0140e835e4ed9145bc05e3f5ae029b885168aa45c427af4f1fe"
+        ],
+        [
+          "delayMs",
+          10
+        ],
+        [
+          "send",
+          66,
+          "b955eae35f1b0f1e526f90b221adc67fa0d8bbe2455f194b889be3ba63726b1d"
+        ],
+        [
+          "delayMs",
+          10
+        ],
+        [
+          "send",
+          9,
+          "52a025461ba77ac9e12d3031391c7f1fbc71dc00b97e2525cc3367bb7756f53d"
+        ],
+        [
+          "delayMs",
+          10
+        ]
+      ],
+      "state": [
+        0,
+        0,
+        0,
+        250,
+        0
+      ]
+    },
+    "online_delay": {
+      "events": [],
+      "state": [
+        0,
+        0,
+        1,
+        0,
+        2
+      ]
+    },
+    "hello_delay": {
+      "events": [],
+      "state": [
+        0,
+        0,
+        0,
+        1,
+        2
+      ]
+    },
+    "dtr_suppresses_hello": {
+      "events": [],
+      "state": [
+        5,
+        5,
+        5,
+        5,
+        2
+      ]
+    },
+    "input_preempts_dtr": {
+      "events": [
+        [
+          "receive",
+          90
+        ]
+      ],
+      "state": [
+        6,
+        6,
+        25,
+        3,
+        2
+      ]
+    },
+    "input_wraps": {
+      "events": [
+        [
+          "receive",
+          90
+        ]
+      ],
+      "state": [
+        0,
+        0,
+        25,
+        3,
+        2
+      ]
+    }
+  }
+}
