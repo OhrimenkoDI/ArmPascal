@@ -33,7 +33,7 @@ GOZ_WINDOW_ETH_SHA256 = 'b970e9371e4f1deddb83876e46bde060b4b0d2a5f7d24b90792e542
 SERVO_FLASH_SHA256 = '6f77554c7dc4201b0e89bcbba9fa52b88d011ef07389c6bdb38bf034010363f2'
 FIX_NAMES = ('crc32-bounds','crc16-word-count','goz-systick-reload','goz-adxl-hardware-i2c',
              'goz-uart-startup','goz-real32','goz-share-pwm-cases','goz-pack-telemetry','goz-share-mode-reply',
-             'goz-share-greeting','goz-window-ether-addresses',
+             'goz-share-greeting','goz-clear-tim3-buffers','goz-window-ether-addresses',
              'servo-flash-addresses')
 
 
@@ -122,6 +122,27 @@ def goz_share_pwm_cases_edits(source):
                for left, right in zip(pwm_cases, pwm_cases[1:]))
     return [fixed_width_edit(source, start + case.start(), start + case.end(), (f'    {case[1]},',))
             for case in pwm_cases[:-1]]
+
+
+def goz_clear_tim3_buffers_edits(source):
+    """Reuse the halfword clear loop and keep all four buffers in source order."""
+    start = source.rindex('Procedure Tim3DMAInit;')
+    stop = source.index('  RCC_APB1ENR.TIM3EN := 1;', start)
+    expected = ['Procedure Tim3DMAInit;', 'var', 'i:word;', 'begin'] + [
+        f'for i:=0 to cArCount-1 do arTIM3Ch{i}[i]:=0;//0xFFFF;'
+        for i in range(1, 5)
+    ]
+    assert [line.strip() for line in source[start:stop].splitlines() if line.strip()] == expected
+    return [fixed_width_edit(source, start, stop, (
+        'Procedure Clear(var D:',
+        '',
+        'tarTIM',
+        ');var',
+        '  j:LongWord; begin for j:=0 to cArCount-1 do',
+        '    D[j]:=0; end; Procedure Tim3DMAInit; begin',
+        '    Clear(arTIM3Ch1); Clear(arTIM3Ch2);',
+        '    Clear(arTIM3Ch3); Clear(arTIM3Ch4);',
+    ))]
 
 
 def goz_pack_telemetry_edits(source):
@@ -398,6 +419,19 @@ def plan_fixes(inputs, source_texts, requested):
         applied.append({'id': 'goz-share-pwm-cases', 'version': 1, 'source': str(path),
                         'sha256': GOZ_TIM3_PWM_SHA256, 'stage': 'before-preprocess',
                         'behavior': 'Use one shared SetPWMTimer body for the six identical PWM CASE arms'})
+    if 'goz-clear-tim3-buffers' in requested:
+        matches = [(path, source) for path, source in zip(inputs, source_texts)
+                   if hashlib.sha256(path.read_bytes()).hexdigest() == GOZ_TIM3_PWM_SHA256]
+        if len(matches) != 1:
+            raise ValueError('FIX001: goz-clear-tim3-buffers requires the unchanged GozStend uTim3DMA401 source, SHA-256 '
+                             + GOZ_TIM3_PWM_SHA256)
+        path, source = matches[0]
+        if path.read_bytes().decode('cp1251') != source:
+            raise ValueError('FIX001: Source changed while planning goz-clear-tim3-buffers')
+        edits.setdefault(path, []).extend(goz_clear_tim3_buffers_edits(source))
+        applied.append({'id': 'goz-clear-tim3-buffers', 'version': 1, 'source': str(path),
+                        'sha256': GOZ_TIM3_PWM_SHA256, 'stage': 'before-preprocess',
+                        'behavior': 'Use a shared halfword clear loop for the four DMA buffers before peripheral setup'})
     if 'goz-pack-telemetry' in requested:
         matches = [(path, source) for path, source in zip(inputs, source_texts)
                    if hashlib.sha256(path.read_bytes()).hexdigest() == GOZ_TELEMETRY_SHA256]

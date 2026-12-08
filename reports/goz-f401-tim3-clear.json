@@ -1,0 +1,138 @@
+{
+  "status": "passed",
+  "hardwareAccessed": false,
+  "fix": "goz-clear-tim3-buffers",
+  "sourceSha256": "7ee60261665499ec895f0d067c43bdc1065f4edfd48b767d12770062e9d51380",
+  "profiles": [
+    {
+      "profile": "release",
+      "flashBytes": 20677,
+      "staticRamBytes": 6340,
+      "imageSha256": "6a1ce4b453dcd98b24c24f7d364903b480cfc5796ead24b6cc205b4da0a6113a",
+      "traceSha256": "589b2d3a81e156365428478da991945d52c1f5fff80a1905ae0c1b462549d950",
+      "initEvents": 279,
+      "matchedTransitions": 196,
+      "pulseInputsPerTransition": 3,
+      "functions": {
+        "TIM3DMAINIT": 600,
+        "SETREGTIMER$LONGWORD": 1116,
+        "SETPWMTIMER$WORD$WORD$WORD$WORD": 580
+      },
+      "clockCases": [
+        "success",
+        "already-active",
+        "pwr-gate",
+        "voltage-write",
+        "flash",
+        "prescalers",
+        "pll-write",
+        "hse",
+        "pll",
+        "voltage-ready",
+        "sysclk"
+      ],
+      "adxlFrames": 2,
+      "previousStatistics": {
+        "flashBytes": 20729,
+        "instructionBytes": 672,
+        "clearHelperBytes": 0
+      },
+      "statistics": {
+        "flashBytes": 20677,
+        "instructionBytes": 600,
+        "clearHelperBytes": 18
+      },
+      "previousClearTrace": {
+        "bufferWrites": 300,
+        "instructionsThroughFirstPeripheralWrite": 2714,
+        "firstPeripheralWrite": [
+          1111951364,
+          4,
+          1
+        ],
+        "normalizedTraceSha256": "fbbafb202d2afd2feb8c1702864bb24f92e0ecf819906e0bad0e7960529c1e94"
+      },
+      "clearTrace": {
+        "bufferWrites": 300,
+        "instructionsThroughFirstPeripheralWrite": 1826,
+        "firstPeripheralWrite": [
+          1111951364,
+          4,
+          1
+        ],
+        "normalizedTraceSha256": "fbbafb202d2afd2feb8c1702864bb24f92e0ecf819906e0bad0e7960529c1e94"
+      }
+    },
+    {
+      "profile": "debug",
+      "flashBytes": 29845,
+      "staticRamBytes": 6340,
+      "imageSha256": "af94450da6bb077baa3d746571f0a3cd90b0fb59ad2cb181e5bd031ef296fc45",
+      "traceSha256": "589b2d3a81e156365428478da991945d52c1f5fff80a1905ae0c1b462549d950",
+      "initEvents": 279,
+      "matchedTransitions": 196,
+      "pulseInputsPerTransition": 3,
+      "functions": {
+        "TIM3DMAINIT": 768,
+        "SETREGTIMER$LONGWORD": 1136,
+        "SETPWMTIMER$WORD$WORD$WORD$WORD": 812
+      },
+      "clockCases": [
+        "success",
+        "already-active",
+        "pwr-gate",
+        "voltage-write",
+        "flash",
+        "prescalers",
+        "pll-write",
+        "hse",
+        "pll",
+        "voltage-ready",
+        "sysclk"
+      ],
+      "adxlFrames": 2,
+      "previousStatistics": {
+        "flashBytes": 29941,
+        "instructionBytes": 936,
+        "clearHelperBytes": 0
+      },
+      "statistics": {
+        "flashBytes": 29845,
+        "instructionBytes": 768,
+        "clearHelperBytes": 70
+      },
+      "previousClearTrace": {
+        "bufferWrites": 300,
+        "instructionsThroughFirstPeripheralWrite": 3917,
+        "firstPeripheralWrite": [
+          1111951364,
+          4,
+          1
+        ],
+        "normalizedTraceSha256": "fbbafb202d2afd2feb8c1702864bb24f92e0ecf819906e0bad0e7960529c1e94"
+      },
+      "clearTrace": {
+        "bufferWrites": 300,
+        "instructionsThroughFirstPeripheralWrite": 3653,
+        "firstPeripheralWrite": [
+          1111951364,
+          4,
+          1
+        ],
+        "normalizedTraceSha256": "fbbafb202d2afd2feb8c1702864bb24f92e0ecf819906e0bad0e7960529c1e94"
+      }
+    }
+  ],
+  "nativeClearTrace": {
+    "bufferWrites": 300,
+    "instructionsThroughFirstPeripheralWrite": 2997,
+    "firstPeripheralWrite": [
+      1111951364,
+      4,
+      1
+    ],
+    "normalizedTraceSha256": "fbbafb202d2afd2feb8c1702864bb24f92e0ecf819906e0bad0e7960529c1e94",
+    "listingSha256": "043e6323daa34c816ccde711362836667473106005a9e483d041483015ffd268",
+    "imageSha256": "c80d76df399540cfd13d547ffd5181aa495ac7ade41f29cdd432a1a39cf931c2"
+  }
+}
