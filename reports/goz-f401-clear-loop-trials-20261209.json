@@ -1,0 +1,260 @@
+{
+  "hardwareAccessed": false,
+  "sourceSha256": "7ee60261665499ec895f0d067c43bdc1065f4edfd48b767d12770062e9d51380",
+  "baseline": {
+    "release": {
+      "binSha256": "72eecf48f1ba1a11b9d67c114a09891beb183b7b40ec95fa7db493f16f01b894",
+      "disasmSha256": "58186d803ea03ebe05131f527db8d4dd4256d694d6245646f295518103a40438",
+      "flashBytes": 19053,
+      "initInstructionBytes": 600,
+      "clearInstructionBytes": 18,
+      "clearCallSites": 4,
+      "bufferWrites": 300,
+      "instructionsThroughFirstPeripheralWrite": 1826,
+      "firstPeripheralWrite": [
+        1111951364,
+        4,
+        1
+      ],
+      "normalizedTraceSha256": "fbbafb202d2afd2feb8c1702864bb24f92e0ecf819906e0bad0e7960529c1e94"
+    },
+    "debug": {
+      "binSha256": "e3a4788a90ec2a028da714e8b9bb247bdf8b758ad0be49bba648984c95c8afa7",
+      "disasmSha256": "6a9a1240cbd72388bdd885fd92dba4d75017372095ec78a24f02fa6f38c9b5c3",
+      "flashBytes": 27809,
+      "initInstructionBytes": 768,
+      "clearInstructionBytes": 70,
+      "clearCallSites": 4,
+      "bufferWrites": 300,
+      "instructionsThroughFirstPeripheralWrite": 3653,
+      "firstPeripheralWrite": [
+        1111951364,
+        4,
+        1
+      ],
+      "normalizedTraceSha256": "fbbafb202d2afd2feb8c1702864bb24f92e0ecf819906e0bad0e7960529c1e94"
+    }
+  },
+  "trials": [
+    {
+      "variant": "pointer",
+      "loop": "P:=@D[0]; N:=cArCount; repeat P^:=0; Inc(P); Dec(N); until N=0;",
+      "profiles": {
+        "release": {
+          "binSha256": "2d8d0fd3b545dde105f611f7757b2892d92c1f161bccede6ddee3aa07cdd5aab",
+          "disasmSha256": "cf30a78840c631b3f806b8b39ae76183f77b573d099cda33d265206510e4e794",
+          "flashBytes": 19053,
+          "initInstructionBytes": 600,
+          "clearInstructionBytes": 18,
+          "clearCallSites": 4,
+          "totalInitEvents": 279,
+          "matchedTransitions": 196,
+          "traceSha256": "589b2d3a81e156365428478da991945d52c1f5fff80a1905ae0c1b462549d950",
+          "bufferWrites": 300,
+          "instructionsThroughFirstPeripheralWrite": 1530,
+          "firstPeripheralWrite": [
+            1111951364,
+            4,
+            1
+          ],
+          "normalizedTraceSha256": "fbbafb202d2afd2feb8c1702864bb24f92e0ecf819906e0bad0e7960529c1e94"
+        },
+        "debug": {
+          "binSha256": "ffa128571b5eb63dccb3c569e596a34f4fb0da103cf942f6001d9837633230fb",
+          "disasmSha256": "de874f7c1691475a9935ee0bdd1cc2f536e7402700d53a86295c5f9f65f2d7dd",
+          "flashBytes": 27821,
+          "initInstructionBytes": 768,
+          "clearInstructionBytes": 82,
+          "clearCallSites": 4,
+          "totalInitEvents": 279,
+          "matchedTransitions": 196,
+          "traceSha256": "589b2d3a81e156365428478da991945d52c1f5fff80a1905ae0c1b462549d950",
+          "bufferWrites": 300,
+          "instructionsThroughFirstPeripheralWrite": 3961,
+          "firstPeripheralWrite": [
+            1111951364,
+            4,
+            1
+          ],
+          "normalizedTraceSha256": "fbbafb202d2afd2feb8c1702864bb24f92e0ecf819906e0bad0e7960529c1e94"
+        }
+      }
+    },
+    {
+      "variant": "unroll",
+      "loop": "for j:=0 to 24 do begin D[j*3]:=0; D[j*3+1]:=0; D[j*3+2]:=0; end;",
+      "profiles": {
+        "release": {
+          "binSha256": "8dae33161b934fc34bf83a49b5725c902767782b4a4ad6f2b5e3387a215a8f3a",
+          "disasmSha256": "d1a90fc9e55f64cd5cc8c737cbc8a159791890dfadb9f9845fa065160c35aab3",
+          "flashBytes": 19089,
+          "initInstructionBytes": 600,
+          "clearInstructionBytes": 54,
+          "clearCallSites": 4,
+          "totalInitEvents": 279,
+          "matchedTransitions": 196,
+          "traceSha256": "589b2d3a81e156365428478da991945d52c1f5fff80a1905ae0c1b462549d950",
+          "bufferWrites": 300,
+          "instructionsThroughFirstPeripheralWrite": 1734,
+          "firstPeripheralWrite": [
+            1111951364,
+            4,
+            1
+          ],
+          "normalizedTraceSha256": "fbbafb202d2afd2feb8c1702864bb24f92e0ecf819906e0bad0e7960529c1e94"
+        },
+        "debug": {
+          "binSha256": "6c8ee6a0674a940b6c5677217265d063fa5a65c6b533f85c5c437db7444c0d1a",
+          "disasmSha256": "23e0bb90c4983975e9b6daa6ef5c883f3d1cfd60fe45445f9766cb162ae53b5c",
+          "flashBytes": 27865,
+          "initInstructionBytes": 768,
+          "clearInstructionBytes": 126,
+          "clearCallSites": 4,
+          "totalInitEvents": 279,
+          "matchedTransitions": 196,
+          "traceSha256": "589b2d3a81e156365428478da991945d52c1f5fff80a1905ae0c1b462549d950",
+          "bufferWrites": 300,
+          "instructionsThroughFirstPeripheralWrite": 2753,
+          "firstPeripheralWrite": [
+            1111951364,
+            4,
+            1
+          ],
+          "normalizedTraceSha256": "fbbafb202d2afd2feb8c1702864bb24f92e0ecf819906e0bad0e7960529c1e94"
+        }
+      }
+    },
+    {
+      "variant": "end-pointer",
+      "loop": "P:=@D[0]; E:=@D[cArCount-1]; while P<>E do begin P^:=0; Inc(P); end; P^:=0;",
+      "profiles": {
+        "release": {
+          "binSha256": "f4dacbe6185a64095ddcc70ee63563d3afdb4a147a7c3c7ba2fd86e0525815ba",
+          "disasmSha256": "5d3a817d562612cc778e9ff3eaea02a0f872658365d6fad33d71103b40443779",
+          "flashBytes": 19057,
+          "initInstructionBytes": 600,
+          "clearInstructionBytes": 24,
+          "clearCallSites": 4,
+          "totalInitEvents": 279,
+          "matchedTransitions": 196,
+          "traceSha256": "589b2d3a81e156365428478da991945d52c1f5fff80a1905ae0c1b462549d950",
+          "bufferWrites": 300,
+          "instructionsThroughFirstPeripheralWrite": 1530,
+          "firstPeripheralWrite": [
+            1111951364,
+            4,
+            1
+          ],
+          "normalizedTraceSha256": "fbbafb202d2afd2feb8c1702864bb24f92e0ecf819906e0bad0e7960529c1e94"
+        },
+        "debug": {
+          "binSha256": "a40b0f27765e486816a3497879a12ce482a155216ba8a4d1b4e510251c7a6360",
+          "disasmSha256": "eed02c54d1b7de5c1a2debe6f25c2711d4c8a4611e25d273c78ef2abc59d2829",
+          "flashBytes": 27829,
+          "initInstructionBytes": 768,
+          "clearInstructionBytes": 92,
+          "clearCallSites": 4,
+          "totalInitEvents": 279,
+          "matchedTransitions": 196,
+          "traceSha256": "589b2d3a81e156365428478da991945d52c1f5fff80a1905ae0c1b462549d950",
+          "bufferWrites": 300,
+          "instructionsThroughFirstPeripheralWrite": 3065,
+          "firstPeripheralWrite": [
+            1111951364,
+            4,
+            1
+          ],
+          "normalizedTraceSha256": "fbbafb202d2afd2feb8c1702864bb24f92e0ecf819906e0bad0e7960529c1e94"
+        }
+      }
+    },
+    {
+      "variant": "repeat",
+      "loop": "j:=0; repeat D[j]:=0; Inc(j); until j=cArCount;",
+      "profiles": {
+        "release": {
+          "binSha256": "813ce590c58153781e5e327630e3f28a5cf94eb1e64c647fbf342854df61c6cf",
+          "disasmSha256": "a9b03ad3de991fbbd9b31ef1f7250673daa233594a06142158b1b1e6057534a9",
+          "flashBytes": 19053,
+          "initInstructionBytes": 600,
+          "clearInstructionBytes": 20,
+          "clearCallSites": 4,
+          "totalInitEvents": 279,
+          "matchedTransitions": 196,
+          "traceSha256": "589b2d3a81e156365428478da991945d52c1f5fff80a1905ae0c1b462549d950",
+          "bufferWrites": 300,
+          "instructionsThroughFirstPeripheralWrite": 1830,
+          "firstPeripheralWrite": [
+            1111951364,
+            4,
+            1
+          ],
+          "normalizedTraceSha256": "fbbafb202d2afd2feb8c1702864bb24f92e0ecf819906e0bad0e7960529c1e94"
+        },
+        "debug": {
+          "binSha256": "2c75b51b07fa6b58055b91590ea9c147ca4153d31046fd0d3a70989fc35544ec",
+          "disasmSha256": "44283764a8458db5af15c5628a7e005a4f1c6d1fb6fb40d80c40a601c8c26e39",
+          "flashBytes": 27809,
+          "initInstructionBytes": 768,
+          "clearInstructionBytes": 70,
+          "clearCallSites": 4,
+          "totalInitEvents": 279,
+          "matchedTransitions": 196,
+          "traceSha256": "589b2d3a81e156365428478da991945d52c1f5fff80a1905ae0c1b462549d950",
+          "bufferWrites": 300,
+          "instructionsThroughFirstPeripheralWrite": 3653,
+          "firstPeripheralWrite": [
+            1111951364,
+            4,
+            1
+          ],
+          "normalizedTraceSha256": "fbbafb202d2afd2feb8c1702864bb24f92e0ecf819906e0bad0e7960529c1e94"
+        }
+      }
+    },
+    {
+      "variant": "break",
+      "loop": "P:=@D[0]; repeat P^:=0; if P=@D[cArCount-1] then Break; Inc(P); until False;",
+      "profiles": {
+        "release": {
+          "binSha256": "b38905b10f91c6a3ad6c80049dc69bc55b1e6a33e443877eb510bb5406b307fd",
+          "disasmSha256": "9e2a21ba9e8ed3b901c5495a5a14ddaab1d2c325ea829781622346e7d853b3f4",
+          "flashBytes": 19057,
+          "initInstructionBytes": 600,
+          "clearInstructionBytes": 22,
+          "clearCallSites": 4,
+          "totalInitEvents": 279,
+          "matchedTransitions": 196,
+          "traceSha256": "589b2d3a81e156365428478da991945d52c1f5fff80a1905ae0c1b462549d950",
+          "bufferWrites": 300,
+          "instructionsThroughFirstPeripheralWrite": 2122,
+          "firstPeripheralWrite": [
+            1111951364,
+            4,
+            1
+          ],
+          "normalizedTraceSha256": "fbbafb202d2afd2feb8c1702864bb24f92e0ecf819906e0bad0e7960529c1e94"
+        },
+        "debug": {
+          "binSha256": "03637257a3084a50fd6d07b43249cdaafa225e44246f28f3b048929746fc2b21",
+          "disasmSha256": "a9bc513619e7733f94482b44a9476d33b0cbf322a9d01cb45e0d4d521cf1df90",
+          "flashBytes": 27813,
+          "initInstructionBytes": 768,
+          "clearInstructionBytes": 74,
+          "clearCallSites": 4,
+          "totalInitEvents": 279,
+          "matchedTransitions": 196,
+          "traceSha256": "589b2d3a81e156365428478da991945d52c1f5fff80a1905ae0c1b462549d950",
+          "bufferWrites": 300,
+          "instructionsThroughFirstPeripheralWrite": 3941,
+          "firstPeripheralWrite": [
+            1111951364,
+            4,
+            1
+          ],
+          "normalizedTraceSha256": "fbbafb202d2afd2feb8c1702864bb24f92e0ecf819906e0bad0e7960529c1e94"
+        }
+      }
+    }
+  ]
+}
