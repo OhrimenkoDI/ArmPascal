@@ -5,7 +5,7 @@ from .callback_project import Module
 from .scoped_aliases import declared_names
 
 ROOT=Path(__file__).resolve().parents[1]
-LIBRARY_IDS=('gpio-f401','nvic-f401','systick-f401','serial-reads-f401','dma-config-f401','dma-buffers-f401','uart1-f401','timer-input-f401')
+LIBRARY_IDS=('gpio-f401','nvic-f401','systick-f401','serial-reads-f401','dma-config-f401','dma-buffers-f401','uart1-f401','timer-input-f401','dma1-flags-f401')
 
 
 @dataclass(frozen=True)
@@ -26,6 +26,11 @@ def resolve_libraries(ids=(),target=None):
         seen.add(name)
         if target not in ('STM32F401CC','STM32F401RC','STM32F401RE'):
             raise ValueError('LIB001: '+name+' requires an explicit STM32F401CC/RC/RE target')
+        if name=='dma1-flags-f401':
+            from .dma1_flags import OWNED
+            result.append(RuntimeLibrary(name,'MikroDMA1FlagsF401',ROOT/'libraries/stm32/MikroDMA1FlagsF401.pas',frozenset(OWNED),
+                'Named DMA1 status tests and single-word W1C only'))
+            continue
         if name=='timer-input-f401':
             from .timer_inputs import OWNED
             result.append(RuntimeLibrary(name,'MikroTimerInputsF401',ROOT/'libraries/stm32/MikroTimerInputsF401.pas',frozenset(OWNED),

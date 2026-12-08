@@ -209,6 +209,8 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     string_edits.extend(lower_serial_reads(sig, path, libraries, gpio_starts | dma_addresses | buffer_starts))
     from .timer_inputs import lower_timer_inputs
     string_edits.extend(lower_timer_inputs(sig, path, libraries))
+    from .dma1_flags import lower_dma1_flags
+    string_edits.extend(lower_dma1_flags(sig, path, libraries))
     string_edits.extend(irq_edits)
     from .nop import lower_nop
     string_edits.extend(lower_nop(sig,path,project_string_storage))
