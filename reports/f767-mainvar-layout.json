@@ -14,7 +14,7 @@
     "upstreamArmTests": "passed",
     "upstreamArmTestCount": 33
   },
-  "scope": "Compiler layout of a normally allocated instance of the production record",
+  "scope": "Compiler layout of a normally allocated instance and native fixed-address oracle",
   "mPARM": {
     "binSha256": "8991009fbc75df67f1a4ea7b25cb209c90ad76952e5988ee00e1e47f3facc650",
     "inputs": {
@@ -25,11 +25,34 @@
       "Uses\\ST M7\\__Lib_MathDouble.emcl": "fcdd5d8c866647b92161ee22dcd31ecf251675aff23c0facd13219674aae5671",
       "Uses\\ST M7\\__Lib_Delays.emcl": "3b2f4ce5dce819cbd434ca306bef152edf89778f43e012277be84a3d8c232228",
       "Uses\\ST M7\\__Lib_System_F7xx.emcl": "38dbb7d66bfbfbc061630aaf56d01dfb7d5b423ea2765283fd73bf385e1abe3a",
-      "Uses\\ST M7\\__Lib_GPIO_32F76x_77x_Defs.emcl": "e349809ff8f0e4d10cf611c35ecb262d819ea248a7c9336d0db1e6a4baa4bf11",
+      "Uses\\ST M7\\__Lib_GPIO_32F76x_77x_Defs.emcl": "b521ac73b29fdb5d0eae705bfe52ea89236855679cb6b4e5225beae7dcffb6d6",
       "Uses\\ST M7\\__Lib_GPIO_32F7xx.emcl": "3ea3d70620a21288aa1870630298e983633a93ce9ccd6730d75e061593eb2069",
       "Uses\\ST M7\\__Lib_Conversions.emcl": "73d19170ca64623d2c06db54a01920cd546687add79da5e49b3594ba87759269"
     },
-    "listingSha256": "297584afef3a6b31deea5a0cfc59532173afb5752998c1c60a90af4793baf803"
+    "listingSha256": "36aae37405f7486af16742df1e6f9bc671e33bd0e03ed9860a8bd83792bf1b5a"
+  },
+  "mPARMFixed": {
+    "binSha256": "0ff415b1743a17911ac260e52945f52116a5c38d9763b1b1cd8986d1c8ea0dd4",
+    "inputs": {
+      "mPARM.exe": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+      "Defs\\STM32F767ZI.mlk": "777d575d5949179ee2b79d155b56942cd1f5e75b2b79b4fba453fd426adffa82",
+      "Defs\\STM32F767ZI.mpas": "4f2f9a5a7d6e621a5f1066dc5c16a8fdd4dd1bd1552fe94949d43523347e04ad",
+      "Uses\\ST M7\\__Lib_Math.emcl": "d823496a33fb3ffc2c3d949ea42adf60be5e437d72b1f14c38aec787dbd4f5ba",
+      "Uses\\ST M7\\__Lib_MathDouble.emcl": "fcdd5d8c866647b92161ee22dcd31ecf251675aff23c0facd13219674aae5671",
+      "Uses\\ST M7\\__Lib_Delays.emcl": "208a367b3cc74857f3b2c2208ebd5835b1dd7124c87792cc056cc49874cfff35",
+      "Uses\\ST M7\\__Lib_System_F7xx.emcl": "38dbb7d66bfbfbc061630aaf56d01dfb7d5b423ea2765283fd73bf385e1abe3a",
+      "Uses\\ST M7\\__Lib_GPIO_32F76x_77x_Defs.emcl": "f3ffb1c3509360616eb63fa80df7b581926e7bf3f6c1d0c0abab117adfca6f53",
+      "Uses\\ST M7\\__Lib_GPIO_32F7xx.emcl": "3ea3d70620a21288aa1870630298e983633a93ce9ccd6730d75e061593eb2069",
+      "Uses\\ST M7\\__Lib_Conversions.emcl": "73d19170ca64623d2c06db54a01920cd546687add79da5e49b3594ba87759269"
+    },
+    "listingSha256": "a0548a730534b9882d19100d7cad8048f361a685d60f6550f67dc31b4dbc23c7",
+    "probeSha256": "7ee6d1ba05f7bfa4d0c9deb56561d39beacc47ed1f35eff5e3adfca154732a21",
+    "additionalChecks": {
+      "DWord(@Probe)": 536932352,
+      "Probe.MainStatus": 0,
+      "Probe.MSGPtEnd": 0,
+      "MainStatusAlias after write to Probe.MainStatus": 3239059537
+    }
   },
   "checks": {
     "SizeOf(Probe)": 240,

@@ -40,7 +40,7 @@ def expected_offsets():
     return fields
 
 
-def make_probe(source, fields):
+def make_probe(source, fields, *, fixed=False):
     assert native.sizes.sha(INPUT) == INPUT_SHA
     raw = INPUT.read_bytes().decode('cp1251')
     start = raw.index('const\r\n')
@@ -53,9 +53,20 @@ def make_probe(source, fields):
     checks = {f'SizeOf({name})': value for name, value in lengths.items()}
     checks.update((f'DWord(@Probe.{name})-DWord(@Probe)', offset)
                   for name, offset in fields.items())
+    variables = ['var Probe: tMainVar;']
     statements = [f'  Results[{i}] := {expr};' for i, expr in enumerate(checks)]
-    code = ['program MainVarLayoutProbe;', *declarations,
-            'var Probe: tMainVar;', f'    Results: array [0..{len(checks)}] of DWord;',
+    if fixed:
+        variables = ['var Probe: tMainVar; absolute 0x2000F000;',
+                     '    MainStatusAlias: DWord; absolute 0x2000F000;']
+        extra = {'DWord(@Probe)': 0x2000F000, 'Probe.MainStatus': 0, 'Probe.MSGPtEnd': 0}
+        statements.extend(f'  Results[{i}] := {expr};'
+                          for i, expr in enumerate(extra, start=len(checks)))
+        checks.update(extra)
+        statements.extend(('  Probe.MainStatus := 0xC1102051;',
+                           f'  Results[{len(checks)}] := MainStatusAlias;'))
+        checks['MainStatusAlias after write to Probe.MainStatus'] = 0xC1102051
+    code = [f'program {source.stem};', *declarations, *variables,
+            f'    Results: array [0..{len(checks)}] of DWord;',
             'begin', *statements, f'  Results[{len(checks)}] := {chr(36)}{MARKER:X};',
             '  while true do;', 'end.', '']
     source.parent.mkdir(parents=True, exist_ok=True)
@@ -71,6 +82,15 @@ def check(values, checks, label):
     assert not differences, (label, differences)
 
 
+def run_native(target, compiler, source, checks):
+    out, built = native.build_native(compiler, target, source, [])
+    values = native_values(out, built, target, compiler, source.stem, len(checks), MARKER)
+    check(values, checks, 'mPARM')
+    print(f'mPARM {source.stem}: {len(checks)} layout checks passed', flush=True)
+    return {'binSha256': built['sha256'], 'inputs': built['inputHashes'],
+            'listingSha256': native.sizes.sha(out / (source.stem + '.lst'))}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--native-only', action='store_true')
@@ -81,19 +101,19 @@ def main():
     checks = make_probe(source, fields)
     native.WORK = WORK / 'native'
     compiler = native.prepare_native(target)
-    out, built = native.build_native(compiler, target, source, [])
-    values = native_values(out, built, target, compiler, source.stem, len(checks), MARKER)
-    check(values, checks, 'mPARM')
-    print(f'mPARM: {len(checks)} layout checks passed', flush=True)
+    native_report = run_native(target, compiler, source, checks)
+    fixed_source = WORK / 'probe/MainVarFixedOracle.mpas'
+    fixed_checks = make_probe(fixed_source, fields, fixed=True)
+    fixed_report = run_native(target, compiler, fixed_source, fixed_checks)
+    fixed_report.update({'probeSha256': native.sizes.sha(fixed_source),
+                         'additionalChecks': {key: value for key, value in fixed_checks.items() if key not in checks}})
     if args.native_only:
         return
     report = {'source': INPUT.relative_to(ROOT).as_posix(), 'sourceSha256': INPUT_SHA,
               'probeSha256': native.sizes.sha(source), 'target': target.name,
               'hardwareTested': False, 'emulator': engine_info(),
-              'scope': 'Compiler layout of a normally allocated instance of the production record',
-              'mPARM': {'binSha256': built['sha256'], 'inputs': built['inputHashes'],
-                        'listingSha256': native.sizes.sha(out / (source.stem + '.lst'))},
-              'checks': checks, 'armPascal': {}}
+              'scope': 'Compiler layout of a normally allocated instance and native fixed-address oracle',
+              'mPARM': native_report, 'mPARMFixed': fixed_report, 'checks': checks, 'armPascal': {}}
     for profile in ('debug', 'release'):
         out = WORK / profile
         result = apc.build(source, [], out, profile, target=target.name)
