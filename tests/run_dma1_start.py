@@ -1,4 +1,5 @@
 """Verify stopped-timer validation, DMA1 arming and the first GozStend build error."""
+import argparse
 from datetime import datetime, timezone
 import json
 from pathlib import Path
@@ -158,6 +159,13 @@ def negative(report):
 
 
 def main():
+    global WORK
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output', type=Path, default=WORK)
+    parser.add_argument('--report', type=Path, default=ROOT/'reports/dma1-start-validation.json')
+    parser.add_argument('--probes-only', action='store_true', help='Run native and ARM probes without the archived import attempt')
+    args = parser.parse_args()
+    WORK = args.output.resolve()
     source = build_input()
     tracked = [Path(__file__), ROOT/'tests/run_dma_config.py', ROOT/'tests/run_dma1_buffers.py',
                ROOT/'tests/investigate_native_uart1.py', ROOT/'tests/run_serial_reads.py', ROOT/'apc.py',
@@ -170,17 +178,18 @@ def main():
         legacy_check(report, source)
         arm_check(report, source)
         negative(report)
-        with patch.object(serial, 'WORK', WORK/'project-attempt'):
-            serial.project_attempt(report, extra_libraries=[config.LIBRARY, 'dma-buffers-f401', 'uart1-f401',
-                                    'timer-input-f401', 'dma1-flags-f401', 'tim3-pins-f401', *LIBS],
-                                   expected=(None, 95, 'Identifier not found "UIF_TIM2_SR_bit"'))
-        assert 'uTimer401.mpas(95,6)' in report['projectAttempt']['diagnostic']
+        if not args.probes_only:
+            with patch.object(serial, 'WORK', WORK/'project-attempt'):
+                serial.project_attempt(report, extra_libraries=[config.LIBRARY, 'dma-buffers-f401', 'uart1-f401',
+                                        'timer-input-f401', 'dma1-flags-f401', 'tim3-pins-f401', *LIBS],
+                                       expected=(None, 95, 'Identifier not found "UIF_TIM2_SR_bit"'))
+            assert 'uTimer401.mpas(95,6)' in report['projectAttempt']['diagnostic']
         report['status'] = 'passed'
     except Exception as exc:
         report.update(status='failed', failure=str(exc))
         raise
     finally:
-        (ROOT/'reports/dma1-start-validation.json').write_bytes((json.dumps(report, indent=2)+'\n').encode())
+        args.report.write_bytes((json.dumps(report, indent=2)+'\n').encode())
     print(len(report['images']), 'images passed', len(report['negative']), 'frontend rejections')
 
 

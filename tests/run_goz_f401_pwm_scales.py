@@ -222,7 +222,8 @@ def main():
         routine = listing.split(f'<{ENTRY}>:\n', 1)[1].split('\n\n', 1)[0]
         assert not re.search(r'\b(?:u|s)div\w*\b', routine)
         assert len(re.findall(r'\blsr\w*\b', routine)) == 4
-        assert result['traceSha256'] == old['traceSha256'] and result['staticRamBytes'] == old['staticRamBytes']
+        assert result['traceSha256'] == old['traceSha256']
+        assert result['staticRamBytes'] <= old['staticRamBytes']
         previous_modes, observed_modes = modes.arm_trace(before), modes.arm_trace(after)
         assert observed_modes.keys() == previous_modes.keys()
         for mode, observed in observed_modes.items():

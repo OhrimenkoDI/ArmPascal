@@ -1,0 +1,228 @@
+{
+  "status": "passed",
+  "hardwareAccessed": false,
+  "profiles": [
+    {
+      "profile": "release",
+      "old": {
+        "sha256": "8c83676ff8d1d1880124d49ce48e41565bf0b0cd56031e3da00e8f0f79c65391",
+        "disasmSha256": "55d49fe708482abf3f181f8e7e225ee490520749f8219b8875a3514fa0fdcdec",
+        "flashBytes": 19069,
+        "staticRamBytes": 6340,
+        "startInstructionBytes": 416,
+        "startCalls": 31,
+        "startBarrierCalls": 3
+      },
+      "new": {
+        "sha256": "f1c22b740cdd36b4354d9d49d2a67d4fa7f220ff3b4fa941886c64f646a527e9",
+        "disasmSha256": "faac8233ef0b90ed4b93ff0e3ab24be963216e9f71bd1d92a4878140ba2197cc",
+        "flashBytes": 19045,
+        "staticRamBytes": 6328,
+        "startInstructionBytes": 412,
+        "startCalls": 15,
+        "startBarrierCalls": 3
+      },
+      "modeInstructionSavings": {
+        "00320109": 0,
+        "00640109": 0,
+        "00C80109": 0,
+        "012C0109": 0,
+        "01900109": 0,
+        "01F40109": 0,
+        "00000104": 71,
+        "00000103": 71,
+        "00000102": 71,
+        "00000108": 0,
+        "00000106": 0,
+        "00000107": 0,
+        "00000000": 0,
+        "FFFFFFFF": 0,
+        "00320108": 0,
+        "0032010A": 0,
+        "FFFF0109": 0,
+        "00000101": 0,
+        "00000105": 0
+      },
+      "tim3TraceSha256": "589b2d3a81e156365428478da991945d52c1f5fff80a1905ae0c1b462549d950"
+    },
+    {
+      "profile": "debug",
+      "old": {
+        "sha256": "5d7d067b04a99c8ad7a2f6cfe5ac6315ea59a7080d20a89f2a6b412b19899933",
+        "disasmSha256": "9c3b34cc30f21a927edafc01b3c9e5a25e15215c1b40f70d8a7a552433241617",
+        "flashBytes": 27789,
+        "staticRamBytes": 6340,
+        "startInstructionBytes": 676,
+        "startCalls": 31,
+        "startBarrierCalls": 3
+      },
+      "new": {
+        "sha256": "5b54456a754f45c5cbb72fae966c0c0c9cb47eb8a2aca8851c569d02ce03c238",
+        "disasmSha256": "5960cc590e6dcc6877a985abf366912754056eec76e3601f0cc9f1f38533d645",
+        "flashBytes": 27761,
+        "staticRamBytes": 6328,
+        "startInstructionBytes": 692,
+        "startCalls": 15,
+        "startBarrierCalls": 3
+      },
+      "modeInstructionSavings": {
+        "00320109": 0,
+        "00640109": 0,
+        "00C80109": 0,
+        "012C0109": 0,
+        "01900109": 0,
+        "01F40109": 0,
+        "00000104": 89,
+        "00000103": 89,
+        "00000102": 89,
+        "00000108": 0,
+        "00000106": 0,
+        "00000107": 0,
+        "00000000": 0,
+        "FFFFFFFF": 0,
+        "00320108": 0,
+        "0032010A": 0,
+        "FFFF0109": 0,
+        "00000101": 0,
+        "00000105": 0
+      },
+      "tim3TraceSha256": "589b2d3a81e156365428478da991945d52c1f5fff80a1905ae0c1b462549d950"
+    }
+  ],
+  "baselineReportSha256": "0c0c8bb9a5cd35044ac53996ae953697006993a0c10ef8b6760350f77af5a367",
+  "probes": {
+    "inputHashes": {
+      "build/f401-direct-dma1-start/probes/inputs/DMA1StartProbe.mpas": "825c4f8e458566a9da0dc53d5c870ba74de482c954dc9fc51db13f08577d1c8e",
+      "legacy-snapshots/autonomy-20261206/GozStend/uTim3DMA401.mpas": "7ee60261665499ec895f0d067c43bdc1065f4edfd48b767d12770062e9d51380"
+    },
+    "native": {
+      "binSha256": "accc0a9704c36cda9d6b0ef77aea80dcb36d544d53028a9202fb63a240f1c583",
+      "compilerSha256": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+      "listingSha256": "85f4ec66314f41e47b97cdfadef8546155eca6f57f7db209b2d625960e02d94c",
+      "disasmSha256": "c0594b030e4404e9ae0b224f2a0037bd1ab2d002be509ee496b7c8b08977b40f"
+    },
+    "images": [
+      {
+        "target": "STM32F401CC",
+        "profile": "debug",
+        "imageSha256": "b47d67ccc4363334d1aac62b9d96fe59ed41ad02452c240baf76bd014edfc120",
+        "disasmSha256": "8dd65836590278a9fb15279011d4a61b2942d55f72db40a893a0682e10649008",
+        "cases": [
+          "start",
+          "timer-already-running",
+          "wrong-trigger",
+          "missing-dma-request",
+          "stream-active",
+          "fifo-enabled",
+          "wrong-target",
+          "wrong-buffer",
+          "stream4-missing-half-transfer",
+          "late-stream-active",
+          "low-stream-error",
+          "high-stream-error"
+        ]
+      },
+      {
+        "target": "STM32F401CC",
+        "profile": "release",
+        "imageSha256": "c1df1fa8e765817a252400c5d47fae5534743d5d92b38d4efe8c6feff211905a",
+        "disasmSha256": "38551b7955959a677e616596e748e119832146cf05ff31d2c05bc7e0cfffaca3",
+        "cases": [
+          "start",
+          "timer-already-running",
+          "wrong-trigger",
+          "missing-dma-request",
+          "stream-active",
+          "fifo-enabled",
+          "wrong-target",
+          "wrong-buffer",
+          "stream4-missing-half-transfer",
+          "late-stream-active",
+          "low-stream-error",
+          "high-stream-error"
+        ]
+      },
+      {
+        "target": "STM32F401RC",
+        "profile": "debug",
+        "imageSha256": "b47d67ccc4363334d1aac62b9d96fe59ed41ad02452c240baf76bd014edfc120",
+        "disasmSha256": "8dd65836590278a9fb15279011d4a61b2942d55f72db40a893a0682e10649008",
+        "cases": [
+          "start",
+          "timer-already-running",
+          "wrong-trigger",
+          "missing-dma-request",
+          "stream-active",
+          "fifo-enabled",
+          "wrong-target",
+          "wrong-buffer",
+          "stream4-missing-half-transfer",
+          "late-stream-active",
+          "low-stream-error",
+          "high-stream-error"
+        ]
+      },
+      {
+        "target": "STM32F401RC",
+        "profile": "release",
+        "imageSha256": "c1df1fa8e765817a252400c5d47fae5534743d5d92b38d4efe8c6feff211905a",
+        "disasmSha256": "38551b7955959a677e616596e748e119832146cf05ff31d2c05bc7e0cfffaca3",
+        "cases": [
+          "start",
+          "timer-already-running",
+          "wrong-trigger",
+          "missing-dma-request",
+          "stream-active",
+          "fifo-enabled",
+          "wrong-target",
+          "wrong-buffer",
+          "stream4-missing-half-transfer",
+          "late-stream-active",
+          "low-stream-error",
+          "high-stream-error"
+        ]
+      },
+      {
+        "target": "STM32F401RE",
+        "profile": "debug",
+        "imageSha256": "702d2e72bc19d98e1e6b5a46c846a0161a0ffd1b6983b28e5128f77083c6ffa5",
+        "disasmSha256": "5886812c024025a32127a2d26119895b411b8326a80ae01397218eb38cfc18fd",
+        "cases": [
+          "start",
+          "timer-already-running",
+          "wrong-trigger",
+          "missing-dma-request",
+          "stream-active",
+          "fifo-enabled",
+          "wrong-target",
+          "wrong-buffer",
+          "stream4-missing-half-transfer",
+          "late-stream-active",
+          "low-stream-error",
+          "high-stream-error"
+        ]
+      },
+      {
+        "target": "STM32F401RE",
+        "profile": "release",
+        "imageSha256": "f7b1f516048afb81d29b9e8a64291188815fd52790b134556259bbef23af3843",
+        "disasmSha256": "1dbe6ba910a3b542dd668d67bdc6f46271e5c268f0787e58165d13227cf70db3",
+        "cases": [
+          "start",
+          "timer-already-running",
+          "wrong-trigger",
+          "missing-dma-request",
+          "stream-active",
+          "fifo-enabled",
+          "wrong-target",
+          "wrong-buffer",
+          "stream4-missing-half-transfer",
+          "late-stream-active",
+          "low-stream-error",
+          "high-stream-error"
+        ]
+      }
+    ],
+    "rejections": 5
+  }
+}

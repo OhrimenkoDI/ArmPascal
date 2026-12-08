@@ -10,19 +10,16 @@ procedure APCStartTimer3DMA1(Buffer1, Buffer2, Buffer3, Buffer4: Pointer; Count:
 
 implementation
 
-uses MikroDMA1BuffersF401;
+uses MikroDMA1BuffersF401, MikroTIM3RegistersF401;
 
 const
-  TIM3CR1 = $40000400;
-  TIM3CR2 = $40000404;
-  TIM3DIER = $4000040C;
+  TIM3CR1 = $00 div 4;
+  TIM3CR2 = $04 div 4;
+  TIM3DIER = $0C div 4;
   CCMask = $1E00;
   CCR1 = $40000434;
-  DMA1StatusLow = $40026000;
-  DMA1StatusHigh = $40026004;
-  DMA1ClearLow = $40026008;
-  DMA1ClearHigh = $4002600C;
-  StreamControl: array[0..3] of LongWord = ($40026070, $40026088, $400260B8, $40026040);
+  StreamOrder: array[0..3] of Byte = (4, 5, 7, 2);
+  StreamAliasStride = $18 * 8;
   StreamConfig = $0A002D40;  { Channel 5, circular incrementing halfwords to peripheral. }
   Stream4HalfTransfer = $08;
   LowErrors = $0D shl 16;
@@ -30,29 +27,29 @@ const
   LowFlags = $3D shl 16;
   HighFlags = $3D or ($3D shl 6) or ($3D shl 22);
 
-function LoadRegister(Address: LongWord): LongWord; assembler; nostackframe;
-asm
-  ldr r0, [r0]
-end;
+type
+  TDMA1StreamRegisters = record
+    CR, NDTR, PAR, M0AR, M1AR, FCR: LongWord;
+  end;
 
-procedure StoreRegister(Address, Value: LongWord); assembler; nostackframe;
-asm
-  str r1, [r0]
-end;
+var
+  { Numeric absolute references preserve volatile accesses in the pinned compiler. }
+  DMA1Streams: array[0..7] of TDMA1StreamRegisters absolute $40026010;
+  DMA1StatusLow: LongWord absolute $40026000;
+  DMA1StatusHigh: LongWord absolute $40026004;
+  DMA1ClearLow: LongWord absolute $40026008;
+  DMA1ClearHigh: LongWord absolute $4002600C;
+  { The first element is S0CR.EN in the peripheral bit-band alias range. }
+  DMA1Aliases: array[0..7*StreamAliasStride] of LongWord absolute $424C0200;
 
 procedure CompleteDMA1Start; assembler; nostackframe;
 asm
   dsb
 end;
 
-procedure Enable(Address: LongWord);
-begin
-  StoreRegister($42000000+(Address-$40000000)*32, 1);
-end;
-
 procedure APCStartTimer3DMA1(Buffer1, Buffer2, Buffer3, Buffer4: Pointer; Count: LongWord);
 var Buffers: array[0..3] of LongWord;
-    Index, Control, Required, Requests: LongWord;
+    Index, Stream, Required, Requests: LongWord;
 begin
   if (Count = 0) or (Count > $FFFF) then Halt(217);
   Buffers[0] := PtrUInt(Buffer1);
@@ -63,34 +60,34 @@ begin
     if not APCValidDMA1WordRange(Buffers[Index], 2*Count) then Halt(217);
 
   { Keep the counter stopped and validate every stream before any mutation. }
-  if LoadRegister(TIM3CR1) and $07 <> $04 then Halt(217); { CEN/UDIS clear, URS set. }
-  if LoadRegister(TIM3CR2) and $08 = 0 then Halt(217);    { CCDS set. }
-  Requests := LoadRegister(TIM3DIER);
+  if APCTIM3Registers[TIM3CR1] and $07 <> $04 then Halt(217); { CEN/UDIS clear, URS set. }
+  if APCTIM3Registers[TIM3CR2] and $08 = 0 then Halt(217);    { CCDS set. }
+  Requests := APCTIM3Registers[TIM3DIER];
   if Requests and CCMask <> CCMask then Halt(217);
   for Index := 0 to 3 do begin
-    Control := StreamControl[Index];
+    Stream := StreamOrder[Index];
     Required := StreamConfig;
     if Index = 0 then Required := Required or Stream4HalfTransfer;
-    if LoadRegister(Control) <> Required then Halt(217);
-    if LoadRegister(Control+$14) and $84 <> 0 then Halt(217); { Direct mode and no FIFO error IRQ. }
-    if LoadRegister(Control+$08) <> CCR1+4*Index then Halt(217);
-    if LoadRegister(Control+$0C) <> Buffers[Index] then Halt(217);
+    if DMA1Streams[Stream].CR <> Required then Halt(217);
+    if DMA1Streams[Stream].FCR and $84 <> 0 then Halt(217); { Direct mode and no FIFO error IRQ. }
+    if DMA1Streams[Stream].PAR <> CCR1+4*Index then Halt(217);
+    if DMA1Streams[Stream].M0AR <> Buffers[Index] then Halt(217);
   end;
-  if LoadRegister(DMA1StatusLow) and LowErrors <> 0 then Halt(217);
-  if LoadRegister(DMA1StatusHigh) and HighErrors <> 0 then Halt(217);
+  if DMA1StatusLow and LowErrors <> 0 then Halt(217);
+  if DMA1StatusHigh and HighErrors <> 0 then Halt(217);
 
-  StoreRegister(TIM3DIER, Requests and not CCMask);
+  APCTIM3Registers[TIM3DIER] := Requests and not CCMask;
   for Index := 0 to 3 do
-    StoreRegister(StreamControl[Index]+$04, Count);
-  StoreRegister(DMA1ClearLow, LowFlags);
-  StoreRegister(DMA1ClearHigh, HighFlags);
+    DMA1Streams[StreamOrder[Index]].NDTR := Count;
+  DMA1ClearLow := LowFlags;
+  DMA1ClearHigh := HighFlags;
   CompleteDMA1Start;
   for Index := 0 to 3 do
-    Enable(StreamControl[Index]);
+    DMA1Aliases[StreamOrder[Index]*StreamAliasStride] := 1;
   CompleteDMA1Start;
-  StoreRegister(TIM3DIER, Requests);
+  APCTIM3Registers[TIM3DIER] := Requests;
   CompleteDMA1Start;
-  Enable(TIM3CR1);
+  APCTIM3Aliases[0] := 1;
 end;
 
 end.
