@@ -8,7 +8,7 @@ from .ram_scopes import ScalarScopes
 LIBRARY = 'dma-buffers-f401'
 ADDRESS = {f'dma2_s{stream}m0ar': stream for stream in (5, 7)}
 COUNT = {f'dma2_s{stream}ndtr': stream for stream in (5, 7)}
-HELPERS = {'apcprogramdma2buffer', 'apccheckdma2copycount'}
+HELPERS = {'apcprogramdma2buffer', 'apccheckdma2copycount', 'apcstartdma2buffer'}
 OWNED = set(ADDRESS) | set(COUNT) | HELPERS
 END = {';', 'end', 'else', 'until'}
 
@@ -34,7 +34,7 @@ def lower_dma_buffers(tokens, path, libraries):
         return [], set()
 
     module = Module(tokens, path)
-    scopes = ScalarScopes(module, {'dword': 'count', 'longword': 'count'}, fail)
+    scopes = ScalarScopes(module, {'dword': 'count', 'longword': 'count', 'byte': 'index', 'word': 'index'}, fail)
     for name in ('system', 'dword', 'longword'):
         if name in scopes.names:
             fail(scopes.names[name][0].declaration, 'DMA buffer operations require unshadowed System and count types')
@@ -111,6 +111,22 @@ def lower_dma_buffers(tokens, path, libraries):
         edits.append((tokens[i].start, tokens[i+3].end, f'APCProgramDMA2Buffer({stream}, {address}, {size}, {count_code})'))
         edits.extend((tokens[j].start, tokens[j].end, '') for j in range(i+5, i+8))
         covered.update((tokens[i].start, tokens[i+5].start))
+
+        # A start belongs to this pair only within the same straight-line
+        # block. The legacy RX open path also zeros two scalar indices.
+        j = i+9
+        if keys[i+8] != ';':
+            continue
+        while keys[j+1:j+4] == [':=', '0', ';']:
+            index = binding(j)
+            if not index or index.kind != 'index' or index.storage not in {'module', 'local'}:
+                break
+            j += 4
+        enable = f'en_dma2_s{stream}cr_bit'
+        if keys[j:j+3] == [enable, ':=', '1'] and keys[j+3:j+4] and keys[j+3] in END:
+            call = f'APCStartDMA2Buffer({stream}, {address}, {size}, {count_code})'
+            edits.append((tokens[j].start, tokens[j+2].end, call))
+            covered.add(tokens[j].start)
 
     for i, key in enumerate(keys):
         if key in COUNT and keys[i+1:i+2] == [':='] and tokens[i].start not in covered:

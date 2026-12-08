@@ -74,11 +74,12 @@ def oracle(statements, delay, *, stale=(0x400, 0x40)):
     return events, regs
 
 
-def observe(out, target, events, *, halt=False):
+def observe(out, target, events, *, halt=False, image_name='DMAConfigProbe'):
     index = 0
     original = layout.Uc
-    symbols = {p[2]: int(p[0], 16) for line in (out/'DMAConfigProbe.symbols.txt').read_text().splitlines() if len(p:=line.split()) == 3}
-    barrier = symbols['MIKRODMACONFIGF401_$$_COMPLETECLOCKENABLE']
+    symbols = {p[2]: int(p[0], 16) for line in (out/(image_name+'.symbols.txt')).read_text().splitlines() if len(p:=line.split()) == 3}
+    barriers = {address for name, address in symbols.items() if name in {
+        'MIKRODMACONFIGF401_$$_COMPLETECLOCKENABLE', 'MIKRODMABUFFERSF401_$$_COMPLETESTREAMSETUP'}}
     halted = []
 
     def factory(*args):
@@ -98,7 +99,7 @@ def observe(out, target, events, *, halt=False):
 
         def instruction(uc, pc, width, user):
             nonlocal index
-            if pc == barrier:
+            if pc in barriers:
                 assert width == 4 and bytes(uc.mem_read(pc, width)) == b'\xbf\xf3\x4f\x8f'
                 assert events[index] == ('dsb',)
                 index += 1
@@ -120,7 +121,7 @@ def observe(out, target, events, *, halt=False):
 
     with patch.object(layout, 'Uc', factory):
         try:
-            result = layout.observe(out, 'DMAConfigProbe', 1, MARKER, target)
+            result = layout.observe(out, image_name, 1, MARKER, target)
         except AssertionError as exc:
             if not halted or not exc.args or exc.args[0][-1] != 'did not finish':
                 raise

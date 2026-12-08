@@ -189,7 +189,8 @@ def regressions(report):
     assert old['images'] == json.loads(json.dumps(current['images']))
     report['configRegression'] = {'baselineSha256': sha(baseline), 'unchangedImages': len(current['images'])}
     with patch.object(serial, 'WORK', WORK/'project-attempt'):
-        serial.project_attempt(report, extra_libraries=[config.LIBRARY, LIBRARY], expected=('MP030', 229, 'validated address'))
+        serial.project_attempt(report, extra_libraries=[config.LIBRARY, LIBRARY],
+                               expected=(None, 108, 'Identifier not found "UART1_Init_Advanced"'))
 
 
 def main():

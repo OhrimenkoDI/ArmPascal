@@ -173,9 +173,12 @@ def project_attempt(report, extra_libraries=(), *, expected=('MP029', 217, 'addr
     try:
         apc.build(files[0], files[1:], out, 'release', target=cfg['target'], legacy_cli_scope=True,
                   libraries=libraries, defines_files=defines, include_dirs=includes)
-    except CompatibilityError as exc:
+    except (CompatibilityError, RuntimeError) as exc:
         code, line, message = expected
-        assert exc.code == code and exc.line == line and message in exc.message, str(exc)
+        if code is None:
+            assert isinstance(exc, RuntimeError) and f'({line},' in str(exc) and message in str(exc), str(exc)
+        else:
+            assert isinstance(exc, CompatibilityError) and exc.code == code and exc.line == line and message in exc.message, str(exc)
         assert not (out/'build-result.json').exists()
         report['projectAttempt'] = {'status': 'rejected', 'target': cfg['target'], 'libraries': libraries, 'reloadCorrection': correction,
                                     'diagnostic': str(exc), 'snapshotManifestSha256': sha(snapshot/'corpus-manifest.json')}

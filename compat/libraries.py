@@ -31,7 +31,7 @@ def resolve_libraries(ids=(),target=None):
             if 'dma-config-f401' not in ids:
                 raise ValueError('LIB001: dma-buffers-f401 requires dma-config-f401')
             result.append(RuntimeLibrary(name,'MikroDMABuffersF401',ROOT/'libraries/stm32/MikroDMABuffersF401.pas',frozenset(OWNED),
-                'Paired M0AR/NDTR writes for a checked static Char buffer on a disabled stream; bounded TX copy count'))
+                'Paired M0AR/NDTR and checked USART1 stream start for static Char buffers; bounded TX copy count'))
             continue
         if name=='dma-config-f401':
             from .dma_config import OWNED
