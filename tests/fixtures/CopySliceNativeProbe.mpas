@@ -1,0 +1,51 @@
+program CopySliceNativeProbe;
+var SourceText: string[16];
+    ReceiverText: string[10];
+    TailText: string[8];
+    Results: array[0..86] of DWord;
+    I, Position: Word;
+    LenArh: Byte;
+
+procedure Copy(var Source, Receiver: string; StartIndex, Count: Word);
+var Index: Integer;
+begin
+  for Index:=StartIndex to StartIndex+Count-1 do begin
+    Receiver[Index-StartIndex]:=Source[Index];
+  end;
+  Receiver[Index-StartIndex+1]:=#0;
+end;
+
+procedure Check(StartIndex, Count: Word);
+var J: Byte;
+begin
+  for J:=0 to 10 do ReceiverText[J]:=90;
+  Copy(SourceText,ReceiverText,StartIndex,Count);
+  for J:=0 to 10 do begin
+    Results[Position]:=ReceiverText[J];
+    Inc(Position);
+  end;
+end;
+
+begin
+  Position:=0;
+  for I:=0 to 16 do SourceText[I]:=65+I;
+  SourceText[3]:=0;
+  SourceText[16]:=0;
+  Check(0,3);
+  Check(2,5);
+  Check(15,2);
+  Check(0,10);
+  Check(0,0);
+  Check(17,0);
+  LenArh:=16;
+  for I:=0 to 8 do TailText[I]:=90;
+  Copy(SourceText,TailText,LenArh-8,8);
+  for I:=0 to 8 do begin
+    Results[Position]:=TailText[I];
+    Inc(Position);
+  end;
+  SourceText[0]:=0;
+  Check(0,4);
+  Results[86]:=0x600D0082;
+  while true do;
+end.
