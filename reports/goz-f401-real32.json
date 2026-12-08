@@ -1,0 +1,110 @@
+{
+  "status": "passed",
+  "hardwareAccessed": false,
+  "images": [
+    {
+      "profile": "release",
+      "flashBytes": 27617,
+      "staticRamBytes": 6740,
+      "sha256": "2c3dd67199019b45e1d053375b341b60a0219736b46af68245fb6d0d9ea75550",
+      "telemetryWordsCompared": 576,
+      "clockCases": [
+        "success",
+        "already-active",
+        "pwr-gate",
+        "voltage-write",
+        "flash",
+        "prescalers",
+        "pll-write",
+        "hse",
+        "pll",
+        "voltage-ready",
+        "sysclk"
+      ],
+      "adxlFrames": [
+        {
+          "firstStep": 0,
+          "lastStep": 475,
+          "gpioEvents": 524,
+          "sampledBytes": "0080ffff3412",
+          "axes": [
+            -32768,
+            -1,
+            4660
+          ],
+          "gpioTraceSha256": "f18ce19f331a460cb3ea46fbc922e555cb6107b9021ebfc288a1cafcacd4a382"
+        },
+        {
+          "firstStep": 224,
+          "lastStep": 475,
+          "gpioEvents": 299,
+          "sampledBytes": "0100feff0180",
+          "axes": [
+            1,
+            -2,
+            -32767
+          ],
+          "gpioTraceSha256": "ed2b2d35592b8e39333872cb3e5217012e346ba75486957bd1c3b42741179c47"
+        }
+      ]
+    },
+    {
+      "profile": "debug",
+      "flashBytes": 39241,
+      "staticRamBytes": 6740,
+      "sha256": "203d11a855f9fddc88c5b1c1d94bc692c598fe16fb2cadd0b5a12546e8724f9d",
+      "telemetryWordsCompared": 576,
+      "clockCases": [
+        "success",
+        "already-active",
+        "pwr-gate",
+        "voltage-write",
+        "flash",
+        "prescalers",
+        "pll-write",
+        "hse",
+        "pll",
+        "voltage-ready",
+        "sysclk"
+      ],
+      "adxlFrames": [
+        {
+          "firstStep": 0,
+          "lastStep": 475,
+          "gpioEvents": 524,
+          "sampledBytes": "0080ffff3412",
+          "axes": [
+            -32768,
+            -1,
+            4660
+          ],
+          "gpioTraceSha256": "f18ce19f331a460cb3ea46fbc922e555cb6107b9021ebfc288a1cafcacd4a382"
+        },
+        {
+          "firstStep": 224,
+          "lastStep": 475,
+          "gpioEvents": 299,
+          "sampledBytes": "0100feff0180",
+          "axes": [
+            1,
+            -2,
+            -32767
+          ],
+          "gpioTraceSha256": "ed2b2d35592b8e39333872cb3e5217012e346ba75486957bd1c3b42741179c47"
+        }
+      ]
+    }
+  ],
+  "nativeBinSha256": "c80d76df399540cfd13d547ffd5181aa495ac7ade41f29cdd432a1a39cf931c2",
+  "roundingModes": {
+    "nearest": 0,
+    "towardZero": 12582912
+  },
+  "removedSymbols": [
+    "float64_add",
+    "float64_div",
+    "float64_mul",
+    "float64_sub",
+    "float64_to_float32"
+  ]
+}

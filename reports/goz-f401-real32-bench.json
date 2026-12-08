@@ -1,0 +1,144 @@
+{
+  "status": "passed",
+  "probeSerial": "37FF71064E57343649991E43",
+  "port": "COM8",
+  "baud": 250000,
+  "request": "24 52 3c 00 00 00",
+  "armReply": "24 52 3e 0c 00 00 00 00 00 00 00 00 00 00 00 00 00 0c",
+  "referenceReplyBefore": "24 52 3e 0c 00 00 00 00 00 00 00 00 00 00 00 00 00 0c",
+  "referenceReplyAfter": "24 52 3e 0c 00 00 00 00 00 00 00 00 00 00 00 00 00 0c 24 52 3e 0c 00 00 00 00 00 00 00 00 00 00 00 00 00 0c",
+  "fpu": "FPV4_S16",
+  "project": {
+    "path": "C:\\Project\\2026-STM\\ArmPascal\\build\\goz-f401-native-debug\\20261208T094054Z\\inputs\\F401.mppar",
+    "sha256": "e060ad3f6e12c8f0998fd9503bcf96cef8fb435ce4a5a402ffdea9b8a2304dca",
+    "device": "STM32F401RC",
+    "clockHz": 84000000,
+    "sources": [
+      "C:\\Project\\2026-STM\\ArmPascal\\build\\goz-f401-native-debug\\20261208T094054Z\\inputs\\F401.mpas",
+      "C:\\Project\\2026-STM\\ArmPascal\\build\\goz-f401-native-debug\\20261208T094054Z\\inputs\\Dev1585.mpas",
+      "C:\\Project\\2026-STM\\ArmPascal\\build\\goz-f401-native-debug\\20261208T094054Z\\inputs\\uTimer401.mpas",
+      "C:\\Project\\2026-STM\\ArmPascal\\build\\goz-f401-native-debug\\20261208T094054Z\\inputs\\uHX711.mpas",
+      "C:\\Project\\2026-STM\\ArmPascal\\build\\goz-f401-native-debug\\20261208T094054Z\\inputs\\uADXL345401.mpas",
+      "C:\\Project\\2026-STM\\ArmPascal\\build\\goz-f401-native-debug\\20261208T094054Z\\inputs\\uADXL345Soft.mpas",
+      "C:\\Project\\2026-STM\\ArmPascal\\build\\goz-f401-native-debug\\20261208T094054Z\\inputs\\uTim3DMA401.mpas",
+      "C:\\Project\\2026-STM\\ArmPascal\\build\\goz-f401-native-debug\\20261208T094054Z\\inputs\\uTim1Ext.mpas",
+      "C:\\Project\\2026-STM\\ArmPascal\\build\\goz-f401-native-debug\\20261208T094054Z\\inputs\\uTiming.mpas",
+      "C:\\Project\\2026-STM\\ArmPascal\\build\\goz-f401-native-debug\\20261208T094054Z\\inputs\\uUSART1DMA2p401.mpas"
+    ],
+    "excludedUnits": [],
+    "legacyLibraries": [
+      "Button",
+      "UART",
+      "String",
+      "Conversions",
+      "Trigon",
+      "I2C"
+    ],
+    "searchPaths": [],
+    "missingSearchPaths": [
+      "C:\\Project\\2026-STM\\ArmPascal\\build\\goz-f401-native-debug\\2024-ODI\\00-\u041c\u043e\u0442\u043e\u0440\\00-\u0420\u0435\u0432\u0435\u0440\u0441\u0418\u043d\u0436\u0438\u043d\u0438\u0440\u0438\u043d\u0433",
+      "C:\\Project\\2026-STM\\ArmPascal\\build\\2021-ODI\\2021-STM\\03-GOZ\\GOZ-G2T\\Timer"
+    ],
+    "additionalSources": []
+  },
+  "loadAddress": 536870912,
+  "memoryMode": "SRAM link and execution",
+  "imageSha256": "c21d3e53116510562eb0f6accfa270569127a3afce7d018cf3620a24deb642f4",
+  "imageBytes": 27617,
+  "samples": [
+    {
+      "axesXYZVibration": [
+        19,
+        186,
+        175,
+        139
+      ],
+      "cfsr": 0,
+      "hfsr": 0,
+      "vtor": 536870912,
+      "rccCfgr": 4106,
+      "usart1Brr": 336,
+      "tim3Ccr": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "cpacr": 15728640,
+      "fpccr": 2147483648
+    },
+    {
+      "axesXYZVibration": [
+        24,
+        198,
+        179,
+        6
+      ],
+      "cfsr": 0,
+      "hfsr": 0,
+      "vtor": 536870912,
+      "rccCfgr": 4106,
+      "usart1Brr": 336,
+      "tim3Ccr": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "cpacr": 15728640,
+      "fpccr": 2147483648
+    },
+    {
+      "axesXYZVibration": [
+        20,
+        194,
+        180,
+        5
+      ],
+      "cfsr": 0,
+      "hfsr": 0,
+      "vtor": 536870912,
+      "rccCfgr": 4106,
+      "usart1Brr": 336,
+      "tim3Ccr": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "cpacr": 15728640,
+      "fpccr": 2147483648
+    },
+    {
+      "axesXYZVibration": [
+        21,
+        192,
+        177,
+        7
+      ],
+      "cfsr": 0,
+      "hfsr": 0,
+      "vtor": 536870912,
+      "rccCfgr": 4106,
+      "usart1Brr": 336,
+      "tim3Ccr": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "cpacr": 15728640,
+      "fpccr": 2147483648
+    }
+  ],
+  "normLSB": [
+    256.09,
+    267.99,
+    265.4,
+    261.98
+  ],
+  "flashWritten": false,
+  "flashVerifiedBeforeAndAfter": true,
+  "flashSha256": "1fd75bb3b2ce68774fae8cbf7ac4ac6f6ad67738ff0ad5008e16d98b84803d42",
+  "logs": "build/goz-f401-bench/20261208T120019Z/full"
+}

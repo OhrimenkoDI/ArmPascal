@@ -98,6 +98,8 @@ def main():
     parser.add_argument('--probe-serial', required=True)
     parser.add_argument('--port', required=True)
     parser.add_argument('--flash-backup', required=True, type=Path)
+    parser.add_argument('--project', type=Path, default=full.goz.SNAPSHOT/'F401.mppar')
+    parser.add_argument('--real32', action='store_true', help='Enable the pinned telemetry Real-width fix')
     args = parser.parse_args()
     if not re.fullmatch(r'[0-9A-Fa-f]{24}', args.probe_serial):
         parser.error('ST-Link serial must contain 24 hexadecimal digits')
@@ -108,9 +110,9 @@ def main():
 
     folder = WORK/datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')/'full'
     folder.mkdir(parents=True)
-    manifest = full.goz.SNAPSHOT/'F401.mppar'
-    image, symbols, result = ram.build(manifest, [], folder/'image', 'release', libraries=full.LIBRARIES,
-                                       fixes=full.FIXES, target_name=full.TARGET.name, code_bytes=CODE_BYTES)
+    fixes = [*full.FIXES, *(['goz-real32'] if args.real32 else [])]
+    image, symbols, result = ram.build(args.project, [], folder/'image', 'release', libraries=full.LIBRARIES,
+                                       fixes=fixes, target_name=full.TARGET.name, code_bytes=CODE_BYTES)
     data = image.read_bytes()
     stack, entry = struct.unpack_from('<II', data)
     assert stack == 0x20010000 and entry & 1 and 0x20000000 < entry < 0x20000000+len(data)
@@ -153,6 +155,8 @@ def main():
               'flashWritten': False, 'flashVerifiedBeforeAndAfter': True, 'flashSha256': ram.sha(backup),
               'logs': folder.relative_to(full.ROOT).as_posix()}
     name = 'goz-f401-full-bench.json' if result['fpu']=='SOFT' else 'goz-f401-fpu-bench.json'
+    if args.real32:
+        name = 'goz-f401-real32-bench.json'
     (full.ROOT/'reports'/name).write_text(json.dumps(report, indent=2)+'\n', encoding='utf-8')
     print(json.dumps({key: value for key, value in report.items() if key != 'project'}, indent=2))
 

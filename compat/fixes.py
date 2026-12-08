@@ -12,7 +12,22 @@ CRC16_AERO_SHA256 = '1a3757677a9c8922f48902a772402be20bb2000e3ecc5d213b5384a6da7
 GOZ_TIMING_SHA256 = '36c49ad9f5ef4394c0c96d9346b078353d27e8e9f9c6c8da1078ab6e8d038e40'
 GOZ_ADXL_SHA256 = '7166edf2d829c73deb238bb94ae5fc0f1295b9d2901b2e0af2df7b3160b3fe85'
 GOZ_MAIN_SHA256 = '992f5f29c8eba802b4eb1a320b168d8b980401cb63c76b92559e83b8e6a06f58'
-FIX_NAMES = ('crc32-bounds','crc16-word-count','goz-systick-reload','goz-adxl-hardware-i2c','goz-uart-startup')
+GOZ_REAL32 = {
+    'ed2d6f475e0e6924c232f9aa69d3befca19818722ffc5dbbf83dfb471b3e5291': (
+        'uADXL345Soft',
+        tuple((f'real(Acc{axis}Sum/cCountFilter)', f'(real(Acc{axis}Sum)/real(cCountFilter))',
+               2 if axis == 'X' else 1) for axis in 'XYZ'),
+    ),
+    '12effd88b3f664492613873558e20b8fe7139a1e395dfb58aa84aad9c8cadc1c': (
+        'uHX711',
+        (
+            ('*2.25e-9', '*real(2.25e-9)', 3),
+            ('*3.07598e-6+0.0295', '*real(3.07598e-6)+real(0.0295)', 1),
+            ('*0.0000151209-0.4288', '*real(0.0000151209)-real(0.4288)', 1),
+        ),
+    ),
+}
+FIX_NAMES = ('crc32-bounds','crc16-word-count','goz-systick-reload','goz-adxl-hardware-i2c','goz-uart-startup','goz-real32')
 
 
 def fixed_width_edit(source, start, end, lines=()):
@@ -63,6 +78,29 @@ def goz_uart_startup_edits(source):
     )
     return [fixed_width_edit(source, source.index(before), source.index(before)+len(before), (after,))
             for before, after in lines]
+
+
+def plan_goz_real32(inputs, source_texts, edits, applied):
+    sources = {}
+    for path, text in zip(inputs, source_texts):
+        raw = path.read_bytes()
+        digest = hashlib.sha256(raw).hexdigest()
+        if digest not in GOZ_REAL32:
+            continue
+        if digest in sources or raw.decode('cp1251') != text:
+            raise ValueError(f'FIX001: Duplicate or changed source for goz-real32: {path}')
+        sources[digest] = path, text
+    for digest, (unit, replacements) in GOZ_REAL32.items():
+        if digest not in sources:
+            raise ValueError(f'FIX001: goz-real32 requires unchanged {unit} source, SHA-256 {digest}')
+        path, text = sources[digest]
+        for original, replacement, expected in replacements:
+            matches = list(re.finditer(re.escape(original), text))
+            if len(matches) != expected:
+                raise ValueError(f'FIX001: Unexpected goz-real32 expression count in {path}')
+            edits.setdefault(path, []).extend((match.start(), match.end(), replacement) for match in matches)
+        applied.append({'id':'goz-real32', 'version':1, 'source':str(path), 'sha256':digest,
+                        'behavior':'Use the binary32 operand and literal widths confirmed in the native telemetry code'})
 
 
 def plan_fixes(inputs, source_texts, requested):
@@ -158,6 +196,8 @@ def plan_fixes(inputs, source_texts, requested):
         applied.append({'id': 'goz-uart-startup', 'version': 1, 'source': str(path), 'sha256': GOZ_MAIN_SHA256,
                         'stage': 'before-preprocess',
                         'behavior': 'Initialize USART1 and DMA2 before the first RecBufToBuffer transmission'})
+    if 'goz-real32' in requested:
+        plan_goz_real32(inputs, source_texts, edits, applied)
     return edits, applied
 
 
