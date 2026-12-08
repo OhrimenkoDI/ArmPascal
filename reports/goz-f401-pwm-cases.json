@@ -1,0 +1,98 @@
+{
+  "status": "passed",
+  "hardwareAccessed": false,
+  "fix": "goz-share-pwm-cases",
+  "sourceSha256": "7ee60261665499ec895f0d067c43bdc1065f4edfd48b767d12770062e9d51380",
+  "profiles": [
+    {
+      "profile": "release",
+      "flashBytes": 22797,
+      "staticRamBytes": 6340,
+      "imageSha256": "0598671e60951be9303174254a043cd79e53c05a1c9452ee34d8fe127a4db5ab",
+      "traceSha256": "589b2d3a81e156365428478da991945d52c1f5fff80a1905ae0c1b462549d950",
+      "initEvents": 279,
+      "matchedTransitions": 196,
+      "pulseInputsPerTransition": 3,
+      "functions": {
+        "TIM3DMAINIT": 696,
+        "SETREGTIMER$LONGWORD": 1116,
+        "SETPWMTIMER$WORD$WORD$WORD$WORD": 548
+      },
+      "clockCases": [
+        "success",
+        "already-active",
+        "pwr-gate",
+        "voltage-write",
+        "flash",
+        "prescalers",
+        "pll-write",
+        "hse",
+        "pll",
+        "voltage-ready",
+        "sysclk"
+      ],
+      "adxlFrames": 2,
+      "packedBaseline": {
+        "flashBytes": 23337,
+        "sha256": "c78b916ceb60755ddc5123a507a978c5519d2a8cceacee71df92e6e78f8845c9",
+        "pwmThumbBytes": 1088,
+        "pwmCheckedWriteSites": 28,
+        "imageDirectCallSites": 856
+      },
+      "statistics": {
+        "pwmThumbBytes": 548,
+        "pwmCheckedWriteSites": 8,
+        "imageDirectCallSites": 836
+      },
+      "dmaInitSites": {
+        "single": 1,
+        "packed": 8
+      }
+    },
+    {
+      "profile": "debug",
+      "flashBytes": 33593,
+      "staticRamBytes": 6340,
+      "imageSha256": "efed30508cceb0138ff7fd8e5a807340c5a27bf657351057e50a252df24f3158",
+      "traceSha256": "589b2d3a81e156365428478da991945d52c1f5fff80a1905ae0c1b462549d950",
+      "initEvents": 279,
+      "matchedTransitions": 196,
+      "pulseInputsPerTransition": 3,
+      "functions": {
+        "TIM3DMAINIT": 968,
+        "SETREGTIMER$LONGWORD": 1136,
+        "SETPWMTIMER$WORD$WORD$WORD$WORD": 812
+      },
+      "clockCases": [
+        "success",
+        "already-active",
+        "pwr-gate",
+        "voltage-write",
+        "flash",
+        "prescalers",
+        "pll-write",
+        "hse",
+        "pll",
+        "voltage-ready",
+        "sysclk"
+      ],
+      "adxlFrames": 2,
+      "packedBaseline": {
+        "flashBytes": 34481,
+        "sha256": "c3324aaee0aaa37051851eb092e9925058a83a087de81ca06ac73e0c4457871d",
+        "pwmThumbBytes": 1700,
+        "pwmCheckedWriteSites": 28,
+        "imageDirectCallSites": 857
+      },
+      "statistics": {
+        "pwmThumbBytes": 812,
+        "pwmCheckedWriteSites": 8,
+        "imageDirectCallSites": 837
+      },
+      "dmaInitSites": {
+        "single": 1,
+        "packed": 8
+      }
+    }
+  ]
+}

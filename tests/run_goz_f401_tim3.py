@@ -100,7 +100,7 @@ def trace_timer(data, symbols):
     return {'init': init_trace, 'cases': cases}
 
 
-def compare_images(baseline, project):
+def compare_images(baseline, project, *, extra_fixes=()):
     oracle = json.loads((ROOT/'reports/goz-f401-real32.json').read_bytes())
     oracle_debug = json.loads((ROOT/'reports/goz-f401-native-debug.json').read_bytes())['runs'][0]
     samples = [([0]*5, [0]*3, [0]*3), ([-8388608, 8388607, -1, -16777216, 16777215],
@@ -114,7 +114,7 @@ def compare_images(baseline, project):
         old = trace_timer(old_image.read_bytes(), old_symbols)
         out = WORK/profile
         build = apc.build(project, [], out, profile, libraries=full.LIBRARIES,
-                          fixes=[*full.FIXES, 'goz-real32'])
+                          fixes=[*full.FIXES, 'goz-real32', *extra_fixes])
         image = Path(build['elf']).with_suffix('.bin')
         symbols = full.symbols_at(image.with_suffix('.symbols.txt'))
         data = image.read_bytes()

@@ -27,9 +27,10 @@ GOZ_REAL32 = {
         ),
     ),
 }
+GOZ_TIM3_PWM_SHA256 = '7ee60261665499ec895f0d067c43bdc1065f4edfd48b767d12770062e9d51380'
 SERVO_FLASH_SHA256 = '6f77554c7dc4201b0e89bcbba9fa52b88d011ef07389c6bdb38bf034010363f2'
 FIX_NAMES = ('crc32-bounds','crc16-word-count','goz-systick-reload','goz-adxl-hardware-i2c',
-             'goz-uart-startup','goz-real32','servo-flash-addresses')
+             'goz-uart-startup','goz-real32','goz-share-pwm-cases','servo-flash-addresses')
 
 
 def fixed_width_edit(source, start, end, lines=()):
@@ -103,6 +104,20 @@ def plan_goz_real32(inputs, source_texts, edits, applied):
             edits.setdefault(path, []).extend((match.start(), match.end(), replacement) for match in matches)
         applied.append({'id':'goz-real32', 'version':1, 'source':str(path), 'sha256':digest,
                         'behavior':'Use the binary32 operand and literal widths confirmed in the native telemetry code'})
+
+
+def goz_share_pwm_cases_edits(source):
+    start = source.index('Procedure SetPWMTimer(varW1,varW2,varW3,varW4:word);')
+    end = source.index('    cReg_MultiShot:begin', start)
+    pwm_cases = list(re.finditer(r'^    (cReg_PWM\d+):begin\r?\n(.*?)^    end;', source[start:end],
+                                 re.MULTILINE | re.DOTALL))
+    expected = [f'cReg_PWM{rate}' for rate in (50, 100, 200, 300, 400, 500)]
+    assert [case[1] for case in pwm_cases] == expected
+    assert len({case[2] for case in pwm_cases}) == 1
+    assert all(not source[start + left.end():start + right.start()].strip()
+               for left, right in zip(pwm_cases, pwm_cases[1:]))
+    return [fixed_width_edit(source, start + case.start(), start + case.end(), (f'    {case[1]},',))
+            for case in pwm_cases[:-1]]
 
 
 def plan_fixes(inputs, source_texts, requested):
@@ -200,6 +215,19 @@ def plan_fixes(inputs, source_texts, requested):
                         'behavior': 'Initialize USART1 and DMA2 before the first RecBufToBuffer transmission'})
     if 'goz-real32' in requested:
         plan_goz_real32(inputs, source_texts, edits, applied)
+    if 'goz-share-pwm-cases' in requested:
+        matches = [(path, source) for path, source in zip(inputs, source_texts)
+                   if hashlib.sha256(path.read_bytes()).hexdigest() == GOZ_TIM3_PWM_SHA256]
+        if len(matches) != 1:
+            raise ValueError('FIX001: goz-share-pwm-cases requires the unchanged GozStend uTim3DMA401 source, SHA-256 '
+                             + GOZ_TIM3_PWM_SHA256)
+        path, source = matches[0]
+        if path.read_bytes().decode('cp1251') != source:
+            raise ValueError('FIX001: Source changed while planning goz-share-pwm-cases')
+        edits[path] = goz_share_pwm_cases_edits(source)
+        applied.append({'id': 'goz-share-pwm-cases', 'version': 1, 'source': str(path),
+                        'sha256': GOZ_TIM3_PWM_SHA256, 'stage': 'before-preprocess',
+                        'behavior': 'Use one shared SetPWMTimer body for the six identical PWM CASE arms'})
     if 'servo-flash-addresses' in requested:
         matches = [(path, source) for path, source in zip(inputs, source_texts)
                    if hashlib.sha256(path.read_bytes()).hexdigest() == SERVO_FLASH_SHA256]
