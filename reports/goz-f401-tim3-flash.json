@@ -1,0 +1,31 @@
+{
+  "status": "passed",
+  "imagePath": "build/goz-f401-tim3/verified/release/MyProject.bin",
+  "imageBytes": 26549,
+  "imageSha256": "79df593f6178dc6c2ce8557b040974d8dbcc0eda6cfb1053decf94376f6c78aa",
+  "loadAddress": 134217728,
+  "sectorsWritten": [
+    0,
+    1
+  ],
+  "preservedStartAddress": 134250496,
+  "flashBeforeSha256": [
+    "1fd75bb3b2ce68774fae8cbf7ac4ac6f6ad67738ff0ad5008e16d98b84803d42",
+    "1fd75bb3b2ce68774fae8cbf7ac4ac6f6ad67738ff0ad5008e16d98b84803d42"
+  ],
+  "flashAfterSha256": [
+    "cc09017b459618696afb0004624744a1d4bce1a647906938062d17e2f32f9c3f",
+    "cc09017b459618696afb0004624744a1d4bce1a647906938062d17e2f32f9c3f"
+  ],
+  "installedBytesMatchBin": true,
+  "rollbackBackup": "build/goz-f401-flash/20261208T105247Z/flash-after-1.bin",
+  "port": "COM8",
+  "baud": 250000,
+  "reply": "24 52 3e 0c 00 00 00 00 00 00 00 00 00 00 00 00 00 0c",
+  "vtor": 134217728,
+  "cfsr": 0,
+  "hfsr": 0,
+  "cpacr": 15728640,
+  "usart1Brr": 336,
+  "logs": "build/goz-f401-flash/20261208T122658Z"
+}

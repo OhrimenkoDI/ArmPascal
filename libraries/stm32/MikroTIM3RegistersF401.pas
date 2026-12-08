@@ -6,6 +6,11 @@ unit MikroTIM3RegistersF401;
 
 interface
 
+var
+  { Numeric absolute references are volatile in the pinned ARM compiler. }
+  APCTIM3Registers: array[0..$40 div 4] of LongWord absolute $40000400;
+  APCTIM3Aliases: array[0..8*$20+12] of LongWord absolute $42008000;
+
 procedure APCTIM3Write(Offset: LongWord; Value: Int64);
 procedure APCTIM3WriteBit(Offset, BitIndex, Value: LongWord);
 procedure APCTIM3WriteScaledCompare(Offset, Operand: LongWord; Factor: Single);

@@ -25,17 +25,17 @@ NAME = 'TIM3RegisterProbe'
 BASE = 0x40000400
 RCC = 0x40023840
 INPUTS = (0, 1, 2, 3, 10, 17, 127, 375, 625, 1999, 2000, 6000)
-WHOLE = [(0, 0), (4, 0), (0x0C, 0), (0x18, 0x6868), (0x1C, 0x6868), (0x20, 0),
+WHOLE = [(0, 0), (0, 0), (4, 0), (0x0C, 0), (0x18, 0x6868), (0x1C, 0x6868), (0x20, 0),
          (0x24, 0), (0x28, 27), (0x2C, 59999), (0x34, 65535), (0x38, 0), (0x3C, 0), (0x40, 0)]
-BITS = [(0, 0, 0), (0, 1, 0), (0, 2, 1), (0, 4, 0), (0, 7, 1), (4, 3, 1),
+BITS = [(0, 0, 0), (0, 0, 0), (0, 1, 0), (0, 2, 1), (0, 4, 0), (0, 7, 1), (4, 3, 1),
         *((0x0C, bit, 1) for bit in (1, 2, 3, 4, 9, 10, 11, 12)),
         *((0x20, bit, 1) for bit in (0, 4, 8, 12)), (0x14, 0, 1), (0, 0, 1), (0, 0, 0)]
 BODY = '''RCC_APB1ENR.TIM3EN := 1;
-TIM3_CR1 := 0; TIM3_CR2 := 0; TIM3_DIER := 0;
+TIM3_CR1 := 0; TIM3_CR1 := 0; TIM3_CR2 := 0; TIM3_DIER := 0;
 TIM3_CCMR1_Output := %0110100001101000; TIM3_CCMR2_Output := 0x6868; TIM3_CCER := 0;
 TIM3_CNT := 0; TIM3_PSC := 28-1; TIM3_ARR := 20000*3-1;
 TIM3_CCR1 := 0xFFFF; TIM3_CCR2 := 0; TIM3_CCR3 := 0; TIM3_CCR4 := 0;
-CEN_TIM3_CR1_bit := 0; UDIS_TIM3_CR1_bit := 0; URS_TIM3_CR1_bit := 1;
+CEN_TIM3_CR1_bit := 0; CEN_TIM3_CR1_bit := 0; UDIS_TIM3_CR1_bit := 0; URS_TIM3_CR1_bit := 1;
 DIR_TIM3_CR1_bit := 0; ARPE_TIM3_CR1_bit := 1; CCDS_TIM3_CR2_bit := 1;
 CC1IE_TIM3_DIER_bit := 1; CC2IE_TIM3_DIER_bit := 1; CC3IE_TIM3_DIER_bit := 1; CC4IE_TIM3_DIER_bit := 1;
 CC1DE_TIM3_DIER_bit := 1; CC2DE_TIM3_DIER_bit := 1; CC3DE_TIM3_DIER_bit := 1; CC4DE_TIM3_DIER_bit := 1;
@@ -143,6 +143,7 @@ def arm_check(report, source):
 def negative(report):
     for name, body in [('reserved-bits', 'TIM3_CR1:=$8000;'), ('unsupported-read', 'X:=TIM3_PSC;'),
                        ('zero-event', 'UG_TIM3_EGR_bit:=0;'), ('wrong-dma-stream', 'DMA1_S2PAR:=@TIM3_CCR1;'),
+                       ('direct-alias', 'MikroTIM3RegistersF401.APCTIM3Aliases[0]:=1;'),
                        ('float-counter', 'TIM3_PSC:=X*3.528;')]:
         path = config.write(WORK/'negative'/f'{name}.mpas', f'program Negative;var X,DMA1_S2PAR:DWord;begin {body} end.\n')
         try:
@@ -152,7 +153,8 @@ def negative(report):
             report['negative'].append({'case': name, 'diagnostic': str(exc)})
         else:
             raise AssertionError(name)
-    for name, body in [('overflow', 'X:=65536; TIM3_PSC:=X;'), ('signed-underflow', 'X:=0; TIM3_ARR:=X-1;'),
+    for name, body in [('overflow', 'X:=65536; TIM3_PSC:=X;'), ('literal-overflow', 'TIM3_PSC:=65535+1;'),
+                       ('signed-underflow', 'X:=0; TIM3_ARR:=X-1;'),
                        ('scaled-overflow', 'X:=65535; TIM3_CCR1:=X*3.528;')]:
         path = config.write(WORK/'negative'/f'{name}.mpas', f'''program {NAME};
 var X: DWord; Results: array[0..1] of DWord;

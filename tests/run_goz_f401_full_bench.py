@@ -40,11 +40,11 @@ def exchange(port, attempts=4):
     raise RuntimeError(f'No valid read-only reply from {port.port}: {observed.hex(" ")}')
 
 
-def openocd(folder, label, sn, commands):
+def openocd(folder, label, sn, commands, *, work_area=0):
     config = folder/(label+'.cfg')
     config.write_text('\n'.join([
         'gdb_port disabled', 'tcl_port disabled', 'telnet_port disabled',
-        'set WORKAREASIZE 0', 'source [find interface/stlink-dap.cfg]',
+        f'set WORKAREASIZE {work_area:#x}', 'source [find interface/stlink-dap.cfg]',
         'transport select dapdirect_swd', 'adapter serial '+sn,
         'source [find target/stm32f4x.cfg]', 'adapter speed 1000',
         'reset_config none', 'cortex_m reset_config sysresetreq', 'init', 'halt',
@@ -61,7 +61,7 @@ def openocd(folder, label, sn, commands):
     return log
 
 
-def snapshot(folder, sn, symbols, index, verify=None, *, fpu='SOFT'):
+def snapshot(folder, sn, symbols, index, flash_dump=None, *, fpu='SOFT'):
     axes = [symbols[f'U_$UADXL345SOFT_$$_ACC{axis}'] for axis in ('X', 'Y', 'Z', 'VIB')]
     raw_axes = ' '.join(f'[mrh {address:#x}]' for address in axes)
     capture = [
@@ -74,7 +74,7 @@ def snapshot(folder, sn, symbols, index, verify=None, *, fpu='SOFT'):
         'echo [format "APC_CCR %d %d %d %d" [mrw 0x40000434] [mrw 0x40000438] '
         '[mrw 0x4000043C] [mrw 0x40000440]]',
     ]
-    log = openocd(folder, f'sample-{index}', sn, [*capture, *([verify] if verify else []), 'resume'])
+    log = openocd(folder, f'sample-{index}', sn, [*capture, *([flash_dump] if flash_dump else []), 'resume'])
     match = re.search(r'APC_AXES ([0-9a-f]{4}(?: [0-9a-f]{4}){3})', log, re.I)
     state = re.search(r'APC_STATE ([0-9a-f]{8}(?: [0-9a-f]{8}){4})', log, re.I)
     pwm = re.search(r'APC_CCR (\d+(?: \d+){3})', log)
@@ -93,6 +93,10 @@ def snapshot(folder, sn, symbols, index, verify=None, *, fpu='SOFT'):
             'rccCfgr': cfgr, 'usart1Brr': brr, 'tim3Ccr': [0]*4, 'cpacr': cpacr, 'fpccr': fpccr}
 
 
+def dump_memory(path, address, size):
+    return f'dump_image {ram.tcl_path(path)} {address:#x} {size:#x}'
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--probe-serial', required=True)
@@ -100,13 +104,14 @@ def main():
     parser.add_argument('--flash-backup', required=True, type=Path)
     parser.add_argument('--project', type=Path, default=full.goz.SNAPSHOT/'F401.mppar')
     parser.add_argument('--real32', action='store_true', help='Enable the pinned telemetry Real-width fix')
+    parser.add_argument('--report', type=Path, help='Write a separate result for this probe')
     args = parser.parse_args()
     if not re.fullmatch(r'[0-9A-Fa-f]{24}', args.probe_serial):
         parser.error('ST-Link serial must contain 24 hexadecimal digits')
     backup = args.flash_backup.resolve(strict=True)
     if not backup.is_relative_to(full.ROOT/'build') or backup.stat().st_size != 0x40000:
         parser.error('Flash backup must be a complete 256 KiB local dump under build/')
-    verify = 'verify_image '+ram.tcl_path(backup)+f' {FLASH_BASE:#x} bin'
+    expected_flash = backup.read_bytes()
 
     folder = WORK/datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')/'full'
     folder.mkdir(parents=True)
@@ -119,16 +124,25 @@ def main():
     assert 404 < len(data) < CODE_BYTES and symbols['_bss_end'] <= 0x2000FC00
     project = result['legacyProject']
     assert len(project['sources']) == 10 and project['excludedUnits'] == []
+    before, after = folder/'flash-before.bin', folder/'flash-after.bin'
+    loaded = folder/'sram-loaded.bin'
     with serial.Serial(port=None, baudrate=BAUD, timeout=0.25, write_timeout=0.25) as port:
         port.port = args.port
         port.dtr = port.rts = False
         port.open()
         reference_before = exchange(port)
         try:
+            openocd(folder, 'flash-before', args.probe_serial,
+                    [dump_memory(before, FLASH_BASE, len(expected_flash)), 'resume'])
+            if before.read_bytes() != expected_flash:
+                raise RuntimeError(f'Flash differs from the provided backup. See {before}')
+            openocd(folder, 'load', args.probe_serial, [
+                'reset halt', 'load_image '+ram.tcl_path(image)+' 0x20000000 bin',
+                dump_memory(loaded, 0x20000000, len(data)),
+            ])
+            if loaded.read_bytes() != data:
+                raise RuntimeError(f'SRAM readback differs from the compiled image. See {loaded}')
             openocd(folder, 'start', args.probe_serial, [
-                verify, 'reset halt',
-                'load_image '+ram.tcl_path(image)+' 0x20000000 bin',
-                'verify_image '+ram.tcl_path(image)+' 0x20000000 bin',
                 'reg msp 0x20010000', 'reg psp 0x2000f000', 'reg control 0',
                 'reg xpsr 0x01000000', 'reg primask 1', 'reg basepri 0', 'reg faultmask 0',
                 f'resume {entry&~1:#x}',
@@ -136,8 +150,10 @@ def main():
             samples = []
             for index in range(4):
                 time.sleep(0.1)
-                samples.append(snapshot(folder, args.probe_serial, symbols, index,
-                                        verify if index == 3 else None, fpu=result['fpu']))
+                final_dump = dump_memory(after, FLASH_BASE, len(expected_flash)) if index == 3 else None
+                samples.append(snapshot(folder, args.probe_serial, symbols, index, final_dump, fpu=result['fpu']))
+            if after.read_bytes() != expected_flash:
+                raise RuntimeError(f'Flash readback changed during the SRAM run. See {after}')
             response = exchange(port)
         finally:
             with patch.object(cube, 'SERIAL', args.probe_serial):
@@ -153,11 +169,13 @@ def main():
               'project': project, 'loadAddress': 0x20000000, 'memoryMode': 'SRAM link and execution',
               'imageSha256': ram.sha(image), 'imageBytes': len(data), 'samples': samples, 'normLSB': norms,
               'flashWritten': False, 'flashVerifiedBeforeAndAfter': True, 'flashSha256': ram.sha(backup),
+              'sramVerifiedBeforeExecution': True,
               'logs': folder.relative_to(full.ROOT).as_posix()}
     name = 'goz-f401-full-bench.json' if result['fpu']=='SOFT' else 'goz-f401-fpu-bench.json'
     if args.real32:
         name = 'goz-f401-real32-bench.json'
-    (full.ROOT/'reports'/name).write_text(json.dumps(report, indent=2)+'\n', encoding='utf-8')
+    path = args.report or full.ROOT/'reports'/name
+    path.write_text(json.dumps(report, indent=2)+'\n', encoding='utf-8')
     print(json.dumps({key: value for key, value in report.items() if key != 'project'}, indent=2))
 
 

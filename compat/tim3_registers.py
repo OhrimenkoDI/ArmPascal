@@ -14,9 +14,35 @@ for n in range(1, 5):
     FIELDS[f'cc{n}de_tim3_dier_bit'] = (0x0C, 8+n)
     FIELDS[f'cc{n}e_tim3_ccer_bit'] = (0x20, 4*(n-1))
 PAR = dict(zip(COMPARE, ('dma1_s4par', 'dma1_s5par', 'dma1_s7par', 'dma1_s2par')))
-HELPERS = {'apctim3write', 'apctim3writebit', 'apctim3writescaledcompare', 'apctim3compareaddress'}
+HELPERS = {'apctim3write', 'apctim3writebit', 'apctim3writescaledcompare', 'apctim3compareaddress',
+           'apctim3registers', 'apctim3aliases'}
 OWNED = set(CONFIG) | set(DATA) | set(FIELDS) | HELPERS
 END_STATEMENT = {';', 'end', 'else', 'until'}
+RUNTIME = 'MikroTIM3RegistersF401'
+
+
+def small_constant(rhs):
+    """Fold only the admitted integer expression when it is safe for a 16-bit register."""
+    if any(token.kind == 'id' for token in rhs[::2]):
+        return None
+    literals = []
+    for token in rhs[::2]:
+        value = token.text.lower()
+        number = int(value[1:], 16) if value.startswith('$') else int(value, 16 if value.startswith('0x') else 10)
+        if number > 0xFFFF:
+            return None
+        literals.append(number)
+    total, term = 0, literals[0]
+    for operator, number in zip(rhs[1::2], literals[1:]):
+        if operator.text == '*':
+            term *= number
+        else:
+            total += term
+            term = number if operator.text == '+' else -number
+        if not (-0xFFFF <= total <= 0xFFFF and -0xFFFF <= term <= 0xFFFF):
+            return None
+    total += term
+    return total if 0 <= total <= 0xFFFF else None
 
 
 def lower_tim3_registers(tokens, path, libraries, handled=()):
@@ -51,7 +77,10 @@ def lower_tim3_registers(tokens, path, libraries, handled=()):
             register, bit = FIELDS[name]
             if len(rhs) != 1 or rhs[0].text not in ('0', '1') or (register == 0x14 and rhs[0].text != '1'):
                 fail('Expected a literal 0 or 1 for a TIM3 bit, or 1 for the EGR update event')
-            code = f'APCTIM3WriteBit({register}, {bit}, {rhs[0].text})'
+            if register == 0x14:
+                code = f'{RUNTIME}.APCTIM3Registers[{register//4}] := 1'
+            else:
+                code = f'{RUNTIME}.APCTIM3Aliases[{8*register+bit}] := {rhs[0].text}'
         elif name in CONFIG:
             register, expected = CONFIG[name]
             value = ''.join(keys[start:end]).replace('$', '0x').replace('%', '0b')
@@ -62,7 +91,7 @@ def lower_tim3_registers(tokens, path, libraries, handled=()):
                 literal = None
             if len(rhs) != count or literal != expected:
                 fail(f'TIM3 control write requires the supported literal {expected}')
-            code = f'APCTIM3Write({register}, {expected})'
+            code = f'{RUNTIME}.APCTIM3Registers[{register//4}] := {expected}'
         else:
             scale = len(rhs) == 3 and rhs[0].kind == 'id' and rhs[1].text == '*' and rhs[2].kind == 'real_number'
             if scale and name in COMPARE:
@@ -73,9 +102,13 @@ def lower_tim3_registers(tokens, path, libraries, handled=()):
                 operators_ok = all(token.text in ('*', '+', '-') for token in rhs[1::2])
                 if len(rhs) % 2 == 0 or not operands_ok or not operators_ok:
                     fail('Expected a scalar integer expression or a single-precision compare product')
-                edits.extend([(tokens[i].start, tokens[i].end, f'APCTIM3Write({DATA[name]},'),
-                              (tokens[i+1].start, tokens[i+1].end, ''), (rhs[-1].end, rhs[-1].end, ')')])
-                continue
+                constant = small_constant(rhs)
+                register = DATA[name]
+                if constant is None:
+                    edits.extend([(tokens[i].start, tokens[i].end, f'APCTIM3Write({register},'),
+                                  (tokens[i+1].start, tokens[i+1].end, ''), (rhs[-1].end, rhs[-1].end, ')')])
+                    continue
+                code = f'{RUNTIME}.APCTIM3Registers[{register//4}] := {constant}'
         edits.append((tokens[i].start, tokens[i].end, code))
         edits.extend((token.start, token.end, '') for token in tokens[i+1:end])
     return edits

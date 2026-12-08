@@ -1,0 +1,164 @@
+{
+  "status": "passed",
+  "hardwareAccessed": false,
+  "images": [
+    {
+      "profile": "release",
+      "beforeFlashBytes": 27617,
+      "flashBytes": 26549,
+      "staticRamBytes": 6740,
+      "imageSha256": "79df593f6178dc6c2ce8557b040974d8dbcc0eda6cfb1053decf94376f6c78aa",
+      "traceSha256": "589b2d3a81e156365428478da991945d52c1f5fff80a1905ae0c1b462549d950",
+      "initEvents": 279,
+      "matchedTransitions": 196,
+      "pulseInputsPerTransition": 3,
+      "functions": {
+        "TIM3DMAINIT": 1048,
+        "SETREGTIMER$LONGWORD": 1116,
+        "SETPWMTIMER$WORD$WORD$WORD$WORD": 1088
+      },
+      "clockCases": [
+        "success",
+        "already-active",
+        "pwr-gate",
+        "voltage-write",
+        "flash",
+        "prescalers",
+        "pll-write",
+        "hse",
+        "pll",
+        "voltage-ready",
+        "sysclk"
+      ],
+      "adxlFrames": 2
+    },
+    {
+      "profile": "debug",
+      "beforeFlashBytes": 39241,
+      "flashBytes": 37861,
+      "staticRamBytes": 6740,
+      "imageSha256": "625ebbfedf90b705cb5b5b2ad0c54045a792ae651d31c0ec786a409b4be0ba93",
+      "traceSha256": "589b2d3a81e156365428478da991945d52c1f5fff80a1905ae0c1b462549d950",
+      "initEvents": 279,
+      "matchedTransitions": 196,
+      "pulseInputsPerTransition": 3,
+      "functions": {
+        "TIM3DMAINIT": 1628,
+        "SETREGTIMER$LONGWORD": 1136,
+        "SETPWMTIMER$WORD$WORD$WORD$WORD": 1700
+      },
+      "clockCases": [
+        "success",
+        "already-active",
+        "pwr-gate",
+        "voltage-write",
+        "flash",
+        "prescalers",
+        "pll-write",
+        "hse",
+        "pll",
+        "voltage-ready",
+        "sysclk"
+      ],
+      "adxlFrames": 2
+    }
+  ],
+  "registerProbeImages": 6,
+  "registerProbeChecks": [
+    {
+      "case": "reserved-bits",
+      "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\tim3-registers\\negative\\reserved-bits.mpas(1,47) Error: MP035: TIM3 control write requires the supported literal 0"
+    },
+    {
+      "case": "unsupported-read",
+      "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\tim3-registers\\negative\\unsupported-read.mpas(1,50) Error: MP035: Expected a direct supported TIM3 write or matching DMA1 PAR assignment"
+    },
+    {
+      "case": "zero-event",
+      "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\tim3-registers\\negative\\zero-event.mpas(1,47) Error: MP035: Expected a literal 0 or 1 for a TIM3 bit, or 1 for the EGR update event"
+    },
+    {
+      "case": "wrong-dma-stream",
+      "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\tim3-registers\\negative\\wrong-dma-stream.mpas(1,60) Error: MP035: Expected a direct supported TIM3 write or matching DMA1 PAR assignment"
+    },
+    {
+      "case": "direct-alias",
+      "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\tim3-registers\\negative\\direct-alias.mpas(1,70) Error: MP035: Expected a direct supported TIM3 write or matching DMA1 PAR assignment"
+    },
+    {
+      "case": "float-counter",
+      "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\tim3-registers\\negative\\float-counter.mpas(1,47) Error: MP035: Expected a scalar integer expression or a single-precision compare product"
+    },
+    {
+      "case": "overflow",
+      "profile": "debug",
+      "imageSha256": "9f7917d113a345c76283b4ca86fd9c7ec2ba18c8b0eb41f7d77518d6b8c120ea",
+      "haltBeforeMMIO": true
+    },
+    {
+      "case": "overflow",
+      "profile": "release",
+      "imageSha256": "ce2eb501c80576c1cc94f2a35c4f5dfdb3876f9135c87d798fc7a1a871ef4072",
+      "haltBeforeMMIO": true
+    },
+    {
+      "case": "literal-overflow",
+      "profile": "debug",
+      "imageSha256": "a304c3caf715bbd588efb9e38ba9584d3945cdb9a72ce8968d699a7dc3d54cad",
+      "haltBeforeMMIO": true
+    },
+    {
+      "case": "literal-overflow",
+      "profile": "release",
+      "imageSha256": "482e10ec50d3bf7dafb24ce9805e1a2b93a51c523bad9e2d2e2120c082483bf0",
+      "haltBeforeMMIO": true
+    },
+    {
+      "case": "signed-underflow",
+      "profile": "debug",
+      "imageSha256": "b2379704761e5b4313464cda61b6a7f62f674cbac22e0497416b35188e6b4c35",
+      "haltBeforeMMIO": true
+    },
+    {
+      "case": "signed-underflow",
+      "profile": "release",
+      "imageSha256": "29a9f0849e0ac7d8671403835a40607490fa6f4be857bd89aecec7889f8502e9",
+      "haltBeforeMMIO": true
+    },
+    {
+      "case": "scaled-overflow",
+      "profile": "debug",
+      "imageSha256": "1fae24d390d487b5c9fa04ae7aa3827ab8bca34bb2efb13283d51b2447fc7d60",
+      "haltBeforeMMIO": true
+    },
+    {
+      "case": "scaled-overflow",
+      "profile": "release",
+      "imageSha256": "c9db3bd817f1d05e41cac41fe0c3e70caed267d5527854e2db92729c2069c122",
+      "haltBeforeMMIO": true
+    }
+  ],
+  "dmaProbeScenarios": 72,
+  "dmaFrontendRejections": [
+    {
+      "case": "partial-group",
+      "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\dma1-start\\negative\\partial-group.mpas(4,61) Error: MP038: Expected one complete TIM3 DMA1 start group with four statically bound Word buffers of equal transfer count"
+    },
+    {
+      "case": "missing-counter-start",
+      "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\dma1-start\\negative\\missing-counter-start.mpas(4,40) Error: MP038: Expected one complete TIM3 DMA1 start group with four statically bound Word buffers of equal transfer count"
+    },
+    {
+      "case": "missing-buffers",
+      "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\dma1-start\\negative\\missing-buffers.mpas(1,144) Error: MP038: Expected one complete TIM3 DMA1 start group with four statically bound Word buffers of equal transfer count"
+    },
+    {
+      "case": "different-counts",
+      "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\dma1-start\\negative\\different-counts.mpas(4,61) Error: MP038: Expected one complete TIM3 DMA1 start group with four statically bound Word buffers of equal transfer count"
+    },
+    {
+      "case": "reordered-streams",
+      "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\dma1-start\\negative\\reordered-streams.mpas(4,61) Error: MP038: Expected one complete TIM3 DMA1 start group with four statically bound Word buffers of equal transfer count"
+    }
+  ]
+}
