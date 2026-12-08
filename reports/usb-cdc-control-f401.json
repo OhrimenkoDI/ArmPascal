@@ -1,0 +1,84 @@
+{
+  "status": "passed",
+  "scope": "pure CDC ACM control operations, no USB MMIO",
+  "probeSerial": "37FF71064E573436A69C1B43",
+  "originalFlashSha256": "fec24d0be3250bd4fe2ab9395f4043d4ff108883c1dd0a4af783c1a71782ff96",
+  "flashUnchanged": true,
+  "images": [
+    {
+      "profile": "release",
+      "actual": [
+        0,
+        194,
+        1,
+        0,
+        0,
+        0,
+        8,
+        0,
+        225,
+        0,
+        0,
+        2,
+        4,
+        16,
+        3,
+        75,
+        0
+      ],
+      "hardware": {
+        "probeSerial": "37FF71064E573436A69C1B43",
+        "loadAddress": 536870912,
+        "entry": 536874321,
+        "imageSha256": "40709af28cbe30d47ebacf249499924bdfd41025c58d89793b4f020d2fa964e5",
+        "resultSha256": "a13fe1caee3aeaf949a0096e2954b9872bc93f927f2d62914160cb738832cc42",
+        "openocdSha256": "1bd69b7a3fd93da15ae4de96a91eea8ff9b125dfd67fa8ed0e512c47cf3167fb",
+        "logSha256": "6f91a6d907d756a2fc7b447159aa985d1d7d20c53c8c1834e8d842e2da0f9e09",
+        "scriptSha256": "988e86c6cb6551cc5664292837b14bd518f76aee042344ca6cdd7babbe069977",
+        "resultReadbackCrossToolMatched": true,
+        "runMode": "RAM-only load, software reset/halt, 100 ms run, halted for readout",
+        "flashWritten": false,
+        "hardwareTested": true
+      }
+    },
+    {
+      "profile": "debug",
+      "actual": [
+        0,
+        194,
+        1,
+        0,
+        0,
+        0,
+        8,
+        0,
+        225,
+        0,
+        0,
+        2,
+        4,
+        16,
+        3,
+        75,
+        0
+      ],
+      "hardware": {
+        "probeSerial": "37FF71064E573436A69C1B43",
+        "loadAddress": 536870912,
+        "entry": 536875453,
+        "imageSha256": "0d95346c925e082a64f3d475b89cdcf1c58c12e76539f4f99c84d0c4c6bd2981",
+        "resultSha256": "a13fe1caee3aeaf949a0096e2954b9872bc93f927f2d62914160cb738832cc42",
+        "openocdSha256": "1bd69b7a3fd93da15ae4de96a91eea8ff9b125dfd67fa8ed0e512c47cf3167fb",
+        "logSha256": "4115d227cf06ff3457874281061164c570271fa6f5cfccf63317f41619c9f1ec",
+        "scriptSha256": "98a045668001acda8376c019b954952545a2f050eb3d5df509cccf5dd24e49b1",
+        "resultReadbackCrossToolMatched": true,
+        "runMode": "RAM-only load, software reset/halt, 100 ms run, halted for readout",
+        "flashWritten": false,
+        "hardwareTested": true
+      }
+    }
+  ],
+  "referenceServoPortAfterReset": "COM20",
+  "referenceReply": "servo 1000..2000 | servo get | servo off\r\n",
+  "logs": "build/usb-cdc-control/hardware/20261208T161313Z"
+}

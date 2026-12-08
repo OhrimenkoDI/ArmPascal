@@ -10,10 +10,10 @@
 - Полный GozStend для STM32F401RC собирается в Debug и Release. Текущий Release
   занимает 23 337 байт. Предыдущий образ проверен из Flash, текущий образ прошёл
   моделирование TIM3/DMA и телеметрии. [Замеры](reports/GOZ_F401_DMA_PACKING_2026-12-08.md)
-- Штатный ServoEEPROM проходит двусторонний CDC-обмен на COM20. В ARM Pascal готов
-  приём управляющих OUT-пакетов через EP0. Для полной собственной сборки остаются
-  запросы и конечные точки CDC, драйвер OTG FS и поддержка барьеров в `uFlash`.
-  [Стенд](reports/SERVO_EEPROM_USB_BENCH_2026-12-08.md) · [EP0 OUT](reports/USB_EP0_WRITE_2026-12-08.md)
+- Штатный ServoEEPROM проходит двусторонний CDC-обмен на COM20. В ARM Pascal
+  проверены управляющие OUT-пакеты EP0, настройка порта и DTR/RTS. Для полной
+  сборки остаются маршрутизация SETUP, конечные точки CDC, драйвер OTG FS и
+  поддержка барьеров в `uFlash`. [Стенд](reports/SERVO_EEPROM_USB_BENCH_2026-12-08.md) · [Запросы CDC](reports/USB_CDC_CONTROL_2026-12-08.md)
 
 - [Что осталось для F401](docs/F401_NEXT_STEPS.md).
 - [Технические дефекты и пробелы](docs/COMPILER_ISSUES.md),

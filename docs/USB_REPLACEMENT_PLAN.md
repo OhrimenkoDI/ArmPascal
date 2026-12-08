@@ -71,9 +71,10 @@ ArmUSBDeviceState.12ARM-образов/16680 значений, физическ�
 См.[USB_SETUP.md](USB_SETUP.md). Вычислительная модель control-read/no-data EP0
 теперь проверена отдельно: [USB_EP0.md](USB_EP0.md). Проверен и ограниченный
 выбор дескрипторов из неизменённых Servo/H743 unit: [USB_DESCRIPTORS.md](USB_DESCRIPTORS.md).
-Транспортное состояние EP0 для control-write проверено отдельно. Следующий шаг —
-принять и проверить полезную нагрузку `SET_LINE_CODING`, связать обработку запроса
-с CDC и стандартным диспетчером. [Проверка EP0 OUT](../reports/USB_EP0_WRITE_2026-12-08.md)
+Транспортное состояние EP0 для control-write проверено. `ArmUSBCDCControl`
+обрабатывает `SET_LINE_CODING`, `GET_LINE_CODING` и состояние DTR/RTS. Следующий
+шаг — объединить маршрутизацию стандартных и классовых SETUP через один EP0.
+[Проверка запросов CDC](../reports/USB_CDC_CONTROL_2026-12-08.md)
 
 ## Реализация по проверяемым этапам
 
@@ -104,5 +105,5 @@ CDC. Для собственного образа сначала нужны ук
 [USB_DESCRIPTOR_TRANSFER.md](USB_DESCRIPTOR_TRANSFER.md). Собственный диспетчер
 GET_STATUS/SET_ADDRESS/GET_CONFIGURATION/SET_CONFIGURATION также проверен:
 [USB_STANDARD_CONTROL.md](USB_STANDARD_CONTROL.md). Подтверждение операции класса
-пока подаётся явно. Следующие пункты — полезная нагрузка запросов CDC, обмен
-данными через конечные точки и аппаратный слой.
+пока подаётся явно. Следующие пункты — единая маршрутизация SETUP, обмен через
+конечные точки CDC и аппаратный слой.

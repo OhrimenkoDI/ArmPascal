@@ -1,0 +1,116 @@
+{
+  "status": "passed",
+  "hardwareAccessed": false,
+  "images": [
+    {
+      "target": "STM32G030F6",
+      "profile": "release",
+      "imageSha256": "0c97fb463c2aa5ffe2803ac7bfbf37bd13778c3eb3640469aca9bc0ac8b5fc0c",
+      "valuesChecked": 17,
+      "codingCombinations": 75
+    },
+    {
+      "target": "STM32G030F6",
+      "profile": "debug",
+      "imageSha256": "762a0ecc3c4fc734644064d199471a9e1fbef53c247ab618259635b3a6a13e91",
+      "valuesChecked": 17,
+      "codingCombinations": 75
+    },
+    {
+      "target": "STM32F401CC",
+      "profile": "release",
+      "imageSha256": "b029d7b4f398f5b8d41cbfa3557a23022f8d3c44220a08de0fe06f4ffb837590",
+      "valuesChecked": 17,
+      "codingCombinations": 75
+    },
+    {
+      "target": "STM32F401CC",
+      "profile": "debug",
+      "imageSha256": "bb25675675a65a4705fa6fb17e9fa0509f7f30fde884f03a850b349e6505863b",
+      "valuesChecked": 17,
+      "codingCombinations": 75
+    },
+    {
+      "target": "STM32F401RC",
+      "profile": "release",
+      "imageSha256": "b029d7b4f398f5b8d41cbfa3557a23022f8d3c44220a08de0fe06f4ffb837590",
+      "valuesChecked": 17,
+      "codingCombinations": 75
+    },
+    {
+      "target": "STM32F401RC",
+      "profile": "debug",
+      "imageSha256": "bb25675675a65a4705fa6fb17e9fa0509f7f30fde884f03a850b349e6505863b",
+      "valuesChecked": 17,
+      "codingCombinations": 75
+    },
+    {
+      "target": "STM32F401RE",
+      "profile": "release",
+      "imageSha256": "b286ce9c24eb9b2fe1fd51828034c7c4dfb3aae03733ba6cbdbbf07284c07e91",
+      "valuesChecked": 17,
+      "codingCombinations": 75
+    },
+    {
+      "target": "STM32F401RE",
+      "profile": "debug",
+      "imageSha256": "1c1a700a796fc5d530c9dbbaad35adbd7dab2154166de68f4f1bf64ad5782d79",
+      "valuesChecked": 17,
+      "codingCombinations": 75
+    },
+    {
+      "target": "STM32F767ZI",
+      "profile": "release",
+      "imageSha256": "8519dcbbb24060ab6280cf9d6a91c7a4d4ede98ac7710ded2be916a27aff95b4",
+      "valuesChecked": 17,
+      "codingCombinations": 75
+    },
+    {
+      "target": "STM32F767ZI",
+      "profile": "debug",
+      "imageSha256": "3b77b84f927eedc313fef4142863a8bf8eb09df450f8b41a1ca0ef0771c35ad5",
+      "valuesChecked": 17,
+      "codingCombinations": 75
+    },
+    {
+      "target": "STM32H743VI",
+      "profile": "release",
+      "imageSha256": "98350a89a50435707a6f1d0bbf3fcb52082a8fccb135447f0a7c9bb99fd65837",
+      "valuesChecked": 17,
+      "codingCombinations": 75
+    },
+    {
+      "target": "STM32H743VI",
+      "profile": "debug",
+      "imageSha256": "22145441c388c746ce1a6afee9249a78f51be579df24f742aa4c4cfad65b805f",
+      "valuesChecked": 17,
+      "codingCombinations": 75
+    }
+  ],
+  "expected": [
+    0,
+    194,
+    1,
+    0,
+    0,
+    0,
+    8,
+    0,
+    225,
+    0,
+    0,
+    2,
+    4,
+    16,
+    3,
+    75,
+    0
+  ],
+  "sourceHashes": {
+    "build\\usb-cdc-control\\inputs\\USBCDCControlProbe.mpas": "00eec2239879d6f684f2f858249586360020793876d6506ada3c835461efd935",
+    "libraries\\usb\\ArmUSBDeviceState.mpas": "8251147fad1e9f7ff80556fc2a2160a2b221df7613e85558174fe78d29edd961",
+    "libraries\\usb\\ArmUSBSetup.mpas": "4fa407d74b711aec797c7c11fff08d28561ed6d1e2296714165dc9dabb229def",
+    "libraries\\usb\\ArmUSBEP0.mpas": "eb1abdd855fc70daaff966054c673c7b94bd5af9d8f140c5799e67bbbcc07ca2",
+    "libraries\\usb\\ArmUSBCDCControl.mpas": "84508b65d29afeeb409b7f9cdf42d2ac291ef200af3a32017a9686ec1bd4bf5a"
+  }
+}

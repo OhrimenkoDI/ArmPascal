@@ -1,0 +1,164 @@
+unit ArmUSBCDCControl;
+
+uses ArmUSBDeviceState, ArmUSBSetup, ArmUSBEP0;
+
+{ CDC ACM class requests for one communication interface. The device
+  dispatcher shares Flow with standard requests and serializes all events. }
+const
+  USB_CDC_SET_LINE_CODING = $20;
+  USB_CDC_GET_LINE_CODING = $21;
+  USB_CDC_SET_CONTROL_LINE_STATE = $22;
+  USB_CDC_DTR = 1;
+  USB_CDC_RTS = 2;
+
+type TUSBCDCLineCoding = array[0..6] of byte;
+type TUSBCDCControl = record
+  LineCoding, PendingCoding : TUSBCDCLineCoding;
+  LineState, PendingLineState : word;
+  Request : byte;
+  Generation : dword;
+end;
+
+procedure USBCDCControlReset(var Control : TUSBCDCControl);
+procedure USBCDCControlCancel(var Control : TUSBCDCControl);
+function USBCDCControlSetup(var Control : TUSBCDCControl; var Flow : TUSBEP0Flow;
+  State : TUSBDeviceState; Setup : TUSBSetupPacket; InterfaceNumber : byte;
+  MaxPacket : word) : boolean;
+function USBCDCControlReceive(var Control : TUSBCDCControl; var Flow : TUSBEP0Flow;
+  Packet : TUSBEP0Packet; var Payload : TUSBCDCLineCoding) : boolean;
+function USBCDCControlNextIN(var Control : TUSBCDCControl; var Flow : TUSBEP0Flow;
+  var Payload : TUSBCDCLineCoding; var Packet : TUSBEP0Packet) : boolean;
+function USBCDCControlAckIN(var Control : TUSBCDCControl; var Flow : TUSBEP0Flow;
+  Packet : TUSBEP0Packet) : boolean;
+function USBCDCControlStatusOUT(var Control : TUSBCDCControl; var Flow : TUSBEP0Flow;
+  Generation : dword; Count : word) : boolean;
+
+implementation
+
+procedure USBCDCControlCancel(var Control : TUSBCDCControl);
+begin
+  Control.Request := 0;
+  Control.Generation := 0;
+  Control.PendingLineState := 0;
+  Control.PendingCoding := Control.LineCoding;
+end;
+
+procedure USBCDCControlReset(var Control : TUSBCDCControl);
+begin
+  { 115200 baud, one stop bit, no parity, eight data bits. }
+  Control.LineCoding[0] := $00;
+  Control.LineCoding[1] := $C2;
+  Control.LineCoding[2] := $01;
+  Control.LineCoding[3] := $00;
+  Control.LineCoding[4] := 0;
+  Control.LineCoding[5] := 0;
+  Control.LineCoding[6] := 8;
+  Control.LineState := 0;
+  USBCDCControlCancel(Control);
+end;
+
+function Active(Control : TUSBCDCControl; Flow : TUSBEP0Flow) : boolean;
+begin
+  result := (Control.Request <> 0) and (Control.Generation = Flow.Generation);
+end;
+
+function SetupValid(Setup : TUSBSetupPacket) : boolean;
+begin
+  result := false;
+  case Setup.Request of
+    USB_CDC_SET_LINE_CODING:
+      result := (Setup.RequestType = $21) and (Setup.Value = 0) and (Setup.RequestedLength = 7);
+    USB_CDC_GET_LINE_CODING:
+      result := (Setup.RequestType = $A1) and (Setup.Value = 0) and (Setup.RequestedLength = 7);
+    USB_CDC_SET_CONTROL_LINE_STATE:
+      result := (Setup.RequestType = $21) and (Setup.Value <= 3) and (Setup.RequestedLength = 0);
+  end;
+end;
+
+function USBCDCControlSetup(var Control : TUSBCDCControl; var Flow : TUSBEP0Flow;
+  State : TUSBDeviceState; Setup : TUSBSetupPacket; InterfaceNumber : byte;
+  MaxPacket : word) : boolean;
+begin
+  result := false;
+  if not USBEP0Valid(Flow) then exit;
+  if (MaxPacket <> 8) and (MaxPacket <> 16) and (MaxPacket <> 32) and (MaxPacket <> 64) then exit;
+  USBCDCControlCancel(Control);
+  if not USBStateConfigured(State) or (Setup.Index <> word(InterfaceNumber)) or not SetupValid(Setup) then begin
+    USBEP0Stall(Flow);
+    exit;
+  end;
+  if Setup.Request = USB_CDC_SET_LINE_CODING then
+    result := USBEP0StartWrite(Flow, 7, MaxPacket)
+  else
+    result := USBEP0StartRead(Flow, Setup.RequestedLength, Setup.RequestedLength, MaxPacket);
+  if result then begin
+    Control.Request := Setup.Request;
+    Control.Generation := Flow.Generation;
+    if Setup.Request = USB_CDC_SET_CONTROL_LINE_STATE then Control.PendingLineState := Setup.Value;
+  end;
+end;
+
+function CodingValid(var Payload : TUSBCDCLineCoding) : boolean;
+begin
+  result := (Payload[4] <= 2) and (Payload[5] <= 4) and
+    (((Payload[6] >= 5) and (Payload[6] <= 8)) or (Payload[6] = 16));
+end;
+
+function USBCDCControlReceive(var Control : TUSBCDCControl; var Flow : TUSBEP0Flow;
+  Packet : TUSBEP0Packet; var Payload : TUSBCDCLineCoding) : boolean;
+var Retry : boolean;
+begin
+  result := false;
+  if not Active(Control, Flow) or (Control.Request <> USB_CDC_SET_LINE_CODING) then exit;
+  if not USBEP0AcceptOUT(Flow, Packet, Retry) then exit;
+  if Retry then begin result := true; exit; end;
+  result := USBEP0CompleteWrite(Flow, Packet.Generation, CodingValid(Payload));
+  if not result then begin USBCDCControlCancel(Control); exit; end;
+  Control.PendingCoding := Payload;
+end;
+
+function USBCDCControlNextIN(var Control : TUSBCDCControl; var Flow : TUSBEP0Flow;
+  var Payload : TUSBCDCLineCoding; var Packet : TUSBEP0Packet) : boolean;
+var NextFlow : TUSBEP0Flow;
+    NextPacket : TUSBEP0Packet;
+    I : word;
+begin
+  result := false;
+  if not Active(Control, Flow) then exit;
+  NextFlow := Flow;
+  if not USBEP0NextIN(NextFlow, NextPacket) then exit;
+  if NextPacket.Count <> 0 then begin
+    if Control.Request <> USB_CDC_GET_LINE_CODING then exit;
+    if dword(NextPacket.Offset) + dword(NextPacket.Count) > 7 then exit;
+    for I := 0 to NextPacket.Count - 1 do Payload[I] := Control.LineCoding[NextPacket.Offset + I];
+  end;
+  Flow := NextFlow;
+  Packet := NextPacket;
+  result := true;
+end;
+
+function USBCDCControlAckIN(var Control : TUSBCDCControl; var Flow : TUSBEP0Flow;
+  Packet : TUSBEP0Packet) : boolean;
+begin
+  result := false;
+  if not Active(Control, Flow) then exit;
+  if not USBEP0AckIN(Flow, Packet) then exit;
+  if Flow.Phase = USB_EP0_COMPLETE then begin
+    case Control.Request of
+      USB_CDC_SET_LINE_CODING: Control.LineCoding := Control.PendingCoding;
+      USB_CDC_SET_CONTROL_LINE_STATE: Control.LineState := Control.PendingLineState;
+    end;
+    USBCDCControlCancel(Control);
+  end;
+  result := true;
+end;
+
+function USBCDCControlStatusOUT(var Control : TUSBCDCControl; var Flow : TUSBEP0Flow;
+  Generation : dword; Count : word) : boolean;
+begin
+  result := false;
+  if not Active(Control, Flow) or (Control.Request <> USB_CDC_GET_LINE_CODING) then exit;
+  result := USBEP0StatusOUT(Flow, Generation, Count);
+end;
+
+end.
