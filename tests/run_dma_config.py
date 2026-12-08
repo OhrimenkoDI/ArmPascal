@@ -74,13 +74,13 @@ def oracle(statements, delay, *, stale=(0x400, 0x40)):
     return events, regs
 
 
-def observe(out, target, events, *, halt=False, image_name='DMAConfigProbe'):
+def observe(out, target, events, *, halt=False, image_name='DMAConfigProbe', result_count=1):
     index = 0
     original = layout.Uc
     symbols = {p[2]: int(p[0], 16) for line in (out/(image_name+'.symbols.txt')).read_text().splitlines() if len(p:=line.split()) == 3}
     barriers = {address for name, address in symbols.items() if name in {
         'MIKRODMACONFIGF401_$$_COMPLETECLOCKENABLE', 'MIKRODMABUFFERSF401_$$_COMPLETESTREAMSETUP',
-        'MIKROUART1F401_$$_COMPLETECLOCKENABLE'}}
+        'MIKROUART1F401_$$_COMPLETECLOCKENABLE', 'MIKROTIMERINPUTSF401_$$_COMPLETECLOCKENABLE'}}
     halted = []
 
     def factory(*args):
@@ -122,7 +122,7 @@ def observe(out, target, events, *, halt=False, image_name='DMAConfigProbe'):
 
     with patch.object(layout, 'Uc', factory):
         try:
-            result = layout.observe(out, image_name, 1, MARKER, target)
+            result = layout.observe(out, image_name, result_count, MARKER, target)
         except AssertionError as exc:
             if not halted or not exc.args or exc.args[0][-1] != 'did not finish':
                 raise

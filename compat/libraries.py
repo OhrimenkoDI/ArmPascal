@@ -5,7 +5,7 @@ from .callback_project import Module
 from .scoped_aliases import declared_names
 
 ROOT=Path(__file__).resolve().parents[1]
-LIBRARY_IDS=('gpio-f401','nvic-f401','systick-f401','serial-reads-f401','dma-config-f401','dma-buffers-f401','uart1-f401')
+LIBRARY_IDS=('gpio-f401','nvic-f401','systick-f401','serial-reads-f401','dma-config-f401','dma-buffers-f401','uart1-f401','timer-input-f401')
 
 
 @dataclass(frozen=True)
@@ -26,6 +26,11 @@ def resolve_libraries(ids=(),target=None):
         seen.add(name)
         if target not in ('STM32F401CC','STM32F401RC','STM32F401RE'):
             raise ValueError('LIB001: '+name+' requires an explicit STM32F401CC/RC/RE target')
+        if name=='timer-input-f401':
+            from .timer_inputs import OWNED
+            result.append(RuntimeLibrary(name,'MikroTimerInputsF401',ROOT/'libraries/stm32/MikroTimerInputsF401.pas',frozenset(OWNED),
+                'Dedicated PA8/TIM1 and PA0/TIM5 TI1 external pulse counters and checked-width CNT reads'))
+            continue
         if name=='uart1-f401':
             names=frozenset(('uart1_init_advanced', '_uart_8_bit_data', '_uart_noparity', '_uart_one_stopbit',
                              '_gpio_module_uart1_pb67', 'tarmikrouart1pins'))
