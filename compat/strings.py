@@ -398,6 +398,44 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
         fail(min(last_index), 'MikroStringLastIndex is reserved for generated unsigned arithmetic')
     for i, key in enumerate(keys):
         if key == 'mikrostringlastindex': fail(i, 'MikroStringLastIndex is reserved for generated unsigned arithmetic')
+
+    def copy_loop_bound(i, statement_end):
+        if (i<5 or i not in last_index or keys[i-5]!='for' or keys[i-3:i]!=[':=','0','to']
+                or keys[i+6:i+7]!=['do'] or '^.' not in keys[i+2]):
+            return None
+        counter, source = keys[i-4], keys[i+2]
+        body = keys[i+7:statement_end]
+        if len(body)<9 or body[-5:]!=[':=',source,'[',counter,']']:
+            return None
+        dest = body[:-5]
+        opening = next((j for j,k in enumerate(dest) if k=='['),len(dest))
+        if (opening==len(dest) or not opening or opening%2!=1 or dest[-1]!=']'
+                or any(k!='.' for k in dest[1:opening:2])
+                or any(tokens[i+7+j].kind!='id' or not dest[j].isidentifier() for j in range(0,opening,2))
+                or dest[0]==source.split('^.',1)[0]):
+            return None
+        indices = dest[opening+1:-1]
+        if (not indices or len(indices)%2!=1 or indices[-1]!=counter
+                or any(k!='+' for k in indices[1::2])
+                or any(tokens[i+8+opening+j].kind not in ('id','number','hex')
+                       or (tokens[i+8+opening+j].kind=='id' and not indices[j].isidentifier())
+                       for j in range(0,len(indices),2))):
+            return None
+
+        from .ram_scopes import ScalarScopes
+
+        def unsupported(_index,_reason):
+            raise ValueError
+
+        try:
+            scope=ScalarScopes(local_module,{'integer':'integer'},unsupported)
+            binding=scope.resolve(i-4)
+        except ValueError:
+            return None
+        if binding.storage!='local' or binding.kind!='integer' or 'integer' in scope.names:
+            return None
+        return i-5,i+6
+
     for i in length_positions:
         if ('length' in set(routines) | local_routines or i == 0 or
                 keys[i-1] in ('.', '@') or i+3 >= len(keys) or
@@ -409,6 +447,9 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
         # surrounding operations cannot silently acquire FPC's signed promotion.
         start = next((j+1 for j in range(i-1, -1, -1) if keys[j] == ';'), 0)
         end = next((j for j in range(i+4, len(keys)) if keys[j] == ';'), len(keys))
+        # A checked byte-copy FOR has a separate bound and assignment.
+        # The destination offset belongs to the assignment after DO.
+        start,end = copy_loop_bound(i,end) or (start,end)
         if any(j not in covered_operators and tokens[j].kind != 'literal' and keys[j] in
                ('+', '-', '*', '/', 'div', 'mod', 'shl', 'shr') for j in range(start, end)):
             fail(i, 'Length arithmetic needs legacy integer-promotion rules; arithmetic in this statement is not supported yet')

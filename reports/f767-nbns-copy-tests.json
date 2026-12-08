@@ -1,0 +1,170 @@
+{
+  "target": "STM32F767ZI",
+  "hardwareTested": false,
+  "mPARM": {
+    "values": [
+      32,
+      32,
+      32,
+      32,
+      165,
+      0,
+      166,
+      183,
+      0,
+      88,
+      32,
+      32,
+      32,
+      165,
+      0,
+      166,
+      183,
+      1,
+      115,
+      116,
+      55,
+      32,
+      165,
+      0,
+      166,
+      183,
+      7,
+      48,
+      49,
+      54,
+      69,
+      70,
+      0,
+      166,
+      183,
+      16
+    ],
+    "binSha256": "0db87ad7da10d6a45e28fda64bb4272080fd5270eee5c44e04dacbfb02582ece"
+  },
+  "profiles": {
+    "debug": {
+      "values": [
+        32,
+        32,
+        32,
+        32,
+        165,
+        0,
+        166,
+        183,
+        0,
+        88,
+        32,
+        32,
+        32,
+        165,
+        0,
+        166,
+        183,
+        1,
+        115,
+        116,
+        55,
+        32,
+        165,
+        0,
+        166,
+        183,
+        7,
+        48,
+        49,
+        54,
+        69,
+        70,
+        0,
+        166,
+        183,
+        16
+      ],
+      "execution": {
+        "executedInstructions": 5338,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 539,
+          "write4": 252,
+          "read4": 656,
+          "write2": 100,
+          "read2": 316,
+          "read1": 116
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "watchedCalls": {
+          "MIKROSTRINGS_$$_MIKROSTRINGLASTINDEX$array_of_BYTE$$LONGWORD": 4
+        },
+        "rawRecordBytes": {
+          "EthConfig": "303132333435363738394142434445460000feca",
+          "EthPkts": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000a630313233343536373839414243444500b7"
+        },
+        "observedStackBytes": 252
+      },
+      "binSha256": "ff7e61cd3e4fe9efb7befbd80fce2e33c1f98487047d397f0eeda30af0dd5ee9"
+    },
+    "release": {
+      "values": [
+        32,
+        32,
+        32,
+        32,
+        165,
+        0,
+        166,
+        183,
+        0,
+        88,
+        32,
+        32,
+        32,
+        165,
+        0,
+        166,
+        183,
+        1,
+        115,
+        116,
+        55,
+        32,
+        165,
+        0,
+        166,
+        183,
+        7,
+        48,
+        49,
+        54,
+        69,
+        70,
+        0,
+        166,
+        183,
+        16
+      ],
+      "execution": {
+        "executedInstructions": 4031,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 539,
+          "write4": 120,
+          "read4": 84,
+          "write2": 1,
+          "read1": 116
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "watchedCalls": {
+          "MIKROSTRINGS_$$_MIKROSTRINGLASTINDEX$array_of_BYTE$$LONGWORD": 4
+        },
+        "rawRecordBytes": {
+          "EthConfig": "303132333435363738394142434445460000feca",
+          "EthPkts": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000a630313233343536373839414243444500b7"
+        },
+        "observedStackBytes": 128
+      },
+      "binSha256": "b2a6841111b355e132c7d2cb826cbe5c03ca2804a0e77e2be8f36286bcd4a82a"
+    }
+  }
+}

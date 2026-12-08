@@ -102,5 +102,26 @@ class LengthFieldTests(unittest.TestCase):
         with self.assertRaisesRegex(CompatibilityError,'MP016'):
             translate(prefix+'procedure Local(Ptr:word);begin N:=Ptr^.Length;end;begin end.')
 
+    def test_signed_copy_bound_excludes_the_destination_offset(self):
+        source=('program P;type R=record Head:string[16];end;PConfig=^R;'
+                'TPacket=record Buf:array[0..17]of byte;end;'
+                'var State:R;Packet:TPacket;'
+                'procedure CopyHead(var Output:TPacket;Config:PConfig);var I:integer;'
+                'begin for I:=0 to Length(Config^.Head)-1 do '
+                'Output.Buf[1+I]:=Config^.Head[I];end;'
+                'begin CopyHead(Packet,@State);end.')
+        generated,_=translate(source)
+        self.assertIn('to MikroStringLastIndex(Config^.Head)',generated)
+        self.assertIn('Output.Buf[1+I]:=Config^.Head[I]',generated)
+        for before,after in (
+            ('I:integer','I:word'),
+            ('-1 do','-1+1 do'),
+            ('Head[I]','Head[I+1]'),
+            ('Output.Buf[1+I]','Config^.Head[1+I]'),
+            ('1+I','Compute()+I'),
+        ):
+            with self.subTest(after=after),self.assertRaisesRegex(CompatibilityError,'MP016.*Length arithmetic'):
+                translate(source.replace(before,after))
+
 
 if __name__=='__main__':unittest.main()
