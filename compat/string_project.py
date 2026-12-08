@@ -13,9 +13,52 @@ class Storage:
     character_array: bool = False
     lower_bound: int = 0
     readonly: bool = False
+    inferred_literal: bool = False
 
 
-def exported_storage(module):
+def length_arguments(module):
+    keys, tokens = module.keys, module.tokens
+    return {keys[i+2] for i in range(1,len(keys)-3)
+            if keys[i:i+2]==['length','('] and keys[i+3]==')'
+            and keys[i-1] not in ('.','@') and tokens[i+2].kind=='id'}
+
+
+def named_literals(module, requested):
+    """Untyped module constants promoted only for a direct Length use."""
+    from .literals import constant_string
+    if not requested:
+        return []
+    keys, tokens = module.keys, module.tokens
+    result = []
+    in_const = False
+    for i, key in enumerate(keys[:-2]):
+        if key in ('procedure','function','operator','begin'):
+            if not module.public(i):
+                # Private bodies can introduce local CONST declarations. The
+                # interface, if any, has already been scanned at this point.
+                break
+            in_const = False
+        if key in ('implementation','type','var','uses'):
+            in_const = False
+        if key == 'const':
+            in_const = True
+        if not (in_const and key in requested and i and keys[i-1] in ('const',';')
+                and tokens[i].kind=='id' and keys[i+1]=='='):
+            continue
+        stop = next((j for j in range(i+2,len(keys)) if keys[j]==';'),len(keys))
+        expression = tokens[i+2:stop]
+        if stop == len(keys) or not any(t.kind=='literal' for t in expression):
+            continue
+        try:
+            value = constant_string(expression,discard_null_codes=True)
+        except ValueError:
+            continue
+        if len(value) >= 2:
+            result.append((i,stop,value))
+    return result
+
+
+def exported_storage(module, literals=()):
     from .strings import declaration_names
     from .capacities import CapacityConstants
     from .chararrays import char_arrays
@@ -44,6 +87,9 @@ def exported_storage(module):
                 if capacity is not None and keys[end+1]==';':descriptor=Storage(capacity,True,lower)
         except (ValueError,IndexError):pass
         for n in names:result.setdefault(keys[n],[]).append((n,descriptor))
+    for index, _, value in literals:
+        if module.public(index):
+            result.setdefault(keys[index],[]).append((index,Storage(len(value),readonly=True,inferred_literal=True)))
     return result
 
 
@@ -52,7 +98,18 @@ class StringProject:
         from .frontend import tokenize
         self.modules=[Module([t for t in tokenize(s,str(p)) if t.kind not in ('space','comment')],str(p))
                       for s,p in zip(sources,paths)]
-        self.exports={id(m):exported_storage(m) for m in self.modules}
+        self.literal_imports = {}
+        for module in self.modules:
+            arguments = length_arguments(module)
+            for name, _ in module.imports:
+                self.literal_imports.setdefault(name,set()).update(arguments)
+        self.exports = {id(m):exported_storage(m,self.literals(m)) for m in self.modules}
+
+    def literals(self,module):
+        local_arguments = length_arguments(module)
+        imported_arguments = self.literal_imports.get(module.name,set()) if module.is_unit else set()
+        return [(index,end,value) for index,end,value in named_literals(module,local_arguments | imported_arguments)
+                if module.keys[index] in local_arguments or module.public(index)]
 
     def context(self,tokens,path):
         from .frontend import CompatibilityError
@@ -80,6 +137,10 @@ class StringProject:
         local_names={keys[n] for n in local.declarations}
         for i,key in enumerate(keys):
             if key==':':local_names.update(keys[n] for n in declaration_names(tokens,i))
+        inferred_names={name for name,bindings in candidates.items() if any(item[2] is not None and item[2].inferred_literal for item in bindings)}
+        if seen & inferred_names:
+            from .const_pointers import enum_declarations
+            local_names.update({keys[n] for n in enum_declarations(local)} & inferred_names)
         result={}
         for name,bindings in candidates.items():
             positions=[i for i,t in enumerate(tokens) if t.kind=='id' and keys[i]==name]

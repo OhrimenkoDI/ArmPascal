@@ -1,0 +1,87 @@
+{
+  "target": "STM32F767ZI",
+  "hardwareTested": false,
+  "cases": {
+    "plain": {
+      "mPARM": {
+        "length": 11,
+        "bytes": "475744323032323035303300",
+        "flashAddress": "0x08000300",
+        "binSha256": "cab2eb525f8d3261a7d6db4acb0b39dffa069f721a5b13242e840e710a750361"
+      },
+      "debug": {
+        "length": 11,
+        "bytes": "475744323032323035303300",
+        "flashAddress": "0x080004B8",
+        "binSha256": "f626221afd5641705c9e0c3259e6c5d9390a4cde767b30fc62c3b0247d2f8ad1"
+      },
+      "release": {
+        "length": 11,
+        "bytes": "475744323032323035303300",
+        "flashAddress": "0x08000430",
+        "binSha256": "b531f6ebf45d3d3abcc8f704ae946fc9a8525fa4701bf9fa97c741a3329a091f"
+      }
+    },
+    "split": {
+      "mPARM": {
+        "length": 4,
+        "bytes": "4142434400",
+        "flashAddress": "0x08000300",
+        "binSha256": "71cd6f3cf3055824e557538ef469dcc5ad07c51ea054279e59496cbe465f359a"
+      },
+      "debug": {
+        "length": 4,
+        "bytes": "4142434400",
+        "flashAddress": "0x080004B8",
+        "binSha256": "438a4bf219e3ff85faa23294f474ad1a320777786cc2a41f9d2e98f20c9a46bd"
+      },
+      "release": {
+        "length": 4,
+        "bytes": "4142434400",
+        "flashAddress": "0x08000430",
+        "binSha256": "c021d7e399e29a12ad32879ef024aef37d1442bebfd6cb8566ec4419316318fb"
+      }
+    },
+    "leading": {
+      "mPARM": {
+        "length": 2,
+        "bytes": "5a4500",
+        "flashAddress": "0x08000300",
+        "binSha256": "ba887cec7bfd0fa946a5f4881d02f928280968b531aeed26105b79362b746029"
+      },
+      "debug": {
+        "length": 2,
+        "bytes": "5a4500",
+        "flashAddress": "0x080004B8",
+        "binSha256": "598894f150548f337c2d3e4cf6b8d3648c1c7ee1db52c394d489e0c78d8d5ce8"
+      },
+      "release": {
+        "length": 2,
+        "bytes": "5a4500",
+        "flashAddress": "0x08000430",
+        "binSha256": "0695da542879e76c1365f7a97ba638ee335d679328a920bb345abfd26b7cba50"
+      }
+    },
+    "empty": {
+      "mPARM": [
+        "327\t5/22\tLiteralProbe.mpas\tIncompatible types (\"simple type\" to \"complex type\")\u044f",
+        "341\t5/22\tLiteralProbe.mpas\tOperator \"@\" not applicable to these operands \"MessageText\"\u044f"
+      ],
+      "adapter": "Length requires one directly declared string variable; overrides and qualified calls are unsupported"
+    },
+    "one": {
+      "mPARM": [
+        "327\t5/22\tLiteralProbe.mpas\tIncompatible types (\"simple type\" to \"complex type\")\u044f",
+        "341\t5/22\tLiteralProbe.mpas\tOperator \"@\" not applicable to these operands \"MessageText\"\u044f"
+      ],
+      "adapter": "Length requires one directly declared string variable; overrides and qualified calls are unsupported"
+    },
+    "shadow": {
+      "mPARM": [
+        11,
+        3
+      ],
+      "adapter": "Imported string storage is shadowed by a local declaration"
+    }
+  }
+}

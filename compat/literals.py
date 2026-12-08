@@ -1,7 +1,7 @@
 """Bounded constant-only legacy string expressions; no Char type conversion."""
 
 
-def constant_string(tokens, *, allow_single_code=False, allow_hex_codes=False):
+def constant_string(tokens, *, allow_single_code=False, allow_hex_codes=False, discard_null_codes=False):
     values=[]
     part_count=0
     i=0
@@ -22,9 +22,12 @@ def constant_string(tokens, *, allow_single_code=False, allow_hex_codes=False):
             elif number.kind!='number' or not number.text.isascii() or not number.text.isdecimal():
                 raise ValueError('Character codes in constant strings require decimal ASCII 1..127')
             else:
-                if len(number.text)>3 or not 1<=int(number.text)<=127:
+                minimum=0 if discard_null_codes else 1
+                if len(number.text)>3 or not minimum<=int(number.text)<=127:
                     raise ValueError('Character codes in constant strings require decimal ASCII 1..127')
-                value=chr(int(number.text));i+=2
+                code=int(number.text)
+                value=chr(code) if code else ''
+                i+=2
         else:
             raise ValueError('Only literal and decimal ASCII code concatenation is supported; variables require a separate lowering')
         part_count+=1

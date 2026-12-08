@@ -122,6 +122,12 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
     def fail(i, message):
         raise CompatibilityError(path, tokens[i], 'MP016', message)
     keys = [t.text.lower() for t in tokens]
+    from .callback_project import Module
+    from .string_project import length_arguments,named_literals
+    from .scoped_aliases import declared_names
+    local_module = Module(tokens,path)
+    literals = (project_storage.literals(local_module) if project_storage is not None
+                else named_literals(local_module,length_arguments(local_module)))
     from .chararrays import char_arrays,validate_index
     char_positions=char_arrays(tokens)
     constants = CapacityConstants(tokens)
@@ -133,9 +139,9 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
     length_positions = [i for i,t in enumerate(tokens) if t.kind=='id' and keys[i]=='length' and t.start not in record_members and t.start not in length_members]
     conversion_positions=[i for i,t in enumerate(tokens) if t.kind=='id' and keys[i] in ('wordtostr','ltrim','longinttohex','floattostr')]
     scalar_char_positions=[i for i,k in enumerate(keys) if k=='char' and i and keys[i-1]==':']
-    if not string_positions and not char_positions and not scalar_char_positions and not external_strings and not length_positions and not conversion_positions and not aliases and not char_aliases and not field_accesses and not imported_storage:
+    if not string_positions and not char_positions and not scalar_char_positions and not external_strings and not length_positions and not conversion_positions and not aliases and not char_aliases and not field_accesses and not imported_storage and not literals:
         return edits, handled_literals, fixed_types
-    active_strings = all_string_positions + list(char_positions) + [i for i,k in enumerate(keys) if k in aliases or k in char_aliases]
+    active_strings = all_string_positions + list(char_positions) + [i for i,k in enumerate(keys) if k in aliases or k in char_aliases] + [i for i,_,_ in literals]
     if active_strings and any(k in ('object', 'class') for k in keys):
         fail(active_strings[0], 'Strings in modules containing objects/classes need a full scope/type checker')
     # Plain records do not change unrelated string storage. Identify their
@@ -163,6 +169,21 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
     for name,descriptor in imported_storage.items():
         variables[name]=StringVariable(descriptor.capacity,False,descriptor.character_array,descriptor.lower_bound,descriptor.readonly)
     declarations = {i for i,t in enumerate(tokens) if t.start in record_members}
+    if literals:
+        from .const_pointers import enum_declarations
+        names = declared_names(local_module) | enum_declarations(local_module)
+        for i,stop,value in literals:
+            name, capacity = keys[i], len(value)
+            if name in variables or {j for j in names if keys[j]==name}!={i}:
+                fail(i,'Named string literal is shadowed or duplicated')
+            variables[name] = StringVariable(capacity,False,readonly=True)
+            edits.append((tokens[i+1].start,tokens[i+1].end,f': array[0..{capacity}] of System.Byte ='))
+            expression = tokens[i+2:stop]
+            encoded = '('+','.join(map(str,[ord(c) for c in value]+[0]))+')'
+            edits.append((expression[0].start,expression[0].end,encoded))
+            edits.extend((t.start,t.end,'') for t in expression[1:])
+            handled_literals.update(t.start for t in expression if t.kind=='literal' or t.text=='#')
+            declarations.update(range(i,stop))
     declared_other = set()
     for n,start,end,descriptor,parent in char_alias_candidates(tokens):
         name=keys[n]
