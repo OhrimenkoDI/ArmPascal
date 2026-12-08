@@ -54,7 +54,7 @@ def build(source, profile):
             'stack': sp, 'entry': pc, 'resultsAddress': address}
 
 
-def run(images, folder):
+def run(images, folder, *, expected=(*EXPECTED, MARKER), dtcm_guard_check=None):
     tools = apc.backend().tools({'root': ROOT}, debug=True)
     cfg = folder / 'run.cfg'
     start = [
@@ -74,15 +74,26 @@ def run(images, folder):
         source = tcl_path(image['image'])
         dest = tcl_path(folder / f'{profile}-results.bin')
         readback = tcl_path(folder / f'{profile}-image-readback.bin')
+        commands.append('reset halt')
+        if dtcm_guard_check:
+            address, expected_dtcm = dtcm_guard_check
+            before_dtcm = tcl_path(folder / f'{profile}-dtcm-before.bin')
+            commands.extend([
+                f'mww {address:#010x} 0xa5a5a5a5 {len(expected_dtcm)//4}',
+                f'dump_image {before_dtcm} {address:#010x} {len(expected_dtcm)}',
+            ])
         commands.extend([
-            'reset halt', f'load_image {source} {where} bin',
+            f'load_image {source} {where} bin',
             f'dump_image {readback} {where} {image["bytes"]}',
             f'reg msp {image["stack"]:#010x}', 'reg control 0', 'reg xpsr 0x01000000',
             'reg primask 1', 'reg basepri 0', 'reg faultmask 0',
             f'resume {image["entry"] & ~1:#010x}', 'sleep 100', 'halt',
-            f'dump_image {dest} {image["resultsAddress"]:#010x} 16',
+            f'dump_image {dest} {image["resultsAddress"]:#010x} {len(expected)*4}',
             f'echo [format "APC_FAULT_{profile} %08x %08x" [mrw 0xE000ED28] [mrw 0xE000ED2C]]',
         ])
+        if dtcm_guard_check:
+            after_dtcm = tcl_path(folder / f'{profile}-dtcm-after.bin')
+            commands.append(f'dump_image {after_dtcm} {address:#010x} {len(expected_dtcm)}')
     # The original Flash program resumes after the two SRAM tests.
     cfg.write_text('\n'.join([*commands, 'reset run', 'shutdown']) + '\n', encoding='ascii')
     argv = [tools['openocd'], '-s', tools['openocdScripts'], '-f', str(cfg)]
@@ -101,8 +112,14 @@ def run(images, folder):
         path = folder / f'{profile}-results.bin'
         loaded = folder / f'{profile}-image-readback.bin'
         assert loaded.stat().st_size == image['bytes'] and sha(loaded) == image['sha256']
-        values = list(struct.unpack('<4I', path.read_bytes()))
-        assert values == [*EXPECTED, MARKER], (profile, values)
+        values = struct.unpack(f'<{len(expected)}I', path.read_bytes())
+        assert values == tuple(expected), (profile, values)
+        if dtcm_guard_check:
+            initial = folder / f'{profile}-dtcm-before.bin'
+            final = folder / f'{profile}-dtcm-after.bin'
+            assert initial.read_bytes() == b'\xa5' * len(expected_dtcm), profile
+            assert final.read_bytes() == expected_dtcm, profile
+            image.update(dtcmBeforeSha256=sha(initial), dtcmAfterSha256=sha(final))
         registers, = re.findall(rf'APC_FAULT_{profile} ([0-9a-f]{{8}}) ([0-9a-f]{{8}})', log, flags=re.I)
         assert [int(value, 16) for value in registers] == [0, 0], (profile, registers)
         image.update(image=image['image'].relative_to(ROOT).as_posix(), values=values,
