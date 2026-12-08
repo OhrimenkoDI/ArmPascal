@@ -19,7 +19,7 @@ MARKER=0x600D0050
 NATURAL=[36,2,8,16,28,44,4,40]
 
 
-def observe(out,name,count,marker,target,expected_bytes=(),*,watch_symbols=()):
+def observe(out,name,count,marker,target,expected_bytes=(),*,watch_symbols=(),instruction_limit=2000000):
     config=native.machine(target)
     cpu=Uc(UC_ARCH_ARM,UC_MODE_THUMB|UC_MODE_MCLASS)
     cpu.ctl_set_cpu_model(config['cpuModel'])
@@ -53,7 +53,7 @@ def observe(out,name,count,marker,target,expected_bytes=(),*,watch_symbols=()):
             done.append(True);uc.emu_stop()
     cpu.hook_add(UC_HOOK_CODE,code)
     cpu.hook_add(UC_HOOK_MEM_READ|UC_HOOK_MEM_WRITE,memory)
-    cpu.emu_start(reset,0,count=2000000)
+    cpu.emu_start(reset,0,count=instruction_limit)
     assert done,(target.name,name,'did not finish')
     values=list(struct.unpack('<'+str(count)+'I',cpu.mem_read(results,count*4)))
     raw={}

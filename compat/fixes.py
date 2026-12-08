@@ -27,7 +27,9 @@ GOZ_REAL32 = {
         ),
     ),
 }
-FIX_NAMES = ('crc32-bounds','crc16-word-count','goz-systick-reload','goz-adxl-hardware-i2c','goz-uart-startup','goz-real32')
+SERVO_FLASH_SHA256 = '6f77554c7dc4201b0e89bcbba9fa52b88d011ef07389c6bdb38bf034010363f2'
+FIX_NAMES = ('crc32-bounds','crc16-word-count','goz-systick-reload','goz-adxl-hardware-i2c',
+             'goz-uart-startup','goz-real32','servo-flash-addresses')
 
 
 def fixed_width_edit(source, start, end, lines=()):
@@ -198,6 +200,28 @@ def plan_fixes(inputs, source_texts, requested):
                         'behavior': 'Initialize USART1 and DMA2 before the first RecBufToBuffer transmission'})
     if 'goz-real32' in requested:
         plan_goz_real32(inputs, source_texts, edits, applied)
+    if 'servo-flash-addresses' in requested:
+        matches = [(path, source) for path, source in zip(inputs, source_texts)
+                   if hashlib.sha256(path.read_bytes()).hexdigest() == SERVO_FLASH_SHA256]
+        if len(matches) != 1:
+            raise ValueError('FIX001: servo-flash-addresses requires the unchanged ServoEEPROM uFlash source, SHA-256 '
+                             + SERVO_FLASH_SHA256)
+        path, source = matches[0]
+        if path.read_bytes().decode('cp1251') != source:
+            raise ValueError('FIX001: Source changed while planning servo-flash-addresses')
+        addresses = (
+            ('memcpy(@Rec, Address, FLASH_RECORD_SIZE);', 'Address', 'System.Pointer'),
+            ('dst := Address;', 'Address', 'System.PLongWord'),
+            ('p := RecordAddress(i);', 'RecordAddress(i)', 'System.PLongWord'),
+        )
+        edits[path] = []
+        for context, address, pointer_type in addresses:
+            assert source.count(context) == 1, context
+            start = source.index(context) + context.index(address)
+            edits[path].append((start, start + len(address), f'{pointer_type}({address})'))
+        applied.append({'id': 'servo-flash-addresses', 'version': 1, 'source': str(path),
+                        'sha256': SERVO_FLASH_SHA256,
+                        'behavior': 'Preserve the three DWord address uses in the native ServoEEPROM listing'})
     return edits, applied
 
 
