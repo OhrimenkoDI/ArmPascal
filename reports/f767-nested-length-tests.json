@@ -1,0 +1,72 @@
+{
+  "target": "STM32F767ZI",
+  "hardwareTested": false,
+  "mPARM": {
+    "values": [
+      60,
+      305419896,
+      1985229328,
+      51966,
+      7,
+      2,
+      4
+    ],
+    "binSha256": "2cdac34487fa18027f317e136c64dd17319976828d68f4219868b9cdcb1c4b72"
+  },
+  "profiles": {
+    "debug": {
+      "values": [
+        60,
+        305419896,
+        1985229328,
+        51966,
+        7,
+        2,
+        4
+      ],
+      "execution": {
+        "executedInstructions": 1589,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 232,
+          "write4": 42,
+          "read4": 54,
+          "write2": 1,
+          "read2": 1,
+          "read1": 3
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 128
+      },
+      "binSha256": "984d3f4d3b24939e81e0482cc4c5f76f44b8b38fc4cfd19e89da5b8e19ee3643"
+    },
+    "release": {
+      "values": [
+        60,
+        305419896,
+        1985229328,
+        51966,
+        7,
+        2,
+        4
+      ],
+      "execution": {
+        "executedInstructions": 1523,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 232,
+          "write4": 26,
+          "read4": 19,
+          "write2": 1,
+          "read2": 1,
+          "read1": 3
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 72
+      },
+      "binSha256": "627ff6ec02d3d8e00110fee791d12dcb5f9c76d010b888332c1e7ad692de2e30"
+    }
+  }
+}

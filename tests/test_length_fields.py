@@ -48,4 +48,31 @@ class LengthFieldTests(unittest.TestCase):
                 translate(prefix+decl+'begin '+body+';end.')
         with self.assertRaises(CompatibilityError):translate("program P;var S:string[8];N:word;begin N:=System.Length(S);end.")
 
+    def test_nested_member_uses_the_declaring_units_child_type(self):
+        types=('unit TypesUnit;type TFrame=record Length:dword;end;'
+               'THandle=record FrameInfo:TFrame;end;implementation end.')
+        source=("program P;uses TypesUnit;type TFrame=record Other:word;end;"
+                "var H:THandle; V:TFrame; S:string[4]; N:dword;"
+                "procedure Assign(var Value:THandle);begin Value.FrameInfo.Length:=$12345678;end;"
+                "begin with V do begin Other:=1;end;Assign(H);N:=H.FrameInfo.Length;"
+                "S:='AB';N:=Length(S);end.")
+        code,_=convert(source,types)
+        self.assertIn('Value.FrameInfo.Length:=$12345678',code)
+        self.assertIn('N:=H.FrameInfo.Length',code)
+        self.assertIn('MikroStringLength(S)',code)
+        with self.assertRaisesRegex(CompatibilityError,'MP016'):
+            convert(source.replace('record Other:word;end','record Length:word;Other:word;end'),
+                    types.replace('Length:dword','Unrelated:dword'))
+
+    def test_nested_member_needs_direct_storage_outside_with(self):
+        prefix=("program P;type TFrame=record Length:dword;end;THandle=record FrameInfo:TFrame;end;"
+                "var H:THandle; Ptr:^THandle; Items:array[0..1]of THandle; N:dword;")
+        for action in ('N:=Ptr^.FrameInfo.Length','N:=Items[0].FrameInfo.Length',
+                       'N:=Foreign.H.FrameInfo.Length','N:=H.FrameInfo.Length()',
+                       'with H do begin N:=H.FrameInfo.Length;end',
+                       'with H do N:=0;N:=H.FrameInfo.Length'):
+            with self.subTest(action=action),self.assertRaisesRegex(CompatibilityError,'MP016'):
+                translate(prefix+'begin '+action+';end.')
+
+
 if __name__=='__main__':unittest.main()
