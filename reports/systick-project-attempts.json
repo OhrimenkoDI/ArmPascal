@@ -1,7 +1,7 @@
 {
   "status": "checked build attempts; see individual outcomes",
   "hardwareTested": false,
-  "createdUtc": "2026-12-08T02:34:06.988461+00:00",
+  "createdUtc": "2026-12-08T03:16:02.671579+00:00",
   "projects": [
     {
       "id": "GozStend",
@@ -71,7 +71,7 @@
       },
       "executed": false,
       "status": "build rejected",
-      "diagnostic": "<snapshot>\\F401.mpas(14,3) Error: Identifier not found \"HX711Realtime\"\n<snapshot>\\F401.mpas(20,3) Error: Identifier not found \"ADXL34Realtime\"\n<snapshot>\\F401.mpas(25,3) Error: Identifier not found \"RecBufToBuffer\"\n<snapshot>\\F401.mpas(25,18) Error: Identifier not found \"RecBuf\"\n<snapshot>\\F401.mpas(25,25) Error: Identifier not found \"Buffer\"\n<snapshot>\\F401.mpas(29,3) Error: Identifier not found \"InitMainTimer\"\n<snapshot>\\F401.mpas(30,3) Error: Identifier not found \"USART1DMA2init\"\n<snapshot>\\F401.mpas(32,3) Error: Identifier not found \"Dev1585Init\"\n<snapshot>\\F401.mpas(33,3) Error: Identifier not found \"TimersInit\"\n<snapshot>\\F401.mpas(34,3) Error: Identifier not found \"HX711Init\"\n<snapshot>\\F401.mpas(35,3) Error: Identifier not found \"ADXL34SottInit\"\n<snapshot>\\F401.mpas(36,3) Error: Identifier not found \"InitTim1Ext\"\n<snapshot>\\F401.mpas(37,3) Error: Identifier not found \"Tim3DMAInit\"\n<snapshot>\\F401.mpas(101,28) Fatal: Unexpected end of file\nFatal: Compilation aborted\n",
+      "diagnostic": "<snapshot>\\F401.mpas(14,3) Error: Identifier not found \"HX711Realtime\"\n<snapshot>\\F401.mpas(20,3) Error: Identifier not found \"ADXL34Realtime\"\n<snapshot>\\F401.mpas(25,3) Error: Identifier not found \"RecBufToBuffer\"\n<snapshot>\\F401.mpas(25,18) Error: Identifier not found \"RecBuf\"\n<snapshot>\\F401.mpas(25,25) Error: Identifier not found \"Buffer\"\n<snapshot>\\F401.mpas(29,3) Error: Identifier not found \"InitMainTimer\"\n<snapshot>\\F401.mpas(30,3) Error: Identifier not found \"USART1DMA2init\"\n<snapshot>\\F401.mpas(32,3) Error: Identifier not found \"Dev1585Init\"\n<snapshot>\\F401.mpas(33,3) Error: Identifier not found \"TimersInit\"\n<snapshot>\\F401.mpas(34,3) Error: Identifier not found \"HX711Init\"\n<snapshot>\\F401.mpas(35,3) Error: Identifier not found \"ADXL34SottInit\"\n<snapshot>\\F401.mpas(36,3) Error: Identifier not found \"InitTim1Ext\"\n<snapshot>\\F401.mpas(37,3) Error: Identifier not found \"Tim3DMAInit\"\n<snapshot>\\F401.mpas(57,9) Error: Identifier not found \"state13\"\n<snapshot>\\F401.mpas(57,23) Error: Identifier not found \"stateUI\"\n<snapshot>\\F401.mpas(58,7) Error: Identifier not found \"LEDB\"\n<snapshot>\\F401.mpas(59,9) Error: Identifier not found \"Dev1585RealTime\"\n<snapshot>\\F401.mpas(60,9) Error: Identifier not found \"TimersRealTime\"\n<snapshot>\\F401.mpas(61,7) Error: Identifier not found \"LEDB\"\n<snapshot>\\F401.mpas(63,5) Error: Identifier not found \"HX711Realtime\"\n<snapshot>\\F401.mpas(64,5) Error: Identifier not found \"ADXL34Realtime\"\n<snapshot>\\F401.mpas(101,28) Fatal: There were 21 errors compiling module, stopping\nFatal: Compilation aborted\n",
       "codeGenerated": true
     },
     {
@@ -112,7 +112,7 @@
     "tests/run_systick_legacy.py": "93c32f702b89cd5a0e9d66c66a121a2b73d891b110b45bbbaa333c368431e3b9",
     "compat/project.py": "ac44085d396565d1418d75fa6c81feee71d05121fac1237922b3b0ad1b5137aa",
     "apc.py": "6aff0872ef18ebb0051ef066dda2d494732752104d32802d63aeab38fafde38d",
-    "compat/frontend.py": "d9f0c232b005561d748176859255133257bcf1efe1bb0994a4e90cd6ad68c60d",
+    "compat/frontend.py": "0a75fd7d78de1e28f33682618d534b3019dffe49d6602aeae40da91ed8e6918d",
     "compat/record_constants.py": "8a4baa1a45d72bbe90698e6b80f1376e6a464c0aeeb0f4c1682b0d715cf7be63",
     "compat/records.py": "d987c11d556270ef7f3f9a4cf96e1759436d7b99c7056955997f16ddf6390b40",
     "compat/strings.py": "793c4fb581e047e723255860f33fa24f4cbfe917573263a6622c8c8db86a130f",

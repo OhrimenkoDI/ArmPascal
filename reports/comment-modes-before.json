@@ -1,0 +1,292 @@
+{
+  "status": "reproduced",
+  "createdUtc": "2026-12-08T03:14:52.510843+00:00",
+  "phase": "before",
+  "hardwareTested": false,
+  "emulator": {
+    "upstreamRevision": "2bf1098e0defd95dd28553e78f853412e0507958",
+    "dllSha256": "b3e874ddf323d5d2caa4945f24909810fdcb881a4399685f2437455e2c222fee",
+    "architectures": [
+      "arm"
+    ],
+    "reason": "Unicorn #2309: memory hooks corrupt Thumb IT state in released 2.1.4",
+    "upstreamArmTests": "passed",
+    "upstreamArmTestCount": 33
+  },
+  "compilerSha256": "4591e5beb2bdbb278248ebd05bb259ba1a3b297c785a2662e34b9a9902897d3f",
+  "sourceHashes": {
+    "tests/run_comment_modes.py": "cfdd517d361aa1e32e96bfd0eca29c94c29677150ac4f569929c108192501fed",
+    "compat/frontend.py": "d9f0c232b005561d748176859255133257bcf1efe1bb0994a4e90cd6ad68c60d",
+    "compat/preprocessor.py": "aa29e23b184daf11f8dd080cd486a1be24993b2a37f37917b19ddb3ce7074e48",
+    "apc.py": "6aff0872ef18ebb0051ef066dda2d494732752104d32802d63aeab38fafde38d",
+    "tests/run_record_layout.py": "85342917c218b258c745790fafba04a87f56d8154b9e5b35e3b22b3599b84f49"
+  },
+  "inputHashes": {
+    "build\\comment-mode-tests\\inputs\\CommentProgram.mpas": "4f942fe81b80d53df94ca0eb1ad4458b8c59b68bf80fe86a04b90c7dfa3aa6d2",
+    "build\\comment-mode-tests\\inputs\\CommentImplicitWorker.mpas": "4ed786856ed06557656cf84c4d38d3e53691a28c7efaef189e0fcb58796f53aa",
+    "build\\comment-mode-tests\\inputs\\CommentImplicitProgram.mpas": "b24d3b54b389a7504275eb21ce08c26da838b57f69cd297c8f06f91ab1d80d9e",
+    "build\\comment-mode-tests\\inputs\\CommentExplicitWorker.mpas": "ce0c3f2a0ca66adb1772cbf519fd52116d3124e6ea3dba2ccf768bf6a00ab69d",
+    "build\\comment-mode-tests\\inputs\\CommentExplicitProgram.mpas": "1ad20b7ba0f51b23be760341ca3076ba9ec9d37c2d118240c0e56a26f87eb7f7",
+    "build\\comment-mode-tests\\inputs\\CommentValues.inc": "20c11508d3e1a7d0ac8e60183a60984b11c01f99afc4e3a2fad85cfc6181e7a1"
+  },
+  "cases": [
+    {
+      "target": "STM32G030F6",
+      "form": "Program",
+      "profile": "debug",
+      "status": "reproduced rejection",
+      "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\comment-mode-tests\\inputs\\CommentProgram.mpas(21) Fatal: Unexpected end of file\nC:\\Project\\2026-STM\\ArmPascal\\build\\comment-mode-tests\\inputs\\CommentProgram.mpas(21) Fatal: Compilation aborted\n"
+    },
+    {
+      "target": "STM32G030F6",
+      "form": "Program",
+      "profile": "release",
+      "status": "reproduced rejection",
+      "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\comment-mode-tests\\inputs\\CommentProgram.mpas(21) Fatal: Unexpected end of file\nC:\\Project\\2026-STM\\ArmPascal\\build\\comment-mode-tests\\inputs\\CommentProgram.mpas(21) Fatal: Compilation aborted\n"
+    },
+    {
+      "target": "STM32G030F6",
+      "form": "ImplicitProgram",
+      "profile": "debug",
+      "status": "reproduced rejection",
+      "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\comment-mode-tests\\inputs\\CommentImplicitWorker.mpas(25) Fatal: Unexpected end of file\nFatal: Compilation aborted\n"
+    },
+    {
+      "target": "STM32G030F6",
+      "form": "ImplicitProgram",
+      "profile": "release",
+      "status": "reproduced rejection",
+      "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\comment-mode-tests\\inputs\\CommentImplicitWorker.mpas(25) Fatal: Unexpected end of file\nFatal: Compilation aborted\n"
+    },
+    {
+      "target": "STM32G030F6",
+      "form": "ExplicitProgram",
+      "profile": "debug",
+      "status": "reproduced rejection",
+      "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\comment-mode-tests\\inputs\\CommentExplicitWorker.mpas(26) Fatal: Unexpected end of file\nFatal: Compilation aborted\n"
+    },
+    {
+      "target": "STM32G030F6",
+      "form": "ExplicitProgram",
+      "profile": "release",
+      "status": "reproduced rejection",
+      "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\comment-mode-tests\\inputs\\CommentExplicitWorker.mpas(26) Fatal: Unexpected end of file\nFatal: Compilation aborted\n"
+    },
+    {
+      "target": "STM32F401CC",
+      "form": "Program",
+      "profile": "debug",
+      "status": "reproduced rejection",
+      "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\comment-mode-tests\\inputs\\CommentProgram.mpas(21) Fatal: Unexpected end of file\nC:\\Project\\2026-STM\\ArmPascal\\build\\comment-mode-tests\\inputs\\CommentProgram.mpas(21) Fatal: Compilation aborted\n"
+    },
+    {
+      "target": "STM32F401CC",
+      "form": "Program",
+      "profile": "release",
+      "status": "reproduced rejection",
+      "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\comment-mode-tests\\inputs\\CommentProgram.mpas(21) Fatal: Unexpected end of file\nC:\\Project\\2026-STM\\ArmPascal\\build\\comment-mode-tests\\inputs\\CommentProgram.mpas(21) Fatal: Compilation aborted\n"
+    },
+    {
+      "target": "STM32F401CC",
+      "form": "ImplicitProgram",
+      "profile": "debug",
+      "status": "reproduced rejection",
+      "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\comment-mode-tests\\inputs\\CommentImplicitWorker.mpas(25) Fatal: Unexpected end of file\nFatal: Compilation aborted\n"
+    },
+    {
+      "target": "STM32F401CC",
+      "form": "ImplicitProgram",
+      "profile": "release",
+      "status": "reproduced rejection",
+      "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\comment-mode-tests\\inputs\\CommentImplicitWorker.mpas(25) Fatal: Unexpected end of file\nFatal: Compilation aborted\n"
+    },
+    {
+      "target": "STM32F401CC",
+      "form": "ExplicitProgram",
+      "profile": "debug",
+      "status": "reproduced rejection",
+      "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\comment-mode-tests\\inputs\\CommentExplicitWorker.mpas(26) Fatal: Unexpected end of file\nFatal: Compilation aborted\n"
+    },
+    {
+      "target": "STM32F401CC",
+      "form": "ExplicitProgram",
+      "profile": "release",
+      "status": "reproduced rejection",
+      "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\comment-mode-tests\\inputs\\CommentExplicitWorker.mpas(26) Fatal: Unexpected end of file\nFatal: Compilation aborted\n"
+    },
+    {
+      "target": "STM32F401RC",
+      "form": "Program",
+      "profile": "debug",
+      "status": "reproduced rejection",
+      "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\comment-mode-tests\\inputs\\CommentProgram.mpas(21) Fatal: Unexpected end of file\nC:\\Project\\2026-STM\\ArmPascal\\build\\comment-mode-tests\\inputs\\CommentProgram.mpas(21) Fatal: Compilation aborted\n"
+    },
+    {
+      "target": "STM32F401RC",
+      "form": "Program",
+      "profile": "release",
+      "status": "reproduced rejection",
+      "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\comment-mode-tests\\inputs\\CommentProgram.mpas(21) Fatal: Unexpected end of file\nC:\\Project\\2026-STM\\ArmPascal\\build\\comment-mode-tests\\inputs\\CommentProgram.mpas(21) Fatal: Compilation aborted\n"
+    },
+    {
+      "target": "STM32F401RC",
+      "form": "ImplicitProgram",
+      "profile": "debug",
+      "status": "reproduced rejection",
+      "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\comment-mode-tests\\inputs\\CommentImplicitWorker.mpas(25) Fatal: Unexpected end of file\nFatal: Compilation aborted\n"
+    },
+    {
+      "target": "STM32F401RC",
+      "form": "ImplicitProgram",
+      "profile": "release",
+      "status": "reproduced rejection",
+      "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\comment-mode-tests\\inputs\\CommentImplicitWorker.mpas(25) Fatal: Unexpected end of file\nFatal: Compilation aborted\n"
+    },
+    {
+      "target": "STM32F401RC",
+      "form": "ExplicitProgram",
+      "profile": "debug",
+      "status": "reproduced rejection",
+      "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\comment-mode-tests\\inputs\\CommentExplicitWorker.mpas(26) Fatal: Unexpected end of file\nFatal: Compilation aborted\n"
+    },
+    {
+      "target": "STM32F401RC",
+      "form": "ExplicitProgram",
+      "profile": "release",
+      "status": "reproduced rejection",
+      "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\comment-mode-tests\\inputs\\CommentExplicitWorker.mpas(26) Fatal: Unexpected end of file\nFatal: Compilation aborted\n"
+    },
+    {
+      "target": "STM32F401RE",
+      "form": "Program",
+      "profile": "debug",
+      "status": "reproduced rejection",
+      "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\comment-mode-tests\\inputs\\CommentProgram.mpas(21) Fatal: Unexpected end of file\nC:\\Project\\2026-STM\\ArmPascal\\build\\comment-mode-tests\\inputs\\CommentProgram.mpas(21) Fatal: Compilation aborted\n"
+    },
+    {
+      "target": "STM32F401RE",
+      "form": "Program",
+      "profile": "release",
+      "status": "reproduced rejection",
+      "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\comment-mode-tests\\inputs\\CommentProgram.mpas(21) Fatal: Unexpected end of file\nC:\\Project\\2026-STM\\ArmPascal\\build\\comment-mode-tests\\inputs\\CommentProgram.mpas(21) Fatal: Compilation aborted\n"
+    },
+    {
+      "target": "STM32F401RE",
+      "form": "ImplicitProgram",
+      "profile": "debug",
+      "status": "reproduced rejection",
+      "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\comment-mode-tests\\inputs\\CommentImplicitWorker.mpas(25) Fatal: Unexpected end of file\nFatal: Compilation aborted\n"
+    },
+    {
+      "target": "STM32F401RE",
+      "form": "ImplicitProgram",
+      "profile": "release",
+      "status": "reproduced rejection",
+      "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\comment-mode-tests\\inputs\\CommentImplicitWorker.mpas(25) Fatal: Unexpected end of file\nFatal: Compilation aborted\n"
+    },
+    {
+      "target": "STM32F401RE",
+      "form": "ExplicitProgram",
+      "profile": "debug",
+      "status": "reproduced rejection",
+      "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\comment-mode-tests\\inputs\\CommentExplicitWorker.mpas(26) Fatal: Unexpected end of file\nFatal: Compilation aborted\n"
+    },
+    {
+      "target": "STM32F401RE",
+      "form": "ExplicitProgram",
+      "profile": "release",
+      "status": "reproduced rejection",
+      "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\comment-mode-tests\\inputs\\CommentExplicitWorker.mpas(26) Fatal: Unexpected end of file\nFatal: Compilation aborted\n"
+    },
+    {
+      "target": "STM32F767ZI",
+      "form": "Program",
+      "profile": "debug",
+      "status": "reproduced rejection",
+      "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\comment-mode-tests\\inputs\\CommentProgram.mpas(21) Fatal: Unexpected end of file\nC:\\Project\\2026-STM\\ArmPascal\\build\\comment-mode-tests\\inputs\\CommentProgram.mpas(21) Fatal: Compilation aborted\n"
+    },
+    {
+      "target": "STM32F767ZI",
+      "form": "Program",
+      "profile": "release",
+      "status": "reproduced rejection",
+      "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\comment-mode-tests\\inputs\\CommentProgram.mpas(21) Fatal: Unexpected end of file\nC:\\Project\\2026-STM\\ArmPascal\\build\\comment-mode-tests\\inputs\\CommentProgram.mpas(21) Fatal: Compilation aborted\n"
+    },
+    {
+      "target": "STM32F767ZI",
+      "form": "ImplicitProgram",
+      "profile": "debug",
+      "status": "reproduced rejection",
+      "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\comment-mode-tests\\inputs\\CommentImplicitWorker.mpas(25) Fatal: Unexpected end of file\nFatal: Compilation aborted\n"
+    },
+    {
+      "target": "STM32F767ZI",
+      "form": "ImplicitProgram",
+      "profile": "release",
+      "status": "reproduced rejection",
+      "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\comment-mode-tests\\inputs\\CommentImplicitWorker.mpas(25) Fatal: Unexpected end of file\nFatal: Compilation aborted\n"
+    },
+    {
+      "target": "STM32F767ZI",
+      "form": "ExplicitProgram",
+      "profile": "debug",
+      "status": "reproduced rejection",
+      "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\comment-mode-tests\\inputs\\CommentExplicitWorker.mpas(26) Fatal: Unexpected end of file\nFatal: Compilation aborted\n"
+    },
+    {
+      "target": "STM32F767ZI",
+      "form": "ExplicitProgram",
+      "profile": "release",
+      "status": "reproduced rejection",
+      "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\comment-mode-tests\\inputs\\CommentExplicitWorker.mpas(26) Fatal: Unexpected end of file\nFatal: Compilation aborted\n"
+    },
+    {
+      "target": "STM32H743VI",
+      "form": "Program",
+      "profile": "debug",
+      "status": "reproduced rejection",
+      "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\comment-mode-tests\\inputs\\CommentProgram.mpas(21) Fatal: Unexpected end of file\nC:\\Project\\2026-STM\\ArmPascal\\build\\comment-mode-tests\\inputs\\CommentProgram.mpas(21) Fatal: Compilation aborted\n"
+    },
+    {
+      "target": "STM32H743VI",
+      "form": "Program",
+      "profile": "release",
+      "status": "reproduced rejection",
+      "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\comment-mode-tests\\inputs\\CommentProgram.mpas(21) Fatal: Unexpected end of file\nC:\\Project\\2026-STM\\ArmPascal\\build\\comment-mode-tests\\inputs\\CommentProgram.mpas(21) Fatal: Compilation aborted\n"
+    },
+    {
+      "target": "STM32H743VI",
+      "form": "ImplicitProgram",
+      "profile": "debug",
+      "status": "reproduced rejection",
+      "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\comment-mode-tests\\inputs\\CommentImplicitWorker.mpas(25) Fatal: Unexpected end of file\nFatal: Compilation aborted\n"
+    },
+    {
+      "target": "STM32H743VI",
+      "form": "ImplicitProgram",
+      "profile": "release",
+      "status": "reproduced rejection",
+      "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\comment-mode-tests\\inputs\\CommentImplicitWorker.mpas(25) Fatal: Unexpected end of file\nFatal: Compilation aborted\n"
+    },
+    {
+      "target": "STM32H743VI",
+      "form": "ExplicitProgram",
+      "profile": "debug",
+      "status": "reproduced rejection",
+      "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\comment-mode-tests\\inputs\\CommentExplicitWorker.mpas(26) Fatal: Unexpected end of file\nFatal: Compilation aborted\n"
+    },
+    {
+      "target": "STM32H743VI",
+      "form": "ExplicitProgram",
+      "profile": "release",
+      "status": "reproduced rejection",
+      "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\comment-mode-tests\\inputs\\CommentExplicitWorker.mpas(26) Fatal: Unexpected end of file\nFatal: Compilation aborted\n"
+    }
+  ],
+  "negative": [],
+  "scope": "Legacy comments preserved verbatim; ARM emulator execution, no hardware or peripheral access.",
+  "summary": {
+    "cases": 36,
+    "values": 0
+  }
+}

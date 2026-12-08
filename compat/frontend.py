@@ -215,11 +215,11 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
                 raise CompatibilityError(path, t, 'MP013', 'Reserved compatibility function name outside a direct call')
     is_unit = sig[0].text.lower() == 'unit'
     pos = 3
-    insertion = ' {$mode objfpc}{$H-}{$R-}{$Q-}{$J-}{$PACKRECORDS 4} '
+    insertion = ' {$mode objfpc}{$modeswitch nestedcomments-}{$H-}{$R-}{$Q-}{$J-}{$PACKRECORDS 4} '
     if is_unit:
         if len(sig) > pos and sig[pos].text.lower() == 'interface':
             insertion = ' '
-            edits = [(sig[2].end, sig[2].end, ' {$mode objfpc}{$H-}{$R-}{$Q-}{$J-}{$PACKRECORDS 4} ')]
+            edits = [(sig[2].end, sig[2].end, ' {$mode objfpc}{$modeswitch nestedcomments-}{$H-}{$R-}{$Q-}{$J-}{$PACKRECORDS 4} ')]
             pos += 1
             anchor = sig[pos-1].end
         else:
@@ -247,6 +247,9 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
             edits.append((uses_end.end, uses_end.end, ' ' + type_declarations))
     else:
         edits.append((anchor, anchor, insertion + 'uses ' + runtime_uses + '; ' + type_declarations))
+    # Match the legacy tokenizer even before PROGRAM/UNIT. The mode directive
+    # above resets this switch, so it is also set immediately after MODE.
+    edits.append((0, 0, '{$modeswitch nestedcomments-} '))
     edits.extend(string_edits)
     edits.extend(extra_edits)
     for t in sig:
