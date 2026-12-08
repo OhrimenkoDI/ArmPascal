@@ -1,0 +1,64 @@
+{
+  "status": "passed",
+  "hardwareTested": false,
+  "target": "STM32F767ZI",
+  "native": {
+    "values": [
+      29,
+      41,
+      70
+    ],
+    "binSha256": "14c3ba96976727d03d7aafb80b7b0004f2d385af5377039fb4c2f9fa080f8be5",
+    "listingSha256": "f91db023f25a801ad4bb30d26eec4a1a813cb1804e7033f86468d828300a5031",
+    "compilerSha256": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+    "projectSha256": "4fb032aaee26a56e0e86d51be08629c6ff7f10a83ee459d1d6b0a3b40b00a3c5"
+  },
+  "sourceSha256": {
+    "RecordScopeProbe.mpas": "a6b773cfd5202a3ad3cefd9a9a476b2029860146b37d55bf8fb39c8532fca013",
+    "LeftScope.mpas": "61a7522e41ca9b2a8b2b33b7c742c7fdf924e4bbf7f63bfa4144af0ad7bc322b",
+    "RightScope.mpas": "e4a445fbb105a08f46e5dc2f6c61271be7024f905dbed8bde3232d8fe06d2022",
+    "ReaderScope.mpas": "7074e8c93503513992841ba0d1de008110b7a5af3ebc23f42253a9cbebf1980b"
+  },
+  "arm": {
+    "debug": {
+      "values": [
+        29,
+        41,
+        70
+      ],
+      "binSha256": "5619f8c42931e71de47af5fbb875be6fad5814eeff159e91d924ee6e2e63d3bb"
+    },
+    "release": {
+      "values": [
+        29,
+        41,
+        70
+      ],
+      "binSha256": "14ed1618dc1911e0a76106a8fb11f35ad581f7eeccbd1da692523420780c1dbe"
+    }
+  },
+  "negative": [
+    {
+      "case": "bare-record",
+      "message": "C:\\Project\\2026-STM\\ArmPascal\\build\\duplicate-record-scope\\inputs\\bare-record.mpas(1,9) Error: MP028: Ambiguous public CLI type; select one scalar alias via USES: tangle (LeftScope, RightScope)"
+    },
+    {
+      "case": "explicit-conflicting-uses",
+      "message": "C:\\Project\\2026-STM\\ArmPascal\\build\\duplicate-record-scope\\inputs\\explicit-conflicting-uses.mpas(1,19) Error: MP028: Ambiguous public CLI type; select one scalar alias via USES: tangle (LeftScope, RightScope)"
+    },
+    {
+      "case": "different-record-definitions",
+      "message": "C:\\Project\\2026-STM\\ArmPascal\\build\\duplicate-record-scope\\inputs\\different-record-definitions.mpas(1,9) Error: MP028: Ambiguous public CLI type; select one scalar alias via USES: tangle (LeftScope, DifferentScope)"
+    },
+    {
+      "case": "conflicting-unit-uses",
+      "message": "C:\\Project\\2026-STM\\ArmPascal\\build\\duplicate-record-scope\\inputs\\BothScope.mpas(1,17) Error: MP028: Ambiguous type in unit USES: tangle (LeftScope, RightScope)"
+    }
+  ],
+  "gozG2t": {
+    "projectSha256": "5393c13a7121fa246033f3d378fe78c28efa6b03a02b34b80fa20072065b7fa4",
+    "status": "stopped",
+    "diagnostic": "$SNAPSHOT\\Ethernet\\Drv_Ethernet.mpas(607,3) Error: MP004: Nested/assembler routine body is not verified",
+    "snapshotsVerified": true
+  }
+}

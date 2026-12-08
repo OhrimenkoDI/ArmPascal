@@ -16,6 +16,7 @@ class Export:
     token: Token
     kind: str
     scalar_alias: bool = False
+    record_definition: tuple[str, ...] = ()
 
 
 class SourceScope:
@@ -109,7 +110,11 @@ class SourceScope:
                        and self.keys[end+2:end+3] == [';']):
                     end += 2
             scalar = section == 'type' and end == j+2 and self.keys[j+1] in SCALAR_ALIASES
-            exports.extend(Export(self.name, self.tokens[n], section, scalar) for n in names)
+            definition = self.keys[j+1:end]
+            is_record = section == 'type' and (definition[:1] == ['record'] or
+                                                 definition[:2] == ['packed', 'record'])
+            record = tuple(definition) if is_record else ()
+            exports.extend(Export(self.name, self.tokens[n], section, scalar, record) for n in names)
             if section == 'type' and self.keys[j+1:j+2] == ['(']:
                 # Enum members enter the public value namespace. Parenthesized
                 # subrange bounds and explicit enum ordinals are unverified.
@@ -145,10 +150,19 @@ def plan_imports(sources, paths):
         if len(owners) != len(exports) or any(export.kind != 'type' for export in exports):
             last = units[exports[-1].owner.lower()]
             last.fail(last.tokens.index(exports[-1].token), 'Conflicting public CLI declarations: ' + description)
-        if len(owners & main.imports.keys()) != 1 or not all(export.scalar_alias for export in exports):
+        explicit_owners = len(owners & main.imports.keys())
+        selected_scalar = explicit_owners == 1 and all(export.scalar_alias for export in exports)
+        # Identical record declarations remain distinct types in their own units.
+        # With no root reference, implicit imports cannot choose between them.
+        record = exports[0].record_definition
+        unused_record = (record and not explicit_owners and name not in main.keys[main.declarations_start:]
+                         and all(export.record_definition == record for export in exports))
+        if not (selected_scalar or unused_record):
             main.fail(main.uses_keyword or 1, 'Ambiguous public CLI type; select one scalar alias via USES: ' + description)
         for unit in units.values():
-            if len(owners & unit.imports.keys()) > 1:
+            if len(owners & unit.imports.keys()) <= 1:
+                continue
+            if not unused_record or name in unit.keys[unit.declarations_start:]:
                 unit.fail(unit.uses_keyword, 'Ambiguous type in unit USES: ' + description)
 
     implicit = [unit.name for name, unit in units.items() if name not in main.imports]
