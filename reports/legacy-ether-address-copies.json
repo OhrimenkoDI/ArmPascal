@@ -1,0 +1,79 @@
+{
+  "status": "passed",
+  "hardwareTested": false,
+  "fix": "ether-address-copies",
+  "projects": {
+    "Aero15t": {
+      "sourceSha256": "f37cd0620c5116b9c074e2ac5cdefab4b89cc34d750b395d2c9c7df2091a7ab5",
+      "listingSha256": "6e196911a7378dcb7d5a11e5f4809d1f1e6ac90b971b977933722232a64e01ed",
+      "opcodes": {
+        "GetMAC": "50f8042b41f8042b02880a807047",
+        "SetMAC": "51f8042b40f8042b0a8802807047",
+        "GetIP": "02680a607047",
+        "SetIP": "0a6802607047"
+      },
+      "projectAttempt": {
+        "projectSha256": "93c1d70ee181688c640e617cbf3ed4905064dfd0c64bfceebcef14b842305baa",
+        "status": "stopped",
+        "diagnostic": "$SNAPSHOT\\uPerf.mpas(20,27) Error: MP022: GPIO001: Register is outside the verified GPIO set for this target",
+        "snapshotsVerified": true
+      }
+    },
+    "GOZ-Shuttle": {
+      "sourceSha256": "131af4982b50cb1d75fe7467e4b59c97e312eb0cf4a84e423068102c3b7584bb",
+      "listingSha256": "f348792668873c36c0fb8c563ed520692d968c4fc2a73ec1c070aefb57b811e6",
+      "opcodes": {
+        "GetMAC": "50f8042b41f8042b02880a807047",
+        "SetMAC": "51f8042b40f8042b0a8802807047",
+        "GetIP": "02680a607047",
+        "SetIP": "0a6802607047"
+      },
+      "projectAttempt": {
+        "projectSha256": "1540c70b53e1acbab03dc4dcf74945d697a9bb36013aa294c79212771d912624",
+        "status": "stopped",
+        "diagnostic": "$SNAPSHOT\\uPerf.mpas(21,26) Error: MP022: GPIO001: Register is outside the verified GPIO set for this target",
+        "snapshotsVerified": true
+      }
+    },
+    "GOZ-G2T": {
+      "sourceSha256": "1891759acbbed3728dfc75fea7090d45021fe0b1fd520486665d4fda3397de47",
+      "listingSha256": "9cebe94e59c60c73b8033037ae415f4adb9d91f30dd24c7f29d828693bed2031",
+      "opcodes": {
+        "GetMAC": "50f8042b41f8042b02880a807047",
+        "SetMAC": "51f8042b40f8042b0a8802807047",
+        "GetIP": "02680a607047",
+        "SetIP": "0a6802607047"
+      },
+      "projectAttempt": {
+        "projectSha256": "5393c13a7121fa246033f3d378fe78c28efa6b03a02b34b80fa20072065b7fa4",
+        "status": "stopped",
+        "diagnostic": "$SNAPSHOT\\Navi\\uDriveFunSEW.mpas(51,59) Error: MP004: Only Pascal local declarations or a body may follow the routine header/context",
+        "snapshotsVerified": true
+      }
+    },
+    "GOZ-Window": {
+      "sourceSha256": "b970e9371e4f1deddb83876e46bde060b4b0d2a5f7d24b90792e5426cd456047",
+      "listingSha256": "5dbca3e6ff69acd4b8ed18e2c5bfd4c482c58c653faef5692b8716721921d2a7",
+      "opcodes": {
+        "GetMAC": "50f8042b41f8042b02880a807047",
+        "SetMAC": "51f8042b40f8042b0a8802807047",
+        "GetIP": "02680a607047",
+        "SetIP": "0a6802607047"
+      }
+    }
+  },
+  "profiles": [
+    {
+      "profile": "debug",
+      "imageSha256": "c099fa9db20d1f655d90b38e8dbf0d32bebb683e8b43427c3a519325ec896115",
+      "disasmSha256": "d45debc19ed009992a45d8635c981a08020dc59e1e528a0515df357598ed8c69",
+      "comparisons": 2304
+    },
+    {
+      "profile": "release",
+      "imageSha256": "5aba84b97dc24c6eebf2041b28b61d4630dc0b8493ad3d534d3a15e779dfc2aa",
+      "disasmSha256": "bebc4f5990557d906822bdbcde74e2e838fc73ab13eedba556b9bfb31a02915d",
+      "comparisons": 2304
+    }
+  ]
+}

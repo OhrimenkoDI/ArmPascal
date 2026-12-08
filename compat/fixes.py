@@ -30,12 +30,18 @@ GOZ_REAL32 = {
 GOZ_TIM3_PWM_SHA256 = '7ee60261665499ec895f0d067c43bdc1065f4edfd48b767d12770062e9d51380'
 GOZ_TELEMETRY_SHA256 = '2054b5bf4c05695bb17280bca721226f16cbc47ce39bdfb3df2864cad4e4e1e6'
 GOZ_WINDOW_ETH_SHA256 = 'b970e9371e4f1deddb83876e46bde060b4b0d2a5f7d24b90792e5426cd456047'
+ETH_ADDRESS_SOURCES = (
+    GOZ_WINDOW_ETH_SHA256,
+    'f37cd0620c5116b9c074e2ac5cdefab4b89cc34d750b395d2c9c7df2091a7ab5',  # Aero15t
+    '131af4982b50cb1d75fe7467e4b59c97e312eb0cf4a84e423068102c3b7584bb',  # GOZ-Shuttle
+    '1891759acbbed3728dfc75fea7090d45021fe0b1fd520486665d4fda3397de47',  # GOZ-G2T
+)
 SERVO_FLASH_SHA256 = '6f77554c7dc4201b0e89bcbba9fa52b88d011ef07389c6bdb38bf034010363f2'
 FIX_NAMES = ('crc32-bounds','crc16-word-count','goz-systick-reload','goz-adxl-hardware-i2c',
              'goz-uart-startup','goz-real32','goz-share-pwm-cases','goz-pack-telemetry','goz-share-mode-reply',
              'goz-share-greeting','goz-clear-tim3-buffers','goz-direct-command-bytes',
              'goz-share-timer-mode-setup','goz-share-pwm-scales','goz-window-ether-addresses',
-             'servo-flash-addresses')
+             'ether-address-copies','servo-flash-addresses')
 
 
 def fixed_width_edit(source, start, end, lines=()):
@@ -437,7 +443,7 @@ def goz_direct_command_bytes_edits(source):
     return edits
 
 
-def goz_window_ether_address_edits(source):
+def ether_address_edits(source):
     """Keep the original word/halfword copy order even when RAM spans overlap."""
     routines = {
         'GetMAC': ('', 'System.Move(Src^,', 'Byte6[0],4);', 'System.Move(',
@@ -663,18 +669,28 @@ def plan_fixes(inputs, source_texts, requested):
                         'sha256': GOZ_TELEMETRY_SHA256, 'stage': 'before-preprocess',
                         'requirements': {str(originals[GOZ_TIM3_PWM_SHA256][0]): GOZ_TIM3_PWM_SHA256},
                         'behavior': 'Preserve the 12 native byte stores to verified command destinations'})
-    if 'goz-window-ether-addresses' in requested:
-        matches = [(path, source) for path, source in zip(inputs, source_texts)
-                   if hashlib.sha256(path.read_bytes()).hexdigest() == GOZ_WINDOW_ETH_SHA256]
+    ethernet_fixes = [name for name in ('goz-window-ether-addresses', 'ether-address-copies') if name in requested]
+    if len(ethernet_fixes) > 1:
+        raise ValueError('FIX001: Select only one Ethernet address copy fix')
+    if ethernet_fixes:
+        fix = ethernet_fixes[0]
+        accepted = (GOZ_WINDOW_ETH_SHA256,) if fix == 'goz-window-ether-addresses' else ETH_ADDRESS_SOURCES
+        matches = []
+        for path, source in zip(inputs, source_texts):
+            raw = path.read_bytes()
+            digest = hashlib.sha256(raw).hexdigest()
+            if digest not in accepted:
+                continue
+            if raw.decode('cp1251') != source:
+                raise ValueError(f'FIX001: Source changed while planning {fix}')
+            matches.append((path, source, digest))
         if len(matches) != 1:
-            raise ValueError('FIX001: goz-window-ether-addresses requires the unchanged GOZ-Window Ethernet source, SHA-256 '
-                             + GOZ_WINDOW_ETH_SHA256)
-        path, source = matches[0]
-        if path.read_bytes().decode('cp1251') != source:
-            raise ValueError('FIX001: Source changed while planning goz-window-ether-addresses')
-        edits[path] = goz_window_ether_address_edits(source)
-        applied.append({'id': 'goz-window-ether-addresses', 'version': 1, 'source': str(path),
-                        'sha256': GOZ_WINDOW_ETH_SHA256, 'stage': 'before-preprocess',
+            raise ValueError(f'FIX001: {fix} requires exactly one verified Drv_Ethernet source, SHA-256 '
+                             + ', '.join(accepted))
+        path, source, digest = matches[0]
+        edits.setdefault(path, []).extend(ether_address_edits(source))
+        applied.append({'id': fix, 'version': 1, 'source': str(path),
+                        'sha256': digest, 'stage': 'before-preprocess',
                         'behavior': 'Copy four-byte IPv4 and four-plus-two-byte MAC addresses in the native order'})
     if 'servo-flash-addresses' in requested:
         matches = [(path, source) for path, source in zip(inputs, source_texts)

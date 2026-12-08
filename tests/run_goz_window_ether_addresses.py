@@ -87,9 +87,8 @@ def oracle(widths, source, destination):
     return expected
 
 
-def main():
-    unit = isolate_driver()
-    source = write(WORK / 'inputs/AddressCopyProbe.mpas', '''program AddressCopyProbe;
+def probe_source(folder):
+    return write(folder / 'AddressCopyProbe.mpas', '''program AddressCopyProbe;
 uses Drv_Ethernet;
 var Buffer: array[0..15] of Byte; Mac: TMAC_Addr; IP: TIP_Addr;
     Ready: DWord;
@@ -100,6 +99,31 @@ begin
   while Read32(DWord(@Ready))=$600D0396 do;
 end.
 ''')
+
+
+def compile_probe(source, unit, folder, profile):
+    result = apc.build(source, [unit], folder, profile, target=TARGET.name)
+    image = folder / 'AddressCopyProbe.bin'
+    assert sha(image) == result['sha256']
+    current = machine(image.read_bytes())
+    symbols = {parts[2]: int(parts[0], 16)
+               for line in image.with_suffix('.symbols.txt').read_text().splitlines()
+               if len(parts := line.split()) == 3}
+    ready, = (value for label, value in symbols.items() if label.endswith('_$$_READY'))
+    current.mem_map(0xE000E000, 0x2000)
+    stack, reset = struct.unpack_from('<II', image.read_bytes())
+    current.reg_write(UC_ARM_REG_SP, stack)
+    current.reg_write(UC_ARM_REG_XPSR, 1 << 24)
+    current.emu_start(reset, 0, count=5000)
+    assert current.mem_read(ready, 4) == struct.pack('<I', READY)
+    metadata = {'profile': profile, 'imageSha256': result['sha256'],
+                'disasmSha256': sha(image.with_suffix('.disasm.txt'))}
+    return current, symbols, metadata
+
+
+def main():
+    unit = isolate_driver()
+    source = probe_source(WORK / 'inputs')
     audit = json.loads((ROOT / 'reports/goz-window-ether-address-audit.json').read_bytes())
     reference = json.loads((ROOT / 'reports/goz-window-f767-reference.json').read_bytes())
     native = ROOT / reference['logs'] / 'GOZWindow.bin'
@@ -110,20 +134,7 @@ end.
               'nativeImageSha256': sha(native), 'nativeListingSha256': audit['listingSha256'], 'profiles': []}
     for profile in ('release', 'debug'):
         folder = WORK / profile
-        result = apc.build(source, [unit], folder, profile, target=TARGET.name)
-        image = folder / 'AddressCopyProbe.bin'
-        assert sha(image) == result['sha256']
-        current = machine(image.read_bytes())
-        symbols = {parts[2]: int(parts[0], 16)
-                   for line in image.with_suffix('.symbols.txt').read_text().splitlines()
-                   if len(parts := line.split()) == 3}
-        ready, = (value for label, value in symbols.items() if label.endswith('_$$_READY'))
-        current.mem_map(0xE000E000, 0x2000)
-        stack, reset = struct.unpack_from('<II', image.read_bytes())
-        current.reg_write(UC_ARM_REG_SP, stack)
-        current.reg_write(UC_ARM_REG_XPSR, 1 << 24)
-        current.emu_start(reset, 0, count=5000)
-        assert current.mem_read(ready, 4) == struct.pack('<I', READY)
+        current, symbols, metadata = compile_probe(source, unit, folder, profile)
         comparisons = 0
         for name, widths in ROUTINES.items():
             entry, = (value for label, value in symbols.items()
@@ -133,8 +144,7 @@ end.
                 actual = invoke(current, entry, name, start, end)
                 assert previous == actual == oracle(widths, start, end), (profile, name, start, end)
                 comparisons += 1
-        report['profiles'].append({'profile': profile, 'imageSha256': result['sha256'],
-                                   'comparisons': comparisons, 'disasmSha256': sha(image.with_suffix('.disasm.txt'))})
+        report['profiles'].append(dict(metadata, comparisons=comparisons))
     (ROOT / 'reports/goz-window-ether-address-fix.json').write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
     print('Four routines match mPARM for 1152 overlapping and distinct buffer comparisons.', flush=True)
 
