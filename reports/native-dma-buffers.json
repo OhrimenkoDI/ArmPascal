@@ -1,0 +1,275 @@
+{
+  "status": "observed native behavior in a synthetic ARM probe",
+  "createdUtc": "2026-12-08T04:43:56.250279+00:00",
+  "hardwareAccessed": false,
+  "target": "STM32F401RC",
+  "emulator": {
+    "upstreamRevision": "2bf1098e0defd95dd28553e78f853412e0507958",
+    "dllSha256": "b3e874ddf323d5d2caa4945f24909810fdcb881a4399685f2437455e2c222fee",
+    "architectures": [
+      "arm"
+    ],
+    "reason": "Unicorn #2309: memory hooks corrupt Thumb IT state in released 2.1.4",
+    "upstreamArmTests": "passed",
+    "upstreamArmTestCount": 33
+  },
+  "inputSha256": "5768d29b8566c0ba014ebe1bae832fff2f05326be61682aa5ba06ad9b379629a",
+  "addressAuditSha256": "c215e5aee25e51c1e9c336f123d51bb44bde7fa301909b6193b70ee0b3a1542a",
+  "sourceHashes": {
+    "tests\\investigate_native_dma_buffers.py": "1b2eb548139d488a8937206cb0646f6ab0cbafe7e5f6dc0eafee90072449182c",
+    "tests\\compare_targets.py": "becbd1b43fa3887eb7bbf7e72775582880c478c3d30a01091b7978b97f2e0510",
+    "tests\\run_record_strings.py": "c76ff0a28df7fd245213a128ddea7008b24fa31ddd68cd75c8cc066daf6db55f"
+  },
+  "variants": {
+    "default": {
+      "toolInputHashes": {
+        "mPARM.exe": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+        "Defs\\STM32F401RC.mlk": "92c5b7ffccc91db47c6b2999eef0be7acc6ad9ffa55dd32b9fa8204add1df298",
+        "Defs\\STM32F401RC.mpas": "9075a50a5bd0b2d299aa4b96852a507cf63fed5a9f90263f89c067f41467e9e5",
+        "Uses\\ST M4\\__Lib_Math.emcl": "3a1b6a559acb30f03db5920720384f2ef654b63e4e1c9bb3f3683e0045c3ffe1",
+        "Uses\\ST M4\\__Lib_MathDouble.emcl": "037a11d7ccb450eadca79beca77b1b4b9cf8899a88d160a9d6722ec368142619",
+        "Uses\\ST M4\\__Lib_Delays.emcl": "5dbc84da2de0010046d84877d572e29c4c7f881505564bc88e26a4e67acf428c",
+        "Uses\\ST M4\\__Lib_System_4XX.emcl": "7ec3c160a1c57dc3dd136eeb1b12e11080def7b0af985ed2ac433a96d4556b22",
+        "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "f9f4235d7773bba4685ced7f43eff5e58cdec463803d231e18f7dbb1ce217a8e",
+        "Uses\\ST M4\\__Lib_GPIO_32F4x1.emcl": "97df502f9b7250335dab2b545d9377238430292015fd9987f6e3bf60f08cdd66",
+        "Uses\\ST M4\\__Lib_Conversions.emcl": "0aa2dd63016b128bd9ef2ec673e926cbe2cd29477a6b6a372a53e996af5d1e53",
+        "Uses\\ST M4\\__Lib_String.emcl": "70514fdb99957473062aaaa792fcfe162bca5becd0079f53ca1513768fc589ac"
+      },
+      "command": [
+        "C:\\Project\\2026-STM\\ArmPascal\\build\\native-dma-buffers\\default\\compiler\\mPARM.exe",
+        "-RA",
+        "-MSF",
+        "-DBG",
+        "-LHF",
+        "-BIN",
+        "-pSTM32F401RC",
+        "-fo16",
+        "-NC:\\Project\\2026-STM\\ArmPascal\\build\\native-dma-buffers\\default\\STM32F401RC\\mikroPascal\\NativeDmaBufferProbe.mppar",
+        "-SPC:\\Project\\2026-STM\\ArmPascal\\build\\native-dma-buffers\\default\\compiler\\Defs\\",
+        "-SPC:\\Project\\2026-STM\\ArmPascal\\build\\native-dma-buffers\\default\\compiler\\Uses\\ST M4\\",
+        "-SPC:\\Project\\2026-STM\\ArmPascal\\build\\native-dma-buffers\\default\\STM32F401RC\\mikroPascal\\",
+        "__Lib_Math.emcl",
+        "__Lib_MathDouble.emcl",
+        "__Lib_Delays.emcl",
+        "__Lib_System_4XX.emcl",
+        "__Lib_GPIO_32F401x_Defs.emcl",
+        "__Lib_GPIO_32F4x1.emcl",
+        "__Lib_Conversions.emcl",
+        "__Lib_String.emcl",
+        "NativeDmaBufferProbe.mpas"
+      ],
+      "disassembler": [
+        "C:\\ST\\STM32CubeIDE_2.1.0\\STM32CubeIDE\\plugins\\com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.win32_1.0.100.202602081740\\tools\\bin\\arm-none-eabi-objdump.exe",
+        "-D",
+        "-b",
+        "binary",
+        "-marm",
+        "-Mforce-thumb",
+        "--adjust-vma=0x08000000",
+        "C:\\Project\\2026-STM\\ArmPascal\\build\\native-dma-buffers\\default\\STM32F401RC\\mikroPascal\\NativeDmaBufferProbe.bin"
+      ],
+      "binSha256": "bd1eea7bf538e8f9b0dd7bd7e27395d2a0c54248cc791a75b9786742ec032b35",
+      "disasmSha256": "f2fa930b7e6acfcb5cecafacb9ad6af71ecc6fd68a569c8cdaa6445d69a5baac",
+      "listingSha256": "14a9bf03d665f51ab0073ae8b47d3cd8cdf3d71d92b539ef45f7592ea845d7df",
+      "logSha256": "b3a702cba8e974c991e899a65dcfbfcd71f0c2f313c76e2af5a6c67a14190533",
+      "values": [
+        130,
+        130,
+        536871084,
+        536870912,
+        90,
+        0,
+        17,
+        0,
+        29
+      ],
+      "mmioWrites": [
+        [
+          1073898644,
+          4,
+          536871084
+        ],
+        [
+          1073898636,
+          4,
+          128
+        ],
+        [
+          1073898692,
+          4,
+          536870912
+        ],
+        [
+          1073898684,
+          4,
+          0
+        ],
+        [
+          1073898692,
+          4,
+          536870912
+        ],
+        [
+          1073898684,
+          4,
+          65537
+        ],
+        [
+          1073898692,
+          4,
+          536870912
+        ],
+        [
+          1073898684,
+          4,
+          2
+        ]
+      ],
+      "execution": {
+        "executedInstructions": 438,
+        "note": "Counts include startup, not a speed benchmark.",
+        "observedStackBytes": 16
+      }
+    },
+    "o5-ssa": {
+      "toolInputHashes": {
+        "mPARM.exe": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+        "Defs\\STM32F401RC.mlk": "92c5b7ffccc91db47c6b2999eef0be7acc6ad9ffa55dd32b9fa8204add1df298",
+        "Defs\\STM32F401RC.mpas": "9075a50a5bd0b2d299aa4b96852a507cf63fed5a9f90263f89c067f41467e9e5",
+        "Uses\\ST M4\\__Lib_Math.emcl": "3a1b6a559acb30f03db5920720384f2ef654b63e4e1c9bb3f3683e0045c3ffe1",
+        "Uses\\ST M4\\__Lib_MathDouble.emcl": "037a11d7ccb450eadca79beca77b1b4b9cf8899a88d160a9d6722ec368142619",
+        "Uses\\ST M4\\__Lib_Delays.emcl": "523011ddea356dd866f44f48dd5abde0955482d8fd4245c6d50f96851cf08ed5",
+        "Uses\\ST M4\\__Lib_System_4XX.emcl": "7ec3c160a1c57dc3dd136eeb1b12e11080def7b0af985ed2ac433a96d4556b22",
+        "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "2409e1aad7430d185cf155b8adec670bd05273042498317d9a9b8de201273300",
+        "Uses\\ST M4\\__Lib_GPIO_32F4x1.emcl": "97df502f9b7250335dab2b545d9377238430292015fd9987f6e3bf60f08cdd66",
+        "Uses\\ST M4\\__Lib_Conversions.emcl": "0aa2dd63016b128bd9ef2ec673e926cbe2cd29477a6b6a372a53e996af5d1e53",
+        "Uses\\ST M4\\__Lib_String.emcl": "70514fdb99957473062aaaa792fcfe162bca5becd0079f53ca1513768fc589ac"
+      },
+      "command": [
+        "C:\\Project\\2026-STM\\ArmPascal\\build\\native-dma-buffers\\o5-ssa\\compiler\\mPARM.exe",
+        "-RA",
+        "-MSF",
+        "-DBG",
+        "-LHF",
+        "-BIN",
+        "-pSTM32F401RC",
+        "-fo16",
+        "-NC:\\Project\\2026-STM\\ArmPascal\\build\\native-dma-buffers\\o5-ssa\\STM32F401RC\\mikroPascal\\NativeDmaBufferProbe.mppar",
+        "-O11111115",
+        "-SSA",
+        "-SPC:\\Project\\2026-STM\\ArmPascal\\build\\native-dma-buffers\\o5-ssa\\compiler\\Defs\\",
+        "-SPC:\\Project\\2026-STM\\ArmPascal\\build\\native-dma-buffers\\o5-ssa\\compiler\\Uses\\ST M4\\",
+        "-SPC:\\Project\\2026-STM\\ArmPascal\\build\\native-dma-buffers\\o5-ssa\\STM32F401RC\\mikroPascal\\",
+        "__Lib_Math.emcl",
+        "__Lib_MathDouble.emcl",
+        "__Lib_Delays.emcl",
+        "__Lib_System_4XX.emcl",
+        "__Lib_GPIO_32F401x_Defs.emcl",
+        "__Lib_GPIO_32F4x1.emcl",
+        "__Lib_Conversions.emcl",
+        "__Lib_String.emcl",
+        "NativeDmaBufferProbe.mpas"
+      ],
+      "disassembler": [
+        "C:\\ST\\STM32CubeIDE_2.1.0\\STM32CubeIDE\\plugins\\com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.win32_1.0.100.202602081740\\tools\\bin\\arm-none-eabi-objdump.exe",
+        "-D",
+        "-b",
+        "binary",
+        "-marm",
+        "-Mforce-thumb",
+        "--adjust-vma=0x08000000",
+        "C:\\Project\\2026-STM\\ArmPascal\\build\\native-dma-buffers\\o5-ssa\\STM32F401RC\\mikroPascal\\NativeDmaBufferProbe.bin"
+      ],
+      "binSha256": "3abdab33dfeb51f218f7db77b0a6d7cac8c894a552153096401011c90a2a2b2e",
+      "disasmSha256": "ecaa5b047670aa77e7646a2b4f346b9173a7d1ecb2bee2f9764cb227ea0bf810",
+      "listingSha256": "a951afd155d57d6dd7420e01621439f5c133fd06e06f108ca7def2bf8bf63efd",
+      "logSha256": "2400f2cbfb4a1c9f42d09af5c217994254f26805269e7bfaa8772c979b0478f0",
+      "values": [
+        130,
+        130,
+        536871084,
+        536870912,
+        90,
+        0,
+        17,
+        0,
+        29
+      ],
+      "mmioWrites": [
+        [
+          1073898644,
+          4,
+          536871084
+        ],
+        [
+          1073898636,
+          4,
+          128
+        ],
+        [
+          1073898692,
+          4,
+          536870912
+        ],
+        [
+          1073898684,
+          4,
+          0
+        ],
+        [
+          1073898692,
+          4,
+          536870912
+        ],
+        [
+          1073898684,
+          4,
+          65537
+        ],
+        [
+          1073898692,
+          4,
+          536870912
+        ],
+        [
+          1073898684,
+          4,
+          2
+        ]
+      ],
+      "execution": {
+        "executedInstructions": 429,
+        "note": "Counts include startup, not a speed benchmark.",
+        "observedStackBytes": 8
+      }
+    }
+  },
+  "savedListing": {
+    "sha256": "386b04626516c51d22c126af45685ab5cd4269bdb954698ad2c93782fc455dde",
+    "findings": {
+      "UART1ResiveBuf": {
+        "line": 10895,
+        "bytes": 130
+      },
+      "UART1SendBufSend": {
+        "line": 10957,
+        "bytes": 130
+      },
+      "txMemcpyNarrowing": {
+        "line": 1039
+      },
+      "txWordCountStore": {
+        "line": 1050
+      },
+      "rxFixedCountStore": {
+        "line": 1342
+      },
+      "uartWrapper": {
+        "line": 2250
+      },
+      "uartClockQuery": {
+        "line": 2307
+      }
+    }
+  }
+}
