@@ -1,0 +1,60 @@
+{
+  "status": "passed",
+  "hardwareTested": true,
+  "compilerSha256": "c9eb701dbec207f0748c0e740020af88e4a364b49dffafea0d1aaf1e17ef7db0",
+  "sourceSha256": "b6c00c6dd32c6df44293bde5a483500c26d30253464c41aed615c8b770b76304",
+  "imageSha256": "3241e402e01aaa82c17cec2ae187ae9c1cf930b07c33cdf433e5b10f39c82556",
+  "disassemblySha256": "b37974388a5f99d85f8c543177c8dc8ed043a24ed1f7cd864497297c7c826cd4",
+  "testedInputs": [
+    0,
+    2000
+  ],
+  "expectedSum": 7058536,
+  "emulatorMatched": true,
+  "identity": {
+    "deviceIdRegister": 91171,
+    "flashKiB": 256,
+    "package": "not determined"
+  },
+  "hardware": {
+    "probeSerial": "37FF71064E573436A69C1B43",
+    "loadAddress": 536870912,
+    "entry": 536871741,
+    "imageSha256": "3241e402e01aaa82c17cec2ae187ae9c1cf930b07c33cdf433e5b10f39c82556",
+    "resultSha256": "6b8e151547a712bdf862e5990c3c2128583f457df0ebe82867aaf78b2fad03d5",
+    "openocdSha256": "1bd69b7a3fd93da15ae4de96a91eea8ff9b125dfd67fa8ed0e512c47cf3167fb",
+    "logSha256": "9592ebe411738731078fa44144204684b5487178f8a4b95870d9e1a2bf987523",
+    "scriptSha256": "8b6d8041de87d4ed1025f01719a463b3a598b66dc09949ce452dbf1f7853a942",
+    "resultReadbackCrossToolMatched": true,
+    "runMode": "RAM-only load, software reset/halt, 100 ms run, halted for readout",
+    "flashWritten": false,
+    "hardwareTested": true,
+    "flashReadback": {
+      "reader": "CubeProgrammer; two matching reads per snapshot",
+      "bytes": 262144,
+      "beforeSha256": "ebc1883320eb0ea98a6eb0e68044bcdd80c7de2e680356b3068ba99343c40d22",
+      "afterSha256": "ebc1883320eb0ea98a6eb0e68044bcdd80c7de2e680356b3068ba99343c40d22",
+      "unchanged": true
+    }
+  },
+  "cfsr": 0,
+  "hfsr": 0,
+  "divideCycles": [
+    35415,
+    35415,
+    35415,
+    35415,
+    35415
+  ],
+  "shiftCycles": [
+    24045,
+    24045,
+    24045,
+    24045,
+    24045
+  ],
+  "medianDivideCycles": 35415,
+  "medianShiftCycles": 24045,
+  "measurement": "DWT cycles for whole 2001-iteration SRAM loops, inclusive of call overhead",
+  "logs": "build/f401-pwm-core-cycles/20261208T213733Z"
+}
