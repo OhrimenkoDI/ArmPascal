@@ -1,0 +1,121 @@
+{
+  "target": "STM32F767ZI",
+  "hardwareTested": false,
+  "emulator": {
+    "upstreamRevision": "2bf1098e0defd95dd28553e78f853412e0507958",
+    "dllSha256": "b3e874ddf323d5d2caa4945f24909810fdcb881a4399685f2437455e2c222fee",
+    "architectures": [
+      "arm"
+    ],
+    "reason": "Unicorn #2309: memory hooks corrupt Thumb IT state in released 2.1.4",
+    "upstreamArmTests": "passed",
+    "upstreamArmTestCount": 33
+  },
+  "imageSha256": "8c86c51621dd6968481dc88dccd0e72e3882e563095d056e3862dded187e7570",
+  "imageBytes": 38896,
+  "entry": "0x08004CC4",
+  "scenarios": {
+    "zero": {
+      "size": 0,
+      "destinationDelta": 514,
+      "returned": false,
+      "instructionBudget": 64,
+      "remainingTail": "0xFFFFFFF1",
+      "accesses": {
+        "read1": 15,
+        "write1": 15
+      },
+      "destinationHex": "10"
+    },
+    "short": {
+      "size": 15,
+      "destinationDelta": 514,
+      "returned": true,
+      "instructionBudget": 300,
+      "remainingTail": "0x00000000",
+      "accesses": {
+        "read1": 15,
+        "write1": 15
+      },
+      "destinationHex": "101112131415161718191a1b1c1d1e"
+    },
+    "oneBlock": {
+      "size": 16,
+      "destinationDelta": 514,
+      "returned": true,
+      "instructionBudget": 300,
+      "remainingTail": "0x00000000",
+      "accesses": {
+        "read4": 4,
+        "write4": 4
+      },
+      "destinationHex": "101112131415161718191a1b1c1d1e1f"
+    },
+    "blockAndTail": {
+      "size": 17,
+      "destinationDelta": 514,
+      "returned": true,
+      "instructionBudget": 300,
+      "remainingTail": "0x00000000",
+      "accesses": {
+        "read4": 4,
+        "write4": 4,
+        "read1": 1,
+        "write1": 1
+      },
+      "destinationHex": "101112131415161718191a1b1c1d1e1f20"
+    },
+    "nbns32": {
+      "size": 32,
+      "destinationDelta": 514,
+      "returned": true,
+      "instructionBudget": 300,
+      "remainingTail": "0x00000000",
+      "accesses": {
+        "read4": 8,
+        "write4": 8
+      },
+      "destinationHex": "101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f"
+    },
+    "overlapForwardShort": {
+      "size": 8,
+      "destinationDelta": 1,
+      "returned": true,
+      "instructionBudget": 300,
+      "remainingTail": "0x00000000",
+      "accesses": {
+        "read1": 8,
+        "write1": 8
+      },
+      "destinationHex": "1010101010101010"
+    },
+    "overlapForwardBlock": {
+      "size": 20,
+      "destinationDelta": 1,
+      "returned": true,
+      "instructionBudget": 300,
+      "remainingTail": "0x00000000",
+      "accesses": {
+        "read4": 4,
+        "write4": 4,
+        "read1": 4,
+        "write1": 4
+      },
+      "destinationHex": "101112131315161717191a1b1b1d1e1f1f1f1f1f"
+    },
+    "overlapBackwardBlock": {
+      "size": 20,
+      "destinationDelta": -1,
+      "returned": true,
+      "instructionBudget": 300,
+      "remainingTail": "0x00000000",
+      "accesses": {
+        "read4": 4,
+        "write4": 4,
+        "read1": 4,
+        "write1": 4
+      },
+      "destinationHex": "101112131415161718191a1b1c1d1e1f20212223"
+    }
+  }
+}
