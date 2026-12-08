@@ -40,7 +40,7 @@ def gpio_profile(target):
     if target.name=='STM32G030F6':base=0x50000000
     elif target.name=='STM32H743VI':base=0x58020000
     else:base=0x40020000
-    return GPIOProfile(target.name,target.unit,base,target.name in ('STM32F401CC','STM32F401RC','STM32F401RE','STM32F407VG'))
+    return GPIOProfile(target.name,target.unit,base,target.name in ('STM32F401CC','STM32F401RC','STM32F401RE','STM32F405RG','STM32F407VG'))
 
 
 def render_gpio_unit(target):

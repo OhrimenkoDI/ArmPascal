@@ -1,4 +1,5 @@
-"""Compare STM32F407VG A/B/C register addresses and compiled bit-band GPIO."""
+"""Compare STM32F405RG/F407VG A/B/C register addresses and compiled bit-band GPIO."""
+import argparse
 import json
 import re
 
@@ -11,18 +12,22 @@ from emulator_version import engine_info
 
 
 ROOT = native.ROOT
-WORK = ROOT / 'build/f407vg-gpio'
+DEVICES = {'STM32F405RG': 'f405rg', 'STM32F407VG': 'f407vg'}
 
 
 def main():
-    target = get_target('STM32F407VG')
-    native.WORK = WORK / 'native'
-    bits.WORK = WORK / 'probe'
-    gpio.WORK = WORK / 'arm-pascal'
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--target', choices=DEVICES, default='STM32F407VG')
+    target = get_target(parser.parse_args().target)
+    label = DEVICES[target.name]
+    work = ROOT / 'build' / (label+'-gpio')
+    native.WORK = work / 'native'
+    bits.WORK = work / 'probe'
+    gpio.WORK = work / 'arm-pascal'
     source = bits.prepare()
     compiler = native.prepare_native(target)
     profile = gpio_profile(target.name)
-    defs = compiler / 'Defs/STM32F407VG.mpas'
+    defs = compiler / 'Defs' / (target.name+'.mpas')
     definitions = defs.read_text(encoding='cp1251')
     for register, address in profile.registers.items():
         match = re.search(r'\b'+register+r'\s*:\s*dword;\s*absolute\s*(0x[0-9a-f]+)', definitions, re.I)
@@ -43,7 +48,7 @@ def main():
         assert actual['values'] == expected and bits.normalize(actual['trace']) == trace
         report['profiles'][name] = dict(meta, values=len(expected), transactions=len(trace))
         print(f'{target.name} {name}: {len(expected)} values and {len(trace)} GPIO bus accesses', flush=True)
-    (ROOT / 'reports/f407vg-gpio-probe.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
+    (ROOT / 'reports' / (label+'-gpio-probe.json')).write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
 
 
 if __name__ == '__main__':

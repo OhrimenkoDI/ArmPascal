@@ -7,10 +7,10 @@ from compat.gpio import gpio_profile
 
 class TargetTests(unittest.TestCase):
     def test_explicit_target_profiles(self):
-        self.assertEqual(len(TARGETS),8)
+        self.assertEqual(len(TARGETS),9)
         self.assertEqual(get_target('stm32h743vi').ram_base,0x24000000)
         self.assertEqual(get_target('STM32F767ZI').ram_base,0x20020000)
-        for value in ['STM32F405RG','unknown','',None]:
+        for value in ['STM32H723ZG','unknown','',None]:
             with self.subTest(value=value),self.assertRaisesRegex(ValueError,'TARGET001'):
                 get_target(value)
 
@@ -30,6 +30,13 @@ class TargetTests(unittest.TestCase):
         self.assertEqual((target.flash_bytes, target.ram_bytes, target.stack_top),
                          (0x20000, 0x5000, 0x20005000))
         self.assertEqual((target.hardware_fpu, target.irqs), ('SOFT', 43))
+
+    def test_f405_reserved_slots_are_specific_to_the_device(self):
+        target = get_target('stm32f405rg')
+        self.assertEqual((target.flash_bytes, target.ram_bytes, target.irqs),
+                         (0x100000, 0x20000, 82))
+        self.assertEqual((target.hardware_fpu, target.reserved_irqs),
+                         ('FPV4_S16', (61, 62, 78, 79)))
 
     def test_f407_layout_and_reserved_irq(self):
         target = get_target('stm32f407vg')

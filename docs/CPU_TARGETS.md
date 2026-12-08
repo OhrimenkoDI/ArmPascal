@@ -12,16 +12,17 @@
 | STM32F401CC | ARMv7E-M / M4 | 256 KiB | 0x20000000, 64 KiB | 85 |
 | STM32F401RC | ARMv7E-M / M4 | 256 KiB | 0x20000000, 64 KiB | 85 |
 | STM32F401RE | ARMv7E-M / M4 | 512 KiB | 0x20000000, 96 KiB | 85 |
+| STM32F405RG | ARMv7E-M / M4 | 1 MiB | 0x20000000, 128 KiB SRAM1+2 | 82 |
 | STM32F407VG | ARMv7E-M / M4 | 1 MiB | 0x20000000, 128 KiB SRAM1+2 | 82 |
 | STM32F767ZI | ARMv7E-M / M7 | 2 MiB | 0x20020000, 384 KiB SRAM1+2 | 110 |
 | STM32H743VI | ARMv7E-M / M7 | 2 MiB | 0x24000000, 512 KiB AXI SRAM | 150 |
 
 Обычные данные и стек размещаются в SRAM1+SRAM2 у F767 и в AXI SRAM у H743.
 У F767 проверено фиксированное окно MainVar в DTCM. [Раскладка и запуск](../reports/F767_MAINVAR_LAYOUT_2026-12-08.md).
-Для F103RB используется селектор FPC STM32F103XB. F401 и F407 профили были в FPC. У F407 CCM не входит в область линковки, зарезервированный слот IRQ 79 равен нулю. F767/H743 добавлены воспроизводимым патчем таблиц
+Для F103RB используется селектор FPC STM32F103XB. F401 и F407 профили были в FPC. У F407 CCM не входит в область линковки, зарезервированный слот IRQ 79 равен нулю. F405/F767/H743 добавлены воспроизводимым патчем таблиц
 компилятора и линковщика. G030 использует прежний backend.
 
-По умолчанию CLI выбирает аппаратный FPU, если он доступен. На STM32F401 и STM32F407 используется
+По умолчанию CLI выбирает аппаратный FPU, если он доступен. На STM32F401, STM32F405 и STM32F407 используется
 `FPV4_S16` для 32-битного `Real`. На F767/H743 используется совместимое
 подмножество `VFPV3_D16` для `Real` и 64-битного `Extended`.
 STM32G030 и STM32F103 работают программно. `--fpu soft` и директива
@@ -47,7 +48,7 @@ ELF/BIN проверяются на границы Flash/RAM, Thumb-адреса
 |---|---|---:|---|---|---|---|
 | F103 | Cortex-M3 | 72 | Программно | Программно | RB в CLI и `.mppar`, [Debug/Release в эмуляторе](../reports/STM32F103RB_FLOAT_ORACLE_2026-12-08.md) | [ST](https://www.st.com/resource/en/datasheet/stm32f103rb.pdf) |
 | F401 | Cortex-M4 | 84 | Аппаратно | Программно | CC/RC/RE, Debug/Release в эмуляторе | [ST](https://www.st.com/en/microcontrollers-microprocessors/stm32f401rb.html) |
-| F405 | Cortex-M4 | 168 | Аппаратно | Программно | Эталон F405RG mPARM, профиль запланирован | [ST](https://www.st.com/en/microcontrollers-microprocessors/stm32f405rg.html) |
+| F405 | Cortex-M4 | 168 | Аппаратно | Программно | RG в CLI и `.mppar`, [Debug/Release в эмуляторе](../reports/STM32F405RG_PROFILE_2026-12-09.md) | [ST](https://www.st.com/en/microcontrollers-microprocessors/stm32f405rg.html) |
 | F407 | Cortex-M4 | 168 | Аппаратно | Программно | VG в CLI и `.mppar`, [Debug/Release в эмуляторе](../reports/STM32F407VG_FLOAT_ORACLE_2026-12-08.md) | [ST](https://www.st.com/en/microcontrollers-microprocessors/STM32F407vg.html) |
 | F767 | Cortex-M7 | 216 | Аппаратно | Аппаратно | ZI, Debug/Release в эмуляторе и из SRAM Nucleo | [ST](https://www.st.com/en/microcontrollers-microprocessors/stm32f767zi.html) |
 | H743 | Cortex-M7 | 480 | Аппаратно | Аппаратно | VI, Debug/Release в эмуляторе | [ST](https://www.st.com/resource/en/datasheet/stm32h743ig.pdf) |
@@ -64,7 +65,7 @@ STM32G030F6 остаётся действующим полностью прог�
 
 ## Результат проверки
 
-`python tests/run_targets.py` выполнил **96 сборок и исполнений** на восьми профилях CPU в Debug/Release, по шесть проб на пару. [Регрессия с STM32F103RB](../reports/target-tests-20261208-f103rb.json). Проверены 119 значений в каждой паре CPU/профиль:
+`python tests/run_targets.py` выполнил **108 сборок и исполнений** на девяти профилях CPU в Debug/Release, по шесть проб на пару. [Регрессия с STM32F405RG](../reports/target-tests-20261209-f405rg.json). Проверены 119 значений в каждой паре CPU/профиль:
 типы, длина строк, CRC с явным исправлением границ, два MMIO-значения,
 классы/виртуальные методы/деструкторы/исключения/управляемые строки/массивы,
 инициализация и финализация модулей. Для типов сохранены два ранее описанных

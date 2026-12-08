@@ -1,0 +1,2095 @@
+{
+  "status": "passed",
+  "hardwareTested": false,
+  "targets": {
+    "STM32G030F6": {
+      "profile": {
+        "name": "STM32G030F6",
+        "cpu": "cortex-m0plus",
+        "arch": "ARMV6M",
+        "unit": "STM32G030",
+        "flash_bytes": 32768,
+        "ram_base": 536870912,
+        "ram_bytes": 8192,
+        "irqs": 32,
+        "ram_region": "SRAM",
+        "flash_base": 134217728,
+        "fpu": "SOFT",
+        "hardware_fpu": "SOFT",
+        "reserved_irqs": [],
+        "fpc_device": null,
+        "peripheralSupport": "not implied",
+        "hardwareTested": false
+      },
+      "builds": {
+        "debug-TypeProbe": {
+          "flashBytes": 7581,
+          "ramBytes": 824,
+          "sha256": "b4faf0564b547a80a59b00a0c9c40e4409acee837445f7c2f2251f273213ce69",
+          "matches": 55,
+          "execution": {
+            "executedInstructions": 6848,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 140,
+            "cpuModel": "cortex-m0 (ARMv6-M instruction model)"
+          }
+        },
+        "debug-StringLengthProbe": {
+          "flashBytes": 1513,
+          "ramBytes": 492,
+          "sha256": "4cdbfd53926b162ef2b896fd812a9f2be3d846f8fa064466e6a2f34726d72a55",
+          "matches": 12,
+          "execution": {
+            "executedInstructions": 20747,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 48,
+            "cpuModel": "cortex-m0 (ARMv6-M instruction model)"
+          }
+        },
+        "debug-CpuMmioProbe": {
+          "flashBytes": 905,
+          "ramBytes": 136,
+          "sha256": "097625bca208a786fb0471f8dff59137e60dc61f9ec6c54b5f904b5f4acdcd00",
+          "matches": 2,
+          "execution": {
+            "executedInstructions": 963,
+            "mmio": [
+              {
+                "operation": "write",
+                "address": 1073872896,
+                "bytes": 4,
+                "value": 305419896
+              },
+              {
+                "operation": "read",
+                "address": 1073872896,
+                "bytes": 4,
+                "value": null
+              },
+              {
+                "operation": "write",
+                "address": 1073872896,
+                "bytes": 4,
+                "value": 2271560481
+              },
+              {
+                "operation": "read",
+                "address": 1073872896,
+                "bytes": 4,
+                "value": null
+              }
+            ],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 20,
+            "cpuModel": "cortex-m0 (ARMv6-M instruction model)"
+          }
+        },
+        "debug-LegacyCrcProbe": {
+          "flashBytes": 3937,
+          "ramBytes": 336,
+          "sha256": "755cb7f25420c7987a0261eed5d8f544353e58c5820f43034c0639003efd78d9",
+          "matches": 38,
+          "execution": {
+            "executedInstructions": 4612,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 76,
+            "cpuModel": "cortex-m0 (ARMv6-M instruction model)"
+          }
+        },
+        "debug-RuntimeProbe": {
+          "flashBytes": 15501,
+          "ramBytes": 2772,
+          "sha256": "4a671f38ccf5685e621c6f8e30fa736f7c7d19b7e88568120dd156a25f15cf0a",
+          "matches": 9,
+          "execution": {
+            "executedInstructions": 19696,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 396,
+            "cpuModel": "cortex-m0 (ARMv6-M instruction model)"
+          }
+        },
+        "debug-LifecycleProbe": {
+          "flashBytes": 833,
+          "ramBytes": 132,
+          "sha256": "b82b612d1138060a15b46544695fec289939c8897c136201733763603b0d97f4",
+          "matches": 3,
+          "execution": {
+            "executedInstructions": 965,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 24,
+            "cpuModel": "cortex-m0 (ARMv6-M instruction model)"
+          }
+        },
+        "release-TypeProbe": {
+          "flashBytes": 7433,
+          "ramBytes": 808,
+          "sha256": "6b20a941b1f24df00f832432f3d9e58ecf12f6c10beccfe0e63a44f8a0816ecf",
+          "matches": 55,
+          "execution": {
+            "executedInstructions": 6719,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 148,
+            "cpuModel": "cortex-m0 (ARMv6-M instruction model)"
+          }
+        },
+        "release-StringLengthProbe": {
+          "flashBytes": 1433,
+          "ramBytes": 492,
+          "sha256": "8e4189074454f4612e50a037747c5536d1b350810f650f7b7468f807e53ea952",
+          "matches": 12,
+          "execution": {
+            "executedInstructions": 15263,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 24,
+            "cpuModel": "cortex-m0 (ARMv6-M instruction model)"
+          }
+        },
+        "release-CpuMmioProbe": {
+          "flashBytes": 873,
+          "ramBytes": 136,
+          "sha256": "83f62f16bd81e2593ac69dcc033d463b1fae582d27f07cf1666cbcc8a35b6702",
+          "matches": 2,
+          "execution": {
+            "executedInstructions": 931,
+            "mmio": [
+              {
+                "operation": "write",
+                "address": 1073872896,
+                "bytes": 4,
+                "value": 305419896
+              },
+              {
+                "operation": "read",
+                "address": 1073872896,
+                "bytes": 4,
+                "value": null
+              },
+              {
+                "operation": "write",
+                "address": 1073872896,
+                "bytes": 4,
+                "value": 2271560481
+              },
+              {
+                "operation": "read",
+                "address": 1073872896,
+                "bytes": 4,
+                "value": null
+              }
+            ],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 20,
+            "cpuModel": "cortex-m0 (ARMv6-M instruction model)"
+          }
+        },
+        "release-LegacyCrcProbe": {
+          "flashBytes": 3661,
+          "ramBytes": 332,
+          "sha256": "b2c76c3f8cddfa604e092fb1195a8cab51928cc70d986a3614990f80900c007b",
+          "matches": 38,
+          "execution": {
+            "executedInstructions": 3898,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 64,
+            "cpuModel": "cortex-m0 (ARMv6-M instruction model)"
+          }
+        },
+        "release-RuntimeProbe": {
+          "flashBytes": 15441,
+          "ramBytes": 2772,
+          "sha256": "1b121945026eb1f3b9046ed953be28b3d8c5668c336cd3dca1c20581b1cd7464",
+          "matches": 9,
+          "execution": {
+            "executedInstructions": 19649,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 396,
+            "cpuModel": "cortex-m0 (ARMv6-M instruction model)"
+          }
+        },
+        "release-LifecycleProbe": {
+          "flashBytes": 829,
+          "ramBytes": 132,
+          "sha256": "16384d27715e310c1f8c5cf5d57533c2f691dce3dabf0778bc774553f7f27778",
+          "matches": 3,
+          "execution": {
+            "executedInstructions": 963,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 24,
+            "cpuModel": "cortex-m0 (ARMv6-M instruction model)"
+          }
+        }
+      }
+    },
+    "STM32F103RB": {
+      "profile": {
+        "name": "STM32F103RB",
+        "cpu": "cortex-m3",
+        "arch": "ARMV7M",
+        "unit": "STM32F10X_MD",
+        "flash_bytes": 131072,
+        "ram_base": 536870912,
+        "ram_bytes": 20480,
+        "irqs": 43,
+        "ram_region": "SRAM",
+        "flash_base": 134217728,
+        "fpu": "SOFT",
+        "hardware_fpu": "SOFT",
+        "reserved_irqs": [],
+        "fpc_device": "STM32F103XB",
+        "peripheralSupport": "not implied",
+        "hardwareTested": false
+      },
+      "builds": {
+        "debug-TypeProbe": {
+          "flashBytes": 6053,
+          "ramBytes": 824,
+          "sha256": "cf09fe15c3b9d17e4fdb2b0c3612df127ec52f8fc8b73dbb7e32ed995dd46b0d",
+          "matches": 55,
+          "execution": {
+            "executedInstructions": 6105,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 188,
+            "cpuModel": "cortex-m3"
+          }
+        },
+        "debug-StringLengthProbe": {
+          "flashBytes": 1529,
+          "ramBytes": 488,
+          "sha256": "c53ca59966d3f7068656dd9f206e9ef45d89b26f4efb63ce564ae6530b1a9d43",
+          "matches": 12,
+          "execution": {
+            "executedInstructions": 20714,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 184,
+            "cpuModel": "cortex-m3"
+          }
+        },
+        "debug-CpuMmioProbe": {
+          "flashBytes": 881,
+          "ramBytes": 132,
+          "sha256": "9eb9bd51679de3cc94dd7bc9e22c0289f549d6b32269ab0872a0311cf0d66ccd",
+          "matches": 2,
+          "execution": {
+            "executedInstructions": 954,
+            "mmio": [
+              {
+                "operation": "write",
+                "address": 1073872896,
+                "bytes": 4,
+                "value": 305419896
+              },
+              {
+                "operation": "read",
+                "address": 1073872896,
+                "bytes": 4,
+                "value": null
+              },
+              {
+                "operation": "write",
+                "address": 1073872896,
+                "bytes": 4,
+                "value": 2271560481
+              },
+              {
+                "operation": "read",
+                "address": 1073872896,
+                "bytes": 4,
+                "value": null
+              }
+            ],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 116,
+            "cpuModel": "cortex-m3"
+          }
+        },
+        "debug-LegacyCrcProbe": {
+          "flashBytes": 3913,
+          "ramBytes": 336,
+          "sha256": "9c97e070f8dad931be80d4cc6558951756b850d86d66113286ffa5233e51f93f",
+          "matches": 38,
+          "execution": {
+            "executedInstructions": 4194,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 212,
+            "cpuModel": "cortex-m3"
+          }
+        },
+        "debug-RuntimeProbe": {
+          "flashBytes": 11285,
+          "ramBytes": 2516,
+          "sha256": "c6e498887507bc0951bee195a515f51e4747e749246e7a1363a0fce968b417c2",
+          "matches": 9,
+          "execution": {
+            "executedInstructions": 16137,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 492,
+            "cpuModel": "cortex-m3"
+          }
+        },
+        "debug-LifecycleProbe": {
+          "flashBytes": 801,
+          "ramBytes": 128,
+          "sha256": "6e1cf7a9197afaafa054e601f7d8bb34f1667887dc19ecad5b24f2f203d818c0",
+          "matches": 3,
+          "execution": {
+            "executedInstructions": 938,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 120,
+            "cpuModel": "cortex-m3"
+          }
+        },
+        "release-TypeProbe": {
+          "flashBytes": 5541,
+          "ramBytes": 808,
+          "sha256": "4d1d90c24e57af6b594ead70d7a0e0a9a27039884903855cf170601a53737e72",
+          "matches": 55,
+          "execution": {
+            "executedInstructions": 5994,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 148,
+            "cpuModel": "cortex-m3"
+          }
+        },
+        "release-StringLengthProbe": {
+          "flashBytes": 1265,
+          "ramBytes": 488,
+          "sha256": "cb24a4e86dccae70448459411f8dbc34ee532e79ffa0b0abf90e1ae2a650c943",
+          "matches": 12,
+          "execution": {
+            "executedInstructions": 11047,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 112,
+            "cpuModel": "cortex-m3"
+          }
+        },
+        "release-CpuMmioProbe": {
+          "flashBytes": 633,
+          "ramBytes": 120,
+          "sha256": "0a625fa091e5b25c2c0f8b630ca54a3f723f7016cda9c49754b2ca1ed7c97d50",
+          "matches": 2,
+          "execution": {
+            "executedInstructions": 839,
+            "mmio": [
+              {
+                "operation": "write",
+                "address": 1073872896,
+                "bytes": 4,
+                "value": 305419896
+              },
+              {
+                "operation": "read",
+                "address": 1073872896,
+                "bytes": 4,
+                "value": null
+              },
+              {
+                "operation": "write",
+                "address": 1073872896,
+                "bytes": 4,
+                "value": 2271560481
+              },
+              {
+                "operation": "read",
+                "address": 1073872896,
+                "bytes": 4,
+                "value": null
+              }
+            ],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 24,
+            "cpuModel": "cortex-m3"
+          }
+        },
+        "release-LegacyCrcProbe": {
+          "flashBytes": 3041,
+          "ramBytes": 332,
+          "sha256": "112dd6fc008849f3ed728c47a518771c492c54814f6c073371fd749c0a0fc8cd",
+          "matches": 38,
+          "execution": {
+            "executedInstructions": 3300,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 200,
+            "cpuModel": "cortex-m3"
+          }
+        },
+        "release-RuntimeProbe": {
+          "flashBytes": 10973,
+          "ramBytes": 2516,
+          "sha256": "888ee3e7f38491e65ac3085168eff7275725e76650efd4e92513d182849824f5",
+          "matches": 9,
+          "execution": {
+            "executedInstructions": 16070,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 444,
+            "cpuModel": "cortex-m3"
+          }
+        },
+        "release-LifecycleProbe": {
+          "flashBytes": 757,
+          "ramBytes": 128,
+          "sha256": "10fd1218a4178e25a578bd1ae882e9e5da40890607c92461af7ef9f88e73d013",
+          "matches": 3,
+          "execution": {
+            "executedInstructions": 926,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 24,
+            "cpuModel": "cortex-m3"
+          }
+        }
+      }
+    },
+    "STM32F401CC": {
+      "profile": {
+        "name": "STM32F401CC",
+        "cpu": "cortex-m4",
+        "arch": "ARMV7EM",
+        "unit": "STM32F401XX",
+        "flash_bytes": 262144,
+        "ram_base": 536870912,
+        "ram_bytes": 65536,
+        "irqs": 85,
+        "ram_region": "SRAM",
+        "flash_base": 134217728,
+        "fpu": "SOFT",
+        "hardware_fpu": "FPV4_S16",
+        "reserved_irqs": [],
+        "fpc_device": null,
+        "peripheralSupport": "not implied",
+        "hardwareTested": false
+      },
+      "builds": {
+        "debug-TypeProbe": {
+          "flashBytes": 2693,
+          "ramBytes": 420,
+          "sha256": "cef8f0f1ae0ae4334854b5a05c92b9600fc80e12c660e22acbc20974b90f7c0a",
+          "matches": 55,
+          "execution": {
+            "executedInstructions": 3116,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 136,
+            "cpuModel": "cortex-m4"
+          }
+        },
+        "debug-StringLengthProbe": {
+          "flashBytes": 1741,
+          "ramBytes": 480,
+          "sha256": "3d32dc4ef7a8d26cbcd1c4e4ad7d3bf63dbfc128f1d0900d2f4625bb8ad802b4",
+          "matches": 12,
+          "execution": {
+            "executedInstructions": 20689,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 184,
+            "cpuModel": "cortex-m4"
+          }
+        },
+        "debug-CpuMmioProbe": {
+          "flashBytes": 1093,
+          "ramBytes": 124,
+          "sha256": "6e12c40d58e41fa2e6822cb0f62ae387a5924bc61986d76c13337d65c6919549",
+          "matches": 2,
+          "execution": {
+            "executedInstructions": 929,
+            "mmio": [
+              {
+                "operation": "write",
+                "address": 1073872896,
+                "bytes": 4,
+                "value": 305419896
+              },
+              {
+                "operation": "read",
+                "address": 1073872896,
+                "bytes": 4,
+                "value": null
+              },
+              {
+                "operation": "write",
+                "address": 1073872896,
+                "bytes": 4,
+                "value": 2271560481
+              },
+              {
+                "operation": "read",
+                "address": 1073872896,
+                "bytes": 4,
+                "value": null
+              }
+            ],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 120,
+            "cpuModel": "cortex-m4"
+          }
+        },
+        "debug-LegacyCrcProbe": {
+          "flashBytes": 4125,
+          "ramBytes": 328,
+          "sha256": "663f5a09004e7e92b28174721479bd678cc4673af712be5d5c1eceaef38dcd59",
+          "matches": 38,
+          "execution": {
+            "executedInstructions": 4169,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 212,
+            "cpuModel": "cortex-m4"
+          }
+        },
+        "debug-RuntimeProbe": {
+          "flashBytes": 11453,
+          "ramBytes": 2516,
+          "sha256": "b2ac518db143044d06a95f56b47dde78e4d5c603106a1c0426c43adefe6515a4",
+          "matches": 9,
+          "execution": {
+            "executedInstructions": 16137,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 492,
+            "cpuModel": "cortex-m4"
+          }
+        },
+        "debug-LifecycleProbe": {
+          "flashBytes": 969,
+          "ramBytes": 128,
+          "sha256": "9b047ca0b21796b2acf414ae06e791e20b3660f8df632cac52d2953a6a3aaf61",
+          "matches": 3,
+          "execution": {
+            "executedInstructions": 938,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 120,
+            "cpuModel": "cortex-m4"
+          }
+        },
+        "release-TypeProbe": {
+          "flashBytes": 2089,
+          "ramBytes": 388,
+          "sha256": "b501f68b146cb93ddf38447c4a2d513ea79fe6edbf7781ba4e2b12ed351e0cb3",
+          "matches": 55,
+          "execution": {
+            "executedInstructions": 2918,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 96,
+            "cpuModel": "cortex-m4"
+          }
+        },
+        "release-StringLengthProbe": {
+          "flashBytes": 1477,
+          "ramBytes": 480,
+          "sha256": "7c7019c57d0e410900a6debfce0232be6a2efdc1a9a8fa78c2207c1f1f55e7f1",
+          "matches": 12,
+          "execution": {
+            "executedInstructions": 11022,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 112,
+            "cpuModel": "cortex-m4"
+          }
+        },
+        "release-CpuMmioProbe": {
+          "flashBytes": 845,
+          "ramBytes": 108,
+          "sha256": "66c97a1c39097976bcc189dd9fb93c100dd8fa829ef01536e06618b674fa5ce9",
+          "matches": 2,
+          "execution": {
+            "executedInstructions": 794,
+            "mmio": [
+              {
+                "operation": "write",
+                "address": 1073872896,
+                "bytes": 4,
+                "value": 305419896
+              },
+              {
+                "operation": "read",
+                "address": 1073872896,
+                "bytes": 4,
+                "value": null
+              },
+              {
+                "operation": "write",
+                "address": 1073872896,
+                "bytes": 4,
+                "value": 2271560481
+              },
+              {
+                "operation": "read",
+                "address": 1073872896,
+                "bytes": 4,
+                "value": null
+              }
+            ],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 72,
+            "cpuModel": "cortex-m4"
+          }
+        },
+        "release-LegacyCrcProbe": {
+          "flashBytes": 3301,
+          "ramBytes": 324,
+          "sha256": "73a0a0a52a4182712f5190aa80d70bc2f0e86cbe971a1346fa49ced8310d9edb",
+          "matches": 38,
+          "execution": {
+            "executedInstructions": 3284,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 200,
+            "cpuModel": "cortex-m4"
+          }
+        },
+        "release-RuntimeProbe": {
+          "flashBytes": 11141,
+          "ramBytes": 2516,
+          "sha256": "26666f45f536142e4b1d4b09e2b97952a7a1fe2b064d2a09ea3e62f4d56e2a36",
+          "matches": 9,
+          "execution": {
+            "executedInstructions": 16070,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 444,
+            "cpuModel": "cortex-m4"
+          }
+        },
+        "release-LifecycleProbe": {
+          "flashBytes": 925,
+          "ramBytes": 128,
+          "sha256": "d2b31931c979b03edb72888b8957a1cede20304de7b04e7386ca48e8c375f8b3",
+          "matches": 3,
+          "execution": {
+            "executedInstructions": 926,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 24,
+            "cpuModel": "cortex-m4"
+          }
+        }
+      }
+    },
+    "STM32F401RC": {
+      "profile": {
+        "name": "STM32F401RC",
+        "cpu": "cortex-m4",
+        "arch": "ARMV7EM",
+        "unit": "STM32F401XX",
+        "flash_bytes": 262144,
+        "ram_base": 536870912,
+        "ram_bytes": 65536,
+        "irqs": 85,
+        "ram_region": "SRAM",
+        "flash_base": 134217728,
+        "fpu": "SOFT",
+        "hardware_fpu": "FPV4_S16",
+        "reserved_irqs": [],
+        "fpc_device": null,
+        "peripheralSupport": "not implied",
+        "hardwareTested": false
+      },
+      "builds": {
+        "debug-TypeProbe": {
+          "flashBytes": 2693,
+          "ramBytes": 420,
+          "sha256": "cef8f0f1ae0ae4334854b5a05c92b9600fc80e12c660e22acbc20974b90f7c0a",
+          "matches": 55,
+          "execution": {
+            "executedInstructions": 3116,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 136,
+            "cpuModel": "cortex-m4"
+          }
+        },
+        "debug-StringLengthProbe": {
+          "flashBytes": 1741,
+          "ramBytes": 480,
+          "sha256": "3d32dc4ef7a8d26cbcd1c4e4ad7d3bf63dbfc128f1d0900d2f4625bb8ad802b4",
+          "matches": 12,
+          "execution": {
+            "executedInstructions": 20689,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 184,
+            "cpuModel": "cortex-m4"
+          }
+        },
+        "debug-CpuMmioProbe": {
+          "flashBytes": 1093,
+          "ramBytes": 124,
+          "sha256": "6e12c40d58e41fa2e6822cb0f62ae387a5924bc61986d76c13337d65c6919549",
+          "matches": 2,
+          "execution": {
+            "executedInstructions": 929,
+            "mmio": [
+              {
+                "operation": "write",
+                "address": 1073872896,
+                "bytes": 4,
+                "value": 305419896
+              },
+              {
+                "operation": "read",
+                "address": 1073872896,
+                "bytes": 4,
+                "value": null
+              },
+              {
+                "operation": "write",
+                "address": 1073872896,
+                "bytes": 4,
+                "value": 2271560481
+              },
+              {
+                "operation": "read",
+                "address": 1073872896,
+                "bytes": 4,
+                "value": null
+              }
+            ],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 120,
+            "cpuModel": "cortex-m4"
+          }
+        },
+        "debug-LegacyCrcProbe": {
+          "flashBytes": 4125,
+          "ramBytes": 328,
+          "sha256": "663f5a09004e7e92b28174721479bd678cc4673af712be5d5c1eceaef38dcd59",
+          "matches": 38,
+          "execution": {
+            "executedInstructions": 4169,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 212,
+            "cpuModel": "cortex-m4"
+          }
+        },
+        "debug-RuntimeProbe": {
+          "flashBytes": 11453,
+          "ramBytes": 2516,
+          "sha256": "b2ac518db143044d06a95f56b47dde78e4d5c603106a1c0426c43adefe6515a4",
+          "matches": 9,
+          "execution": {
+            "executedInstructions": 16137,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 492,
+            "cpuModel": "cortex-m4"
+          }
+        },
+        "debug-LifecycleProbe": {
+          "flashBytes": 969,
+          "ramBytes": 128,
+          "sha256": "9b047ca0b21796b2acf414ae06e791e20b3660f8df632cac52d2953a6a3aaf61",
+          "matches": 3,
+          "execution": {
+            "executedInstructions": 938,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 120,
+            "cpuModel": "cortex-m4"
+          }
+        },
+        "release-TypeProbe": {
+          "flashBytes": 2089,
+          "ramBytes": 388,
+          "sha256": "b501f68b146cb93ddf38447c4a2d513ea79fe6edbf7781ba4e2b12ed351e0cb3",
+          "matches": 55,
+          "execution": {
+            "executedInstructions": 2918,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 96,
+            "cpuModel": "cortex-m4"
+          }
+        },
+        "release-StringLengthProbe": {
+          "flashBytes": 1477,
+          "ramBytes": 480,
+          "sha256": "7c7019c57d0e410900a6debfce0232be6a2efdc1a9a8fa78c2207c1f1f55e7f1",
+          "matches": 12,
+          "execution": {
+            "executedInstructions": 11022,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 112,
+            "cpuModel": "cortex-m4"
+          }
+        },
+        "release-CpuMmioProbe": {
+          "flashBytes": 845,
+          "ramBytes": 108,
+          "sha256": "66c97a1c39097976bcc189dd9fb93c100dd8fa829ef01536e06618b674fa5ce9",
+          "matches": 2,
+          "execution": {
+            "executedInstructions": 794,
+            "mmio": [
+              {
+                "operation": "write",
+                "address": 1073872896,
+                "bytes": 4,
+                "value": 305419896
+              },
+              {
+                "operation": "read",
+                "address": 1073872896,
+                "bytes": 4,
+                "value": null
+              },
+              {
+                "operation": "write",
+                "address": 1073872896,
+                "bytes": 4,
+                "value": 2271560481
+              },
+              {
+                "operation": "read",
+                "address": 1073872896,
+                "bytes": 4,
+                "value": null
+              }
+            ],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 72,
+            "cpuModel": "cortex-m4"
+          }
+        },
+        "release-LegacyCrcProbe": {
+          "flashBytes": 3301,
+          "ramBytes": 324,
+          "sha256": "73a0a0a52a4182712f5190aa80d70bc2f0e86cbe971a1346fa49ced8310d9edb",
+          "matches": 38,
+          "execution": {
+            "executedInstructions": 3284,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 200,
+            "cpuModel": "cortex-m4"
+          }
+        },
+        "release-RuntimeProbe": {
+          "flashBytes": 11141,
+          "ramBytes": 2516,
+          "sha256": "26666f45f536142e4b1d4b09e2b97952a7a1fe2b064d2a09ea3e62f4d56e2a36",
+          "matches": 9,
+          "execution": {
+            "executedInstructions": 16070,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 444,
+            "cpuModel": "cortex-m4"
+          }
+        },
+        "release-LifecycleProbe": {
+          "flashBytes": 925,
+          "ramBytes": 128,
+          "sha256": "d2b31931c979b03edb72888b8957a1cede20304de7b04e7386ca48e8c375f8b3",
+          "matches": 3,
+          "execution": {
+            "executedInstructions": 926,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 24,
+            "cpuModel": "cortex-m4"
+          }
+        }
+      }
+    },
+    "STM32F401RE": {
+      "profile": {
+        "name": "STM32F401RE",
+        "cpu": "cortex-m4",
+        "arch": "ARMV7EM",
+        "unit": "STM32F401XX",
+        "flash_bytes": 524288,
+        "ram_base": 536870912,
+        "ram_bytes": 98304,
+        "irqs": 85,
+        "ram_region": "SRAM",
+        "flash_base": 134217728,
+        "fpu": "SOFT",
+        "hardware_fpu": "FPV4_S16",
+        "reserved_irqs": [],
+        "fpc_device": null,
+        "peripheralSupport": "not implied",
+        "hardwareTested": false
+      },
+      "builds": {
+        "debug-TypeProbe": {
+          "flashBytes": 2693,
+          "ramBytes": 420,
+          "sha256": "ed68e3dac3bacd7fe309f8b2f13ce1d7d77a050fd3b6f805071d046ac07cea4d",
+          "matches": 55,
+          "execution": {
+            "executedInstructions": 3116,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 136,
+            "cpuModel": "cortex-m4"
+          }
+        },
+        "debug-StringLengthProbe": {
+          "flashBytes": 1741,
+          "ramBytes": 480,
+          "sha256": "a7cb51c53c8c4aaba140cacde738743a772d47f91a13c453640bf812c3bf8b86",
+          "matches": 12,
+          "execution": {
+            "executedInstructions": 20689,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 184,
+            "cpuModel": "cortex-m4"
+          }
+        },
+        "debug-CpuMmioProbe": {
+          "flashBytes": 1093,
+          "ramBytes": 124,
+          "sha256": "37f32951d7f8fa06069d66b64fc36daac9ebccc4a6e32e96b9c1aa4b57c99753",
+          "matches": 2,
+          "execution": {
+            "executedInstructions": 929,
+            "mmio": [
+              {
+                "operation": "write",
+                "address": 1073872896,
+                "bytes": 4,
+                "value": 305419896
+              },
+              {
+                "operation": "read",
+                "address": 1073872896,
+                "bytes": 4,
+                "value": null
+              },
+              {
+                "operation": "write",
+                "address": 1073872896,
+                "bytes": 4,
+                "value": 2271560481
+              },
+              {
+                "operation": "read",
+                "address": 1073872896,
+                "bytes": 4,
+                "value": null
+              }
+            ],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 120,
+            "cpuModel": "cortex-m4"
+          }
+        },
+        "debug-LegacyCrcProbe": {
+          "flashBytes": 4125,
+          "ramBytes": 328,
+          "sha256": "5dca9e065cf6488d47d116a9a24c88e078bf4d0f5fa6cd6810ca1638c00ca0f3",
+          "matches": 38,
+          "execution": {
+            "executedInstructions": 4169,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 212,
+            "cpuModel": "cortex-m4"
+          }
+        },
+        "debug-RuntimeProbe": {
+          "flashBytes": 11453,
+          "ramBytes": 2516,
+          "sha256": "b468073d49a8b66e46597088080d2977c999b581b9f9b542e789003056862784",
+          "matches": 9,
+          "execution": {
+            "executedInstructions": 16137,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 492,
+            "cpuModel": "cortex-m4"
+          }
+        },
+        "debug-LifecycleProbe": {
+          "flashBytes": 969,
+          "ramBytes": 128,
+          "sha256": "efaa0b0dd745064b3e9006bd030178479ecbab80e469130d050a335ee5309ab5",
+          "matches": 3,
+          "execution": {
+            "executedInstructions": 938,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 120,
+            "cpuModel": "cortex-m4"
+          }
+        },
+        "release-TypeProbe": {
+          "flashBytes": 2089,
+          "ramBytes": 388,
+          "sha256": "4fd1e247baddc1c2f22fb500d4ced69145c7195690932be47bce93419e6a7518",
+          "matches": 55,
+          "execution": {
+            "executedInstructions": 2918,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 96,
+            "cpuModel": "cortex-m4"
+          }
+        },
+        "release-StringLengthProbe": {
+          "flashBytes": 1477,
+          "ramBytes": 480,
+          "sha256": "506a29dde9ef26288ec03cd9ce1634c79b4fdcad5645b9ae3a32fdc60a9c22c5",
+          "matches": 12,
+          "execution": {
+            "executedInstructions": 11022,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 112,
+            "cpuModel": "cortex-m4"
+          }
+        },
+        "release-CpuMmioProbe": {
+          "flashBytes": 845,
+          "ramBytes": 108,
+          "sha256": "940b8aaef392f9d747810b5f4d5bd5ba6725e530d2e3df2c4ff3a99fc1f32d3a",
+          "matches": 2,
+          "execution": {
+            "executedInstructions": 794,
+            "mmio": [
+              {
+                "operation": "write",
+                "address": 1073872896,
+                "bytes": 4,
+                "value": 305419896
+              },
+              {
+                "operation": "read",
+                "address": 1073872896,
+                "bytes": 4,
+                "value": null
+              },
+              {
+                "operation": "write",
+                "address": 1073872896,
+                "bytes": 4,
+                "value": 2271560481
+              },
+              {
+                "operation": "read",
+                "address": 1073872896,
+                "bytes": 4,
+                "value": null
+              }
+            ],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 72,
+            "cpuModel": "cortex-m4"
+          }
+        },
+        "release-LegacyCrcProbe": {
+          "flashBytes": 3301,
+          "ramBytes": 324,
+          "sha256": "30e66b83a595dd240ceb392aa0674d829d11106f320141a53ea77c05a15db830",
+          "matches": 38,
+          "execution": {
+            "executedInstructions": 3284,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 200,
+            "cpuModel": "cortex-m4"
+          }
+        },
+        "release-RuntimeProbe": {
+          "flashBytes": 11141,
+          "ramBytes": 2516,
+          "sha256": "ccd9f5d4a63e0a7064c8472885782eff04742bbf643d5a1f7fff139dc8b50497",
+          "matches": 9,
+          "execution": {
+            "executedInstructions": 16070,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 444,
+            "cpuModel": "cortex-m4"
+          }
+        },
+        "release-LifecycleProbe": {
+          "flashBytes": 925,
+          "ramBytes": 128,
+          "sha256": "cb7ef6444a1e3c9384fc7f657d2254787b8f7532fc1dc6b05715cd61e42628ec",
+          "matches": 3,
+          "execution": {
+            "executedInstructions": 926,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 24,
+            "cpuModel": "cortex-m4"
+          }
+        }
+      }
+    },
+    "STM32F405RG": {
+      "profile": {
+        "name": "STM32F405RG",
+        "cpu": "cortex-m4",
+        "arch": "ARMV7EM",
+        "unit": "STM32F405",
+        "flash_bytes": 1048576,
+        "ram_base": 536870912,
+        "ram_bytes": 131072,
+        "irqs": 82,
+        "ram_region": "SRAM1 + SRAM2; CCM excluded",
+        "flash_base": 134217728,
+        "fpu": "SOFT",
+        "hardware_fpu": "FPV4_S16",
+        "reserved_irqs": [
+          61,
+          62,
+          78,
+          79
+        ],
+        "fpc_device": null,
+        "peripheralSupport": "not implied",
+        "hardwareTested": false
+      },
+      "builds": {
+        "debug-TypeProbe": {
+          "flashBytes": 2681,
+          "ramBytes": 420,
+          "sha256": "d6b7db8fc1379e4c8f95753afcd589302a919a764bd2792f812883ade29351ed",
+          "matches": 55,
+          "execution": {
+            "executedInstructions": 3116,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 136,
+            "cpuModel": "cortex-m4"
+          }
+        },
+        "debug-StringLengthProbe": {
+          "flashBytes": 1729,
+          "ramBytes": 480,
+          "sha256": "b259b68ba9aa39ed82e15ac67eba64577de44bef8693b71172be61080c8dbb04",
+          "matches": 12,
+          "execution": {
+            "executedInstructions": 20689,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 184,
+            "cpuModel": "cortex-m4"
+          }
+        },
+        "debug-CpuMmioProbe": {
+          "flashBytes": 1081,
+          "ramBytes": 124,
+          "sha256": "3248eb315b21fb706ce60a4af877771bb3b2dbb9533d4cdf008a963406385371",
+          "matches": 2,
+          "execution": {
+            "executedInstructions": 929,
+            "mmio": [
+              {
+                "operation": "write",
+                "address": 1073872896,
+                "bytes": 4,
+                "value": 305419896
+              },
+              {
+                "operation": "read",
+                "address": 1073872896,
+                "bytes": 4,
+                "value": null
+              },
+              {
+                "operation": "write",
+                "address": 1073872896,
+                "bytes": 4,
+                "value": 2271560481
+              },
+              {
+                "operation": "read",
+                "address": 1073872896,
+                "bytes": 4,
+                "value": null
+              }
+            ],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 120,
+            "cpuModel": "cortex-m4"
+          }
+        },
+        "debug-LegacyCrcProbe": {
+          "flashBytes": 4113,
+          "ramBytes": 328,
+          "sha256": "c631659a9dffa2a85a9037124d40fc074096593eb15659612c638ac7c5dc3ecd",
+          "matches": 38,
+          "execution": {
+            "executedInstructions": 4169,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 212,
+            "cpuModel": "cortex-m4"
+          }
+        },
+        "debug-RuntimeProbe": {
+          "flashBytes": 11441,
+          "ramBytes": 2516,
+          "sha256": "d7e2b6a448af39a9b054125a660677d5d7f55091b90dec02bea47282e5a86f23",
+          "matches": 9,
+          "execution": {
+            "executedInstructions": 16137,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 492,
+            "cpuModel": "cortex-m4"
+          }
+        },
+        "debug-LifecycleProbe": {
+          "flashBytes": 957,
+          "ramBytes": 128,
+          "sha256": "7a0d59ec556184600af80e2f36513bb960c9d5be82ddc4e7d62cef3e0650d19f",
+          "matches": 3,
+          "execution": {
+            "executedInstructions": 938,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 120,
+            "cpuModel": "cortex-m4"
+          }
+        },
+        "release-TypeProbe": {
+          "flashBytes": 2077,
+          "ramBytes": 388,
+          "sha256": "4b460acc6e145fec3e542de9c88226f84260ccef88ec453872e1daf1152d52ba",
+          "matches": 55,
+          "execution": {
+            "executedInstructions": 2918,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 96,
+            "cpuModel": "cortex-m4"
+          }
+        },
+        "release-StringLengthProbe": {
+          "flashBytes": 1465,
+          "ramBytes": 480,
+          "sha256": "c46bcaffa95b7c9442be0ad2a713d5fa9861ac0e80af82b62c4af04c841f7916",
+          "matches": 12,
+          "execution": {
+            "executedInstructions": 11022,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 112,
+            "cpuModel": "cortex-m4"
+          }
+        },
+        "release-CpuMmioProbe": {
+          "flashBytes": 833,
+          "ramBytes": 108,
+          "sha256": "6fd5d9e415a3b40c408a9415311bc5ba3416d3853b7e973d9c38dd11df6b7e45",
+          "matches": 2,
+          "execution": {
+            "executedInstructions": 794,
+            "mmio": [
+              {
+                "operation": "write",
+                "address": 1073872896,
+                "bytes": 4,
+                "value": 305419896
+              },
+              {
+                "operation": "read",
+                "address": 1073872896,
+                "bytes": 4,
+                "value": null
+              },
+              {
+                "operation": "write",
+                "address": 1073872896,
+                "bytes": 4,
+                "value": 2271560481
+              },
+              {
+                "operation": "read",
+                "address": 1073872896,
+                "bytes": 4,
+                "value": null
+              }
+            ],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 72,
+            "cpuModel": "cortex-m4"
+          }
+        },
+        "release-LegacyCrcProbe": {
+          "flashBytes": 3289,
+          "ramBytes": 324,
+          "sha256": "fc917d916e3fd81d9d71aec45ca5ee1c822870c8367f886632e305425a7b6e77",
+          "matches": 38,
+          "execution": {
+            "executedInstructions": 3284,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 200,
+            "cpuModel": "cortex-m4"
+          }
+        },
+        "release-RuntimeProbe": {
+          "flashBytes": 11129,
+          "ramBytes": 2516,
+          "sha256": "ba67f518b6baf65cff6e485ebe36d7dd8ad955f57de24905765fbd820ebb9f17",
+          "matches": 9,
+          "execution": {
+            "executedInstructions": 16070,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 444,
+            "cpuModel": "cortex-m4"
+          }
+        },
+        "release-LifecycleProbe": {
+          "flashBytes": 913,
+          "ramBytes": 128,
+          "sha256": "8451695eca95030cede5f631f5f2f8316c8593f5895869627aed081c59e99a28",
+          "matches": 3,
+          "execution": {
+            "executedInstructions": 926,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 24,
+            "cpuModel": "cortex-m4"
+          }
+        }
+      }
+    },
+    "STM32F407VG": {
+      "profile": {
+        "name": "STM32F407VG",
+        "cpu": "cortex-m4",
+        "arch": "ARMV7EM",
+        "unit": "STM32F407XX",
+        "flash_bytes": 1048576,
+        "ram_base": 536870912,
+        "ram_bytes": 131072,
+        "irqs": 82,
+        "ram_region": "SRAM1 + SRAM2; CCM excluded",
+        "flash_base": 134217728,
+        "fpu": "SOFT",
+        "hardware_fpu": "FPV4_S16",
+        "reserved_irqs": [
+          79
+        ],
+        "fpc_device": null,
+        "peripheralSupport": "not implied",
+        "hardwareTested": false
+      },
+      "builds": {
+        "debug-TypeProbe": {
+          "flashBytes": 2681,
+          "ramBytes": 420,
+          "sha256": "687cd0b0cf7605efed29e6bb20cd086309dd6f4a729bca668822daba791f43de",
+          "matches": 55,
+          "execution": {
+            "executedInstructions": 3116,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 136,
+            "cpuModel": "cortex-m4"
+          }
+        },
+        "debug-StringLengthProbe": {
+          "flashBytes": 1729,
+          "ramBytes": 480,
+          "sha256": "7ccb0dffaeb462d1dbdbf824e08ac13ed485981356b3379ebced81e043343c9f",
+          "matches": 12,
+          "execution": {
+            "executedInstructions": 20689,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 184,
+            "cpuModel": "cortex-m4"
+          }
+        },
+        "debug-CpuMmioProbe": {
+          "flashBytes": 1081,
+          "ramBytes": 124,
+          "sha256": "336747b7b35dd6619ac4bfef313ed2abcfc8d1b0ee511c4edf89c0b6353f053b",
+          "matches": 2,
+          "execution": {
+            "executedInstructions": 929,
+            "mmio": [
+              {
+                "operation": "write",
+                "address": 1073872896,
+                "bytes": 4,
+                "value": 305419896
+              },
+              {
+                "operation": "read",
+                "address": 1073872896,
+                "bytes": 4,
+                "value": null
+              },
+              {
+                "operation": "write",
+                "address": 1073872896,
+                "bytes": 4,
+                "value": 2271560481
+              },
+              {
+                "operation": "read",
+                "address": 1073872896,
+                "bytes": 4,
+                "value": null
+              }
+            ],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 120,
+            "cpuModel": "cortex-m4"
+          }
+        },
+        "debug-LegacyCrcProbe": {
+          "flashBytes": 4113,
+          "ramBytes": 328,
+          "sha256": "c5459a90c1a49f2789d314137ca85bbc7769a27e95f4af161d1f249846d77f4f",
+          "matches": 38,
+          "execution": {
+            "executedInstructions": 4169,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 212,
+            "cpuModel": "cortex-m4"
+          }
+        },
+        "debug-RuntimeProbe": {
+          "flashBytes": 11441,
+          "ramBytes": 2516,
+          "sha256": "d353aa2a49a4aa3e5423955b865d0345d8598000a9970b76ff0dc3fdbfd8df41",
+          "matches": 9,
+          "execution": {
+            "executedInstructions": 16137,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 492,
+            "cpuModel": "cortex-m4"
+          }
+        },
+        "debug-LifecycleProbe": {
+          "flashBytes": 957,
+          "ramBytes": 128,
+          "sha256": "04e46ada38f2d74733a0ffc9b269d04d829a964b68ca3776377f217203b8aa73",
+          "matches": 3,
+          "execution": {
+            "executedInstructions": 938,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 120,
+            "cpuModel": "cortex-m4"
+          }
+        },
+        "release-TypeProbe": {
+          "flashBytes": 2077,
+          "ramBytes": 388,
+          "sha256": "ca22ff0f4575d2cec9d18656dbe345df0e92d13a507e3946da6acf27e9fec65d",
+          "matches": 55,
+          "execution": {
+            "executedInstructions": 2918,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 96,
+            "cpuModel": "cortex-m4"
+          }
+        },
+        "release-StringLengthProbe": {
+          "flashBytes": 1465,
+          "ramBytes": 480,
+          "sha256": "5ff891214eed00d37760be579e00ff0d9ce4aa08cea90139cef0dcb9f61bccd2",
+          "matches": 12,
+          "execution": {
+            "executedInstructions": 11022,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 112,
+            "cpuModel": "cortex-m4"
+          }
+        },
+        "release-CpuMmioProbe": {
+          "flashBytes": 833,
+          "ramBytes": 108,
+          "sha256": "c52dbb68d9f4025e991711ad1418df629a407becc7f97eec501be3308a77adb3",
+          "matches": 2,
+          "execution": {
+            "executedInstructions": 794,
+            "mmio": [
+              {
+                "operation": "write",
+                "address": 1073872896,
+                "bytes": 4,
+                "value": 305419896
+              },
+              {
+                "operation": "read",
+                "address": 1073872896,
+                "bytes": 4,
+                "value": null
+              },
+              {
+                "operation": "write",
+                "address": 1073872896,
+                "bytes": 4,
+                "value": 2271560481
+              },
+              {
+                "operation": "read",
+                "address": 1073872896,
+                "bytes": 4,
+                "value": null
+              }
+            ],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 72,
+            "cpuModel": "cortex-m4"
+          }
+        },
+        "release-LegacyCrcProbe": {
+          "flashBytes": 3289,
+          "ramBytes": 324,
+          "sha256": "81e6d850bb53b79160d0a8a5a32e711da3274375e26dea536d5560aac45e8bf8",
+          "matches": 38,
+          "execution": {
+            "executedInstructions": 3284,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 200,
+            "cpuModel": "cortex-m4"
+          }
+        },
+        "release-RuntimeProbe": {
+          "flashBytes": 11129,
+          "ramBytes": 2516,
+          "sha256": "80a3c8aa8a8e68b6e46acd04ef1d3cd5a27960e9a4ff3f99f80c1c8f9ce455b2",
+          "matches": 9,
+          "execution": {
+            "executedInstructions": 16070,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 444,
+            "cpuModel": "cortex-m4"
+          }
+        },
+        "release-LifecycleProbe": {
+          "flashBytes": 913,
+          "ramBytes": 128,
+          "sha256": "39211db18516b0e638bf3abcd731e773de181d3d7e678e229b9b472710861c9c",
+          "matches": 3,
+          "execution": {
+            "executedInstructions": 926,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 24,
+            "cpuModel": "cortex-m4"
+          }
+        }
+      }
+    },
+    "STM32F767ZI": {
+      "profile": {
+        "name": "STM32F767ZI",
+        "cpu": "cortex-m7",
+        "arch": "ARMV7EM",
+        "unit": "STM32F767",
+        "flash_bytes": 2097152,
+        "ram_base": 537001984,
+        "ram_bytes": 393216,
+        "irqs": 110,
+        "ram_region": "SRAM1 + SRAM2; DTCM excluded",
+        "flash_base": 134217728,
+        "fpu": "SOFT",
+        "hardware_fpu": "VFPV3_D16",
+        "reserved_irqs": [],
+        "fpc_device": null,
+        "peripheralSupport": "not implied",
+        "hardwareTested": false
+      },
+      "builds": {
+        "debug-TypeProbe": {
+          "flashBytes": 2793,
+          "ramBytes": 420,
+          "sha256": "e4b8d9b1ccb4d68b0561f4079c40947351ecb475edce52b37b045472f37299c5",
+          "matches": 55,
+          "execution": {
+            "executedInstructions": 3116,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 136,
+            "cpuModel": "cortex-m7"
+          }
+        },
+        "debug-StringLengthProbe": {
+          "flashBytes": 1841,
+          "ramBytes": 480,
+          "sha256": "76ae16dd43a4b4bd7391f6082dc3d30b2dc58df2ef7d63e44b31bc3b5c9943b1",
+          "matches": 12,
+          "execution": {
+            "executedInstructions": 20689,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 184,
+            "cpuModel": "cortex-m7"
+          }
+        },
+        "debug-CpuMmioProbe": {
+          "flashBytes": 1193,
+          "ramBytes": 124,
+          "sha256": "61ff1dc8ec31ceef701a1b7fd3e2a276ff13ecf08eb1d2076f2faa0c48cb2747",
+          "matches": 2,
+          "execution": {
+            "executedInstructions": 929,
+            "mmio": [
+              {
+                "operation": "write",
+                "address": 1073872896,
+                "bytes": 4,
+                "value": 305419896
+              },
+              {
+                "operation": "read",
+                "address": 1073872896,
+                "bytes": 4,
+                "value": null
+              },
+              {
+                "operation": "write",
+                "address": 1073872896,
+                "bytes": 4,
+                "value": 2271560481
+              },
+              {
+                "operation": "read",
+                "address": 1073872896,
+                "bytes": 4,
+                "value": null
+              }
+            ],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 120,
+            "cpuModel": "cortex-m7"
+          }
+        },
+        "debug-LegacyCrcProbe": {
+          "flashBytes": 4225,
+          "ramBytes": 328,
+          "sha256": "fbb37251a9d7f086163329d30f1b7e8dd0885b90c8241638af6965d5fe2ad6e4",
+          "matches": 38,
+          "execution": {
+            "executedInstructions": 4169,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 212,
+            "cpuModel": "cortex-m7"
+          }
+        },
+        "debug-RuntimeProbe": {
+          "flashBytes": 11553,
+          "ramBytes": 2516,
+          "sha256": "313199c4c8996ec2bad92c90c1abc5735815e6001efe3de3c6074d592670de48",
+          "matches": 9,
+          "execution": {
+            "executedInstructions": 16137,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 492,
+            "cpuModel": "cortex-m7"
+          }
+        },
+        "debug-LifecycleProbe": {
+          "flashBytes": 1069,
+          "ramBytes": 128,
+          "sha256": "3423057688eab2639fe6fb82949f764cf3cffbc256039377969f28def055ec14",
+          "matches": 3,
+          "execution": {
+            "executedInstructions": 938,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 120,
+            "cpuModel": "cortex-m7"
+          }
+        },
+        "release-TypeProbe": {
+          "flashBytes": 2189,
+          "ramBytes": 388,
+          "sha256": "89f611f5baea02e3ad21c3ecfa9a30872f92d24ea52a1978cc599fb0fe993149",
+          "matches": 55,
+          "execution": {
+            "executedInstructions": 2918,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 96,
+            "cpuModel": "cortex-m7"
+          }
+        },
+        "release-StringLengthProbe": {
+          "flashBytes": 1577,
+          "ramBytes": 480,
+          "sha256": "9d21c29c2f9f428cb18e588ec8cdff1c656e9973850396debb6f514bb7d1745c",
+          "matches": 12,
+          "execution": {
+            "executedInstructions": 11022,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 112,
+            "cpuModel": "cortex-m7"
+          }
+        },
+        "release-CpuMmioProbe": {
+          "flashBytes": 945,
+          "ramBytes": 108,
+          "sha256": "cd0dd0393af056f76c9d475bde987b14aa2caa77393e6e9c1a0ad6660194d56c",
+          "matches": 2,
+          "execution": {
+            "executedInstructions": 794,
+            "mmio": [
+              {
+                "operation": "write",
+                "address": 1073872896,
+                "bytes": 4,
+                "value": 305419896
+              },
+              {
+                "operation": "read",
+                "address": 1073872896,
+                "bytes": 4,
+                "value": null
+              },
+              {
+                "operation": "write",
+                "address": 1073872896,
+                "bytes": 4,
+                "value": 2271560481
+              },
+              {
+                "operation": "read",
+                "address": 1073872896,
+                "bytes": 4,
+                "value": null
+              }
+            ],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 72,
+            "cpuModel": "cortex-m7"
+          }
+        },
+        "release-LegacyCrcProbe": {
+          "flashBytes": 3401,
+          "ramBytes": 324,
+          "sha256": "c3b28eafc1efcc9ae1a97bd050f08466ee1a933944a8f5c77aaa5f8b6a34f319",
+          "matches": 38,
+          "execution": {
+            "executedInstructions": 3284,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 200,
+            "cpuModel": "cortex-m7"
+          }
+        },
+        "release-RuntimeProbe": {
+          "flashBytes": 11241,
+          "ramBytes": 2516,
+          "sha256": "c07582643b74d7eb760bf4e4e0bb911662c1345e30986900f4f30613ffb09c07",
+          "matches": 9,
+          "execution": {
+            "executedInstructions": 16070,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 444,
+            "cpuModel": "cortex-m7"
+          }
+        },
+        "release-LifecycleProbe": {
+          "flashBytes": 1025,
+          "ramBytes": 128,
+          "sha256": "337b72bc22d66d5b5f33ae10f6307bb4f8d5209cbb54cff09b1c72d2b80b3b3b",
+          "matches": 3,
+          "execution": {
+            "executedInstructions": 926,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 24,
+            "cpuModel": "cortex-m7"
+          }
+        }
+      }
+    },
+    "STM32H743VI": {
+      "profile": {
+        "name": "STM32H743VI",
+        "cpu": "cortex-m7",
+        "arch": "ARMV7EM",
+        "unit": "STM32H743",
+        "flash_bytes": 2097152,
+        "ram_base": 603979776,
+        "ram_bytes": 524288,
+        "irqs": 150,
+        "ram_region": "AXI SRAM; DTCM and D2/D3 excluded",
+        "flash_base": 134217728,
+        "fpu": "SOFT",
+        "hardware_fpu": "VFPV3_D16",
+        "reserved_irqs": [],
+        "fpc_device": null,
+        "peripheralSupport": "not implied",
+        "hardwareTested": false
+      },
+      "builds": {
+        "debug-TypeProbe": {
+          "flashBytes": 2953,
+          "ramBytes": 420,
+          "sha256": "60d3fc12cb0ca74fe9569bd0b6a84fa8c7aea517b409a255c5ddd34d9adcbfc9",
+          "matches": 55,
+          "execution": {
+            "executedInstructions": 3116,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 136,
+            "cpuModel": "cortex-m7"
+          }
+        },
+        "debug-StringLengthProbe": {
+          "flashBytes": 2001,
+          "ramBytes": 480,
+          "sha256": "5e8a79996a2541d9c7f82135c1e976a46995ae0908d38a548436b988a1b8ac7f",
+          "matches": 12,
+          "execution": {
+            "executedInstructions": 20689,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 184,
+            "cpuModel": "cortex-m7"
+          }
+        },
+        "debug-CpuMmioProbe": {
+          "flashBytes": 1353,
+          "ramBytes": 124,
+          "sha256": "bf389a91a3ad3df683153d0483c2a09fcf617d748a78262de0376af8ae04894b",
+          "matches": 2,
+          "execution": {
+            "executedInstructions": 929,
+            "mmio": [
+              {
+                "operation": "write",
+                "address": 1073872896,
+                "bytes": 4,
+                "value": 305419896
+              },
+              {
+                "operation": "read",
+                "address": 1073872896,
+                "bytes": 4,
+                "value": null
+              },
+              {
+                "operation": "write",
+                "address": 1073872896,
+                "bytes": 4,
+                "value": 2271560481
+              },
+              {
+                "operation": "read",
+                "address": 1073872896,
+                "bytes": 4,
+                "value": null
+              }
+            ],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 120,
+            "cpuModel": "cortex-m7"
+          }
+        },
+        "debug-LegacyCrcProbe": {
+          "flashBytes": 4385,
+          "ramBytes": 328,
+          "sha256": "2dd8b3ea53e6b3c53eedcf077a75f2a6be346c1ff97333b37c94efa2cd249b21",
+          "matches": 38,
+          "execution": {
+            "executedInstructions": 4169,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 212,
+            "cpuModel": "cortex-m7"
+          }
+        },
+        "debug-RuntimeProbe": {
+          "flashBytes": 11713,
+          "ramBytes": 2516,
+          "sha256": "90113a09637fc656b350ed6fae75fc50f26b9b5cbc9454da9349cfb3e7dc9ea1",
+          "matches": 9,
+          "execution": {
+            "executedInstructions": 16137,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 492,
+            "cpuModel": "cortex-m7"
+          }
+        },
+        "debug-LifecycleProbe": {
+          "flashBytes": 1229,
+          "ramBytes": 128,
+          "sha256": "97811aa7d3364c4111078b92ffd0636715c0a1a34d9364a78f4a6a5af4ca7d45",
+          "matches": 3,
+          "execution": {
+            "executedInstructions": 938,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 120,
+            "cpuModel": "cortex-m7"
+          }
+        },
+        "release-TypeProbe": {
+          "flashBytes": 2349,
+          "ramBytes": 388,
+          "sha256": "c58f9a9e679f0890c1aa5b8d919a130b3faa1a0eb227b1a0f7db33f6b5c4cd66",
+          "matches": 55,
+          "execution": {
+            "executedInstructions": 2918,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 96,
+            "cpuModel": "cortex-m7"
+          }
+        },
+        "release-StringLengthProbe": {
+          "flashBytes": 1737,
+          "ramBytes": 480,
+          "sha256": "09018ef2b7e9f0df9c1049f52609fcee8eb33835aa5bae36feab03bd6e4b41d9",
+          "matches": 12,
+          "execution": {
+            "executedInstructions": 11022,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 112,
+            "cpuModel": "cortex-m7"
+          }
+        },
+        "release-CpuMmioProbe": {
+          "flashBytes": 1105,
+          "ramBytes": 108,
+          "sha256": "c9c38d6374fb35b40f68d4ae748e41cdcdd76c7e4e2c28d797c17f648ebe2aa5",
+          "matches": 2,
+          "execution": {
+            "executedInstructions": 794,
+            "mmio": [
+              {
+                "operation": "write",
+                "address": 1073872896,
+                "bytes": 4,
+                "value": 305419896
+              },
+              {
+                "operation": "read",
+                "address": 1073872896,
+                "bytes": 4,
+                "value": null
+              },
+              {
+                "operation": "write",
+                "address": 1073872896,
+                "bytes": 4,
+                "value": 2271560481
+              },
+              {
+                "operation": "read",
+                "address": 1073872896,
+                "bytes": 4,
+                "value": null
+              }
+            ],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 72,
+            "cpuModel": "cortex-m7"
+          }
+        },
+        "release-LegacyCrcProbe": {
+          "flashBytes": 3561,
+          "ramBytes": 324,
+          "sha256": "b088b23a4bfe9a011da88c913f097358fb0455fe00d1719c0d8e80a4d5e0a565",
+          "matches": 38,
+          "execution": {
+            "executedInstructions": 3284,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 200,
+            "cpuModel": "cortex-m7"
+          }
+        },
+        "release-RuntimeProbe": {
+          "flashBytes": 11401,
+          "ramBytes": 2516,
+          "sha256": "af68b1ff259382f93ca43517a839f58f0401c132cebff63b12b33cf2bcc0ef84",
+          "matches": 9,
+          "execution": {
+            "executedInstructions": 16070,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 444,
+            "cpuModel": "cortex-m7"
+          }
+        },
+        "release-LifecycleProbe": {
+          "flashBytes": 1185,
+          "ramBytes": 128,
+          "sha256": "9985c4f6e24177e7d10bec3ee094b5f0ac6bd392a6ea41b54f2a67bea042eaa1",
+          "matches": 3,
+          "execution": {
+            "executedInstructions": 926,
+            "mmio": [],
+            "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+            "observedStackBytes": 24,
+            "cpuModel": "cortex-m7"
+          }
+        }
+      }
+    }
+  },
+  "emulator": {
+    "upstreamRevision": "2bf1098e0defd95dd28553e78f853412e0507958",
+    "dllSha256": "b3e874ddf323d5d2caa4945f24909810fdcb881a4399685f2437455e2c222fee",
+    "architectures": [
+      "arm"
+    ],
+    "reason": "Unicorn #2309: memory hooks corrupt Thumb IT state in released 2.1.4",
+    "upstreamArmTests": "passed",
+    "upstreamArmTestCount": 33
+  },
+  "compilerSha256": "7bcecf2e78a660f998503ddd8e1ef459fa7329545b631d34578cefebffe87248",
+  "limits": [
+    "MMIO is a width/order test on mock cells, not STM32 peripheral emulation",
+    "M0 instruction model stands in for M0+; no timing/cache/FPU/DMA claim",
+    "Two documented TypeProbe differences from MikroE remain unchanged"
+  ],
+  "sourceSha256": {
+    "TypeProbe.mpas": "9094fc6b337038b80a10e03cfef928d8fdd8bf18eb534ae860d7e7fb6722f9ed",
+    "StringLengthProbe.mpas": "cba4cfc00efa33dcb572cff3e3f7dacfe4b805a25a7f39f83e581f11bc46da36",
+    "CpuMmioProbe.mpas": "1eec5362c9efed8131397a280d29d5222689285a6ebc2534c8168117f7ca12e0",
+    "LegacyCrcProbe.mpas": "ae419b1ac9814733d06e75e3ecebddeafe7607b27691d1fc400614246bb6c715",
+    "RuntimeProbe.pp": "d5086270ebac6a1d69afaec5c1db6abef6bed13fc20a92c03ff473f8118773bb",
+    "LifecycleProbe.pp": "ecd7ce104fe170827ce2348f67f7726d3647a1bd43b157c743d229a80fd2b0a5"
+  },
+  "rtlCaches": {
+    "ARMV6M": "C:\\Project\\2026-STM\\ArmPascal\\build\\compat-rtl\\7d031f1249ea572e",
+    "ARMV7EM": "C:\\Project\\2026-STM\\ArmPascal\\build\\compat-rtl\\6ac671e88c6c4fa6",
+    "ARMV7M": "C:\\Project\\2026-STM\\ArmPascal\\build\\compat-rtl\\b6fd250ee6930954"
+  },
+  "unknownTargetInvalidatesMarker": true
+}

@@ -1,0 +1,48 @@
+{
+  "status": "passed",
+  "hardwareTested": false,
+  "emulator": {
+    "upstreamRevision": "2bf1098e0defd95dd28553e78f853412e0507958",
+    "dllSha256": "b3e874ddf323d5d2caa4945f24909810fdcb881a4399685f2437455e2c222fee",
+    "architectures": [
+      "arm"
+    ],
+    "reason": "Unicorn #2309: memory hooks corrupt Thumb IT state in released 2.1.4",
+    "upstreamArmTests": "passed",
+    "upstreamArmTestCount": 33
+  },
+  "registers": {
+    "GPIOA_IDR": 1073872912,
+    "GPIOA_ODR": 1073872916,
+    "GPIOB_IDR": 1073873936,
+    "GPIOB_ODR": 1073873940,
+    "GPIOC_IDR": 1073874960,
+    "GPIOC_ODR": 1073874964
+  },
+  "definitionsSha256": "517a7459512c24ad66187a260d68164b0921e485cb947e7b7b74dc872e544aff",
+  "mPARM": {
+    "binSha256": "a637175f537513acd060f68ccd0daa34fc4ff6a0104e6e5994eeb8f3eca907d6",
+    "values": 45,
+    "transactions": 71
+  },
+  "profiles": {
+    "debug": {
+      "binSha256": "d33732bbb04de710a50e983fb294871e59294fe0d07ee471f3b77dd97e4257cb",
+      "flashBytes": 2405,
+      "staticRamBytes": 316,
+      "sourceSha256": "391653de833ff214024e7816bb9f8c0f1bd515910aaf67b743b044497db29016",
+      "unitSha256": "95231fa251f9c4fd06788a4e64c7d6c4506b4ef51414ea1c710f192111b579cc",
+      "values": 45,
+      "transactions": 71
+    },
+    "release": {
+      "binSha256": "1083d1b764fcf38097f5125aeeaeb9725f69371f99f8bebe3434f37f803f1a7f",
+      "flashBytes": 1833,
+      "staticRamBytes": 304,
+      "sourceSha256": "391653de833ff214024e7816bb9f8c0f1bd515910aaf67b743b044497db29016",
+      "unitSha256": "95231fa251f9c4fd06788a4e64c7d6c4506b4ef51414ea1c710f192111b579cc",
+      "values": 45,
+      "transactions": 71
+    }
+  }
+}

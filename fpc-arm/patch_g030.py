@@ -24,19 +24,21 @@ if 'External wrappers must carry a Thumb function symbol' not in s:
 print('ARM external-wrapper Thumb symbol fix applied.')
 
 # Core-only profiles use normal SRAM, excluding DTCM and special DMA banks.
-# ST CMSIS maps SRAM1/2 of F767 at 0x20020000 and H743 AXI SRAM at 0x24000000.
+# ST CMSIS maps F405 SRAM1/2 at 0x20000000, F767 SRAM1/2 at 0x20020000,
+# and H743 AXI SRAM at 0x24000000.
 targets = [
-    ('stm32f767zi','STM32F767',0x20020000,0x60000),
-    ('stm32h743vi','STM32H743',0x24000000,0x80000),
+    ('stm32f767zi','STM32F767',0x200000,0x20020000,0x60000),
+    ('stm32h743vi','STM32H743',0x200000,0x24000000,0x80000),
+    ('stm32f405rg','STM32F405',0x100000,0x20000000,0x20000),
 ]
-for name,unit,ram_base,ram_size in targets:
+for name,unit,flash_size,ram_base,ram_size in targets:
     p=ROOT/'source/compiler/arm/cpuinfo.pas'
     s=p.read_text()
     if 'ct_'+name not in s:
         s=s.replace('      ct_stm32g030f6,','      ct_'+name+',\n      ct_stm32g030f6,',1)
         entry=("      (controllertypestr:'"+name.upper()+"'; controllerunitstr:'"+unit+
-               "'; cputype:cpu_armv7em; fputype:fpu_soft; flashbase:$08000000; flashsize:$00200000; "
-               f"srambase:${ram_base:08X}; sramsize:${ram_size:08X}),\n")
+               "'; cputype:cpu_armv7em; fputype:fpu_soft; flashbase:$08000000; "
+               f"flashsize:${flash_size:08X}; srambase:${ram_base:08X}; sramsize:${ram_size:08X}),\n")
         s=s.replace("      (controllertypestr:'STM32G030F6';",entry+"      (controllertypestr:'STM32G030F6';",1)
         p.write_text(s)
     p=ROOT/'source/compiler/systems/t_embed.pas'
