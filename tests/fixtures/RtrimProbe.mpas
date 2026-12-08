@@ -1,0 +1,54 @@
+program RtrimProbe;
+type TGuarded = record
+  BeforeText: Byte;
+  Text: string[8];
+end;
+var Results: array[0..45] of dword;
+    Box: TGuarded;
+    Buffer: array[8] of Char;
+    i: Byte;
+
+procedure TrimArgument(var Value: string);
+begin
+  Rtrim(Value);
+end;
+
+begin
+  { Keep the leading and internal spaces, remove two trailing spaces. }
+  Box.BeforeText:=88;
+  Box.Text[8]:=90;
+  Box.Text:=' A B  ';
+  TrimArgument(Box.Text);
+  for i:=0 to 8 do Results[i]:=Box.Text[i];
+
+  { Write the terminator at index zero and leave the tail intact. }
+  Box.Text:='   ';
+  Rtrim(Box.Text);
+  for i:=0 to 8 do Results[9+i]:=Box.Text[i];
+
+  Box.Text:='';
+  Rtrim(Box.Text);
+  for i:=0 to 8 do Results[18+i]:=Box.Text[i];
+
+  { TAB, CR and LF are preserved. }
+  Box.Text:='AXXX  ';
+  Box.Text[1]:=9;
+  Box.Text[2]:=13;
+  Box.Text[3]:=10;
+  Rtrim(Box.Text);
+  for i:=0 to 8 do Results[27+i]:=Box.Text[i];
+
+  { Full capacity; final byte 160 is not an ASCII space. }
+  Buffer:='1234567';
+  Buffer[7]:=160;
+  Buffer[8]:=0;
+  Rtrim(Buffer);
+  for i:=0 to 8 do Results[36+i]:=Byte(Buffer[i]);
+
+  Results[45]:=0x600D0071;
+
+  { The ARM runtime must detect this missing terminator. }
+  for i:=0 to 8 do Box.Text[i]:=65;
+  Rtrim(Box.Text);
+  while True do;
+end.

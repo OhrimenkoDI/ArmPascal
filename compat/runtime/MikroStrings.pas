@@ -12,6 +12,7 @@ procedure MikroLongIntToHex(Value: System.LongInt; var Dest: array of Byte);
 procedure MikroLongWordToHex(Value: LongWord; var Dest: array of Byte);
 procedure MikroWordToStr(Value: Word; var Dest: array of Byte);
 procedure MikroLtrim(var Dest: array of Byte);
+procedure MikroRtrim(var Dest: array of Byte);
 function MikroStringLength(const Source: array of Byte): LongWord;
 function MikroStringLastIndex(const Source: array of Byte): LongWord;
 
@@ -55,6 +56,14 @@ begin
   while (First < Count) and (Dest[First] = 32) do Inc(First);
   if First = 0 then Exit;
   for i := 0 to Count-First do Dest[i] := Dest[i+First];
+end;
+
+procedure MikroRtrim(var Dest: array of Byte);
+var Count: SizeInt;
+begin
+  Count := MikroStringLength(Dest);
+  while (Count > 0) and (Dest[Count-1] = 32) do Dec(Count);
+  Dest[Count] := 0;
 end;
 
 function __APCConcatSource(const Source: array of Byte): TMikroConcatPart;

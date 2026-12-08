@@ -46,4 +46,26 @@ class DirectCharBufferTests(unittest.TestCase):
             with self.subTest(source=source),self.assertRaisesRegex(CompatibilityError,'MP016'):translate(source)
 
 
+    def test_rtrim_accepts_mutable_string_storage(self):
+        source=('program P; var s:string[8]; a:array[8] of Char; '
+                'procedure TrimArg(var text:string); begin RTrim(text); end; '
+                'begin RTrim(s); RTrim(a); TrimArg(s); end.')
+        result,_=translate(source)
+        for name in ('text','s','a'):
+            self.assertIn(f'MikroStrings.MikroRtrim({name})',result)
+
+    def test_rtrim_rejects_unverified_arguments_and_preserves_user_routine(self):
+        for statement in ('RTrim(1);','RTrim(s,s);','RTrim(s[0]);','U.RTrim(s);'):
+            with self.subTest(statement=statement),self.assertRaisesRegex(CompatibilityError,'MP016'):
+                translate('program P; var s:string[8]; begin '+statement+' end.')
+        with self.assertRaisesRegex(CompatibilityError,'MP016'):
+            translate("program P; const text:string[8]='x'; begin RTrim(text); end.")
+        source=('program P; var s:string[8]; '
+                'procedure RTrim(var text:string); begin text[0]:=0; end; '
+                'begin RTrim(s); end.')
+        result,_=translate(source)
+        self.assertIn('begin RTrim(s); end.',result)
+        self.assertNotIn('MikroStrings.MikroRtrim',result)
+
+
 if __name__=='__main__':unittest.main()

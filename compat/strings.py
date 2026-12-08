@@ -138,7 +138,14 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
                             and tokens[i].start not in checked_string_pointer_types]
     string_positions = [i for i in all_string_positions if tokens[i].start not in record_members]
     length_positions = [i for i,t in enumerate(tokens) if t.kind=='id' and keys[i]=='length' and t.start not in record_members and t.start not in length_members]
-    conversion_positions=[i for i,t in enumerate(tokens) if t.kind=='id' and keys[i] in ('bytetohex','wordtostr','ltrim','longinttohex','floattostr')]
+    local_routines = {keys[i+1] for i, key in enumerate(keys[:-1]) if key in ('procedure', 'function')}
+    trim_calls = {'ltrim'}
+    if 'rtrim' not in set(routines) | local_routines:
+        trim_calls.add('rtrim')
+    conversions = {'bytetohex', 'wordtostr', 'longinttohex', 'floattostr'} | trim_calls
+    conversion_positions = [i for i,t in enumerate(tokens) if t.kind == 'id' and keys[i] in conversions
+                            and (keys[i] != 'rtrim' or (i and keys[i-1] != '.'
+                                                         and i+1 < len(keys) and keys[i+1] == '('))]
     scalar_char_positions=[i for i,k in enumerate(keys) if k=='char' and i and keys[i-1]==':']
     from .string_var_literals import lower_var_string_literals
     if not string_positions and not char_positions and not scalar_char_positions and not external_strings and not length_positions and not conversion_positions and not aliases and not char_aliases and not field_accesses and not imported_storage and not literals:
@@ -341,15 +348,18 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
                 depth-=1
                 if depth==0:closing=j;break
             elif keys[j]==',' and depth==1:commas.append(j)
-        if keys[i]=='ltrim':
+        if keys[i] in trim_calls:
             valid=closing==i+3 and not commas and keys[i+2] in variables
         else:
             valid=(closing is not None and len(commas)==1 and commas[0]>i+2 and
                    closing==commas[0]+2 and keys[closing-1] in variables)
         if not valid:fail(i,'String conversion requires a directly declared string or supported field/buffer destination')
 
-    local_routines = {keys[i+1] for i, key in enumerate(keys[:-1]) if key in ('procedure', 'function')}
-    callable_names = set(routines) | local_routines | {'bytetohex', 'longwordtohex', 'longinttohex', 'floattostr', 'wordtostr','ltrim','sizeof', 'length'}
+        if keys[i] == 'rtrim':
+            edits.append((tokens[i].start, tokens[i].end, 'MikroStrings.MikroRtrim'))
+
+    callable_names = set(routines) | local_routines | (conversions - {'rtrim'}) | {'longwordtohex', 'sizeof', 'length'}
+    trim_openings = {i+1 for i in conversion_positions if keys[i] == 'rtrim'}
     last_index = {i for i in length_positions if i+5 < len(keys) and
                   keys[i+4] == '-' and tokens[i+5].kind == 'number' and keys[i+5] == '1'}
     covered_operators = {i+4 for i in last_index}
@@ -469,7 +479,8 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
                     break
                 depth -= 1
         callee = keys[opening-1] if opening and tokens[opening-1].kind == 'id' else ''
-        if opening not in copy_calls and (callee not in callable_names or callee in forbidden_calls):
+        if (opening not in copy_calls and opening not in trim_openings
+                and (callee not in callable_names or callee in forbidden_calls)):
             fail(i, 'String argument requires a declared routine or a supported compatibility function')
         if variables[key].readonly and callee not in ('sizeof','length'):
             fail(i,'String constant cannot be passed as a mutable or unverified whole-string argument')
