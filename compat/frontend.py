@@ -188,6 +188,8 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     string_edits.extend(lower_pointers(sig,path,project_callbacks))
     from .unit_headers import match_unit_formal_names
     string_edits.extend(match_unit_formal_names(sig, path))
+    from .integer_sqrt import lower_integer_sqrt
+    string_edits.extend(lower_integer_sqrt(sig, path, libraries, project_callbacks))
     from .arrays import lower_arrays
     array_edits,array_types=lower_arrays(sig,path)
     string_edits.extend(array_edits)
