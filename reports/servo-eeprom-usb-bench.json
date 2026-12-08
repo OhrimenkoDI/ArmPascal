@@ -1,0 +1,35 @@
+{
+  "status": "passed",
+  "programVerified": true,
+  "imageBytes": 27440,
+  "binSha256": "80e694f9f626e5987639801cd97c020d96b3f5be2d589ebbf1ef3c05e8db7e50",
+  "hexSha256": "e7967a4a9351da789d60101e3076a02dee9fe6ba4c3290d6472fb647b7f01003",
+  "probeSerial": "37FF71064E573436A69C1B43",
+  "flashBeforeSha256": [
+    "486e33508e6e72813f7a9397b7d1b2422eb552b21523d66c4b0b0570619decf0",
+    "486e33508e6e72813f7a9397b7d1b2422eb552b21523d66c4b0b0570619decf0"
+  ],
+  "flashAfterSha256": [
+    "9d6c1d3658d2a5aaef06fd5aed90ca8df6e1ecc6631c1cc22da73a6d6ea07a1d",
+    "9d6c1d3658d2a5aaef06fd5aed90ca8df6e1ecc6631c1cc22da73a6d6ea07a1d"
+  ],
+  "originalBackup": "build/overnight-f401/20261208T151721Z/flash-original-1.bin",
+  "portsBefore": [],
+  "portsAfter": [
+    {
+      "port": "COM20",
+      "vid": 11708,
+      "pid": 1026,
+      "description": "Устройство с последовательным интерфейсом USB (COM20)",
+      "hwid": "USB VID:PID=2DBC:0402 SER= LOCATION=1-9"
+    }
+  ],
+  "servoPort": {
+    "port": "COM20",
+    "vid": 11708,
+    "pid": 1026,
+    "description": "Устройство с последовательным интерфейсом USB (COM20)",
+    "hwid": "USB VID:PID=2DBC:0402 SER= LOCATION=1-9"
+  },
+  "logs": "build/servo-eeprom-usb-bench/20261208T152312Z"
+}
