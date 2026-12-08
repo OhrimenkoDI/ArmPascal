@@ -4,10 +4,13 @@ import argparse
 from fractions import Fraction
 import hashlib
 import json
+from pathlib import Path
 import re
 import struct
+import sys
 from unittest.mock import patch
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from compat.fixes import GOZ_TIM3_PWM_SHA256, prepare_fixed_sources
 import audit_goz_f401_hx711_edges as edges
 import run_goz_f401_command_bytes as commands
@@ -161,7 +164,10 @@ def statistics(image):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--baseline-only', action='store_true')
+    parser.add_argument('--output', type=Path, default=WORK)
+    parser.add_argument('--report', type=Path, default=ROOT/'reports/goz-f401-pwm-scales.json')
     args = parser.parse_args()
+    output = args.output.resolve()
     oracle = json.loads((ROOT / 'reports/goz-f401-native-debug.json').read_bytes())
     inputs = ROOT / oracle['runPath'] / 'inputs'
     for name, digest in oracle['sourceHashes'].items():
@@ -191,12 +197,12 @@ def main():
         print('native:', reference, flush=True)
         return
     fixes = [pwm.FIX, clear.FIX, modes.FIX, FIX, packing.FIX, mode_reply.FIX, greeting.FIX, commands.FIX]
-    with patch.object(tim3, 'WORK', WORK):
+    with patch.object(tim3, 'WORK', output):
         profiles = tim3.compare_images(tim3.BASELINE, inputs / 'F401.mppar', extra_fixes=fixes)
     for result in profiles:
         profile = result['profile']
         before = BASE / profile / 'MyProject.bin'
-        after = WORK / profile / 'MyProject.bin'
+        after = output / profile / 'MyProject.bin'
         old = baseline[profile]
         measured = trace(arm(after))
         stats = statistics(after)
@@ -219,8 +225,9 @@ def main():
                       previousPwmTrace=old['pwmTrace'], pwmTrace=measured)
         print(profile, stats, measured['instructionCounts'], flush=True)
     report = {'status': 'passed', 'hardwareAccessed': False, 'fix': FIX, 'sourceSha256': GOZ_TIM3_PWM_SHA256,
-              'roundingModes': ROUNDING, 'profiles': profiles, 'native': reference}
-    (ROOT / 'reports/goz-f401-pwm-scales.json').write_text(json.dumps(report, indent=2)+'\n', encoding='utf-8')
+              'roundingModes': ROUNDING, 'profiles': profiles, 'native': reference,
+              'fpcSha256': sha(ROOT/'fpc-arm/source/compiler/ppcrossarm.exe')}
+    args.report.write_text(json.dumps(report, indent=2)+'\n', encoding='utf-8')
 
 
 if __name__ == '__main__':

@@ -1,0 +1,180 @@
+{
+  "status": "passed",
+  "hardwareAccessed": false,
+  "fix": "goz-share-pwm-scales",
+  "sourceSha256": "7ee60261665499ec895f0d067c43bdc1065f4edfd48b767d12770062e9d51380",
+  "roundingModes": {
+    "nearest": 0,
+    "up": 4194304,
+    "down": 8388608,
+    "zero": 12582912
+  },
+  "profiles": [
+    {
+      "profile": "release",
+      "flashBytes": 19417,
+      "staticRamBytes": 6340,
+      "imageSha256": "f86dfef12e2e55d268c5629963eecf16f0d5c68d0c6c5794cca04dcd098bacb5",
+      "traceSha256": "589b2d3a81e156365428478da991945d52c1f5fff80a1905ae0c1b462549d950",
+      "initEvents": 279,
+      "matchedTransitions": 196,
+      "pulseInputsPerTransition": 3,
+      "functions": {
+        "TIM3DMAINIT": 600,
+        "SETREGTIMER$LONGWORD": 412,
+        "SETPWMTIMER$WORD$WORD$WORD$WORD": 276
+      },
+      "clockCases": [
+        "success",
+        "already-active",
+        "pwr-gate",
+        "voltage-write",
+        "flash",
+        "prescalers",
+        "pll-write",
+        "hse",
+        "pll",
+        "voltage-ready",
+        "sysclk"
+      ],
+      "adxlFrames": 2,
+      "previousStatistics": {
+        "flashBytes": 19853,
+        "instructionBytes": 580,
+        "scaledCountSites": 8,
+        "scaledCountLinked": true
+      },
+      "statistics": {
+        "flashBytes": 19417,
+        "instructionBytes": 276,
+        "scaledCountSites": 0,
+        "scaledCountLinked": false
+      },
+      "previousPwmTrace": {
+        "matchedValues": 101616,
+        "compareSha256": {
+          "nearest": "eb8264ac1848a8441ef2bbbc68bf07788bb2428fccdbfc0af70282f2d1fc273a",
+          "up": "eb8264ac1848a8441ef2bbbc68bf07788bb2428fccdbfc0af70282f2d1fc273a",
+          "down": "eb8264ac1848a8441ef2bbbc68bf07788bb2428fccdbfc0af70282f2d1fc273a",
+          "zero": "eb8264ac1848a8441ef2bbbc68bf07788bb2428fccdbfc0af70282f2d1fc273a"
+        },
+        "instructionCounts": {
+          "00320109": 88,
+          "00000108": 71,
+          "00000106": 153,
+          "00000107": 158,
+          "00000102": 21,
+          "FFFFFFFF": 37
+        }
+      },
+      "pwmTrace": {
+        "matchedValues": 101616,
+        "compareSha256": {
+          "nearest": "eb8264ac1848a8441ef2bbbc68bf07788bb2428fccdbfc0af70282f2d1fc273a",
+          "up": "eb8264ac1848a8441ef2bbbc68bf07788bb2428fccdbfc0af70282f2d1fc273a",
+          "down": "eb8264ac1848a8441ef2bbbc68bf07788bb2428fccdbfc0af70282f2d1fc273a",
+          "zero": "eb8264ac1848a8441ef2bbbc68bf07788bb2428fccdbfc0af70282f2d1fc273a"
+        },
+        "instructionCounts": {
+          "00320109": 115,
+          "00000108": 110,
+          "00000106": 109,
+          "00000107": 111,
+          "00000102": 22,
+          "FFFFFFFF": 37
+        }
+      }
+    },
+    {
+      "profile": "debug",
+      "flashBytes": 28525,
+      "staticRamBytes": 6340,
+      "imageSha256": "85683eeea98ef51984d04082bf6471ee94ea46308fdf08a419e51d0b53099b68",
+      "traceSha256": "589b2d3a81e156365428478da991945d52c1f5fff80a1905ae0c1b462549d950",
+      "initEvents": 279,
+      "matchedTransitions": 196,
+      "pulseInputsPerTransition": 3,
+      "functions": {
+        "TIM3DMAINIT": 768,
+        "SETREGTIMER$LONGWORD": 584,
+        "SETPWMTIMER$WORD$WORD$WORD$WORD": 512
+      },
+      "clockCases": [
+        "success",
+        "already-active",
+        "pwr-gate",
+        "voltage-write",
+        "flash",
+        "prescalers",
+        "pll-write",
+        "hse",
+        "pll",
+        "voltage-ready",
+        "sysclk"
+      ],
+      "adxlFrames": 2,
+      "previousStatistics": {
+        "flashBytes": 29053,
+        "instructionBytes": 812,
+        "scaledCountSites": 8,
+        "scaledCountLinked": true
+      },
+      "statistics": {
+        "flashBytes": 28525,
+        "instructionBytes": 512,
+        "scaledCountSites": 0,
+        "scaledCountLinked": false
+      },
+      "previousPwmTrace": {
+        "matchedValues": 101616,
+        "compareSha256": {
+          "nearest": "eb8264ac1848a8441ef2bbbc68bf07788bb2428fccdbfc0af70282f2d1fc273a",
+          "up": "eb8264ac1848a8441ef2bbbc68bf07788bb2428fccdbfc0af70282f2d1fc273a",
+          "down": "eb8264ac1848a8441ef2bbbc68bf07788bb2428fccdbfc0af70282f2d1fc273a",
+          "zero": "eb8264ac1848a8441ef2bbbc68bf07788bb2428fccdbfc0af70282f2d1fc273a"
+        },
+        "instructionCounts": {
+          "00320109": 145,
+          "00000108": 112,
+          "00000106": 222,
+          "00000107": 227,
+          "00000102": 30,
+          "FFFFFFFF": 42
+        }
+      },
+      "pwmTrace": {
+        "matchedValues": 101616,
+        "compareSha256": {
+          "nearest": "eb8264ac1848a8441ef2bbbc68bf07788bb2428fccdbfc0af70282f2d1fc273a",
+          "up": "eb8264ac1848a8441ef2bbbc68bf07788bb2428fccdbfc0af70282f2d1fc273a",
+          "down": "eb8264ac1848a8441ef2bbbc68bf07788bb2428fccdbfc0af70282f2d1fc273a",
+          "zero": "eb8264ac1848a8441ef2bbbc68bf07788bb2428fccdbfc0af70282f2d1fc273a"
+        },
+        "instructionCounts": {
+          "00320109": 204,
+          "00000108": 196,
+          "00000106": 199,
+          "00000107": 201,
+          "00000102": 32,
+          "FFFFFFFF": 45
+        }
+      }
+    }
+  ],
+  "native": {
+    "matchedValues": 25404,
+    "compareSha256": {
+      "zero": "eb8264ac1848a8441ef2bbbc68bf07788bb2428fccdbfc0af70282f2d1fc273a"
+    },
+    "instructionCounts": {
+      "00320109": 31,
+      "00000108": 61,
+      "00000106": 80,
+      "00000107": 82,
+      "00000102": 67,
+      "FFFFFFFF": 58
+    },
+    "nearestOverrideOneShot42AtOne": 4
+  },
+  "fpcSha256": "c9eb701dbec207f0748c0e740020af88e4a364b49dffafea0d1aaf1e17ef7db0"
+}
