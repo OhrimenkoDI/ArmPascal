@@ -1,0 +1,599 @@
+{
+  "status": "passed",
+  "createdUtc": "2026-12-08T03:50:06.445747+00:00",
+  "hardwareAccessed": false,
+  "baselineCommit": "f687789",
+  "sourceHashes": {
+    "tests/verify_closing_comparison.py": "d1d57df8b770b3812db18fa9f0a4b08f0eaea68c551138f21f2c0d74ab5a4321",
+    "tests/compare_targets.py": "becbd1b43fa3887eb7bbf7e72775582880c478c3d30a01091b7978b97f2e0510",
+    "tests/compare_native_optimization.py": "f3c4679f7a81d84b56c1a0d4186af86f876d00257e28b9e8e8398446df3c8735",
+    "tests/compare_speed.py": "6d16bd790de4a5aa2a1226b8029d261283fcc31a079b93658ec3cb83af890728",
+    "tests/compare_sizes.py": "d58939af2ff90256679b7571128651313f5718552c0765d0fe1b7d057e1e216e",
+    "tests/arm_emulator.py": "11e9c695778b911305444224325e4cb6fe5e77f1cb483538b122dc9695394e2d",
+    "tests/emulator_version.py": "337cb472bd5feaf7377a4c7a8cde60cb3c6069ca249fe7e84dedebbf8cc0ebb3",
+    "apc.py": "6aff0872ef18ebb0051ef066dda2d494732752104d32802d63aeab38fafde38d",
+    "compat/__init__.py": "a492ae3881504fdd28321c6c430ff8e7abbf47e0166e5af0d9228c7a025127ad",
+    "compat/armbuild.py": "e81a1151b20644738394c9b9e365ecd57eb8ad2a523ed47584022e192ef0dc0f",
+    "compat/arrays.py": "ee2fd50443dc00d3a6da705d8477a0b4ec34cfbd026f77b782d28f67c25f441e",
+    "compat/ascii.py": "6d89080516a8e67adf01c2b221dd2b0570a74eb8f7306de47c2bc4138ebf1133",
+    "compat/byte_constants.py": "040d32563af73fad6108183c96140ef3faf31ffa61e919381b7f4bf646e0af07",
+    "compat/callback_project.py": "e89d765575f8767c64b4b0b5b7aff960d5dcfc02b9c1ae598a48c3960b6359be",
+    "compat/callbacks.py": "f5131cf49eca8b76a2ef0e7aad60d08e632b9851d08de5879b596c7dce5bf42c",
+    "compat/capacities.py": "714a2e35ec99c2ab6ad80cb868f88192c49628c8fdc26398898d555859057270",
+    "compat/char_calls.py": "4bf106b38b8eae7c47cc5b639992ac60ec6362682360325b91e43f324b60f60e",
+    "compat/characters.py": "894c70b72ce1c7bf106b30430ec60511d385905d1592e60e5dc68fc067f454c5",
+    "compat/chararrays.py": "be30204059495b6801654fd65d960ec3fe19d7db09a0c595772e0984771ceddc",
+    "compat/concat.py": "4289483366b0e67bba359bdea301c799dfc0dc3b38ef861901a734fe2090ef95",
+    "compat/const_pointers.py": "f9ddaa19effbfb12048e198e6d4b956682a1b7142e9f6b9f673aff2094dad988",
+    "compat/corpus.py": "f1c89987fac827f60da6bf6b23c07e01744be6a7b0b133df76e440fe0eff1746",
+    "compat/device_flags.py": "1fb0891b8abdea1219457281eef0b266011628042c96d40b01460f015ff6122e",
+    "compat/fixes.py": "e9dcbedc9bd9b0a7853b963ae71e571a1e2fa2410e19bfcc092ee0240cb01b26",
+    "compat/frontend.py": "faeadf2315c35730c31a295299728e6c96fc70a233936f4de16ea843a1f26023",
+    "compat/gpio.py": "911f59ff4099352b2a0caf5a91bf693f3cd600420e3e59ca7bbcffbf0b566a7a",
+    "compat/includes.py": "e2c711b9b273b71a24e177410259cb1a1a454a601a3619d09f5fbe67c421ddf8",
+    "compat/interrupts.py": "32d9f13eeca1aec1e04bbb28744d606eca57730558189b25851bab38e1f9cebb",
+    "compat/libraries.py": "4a006ad94174c2ae5285598d7ff8c2259bcf6a0b39e6f9933136141feaafe298",
+    "compat/literals.py": "3e4ab4d8c2cc7b9290dbdd3eeff1ac802e5921f363074d33df00ebc1092608fd",
+    "compat/nop.py": "87f1e99768ca149a6df0352c007934f9d48b1b9fb0dd64d2f0ca59e91e48de0c",
+    "compat/packed.py": "caa6ebad7652b6f421968f0ae632513dc34cb10dea2eb5eda2e64cf438c47723",
+    "compat/pointers.py": "c3ac45d0b75b82add4e618ab9cd9f9b75fe4691da382e05ee3ed3f3754557dde",
+    "compat/preprocessor.py": "aa29e23b184daf11f8dd080cd486a1be24993b2a37f37917b19ddb3ce7074e48",
+    "compat/project.py": "ac44085d396565d1418d75fa6c81feee71d05121fac1237922b3b0ad1b5137aa",
+    "compat/ram_bits.py": "6844a37f49f37eff120ac0896b07ea17dff4b2000c8802f9d2352ed9a210fbb0",
+    "compat/ram_scopes.py": "c13b6aa1748d5f77e2b7b26419a60ab228983d5456f47cbfd6ec23bb8da86bb5",
+    "compat/record_constants.py": "8a4baa1a45d72bbe90698e6b80f1376e6a464c0aeeb0f4c1682b0d715cf7be63",
+    "compat/record_members.py": "67fb9ea97b598d64d1c214a71bfb0ee96f02849dc60fc9f8edf8fc40c6521a83",
+    "compat/records.py": "d987c11d556270ef7f3f9a4cf96e1759436d7b99c7056955997f16ddf6390b40",
+    "compat/rtl.py": "4afb3ead3c0a4682f83c1a2e8036f9b569e8313c76a838108c99bb9556f911c7",
+    "compat/sbit_bindings.py": "42f983c877fc8137ce4df73652d850745183e183a6c509f9aaa1e97cf9e9be5e",
+    "compat/sbits.py": "fac6462e9f25eadfffe10a5608c20b491b7b0d73e47e5a37ef306473916b4e2a",
+    "compat/scoped_aliases.py": "43ad07611720184d6c411844d09781f1534989d4fe380590990ad62e32f373b0",
+    "compat/serial_bits.py": "ce7b55c957e685634f3c120ca5ddd39d6580db6b94f62ec9e9aebc8a7e798a56",
+    "compat/string_project.py": "b282da231c43cf87930815fb017f38e367e1c9f04146e4267d5415556ebfee65",
+    "compat/strings.py": "ac8d38b931eb6cbb4a98368bef3009030a1c93bf4e644a49e3e224ab06a48628",
+    "compat/systick.py": "c21a401a739edf5d373b9f50a7589f90594e39687202146887abdc350a8cb2c1",
+    "compat/targets.py": "1deaffac0d0f783c7e2dddf56e5712e5b02d32820483fb74191ca3e60ee70889",
+    "compat/with_scopes.py": "b52dfed9588bf7a96edde4591ca238e638d74316f4025a5157eef9dcd50fd5f8"
+  },
+  "reportHashes": {
+    "target-comparison.json": "c1df7cbd48f8d528cceb9c918651c27adb612c8f1afaeb36bba8207d50c79209",
+    "native-optimization.json": "ce8aaa97714578d9728853f5377a6f0b5a9bf58bad97cb5ce8fab5a57d010050"
+  },
+  "images": [
+    {
+      "report": "target-comparison.json",
+      "target": "STM32G030F6",
+      "profile": "mikroPascal",
+      "imageSha256": "cc7c4507f38de41efc1caec318074f5e253e3b8a4bc508bf3d5f33d94f5b2268",
+      "datasets": 3,
+      "sameAsBaseline": true
+    },
+    {
+      "report": "target-comparison.json",
+      "target": "STM32G030F6",
+      "profile": "debug",
+      "imageSha256": "019254d689fc656ad76f49d098ec01b0ad5635c52d3dd74a0a844fdacce18b1d",
+      "datasets": 3,
+      "sameAsBaseline": true
+    },
+    {
+      "report": "target-comparison.json",
+      "target": "STM32G030F6",
+      "profile": "release",
+      "imageSha256": "24cc714620eabcb7e6a6686de5abf926d270ecaeb421cb2c092867beb1904d0b",
+      "datasets": 3,
+      "sameAsBaseline": true
+    },
+    {
+      "report": "target-comparison.json",
+      "target": "STM32F401CC",
+      "profile": "mikroPascal",
+      "imageSha256": "451574cb509862cb6248ecea9e6192f02134ef2fa03e8de743d516ced5e3a311",
+      "datasets": 3,
+      "sameAsBaseline": true
+    },
+    {
+      "report": "target-comparison.json",
+      "target": "STM32F401CC",
+      "profile": "debug",
+      "imageSha256": "1cdc121a7303cc2634507b3e3b32d9113f9ab61c755bd9f49fcb61679b54ff5c",
+      "datasets": 3,
+      "sameAsBaseline": true
+    },
+    {
+      "report": "target-comparison.json",
+      "target": "STM32F401CC",
+      "profile": "release",
+      "imageSha256": "5a41c464c9b1f76f8427213e04879ba77bd05eec9b8e1c0f820b0ebf8eb9831f",
+      "datasets": 3,
+      "sameAsBaseline": true
+    },
+    {
+      "report": "target-comparison.json",
+      "target": "STM32F401RC",
+      "profile": "mikroPascal",
+      "imageSha256": "451574cb509862cb6248ecea9e6192f02134ef2fa03e8de743d516ced5e3a311",
+      "datasets": 3,
+      "sameAsBaseline": true
+    },
+    {
+      "report": "target-comparison.json",
+      "target": "STM32F401RC",
+      "profile": "debug",
+      "imageSha256": "1cdc121a7303cc2634507b3e3b32d9113f9ab61c755bd9f49fcb61679b54ff5c",
+      "datasets": 3,
+      "sameAsBaseline": true
+    },
+    {
+      "report": "target-comparison.json",
+      "target": "STM32F401RC",
+      "profile": "release",
+      "imageSha256": "5a41c464c9b1f76f8427213e04879ba77bd05eec9b8e1c0f820b0ebf8eb9831f",
+      "datasets": 3,
+      "sameAsBaseline": true
+    },
+    {
+      "report": "target-comparison.json",
+      "target": "STM32F401RE",
+      "profile": "mikroPascal",
+      "imageSha256": "ece032b71d6ef1abffdc611caea3a8e7e1b5d99d71d5e8183bb046efae306224",
+      "datasets": 3,
+      "sameAsBaseline": true
+    },
+    {
+      "report": "target-comparison.json",
+      "target": "STM32F401RE",
+      "profile": "debug",
+      "imageSha256": "f5f4bdcd64e3e7476c0d19f6076fade99205b46ad93df066fc365147ca01030f",
+      "datasets": 3,
+      "sameAsBaseline": true
+    },
+    {
+      "report": "target-comparison.json",
+      "target": "STM32F401RE",
+      "profile": "release",
+      "imageSha256": "0c72b4f1083903098a412672e8b4df05c71c050563cc544d591a196782233206",
+      "datasets": 3,
+      "sameAsBaseline": true
+    },
+    {
+      "report": "target-comparison.json",
+      "target": "STM32F767ZI",
+      "profile": "mikroPascal",
+      "imageSha256": "dd5e5fd2ddff10c32fd53f7be0eb7a4f8ff9408476f353af06a91a0de53602de",
+      "datasets": 3,
+      "sameAsBaseline": true
+    },
+    {
+      "report": "target-comparison.json",
+      "target": "STM32F767ZI",
+      "profile": "debug",
+      "imageSha256": "6f9e0143e2ddc759d3c4398c4e7cc947e26a5f6058e4863bc76da4d3c98c970f",
+      "datasets": 3,
+      "sameAsBaseline": true
+    },
+    {
+      "report": "target-comparison.json",
+      "target": "STM32F767ZI",
+      "profile": "release",
+      "imageSha256": "02b2ec0456f545feb3efc5da8ddde96ea5e3446513810f070e67e0df084a4b4d",
+      "datasets": 3,
+      "sameAsBaseline": true
+    },
+    {
+      "report": "target-comparison.json",
+      "target": "STM32H743VI",
+      "profile": "mikroPascal",
+      "imageSha256": "a36918d3d8753a28ee22df91185ad0d6458d4338001aafeab16e167fa78797c7",
+      "datasets": 3,
+      "sameAsBaseline": true
+    },
+    {
+      "report": "target-comparison.json",
+      "target": "STM32H743VI",
+      "profile": "debug",
+      "imageSha256": "dcf8b108974e25cb2a1affd000ca139eae1e69c7783e93e5239714a567f4fbac",
+      "datasets": 3,
+      "sameAsBaseline": true
+    },
+    {
+      "report": "target-comparison.json",
+      "target": "STM32H743VI",
+      "profile": "release",
+      "imageSha256": "f532631193b182369d8e22a48609b9e756ac736f5defcfb59c83484844ec420c",
+      "datasets": 3,
+      "sameAsBaseline": true
+    },
+    {
+      "report": "native-optimization.json",
+      "target": "STM32G030F6",
+      "profile": "O0",
+      "imageSha256": "bf93f93f5cb41714121d334786adf57421909b0028d31bb0b1fdc52dbba391a0",
+      "datasets": 3,
+      "sameAsBaseline": true
+    },
+    {
+      "report": "native-optimization.json",
+      "target": "STM32G030F6",
+      "profile": "O1",
+      "imageSha256": "cc7c4507f38de41efc1caec318074f5e253e3b8a4bc508bf3d5f33d94f5b2268",
+      "datasets": 3,
+      "sameAsBaseline": true
+    },
+    {
+      "report": "native-optimization.json",
+      "target": "STM32G030F6",
+      "profile": "O2",
+      "imageSha256": "cc7c4507f38de41efc1caec318074f5e253e3b8a4bc508bf3d5f33d94f5b2268",
+      "datasets": 3,
+      "sameAsBaseline": true
+    },
+    {
+      "report": "native-optimization.json",
+      "target": "STM32G030F6",
+      "profile": "O3",
+      "imageSha256": "cc7c4507f38de41efc1caec318074f5e253e3b8a4bc508bf3d5f33d94f5b2268",
+      "datasets": 3,
+      "sameAsBaseline": true
+    },
+    {
+      "report": "native-optimization.json",
+      "target": "STM32G030F6",
+      "profile": "O4",
+      "imageSha256": "cc7c4507f38de41efc1caec318074f5e253e3b8a4bc508bf3d5f33d94f5b2268",
+      "datasets": 3,
+      "sameAsBaseline": true
+    },
+    {
+      "report": "native-optimization.json",
+      "target": "STM32G030F6",
+      "profile": "O5",
+      "imageSha256": "cc7c4507f38de41efc1caec318074f5e253e3b8a4bc508bf3d5f33d94f5b2268",
+      "datasets": 3,
+      "sameAsBaseline": true
+    },
+    {
+      "report": "native-optimization.json",
+      "target": "STM32G030F6",
+      "profile": "O0-SSA",
+      "imageSha256": "bf93f93f5cb41714121d334786adf57421909b0028d31bb0b1fdc52dbba391a0",
+      "datasets": 3,
+      "sameAsBaseline": true
+    },
+    {
+      "report": "native-optimization.json",
+      "target": "STM32G030F6",
+      "profile": "O1-SSA",
+      "imageSha256": "c63563e11be68c79b16bf3403989ca26871c6adb643ea44864f1228b7b726e4a",
+      "datasets": 3,
+      "sameAsBaseline": true
+    },
+    {
+      "report": "native-optimization.json",
+      "target": "STM32G030F6",
+      "profile": "O2-SSA",
+      "imageSha256": "c63563e11be68c79b16bf3403989ca26871c6adb643ea44864f1228b7b726e4a",
+      "datasets": 3,
+      "sameAsBaseline": true
+    },
+    {
+      "report": "native-optimization.json",
+      "target": "STM32G030F6",
+      "profile": "O3-SSA",
+      "imageSha256": "c63563e11be68c79b16bf3403989ca26871c6adb643ea44864f1228b7b726e4a",
+      "datasets": 3,
+      "sameAsBaseline": true
+    },
+    {
+      "report": "native-optimization.json",
+      "target": "STM32G030F6",
+      "profile": "O4-SSA",
+      "imageSha256": "c63563e11be68c79b16bf3403989ca26871c6adb643ea44864f1228b7b726e4a",
+      "datasets": 3,
+      "sameAsBaseline": true
+    },
+    {
+      "report": "native-optimization.json",
+      "target": "STM32G030F6",
+      "profile": "O5-SSA",
+      "imageSha256": "c63563e11be68c79b16bf3403989ca26871c6adb643ea44864f1228b7b726e4a",
+      "datasets": 3,
+      "sameAsBaseline": true
+    },
+    {
+      "report": "native-optimization.json",
+      "target": "STM32F401CC",
+      "profile": "O0",
+      "imageSha256": "09627d22d44b356b609fc70de982ba283230bf51f97289e89288c8953a5e560b",
+      "datasets": 3,
+      "sameAsBaseline": true
+    },
+    {
+      "report": "native-optimization.json",
+      "target": "STM32F401CC",
+      "profile": "O1",
+      "imageSha256": "451574cb509862cb6248ecea9e6192f02134ef2fa03e8de743d516ced5e3a311",
+      "datasets": 3,
+      "sameAsBaseline": true
+    },
+    {
+      "report": "native-optimization.json",
+      "target": "STM32F401CC",
+      "profile": "O2",
+      "imageSha256": "451574cb509862cb6248ecea9e6192f02134ef2fa03e8de743d516ced5e3a311",
+      "datasets": 3,
+      "sameAsBaseline": true
+    },
+    {
+      "report": "native-optimization.json",
+      "target": "STM32F401CC",
+      "profile": "O3",
+      "imageSha256": "451574cb509862cb6248ecea9e6192f02134ef2fa03e8de743d516ced5e3a311",
+      "datasets": 3,
+      "sameAsBaseline": true
+    },
+    {
+      "report": "native-optimization.json",
+      "target": "STM32F401CC",
+      "profile": "O4",
+      "imageSha256": "451574cb509862cb6248ecea9e6192f02134ef2fa03e8de743d516ced5e3a311",
+      "datasets": 3,
+      "sameAsBaseline": true
+    },
+    {
+      "report": "native-optimization.json",
+      "target": "STM32F401CC",
+      "profile": "O5",
+      "imageSha256": "451574cb509862cb6248ecea9e6192f02134ef2fa03e8de743d516ced5e3a311",
+      "datasets": 3,
+      "sameAsBaseline": true
+    },
+    {
+      "report": "native-optimization.json",
+      "target": "STM32F401CC",
+      "profile": "O0-SSA",
+      "imageSha256": "09627d22d44b356b609fc70de982ba283230bf51f97289e89288c8953a5e560b",
+      "datasets": 3,
+      "sameAsBaseline": true
+    },
+    {
+      "report": "native-optimization.json",
+      "target": "STM32F401CC",
+      "profile": "O1-SSA",
+      "imageSha256": "44d1d81ee89237d769d1e2fec07864cf6261bedbe03a2da1a6c54686189be003",
+      "datasets": 3,
+      "sameAsBaseline": true
+    },
+    {
+      "report": "native-optimization.json",
+      "target": "STM32F401CC",
+      "profile": "O2-SSA",
+      "imageSha256": "44d1d81ee89237d769d1e2fec07864cf6261bedbe03a2da1a6c54686189be003",
+      "datasets": 3,
+      "sameAsBaseline": true
+    },
+    {
+      "report": "native-optimization.json",
+      "target": "STM32F401CC",
+      "profile": "O3-SSA",
+      "imageSha256": "44d1d81ee89237d769d1e2fec07864cf6261bedbe03a2da1a6c54686189be003",
+      "datasets": 3,
+      "sameAsBaseline": true
+    },
+    {
+      "report": "native-optimization.json",
+      "target": "STM32F401CC",
+      "profile": "O4-SSA",
+      "imageSha256": "44d1d81ee89237d769d1e2fec07864cf6261bedbe03a2da1a6c54686189be003",
+      "datasets": 3,
+      "sameAsBaseline": true
+    },
+    {
+      "report": "native-optimization.json",
+      "target": "STM32F401CC",
+      "profile": "O5-SSA",
+      "imageSha256": "44d1d81ee89237d769d1e2fec07864cf6261bedbe03a2da1a6c54686189be003",
+      "datasets": 3,
+      "sameAsBaseline": true
+    },
+    {
+      "report": "native-optimization.json",
+      "target": "STM32F767ZI",
+      "profile": "O0",
+      "imageSha256": "d9f868341349373905bb7f3f7b528f2f0f9fc739ef1960dfc0e29971463e5433",
+      "datasets": 3,
+      "sameAsBaseline": true
+    },
+    {
+      "report": "native-optimization.json",
+      "target": "STM32F767ZI",
+      "profile": "O1",
+      "imageSha256": "dd5e5fd2ddff10c32fd53f7be0eb7a4f8ff9408476f353af06a91a0de53602de",
+      "datasets": 3,
+      "sameAsBaseline": true
+    },
+    {
+      "report": "native-optimization.json",
+      "target": "STM32F767ZI",
+      "profile": "O2",
+      "imageSha256": "dd5e5fd2ddff10c32fd53f7be0eb7a4f8ff9408476f353af06a91a0de53602de",
+      "datasets": 3,
+      "sameAsBaseline": true
+    },
+    {
+      "report": "native-optimization.json",
+      "target": "STM32F767ZI",
+      "profile": "O3",
+      "imageSha256": "dd5e5fd2ddff10c32fd53f7be0eb7a4f8ff9408476f353af06a91a0de53602de",
+      "datasets": 3,
+      "sameAsBaseline": true
+    },
+    {
+      "report": "native-optimization.json",
+      "target": "STM32F767ZI",
+      "profile": "O4",
+      "imageSha256": "dd5e5fd2ddff10c32fd53f7be0eb7a4f8ff9408476f353af06a91a0de53602de",
+      "datasets": 3,
+      "sameAsBaseline": true
+    },
+    {
+      "report": "native-optimization.json",
+      "target": "STM32F767ZI",
+      "profile": "O5",
+      "imageSha256": "dd5e5fd2ddff10c32fd53f7be0eb7a4f8ff9408476f353af06a91a0de53602de",
+      "datasets": 3,
+      "sameAsBaseline": true
+    },
+    {
+      "report": "native-optimization.json",
+      "target": "STM32F767ZI",
+      "profile": "O0-SSA",
+      "imageSha256": "d9f868341349373905bb7f3f7b528f2f0f9fc739ef1960dfc0e29971463e5433",
+      "datasets": 3,
+      "sameAsBaseline": true
+    },
+    {
+      "report": "native-optimization.json",
+      "target": "STM32F767ZI",
+      "profile": "O1-SSA",
+      "imageSha256": "86b5969bf0062a8b78ba3b0c06a148e2f3a315fe561b4e06d8416683a78d2224",
+      "datasets": 3,
+      "sameAsBaseline": true
+    },
+    {
+      "report": "native-optimization.json",
+      "target": "STM32F767ZI",
+      "profile": "O2-SSA",
+      "imageSha256": "86b5969bf0062a8b78ba3b0c06a148e2f3a315fe561b4e06d8416683a78d2224",
+      "datasets": 3,
+      "sameAsBaseline": true
+    },
+    {
+      "report": "native-optimization.json",
+      "target": "STM32F767ZI",
+      "profile": "O3-SSA",
+      "imageSha256": "86b5969bf0062a8b78ba3b0c06a148e2f3a315fe561b4e06d8416683a78d2224",
+      "datasets": 3,
+      "sameAsBaseline": true
+    },
+    {
+      "report": "native-optimization.json",
+      "target": "STM32F767ZI",
+      "profile": "O4-SSA",
+      "imageSha256": "86b5969bf0062a8b78ba3b0c06a148e2f3a315fe561b4e06d8416683a78d2224",
+      "datasets": 3,
+      "sameAsBaseline": true
+    },
+    {
+      "report": "native-optimization.json",
+      "target": "STM32F767ZI",
+      "profile": "O5-SSA",
+      "imageSha256": "86b5969bf0062a8b78ba3b0c06a148e2f3a315fe561b4e06d8416683a78d2224",
+      "datasets": 3,
+      "sameAsBaseline": true
+    },
+    {
+      "report": "native-optimization.json",
+      "target": "STM32H743VI",
+      "profile": "O0",
+      "imageSha256": "feb2412ad1004a92c1bcba7f5a0c2d028082d1e802d1aae033432598855cb3e4",
+      "datasets": 3,
+      "sameAsBaseline": true
+    },
+    {
+      "report": "native-optimization.json",
+      "target": "STM32H743VI",
+      "profile": "O1",
+      "imageSha256": "a36918d3d8753a28ee22df91185ad0d6458d4338001aafeab16e167fa78797c7",
+      "datasets": 3,
+      "sameAsBaseline": true
+    },
+    {
+      "report": "native-optimization.json",
+      "target": "STM32H743VI",
+      "profile": "O2",
+      "imageSha256": "a36918d3d8753a28ee22df91185ad0d6458d4338001aafeab16e167fa78797c7",
+      "datasets": 3,
+      "sameAsBaseline": true
+    },
+    {
+      "report": "native-optimization.json",
+      "target": "STM32H743VI",
+      "profile": "O3",
+      "imageSha256": "a36918d3d8753a28ee22df91185ad0d6458d4338001aafeab16e167fa78797c7",
+      "datasets": 3,
+      "sameAsBaseline": true
+    },
+    {
+      "report": "native-optimization.json",
+      "target": "STM32H743VI",
+      "profile": "O4",
+      "imageSha256": "a36918d3d8753a28ee22df91185ad0d6458d4338001aafeab16e167fa78797c7",
+      "datasets": 3,
+      "sameAsBaseline": true
+    },
+    {
+      "report": "native-optimization.json",
+      "target": "STM32H743VI",
+      "profile": "O5",
+      "imageSha256": "a36918d3d8753a28ee22df91185ad0d6458d4338001aafeab16e167fa78797c7",
+      "datasets": 3,
+      "sameAsBaseline": true
+    },
+    {
+      "report": "native-optimization.json",
+      "target": "STM32H743VI",
+      "profile": "O0-SSA",
+      "imageSha256": "feb2412ad1004a92c1bcba7f5a0c2d028082d1e802d1aae033432598855cb3e4",
+      "datasets": 3,
+      "sameAsBaseline": true
+    },
+    {
+      "report": "native-optimization.json",
+      "target": "STM32H743VI",
+      "profile": "O1-SSA",
+      "imageSha256": "77a44f346b7ea66e2b4eb9149224dfa4844e48a653e6b2bdd5836da2ac251d8e",
+      "datasets": 3,
+      "sameAsBaseline": true
+    },
+    {
+      "report": "native-optimization.json",
+      "target": "STM32H743VI",
+      "profile": "O2-SSA",
+      "imageSha256": "77a44f346b7ea66e2b4eb9149224dfa4844e48a653e6b2bdd5836da2ac251d8e",
+      "datasets": 3,
+      "sameAsBaseline": true
+    },
+    {
+      "report": "native-optimization.json",
+      "target": "STM32H743VI",
+      "profile": "O3-SSA",
+      "imageSha256": "77a44f346b7ea66e2b4eb9149224dfa4844e48a653e6b2bdd5836da2ac251d8e",
+      "datasets": 3,
+      "sameAsBaseline": true
+    },
+    {
+      "report": "native-optimization.json",
+      "target": "STM32H743VI",
+      "profile": "O4-SSA",
+      "imageSha256": "77a44f346b7ea66e2b4eb9149224dfa4844e48a653e6b2bdd5836da2ac251d8e",
+      "datasets": 3,
+      "sameAsBaseline": true
+    },
+    {
+      "report": "native-optimization.json",
+      "target": "STM32H743VI",
+      "profile": "O5-SSA",
+      "imageSha256": "77a44f346b7ea66e2b4eb9149224dfa4844e48a653e6b2bdd5836da2ac251d8e",
+      "datasets": 3,
+      "sameAsBaseline": true
+    }
+  ],
+  "summary": {
+    "targetBuilds": 18,
+    "nativeOptimizationBuilds": 48,
+    "datasetsPerBuild": 3,
+    "unchangedMeasuredBuilds": 66
+  },
+  "scope": "Fresh CRC/HEX builds and execution under current frontend. Instruction/access counts are not hardware cycles/time. Previous full regression graph remains historical."
+}

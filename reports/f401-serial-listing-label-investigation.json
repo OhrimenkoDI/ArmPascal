@@ -1,0 +1,1575 @@
+{
+  "status": "failed",
+  "createdUtc": "2026-12-08T03:45:32.177633+00:00",
+  "hardwareTested": false,
+  "scope": "Static lexical occurrences and independent constant/address checks for one real F401 serial unit. No implementation, peripheral access, timing or full-project success claim.",
+  "sourceHashes": {
+    "tests/audit_f401_serial_requirements.py": "b3fc261bc381e79c2ebabca0c306994028b7e94876caceabf69bf425c58625a1",
+    "compat/frontend.py": "faeadf2315c35730c31a295299728e6c96fc70a233936f4de16ea843a1f26023",
+    "legacy-snapshots\\autonomy-20261206\\GozStend\\uUSART1DMA2p401.mpas": "b80e36fe675da1af550b0703bee967df3634028a0448fd1305d43a09bf34bf89",
+    "legacy-snapshots\\listings-20261207\\GozStend\\F401.lst": "386b04626516c51d22c126af45685ab5cd4269bdb954698ad2c93782fc455dde"
+  },
+  "targets": {
+    "STM32F401CC": {
+      "header": "build\\f401-irq-audit\\stm32f401xc.h",
+      "headerSha256": "f0c3703e752098314383eded7b0ba23e83edfe779f9fa1da9d8aa3f185dc4fb0",
+      "headerUrl": "https://raw.githubusercontent.com/STMicroelectronics/cmsis-device-f4/8c79dcf2f1d866d139a5d66240083ae6194b6dd1/Include/stm32f401xc.h",
+      "definitionsCopy": "build\\gpio-layer-tests\\native-definitions\\compiler\\Defs\\STM32F401CC.mpas",
+      "definitionsSha256": "8e6de78dead27687ed5598ed65231939ac3d9ffb0cd38c46b7b65b7c0d234cea",
+      "registers": [
+        {
+          "name": "DMA2_HIFCR",
+          "address": 1073898508,
+          "hex": "0x4002640C"
+        },
+        {
+          "name": "DMA2_HISR",
+          "address": 1073898500,
+          "hex": "0x40026404"
+        },
+        {
+          "name": "DMA2_S5CR",
+          "address": 1073898632,
+          "hex": "0x40026488"
+        },
+        {
+          "name": "DMA2_S5M0AR",
+          "address": 1073898644,
+          "hex": "0x40026494"
+        },
+        {
+          "name": "DMA2_S5NDTR",
+          "address": 1073898636,
+          "hex": "0x4002648C"
+        },
+        {
+          "name": "DMA2_S5PAR",
+          "address": 1073898640,
+          "hex": "0x40026490"
+        },
+        {
+          "name": "DMA2_S7CR",
+          "address": 1073898680,
+          "hex": "0x400264B8"
+        },
+        {
+          "name": "DMA2_S7M0AR",
+          "address": 1073898692,
+          "hex": "0x400264C4"
+        },
+        {
+          "name": "DMA2_S7NDTR",
+          "address": 1073898684,
+          "hex": "0x400264BC"
+        },
+        {
+          "name": "DMA2_S7PAR",
+          "address": 1073898688,
+          "hex": "0x400264C0"
+        },
+        {
+          "name": "RCC_AHB1ENR",
+          "address": 1073887280,
+          "hex": "0x40023830"
+        },
+        {
+          "name": "USART1_CR1",
+          "address": 1073811468,
+          "hex": "0x4001100C"
+        },
+        {
+          "name": "USART1_CR2",
+          "address": 1073811472,
+          "hex": "0x40011010"
+        },
+        {
+          "name": "USART1_CR3",
+          "address": 1073811476,
+          "hex": "0x40011014"
+        },
+        {
+          "name": "USART1_DR",
+          "address": 1073811460,
+          "hex": "0x40011004"
+        },
+        {
+          "name": "USART1_SR",
+          "address": 1073811456,
+          "hex": "0x40011000"
+        }
+      ],
+      "namedBits": [
+        {
+          "name": "CHSEL0_DMA2_S5CR_bit",
+          "register": "DMA2_S5CR",
+          "bit": 25,
+          "bitBandAlias": 1112314212
+        },
+        {
+          "name": "CHSEL0_DMA2_S7CR_bit",
+          "register": "DMA2_S7CR",
+          "bit": 25,
+          "bitBandAlias": 1112315748
+        },
+        {
+          "name": "CHSEL1_DMA2_S5CR_bit",
+          "register": "DMA2_S5CR",
+          "bit": 26,
+          "bitBandAlias": 1112314216
+        },
+        {
+          "name": "CHSEL1_DMA2_S7CR_bit",
+          "register": "DMA2_S7CR",
+          "bit": 26,
+          "bitBandAlias": 1112315752
+        },
+        {
+          "name": "CHSEL2_DMA2_S5CR_bit",
+          "register": "DMA2_S5CR",
+          "bit": 27,
+          "bitBandAlias": 1112314220
+        },
+        {
+          "name": "CHSEL2_DMA2_S7CR_bit",
+          "register": "DMA2_S7CR",
+          "bit": 27,
+          "bitBandAlias": 1112315756
+        },
+        {
+          "name": "CIRC_DMA2_S5CR_bit",
+          "register": "DMA2_S5CR",
+          "bit": 8,
+          "bitBandAlias": 1112314144
+        },
+        {
+          "name": "DIR0_DMA2_S5CR_bit",
+          "register": "DMA2_S5CR",
+          "bit": 6,
+          "bitBandAlias": 1112314136
+        },
+        {
+          "name": "DIR0_DMA2_S7CR_bit",
+          "register": "DMA2_S7CR",
+          "bit": 6,
+          "bitBandAlias": 1112315672
+        },
+        {
+          "name": "DIR1_DMA2_S5CR_bit",
+          "register": "DMA2_S5CR",
+          "bit": 7,
+          "bitBandAlias": 1112314140
+        },
+        {
+          "name": "DIR1_DMA2_S7CR_bit",
+          "register": "DMA2_S7CR",
+          "bit": 7,
+          "bitBandAlias": 1112315676
+        },
+        {
+          "name": "DMDIS_DMA2_S5FCR_bit",
+          "register": "DMA2_S5FCR",
+          "bit": 2,
+          "bitBandAlias": 1112314760
+        },
+        {
+          "name": "DMDIS_DMA2_S7FCR_bit",
+          "register": "DMA2_S7FCR",
+          "bit": 2,
+          "bitBandAlias": 1112316296
+        },
+        {
+          "name": "EN_DMA2_S5CR_bit",
+          "register": "DMA2_S5CR",
+          "bit": 0,
+          "bitBandAlias": 1112314112
+        },
+        {
+          "name": "EN_DMA2_S7CR_bit",
+          "register": "DMA2_S7CR",
+          "bit": 0,
+          "bitBandAlias": 1112315648
+        },
+        {
+          "name": "MBURST0_DMA2_S5CR_bit",
+          "register": "DMA2_S5CR",
+          "bit": 23,
+          "bitBandAlias": 1112314204
+        },
+        {
+          "name": "MBURST0_DMA2_S7CR_bit",
+          "register": "DMA2_S7CR",
+          "bit": 23,
+          "bitBandAlias": 1112315740
+        },
+        {
+          "name": "MBURST1_DMA2_S5CR_bit",
+          "register": "DMA2_S5CR",
+          "bit": 24,
+          "bitBandAlias": 1112314208
+        },
+        {
+          "name": "MBURST1_DMA2_S7CR_bit",
+          "register": "DMA2_S7CR",
+          "bit": 24,
+          "bitBandAlias": 1112315744
+        },
+        {
+          "name": "MINC_DMA2_S5CR_bit",
+          "register": "DMA2_S5CR",
+          "bit": 10,
+          "bitBandAlias": 1112314152
+        },
+        {
+          "name": "MINC_DMA2_S7CR_bit",
+          "register": "DMA2_S7CR",
+          "bit": 10,
+          "bitBandAlias": 1112315688
+        },
+        {
+          "name": "MSIZE0_DMA2_S5CR_bit",
+          "register": "DMA2_S5CR",
+          "bit": 13,
+          "bitBandAlias": 1112314164
+        },
+        {
+          "name": "MSIZE0_DMA2_S7CR_bit",
+          "register": "DMA2_S7CR",
+          "bit": 13,
+          "bitBandAlias": 1112315700
+        },
+        {
+          "name": "MSIZE1_DMA2_S5CR_bit",
+          "register": "DMA2_S5CR",
+          "bit": 14,
+          "bitBandAlias": 1112314168
+        },
+        {
+          "name": "MSIZE1_DMA2_S7CR_bit",
+          "register": "DMA2_S7CR",
+          "bit": 14,
+          "bitBandAlias": 1112315704
+        },
+        {
+          "name": "PBURST0_DMA2_S5CR_bit",
+          "register": "DMA2_S5CR",
+          "bit": 21,
+          "bitBandAlias": 1112314196
+        },
+        {
+          "name": "PBURST0_DMA2_S7CR_bit",
+          "register": "DMA2_S7CR",
+          "bit": 21,
+          "bitBandAlias": 1112315732
+        },
+        {
+          "name": "PBURST1_DMA2_S5CR_bit",
+          "register": "DMA2_S5CR",
+          "bit": 22,
+          "bitBandAlias": 1112314200
+        },
+        {
+          "name": "PBURST1_DMA2_S7CR_bit",
+          "register": "DMA2_S7CR",
+          "bit": 22,
+          "bitBandAlias": 1112315736
+        },
+        {
+          "name": "PFCTRL_DMA2_S5CR_bit",
+          "register": "DMA2_S5CR",
+          "bit": 5,
+          "bitBandAlias": 1112314132
+        },
+        {
+          "name": "PFCTRL_DMA2_S7CR_bit",
+          "register": "DMA2_S7CR",
+          "bit": 5,
+          "bitBandAlias": 1112315668
+        },
+        {
+          "name": "PINC_DMA2_S5CR_bit",
+          "register": "DMA2_S5CR",
+          "bit": 9,
+          "bitBandAlias": 1112314148
+        },
+        {
+          "name": "PINC_DMA2_S7CR_bit",
+          "register": "DMA2_S7CR",
+          "bit": 9,
+          "bitBandAlias": 1112315684
+        },
+        {
+          "name": "PL0_DMA2_S5CR_bit",
+          "register": "DMA2_S5CR",
+          "bit": 16,
+          "bitBandAlias": 1112314176
+        },
+        {
+          "name": "PL0_DMA2_S7CR_bit",
+          "register": "DMA2_S7CR",
+          "bit": 16,
+          "bitBandAlias": 1112315712
+        },
+        {
+          "name": "PL1_DMA2_S5CR_bit",
+          "register": "DMA2_S5CR",
+          "bit": 17,
+          "bitBandAlias": 1112314180
+        },
+        {
+          "name": "PL1_DMA2_S7CR_bit",
+          "register": "DMA2_S7CR",
+          "bit": 17,
+          "bitBandAlias": 1112315716
+        },
+        {
+          "name": "PSIZE0_DMA2_S5CR_bit",
+          "register": "DMA2_S5CR",
+          "bit": 11,
+          "bitBandAlias": 1112314156
+        },
+        {
+          "name": "PSIZE0_DMA2_S7CR_bit",
+          "register": "DMA2_S7CR",
+          "bit": 11,
+          "bitBandAlias": 1112315692
+        },
+        {
+          "name": "PSIZE1_DMA2_S5CR_bit",
+          "register": "DMA2_S5CR",
+          "bit": 12,
+          "bitBandAlias": 1112314160
+        },
+        {
+          "name": "PSIZE1_DMA2_S7CR_bit",
+          "register": "DMA2_S7CR",
+          "bit": 12,
+          "bitBandAlias": 1112315696
+        },
+        {
+          "name": "TCIE_DMA2_S5CR_bit",
+          "register": "DMA2_S5CR",
+          "bit": 4,
+          "bitBandAlias": 1112314128
+        },
+        {
+          "name": "TCIE_DMA2_S7CR_bit",
+          "register": "DMA2_S7CR",
+          "bit": 4,
+          "bitBandAlias": 1112315664
+        }
+      ],
+      "shortConstant": {
+        "name": "DMA2EN",
+        "value": 22,
+        "isBitPositionNotMask": true
+      }
+    },
+    "STM32F401RC": {
+      "header": "build\\f401-irq-audit\\stm32f401xc.h",
+      "headerSha256": "f0c3703e752098314383eded7b0ba23e83edfe779f9fa1da9d8aa3f185dc4fb0",
+      "headerUrl": "https://raw.githubusercontent.com/STMicroelectronics/cmsis-device-f4/8c79dcf2f1d866d139a5d66240083ae6194b6dd1/Include/stm32f401xc.h",
+      "definitionsCopy": "build\\gpio-layer-tests\\native-definitions\\compiler\\Defs\\STM32F401RC.mpas",
+      "definitionsSha256": "9075a50a5bd0b2d299aa4b96852a507cf63fed5a9f90263f89c067f41467e9e5",
+      "registers": [
+        {
+          "name": "DMA2_HIFCR",
+          "address": 1073898508,
+          "hex": "0x4002640C"
+        },
+        {
+          "name": "DMA2_HISR",
+          "address": 1073898500,
+          "hex": "0x40026404"
+        },
+        {
+          "name": "DMA2_S5CR",
+          "address": 1073898632,
+          "hex": "0x40026488"
+        },
+        {
+          "name": "DMA2_S5M0AR",
+          "address": 1073898644,
+          "hex": "0x40026494"
+        },
+        {
+          "name": "DMA2_S5NDTR",
+          "address": 1073898636,
+          "hex": "0x4002648C"
+        },
+        {
+          "name": "DMA2_S5PAR",
+          "address": 1073898640,
+          "hex": "0x40026490"
+        },
+        {
+          "name": "DMA2_S7CR",
+          "address": 1073898680,
+          "hex": "0x400264B8"
+        },
+        {
+          "name": "DMA2_S7M0AR",
+          "address": 1073898692,
+          "hex": "0x400264C4"
+        },
+        {
+          "name": "DMA2_S7NDTR",
+          "address": 1073898684,
+          "hex": "0x400264BC"
+        },
+        {
+          "name": "DMA2_S7PAR",
+          "address": 1073898688,
+          "hex": "0x400264C0"
+        },
+        {
+          "name": "RCC_AHB1ENR",
+          "address": 1073887280,
+          "hex": "0x40023830"
+        },
+        {
+          "name": "USART1_CR1",
+          "address": 1073811468,
+          "hex": "0x4001100C"
+        },
+        {
+          "name": "USART1_CR2",
+          "address": 1073811472,
+          "hex": "0x40011010"
+        },
+        {
+          "name": "USART1_CR3",
+          "address": 1073811476,
+          "hex": "0x40011014"
+        },
+        {
+          "name": "USART1_DR",
+          "address": 1073811460,
+          "hex": "0x40011004"
+        },
+        {
+          "name": "USART1_SR",
+          "address": 1073811456,
+          "hex": "0x40011000"
+        }
+      ],
+      "namedBits": [
+        {
+          "name": "CHSEL0_DMA2_S5CR_bit",
+          "register": "DMA2_S5CR",
+          "bit": 25,
+          "bitBandAlias": 1112314212
+        },
+        {
+          "name": "CHSEL0_DMA2_S7CR_bit",
+          "register": "DMA2_S7CR",
+          "bit": 25,
+          "bitBandAlias": 1112315748
+        },
+        {
+          "name": "CHSEL1_DMA2_S5CR_bit",
+          "register": "DMA2_S5CR",
+          "bit": 26,
+          "bitBandAlias": 1112314216
+        },
+        {
+          "name": "CHSEL1_DMA2_S7CR_bit",
+          "register": "DMA2_S7CR",
+          "bit": 26,
+          "bitBandAlias": 1112315752
+        },
+        {
+          "name": "CHSEL2_DMA2_S5CR_bit",
+          "register": "DMA2_S5CR",
+          "bit": 27,
+          "bitBandAlias": 1112314220
+        },
+        {
+          "name": "CHSEL2_DMA2_S7CR_bit",
+          "register": "DMA2_S7CR",
+          "bit": 27,
+          "bitBandAlias": 1112315756
+        },
+        {
+          "name": "CIRC_DMA2_S5CR_bit",
+          "register": "DMA2_S5CR",
+          "bit": 8,
+          "bitBandAlias": 1112314144
+        },
+        {
+          "name": "DIR0_DMA2_S5CR_bit",
+          "register": "DMA2_S5CR",
+          "bit": 6,
+          "bitBandAlias": 1112314136
+        },
+        {
+          "name": "DIR0_DMA2_S7CR_bit",
+          "register": "DMA2_S7CR",
+          "bit": 6,
+          "bitBandAlias": 1112315672
+        },
+        {
+          "name": "DIR1_DMA2_S5CR_bit",
+          "register": "DMA2_S5CR",
+          "bit": 7,
+          "bitBandAlias": 1112314140
+        },
+        {
+          "name": "DIR1_DMA2_S7CR_bit",
+          "register": "DMA2_S7CR",
+          "bit": 7,
+          "bitBandAlias": 1112315676
+        },
+        {
+          "name": "DMDIS_DMA2_S5FCR_bit",
+          "register": "DMA2_S5FCR",
+          "bit": 2,
+          "bitBandAlias": 1112314760
+        },
+        {
+          "name": "DMDIS_DMA2_S7FCR_bit",
+          "register": "DMA2_S7FCR",
+          "bit": 2,
+          "bitBandAlias": 1112316296
+        },
+        {
+          "name": "EN_DMA2_S5CR_bit",
+          "register": "DMA2_S5CR",
+          "bit": 0,
+          "bitBandAlias": 1112314112
+        },
+        {
+          "name": "EN_DMA2_S7CR_bit",
+          "register": "DMA2_S7CR",
+          "bit": 0,
+          "bitBandAlias": 1112315648
+        },
+        {
+          "name": "MBURST0_DMA2_S5CR_bit",
+          "register": "DMA2_S5CR",
+          "bit": 23,
+          "bitBandAlias": 1112314204
+        },
+        {
+          "name": "MBURST0_DMA2_S7CR_bit",
+          "register": "DMA2_S7CR",
+          "bit": 23,
+          "bitBandAlias": 1112315740
+        },
+        {
+          "name": "MBURST1_DMA2_S5CR_bit",
+          "register": "DMA2_S5CR",
+          "bit": 24,
+          "bitBandAlias": 1112314208
+        },
+        {
+          "name": "MBURST1_DMA2_S7CR_bit",
+          "register": "DMA2_S7CR",
+          "bit": 24,
+          "bitBandAlias": 1112315744
+        },
+        {
+          "name": "MINC_DMA2_S5CR_bit",
+          "register": "DMA2_S5CR",
+          "bit": 10,
+          "bitBandAlias": 1112314152
+        },
+        {
+          "name": "MINC_DMA2_S7CR_bit",
+          "register": "DMA2_S7CR",
+          "bit": 10,
+          "bitBandAlias": 1112315688
+        },
+        {
+          "name": "MSIZE0_DMA2_S5CR_bit",
+          "register": "DMA2_S5CR",
+          "bit": 13,
+          "bitBandAlias": 1112314164
+        },
+        {
+          "name": "MSIZE0_DMA2_S7CR_bit",
+          "register": "DMA2_S7CR",
+          "bit": 13,
+          "bitBandAlias": 1112315700
+        },
+        {
+          "name": "MSIZE1_DMA2_S5CR_bit",
+          "register": "DMA2_S5CR",
+          "bit": 14,
+          "bitBandAlias": 1112314168
+        },
+        {
+          "name": "MSIZE1_DMA2_S7CR_bit",
+          "register": "DMA2_S7CR",
+          "bit": 14,
+          "bitBandAlias": 1112315704
+        },
+        {
+          "name": "PBURST0_DMA2_S5CR_bit",
+          "register": "DMA2_S5CR",
+          "bit": 21,
+          "bitBandAlias": 1112314196
+        },
+        {
+          "name": "PBURST0_DMA2_S7CR_bit",
+          "register": "DMA2_S7CR",
+          "bit": 21,
+          "bitBandAlias": 1112315732
+        },
+        {
+          "name": "PBURST1_DMA2_S5CR_bit",
+          "register": "DMA2_S5CR",
+          "bit": 22,
+          "bitBandAlias": 1112314200
+        },
+        {
+          "name": "PBURST1_DMA2_S7CR_bit",
+          "register": "DMA2_S7CR",
+          "bit": 22,
+          "bitBandAlias": 1112315736
+        },
+        {
+          "name": "PFCTRL_DMA2_S5CR_bit",
+          "register": "DMA2_S5CR",
+          "bit": 5,
+          "bitBandAlias": 1112314132
+        },
+        {
+          "name": "PFCTRL_DMA2_S7CR_bit",
+          "register": "DMA2_S7CR",
+          "bit": 5,
+          "bitBandAlias": 1112315668
+        },
+        {
+          "name": "PINC_DMA2_S5CR_bit",
+          "register": "DMA2_S5CR",
+          "bit": 9,
+          "bitBandAlias": 1112314148
+        },
+        {
+          "name": "PINC_DMA2_S7CR_bit",
+          "register": "DMA2_S7CR",
+          "bit": 9,
+          "bitBandAlias": 1112315684
+        },
+        {
+          "name": "PL0_DMA2_S5CR_bit",
+          "register": "DMA2_S5CR",
+          "bit": 16,
+          "bitBandAlias": 1112314176
+        },
+        {
+          "name": "PL0_DMA2_S7CR_bit",
+          "register": "DMA2_S7CR",
+          "bit": 16,
+          "bitBandAlias": 1112315712
+        },
+        {
+          "name": "PL1_DMA2_S5CR_bit",
+          "register": "DMA2_S5CR",
+          "bit": 17,
+          "bitBandAlias": 1112314180
+        },
+        {
+          "name": "PL1_DMA2_S7CR_bit",
+          "register": "DMA2_S7CR",
+          "bit": 17,
+          "bitBandAlias": 1112315716
+        },
+        {
+          "name": "PSIZE0_DMA2_S5CR_bit",
+          "register": "DMA2_S5CR",
+          "bit": 11,
+          "bitBandAlias": 1112314156
+        },
+        {
+          "name": "PSIZE0_DMA2_S7CR_bit",
+          "register": "DMA2_S7CR",
+          "bit": 11,
+          "bitBandAlias": 1112315692
+        },
+        {
+          "name": "PSIZE1_DMA2_S5CR_bit",
+          "register": "DMA2_S5CR",
+          "bit": 12,
+          "bitBandAlias": 1112314160
+        },
+        {
+          "name": "PSIZE1_DMA2_S7CR_bit",
+          "register": "DMA2_S7CR",
+          "bit": 12,
+          "bitBandAlias": 1112315696
+        },
+        {
+          "name": "TCIE_DMA2_S5CR_bit",
+          "register": "DMA2_S5CR",
+          "bit": 4,
+          "bitBandAlias": 1112314128
+        },
+        {
+          "name": "TCIE_DMA2_S7CR_bit",
+          "register": "DMA2_S7CR",
+          "bit": 4,
+          "bitBandAlias": 1112315664
+        }
+      ],
+      "shortConstant": {
+        "name": "DMA2EN",
+        "value": 22,
+        "isBitPositionNotMask": true
+      }
+    },
+    "STM32F401RE": {
+      "header": "build\\f401-irq-audit\\stm32f401xe.h",
+      "headerSha256": "43fcc46381c6da7bc94b691ba76370f9fe959189a9720dda5db57f93b1eb5bc4",
+      "headerUrl": "https://raw.githubusercontent.com/STMicroelectronics/cmsis-device-f4/8c79dcf2f1d866d139a5d66240083ae6194b6dd1/Include/stm32f401xe.h",
+      "definitionsCopy": "build\\gpio-layer-tests\\native-definitions\\compiler\\Defs\\STM32F401RE.mpas",
+      "definitionsSha256": "b5a43c885fbd109a7377ec4013cf33b816018c4c5dbaf36042f9d6e31dcaf7d9",
+      "registers": [
+        {
+          "name": "DMA2_HIFCR",
+          "address": 1073898508,
+          "hex": "0x4002640C"
+        },
+        {
+          "name": "DMA2_HISR",
+          "address": 1073898500,
+          "hex": "0x40026404"
+        },
+        {
+          "name": "DMA2_S5CR",
+          "address": 1073898632,
+          "hex": "0x40026488"
+        },
+        {
+          "name": "DMA2_S5M0AR",
+          "address": 1073898644,
+          "hex": "0x40026494"
+        },
+        {
+          "name": "DMA2_S5NDTR",
+          "address": 1073898636,
+          "hex": "0x4002648C"
+        },
+        {
+          "name": "DMA2_S5PAR",
+          "address": 1073898640,
+          "hex": "0x40026490"
+        },
+        {
+          "name": "DMA2_S7CR",
+          "address": 1073898680,
+          "hex": "0x400264B8"
+        },
+        {
+          "name": "DMA2_S7M0AR",
+          "address": 1073898692,
+          "hex": "0x400264C4"
+        },
+        {
+          "name": "DMA2_S7NDTR",
+          "address": 1073898684,
+          "hex": "0x400264BC"
+        },
+        {
+          "name": "DMA2_S7PAR",
+          "address": 1073898688,
+          "hex": "0x400264C0"
+        },
+        {
+          "name": "RCC_AHB1ENR",
+          "address": 1073887280,
+          "hex": "0x40023830"
+        },
+        {
+          "name": "USART1_CR1",
+          "address": 1073811468,
+          "hex": "0x4001100C"
+        },
+        {
+          "name": "USART1_CR2",
+          "address": 1073811472,
+          "hex": "0x40011010"
+        },
+        {
+          "name": "USART1_CR3",
+          "address": 1073811476,
+          "hex": "0x40011014"
+        },
+        {
+          "name": "USART1_DR",
+          "address": 1073811460,
+          "hex": "0x40011004"
+        },
+        {
+          "name": "USART1_SR",
+          "address": 1073811456,
+          "hex": "0x40011000"
+        }
+      ],
+      "namedBits": [
+        {
+          "name": "CHSEL0_DMA2_S5CR_bit",
+          "register": "DMA2_S5CR",
+          "bit": 25,
+          "bitBandAlias": 1112314212
+        },
+        {
+          "name": "CHSEL0_DMA2_S7CR_bit",
+          "register": "DMA2_S7CR",
+          "bit": 25,
+          "bitBandAlias": 1112315748
+        },
+        {
+          "name": "CHSEL1_DMA2_S5CR_bit",
+          "register": "DMA2_S5CR",
+          "bit": 26,
+          "bitBandAlias": 1112314216
+        },
+        {
+          "name": "CHSEL1_DMA2_S7CR_bit",
+          "register": "DMA2_S7CR",
+          "bit": 26,
+          "bitBandAlias": 1112315752
+        },
+        {
+          "name": "CHSEL2_DMA2_S5CR_bit",
+          "register": "DMA2_S5CR",
+          "bit": 27,
+          "bitBandAlias": 1112314220
+        },
+        {
+          "name": "CHSEL2_DMA2_S7CR_bit",
+          "register": "DMA2_S7CR",
+          "bit": 27,
+          "bitBandAlias": 1112315756
+        },
+        {
+          "name": "CIRC_DMA2_S5CR_bit",
+          "register": "DMA2_S5CR",
+          "bit": 8,
+          "bitBandAlias": 1112314144
+        },
+        {
+          "name": "DIR0_DMA2_S5CR_bit",
+          "register": "DMA2_S5CR",
+          "bit": 6,
+          "bitBandAlias": 1112314136
+        },
+        {
+          "name": "DIR0_DMA2_S7CR_bit",
+          "register": "DMA2_S7CR",
+          "bit": 6,
+          "bitBandAlias": 1112315672
+        },
+        {
+          "name": "DIR1_DMA2_S5CR_bit",
+          "register": "DMA2_S5CR",
+          "bit": 7,
+          "bitBandAlias": 1112314140
+        },
+        {
+          "name": "DIR1_DMA2_S7CR_bit",
+          "register": "DMA2_S7CR",
+          "bit": 7,
+          "bitBandAlias": 1112315676
+        },
+        {
+          "name": "DMDIS_DMA2_S5FCR_bit",
+          "register": "DMA2_S5FCR",
+          "bit": 2,
+          "bitBandAlias": 1112314760
+        },
+        {
+          "name": "DMDIS_DMA2_S7FCR_bit",
+          "register": "DMA2_S7FCR",
+          "bit": 2,
+          "bitBandAlias": 1112316296
+        },
+        {
+          "name": "EN_DMA2_S5CR_bit",
+          "register": "DMA2_S5CR",
+          "bit": 0,
+          "bitBandAlias": 1112314112
+        },
+        {
+          "name": "EN_DMA2_S7CR_bit",
+          "register": "DMA2_S7CR",
+          "bit": 0,
+          "bitBandAlias": 1112315648
+        },
+        {
+          "name": "MBURST0_DMA2_S5CR_bit",
+          "register": "DMA2_S5CR",
+          "bit": 23,
+          "bitBandAlias": 1112314204
+        },
+        {
+          "name": "MBURST0_DMA2_S7CR_bit",
+          "register": "DMA2_S7CR",
+          "bit": 23,
+          "bitBandAlias": 1112315740
+        },
+        {
+          "name": "MBURST1_DMA2_S5CR_bit",
+          "register": "DMA2_S5CR",
+          "bit": 24,
+          "bitBandAlias": 1112314208
+        },
+        {
+          "name": "MBURST1_DMA2_S7CR_bit",
+          "register": "DMA2_S7CR",
+          "bit": 24,
+          "bitBandAlias": 1112315744
+        },
+        {
+          "name": "MINC_DMA2_S5CR_bit",
+          "register": "DMA2_S5CR",
+          "bit": 10,
+          "bitBandAlias": 1112314152
+        },
+        {
+          "name": "MINC_DMA2_S7CR_bit",
+          "register": "DMA2_S7CR",
+          "bit": 10,
+          "bitBandAlias": 1112315688
+        },
+        {
+          "name": "MSIZE0_DMA2_S5CR_bit",
+          "register": "DMA2_S5CR",
+          "bit": 13,
+          "bitBandAlias": 1112314164
+        },
+        {
+          "name": "MSIZE0_DMA2_S7CR_bit",
+          "register": "DMA2_S7CR",
+          "bit": 13,
+          "bitBandAlias": 1112315700
+        },
+        {
+          "name": "MSIZE1_DMA2_S5CR_bit",
+          "register": "DMA2_S5CR",
+          "bit": 14,
+          "bitBandAlias": 1112314168
+        },
+        {
+          "name": "MSIZE1_DMA2_S7CR_bit",
+          "register": "DMA2_S7CR",
+          "bit": 14,
+          "bitBandAlias": 1112315704
+        },
+        {
+          "name": "PBURST0_DMA2_S5CR_bit",
+          "register": "DMA2_S5CR",
+          "bit": 21,
+          "bitBandAlias": 1112314196
+        },
+        {
+          "name": "PBURST0_DMA2_S7CR_bit",
+          "register": "DMA2_S7CR",
+          "bit": 21,
+          "bitBandAlias": 1112315732
+        },
+        {
+          "name": "PBURST1_DMA2_S5CR_bit",
+          "register": "DMA2_S5CR",
+          "bit": 22,
+          "bitBandAlias": 1112314200
+        },
+        {
+          "name": "PBURST1_DMA2_S7CR_bit",
+          "register": "DMA2_S7CR",
+          "bit": 22,
+          "bitBandAlias": 1112315736
+        },
+        {
+          "name": "PFCTRL_DMA2_S5CR_bit",
+          "register": "DMA2_S5CR",
+          "bit": 5,
+          "bitBandAlias": 1112314132
+        },
+        {
+          "name": "PFCTRL_DMA2_S7CR_bit",
+          "register": "DMA2_S7CR",
+          "bit": 5,
+          "bitBandAlias": 1112315668
+        },
+        {
+          "name": "PINC_DMA2_S5CR_bit",
+          "register": "DMA2_S5CR",
+          "bit": 9,
+          "bitBandAlias": 1112314148
+        },
+        {
+          "name": "PINC_DMA2_S7CR_bit",
+          "register": "DMA2_S7CR",
+          "bit": 9,
+          "bitBandAlias": 1112315684
+        },
+        {
+          "name": "PL0_DMA2_S5CR_bit",
+          "register": "DMA2_S5CR",
+          "bit": 16,
+          "bitBandAlias": 1112314176
+        },
+        {
+          "name": "PL0_DMA2_S7CR_bit",
+          "register": "DMA2_S7CR",
+          "bit": 16,
+          "bitBandAlias": 1112315712
+        },
+        {
+          "name": "PL1_DMA2_S5CR_bit",
+          "register": "DMA2_S5CR",
+          "bit": 17,
+          "bitBandAlias": 1112314180
+        },
+        {
+          "name": "PL1_DMA2_S7CR_bit",
+          "register": "DMA2_S7CR",
+          "bit": 17,
+          "bitBandAlias": 1112315716
+        },
+        {
+          "name": "PSIZE0_DMA2_S5CR_bit",
+          "register": "DMA2_S5CR",
+          "bit": 11,
+          "bitBandAlias": 1112314156
+        },
+        {
+          "name": "PSIZE0_DMA2_S7CR_bit",
+          "register": "DMA2_S7CR",
+          "bit": 11,
+          "bitBandAlias": 1112315692
+        },
+        {
+          "name": "PSIZE1_DMA2_S5CR_bit",
+          "register": "DMA2_S5CR",
+          "bit": 12,
+          "bitBandAlias": 1112314160
+        },
+        {
+          "name": "PSIZE1_DMA2_S7CR_bit",
+          "register": "DMA2_S7CR",
+          "bit": 12,
+          "bitBandAlias": 1112315696
+        },
+        {
+          "name": "TCIE_DMA2_S5CR_bit",
+          "register": "DMA2_S5CR",
+          "bit": 4,
+          "bitBandAlias": 1112314128
+        },
+        {
+          "name": "TCIE_DMA2_S7CR_bit",
+          "register": "DMA2_S7CR",
+          "bit": 4,
+          "bitBandAlias": 1112315664
+        }
+      ],
+      "shortConstant": {
+        "name": "DMA2EN",
+        "value": 22,
+        "isBitPositionNotMask": true
+      }
+    }
+  },
+  "registerOccurrences": [
+    {
+      "name": "USART1_CR2",
+      "line": 40,
+      "column": 40,
+      "lexicalContext": "sbit-binding"
+    },
+    {
+      "name": "USART1_CR3",
+      "line": 41,
+      "column": 39,
+      "lexicalContext": "sbit-binding"
+    },
+    {
+      "name": "USART1_CR3",
+      "line": 42,
+      "column": 39,
+      "lexicalContext": "sbit-binding"
+    },
+    {
+      "name": "USART1_SR",
+      "line": 43,
+      "column": 36,
+      "lexicalContext": "sbit-binding"
+    },
+    {
+      "name": "USART1_CR1",
+      "line": 44,
+      "column": 41,
+      "lexicalContext": "sbit-binding"
+    },
+    {
+      "name": "DMA2_HISR",
+      "line": 45,
+      "column": 29,
+      "lexicalContext": "sbit-binding"
+    },
+    {
+      "name": "DMA2_HISR",
+      "line": 46,
+      "column": 29,
+      "lexicalContext": "sbit-binding"
+    },
+    {
+      "name": "DMA2_HISR",
+      "line": 47,
+      "column": 29,
+      "lexicalContext": "sbit-binding"
+    },
+    {
+      "name": "DMA2_HIFCR",
+      "line": 48,
+      "column": 30,
+      "lexicalContext": "sbit-binding"
+    },
+    {
+      "name": "DMA2_HIFCR",
+      "line": 49,
+      "column": 30,
+      "lexicalContext": "sbit-binding"
+    },
+    {
+      "name": "DMA2_HIFCR",
+      "line": 50,
+      "column": 30,
+      "lexicalContext": "sbit-binding"
+    },
+    {
+      "name": "DMA2_HISR",
+      "line": 51,
+      "column": 29,
+      "lexicalContext": "sbit-binding"
+    },
+    {
+      "name": "DMA2_HISR",
+      "line": 52,
+      "column": 29,
+      "lexicalContext": "sbit-binding"
+    },
+    {
+      "name": "DMA2_HISR",
+      "line": 53,
+      "column": 29,
+      "lexicalContext": "sbit-binding"
+    },
+    {
+      "name": "DMA2_HIFCR",
+      "line": 54,
+      "column": 30,
+      "lexicalContext": "sbit-binding"
+    },
+    {
+      "name": "DMA2_HIFCR",
+      "line": 55,
+      "column": 30,
+      "lexicalContext": "sbit-binding"
+    },
+    {
+      "name": "DMA2_HIFCR",
+      "line": 56,
+      "column": 30,
+      "lexicalContext": "sbit-binding"
+    },
+    {
+      "name": "USART1_SR",
+      "line": 64,
+      "column": 7,
+      "lexicalContext": "read-or-expression"
+    },
+    {
+      "name": "USART1_DR",
+      "line": 66,
+      "column": 9,
+      "lexicalContext": "read-or-expression"
+    },
+    {
+      "name": "DMA2_S5NDTR",
+      "line": 67,
+      "column": 43,
+      "lexicalContext": "read-or-expression"
+    },
+    {
+      "name": "RCC_AHB1ENR",
+      "line": 114,
+      "column": 3,
+      "lexicalContext": "member-access"
+    },
+    {
+      "name": "DMA2_S7CR",
+      "line": 117,
+      "column": 3,
+      "lexicalContext": "direct-write"
+    },
+    {
+      "name": "DMA2_S5CR",
+      "line": 118,
+      "column": 3,
+      "lexicalContext": "direct-write"
+    },
+    {
+      "name": "USART1_SR",
+      "line": 211,
+      "column": 7,
+      "lexicalContext": "read-or-expression"
+    },
+    {
+      "name": "USART1_DR",
+      "line": 212,
+      "column": 7,
+      "lexicalContext": "read-or-expression"
+    },
+    {
+      "name": "DMA2_S7PAR",
+      "line": 217,
+      "column": 3,
+      "lexicalContext": "direct-write"
+    },
+    {
+      "name": "USART1_DR",
+      "line": 217,
+      "column": 18,
+      "lexicalContext": "address-of"
+    },
+    {
+      "name": "DMA2_S5PAR",
+      "line": 218,
+      "column": 3,
+      "lexicalContext": "direct-write"
+    },
+    {
+      "name": "USART1_DR",
+      "line": 218,
+      "column": 18,
+      "lexicalContext": "address-of"
+    },
+    {
+      "name": "DMA2_S5M0AR",
+      "line": 223,
+      "column": 3,
+      "lexicalContext": "direct-write"
+    },
+    {
+      "name": "DMA2_S5NDTR",
+      "line": 224,
+      "column": 3,
+      "lexicalContext": "direct-write"
+    },
+    {
+      "name": "DMA2_S7M0AR",
+      "line": 246,
+      "column": 3,
+      "lexicalContext": "direct-write"
+    },
+    {
+      "name": "DMA2_S7NDTR",
+      "line": 247,
+      "column": 3,
+      "lexicalContext": "direct-write"
+    }
+  ],
+  "bitOccurrences": [
+    {
+      "name": "EN_DMA2_S7CR_bit",
+      "line": 121,
+      "column": 10,
+      "lexicalContext": "read-or-expression"
+    },
+    {
+      "name": "EN_DMA2_S5CR_bit",
+      "line": 122,
+      "column": 10,
+      "lexicalContext": "read-or-expression"
+    },
+    {
+      "name": "DMDIS_DMA2_S7FCR_bit",
+      "line": 129,
+      "column": 3,
+      "lexicalContext": "direct-write"
+    },
+    {
+      "name": "DMDIS_DMA2_S5FCR_bit",
+      "line": 130,
+      "column": 3,
+      "lexicalContext": "direct-write"
+    },
+    {
+      "name": "CHSEL2_DMA2_S7CR_bit",
+      "line": 133,
+      "column": 3,
+      "lexicalContext": "direct-write"
+    },
+    {
+      "name": "CHSEL1_DMA2_S7CR_bit",
+      "line": 134,
+      "column": 3,
+      "lexicalContext": "direct-write"
+    },
+    {
+      "name": "CHSEL0_DMA2_S7CR_bit",
+      "line": 135,
+      "column": 3,
+      "lexicalContext": "direct-write"
+    },
+    {
+      "name": "CHSEL2_DMA2_S5CR_bit",
+      "line": 137,
+      "column": 3,
+      "lexicalContext": "direct-write"
+    },
+    {
+      "name": "CHSEL1_DMA2_S5CR_bit",
+      "line": 138,
+      "column": 3,
+      "lexicalContext": "direct-write"
+    },
+    {
+      "name": "CHSEL0_DMA2_S5CR_bit",
+      "line": 139,
+      "column": 3,
+      "lexicalContext": "direct-write"
+    },
+    {
+      "name": "PL0_DMA2_S7CR_bit",
+      "line": 142,
+      "column": 3,
+      "lexicalContext": "direct-write"
+    },
+    {
+      "name": "PL1_DMA2_S7CR_bit",
+      "line": 143,
+      "column": 3,
+      "lexicalContext": "direct-write"
+    },
+    {
+      "name": "PL0_DMA2_S5CR_bit",
+      "line": 145,
+      "column": 3,
+      "lexicalContext": "direct-write"
+    },
+    {
+      "name": "PL1_DMA2_S5CR_bit",
+      "line": 146,
+      "column": 3,
+      "lexicalContext": "direct-write"
+    },
+    {
+      "name": "MSIZE1_DMA2_S7CR_bit",
+      "line": 149,
+      "column": 3,
+      "lexicalContext": "direct-write"
+    },
+    {
+      "name": "MSIZE0_DMA2_S7CR_bit",
+      "line": 150,
+      "column": 3,
+      "lexicalContext": "direct-write"
+    },
+    {
+      "name": "MSIZE1_DMA2_S5CR_bit",
+      "line": 152,
+      "column": 3,
+      "lexicalContext": "direct-write"
+    },
+    {
+      "name": "MSIZE0_DMA2_S5CR_bit",
+      "line": 153,
+      "column": 3,
+      "lexicalContext": "direct-write"
+    },
+    {
+      "name": "PSIZE1_DMA2_S7CR_bit",
+      "line": 156,
+      "column": 3,
+      "lexicalContext": "direct-write"
+    },
+    {
+      "name": "PSIZE0_DMA2_S7CR_bit",
+      "line": 157,
+      "column": 3,
+      "lexicalContext": "direct-write"
+    },
+    {
+      "name": "PSIZE1_DMA2_S5CR_bit",
+      "line": 159,
+      "column": 3,
+      "lexicalContext": "direct-write"
+    },
+    {
+      "name": "PSIZE0_DMA2_S5CR_bit",
+      "line": 160,
+      "column": 3,
+      "lexicalContext": "direct-write"
+    },
+    {
+      "name": "MINC_DMA2_S7CR_bit",
+      "line": 164,
+      "column": 3,
+      "lexicalContext": "direct-write"
+    },
+    {
+      "name": "MINC_DMA2_S5CR_bit",
+      "line": 165,
+      "column": 3,
+      "lexicalContext": "direct-write"
+    },
+    {
+      "name": "PINC_DMA2_S7CR_bit",
+      "line": 168,
+      "column": 3,
+      "lexicalContext": "direct-write"
+    },
+    {
+      "name": "PINC_DMA2_S5CR_bit",
+      "line": 169,
+      "column": 3,
+      "lexicalContext": "direct-write"
+    },
+    {
+      "name": "PBURST1_DMA2_S7CR_bit",
+      "line": 172,
+      "column": 3,
+      "lexicalContext": "direct-write"
+    },
+    {
+      "name": "PBURST0_DMA2_S7CR_bit",
+      "line": 173,
+      "column": 3,
+      "lexicalContext": "direct-write"
+    },
+    {
+      "name": "PBURST1_DMA2_S5CR_bit",
+      "line": 175,
+      "column": 3,
+      "lexicalContext": "direct-write"
+    },
+    {
+      "name": "PBURST0_DMA2_S5CR_bit",
+      "line": 176,
+      "column": 3,
+      "lexicalContext": "direct-write"
+    },
+    {
+      "name": "MBURST1_DMA2_S7CR_bit",
+      "line": 179,
+      "column": 3,
+      "lexicalContext": "direct-write"
+    },
+    {
+      "name": "MBURST0_DMA2_S7CR_bit",
+      "line": 180,
+      "column": 3,
+      "lexicalContext": "direct-write"
+    },
+    {
+      "name": "MBURST1_DMA2_S5CR_bit",
+      "line": 182,
+      "column": 3,
+      "lexicalContext": "direct-write"
+    },
+    {
+      "name": "MBURST0_DMA2_S5CR_bit",
+      "line": 183,
+      "column": 3,
+      "lexicalContext": "direct-write"
+    },
+    {
+      "name": "DIR1_DMA2_S7CR_bit",
+      "line": 186,
+      "column": 3,
+      "lexicalContext": "direct-write"
+    },
+    {
+      "name": "DIR0_DMA2_S7CR_bit",
+      "line": 187,
+      "column": 3,
+      "lexicalContext": "direct-write"
+    },
+    {
+      "name": "DIR1_DMA2_S5CR_bit",
+      "line": 189,
+      "column": 3,
+      "lexicalContext": "direct-write"
+    },
+    {
+      "name": "DIR0_DMA2_S5CR_bit",
+      "line": 190,
+      "column": 3,
+      "lexicalContext": "direct-write"
+    },
+    {
+      "name": "PFCTRL_DMA2_S7CR_bit",
+      "line": 193,
+      "column": 3,
+      "lexicalContext": "direct-write"
+    },
+    {
+      "name": "PFCTRL_DMA2_S5CR_bit",
+      "line": 194,
+      "column": 3,
+      "lexicalContext": "direct-write"
+    },
+    {
+      "name": "TCIE_DMA2_S7CR_bit",
+      "line": 197,
+      "column": 3,
+      "lexicalContext": "direct-write"
+    },
+    {
+      "name": "TCIE_DMA2_S5CR_bit",
+      "line": 198,
+      "column": 3,
+      "lexicalContext": "direct-write"
+    },
+    {
+      "name": "CIRC_DMA2_S5CR_bit",
+      "line": 221,
+      "column": 3,
+      "lexicalContext": "direct-write"
+    },
+    {
+      "name": "EN_DMA2_S5CR_bit",
+      "line": 229,
+      "column": 3,
+      "lexicalContext": "direct-write"
+    },
+    {
+      "name": "EN_DMA2_S7CR_bit",
+      "line": 238,
+      "column": 10,
+      "lexicalContext": "read-or-expression"
+    },
+    {
+      "name": "EN_DMA2_S7CR_bit",
+      "line": 249,
+      "column": 3,
+      "lexicalContext": "direct-write"
+    }
+  ],
+  "listingCrossChecks": [
+    {
+      "name": "EN_DMA2_S7CR_bit",
+      "listingAddress": 8092,
+      "printedHex": "9700424C",
+      "decodedValue": 1112315648
+    },
+    {
+      "name": "DMA2_S7M0AR",
+      "listingAddress": 8100,
+      "printedHex": "64C44002",
+      "decodedValue": 1073898692
+    },
+    {
+      "name": "DMA2_S7NDTR",
+      "listingAddress": 8104,
+      "printedHex": "64BC4002",
+      "decodedValue": 1073898684
+    }
+  ],
+  "error": "('USART1_CR2', '022C4222', '0x4222022c', '0x40011010')"
+}
