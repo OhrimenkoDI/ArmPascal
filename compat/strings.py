@@ -323,6 +323,8 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
         if char_aliases[key] is None:fail(i,'Named Char array has ambiguous or unsupported bounds')
         if i>=2 and keys[i-2:i]==['sizeof','('] and i+1<len(keys) and keys[i+1]==')':continue
         fail(i,'Named Char array type requires a direct declaration, var parameter or SizeOf')
+    from .fixed_string_pointers import fixed_string_pointer_types
+    declarations.update(fixed_string_pointer_types(local_module,aliases,local_string_aliases,variables,project_storage))
     for i, key in enumerate(keys):
         if key not in aliases or i in declarations: continue
         if aliases[key] is None or not 1 <= aliases[key] <= 65534:
