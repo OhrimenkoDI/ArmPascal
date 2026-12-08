@@ -49,11 +49,13 @@ def definitions(module):
     return result
 
 
-def allowed_members(tokens,path,project=None,*,include_length=False,raw_byte_names=()):
+def allowed_members(tokens,path,project=None,*,include_length=False,raw_byte_names=(),ordinary_word_fields=()):
+    ordinary_word_fields = set(ordinary_word_fields)
     candidates=[i for i,t in enumerate(tokens) if i>=2 and t.kind=='id'
                 and tokens[i-1].text=='.' and
-                (t.text.lower() in raw_byte_names if raw_byte_names else
-                 re.fullmatch(r'b\d+',t.text.lower()) or (include_length and t.text.lower()=='length'))]
+                (t.start in ordinary_word_fields or
+                 (t.text.lower() in raw_byte_names if raw_byte_names else
+                  re.fullmatch(r'b\d+',t.text.lower()) or (include_length and t.text.lower()=='length')))]
     if not candidates:return set()
     module=Module(tokens,path);keys=module.keys
     if any(k in ('class','object') for k in keys):return set()
@@ -172,6 +174,8 @@ def allowed_members(tokens,path,project=None,*,include_length=False,raw_byte_nam
 
     from .strings import declaration_names
     regions=parameter_regions(tokens);bindings={}
+    word_storage=set()
+    word_shadowed=ordinary_word_fields and any(keys[n]=='word' for n in names)
     for i,key in enumerate(keys[:-2]):
         if key!=':' or i in ignored:continue
         declared=declaration_names(tokens,i)
@@ -183,11 +187,15 @@ def allowed_members(tokens,path,project=None,*,include_length=False,raw_byte_nam
                 and ((region is not None and region[2]) or (region is None and section=='var')))
         for n in declared:
             bindings.setdefault(keys[n],[]).append((n,keys[i+1] if direct else None))
+        if (ordinary_word_fields and direct and region is None
+                and keys[i+3:i+4] not in (['absolute'],['volatile'],['sfr'],['far'])):
+            word_storage.update(declared)
     result=set()
     for i in candidates:
         is_length=include_length and keys[i]=='length'
         raw=keys[i] in raw_byte_names
-        if with_spans and (not (is_length or raw) or any(start<i<end for start,end in with_spans)):continue
+        word_field=tokens[i].start in ordinary_word_fields
+        if with_spans and (not (is_length or raw or word_field) or any(start<i<end for start,end in with_spans)):continue
         root=i-2
         if is_length or raw:
             first=i
@@ -212,7 +220,14 @@ def allowed_members(tokens,path,project=None,*,include_length=False,raw_byte_nam
         if not resolved:continue
         record,owner,available=resolved
         if root<available:continue
-        if i==root+2 and not raw:
+        if word_field:
+            if (owner is not module or i != root+2 or record['packed']
+                    or 'case' in keys[record['start']+1:record['end']]
+                    or record['fields'].get(keys[i]) != ('named','word')
+                    or word_shadowed
+                    or any(n not in word_storage for n,_ in declared)):
+                continue
+        elif i==root+2 and not raw:
             if keys[i] not in record['fields']:continue
         elif keys[i+1:i+2]==['('] or not verified_member(record,owner,keys[root+2:i+1:2],raw):continue
         # Enum identifiers lack ':'; conservatively reject possible shadowing.
