@@ -152,7 +152,7 @@ def negative(report):
             raise AssertionError(name)
 
 
-def project_attempt(report):
+def project_attempt(report, extra_libraries=(), *, expected=('MP029', 217, 'address binding')):
     snapshot = ROOT/'legacy-snapshots/autonomy-20261206/GozStend'
     verify_snapshot(snapshot)
     project = snapshot/'F401.mppar'
@@ -169,13 +169,15 @@ def project_attempt(report):
         verify_snapshot(directory)
     report['inputHashes'].update({p.relative_to(ROOT).as_posix(): sha(p) for p in [project, *files, *defines]})
     out = WORK/'GozStend'
+    libraries = ['gpio-f401', 'nvic-f401', 'systick-f401', LIBRARY, *extra_libraries]
     try:
         apc.build(files[0], files[1:], out, 'release', target=cfg['target'], legacy_cli_scope=True,
-                  libraries=['gpio-f401', 'nvic-f401', 'systick-f401', LIBRARY], defines_files=defines, include_dirs=includes)
+                  libraries=libraries, defines_files=defines, include_dirs=includes)
     except CompatibilityError as exc:
-        assert exc.code == 'MP029' and exc.line == 217 and 'address binding' in exc.message, str(exc)
+        code, line, message = expected
+        assert exc.code == code and exc.line == line and message in exc.message, str(exc)
         assert not (out/'build-result.json').exists()
-        report['projectAttempt'] = {'status': 'rejected', 'target': cfg['target'], 'reloadCorrection': correction,
+        report['projectAttempt'] = {'status': 'rejected', 'target': cfg['target'], 'libraries': libraries, 'reloadCorrection': correction,
                                     'diagnostic': str(exc), 'snapshotManifestSha256': sha(snapshot/'corpus-manifest.json')}
     else:
         raise AssertionError('Expected outstanding GozStend DMA dependencies')
