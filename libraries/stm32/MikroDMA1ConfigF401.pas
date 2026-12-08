@@ -6,6 +6,15 @@ unit MikroDMA1ConfigF401;
 
 interface
 
+type
+  TDMA1StreamRegisters = record
+    CR, NDTR, PAR, M0AR, M1AR, FCR: LongWord;
+  end;
+
+var
+  { Numeric absolute references preserve volatile accesses in the pinned compiler. }
+  APCDMA1Streams: array[0..7] of TDMA1StreamRegisters absolute $40026010;
+
 procedure APCEnableDMA1Clock;
 procedure APCZeroDMA1Stream(Stream: LongWord);
 procedure APCStopDMA1Stream(Stream: LongWord);
@@ -19,8 +28,6 @@ procedure APCDMA1BindTimer3Peripheral(Stream, Address: LongWord);
 implementation
 
 const
-  DMA1Stream0 = $40026010;
-  StreamSize = $18;
   DisablePollLimit = 256;
 
 function LoadRegister(Address: LongWord): LongWord; assembler; nostackframe;
@@ -46,7 +53,7 @@ end;
 function ControlAddress(Stream: LongWord): LongWord;
 begin
   case Stream of
-    2, 4, 5, 7: Result := DMA1Stream0 + StreamSize*Stream;
+    2, 4, 5, 7: Result := PtrUInt(@APCDMA1Streams[Stream].CR);
   else
     Halt(215);
   end;

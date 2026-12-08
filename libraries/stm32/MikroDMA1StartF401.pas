@@ -10,7 +10,7 @@ procedure APCStartTimer3DMA1(Buffer1, Buffer2, Buffer3, Buffer4: Pointer; Count:
 
 implementation
 
-uses MikroDMA1BuffersF401, MikroTIM3RegistersF401;
+uses MikroDMA1BuffersF401, MikroDMA1ConfigF401, MikroTIM3RegistersF401;
 
 const
   TIM3CR1 = $00 div 4;
@@ -27,14 +27,7 @@ const
   LowFlags = $3D shl 16;
   HighFlags = $3D or ($3D shl 6) or ($3D shl 22);
 
-type
-  TDMA1StreamRegisters = record
-    CR, NDTR, PAR, M0AR, M1AR, FCR: LongWord;
-  end;
-
 var
-  { Numeric absolute references preserve volatile accesses in the pinned compiler. }
-  DMA1Streams: array[0..7] of TDMA1StreamRegisters absolute $40026010;
   DMA1StatusLow: LongWord absolute $40026000;
   DMA1StatusHigh: LongWord absolute $40026004;
   DMA1ClearLow: LongWord absolute $40026008;
@@ -68,17 +61,17 @@ begin
     Stream := StreamOrder[Index];
     Required := StreamConfig;
     if Index = 0 then Required := Required or Stream4HalfTransfer;
-    if DMA1Streams[Stream].CR <> Required then Halt(217);
-    if DMA1Streams[Stream].FCR and $84 <> 0 then Halt(217); { Direct mode and no FIFO error IRQ. }
-    if DMA1Streams[Stream].PAR <> CCR1+4*Index then Halt(217);
-    if DMA1Streams[Stream].M0AR <> Buffers[Index] then Halt(217);
+    if APCDMA1Streams[Stream].CR <> Required then Halt(217);
+    if APCDMA1Streams[Stream].FCR and $84 <> 0 then Halt(217); { Direct mode and no FIFO error IRQ. }
+    if APCDMA1Streams[Stream].PAR <> CCR1+4*Index then Halt(217);
+    if APCDMA1Streams[Stream].M0AR <> Buffers[Index] then Halt(217);
   end;
   if DMA1StatusLow and LowErrors <> 0 then Halt(217);
   if DMA1StatusHigh and HighErrors <> 0 then Halt(217);
 
   APCTIM3Registers[TIM3DIER] := Requests and not CCMask;
   for Index := 0 to 3 do
-    DMA1Streams[StreamOrder[Index]].NDTR := Count;
+    APCDMA1Streams[StreamOrder[Index]].NDTR := Count;
   DMA1ClearLow := LowFlags;
   DMA1ClearHigh := HighFlags;
   CompleteDMA1Start;

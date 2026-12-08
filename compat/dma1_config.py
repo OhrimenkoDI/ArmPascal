@@ -14,7 +14,7 @@ BITS = {f'{name}_{register}_bit': (stream, bit) for register, stream in CONTROL.
         for name, bit in FIELD_OFFSETS.items()}
 CLOCK = 'dma1en_bit'
 HELPERS = {'apcenabledma1clock', 'apczerodma1stream', 'apcstopdma1stream',
-           'apcstopdma1streamat',
+           'apcstopdma1streamat', 'apcdma1streams', 'tdma1streamregisters',
            'apcwritedma1configbit', 'apcwritedma1configbits', 'apcdma1setdirectmode',
            'apcdma1bindtimer3peripheral', 'apcreaddma1streamenable'}
 OWNED = {CLOCK} | set(CONTROL) | set(FIFO) | set(PERIPHERAL) | set(BITS) | HELPERS
