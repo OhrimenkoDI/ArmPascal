@@ -41,5 +41,32 @@
       "request": "servo get\r",
       "reply": "SERVO CH1=1850 us\r\n"
     }
-  ]
+  ],
+  "readOnlyUsbRegisterSnapshot": {
+    "registers": {
+      "RCC_CR": "0x03034283",
+      "RCC_PLLCFGR": "0x07415419",
+      "RCC_CFGR": "0x0040100A",
+      "RCC_AHB1ENR": "0x00200007",
+      "RCC_AHB2ENR": "0x00000080",
+      "GPIOA_MODER": "0xAA82A000",
+      "GPIOA_AFRH": "0x000AAAAA",
+      "USB_GUSBCFG": "0x40001440",
+      "USB_GCCFG": "0x0021FFFF",
+      "USB_DCFG": "0x00200063",
+      "USB_DCTL": "0x00000000",
+      "USB_DSTS": "0x00079806",
+      "SCB_CFSR": "0x00000000",
+      "SCB_HFSR": "0x00000000"
+    },
+    "pll": {
+      "source": "HSE",
+      "m": 25,
+      "n": 336,
+      "p": 4,
+      "q": 7,
+      "nominalByConfiguredSystemClockHz": 48000000
+    },
+    "deviceAddress": 6
+  }
 }
