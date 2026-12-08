@@ -1,7 +1,7 @@
 """Bounded sbit expression lowering with an explicit target and local bindings.
 
-Only scalar assignments and IF/WHILE/UNTIL comparisons are lowered. Unhandled
-uses fail closed, including VAR/calls/addressing/loop counters. No generic MMIO.
+Scalar assignments, IF/WHILE/UNTIL comparisons and verified Boolean procedure
+arguments are lowered. Other uses fail closed, including VAR/addressing/loop counters.
 """
 from dataclasses import dataclass
 import re
@@ -209,6 +209,11 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
         if keys[j] not in {keys[n] for n in declarations}:
             fail(j,'sbit result storage must be declared in this module')
         return j
+    from .sbit_calls import boolean_arguments
+    for first,last in boolean_arguments(module,project,bindings):
+        value=parse(first,last)
+        edits.append((tokens[first].start,tokens[last-1].end,value.code))
+        covered.update(range(first,last))
     for i,key in enumerate(keys):
         if i in removed:continue
         if key==':=':
@@ -245,7 +250,7 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
             if value.kind!='bool':fail(first,'sbit condition requires an explicit comparison')
             edits.append((tokens[first].start,tokens[last-1].end,value.code));covered.update(range(first,last))
     for i,key in enumerate(keys):
-        if (key in bindings or i in ram) and i not in covered:fail(i,'sbit occurrence is outside verified assignment/condition expressions')
+        if (key in bindings or i in ram) and i not in covered:fail(i,'sbit occurrence is outside verified assignments, conditions and Boolean procedure arguments')
     for i in sorted(removed):edits.append((tokens[i].start,tokens[i].end,''))
     # Drop VAR only when all declarations in that section disappeared.
     for i,key in enumerate(keys):
