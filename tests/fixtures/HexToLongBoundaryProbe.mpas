@@ -1,0 +1,20 @@
+program HexToLongBoundaryProbe;
+var Results: array[0..4] of dword;
+    Text: string[260];
+    ShortText: string[2];
+    i: Word;
+begin
+  ShortText:='AB';
+  Results[0]:=HexToLong(ShortText);
+  Text:='12345678'; Text[0]:=0;
+  Results[1]:=HexToLong(Text);
+  for i:=0 to 256 do Text[i]:=65;
+  Text[0]:=49;
+  Text[7]:=53;
+  Text[257]:=0;
+  Results[2]:=HexToLong(Text);
+  Text[256]:=90;
+  Results[3]:=HexToLong(Text);
+  Results[4]:=0x600D0077;
+  while True do;
+end.

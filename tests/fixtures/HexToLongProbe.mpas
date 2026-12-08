@@ -1,0 +1,53 @@
+program HexToLongProbe;
+var Results: array[0..32] of dword;
+    WideText: string[50];
+    Buffer: array[8] of Char;
+    i: Byte;
+
+function Parse(var Text: string): DWord;
+begin
+  Result:=HexToLong(Text);
+end;
+
+begin
+  WideText:='00000000'; Results[0]:=HexToLong(WideText);
+  WideText:='00000001'; Results[1]:=HexToLong(WideText);
+  WideText:='7FFFFFFF'; Results[2]:=HexToLong(WideText);
+  WideText:='80000000'; Results[3]:=HexToLong(WideText);
+  WideText:='FFFFFFFF'; Results[4]:=HexToLong(WideText);
+  WideText:='01234567'; Results[5]:=HexToLong(WideText);
+  WideText:='ABcdEF09'; Results[6]:=HexToLong(WideText);
+  WideText:='deadBEEF'; Results[7]:=HexToLong(WideText);
+  WideText:='123456789'; Results[8]:=HexToLong(WideText);
+  WideText:='000000001'; Results[9]:=HexToLong(WideText);
+  WideText:='12345678X'; Results[10]:=HexToLong(WideText);
+  WideText:='0x123456'; Results[11]:=HexToLong(WideText);
+  WideText:='$1234567'; Results[12]:=HexToLong(WideText);
+  WideText:='-1234567'; Results[13]:=HexToLong(WideText);
+  WideText:='12345 78'; Results[14]:=HexToLong(WideText);
+  WideText:='1234567G'; Results[15]:=HexToLong(WideText);
+  WideText:='1234567g'; Results[16]:=HexToLong(WideText);
+  WideText:='1234567/'; Results[17]:=HexToLong(WideText);
+  WideText:='1234567@'; Results[18]:=HexToLong(WideText);
+  WideText:='1234567:'; Results[19]:=HexToLong(WideText);
+  WideText:='1234567`'; Results[20]:=HexToLong(WideText);
+  WideText:='ABCDEFef'; Results[21]:=HexToLong(WideText);
+
+  WideText:='12345678'; WideText:='A';   Results[22]:=HexToLong(WideText);
+  WideText:='12345678'; WideText:='AB';  Results[23]:=HexToLong(WideText);
+  WideText:='12345678'; WideText:='ABC'; Results[24]:=HexToLong(WideText);
+  WideText:='12345678'; WideText[2]:=0;  Results[25]:=HexToLong(WideText);
+  WideText[4]:=90; Results[26]:=HexToLong(WideText);
+  Results[27]:=WideText[4];
+  Results[28]:=WideText[8];
+  WideText:=' ABCDEF89  '; Ltrim(WideText); Rtrim(WideText);
+  Results[29]:=Parse(WideText);
+  Buffer:='D00DBeef'; Results[30]:=HexToLong(Buffer);
+  WideText:='ABCDEF89'; WideText[5]:=255; Results[31]:=Parse(WideText);
+  Results[32]:=0x600D0076;
+
+  { The ARM runtime must detect this missing terminator. }
+  for i:=0 to 8 do Buffer[i]:=65;
+  Results[0]:=HexToLong(Buffer);
+  while True do;
+end.

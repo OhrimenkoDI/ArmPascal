@@ -15,6 +15,7 @@ procedure MikroLtrim(var Dest: array of Byte);
 procedure MikroRtrim(var Dest: array of Byte);
 function MikroStrToWord(const Source: array of Byte): Word;
 function MikroStrToInt(const Source: array of Byte): System.SmallInt;
+function MikroHexToLong(const Source: array of Byte): LongWord;
 function MikroStringLength(const Source: array of Byte): LongWord;
 function MikroStringLastIndex(const Source: array of Byte): LongWord;
 
@@ -120,6 +121,38 @@ begin
   for i := 1 to Divisions do Value := Value div 10;
   if Negative then Value := -Value;
   Result := System.SmallInt(Value);
+end;
+
+function HexDigit(Code: Byte): LongInt;
+begin
+  case Code of
+    48..57: Result := Code - 48;
+    65..70: Result := Code - 55;
+    97..102: Result := Code - 87;
+  else
+    Result := -1;
+  end;
+end;
+
+function MikroHexToLong(const Source: array of Byte): LongWord;
+var Count, PairCount, i: SizeInt;
+    UpperDigit, LowerDigit: LongInt;
+begin
+  Result := 0;
+  Count := MikroStringLength(Source);
+  if Count = 0 then Exit;
+  for i := 0 to Count-1 do
+    if HexDigit(Source[i]) < 0 then Exit;
+
+  { Conversion uses four fixed pairs even when the terminator occurs early. }
+  PairCount := Length(Source) div 2;
+  if PairCount > 4 then PairCount := 4;
+  for i := 0 to PairCount-1 do begin
+    UpperDigit := HexDigit(Source[i*2]);
+    LowerDigit := HexDigit(Source[i*2+1]);
+    if (UpperDigit >= 0) and (LowerDigit >= 0) then
+      Result := Result or (LongWord((UpperDigit shl 4) + LowerDigit) shl (24 - 8*i));
+  end;
 end;
 
 function __APCConcatSource(const Source: array of Byte): TMikroConcatPart;
