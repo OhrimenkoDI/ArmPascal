@@ -1,0 +1,77 @@
+{
+  "status": "restored",
+  "identity": {
+    "deviceIdRegister": 91171,
+    "flashKiB": 256,
+    "package": "not determined"
+  },
+  "f401PreviousFlashSha256": "6df420c14035f3e6c91e66e08c28d173f30c3c9668dcc1121752ee205c5786e0",
+  "f767ImageFoundOnF401Sha256": "8c86c51621dd6968481dc88dccd0e72e3882e563095d056e3862dded187e7570",
+  "f767ImageInitialSp": 537395196,
+  "servoImageSha256": "d1bd5a77f947b5db1272f249bfe1d82f4775b37538515eb8617f9ad9ffbf04d1",
+  "eepromAlreadyErased": true,
+  "eepromWasPreservedUntilBoot": true,
+  "programReads": [
+    {
+      "file": "verified-program-1.bin",
+      "sha256": "d1bd5a77f947b5db1272f249bfe1d82f4775b37538515eb8617f9ad9ffbf04d1",
+      "bytes": 25229,
+      "matchesExpected": true
+    },
+    {
+      "file": "verified-program-2.bin",
+      "sha256": "d1bd5a77f947b5db1272f249bfe1d82f4775b37538515eb8617f9ad9ffbf04d1",
+      "bytes": 25229,
+      "matchesExpected": true
+    }
+  ],
+  "usb": {
+    "port": "COM20",
+    "hwid": "USB VID:PID=2DBC:0402 SER= LOCATION=1-13",
+    "replies": {
+      "help": "servo 1000..2000 | servo get | servo off",
+      "servo get": "SERVO CH1=1850 us"
+    }
+  },
+  "registers": {
+    "RCC_CR": 50545283,
+    "RCC_PLLCFGR": 658592793,
+    "RCC_CFGR": 4106,
+    "GINTSTS": 75533352,
+    "GINTMSK": 798736,
+    "DCFG": 115,
+    "DCTL": 0,
+    "DSTS": 189190,
+    "DAINT": 0,
+    "DIEPCTL0": 32768,
+    "DIEPINT0": 8400,
+    "DIEPTSIZ0": 0,
+    "DOEPCTL0": 163840,
+    "DOEPINT0": 8208,
+    "DOEPTSIZ0": 1611137048,
+    "CFSR": 0,
+    "HFSR": 0,
+    "COREREADY": 4294967295,
+    "SETUPWAITING": 0,
+    "CONTROLONWIRE": 0,
+    "USBFSRESETS": 2,
+    "USBFSENUMERATIONS": 2,
+    "USBFSSETUPS": 35,
+    "USBFSRXFAULTS": 0,
+    "USBFSLASTREQUEST": 8737
+  },
+  "logs": "build/servo-f401-otg/recovery/20261208T192207Z",
+  "usbRepeated": {
+    "help": "servo 1000..2000 | servo get | servo off",
+    "servo get": "SERVO CH1=1850 us"
+  },
+  "f767PingAfterRecovery": {
+    "address": "10.17.3.15",
+    "sent": 2,
+    "received": 2,
+    "rttMs": [
+      2,
+      1
+    ]
+  }
+}
