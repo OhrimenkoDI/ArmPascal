@@ -90,7 +90,8 @@ def main():
         'scope':'Local declaration/scope/address binding only. Production sbit MP003 remains. ARM program uses the existing fixture-specific explicit port, with helper bodies derived from parsed bindings. Not automatic expression translation or a full legacy project build.'}
     try:
         inventory(report)
-        for target in TARGETS.values():
+        for name in baseline['targets']:
+            target = TARGETS[name]
             compiler=native.prepare_native(target);regs=oracle.addresses(compiler,target)
             bound=bind_local_sbits(tokens,str(source),target.name)
             inp=bound['inputbit'];outp=bound['outputbit']

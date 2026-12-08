@@ -1,7 +1,7 @@
 {
   "status": "passed",
   "hardwareTested": false,
-  "cliEnabled": false,
+  "cliEnabled": true,
   "target": {
     "name": "STM32F407VG",
     "cpu": "cortex-m4",
@@ -11,10 +11,13 @@
     "ram_base": 536870912,
     "ram_bytes": 131072,
     "irqs": 82,
-    "ram_region": "SRAM1 + SRAM2",
+    "ram_region": "SRAM1 + SRAM2; CCM excluded",
     "flash_base": 134217728,
     "fpu": "SOFT",
     "hardware_fpu": "FPV4_S16",
+    "reserved_irqs": [
+      79
+    ],
     "peripheralSupport": "not implied",
     "hardwareTested": false
   },
@@ -33,7 +36,7 @@
   "native": {
     "STM32F407VG": {
       "binSha256": "fc1e4951fa295d85c26a471c35098b64f6dc14eb8ba421f0fd68d7898e036066",
-      "listingSha256": "58215193bb9423b63695112dcd78907c4c43c429c65e54f8b634287d1f0e7bfb",
+      "listingSha256": "2a080ed82181b1dea93177f6a366e2d9e8873f958cb930ef94bc03bee7c9a5a0",
       "inputs": {
         "mPARM.exe": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
         "Defs\\STM32F407VG.mlk": "9f6ec5f0e002657a788e893f3f988a9d3de78bfd913ed17f9bd0e967d940fcf1",
@@ -42,7 +45,7 @@
         "Uses\\ST M4\\__Lib_MathDouble.emcl": "037a11d7ccb450eadca79beca77b1b4b9cf8899a88d160a9d6722ec368142619",
         "Uses\\ST M4\\__Lib_Delays.emcl": "9b091a96c45b0a8f77e8fbb9bcf41727f6cf4798d30c416701a419d6dca9a5cb",
         "Uses\\ST M4\\__Lib_System_4XX.emcl": "7ec3c160a1c57dc3dd136eeb1b12e11080def7b0af985ed2ac433a96d4556b22",
-        "Uses\\ST M4\\__Lib_GPIO_32F4xx_Defs.emcl": "b0ff6ad06cef8325519d178e5c508a352e8b0f558d30de4a7232daba7f75f6ba",
+        "Uses\\ST M4\\__Lib_GPIO_32F4xx_Defs.emcl": "3449ca9c6f4791e8d2a4c2b47b9113e21b8e696e7eb970f4a23dcb0fddb84c16",
         "Uses\\ST M4\\__Lib_GPIO_32F4xx.emcl": "1a62f98cbe84d1f5f3772263f4dccb580b7c933dacc5595de1ee53a87b2a993f",
         "Uses\\ST M4\\__Lib_Conversions.emcl": "0aa2dd63016b128bd9ef2ec673e926cbe2cd29477a6b6a372a53e996af5d1e53"
       },
@@ -54,7 +57,7 @@
     },
     "STM32F405RG": {
       "binSha256": "fc1e4951fa295d85c26a471c35098b64f6dc14eb8ba421f0fd68d7898e036066",
-      "listingSha256": "d1eccc9382fd483963c2dc9bb23feb7e05554f2b21773b6b6dfe354f30bcffe0",
+      "listingSha256": "0291bf6a70e9c0ba64390da01f8ca9d58f48ff983760510eb5e38f4d3d4ac4d0",
       "inputs": {
         "mPARM.exe": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
         "Defs\\STM32F405RG.mlk": "214dcfc31330792083a44df5e4ca3d64dce3cb2a29b99c4bc770a7df6c621261",
@@ -63,7 +66,7 @@
         "Uses\\ST M4\\__Lib_MathDouble.emcl": "037a11d7ccb450eadca79beca77b1b4b9cf8899a88d160a9d6722ec368142619",
         "Uses\\ST M4\\__Lib_Delays.emcl": "a61e7816fb39e67bc3f6c5824df5f77927d4af67a80b471821967f47ae902800",
         "Uses\\ST M4\\__Lib_System_4XX.emcl": "7ec3c160a1c57dc3dd136eeb1b12e11080def7b0af985ed2ac433a96d4556b22",
-        "Uses\\ST M4\\__Lib_GPIO_32F4xx_Defs.emcl": "787c2479a43441c0834599d20b762b5f274076a6d73b5c71dc006b659627b5ba",
+        "Uses\\ST M4\\__Lib_GPIO_32F4xx_Defs.emcl": "f85db5213c60d68219da02456fecdf0271b7f173591792ca006b024b0c89f903",
         "Uses\\ST M4\\__Lib_GPIO_32F4xx.emcl": "1a62f98cbe84d1f5f3772263f4dccb580b7c933dacc5595de1ee53a87b2a993f",
         "Uses\\ST M4\\__Lib_Conversions.emcl": "0aa2dd63016b128bd9ef2ec673e926cbe2cd29477a6b6a372a53e996af5d1e53"
       },
@@ -76,8 +79,8 @@
   },
   "armPascal": {
     "auto-debug": {
-      "binSha256": "896d99ff10b72ce8d0da9b99ffbaec605f4cfc8830df20b4977d72089298dfe9",
-      "disasmSha256": "f22c76dbb313a052bd291b45879d2684beae81b3f13d3fb2110ff7930efbee1c",
+      "binSha256": "a291bda9c51a76d2800bedc19ab42937679c110e6715c9a1564f2492acf077b1",
+      "disasmSha256": "3d364d8884689e8db7088a6f7351a97aa178b38b5ec5a71c720e0adc29b17f4e",
       "values": [
         27,
         6,
@@ -92,11 +95,19 @@
         "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
         "observedStackBytes": 540,
         "cpuModel": "cortex-m4"
-      }
+      },
+      "predefinedFlags": [
+        "arm",
+        "arm_m4",
+        "stm32",
+        "stm32f407vg",
+        "stm32f4xx"
+      ],
+      "reservedIrq79": 0
     },
     "auto-release": {
-      "binSha256": "3ed76859dac353daae999ddb15339f9b0cb8c209a435a0e53637b25559ba2866",
-      "disasmSha256": "5e7f99b4ca8a795a0b55970a344d4dd1b96374f1c345300bb75d070bff2bcecc",
+      "binSha256": "b954c7b36b3097031f7461d33f20fea9900a320214d86c5132490443fd142081",
+      "disasmSha256": "d91ee7e70e5eaa62e12cfcd9ebb5e8f4f46b46a14dc6044a84532b70f315cf72",
       "values": [
         27,
         6,
@@ -111,11 +122,19 @@
         "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
         "observedStackBytes": 496,
         "cpuModel": "cortex-m4"
-      }
+      },
+      "predefinedFlags": [
+        "arm",
+        "arm_m4",
+        "stm32",
+        "stm32f407vg",
+        "stm32f4xx"
+      ],
+      "reservedIrq79": 0
     },
     "soft-debug": {
-      "binSha256": "13ab1a942fb79c86c53c116c9924990f7163c86b9de9703bdcc7dc755eb36b45",
-      "disasmSha256": "341c7f5ebc4718d36e4e012a1d0a707c968e653b8987ac900869f0d8b055a305",
+      "binSha256": "015a3c8654411404eec99f3a17fdcf14727775fede4cd3db08d8c489a34c6508",
+      "disasmSha256": "beb92fe688df09e5d2594aeb9323d8360e8f183e4241f41be1ba9bb4cf6b0247",
       "values": [
         27,
         6,
@@ -130,11 +149,19 @@
         "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
         "observedStackBytes": 540,
         "cpuModel": "cortex-m4"
-      }
+      },
+      "predefinedFlags": [
+        "arm",
+        "arm_m4",
+        "stm32",
+        "stm32f407vg",
+        "stm32f4xx"
+      ],
+      "reservedIrq79": 0
     },
     "soft-release": {
-      "binSha256": "bf40a138b203536c1aeb7ac058146bd60190f21b33c1da03298c91093aa1faa2",
-      "disasmSha256": "7fcb64aa27705193aa651c774b0064803e723b08aad683009ac4662ffc9ccd38",
+      "binSha256": "8ecdf67a852d75cc8e26c3847c71193d7ee71c87612ab683fa3873ad92c830ee",
+      "disasmSha256": "fb22a5eea4ac5dd0990c90c73c8ece3f67b1c087fce8d1ce48d27af7f1e95838",
       "values": [
         27,
         6,
@@ -149,7 +176,16 @@
         "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
         "observedStackBytes": 496,
         "cpuModel": "cortex-m4"
-      }
+      },
+      "predefinedFlags": [
+        "arm",
+        "arm_m4",
+        "stm32",
+        "stm32f407vg",
+        "stm32f4xx"
+      ],
+      "reservedIrq79": 0
     }
-  }
+  },
+  "projectSha256": "d0349d638ca5018b3673d20d723ed415314dbec7a6ca5761b6e8fcc333fa14e8"
 }

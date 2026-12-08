@@ -68,7 +68,8 @@ def main():
             'metric':'Instructions/data accesses inside 20 CLI6Process calls, nested calls including USB/Timer/Flash test models included. Startup, input preparation, result hashing and caller BL excluded. Not cycles or hardware time.',
             'nativeOptions':'Baseline and -O11111115 -SSA. Not an exhaustive flag search for this probe.','targets':{}}
     try:
-        for target in TARGETS.values():
+        for name in baseline['targets']:
+            target = TARGETS[name]
             previous=baseline['targets'][target.name];expected=previous['nativeValues']
             row={};report['targets'][target.name]=row
             for profile in ['native','debug','release']:

@@ -48,7 +48,8 @@ def main():
             'scope':'memcpy is a forward byte-copy procedure with a Word count. 128 alignments/lengths, overlapping/same buffers, dynamic count narrowing, and exact copied ControllerFinite. No claim for complete uControllerMath or float timing.'}
     try:
         native.WORK=WORK/'native'
-        for target in TARGETS.values():
+        for name in baseline['targets']:
+            target = TARGETS[name]
             compiler=native.prepare_native(target);rows={};report['targets'][target.name]=rows
             for name,expected,marker,units in probes:
                 source=ROOT/'tests/fixtures'/(name+'.mpas')

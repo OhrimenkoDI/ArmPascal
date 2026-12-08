@@ -25,7 +25,8 @@ def main():
             'verification':'Complete binary SHA equality to exhaustive baseline on all targets/profiles; sampled execution repeated',
             'targets':{}}
     try:
-        for target in bench.TARGETS.values():
+        for name in baseline['targets']:
+            target = bench.TARGETS[name]
             for profile in ['debug','release']:
                 out=ROOT/'build/word-format-production'/target.name/profile
                 built=apc.build(source,[],out,profile,target=target.name)

@@ -16,6 +16,7 @@ class Target:
     flash_base: int = 0x08000000
     fpu: str = 'SOFT'
     hardware_fpu: str = 'SOFT'
+    reserved_irqs: tuple[int, ...] = ()
 
     @property
     def stack_top(self):
@@ -34,6 +35,8 @@ TARGETS = {t.name:t for t in [
     Target('STM32F401CC','cortex-m4','ARMV7EM','STM32F401XX',0x40000,0x20000000,0x10000,85,'SRAM',hardware_fpu='FPV4_S16'),
     Target('STM32F401RC','cortex-m4','ARMV7EM','STM32F401XX',0x40000,0x20000000,0x10000,85,'SRAM',hardware_fpu='FPV4_S16'),
     Target('STM32F401RE','cortex-m4','ARMV7EM','STM32F401XX',0x80000,0x20000000,0x18000,85,'SRAM',hardware_fpu='FPV4_S16'),
+    Target('STM32F407VG','cortex-m4','ARMV7EM','STM32F407XX',0x100000,0x20000000,0x20000,82,
+           'SRAM1 + SRAM2; CCM excluded',hardware_fpu='FPV4_S16',reserved_irqs=(79,)),
     Target('STM32F767ZI','cortex-m7','ARMV7EM','STM32F767',0x200000,0x20020000,0x60000,110,'SRAM1 + SRAM2; DTCM excluded',hardware_fpu='VFPV3_D16'),
     Target('STM32H743VI','cortex-m7','ARMV7EM','STM32H743',0x200000,0x24000000,0x80000,150,'AXI SRAM; DTCM and D2/D3 excluded',hardware_fpu='VFPV3_D16'),
 ]}

@@ -2,14 +2,15 @@ import struct
 import unittest
 from compat.targets import get_target, TARGETS
 from compat.armbuild import board_sources, validate_image
+from compat.gpio import gpio_profile
 
 
 class TargetTests(unittest.TestCase):
     def test_explicit_target_profiles(self):
-        self.assertEqual(len(TARGETS),6)
+        self.assertEqual(len(TARGETS),7)
         self.assertEqual(get_target('stm32h743vi').ram_base,0x24000000)
         self.assertEqual(get_target('STM32F767ZI').ram_base,0x20020000)
-        for value in ['STM32F407VG','unknown','',None]:
+        for value in ['STM32F405RG','unknown','',None]:
             with self.subTest(value=value),self.assertRaisesRegex(ValueError,'TARGET001'):
                 get_target(value)
 
@@ -21,6 +22,15 @@ class TargetTests(unittest.TestCase):
         self.assertIn('unit STM32H743;',unit)
         self.assertIn('ldr r0, [r0]',unit)
         self.assertNotIn('BoardInit',unit)
+
+    def test_f407_layout_and_reserved_irq(self):
+        target = get_target('stm32f407vg')
+        self.assertEqual((target.flash_bytes, target.ram_bytes, target.stack_top),
+                         (0x100000, 0x20000, 0x20020000))
+        self.assertEqual((target.hardware_fpu, target.reserved_irqs), ('FPV4_S16', (79,)))
+        gpio = gpio_profile(target.name)
+        self.assertEqual(gpio.registers['GPIOC_ODR'], 0x40020814)
+        self.assertEqual(gpio.resolve('GPIOA_IDR', 1), 0x42400204)
 
     def test_image_validation_rejects_bad_stack_vectors_and_ram(self):
         for target in TARGETS.values():

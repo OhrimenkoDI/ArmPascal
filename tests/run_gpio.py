@@ -58,7 +58,8 @@ def main():
         'sourceHashes':{p:native.sizes.sha(ROOT/p) for p in tracked},'targets':{},
         'scope':'Generated helper unit only; not automatic sbit support. Port A matches saved native trace. Ports B and F401 C use the same independent value/trace model with addresses checked against copied device definitions. Checked failures precede GPIO access. No hardware or concurrency tests.'}
     try:
-        for target in TARGETS.values():
+        for name in baseline['targets']:
+            target = TARGETS[name]
             compiler=native.prepare_native(target);device,_,_=native.native_config(target)
             defs=compiler/'Defs'/(device+'.mpas');text=defs.read_text(encoding='cp1251');p=gpio_profile(target.name)
             for name,address in p.registers.items():

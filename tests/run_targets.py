@@ -1,4 +1,5 @@
 """Cross-core regression: compiler/RTL, exact memory layout, types, strings, OOP and MMIO."""
+import argparse
 import json
 from pathlib import Path
 import sys
@@ -14,6 +15,9 @@ from emulator_version import engine_info
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--report', type=Path, default=ROOT/'reports/target-tests.json')
+    args = parser.parse_args()
     backend=apc.backend()
     type_expected=json.loads((ROOT/'reports/type-tests.json').read_text())['profiles']['release']['values']
     length_expected=json.loads((ROOT/'reports/length-oracle.json').read_text())['programs']['StringLengthProbe']['values']
@@ -80,8 +84,8 @@ def main():
     except Exception as exc:
         report['status']='failed';report['error']=str(exc);raise
     finally:
-        (ROOT/'reports/target-tests.json').write_text(json.dumps(report,indent=2)+'\n')
-    print('All six targets passed Debug/Release core execution')
+        args.report.write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
+    print(f'All {len(TARGETS)} targets passed Debug/Release core execution')
 
 
 if __name__=='__main__':main()

@@ -49,6 +49,10 @@ def board_sources(target, *, fixed_dtcm_record=False, fixed_uart2_rx=False):
   dsb
   isb
 '''
+    irq_table = f'  .rept {target.irqs}\n  .word Default_Handler\n  .endr\n'
+    if target.reserved_irqs:
+        irq_table = ''.join('  .word 0\n' if i in target.reserved_irqs else '  .word Default_Handler\n'
+                            for i in range(target.irqs))
     startup = f'''.syntax unified
 .cpu {target.cpu}
 .thumb
@@ -60,10 +64,7 @@ g_vectors:
   .word Default_Handler, Default_Handler, Default_Handler, Default_Handler, Default_Handler
   .word 0, 0, 0, 0
   .word Default_Handler, Default_Handler, 0, Default_Handler, Default_Handler
-  .rept {target.irqs}
-  .word Default_Handler
-  .endr
-.section .text.startup,"ax",%progbits
+{irq_table}.section .text.startup,"ax",%progbits
 .global _START
 .type _START,%function
 .thumb_func
@@ -140,6 +141,8 @@ def validate_image(target, data, symbols):
     vectors = struct.unpack('<'+str(16+target.irqs)+'I', data[:target.vector_bytes])
     if vectors[0] != target.stack_top or vectors[1] != (symbols['_START']|1):
         raise ValueError('TARGET002: Incorrect stack or reset vector')
+    if any(vectors[16+index] != 0 for index in target.reserved_irqs):
+        raise ValueError('TARGET002: Reserved IRQ vectors must be zero')
     if symbols.get('g_vectors') != target.flash_base:
         raise ValueError('TARGET002: Vector table is not at Flash origin')
     if any(v and (not v&1 or not target.flash_base <= v-1 < target.flash_base+len(data)) for v in vectors[1:]):
