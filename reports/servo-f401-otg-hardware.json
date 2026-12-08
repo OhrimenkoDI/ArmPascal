@@ -1,0 +1,99 @@
+{
+  "status": "passed",
+  "probeSerial": "37FF71064E573436A69C1B43",
+  "identity": {
+    "deviceIdRegister": 91171,
+    "flashKiB": 256,
+    "package": "not determined"
+  },
+  "imageBytes": 25229,
+  "imageSha256": "d1bd5a77f947b5db1272f249bfe1d82f4775b37538515eb8617f9ad9ffbf04d1",
+  "stockBackupSha256": "5ecf4af7bfaf3eee682daf67493eee814a537c33a8f409d5c0b9dbb89cc15f9d",
+  "eepromBeforeSha256": "e50ec90f7874fb2f255a995df251f045a616adddc3801502006af021c05de272",
+  "programReads": [
+    {
+      "file": "program-prefix-1.bin",
+      "sha256": "d1bd5a77f947b5db1272f249bfe1d82f4775b37538515eb8617f9ad9ffbf04d1",
+      "bytes": 25229,
+      "matchesExpected": true
+    },
+    {
+      "file": "program-prefix-2.bin",
+      "sha256": "d1bd5a77f947b5db1272f249bfe1d82f4775b37538515eb8617f9ad9ffbf04d1",
+      "bytes": 25229,
+      "matchesExpected": true
+    }
+  ],
+  "eepromBeforeReads": [
+    {
+      "file": "eeprom-before-1.bin",
+      "sha256": "e50ec90f7874fb2f255a995df251f045a616adddc3801502006af021c05de272",
+      "bytes": 131072
+    },
+    {
+      "file": "eeprom-before-2.bin",
+      "sha256": "e50ec90f7874fb2f255a995df251f045a616adddc3801502006af021c05de272",
+      "bytes": 131072
+    }
+  ],
+  "usb": {
+    "port": "COM20",
+    "hwid": "USB VID:PID=2DBC:0402 SER= LOCATION=1-9",
+    "replies": {
+      "help": "servo 1000..2000 | servo get | servo off",
+      "servo get": "SERVO CH1=1150 us"
+    }
+  },
+  "usbBeforeDiagnostics": {
+    "port": "COM20",
+    "hwid": "USB VID:PID=2DBC:0402 SER= LOCATION=1-9",
+    "replies": {
+      "help": "servo 1000..2000 | servo get | servo off",
+      "servo get": "SERVO CH1=1150 us"
+    }
+  },
+  "registers": {
+    "RCC_CR": 50545283,
+    "RCC_PLLCFGR": 658592793,
+    "RCC_CFGR": 4106,
+    "GINTSTS": 75533352,
+    "GINTMSK": 798736,
+    "DCFG": 3,
+    "DCTL": 0,
+    "DSTS": 400902,
+    "DAINT": 0,
+    "DIEPCTL0": 32768,
+    "DIEPINT0": 8400,
+    "DIEPTSIZ0": 0,
+    "DOEPCTL0": 163840,
+    "DOEPINT0": 8208,
+    "DOEPTSIZ0": 1611137048,
+    "CFSR": 0,
+    "HFSR": 0,
+    "COREREADY": 4294967295,
+    "SETUPWAITING": 0,
+    "CONTROLONWIRE": 0,
+    "USBFSRESETS": 2,
+    "USBFSENUMERATIONS": 2,
+    "USBFSSETUPS": 65,
+    "USBFSRXFAULTS": 0,
+    "USBFSLASTREQUEST": 8737
+  },
+  "logs": "build/servo-f401-otg/hardware/20261208T175144Z/attempt-2",
+  "openocdLive": {
+    "dcfg": 3,
+    "dsts": 410118,
+    "cfsr": 0,
+    "hfsr": 0,
+    "readWhilePortOpen": true,
+    "help": "servo 1000..2000 | servo get | servo off",
+    "servoGet": "SERVO CH1=1150 us",
+    "eepromSha256": "f08ac5f247d521f6df1626798e31a8462d41cfea3c1b5283ac82cf8371fe94e3",
+    "matchingEepromReads": 2,
+    "stockRecordsIntact": true,
+    "appendedSlots": [
+      6,
+      7
+    ]
+  }
+}

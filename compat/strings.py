@@ -357,7 +357,10 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
         if i in declarations or tokens[i].kind != 'id': continue
         if key in field_names and i and keys[i-1]=='.':
             fail(i, 'String field access requires a directly declared record variable or var parameter')
-        if key in imported_names:
+        # Flat project names include unrelated routine parameters. Qualified
+        # imports are checked by StringProject, and string fields above.
+        qualified = i and keys[i-1] == '.' and project_storage is not None
+        if key in imported_names and not qualified:
             fail(i, 'Imported string variables must be accessed through a supported var string routine')
         if key not in variables or i in used: continue
         before = keys[i-1] if i else ''

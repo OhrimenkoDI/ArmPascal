@@ -1,0 +1,301 @@
+unit ArmUSBF401Core;
+
+{ STM32F401 OTG FS, embedded PHY at 48 MHz, 84 MHz HCLK, device-only
+  polling. The owner serializes all endpoint control and FIFO accesses. }
+const
+  USB_FS_RESET = $1000;
+  USB_FS_ENUM_DONE = $2000;
+  USB_FS_EP_COMPLETE = 1;
+  USB_FS_EP_SETUP = 8;
+
+type TUSBF401Payload = array[0..63] of byte;
+
+function USBF401Start : boolean;
+procedure USBF401Disconnect;
+function USBF401CoreEvents : dword;
+function USBF401BusReset : boolean;
+procedure USBF401Enumerated;
+procedure USBF401SetAddress(Value : byte);
+procedure USBF401ConfigureBulk(Enabled : boolean);
+procedure USBF401SetupReady;
+procedure USBF401ArmOUT(Endpoint : byte);
+procedure USBF401StallControl;
+function USBF401CancelControlIN : boolean;
+function USBF401TakeOUT(Endpoint : byte) : dword;
+function USBF401TakeIN(Endpoint : byte) : boolean;
+function USBF401WriteIN(Endpoint, Count : byte; var Payload : TUSBF401Payload) : boolean;
+
+implementation
+
+const
+  EP_ENABLE = $80000000;
+  EP_DISABLE = $40000000;
+  EP_DATA0 = $10000000;
+  EP_SET_NAK = $08000000;
+  EP_CLEAR_NAK = $04000000;
+  EP_STALL = $00200000;
+  EP_ACTIVE = $8000;
+  EP_ONE_PACKET = $80000;
+  EP_SETUP_COUNT = $60000000;
+  EP_OUT_EVENTS = USB_FS_EP_COMPLETE or USB_FS_EP_SETUP;
+  SOFT_DISCONNECT = 2;
+
+var
+  PortMode : dword; absolute $40020000; volatile; sfr;
+  PortType : dword; absolute $40020004; volatile; sfr;
+  PortSpeed : dword; absolute $40020008; volatile; sfr;
+  PortPull : dword; absolute $4002000C; volatile; sfr;
+  PortAFHigh : dword; absolute $40020024; volatile; sfr;
+  ClockAHB1 : dword; absolute $40023830; volatile; sfr;
+  ClockAHB2 : dword; absolute $40023834; volatile; sfr;
+  ClockResetAHB2 : dword; absolute $40023814; volatile; sfr;
+
+  FS_AHB : dword; absolute $50000008; volatile; sfr;
+  FS_USB : dword; absolute $5000000C; volatile; sfr;
+  FS_Reset : dword; absolute $50000010; volatile; sfr;
+  FS_Events : dword; absolute $50000014; volatile; sfr;
+  FS_Mask : dword; absolute $50000018; volatile; sfr;
+  FS_RxSize : dword; absolute $50000024; volatile; sfr;
+  FS_TxSize0 : dword; absolute $50000028; volatile; sfr;
+  FS_General : dword; absolute $50000038; volatile; sfr;
+  FS_TxSize1 : dword; absolute $50000104; volatile; sfr;
+  FS_TxSize2 : dword; absolute $50000108; volatile; sfr;
+
+  FS_Config : dword; absolute $50000800; volatile; sfr;
+  FS_Control : dword; absolute $50000804; volatile; sfr;
+  FS_InMask : dword; absolute $50000810; volatile; sfr;
+  FS_OutMask : dword; absolute $50000814; volatile; sfr;
+  FS_AllMask : dword; absolute $5000081C; volatile; sfr;
+  FS_TxEmptyMask : dword; absolute $50000834; volatile; sfr;
+  FS_In0 : dword; absolute $50000900; volatile; sfr;
+  FS_InEvents0 : dword; absolute $50000908; volatile; sfr;
+  FS_InSize0 : dword; absolute $50000910; volatile; sfr;
+  FS_InSpace0 : dword; absolute $50000918; volatile; sfr;
+  FS_In1 : dword; absolute $50000920; volatile; sfr;
+  FS_InEvents1 : dword; absolute $50000928; volatile; sfr;
+  FS_InSize1 : dword; absolute $50000930; volatile; sfr;
+  FS_InSpace1 : dword; absolute $50000938; volatile; sfr;
+  FS_In2 : dword; absolute $50000940; volatile; sfr;
+  FS_InEvents2 : dword; absolute $50000948; volatile; sfr;
+  FS_Out0 : dword; absolute $50000B00; volatile; sfr;
+  FS_OutEvents0 : dword; absolute $50000B08; volatile; sfr;
+  FS_OutSize0 : dword; absolute $50000B10; volatile; sfr;
+  FS_Out1 : dword; absolute $50000B20; volatile; sfr;
+  FS_OutEvents1 : dword; absolute $50000B28; volatile; sfr;
+  FS_OutSize1 : dword; absolute $50000B30; volatile; sfr;
+  FS_PowerClock : dword; absolute $50000E00; volatile; sfr;
+  FS_Fifo0 : dword; absolute $50001000; volatile; sfr;
+  FS_Fifo1 : dword; absolute $50002000; volatile; sfr;
+
+procedure FlushDelay;
+begin
+  { Three PHY clocks after a flush. One millisecond also covers the guard. }
+  Delay_1ms();
+end;
+
+function WaitReset(Mask, Value : dword) : boolean;
+var Tries : dword;
+begin
+  result := false;
+  Tries := 100000;
+  while Tries <> 0 do begin
+    if (FS_Reset and Mask) = Value then begin result := true; exit; end;
+    dec(Tries);
+  end;
+end;
+
+function Flush(Command : dword) : boolean;
+begin
+  result := false;
+  if not WaitReset($80000000, $80000000) then exit;
+  FS_Reset := Command;
+  if not WaitReset(Command and $30, 0) then exit;
+  FlushDelay();
+  result := true;
+end;
+
+procedure USBF401Disconnect;
+begin
+  FS_Control := FS_Control or SOFT_DISCONNECT;
+end;
+
+function USBF401Start : boolean;
+begin
+  result := false;
+  ClockAHB1 := ClockAHB1 or 1;
+  ClockAHB2 := ClockAHB2 or $80;
+  asm DSB end;
+  PortType := PortType and not dword($1800);
+  PortSpeed := (PortSpeed and not dword($03C00000)) or $03C00000;
+  PortPull := PortPull and not dword($03C00000);
+  PortAFHigh := (PortAFHigh and not dword($000FF000)) or $000AA000;
+  PortMode := (PortMode and not dword($03C00000)) or $02800000;
+  ClockResetAHB2 := ClockResetAHB2 or $80;
+  asm DSB end;
+  ClockResetAHB2 := ClockResetAHB2 and not dword($80);
+  asm DSB end;
+  USBF401Disconnect();
+  FS_AHB := 0;
+  FS_Mask := 0;
+  FS_USB := $40;
+  if not WaitReset($80000000, $80000000) then exit;
+  FS_Reset := 1;
+  if not WaitReset(1, 0) then exit;
+  FS_USB := $40001440;
+  Delay_ms(30);
+  if (FS_Events and 1) <> 0 then exit;
+  FS_PowerClock := 0;
+  FS_General := $00210000;
+  FS_Config := 3;
+  FS_RxSize := 128;
+  FS_TxSize0 := (32 shl 16) or 128;
+  FS_TxSize1 := (64 shl 16) or 160;
+  FS_TxSize2 := (16 shl 16) or 224;
+  if not Flush($420) or not Flush($10) then exit;
+  FS_InMask := 0;
+  FS_OutMask := 0;
+  FS_AllMask := 0;
+  FS_TxEmptyMask := 0;
+  FS_Events := $FFFFFFFF;
+  FS_Mask := USB_FS_RESET or USB_FS_ENUM_DONE or $000C0010;
+  FS_Control := FS_Control and not dword(SOFT_DISCONNECT);
+  result := true;
+end;
+
+function USBF401CoreEvents : dword;
+begin result := FS_Events; end;
+
+procedure USBF401SetAddress(Value : byte);
+begin FS_Config := (FS_Config and not dword($7F0)) or (dword(Value and $7F) shl 4); end;
+
+procedure USBF401SetupReady;
+begin
+  FS_OutSize0 := EP_SETUP_COUNT or EP_ONE_PACKET or 24;
+end;
+
+procedure USBF401ConfigureBulk(Enabled : boolean);
+begin
+  FS_AllMask := $00010001;
+  if (FS_In1 and EP_ENABLE) <> 0 then FS_In1 := FS_In1 or EP_DISABLE or EP_SET_NAK;
+  if (FS_Out1 and EP_ENABLE) <> 0 then FS_Out1 := FS_Out1 or EP_DISABLE or EP_SET_NAK;
+  if (FS_In2 and EP_ENABLE) <> 0 then FS_In2 := FS_In2 or EP_DISABLE or EP_SET_NAK;
+  FS_InEvents1 := $FFFF;
+  FS_InEvents2 := $FFFF;
+  FS_OutEvents1 := $FFFF;
+  if Enabled then begin
+    FS_In1 := EP_ACTIVE or EP_DATA0 or $00480040;
+    FS_Out1 := EP_ACTIVE or EP_DATA0 or $00080040;
+    FS_In2 := EP_ACTIVE or EP_DATA0 or $008C0008;
+    FS_AllMask := $00030007;
+  end;
+end;
+
+function USBF401BusReset : boolean;
+begin
+  result := false;
+  FS_Control := FS_Control and not dword(1);
+  if not Flush($420) then exit;
+  USBF401ConfigureBulk(false);
+  FS_In0 := EP_SET_NAK;
+  FS_Out0 := EP_SET_NAK;
+  FS_InEvents0 := $FFFF;
+  FS_OutEvents0 := $FFFF;
+  FS_InMask := USB_FS_EP_COMPLETE;
+  FS_OutMask := EP_OUT_EVENTS;
+  USBF401SetAddress(0);
+  USBF401SetupReady();
+  FS_Events := USB_FS_RESET;
+  result := true;
+end;
+
+procedure USBF401Enumerated;
+begin
+  FS_In0 := FS_In0 and not dword(3);
+  FS_Control := FS_Control or $100;
+  FS_Events := USB_FS_ENUM_DONE;
+end;
+
+procedure USBF401ArmOUT(Endpoint : byte);
+begin
+  if Endpoint = 0 then begin
+    FS_OutSize0 := EP_SETUP_COUNT or EP_ONE_PACKET or 64;
+    FS_Out0 := (FS_Out0 and not dword(EP_STALL)) or EP_ENABLE or EP_CLEAR_NAK;
+  end else if Endpoint = 1 then begin
+    FS_OutSize1 := EP_ONE_PACKET or 64;
+    FS_Out1 := FS_Out1 or EP_ENABLE or EP_CLEAR_NAK;
+  end;
+end;
+
+procedure USBF401StallControl;
+begin
+  FS_In0 := FS_In0 or EP_STALL;
+  FS_Out0 := FS_Out0 or EP_STALL;
+  USBF401SetupReady();
+end;
+
+function USBF401CancelControlIN : boolean;
+begin
+  FS_In0 := EP_SET_NAK;
+  FS_InEvents0 := $FFFF;
+  FS_In0 := FS_In0 and not dword(EP_STALL);
+  FS_Out0 := FS_Out0 and not dword(EP_STALL);
+  result := Flush($20);
+end;
+
+function USBF401TakeOUT(Endpoint : byte) : dword;
+begin
+  result := 0;
+  if Endpoint = 0 then begin
+    result := FS_OutEvents0 and EP_OUT_EVENTS;
+    if result <> 0 then FS_OutEvents0 := result;
+  end else if Endpoint = 1 then begin
+    result := FS_OutEvents1 and USB_FS_EP_COMPLETE;
+    if result <> 0 then FS_OutEvents1 := result;
+  end;
+end;
+
+function USBF401TakeIN(Endpoint : byte) : boolean;
+begin
+  result := false;
+  if Endpoint = 0 then begin
+    result := (FS_InEvents0 and USB_FS_EP_COMPLETE) <> 0;
+    if result then FS_InEvents0 := USB_FS_EP_COMPLETE;
+  end else if Endpoint = 1 then begin
+    result := (FS_InEvents1 and USB_FS_EP_COMPLETE) <> 0;
+    if result then FS_InEvents1 := USB_FS_EP_COMPLETE;
+  end;
+end;
+
+function USBF401WriteIN(Endpoint, Count : byte; var Payload : TUSBF401Payload) : boolean;
+var PayloadWord : dword;
+    I, ShiftCount, Words : byte;
+begin
+  result := false;
+  if (Endpoint > 1) or (Count > 64) then exit;
+  Words := (Count + 3) shr 2;
+  if Endpoint = 0 then begin
+    if (FS_In0 and EP_ENABLE) <> 0 then exit;
+    if (Words <> 0) and ((FS_InSpace0 and $FFFF) < Words) then exit;
+    FS_InSize0 := EP_ONE_PACKET or Count;
+    FS_In0 := (FS_In0 and not dword(EP_STALL)) or EP_ENABLE or EP_CLEAR_NAK;
+  end else begin
+    if (FS_In1 and EP_ENABLE) <> 0 then exit;
+    if (Words <> 0) and ((FS_InSpace1 and $FFFF) < Words) then exit;
+    FS_InSize1 := EP_ONE_PACKET or Count;
+    FS_In1 := FS_In1 or EP_ENABLE or EP_CLEAR_NAK;
+  end;
+  I := 0;
+  while I < Count do begin
+    PayloadWord := 0;
+    ShiftCount := 0;
+    while (I < Count) and (ShiftCount < 32) do begin
+      PayloadWord := PayloadWord or (dword(Payload[I]) shl ShiftCount);
+      inc(I);
+      inc(ShiftCount, 8);
+    end;
+    if Endpoint = 0 then FS_Fifo0 := PayloadWord else FS_Fifo1 := PayloadWord;
+  end;
+  result := true;
+end;
+
+end.

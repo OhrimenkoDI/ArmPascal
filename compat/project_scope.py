@@ -60,6 +60,8 @@ class SourceScope:
             elif not closing:
                 if key == ';':
                     return i
+                if key == 'const' and self.keys[i-1:i+2] == ['^', 'const', 'char']:
+                    continue
                 if key in SECTIONS | {'implementation', 'begin', 'uses'}:
                     self.fail(i, 'Public declaration requires a semicolon')
         self.fail(start, 'Unterminated public declaration')

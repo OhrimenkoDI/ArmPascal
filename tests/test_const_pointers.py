@@ -3,6 +3,20 @@ from compat.frontend import translate,CompatibilityError
 from compat.string_project import StringProject
 
 class ConstPointerTests(unittest.TestCase):
+    def test_project_scope_accepts_descriptor_pointer_table(self):
+        from compat.project_scope import plan_imports
+        program = 'program P; begin end.'
+        unit = 'unit Descriptors; var Table: array[4] of ^const char; implementation end.'
+        _, _, units = plan_imports([program, unit], ['P.mpas', 'Descriptors.mpas'])
+        self.assertEqual(units, ['Descriptors'])
+
+    def test_record_field_may_match_unrelated_string_parameter(self):
+        source = 'unit U; type T = record Value: word; end; var Setup: T; implementation procedure Check; begin Setup.Value := 1; end; end.'
+        other = 'unit CLI; implementation procedure Convert(var Value: string[40]); begin end; end.'
+        storage = StringProject([source, other], ['U.mpas', 'CLI.mpas'])
+        code, _ = translate(source, 'U.mpas', project_strings={'value'}, project_string_storage=storage)
+        self.assertIn('Setup.Value := 1', code)
+
     def test_scalars_tables_cast_read_increment(self):
         code,_=translate('program P;const Cap=2;var Ptr,Other:^const char;Table:array[Cap]of ^const char;begin Ptr:=^const char(@Table);Other:=Ptr;Inc(Ptr);Dec(Other);Table[0]:=Ptr;Other:=Table[0];Other^:=Other^;end.')
         self.assertIn('APCConstPointers.TAPCConstCharPointer',code)

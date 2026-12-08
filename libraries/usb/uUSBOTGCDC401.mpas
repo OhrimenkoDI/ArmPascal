@@ -1,0 +1,273 @@
+unit uUSBOTGCDC401;
+
+uses USBdsc, ArmUSBEP0, ArmUSBDescriptors, ArmUSBACMDevice, ArmUSBF401Core, ArmUSBF401Rx;
+
+const
+  USBCDC_PACKET_SIZE = 64;
+  USBCDC_RX_SIZE = 128;
+
+procedure USBOTGCDCInit;
+procedure USBOTGCDCProcess;
+function USBOTGCDCAvailable : boolean;
+function USBOTGCDCReadByte : char;
+function USBOTGCDCConfigured : boolean;
+procedure SendBufUSBOTGCDC(P : ^byte; Count : word);
+
+implementation
+
+const TX_SIZE = 256;
+
+var
+  Device : TUSBACMDevice;
+  Catalog : TUSBDescriptorCatalog;
+  SetupBytes : array[0..7] of byte;
+  RxPacket : TUSBF401RxPacket;
+  ControlPayload, BulkPayload : TUSBF401Payload;
+  ControlToken : TUSBEP0Packet;
+  RxQueue : array[0..USBCDC_RX_SIZE-1] of byte;
+  TxQueue : array[0..TX_SIZE-1] of byte;
+  RxHead, RxTail, RxUsed, TxHead, TxTail, TxUsed : word;
+  CoreReady, SetupWaiting, ControlQueued, ControlOnWire, BulkOnWire, BulkZLP : boolean;
+  BulkOutArmed : boolean;
+  USBFSResets, USBFSEnumerations, USBFSSetups, USBFSRxFaults, USBFSDroppedTx : dword;
+  USBFSLastRequest : dword;
+
+function USBOTGCDCConfigured : boolean;
+begin result := CoreReady and (Device.Standard.State.Configuration = 1); end;
+
+procedure ClearQueues;
+begin
+  RxHead := 0; RxTail := 0; RxUsed := 0;
+  TxHead := 0; TxTail := 0; TxUsed := 0;
+  BulkOutArmed := false;
+  BulkOnWire := false;
+  BulkZLP := false;
+end;
+
+procedure USBOTGCDCInit;
+begin
+  USBACMInit(Device);
+  Catalog.Device.Address := dword(@device_dsc);
+  Catalog.Device.Capacity := SizeOf(device_dsc);
+  Catalog.Configuration.Address := dword(@configDescriptor1);
+  Catalog.Configuration.Capacity := SizeOf(configDescriptor1);
+  Catalog.Languages.Address := dword(@strd1);
+  Catalog.Languages.Capacity := SizeOf(strd1);
+  Catalog.Manufacturer.Address := dword(@strd2);
+  Catalog.Manufacturer.Capacity := SizeOf(strd2);
+  Catalog.Product.Address := dword(@strd3);
+  Catalog.Product.Capacity := SizeOf(strd3);
+  Catalog.Serial.Address := dword(@strd4);
+  Catalog.Serial.Capacity := SizeOf(strd4);
+  Catalog.TextLanguage := $409;
+  SetupWaiting := false;
+  ControlQueued := false;
+  ControlOnWire := false;
+  ClearQueues();
+  CoreReady := USBF401Start();
+end;
+
+procedure ResetDevice;
+begin
+  USBACMReset(Device);
+  SetupWaiting := false;
+  ControlQueued := false;
+  ControlOnWire := false;
+  ClearQueues();
+  CoreReady := USBF401BusReset();
+  if not CoreReady then USBF401Disconnect();
+end;
+
+procedure BeginSetup;
+var Changed : boolean;
+begin
+  SetupWaiting := false;
+  if ControlOnWire and not USBF401CancelControlIN() then begin
+    CoreReady := false;
+    USBF401Disconnect();
+    exit;
+  end;
+  ControlQueued := false;
+  ControlOnWire := false;
+  inc(USBFSSetups);
+  USBFSLastRequest := word(SetupBytes[0]) or (word(SetupBytes[1]) shl 8);
+  if not USBACMSetup(Device, Catalog, @SetupBytes[0], 8, 64, 1, 0) then begin
+    USBF401StallControl();
+    exit;
+  end;
+  { The OTG core takes DAD before the status IN packet (RM0368). The
+    USB state machine confirms the address when IN completes. }
+  if Device.Standard.AddressPending <> 0 then
+    USBF401SetAddress(byte(Device.Standard.DeferredAddress));
+  if Device.Standard.ConfigurationPending <> 0 then begin
+    Changed := Device.Standard.PendingConfiguration = 1;
+    USBF401ConfigureBulk(Changed);
+    ClearQueues();
+    if not USBACMCompleteConfiguration(Device, Device.Standard.Transfer.Flow.Generation, true) then begin
+      USBF401StallControl();
+      exit;
+    end;
+  end;
+  if Device.Standard.Transfer.Flow.Phase = USB_EP0_DATA_OUT then USBF401ArmOUT(0);
+end;
+
+procedure AcknowledgeControl;
+var Phase : byte;
+begin
+  if not ControlOnWire then exit;
+  ControlOnWire := false;
+  ControlQueued := false;
+  if not USBACMAckIN(Device, ControlToken) then begin
+    USBF401StallControl();
+    exit;
+  end;
+  Phase := Device.Standard.Transfer.Flow.Phase;
+  if Phase = USB_EP0_STATUS_OUT then USBF401ArmOUT(0)
+  else if Phase = USB_EP0_COMPLETE then USBF401SetupReady();
+end;
+
+procedure FinishStatusOUT(Count : word);
+begin
+  if USBACMStatusOUT(Device, Device.Standard.Transfer.Flow.Generation, Count) then
+    USBF401SetupReady()
+  else
+    USBF401StallControl();
+end;
+
+procedure ReceiveControlOUT;
+var Token : TUSBEP0Packet;
+begin
+  case Device.Standard.Transfer.Flow.Phase of
+    USB_EP0_STATUS_OUT : FinishStatusOUT(RxPacket.Count);
+    USB_EP0_DATA_OUT : begin
+      Token.Generation := Device.Standard.Transfer.Flow.Generation;
+      Token.Kind := USB_EP0_PACKET_OUT;
+      Token.PID := RxPacket.DataPID shr 1;
+      Token.Offset := Device.Standard.Transfer.Flow.Sent;
+      Token.Count := RxPacket.Count;
+      if not USBACMReceiveOUT(Device, Token, @RxPacket.Payload[0], USBCDC_PACKET_SIZE) then
+        USBF401StallControl();
+    end;
+  end;
+end;
+
+procedure ReceiveBulkOUT;
+var I : word;
+begin
+  if not USBOTGCDCConfigured() or (RxPacket.Count > USBCDC_RX_SIZE - RxUsed) then exit;
+  I := 0;
+  while I < RxPacket.Count do begin
+    RxQueue[RxHead] := RxPacket.Payload[I];
+    RxHead := (RxHead + 1) and (USBCDC_RX_SIZE - 1);
+    inc(I);
+  end;
+  RxUsed := RxUsed + RxPacket.Count;
+end;
+
+procedure SendControl;
+begin
+  if ControlOnWire then exit;
+  if not ControlQueued then
+    ControlQueued := USBACMNextIN(Device, @ControlPayload[0], USBCDC_PACKET_SIZE, ControlToken);
+  if ControlQueued then
+    ControlOnWire := USBF401WriteIN(0, byte(ControlToken.Count), ControlPayload);
+end;
+
+procedure SendBulk;
+var Count, I : word;
+begin
+  if BulkOnWire or not USBOTGCDCConfigured() then exit;
+  if (TxUsed = 0) and not BulkZLP then exit;
+  Count := TxUsed;
+  if Count > USBCDC_PACKET_SIZE then Count := USBCDC_PACKET_SIZE;
+  I := 0;
+  while I < Count do begin
+    BulkPayload[I] := TxQueue[(TxTail + I) and (TX_SIZE - 1)];
+    inc(I);
+  end;
+  if not USBF401WriteIN(1, byte(Count), BulkPayload) then exit;
+  BulkOnWire := true;
+  TxTail := (TxTail + Count) and (TX_SIZE - 1);
+  TxUsed := TxUsed - Count;
+  BulkZLP := (Count = USBCDC_PACKET_SIZE) and (TxUsed = 0);
+end;
+
+procedure USBOTGCDCProcess;
+var Events, OutEvents : dword;
+    Kind, I, Budget : byte;
+begin
+  if not CoreReady then exit;
+  Events := USBF401CoreEvents();
+  if (Events and USB_FS_RESET) <> 0 then begin inc(USBFSResets); ResetDevice(); exit; end;
+  if (Events and USB_FS_ENUM_DONE) <> 0 then begin inc(USBFSEnumerations); USBF401Enumerated(); end;
+  if USBF401TakeIN(0) then AcknowledgeControl();
+  if USBF401TakeIN(1) then BulkOnWire := false;
+  Budget := 16;
+  while Budget <> 0 do begin
+    Kind := USBF401PollRx(RxPacket);
+    case Kind of
+      USB_FS_RX_EMPTY : break;
+      USB_FS_RX_FAULT : begin
+        inc(USBFSRxFaults);
+        CoreReady := false;
+        USBF401Disconnect();
+        exit;
+      end;
+      USB_FS_RX_SETUP : begin
+        for I := 0 to 7 do SetupBytes[I] := RxPacket.Payload[I];
+        SetupWaiting := true;
+      end;
+      USB_FS_RX_OUT : begin
+        if not SetupWaiting and (RxPacket.Endpoint = 0) then ReceiveControlOUT();
+        if RxPacket.Endpoint = 1 then ReceiveBulkOUT();
+      end;
+    end;
+    dec(Budget);
+  end;
+  OutEvents := USBF401TakeOUT(0);
+  if (OutEvents and USB_FS_EP_SETUP) <> 0 then begin
+    if SetupWaiting then BeginSetup();
+  end else if (OutEvents and USB_FS_EP_COMPLETE) <> 0 then begin
+    case Device.Standard.Transfer.Flow.Phase of
+      USB_EP0_STATUS_OUT : FinishStatusOUT(0);
+      USB_EP0_DATA_OUT : USBF401ArmOUT(0);
+    end;
+  end;
+  if USBF401TakeOUT(1) <> 0 then BulkOutArmed := false;
+  if CoreReady and USBOTGCDCConfigured() and not BulkOutArmed and
+     (RxUsed <= USBCDC_RX_SIZE - USBCDC_PACKET_SIZE) then begin
+    USBF401ArmOUT(1);
+    BulkOutArmed := true;
+  end;
+  if CoreReady then begin SendControl(); SendBulk(); end;
+end;
+
+function USBOTGCDCAvailable : boolean;
+begin result := RxUsed <> 0; end;
+
+function USBOTGCDCReadByte : char;
+begin
+  result := #0;
+  if RxUsed = 0 then exit;
+  result := char(RxQueue[RxTail]);
+  RxTail := (RxTail + 1) and (USBCDC_RX_SIZE - 1);
+  dec(RxUsed);
+end;
+
+procedure SendBufUSBOTGCDC(P : ^byte; Count : word);
+var I : word;
+begin
+  if (Count = 0) or (P = nil) then exit;
+  if not USBOTGCDCConfigured() or (Count > TX_SIZE - TxUsed) then begin
+    inc(USBFSDroppedTx);
+    exit;
+  end;
+  for I := 1 to Count do begin
+    TxQueue[TxHead] := P^;
+    TxHead := (TxHead + 1) and (TX_SIZE - 1);
+    inc(P);
+  end;
+  TxUsed := TxUsed + Count;
+end;
+
+end.

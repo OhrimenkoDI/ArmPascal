@@ -1,0 +1,38 @@
+{
+  "status": "passed",
+  "images": [
+    {
+      "target": "STM32F401CC",
+      "profile": "debug",
+      "imageSha256": "f49eaacbe913c79b66f14c4d6ba3adee96b2a21dfd5a98e2ecb3ff21ce4e29b6"
+    },
+    {
+      "target": "STM32F401CC",
+      "profile": "release",
+      "imageSha256": "58920bbc581e7dc508683d1f6bb929036d86d1a4552bcf46f71a96fabc98ec94"
+    },
+    {
+      "target": "STM32F401RC",
+      "profile": "debug",
+      "imageSha256": "f49eaacbe913c79b66f14c4d6ba3adee96b2a21dfd5a98e2ecb3ff21ce4e29b6"
+    },
+    {
+      "target": "STM32F401RC",
+      "profile": "release",
+      "imageSha256": "58920bbc581e7dc508683d1f6bb929036d86d1a4552bcf46f71a96fabc98ec94"
+    },
+    {
+      "target": "STM32F401RE",
+      "profile": "debug",
+      "imageSha256": "620031d4603bab8079ca43d54cad42b7b459d2102ba89476e4a173475748e011"
+    },
+    {
+      "target": "STM32F401RE",
+      "profile": "release",
+      "imageSha256": "e6592229a55b60390b80526467cbf7f75d24d9910ebdba5729feb274b3f0d002"
+    }
+  ],
+  "transactionsPerImage": 75,
+  "mmioEventsPerImage": 888,
+  "hardwareAccessed": false
+}
