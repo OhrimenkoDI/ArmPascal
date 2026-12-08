@@ -30,7 +30,7 @@ GOZ_REAL32 = {
 GOZ_TIM3_PWM_SHA256 = '7ee60261665499ec895f0d067c43bdc1065f4edfd48b767d12770062e9d51380'
 GOZ_TELEMETRY_SHA256 = '2054b5bf4c05695bb17280bca721226f16cbc47ce39bdfb3df2864cad4e4e1e6'
 GOZ_WINDOW_ETH_SHA256 = 'b970e9371e4f1deddb83876e46bde060b4b0d2a5f7d24b90792e5426cd456047'
-GOZ_WINDOW_HAL_MOVE_SHA256 = '73e9c2a117cfaf74a231ecead46694e882e5f136546b45c03eea8a463d013588'
+GOZ_WINDOW_HAL_SHA256 = '73e9c2a117cfaf74a231ecead46694e882e5f136546b45c03eea8a463d013588'
 GOZ_WINDOW_MOVE_HEADER = 'Procedure Move(Src,Tgt : ^Byte; Size : DWord );'
 ETH_ADDRESS_SOURCES = (
     GOZ_WINDOW_ETH_SHA256,
@@ -43,7 +43,7 @@ FIX_NAMES = ('crc32-bounds','crc16-word-count','goz-systick-reload','goz-adxl-ha
              'goz-uart-startup','goz-real32','goz-share-pwm-cases','goz-pack-telemetry','goz-share-mode-reply',
              'goz-share-greeting','goz-clear-tim3-buffers','goz-direct-command-bytes',
              'goz-share-timer-mode-setup','goz-share-pwm-scales','goz-window-ether-addresses',
-             'ether-address-copies','goz-window-move','servo-flash-addresses')
+             'ether-address-copies','goz-window-move','goz-window-hal-byte-access','servo-flash-addresses')
 
 
 def fixed_width_edit(source, start, end, lines=()):
@@ -492,6 +492,38 @@ def goz_window_move_edits(source):
     return [fit_fixed_width_edit(source,start,stop,lines)]
 
 
+def goz_window_hal_byte_access_edits(source):
+    """Preserve the native access widths and explicit network byte order."""
+    # The inlined System.SwapEndian can evaluate its argument twice. Stage
+    # the memory value locally before swapping in both build profiles.
+    captured = {
+        'EndianWord': ('var V:', 'Word;', 'begin V:=val;', 'val:=SwapEndian', '(V); end;'),
+        'EndianDWord': ('var V:', 'DWord; begin', 'V:=val;', 'val:=SwapEndian(', 'V);', 'end;'),
+        'GetWord_': ('var V:', 'Word;', 'begin V:=', 'PWord(Src)^;', 'val:=SwapEndian(', 'V);', 'end;'),
+        'GetDWord_': ('var V:', 'DWord;begin V:=', 'PLongWord(Src)^', ';val:=SwapEndian(', 'V);', 'end;'),
+    }
+    routines = {
+        'GetByte': ('val:=Src^;',),
+        'SetByte': ('Src^:=val;',),
+        'SetWord_': ('PWord(Src)^:=', 'SwapEndian(val);'),
+        'GetDWord': ('val:=', 'PLongWord(Src)^;'),
+        'SetDWord': ('PLongWord(Src)^:=', 'val;'),
+        'SetDWord_': ('PLongWord(Src)^', ':=SwapEndian(val)', ';'),
+    }
+    implementation=source.lower().index('implementation')
+    edits=[]
+    for name,lines in {**captured,**routines}.items():
+        routine=re.compile(r'^Procedure '+name+r'\s*\(',re.I|re.M).search(source,implementation)
+        if routine is None:raise ValueError(f'FIX001: HAL procedure {name} was not found')
+        start=source.index('  asm',routine.start())
+        stop=source.index('  end;',start)+len('  end;')
+        if name in captured:
+            start=source.index(' begin',routine.start())
+            stop=source.index(' end;',stop)+len(' end;')
+        edits.append(fit_fixed_width_edit(source,start,stop,lines))
+    return edits
+
+
 def plan_fixes(inputs, source_texts, requested):
     requested = tuple(requested)
     if len(set(requested)) != len(requested):
@@ -722,19 +754,27 @@ def plan_fixes(inputs, source_texts, requested):
         applied.append({'id': fix, 'version': 1, 'source': str(path),
                         'sha256': digest, 'stage': 'before-preprocess',
                         'behavior': 'Copy four-byte IPv4 and four-plus-two-byte MAC addresses in the native order'})
-    if 'goz-window-move' in requested:
+    hal_fixes = (
+        ('goz-window-move',goz_window_move_edits,
+         'Return at zero length and preserve forward word and byte copies for positive lengths'),
+        ('goz-window-hal-byte-access',goz_window_hal_byte_access_edits,
+         'Keep the native byte, halfword and word accesses and explicit big-endian conversions'),
+    )
+    selected_hal_fixes=[item for item in hal_fixes if item[0] in requested]
+    if selected_hal_fixes:
         matches = [(path,source) for path,source in zip(inputs,source_texts)
-                   if hashlib.sha256(path.read_bytes()).hexdigest()==GOZ_WINDOW_HAL_MOVE_SHA256]
+                   if hashlib.sha256(path.read_bytes()).hexdigest()==GOZ_WINDOW_HAL_SHA256]
+        selected_names=', '.join(name for name,_,_ in selected_hal_fixes)
         if len(matches)!=1:
-            raise ValueError('FIX001: goz-window-move requires the unchanged HAL_STM32F7xx source, SHA-256 '
-                             +GOZ_WINDOW_HAL_MOVE_SHA256)
+            raise ValueError(f'FIX001: {selected_names} requires the unchanged HAL_STM32F7xx source, SHA-256 '
+                             +GOZ_WINDOW_HAL_SHA256)
         path,source = matches[0]
         if path.read_bytes().decode('cp1251')!=source:
-            raise ValueError('FIX001: Source changed while planning goz-window-move')
-        edits.setdefault(path,[]).extend(goz_window_move_edits(source))
-        applied.append({'id':'goz-window-move','version':1,'source':str(path),
-                        'sha256':GOZ_WINDOW_HAL_MOVE_SHA256,'stage':'before-preprocess',
-                        'behavior':'Return at zero length and preserve forward word and byte copies for positive lengths'})
+            raise ValueError(f'FIX001: Source changed while planning {selected_names}')
+        for name,edit,behavior in selected_hal_fixes:
+            edits.setdefault(path,[]).extend(edit(source))
+            applied.append({'id':name,'version':1,'source':str(path),'sha256':GOZ_WINDOW_HAL_SHA256,
+                            'stage':'before-preprocess','behavior':behavior})
     if 'servo-flash-addresses' in requested:
         matches = [(path, source) for path, source in zip(inputs, source_texts)
                    if hashlib.sha256(path.read_bytes()).hexdigest() == SERVO_FLASH_SHA256]

@@ -1,0 +1,499 @@
+{
+  "target": "STM32F767ZI",
+  "nativeImageSha256": "8c86c51621dd6968481dc88dccd0e72e3882e563095d056e3862dded187e7570",
+  "sourceFix": {
+    "id": "goz-window-hal-byte-access",
+    "version": 1,
+    "source": "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GOZ-Window\\Ethernet\\HAL_STM32F7xx.mpas",
+    "sha256": "73e9c2a117cfaf74a231ecead46694e882e5f136546b45c03eea8a463d013588",
+    "stage": "before-preprocess",
+    "behavior": "Keep the native byte, halfword and word accesses and explicit big-endian conversions"
+  },
+  "hardwareTested": false,
+  "native": {
+    "GetByte": {
+      "entry": "0x08004E0C",
+      "observations": 32,
+      "unalignedPattern": {
+        "bufferHex": "98",
+        "accesses": [
+          [
+            "read",
+            259,
+            1
+          ],
+          [
+            "write",
+            259,
+            1
+          ]
+        ]
+      }
+    },
+    "SetByte": {
+      "entry": "0x08000C5C",
+      "observations": 16,
+      "unalignedPattern": {
+        "bufferHex": "98",
+        "accesses": [
+          [
+            "write",
+            259,
+            1
+          ]
+        ]
+      }
+    },
+    "GetWord_": {
+      "entry": "0x08004B70",
+      "observations": 32,
+      "unalignedPattern": {
+        "bufferHex": "ba98",
+        "accesses": [
+          [
+            "read",
+            259,
+            2
+          ],
+          [
+            "write",
+            259,
+            2
+          ]
+        ]
+      }
+    },
+    "SetWord_": {
+      "entry": "0x08001AB4",
+      "observations": 16,
+      "unalignedPattern": {
+        "bufferHex": "ba98",
+        "accesses": [
+          [
+            "write",
+            259,
+            2
+          ]
+        ]
+      }
+    },
+    "GetDWord": {
+      "entry": "0x080012D8",
+      "observations": 32,
+      "unalignedPattern": {
+        "bufferHex": "98badcfe",
+        "accesses": [
+          [
+            "read",
+            259,
+            4
+          ],
+          [
+            "write",
+            259,
+            4
+          ]
+        ]
+      }
+    },
+    "SetDWord": {
+      "entry": "0x080010B4",
+      "observations": 16,
+      "unalignedPattern": {
+        "bufferHex": "98badcfe",
+        "accesses": [
+          [
+            "write",
+            259,
+            4
+          ]
+        ]
+      }
+    },
+    "GetDWord_": {
+      "entry": "0x080010FC",
+      "observations": 32,
+      "unalignedPattern": {
+        "bufferHex": "fedcba98",
+        "accesses": [
+          [
+            "read",
+            259,
+            4
+          ],
+          [
+            "write",
+            259,
+            4
+          ]
+        ]
+      }
+    },
+    "SetDWord_": {
+      "entry": "0x080007E0",
+      "observations": 16,
+      "unalignedPattern": {
+        "bufferHex": "fedcba98",
+        "accesses": [
+          [
+            "write",
+            259,
+            4
+          ]
+        ]
+      }
+    }
+  },
+  "profiles": {
+    "debug": {
+      "binSha256": "a147585babbe066bd823bed8e68ca4870413ed9ddf1efe458abe5b2431398a0a",
+      "routines": {
+        "EndianWord": {
+          "entry": "0x08000410",
+          "observations": 16,
+          "unalignedPattern": {
+            "bufferHex": "ba98",
+            "accesses": [
+              [
+                "read",
+                259,
+                2
+              ],
+              [
+                "write",
+                259,
+                2
+              ]
+            ]
+          }
+        },
+        "EndianDWord": {
+          "entry": "0x08000450",
+          "observations": 16,
+          "unalignedPattern": {
+            "bufferHex": "fedcba98",
+            "accesses": [
+              [
+                "read",
+                259,
+                4
+              ],
+              [
+                "write",
+                259,
+                4
+              ]
+            ]
+          }
+        },
+        "GetByte": {
+          "entry": "0x08000498",
+          "observations": 32,
+          "unalignedPattern": {
+            "bufferHex": "98",
+            "accesses": [
+              [
+                "read",
+                259,
+                1
+              ],
+              [
+                "write",
+                259,
+                1
+              ]
+            ]
+          }
+        },
+        "SetByte": {
+          "entry": "0x080004C0",
+          "observations": 16,
+          "unalignedPattern": {
+            "bufferHex": "98",
+            "accesses": [
+              [
+                "write",
+                259,
+                1
+              ]
+            ]
+          }
+        },
+        "GetWord_": {
+          "entry": "0x080004E4",
+          "observations": 32,
+          "unalignedPattern": {
+            "bufferHex": "ba98",
+            "accesses": [
+              [
+                "read",
+                259,
+                2
+              ],
+              [
+                "write",
+                259,
+                2
+              ]
+            ]
+          }
+        },
+        "SetWord_": {
+          "entry": "0x08000528",
+          "observations": 16,
+          "unalignedPattern": {
+            "bufferHex": "ba98",
+            "accesses": [
+              [
+                "write",
+                259,
+                2
+              ]
+            ]
+          }
+        },
+        "GetDWord": {
+          "entry": "0x08000560",
+          "observations": 32,
+          "unalignedPattern": {
+            "bufferHex": "98badcfe",
+            "accesses": [
+              [
+                "read",
+                259,
+                4
+              ],
+              [
+                "write",
+                259,
+                4
+              ]
+            ]
+          }
+        },
+        "SetDWord": {
+          "entry": "0x08000588",
+          "observations": 16,
+          "unalignedPattern": {
+            "bufferHex": "98badcfe",
+            "accesses": [
+              [
+                "write",
+                259,
+                4
+              ]
+            ]
+          }
+        },
+        "GetDWord_": {
+          "entry": "0x080005AC",
+          "observations": 32,
+          "unalignedPattern": {
+            "bufferHex": "fedcba98",
+            "accesses": [
+              [
+                "read",
+                259,
+                4
+              ],
+              [
+                "write",
+                259,
+                4
+              ]
+            ]
+          }
+        },
+        "SetDWord_": {
+          "entry": "0x080005F8",
+          "observations": 16,
+          "unalignedPattern": {
+            "bufferHex": "fedcba98",
+            "accesses": [
+              [
+                "write",
+                259,
+                4
+              ]
+            ]
+          }
+        }
+      }
+    },
+    "release": {
+      "binSha256": "082ef474bfcd63cd3a1462050f131d5f836a2d0b0780c53db4ecfd1428b87a11",
+      "routines": {
+        "EndianWord": {
+          "entry": "0x0800036C",
+          "observations": 16,
+          "unalignedPattern": {
+            "bufferHex": "ba98",
+            "accesses": [
+              [
+                "read",
+                259,
+                2
+              ],
+              [
+                "write",
+                259,
+                2
+              ]
+            ]
+          }
+        },
+        "EndianDWord": {
+          "entry": "0x08000378",
+          "observations": 16,
+          "unalignedPattern": {
+            "bufferHex": "fedcba98",
+            "accesses": [
+              [
+                "read",
+                259,
+                4
+              ],
+              [
+                "write",
+                259,
+                4
+              ]
+            ]
+          }
+        },
+        "GetByte": {
+          "entry": "0x08000390",
+          "observations": 32,
+          "unalignedPattern": {
+            "bufferHex": "98",
+            "accesses": [
+              [
+                "read",
+                259,
+                1
+              ],
+              [
+                "write",
+                259,
+                1
+              ]
+            ]
+          }
+        },
+        "SetByte": {
+          "entry": "0x08000398",
+          "observations": 16,
+          "unalignedPattern": {
+            "bufferHex": "98",
+            "accesses": [
+              [
+                "write",
+                259,
+                1
+              ]
+            ]
+          }
+        },
+        "GetWord_": {
+          "entry": "0x0800039C",
+          "observations": 32,
+          "unalignedPattern": {
+            "bufferHex": "ba98",
+            "accesses": [
+              [
+                "read",
+                259,
+                2
+              ],
+              [
+                "write",
+                259,
+                2
+              ]
+            ]
+          }
+        },
+        "SetWord_": {
+          "entry": "0x080003A8",
+          "observations": 16,
+          "unalignedPattern": {
+            "bufferHex": "ba98",
+            "accesses": [
+              [
+                "write",
+                259,
+                2
+              ]
+            ]
+          }
+        },
+        "GetDWord": {
+          "entry": "0x080003B4",
+          "observations": 32,
+          "unalignedPattern": {
+            "bufferHex": "98badcfe",
+            "accesses": [
+              [
+                "read",
+                259,
+                4
+              ],
+              [
+                "write",
+                259,
+                4
+              ]
+            ]
+          }
+        },
+        "SetDWord": {
+          "entry": "0x080003BC",
+          "observations": 16,
+          "unalignedPattern": {
+            "bufferHex": "98badcfe",
+            "accesses": [
+              [
+                "write",
+                259,
+                4
+              ]
+            ]
+          }
+        },
+        "GetDWord_": {
+          "entry": "0x080003C0",
+          "observations": 32,
+          "unalignedPattern": {
+            "bufferHex": "fedcba98",
+            "accesses": [
+              [
+                "read",
+                259,
+                4
+              ],
+              [
+                "write",
+                259,
+                4
+              ]
+            ]
+          }
+        },
+        "SetDWord_": {
+          "entry": "0x080003D8",
+          "observations": 16,
+          "unalignedPattern": {
+            "bufferHex": "fedcba98",
+            "accesses": [
+              [
+                "write",
+                259,
+                4
+              ]
+            ]
+          }
+        }
+      }
+    }
+  }
+}

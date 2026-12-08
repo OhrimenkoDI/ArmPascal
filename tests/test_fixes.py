@@ -83,3 +83,17 @@ class SourceFixTests(unittest.TestCase):
             changed.write_bytes(WINDOW_HAL.read_bytes()+b' ')
             with self.assertRaisesRegex(ValueError,'FIX001.*goz-window-move'):
                 plan_fixes([changed],[read_source(changed)[0]],['goz-window-move'])
+
+    @unittest.skipUnless(WINDOW_HAL.is_file(),'GOZ-Window snapshot is not installed')
+    def test_hal_access_fix_composes_with_move_without_touching_fill(self):
+        source=read_source(WINDOW_HAL)[0]
+        repaired,remaining,applied=prepare_fixed_sources([WINDOW_HAL],[source],
+            ['goz-window-hal-byte-access','goz-window-move'])
+        self.assertFalse(remaining)
+        self.assertEqual(len(repaired[0]),len(source))
+        self.assertEqual(repaired[0].count('  asm'),source.count('  asm')-11)
+        self.assertEqual({row['id'] for row in applied},{'goz-window-hal-byte-access','goz-window-move'})
+        fill_start=source.index('Procedure FillChar (')
+        move_start=source.index('Procedure Move(Src')
+        self.assertEqual(repaired[0][fill_start:move_start],source[fill_start:move_start])
+        self.assertIn('if Size=0 then Exit;',repaired[0])
