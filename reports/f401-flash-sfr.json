@@ -1,0 +1,92 @@
+{
+  "status": "passed",
+  "images": [
+    {
+      "target": "STM32F401CC",
+      "profile": "debug",
+      "imageSha256": "d1058599f5ec1c31b1c3eb0bf9951341606ab79695a0c91bfc5e89d398e49b3d"
+    },
+    {
+      "target": "STM32F401CC",
+      "profile": "release",
+      "imageSha256": "ad0ad768a201dbe825a8c0071f69c95a699a8889aa392bf4952fbb569597c523"
+    },
+    {
+      "target": "STM32F401RC",
+      "profile": "debug",
+      "imageSha256": "d1058599f5ec1c31b1c3eb0bf9951341606ab79695a0c91bfc5e89d398e49b3d"
+    },
+    {
+      "target": "STM32F401RC",
+      "profile": "release",
+      "imageSha256": "ad0ad768a201dbe825a8c0071f69c95a699a8889aa392bf4952fbb569597c523"
+    },
+    {
+      "target": "STM32F401RE",
+      "profile": "debug",
+      "imageSha256": "4d54e9fb2f1f238b594009dcf631e5f3732b4913d60d16e949da1d6aa48e4d7f"
+    },
+    {
+      "target": "STM32F401RE",
+      "profile": "release",
+      "imageSha256": "e53690e1c8fbb9c7c7ccc4791cfe6e8c666a70d3b627b0099515c0160861b91b"
+    }
+  ],
+  "mmioEvents": [
+    [
+      "read",
+      1073888272,
+      4,
+      2147483648
+    ],
+    [
+      "write",
+      1073888260,
+      4,
+      1164378403
+    ],
+    [
+      "write",
+      1073888260,
+      4,
+      3455027627
+    ],
+    [
+      "read",
+      1073888268,
+      4,
+      65536
+    ],
+    [
+      "read",
+      1073888268,
+      4,
+      65536
+    ],
+    [
+      "read",
+      1073888268,
+      4,
+      0
+    ],
+    [
+      "write",
+      1073888268,
+      4,
+      243
+    ],
+    [
+      "read",
+      1073888272,
+      4,
+      0
+    ],
+    [
+      "write",
+      1073888272,
+      4,
+      2147483648
+    ]
+  ],
+  "hardwareAccessed": false
+}

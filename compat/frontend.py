@@ -275,7 +275,8 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     runtime_uses = 'MikroTypes, MikroCompat, MikroStrings' + (', APCGPIO' if needs_gpio else '') + (', APCRAMBits' if needs_ram_bits else '')
     if needs_serial_bits:runtime_uses += ', APCSerialBits'
     if needs_const_pointers:runtime_uses += ', APCConstPointers'
-    needs_device_memory = any(t.kind == 'id' and t.text.lower() == '__flash_size' for t in sig)
+    from .device_memory import uses_device_memory
+    needs_device_memory = uses_device_memory(sig, target)
     if needs_device_memory:
         runtime_uses += ', APCDeviceMemory'
     runtime_uses += ''.join(', '+lib.unit for lib in library_plan)
