@@ -34,7 +34,7 @@ SERVO_FLASH_SHA256 = '6f77554c7dc4201b0e89bcbba9fa52b88d011ef07389c6bdb38bf03401
 FIX_NAMES = ('crc32-bounds','crc16-word-count','goz-systick-reload','goz-adxl-hardware-i2c',
              'goz-uart-startup','goz-real32','goz-share-pwm-cases','goz-pack-telemetry','goz-share-mode-reply',
              'goz-share-greeting','goz-clear-tim3-buffers','goz-direct-command-bytes',
-             'goz-share-timer-mode-setup','goz-window-ether-addresses',
+             'goz-share-timer-mode-setup','goz-share-pwm-scales','goz-window-ether-addresses',
              'servo-flash-addresses')
 
 
@@ -49,6 +49,23 @@ def fixed_width_edit(source, start, end, lines=()):
     replacement = re.sub(r'[^\r\n]+', pad, source[start:end])
     assert next(lines, None) is None
     return start, end, replacement
+
+
+def fit_fixed_width_edit(source, start, stop, lines):
+    """Fit generated lines into the pinned line and column budgets."""
+    fitted = []
+    remaining = iter(lines)
+    line = next(remaining)
+    for old in re.findall(r'[^\r\n]+', source[start:stop]):
+        if line is None:
+            break
+        if len(line) <= len(old):
+            fitted.append(line)
+            line = next(remaining, None)
+        else:
+            fitted.append('')
+    assert line is None
+    return fixed_width_edit(source, start, stop, fitted)
 
 
 def goz_adxl_edits(source):
@@ -205,20 +222,49 @@ def goz_share_timer_mode_setup_edits(source):
                   '  if Pulse1<>0 then begin', *(f'    {statement};' for statement in start_dma),
                   '  end else begin', f'    {start_timer};', '  end;', 'end;'))
 
-    # Keep offsets and line lengths even where the old case labels leave narrow lines.
-    fitted = []
-    remaining = iter(lines)
-    line = next(remaining)
-    for old in re.findall(r'[^\r\n]+', source[start:stop]):
-        if line is None:
-            break
-        if len(line) <= len(old):
-            fitted.append(line)
-            line = next(remaining, None)
-        else:
-            fitted.append('')
-    assert line is None
-    return [fixed_width_edit(source, start, stop, fitted)]
+    return [fit_fixed_width_edit(source, start, stop, lines)]
+
+
+def goz_share_pwm_scales_edits(source):
+    """Reuse the compare-update path for the verified PWM and OneShot scales."""
+    header = 'Procedure SetPWMTimer(varW1,varW2,varW3,varW4:word);'
+    start = source.index(header)
+    stop = source.index('\r\n\r\n\r\nend.', start)
+    body = source[start:stop]
+    scalars = dict(zip(
+        (*(f'cReg_PWM{rate}' for rate in (50, 100, 200, 300, 400, 500)),
+         'cReg_MultiShot', 'cReg_OneShot42', 'cReg_OneShot125'),
+        [(2000, '3')]*6 + [(300, '7'), (2000, '3.528'), (2000, '10.5')],
+    ))
+    arms = list(re.finditer(r'(?ms)^    (cReg_\w+):begin\r?\n(.*?)^    end;', body))
+    assert [arm[1] for arm in arms] == [*scalars, 'cReg_DShot600']
+    for name in scalars:
+        arm, = (item for item in arms if item[1] == name)
+        limit, factor = scalars[name]
+        expected = [f'ifvarW{i}>{limit}thenTIM3_CCR{i}:=0elseTIM3_CCR{i}:=varW{i}*{factor};'
+                    for i in range(1, 5)]
+        assert [''.join(line.split()) for line in arm[2].splitlines() if line.strip()] == expected
+    dshot = arms[-1][2].split('{', 1)[0].split()
+    assert dshot == [f'gvarW{i}:=varW{i};' for i in range(1, 5)]
+
+    lines = [header, 'var Limit, Factor, Denominator: Word;', 'begin',
+             '  Denominator:=1;', '  case RegRab of',
+             *(f'    cReg_PWM{rate},' for rate in (50, 100, 200, 300, 400)),
+             '    cReg_PWM500:begin Limit:=2000; Factor:=3; end;',
+             '    cReg_MultiShot:begin Limit:=300; Factor:=7; end;',
+             '    cReg_OneShot42:begin',
+             '      Limit:=2000; Factor:=441; Denominator:=125;', '    end;',
+             '    cReg_OneShot125:begin',
+             '      Limit:=2000; Factor:=21; Denominator:=2;', '    end;',
+             '    cReg_DShot150, cReg_DShot300, cReg_DShot600:begin',
+             *(f'      gvarW{i}:=varW{i};' for i in range(1, 5)),
+             '      Exit;', '    end;', '  else Exit;', '  end;']
+    for i in range(1, 5):
+        lines.extend((f'  if varW{i}>Limit then varW{i}:=0 else',
+                      f'    varW{i}:=Word(DWord(varW{i})*Factor div Denominator);',
+                      f'  TIM3_CCR{i}:=varW{i};'))
+    lines.append('end;')
+    return [fit_fixed_width_edit(source, start, stop, lines)]
 
 
 def goz_pack_telemetry_edits(source):
@@ -504,7 +550,7 @@ def plan_fixes(inputs, source_texts, requested):
                         'behavior': 'Initialize USART1 and DMA2 before the first RecBufToBuffer transmission'})
     if 'goz-real32' in requested:
         plan_goz_real32(inputs, source_texts, edits, applied)
-    if 'goz-share-pwm-cases' in requested:
+    if 'goz-share-pwm-cases' in requested and 'goz-share-pwm-scales' not in requested:
         matches = [(path, source) for path, source in zip(inputs, source_texts)
                    if hashlib.sha256(path.read_bytes()).hexdigest() == GOZ_TIM3_PWM_SHA256]
         if len(matches) != 1:
@@ -543,6 +589,20 @@ def plan_fixes(inputs, source_texts, requested):
         applied.append({'id': 'goz-share-timer-mode-setup', 'version': 1, 'source': str(path),
                         'sha256': GOZ_TIM3_PWM_SHA256, 'stage': 'before-preprocess',
                         'behavior': 'Use shared TIM3/DMA writes with exact mode values and preserve their order'})
+    if 'goz-share-pwm-scales' in requested:
+        matches = [(path, source) for path, source in zip(inputs, source_texts)
+                   if hashlib.sha256(path.read_bytes()).hexdigest() == GOZ_TIM3_PWM_SHA256]
+        if len(matches) != 1:
+            raise ValueError('FIX001: goz-share-pwm-scales requires the unchanged GozStend uTim3DMA401 source, '
+                             'SHA-256 ' + GOZ_TIM3_PWM_SHA256)
+        path, source = matches[0]
+        if path.read_bytes().decode('cp1251') != source:
+            raise ValueError('FIX001: Source changed while planning goz-share-pwm-scales')
+        edits.setdefault(path, []).extend(goz_share_pwm_scales_edits(source))
+        applied.append({'id': 'goz-share-pwm-scales', 'version': 1, 'source': str(path),
+                        'sha256': GOZ_TIM3_PWM_SHA256, 'stage': 'before-preprocess',
+                        'supersedes': 'goz-share-pwm-cases',
+                        'behavior': 'Use one compare update with bounded integer scales and preserve DShot commands'})
     if 'goz-pack-telemetry' in requested:
         matches = [(path, source) for path, source in zip(inputs, source_texts)
                    if hashlib.sha256(path.read_bytes()).hexdigest() == GOZ_TELEMETRY_SHA256]
