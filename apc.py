@@ -141,6 +141,16 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
     if any(mapping['requiresRAMBits'] for _, _, mapping in translated):
         from compat.ram_bits import render_ram_bits_unit
         (generated/'APCRAMBits.pas').write_bytes(render_ram_bits_unit(selected.name).encode('ascii'))
+    if any(mapping['requiresDeviceMemory'] for _, _, mapping in translated):
+        device_memory = (
+            'unit APCDeviceMemory;\r\n'
+            '{$mode objfpc}\r\n'
+            'interface\r\n'
+            f'const __FLASH_SIZE = System.LongWord(${selected.flash_bytes:08X});\r\n'
+            'implementation\r\n'
+            'end.\r\n'
+        )
+        (generated/'APCDeviceMemory.pas').write_bytes(device_memory.encode('ascii'))
     for lib in library_plan:
         (generated/(lib.unit+'.pas')).write_bytes(lib.source.read_bytes())
     from compat.rtl import ensure_compact_rtl

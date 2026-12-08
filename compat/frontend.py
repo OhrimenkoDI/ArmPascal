@@ -248,7 +248,7 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     if len(sig) < 3 or sig[0].text.lower() not in ('program', 'unit') or sig[1].kind != 'id' or sig[2].text != ';':
         raise CompatibilityError(path, sig[0] if sig else Token('', '', 0, 0, 1, 1),
                                  'MP012', 'Expected program NAME; or unit NAME;')
-    if sig[1].text.lower() in ('mikrotypes', 'mikrocompat', 'mikrostrings'):
+    if sig[1].text.lower() in ('mikrotypes', 'mikrocompat', 'mikrostrings', 'apcdevicememory'):
         raise CompatibilityError(path, sig[1], 'MP015', 'Module name is reserved for the compatibility runtime')
     for i, t in enumerate(sig):
         if t.kind == 'id' and t.text.lower() in DIRECT_FUNCTIONS:
@@ -275,6 +275,9 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     runtime_uses = 'MikroTypes, MikroCompat, MikroStrings' + (', APCGPIO' if needs_gpio else '') + (', APCRAMBits' if needs_ram_bits else '')
     if needs_serial_bits:runtime_uses += ', APCSerialBits'
     if needs_const_pointers:runtime_uses += ', APCConstPointers'
+    needs_device_memory = any(t.kind == 'id' and t.text.lower() == '__flash_size' for t in sig)
+    if needs_device_memory:
+        runtime_uses += ', APCDeviceMemory'
     runtime_uses += ''.join(', '+lib.unit for lib in library_plan)
     if len(sig) > pos and sig[pos].text.lower() == 'uses':
         insertion += 'uses ' + runtime_uses + ', '
@@ -314,7 +317,8 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     append(source[old:], old, len(source))
     generated = ''.join(result)
     return generated, {'source': str(path), 'unit': sig[1].text, 'kind': sig[0].text.lower(),
-                       'spans': spans, 'original': source, 'generated': generated, 'requiresGPIO': needs_gpio, 'requiresRAMBits': needs_ram_bits, 'requiresSerialBits': needs_serial_bits, 'interrupts': irq_bindings}
+                       'spans': spans, 'original': source, 'generated': generated, 'requiresGPIO': needs_gpio, 'requiresRAMBits': needs_ram_bits, 'requiresSerialBits': needs_serial_bits,
+                       'requiresDeviceMemory': needs_device_memory, 'interrupts': irq_bindings}
 
 
 def original_location(mapping, line, column):
