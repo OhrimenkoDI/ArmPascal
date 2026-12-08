@@ -200,6 +200,8 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     gpio_edits, gpio_starts, needs_gpio, needs_ram_bits, needs_serial_bits = lower_sbits(sig, path, target, project_string_storage, member_starts)
     string_edits.extend(gpio_edits)
     string_edits.extend(irq_edits)
+    from .nop import lower_nop
+    string_edits.extend(lower_nop(sig,path,project_string_storage))
     issues = findings(tokens, literal_starts, alias_starts | gpio_starts | irq_allowed, member_starts | gpio_starts)
     if issues:
         t, code, message = issues[0]

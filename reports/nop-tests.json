@@ -1,0 +1,1074 @@
+{
+  "status": "passed",
+  "createdUtc": "2026-12-08T03:38:33.558497+00:00",
+  "hardwareTested": false,
+  "compilerSha256": "4591e5beb2bdbb278248ebd05bb259ba1a3b297c785a2662e34b9a9902897d3f",
+  "emulator": {
+    "upstreamRevision": "2bf1098e0defd95dd28553e78f853412e0507958",
+    "dllSha256": "b3e874ddf323d5d2caa4945f24909810fdcb881a4399685f2437455e2c222fee",
+    "architectures": [
+      "arm"
+    ],
+    "reason": "Unicorn #2309: memory hooks corrupt Thumb IT state in released 2.1.4",
+    "upstreamArmTests": "passed",
+    "upstreamArmTestCount": 33
+  },
+  "sourceHashes": {
+    "tests/run_nop.py": "c4ae033cd847e961fcd0e85886a5a02524249c1def618269be5f07ed8937d864",
+    "tests/run_record_layout.py": "85342917c218b258c745790fafba04a87f56d8154b9e5b35e3b22b3599b84f49",
+    "tests/run_record_strings.py": "c76ff0a28df7fd245213a128ddea7008b24fa31ddd68cd75c8cc066daf6db55f",
+    "tests/compare_targets.py": "becbd1b43fa3887eb7bbf7e72775582880c478c3d30a01091b7978b97f2e0510",
+    "apc.py": "6aff0872ef18ebb0051ef066dda2d494732752104d32802d63aeab38fafde38d",
+    "compat/__init__.py": "a492ae3881504fdd28321c6c430ff8e7abbf47e0166e5af0d9228c7a025127ad",
+    "compat/armbuild.py": "e81a1151b20644738394c9b9e365ecd57eb8ad2a523ed47584022e192ef0dc0f",
+    "compat/arrays.py": "ee2fd50443dc00d3a6da705d8477a0b4ec34cfbd026f77b782d28f67c25f441e",
+    "compat/ascii.py": "6d89080516a8e67adf01c2b221dd2b0570a74eb8f7306de47c2bc4138ebf1133",
+    "compat/byte_constants.py": "040d32563af73fad6108183c96140ef3faf31ffa61e919381b7f4bf646e0af07",
+    "compat/callback_project.py": "e89d765575f8767c64b4b0b5b7aff960d5dcfc02b9c1ae598a48c3960b6359be",
+    "compat/callbacks.py": "f5131cf49eca8b76a2ef0e7aad60d08e632b9851d08de5879b596c7dce5bf42c",
+    "compat/capacities.py": "714a2e35ec99c2ab6ad80cb868f88192c49628c8fdc26398898d555859057270",
+    "compat/char_calls.py": "4bf106b38b8eae7c47cc5b639992ac60ec6362682360325b91e43f324b60f60e",
+    "compat/characters.py": "894c70b72ce1c7bf106b30430ec60511d385905d1592e60e5dc68fc067f454c5",
+    "compat/chararrays.py": "be30204059495b6801654fd65d960ec3fe19d7db09a0c595772e0984771ceddc",
+    "compat/concat.py": "4289483366b0e67bba359bdea301c799dfc0dc3b38ef861901a734fe2090ef95",
+    "compat/const_pointers.py": "f9ddaa19effbfb12048e198e6d4b956682a1b7142e9f6b9f673aff2094dad988",
+    "compat/corpus.py": "f1c89987fac827f60da6bf6b23c07e01744be6a7b0b133df76e440fe0eff1746",
+    "compat/device_flags.py": "1fb0891b8abdea1219457281eef0b266011628042c96d40b01460f015ff6122e",
+    "compat/fixes.py": "e9dcbedc9bd9b0a7853b963ae71e571a1e2fa2410e19bfcc092ee0240cb01b26",
+    "compat/frontend.py": "faeadf2315c35730c31a295299728e6c96fc70a233936f4de16ea843a1f26023",
+    "compat/gpio.py": "911f59ff4099352b2a0caf5a91bf693f3cd600420e3e59ca7bbcffbf0b566a7a",
+    "compat/includes.py": "e2c711b9b273b71a24e177410259cb1a1a454a601a3619d09f5fbe67c421ddf8",
+    "compat/interrupts.py": "32d9f13eeca1aec1e04bbb28744d606eca57730558189b25851bab38e1f9cebb",
+    "compat/libraries.py": "4a006ad94174c2ae5285598d7ff8c2259bcf6a0b39e6f9933136141feaafe298",
+    "compat/literals.py": "3e4ab4d8c2cc7b9290dbdd3eeff1ac802e5921f363074d33df00ebc1092608fd",
+    "compat/nop.py": "87f1e99768ca149a6df0352c007934f9d48b1b9fb0dd64d2f0ca59e91e48de0c",
+    "compat/packed.py": "caa6ebad7652b6f421968f0ae632513dc34cb10dea2eb5eda2e64cf438c47723",
+    "compat/pointers.py": "c3ac45d0b75b82add4e618ab9cd9f9b75fe4691da382e05ee3ed3f3754557dde",
+    "compat/preprocessor.py": "aa29e23b184daf11f8dd080cd486a1be24993b2a37f37917b19ddb3ce7074e48",
+    "compat/project.py": "ac44085d396565d1418d75fa6c81feee71d05121fac1237922b3b0ad1b5137aa",
+    "compat/ram_bits.py": "6844a37f49f37eff120ac0896b07ea17dff4b2000c8802f9d2352ed9a210fbb0",
+    "compat/ram_scopes.py": "c13b6aa1748d5f77e2b7b26419a60ab228983d5456f47cbfd6ec23bb8da86bb5",
+    "compat/record_constants.py": "8a4baa1a45d72bbe90698e6b80f1376e6a464c0aeeb0f4c1682b0d715cf7be63",
+    "compat/record_members.py": "67fb9ea97b598d64d1c214a71bfb0ee96f02849dc60fc9f8edf8fc40c6521a83",
+    "compat/records.py": "d987c11d556270ef7f3f9a4cf96e1759436d7b99c7056955997f16ddf6390b40",
+    "compat/rtl.py": "4afb3ead3c0a4682f83c1a2e8036f9b569e8313c76a838108c99bb9556f911c7",
+    "compat/sbit_bindings.py": "42f983c877fc8137ce4df73652d850745183e183a6c509f9aaa1e97cf9e9be5e",
+    "compat/sbits.py": "fac6462e9f25eadfffe10a5608c20b491b7b0d73e47e5a37ef306473916b4e2a",
+    "compat/scoped_aliases.py": "43ad07611720184d6c411844d09781f1534989d4fe380590990ad62e32f373b0",
+    "compat/serial_bits.py": "ce7b55c957e685634f3c120ca5ddd39d6580db6b94f62ec9e9aebc8a7e798a56",
+    "compat/string_project.py": "b282da231c43cf87930815fb017f38e367e1c9f04146e4267d5415556ebfee65",
+    "compat/strings.py": "ac8d38b931eb6cbb4a98368bef3009030a1c93bf4e644a49e3e224ab06a48628",
+    "compat/systick.py": "c21a401a739edf5d373b9f50a7589f90594e39687202146887abdc350a8cb2c1",
+    "compat/targets.py": "1deaffac0d0f783c7e2dddf56e5712e5b02d32820483fb74191ca3e60ee70889",
+    "compat/with_scopes.py": "b52dfed9588bf7a96edde4591ca238e638d74316f4025a5157eef9dcd50fd5f8"
+  },
+  "inputHashes": {
+    "build\\nop-tests\\inputs\\NopProbe.mpas": "63eca868454c42bbd1bda9cfa33bdba01e0df515d5e15ff8ecff9d7dcd0b8530",
+    "build\\nop-tests\\inputs\\NopWorker.mpas": "f771c1672907c060a1ece1013977f45685650c9ff64815e81bb824dc932eca21",
+    "build\\nop-tests\\inputs\\NopImportProbe.mpas": "95c736d004abdbbab8d0bc91ba23ced98468de7d695eed872b337fe9777e5a44",
+    "build\\nop-tests\\inputs\\NativeNopProbe.mpas": "df3721e32b979bb497eab7c767b133ff374a5b2e94881b4f14c6bdd1e20bb0be"
+  },
+  "expected": [
+    10,
+    305441741
+  ],
+  "images": [
+    {
+      "target": "STM32G030F6",
+      "probe": "NopProbe",
+      "profile": "debug",
+      "imageSha256": "20ea2ef065ceb437ab3bcb1799931b0ea5b419b0c8a6d85f8baf1f8261684bd7",
+      "flashBytes": 1037,
+      "staticRamBytes": 156,
+      "values": [
+        10,
+        305441741
+      ],
+      "trace": {
+        "executedNops": 10,
+        "pcs": [
+          134217952,
+          134217964,
+          134217988,
+          134217988,
+          134217988,
+          134218026,
+          134218038,
+          134218056,
+          134218056,
+          134217922
+        ],
+        "registersAndFlagsUnchanged": true
+      },
+      "execution": {
+        "executedInstructions": 1147,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 153,
+          "write4": 30,
+          "read4": 31
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 20
+      }
+    },
+    {
+      "target": "STM32G030F6",
+      "probe": "NopProbe",
+      "profile": "release",
+      "imageSha256": "20ea2ef065ceb437ab3bcb1799931b0ea5b419b0c8a6d85f8baf1f8261684bd7",
+      "flashBytes": 1037,
+      "staticRamBytes": 156,
+      "values": [
+        10,
+        305441741
+      ],
+      "trace": {
+        "executedNops": 10,
+        "pcs": [
+          134217952,
+          134217964,
+          134217988,
+          134217988,
+          134217988,
+          134218026,
+          134218038,
+          134218056,
+          134218056,
+          134217922
+        ],
+        "registersAndFlagsUnchanged": true
+      },
+      "execution": {
+        "executedInstructions": 1147,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 153,
+          "write4": 30,
+          "read4": 31
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 20
+      }
+    },
+    {
+      "target": "STM32G030F6",
+      "probe": "NopImportProbe",
+      "profile": "debug",
+      "imageSha256": "b8b4e3bb1980c509527a74a4818c3be420e7bfcbd86e7adbd5daa3f9eee5f88d",
+      "flashBytes": 1045,
+      "staticRamBytes": 164,
+      "values": [
+        10,
+        305441741
+      ],
+      "trace": {
+        "executedNops": 10,
+        "pcs": [
+          134217944,
+          134217956,
+          134217980,
+          134217980,
+          134217980,
+          134218018,
+          134218030,
+          134218048,
+          134218048,
+          134218662
+        ],
+        "registersAndFlagsUnchanged": true
+      },
+      "execution": {
+        "executedInstructions": 1203,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 161,
+          "write4": 30,
+          "read4": 31
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 20
+      }
+    },
+    {
+      "target": "STM32G030F6",
+      "probe": "NopImportProbe",
+      "profile": "release",
+      "imageSha256": "b8b4e3bb1980c509527a74a4818c3be420e7bfcbd86e7adbd5daa3f9eee5f88d",
+      "flashBytes": 1045,
+      "staticRamBytes": 164,
+      "values": [
+        10,
+        305441741
+      ],
+      "trace": {
+        "executedNops": 10,
+        "pcs": [
+          134217944,
+          134217956,
+          134217980,
+          134217980,
+          134217980,
+          134218018,
+          134218030,
+          134218048,
+          134218048,
+          134218662
+        ],
+        "registersAndFlagsUnchanged": true
+      },
+      "execution": {
+        "executedInstructions": 1203,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 161,
+          "write4": 30,
+          "read4": 31
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 20
+      }
+    },
+    {
+      "target": "STM32F401CC",
+      "probe": "NopProbe",
+      "profile": "debug",
+      "imageSha256": "eb724a71b8601919d111a15c7d3f777726048cbf7ef687d382b6865e559ecbdd",
+      "flashBytes": 1145,
+      "staticRamBytes": 152,
+      "values": [
+        10,
+        305441741
+      ],
+      "trace": {
+        "executedNops": 10,
+        "pcs": [
+          134218188,
+          134218200,
+          134218224,
+          134218224,
+          134218224,
+          134218256,
+          134218268,
+          134218288,
+          134218288,
+          134218144
+        ],
+        "registersAndFlagsUnchanged": true
+      },
+      "execution": {
+        "executedInstructions": 1115,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 149,
+          "write4": 33,
+          "read4": 33
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 104
+      }
+    },
+    {
+      "target": "STM32F401CC",
+      "probe": "NopProbe",
+      "profile": "release",
+      "imageSha256": "90bd64557e6fcd779d4a97a799a1c82cb0927adfbf7fb397a55a290a76a2286a",
+      "flashBytes": 957,
+      "staticRamBytes": 140,
+      "values": [
+        10,
+        305441741
+      ],
+      "trace": {
+        "executedNops": 10,
+        "pcs": [
+          134218186,
+          134218196,
+          134218216,
+          134218216,
+          134218216,
+          134218242,
+          134218252,
+          134218268,
+          134218268,
+          134218144
+        ],
+        "registersAndFlagsUnchanged": true
+      },
+      "execution": {
+        "executedInstructions": 1045,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 137,
+          "write4": 33,
+          "read4": 33
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 104
+      }
+    },
+    {
+      "target": "STM32F401CC",
+      "probe": "NopImportProbe",
+      "profile": "debug",
+      "imageSha256": "323725af233b7d171e8b18e3c2d68d5ef19a305608715a4cb50fb89f4c5179ed",
+      "flashBytes": 1153,
+      "staticRamBytes": 160,
+      "values": [
+        10,
+        305441741
+      ],
+      "trace": {
+        "executedNops": 10,
+        "pcs": [
+          134218168,
+          134218180,
+          134218204,
+          134218204,
+          134218204,
+          134218236,
+          134218248,
+          134218268,
+          134218268,
+          134218768
+        ],
+        "registersAndFlagsUnchanged": true
+      },
+      "execution": {
+        "executedInstructions": 1171,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 157,
+          "write4": 33,
+          "read4": 33
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 104
+      }
+    },
+    {
+      "target": "STM32F401CC",
+      "probe": "NopImportProbe",
+      "profile": "release",
+      "imageSha256": "5b1117ece463345a374da971c1a53fb9035d8bd2ba274b16e9b023c1fbee39e1",
+      "flashBytes": 965,
+      "staticRamBytes": 148,
+      "values": [
+        10,
+        305441741
+      ],
+      "trace": {
+        "executedNops": 10,
+        "pcs": [
+          134218166,
+          134218176,
+          134218196,
+          134218196,
+          134218196,
+          134218222,
+          134218232,
+          134218248,
+          134218248,
+          134218584
+        ],
+        "registersAndFlagsUnchanged": true
+      },
+      "execution": {
+        "executedInstructions": 1101,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 145,
+          "write4": 33,
+          "read4": 33
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 104
+      }
+    },
+    {
+      "target": "STM32F401RC",
+      "probe": "NopProbe",
+      "profile": "debug",
+      "imageSha256": "eb724a71b8601919d111a15c7d3f777726048cbf7ef687d382b6865e559ecbdd",
+      "flashBytes": 1145,
+      "staticRamBytes": 152,
+      "values": [
+        10,
+        305441741
+      ],
+      "trace": {
+        "executedNops": 10,
+        "pcs": [
+          134218188,
+          134218200,
+          134218224,
+          134218224,
+          134218224,
+          134218256,
+          134218268,
+          134218288,
+          134218288,
+          134218144
+        ],
+        "registersAndFlagsUnchanged": true
+      },
+      "execution": {
+        "executedInstructions": 1115,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 149,
+          "write4": 33,
+          "read4": 33
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 104
+      }
+    },
+    {
+      "target": "STM32F401RC",
+      "probe": "NopProbe",
+      "profile": "release",
+      "imageSha256": "90bd64557e6fcd779d4a97a799a1c82cb0927adfbf7fb397a55a290a76a2286a",
+      "flashBytes": 957,
+      "staticRamBytes": 140,
+      "values": [
+        10,
+        305441741
+      ],
+      "trace": {
+        "executedNops": 10,
+        "pcs": [
+          134218186,
+          134218196,
+          134218216,
+          134218216,
+          134218216,
+          134218242,
+          134218252,
+          134218268,
+          134218268,
+          134218144
+        ],
+        "registersAndFlagsUnchanged": true
+      },
+      "execution": {
+        "executedInstructions": 1045,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 137,
+          "write4": 33,
+          "read4": 33
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 104
+      }
+    },
+    {
+      "target": "STM32F401RC",
+      "probe": "NopImportProbe",
+      "profile": "debug",
+      "imageSha256": "323725af233b7d171e8b18e3c2d68d5ef19a305608715a4cb50fb89f4c5179ed",
+      "flashBytes": 1153,
+      "staticRamBytes": 160,
+      "values": [
+        10,
+        305441741
+      ],
+      "trace": {
+        "executedNops": 10,
+        "pcs": [
+          134218168,
+          134218180,
+          134218204,
+          134218204,
+          134218204,
+          134218236,
+          134218248,
+          134218268,
+          134218268,
+          134218768
+        ],
+        "registersAndFlagsUnchanged": true
+      },
+      "execution": {
+        "executedInstructions": 1171,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 157,
+          "write4": 33,
+          "read4": 33
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 104
+      }
+    },
+    {
+      "target": "STM32F401RC",
+      "probe": "NopImportProbe",
+      "profile": "release",
+      "imageSha256": "5b1117ece463345a374da971c1a53fb9035d8bd2ba274b16e9b023c1fbee39e1",
+      "flashBytes": 965,
+      "staticRamBytes": 148,
+      "values": [
+        10,
+        305441741
+      ],
+      "trace": {
+        "executedNops": 10,
+        "pcs": [
+          134218166,
+          134218176,
+          134218196,
+          134218196,
+          134218196,
+          134218222,
+          134218232,
+          134218248,
+          134218248,
+          134218584
+        ],
+        "registersAndFlagsUnchanged": true
+      },
+      "execution": {
+        "executedInstructions": 1101,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 145,
+          "write4": 33,
+          "read4": 33
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 104
+      }
+    },
+    {
+      "target": "STM32F401RE",
+      "probe": "NopProbe",
+      "profile": "debug",
+      "imageSha256": "41f82df8c792de3f11a62e57d2b6c97641ad70ec4e37b52f5a68801d47320870",
+      "flashBytes": 1145,
+      "staticRamBytes": 152,
+      "values": [
+        10,
+        305441741
+      ],
+      "trace": {
+        "executedNops": 10,
+        "pcs": [
+          134218188,
+          134218200,
+          134218224,
+          134218224,
+          134218224,
+          134218256,
+          134218268,
+          134218288,
+          134218288,
+          134218144
+        ],
+        "registersAndFlagsUnchanged": true
+      },
+      "execution": {
+        "executedInstructions": 1115,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 149,
+          "write4": 33,
+          "read4": 33
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 104
+      }
+    },
+    {
+      "target": "STM32F401RE",
+      "probe": "NopProbe",
+      "profile": "release",
+      "imageSha256": "cf3e93cae1c21836b8fb4f51c650ad2f8c7a05406d76169a59815dc36499c486",
+      "flashBytes": 957,
+      "staticRamBytes": 140,
+      "values": [
+        10,
+        305441741
+      ],
+      "trace": {
+        "executedNops": 10,
+        "pcs": [
+          134218186,
+          134218196,
+          134218216,
+          134218216,
+          134218216,
+          134218242,
+          134218252,
+          134218268,
+          134218268,
+          134218144
+        ],
+        "registersAndFlagsUnchanged": true
+      },
+      "execution": {
+        "executedInstructions": 1045,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 137,
+          "write4": 33,
+          "read4": 33
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 104
+      }
+    },
+    {
+      "target": "STM32F401RE",
+      "probe": "NopImportProbe",
+      "profile": "debug",
+      "imageSha256": "0fdaf9bf74d77640f4a02159a61f31013945feb2e92202368ef4841176ab5740",
+      "flashBytes": 1153,
+      "staticRamBytes": 160,
+      "values": [
+        10,
+        305441741
+      ],
+      "trace": {
+        "executedNops": 10,
+        "pcs": [
+          134218168,
+          134218180,
+          134218204,
+          134218204,
+          134218204,
+          134218236,
+          134218248,
+          134218268,
+          134218268,
+          134218768
+        ],
+        "registersAndFlagsUnchanged": true
+      },
+      "execution": {
+        "executedInstructions": 1171,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 157,
+          "write4": 33,
+          "read4": 33
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 104
+      }
+    },
+    {
+      "target": "STM32F401RE",
+      "probe": "NopImportProbe",
+      "profile": "release",
+      "imageSha256": "c1df48847db676a08a98f1aab4b310ad46add928eb757daff8a6265a0dc2ede0",
+      "flashBytes": 965,
+      "staticRamBytes": 148,
+      "values": [
+        10,
+        305441741
+      ],
+      "trace": {
+        "executedNops": 10,
+        "pcs": [
+          134218166,
+          134218176,
+          134218196,
+          134218196,
+          134218196,
+          134218222,
+          134218232,
+          134218248,
+          134218248,
+          134218584
+        ],
+        "registersAndFlagsUnchanged": true
+      },
+      "execution": {
+        "executedInstructions": 1101,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 145,
+          "write4": 33,
+          "read4": 33
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 104
+      }
+    },
+    {
+      "target": "STM32F767ZI",
+      "probe": "NopProbe",
+      "profile": "debug",
+      "imageSha256": "9d476638432ec56e72375477c3aaf5ca928d11d6d462e024a844be64dd753853",
+      "flashBytes": 1245,
+      "staticRamBytes": 152,
+      "values": [
+        10,
+        305441741
+      ],
+      "trace": {
+        "executedNops": 10,
+        "pcs": [
+          134218288,
+          134218300,
+          134218324,
+          134218324,
+          134218324,
+          134218356,
+          134218368,
+          134218388,
+          134218388,
+          134218244
+        ],
+        "registersAndFlagsUnchanged": true
+      },
+      "execution": {
+        "executedInstructions": 1115,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 149,
+          "write4": 33,
+          "read4": 33
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 104
+      }
+    },
+    {
+      "target": "STM32F767ZI",
+      "probe": "NopProbe",
+      "profile": "release",
+      "imageSha256": "ac20a0b9795d2677d2c4375ac5e5a5c1fb74ce4fdf04483083efe3c12b60193d",
+      "flashBytes": 1057,
+      "staticRamBytes": 140,
+      "values": [
+        10,
+        305441741
+      ],
+      "trace": {
+        "executedNops": 10,
+        "pcs": [
+          134218286,
+          134218296,
+          134218316,
+          134218316,
+          134218316,
+          134218342,
+          134218352,
+          134218368,
+          134218368,
+          134218244
+        ],
+        "registersAndFlagsUnchanged": true
+      },
+      "execution": {
+        "executedInstructions": 1045,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 137,
+          "write4": 33,
+          "read4": 33
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 104
+      }
+    },
+    {
+      "target": "STM32F767ZI",
+      "probe": "NopImportProbe",
+      "profile": "debug",
+      "imageSha256": "f50a154363a0a3a735bb1e65d4fb47120468831fb047629cb500c5eee8d2d02d",
+      "flashBytes": 1253,
+      "staticRamBytes": 160,
+      "values": [
+        10,
+        305441741
+      ],
+      "trace": {
+        "executedNops": 10,
+        "pcs": [
+          134218268,
+          134218280,
+          134218304,
+          134218304,
+          134218304,
+          134218336,
+          134218348,
+          134218368,
+          134218368,
+          134218868
+        ],
+        "registersAndFlagsUnchanged": true
+      },
+      "execution": {
+        "executedInstructions": 1171,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 157,
+          "write4": 33,
+          "read4": 33
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 104
+      }
+    },
+    {
+      "target": "STM32F767ZI",
+      "probe": "NopImportProbe",
+      "profile": "release",
+      "imageSha256": "5ae32373a9d6840c4b84b801a518fef5d43b4ba0212d1d715fc078633eff89a9",
+      "flashBytes": 1065,
+      "staticRamBytes": 148,
+      "values": [
+        10,
+        305441741
+      ],
+      "trace": {
+        "executedNops": 10,
+        "pcs": [
+          134218266,
+          134218276,
+          134218296,
+          134218296,
+          134218296,
+          134218322,
+          134218332,
+          134218348,
+          134218348,
+          134218684
+        ],
+        "registersAndFlagsUnchanged": true
+      },
+      "execution": {
+        "executedInstructions": 1101,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 145,
+          "write4": 33,
+          "read4": 33
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 104
+      }
+    },
+    {
+      "target": "STM32H743VI",
+      "probe": "NopProbe",
+      "profile": "debug",
+      "imageSha256": "0b3440ba7566ef33893d16e2a37b71d8292db3958f512872beac0557f528282a",
+      "flashBytes": 1405,
+      "staticRamBytes": 152,
+      "values": [
+        10,
+        305441741
+      ],
+      "trace": {
+        "executedNops": 10,
+        "pcs": [
+          134218448,
+          134218460,
+          134218484,
+          134218484,
+          134218484,
+          134218516,
+          134218528,
+          134218548,
+          134218548,
+          134218404
+        ],
+        "registersAndFlagsUnchanged": true
+      },
+      "execution": {
+        "executedInstructions": 1115,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 149,
+          "write4": 33,
+          "read4": 33
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 104
+      }
+    },
+    {
+      "target": "STM32H743VI",
+      "probe": "NopProbe",
+      "profile": "release",
+      "imageSha256": "de096270621bac2027ef5777891fb0d77195e054fc5d814bdb4d7b860651e367",
+      "flashBytes": 1217,
+      "staticRamBytes": 140,
+      "values": [
+        10,
+        305441741
+      ],
+      "trace": {
+        "executedNops": 10,
+        "pcs": [
+          134218446,
+          134218456,
+          134218476,
+          134218476,
+          134218476,
+          134218502,
+          134218512,
+          134218528,
+          134218528,
+          134218404
+        ],
+        "registersAndFlagsUnchanged": true
+      },
+      "execution": {
+        "executedInstructions": 1045,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 137,
+          "write4": 33,
+          "read4": 33
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 104
+      }
+    },
+    {
+      "target": "STM32H743VI",
+      "probe": "NopImportProbe",
+      "profile": "debug",
+      "imageSha256": "c4c0fb30b8e9ed296d764a18644ea856181333cee7e09646af58866d629d4b02",
+      "flashBytes": 1413,
+      "staticRamBytes": 160,
+      "values": [
+        10,
+        305441741
+      ],
+      "trace": {
+        "executedNops": 10,
+        "pcs": [
+          134218428,
+          134218440,
+          134218464,
+          134218464,
+          134218464,
+          134218496,
+          134218508,
+          134218528,
+          134218528,
+          134219028
+        ],
+        "registersAndFlagsUnchanged": true
+      },
+      "execution": {
+        "executedInstructions": 1171,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 157,
+          "write4": 33,
+          "read4": 33
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 104
+      }
+    },
+    {
+      "target": "STM32H743VI",
+      "probe": "NopImportProbe",
+      "profile": "release",
+      "imageSha256": "dd515a6e42091cdb4406433d6d0cdb7f2ff0a153c3df0f6686ed597a7a9de4e9",
+      "flashBytes": 1225,
+      "staticRamBytes": 148,
+      "values": [
+        10,
+        305441741
+      ],
+      "trace": {
+        "executedNops": 10,
+        "pcs": [
+          134218426,
+          134218436,
+          134218456,
+          134218456,
+          134218456,
+          134218482,
+          134218492,
+          134218508,
+          134218508,
+          134218844
+        ],
+        "registersAndFlagsUnchanged": true
+      },
+      "execution": {
+        "executedInstructions": 1101,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 145,
+          "write4": 33,
+          "read4": 33
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 104
+      }
+    }
+  ],
+  "scope": "Parameterless NOP statements: Thumb BF00 or 46C0 (MOV R8,R8), checked registers/flags. No hardware, timing or arbitrary ASM support.",
+  "instructionReference": "https://support.arm.com/documentation/dui0489/i/arm-and-thumb-instructions/nop?lang=en",
+  "native": {
+    "target": "STM32F401CC",
+    "values": [
+      10,
+      305441741
+    ],
+    "trace": {
+      "executedNops": 10,
+      "pcs": [
+        546,
+        554,
+        576,
+        576,
+        576,
+        596,
+        606,
+        622,
+        622,
+        404
+      ],
+      "registersAndFlagsUnchanged": true
+    },
+    "imageSha256": "da808fb6d7415e2d71c369c134be79657778e8a5f1b039d53c8d9f1f27126b7c",
+    "compilerSha256": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d"
+  },
+  "negativeControl": {
+    "status": "detected",
+    "injected": "R0 corruption after NOP pre-state capture",
+    "imageUnchanged": true
+  },
+  "summary": {
+    "images": 24,
+    "checkedValues": 48,
+    "checkedNops": 240
+  }
+}
