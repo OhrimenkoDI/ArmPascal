@@ -33,5 +33,35 @@ class ConstantStringTests(unittest.TestCase):
                 with self.assertRaisesRegex(CompatibilityError,'unsized'):translate(source)
             else:self.assertIn('MikroStringAssignLiteral(s,#79#75#13',translate(source)[0])
 
+    def test_string_aggregate_uses_byte_values_and_hidden_terminator(self):
+        source=("program P;type HostText=string[6];"
+                "const Host:HostText=('A',{keep}0,'B',255); Direct:string[4]=('X',#0,0xFF,$42);"
+                "begin N:=Length(Host); N:=SizeOf(Direct); end.")
+        generated,mapping=translate(source)
+        self.assertIn('Host:HostText=(65,0,66,255,0,0,0)',generated)
+        self.assertIn('Direct:array[0..4] of System.Byte=(88,0,255,66,0)',generated)
+        self.assertIn('{keep}',generated)
+        self.assertIn('MikroStringLength(Host)',generated)
+        offset=generated.index('SizeOf(Direct)')+1
+        self.assertEqual(original_location(mapping,1,offset),(1,source.index('SizeOf(Direct)')+1))
+
+    def test_string_aggregate_rejects_bad_extent_and_ambiguous_types(self):
+        prefix='program P; type HostText=string[2]; const Config:HostText='
+        for expression in ("('A','B',0)","('A',256)","('A',-1)","('ABC')","('A',)",
+                           "()", "('A'; 0)", "((1),0)", "'A'"):
+            with self.subTest(expression=expression),self.assertRaisesRegex(CompatibilityError,'MP016'):
+                translate(prefix+expression+';begin end.')
+        source=prefix+"('A');begin Config[0]:=66;end."
+        with self.assertRaisesRegex(CompatibilityError,'read-only'):
+            translate(source)
+        for source in (
+            "program P;uses Store;const Config:HostText=('A');begin end.",
+            "program P;type HostText=string[2];AliasText=HostText;const Config:AliasText=('A');begin end.",
+            "program P;type HostText=string[2];procedure Run;const Config:HostText=('A');begin end;begin end.",
+            "program P;type HostText=string[2];const Config:HostText=('A');procedure Run(HostText:word);begin end;begin end.",
+        ):
+            with self.subTest(source=source),self.assertRaisesRegex(CompatibilityError,'MP016'):
+                translate(source,project_string_types={'hosttext':2})
+
 
 if __name__=='__main__':unittest.main()

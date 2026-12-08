@@ -41,3 +41,38 @@ def constant_string(tokens, *, allow_single_code=False, allow_hex_codes=False, d
     if not part_count or (part_count==1 and tokens[0].kind!='literal' and not allow_single_code):
         raise ValueError('A single character code is not a legacy whole-string assignment')
     return ''.join(values)
+
+
+def constant_string_aggregate(tokens, capacity):
+    """Encode an explicitly initialized byte list and the hidden terminator."""
+    from .ascii import ordinal
+
+    if len(tokens)<3 or tokens[0].text!='(' or tokens[-1].text!=')':
+        raise ValueError('String aggregate requires a nonempty parenthesized byte list')
+    raw = []
+    i, stop = 1, len(tokens)-1
+    while i<stop:
+        token = tokens[i]
+        parsed = ordinal(tokens,i)
+        if parsed is not None:
+            value, i = parsed
+        elif token.kind in ('number','hex'):
+            if token.kind=='hex':
+                digits = token.text[1:] if token.text.startswith('$') else token.text[2:]
+                value = int(digits,16) if len(digits)<=2 else -1
+            else:
+                value = int(token.text,10) if len(token.text)<=3 else -1
+            i += 1
+        else:
+            raise ValueError('String aggregate elements require a literal byte in the range 0..255')
+        if not 0<=value<=255:
+            raise ValueError('String aggregate elements require a literal byte in the range 0..255')
+        raw.append(value)
+        if len(raw)>capacity:
+            raise ValueError('String aggregate exceeds declared capacity')
+        if i==stop:
+            break
+        if tokens[i].text!=',' or i+1==stop:
+            raise ValueError('String aggregate bytes require a comma separator')
+        i += 1
+    return raw + [0]*(capacity+1-len(raw))

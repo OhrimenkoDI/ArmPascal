@@ -204,8 +204,10 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
         if parent is None:
             capacity,lower=spec
             edits.append((tokens[start].start,tokens[end-1].end,f'array[{lower}..{lower+capacity}] of System.Byte'))
+    local_string_aliases = {}
     for n, start, end, capacity, parent in alias_candidates(tokens):
         if keys[n] not in aliases: continue
+        local_string_aliases.setdefault(keys[n],[]).append((n,end,parent))
         capacity = aliases[keys[n]]
         if capacity is None or not 1 <= capacity <= 65534:
             fail(n, 'Named string type has an ambiguous or unsupported capacity')
@@ -261,11 +263,9 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
             previous_section = next((keys[k] for k in range(names[0]-1, -1, -1)
                                      if keys[k] in ('var', 'const', 'type', 'begin', 'implementation', 'end')), None)
             if previous_section == 'const':
-                # First scope is deliberately bounded: module constants with
-                # direct string[N] types, not local/static or aliased constants.
                 boundary=max((k for k in range(names[0]) if keys[k] in ('program','unit','implementation')),default=0)
-                if is_alias or len(names)!=1 or any(k in ('procedure','function','begin') for k in keys[boundary:names[0]]):
-                    fail(j,'String constants require a unique module-level direct string[N] declaration')
+                if len(names)!=1 or any(k in ('procedure','function','begin') for k in keys[boundary:names[0]]):
+                    fail(j,'String constants require a unique module-level declaration')
                 readonly=True
             elif previous_section != 'var': fail(j, 'Only direct string variable declarations are supported')
             if is_alias:
@@ -277,12 +277,27 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
             if end+1>=len(tokens) or keys[end+1]!='=':fail(j,'String constant requires a constant ASCII initializer')
             stop=next((k for k in range(end+2,len(tokens)) if keys[k]==';'),len(tokens))
             if stop==len(tokens):fail(j,'Unterminated string constant')
-            from .literals import constant_string
+            from .literals import constant_string,constant_string_aggregate
             expression=tokens[end+2:stop]
-            try:value=constant_string(expression,allow_single_code=True,allow_hex_codes=True)
+            aggregate=bool(expression and expression[0].text=='(')
+            if is_alias:
+                from .const_pointers import enum_declarations
+                candidates=local_string_aliases.get(keys[j],())
+                alias_index, alias_end, parent = candidates[0] if len(candidates)==1 else (0,len(tokens),None)
+                alias_boundary=max((k for k in range(alias_index) if keys[k] in ('program','unit','implementation')),default=0)
+                visible=declared_names(local_module)|enum_declarations(local_module)
+                if (not aggregate or parent is not None or alias_end>=j
+                        or any(k in ('procedure','function','begin') for k in keys[alias_boundary:alias_index])
+                        or {n for n in visible if keys[n]==keys[j]}!={alias_index}):
+                    fail(j,'Aliased string aggregates require one preceding direct local string[N] type')
+            try:
+                if aggregate:
+                    raw=constant_string_aggregate(expression,capacity)
+                else:
+                    value=constant_string(expression,allow_single_code=True,allow_hex_codes=True)
+                    if len(value)>capacity:raise ValueError('String constant exceeds declared capacity')
+                    raw=[ord(c) for c in value]+[0]*(capacity+1-len(value))
             except ValueError as exc:fail(j,str(exc))
-            if len(value)>capacity:fail(j,'String constant exceeds declared capacity')
-            raw=[ord(c) for c in value]+[0]*(capacity+1-len(value))
             encoded='('+','.join(map(str,raw))+')'
             edits.append((expression[0].start,expression[0].end,encoded))
             edits.extend((t.start,t.end,'') for t in expression[1:])
