@@ -1,0 +1,347 @@
+{
+  "status": "passed",
+  "createdUtc": "2026-12-08T09:53:24.323531+00:00",
+  "sources": {
+    "apc.py": "3d524610a27b240ab84025bc4193bcdda4ce3961fa58fca4a02a7c020286b6b2",
+    "compat/project.py": "a78e46f1b2efbd46a8748631db658f9caa2297da8b744726c18d5093d5351cca",
+    "compat/fixes.py": "bae231d2037496f1c90b0d05bec900708e748e62b4128f5f765c32fa99c03b5c"
+  },
+  "scriptSha256": "997d8eb34528486c910fe66cff5fbacf2df4b22402aa6d1925a4396ae3f3e3ca",
+  "example": {
+    "binSha256": "3f187b369e5b4abb0acdf96afd1dbf918ec2425e3f21e925d1bb3dfe226a4206",
+    "values": [
+      423
+    ],
+    "execution": {
+      "executedInstructions": 858,
+      "unalignedRamAccesses": [],
+      "ramAccessWidths": {
+        "write1": 121,
+        "write4": 9,
+        "read4": 8
+      },
+      "note": "Includes startup; instructions are not cycles or hardware time.",
+      "rawRecordBytes": {},
+      "observedStackBytes": 24
+    },
+    "project": {
+      "path": "C:\\Project\\2026-STM\\ArmPascal\\build\\goz-f401-project-cli\\manifest-example\\Project.probe.mppar",
+      "sha256": "0c8213ac9c3100d02fccfdfbdfae58af18835b7bcefd2c74bb1363daa2895900",
+      "device": "STM32F401CC",
+      "clockHz": 16000000,
+      "sources": [
+        "C:\\Project\\2026-STM\\ArmPascal\\build\\goz-f401-project-cli\\manifest-example\\ProjectCliProbe.mpas",
+        "C:\\Project\\2026-STM\\ArmPascal\\build\\goz-f401-project-cli\\manifest-example\\lib\\SharedCalculation.mpas"
+      ],
+      "excludedUnits": [],
+      "legacyLibraries": [],
+      "searchPaths": [
+        "C:\\Project\\2026-STM\\ArmPascal\\build\\goz-f401-project-cli\\manifest-example\\lib"
+      ],
+      "missingSearchPaths": [
+        "C:\\Project\\2026-STM\\ArmPascal\\build\\goz-f401-project-cli\\manifest-example\\missing"
+      ],
+      "additionalSources": []
+    },
+    "badExclude": {
+      "command": [
+        "build",
+        "C:\\Project\\2026-STM\\ArmPascal\\build\\goz-f401-project-cli\\manifest-example\\Project.probe.mppar",
+        "--output",
+        "C:\\Project\\2026-STM\\ArmPascal\\build\\goz-f401-project-cli\\example-release",
+        "--exclude-unit",
+        "ProjectCliProbe.mpas"
+      ],
+      "diagnostic": "PROJ001: C:\\Project\\2026-STM\\ArmPascal\\build\\goz-f401-project-cli\\manifest-example\\Project.probe.mppar: --exclude-unit must match a listed unit: projectcliprobe.mpas"
+    },
+    "malformedManifest": {
+      "command": [
+        "build",
+        "C:\\Project\\2026-STM\\ArmPascal\\build\\goz-f401-project-cli\\manifest-example\\malformed.mppar",
+        "--output",
+        "C:\\Project\\2026-STM\\ArmPascal\\build\\goz-f401-project-cli\\example-release"
+      ],
+      "diagnostic": "PROJ001: C:\\Project\\2026-STM\\ArmPascal\\build\\goz-f401-project-cli\\manifest-example\\malformed.mppar: File contains no section headers."
+    }
+  },
+  "gozStend": {
+    "images": [
+      {
+        "profile": "debug",
+        "binSha256": "274e5fc991547486f7b89853c0a02bc8f6458472312dcbd0ea8120f3196cc9cd",
+        "image": "build/goz-f401-project-cli/debug/MyProject.bin",
+        "buildResult": "build/goz-f401-project-cli/debug/build-result.json",
+        "project": {
+          "path": "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\F401.mppar",
+          "sha256": "d70025bd69f1e1d5770723952a337b45b4b9530a11a669be68568c9129f021eb",
+          "device": "STM32F401RC",
+          "clockHz": 84000000,
+          "sources": [
+            "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\F401.mpas",
+            "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\Dev1585.mpas",
+            "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTimer401.mpas",
+            "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uHX711.mpas",
+            "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uADXL345Soft.mpas",
+            "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas",
+            "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim1Ext.mpas",
+            "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTiming.mpas",
+            "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uUSART1DMA2p401.mpas"
+          ],
+          "excludedUnits": [
+            "uADXL345401.mpas"
+          ],
+          "legacyLibraries": [
+            "Button",
+            "UART",
+            "String",
+            "Conversions",
+            "Trigon",
+            "I2C"
+          ],
+          "searchPaths": [],
+          "missingSearchPaths": [
+            "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\2024-ODI\\00-\u041c\u043e\u0442\u043e\u0440\\00-\u0420\u0435\u0432\u0435\u0440\u0441\u0418\u043d\u0436\u0438\u043d\u0438\u0440\u0438\u043d\u0433",
+            "C:\\Project\\2026-STM\\ArmPascal\\2021-ODI\\2021-STM\\03-GOZ\\GOZ-G2T\\Timer"
+          ],
+          "additionalSources": []
+        },
+        "sourceFix": {
+          "id": "goz-systick-reload",
+          "version": 1,
+          "source": "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTiming.mpas",
+          "sha256": "36c49ad9f5ef4394c0c96d9346b078353d27e8e9f9c6c8da1078ab6e8d038e40",
+          "stage": "before-preprocess",
+          "behavior": "Use the maximum 24-bit SysTick reload value in InitMainTimer"
+        },
+        "adxl": {
+          "startup": {
+            "stepAfterInit": 0,
+            "outputModeWithLowLatch": true,
+            "counterReads": 950,
+            "delayCalls": 475,
+            "sdaSamples": 0,
+            "gpioBitWrites": 950,
+            "gpioFields": {
+              "mode": 1280,
+              "type": 48,
+              "speed": 3840,
+              "pull": 1280
+            }
+          },
+          "frames": [
+            {
+              "firstStep": 0,
+              "lastStep": 475,
+              "gpioEvents": 524,
+              "sampledBytes": "0080ffff3412",
+              "axes": [
+                -32768,
+                -1,
+                4660
+              ],
+              "gpioTraceSha256": "f18ce19f331a460cb3ea46fbc922e555cb6107b9021ebfc288a1cafcacd4a382"
+            },
+            {
+              "firstStep": 224,
+              "lastStep": 475,
+              "gpioEvents": 299,
+              "sampledBytes": "0100feff0180",
+              "axes": [
+                1,
+                -2,
+                -32767
+              ],
+              "gpioTraceSha256": "ed2b2d35592b8e39333872cb3e5217012e346ba75486957bd1c3b42741179c47"
+            }
+          ],
+          "filterStepsPerCycle": 6,
+          "restartStep": 224
+        }
+      },
+      {
+        "profile": "release",
+        "binSha256": "9b836ec51dca61c886f8ff12b6fdcf36be60b702bb6b623dc215725c4a9e471e",
+        "image": "build/goz-f401-project-cli/release/MyProject.bin",
+        "buildResult": "build/goz-f401-project-cli/release/build-result.json",
+        "project": {
+          "path": "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\F401.mppar",
+          "sha256": "d70025bd69f1e1d5770723952a337b45b4b9530a11a669be68568c9129f021eb",
+          "device": "STM32F401RC",
+          "clockHz": 84000000,
+          "sources": [
+            "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\F401.mpas",
+            "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\Dev1585.mpas",
+            "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTimer401.mpas",
+            "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uHX711.mpas",
+            "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uADXL345Soft.mpas",
+            "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas",
+            "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim1Ext.mpas",
+            "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTiming.mpas",
+            "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uUSART1DMA2p401.mpas"
+          ],
+          "excludedUnits": [
+            "uADXL345401.mpas"
+          ],
+          "legacyLibraries": [
+            "Button",
+            "UART",
+            "String",
+            "Conversions",
+            "Trigon",
+            "I2C"
+          ],
+          "searchPaths": [],
+          "missingSearchPaths": [
+            "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\2024-ODI\\00-\u041c\u043e\u0442\u043e\u0440\\00-\u0420\u0435\u0432\u0435\u0440\u0441\u0418\u043d\u0436\u0438\u043d\u0438\u0440\u0438\u043d\u0433",
+            "C:\\Project\\2026-STM\\ArmPascal\\2021-ODI\\2021-STM\\03-GOZ\\GOZ-G2T\\Timer"
+          ],
+          "additionalSources": []
+        },
+        "sourceFix": {
+          "id": "goz-systick-reload",
+          "version": 1,
+          "source": "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTiming.mpas",
+          "sha256": "36c49ad9f5ef4394c0c96d9346b078353d27e8e9f9c6c8da1078ab6e8d038e40",
+          "stage": "before-preprocess",
+          "behavior": "Use the maximum 24-bit SysTick reload value in InitMainTimer"
+        },
+        "adxl": {
+          "startup": {
+            "stepAfterInit": 0,
+            "outputModeWithLowLatch": true,
+            "counterReads": 950,
+            "delayCalls": 475,
+            "sdaSamples": 0,
+            "gpioBitWrites": 950,
+            "gpioFields": {
+              "mode": 1280,
+              "type": 48,
+              "speed": 3840,
+              "pull": 1280
+            }
+          },
+          "frames": [
+            {
+              "firstStep": 0,
+              "lastStep": 475,
+              "gpioEvents": 524,
+              "sampledBytes": "0080ffff3412",
+              "axes": [
+                -32768,
+                -1,
+                4660
+              ],
+              "gpioTraceSha256": "f18ce19f331a460cb3ea46fbc922e555cb6107b9021ebfc288a1cafcacd4a382"
+            },
+            {
+              "firstStep": 224,
+              "lastStep": 475,
+              "gpioEvents": 299,
+              "sampledBytes": "0100feff0180",
+              "axes": [
+                1,
+                -2,
+                -32767
+              ],
+              "gpioTraceSha256": "ed2b2d35592b8e39333872cb3e5217012e346ba75486957bd1c3b42741179c47"
+            }
+          ],
+          "filterStepsPerCycle": 6,
+          "restartStep": 224
+        }
+      }
+    ],
+    "rejections": [
+      {
+        "command": [
+          "build",
+          "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\F401.mppar",
+          "--output",
+          "C:\\Project\\2026-STM\\ArmPascal\\build\\goz-f401-project-cli\\no-fix",
+          "--library",
+          "gpio-f401",
+          "--library",
+          "nvic-f401",
+          "--library",
+          "systick-f401",
+          "--library",
+          "serial-reads-f401",
+          "--library",
+          "dma-config-f401",
+          "--library",
+          "dma-buffers-f401",
+          "--library",
+          "uart1-f401",
+          "--library",
+          "timer-input-f401",
+          "--library",
+          "dma1-flags-f401",
+          "--library",
+          "tim3-pins-f401",
+          "--library",
+          "tim3-registers-f401",
+          "--library",
+          "dma1-config-f401",
+          "--library",
+          "dma1-buffers-f401",
+          "--library",
+          "dma1-start-f401",
+          "--library",
+          "timer-tick-f401",
+          "--library",
+          "delay-f401",
+          "--library",
+          "integer-sqrt-f401",
+          "--exclude-unit",
+          "uADXL345401.mpas"
+        ],
+        "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTiming.mpas(49,13) Error: MP024: SysTick value sets reserved bits or exceeds the supported field range"
+      },
+      {
+        "command": [
+          "build",
+          "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\F401.mppar",
+          "--output",
+          "C:\\Project\\2026-STM\\ArmPascal\\build\\goz-f401-project-cli\\all-project-units",
+          "--library",
+          "gpio-f401",
+          "--library",
+          "nvic-f401",
+          "--library",
+          "systick-f401",
+          "--library",
+          "serial-reads-f401",
+          "--library",
+          "dma-config-f401",
+          "--library",
+          "dma-buffers-f401",
+          "--library",
+          "uart1-f401",
+          "--library",
+          "timer-input-f401",
+          "--library",
+          "dma1-flags-f401",
+          "--library",
+          "tim3-pins-f401",
+          "--library",
+          "tim3-registers-f401",
+          "--library",
+          "dma1-config-f401",
+          "--library",
+          "dma1-buffers-f401",
+          "--library",
+          "dma1-start-f401",
+          "--library",
+          "timer-tick-f401",
+          "--library",
+          "delay-f401",
+          "--library",
+          "integer-sqrt-f401",
+          "--fix",
+          "goz-systick-reload"
+        ],
+        "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uADXL345401.mpas(45,7) Error: Identifier not found \"PE_I2C1_CR1_bit\""
+      }
+    ]
+  }
+}

@@ -7,7 +7,7 @@ import re
 import sys
 from compat.frontend import translate, compiler_location, CompatibilityError
 from compat.strings import project_symbols
-from compat.project import inspect_project, read_source
+from compat.project import build_inputs, inspect_project, read_source
 
 ROOT = Path(__file__).resolve().parent
 
@@ -19,7 +19,8 @@ def backend():
     return module
 
 
-def build(main, units, output, profile, *, rtl_profile='compact', fixes=(), target='STM32G030F6', defines=(), defines_files=(), include_dirs=(), libraries=(), legacy_cli_scope=False):
+def build(main, units, output, profile, *, rtl_profile='compact', fixes=(), target=None, defines=(),
+          defines_files=(), include_dirs=(), libraries=(), legacy_cli_scope=False, exclude_units=()):
     if rtl_profile not in ('compact', 'full'):
         raise ValueError('RTL profile must be compact or full')
     libraries=tuple(libraries)
@@ -30,12 +31,29 @@ def build(main, units, output, profile, *, rtl_profile='compact', fixes=(), targ
         raise ValueError('Compatibility build output must be a subdirectory of this repository/build')
     if any(p.is_relative_to(output) for p in inputs):
         raise ValueError('Input files must not be in the output directory')
+    manifest = inputs[0] if inputs[0].suffix.casefold() == '.mppar' else None
+    if exclude_units and manifest is None:
+        raise ValueError('PROJ001: --exclude-unit requires a .mppar project')
     module = backend()
     with module.project_lock(output):
-        return build_locked(inputs, output, profile, module, rtl_profile, fixes, target, defines, defines_files, include_dirs, libraries, legacy_cli_scope)
+        project = None
+        if manifest is not None:
+            (output/'build-result.json').unlink(missing_ok=True)
+            listed, flags, include_dirs, project = build_inputs(manifest, exclude_units, include_dirs)
+            project['additionalSources'] = [str(path) for path in inputs[1:]]
+            inputs = [*listed, *inputs[1:]]
+            if any(path.is_relative_to(output) for path in inputs):
+                raise ValueError('Input files must not be in the output directory')
+            defines_files = tuple(dict.fromkeys([*flags, *(Path(p).resolve() for p in defines_files)]))
+            target = project['device'] if target is None else target
+            legacy_cli_scope = True
+        target = 'STM32G030F6' if target is None else target
+        return build_locked(inputs, output, profile, module, rtl_profile, fixes, target, defines, defines_files,
+                            include_dirs, libraries, legacy_cli_scope, project)
 
 
-def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, defines, defines_files, include_dirs, libraries=(), legacy_cli_scope=False):
+def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, defines, defines_files,
+                 include_dirs, libraries=(), legacy_cli_scope=False, project=None):
     marker = output/'build-result.json'
     marker.unlink(missing_ok=True)
     from compat.targets import get_target
@@ -49,8 +67,8 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
     translated = []
     # Validate all inputs before publishing generated files.
     source_texts = [read_source(source)[0] for source in inputs]
-    from compat.fixes import plan_fixes
-    fix_edits, applied_fixes = plan_fixes(inputs, source_texts, fixes)
+    from compat.fixes import prepare_fixed_sources
+    source_texts, fix_edits, applied_fixes = prepare_fixed_sources(inputs, source_texts, fixes)
     from compat.preprocessor import normalize_flags, flags_from_pld, preprocess, public_info, source_location, remap_error
     from compat.includes import IncludeResolver
     from compat.device_flags import predefined_flags,KNOWN_PREDEFINED
@@ -148,6 +166,8 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
     result['sourceFixes'] = applied_fixes
     if legacy_cli_scope:
         result['moduleScope'] = {'mode': 'legacy-cli', 'implicitMainUnits': implicit_units}
+    if project is not None:
+        result['legacyProject'] = project
     result['preprocessing']={'flags':sorted(flags),'predefinedFlags':sorted(automatic_flags),'definesFiles':flag_files,
                              'sources':{str(p):public_info(info) for p,(text,info) in zip(inputs,prepared)}}
     for fix in applied_fixes:
@@ -166,14 +186,17 @@ def main(argv=None):
     inspect.add_argument('--snapshot', type=Path, required=True)
     inspect.add_argument('--report', type=Path, required=True)
     compile_cmd = commands.add_parser('build', help='Compile the experimental compatibility subset for a supported ARM target')
-    compile_cmd.add_argument('source', type=Path)
+    compile_cmd.add_argument('source', type=Path, help='Pascal program or legacy .mppar project')
     compile_cmd.add_argument('--unit', type=Path, action='append', default=[])
+    compile_cmd.add_argument('--exclude-unit', action='append', default=[],
+                             help='Exclude the named [FILES] unit from a .mppar build (repeatable)')
     compile_cmd.add_argument('--legacy-cli-scope', action='store_true',
                              help='Expose the public interfaces of listed --unit sources in the main program')
     compile_cmd.add_argument('--output', type=Path, default=ROOT/'build/compat')
     compile_cmd.add_argument('--profile', choices=['debug', 'release'], default='debug')
     from compat.targets import TARGETS
-    compile_cmd.add_argument('--target', choices=list(TARGETS), default='STM32G030F6')
+    compile_cmd.add_argument('--target', choices=list(TARGETS),
+                             help='Override the target declared by the project; default for a source is STM32G030F6')
     from compat.libraries import LIBRARY_IDS
     compile_cmd.add_argument('--library', choices=LIBRARY_IDS, action='append', default=[], help='Explicitly select an owned Pascal runtime library')
     compile_cmd.add_argument('--define', action='append', default=[], help='Project-wide conditional flag (repeatable)')
@@ -201,7 +224,7 @@ def main(argv=None):
             result = build(args.source, args.unit, args.output, args.profile,
                            rtl_profile=args.rtl_profile, fixes=args.fix, target=args.target,
                            defines=args.define, defines_files=args.defines_file, include_dirs=args.include_dir,
-                           libraries=args.library, legacy_cli_scope=args.legacy_cli_scope)
+                           libraries=args.library, legacy_cli_scope=args.legacy_cli_scope, exclude_units=args.exclude_unit)
             print(json.dumps(result, indent=2))
     except (ValueError, RuntimeError, OSError) as exc:
         print(str(exc), file=sys.stderr)
