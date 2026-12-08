@@ -1,0 +1,17 @@
+program StrToIntBoundaryProbe;
+var Results: array[0..4] of dword;
+    Text: string[65534];
+    i: Word;
+begin
+  for i:=0 to 65533 do Text[i]:=47;
+  Text[65534]:=0;
+  Results[0]:=DWord(LongInt(StrToInt(Text)));
+  Text[65533]:=45;
+  Results[1]:=DWord(LongInt(StrToInt(Text)));
+  Text[65533]:=0;
+  Results[2]:=DWord(LongInt(StrToInt(Text)));
+  Text[65532]:=0;
+  Results[3]:=DWord(LongInt(StrToInt(Text)));
+  Results[4]:=0x600D0075;
+  while True do;
+end.

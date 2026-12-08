@@ -1,0 +1,70 @@
+program StrToIntProbe;
+var Results: array[0..47] of dword;
+    ShortText: string[6];
+    WideText: string[50];
+    Buffer: array[8] of Char;
+    i: Byte;
+
+function Parse(var Text: string): Integer;
+begin
+  Result:=StrToInt(Text);
+end;
+
+begin
+  WideText:='0'; Results[0]:=DWord(LongInt(StrToInt(WideText)));
+  WideText:='7'; Results[1]:=DWord(LongInt(StrToInt(WideText)));
+  WideText:='42'; Results[2]:=DWord(LongInt(StrToInt(WideText)));
+  WideText:='12345'; Results[3]:=DWord(LongInt(StrToInt(WideText)));
+  WideText:='32766'; Results[4]:=DWord(LongInt(StrToInt(WideText)));
+  WideText:='32767'; Results[5]:=DWord(LongInt(StrToInt(WideText)));
+  WideText:='-1'; Results[6]:=DWord(LongInt(StrToInt(WideText)));
+  WideText:='-9'; Results[7]:=DWord(LongInt(StrToInt(WideText)));
+  WideText:='-4000'; Results[8]:=DWord(LongInt(StrToInt(WideText)));
+  WideText:='-32767'; Results[9]:=DWord(LongInt(StrToInt(WideText)));
+  ShortText:='-32768'; Results[10]:=DWord(LongInt(StrToInt(ShortText)));
+  WideText:='-00009'; Results[11]:=DWord(LongInt(StrToInt(WideText)));
+  WideText:='00007'; Results[12]:=DWord(LongInt(StrToInt(WideText)));
+  WideText:=''; Results[13]:=DWord(LongInt(StrToInt(WideText)));
+  WideText:='32768'; Results[14]:=DWord(LongInt(StrToInt(WideText)));
+  WideText:='-32769'; Results[15]:=DWord(LongInt(StrToInt(WideText)));
+  WideText:='65535'; Results[16]:=DWord(LongInt(StrToInt(WideText)));
+  WideText:='65536'; Results[17]:=DWord(LongInt(StrToInt(WideText)));
+  WideText:='-65535'; Results[18]:=DWord(LongInt(StrToInt(WideText)));
+  WideText:='-65536'; Results[19]:=DWord(LongInt(StrToInt(WideText)));
+  WideText:='  42'; Results[20]:=DWord(LongInt(StrToInt(WideText)));
+  WideText:='42  '; Results[21]:=DWord(LongInt(StrToInt(WideText)));
+  WideText:='4 2'; Results[22]:=DWord(LongInt(StrToInt(WideText)));
+  WideText:='12x34'; Results[23]:=DWord(LongInt(StrToInt(WideText)));
+  WideText:='12#'; Results[24]:=DWord(LongInt(StrToInt(WideText)));
+  WideText:='4-2'; Results[25]:=DWord(LongInt(StrToInt(WideText)));
+  WideText:='-4-2'; Results[26]:=DWord(LongInt(StrToInt(WideText)));
+  WideText:='+42'; Results[27]:=DWord(LongInt(StrToInt(WideText)));
+  WideText:='-+42'; Results[28]:=DWord(LongInt(StrToInt(WideText)));
+  WideText:='-'; Results[29]:=DWord(LongInt(StrToInt(WideText)));
+  WideText:='--'; Results[30]:=DWord(LongInt(StrToInt(WideText)));
+  WideText:='--0'; Results[31]:=DWord(LongInt(StrToInt(WideText)));
+  WideText:='123456'; Results[32]:=DWord(LongInt(StrToInt(WideText)));
+  WideText:='-123456'; Results[33]:=DWord(LongInt(StrToInt(WideText)));
+  WideText:='12345-'; Results[34]:=DWord(LongInt(StrToInt(WideText)));
+  WideText:='12-34-'; Results[35]:=DWord(LongInt(StrToInt(WideText)));
+  WideText:='1234567'; Results[36]:=DWord(LongInt(StrToInt(WideText)));
+  WideText:='  -42'; Results[37]:=DWord(LongInt(StrToInt(WideText)));
+
+  WideText:='12'; WideText[1]:=9;   Results[38]:=DWord(LongInt(StrToInt(WideText)));
+  WideText:='12'; WideText[1]:=255; Results[39]:=DWord(LongInt(StrToInt(WideText)));
+  WideText:='  -32768  '; Ltrim(WideText); Rtrim(WideText);
+  Results[40]:=DWord(LongInt(Parse(WideText)));
+  Buffer:='-3025'; Results[41]:=DWord(LongInt(StrToInt(Buffer)));
+  WideText:='-1234'; WideText[6]:=254;
+  Results[42]:=DWord(LongInt(Parse(WideText)));
+  Results[43]:=WideText[0];
+  Results[44]:=WideText[4];
+  Results[45]:=WideText[5];
+  Results[46]:=WideText[6];
+  Results[47]:=0x600D0074;
+
+  { The ARM runtime must detect this missing terminator. }
+  for i:=0 to 6 do ShortText[i]:=65;
+  Results[0]:=DWord(LongInt(StrToInt(ShortText)));
+  while True do;
+end.

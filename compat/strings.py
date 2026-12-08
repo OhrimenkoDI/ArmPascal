@@ -140,7 +140,7 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
     length_positions = [i for i,t in enumerate(tokens) if t.kind=='id' and keys[i]=='length' and t.start not in record_members and t.start not in length_members]
     local_routines = {keys[i+1] for i, key in enumerate(keys[:-1]) if key in ('procedure', 'function')}
     declared_routines = set(routines) | local_routines
-    owned_calls = {'rtrim': 'MikroRtrim', 'strtoword': 'MikroStrToWord'}
+    owned_calls = {'rtrim': 'MikroRtrim', 'strtoword': 'MikroStrToWord', 'strtoint': 'MikroStrToInt'}
     owned_calls = {name: helper for name, helper in owned_calls.items() if name not in declared_routines}
     conversions = {'bytetohex', 'wordtostr', 'ltrim', 'longinttohex', 'floattostr'}
     conversion_positions = [i for i,key in enumerate(keys) if key in conversions or

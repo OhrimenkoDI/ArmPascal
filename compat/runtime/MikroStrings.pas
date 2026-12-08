@@ -14,6 +14,7 @@ procedure MikroWordToStr(Value: Word; var Dest: array of Byte);
 procedure MikroLtrim(var Dest: array of Byte);
 procedure MikroRtrim(var Dest: array of Byte);
 function MikroStrToWord(const Source: array of Byte): Word;
+function MikroStrToInt(const Source: array of Byte): System.SmallInt;
 function MikroStringLength(const Source: array of Byte): LongWord;
 function MikroStringLastIndex(const Source: array of Byte): LongWord;
 
@@ -89,6 +90,36 @@ begin
   if Count > 5 then
     for i := 1 to 65541-Count do Value := Value div 10;
   Result := Word(Value);
+end;
+
+function MikroStrToInt(const Source: array of Byte): System.SmallInt;
+var Count, i: SizeInt;
+    Value: LongInt;
+    Weight, Divisions: Word;
+    Digit: Byte;
+    Negative: Boolean;
+begin
+  Count := MikroStringLength(Source);
+  { At least nine decimal divisions zero the legacy accumulator for these lengths. }
+  if (Count > 6) and (Count < 65533) then Exit(0);
+  Value := 0;
+  Weight := 10000;
+  Negative := False;
+  for i := 0 to Count-1 do begin
+    Digit := Source[i];
+    if Digit = 45 then
+      Negative := True
+    else if Weight <> 0 then begin
+      if Digit <> 32 then Value := Value + Word(LongInt(Digit) - 48) * Weight;
+      Weight := Weight div 10;
+    end;
+  end;
+  { The legacy count includes all signs, while the decimal weight skips them. }
+  Divisions := Word(5 + Ord(Negative) - Count);
+  if Divisions >= 9 then Exit(0);
+  for i := 1 to Divisions do Value := Value div 10;
+  if Negative then Value := -Value;
+  Result := System.SmallInt(Value);
 end;
 
 function __APCConcatSource(const Source: array of Byte): TMikroConcatPart;
