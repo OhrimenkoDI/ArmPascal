@@ -29,7 +29,9 @@ exports.run = async function () {
         assert(vscode.extensions.getExtension('marus25.cortex-debug'), 'Cortex-Debug missing');
         const folder = vscode.workspace.workspaceFolders[0];
         const commands = await vscode.commands.getCommands(true);
-        for (const command of ['build', 'flash', 'debug', 'configure', 'doctor']) assert(commands.includes('armPascal.' + command));
+        for (const command of ['build', 'flash', 'debug', 'configure', 'doctor', 'showStatistics']) {
+            assert(commands.includes('armPascal.' + command));
+        }
         done('extension_activation_and_commands');
         const doc = await vscode.workspace.openTextDocument(path.join(root, 'fpc-arm/examples/OopBlink.pp'));
         assert.strictEqual(doc.languageId, 'pascal');
@@ -46,6 +48,21 @@ exports.run = async function () {
         const build = JSON.parse(fs.readFileSync(path.join(root, 'fpc-arm/build/vscode/build-result.json')));
         assert.strictEqual(build.profile, 'debug'); assert.strictEqual(build.status, 'passed');
         done('real_compiler_build_inside_vscode');
+        const statsFile = path.join(root, 'fpc-arm/build/vscode', build.statistics.json);
+        const stats = JSON.parse(fs.readFileSync(statsFile));
+        assert.strictEqual(stats.sha256,build.sha256);
+        assert.strictEqual(stats.memory.flashUsed,build.flashBytes);
+        const {panel,rendered} = await api.showStatistics(vscode.Uri.file(statsFile));
+        assert.strictEqual(panel.viewType,'armPascalStatistics');
+        const closeOnTimeout = setTimeout(() => panel.dispose(), 10000);
+        try {
+            assert(panel.webview.html.includes('Build Statistics'));
+            assert(await rendered, 'Statistics webview did not render');
+        } finally {
+            clearTimeout(closeOnTimeout);
+            panel.dispose();
+        }
+        done('statistics_generated_and_webview_rendered');
 
         const fixture = path.join(root, 'tmp/vscode-extension-test/fixture');
         fs.mkdirSync(fixture, { recursive: true });
@@ -68,6 +85,7 @@ exports.run = async function () {
         } while (Date.now() < until);
         assert(diagnostics.some(d => d.range.start.line === 3 && /Identifier not found/i.test(d.message)), JSON.stringify(diagnostics));
         assert(!fs.existsSync(path.join(fixture, 'out/build-result.json')), 'Failed build left success marker');
+        assert(!fs.existsSync(path.join(fixture, 'out/build-statistics.json')), 'Failed build left statistics');
         done('compiler_failure_and_clickable_source_diagnostics');
         report.status = 'passed';
     } catch (e) {

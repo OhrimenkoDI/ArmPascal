@@ -1,0 +1,232 @@
+'use strict';
+const vscode = acquireVsCodeApi();
+const main = document.querySelector('#content');
+const navigation = document.querySelector('#sections');
+const tabs = [
+    ['summary','Summary'],['functions','Functions'],['variables','RAM variables'],['locals','Locals'],
+    ['constants','Flash constants'],['registers','SFR'],['calls','Call tree']
+];
+let report, active = 'summary', query = '', sortKey = 'address', ascending = true;
+let functions = new Map(), selectedFunction;
+const number = new Intl.NumberFormat();
+const hex = value => '0x'+value.toString(16).toUpperCase().padStart(8,'0');
+
+function node(tag, value) {
+    const result = document.createElement(tag);
+    if (value !== undefined) result.textContent = value;
+    return result;
+}
+
+function label(row) {
+    const parts = row.name.split('_$$_');
+    if (parts.length !== 2) return row.name;
+    const scope = parts[0].replace(/^TC_\$|^U_\$|^P\$/,'');
+    return scope+'.'+parts[1].split('$')[0];
+}
+
+function tableHeader(table, names) {
+    const header = node('thead');
+    const row = node('tr');
+    for (const name of names) {
+        const item = node('th');
+        item.scope = 'col';
+        item.append(name);
+        row.append(item);
+    }
+    header.append(row);
+    table.append(header);
+}
+
+function summary() {
+    const data = report.memory;
+    const layout = node('div');
+    layout.className = 'memory';
+    for (const [title, used, maximum, note] of [
+        ['Flash',data.flashUsed,data.flashCapacity,number.format(data.instructions)+' bytes of instructions'],
+        ['RAM',data.ramStatic,data.ramCapacity,number.format(data.ramAvailable)+' bytes available for stack and heap']
+    ]) {
+        const card = node('section');
+        const meter = node('meter');
+        meter.max = maximum;
+        meter.value = used;
+        meter.setAttribute('aria-label',title+' used');
+        const metric = number.format(used)+' / '+number.format(maximum)+' B · '+(used/maximum*100).toFixed(1)+'%';
+        card.append(node('h2',title),node('p',metric),meter,node('p',note));
+        layout.append(card);
+    }
+    main.append(layout,node('h2','Sections'));
+    const table = node('table');
+    tableHeader(table,['Section','Address','Size','Load address']);
+    const body = node('tbody');
+    for (const section of report.sections) {
+        const row = node('tr');
+        for (const value of [section.name,hex(section.address),number.format(section.bytes),
+            section.loaded ? hex(section.loadAddress) : '—']) row.append(node('td',value));
+        body.append(row);
+    }
+    table.append(body);
+    main.append(table);
+}
+
+function viewTable() {
+    const controls = node('div');
+    controls.className = 'filters';
+    const search = node('input');
+    search.type = 'search';
+    search.placeholder = 'Filter by name or address';
+    search.setAttribute('aria-label',search.placeholder);
+    search.value = query;
+    const count = node('span');
+    controls.append(search,count);
+    const table = node('table');
+    const columns = [['Name','name'],['Address','address'],['Bytes','bytes']];
+    if (active === 'functions') columns.push(['Instructions','instructionBytes']);
+    const buttons = columns.map(([caption,key]) => {
+        const item = node('button');
+        item.addEventListener('click',() => {
+            ascending = sortKey === key ? !ascending : key !== 'bytes' && key !== 'instructionBytes';
+            sortKey = key;
+            update();
+        });
+        return [item,caption,key];
+    });
+    tableHeader(table,buttons.map(([button]) => button));
+    const rows = node('tbody');
+    table.append(rows);
+    main.append(controls,table);
+    if (active === 'variables') main.append(node('p','Linked RAM symbols'));
+    if (active === 'registers') main.append(node('p','Target register catalog'));
+    const source = report[active];
+    const max = Math.max(1,...source.map(row => row.bytes));
+    function update() {
+        const filter = query.trim().toLowerCase();
+        const visible = source.filter(row => [label(row),row.name,hex(row.address)].some(v => v.toLowerCase().includes(filter)));
+        visible.sort((a,b) => {
+            const delta = sortKey === 'name' ? label(a).localeCompare(label(b)) : a[sortKey]-b[sortKey];
+            return (ascending ? delta : -delta) || a.address-b.address;
+        });
+        count.textContent = visible.length+' / '+source.length;
+        for (const [button,caption,key] of buttons) {
+            button.textContent = caption+(key === sortKey ? ascending ? ' ↑' : ' ↓' : '');
+            button.parentElement.setAttribute('aria-sort',key === sortKey ? ascending ? 'ascending' : 'descending' : 'none');
+        }
+        rows.replaceChildren();
+        for (const item of visible) {
+            const row = node('tr');
+            const name = node('td');
+            name.title = item.name;
+            if (item.source) {
+                const open = node('button',label(item));
+                open.className = 'link';
+                open.title = item.source.path+':'+item.source.line;
+                open.addEventListener('click',() => vscode.postMessage({action:'openSource',address:item.address}));
+                name.append(open);
+            } else name.textContent = label(item);
+            const size = node('td',number.format(item.bytes));
+            if (active === 'functions') {
+                const bar = node('meter');
+                bar.max = max;
+                bar.value = item.bytes;
+                bar.setAttribute('aria-label',item.bytes+' bytes');
+                size.append(bar);
+            }
+            row.append(name,node('td',hex(item.address)),size);
+            if (active === 'functions') row.append(node('td',number.format(item.instructionBytes)));
+            rows.append(row);
+        }
+    }
+    search.addEventListener('input',() => { query = search.value; update(); });
+    update();
+}
+
+function treeNode(item, ancestors) {
+    const details = node('details');
+    details.append(node('summary',label(item)+' · '+number.format(item.bytes)+' B · '+hex(item.address)));
+    details.addEventListener('toggle',() => {
+        if (!details.open || details.childElementCount > 1) return;
+        const path = new Set([...ancestors,item.address]);
+        const group = node('div');
+        group.className = 'branch';
+        const children = [...new Set(item.calls.map(call => call.target))];
+        for (const address of children) {
+            const child = functions.get(address);
+            if (child && !path.has(address)) group.append(treeNode(child,path));
+            else group.append(node('p',child ? label(child)+' · recursion' : address === null ? 'Indirect call' : hex(address)));
+        }
+        if (!children.length) group.append(node('p','No outgoing calls in the linked code'));
+        details.append(group);
+    });
+    return details;
+}
+
+function callTree() {
+    const input = node('select');
+    input.setAttribute('aria-label','Root function');
+    const candidates = [...report.functions].sort((a,b) => label(a).localeCompare(label(b)));
+    for (const item of candidates) {
+        const option = node('option',label(item));
+        option.value = item.address;
+        input.append(option);
+    }
+    const root = selectedFunction ?? report.functions.find(row => row.name === '_START')?.address ?? candidates[0]?.address;
+    const tree = node('div');
+    const update = () => {
+        const selected = functions.get(Number(input.value));
+        tree.replaceChildren();
+        if (selected) {
+            const first = treeNode(selected,new Set());
+            tree.append(first);
+            first.open = true;
+        }
+    };
+    input.value = root ?? '';
+    input.addEventListener('change',() => { selectedFunction = Number(input.value); update(); });
+    main.append(input,tree);
+    update();
+}
+
+function viewLocals() {
+    const table = node('table');
+    tableHeader(table,['Function','Name','Location','Bytes']);
+    const body = node('tbody');
+    for (const local of report.locals || []) {
+        const row = node('tr');
+        for (const value of [label({name:local.scope}),local.name,local.location,local.bytes ?? '—']) {
+            row.append(node('td',value));
+        }
+        body.append(row);
+    }
+    table.append(body);
+    main.append(table);
+}
+
+function render() {
+    main.replaceChildren();
+    for (const button of navigation.children) button.setAttribute('aria-pressed',String(button.dataset.tab === active));
+    if (active === 'summary') summary();
+    else if (active === 'calls') callTree();
+    else if (active === 'locals') viewLocals();
+    else viewTable();
+}
+
+for (const [key,title] of tabs) {
+    const button = node('button',title);
+    button.dataset.tab = key;
+    button.addEventListener('click',() => {
+        active = key;
+        query = '';
+        sortKey = key === 'functions' ? 'bytes' : 'address';
+        ascending = key !== 'functions';
+        render();
+    });
+    navigation.append(button);
+}
+window.addEventListener('message',event => {
+    report = event.data;
+    functions = new Map(report.functions.map(row => [row.address,row]));
+    document.querySelector('#project').textContent = report.name;
+    document.querySelector('#build').textContent = [report.target,report.profile,report.fpu].join(' · ');
+    render();
+    vscode.postMessage({action:'rendered'});
+});
+vscode.postMessage({action:'ready'});

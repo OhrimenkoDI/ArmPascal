@@ -3,6 +3,7 @@ const vscode = require('vscode');
 const path = require('path');
 const fs = require('fs');
 const { execFile } = require('child_process');
+const { showStatistics } = require('./statistics');
 let context, output;
 
 function config(folder) { return vscode.workspace.getConfiguration('armPascal', folder.uri); }
@@ -107,6 +108,7 @@ function activate(ctx) {
         }
     }));
     const handlers = { build: () => execute('build'), flash: () => execute('flash'), debug, configure,
+        showStatistics: () => showStatistics(context),
         doctor: async () => { const f = await selectFolder(); if (f) { output.appendLine(await invoke(f, 'doctor')); output.show(true); } } };
     for (const [name, handler] of Object.entries(handlers)) {
         ctx.subscriptions.push(vscode.commands.registerCommand('armPascal.' + name, async () => {
@@ -118,7 +120,7 @@ function activate(ctx) {
     status.text = '$(tools) ARM Pascal'; status.tooltip = 'Build ARM Pascal (Alt-F9)'; status.command = 'armPascal.build';
     if (folders().length) status.show();
     ctx.subscriptions.push(status);
-    return { task, invoke, debug, projectPath };
+    return { task, invoke, debug, projectPath, showStatistics:uri => showStatistics(context,uri) };
 }
 exports.activate = activate;
 exports.deactivate = function () {};

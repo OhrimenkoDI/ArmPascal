@@ -37,6 +37,7 @@ def build(main, units, output, profile, *, rtl_profile='compact', fixes=(), targ
         raise ValueError('PROJ001: --exclude-unit requires a .mppar project')
     module = backend()
     with module.project_lock(output):
+        module.clear_statistics(output)
         project = None
         if manifest is not None:
             (output/'build-result.json').unlink(missing_ok=True)
@@ -148,7 +149,7 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
            'output': output, 'compiler': ROOT/'fpc-arm/source/compiler/ppcrossarm.exe',
            'rtl': rtl, 'board': ROOT/'fpc-arm/board',
            'unitPaths': [generated, ROOT/'compat/runtime'], 'target':selected.name, 'fpu':fpu,
-           'interruptBindings':interrupt_plan.report()}
+           'interruptBindings':interrupt_plan.report(), 'deferStatistics':True}
     def remap(message):
         def replace(match):
             key = Path(match[1]).stem.lower()
@@ -181,6 +182,24 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
         print('Applied explicit source fix: '+fix['id']+' ('+fix['sha256']+')')
     if rtl_profile == 'compact':
         result['rtlFingerprint'] = json.loads((rtl/'rtl-result.json').read_text())['fingerprint']
+
+    def original_location(location):
+        path = Path(location['path'])
+        mapping = maps.get(path.stem.lower())
+        if not mapping or path.parent.resolve() != generated.resolve():
+            return location
+        line, column = compiler_location(mapping, location['line'], 1)
+        file, line, _ = source_location(mapping['preprocessor'], line, column)
+        return {'path':file, 'line':line}
+
+    sfr = []
+    if selected.name.startswith('STM32F401'):
+        spec = json.loads((ROOT/'compat/data/f401-sfr.json').read_bytes())
+        variant = 'xe' if selected.name=='STM32F401RE' else 'xc'
+        entries = spec['common'] | spec[variant]
+        sfr = sorted(({'name':name,'address':addr,'bytes':size} for name,(addr,size) in entries.items()),
+                     key=lambda row:row['address'])
+    module.publish_statistics(cfg,result,sfr=sfr,source_location=original_location)
     marker.write_bytes((json.dumps(result,indent=2)+'\n').encode())
     return result
 

@@ -1,0 +1,26 @@
+body { color: var(--vscode-editor-foreground); background: var(--vscode-editor-background); padding: 18px; }
+h1 { margin: 0; font-size: 1.65rem; }
+h2 { font-size: 1.1rem; }
+p { margin: .55rem 0; }
+nav { display: flex; flex-wrap: wrap; gap: 7px; padding: 14px 0; margin-bottom: 12px; border-bottom: 1px solid var(--vscode-panel-border); }
+button, select, input { font: inherit; color: inherit; background: var(--vscode-input-background); border: 1px solid var(--vscode-input-border, transparent); padding: 5px 9px; }
+button { cursor: pointer; }
+button:hover { background: var(--vscode-list-hoverBackground); }
+button[aria-pressed="true"] { background: var(--vscode-button-background); color: var(--vscode-button-foreground); }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 1px solid var(--vscode-focusBorder); }
+button.link { border: 0; padding: 0; background: transparent; color: var(--vscode-textLink-foreground); text-align: left; }
+.memory { display: grid; grid-template-columns: repeat(auto-fit,minmax(210px,1fr)); gap: 12px; }
+.memory section { border: 1px solid var(--vscode-panel-border); padding: 10px 15px; }
+.memory meter { width: 100%; }
+.filters { display: flex; align-items: center; gap: 10px; margin: 6px 0 12px; }
+.filters input { width: min(320px,75%); }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { padding: 6px 8px; border-bottom: 1px solid var(--vscode-panel-border); text-align: left; }
+th button { font-weight: 600; }
+td:not(:first-child) { white-space: nowrap; }
+td:first-child { overflow-wrap: anywhere; }
+tbody tr:hover { background: var(--vscode-list-hoverBackground); }
+td meter { width: clamp(45px,9vw,100px); margin-left: 9px; }
+select { max-width: 100%; margin-bottom: 12px; }
+summary { cursor: pointer; padding: 5px 0; }
+.branch { margin-left: 16px; padding-left: 10px; border-left: 1px solid var(--vscode-panel-border); }

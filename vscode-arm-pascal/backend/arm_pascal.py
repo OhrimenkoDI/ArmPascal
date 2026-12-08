@@ -5,6 +5,7 @@ import hashlib
 import json
 import os
 import re
+import runpy
 import struct
 import subprocess
 import sys
@@ -77,10 +78,36 @@ def normalize_errors(output,cfg):
         return m[0]
     return re.sub(r'^([^\r\n(]+)(\(\d+,\d+\))',replace,output,flags=re.M)
 
+
+def clear_statistics(output):
+    for suffix in ('json','md'):
+        (output/f'build-statistics.{suffix}').unlink(missing_ok=True)
+
+
+def publish_statistics(cfg, report, *, sfr=(), source_location=None):
+    out = Path(cfg['output'])
+    gnu = Path(tools(cfg)['armGnuBin'])
+    metric = runpy.run_path(str(Path(__file__).with_name('build_statistics.py')))
+
+    def run(name, *args):
+        return checked([gnu/f'arm-none-eabi-{name}.exe',*args],out)
+
+    try:
+        result = metric['extract'](report,run,sfr=sfr,source_location=source_location)
+        (out/'build-statistics.md').write_text(metric['markdown'](result),encoding='utf-8')
+        (out/'build-statistics.json').write_text(json.dumps(result,ensure_ascii=False)+'\n',encoding='utf-8')
+    except (OSError, RuntimeError, ValueError) as error:
+        clear_statistics(out)
+        print(f'STAT001: {error}',file=sys.stderr)
+        return
+    report['statistics'] = {'json':'build-statistics.json','markdown':'build-statistics.md'}
+    print(f"Build statistics: {out/'build-statistics.md'}")
+
 def build(cfg,profile):
     out=cfg['output']; out.mkdir(parents=True,exist_ok=True)
     marker=out/'build-result.json'
     marker.unlink(missing_ok=True)
+    clear_statistics(out)
     log=out/'build.log'; log.write_text('',encoding='utf-8')
     name=cfg['name']; bin_dir=Path(tools(cfg)['armGnuBin'])
     # A unit or failed build must never reuse a previous executable image.
@@ -115,6 +142,8 @@ def build(cfg,profile):
     report={'profile':profile,'elf':str(out/(name+'.elf')),'flashBytes':len(data),
             'staticRamBytes':symbols['_bss_end']-0x20000000,
             'sha256':hashlib.sha256(data).hexdigest(),'status':'passed'}
+    if not cfg.get('deferStatistics'):
+        publish_statistics(cfg,report)
     marker.write_text(json.dumps(report,indent=2)+'\n')
     print(f"BUILD OK: {name}; Flash {report['flashBytes']}/32768; RAM {report['staticRamBytes']}/8192; {profile}")
     return report
