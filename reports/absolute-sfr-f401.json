@@ -1,0 +1,266 @@
+{
+  "status": "passed",
+  "createdUtc": "2026-12-08T09:57:00.923691+00:00",
+  "emulator": {
+    "upstreamRevision": "2bf1098e0defd95dd28553e78f853412e0507958",
+    "dllSha256": "b3e874ddf323d5d2caa4945f24909810fdcb881a4399685f2437455e2c222fee",
+    "architectures": [
+      "arm"
+    ],
+    "reason": "Unicorn #2309: memory hooks corrupt Thumb IT state in released 2.1.4",
+    "upstreamArmTests": "passed",
+    "upstreamArmTestCount": 33
+  },
+  "hardwareAccessed": false,
+  "compilerSha256": "4591e5beb2bdbb278248ebd05bb259ba1a3b297c785a2662e34b9a9902897d3f",
+  "sourceHashes": {
+    "tests\\run_absolute_sfr_f401.py": "656fbb30f418684203a5feea03d6ae7d26f3506e930e5a55eb6ae76d9aa3b196",
+    "compat\\absolute_sfr.py": "d4f1125e1c82988708ef4dd4fc871482d8fde93991e0036936503a0bfd449fa4",
+    "compat\\frontend.py": "d539fd4ca6f2ffc832771b384d255ab7493dbf48b1e5a19274e264d783e6582e",
+    "fpc-arm\\source\\compiler\\ncgld.pas": "c2f5e67621a464416a29591e5321e8d3de9a185897c17e8721e89233d062c09e"
+  },
+  "inputs": {
+    "AbsoluteSfrProbe.mpas": "c098b2c09ba74379c276dba2d4acedb3fe67974d91db9d3e67c8cadbfccf5f2f",
+    "Regs.mpas": "2843556ff492d7982b9ea25ce43a8775021bdf72933a3718c49e97a4cc1cff72"
+  },
+  "trace": [
+    [
+      "write",
+      1073742848,
+      4,
+      16
+    ],
+    [
+      "write",
+      1073742848,
+      4,
+      16
+    ],
+    [
+      "read",
+      1073742848,
+      4,
+      4289396800
+    ],
+    [
+      "read",
+      1073742848,
+      4,
+      2881491584
+    ],
+    [
+      "write",
+      1073742852,
+      1,
+      165
+    ],
+    [
+      "read",
+      1073742852,
+      1,
+      129
+    ],
+    [
+      "write",
+      1073742856,
+      2,
+      43981
+    ],
+    [
+      "read",
+      1073742856,
+      2,
+      65244
+    ],
+    [
+      "read",
+      1073742848,
+      4,
+      16
+    ],
+    [
+      "read",
+      1073742848,
+      4,
+      18
+    ],
+    [
+      "read",
+      1073742848,
+      4,
+      19
+    ],
+    [
+      "read",
+      1073742848,
+      4,
+      5
+    ]
+  ],
+  "rejections": {
+    "ram": "<source>(1,42) Error: MP005: SFR address is misaligned or outside the supported F401 peripheral range",
+    "misaligned": "<source>(1,41) Error: MP005: SFR address is misaligned or outside the supported F401 peripheral range",
+    "unsupported-type": "<source>(1,26) Error: MP005: Declared SFRs require Byte, Word or DWord",
+    "other-target": "<source>(1,42) Error: MP005: Declared SFR placement requires an STM32F401 target",
+    "address-expression": "<source>(1,42) Error: MP005: Declared SFRs require a literal MMIO address",
+    "ordinary-absolute": "<source>(1,33) Error: MP006: Fixed-address placement requires the target memory profile"
+  },
+  "images": [
+    {
+      "target": "STM32F401CC",
+      "profile": "debug",
+      "binSha256": "361fc58c891155ec9c74480e336fcfecc2951510bc4b02367239ff312ef6a34e",
+      "disasmSha256": "e4b3e49c480f28f93cf295263d4ac83839fc50c3958b6f1eb981a54b8fbeeea4",
+      "values": [
+        4289396800,
+        2881491584,
+        129,
+        65244,
+        5,
+        123
+      ],
+      "execution": {
+        "executedInstructions": 1087,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 153,
+          "write4": 18,
+          "read4": 11
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 108
+      }
+    },
+    {
+      "target": "STM32F401CC",
+      "profile": "release",
+      "binSha256": "6bbaa3a373955e2eeefcf49b79ffe0597873e4ae26d20d40bba8536aafa56e48",
+      "disasmSha256": "8b5d022ff5c32af6a7e23ca54bb0fae7412ddd357c4c3e7745e7d7a22c3954ab",
+      "values": [
+        4289396800,
+        2881491584,
+        129,
+        65244,
+        5,
+        123
+      ],
+      "execution": {
+        "executedInstructions": 1008,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 141,
+          "write4": 15,
+          "read4": 8
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 72
+      }
+    },
+    {
+      "target": "STM32F401RC",
+      "profile": "debug",
+      "binSha256": "361fc58c891155ec9c74480e336fcfecc2951510bc4b02367239ff312ef6a34e",
+      "disasmSha256": "e4b3e49c480f28f93cf295263d4ac83839fc50c3958b6f1eb981a54b8fbeeea4",
+      "values": [
+        4289396800,
+        2881491584,
+        129,
+        65244,
+        5,
+        123
+      ],
+      "execution": {
+        "executedInstructions": 1087,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 153,
+          "write4": 18,
+          "read4": 11
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 108
+      }
+    },
+    {
+      "target": "STM32F401RC",
+      "profile": "release",
+      "binSha256": "6bbaa3a373955e2eeefcf49b79ffe0597873e4ae26d20d40bba8536aafa56e48",
+      "disasmSha256": "8b5d022ff5c32af6a7e23ca54bb0fae7412ddd357c4c3e7745e7d7a22c3954ab",
+      "values": [
+        4289396800,
+        2881491584,
+        129,
+        65244,
+        5,
+        123
+      ],
+      "execution": {
+        "executedInstructions": 1008,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 141,
+          "write4": 15,
+          "read4": 8
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 72
+      }
+    },
+    {
+      "target": "STM32F401RE",
+      "profile": "debug",
+      "binSha256": "2dc78b19b5485a46f682686d28de8c227004414201894e4ae1dc34b41939fe09",
+      "disasmSha256": "14f5d77b678235f3743e0a37ae1707d43b98e1e09d243bbf5faf0d25d56c6a8a",
+      "values": [
+        4289396800,
+        2881491584,
+        129,
+        65244,
+        5,
+        123
+      ],
+      "execution": {
+        "executedInstructions": 1087,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 153,
+          "write4": 18,
+          "read4": 11
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 108
+      }
+    },
+    {
+      "target": "STM32F401RE",
+      "profile": "release",
+      "binSha256": "301738eebff1f8b35990515ae6e7a99f427638a8f2fa29635d89061cb7cb0bab",
+      "disasmSha256": "14ec44d38d014c1bf894c83d8dca1a26a596004c20962d94213559c54772462e",
+      "values": [
+        4289396800,
+        2881491584,
+        129,
+        65244,
+        5,
+        123
+      ],
+      "execution": {
+        "executedInstructions": 1008,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 141,
+          "write4": 15,
+          "read4": 8
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 72
+      }
+    }
+  ]
+}
