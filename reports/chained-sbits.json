@@ -1,0 +1,265 @@
+{
+  "status": "passed",
+  "hardwareTested": false,
+  "native": {
+    "nativeImageSha256": "8c86c51621dd6968481dc88dccd0e72e3882e563095d056e3862dded187e7570",
+    "aliases": [
+      {
+        "name": "l_OverSizeL",
+        "parent": "XP1_I2",
+        "address": 536932360,
+        "bit": 1,
+        "instructionAddress": 134247008,
+        "instruction": "8007260:\tf3c1 0040 \tubfx\tr0, r1, #1, #1"
+      },
+      {
+        "name": "LED_Green",
+        "parent": "XP9_O2",
+        "address": 536932376,
+        "bit": 1,
+        "instructionAddress": 134247196,
+        "instruction": "800731c:\tf362 0041 \tbfi\tr0, r2, #1, #1"
+      }
+    ]
+  },
+  "images": [
+    {
+      "target": "STM32F401RC",
+      "profile": "release",
+      "imageSha256": "0208a01da9455baf80a3f68a9f7874b4d27e37ca31eea56c300c8b5a2ac92a15",
+      "trace": [
+        [
+          "read",
+          1111523872,
+          4,
+          1
+        ],
+        [
+          "write",
+          1111556788,
+          4,
+          1
+        ],
+        [
+          "read",
+          1073898500,
+          4,
+          1024
+        ],
+        [
+          "write",
+          1073898508,
+          4,
+          1024
+        ],
+        [
+          "read",
+          1111523872,
+          4,
+          1
+        ]
+      ],
+      "value": [
+        1
+      ]
+    },
+    {
+      "target": "STM32F767ZI",
+      "profile": "release",
+      "imageSha256": "10a61fb152827c5cf8f249ccfdcf1832d862f8464f47e1dcfaf30f3c0593ccfc",
+      "trace": [
+        [
+          "read",
+          536932352,
+          4,
+          287440912
+        ],
+        [
+          "read",
+          536932352,
+          4,
+          287440912
+        ],
+        [
+          "write",
+          536932352,
+          4,
+          287441040
+        ],
+        [
+          "read",
+          536932352,
+          4,
+          287441040
+        ],
+        [
+          "write",
+          536932352,
+          4,
+          287965328
+        ],
+        [
+          "read",
+          536932352,
+          4,
+          287965328
+        ],
+        [
+          "read",
+          536932354,
+          2,
+          4394
+        ],
+        [
+          "write",
+          536932356,
+          2,
+          65533
+        ],
+        [
+          "read",
+          536932356,
+          2,
+          65533
+        ],
+        [
+          "read",
+          536932352,
+          4,
+          287965328
+        ]
+      ],
+      "value": [
+        287440912,
+        287965328,
+        4394,
+        65533,
+        1,
+        1611468544
+      ]
+    },
+    {
+      "target": "STM32F401RC",
+      "profile": "debug",
+      "imageSha256": "c15be3125e75a0d6540ade253d2deeec5d18779808f89687d6f8e0f26c0d2439",
+      "trace": [
+        [
+          "read",
+          1111523872,
+          4,
+          1
+        ],
+        [
+          "write",
+          1111556788,
+          4,
+          1
+        ],
+        [
+          "read",
+          1073898500,
+          4,
+          1024
+        ],
+        [
+          "write",
+          1073898508,
+          4,
+          1024
+        ],
+        [
+          "read",
+          1111523872,
+          4,
+          1
+        ]
+      ],
+      "value": [
+        1
+      ]
+    },
+    {
+      "target": "STM32F767ZI",
+      "profile": "debug",
+      "imageSha256": "d22afa6437506257036adb7b15f3efa2630176bf58550164a0ac19028ff162d2",
+      "trace": [
+        [
+          "read",
+          536932352,
+          4,
+          287440912
+        ],
+        [
+          "read",
+          536932352,
+          4,
+          287440912
+        ],
+        [
+          "write",
+          536932352,
+          4,
+          287441040
+        ],
+        [
+          "read",
+          536932352,
+          4,
+          287441040
+        ],
+        [
+          "write",
+          536932352,
+          4,
+          287965328
+        ],
+        [
+          "read",
+          536932352,
+          4,
+          287965328
+        ],
+        [
+          "read",
+          536932354,
+          2,
+          4394
+        ],
+        [
+          "write",
+          536932356,
+          2,
+          65533
+        ],
+        [
+          "read",
+          536932356,
+          2,
+          65533
+        ],
+        [
+          "read",
+          536932352,
+          4,
+          287965328
+        ]
+      ],
+      "value": [
+        287440912,
+        287965328,
+        4394,
+        65533,
+        1,
+        1611468544
+      ]
+    }
+  ],
+  "unitTestsPassed": 261,
+  "fullProjectNextDiagnostic": {
+    "path": "uPerf.mpas",
+    "line": 370,
+    "column": 3,
+    "code": "MP022",
+    "case": "dot-bit access on absolute DTCM RAM classified as SFR"
+  }
+}

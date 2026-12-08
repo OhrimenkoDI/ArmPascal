@@ -1,5 +1,5 @@
 """Bind declared sbit names and resolve direct imports for expression lowering."""
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import re
 from .callback_project import Module
 from .gpio import gpio_profile
@@ -85,21 +85,34 @@ def bind_local_sbits(tokens, path, target, project=None):
     support_names={'sbit','apcgpio','apcreadgpiobit','apcwritegpiobit',
                    'apcrambits','apcreadrambit','apcwriterambit'}|SERIAL_SUPPORT
     for i in candidates:
-        # Exactly one name and a literal bit: x: sbit at GPIOA_ODR.2;
-        start=i-2;end=i+5
+        # Bind a literal storage bit or reuse an earlier alias in the same unit.
+        start = i - 2
+        chained = keys[i+3:i+4] == [';']
+        end = i + (3 if chained else 5)
         if (start<3 or end>=len(keys) or tokens[start].kind!='id'
                 or keys[start+1]!=':' or keys[i+1]!='at'
-                or tokens[i+2].kind!='id' or keys[i+3]!='.' or keys[end]!=';'
+                or tokens[i+2].kind!='id' or (not chained and keys[i+3]!='.') or keys[end]!=';'
                 or keys[start-1] not in ('var',';')):
-            fail(i,'Expected one module-level name: sbit at GPIOx_IDR/ODR.literal_bit;')
+            fail(i,'Expected one module-level name: sbit at storage.literal_bit or an earlier sbit alias')
         section=next((keys[j] for j in range(start-1,-1,-1)
             if keys[j] in ('var','const','type','begin','end','implementation','procedure','function','operator')),None)
         if section!='var' or i in record_indices or any(a<=i<b for a,b,_ in parameters):
-            fail(i,'sbit declarations require module-level VAR storage, not fields, parameters or aliases')
+            fail(i,'sbit declarations require module-level VAR storage outside fields and parameters')
         in_interface=module.is_unit and module.boundary>i
         boundary=module.boundary if module.is_unit and not in_interface else 0
         if (not in_interface and any(k in ('procedure','function','operator','begin') for k in keys[boundary:start])):
             fail(i,'Local or late sbit declarations require separate scope support')
+        name=keys[start]
+        if name in register_names|support_names:
+            fail(start,'sbit alias name conflicts with a register or generated support')
+        if name in result:fail(start,'Duplicate sbit alias')
+        if chained:
+            original = result.get(keys[i+2])
+            if original is None:
+                fail(i+2,'Expected a previously declared sbit alias in the same module')
+            result[name] = replace(original, name=name, declaration_start=start, declaration_end=end,
+                                   public=module.public(start))
+            continue
         bit_text=keys[i+4]
         if tokens[i+4].kind=='number' and re.fullmatch(r'[0-9]+',bit_text):bit=int(bit_text)
         elif tokens[i+4].kind=='id' and re.fullmatch(r'b[0-9]+',bit_text):bit=int(bit_text[1:])
@@ -115,10 +128,6 @@ def bind_local_sbits(tokens, path, target, project=None):
         except ValueError as exc:fail(i+2,str(exc))
         if register in scalar_ram and not 0 <= bit < ram_width:
             fail(i+4, 'sbit bit exceeds the fixed integer RAM storage width')
-        name=keys[start]
-        if name in register_names|support_names:
-            fail(start,'sbit alias name conflicts with a register or generated support')
-        if name in result:fail(start,'Duplicate sbit alias')
         result[name]=SBitBinding(name,register,bit,address,start,end,module.public(start),serial,ram_width)
     declarations=declared_names(module)
     protected=set(result)|register_names|support_names

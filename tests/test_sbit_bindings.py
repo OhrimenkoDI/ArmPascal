@@ -61,6 +61,39 @@ class SBitBindingTests(unittest.TestCase):
             with self.subTest(source=source),self.assertRaises(CompatibilityError) as c:bind(source)
             self.assertEqual(c.exception.code,'MP022')
 
+    def test_chained_aliases_reuse_permissions_and_storage(self):
+        source = ('program P;var First:sbit at GPIOA_ODR.2; Second:sbit at First;'
+                  'Third:sbit at Second; InBit:sbit at GPIOB_IDR.8; InAlias:sbit at InBit;'
+                  'Pending:sbit at DMA2_HISR.10; ReadAlias:sbit at Pending;'
+                  'Clear:sbit at DMA2_HIFCR.10; ClearAlias:sbit at Clear;'
+                  'OutValue:DWord; begin Third:=1; OutValue:=InAlias; end.')
+        aliases = bind(source)
+        first, third = aliases['first'], aliases['third']
+        self.assertEqual((third.register, third.address, third.bit), (first.register, first.address, first.bit))
+        self.assertEqual(third.write_statement('1'), first.write_statement('1'))
+        self.assertEqual(aliases['readalias'].read_expression(), aliases['pending'].read_expression())
+        self.assertEqual(aliases['clearalias'].write_statement('1'), aliases['clear'].write_statement('1'))
+        with self.assertRaisesRegex(ValueError,'GPIO003'):aliases['inalias'].write_statement('1')
+        with self.assertRaisesRegex(ValueError,'SER004'):aliases['readalias'].write_statement('1')
+        with self.assertRaisesRegex(ValueError,'SER003'):aliases['clearalias'].read_expression()
+        compiled, mapping = translate(source, target='STM32F401RC')
+        self.assertTrue(mapping['requiresGPIO'])
+        self.assertNotIn('Third', compiled)
+
+    def test_chained_alias_rejects_missing_forward_self_and_imported_targets(self):
+        for source in (
+            'program P;var SelfBit:sbit at SelfBit;begin end.',
+            'program P;var LoopA:sbit at LoopB;LoopB:sbit at LoopA;begin end.',
+            'program P;var Early:sbit at Late;Late:sbit at GPIOA_ODR.2;begin end.',
+            'program P;var Storage:DWord;Other:sbit at Storage;begin end.',
+            'program P;var Other:sbit at GPIOA_ODR;begin end.',
+        ):
+            with self.subTest(source=source), self.assertRaisesRegex(CompatibilityError, 'previously declared'):
+                bind(source)
+        with self.assertRaisesRegex(CompatibilityError, 'same module'):
+            bind('program P;uses U;var Other:sbit at Imported;begin end.',
+                 'unit U;var Imported:sbit at GPIOA_ODR.2;implementation end.')
+
     def test_import_resolution_and_shadowing(self):
         source='unit M;uses U;procedure Init;var Led:sbit at GPIOA_ODR.2;implementation end.'
         self.assertIn('led',bind(source,'unit U;var Other:word;implementation end.'))
