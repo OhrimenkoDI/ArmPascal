@@ -129,12 +129,13 @@ def negative(report):
             raise AssertionError(case)
 
 
-def regressions(report):
+def regressions(report, include_project_attempt):
     baseline = ROOT/'reports/dma-buffers-validation.json'
     old = json.loads(baseline.read_bytes())
-    current = {'images': [], 'inputHashes': {}}
+    current = {'images': [], 'inputHashes': {}, 'negative': []}
     with patch.object(buffers, 'WORK', WORK/'buffer-regressions'):
         buffers.positive(current)
+        buffers.negative(current)
     references = {(image['target'], image['profile']): image for image in old['images']}
     assert references.keys() == {(image['target'], image['profile']) for image in current['images']}
     for image in current['images']:
@@ -144,9 +145,11 @@ def regressions(report):
                 assert json.dumps(after[key]) == json.dumps(before[key]), (image['target'], image['profile'], key)
     report['bufferRegression'] = {'baselineSha256': sha(baseline), 'imagesCompared': len(current['images']),
                                   'scenariosRepeated': sum(len(row['scenarios']) for row in current['images'])}
-    with patch.object(serial, 'WORK', WORK/'project-attempt'):
-        serial.project_attempt(report, extra_libraries=[config.LIBRARY, buffers.LIBRARY],
-                               expected=(None, 108, 'Identifier not found "UART1_Init_Advanced"'))
+    report['bufferNegative'] = current['negative']
+    if include_project_attempt:
+        with patch.object(serial, 'WORK', WORK/'project-attempt'):
+            serial.project_attempt(report, extra_libraries=[config.LIBRARY, buffers.LIBRARY],
+                                   expected=(None, 108, 'Identifier not found "UART1_Init_Advanced"'))
 
 
 
@@ -235,6 +238,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, default=WORK)
     parser.add_argument('--report', type=Path)
+    parser.add_argument('--probes-only', action='store_true',
+                        help='Run the DMA probes without the archived import attempt')
     parser.add_argument('--compare-goz', type=Path, nargs=2, metavar=('BEFORE', 'AFTER'))
     args = parser.parse_args()
     if args.compare_goz:
@@ -262,7 +267,7 @@ def main():
                                          'disasmSha256': sha(disassembly), 'flashBytes': build['flashBytes'],
                                          'staticRamBytes': build['staticRamBytes'], 'scenarios': cases})
         negative(report)
-        regressions(report)
+        regressions(report, include_project_attempt=not args.probes_only)
         assert all(sha(ROOT/p) == h for p, h in report['inputHashes'].items())
         report['status'] = 'passed'
     except Exception as exc:

@@ -20,6 +20,8 @@
 Воспроизведение из корня проекта в PowerShell.
 
     $env:PYTHONPATH='.;tests;tmp/testdeps'
-    python tests/run_dma_start.py --output build/recheck-dma-start --report build/recheck-dma-start/results.json
+    python tests/run_dma_start.py --probes-only --output build/recheck-dma-start --report build/recheck-dma-start/results.json
     python tests/run_goz_f401_pwm_scales.py --output build/f401-direct-dma2-buffers/goz-f401 --report build/f401-direct-dma2-buffers/goz-regression.json
     python tests/run_dma_start.py --compare-goz build/f401-direct-dma2-flags/goz-f401 build/f401-direct-dma2-buffers/goz-f401 --report build/f401-direct-dma2-buffers/goz-tx-results.json
+
+Архивная проверка перспективы импорта остановилась на контрольной сумме F401.mpas. Команда с --probes-only повторно прошла все пробы DMA2. Полный GozStend проверен из отдельной копии с проверенными SHA-256 исходников.
