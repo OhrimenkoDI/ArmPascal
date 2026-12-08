@@ -138,7 +138,7 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
                             and tokens[i].start not in checked_string_pointer_types]
     string_positions = [i for i in all_string_positions if tokens[i].start not in record_members]
     length_positions = [i for i,t in enumerate(tokens) if t.kind=='id' and keys[i]=='length' and t.start not in record_members and t.start not in length_members]
-    conversion_positions=[i for i,t in enumerate(tokens) if t.kind=='id' and keys[i] in ('wordtostr','ltrim','longinttohex','floattostr')]
+    conversion_positions=[i for i,t in enumerate(tokens) if t.kind=='id' and keys[i] in ('bytetohex','wordtostr','ltrim','longinttohex','floattostr')]
     scalar_char_positions=[i for i,k in enumerate(keys) if k=='char' and i and keys[i-1]==':']
     from .string_var_literals import lower_var_string_literals
     if not string_positions and not char_positions and not scalar_char_positions and not external_strings and not length_positions and not conversion_positions and not aliases and not char_aliases and not field_accesses and not imported_storage and not literals:
@@ -349,7 +349,7 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
         if not valid:fail(i,'String conversion requires a directly declared string or supported field/buffer destination')
 
     local_routines = {keys[i+1] for i, key in enumerate(keys[:-1]) if key in ('procedure', 'function')}
-    callable_names = set(routines) | local_routines | {'longwordtohex', 'longinttohex', 'floattostr', 'wordtostr','ltrim','sizeof', 'length'}
+    callable_names = set(routines) | local_routines | {'bytetohex', 'longwordtohex', 'longinttohex', 'floattostr', 'wordtostr','ltrim','sizeof', 'length'}
     last_index = {i for i in length_positions if i+5 < len(keys) and
                   keys[i+4] == '-' and tokens[i+5].kind == 'number' and keys[i+5] == '1'}
     covered_operators = {i+4 for i in last_index}
@@ -475,6 +475,8 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
             fail(i,'String constant cannot be passed as a mutable or unverified whole-string argument')
         if callee == 'sizeof' and variables[key].parameter:
             fail(i, 'SizeOf an unsized string parameter has not been validated')
+        if callee == 'bytetohex' and variables[key].capacity is not None and variables[key].capacity < 2:
+            fail(i, 'ByteToHex requires room for 2 digits and a zero terminator')
         if callee in ('longwordtohex','longinttohex') and variables[key].capacity is not None and variables[key].capacity < 8:
             fail(i, 'LongWordToHex/LongIntToHex require room for 8 digits and a zero terminator')
         if callee == 'floattostr' and variables[key].capacity is not None and variables[key].capacity < 7:

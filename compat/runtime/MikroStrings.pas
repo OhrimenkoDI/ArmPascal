@@ -7,6 +7,7 @@ interface
 procedure MikroStringAssignLiteral(var Dest: array of Byte; const Value: ShortString);
 procedure MikroStringCopy(var Dest: array of Byte; const Source: array of Byte);
 procedure MikroFloatToStr(Value: System.Single; var Dest: array of Byte);
+procedure MikroByteToHex(Value: Byte; var Dest: array of Byte);
 procedure MikroLongIntToHex(Value: System.LongInt; var Dest: array of Byte);
 procedure MikroLongWordToHex(Value: LongWord; var Dest: array of Byte);
 procedure MikroWordToStr(Value: Word; var Dest: array of Byte);
@@ -24,6 +25,9 @@ procedure __APCConcat(var Dest: array of Byte; const Parts: array of TMikroConca
 procedure __APCConcatAppend(var Dest: array of Byte; const Source: array of Byte; const Suffix: ShortString);
 
 implementation
+
+const
+  HexDigits: array[0..15] of Byte = (48,49,50,51,52,53,54,55,56,57,65,66,67,68,69,70);
 
 procedure MikroWordToStr(Value: Word; var Dest: array of Byte);
 var i: SizeInt;
@@ -147,20 +151,26 @@ begin
   for i := 0 to Count do Dest[i] := Source[i];
 end;
 
+procedure MikroByteToHex(Value: Byte; var Dest: array of Byte);
+begin
+  if Length(Dest) < 3 then Halt(201);
+  Dest[0] := HexDigits[Value shr 4];
+  Dest[1] := HexDigits[Value and $F];
+  Dest[2] := 0;
+end;
+
 procedure MikroLongWordToHex(Value: LongWord; var Dest: array of Byte);
-const
-  Digits: array[0..15] of Byte = (48,49,50,51,52,53,54,55,56,57,65,66,67,68,69,70);
 begin
   { Check before any store, including the terminating zero. }
   if Length(Dest) < 9 then Halt(201);
-  Dest[0] := Digits[Value shr 28];
-  Dest[1] := Digits[(Value shr 24) and $F];
-  Dest[2] := Digits[(Value shr 20) and $F];
-  Dest[3] := Digits[(Value shr 16) and $F];
-  Dest[4] := Digits[(Value shr 12) and $F];
-  Dest[5] := Digits[(Value shr 8) and $F];
-  Dest[6] := Digits[(Value shr 4) and $F];
-  Dest[7] := Digits[Value and $F];
+  Dest[0] := HexDigits[Value shr 28];
+  Dest[1] := HexDigits[(Value shr 24) and $F];
+  Dest[2] := HexDigits[(Value shr 20) and $F];
+  Dest[3] := HexDigits[(Value shr 16) and $F];
+  Dest[4] := HexDigits[(Value shr 12) and $F];
+  Dest[5] := HexDigits[(Value shr 8) and $F];
+  Dest[6] := HexDigits[(Value shr 4) and $F];
+  Dest[7] := HexDigits[Value and $F];
   Dest[8] := 0;
 end;
 
