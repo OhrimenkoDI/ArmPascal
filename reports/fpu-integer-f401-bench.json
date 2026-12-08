@@ -1,0 +1,72 @@
+{
+  "status": "passed",
+  "probeSerial": "37FF71064E573436A69C1B43",
+  "chipId": 1059,
+  "flashKiB": 256,
+  "results": [
+    0,
+    0,
+    3212836864,
+    1065353216,
+    3472883712,
+    1325400064,
+    1325400064,
+    1333788672,
+    1266679808,
+    1266679808,
+    3414163458,
+    1266679810,
+    1199570688,
+    1333788671
+  ],
+  "inputPairs": [
+    [
+      0,
+      0
+    ],
+    [
+      -1,
+      1
+    ],
+    [
+      -2147483648,
+      2147483648
+    ],
+    [
+      2147483647,
+      4294967295
+    ],
+    [
+      16777217,
+      16777217
+    ],
+    [
+      -16777219,
+      16777219
+    ],
+    [
+      65535,
+      4294967040
+    ]
+  ],
+  "asmSha256": "a57a5ddaa4c5b78255a14519ef6fb3f3ce557bcacccc0c540c54329be99c62c9",
+  "fpu": "FPV4_S16",
+  "originalFlashSha256": "486e33508e6e72813f7a9397b7d1b2422eb552b21523d66c4b0b0570619decf0",
+  "flashUnchanged": true,
+  "bootRestored": true,
+  "logs": "build/overnight-f401/20261208T151721Z",
+  "hardware": {
+    "probeSerial": "37FF71064E573436A69C1B43",
+    "loadAddress": 536870912,
+    "entry": 536871629,
+    "imageSha256": "b47f3dfbd923278b81fd8793888d049634958140b5037095edc6f2be37ce9856",
+    "resultSha256": "b9250f6e9cf2f12f7fdd40d12a3ff22295cf7276012882b37ca36e688f978779",
+    "openocdSha256": "1bd69b7a3fd93da15ae4de96a91eea8ff9b125dfd67fa8ed0e512c47cf3167fb",
+    "logSha256": "427a4a3e302c962d28317ccb17d26d322f9996411d7206afc3e5394082a0dbe0",
+    "scriptSha256": "57d97b8dd4e5708a13135d6a908ce460277d90e3edd99758fe222474278f3ffb",
+    "resultReadbackCrossToolMatched": true,
+    "runMode": "RAM-only load, software reset/halt, 100 ms run, halted for readout",
+    "flashWritten": false,
+    "hardwareTested": true
+  }
+}
