@@ -40,8 +40,9 @@ def resolve_libraries(ids=(),target=None):
             continue
         if name=='i2c1-f401':
             result.append(RuntimeLibrary(name,'MikroI2C1F401',ROOT/'libraries/stm32/MikroI2C1F401.pas',
-                frozenset({'i2c1_init_advanced', '_gpio_module_i2c1_pb89'}),
-                'I2C1 controller initialization on PB8/PB9 AF4 for 100 kHz from the active APB1 clock'))
+                frozenset({'i2c1_init_advanced', '_gpio_module_i2c1_pb89', 'apci2c1write', 'tf401i2cwriteresult',
+                           'i2c1ok', 'i2c1invalid', 'i2c1busy', 'i2c1nack', 'i2c1arbitrationlost', 'i2c1busfault', 'i2c1timeout'}),
+                'I2C1 on PB8/PB9 at 100 kHz from APB1 with a bounded polling write'))
             continue
         if name=='clock-hse25-f401':
             result.append(RuntimeLibrary(name,'MikroClockHse25F401',ROOT/'libraries/stm32/MikroClockHse25F401.pas',

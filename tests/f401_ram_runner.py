@@ -44,10 +44,10 @@ def ram_backend(backend):
     return backend
 
 
-def build(main,units,out,profile):
+def build(main,units,out,profile,*,libraries=()):
     backend=ram_backend(apc.backend())
     with patch.object(apc,'backend',lambda:backend),patch.object(armbuild,'get_target',lambda name:RAM_TARGET if name=='STM32F401CC' else get_target(name)):
-        result=apc.build(main,units,out,profile,target='STM32F401CC')
+        result=apc.build(main,units,out,profile,target='STM32F401CC',libraries=libraries)
     image=Path(out)/(Path(main).stem+'.bin')
     symbols={p[2]:int(p[0],16) for line in (Path(out)/(Path(main).stem+'.symbols.txt')).read_text().splitlines() if len(p:=line.split())==3}
     result['executionLocation']='SRAM only; linker region named flash is mapped to SRAM 0x20000000'

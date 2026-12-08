@@ -1,0 +1,80 @@
+{
+  "status": "passed static wiring audit",
+  "schematic": "C:\\Project\\2026-STM\\F401Stend.asc",
+  "sha256": "6720d8d72e00651f0be458404a03e28d8b09a3aa4c1c756088f107d540d31d3c",
+  "netLines": {
+    "AC-SCL": 95187,
+    "AC-SDA": 95282,
+    "DTR": 95845
+  },
+  "netEndpoints": {
+    "AC-SCL": [
+      {
+        "ref": "DD5",
+        "part": "ArduinoSTM401",
+        "pin": "A5",
+        "pinNumber": "31"
+      },
+      {
+        "ref": "DD3",
+        "part": "ArduinoADXL345",
+        "pin": "SCL",
+        "pinNumber": "1"
+      },
+      {
+        "ref": "R4",
+        "part": "2 \u043a\u041e\u043c 1206",
+        "pin": "1",
+        "pinNumber": "1"
+      }
+    ],
+    "AC-SDA": [
+      {
+        "ref": "DD5",
+        "part": "ArduinoSTM401",
+        "pin": "A4",
+        "pinNumber": "30"
+      },
+      {
+        "ref": "R5",
+        "part": "2 \u043a\u041e\u043c 1206",
+        "pin": "1",
+        "pinNumber": "1"
+      },
+      {
+        "ref": "DD3",
+        "part": "ArduinoADXL345",
+        "pin": "SDA",
+        "pinNumber": "2"
+      }
+    ],
+    "DTR": [
+      {
+        "ref": "DD5",
+        "part": "ArduinoSTM401",
+        "pin": "B8",
+        "pinNumber": "16"
+      },
+      {
+        "ref": "U103",
+        "part": "CBMuD1200",
+        "pin": "VoA",
+        "pinNumber": "7"
+      }
+    ]
+  },
+  "pullupSupplyNet": "STM+3.3V",
+  "pullups": [
+    {
+      "ref": "R4",
+      "pin": "2",
+      "value": "2 \u043a\u041e\u043c 1206"
+    },
+    {
+      "ref": "R5",
+      "pin": "2",
+      "value": "2 \u043a\u041e\u043c 1206"
+    }
+  ],
+  "pb9Connected": false
+}

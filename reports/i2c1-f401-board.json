@@ -1,0 +1,129 @@
+{
+  "probeSerial": "37FF71064E57343649991E43",
+  "loadAddress": 536870912,
+  "entry": 536873125,
+  "imageSha256": "3c62fa691673eb8874d3f519858689dc99d8be36255df3bbb7559573cbcf7c88",
+  "resultSha256": "70969e35743024aafb93093dad1468c4820ce72ca2cd1df6c34b2d75d7ca8f4a",
+  "openocdSha256": "1bd69b7a3fd93da15ae4de96a91eea8ff9b125dfd67fa8ed0e512c47cf3167fb",
+  "logSha256": "9a91ca41c4ad69589d45687060125489f6fc8105237e93763d8ac2ee3f30e724",
+  "scriptSha256": "97249bc520b2dba9fba92add6708eead2e612b9e514cb75e118dd92b47db04f8",
+  "resultReadbackCrossToolMatched": true,
+  "runMode": "RAM-only load, software reset/halt, 100 ms run, halted for readout",
+  "flashWritten": false,
+  "hardwareTested": true,
+  "flashReadback": {
+    "reader": "CubeProgrammer; two matching reads per snapshot",
+    "bytes": 262144,
+    "beforeSha256": "5db2ab85f6bac34172b069790d3bd4bd2f2c4d4694d572a517ab43d5708dca70",
+    "afterSha256": "5db2ab85f6bac34172b069790d3bd4bd2f2c4d4694d572a517ab43d5708dca70",
+    "unchanged": true
+  },
+  "status": "passed",
+  "results": [
+    42,
+    1611464857
+  ],
+  "registers": {
+    "RCC_CFGR": {
+      "first": 0,
+      "second": 0,
+      "mask": 64764,
+      "expected": 0
+    },
+    "GPIOB_MODER": {
+      "first": 656000,
+      "second": 656000,
+      "mask": 983040,
+      "expected": 655360
+    },
+    "GPIOB_OTYPER": {
+      "first": 768,
+      "second": 768,
+      "mask": 768,
+      "expected": 768
+    },
+    "GPIOB_OSPEEDR": {
+      "first": 327872,
+      "second": 327872,
+      "mask": 983040,
+      "expected": 327680
+    },
+    "GPIOB_PUPDR": {
+      "first": 256,
+      "second": 256,
+      "mask": 983040,
+      "expected": 0
+    },
+    "GPIOB_IDR": {
+      "first": 26071,
+      "second": 26071,
+      "mask": 0,
+      "expected": 0
+    },
+    "GPIOB_AFRH": {
+      "first": 68,
+      "second": 68,
+      "mask": 255,
+      "expected": 68
+    },
+    "I2C1_CR1": {
+      "first": 1,
+      "second": 1,
+      "mask": 65535,
+      "expected": 1
+    },
+    "I2C1_CR2": {
+      "first": 16,
+      "second": 16,
+      "mask": 65535,
+      "expected": 16
+    },
+    "I2C1_OAR1": {
+      "first": 16384,
+      "second": 16384,
+      "mask": 65535,
+      "expected": 16384
+    },
+    "I2C1_CCR": {
+      "first": 80,
+      "second": 80,
+      "mask": 65535,
+      "expected": 80
+    },
+    "I2C1_TRISE": {
+      "first": 17,
+      "second": 17,
+      "mask": 65535,
+      "expected": 17
+    },
+    "CFSR": {
+      "first": 0,
+      "second": 0,
+      "mask": 4294967295,
+      "expected": 0
+    },
+    "HFSR": {
+      "first": 0,
+      "second": 0,
+      "mask": 4294967295,
+      "expected": 0
+    }
+  },
+  "evidence": "build/i2c1-f401/board/20261208T091221Z",
+  "logs": {
+    "cube-flash-after-1.log": "f5d51fac129178b1648550e109227a9030a7b356243c8bdae3d836f0d3513c18",
+    "cube-flash-after-2.log": "2c94aa53a61e9c72f89bad364c877a8c60b2298f358f406a4dc7b8297d8a6fd8",
+    "cube-flash-before-1.log": "1e0a31d27b34aeecee8c110ab2f75454fad67fc4a8fa837dabca439ad8522f1b",
+    "cube-flash-before-2.log": "c2ac068a038ba7eedb68cc1c8cf7ff2f8b345b872dae31863a995ad242596e3f",
+    "cube-results.log": "f5fb6a35e232f345e5b002ba7f5c85ff21f5ae87a4d3190b5ad58c4ad142d0fb",
+    "openocd.log": "9a91ca41c4ad69589d45687060125489f6fc8105237e93763d8ac2ee3f30e724",
+    "peripheral-1.log": "0b556ec3aee742a720bc54e58c3645e6ade04892730e14269a8421865982cb3a",
+    "peripheral-2.log": "0b556ec3aee742a720bc54e58c3645e6ade04892730e14269a8421865982cb3a",
+    "pins-released.log": "e6a3f154c52d523e3eac57c4b4141355d6c0fea98c56430fe7d9b0a751daa8cd"
+  },
+  "parked": {
+    "coreHalted": true,
+    "i2c1Cr1": 0,
+    "gpioBModer": 640
+  }
+}
