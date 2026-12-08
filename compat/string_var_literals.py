@@ -1,0 +1,219 @@
+"""Writable temporary literals for the legacy compare and packet headers."""
+
+from .literals import constant_string
+from .ram_scopes import ScalarScopes
+from .sbit_calls import argument_spans
+
+
+def header(module, index):
+    keys, tokens = module.keys, module.tokens
+    signatures = {
+        'function': (('(', None, ':', 'byte', ';', 'var', None, ',', None, ':', 'string', ')', ':', 'boolean', ';'), 7, 1),
+        'procedure': (('(', 'var', None, ':', 'string', ';', None, ':', '^', 'byte', ';', None, ':', 'dword', ')', ';'), 3, 0),
+    }
+    kind = keys[index-1]
+    if kind not in signatures:
+        return None
+    expected, parameter, argument = signatures[kind]
+    if index+len(expected)<len(keys) and all(tokens[j].kind=='id' if key is None else keys[j]==key
+                                            for j,key in enumerate(expected,index+1)):
+        return kind, index+parameter, argument
+    return None
+
+
+def local_counter(scopes, routine, name, kind):
+    bindings = [binding for binding in scopes.names.get(name,()) if binding.scope==routine]
+    return len(bindings)==1 and (bindings[0].kind,bindings[0].storage)==(kind,'local')
+
+
+def compare_indices(owner, scopes, routine, parameter, first, last):
+    keys = owner.keys
+    count = keys[routine+2]
+    other = keys[routine+9]
+    bounded, loop_counts = set(), set()
+    # The caller supplies 1 <= Count <= capacity. The comparison loop
+    # initializes its counter and does not change it inside the body.
+    for i in range(first+1,last):
+        if keys[i]!='for':
+            continue
+        index = keys[i+1]
+        loop = ['for',index,':=','0','to',count,'-','1','do','result',':=','result','and','(',
+                parameter,'[',index,']','=',other,'[',index,']',')']
+        if (keys[i:i+len(loop)]==loop and keys[i+len(loop):i+len(loop)+1] in ([';'],['end'])
+                and local_counter(scopes,routine,index,'byte')):
+            bounded.add(i+16)
+            loop_counts.add(i+5)
+    for i in range(first+1,last):
+        if keys[i]==count and i not in loop_counts:
+            # The other permitted uses read Count as an index, so the
+            # original bound survives throughout the call.
+            if keys[i-1:i+2]!=['[',count,']']:
+                return set()
+            bounded.add(i)
+    return bounded
+
+
+def terminated_indices(owner, scopes, routine, parameter, first, last):
+    keys = owner.keys
+    if any(keys[i]==parameter and keys[i+1]=='[' and keys[i+4:i+5]==[':='] for i in range(first+1,last)):
+        return set()
+    bounded = set()
+    for i in range(first+1,last):
+        index = keys[i]
+        condition = [index,':=','0',';','while',parameter,'[',index,']']
+        if (keys[i-1] not in ('begin',';') or keys[i:i+len(condition)]!=condition
+                or not local_counter(scopes,routine,index,'word')):
+            continue
+        start = i+len(condition)
+        if keys[start:start+2]==['<>','0']:
+            start += 2
+        if keys[start:start+2]!=['do','begin']:
+            continue
+        end = next((j for j in range(start+2,last) if keys[j] in ('begin','case','repeat','for','while','if','end')),last)
+        if end==last or keys[end]!='end' or keys[end-5:end]!=['inc','(',index,')',';']:
+            continue
+        # The buffer still has its terminator. Each iteration reads this
+        # same element and advances exactly once after a nonzero test.
+        uses = [j for j in range(start+2,end-5) if keys[j]==index]
+        if all(keys[j-2:j+2]==[parameter,'[',index,']'] for j in uses):
+            bounded.update([i+7,*uses])
+    return bounded
+
+
+def only_local_storage(keys, tokens, parameter, first, last, capacity, bounded):
+    parentheses = []
+    for i in range(first+1,last):
+        key = keys[i]
+        if key == '(':
+            previous = keys[i-1]
+            parentheses.append(previous in ('@','^',')',']') or (tokens[i-1].kind=='id' and previous not in
+                               ('if','while','until','not','and','or','xor','then','else','do')))
+        elif key == ')':
+            if not parentheses:
+                return False
+            parentheses.pop()
+        elif key == parameter:
+            if keys[i-2:i]==['length','('] and keys[i+1]==')' and keys[i-3]!='.':
+                continue
+            if (any(parentheses) or keys[i-1] in ('.','@','^') or keys[i+1]!='[' or keys[i+3]!=']'
+                    or tokens[i+2].kind not in ('id','number','hex')):
+                return False
+            if tokens[i+2].kind in ('number','hex'):
+                index = keys[i+2]
+                try:
+                    offset = int(index[1:],16) if index.startswith('$') else int(index,16 if index.startswith('0x') else 10)
+                except ValueError:
+                    return False
+                if offset > capacity:
+                    return False
+            elif i+2 not in bounded:
+                return False
+    return True
+
+
+def unsupported(_index,_reason):
+    raise ValueError
+
+
+def wrapper(name, callee, kind, size):
+    buffer = f'var Buffer: array[0..{size}] of System.Byte; '
+    copy = 'begin MikroStringAssignLiteral(Buffer, Literal); '
+    if kind == 'function':
+        return (f'function {name}(Count: System.Byte; const Literal: System.ShortString; '
+                'var Text: array of System.Byte): System.LongBool; '
+                +buffer+copy+f'Result := {callee}(Count, Buffer, Text); end; ')
+    return (f'procedure {name}(const Literal: System.ShortString; Payload: System.PByte; Count: System.LongWord); '
+            +buffer+copy+f'{callee}(Buffer, Payload, Count); end; ')
+
+
+def lower_var_string_literals(module, project, strings):
+    keys,tokens = module.keys,module.tokens
+    if project is None or not module.imports:
+        return [],set()
+    candidates = []
+    for i in range(1,len(keys)-2):
+        if (tokens[i].kind!='id' or keys[i+1]!='('
+                or keys[i-1] not in ('begin',';','then','else','do','if',':=')):
+            continue
+        spans = argument_spans(keys,i+1)
+        if len(spans)==3 and any(end==start+1 and tokens[start].kind=='literal' for start,end in spans[:2]):
+            candidates.append((i,spans))
+    if not candidates or any(key in ('with','class','object','label','overload') for key in keys):
+        return [],set()
+    try:
+        scopes = ScalarScopes(module,{},unsupported)
+    except ValueError:
+        return [],set()
+
+    from .frontend import CompatibilityError
+    from .sbit_bindings import public_names
+
+    units = {}
+    for owner in project.modules:
+        if owner.is_unit:
+            units.setdefault(owner.name,[]).append(owner)
+    exports = {}
+    for dependency,position in module.imports:
+        owners = units.get(dependency,())
+        if len(owners)!=1:
+            return [],set()
+        start = module.boundary if module.is_unit and not module.public(position) else 0
+        exports[dependency] = owners[0], min(start,exports.get(dependency,(None,start))[1]), public_names(owners[0])
+    placement = min(scopes.bodies)-1 if scopes.bodies else next((i for i,key in enumerate(keys) if key=='begin'),len(keys))
+    source_scopes, wrappers, edits, literals = {}, {}, [], set()
+    for i,spans in candidates:
+        name = keys[i]
+        owners = [owner for owner,start,names in exports.values() if name in names and start<=i]
+        if i<placement or name in scopes.names or len(owners)!=1:
+            continue
+        owner = owners[0]
+        public = {j for j in owner.declarations if owner.public(j) and owner.keys[j]==name}
+        if len(public)!=1:
+            continue
+        signature = header(owner,next(iter(public)))
+        if signature is None:
+            continue
+        kind,_,argument = signature
+        first,last = spans[argument]
+        if last!=first+1 or tokens[first].kind!='literal':
+            continue
+        try:
+            value = constant_string(tokens[first:last])
+        except ValueError:
+            continue
+        if len(value)<2:
+            continue
+        if kind == 'function':
+            n,end = spans[0]
+            other,stop = spans[2]
+            count = keys[n]
+            if (end!=n+1 or not count.isascii() or not count.isdecimal() or len(count)>3 or not 1<=int(count)<=len(value)
+                    or stop!=other+1 or keys[other] not in strings or strings[keys[other]].readonly
+                    or strings[keys[other]].character_array):
+                continue
+        if owner.name not in source_scopes:
+            try: source_scopes[owner.name] = ScalarScopes(owner,{'byte':'byte','word':'word'},unsupported)
+            except ValueError: source_scopes[owner.name] = None
+        actual = source_scopes[owner.name]
+        bodies = [] if actual is None else [j for j in actual.bodies if owner.keys[j]==name]
+        if len(bodies)!=1 or (body_header:=header(owner,bodies[0])) is None or body_header[0]!=kind:
+            raise CompatibilityError(module.path,tokens[first],'MP016','VAR string literal requires one inspectable matching procedure body')
+        body_start,body_end = actual.bodies[bodies[0]]
+        parameter = owner.keys[body_header[1]]
+        verifier = compare_indices if kind=='function' else terminated_indices
+        builtins = {'byte','word','inc'}
+        explicit_types = not (builtins & actual.names.keys()) and all(
+            len(units.get(dependency,()))==1 and not (builtins & public_names(units[dependency][0]))
+            for dependency,_ in owner.imports)
+        bounded = verifier(owner,actual,bodies[0],parameter,body_start,body_end) if explicit_types else set()
+        if ({'absolute','goto','label','with'}.intersection(owner.keys[bodies[0]:body_end])
+                or not only_local_storage(owner.keys,owner.tokens,parameter,body_start,body_end,len(value),bounded)):
+            raise CompatibilityError(module.path,tokens[first],'MP016','VAR string literal requires bounded accesses without address escape')
+        binding = (name,len(value))
+        if binding not in wrappers:
+            wrappers[binding] = f'__APCStringLiteral{len(wrappers)}'
+            at = tokens[placement].start
+            edits.append((at,at,wrapper(wrappers[binding],tokens[i].text,kind,len(value))))
+        edits.append((tokens[i].start,tokens[i].end,wrappers[binding]))
+        literals.add(tokens[first].start)
+    return edits,literals

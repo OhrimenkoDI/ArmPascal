@@ -1,0 +1,66 @@
+{
+  "target": "STM32F767ZI",
+  "hardwareTested": false,
+  "mPARM": {
+    "direct": {
+      "values": [
+        1,
+        1,
+        90,
+        33,
+        69,
+        5,
+        4,
+        42,
+        90,
+        2,
+        298
+      ],
+      "binSha256": "290cf7e340ff87461822958d7ca5062246a45564aefe5295af3df35ee9635b7a"
+    },
+    "afterCall": {
+      "values": [
+        90,
+        90,
+        536870913,
+        536870948
+      ],
+      "binSha256": "9523d0294e409b84649274322888a6c2cb192d570e1f2de4b1352b1a0f243f34"
+    }
+  },
+  "profiles": {
+    "debug": {
+      "values": [
+        1,
+        1,
+        90,
+        33,
+        69,
+        5,
+        4,
+        42,
+        90,
+        2,
+        298
+      ],
+      "binSha256": "50c99bed63d56f3db7bfe1ecad75c49c66bdd2f36d62aa27f5c35ff0ee41bc1e"
+    },
+    "release": {
+      "values": [
+        1,
+        1,
+        90,
+        33,
+        69,
+        5,
+        4,
+        42,
+        90,
+        2,
+        298
+      ],
+      "binSha256": "8fccf17c4a023acb3da04860ee4f5c89e9172c9d3fb11579a8e7646f0a0cc032"
+    }
+  },
+  "addressEscapeRejected": true
+}

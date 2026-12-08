@@ -139,8 +139,10 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
     length_positions = [i for i,t in enumerate(tokens) if t.kind=='id' and keys[i]=='length' and t.start not in record_members and t.start not in length_members]
     conversion_positions=[i for i,t in enumerate(tokens) if t.kind=='id' and keys[i] in ('wordtostr','ltrim','longinttohex','floattostr')]
     scalar_char_positions=[i for i,k in enumerate(keys) if k=='char' and i and keys[i-1]==':']
+    from .string_var_literals import lower_var_string_literals
     if not string_positions and not char_positions and not scalar_char_positions and not external_strings and not length_positions and not conversion_positions and not aliases and not char_aliases and not field_accesses and not imported_storage and not literals:
-        return edits, handled_literals, fixed_types
+        var_literal_edits,var_literals = lower_var_string_literals(local_module,project_storage,{})
+        return edits+var_literal_edits, var_literals, fixed_types
     active_strings = all_string_positions + list(char_positions) + [i for i,k in enumerate(keys) if k in aliases or k in char_aliases] + [i for i,_,_ in literals]
     if active_strings and any(k in ('object', 'class') for k in keys):
         fail(active_strings[0], 'Strings in modules containing objects/classes need a full scope/type checker')
@@ -322,6 +324,9 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
     edits.extend(cast_edits);char_elements.update(cast_elements)
     from .char_calls import byte_call_elements
     char_elements.update(byte_call_elements(tokens,variables,path,project_storage))
+    var_literal_edits,var_literals = lower_var_string_literals(local_module,project_storage,variables)
+    edits.extend(var_literal_edits)
+    handled_literals.update(var_literals)
 
     for i in conversion_positions:
         if i+1>=len(tokens) or keys[i+1]!='(':
