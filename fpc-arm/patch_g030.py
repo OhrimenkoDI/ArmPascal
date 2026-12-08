@@ -30,6 +30,7 @@ targets = [
     ('stm32f767zi','STM32F767',0x200000,0x20020000,0x60000),
     ('stm32h743vi','STM32H743',0x200000,0x24000000,0x80000),
     ('stm32f405rg','STM32F405',0x100000,0x20000000,0x20000),
+    ('stm32h723zg','STM32H723',0x100000,0x24000000,0x20000),
 ]
 for name,unit,flash_size,ram_base,ram_size in targets:
     p=ROOT/'source/compiler/arm/cpuinfo.pas'

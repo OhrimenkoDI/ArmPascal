@@ -1,0 +1,121 @@
+{
+  "status": "passed",
+  "cliEnabled": false,
+  "hardwareTested": false,
+  "target": {
+    "name": "STM32H723ZG",
+    "cpu": "cortex-m7",
+    "arch": "ARMV7EM",
+    "unit": "STM32H723",
+    "flash_bytes": 1048576,
+    "ram_base": 603979776,
+    "ram_bytes": 131072,
+    "irqs": 163,
+    "ram_region": "Unshared AXI SRAM1",
+    "flash_base": 134217728,
+    "fpu": "SOFT",
+    "hardware_fpu": "VFPV3_D16",
+    "reserved_irqs": [
+      42,
+      64,
+      65,
+      66,
+      67,
+      79,
+      91,
+      98,
+      99,
+      100,
+      101,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      114,
+      121,
+      123,
+      126,
+      143,
+      148,
+      151,
+      152
+    ],
+    "fpc_device": null,
+    "peripheralSupport": "not implied",
+    "hardwareTested": false
+  },
+  "emulator": {
+    "upstreamRevision": "2bf1098e0defd95dd28553e78f853412e0507958",
+    "dllSha256": "b3e874ddf323d5d2caa4945f24909810fdcb881a4399685f2437455e2c222fee",
+    "architectures": [
+      "arm"
+    ],
+    "reason": "Unicorn #2309: memory hooks corrupt Thumb IT state in released 2.1.4",
+    "upstreamArmTests": "passed",
+    "upstreamArmTestCount": 33
+  },
+  "fpcSha256": "c9eb701dbec207f0748c0e740020af88e4a364b49dffafea0d1aaf1e17ef7db0",
+  "sourceSha256": "8b39fca0cf81f45addb30fe29957e95a3c3b816a2e201167dd3afc6c802160d2",
+  "generatedSha256": "8fe0d926faabd9ad57e135e82f4f28fa9f8b536447e72c7e3b5a0e40a03da542",
+  "profiles": {
+    "auto-debug": {
+      "fpu": "VFPV3_D16",
+      "values": [
+        27,
+        6,
+        16777217
+      ],
+      "flashBytes": 2237,
+      "staticRamBytes": 196,
+      "binSha256": "953d011c9f3f158fd1f134bb0d441a46c159775d08b32f8c9110de8687a8fd90",
+      "disasmSha256": "3b345c5027b91d32aab5a23feabc7268f428216dc80bf02b53686cce5a358cfc",
+      "executedInstructions": 1521,
+      "executionModel": "Unicorn Cortex-A7 VFPv3 instruction model"
+    },
+    "auto-release": {
+      "fpu": "VFPV3_D16",
+      "values": [
+        27,
+        6,
+        16777217
+      ],
+      "flashBytes": 2025,
+      "staticRamBytes": 136,
+      "binSha256": "9078c405dca1808cdcad565b5d1abbb1e631a9c86b78c32b0ee1fa16884246a8",
+      "disasmSha256": "ac78b6867bfcb2e11dc2e6ab8a93a1647b3a89aebd68483eb264f17019e6569c",
+      "executedInstructions": 1198,
+      "executionModel": "Unicorn Cortex-A7 VFPv3 instruction model"
+    },
+    "soft-debug": {
+      "fpu": "SOFT",
+      "values": [
+        27,
+        6,
+        16777217
+      ],
+      "flashBytes": 11617,
+      "staticRamBytes": 600,
+      "binSha256": "f0a9fc8b86b7cb1bc0d00a257623ef9d0f2e79651873323695b6e21660a13d35",
+      "disasmSha256": "e22e815911fe30e9489d5db2b1143a60255f6f66a60ff53e73f9f935e4362c2c",
+      "executedInstructions": 7324,
+      "executionModel": "Unicorn Cortex-M7"
+    },
+    "soft-release": {
+      "fpu": "SOFT",
+      "values": [
+        27,
+        6,
+        16777217
+      ],
+      "flashBytes": 11565,
+      "staticRamBytes": 600,
+      "binSha256": "cd8185beeddfda9db945ee77f97b64bb260e3762792db474423dfd197fc74a36",
+      "disasmSha256": "071b616aa0b4a88507b65e8d272e1079e0ac02d9d9c19f580b40d703e197e9db",
+      "executedInstructions": 7320,
+      "executionModel": "Unicorn Cortex-M7"
+    }
+  }
+}

@@ -190,27 +190,29 @@ index 48d4cd94..a7458fd3 100644
          maybe_check_for_fpu_exception(list);
        end;
 diff --git a/compiler/arm/cpuinfo.pas b/compiler/arm/cpuinfo.pas
-index 467655fb..19576a8a 100644
+index 467655fb..46e4a2b1 100644
 --- a/compiler/arm/cpuinfo.pas
 +++ b/compiler/arm/cpuinfo.pas
-@@ -205,6 +205,10 @@ Type
+@@ -205,6 +205,11 @@ Type
        ct_at91sam7xc256,
  
        { STMicroelectronics }
 +      ct_stm32f767zi,
 +      ct_stm32h743vi,
 +      ct_stm32f405rg,
++      ct_stm32h723zg,
 +      ct_stm32g030f6,
        ct_stm32f030c6,
        ct_stm32f030c8,
        ct_stm32f030f4,
-@@ -717,6 +721,11 @@ Const
+@@ -717,6 +722,12 @@ Const
        (controllertypestr:'AT91SAM7X256';	controllerunitstr:'AT91SAM7x256';	cputype:cpu_armv4t; fputype:fpu_soft; flashbase:$00000000;	flashsize:$00040000;	srambase:$00200000;	sramsize:$00010000),
        (controllertypestr:'AT91SAM7XC256';	controllerunitstr:'AT91SAM7x256';	cputype:cpu_armv4t; fputype:fpu_soft; flashbase:$00000000;	flashsize:$00040000;	srambase:$00200000;	sramsize:$00010000),
  
 +      (controllertypestr:'STM32F767ZI'; controllerunitstr:'STM32F767'; cputype:cpu_armv7em; fputype:fpu_soft; flashbase:$08000000; flashsize:$00200000; srambase:$20020000; sramsize:$00060000),
 +      (controllertypestr:'STM32H743VI'; controllerunitstr:'STM32H743'; cputype:cpu_armv7em; fputype:fpu_soft; flashbase:$08000000; flashsize:$00200000; srambase:$24000000; sramsize:$00080000),
 +      (controllertypestr:'STM32F405RG'; controllerunitstr:'STM32F405'; cputype:cpu_armv7em; fputype:fpu_soft; flashbase:$08000000; flashsize:$00100000; srambase:$20000000; sramsize:$00020000),
++      (controllertypestr:'STM32H723ZG'; controllerunitstr:'STM32H723'; cputype:cpu_armv7em; fputype:fpu_soft; flashbase:$08000000; flashsize:$00100000; srambase:$24000000; sramsize:$00020000),
 +      (controllertypestr:'STM32G030F6'; controllerunitstr:'STM32G030'; cputype:cpu_armv6m; fputype:fpu_soft; flashbase:$08000000; flashsize:$00008000; srambase:$20000000; sramsize:$00002000),
 +
        { STM32F0 series }
@@ -317,16 +319,17 @@ index e4ca5bcb..b2cbf775 100644
          begin
            sym:=current_asmdata.DefineAsmSymbol(wrappername,AB_GLOBAL,AT_FUNCTION,procdef);
 diff --git a/compiler/systems/t_embed.pas b/compiler/systems/t_embed.pas
-index 3a598d56..94b55a9e 100644
+index 3a598d56..48152cb3 100644
 --- a/compiler/systems/t_embed.pas
 +++ b/compiler/systems/t_embed.pas
-@@ -336,6 +336,10 @@ begin
+@@ -336,6 +336,11 @@ begin
        ct_at91sam7x256,
        ct_at91sam7xc256,
  
 +      ct_stm32f767zi,
 +      ct_stm32h743vi,
 +      ct_stm32f405rg,
++      ct_stm32h723zg,
 +      ct_stm32g030f6,
        ct_stm32f030c6,
        ct_stm32f030c8,

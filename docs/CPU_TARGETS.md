@@ -52,7 +52,7 @@ ELF/BIN проверяются на границы Flash/RAM, Thumb-адреса
 | F407 | Cortex-M4 | 168 | Аппаратно | Программно | VG в CLI и `.mppar`, [Debug/Release в эмуляторе](../reports/STM32F407VG_FLOAT_ORACLE_2026-12-08.md) | [ST](https://www.st.com/en/microcontrollers-microprocessors/STM32F407vg.html) |
 | F767 | Cortex-M7 | 216 | Аппаратно | Аппаратно | ZI, Debug/Release в эмуляторе и из SRAM Nucleo | [ST](https://www.st.com/en/microcontrollers-microprocessors/stm32f767zi.html) |
 | H743 | Cortex-M7 | 480 | Аппаратно | Аппаратно | VI, Debug/Release в эмуляторе | [ST](https://www.st.com/resource/en/datasheet/stm32h743ig.pdf) |
-| H723 | Cortex-M7 | 550 | Аппаратно | Аппаратно | Профиль запланирован | [ST](https://www.st.com/en/microcontrollers-microprocessors/stm32h723-733.html) |
+| H723 | Cortex-M7 | 550 | Аппаратно | Аппаратно | [ZG проверен в эмуляторе](../reports/STM32H723ZG_FLOAT_ORACLE_2026-12-09.md), профиль CLI запланирован | [ST](https://www.st.com/resource/en/datasheet/stm32h723zg.pdf) |
 
 Для включения нового профиля в матрицу `tests/run_fpu_modes.py` задать ожидаемый режим независимо от настроек backend и прогнать один и тот же тест в Debug и Release.
 
