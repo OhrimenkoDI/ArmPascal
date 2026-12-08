@@ -69,5 +69,33 @@ class StringImportTests(unittest.TestCase):
         with self.assertRaisesRegex(CompatibilityError,'capacity'):
             convert("program P;uses Bad;begin Shared:='A';end.",'unit Bad;var Shared:string[Missing];implementation end.')
 
+    def test_imported_storage_outside_nested_with(self):
+        source = ("program P;uses Store;type T=record Current:word;end;var R,S:T;N:word;"
+                  "begin Shared:='ABC';with R do begin with S do begin Current:=2;end;"
+                  "case Current of 0:begin Current:=1;end;end;end;"
+                  "N:=Length(Shared);Buffer[2]:=65;end.")
+        code,_ = convert(source,STORE)
+        self.assertIn('MikroStringAssignLiteral(Shared',code)
+        self.assertIn('MikroStringLength(Shared)',code)
+        self.assertIn('with R do begin with S do begin Current:=2;end;',code)
+
+    def test_imported_storage_in_a_with_is_ambiguous(self):
+        declarations = "program P;uses Store;type T=record Current:word;end;var R:T;Ptr:^T;"
+        for statement, reason in (
+            ('with R do begin N:=Shared;end','may be shadowed'),
+            ('with R do begin N:=Length(Banner);end','may be shadowed'),
+            ('with Shared do begin N:=0;end','may be shadowed'),
+            ('with R do N:=0','requires a structured WITH'),
+            ('with Ptr^ do begin Shared:=0;end','MP021|requires a structured WITH'),
+            ('with R,R do begin N:=0;end','requires a structured WITH'),
+        ):
+            source = declarations + "begin Shared:='AB';" + statement + ';end.'
+            with self.subTest(statement=statement), self.assertRaisesRegex(CompatibilityError,reason):
+                convert(source,STORE)
+        shadow = (declarations.replace('Current:word','Shared:word')
+                  + "begin Shared:='AB';with R do begin Shared:=0;end;end.")
+        with self.assertRaisesRegex(CompatibilityError,'MP016.*shadowed'):
+            convert(shadow,STORE)
+
 
 if __name__=='__main__':unittest.main()

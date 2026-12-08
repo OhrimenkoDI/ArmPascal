@@ -114,6 +114,7 @@ class StringProject:
     def context(self,tokens,path):
         from .frontend import CompatibilityError
         from .strings import declaration_names
+        from .with_scopes import structured_with_end
         local=Module(tokens,path);keys=local.keys
         seen={t.text.lower() for t in tokens if t.kind=='id'}
         candidates={};declarations={}
@@ -157,6 +158,15 @@ class StringProject:
                 if pos and keys[pos-1]=='.':fail(pos,'Qualified imported string storage is not supported')
             result[name]=descriptor
         if result:
-            scope=next((i for i,key in enumerate(keys) if key in ('with','class','object')),None)
-            if scope is not None:fail(scope,'Imported string storage in WITH/object/class scopes is not supported')
+            for i,key in enumerate(keys):
+                if key in ('class','object'):
+                    fail(i,'Imported string storage in object/class scopes is not supported')
+                if key!='with':
+                    continue
+                end=structured_with_end(tokens,keys,i)
+                if end is None:
+                    fail(i,'Imported string storage requires a structured WITH Name DO BEGIN ... END scope')
+                for pos in range(i+1,end):
+                    if tokens[pos].kind=='id' and keys[pos] in result:
+                        fail(pos,'Imported string storage in a WITH target or body may be shadowed')
         return result
