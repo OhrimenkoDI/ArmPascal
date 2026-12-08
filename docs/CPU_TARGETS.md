@@ -45,8 +45,8 @@ ELF/BIN проверяются на границы Flash/RAM, Thumb-адреса
 |---|---|---:|---|---|---|---|
 | F103 | Cortex-M3 | 72 | Программно | Программно | [RB проверен в эмуляторе](../reports/STM32F103RB_FLOAT_ORACLE_2026-12-08.md), профиль CLI запланирован | [ST](https://www.st.com/en/microcontrollers-microprocessors/stm32f103.html), [Arm](https://developer.arm.com/Additional%20Resources/Compare%20IP%20for%20Cortex-A%20premium%20CPUs) |
 | F401 | Cortex-M4 | 84 | Аппаратно | Программно | CC/RC/RE, Debug/Release в эмуляторе | [ST](https://www.st.com/en/microcontrollers-microprocessors/stm32f401rb.html) |
-| F405 | Cortex-M4 | 168 | Аппаратно | Программно | Профиль запланирован | [ST](https://www.st.com/en/microcontrollers-microprocessors/stm32f405rg.html) |
-| F407 | Cortex-M4 | 168 | Аппаратно | Программно | Профиль запланирован | [ST](https://www.st.com/en/microcontrollers-microprocessors/STM32F407vg.html) |
+| F405 | Cortex-M4 | 168 | Аппаратно | Программно | Эталон F405RG mPARM, профиль запланирован | [ST](https://www.st.com/en/microcontrollers-microprocessors/stm32f405rg.html) |
+| F407 | Cortex-M4 | 168 | Аппаратно | Программно | [VG проверен в эмуляторе](../reports/STM32F407VG_FLOAT_ORACLE_2026-12-08.md), профиль CLI запланирован | [ST](https://www.st.com/en/microcontrollers-microprocessors/STM32F407vg.html) |
 | F767 | Cortex-M7 | 216 | Аппаратно | Аппаратно | ZI, Debug/Release в эмуляторе и из SRAM Nucleo | [ST](https://www.st.com/en/microcontrollers-microprocessors/stm32f767zi.html) |
 | H743 | Cortex-M7 | 480 | Аппаратно | Аппаратно | VI, Debug/Release в эмуляторе | [ST](https://www.st.com/resource/en/datasheet/stm32h743ig.pdf) |
 | H723 | Cortex-M7 | 550 | Аппаратно | Аппаратно | Профиль запланирован | [ST](https://www.st.com/en/microcontrollers-microprocessors/stm32h723-733.html) |

@@ -30,6 +30,12 @@ def native_config(target):
             '__Lib_System_101_102_103.emcl', '__Lib_GPIO_32F10x_Defs.emcl',
             '__Lib_GPIO_32F10x.emcl', '__Lib_Conversions.emcl',
         ]
+    if target.name in ('STM32F405RG', 'STM32F407VG'):
+        return target.name, 'ST M4', [
+            '__Lib_Math.emcl', '__Lib_MathDouble.emcl', '__Lib_Delays.emcl',
+            '__Lib_System_4XX.emcl', '__Lib_GPIO_32F4xx_Defs.emcl',
+            '__Lib_GPIO_32F4xx.emcl', '__Lib_Conversions.emcl',
+        ]
     family='4XX' if target.cpu=='cortex-m4' else ('F7xx' if 'F767' in target.name else 'H7xx')
     gpio='32F401x' if target.cpu=='cortex-m4' else ('32F76x_77x' if 'F767' in target.name else '32H7xx')
     driver='32F4x1' if target.cpu=='cortex-m4' else ('32F7xx' if 'F767' in target.name else '32H7xx')
