@@ -1,0 +1,107 @@
+{
+  "status": "passed",
+  "hardwareAccessed": false,
+  "images": [
+    {
+      "target": "STM32G030F6",
+      "profile": "release",
+      "imageSha256": "62b4e3ce9109d5b20820f86e23e737d07dcc459fb26ee45db472a925521686ca",
+      "valuesChecked": 15
+    },
+    {
+      "target": "STM32G030F6",
+      "profile": "debug",
+      "imageSha256": "9fbd718a66e4803d183cfed3270fab2a09e5d952f1274c498b459cc5907941ef",
+      "valuesChecked": 15
+    },
+    {
+      "target": "STM32F401CC",
+      "profile": "release",
+      "imageSha256": "6ddd903bdb1186ab22b443b52586bb4129dae761720fa2ceac344a91cca3010f",
+      "valuesChecked": 15
+    },
+    {
+      "target": "STM32F401CC",
+      "profile": "debug",
+      "imageSha256": "2e89efc32b3485c7bdaaafb0befe1bbf0f0e902a4c0c22a14df075b0a9a5d082",
+      "valuesChecked": 15
+    },
+    {
+      "target": "STM32F401RC",
+      "profile": "release",
+      "imageSha256": "6ddd903bdb1186ab22b443b52586bb4129dae761720fa2ceac344a91cca3010f",
+      "valuesChecked": 15
+    },
+    {
+      "target": "STM32F401RC",
+      "profile": "debug",
+      "imageSha256": "2e89efc32b3485c7bdaaafb0befe1bbf0f0e902a4c0c22a14df075b0a9a5d082",
+      "valuesChecked": 15
+    },
+    {
+      "target": "STM32F401RE",
+      "profile": "release",
+      "imageSha256": "29e24e7c89a348997a8f292de581f7897bf775030203ec114f5a872f8269bd8f",
+      "valuesChecked": 15
+    },
+    {
+      "target": "STM32F401RE",
+      "profile": "debug",
+      "imageSha256": "4d4eab11ffb48201a992587da21a321e17c1b49cf4a1efba98d8c3fb4cee9ae1",
+      "valuesChecked": 15
+    },
+    {
+      "target": "STM32F767ZI",
+      "profile": "release",
+      "imageSha256": "48d85c920466d80012215fbf85306a34fcba272cd06ee8066bcf6f971e35d3f7",
+      "valuesChecked": 15
+    },
+    {
+      "target": "STM32F767ZI",
+      "profile": "debug",
+      "imageSha256": "d085294c7157851c7995329f3e1a42e03c72c7f0b542847be6625d0b5fcd7a7c",
+      "valuesChecked": 15
+    },
+    {
+      "target": "STM32H743VI",
+      "profile": "release",
+      "imageSha256": "320bf6f7a0f44adf74abbc2b13b5fd11b825d9eeb4d9204a33c2dbeb871f7746",
+      "valuesChecked": 15
+    },
+    {
+      "target": "STM32H743VI",
+      "profile": "debug",
+      "imageSha256": "8bd4075ba73d7c935707172a94082a4e5c69f4f7140d502a834447a7fdcfc093",
+      "valuesChecked": 15
+    }
+  ],
+  "expected": [
+    188,
+    45,
+    2,
+    4,
+    0,
+    225,
+    0,
+    0,
+    0,
+    0,
+    8,
+    3,
+    1,
+    0,
+    0
+  ],
+  "sourceHashes": {
+    "build/usb-acm-device/inputs/USBACMDeviceProbe.mpas": "1a5ad0cdf084d7808609cef14820c91c10da244f81415a5aee7c8e31e36f40b8",
+    "legacy-snapshots/autonomy-20261206/ServoEEPROM/USBdsc.mpas": "7ce50223a5982d55b822b3e166b2397865ec8e390c43051a0e85067a2c6cb8bd",
+    "libraries/usb/ArmUSBDeviceState.mpas": "8251147fad1e9f7ff80556fc2a2160a2b221df7613e85558174fe78d29edd961",
+    "libraries/usb/ArmUSBSetup.mpas": "4fa407d74b711aec797c7c11fff08d28561ed6d1e2296714165dc9dabb229def",
+    "libraries/usb/ArmUSBDescriptors.mpas": "337a6502c8f8a31cc2552d667bb39fbf5120374dfafa336c97218cf659ff5133",
+    "libraries/usb/ArmUSBEP0.mpas": "eb1abdd855fc70daaff966054c673c7b94bd5af9d8f140c5799e67bbbcc07ca2",
+    "libraries/usb/ArmUSBDescriptorTransfer.mpas": "513f85db4f358ff1a7eb191f1213ba55248f3f30d9321957722ac36002f2df2c",
+    "libraries/usb/ArmUSBStandardControl.mpas": "c388e2141c4b4350814b8cfa77f0b772bbe3f175dd41e4704e62ff47ea42d443",
+    "libraries/usb/ArmUSBCDCControl.mpas": "84508b65d29afeeb409b7f9cdf42d2ac291ef200af3a32017a9686ec1bd4bf5a",
+    "libraries/usb/ArmUSBACMDevice.mpas": "9529f3ee4c900bd06cabe0488bcb5b166b1b701c4c27075b047adaa230e2ebca"
+  }
+}

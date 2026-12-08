@@ -1,0 +1,148 @@
+unit ArmUSBACMDevice;
+
+uses ArmUSBEP0, ArmUSBSetup, ArmUSBDescriptors, ArmUSBStandardControl, ArmUSBCDCControl;
+
+{ Serializes standard and CDC ACM requests on one EP0. Keep Device at a
+  stable address and report only events for the current hardware transfer. }
+type TUSBACMDevice = record
+  Standard : TUSBStandardControl;
+  CDC : TUSBCDCControl;
+  ClassActive : boolean;
+end;
+
+procedure USBACMInit(var Device : TUSBACMDevice);
+procedure USBACMReset(var Device : TUSBACMDevice);
+function USBACMSetup(var Device : TUSBACMDevice; Catalog : TUSBDescriptorCatalog;
+  Raw : ^byte; Count, MaxPacket, DeviceStatus : word; InterfaceNumber : byte) : boolean;
+function USBACMNextIN(var Device : TUSBACMDevice; Destination : ^byte;
+  Capacity : word; var Packet : TUSBEP0Packet) : boolean;
+function USBACMReceiveOUT(var Device : TUSBACMDevice; Packet : TUSBEP0Packet;
+  Source : ^byte; Capacity : word) : boolean;
+function USBACMAckIN(var Device : TUSBACMDevice; Packet : TUSBEP0Packet) : boolean;
+function USBACMStatusOUT(var Device : TUSBACMDevice; Generation : dword; Count : word) : boolean;
+function USBACMCompleteConfiguration(var Device : TUSBACMDevice; Generation : dword;
+  Succeeded : boolean) : boolean;
+
+implementation
+
+procedure USBACMInit(var Device : TUSBACMDevice);
+begin
+  USBStandardInit(Device.Standard);
+  USBCDCControlReset(Device.CDC);
+  Device.ClassActive := false;
+end;
+
+procedure USBACMReset(var Device : TUSBACMDevice);
+begin
+  USBStandardReset(Device.Standard);
+  USBCDCControlReset(Device.CDC);
+  Device.ClassActive := false;
+end;
+
+function SpanValid(Address : dword; Count : word) : boolean;
+begin
+  result := false;
+  if (Count = 0) or (Address = 0) then exit;
+  result := dword(Count - 1) <= $FFFFFFFF - Address;
+end;
+
+function Overlaps(A : dword; ACount : word; B : dword; BCount : word) : boolean;
+begin
+  { All lengths are nonzero and both spans have been checked. }
+  result := (A <= B + dword(BCount - 1)) and (B <= A + dword(ACount - 1));
+end;
+
+function USBACMSetup(var Device : TUSBACMDevice; Catalog : TUSBDescriptorCatalog;
+  Raw : ^byte; Count, MaxPacket, DeviceStatus : word; InterfaceNumber : byte) : boolean;
+var Setup : TUSBSetupPacket;
+    ClassRequest : boolean;
+begin
+  result := false;
+  if not USBEP0Valid(Device.Standard.Transfer.Flow) then exit;
+  if (MaxPacket <> 8) and (MaxPacket <> 16) and (MaxPacket <> 32) and (MaxPacket <> 64) then exit;
+  if (Count <> 8) or not SpanValid(dword(Raw), Count) or not SpanValid(dword(@Device), SizeOf(Device)) then exit;
+  if Overlaps(dword(Raw), Count, dword(@Device), SizeOf(Device)) then exit;
+  if not USBDecodeSetup(Raw, Count, Setup) then exit;
+  ClassRequest := (Setup.RequestType and $60) = $20;
+  if Device.ClassActive or ClassRequest then USBStandardAbort(Device.Standard);
+  USBCDCControlCancel(Device.CDC);
+  Device.ClassActive := ClassRequest;
+  if ClassRequest then
+    result := USBCDCControlSetup(Device.CDC, Device.Standard.Transfer.Flow,
+      Device.Standard.State, Setup, InterfaceNumber, MaxPacket)
+  else
+    result := USBStandardSetup(Device.Standard, Catalog, Raw, Count, MaxPacket, DeviceStatus);
+end;
+
+function USBACMNextIN(var Device : TUSBACMDevice; Destination : ^byte;
+  Capacity : word; var Packet : TUSBEP0Packet) : boolean;
+var Flow : TUSBEP0Flow;
+    Probe : TUSBEP0Packet;
+    Payload : TUSBCDCLineCoding;
+    A, B, P : dword;
+    I : word;
+begin
+  result := false;
+  B := dword(@Device); P := dword(@Packet);
+  if not SpanValid(B, SizeOf(Device)) or not SpanValid(P, SizeOf(Packet)) then exit;
+  if Overlaps(B, SizeOf(Device), P, SizeOf(Packet)) then exit;
+  Flow := Device.Standard.Transfer.Flow;
+  if not USBEP0NextIN(Flow, Probe) then exit;
+  if Probe.Count <> 0 then begin
+    A := dword(Destination);
+    if (Capacity < Probe.Count) or not SpanValid(A, Probe.Count) then exit;
+    if Overlaps(A, Probe.Count, B, SizeOf(Device)) or Overlaps(A, Probe.Count, P, SizeOf(Packet)) then exit;
+  end;
+  if not Device.ClassActive then begin
+    result := USBStandardNextIN(Device.Standard, Destination, Capacity, Packet);
+    exit;
+  end;
+  result := USBCDCControlNextIN(Device.CDC, Device.Standard.Transfer.Flow, Payload, Packet);
+  if not result or (Packet.Count = 0) then exit;
+  for I := 0 to Packet.Count - 1 do begin Destination^ := Payload[I]; Inc(Destination); end;
+end;
+
+function USBACMReceiveOUT(var Device : TUSBACMDevice; Packet : TUSBEP0Packet;
+  Source : ^byte; Capacity : word) : boolean;
+var Flow : TUSBEP0Flow;
+    Payload : TUSBCDCLineCoding;
+    Retry : boolean;
+    I : word;
+begin
+  result := false;
+  if not Device.ClassActive or (Device.CDC.Request <> USB_CDC_SET_LINE_CODING) or
+    (Device.CDC.Generation <> Packet.Generation) then exit;
+  Flow := Device.Standard.Transfer.Flow;
+  if not USBEP0AcceptOUT(Flow, Packet, Retry) then exit;
+  if Retry then begin result := true; exit; end;
+  if (Packet.Count <> 7) or (Capacity < 7) or not SpanValid(dword(Source), 7) then exit;
+  for I := 0 to 6 do begin Payload[I] := Source^; Inc(Source); end;
+  result := USBCDCControlReceive(Device.CDC, Device.Standard.Transfer.Flow, Packet, Payload);
+end;
+
+function USBACMAckIN(var Device : TUSBACMDevice; Packet : TUSBEP0Packet) : boolean;
+begin
+  if Device.ClassActive then
+    result := USBCDCControlAckIN(Device.CDC, Device.Standard.Transfer.Flow, Packet)
+  else
+    result := USBStandardAckIN(Device.Standard, Packet);
+end;
+
+function USBACMStatusOUT(var Device : TUSBACMDevice; Generation : dword; Count : word) : boolean;
+begin
+  if Device.ClassActive then
+    result := USBCDCControlStatusOUT(Device.CDC, Device.Standard.Transfer.Flow, Generation, Count)
+  else
+    result := USBStandardStatusOUT(Device.Standard, Generation, Count);
+end;
+
+function USBACMCompleteConfiguration(var Device : TUSBACMDevice; Generation : dword;
+  Succeeded : boolean) : boolean;
+begin
+  result := false;
+  if Device.ClassActive then exit;
+  result := USBStandardCompleteConfiguration(Device.Standard, Generation, Succeeded);
+  if result then USBCDCControlReset(Device.CDC);
+end;
+
+end.

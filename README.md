@@ -11,9 +11,9 @@
   занимает 23 337 байт. Предыдущий образ проверен из Flash, текущий образ прошёл
   моделирование TIM3/DMA и телеметрии. [Замеры](reports/GOZ_F401_DMA_PACKING_2026-12-08.md)
 - Штатный ServoEEPROM проходит двусторонний CDC-обмен на COM20. В ARM Pascal
-  проверены управляющие OUT-пакеты EP0, настройка порта и DTR/RTS. Для полной
-  сборки остаются маршрутизация SETUP, конечные точки CDC, драйвер OTG FS и
-  поддержка барьеров в `uFlash`. [Стенд](reports/SERVO_EEPROM_USB_BENCH_2026-12-08.md) · [Запросы CDC](reports/USB_CDC_CONTROL_2026-12-08.md)
+  проверены маршрутизация SETUP через общий EP0, настройка порта и DTR/RTS. Для
+  полной сборки остаются конечные точки CDC, драйвер OTG FS и поддержка барьеров
+  в `uFlash`. [Стенд](reports/SERVO_EEPROM_USB_BENCH_2026-12-08.md) · [Диспетчер EP0](reports/USB_ACM_DEVICE_2026-12-08.md)
 
 - [Что осталось для F401](docs/F401_NEXT_STEPS.md).
 - [Технические дефекты и пробелы](docs/COMPILER_ISSUES.md),
