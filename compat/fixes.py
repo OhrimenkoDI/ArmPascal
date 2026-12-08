@@ -33,7 +33,7 @@ GOZ_WINDOW_ETH_SHA256 = 'b970e9371e4f1deddb83876e46bde060b4b0d2a5f7d24b90792e542
 SERVO_FLASH_SHA256 = '6f77554c7dc4201b0e89bcbba9fa52b88d011ef07389c6bdb38bf034010363f2'
 FIX_NAMES = ('crc32-bounds','crc16-word-count','goz-systick-reload','goz-adxl-hardware-i2c',
              'goz-uart-startup','goz-real32','goz-share-pwm-cases','goz-pack-telemetry','goz-share-mode-reply',
-             'goz-share-greeting','goz-clear-tim3-buffers','goz-window-ether-addresses',
+             'goz-share-greeting','goz-clear-tim3-buffers','goz-direct-command-bytes','goz-window-ether-addresses',
              'servo-flash-addresses')
 
 
@@ -292,6 +292,28 @@ def goz_share_greeting_edits(source):
     ]
 
 
+def goz_direct_command_bytes_edits(source):
+    """Emit the native byte stores for the pinned DWord and four Word destinations."""
+    record = source.index('  tRecBuf = record')
+    comment = source.rindex('  // ', 0, record)
+    comment_end = source.index('\r', comment)
+    edits = [fixed_width_edit(source, comment, comment_end, ('  PWire = System.PByte;',))]
+    destinations = [('RegRab', range(4))]
+    destinations.extend((f'varW{i+1}', range(2*i, 2*i+2)) for i in range(4))
+    selectors = ('Lo', 'Hi', 'Higher', 'Highest')
+    for name, indices in destinations:
+        for byte_index, index in enumerate(indices):
+            selector = selectors[byte_index]
+            pattern = rf'(?mi)^ +{selector}\({name}\)[ \t]*:= *arData\[{index}\];'
+            match, = re.finditer(pattern, source)
+            pointer = f'PWire(@{name})'
+            if byte_index:
+                pointer = f'({pointer}+{byte_index})'
+            edits.append(fixed_width_edit(source, match.start(), match.end(),
+                                          (f'{pointer}^:=arData[{index}];',)))
+    return edits
+
+
 def goz_window_ether_address_edits(source):
     """Keep the original word/halfword copy order even when RAM spans overlap."""
     routines = {
@@ -471,6 +493,26 @@ def plan_fixes(inputs, source_texts, requested):
         applied.append({'id': 'goz-share-greeting', 'version': 1, 'source': str(path),
                         'sha256': GOZ_TELEMETRY_SHA256, 'stage': 'before-preprocess',
                         'behavior': 'Use one send site with exact Flash string lengths and retain six delays'})
+    if 'goz-direct-command-bytes' in requested:
+        expected = (GOZ_TELEMETRY_SHA256, GOZ_TIM3_PWM_SHA256)
+        originals = {}
+        for path, source in zip(inputs, source_texts):
+            raw = path.read_bytes()
+            digest = hashlib.sha256(raw).hexdigest()
+            if digest not in expected:
+                continue
+            if digest in originals or raw.decode('cp1251') != source:
+                raise ValueError(f'FIX001: Duplicate or changed source for goz-direct-command-bytes: {path}')
+            originals[digest] = path, source
+        if originals.keys() != set(expected):
+            raise ValueError('FIX001: goz-direct-command-bytes requires unchanged GozStend Dev1585 and uTim3DMA401 '
+                             + 'sources, SHA-256 ' + ', '.join(expected))
+        path, source = originals[GOZ_TELEMETRY_SHA256]
+        edits.setdefault(path, []).extend(goz_direct_command_bytes_edits(source))
+        applied.append({'id': 'goz-direct-command-bytes', 'version': 1, 'source': str(path),
+                        'sha256': GOZ_TELEMETRY_SHA256, 'stage': 'before-preprocess',
+                        'requirements': {str(originals[GOZ_TIM3_PWM_SHA256][0]): GOZ_TIM3_PWM_SHA256},
+                        'behavior': 'Preserve the 12 native byte stores to verified command destinations'})
     if 'goz-window-ether-addresses' in requested:
         matches = [(path, source) for path, source in zip(inputs, source_texts)
                    if hashlib.sha256(path.read_bytes()).hexdigest() == GOZ_WINDOW_ETH_SHA256]
