@@ -19,7 +19,7 @@ OWNED = set(CONFIG) | set(DATA) | set(FIELDS) | HELPERS
 END_STATEMENT = {';', 'end', 'else', 'until'}
 
 
-def lower_tim3_registers(tokens, path, libraries):
+def lower_tim3_registers(tokens, path, libraries, handled=()):
     if LIBRARY not in libraries:
         return []
     from .frontend import CompatibilityError
@@ -27,7 +27,7 @@ def lower_tim3_registers(tokens, path, libraries):
     keys = [token.text.lower() for token in tokens]
     edits = []
     for i, name in enumerate(keys):
-        if name not in OWNED:
+        if name not in OWNED or tokens[i].start in handled:
             continue
 
         def fail(reason):

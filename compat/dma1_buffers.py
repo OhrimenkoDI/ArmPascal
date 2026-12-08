@@ -9,8 +9,8 @@ from .ram_scopes import ScalarScopes
 LIBRARY = 'dma1-buffers-f401'
 ADDRESS = {f'dma1_s{stream}m0ar': stream for stream in STREAMS}
 COUNT = {f'dma1_s{stream}ndtr' for stream in STREAMS}
-HELPER = 'apcprogramdma1words'
-OWNED = set(ADDRESS) | COUNT | {HELPER}
+HELPERS = {'apcprogramdma1words', 'apcvaliddma1wordrange'}
+OWNED = set(ADDRESS) | COUNT | HELPERS
 
 
 def array_declarations(tokens, keys, constants):
@@ -35,13 +35,13 @@ def array_declarations(tokens, keys, constants):
 
 def lower_dma1_buffers(tokens, path, libraries):
     if LIBRARY not in libraries:
-        return []
+        return [], []
     from .frontend import CompatibilityError
 
     keys = [token.text.lower() for token in tokens]
     occurrences = [i for i, key in enumerate(keys) if key in OWNED]
     if not occurrences:
-        return []
+        return [], []
 
     def fail(i, reason):
         raise CompatibilityError(path, tokens[i], 'MP037', reason)
@@ -57,7 +57,7 @@ def lower_dma1_buffers(tokens, path, libraries):
         if len(matches) == 1 and matches[0].declaration == i-2:
             aliases[name] = words
 
-    edits, covered = [], set()
+    edits, bindings, covered = [], [], set()
     for i in occurrences:
         if i in covered:
             continue
@@ -104,8 +104,9 @@ def lower_dma1_buffers(tokens, path, libraries):
             fail(i+10, 'DMA1 halfword transfer count exceeds the static array capacity or is zero')
         symbol = tokens[buffer].text
         call = f'APCProgramDMA1Words({stream}, @{symbol}[0], System.SizeOf({symbol}), {words}, {transfers})'
+        bindings.append((stream, symbol, transfers))
         edits.append((tokens[i].start, tokens[i].end, call))
         edits.extend((token.start, token.end, '') for token in tokens[i+1:i+7])
         edits.extend((token.start, token.end, '') for token in tokens[i+8:i+11])
         covered.add(i+8)
-    return edits
+    return edits, bindings

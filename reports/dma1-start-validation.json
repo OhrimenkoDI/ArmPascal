@@ -1,0 +1,2621 @@
+{
+  "status": "passed",
+  "createdUtc": "2026-12-08T07:17:50.398165+00:00",
+  "hardwareAccessed": false,
+  "compilerSha256": "4591e5beb2bdbb278248ebd05bb259ba1a3b297c785a2662e34b9a9902897d3f",
+  "emulator": {
+    "upstreamRevision": "2bf1098e0defd95dd28553e78f853412e0507958",
+    "dllSha256": "b3e874ddf323d5d2caa4945f24909810fdcb881a4399685f2437455e2c222fee",
+    "architectures": [
+      "arm"
+    ],
+    "reason": "Unicorn #2309: memory hooks corrupt Thumb IT state in released 2.1.4",
+    "upstreamArmTests": "passed",
+    "upstreamArmTestCount": 33
+  },
+  "inputHashes": {
+    "build/dma1-start/inputs/DMA1StartProbe.mpas": "825c4f8e458566a9da0dc53d5c870ba74de482c954dc9fc51db13f08577d1c8e",
+    "legacy-snapshots/autonomy-20261206/GozStend/uTim3DMA401.mpas": "7ee60261665499ec895f0d067c43bdc1065f4edfd48b767d12770062e9d51380",
+    "legacy-snapshots/autonomy-20261206/GozStend/F401.mppar": "d70025bd69f1e1d5770723952a337b45b4b9530a11a669be68568c9129f021eb",
+    "legacy-snapshots/autonomy-20261206/GozStend/F401.mpas": "992f5f29c8eba802b4eb1a320b168d8b980401cb63c76b92559e83b8e6a06f58",
+    "legacy-snapshots/autonomy-20261206/GozStend/Dev1585.mpas": "2054b5bf4c05695bb17280bca721226f16cbc47ce39bdfb3df2864cad4e4e1e6",
+    "legacy-snapshots/autonomy-20261206/GozStend/uTimer401.mpas": "306572d1057860456103da381e9f5bb2f24888306c863d6e16518fde865d9433",
+    "legacy-snapshots/autonomy-20261206/GozStend/uHX711.mpas": "12effd88b3f664492613873558e20b8fe7139a1e395dfb58aa84aad9c8cadc1c",
+    "legacy-snapshots/autonomy-20261206/GozStend/uADXL345401.mpas": "7166edf2d829c73deb238bb94ae5fc0f1295b9d2901b2e0af2df7b3160b3fe85",
+    "legacy-snapshots/autonomy-20261206/GozStend/uADXL345Soft.mpas": "ed2d6f475e0e6924c232f9aa69d3befca19818722ffc5dbbf83dfb471b3e5291",
+    "legacy-snapshots/autonomy-20261206/GozStend/uTim1Ext.mpas": "d85f4c1fbd11ee360c68416ca8510355b79e76c2006c7bfe4017d28579e42f93",
+    "build/systick-legacy/input/uTiming.mpas": "dc6fe340d04871068a839b4b0d10dcfe315d16a7fc0122685f36c721ef224464",
+    "legacy-snapshots/autonomy-20261206/GozStend/uUSART1DMA2p401.mpas": "b80e36fe675da1af550b0703bee967df3634028a0448fd1305d43a09bf34bf89"
+  },
+  "sourceHashes": {
+    "tests/run_dma1_start.py": "0d85c45355cbb210c68d9f4092f1589ee7cc87f059e3943f59bc46ee0654c816",
+    "tests/run_dma_config.py": "4f248dceb7bb280db98424b1e9d447de68232920620f626712177f8ee4cf2b69",
+    "tests/run_dma1_buffers.py": "1e583c7e7a133d5fd508b42f0ea111c9e87e26e1299a661b8c9ffdceeb356e73",
+    "tests/investigate_native_uart1.py": "32beb370b2ebdd6be339f50bce2493664b6ff99fcf36b82fd4632bb719680460",
+    "tests/run_serial_reads.py": "68eb92539cedceb5a07b4f04750244a8f243dd7be62a28d5281a0254c3aa445a",
+    "apc.py": "edf754419fcef8a50ee8ceca0f0a347ba1d8d9de38ba47c0661a1b081c991c9f",
+    "libraries/stm32/MikroDMA1BuffersF401.pas": "d3b31557af68a14152be8172a8b3dfeb9061de17826965639ceefa19df43fdbb",
+    "libraries/stm32/MikroDMA1ConfigF401.pas": "4f91bc83c96e2170af9e78f047b8e6ae2863f80678b10efc6b49204d9044ec36",
+    "libraries/stm32/MikroDMA1FlagsF401.pas": "0646a5b26e46ca00a167f36fd8fad4bb084d83209e214f05d4fb572811a37aef",
+    "libraries/stm32/MikroDMA1StartF401.pas": "ec28ee0659ed16d1686f50ee5e3d3296a78255498be3ef14824fc883b34753fd",
+    "compat/armbuild.py": "e81a1151b20644738394c9b9e365ecd57eb8ad2a523ed47584022e192ef0dc0f",
+    "compat/arrays.py": "ee2fd50443dc00d3a6da705d8477a0b4ec34cfbd026f77b782d28f67c25f441e",
+    "compat/ascii.py": "6d89080516a8e67adf01c2b221dd2b0570a74eb8f7306de47c2bc4138ebf1133",
+    "compat/byte_constants.py": "040d32563af73fad6108183c96140ef3faf31ffa61e919381b7f4bf646e0af07",
+    "compat/callbacks.py": "f5131cf49eca8b76a2ef0e7aad60d08e632b9851d08de5879b596c7dce5bf42c",
+    "compat/callback_project.py": "e89d765575f8767c64b4b0b5b7aff960d5dcfc02b9c1ae598a48c3960b6359be",
+    "compat/capacities.py": "714a2e35ec99c2ab6ad80cb868f88192c49628c8fdc26398898d555859057270",
+    "compat/characters.py": "894c70b72ce1c7bf106b30430ec60511d385905d1592e60e5dc68fc067f454c5",
+    "compat/chararrays.py": "be30204059495b6801654fd65d960ec3fe19d7db09a0c595772e0984771ceddc",
+    "compat/char_calls.py": "4bf106b38b8eae7c47cc5b639992ac60ec6362682360325b91e43f324b60f60e",
+    "compat/concat.py": "4289483366b0e67bba359bdea301c799dfc0dc3b38ef861901a734fe2090ef95",
+    "compat/const_pointers.py": "f9ddaa19effbfb12048e198e6d4b956682a1b7142e9f6b9f673aff2094dad988",
+    "compat/corpus.py": "f1c89987fac827f60da6bf6b23c07e01744be6a7b0b133df76e440fe0eff1746",
+    "compat/device_flags.py": "1fb0891b8abdea1219457281eef0b266011628042c96d40b01460f015ff6122e",
+    "compat/dma1_buffers.py": "b23e19e5113df6655cf8957c415e5148cef6abb5269377c0d228f1644f987c25",
+    "compat/dma1_config.py": "3c473ae8bff854501130e55893247fdda8f369f9564f4a0b8a662b4720e7702e",
+    "compat/dma1_flags.py": "627e419ddba6a7caab7110fd421095874de3d06a75a66250146942831133fa08",
+    "compat/dma1_start.py": "e3dc8fbf283b837934d81408b977878efcabcdc9c816b6168e45fcda35532673",
+    "compat/dma_buffers.py": "46b3fb9cb5368b9ed895cead66924327bbd7fca18661c37afec8cdeb7978803f",
+    "compat/dma_config.py": "3b2a205d99738a7325add506a25abdb77e8b747ac49a36f05c199244f159e82d",
+    "compat/fixes.py": "e9dcbedc9bd9b0a7853b963ae71e571a1e2fa2410e19bfcc092ee0240cb01b26",
+    "compat/frontend.py": "80944af3f4583e9e8eefbd41e45bcde115d4c147506787145edd87e7e5efa7f7",
+    "compat/gpio.py": "911f59ff4099352b2a0caf5a91bf693f3cd600420e3e59ca7bbcffbf0b566a7a",
+    "compat/includes.py": "e2c711b9b273b71a24e177410259cb1a1a454a601a3619d09f5fbe67c421ddf8",
+    "compat/interrupts.py": "32d9f13eeca1aec1e04bbb28744d606eca57730558189b25851bab38e1f9cebb",
+    "compat/libraries.py": "f1018db3b8958dd466b649c7272d58697dd4e9b7dea5047e88ab2b661712668d",
+    "compat/literals.py": "3e4ab4d8c2cc7b9290dbdd3eeff1ac802e5921f363074d33df00ebc1092608fd",
+    "compat/nop.py": "87f1e99768ca149a6df0352c007934f9d48b1b9fb0dd64d2f0ca59e91e48de0c",
+    "compat/packed.py": "caa6ebad7652b6f421968f0ae632513dc34cb10dea2eb5eda2e64cf438c47723",
+    "compat/pointers.py": "c3ac45d0b75b82add4e618ab9cd9f9b75fe4691da382e05ee3ed3f3754557dde",
+    "compat/preprocessor.py": "e3bb4ead241873566b696a3b1ceb215576fead11fe5b6512f29afe92fdbb38da",
+    "compat/project.py": "ac44085d396565d1418d75fa6c81feee71d05121fac1237922b3b0ad1b5137aa",
+    "compat/project_scope.py": "d6b1fdfe8ed1b663fb2f5e69204486546bdaea211f0866323159f7b74d2c4cc8",
+    "compat/ram_bits.py": "6844a37f49f37eff120ac0896b07ea17dff4b2000c8802f9d2352ed9a210fbb0",
+    "compat/ram_scopes.py": "c13b6aa1748d5f77e2b7b26419a60ab228983d5456f47cbfd6ec23bb8da86bb5",
+    "compat/records.py": "d987c11d556270ef7f3f9a4cf96e1759436d7b99c7056955997f16ddf6390b40",
+    "compat/record_constants.py": "8a4baa1a45d72bbe90698e6b80f1376e6a464c0aeeb0f4c1682b0d715cf7be63",
+    "compat/record_members.py": "67fb9ea97b598d64d1c214a71bfb0ee96f02849dc60fc9f8edf8fc40c6521a83",
+    "compat/rtl.py": "4afb3ead3c0a4682f83c1a2e8036f9b569e8313c76a838108c99bb9556f911c7",
+    "compat/sbits.py": "fac6462e9f25eadfffe10a5608c20b491b7b0d73e47e5a37ef306473916b4e2a",
+    "compat/sbit_bindings.py": "42f983c877fc8137ce4df73652d850745183e183a6c509f9aaa1e97cf9e9be5e",
+    "compat/scoped_aliases.py": "43ad07611720184d6c411844d09781f1534989d4fe380590990ad62e32f373b0",
+    "compat/serial_bits.py": "ce7b55c957e685634f3c120ca5ddd39d6580db6b94f62ec9e9aebc8a7e798a56",
+    "compat/serial_reads.py": "7254268982b859e0e9e2a82aa6199f7dd17bb2843f57cff5d6ed02a5b84351b6",
+    "compat/strings.py": "ac8d38b931eb6cbb4a98368bef3009030a1c93bf4e644a49e3e224ab06a48628",
+    "compat/string_project.py": "b282da231c43cf87930815fb017f38e367e1c9f04146e4267d5415556ebfee65",
+    "compat/systick.py": "c21a401a739edf5d373b9f50a7589f90594e39687202146887abdc350a8cb2c1",
+    "compat/targets.py": "1deaffac0d0f783c7e2dddf56e5712e5b02d32820483fb74191ca3e60ee70889",
+    "compat/tim3_pins.py": "c7707e6a89a99f2c2bef7a18e9b023b2b3238de09417ff9cf2c870949a60877d",
+    "compat/tim3_registers.py": "56b5b10356fb40a1f7bf687c6df67c99205ffd0f0805761b0561b7d21fd02a48",
+    "compat/timer_inputs.py": "b90111cf201b252eecd37434f639ddc12a80b02707773f6177aa1ba618acbd67",
+    "compat/with_scopes.py": "b52dfed9588bf7a96edde4591ca238e638d74316f4025a5157eef9dcd50fd5f8",
+    "compat/__init__.py": "a492ae3881504fdd28321c6c430ff8e7abbf47e0166e5af0d9228c7a025127ad"
+  },
+  "images": [
+    {
+      "target": "STM32F401CC",
+      "profile": "debug",
+      "imageSha256": "c71b932ac2a62de788107a37cb03048461ebdf638b0c3610db1643c3568d4a08",
+      "disasmSha256": "daab39b3c9973e77dfc6c7e0316ffe249bb2b972d783f05c07ccf3129d6aa6e0",
+      "staticRamBytes": 792,
+      "flashBytes": 3025,
+      "checks": [
+        {
+          "case": "start",
+          "trace": [
+            [
+              "write",
+              1111950932,
+              4,
+              1
+            ],
+            [
+              "dsb"
+            ],
+            [
+              "read",
+              1073897584,
+              4,
+              167783744
+            ],
+            [
+              "write",
+              1073897596,
+              4,
+              536871060
+            ],
+            [
+              "write",
+              1073897588,
+              4,
+              75
+            ],
+            [
+              "read",
+              1073897608,
+              4,
+              167783744
+            ],
+            [
+              "write",
+              1073897620,
+              4,
+              536871210
+            ],
+            [
+              "write",
+              1073897612,
+              4,
+              75
+            ],
+            [
+              "read",
+              1073897656,
+              4,
+              167783744
+            ],
+            [
+              "write",
+              1073897668,
+              4,
+              536871360
+            ],
+            [
+              "write",
+              1073897660,
+              4,
+              75
+            ],
+            [
+              "read",
+              1073897536,
+              4,
+              167783744
+            ],
+            [
+              "write",
+              1073897548,
+              4,
+              536871510
+            ],
+            [
+              "write",
+              1073897540,
+              4,
+              75
+            ],
+            [
+              "read",
+              1073897584,
+              4,
+              167783744
+            ],
+            [
+              "write",
+              1112280588,
+              4,
+              1
+            ],
+            [
+              "read",
+              1073742848,
+              4,
+              132
+            ],
+            [
+              "read",
+              1073742852,
+              4,
+              8
+            ],
+            [
+              "read",
+              1073742860,
+              4,
+              7710
+            ],
+            [
+              "read",
+              1073897584,
+              4,
+              167783752
+            ],
+            [
+              "read",
+              1073897604,
+              4,
+              32
+            ],
+            [
+              "read",
+              1073897592,
+              4,
+              1073742900
+            ],
+            [
+              "read",
+              1073897596,
+              4,
+              536871060
+            ],
+            [
+              "read",
+              1073897608,
+              4,
+              167783744
+            ],
+            [
+              "read",
+              1073897628,
+              4,
+              32
+            ],
+            [
+              "read",
+              1073897616,
+              4,
+              1073742904
+            ],
+            [
+              "read",
+              1073897620,
+              4,
+              536871210
+            ],
+            [
+              "read",
+              1073897656,
+              4,
+              167783744
+            ],
+            [
+              "read",
+              1073897676,
+              4,
+              32
+            ],
+            [
+              "read",
+              1073897664,
+              4,
+              1073742908
+            ],
+            [
+              "read",
+              1073897668,
+              4,
+              536871360
+            ],
+            [
+              "read",
+              1073897536,
+              4,
+              167783744
+            ],
+            [
+              "read",
+              1073897556,
+              4,
+              32
+            ],
+            [
+              "read",
+              1073897544,
+              4,
+              1073742912
+            ],
+            [
+              "read",
+              1073897548,
+              4,
+              536871510
+            ],
+            [
+              "read",
+              1073897472,
+              4,
+              3145729
+            ],
+            [
+              "read",
+              1073897476,
+              4,
+              201326640
+            ],
+            [
+              "write",
+              1073742860,
+              4,
+              30
+            ],
+            [
+              "write",
+              1073897588,
+              4,
+              75
+            ],
+            [
+              "write",
+              1073897612,
+              4,
+              75
+            ],
+            [
+              "write",
+              1073897660,
+              4,
+              75
+            ],
+            [
+              "write",
+              1073897540,
+              4,
+              75
+            ],
+            [
+              "write",
+              1073897480,
+              4,
+              3997696
+            ],
+            [
+              "write",
+              1073897484,
+              4,
+              255856509
+            ],
+            [
+              "dsb"
+            ],
+            [
+              "write",
+              1112280576,
+              4,
+              1
+            ],
+            [
+              "write",
+              1112281344,
+              4,
+              1
+            ],
+            [
+              "write",
+              1112282880,
+              4,
+              1
+            ],
+            [
+              "write",
+              1112279040,
+              4,
+              1
+            ],
+            [
+              "dsb"
+            ],
+            [
+              "write",
+              1073742860,
+              4,
+              7710
+            ],
+            [
+              "dsb"
+            ],
+            [
+              "write",
+              1107329024,
+              4,
+              1
+            ],
+            [
+              "write",
+              1107329024,
+              4,
+              0
+            ]
+          ],
+          "values": [
+            536871060,
+            536871210,
+            536871360,
+            536871510
+          ],
+          "execution": {
+            "executedInstructions": 5823,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 797,
+              "write4": 205,
+              "read4": 348,
+              "read1": 8
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 256
+          }
+        },
+        {
+          "case": "timer-already-running",
+          "haltedBeforeAnyStreamEnabled": true
+        },
+        {
+          "case": "wrong-trigger",
+          "haltedBeforeAnyStreamEnabled": true
+        },
+        {
+          "case": "missing-dma-request",
+          "haltedBeforeAnyStreamEnabled": true
+        },
+        {
+          "case": "stream-active",
+          "haltedBeforeAnyStreamEnabled": true
+        },
+        {
+          "case": "fifo-enabled",
+          "haltedBeforeAnyStreamEnabled": true
+        },
+        {
+          "case": "wrong-target",
+          "haltedBeforeAnyStreamEnabled": true
+        },
+        {
+          "case": "wrong-buffer",
+          "haltedBeforeAnyStreamEnabled": true
+        },
+        {
+          "case": "stream4-missing-half-transfer",
+          "haltedBeforeAnyStreamEnabled": true
+        },
+        {
+          "case": "late-stream-active",
+          "haltedBeforeAnyStreamEnabled": true
+        },
+        {
+          "case": "low-stream-error",
+          "haltedBeforeAnyStreamEnabled": true
+        },
+        {
+          "case": "high-stream-error",
+          "haltedBeforeAnyStreamEnabled": true
+        }
+      ]
+    },
+    {
+      "target": "STM32F401CC",
+      "profile": "release",
+      "imageSha256": "6c323efb430efc8a3d1af0a49366df5936b2019c48ca2f79a8c9621d4c684e1c",
+      "disasmSha256": "3cab728bef26bc12774891059ce8b0128abe660df733f412ec12b24cfb4a654f",
+      "staticRamBytes": 792,
+      "flashBytes": 2225,
+      "checks": [
+        {
+          "case": "start",
+          "trace": [
+            [
+              "write",
+              1111950932,
+              4,
+              1
+            ],
+            [
+              "dsb"
+            ],
+            [
+              "read",
+              1073897584,
+              4,
+              167783744
+            ],
+            [
+              "write",
+              1073897596,
+              4,
+              536871060
+            ],
+            [
+              "write",
+              1073897588,
+              4,
+              75
+            ],
+            [
+              "read",
+              1073897608,
+              4,
+              167783744
+            ],
+            [
+              "write",
+              1073897620,
+              4,
+              536871210
+            ],
+            [
+              "write",
+              1073897612,
+              4,
+              75
+            ],
+            [
+              "read",
+              1073897656,
+              4,
+              167783744
+            ],
+            [
+              "write",
+              1073897668,
+              4,
+              536871360
+            ],
+            [
+              "write",
+              1073897660,
+              4,
+              75
+            ],
+            [
+              "read",
+              1073897536,
+              4,
+              167783744
+            ],
+            [
+              "write",
+              1073897548,
+              4,
+              536871510
+            ],
+            [
+              "write",
+              1073897540,
+              4,
+              75
+            ],
+            [
+              "read",
+              1073897584,
+              4,
+              167783744
+            ],
+            [
+              "write",
+              1112280588,
+              4,
+              1
+            ],
+            [
+              "read",
+              1073742848,
+              4,
+              132
+            ],
+            [
+              "read",
+              1073742852,
+              4,
+              8
+            ],
+            [
+              "read",
+              1073742860,
+              4,
+              7710
+            ],
+            [
+              "read",
+              1073897584,
+              4,
+              167783752
+            ],
+            [
+              "read",
+              1073897604,
+              4,
+              32
+            ],
+            [
+              "read",
+              1073897592,
+              4,
+              1073742900
+            ],
+            [
+              "read",
+              1073897596,
+              4,
+              536871060
+            ],
+            [
+              "read",
+              1073897608,
+              4,
+              167783744
+            ],
+            [
+              "read",
+              1073897628,
+              4,
+              32
+            ],
+            [
+              "read",
+              1073897616,
+              4,
+              1073742904
+            ],
+            [
+              "read",
+              1073897620,
+              4,
+              536871210
+            ],
+            [
+              "read",
+              1073897656,
+              4,
+              167783744
+            ],
+            [
+              "read",
+              1073897676,
+              4,
+              32
+            ],
+            [
+              "read",
+              1073897664,
+              4,
+              1073742908
+            ],
+            [
+              "read",
+              1073897668,
+              4,
+              536871360
+            ],
+            [
+              "read",
+              1073897536,
+              4,
+              167783744
+            ],
+            [
+              "read",
+              1073897556,
+              4,
+              32
+            ],
+            [
+              "read",
+              1073897544,
+              4,
+              1073742912
+            ],
+            [
+              "read",
+              1073897548,
+              4,
+              536871510
+            ],
+            [
+              "read",
+              1073897472,
+              4,
+              3145729
+            ],
+            [
+              "read",
+              1073897476,
+              4,
+              201326640
+            ],
+            [
+              "write",
+              1073742860,
+              4,
+              30
+            ],
+            [
+              "write",
+              1073897588,
+              4,
+              75
+            ],
+            [
+              "write",
+              1073897612,
+              4,
+              75
+            ],
+            [
+              "write",
+              1073897660,
+              4,
+              75
+            ],
+            [
+              "write",
+              1073897540,
+              4,
+              75
+            ],
+            [
+              "write",
+              1073897480,
+              4,
+              3997696
+            ],
+            [
+              "write",
+              1073897484,
+              4,
+              255856509
+            ],
+            [
+              "dsb"
+            ],
+            [
+              "write",
+              1112280576,
+              4,
+              1
+            ],
+            [
+              "write",
+              1112281344,
+              4,
+              1
+            ],
+            [
+              "write",
+              1112282880,
+              4,
+              1
+            ],
+            [
+              "write",
+              1112279040,
+              4,
+              1
+            ],
+            [
+              "dsb"
+            ],
+            [
+              "write",
+              1073742860,
+              4,
+              7710
+            ],
+            [
+              "dsb"
+            ],
+            [
+              "write",
+              1107329024,
+              4,
+              1
+            ],
+            [
+              "write",
+              1107329024,
+              4,
+              0
+            ]
+          ],
+          "values": [
+            536871060,
+            536871210,
+            536871360,
+            536871510
+          ],
+          "execution": {
+            "executedInstructions": 5302,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 789,
+              "write4": 98,
+              "read4": 109
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 152
+          }
+        },
+        {
+          "case": "timer-already-running",
+          "haltedBeforeAnyStreamEnabled": true
+        },
+        {
+          "case": "wrong-trigger",
+          "haltedBeforeAnyStreamEnabled": true
+        },
+        {
+          "case": "missing-dma-request",
+          "haltedBeforeAnyStreamEnabled": true
+        },
+        {
+          "case": "stream-active",
+          "haltedBeforeAnyStreamEnabled": true
+        },
+        {
+          "case": "fifo-enabled",
+          "haltedBeforeAnyStreamEnabled": true
+        },
+        {
+          "case": "wrong-target",
+          "haltedBeforeAnyStreamEnabled": true
+        },
+        {
+          "case": "wrong-buffer",
+          "haltedBeforeAnyStreamEnabled": true
+        },
+        {
+          "case": "stream4-missing-half-transfer",
+          "haltedBeforeAnyStreamEnabled": true
+        },
+        {
+          "case": "late-stream-active",
+          "haltedBeforeAnyStreamEnabled": true
+        },
+        {
+          "case": "low-stream-error",
+          "haltedBeforeAnyStreamEnabled": true
+        },
+        {
+          "case": "high-stream-error",
+          "haltedBeforeAnyStreamEnabled": true
+        }
+      ]
+    },
+    {
+      "target": "STM32F401RC",
+      "profile": "debug",
+      "imageSha256": "c71b932ac2a62de788107a37cb03048461ebdf638b0c3610db1643c3568d4a08",
+      "disasmSha256": "daab39b3c9973e77dfc6c7e0316ffe249bb2b972d783f05c07ccf3129d6aa6e0",
+      "staticRamBytes": 792,
+      "flashBytes": 3025,
+      "checks": [
+        {
+          "case": "start",
+          "trace": [
+            [
+              "write",
+              1111950932,
+              4,
+              1
+            ],
+            [
+              "dsb"
+            ],
+            [
+              "read",
+              1073897584,
+              4,
+              167783744
+            ],
+            [
+              "write",
+              1073897596,
+              4,
+              536871060
+            ],
+            [
+              "write",
+              1073897588,
+              4,
+              75
+            ],
+            [
+              "read",
+              1073897608,
+              4,
+              167783744
+            ],
+            [
+              "write",
+              1073897620,
+              4,
+              536871210
+            ],
+            [
+              "write",
+              1073897612,
+              4,
+              75
+            ],
+            [
+              "read",
+              1073897656,
+              4,
+              167783744
+            ],
+            [
+              "write",
+              1073897668,
+              4,
+              536871360
+            ],
+            [
+              "write",
+              1073897660,
+              4,
+              75
+            ],
+            [
+              "read",
+              1073897536,
+              4,
+              167783744
+            ],
+            [
+              "write",
+              1073897548,
+              4,
+              536871510
+            ],
+            [
+              "write",
+              1073897540,
+              4,
+              75
+            ],
+            [
+              "read",
+              1073897584,
+              4,
+              167783744
+            ],
+            [
+              "write",
+              1112280588,
+              4,
+              1
+            ],
+            [
+              "read",
+              1073742848,
+              4,
+              132
+            ],
+            [
+              "read",
+              1073742852,
+              4,
+              8
+            ],
+            [
+              "read",
+              1073742860,
+              4,
+              7710
+            ],
+            [
+              "read",
+              1073897584,
+              4,
+              167783752
+            ],
+            [
+              "read",
+              1073897604,
+              4,
+              32
+            ],
+            [
+              "read",
+              1073897592,
+              4,
+              1073742900
+            ],
+            [
+              "read",
+              1073897596,
+              4,
+              536871060
+            ],
+            [
+              "read",
+              1073897608,
+              4,
+              167783744
+            ],
+            [
+              "read",
+              1073897628,
+              4,
+              32
+            ],
+            [
+              "read",
+              1073897616,
+              4,
+              1073742904
+            ],
+            [
+              "read",
+              1073897620,
+              4,
+              536871210
+            ],
+            [
+              "read",
+              1073897656,
+              4,
+              167783744
+            ],
+            [
+              "read",
+              1073897676,
+              4,
+              32
+            ],
+            [
+              "read",
+              1073897664,
+              4,
+              1073742908
+            ],
+            [
+              "read",
+              1073897668,
+              4,
+              536871360
+            ],
+            [
+              "read",
+              1073897536,
+              4,
+              167783744
+            ],
+            [
+              "read",
+              1073897556,
+              4,
+              32
+            ],
+            [
+              "read",
+              1073897544,
+              4,
+              1073742912
+            ],
+            [
+              "read",
+              1073897548,
+              4,
+              536871510
+            ],
+            [
+              "read",
+              1073897472,
+              4,
+              3145729
+            ],
+            [
+              "read",
+              1073897476,
+              4,
+              201326640
+            ],
+            [
+              "write",
+              1073742860,
+              4,
+              30
+            ],
+            [
+              "write",
+              1073897588,
+              4,
+              75
+            ],
+            [
+              "write",
+              1073897612,
+              4,
+              75
+            ],
+            [
+              "write",
+              1073897660,
+              4,
+              75
+            ],
+            [
+              "write",
+              1073897540,
+              4,
+              75
+            ],
+            [
+              "write",
+              1073897480,
+              4,
+              3997696
+            ],
+            [
+              "write",
+              1073897484,
+              4,
+              255856509
+            ],
+            [
+              "dsb"
+            ],
+            [
+              "write",
+              1112280576,
+              4,
+              1
+            ],
+            [
+              "write",
+              1112281344,
+              4,
+              1
+            ],
+            [
+              "write",
+              1112282880,
+              4,
+              1
+            ],
+            [
+              "write",
+              1112279040,
+              4,
+              1
+            ],
+            [
+              "dsb"
+            ],
+            [
+              "write",
+              1073742860,
+              4,
+              7710
+            ],
+            [
+              "dsb"
+            ],
+            [
+              "write",
+              1107329024,
+              4,
+              1
+            ],
+            [
+              "write",
+              1107329024,
+              4,
+              0
+            ]
+          ],
+          "values": [
+            536871060,
+            536871210,
+            536871360,
+            536871510
+          ],
+          "execution": {
+            "executedInstructions": 5823,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 797,
+              "write4": 205,
+              "read4": 348,
+              "read1": 8
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 256
+          }
+        },
+        {
+          "case": "timer-already-running",
+          "haltedBeforeAnyStreamEnabled": true
+        },
+        {
+          "case": "wrong-trigger",
+          "haltedBeforeAnyStreamEnabled": true
+        },
+        {
+          "case": "missing-dma-request",
+          "haltedBeforeAnyStreamEnabled": true
+        },
+        {
+          "case": "stream-active",
+          "haltedBeforeAnyStreamEnabled": true
+        },
+        {
+          "case": "fifo-enabled",
+          "haltedBeforeAnyStreamEnabled": true
+        },
+        {
+          "case": "wrong-target",
+          "haltedBeforeAnyStreamEnabled": true
+        },
+        {
+          "case": "wrong-buffer",
+          "haltedBeforeAnyStreamEnabled": true
+        },
+        {
+          "case": "stream4-missing-half-transfer",
+          "haltedBeforeAnyStreamEnabled": true
+        },
+        {
+          "case": "late-stream-active",
+          "haltedBeforeAnyStreamEnabled": true
+        },
+        {
+          "case": "low-stream-error",
+          "haltedBeforeAnyStreamEnabled": true
+        },
+        {
+          "case": "high-stream-error",
+          "haltedBeforeAnyStreamEnabled": true
+        }
+      ]
+    },
+    {
+      "target": "STM32F401RC",
+      "profile": "release",
+      "imageSha256": "6c323efb430efc8a3d1af0a49366df5936b2019c48ca2f79a8c9621d4c684e1c",
+      "disasmSha256": "3cab728bef26bc12774891059ce8b0128abe660df733f412ec12b24cfb4a654f",
+      "staticRamBytes": 792,
+      "flashBytes": 2225,
+      "checks": [
+        {
+          "case": "start",
+          "trace": [
+            [
+              "write",
+              1111950932,
+              4,
+              1
+            ],
+            [
+              "dsb"
+            ],
+            [
+              "read",
+              1073897584,
+              4,
+              167783744
+            ],
+            [
+              "write",
+              1073897596,
+              4,
+              536871060
+            ],
+            [
+              "write",
+              1073897588,
+              4,
+              75
+            ],
+            [
+              "read",
+              1073897608,
+              4,
+              167783744
+            ],
+            [
+              "write",
+              1073897620,
+              4,
+              536871210
+            ],
+            [
+              "write",
+              1073897612,
+              4,
+              75
+            ],
+            [
+              "read",
+              1073897656,
+              4,
+              167783744
+            ],
+            [
+              "write",
+              1073897668,
+              4,
+              536871360
+            ],
+            [
+              "write",
+              1073897660,
+              4,
+              75
+            ],
+            [
+              "read",
+              1073897536,
+              4,
+              167783744
+            ],
+            [
+              "write",
+              1073897548,
+              4,
+              536871510
+            ],
+            [
+              "write",
+              1073897540,
+              4,
+              75
+            ],
+            [
+              "read",
+              1073897584,
+              4,
+              167783744
+            ],
+            [
+              "write",
+              1112280588,
+              4,
+              1
+            ],
+            [
+              "read",
+              1073742848,
+              4,
+              132
+            ],
+            [
+              "read",
+              1073742852,
+              4,
+              8
+            ],
+            [
+              "read",
+              1073742860,
+              4,
+              7710
+            ],
+            [
+              "read",
+              1073897584,
+              4,
+              167783752
+            ],
+            [
+              "read",
+              1073897604,
+              4,
+              32
+            ],
+            [
+              "read",
+              1073897592,
+              4,
+              1073742900
+            ],
+            [
+              "read",
+              1073897596,
+              4,
+              536871060
+            ],
+            [
+              "read",
+              1073897608,
+              4,
+              167783744
+            ],
+            [
+              "read",
+              1073897628,
+              4,
+              32
+            ],
+            [
+              "read",
+              1073897616,
+              4,
+              1073742904
+            ],
+            [
+              "read",
+              1073897620,
+              4,
+              536871210
+            ],
+            [
+              "read",
+              1073897656,
+              4,
+              167783744
+            ],
+            [
+              "read",
+              1073897676,
+              4,
+              32
+            ],
+            [
+              "read",
+              1073897664,
+              4,
+              1073742908
+            ],
+            [
+              "read",
+              1073897668,
+              4,
+              536871360
+            ],
+            [
+              "read",
+              1073897536,
+              4,
+              167783744
+            ],
+            [
+              "read",
+              1073897556,
+              4,
+              32
+            ],
+            [
+              "read",
+              1073897544,
+              4,
+              1073742912
+            ],
+            [
+              "read",
+              1073897548,
+              4,
+              536871510
+            ],
+            [
+              "read",
+              1073897472,
+              4,
+              3145729
+            ],
+            [
+              "read",
+              1073897476,
+              4,
+              201326640
+            ],
+            [
+              "write",
+              1073742860,
+              4,
+              30
+            ],
+            [
+              "write",
+              1073897588,
+              4,
+              75
+            ],
+            [
+              "write",
+              1073897612,
+              4,
+              75
+            ],
+            [
+              "write",
+              1073897660,
+              4,
+              75
+            ],
+            [
+              "write",
+              1073897540,
+              4,
+              75
+            ],
+            [
+              "write",
+              1073897480,
+              4,
+              3997696
+            ],
+            [
+              "write",
+              1073897484,
+              4,
+              255856509
+            ],
+            [
+              "dsb"
+            ],
+            [
+              "write",
+              1112280576,
+              4,
+              1
+            ],
+            [
+              "write",
+              1112281344,
+              4,
+              1
+            ],
+            [
+              "write",
+              1112282880,
+              4,
+              1
+            ],
+            [
+              "write",
+              1112279040,
+              4,
+              1
+            ],
+            [
+              "dsb"
+            ],
+            [
+              "write",
+              1073742860,
+              4,
+              7710
+            ],
+            [
+              "dsb"
+            ],
+            [
+              "write",
+              1107329024,
+              4,
+              1
+            ],
+            [
+              "write",
+              1107329024,
+              4,
+              0
+            ]
+          ],
+          "values": [
+            536871060,
+            536871210,
+            536871360,
+            536871510
+          ],
+          "execution": {
+            "executedInstructions": 5302,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 789,
+              "write4": 98,
+              "read4": 109
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 152
+          }
+        },
+        {
+          "case": "timer-already-running",
+          "haltedBeforeAnyStreamEnabled": true
+        },
+        {
+          "case": "wrong-trigger",
+          "haltedBeforeAnyStreamEnabled": true
+        },
+        {
+          "case": "missing-dma-request",
+          "haltedBeforeAnyStreamEnabled": true
+        },
+        {
+          "case": "stream-active",
+          "haltedBeforeAnyStreamEnabled": true
+        },
+        {
+          "case": "fifo-enabled",
+          "haltedBeforeAnyStreamEnabled": true
+        },
+        {
+          "case": "wrong-target",
+          "haltedBeforeAnyStreamEnabled": true
+        },
+        {
+          "case": "wrong-buffer",
+          "haltedBeforeAnyStreamEnabled": true
+        },
+        {
+          "case": "stream4-missing-half-transfer",
+          "haltedBeforeAnyStreamEnabled": true
+        },
+        {
+          "case": "late-stream-active",
+          "haltedBeforeAnyStreamEnabled": true
+        },
+        {
+          "case": "low-stream-error",
+          "haltedBeforeAnyStreamEnabled": true
+        },
+        {
+          "case": "high-stream-error",
+          "haltedBeforeAnyStreamEnabled": true
+        }
+      ]
+    },
+    {
+      "target": "STM32F401RE",
+      "profile": "debug",
+      "imageSha256": "dfe8e15a7dd076809fb41ad57e12f366cd0a382b114c480328e5fb3f72e4cd48",
+      "disasmSha256": "4f5af568643e74e170ec875f06494d32a4f72ddfe1a23f724d9b0476df9cc185",
+      "staticRamBytes": 792,
+      "flashBytes": 3025,
+      "checks": [
+        {
+          "case": "start",
+          "trace": [
+            [
+              "write",
+              1111950932,
+              4,
+              1
+            ],
+            [
+              "dsb"
+            ],
+            [
+              "read",
+              1073897584,
+              4,
+              167783744
+            ],
+            [
+              "write",
+              1073897596,
+              4,
+              536871060
+            ],
+            [
+              "write",
+              1073897588,
+              4,
+              75
+            ],
+            [
+              "read",
+              1073897608,
+              4,
+              167783744
+            ],
+            [
+              "write",
+              1073897620,
+              4,
+              536871210
+            ],
+            [
+              "write",
+              1073897612,
+              4,
+              75
+            ],
+            [
+              "read",
+              1073897656,
+              4,
+              167783744
+            ],
+            [
+              "write",
+              1073897668,
+              4,
+              536871360
+            ],
+            [
+              "write",
+              1073897660,
+              4,
+              75
+            ],
+            [
+              "read",
+              1073897536,
+              4,
+              167783744
+            ],
+            [
+              "write",
+              1073897548,
+              4,
+              536871510
+            ],
+            [
+              "write",
+              1073897540,
+              4,
+              75
+            ],
+            [
+              "read",
+              1073897584,
+              4,
+              167783744
+            ],
+            [
+              "write",
+              1112280588,
+              4,
+              1
+            ],
+            [
+              "read",
+              1073742848,
+              4,
+              132
+            ],
+            [
+              "read",
+              1073742852,
+              4,
+              8
+            ],
+            [
+              "read",
+              1073742860,
+              4,
+              7710
+            ],
+            [
+              "read",
+              1073897584,
+              4,
+              167783752
+            ],
+            [
+              "read",
+              1073897604,
+              4,
+              32
+            ],
+            [
+              "read",
+              1073897592,
+              4,
+              1073742900
+            ],
+            [
+              "read",
+              1073897596,
+              4,
+              536871060
+            ],
+            [
+              "read",
+              1073897608,
+              4,
+              167783744
+            ],
+            [
+              "read",
+              1073897628,
+              4,
+              32
+            ],
+            [
+              "read",
+              1073897616,
+              4,
+              1073742904
+            ],
+            [
+              "read",
+              1073897620,
+              4,
+              536871210
+            ],
+            [
+              "read",
+              1073897656,
+              4,
+              167783744
+            ],
+            [
+              "read",
+              1073897676,
+              4,
+              32
+            ],
+            [
+              "read",
+              1073897664,
+              4,
+              1073742908
+            ],
+            [
+              "read",
+              1073897668,
+              4,
+              536871360
+            ],
+            [
+              "read",
+              1073897536,
+              4,
+              167783744
+            ],
+            [
+              "read",
+              1073897556,
+              4,
+              32
+            ],
+            [
+              "read",
+              1073897544,
+              4,
+              1073742912
+            ],
+            [
+              "read",
+              1073897548,
+              4,
+              536871510
+            ],
+            [
+              "read",
+              1073897472,
+              4,
+              3145729
+            ],
+            [
+              "read",
+              1073897476,
+              4,
+              201326640
+            ],
+            [
+              "write",
+              1073742860,
+              4,
+              30
+            ],
+            [
+              "write",
+              1073897588,
+              4,
+              75
+            ],
+            [
+              "write",
+              1073897612,
+              4,
+              75
+            ],
+            [
+              "write",
+              1073897660,
+              4,
+              75
+            ],
+            [
+              "write",
+              1073897540,
+              4,
+              75
+            ],
+            [
+              "write",
+              1073897480,
+              4,
+              3997696
+            ],
+            [
+              "write",
+              1073897484,
+              4,
+              255856509
+            ],
+            [
+              "dsb"
+            ],
+            [
+              "write",
+              1112280576,
+              4,
+              1
+            ],
+            [
+              "write",
+              1112281344,
+              4,
+              1
+            ],
+            [
+              "write",
+              1112282880,
+              4,
+              1
+            ],
+            [
+              "write",
+              1112279040,
+              4,
+              1
+            ],
+            [
+              "dsb"
+            ],
+            [
+              "write",
+              1073742860,
+              4,
+              7710
+            ],
+            [
+              "dsb"
+            ],
+            [
+              "write",
+              1107329024,
+              4,
+              1
+            ],
+            [
+              "write",
+              1107329024,
+              4,
+              0
+            ]
+          ],
+          "values": [
+            536871060,
+            536871210,
+            536871360,
+            536871510
+          ],
+          "execution": {
+            "executedInstructions": 5823,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 797,
+              "write4": 205,
+              "read4": 348,
+              "read1": 8
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 256
+          }
+        },
+        {
+          "case": "timer-already-running",
+          "haltedBeforeAnyStreamEnabled": true
+        },
+        {
+          "case": "wrong-trigger",
+          "haltedBeforeAnyStreamEnabled": true
+        },
+        {
+          "case": "missing-dma-request",
+          "haltedBeforeAnyStreamEnabled": true
+        },
+        {
+          "case": "stream-active",
+          "haltedBeforeAnyStreamEnabled": true
+        },
+        {
+          "case": "fifo-enabled",
+          "haltedBeforeAnyStreamEnabled": true
+        },
+        {
+          "case": "wrong-target",
+          "haltedBeforeAnyStreamEnabled": true
+        },
+        {
+          "case": "wrong-buffer",
+          "haltedBeforeAnyStreamEnabled": true
+        },
+        {
+          "case": "stream4-missing-half-transfer",
+          "haltedBeforeAnyStreamEnabled": true
+        },
+        {
+          "case": "late-stream-active",
+          "haltedBeforeAnyStreamEnabled": true
+        },
+        {
+          "case": "low-stream-error",
+          "haltedBeforeAnyStreamEnabled": true
+        },
+        {
+          "case": "high-stream-error",
+          "haltedBeforeAnyStreamEnabled": true
+        }
+      ]
+    },
+    {
+      "target": "STM32F401RE",
+      "profile": "release",
+      "imageSha256": "cf66cbe27559baf05d754c369b2d6b4409d5b41ae78fbc7d7d2a6deed6093144",
+      "disasmSha256": "73c568f2b3db662f04647d1dcf0668d4ce3b11564df5ba464c32b373a1ef9fb8",
+      "staticRamBytes": 792,
+      "flashBytes": 2225,
+      "checks": [
+        {
+          "case": "start",
+          "trace": [
+            [
+              "write",
+              1111950932,
+              4,
+              1
+            ],
+            [
+              "dsb"
+            ],
+            [
+              "read",
+              1073897584,
+              4,
+              167783744
+            ],
+            [
+              "write",
+              1073897596,
+              4,
+              536871060
+            ],
+            [
+              "write",
+              1073897588,
+              4,
+              75
+            ],
+            [
+              "read",
+              1073897608,
+              4,
+              167783744
+            ],
+            [
+              "write",
+              1073897620,
+              4,
+              536871210
+            ],
+            [
+              "write",
+              1073897612,
+              4,
+              75
+            ],
+            [
+              "read",
+              1073897656,
+              4,
+              167783744
+            ],
+            [
+              "write",
+              1073897668,
+              4,
+              536871360
+            ],
+            [
+              "write",
+              1073897660,
+              4,
+              75
+            ],
+            [
+              "read",
+              1073897536,
+              4,
+              167783744
+            ],
+            [
+              "write",
+              1073897548,
+              4,
+              536871510
+            ],
+            [
+              "write",
+              1073897540,
+              4,
+              75
+            ],
+            [
+              "read",
+              1073897584,
+              4,
+              167783744
+            ],
+            [
+              "write",
+              1112280588,
+              4,
+              1
+            ],
+            [
+              "read",
+              1073742848,
+              4,
+              132
+            ],
+            [
+              "read",
+              1073742852,
+              4,
+              8
+            ],
+            [
+              "read",
+              1073742860,
+              4,
+              7710
+            ],
+            [
+              "read",
+              1073897584,
+              4,
+              167783752
+            ],
+            [
+              "read",
+              1073897604,
+              4,
+              32
+            ],
+            [
+              "read",
+              1073897592,
+              4,
+              1073742900
+            ],
+            [
+              "read",
+              1073897596,
+              4,
+              536871060
+            ],
+            [
+              "read",
+              1073897608,
+              4,
+              167783744
+            ],
+            [
+              "read",
+              1073897628,
+              4,
+              32
+            ],
+            [
+              "read",
+              1073897616,
+              4,
+              1073742904
+            ],
+            [
+              "read",
+              1073897620,
+              4,
+              536871210
+            ],
+            [
+              "read",
+              1073897656,
+              4,
+              167783744
+            ],
+            [
+              "read",
+              1073897676,
+              4,
+              32
+            ],
+            [
+              "read",
+              1073897664,
+              4,
+              1073742908
+            ],
+            [
+              "read",
+              1073897668,
+              4,
+              536871360
+            ],
+            [
+              "read",
+              1073897536,
+              4,
+              167783744
+            ],
+            [
+              "read",
+              1073897556,
+              4,
+              32
+            ],
+            [
+              "read",
+              1073897544,
+              4,
+              1073742912
+            ],
+            [
+              "read",
+              1073897548,
+              4,
+              536871510
+            ],
+            [
+              "read",
+              1073897472,
+              4,
+              3145729
+            ],
+            [
+              "read",
+              1073897476,
+              4,
+              201326640
+            ],
+            [
+              "write",
+              1073742860,
+              4,
+              30
+            ],
+            [
+              "write",
+              1073897588,
+              4,
+              75
+            ],
+            [
+              "write",
+              1073897612,
+              4,
+              75
+            ],
+            [
+              "write",
+              1073897660,
+              4,
+              75
+            ],
+            [
+              "write",
+              1073897540,
+              4,
+              75
+            ],
+            [
+              "write",
+              1073897480,
+              4,
+              3997696
+            ],
+            [
+              "write",
+              1073897484,
+              4,
+              255856509
+            ],
+            [
+              "dsb"
+            ],
+            [
+              "write",
+              1112280576,
+              4,
+              1
+            ],
+            [
+              "write",
+              1112281344,
+              4,
+              1
+            ],
+            [
+              "write",
+              1112282880,
+              4,
+              1
+            ],
+            [
+              "write",
+              1112279040,
+              4,
+              1
+            ],
+            [
+              "dsb"
+            ],
+            [
+              "write",
+              1073742860,
+              4,
+              7710
+            ],
+            [
+              "dsb"
+            ],
+            [
+              "write",
+              1107329024,
+              4,
+              1
+            ],
+            [
+              "write",
+              1107329024,
+              4,
+              0
+            ]
+          ],
+          "values": [
+            536871060,
+            536871210,
+            536871360,
+            536871510
+          ],
+          "execution": {
+            "executedInstructions": 5302,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 789,
+              "write4": 98,
+              "read4": 109
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 152
+          }
+        },
+        {
+          "case": "timer-already-running",
+          "haltedBeforeAnyStreamEnabled": true
+        },
+        {
+          "case": "wrong-trigger",
+          "haltedBeforeAnyStreamEnabled": true
+        },
+        {
+          "case": "missing-dma-request",
+          "haltedBeforeAnyStreamEnabled": true
+        },
+        {
+          "case": "stream-active",
+          "haltedBeforeAnyStreamEnabled": true
+        },
+        {
+          "case": "fifo-enabled",
+          "haltedBeforeAnyStreamEnabled": true
+        },
+        {
+          "case": "wrong-target",
+          "haltedBeforeAnyStreamEnabled": true
+        },
+        {
+          "case": "wrong-buffer",
+          "haltedBeforeAnyStreamEnabled": true
+        },
+        {
+          "case": "stream4-missing-half-transfer",
+          "haltedBeforeAnyStreamEnabled": true
+        },
+        {
+          "case": "late-stream-active",
+          "haltedBeforeAnyStreamEnabled": true
+        },
+        {
+          "case": "low-stream-error",
+          "haltedBeforeAnyStreamEnabled": true
+        },
+        {
+          "case": "high-stream-error",
+          "haltedBeforeAnyStreamEnabled": true
+        }
+      ]
+    }
+  ],
+  "negative": [
+    {
+      "case": "partial-group",
+      "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\dma1-start\\negative\\partial-group.mpas(4,61) Error: MP038: Expected one complete TIM3 DMA1 start group with four statically bound Word buffers of equal transfer count"
+    },
+    {
+      "case": "missing-counter-start",
+      "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\dma1-start\\negative\\missing-counter-start.mpas(4,40) Error: MP038: Expected one complete TIM3 DMA1 start group with four statically bound Word buffers of equal transfer count"
+    },
+    {
+      "case": "missing-buffers",
+      "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\dma1-start\\negative\\missing-buffers.mpas(1,144) Error: MP038: Expected one complete TIM3 DMA1 start group with four statically bound Word buffers of equal transfer count"
+    },
+    {
+      "case": "different-counts",
+      "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\dma1-start\\negative\\different-counts.mpas(4,61) Error: MP038: Expected one complete TIM3 DMA1 start group with four statically bound Word buffers of equal transfer count"
+    },
+    {
+      "case": "reordered-streams",
+      "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\dma1-start\\negative\\reordered-streams.mpas(4,61) Error: MP038: Expected one complete TIM3 DMA1 start group with four statically bound Word buffers of equal transfer count"
+    }
+  ],
+  "native": {
+    "compilerSha256": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+    "command": [
+      "C:\\Project\\2026-STM\\ArmPascal\\build\\dma1-start\\native\\compiler\\mPARM.exe",
+      "-RA",
+      "-MSF",
+      "-DBG",
+      "-LHF",
+      "-BIN",
+      "-pSTM32F401RC",
+      "-fo16",
+      "-NC:\\Project\\2026-STM\\ArmPascal\\build\\dma1-start\\native\\STM32F401RC\\mikroPascal\\DMA1StartProbe.mppar",
+      "-SPC:\\Project\\2026-STM\\ArmPascal\\build\\dma1-start\\native\\compiler\\Defs\\",
+      "-SPC:\\Project\\2026-STM\\ArmPascal\\build\\dma1-start\\native\\compiler\\Uses\\ST M4\\",
+      "-SPC:\\Project\\2026-STM\\ArmPascal\\build\\dma1-start\\native\\STM32F401RC\\mikroPascal\\",
+      "__Lib_Math.emcl",
+      "__Lib_MathDouble.emcl",
+      "__Lib_Delays.emcl",
+      "__Lib_System_4XX.emcl",
+      "__Lib_GPIO_32F401x_Defs.emcl",
+      "__Lib_GPIO_32F4x1.emcl",
+      "__Lib_Conversions.emcl",
+      "DMA1StartProbe.mpas"
+    ],
+    "disassembler": [
+      "C:\\ST\\STM32CubeIDE_2.1.0\\STM32CubeIDE\\plugins\\com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.win32_1.0.100.202602081740\\tools\\bin\\arm-none-eabi-objdump.exe",
+      "-D",
+      "-b",
+      "binary",
+      "-marm",
+      "-Mforce-thumb",
+      "C:\\Project\\2026-STM\\ArmPascal\\build\\dma1-start\\native\\STM32F401RC\\mikroPascal\\DMA1StartProbe.bin"
+    ],
+    "binSha256": "accc0a9704c36cda9d6b0ef77aea80dcb36d544d53028a9202fb63a240f1c583",
+    "listingSha256": "84dc55cb910304167739384072eb8bc8179374a2ec244e62a69b3312ca62ba28",
+    "disasmSha256": "7580ea78d137f5ab51a5002306089757174bbecdf13ccbdcdb3347b53cf7aa11",
+    "trace": [
+      [
+        "write",
+        1111950932,
+        4,
+        1
+      ],
+      [
+        "write",
+        1073897596,
+        4,
+        536870912
+      ],
+      [
+        "write",
+        1073897588,
+        4,
+        75
+      ],
+      [
+        "write",
+        1073897620,
+        4,
+        536871062
+      ],
+      [
+        "write",
+        1073897612,
+        4,
+        75
+      ],
+      [
+        "write",
+        1073897668,
+        4,
+        536871212
+      ],
+      [
+        "write",
+        1073897660,
+        4,
+        75
+      ],
+      [
+        "write",
+        1073897548,
+        4,
+        536871362
+      ],
+      [
+        "write",
+        1073897540,
+        4,
+        75
+      ],
+      [
+        "write",
+        1107329024,
+        4,
+        1
+      ],
+      [
+        "write",
+        1112280588,
+        4,
+        1
+      ],
+      [
+        "write",
+        1112280576,
+        4,
+        1
+      ],
+      [
+        "write",
+        1112281344,
+        4,
+        1
+      ],
+      [
+        "write",
+        1112282880,
+        4,
+        1
+      ],
+      [
+        "write",
+        1112279040,
+        4,
+        1
+      ],
+      [
+        "write",
+        1107329024,
+        4,
+        0
+      ]
+    ]
+  },
+  "projectAttempt": {
+    "status": "rejected",
+    "target": "STM32F401RC",
+    "libraries": [
+      "gpio-f401",
+      "nvic-f401",
+      "systick-f401",
+      "serial-reads-f401",
+      "dma-config-f401",
+      "dma-buffers-f401",
+      "uart1-f401",
+      "timer-input-f401",
+      "dma1-flags-f401",
+      "tim3-pins-f401",
+      "dma1-config-f401",
+      "dma1-buffers-f401",
+      "tim3-registers-f401",
+      "dma1-start-f401"
+    ],
+    "reloadCorrection": {
+      "originalSha256": "36c49ad9f5ef4394c0c96d9346b078353d27e8e9f9c6c8da1078ab6e8d038e40",
+      "derivedSha256": "dc6fe340d04871068a839b4b0d10dcfe315d16a7fc0122685f36c721ef224464",
+      "line": 49,
+      "before": "STK_LOAD:=0xFFFFFFFF;",
+      "after": "STK_LOAD:=0x00FFFFFF;",
+      "scope": "Explicit derived-copy experiment after user acknowledged source error; assumes intended maximum 24-bit reload. Not an automatic compiler rewrite or confirmation of intended timer period."
+    },
+    "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(564,11) Error: function header \"SetPWMTimer\" doesn't match forward : var name changes W1 => varW1\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(570,10) Error: Identifier not found \"varW1\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(570,57) Error: Identifier not found \"varW1\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(571,10) Error: Identifier not found \"varW2\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(571,57) Error: Identifier not found \"varW2\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(572,10) Error: Identifier not found \"varW3\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(572,57) Error: Identifier not found \"varW3\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(573,10) Error: Identifier not found \"varW4\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(573,57) Error: Identifier not found \"varW4\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(576,10) Error: Identifier not found \"varW1\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(576,57) Error: Identifier not found \"varW1\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(577,10) Error: Identifier not found \"varW2\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(577,57) Error: Identifier not found \"varW2\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(578,10) Error: Identifier not found \"varW3\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(578,57) Error: Identifier not found \"varW3\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(579,10) Error: Identifier not found \"varW4\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(579,57) Error: Identifier not found \"varW4\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(582,10) Error: Identifier not found \"varW1\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(582,57) Error: Identifier not found \"varW1\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(583,10) Error: Identifier not found \"varW2\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(583,57) Error: Identifier not found \"varW2\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(584,10) Error: Identifier not found \"varW3\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(584,57) Error: Identifier not found \"varW3\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(585,10) Error: Identifier not found \"varW4\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(585,57) Error: Identifier not found \"varW4\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(588,10) Error: Identifier not found \"varW1\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(588,57) Error: Identifier not found \"varW1\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(589,10) Error: Identifier not found \"varW2\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(589,57) Error: Identifier not found \"varW2\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(590,10) Error: Identifier not found \"varW3\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(590,57) Error: Identifier not found \"varW3\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(591,10) Error: Identifier not found \"varW4\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(591,57) Error: Identifier not found \"varW4\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(594,10) Error: Identifier not found \"varW1\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(594,57) Error: Identifier not found \"varW1\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(595,10) Error: Identifier not found \"varW2\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(595,57) Error: Identifier not found \"varW2\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(596,10) Error: Identifier not found \"varW3\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(596,57) Error: Identifier not found \"varW3\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(597,10) Error: Identifier not found \"varW4\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(597,57) Error: Identifier not found \"varW4\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(600,10) Error: Identifier not found \"varW1\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(600,57) Error: Identifier not found \"varW1\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(601,10) Error: Identifier not found \"varW2\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(601,57) Error: Identifier not found \"varW2\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(602,10) Error: Identifier not found \"varW3\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(602,57) Error: Identifier not found \"varW3\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(603,10) Error: Identifier not found \"varW4\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(603,57) Error: Identifier not found \"varW4\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(606,10) Error: Identifier not found \"varW1\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(606,10) Fatal: There were 50 errors compiling module, stopping\nFatal: Compilation aborted\n",
+    "snapshotManifestSha256": "e46482f7bbc5394521fcb5d3cf82c42f49076326dc47794291ba2965086af99e"
+  }
+}

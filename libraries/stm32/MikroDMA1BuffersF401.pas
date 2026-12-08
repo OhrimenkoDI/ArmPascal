@@ -7,6 +7,7 @@ unit MikroDMA1BuffersF401;
 interface
 
 procedure APCProgramDMA1Words(Stream: LongWord; Buffer: Pointer; ByteSize, Capacity, Count: LongWord);
+function APCValidDMA1WordRange(Address, ByteSize: LongWord): Boolean;
 
 implementation
 
@@ -25,13 +26,18 @@ asm
   str r1, [r0]
 end;
 
+function APCValidDMA1WordRange(Address, ByteSize: LongWord): Boolean;
+begin
+  Result := (Address and 1 = 0) and (Address >= SramStart) and (Address < SramEnd) and
+            (ByteSize <= SramEnd-Address);
+end;
+
 procedure APCProgramDMA1Words(Stream: LongWord; Buffer: Pointer; ByteSize, Capacity, Count: LongWord);
 var Address, Control: LongWord;
 begin
   Address := PtrUInt(Buffer);
   if (Count = 0) or (Capacity > $FFFF) or (Count > Capacity) or
-     (ByteSize <> 2*Capacity) or (Address and 1 <> 0) or (Address < SramStart) or
-     (Address >= SramEnd) or (ByteSize > SramEnd-Address) then Halt(216);
+     (ByteSize <> 2*Capacity) or not APCValidDMA1WordRange(Address, ByteSize) then Halt(216);
   if APCReadDMA1StreamEnable(Stream) <> 0 then Halt(216);
   Control := $40026010+$18*Stream;
   StoreRegister(Control+$0C, Address);
