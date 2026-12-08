@@ -18,7 +18,7 @@ REGISTERS = set(STREAMS) | set(PERIPHERAL_ADDRESSES) | BUFFER_ADDRESSES | {'rcc_
 OWNED = REGISTERS | set(BITS) | {'usart1_dr'} | {name.lower() for name in HELPERS}
 
 
-def lower_dma_config(tokens, path, libraries):
+def lower_dma_config(tokens, path, libraries, buffer_starts=()):
     if 'dma-config-f401' not in libraries:
         return [], set()
     from .frontend import CompatibilityError
@@ -27,7 +27,7 @@ def lower_dma_config(tokens, path, libraries):
     edits = []
     address_starts = set()
     for i, key in enumerate(keys):
-        if key not in REGISTERS and key not in BITS:
+        if (key not in REGISTERS and key not in BITS) or tokens[i].start in buffer_starts:
             continue
 
         def fail(reason):

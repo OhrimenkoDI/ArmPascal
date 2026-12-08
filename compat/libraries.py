@@ -5,7 +5,7 @@ from .callback_project import Module
 from .scoped_aliases import declared_names
 
 ROOT=Path(__file__).resolve().parents[1]
-LIBRARY_IDS=('gpio-f401','nvic-f401','systick-f401','serial-reads-f401','dma-config-f401')
+LIBRARY_IDS=('gpio-f401','nvic-f401','systick-f401','serial-reads-f401','dma-config-f401','dma-buffers-f401')
 
 
 @dataclass(frozen=True)
@@ -18,6 +18,7 @@ class RuntimeLibrary:
 
 
 def resolve_libraries(ids=(),target=None):
+    ids=tuple(ids)
     result=[];seen=set()
     for name in ids:
         if name not in LIBRARY_IDS:raise ValueError('LIB001: Unknown owned runtime library: '+str(name))
@@ -25,6 +26,13 @@ def resolve_libraries(ids=(),target=None):
         seen.add(name)
         if target not in ('STM32F401CC','STM32F401RC','STM32F401RE'):
             raise ValueError('LIB001: '+name+' requires an explicit STM32F401CC/RC/RE target')
+        if name=='dma-buffers-f401':
+            from .dma_buffers import OWNED
+            if 'dma-config-f401' not in ids:
+                raise ValueError('LIB001: dma-buffers-f401 requires dma-config-f401')
+            result.append(RuntimeLibrary(name,'MikroDMABuffersF401',ROOT/'libraries/stm32/MikroDMABuffersF401.pas',frozenset(OWNED),
+                'Paired M0AR/NDTR writes for a checked static Char buffer on a disabled stream; bounded TX copy count'))
+            continue
         if name=='dma-config-f401':
             from .dma_config import OWNED
             result.append(RuntimeLibrary(name,'MikroDMAConfigF401',ROOT/'libraries/stm32/MikroDMAConfigF401.pas',frozenset(OWNED),

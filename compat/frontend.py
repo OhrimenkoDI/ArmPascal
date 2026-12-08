@@ -199,11 +199,14 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     from .sbits import lower_sbits
     gpio_edits, gpio_starts, needs_gpio, needs_ram_bits, needs_serial_bits = lower_sbits(sig, path, target, project_string_storage, member_starts)
     string_edits.extend(gpio_edits)
+    from .dma_buffers import lower_dma_buffers
+    buffer_edits, buffer_starts = lower_dma_buffers(sig, path, libraries)
+    string_edits.extend(buffer_edits)
     from .dma_config import lower_dma_config
-    dma_edits, dma_addresses = lower_dma_config(sig, path, libraries)
+    dma_edits, dma_addresses = lower_dma_config(sig, path, libraries, buffer_starts)
     string_edits.extend(dma_edits)
     from .serial_reads import lower_serial_reads
-    string_edits.extend(lower_serial_reads(sig, path, libraries, gpio_starts | dma_addresses))
+    string_edits.extend(lower_serial_reads(sig, path, libraries, gpio_starts | dma_addresses | buffer_starts))
     string_edits.extend(irq_edits)
     from .nop import lower_nop
     string_edits.extend(lower_nop(sig,path,project_string_storage))
