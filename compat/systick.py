@@ -1,12 +1,14 @@
-"""Bounded F401 SysTick lowering, selected explicitly; no generic SFR/RAM alias."""
+"""Bounded SysTick lowering, selected explicitly; no generic SFR/RAM alias."""
 REGISTERS={'stk_ctrl':('Ctrl',7),'stk_load':('Load',0xffffff),'stk_val':('Val',0xffffff)}
 FIELDS={'enable':0,'tickint':1,'clksource':2,'countflag':16,'b0':0,'b1':1,'b2':2,'b16':16,'0':0,'1':1,'2':2,'16':16}
 ALIASES={'enable_bit':0,'tickint_bit':1,'clksource_bit':2,'countflag_bit':16}
 HELPERS={'apcsystickread'+name.lower() for name,_ in REGISTERS.values()}|{'apcsystickwrite'+name.lower() for name,_ in REGISTERS.values()}|{'apcsystickreadfield','apcsystickwritefield'}
 OWNED=set(REGISTERS)|set(ALIASES)|HELPERS
+ELAPSED_MASKS={'0x00ffffff','$00ffffff','0xffffff','$ffffff','16777215'}
 
 def lower_systick(tokens,path,libraries):
-    if 'systick-f401' not in libraries:return [],set()
+    f767='systick-f767' in libraries
+    if not f767 and 'systick-f401' not in libraries:return [],set()
     from .frontend import CompatibilityError
     keys=[t.text.lower() for t in tokens];edits=[];covered=set();i=0
     def fail(i,message):raise CompatibilityError(path,tokens[i],'MP024',message)
@@ -20,6 +22,16 @@ def lower_systick(tokens,path,libraries):
                 fail(i,'Only ENABLE/TICKINT/CLKSOURCE/COUNTFLAG fields of STK_CTRL are supported')
             bit=FIELDS[keys[end+1]];end+=2
         suffix,maximum=REGISTERS.get(key,('Ctrl',7))
+        if (f767 and key=='stk_val' and i>=10 and keys[i-10:i-8]==[':=','(']
+                and tokens[i-8].kind=='id' and keys[i-7:i]==['shl','24',')','or','(','(','-']
+                and i+5<len(keys) and keys[i+1:i+3]==[')','and'] and keys[i+3] in ELAPSED_MASKS
+                and keys[i+4:i+5]==[')'] and keys[i+5:i+6] in ([';'],['end'],['else'])):
+            # mPARM reads the high software byte before sampling CVR.
+            high=tokens[i-8].text
+            edits.append((tokens[i-9].start,tokens[i+4].end,f'APCSysTickReadElapsed({high})'))
+            covered.add(tokens[i].start)
+            i+=5
+            continue
         if keys[end:end+1]==[':=']:
             if bit==16:fail(i,'SysTick COUNTFLAG is read-only')
             value=end+1

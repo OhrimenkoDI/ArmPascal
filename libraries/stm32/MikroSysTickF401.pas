@@ -4,11 +4,15 @@ interface
 {$ifndef FPC_MCU_STM32F401CC}
 {$ifndef FPC_MCU_STM32F401RC}
 {$ifndef FPC_MCU_STM32F401RE}
-{$fatal MikroSysTickF401 requires a verified STM32F401CC/RC/RE target}
-{$endif}{$endif}{$endif}
+{$ifndef FPC_MCU_STM32F767ZI}
+{$fatal SysTick requires a verified STM32F401CC/RC/RE or STM32F767ZI target}
+{$endif}{$endif}{$endif}{$endif}
 function APCSysTickReadCtrl: LongWord;
 function APCSysTickReadLoad: LongWord;
 function APCSysTickReadVal: LongWord;
+{$ifdef FPC_MCU_STM32F767ZI}
+function APCSysTickReadElapsed(HighByte: Byte): LongWord;
+{$endif}
 function APCSysTickReadField(Bit: LongWord): LongWord;
 procedure APCSysTickWriteCtrl(Value: LongWord);
 procedure APCSysTickWriteLoad(Value: LongWord);
@@ -34,6 +38,14 @@ function APCSysTickReadLoad: LongWord;
 begin Result := LoadRegister($E000E014); end;
 function APCSysTickReadVal: LongWord;
 begin Result := LoadRegister($E000E018); end;
+{$ifdef FPC_MCU_STM32F767ZI}
+function APCSysTickReadElapsed(HighByte: Byte): LongWord;
+var Current: LongWord;
+begin
+  Current := LoadRegister($E000E018);
+  Result := (LongWord(HighByte) shl 24) or ((LongWord(0) - Current) and $00FFFFFF);
+end;
+{$endif}
 function APCSysTickReadField(Bit: LongWord): LongWord;
 begin
   if (Bit > 2) and (Bit <> 16) then Halt(207);

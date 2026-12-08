@@ -17,6 +17,17 @@ class SysTickTests(unittest.TestCase):
             'X:=STK_LOAD.B1;','X:=STK_CTRL.B3;','X:=U.STK_CTRL;','for STK_LOAD:=1 to 7 do X:=0;'):
             with self.subTest(body=body),self.assertRaises(CompatibilityError) as err:self.translate(body)
             self.assertEqual(err.exception.code,'MP024')
+    def test_f767_elapsed_counter_read_is_narrow(self):
+        src='program P;var X:dword; HiTimer:byte;begin '+(
+            'X:=(HiTimer shl 24) or ((-STK_VAL) and 0x00FFFFFF);')+' end.'
+        code,_=translate(src,target='STM32F767ZI',libraries=['systick-f767'])
+        self.assertIn('X:=APCSysTickReadElapsed(HiTimer)',code)
+        for body in ('X:=(HiTimer shl 24) or ((-STK_VAL) and 0xFF);','X:=STK_VAL+1;','Call(STK_VAL);'):
+            with self.subTest(body=body),self.assertRaisesRegex(CompatibilityError,'MP024'):
+                translate('program P;var X:dword; HiTimer:byte;begin '+body+' end.',
+                          target='STM32F767ZI',libraries=['systick-f767'])
+        with self.assertRaisesRegex(ValueError,'LIB001'):resolve_libraries(['systick-f767'],'STM32F401RC')
+
     def test_selection_and_shadowing(self):
         for target in (None,'STM32G030F6','STM32F767ZI','STM32H743VI'):
             with self.assertRaisesRegex(ValueError,'LIB001'):resolve_libraries(['systick-f401'],target)

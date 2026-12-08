@@ -5,7 +5,7 @@ from compat.targets import get_target
 from emulator_version import engine_info
 from run_nvic import write,sha
 from unicorn import Uc,UC_ARCH_ARM,UC_MODE_THUMB,UC_MODE_MCLASS,UC_HOOK_CODE,UC_HOOK_MEM_READ,UC_HOOK_MEM_WRITE,UC_MEM_READ,UC_PROT_READ,UC_PROT_EXEC
-from unicorn.arm_const import UC_CPU_ARM_CORTEX_M4,UC_ARM_REG_SP,UC_ARM_REG_XPSR
+from unicorn.arm_const import UC_CPU_ARM_CORTEX_M4,UC_CPU_ARM_CORTEX_M7,UC_ARM_REG_SP,UC_ARM_REG_XPSR
 
 ROOT=apc.ROOT;WORK=ROOT/'build/systick-tests';MARKER=0x600D0087
 CTRL=0xE000E010;LOAD=CTRL+4;VAL=CTRL+8
@@ -78,7 +78,7 @@ def expected(mode,initial):
         else:field(*value)
     return values,traces
 
-def observe(out,target,mode,initial,input_value=0,mutation=None,oracle=expected,read_count=READS):
+def observe(out,target,mode,initial,input_value=0,mutation=None,oracle=expected,read_count=READS,initial_current=0x123456):
     data=bytearray((out/'SysTickProbe.bin').read_bytes())
     symbols={p[2]:int(p[0],16) for line in (out/'SysTickProbe.symbols.txt').read_text().splitlines() if len(p:=line.split())==3}
     def symbol(part):
@@ -89,11 +89,13 @@ def observe(out,target,mode,initial,input_value=0,mutation=None,oracle=expected,
         offset=symbol('MIKROSYSTICKF401_$$_'+name)-target.flash_base
         assert data[offset:offset+2]==(b'\x00\x68' if name=='LOADREGISTER' else b'\x01\x60')
         data[offset:offset+2]={'read-width':b'\x00\x78','write-width':b'\x01\x80','write-address':b'\x41\x60'}[mutation]
-    cpu=Uc(UC_ARCH_ARM,UC_MODE_THUMB|UC_MODE_MCLASS);cpu.ctl_set_cpu_model(UC_CPU_ARM_CORTEX_M4)
+    cpu=Uc(UC_ARCH_ARM,UC_MODE_THUMB|UC_MODE_MCLASS)
+    cpu.ctl_set_cpu_model(UC_CPU_ARM_CORTEX_M7 if target.cpu=='cortex-m7' else UC_CPU_ARM_CORTEX_M4)
+    if target.name=='STM32F767ZI':cpu.mem_map(0x20000000,0x20000)
     cpu.mem_map(target.flash_base,target.flash_bytes);cpu.mem_write(target.flash_base,bytes(data));cpu.mem_protect(target.flash_base,target.flash_bytes,UC_PROT_READ|UC_PROT_EXEC)
     cpu.mem_map(target.ram_base,target.ram_bytes);cpu.mem_map(0xE000E000,0x2000)
     sp,entry=struct.unpack_from('<II',data);cpu.reg_write(UC_ARM_REG_SP,sp);cpu.reg_write(UC_ARM_REG_XPSR,1<<24)
-    state={CTRL:initial,LOAD:0x654321,VAL:0x123456};traces=[];instructions=[];positions=[];started=[];done=[];stopped=[]
+    state={CTRL:initial,LOAD:0x654321,VAL:initial_current};traces=[];instructions=[];positions=[];started=[];done=[];stopped=[]
     def code(uc,pc,size,user):
         if pc==run:
             started.append(True);uc.mem_write(modevar,struct.pack('<I',mode));uc.mem_write(valuevar,struct.pack('<I',input_value))

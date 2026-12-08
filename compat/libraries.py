@@ -5,7 +5,7 @@ from .callback_project import Module
 from .scoped_aliases import declared_names
 
 ROOT=Path(__file__).resolve().parents[1]
-LIBRARY_IDS=('gpio-f401','nvic-f401','systick-f401','serial-reads-f401','dma-config-f401','dma-buffers-f401','uart1-f401','i2c1-f401','timer-input-f401','dma1-flags-f401','tim3-pins-f401','tim3-registers-f401','dma1-config-f401','dma1-buffers-f401','dma1-start-f401','timer-tick-f401','delay-f401','clock-f401','clock-hse25-f401','integer-sqrt-f401')
+LIBRARY_IDS=('gpio-f401','nvic-f401','systick-f401','systick-f767','serial-reads-f401','dma-config-f401','dma-buffers-f401','uart1-f401','i2c1-f401','timer-input-f401','dma1-flags-f401','tim3-pins-f401','tim3-registers-f401','dma1-config-f401','dma1-buffers-f401','dma1-start-f401','timer-tick-f401','delay-f401','clock-f401','clock-hse25-f401','integer-sqrt-f401')
 
 
 @dataclass(frozen=True)
@@ -26,6 +26,15 @@ def resolve_libraries(ids=(),target=None):
         if name not in LIBRARY_IDS:raise ValueError('LIB001: Unknown owned runtime library: '+str(name))
         if name in seen:raise ValueError('LIB001: Duplicate runtime library selection: '+name)
         seen.add(name)
+        if name in ('systick-f401','systick-f767'):
+            from .systick import OWNED
+            devices = ('STM32F401CC','STM32F401RC','STM32F401RE') if name=='systick-f401' else ('STM32F767ZI',)
+            if target not in devices:
+                raise ValueError('LIB001: '+name+' requires an explicit '+ '/'.join(devices)+' target')
+            names = OWNED | {'apcsystickreadelapsed'} if name=='systick-f767' else OWNED
+            result.append(RuntimeLibrary(name,'MikroSysTickF401',ROOT/'libraries/stm32/MikroSysTickF401.pas',frozenset(names),
+                'SysTick word MMIO; checked literal writes, direct reads and bounded F767 elapsed counter; CTRL read clears COUNTFLAG, VAL write clears current/COUNTFLAG; field RMW is not atomic'))
+            continue
         if target not in ('STM32F401CC','STM32F401RC','STM32F401RE'):
             raise ValueError('LIB001: '+name+' requires an explicit STM32F401CC/RC/RE target')
         if name=='integer-sqrt-f401':
@@ -120,11 +129,6 @@ def resolve_libraries(ids=(),target=None):
             from .serial_reads import OWNED
             result.append(RuntimeLibrary(name,'MikroSerialReadsF401',ROOT/'libraries/stm32/MikroSerialReadsF401.pas',frozenset(OWNED),
                 'One word load per USART1_SR/DR or DMA2_S5NDTR read; preserves source order for separate assignments'))
-            continue
-        if name=='systick-f401':
-            from .systick import OWNED
-            result.append(RuntimeLibrary(name,'MikroSysTickF401',ROOT/'libraries/stm32/MikroSysTickF401.pas',frozenset(OWNED),
-                'Explicit SysTick word MMIO; literal writes and direct reads; checked reserved bits; CTRL read clears COUNTFLAG, VAL write clears current/COUNTFLAG; field RMW is not atomic'))
             continue
         if name=='nvic-f401':
             from .interrupts import vector_table
