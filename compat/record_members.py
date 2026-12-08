@@ -1,13 +1,42 @@
-"""Recognize ordinary .bN members without enabling scalar/register bit syntax.
+"""Recognize ordinary .bN and Length members from verified record types.
 
-No expression is rewritten. Only direct record variables and VAR parameters
-with one unambiguous named record type are exempted from the MP003 bit guard.
+The adapter preserves these expressions. Named pointer bindings only exempt
+numeric Length fields from the intrinsic check.
 """
 import re
 from .callback_project import Module
 from .records import record_definitions,parameter_regions
 from .scoped_aliases import declared_names
 from .with_scopes import structured_with_end
+
+
+def named_pointer_scopes(module, names):
+    from .const_pointers import enum_declarations
+    from .ram_scopes import ScalarScopes
+
+    keys, tokens = module.keys, module.tokens
+    declarations = names | enum_declarations(module)
+    aliases = {}
+    for i in names:
+        if (keys[i+1:i+3]!=['=','^'] or i+4>=len(keys) or tokens[i+3].kind!='id'
+                or keys[i+4]!=';' or keys[i-1] not in ('type',';')):
+            continue
+        if {j for j in declarations if keys[j]==keys[i]}!={i}:
+            continue
+        section=next((keys[j] for j in range(i-1,-1,-1) if keys[j] in ('type','const','var')),None)
+        if section=='type':
+            aliases[keys[i]]=(i,keys[i+3])
+    if not aliases:
+        return None,{}
+
+    def unsupported(_index,_reason):
+        raise ValueError
+
+    try:
+        scopes=ScalarScopes(module,{p:p for p in aliases},unsupported)
+    except ValueError:
+        return None,{}
+    return scopes,{name:alias for name,alias in aliases.items() if not scopes.owners[alias[0]]}
 
 
 def definitions(module):
@@ -87,6 +116,26 @@ def allowed_members(tokens,path,project=None,*,include_length=False):
         return (descriptor is not None and descriptor[0]=='named'
                 and descriptor[1] in RANGES and descriptor[1]!='char')
 
+    pointer_scopes=None
+    pointer_types=None
+
+    def pointer_record(root):
+        nonlocal pointer_scopes,pointer_types
+        if pointer_types is None:
+            pointer_scopes,pointer_types=named_pointer_scopes(module,names)
+        if not pointer_types:return None
+        try:
+            binding=pointer_scopes.resolve(root)
+        except ValueError:
+            return None
+        alias=pointer_types.get(binding.kind)
+        if alias is None:return None
+        declaration,kind=alias
+        if binding.declaration<=declaration:return None
+        resolved=resolve(kind)
+        if resolved is None or declaration<resolved[2]:return None
+        return resolved
+
     from .strings import declaration_names
     regions=parameter_regions(tokens);bindings={}
     for i,key in enumerate(keys[:-2]):
@@ -106,7 +155,17 @@ def allowed_members(tokens,path,project=None,*,include_length=False):
         if with_spans and (not is_length or any(start<i<end for start,end in with_spans)):continue
         root=i-2
         if is_length:
-            while root>=2 and keys[root-1]=='.' and tokens[root-2].kind=='id':root-=2
+            first=i
+            while first>=2 and keys[first-1]=='.' and tokens[first-2].kind=='id':first-=2
+            if first>=3 and keys[first-2:first]==['^','.']:
+                root=first-3
+                if tokens[root].kind!='id' or (root and keys[root-1] in ('.','^')):continue
+                resolved=pointer_record(root)
+                if resolved is None or keys[i+1:i+2]==['(']:continue
+                record,owner,_=resolved
+                if nested_member(record,owner,keys[first:i+1:2]):result.add(tokens[i].start)
+                continue
+            root=first
         name=keys[root]
         if tokens[root].kind!='id' or (root and keys[root-1] in ('.','^')):continue
         declared=bindings.get(name,[])
@@ -134,9 +193,8 @@ def allowed_members(tokens,path,project=None,*,include_length=False):
 def length_field_tokens(tokens,path,project=None):
     """Exempt verified record fields from the legacy string LENGTH intrinsic.
 
-    Declarations are taken from complete named record layouts. Accesses keep
-    the same scope/type restrictions as ordinary bN members; no dotted-name
-    exemption for unknown objects, unit-qualified calls or pointer expressions.
+    Declarations are taken from complete named record layouts. Dereferences
+    need one lexically bound variable of an explicitly named pointer type.
     """
     if not any(t.kind=='id' and t.text.lower()=='length' for t in tokens):return set()
     from .records import field_spans

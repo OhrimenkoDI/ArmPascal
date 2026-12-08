@@ -74,5 +74,33 @@ class LengthFieldTests(unittest.TestCase):
             with self.subTest(action=action),self.assertRaisesRegex(CompatibilityError,'MP016'):
                 translate(prefix+'begin '+action+';end.')
 
+    def test_numeric_fields_through_a_declared_pointer_type(self):
+        source=('program P;type R=record Length:word;end;'
+                'PHeader=^R;THandle=record Info:R;end;PHandle=^THandle;'
+                'var V:R;H:THandle;HandlePtr:PHandle;'
+                'procedure StoreWord(var FieldValue:word);begin FieldValue:=123;end;'
+                'procedure Other(IP:word);begin end;'
+                'procedure ReadPacket(IP:PHeader);begin StoreWord(IP^.Length);end;'
+                'begin ReadPacket(@V);HandlePtr:=@H;HandlePtr^.Info.Length:=V.Length;end.')
+        code,_=translate(source)
+        self.assertIn('StoreWord(IP^.Length)',code)
+        self.assertIn('HandlePtr^.Info.Length:=V.Length',code)
+
+    def test_named_pointer_preserves_type_and_scope_checks(self):
+        prefix=('program P;type R=record Length:word;end;PHeader=^R;'
+                'TConfig=record Link:PHeader;end;'
+                'var V:R;Ptr:PHeader;Fields:TConfig;Arr:array[2]of PHeader;N:word;')
+        for description,statement in (
+            ('inline cast','N:=PHeader(Ptr)^.Length'),
+            ('qualified root','N:=Fields.Link^.Length'),
+            ('array root','N:=Arr[0]^.Length'),
+            ('function-like use','N:=Ptr^.Length()'),
+            ('within with','with V do begin N:=Ptr^.Length;end'),
+        ):
+            with self.subTest(description=description),self.assertRaisesRegex(CompatibilityError,'MP016'):
+                translate(prefix+'begin '+statement+';end.')
+        with self.assertRaisesRegex(CompatibilityError,'MP016'):
+            translate(prefix+'procedure Local(Ptr:word);begin N:=Ptr^.Length;end;begin end.')
+
 
 if __name__=='__main__':unittest.main()
