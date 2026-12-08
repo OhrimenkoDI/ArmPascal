@@ -114,9 +114,10 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
     if conflicts:
         token=next((t for t in tokens if t.text.lower() in conflicts),tokens[0])
         raise CompatibilityError(path,token,'MP016','Named type is ambiguous between string and Char array')
-    from .record_members import length_field_tokens
+    from .record_members import allowed_members,length_field_tokens
     length_members=length_field_tokens(tokens,path,project_storage)
     tokens, edits, record_members, field_accesses, field_names = prepare_records(tokens,path,aliases,external_records,char_aliases,constant_names=record_constants)
+    raw_members=allowed_members(tokens,path,project_storage,raw_byte_names=field_names) if field_names else set()
     external_strings = set(external_strings) | field_names
     handled_literals, fixed_types = set(), set()
     def fail(i, message):
@@ -474,7 +475,7 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
     used = set()
     for i, key in enumerate(keys):
         if i in declarations or tokens[i].kind != 'id': continue
-        if key in field_names and i and keys[i-1]=='.':
+        if key in field_names and i and keys[i-1]=='.' and tokens[i].start not in raw_members:
             fail(i, 'String field access requires a directly declared record variable or var parameter')
         # Flat project names include unrelated routine parameters. Qualified
         # imports are checked by StringProject, and string fields above.

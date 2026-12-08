@@ -1,7 +1,7 @@
-"""Recognize ordinary .bN and Length members from verified record types.
+"""Recognize ordinary members that need verified record types.
 
-The adapter preserves these expressions. Named pointer bindings only exempt
-numeric Length fields from the intrinsic check.
+The adapter preserves these expressions. Numeric Length fields and raw byte
+arrays can be verified through known named pointers as well as direct storage.
 """
 import re
 from .callback_project import Module
@@ -49,9 +49,11 @@ def definitions(module):
     return result
 
 
-def allowed_members(tokens,path,project=None,*,include_length=False):
+def allowed_members(tokens,path,project=None,*,include_length=False,raw_byte_names=()):
     candidates=[i for i,t in enumerate(tokens) if i>=2 and t.kind=='id'
-                and (re.fullmatch(r'b\d+',t.text.lower()) or (include_length and t.text.lower()=='length')) and tokens[i-1].text=='.']
+                and tokens[i-1].text=='.' and
+                (t.text.lower() in raw_byte_names if raw_byte_names else
+                 re.fullmatch(r'b\d+',t.text.lower()) or (include_length and t.text.lower()=='length'))]
     if not candidates:return set()
     module=Module(tokens,path);keys=module.keys
     if any(k in ('class','object') for k in keys):return set()
@@ -98,21 +100,53 @@ def allowed_members(tokens,path,project=None,*,include_length=False):
         record,owner=next(iter(bindings.values()))
         return record,owner,min(available)
 
-    def nested_member(record,owner,segments):
-        from .record_constants import RANGES
+    def terminal_member(record,owner,segments):
         layouts,declared,_=module_layout(owner)
         for field in segments[:-1]:
             descriptor=record['fields'].get(field)
-            if descriptor is None or descriptor[0]!='named':return False
+            if descriptor is None or descriptor[0]!='named':return None,record
             kind=descriptor[1]
             named={i for i in declared if owner.keys[i]==kind}
             children=[d for d in layouts if d['name']==kind]
-            if len(children)!=1:return False
+            if len(children)!=1:return None,record
             child,=children
             if (named!={child['nameIndex']} or not child['moduleScope']
-                    or child['fields'] is None or child['end']>=record['nameIndex']):return False
+                    or child['fields'] is None or child['end']>=record['nameIndex']):return None,record
             record=child
-        descriptor=record['fields'].get(segments[-1])
+        return record['fields'].get(segments[-1]),record
+
+    def raw_byte_array(descriptor,record,owner):
+        from .capacities import CapacityConstants
+        if descriptor is None or descriptor[0]!='named':return False
+        _,declared,_=module_layout(owner)
+        declared_type=[i for i in declared if owner.keys[i]==descriptor[1]]
+        if len(declared_type)!=1 or any(owner.keys[i]=='byte' for i in declared):return False
+        declaration,=declared_type
+        k=owner.keys
+        boundary=max((i for i in range(declaration) if k[i]=='implementation'),default=0)
+        section=next((k[i] for i in range(declaration-1,boundary,-1) if k[i] in ('type','const','var')),None)
+        if (declaration>=record['nameIndex'] or k[declaration+1:declaration+4]!=['=','array','[']
+                or section!='type' or {'procedure','function','operator','begin'}.intersection(k[boundary:declaration])):
+            return False
+        start=declaration+2
+        close=next((i for i in range(start+2,len(k)) if k[i] in (']',';')),len(k))
+        if k[close:close+4]!=[']','of','byte',';'] or close>=record['nameIndex']:return False
+        constants=CapacityConstants(owner.tokens)
+        try:
+            if '..' in k[start+2:close]:
+                dots=k.index('..',start+2,close)
+                lower=constants.expression(start+2,dots)
+                upper=constants.expression(dots+1,close)
+                return 1<=upper-lower+1<=65534
+            constants.string_capacity(start)
+        except ValueError:
+            return False
+        return True
+
+    def verified_member(record,owner,segments,raw):
+        from .record_constants import RANGES
+        descriptor,record=terminal_member(record,owner,segments)
+        if raw:return raw_byte_array(descriptor,record,owner)
         return (descriptor is not None and descriptor[0]=='named'
                 and descriptor[1] in RANGES and descriptor[1]!='char')
 
@@ -152,9 +186,10 @@ def allowed_members(tokens,path,project=None,*,include_length=False):
     result=set()
     for i in candidates:
         is_length=include_length and keys[i]=='length'
-        if with_spans and (not is_length or any(start<i<end for start,end in with_spans)):continue
+        raw=keys[i] in raw_byte_names
+        if with_spans and (not (is_length or raw) or any(start<i<end for start,end in with_spans)):continue
         root=i-2
-        if is_length:
+        if is_length or raw:
             first=i
             while first>=2 and keys[first-1]=='.' and tokens[first-2].kind=='id':first-=2
             if first>=3 and keys[first-2:first]==['^','.']:
@@ -163,7 +198,7 @@ def allowed_members(tokens,path,project=None,*,include_length=False):
                 resolved=pointer_record(root)
                 if resolved is None or keys[i+1:i+2]==['(']:continue
                 record,owner,_=resolved
-                if nested_member(record,owner,keys[first:i+1:2]):result.add(tokens[i].start)
+                if verified_member(record,owner,keys[first:i+1:2],raw):result.add(tokens[i].start)
                 continue
             root=first
         name=keys[root]
@@ -177,9 +212,9 @@ def allowed_members(tokens,path,project=None,*,include_length=False):
         if not resolved:continue
         record,owner,available=resolved
         if root<available:continue
-        if i==root+2:
+        if i==root+2 and not raw:
             if keys[i] not in record['fields']:continue
-        elif keys[i+1:i+2]==['('] or not nested_member(record,owner,keys[root+2:i+1:2]):continue
+        elif keys[i+1:i+2]==['('] or not verified_member(record,owner,keys[root+2:i+1:2],raw):continue
         # Enum identifiers lack ':'; conservatively reject possible shadowing.
         ambiguous=False
         for j in range(len(keys)-1):

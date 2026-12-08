@@ -204,5 +204,35 @@ class RecordStringTests(unittest.TestCase):
             with self.subTest(body=body),self.assertRaisesRegex(CompatibilityError,'MP016'):
                 translate(prefix+declarations+'begin '+body+';end.')
 
+    def test_same_spelling_does_not_make_a_raw_array_field_a_string(self):
+        source=('program P;type TStr=record HostName:string[16];end;'
+                'TRawName=array[32]of byte;TOpt=record HostName:TRawName;end;POpt=^TOpt;'
+                'TPkt=record Options:TOpt;end;'
+                'var State:TStr;RawPkt:TPkt; Count,Value:word;Ptr:^byte;'
+                'procedure ReadPacket(Opts:POpt);begin Count:=SizeOf(Opts^.HostName);'
+                'Value:=Opts^.HostName[31];Ptr:=@Opts^.HostName;end;'
+                "begin State.HostName:='AB';Count:=Length(State.HostName);"
+                'ReadPacket(@RawPkt.Options);Count:=SizeOf(RawPkt.Options.HostName);end.')
+        generated,_=translate(source)
+        self.assertIn('SizeOf(Opts^.HostName)',generated)
+        self.assertIn('Value:=Opts^.HostName[31]',generated)
+        self.assertIn('Ptr:=@Opts^.HostName',generated)
+        self.assertIn('SizeOf(RawPkt.Options.HostName)',generated)
+        self.assertIn('MikroStringLength(State.HostName)',generated)
+
+    def test_colliding_raw_member_requires_its_verified_byte_type(self):
+        source=('program P;type TStr=record HostName:string[16];end;'
+                'TRawName=array[32]of byte;TOpt=record HostName:TRawName;end;POpt=^TOpt;'
+                'var State:TStr; RawPkt:TOpt; Count:word;'
+                'procedure Inspect(Opts:POpt);begin Count:=SizeOf(Opts^.HostName);end;'
+                'begin Inspect(@RawPkt);end.')
+        for before,after in (
+            ('array[32]of byte','array[32]of word'),
+            ('Opts^.HostName','POpt(Opts)^.HostName'),
+            ('SizeOf(Opts^.HostName)','Length(Opts^.HostName)'),
+        ):
+            with self.subTest(after=after),self.assertRaisesRegex(CompatibilityError,'MP016'):
+                translate(source.replace(before,after))
+
 
 if __name__=='__main__':unittest.main()
