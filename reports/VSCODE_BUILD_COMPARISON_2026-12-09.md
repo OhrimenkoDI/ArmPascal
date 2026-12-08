@@ -15,3 +15,5 @@
 Пакет [ARM Pascal 0.2.1](../vscode-arm-pascal/dist/arm-pascal-0.2.1.vsix) содержит 15 файлов расширения и его манифеста. Проверены идентификатор `local-arm-pascal.arm-pascal`, версия и целостность архива. В архив входят исходники расширения, ресурсы, лицензия и документация. SHA-256 `a830f9af574400f26d6ce2ebd63a8b179a6fa1640452f1b611b598ffab037daf`.
 
 Из корня проекта проверить сравнение можно командой `python vscode-arm-pascal/tools/run_integration.py --statistics`. Она использует `build/parallel-f401-size/pwm-scales/{debug,release}/build-statistics.json` и парные маркеры успешных сборок. Переменная `ARM_PASCAL_VSCODE_TEST_EXE` позволяет указать отдельный исполняемый файл VS Code для тестового запуска.
+
+Пакет 0.2.1 установлен штатной командой VS Code. Список расширений подтвердил `local-arm-pascal.arm-pascal@0.2.1`. Файлы панели совпали с проверенным пакетом побайтно. В установленный манифест VS Code добавил поле `__metadata`.
