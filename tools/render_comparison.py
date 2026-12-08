@@ -1368,6 +1368,17 @@ def main():
           'GET_STATUS/GET_CONFIGURATION используют постоянный буфер контекста; SET_ADDRESS применяется после ACK Status IN; SET_CONFIGURATION ждёт явного результата операции класса. Проверены отмена, сброс, старые и повторные токены, отказ класса и буферы.',
           'Операции класса в тестах задаются явными true/false. USB-класс, control-write, OTG FS и обмен по кабелю не реализованы этим unit; полные Servo/Goz по-прежнему не собраны.',
           '[Контракт](../docs/USB_STANDARD_CONTROL.md), [ARM](usb-standard-control-tests.json), [физический F401](hardware-f401-usb-standard-control-tests.json).']
+    if (ROOT/'reports/serial-bit-tests.json').exists():
+        serial=read('serial-bit-tests.json')
+        assert not serial['hardwareTested']
+        assert serial['fpcSha256']==hashlib.sha256((ROOT/'fpc-arm/source/compiler/ppcrossarm.exe').read_bytes()).hexdigest()
+        for collection in ('sourceHashes','legacyHashes'):
+            for path,digest in serial[collection].items():
+                assert digest==hashlib.sha256((ROOT/path).read_bytes()).hexdigest(),('Serial register evidence stale',path)
+        lines += ['', '## Ограниченный слой USART1/DMA2 F401', '',
+          f"{serial['summary']['scenarios']} сценария в каждом из {serial['summary']['images']} образов F401CC/RC/RE Debug/Release; {serial['summary']['checkedValues']} проверенных значений. Шесть неподдержанных сборок отклонены; две намеренно ошибочные копии обнаружены моделью.",
+          'Проверены ARM-транзакции чтения, bit-band RW, W1C DMA и W0C USART. Это эмуляция MMIO, не аппаратный UART/DMA. Слой ещё не подключён к legacy sbit; блокер полной сборки GozStend пока остаётся.',
+          '[Контракт](../docs/SERIAL_BITS_F401.md), [отчёт](serial-bit-tests.json).']
     lines+=['','## Воспроизведение и исходные данные','',
             '```bat',
             'python tools\\build_test_emulator.py',
