@@ -102,6 +102,20 @@ class InterruptTests(unittest.TestCase):
             with self.subTest(field=field,value=value),self.assertRaises(ValueError):render_startup(target,source,broken)
         with self.assertRaises(ValueError):render_startup(target,source,bindings+bindings)
 
+    def test_f767_vector_names_and_reserved_slots(self):
+        target = get_target('STM32F767ZI')
+        rows = vector_table(target.name)
+        self.assertEqual([row['vectorIndex'] for row in rows], list(range(2, 126)))
+        for vector, index in [('IVT_INT_TIM4', 46), ('IVT_INT_ETH', 77), ('IVT_INT_OTG_RNG', 96)]:
+            plan = self.plan('program P;' + handler(vector=vector) + 'begin end.', target.name)
+            self.assertEqual(plan.report()[0]['vectorIndex'], index)
+            startup = render_startup(target, board_sources(target)[0], plan.report())
+            self.assertIn('.cpu cortex-m7', startup)
+            self.assertIn(f'.word APC_ENTRY_{index}', startup)
+        for vector in ('IVT_INT_CRYP', 'IVT_INT_DSIHOST'):
+            with self.subTest(vector=vector), self.assertRaisesRegex(CompatibilityError, 'Reserved vector'):
+                self.plan('program P;' + handler(vector=vector) + 'begin end.', target.name)
+
     def test_backend_does_not_ignore_unsupported_target(self):
         from compat.armbuild import build
         for target in ('STM32G030F6','STM32H743VI'):

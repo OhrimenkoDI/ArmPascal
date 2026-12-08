@@ -1,15 +1,19 @@
-"""Bounded F401 IV/ICS_AUTO project binding and integer exception wrappers."""
+"""Bounded Cortex-M4/M7 IV/ICS_AUTO project binding and integer exception wrappers."""
 from dataclasses import dataclass,asdict
 import json
 from pathlib import Path
 
-TARGETS=frozenset(('STM32F401CC','STM32F401RC','STM32F401RE'))
+VECTOR_FILES = {name: 'f401-vectors.json' for name in ('STM32F401CC', 'STM32F401RC', 'STM32F401RE')}
+VECTOR_FILES['STM32F767ZI'] = 'f767-vectors.json'
+TARGETS = frozenset(VECTOR_FILES)
 PREFIXES=('apc_isr_','apc_entry_')
 
 
 def vector_table(target):
-    if target not in TARGETS:raise ValueError('IRQ001: Interrupt binding is implemented only for F401CC/RC/RE')
-    return json.loads((Path(__file__).parent/'data/f401-vectors.json').read_text(encoding='utf-8'))['vectors']
+    if target not in TARGETS:
+        raise ValueError('IRQ001: Interrupt bindings are not supported for this target')
+    path = Path(__file__).parent / 'data' / VECTOR_FILES[target]
+    return json.loads(path.read_text(encoding='utf-8'))['vectors']
 
 
 @dataclass(frozen=True)
@@ -40,7 +44,7 @@ class InterruptProject:
             active=[i for i,k in enumerate(keys) if tokens[i].kind=='id' and k in ('iv','ics')]
             if not active:
                 self.modules[str(path)]=(source,[],set(),[]);continue
-            if target not in TARGETS:fail(active[0],'Interrupt binding requires STM32F401CC/RC/RE')
+            if target not in TARGETS:fail(active[0],'Interrupt binding requires STM32F401CC/RC/RE or STM32F767ZI')
             table={r['legacyName'].lower():r for r in vector_table(target)}
             if len(keys)<3 or keys[0] not in ('program','unit') or tokens[1].kind!='id' or keys[2]!=';':
                 fail(active[0],'Interrupt binding requires a named program or unit')
@@ -89,7 +93,7 @@ class InterruptProject:
                         fail(after,'Expected iv IVT_INT_name; ics ICS_AUTO;')
                     if keys[after+4]!='ics_auto':fail(after+4,'Only ICS_AUTO integer exception context is verified')
                     row=table.get(keys[after+1])
-                    if row is None:fail(after+1,'Unknown F401 interrupt vector name')
+                    if row is None:fail(after+1,f'Unknown {target} interrupt vector name')
                     vector=row['vectorIndex']
                     if row['stHandler']=='0':fail(after+1,'Reserved vector cannot be bound')
                     if vector<16 and vector!=15:fail(after+1,'Only SysTick and external IRQ contexts are verified')
@@ -166,7 +170,7 @@ def render_startup(target,startup,bindings):
     values=['_stack_top','_START']+[
         ('APC_ENTRY_'+str(i)) if i in indices else ('0' if slots[i]=='0' else 'Default_Handler')
         for i in range(2,target.irqs+16)]
-    table='.syntax unified\n.cpu cortex-m4\n.thumb\n.section .init.interrupt_vectors,"a",%progbits\n.balign 4\n.global g_vectors\ng_vectors:\n'
+    table=f'.syntax unified\n.cpu {target.cpu}\n.thumb\n.section .init.interrupt_vectors,"a",%progbits\n.balign 4\n.global g_vectors\ng_vectors:\n'
     table+=''.join('  .word '+value+'\n' for value in values)
     result=table+'.section .text.startup'+startup.split('.section .text.startup',1)[1]
     for vector in sorted(indices):
