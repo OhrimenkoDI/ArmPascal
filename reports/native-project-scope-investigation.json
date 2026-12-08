@@ -1,10 +1,10 @@
 {
   "status": "observed native behavior",
-  "createdUtc": "2026-12-08T02:32:55.363892+00:00",
+  "createdUtc": "2026-12-08T02:42:53.986684+00:00",
   "hardwareTested": false,
   "scope": "Isolated native compiler observations. No automatic import/namespace/comment policy change in the adapter.",
   "sourceHashes": {
-    "tests/investigate_native_project_scope.py": "aaad5b059a1142c680e9cd4f6d9fc94c1751e907ef172db563494caae19072e1",
+    "tests/investigate_native_project_scope.py": "370b8b1aab8ae80a6465d4c5cfda72d5212ec6362abb9eb199dfd12813205538",
     "tests/compare_targets.py": "becbd1b43fa3887eb7bbf7e72775582880c478c3d30a01091b7978b97f2e0510",
     "tests/run_record_strings.py": "c76ff0a28df7fd245213a128ddea7008b24fa31ddd68cd75c8cc066daf6db55f"
   },
@@ -82,14 +82,14 @@
         "build/native-project-scope/main-cli-project-all-uses/NativeScopeOne.mpas": "c3dd259aa2b4a01998874c9d257ea8e0912a0c6f2e41a3f37dd54dd81a9f117e",
         "build/native-project-scope/main-cli-project-all-uses/NativeScopeProbe.mppar": "918226d569ad8b1bfda1eb0e56060e1ae20c312a1a8053d548bc533d615bf9fd"
       },
-      "logSha256": "52ff54e43f1e56bffdbab24c0fc637459775777d97a2036ce37ad675fd83d091",
+      "logSha256": "e99a7671fbcb603297d53a5769bf9e9867fa988d3acda3b40243ee4aa23f8566",
       "compiled": true,
       "values": [
         26,
         13
       ],
       "imageSha256": "3e240208525f6231852394823306d6536d6b583089c288eda26a1a40e8200693",
-      "listingSha256": "1165fa9ff7dfa37ce5abd727db657a3f88743fcf144bf688090280e13bc4a0f7"
+      "listingSha256": "6e09fd67b2a78a039c8cfb991c2f90d5f25deb8314c1189da6b37dbda805601c"
     },
     {
       "case": "all-cli-project-all-no-uses",
@@ -126,14 +126,14 @@
         "build/native-project-scope/all-cli-project-all-no-uses/NativeScopeOne.mpas": "c3dd259aa2b4a01998874c9d257ea8e0912a0c6f2e41a3f37dd54dd81a9f117e",
         "build/native-project-scope/all-cli-project-all-no-uses/NativeScopeProbe.mppar": "918226d569ad8b1bfda1eb0e56060e1ae20c312a1a8053d548bc533d615bf9fd"
       },
-      "logSha256": "1fa333522682ceb5e2d5286b7c6e56598ff8ad7c8c1a6d66c7fedc3fefebb113",
+      "logSha256": "166c1863d14bbec747f62aa8de33379482fb59196b6c7af44da64e12a9d81857",
       "compiled": true,
       "values": [
         26,
         13
       ],
       "imageSha256": "3e240208525f6231852394823306d6536d6b583089c288eda26a1a40e8200693",
-      "listingSha256": "6ba29f35f1896576c6ff8e751ce94f85d3da67c0fdbd55ac5091edea16c8165d"
+      "listingSha256": "c40a4160fd91aa1f96dd4ff90c3a7cb215d9ac769dca1092b63922a4e108baec"
     },
     {
       "case": "all-cli-project-all-uses",
@@ -170,14 +170,14 @@
         "build/native-project-scope/all-cli-project-all-uses/NativeScopeOne.mpas": "c3dd259aa2b4a01998874c9d257ea8e0912a0c6f2e41a3f37dd54dd81a9f117e",
         "build/native-project-scope/all-cli-project-all-uses/NativeScopeProbe.mppar": "918226d569ad8b1bfda1eb0e56060e1ae20c312a1a8053d548bc533d615bf9fd"
       },
-      "logSha256": "1e60cf8d2257f540120c1897c9e2400e676591e71eebb0bdb4358874385519dd",
+      "logSha256": "a214876dc0b73193c00e3993bcd8092f8ca0aa4fb17db66d4e0f4bbb7ef966d1",
       "compiled": true,
       "values": [
         26,
         13
       ],
       "imageSha256": "3e240208525f6231852394823306d6536d6b583089c288eda26a1a40e8200693",
-      "listingSha256": "6ba29f35f1896576c6ff8e751ce94f85d3da67c0fdbd55ac5091edea16c8165d"
+      "listingSha256": "c40a4160fd91aa1f96dd4ff90c3a7cb215d9ac769dca1092b63922a4e108baec"
     },
     {
       "case": "main-cli-project-main-no-uses",
@@ -251,14 +251,14 @@
         "build/native-project-scope/main-cli-project-main-uses/NativeScopeOne.mpas": "c3dd259aa2b4a01998874c9d257ea8e0912a0c6f2e41a3f37dd54dd81a9f117e",
         "build/native-project-scope/main-cli-project-main-uses/NativeScopeProbe.mppar": "238108db95139fe21d53f82ca2ec9e531cfe9f24a8021092f58364d6cb7241ae"
       },
-      "logSha256": "877443a74c8ccbdbe26479cbd4866136129459d9b633808323b4089505f6fe4e",
+      "logSha256": "6aa1ff6adb57d5e6a9b05ab60134d64662294cd5b8b9ac2f4b2d0188c59f707c",
       "compiled": true,
       "values": [
         26,
         13
       ],
       "imageSha256": "3e240208525f6231852394823306d6536d6b583089c288eda26a1a40e8200693",
-      "listingSha256": "0fea72ed992e7624e86866bd2369580d4fdabfd3fd861e1b23e492a71f8c72c6"
+      "listingSha256": "f938fbbfbbd7bfad669f73f4cd95b8be1eacfa80f36736673ceabf803e7db587"
     },
     {
       "case": "private-no-uses",
@@ -376,9 +376,9 @@
         "build/native-project-scope/duplicate-0-8/NativeScopeTwo.mpas": "2fbbae102a1dfb62e3004046de37349639b74ffc6c757699d9d51e03b370fc6a",
         "build/native-project-scope/duplicate-0-8/NativeScopeProbe.mppar": "803f3094ac034b0c3d18ddbd8f56bae35b3e13326ef830435fce55d773d995ef"
       },
-      "logSha256": "ed35bb7979a5f23d21a8ebc51deabeba45ce69260d08e590bf5c73e897cce9c5",
+      "logSha256": "34d6774a668081b1691e04388de516e63e674091ce739b74f6766e3134a17670",
       "compiled": false,
-      "diagnostic": "der to match declared size (27)\u044f\r\n1017\t780/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (22) in order to match declared size (27)\u044f\r\n1017\t789/127\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (7) in order to match declared size (13)\u044f\r\n1017\t791/156\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (8) in order to match declared size (13)\u044f\r\n1017\t792/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t792/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (16) in order to match declared size (27)\u044f\r\n1017\t800/210\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (2) in order to match declared size (13)\u044f\r\n1017\t801/220\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (2) in order to match declared size (13)\u044f\r\n1017\t802/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t802/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (5) in order to match declared size (27)\u044f\r\n1017\t806/134\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (6) in order to match declared size (13)\u044f\r\n1017\t807/140\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (6) in order to match declared size (13)\u044f\r\n1017\t808/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t808/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (13) in order to match declared size (27)\u044f\r\n1017\t812/75\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (9) in order to match declared size (13)\u044f\r\n1017\t813/72\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (9) in order to match declared size (13)\u044f\r\n1017\t814/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t814/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (19) in order to match declared size (27)\u044f\r\n1010\t825/6\t__Lib_GPIO_32F401x_Defs.mpas\tHint: Unit \"__Lib_GPIO_32F401x_Defs.mpas\" has been recompiled\u044f\r\n134\t0/0\tC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\compiler\\Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.mpas\tCompiled Successfully\u044f\r\n133\t0/0\tC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\duplicate-0-8\\NativeScopeProbe.mpas\tCompilation Started\u044f\r\n1015\t1/1\tNativeScopeProbe.mpas\tHint: Compiling unit \"C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\duplicate-0-8\\NativeScopeProbe.mpas\"\u044f\r\n1015\t1/1\tNativeScopeOne.mpas\tHint: Compiling unit \"C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\duplicate-0-8\\NativeScopeOne.mpas\"\u044f\r\n1010\t1/185\tNativeScopeOne.mpas\tHint: Unit \"NativeScopeOne.mpas\" has been recompiled\u044f\r\n1015\t1/1\tNativeScopeTwo.mpas\tHint: Compiling unit \"C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\duplicate-0-8\\NativeScopeTwo.mpas\"\u044f\r\n1010\t1/121\tNativeScopeTwo.mpas\tHint: Unit \"NativeScopeTwo.mpas\" has been recompiled\u044f\r\n1010\t3/82\tNativeScopeProbe.mpas\tHint: Unit \"NativeScopeProbe.mpas\" has been recompiled\u044f\r\n134\t0/0\tC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\duplicate-0-8\\NativeScopeProbe.mpas\tCompiled Successfully\u044f\r\n139\t0/0\t \tAll files Compiled in 15 ms\u044f\r\n355\t1\tNativeScopeTwo.mpas\tRedefinition of 'ScopeF [NativeScopeTwo.mpas] ScopeF' already defined in 'NativeScopeOne.mpas'\u044f\r\n453\t0\t\tUnsuccessful linking 'NativeScopeProbe.mppar'\u044f\r\n"
+      "diagnostic": "der to match declared size (27)\u044f\r\n1017\t780/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (22) in order to match declared size (27)\u044f\r\n1017\t789/127\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (7) in order to match declared size (13)\u044f\r\n1017\t791/156\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (8) in order to match declared size (13)\u044f\r\n1017\t792/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t792/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (16) in order to match declared size (27)\u044f\r\n1017\t800/210\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (2) in order to match declared size (13)\u044f\r\n1017\t801/220\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (2) in order to match declared size (13)\u044f\r\n1017\t802/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t802/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (5) in order to match declared size (27)\u044f\r\n1017\t806/134\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (6) in order to match declared size (13)\u044f\r\n1017\t807/140\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (6) in order to match declared size (13)\u044f\r\n1017\t808/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t808/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (13) in order to match declared size (27)\u044f\r\n1017\t812/75\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (9) in order to match declared size (13)\u044f\r\n1017\t813/72\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (9) in order to match declared size (13)\u044f\r\n1017\t814/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t814/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (19) in order to match declared size (27)\u044f\r\n1010\t825/6\t__Lib_GPIO_32F401x_Defs.mpas\tHint: Unit \"__Lib_GPIO_32F401x_Defs.mpas\" has been recompiled\u044f\r\n134\t0/0\tC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\compiler\\Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.mpas\tCompiled Successfully\u044f\r\n133\t0/0\tC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\duplicate-0-8\\NativeScopeProbe.mpas\tCompilation Started\u044f\r\n1015\t1/1\tNativeScopeProbe.mpas\tHint: Compiling unit \"C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\duplicate-0-8\\NativeScopeProbe.mpas\"\u044f\r\n1015\t1/1\tNativeScopeOne.mpas\tHint: Compiling unit \"C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\duplicate-0-8\\NativeScopeOne.mpas\"\u044f\r\n1010\t1/185\tNativeScopeOne.mpas\tHint: Unit \"NativeScopeOne.mpas\" has been recompiled\u044f\r\n1015\t1/1\tNativeScopeTwo.mpas\tHint: Compiling unit \"C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\duplicate-0-8\\NativeScopeTwo.mpas\"\u044f\r\n1010\t1/121\tNativeScopeTwo.mpas\tHint: Unit \"NativeScopeTwo.mpas\" has been recompiled\u044f\r\n1010\t3/82\tNativeScopeProbe.mpas\tHint: Unit \"NativeScopeProbe.mpas\" has been recompiled\u044f\r\n134\t0/0\tC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\duplicate-0-8\\NativeScopeProbe.mpas\tCompiled Successfully\u044f\r\n139\t0/0\t \tAll files Compiled in 47 ms\u044f\r\n355\t1\tNativeScopeTwo.mpas\tRedefinition of 'ScopeF [NativeScopeTwo.mpas] ScopeF' already defined in 'NativeScopeOne.mpas'\u044f\r\n453\t0\t\tUnsuccessful linking 'NativeScopeProbe.mppar'\u044f\r\n"
     },
     {
       "case": "duplicate-0-9",
@@ -418,9 +418,9 @@
         "build/native-project-scope/duplicate-0-9/NativeScopeTwo.mpas": "2fbbae102a1dfb62e3004046de37349639b74ffc6c757699d9d51e03b370fc6a",
         "build/native-project-scope/duplicate-0-9/NativeScopeProbe.mppar": "803f3094ac034b0c3d18ddbd8f56bae35b3e13326ef830435fce55d773d995ef"
       },
-      "logSha256": "e68425716c67fa9778afb732b23516f11af0f52b5c12c7e67382a76e3c41037d",
+      "logSha256": "b758e03dd7e0a8648f787c34ae3425568b6215424a59d4175bfef48b77a3379d",
       "compiled": false,
-      "diagnostic": "rder to match declared size (27)\u044f\r\n1017\t780/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (22) in order to match declared size (27)\u044f\r\n1017\t789/127\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (7) in order to match declared size (13)\u044f\r\n1017\t791/156\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (8) in order to match declared size (13)\u044f\r\n1017\t792/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t792/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (16) in order to match declared size (27)\u044f\r\n1017\t800/210\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (2) in order to match declared size (13)\u044f\r\n1017\t801/220\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (2) in order to match declared size (13)\u044f\r\n1017\t802/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t802/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (5) in order to match declared size (27)\u044f\r\n1017\t806/134\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (6) in order to match declared size (13)\u044f\r\n1017\t807/140\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (6) in order to match declared size (13)\u044f\r\n1017\t808/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t808/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (13) in order to match declared size (27)\u044f\r\n1017\t812/75\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (9) in order to match declared size (13)\u044f\r\n1017\t813/72\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (9) in order to match declared size (13)\u044f\r\n1017\t814/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t814/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (19) in order to match declared size (27)\u044f\r\n1010\t825/6\t__Lib_GPIO_32F401x_Defs.mpas\tHint: Unit \"__Lib_GPIO_32F401x_Defs.mpas\" has been recompiled\u044f\r\n134\t0/0\tC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\compiler\\Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.mpas\tCompiled Successfully\u044f\r\n133\t0/0\tC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\duplicate-0-9\\NativeScopeProbe.mpas\tCompilation Started\u044f\r\n1015\t1/1\tNativeScopeProbe.mpas\tHint: Compiling unit \"C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\duplicate-0-9\\NativeScopeProbe.mpas\"\u044f\r\n1015\t1/1\tNativeScopeOne.mpas\tHint: Compiling unit \"C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\duplicate-0-9\\NativeScopeOne.mpas\"\u044f\r\n1010\t1/185\tNativeScopeOne.mpas\tHint: Unit \"NativeScopeOne.mpas\" has been recompiled\u044f\r\n1015\t1/1\tNativeScopeTwo.mpas\tHint: Compiling unit \"C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\duplicate-0-9\\NativeScopeTwo.mpas\"\u044f\r\n1010\t1/121\tNativeScopeTwo.mpas\tHint: Unit \"NativeScopeTwo.mpas\" has been recompiled\u044f\r\n1010\t3/82\tNativeScopeProbe.mpas\tHint: Unit \"NativeScopeProbe.mpas\" has been recompiled\u044f\r\n134\t0/0\tC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\duplicate-0-9\\NativeScopeProbe.mpas\tCompiled Successfully\u044f\r\n139\t0/0\t \tAll files Compiled in 0 ms\u044f\r\n355\t1\tNativeScopeTwo.mpas\tRedefinition of 'ScopeF [NativeScopeTwo.mpas] ScopeF' already defined in 'NativeScopeOne.mpas'\u044f\r\n453\t0\t\tUnsuccessful linking 'NativeScopeProbe.mppar'\u044f\r\n"
+      "diagnostic": "der to match declared size (27)\u044f\r\n1017\t780/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (22) in order to match declared size (27)\u044f\r\n1017\t789/127\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (7) in order to match declared size (13)\u044f\r\n1017\t791/156\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (8) in order to match declared size (13)\u044f\r\n1017\t792/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t792/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (16) in order to match declared size (27)\u044f\r\n1017\t800/210\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (2) in order to match declared size (13)\u044f\r\n1017\t801/220\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (2) in order to match declared size (13)\u044f\r\n1017\t802/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t802/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (5) in order to match declared size (27)\u044f\r\n1017\t806/134\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (6) in order to match declared size (13)\u044f\r\n1017\t807/140\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (6) in order to match declared size (13)\u044f\r\n1017\t808/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t808/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (13) in order to match declared size (27)\u044f\r\n1017\t812/75\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (9) in order to match declared size (13)\u044f\r\n1017\t813/72\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (9) in order to match declared size (13)\u044f\r\n1017\t814/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t814/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (19) in order to match declared size (27)\u044f\r\n1010\t825/6\t__Lib_GPIO_32F401x_Defs.mpas\tHint: Unit \"__Lib_GPIO_32F401x_Defs.mpas\" has been recompiled\u044f\r\n134\t0/0\tC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\compiler\\Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.mpas\tCompiled Successfully\u044f\r\n133\t0/0\tC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\duplicate-0-9\\NativeScopeProbe.mpas\tCompilation Started\u044f\r\n1015\t1/1\tNativeScopeProbe.mpas\tHint: Compiling unit \"C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\duplicate-0-9\\NativeScopeProbe.mpas\"\u044f\r\n1015\t1/1\tNativeScopeOne.mpas\tHint: Compiling unit \"C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\duplicate-0-9\\NativeScopeOne.mpas\"\u044f\r\n1010\t1/185\tNativeScopeOne.mpas\tHint: Unit \"NativeScopeOne.mpas\" has been recompiled\u044f\r\n1015\t1/1\tNativeScopeTwo.mpas\tHint: Compiling unit \"C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\duplicate-0-9\\NativeScopeTwo.mpas\"\u044f\r\n1010\t1/121\tNativeScopeTwo.mpas\tHint: Unit \"NativeScopeTwo.mpas\" has been recompiled\u044f\r\n1010\t3/82\tNativeScopeProbe.mpas\tHint: Unit \"NativeScopeProbe.mpas\" has been recompiled\u044f\r\n134\t0/0\tC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\duplicate-0-9\\NativeScopeProbe.mpas\tCompiled Successfully\u044f\r\n139\t0/0\t \tAll files Compiled in 31 ms\u044f\r\n355\t1\tNativeScopeTwo.mpas\tRedefinition of 'ScopeF [NativeScopeTwo.mpas] ScopeF' already defined in 'NativeScopeOne.mpas'\u044f\r\n453\t0\t\tUnsuccessful linking 'NativeScopeProbe.mppar'\u044f\r\n"
     },
     {
       "case": "duplicate-0-10",
@@ -460,9 +460,9 @@
         "build/native-project-scope/duplicate-0-10/NativeScopeTwo.mpas": "2fbbae102a1dfb62e3004046de37349639b74ffc6c757699d9d51e03b370fc6a",
         "build/native-project-scope/duplicate-0-10/NativeScopeProbe.mppar": "803f3094ac034b0c3d18ddbd8f56bae35b3e13326ef830435fce55d773d995ef"
       },
-      "logSha256": "cf8f7aa0a061c6544697a9608865e156cbef00170599a8135e5b7b6d73798932",
+      "logSha256": "0e4046b2cf6212093cee21b529e724d7ac775169fee6fdeb4b7df6aebda1e5ca",
       "compiled": false,
-      "diagnostic": "o match declared size (27)\u044f\r\n1017\t780/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (22) in order to match declared size (27)\u044f\r\n1017\t789/127\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (7) in order to match declared size (13)\u044f\r\n1017\t791/156\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (8) in order to match declared size (13)\u044f\r\n1017\t792/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t792/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (16) in order to match declared size (27)\u044f\r\n1017\t800/210\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (2) in order to match declared size (13)\u044f\r\n1017\t801/220\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (2) in order to match declared size (13)\u044f\r\n1017\t802/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t802/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (5) in order to match declared size (27)\u044f\r\n1017\t806/134\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (6) in order to match declared size (13)\u044f\r\n1017\t807/140\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (6) in order to match declared size (13)\u044f\r\n1017\t808/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t808/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (13) in order to match declared size (27)\u044f\r\n1017\t812/75\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (9) in order to match declared size (13)\u044f\r\n1017\t813/72\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (9) in order to match declared size (13)\u044f\r\n1017\t814/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t814/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (19) in order to match declared size (27)\u044f\r\n1010\t825/6\t__Lib_GPIO_32F401x_Defs.mpas\tHint: Unit \"__Lib_GPIO_32F401x_Defs.mpas\" has been recompiled\u044f\r\n134\t0/0\tC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\compiler\\Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.mpas\tCompiled Successfully\u044f\r\n133\t0/0\tC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\duplicate-0-10\\NativeScopeProbe.mpas\tCompilation Started\u044f\r\n1015\t1/1\tNativeScopeProbe.mpas\tHint: Compiling unit \"C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\duplicate-0-10\\NativeScopeProbe.mpas\"\u044f\r\n1015\t1/1\tNativeScopeTwo.mpas\tHint: Compiling unit \"C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\duplicate-0-10\\NativeScopeTwo.mpas\"\u044f\r\n1010\t1/121\tNativeScopeTwo.mpas\tHint: Unit \"NativeScopeTwo.mpas\" has been recompiled\u044f\r\n1015\t1/1\tNativeScopeOne.mpas\tHint: Compiling unit \"C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\duplicate-0-10\\NativeScopeOne.mpas\"\u044f\r\n1010\t1/185\tNativeScopeOne.mpas\tHint: Unit \"NativeScopeOne.mpas\" has been recompiled\u044f\r\n1010\t3/82\tNativeScopeProbe.mpas\tHint: Unit \"NativeScopeProbe.mpas\" has been recompiled\u044f\r\n134\t0/0\tC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\duplicate-0-10\\NativeScopeProbe.mpas\tCompiled Successfully\u044f\r\n139\t0/0\t \tAll files Compiled in 16 ms\u044f\r\n355\t1\tNativeScopeTwo.mpas\tRedefinition of 'ScopeF [NativeScopeTwo.mpas] ScopeF' already defined in 'NativeScopeOne.mpas'\u044f\r\n453\t0\t\tUnsuccessful linking 'NativeScopeProbe.mppar'\u044f\r\n"
+      "diagnostic": "o match declared size (27)\u044f\r\n1017\t780/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (22) in order to match declared size (27)\u044f\r\n1017\t789/127\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (7) in order to match declared size (13)\u044f\r\n1017\t791/156\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (8) in order to match declared size (13)\u044f\r\n1017\t792/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t792/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (16) in order to match declared size (27)\u044f\r\n1017\t800/210\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (2) in order to match declared size (13)\u044f\r\n1017\t801/220\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (2) in order to match declared size (13)\u044f\r\n1017\t802/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t802/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (5) in order to match declared size (27)\u044f\r\n1017\t806/134\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (6) in order to match declared size (13)\u044f\r\n1017\t807/140\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (6) in order to match declared size (13)\u044f\r\n1017\t808/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t808/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (13) in order to match declared size (27)\u044f\r\n1017\t812/75\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (9) in order to match declared size (13)\u044f\r\n1017\t813/72\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (9) in order to match declared size (13)\u044f\r\n1017\t814/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t814/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (19) in order to match declared size (27)\u044f\r\n1010\t825/6\t__Lib_GPIO_32F401x_Defs.mpas\tHint: Unit \"__Lib_GPIO_32F401x_Defs.mpas\" has been recompiled\u044f\r\n134\t0/0\tC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\compiler\\Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.mpas\tCompiled Successfully\u044f\r\n133\t0/0\tC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\duplicate-0-10\\NativeScopeProbe.mpas\tCompilation Started\u044f\r\n1015\t1/1\tNativeScopeProbe.mpas\tHint: Compiling unit \"C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\duplicate-0-10\\NativeScopeProbe.mpas\"\u044f\r\n1015\t1/1\tNativeScopeTwo.mpas\tHint: Compiling unit \"C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\duplicate-0-10\\NativeScopeTwo.mpas\"\u044f\r\n1010\t1/121\tNativeScopeTwo.mpas\tHint: Unit \"NativeScopeTwo.mpas\" has been recompiled\u044f\r\n1015\t1/1\tNativeScopeOne.mpas\tHint: Compiling unit \"C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\duplicate-0-10\\NativeScopeOne.mpas\"\u044f\r\n1010\t1/185\tNativeScopeOne.mpas\tHint: Unit \"NativeScopeOne.mpas\" has been recompiled\u044f\r\n1010\t3/82\tNativeScopeProbe.mpas\tHint: Unit \"NativeScopeProbe.mpas\" has been recompiled\u044f\r\n134\t0/0\tC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\duplicate-0-10\\NativeScopeProbe.mpas\tCompiled Successfully\u044f\r\n139\t0/0\t \tAll files Compiled in 15 ms\u044f\r\n355\t1\tNativeScopeTwo.mpas\tRedefinition of 'ScopeF [NativeScopeTwo.mpas] ScopeF' already defined in 'NativeScopeOne.mpas'\u044f\r\n453\t0\t\tUnsuccessful linking 'NativeScopeProbe.mppar'\u044f\r\n"
     },
     {
       "case": "duplicate-1-11",
@@ -502,9 +502,9 @@
         "build/native-project-scope/duplicate-1-11/NativeScopeOne.mpas": "c3dd259aa2b4a01998874c9d257ea8e0912a0c6f2e41a3f37dd54dd81a9f117e",
         "build/native-project-scope/duplicate-1-11/NativeScopeProbe.mppar": "45fcc15053ebe841db6e302d5bc3f5f387ebd969a67d31b26d7a53760395998f"
       },
-      "logSha256": "5d3c1f3cba0eade0b2c25c90dac88bf16bce5bd5a004ef2e59e5ddc8186efc02",
+      "logSha256": "30557b337ab11dd552fd8a5677448f06d2ed6f7c41c76fef7d29b2fa8561c343",
       "compiled": false,
-      "diagnostic": "o match declared size (27)\u044f\r\n1017\t780/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (22) in order to match declared size (27)\u044f\r\n1017\t789/127\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (7) in order to match declared size (13)\u044f\r\n1017\t791/156\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (8) in order to match declared size (13)\u044f\r\n1017\t792/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t792/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (16) in order to match declared size (27)\u044f\r\n1017\t800/210\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (2) in order to match declared size (13)\u044f\r\n1017\t801/220\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (2) in order to match declared size (13)\u044f\r\n1017\t802/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t802/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (5) in order to match declared size (27)\u044f\r\n1017\t806/134\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (6) in order to match declared size (13)\u044f\r\n1017\t807/140\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (6) in order to match declared size (13)\u044f\r\n1017\t808/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t808/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (13) in order to match declared size (27)\u044f\r\n1017\t812/75\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (9) in order to match declared size (13)\u044f\r\n1017\t813/72\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (9) in order to match declared size (13)\u044f\r\n1017\t814/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t814/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (19) in order to match declared size (27)\u044f\r\n1010\t825/6\t__Lib_GPIO_32F401x_Defs.mpas\tHint: Unit \"__Lib_GPIO_32F401x_Defs.mpas\" has been recompiled\u044f\r\n134\t0/0\tC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\compiler\\Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.mpas\tCompiled Successfully\u044f\r\n133\t0/0\tC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\duplicate-1-11\\NativeScopeProbe.mpas\tCompilation Started\u044f\r\n1015\t1/1\tNativeScopeProbe.mpas\tHint: Compiling unit \"C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\duplicate-1-11\\NativeScopeProbe.mpas\"\u044f\r\n1015\t1/1\tNativeScopeTwo.mpas\tHint: Compiling unit \"C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\duplicate-1-11\\NativeScopeTwo.mpas\"\u044f\r\n1010\t1/121\tNativeScopeTwo.mpas\tHint: Unit \"NativeScopeTwo.mpas\" has been recompiled\u044f\r\n1015\t1/1\tNativeScopeOne.mpas\tHint: Compiling unit \"C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\duplicate-1-11\\NativeScopeOne.mpas\"\u044f\r\n1010\t1/185\tNativeScopeOne.mpas\tHint: Unit \"NativeScopeOne.mpas\" has been recompiled\u044f\r\n1010\t3/82\tNativeScopeProbe.mpas\tHint: Unit \"NativeScopeProbe.mpas\" has been recompiled\u044f\r\n134\t0/0\tC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\duplicate-1-11\\NativeScopeProbe.mpas\tCompiled Successfully\u044f\r\n139\t0/0\t \tAll files Compiled in 15 ms\u044f\r\n355\t1\tNativeScopeOne.mpas\tRedefinition of 'ScopeF [NativeScopeOne.mpas] ScopeF' already defined in 'NativeScopeTwo.mpas'\u044f\r\n453\t0\t\tUnsuccessful linking 'NativeScopeProbe.mppar'\u044f\r\n"
+      "diagnostic": "to match declared size (27)\u044f\r\n1017\t780/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (22) in order to match declared size (27)\u044f\r\n1017\t789/127\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (7) in order to match declared size (13)\u044f\r\n1017\t791/156\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (8) in order to match declared size (13)\u044f\r\n1017\t792/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t792/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (16) in order to match declared size (27)\u044f\r\n1017\t800/210\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (2) in order to match declared size (13)\u044f\r\n1017\t801/220\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (2) in order to match declared size (13)\u044f\r\n1017\t802/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t802/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (5) in order to match declared size (27)\u044f\r\n1017\t806/134\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (6) in order to match declared size (13)\u044f\r\n1017\t807/140\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (6) in order to match declared size (13)\u044f\r\n1017\t808/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t808/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (13) in order to match declared size (27)\u044f\r\n1017\t812/75\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (9) in order to match declared size (13)\u044f\r\n1017\t813/72\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (9) in order to match declared size (13)\u044f\r\n1017\t814/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t814/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (19) in order to match declared size (27)\u044f\r\n1010\t825/6\t__Lib_GPIO_32F401x_Defs.mpas\tHint: Unit \"__Lib_GPIO_32F401x_Defs.mpas\" has been recompiled\u044f\r\n134\t0/0\tC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\compiler\\Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.mpas\tCompiled Successfully\u044f\r\n133\t0/0\tC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\duplicate-1-11\\NativeScopeProbe.mpas\tCompilation Started\u044f\r\n1015\t1/1\tNativeScopeProbe.mpas\tHint: Compiling unit \"C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\duplicate-1-11\\NativeScopeProbe.mpas\"\u044f\r\n1015\t1/1\tNativeScopeTwo.mpas\tHint: Compiling unit \"C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\duplicate-1-11\\NativeScopeTwo.mpas\"\u044f\r\n1010\t1/121\tNativeScopeTwo.mpas\tHint: Unit \"NativeScopeTwo.mpas\" has been recompiled\u044f\r\n1015\t1/1\tNativeScopeOne.mpas\tHint: Compiling unit \"C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\duplicate-1-11\\NativeScopeOne.mpas\"\u044f\r\n1010\t1/185\tNativeScopeOne.mpas\tHint: Unit \"NativeScopeOne.mpas\" has been recompiled\u044f\r\n1010\t3/82\tNativeScopeProbe.mpas\tHint: Unit \"NativeScopeProbe.mpas\" has been recompiled\u044f\r\n134\t0/0\tC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\duplicate-1-11\\NativeScopeProbe.mpas\tCompiled Successfully\u044f\r\n139\t0/0\t \tAll files Compiled in 0 ms\u044f\r\n355\t1\tNativeScopeOne.mpas\tRedefinition of 'ScopeF [NativeScopeOne.mpas] ScopeF' already defined in 'NativeScopeTwo.mpas'\u044f\r\n453\t0\t\tUnsuccessful linking 'NativeScopeProbe.mppar'\u044f\r\n"
     },
     {
       "case": "duplicate-1-12",
@@ -586,9 +586,9 @@
         "build/native-project-scope/duplicate-1-13/NativeScopeOne.mpas": "c3dd259aa2b4a01998874c9d257ea8e0912a0c6f2e41a3f37dd54dd81a9f117e",
         "build/native-project-scope/duplicate-1-13/NativeScopeProbe.mppar": "45fcc15053ebe841db6e302d5bc3f5f387ebd969a67d31b26d7a53760395998f"
       },
-      "logSha256": "892a041e56a51b8d9e28b4673849470c306227403e3163b39fcd80f80356c799",
+      "logSha256": "b9274f054d2d65818f09646fe80ca44a2d4d1eb8fd35abec922a057e9d1cc050",
       "compiled": false,
-      "diagnostic": "o match declared size (27)\u044f\r\n1017\t780/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (22) in order to match declared size (27)\u044f\r\n1017\t789/127\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (7) in order to match declared size (13)\u044f\r\n1017\t791/156\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (8) in order to match declared size (13)\u044f\r\n1017\t792/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t792/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (16) in order to match declared size (27)\u044f\r\n1017\t800/210\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (2) in order to match declared size (13)\u044f\r\n1017\t801/220\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (2) in order to match declared size (13)\u044f\r\n1017\t802/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t802/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (5) in order to match declared size (27)\u044f\r\n1017\t806/134\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (6) in order to match declared size (13)\u044f\r\n1017\t807/140\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (6) in order to match declared size (13)\u044f\r\n1017\t808/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t808/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (13) in order to match declared size (27)\u044f\r\n1017\t812/75\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (9) in order to match declared size (13)\u044f\r\n1017\t813/72\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (9) in order to match declared size (13)\u044f\r\n1017\t814/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t814/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (19) in order to match declared size (27)\u044f\r\n1010\t825/6\t__Lib_GPIO_32F401x_Defs.mpas\tHint: Unit \"__Lib_GPIO_32F401x_Defs.mpas\" has been recompiled\u044f\r\n134\t0/0\tC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\compiler\\Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.mpas\tCompiled Successfully\u044f\r\n133\t0/0\tC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\duplicate-1-13\\NativeScopeProbe.mpas\tCompilation Started\u044f\r\n1015\t1/1\tNativeScopeProbe.mpas\tHint: Compiling unit \"C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\duplicate-1-13\\NativeScopeProbe.mpas\"\u044f\r\n1015\t1/1\tNativeScopeTwo.mpas\tHint: Compiling unit \"C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\duplicate-1-13\\NativeScopeTwo.mpas\"\u044f\r\n1010\t1/121\tNativeScopeTwo.mpas\tHint: Unit \"NativeScopeTwo.mpas\" has been recompiled\u044f\r\n1015\t1/1\tNativeScopeOne.mpas\tHint: Compiling unit \"C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\duplicate-1-13\\NativeScopeOne.mpas\"\u044f\r\n1010\t1/185\tNativeScopeOne.mpas\tHint: Unit \"NativeScopeOne.mpas\" has been recompiled\u044f\r\n1010\t3/82\tNativeScopeProbe.mpas\tHint: Unit \"NativeScopeProbe.mpas\" has been recompiled\u044f\r\n134\t0/0\tC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\duplicate-1-13\\NativeScopeProbe.mpas\tCompiled Successfully\u044f\r\n139\t0/0\t \tAll files Compiled in 16 ms\u044f\r\n355\t1\tNativeScopeOne.mpas\tRedefinition of 'ScopeF [NativeScopeOne.mpas] ScopeF' already defined in 'NativeScopeTwo.mpas'\u044f\r\n453\t0\t\tUnsuccessful linking 'NativeScopeProbe.mppar'\u044f\r\n"
+      "diagnostic": "to match declared size (27)\u044f\r\n1017\t780/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (22) in order to match declared size (27)\u044f\r\n1017\t789/127\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (7) in order to match declared size (13)\u044f\r\n1017\t791/156\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (8) in order to match declared size (13)\u044f\r\n1017\t792/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t792/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (16) in order to match declared size (27)\u044f\r\n1017\t800/210\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (2) in order to match declared size (13)\u044f\r\n1017\t801/220\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (2) in order to match declared size (13)\u044f\r\n1017\t802/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t802/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (5) in order to match declared size (27)\u044f\r\n1017\t806/134\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (6) in order to match declared size (13)\u044f\r\n1017\t807/140\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (6) in order to match declared size (13)\u044f\r\n1017\t808/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t808/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (13) in order to match declared size (27)\u044f\r\n1017\t812/75\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (9) in order to match declared size (13)\u044f\r\n1017\t813/72\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (9) in order to match declared size (13)\u044f\r\n1017\t814/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t814/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (19) in order to match declared size (27)\u044f\r\n1010\t825/6\t__Lib_GPIO_32F401x_Defs.mpas\tHint: Unit \"__Lib_GPIO_32F401x_Defs.mpas\" has been recompiled\u044f\r\n134\t0/0\tC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\compiler\\Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.mpas\tCompiled Successfully\u044f\r\n133\t0/0\tC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\duplicate-1-13\\NativeScopeProbe.mpas\tCompilation Started\u044f\r\n1015\t1/1\tNativeScopeProbe.mpas\tHint: Compiling unit \"C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\duplicate-1-13\\NativeScopeProbe.mpas\"\u044f\r\n1015\t1/1\tNativeScopeTwo.mpas\tHint: Compiling unit \"C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\duplicate-1-13\\NativeScopeTwo.mpas\"\u044f\r\n1010\t1/121\tNativeScopeTwo.mpas\tHint: Unit \"NativeScopeTwo.mpas\" has been recompiled\u044f\r\n1015\t1/1\tNativeScopeOne.mpas\tHint: Compiling unit \"C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\duplicate-1-13\\NativeScopeOne.mpas\"\u044f\r\n1010\t1/185\tNativeScopeOne.mpas\tHint: Unit \"NativeScopeOne.mpas\" has been recompiled\u044f\r\n1010\t3/82\tNativeScopeProbe.mpas\tHint: Unit \"NativeScopeProbe.mpas\" has been recompiled\u044f\r\n134\t0/0\tC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\duplicate-1-13\\NativeScopeProbe.mpas\tCompiled Successfully\u044f\r\n139\t0/0\t \tAll files Compiled in 0 ms\u044f\r\n355\t1\tNativeScopeOne.mpas\tRedefinition of 'ScopeF [NativeScopeOne.mpas] ScopeF' already defined in 'NativeScopeTwo.mpas'\u044f\r\n453\t0\t\tUnsuccessful linking 'NativeScopeProbe.mppar'\u044f\r\n"
     },
     {
       "case": "worker-14",
@@ -752,9 +752,9 @@
         "build/native-project-scope/unused-public-duplicate/NativeScopeTwo.mpas": "2fbbae102a1dfb62e3004046de37349639b74ffc6c757699d9d51e03b370fc6a",
         "build/native-project-scope/unused-public-duplicate/NativeScopeProbe.mppar": "803f3094ac034b0c3d18ddbd8f56bae35b3e13326ef830435fce55d773d995ef"
       },
-      "logSha256": "3fed42e254c3456f3aa0783069f8662492586abafe1d6466e8cc9993b97cf902",
+      "logSha256": "583d12e10fbffbd2d7bb246ec59b1e2dd276b9bb0943a13804e11ea05ee51b9b",
       "compiled": false,
-      "diagnostic": "_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (22) in order to match declared size (27)\u044f\r\n1017\t789/127\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (7) in order to match declared size (13)\u044f\r\n1017\t791/156\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (8) in order to match declared size (13)\u044f\r\n1017\t792/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t792/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (16) in order to match declared size (27)\u044f\r\n1017\t800/210\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (2) in order to match declared size (13)\u044f\r\n1017\t801/220\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (2) in order to match declared size (13)\u044f\r\n1017\t802/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t802/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (5) in order to match declared size (27)\u044f\r\n1017\t806/134\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (6) in order to match declared size (13)\u044f\r\n1017\t807/140\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (6) in order to match declared size (13)\u044f\r\n1017\t808/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t808/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (13) in order to match declared size (27)\u044f\r\n1017\t812/75\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (9) in order to match declared size (13)\u044f\r\n1017\t813/72\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (9) in order to match declared size (13)\u044f\r\n1017\t814/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t814/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (19) in order to match declared size (27)\u044f\r\n1010\t825/6\t__Lib_GPIO_32F401x_Defs.mpas\tHint: Unit \"__Lib_GPIO_32F401x_Defs.mpas\" has been recompiled\u044f\r\n134\t0/0\tC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\compiler\\Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.mpas\tCompiled Successfully\u044f\r\n133\t0/0\tC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\unused-public-duplicate\\NativeScopeProbe.mpas\tCompilation Started\u044f\r\n1015\t1/1\tNativeScopeProbe.mpas\tHint: Compiling unit \"C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\unused-public-duplicate\\NativeScopeProbe.mpas\"\u044f\r\n1015\t1/1\tNativeScopeOne.mpas\tHint: Compiling unit \"C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\unused-public-duplicate\\NativeScopeOne.mpas\"\u044f\r\n1010\t1/185\tNativeScopeOne.mpas\tHint: Unit \"NativeScopeOne.mpas\" has been recompiled\u044f\r\n1015\t1/1\tNativeScopeTwo.mpas\tHint: Compiling unit \"C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\unused-public-duplicate\\NativeScopeTwo.mpas\"\u044f\r\n1010\t1/121\tNativeScopeTwo.mpas\tHint: Unit \"NativeScopeTwo.mpas\" has been recompiled\u044f\r\n1010\t3/74\tNativeScopeProbe.mpas\tHint: Unit \"NativeScopeProbe.mpas\" has been recompiled\u044f\r\n134\t0/0\tC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\unused-public-duplicate\\NativeScopeProbe.mpas\tCompiled Successfully\u044f\r\n139\t0/0\t \tAll files Compiled in 16 ms\u044f\r\n355\t1\tNativeScopeTwo.mpas\tRedefinition of 'ScopeF [NativeScopeTwo.mpas] ScopeF' already defined in 'NativeScopeOne.mpas'\u044f\r\n453\t0\t\tUnsuccessful linking 'NativeScopeProbe.mppar'\u044f\r\n"
+      "diagnostic": "_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (22) in order to match declared size (27)\u044f\r\n1017\t789/127\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (7) in order to match declared size (13)\u044f\r\n1017\t791/156\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (8) in order to match declared size (13)\u044f\r\n1017\t792/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t792/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (16) in order to match declared size (27)\u044f\r\n1017\t800/210\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (2) in order to match declared size (13)\u044f\r\n1017\t801/220\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (2) in order to match declared size (13)\u044f\r\n1017\t802/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t802/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (5) in order to match declared size (27)\u044f\r\n1017\t806/134\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (6) in order to match declared size (13)\u044f\r\n1017\t807/140\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (6) in order to match declared size (13)\u044f\r\n1017\t808/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t808/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (13) in order to match declared size (27)\u044f\r\n1017\t812/75\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (9) in order to match declared size (13)\u044f\r\n1017\t813/72\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (9) in order to match declared size (13)\u044f\r\n1017\t814/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t814/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (19) in order to match declared size (27)\u044f\r\n1010\t825/6\t__Lib_GPIO_32F401x_Defs.mpas\tHint: Unit \"__Lib_GPIO_32F401x_Defs.mpas\" has been recompiled\u044f\r\n134\t0/0\tC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\compiler\\Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.mpas\tCompiled Successfully\u044f\r\n133\t0/0\tC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\unused-public-duplicate\\NativeScopeProbe.mpas\tCompilation Started\u044f\r\n1015\t1/1\tNativeScopeProbe.mpas\tHint: Compiling unit \"C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\unused-public-duplicate\\NativeScopeProbe.mpas\"\u044f\r\n1015\t1/1\tNativeScopeOne.mpas\tHint: Compiling unit \"C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\unused-public-duplicate\\NativeScopeOne.mpas\"\u044f\r\n1010\t1/185\tNativeScopeOne.mpas\tHint: Unit \"NativeScopeOne.mpas\" has been recompiled\u044f\r\n1015\t1/1\tNativeScopeTwo.mpas\tHint: Compiling unit \"C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\unused-public-duplicate\\NativeScopeTwo.mpas\"\u044f\r\n1010\t1/121\tNativeScopeTwo.mpas\tHint: Unit \"NativeScopeTwo.mpas\" has been recompiled\u044f\r\n1010\t3/74\tNativeScopeProbe.mpas\tHint: Unit \"NativeScopeProbe.mpas\" has been recompiled\u044f\r\n134\t0/0\tC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\unused-public-duplicate\\NativeScopeProbe.mpas\tCompiled Successfully\u044f\r\n139\t0/0\t \tAll files Compiled in 31 ms\u044f\r\n355\t1\tNativeScopeTwo.mpas\tRedefinition of 'ScopeF [NativeScopeTwo.mpas] ScopeF' already defined in 'NativeScopeOne.mpas'\u044f\r\n453\t0\t\tUnsuccessful linking 'NativeScopeProbe.mppar'\u044f\r\n"
     },
     {
       "case": "private-names-independent",
@@ -794,14 +794,14 @@
         "build/native-project-scope/private-names-independent/NativePrivateB.mpas": "7ff33d180047c84db2578484fee5ff6def3513bcce66686431f99d45b3d81dc0",
         "build/native-project-scope/private-names-independent/NativeScopeProbe.mppar": "27a5e7594ba531ee0b6e041d02ed6cf9f1a0d609103e341becb950e03f803e97"
       },
-      "logSha256": "013fb1c4f6c43559970dd56e59e867adf486c272ee5819eff877802d54f436bb",
+      "logSha256": "b81e32d1e4a848c2e1485dac1b14150f28c9b717a267da154e11f6c90187fac2",
       "compiled": true,
       "values": [
         17,
         29
       ],
       "imageSha256": "a8ff89ed15f10971c4a965e43dcf1eb98f75aac51d27cc8340f48417a95f73ba",
-      "listingSha256": "904ec20fd5eef98cdb31f43a64b219f62532a06a66656bb621fc8ed6529a9004"
+      "listingSha256": "03d4b075424470b44ae73d4821470afb5d23a5081fbf3f16c460aea3e9fc4bd3"
     },
     {
       "case": "worker-explicit-public-all-cli-project-all",
@@ -841,14 +841,14 @@
         "build/native-project-scope/worker-explicit-public-all-cli-project-all/NativeScopeWorker.mpas": "1b95b7d4159e3d80fe45cf3068a7d3c858370381e51d476c2a926e4282820e88",
         "build/native-project-scope/worker-explicit-public-all-cli-project-all/NativeScopeProbe.mppar": "e8da8b4afdbc1b81ae791dbf87dc9442ed8d0d755da72a7efb5164faa7b6b89f"
       },
-      "logSha256": "80c5c325f963e55a14c38ffa4a53ef0cae8ab4a0b1db01e61222c3a27d57cdc9",
+      "logSha256": "f6085f1008cab4d02e2e12c6693f5c2f1b12dcd1737186288a45ce1134337e23",
       "compiled": true,
       "values": [
         26,
         1
       ],
       "imageSha256": "8086e8a9315faae8ebb68d79a8ca377f7f7e42f58fa041579ecb6ef8b83d8a0b",
-      "listingSha256": "933ea0afc8410d7dca217295625480d764e58e3acbe7ad286b37d9ba68aa7ece"
+      "listingSha256": "b5326570645155313cf0f3792ab5e201e5c7d830ef1dd8e09b2944431f551a7b"
     },
     {
       "case": "worker-explicit-public-main-cli-project-all",
@@ -886,14 +886,14 @@
         "build/native-project-scope/worker-explicit-public-main-cli-project-all/NativeScopeWorker.mpas": "1b95b7d4159e3d80fe45cf3068a7d3c858370381e51d476c2a926e4282820e88",
         "build/native-project-scope/worker-explicit-public-main-cli-project-all/NativeScopeProbe.mppar": "e8da8b4afdbc1b81ae791dbf87dc9442ed8d0d755da72a7efb5164faa7b6b89f"
       },
-      "logSha256": "2b675774824a3d7ec8a02b4d7b878d53cd8ad666966065ceb13cbf656b127af5",
+      "logSha256": "7a11c03777e7a9ae46789b91f4e64785cb24474ba44fc76b20d149ac83e1e080",
       "compiled": true,
       "values": [
         26,
         1
       ],
       "imageSha256": "8086e8a9315faae8ebb68d79a8ca377f7f7e42f58fa041579ecb6ef8b83d8a0b",
-      "listingSha256": "e404da1c386ebe8ff9c4d3a636ca460051a3d3ac837522ef47c41d9093c89aa6"
+      "listingSha256": "bd98b197a8aad6843e14a108ece903efedc0cc514b993daabf62dc429b825a40"
     },
     {
       "case": "root-transitive-public",
@@ -1088,14 +1088,14 @@
         "build/native-project-scope/comment-brace/NativeScopeProbe.mpas": "6edd43ad24d799a57961da361a7830a9dbd9312589ec5648fd07a72d62f0775d",
         "build/native-project-scope/comment-brace/NativeScopeProbe.mppar": "238108db95139fe21d53f82ca2ec9e531cfe9f24a8021092f58364d6cb7241ae"
       },
-      "logSha256": "c6e722ea2bab6b5fb4a834b8b9264fa7c63baab8d3990db7c35f7ca75e03c1a8",
+      "logSha256": "e33c559a3986509bf6f5725f03a1259d45ab76c1ed4d63d44f6bf798376fbbac",
       "compiled": true,
       "values": [
         17,
         29
       ],
       "imageSha256": "dda032162c31b0846052a54e526379d38382ff56684e127b40d1d805822e38e1",
-      "listingSha256": "8ad308f62f3795c41f1f16bada4f004852636acdcf3bc38778cb6f6b6187be58"
+      "listingSha256": "ceae3436d4551a83bf99441ac49ffb921c20bff27db652efb7dd77391c4c10ab"
     },
     {
       "case": "comment-paren",
@@ -1128,14 +1128,14 @@
         "build/native-project-scope/comment-paren/NativeScopeProbe.mpas": "e9a573b69a0147b7d942feb98f564c8531e49196630f0e45e059d2275a71b8e4",
         "build/native-project-scope/comment-paren/NativeScopeProbe.mppar": "238108db95139fe21d53f82ca2ec9e531cfe9f24a8021092f58364d6cb7241ae"
       },
-      "logSha256": "2c0fbf3bc0d8e043acacb3455a9448210f2bd36f38eb2570173d93172d08889c",
+      "logSha256": "4396700a3a800eb81fd7a436558502f2032c7482a602ec5464e2fce9040dcd1b",
       "compiled": true,
       "values": [
         17,
         29
       ],
       "imageSha256": "dda032162c31b0846052a54e526379d38382ff56684e127b40d1d805822e38e1",
-      "listingSha256": "8ad308f62f3795c41f1f16bada4f004852636acdcf3bc38778cb6f6b6187be58"
+      "listingSha256": "85e63cc7f1b7138fad4c94a8e008bc0c4ebcdcc29d705ac1584760995ad06602"
     },
     {
       "case": "comment-mixed",
@@ -1168,18 +1168,804 @@
         "build/native-project-scope/comment-mixed/NativeScopeProbe.mpas": "a736a71c2761456b1c0199df5ebb8209637952aea3b8bc49c86833f6a3198c5f",
         "build/native-project-scope/comment-mixed/NativeScopeProbe.mppar": "238108db95139fe21d53f82ca2ec9e531cfe9f24a8021092f58364d6cb7241ae"
       },
-      "logSha256": "4ddf81efc0a0b9449d7654a297a88bb21c15a594cd2875ba285d8b1104355547",
+      "logSha256": "036697bd4096e6284a34cdeee5785aad054f04ac60a0e4e221f112f7c748cba0",
       "compiled": true,
       "values": [
         17,
         29
       ],
       "imageSha256": "dda032162c31b0846052a54e526379d38382ff56684e127b40d1d805822e38e1",
-      "listingSha256": "aa8556b9fa0b21987952d8b31a9a5b725d963e107518f262623e55ac2e70d6e6"
+      "listingSha256": "85e63cc7f1b7138fad4c94a8e008bc0c4ebcdcc29d705ac1584760995ad06602"
+    },
+    {
+      "case": "collision-constant-0-none",
+      "mode": "all-cli-project-all",
+      "uses": "",
+      "unitOrder": [
+        "NativeCollisionOne.mpas",
+        "NativeCollisionTwo.mpas"
+      ],
+      "command": [
+        "C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\compiler\\mPARM.exe",
+        "-RA",
+        "-MSF",
+        "-DBG",
+        "-LHF",
+        "-BIN",
+        "-pSTM32F401CC",
+        "-fo16",
+        "-NC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-constant-0-none\\NativeScopeProbe.mppar",
+        "-SPC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\compiler\\Defs\\",
+        "-SPC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\compiler\\Uses\\ST M4\\",
+        "-SPC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-constant-0-none\\",
+        "__Lib_Math.emcl",
+        "__Lib_MathDouble.emcl",
+        "__Lib_Delays.emcl",
+        "__Lib_System_4XX.emcl",
+        "__Lib_GPIO_32F401x_Defs.emcl",
+        "__Lib_GPIO_32F4x1.emcl",
+        "__Lib_Conversions.emcl",
+        "NativeScopeProbe.mpas",
+        "NativeCollisionOne.mpas",
+        "NativeCollisionTwo.mpas"
+      ],
+      "sourceHashes": {
+        "build/native-project-scope/collision-constant-0-none/NativeScopeProbe.mpas": "562fcb2e195a5e9e9e754859552bd5d0c89d1ec129c285ec2345beea64f111b7",
+        "build/native-project-scope/collision-constant-0-none/NativeCollisionOne.mpas": "51eca9a08980894ec9295622acabe70068fa2502b5427626cc877b0fd8066536",
+        "build/native-project-scope/collision-constant-0-none/NativeCollisionTwo.mpas": "0dc9b93d826f904c48807642df1936766681dc0b07479c4916c1fa2bb57fb368",
+        "build/native-project-scope/collision-constant-0-none/NativeScopeProbe.mppar": "3272db77c45dc5fabb4b570f07f4b53f8215a18e5afc7512d032ba5c44fd5c59"
+      },
+      "logSha256": "05110bbdc1bc0ddc23f5003f762cb203bb8c66b63cd43c570db2e143dada5fc8",
+      "compiled": false,
+      "diagnostic": "os (22) in order to match declared size (27)\u044f\r\n1017\t789/127\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (7) in order to match declared size (13)\u044f\r\n1017\t791/156\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (8) in order to match declared size (13)\u044f\r\n1017\t792/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t792/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (16) in order to match declared size (27)\u044f\r\n1017\t800/210\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (2) in order to match declared size (13)\u044f\r\n1017\t801/220\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (2) in order to match declared size (13)\u044f\r\n1017\t802/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t802/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (5) in order to match declared size (27)\u044f\r\n1017\t806/134\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (6) in order to match declared size (13)\u044f\r\n1017\t807/140\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (6) in order to match declared size (13)\u044f\r\n1017\t808/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t808/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (13) in order to match declared size (27)\u044f\r\n1017\t812/75\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (9) in order to match declared size (13)\u044f\r\n1017\t813/72\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (9) in order to match declared size (13)\u044f\r\n1017\t814/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t814/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (19) in order to match declared size (27)\u044f\r\n1010\t825/6\t__Lib_GPIO_32F401x_Defs.mpas\tHint: Unit \"__Lib_GPIO_32F401x_Defs.mpas\" has been recompiled\u044f\r\n134\t0/0\tC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\compiler\\Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.mpas\tCompiled Successfully\u044f\r\n133\t0/0\tC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-constant-0-none\\NativeScopeProbe.mpas\tCompilation Started\u044f\r\n1015\t1/1\tNativeScopeProbe.mpas\tHint: Compiling unit \"C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-constant-0-none\\NativeScopeProbe.mpas\"\u044f\r\n1015\t1/1\tNativeCollisionOne.mpas\tHint: Compiling unit \"C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-constant-0-none\\NativeCollisionOne.mpas\"\u044f\r\n1010\t1/62\tNativeCollisionOne.mpas\tHint: Unit \"NativeCollisionOne.mpas\" has been recompiled\u044f\r\n1015\t1/1\tNativeCollisionTwo.mpas\tHint: Compiling unit \"C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-constant-0-none\\NativeCollisionTwo.mpas\"\u044f\r\n1010\t1/62\tNativeCollisionTwo.mpas\tHint: Unit \"NativeCollisionTwo.mpas\" has been recompiled\u044f\r\n1010\t3/82\tNativeScopeProbe.mpas\tHint: Unit \"NativeScopeProbe.mpas\" has been recompiled\u044f\r\n134\t0/0\tC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-constant-0-none\\NativeScopeProbe.mpas\tCompiled Successfully\u044f\r\n139\t0/0\t \tAll files Compiled in 62 ms\u044f\r\n355\t1\tNativeCollisionTwo.mpas\tRedefinition of 'Collision [NativeCollisionTwo.mpas] Collision' already defined in 'NativeCollisionOne.mpas'\u044f\r\n453\t0\t\tUnsuccessful linking 'NativeScopeProbe.mppar'\u044f\r\n"
+    },
+    {
+      "case": "collision-constant-0-one",
+      "mode": "all-cli-project-all",
+      "uses": "uses NativeCollisionOne;",
+      "unitOrder": [
+        "NativeCollisionOne.mpas",
+        "NativeCollisionTwo.mpas"
+      ],
+      "command": [
+        "C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\compiler\\mPARM.exe",
+        "-RA",
+        "-MSF",
+        "-DBG",
+        "-LHF",
+        "-BIN",
+        "-pSTM32F401CC",
+        "-fo16",
+        "-NC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-constant-0-one\\NativeScopeProbe.mppar",
+        "-SPC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\compiler\\Defs\\",
+        "-SPC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\compiler\\Uses\\ST M4\\",
+        "-SPC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-constant-0-one\\",
+        "__Lib_Math.emcl",
+        "__Lib_MathDouble.emcl",
+        "__Lib_Delays.emcl",
+        "__Lib_System_4XX.emcl",
+        "__Lib_GPIO_32F401x_Defs.emcl",
+        "__Lib_GPIO_32F4x1.emcl",
+        "__Lib_Conversions.emcl",
+        "NativeScopeProbe.mpas",
+        "NativeCollisionOne.mpas",
+        "NativeCollisionTwo.mpas"
+      ],
+      "sourceHashes": {
+        "build/native-project-scope/collision-constant-0-one/NativeScopeProbe.mpas": "961088e9287aa744d45c0f6ed6832b94b074a1580a8aab61ef083558a5a99a91",
+        "build/native-project-scope/collision-constant-0-one/NativeCollisionOne.mpas": "51eca9a08980894ec9295622acabe70068fa2502b5427626cc877b0fd8066536",
+        "build/native-project-scope/collision-constant-0-one/NativeCollisionTwo.mpas": "0dc9b93d826f904c48807642df1936766681dc0b07479c4916c1fa2bb57fb368",
+        "build/native-project-scope/collision-constant-0-one/NativeScopeProbe.mppar": "3272db77c45dc5fabb4b570f07f4b53f8215a18e5afc7512d032ba5c44fd5c59"
+      },
+      "logSha256": "564c3e10a2385312ff44f60a30a155c559f9e65476e0f309bcd5f98e5215463b",
+      "compiled": false,
+      "diagnostic": "h zeros (22) in order to match declared size (27)\u044f\r\n1017\t789/127\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (7) in order to match declared size (13)\u044f\r\n1017\t791/156\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (8) in order to match declared size (13)\u044f\r\n1017\t792/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t792/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (16) in order to match declared size (27)\u044f\r\n1017\t800/210\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (2) in order to match declared size (13)\u044f\r\n1017\t801/220\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (2) in order to match declared size (13)\u044f\r\n1017\t802/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t802/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (5) in order to match declared size (27)\u044f\r\n1017\t806/134\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (6) in order to match declared size (13)\u044f\r\n1017\t807/140\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (6) in order to match declared size (13)\u044f\r\n1017\t808/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t808/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (13) in order to match declared size (27)\u044f\r\n1017\t812/75\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (9) in order to match declared size (13)\u044f\r\n1017\t813/72\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (9) in order to match declared size (13)\u044f\r\n1017\t814/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t814/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (19) in order to match declared size (27)\u044f\r\n1010\t825/6\t__Lib_GPIO_32F401x_Defs.mpas\tHint: Unit \"__Lib_GPIO_32F401x_Defs.mpas\" has been recompiled\u044f\r\n134\t0/0\tC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\compiler\\Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.mpas\tCompiled Successfully\u044f\r\n133\t0/0\tC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-constant-0-one\\NativeScopeProbe.mpas\tCompilation Started\u044f\r\n1015\t1/1\tNativeScopeProbe.mpas\tHint: Compiling unit \"C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-constant-0-one\\NativeScopeProbe.mpas\"\u044f\r\n1015\t1/1\tNativeCollisionOne.mpas\tHint: Compiling unit \"C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-constant-0-one\\NativeCollisionOne.mpas\"\u044f\r\n1010\t1/62\tNativeCollisionOne.mpas\tHint: Unit \"NativeCollisionOne.mpas\" has been recompiled\u044f\r\n1015\t1/1\tNativeCollisionTwo.mpas\tHint: Compiling unit \"C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-constant-0-one\\NativeCollisionTwo.mpas\"\u044f\r\n1010\t1/62\tNativeCollisionTwo.mpas\tHint: Unit \"NativeCollisionTwo.mpas\" has been recompiled\u044f\r\n1010\t3/82\tNativeScopeProbe.mpas\tHint: Unit \"NativeScopeProbe.mpas\" has been recompiled\u044f\r\n134\t0/0\tC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-constant-0-one\\NativeScopeProbe.mpas\tCompiled Successfully\u044f\r\n139\t0/0\t \tAll files Compiled in 31 ms\u044f\r\n355\t1\tNativeCollisionTwo.mpas\tRedefinition of 'Collision [NativeCollisionTwo.mpas] Collision' already defined in 'NativeCollisionOne.mpas'\u044f\r\n453\t0\t\tUnsuccessful linking 'NativeScopeProbe.mppar'\u044f\r\n"
+    },
+    {
+      "case": "collision-constant-0-two",
+      "mode": "all-cli-project-all",
+      "uses": "uses NativeCollisionTwo;",
+      "unitOrder": [
+        "NativeCollisionOne.mpas",
+        "NativeCollisionTwo.mpas"
+      ],
+      "command": [
+        "C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\compiler\\mPARM.exe",
+        "-RA",
+        "-MSF",
+        "-DBG",
+        "-LHF",
+        "-BIN",
+        "-pSTM32F401CC",
+        "-fo16",
+        "-NC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-constant-0-two\\NativeScopeProbe.mppar",
+        "-SPC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\compiler\\Defs\\",
+        "-SPC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\compiler\\Uses\\ST M4\\",
+        "-SPC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-constant-0-two\\",
+        "__Lib_Math.emcl",
+        "__Lib_MathDouble.emcl",
+        "__Lib_Delays.emcl",
+        "__Lib_System_4XX.emcl",
+        "__Lib_GPIO_32F401x_Defs.emcl",
+        "__Lib_GPIO_32F4x1.emcl",
+        "__Lib_Conversions.emcl",
+        "NativeScopeProbe.mpas",
+        "NativeCollisionOne.mpas",
+        "NativeCollisionTwo.mpas"
+      ],
+      "sourceHashes": {
+        "build/native-project-scope/collision-constant-0-two/NativeScopeProbe.mpas": "b27509a53625462efd5ab3dcfb017b87d5a734a071760eecef5719f9c750450a",
+        "build/native-project-scope/collision-constant-0-two/NativeCollisionOne.mpas": "51eca9a08980894ec9295622acabe70068fa2502b5427626cc877b0fd8066536",
+        "build/native-project-scope/collision-constant-0-two/NativeCollisionTwo.mpas": "0dc9b93d826f904c48807642df1936766681dc0b07479c4916c1fa2bb57fb368",
+        "build/native-project-scope/collision-constant-0-two/NativeScopeProbe.mppar": "3272db77c45dc5fabb4b570f07f4b53f8215a18e5afc7512d032ba5c44fd5c59"
+      },
+      "logSha256": "a32749537ef40549e95756189b65eb77034b170b7d3ac5a75030d52dd4c9daae",
+      "compiled": false,
+      "diagnostic": "h zeros (22) in order to match declared size (27)\u044f\r\n1017\t789/127\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (7) in order to match declared size (13)\u044f\r\n1017\t791/156\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (8) in order to match declared size (13)\u044f\r\n1017\t792/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t792/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (16) in order to match declared size (27)\u044f\r\n1017\t800/210\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (2) in order to match declared size (13)\u044f\r\n1017\t801/220\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (2) in order to match declared size (13)\u044f\r\n1017\t802/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t802/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (5) in order to match declared size (27)\u044f\r\n1017\t806/134\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (6) in order to match declared size (13)\u044f\r\n1017\t807/140\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (6) in order to match declared size (13)\u044f\r\n1017\t808/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t808/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (13) in order to match declared size (27)\u044f\r\n1017\t812/75\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (9) in order to match declared size (13)\u044f\r\n1017\t813/72\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (9) in order to match declared size (13)\u044f\r\n1017\t814/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t814/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (19) in order to match declared size (27)\u044f\r\n1010\t825/6\t__Lib_GPIO_32F401x_Defs.mpas\tHint: Unit \"__Lib_GPIO_32F401x_Defs.mpas\" has been recompiled\u044f\r\n134\t0/0\tC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\compiler\\Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.mpas\tCompiled Successfully\u044f\r\n133\t0/0\tC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-constant-0-two\\NativeScopeProbe.mpas\tCompilation Started\u044f\r\n1015\t1/1\tNativeScopeProbe.mpas\tHint: Compiling unit \"C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-constant-0-two\\NativeScopeProbe.mpas\"\u044f\r\n1015\t1/1\tNativeCollisionTwo.mpas\tHint: Compiling unit \"C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-constant-0-two\\NativeCollisionTwo.mpas\"\u044f\r\n1010\t1/62\tNativeCollisionTwo.mpas\tHint: Unit \"NativeCollisionTwo.mpas\" has been recompiled\u044f\r\n1015\t1/1\tNativeCollisionOne.mpas\tHint: Compiling unit \"C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-constant-0-two\\NativeCollisionOne.mpas\"\u044f\r\n1010\t1/62\tNativeCollisionOne.mpas\tHint: Unit \"NativeCollisionOne.mpas\" has been recompiled\u044f\r\n1010\t3/82\tNativeScopeProbe.mpas\tHint: Unit \"NativeScopeProbe.mpas\" has been recompiled\u044f\r\n134\t0/0\tC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-constant-0-two\\NativeScopeProbe.mpas\tCompiled Successfully\u044f\r\n139\t0/0\t \tAll files Compiled in 16 ms\u044f\r\n355\t1\tNativeCollisionTwo.mpas\tRedefinition of 'Collision [NativeCollisionTwo.mpas] Collision' already defined in 'NativeCollisionOne.mpas'\u044f\r\n453\t0\t\tUnsuccessful linking 'NativeScopeProbe.mppar'\u044f\r\n"
+    },
+    {
+      "case": "collision-constant-1-none",
+      "mode": "all-cli-project-all",
+      "uses": "",
+      "unitOrder": [
+        "NativeCollisionTwo.mpas",
+        "NativeCollisionOne.mpas"
+      ],
+      "command": [
+        "C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\compiler\\mPARM.exe",
+        "-RA",
+        "-MSF",
+        "-DBG",
+        "-LHF",
+        "-BIN",
+        "-pSTM32F401CC",
+        "-fo16",
+        "-NC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-constant-1-none\\NativeScopeProbe.mppar",
+        "-SPC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\compiler\\Defs\\",
+        "-SPC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\compiler\\Uses\\ST M4\\",
+        "-SPC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-constant-1-none\\",
+        "__Lib_Math.emcl",
+        "__Lib_MathDouble.emcl",
+        "__Lib_Delays.emcl",
+        "__Lib_System_4XX.emcl",
+        "__Lib_GPIO_32F401x_Defs.emcl",
+        "__Lib_GPIO_32F4x1.emcl",
+        "__Lib_Conversions.emcl",
+        "NativeScopeProbe.mpas",
+        "NativeCollisionTwo.mpas",
+        "NativeCollisionOne.mpas"
+      ],
+      "sourceHashes": {
+        "build/native-project-scope/collision-constant-1-none/NativeScopeProbe.mpas": "562fcb2e195a5e9e9e754859552bd5d0c89d1ec129c285ec2345beea64f111b7",
+        "build/native-project-scope/collision-constant-1-none/NativeCollisionTwo.mpas": "0dc9b93d826f904c48807642df1936766681dc0b07479c4916c1fa2bb57fb368",
+        "build/native-project-scope/collision-constant-1-none/NativeCollisionOne.mpas": "51eca9a08980894ec9295622acabe70068fa2502b5427626cc877b0fd8066536",
+        "build/native-project-scope/collision-constant-1-none/NativeScopeProbe.mppar": "fefee55e85bbe90d35ac8d6c5bff800aeca2b4a0a7480efdda05e9d22c2e4427"
+      },
+      "logSha256": "e4c342e5bc3aac88d4f625c720d4eefac5d5cf33dfe5c7638605838ac656be4d",
+      "compiled": false,
+      "diagnostic": "ros (22) in order to match declared size (27)\u044f\r\n1017\t789/127\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (7) in order to match declared size (13)\u044f\r\n1017\t791/156\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (8) in order to match declared size (13)\u044f\r\n1017\t792/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t792/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (16) in order to match declared size (27)\u044f\r\n1017\t800/210\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (2) in order to match declared size (13)\u044f\r\n1017\t801/220\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (2) in order to match declared size (13)\u044f\r\n1017\t802/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t802/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (5) in order to match declared size (27)\u044f\r\n1017\t806/134\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (6) in order to match declared size (13)\u044f\r\n1017\t807/140\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (6) in order to match declared size (13)\u044f\r\n1017\t808/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t808/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (13) in order to match declared size (27)\u044f\r\n1017\t812/75\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (9) in order to match declared size (13)\u044f\r\n1017\t813/72\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (9) in order to match declared size (13)\u044f\r\n1017\t814/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t814/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (19) in order to match declared size (27)\u044f\r\n1010\t825/6\t__Lib_GPIO_32F401x_Defs.mpas\tHint: Unit \"__Lib_GPIO_32F401x_Defs.mpas\" has been recompiled\u044f\r\n134\t0/0\tC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\compiler\\Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.mpas\tCompiled Successfully\u044f\r\n133\t0/0\tC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-constant-1-none\\NativeScopeProbe.mpas\tCompilation Started\u044f\r\n1015\t1/1\tNativeScopeProbe.mpas\tHint: Compiling unit \"C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-constant-1-none\\NativeScopeProbe.mpas\"\u044f\r\n1015\t1/1\tNativeCollisionTwo.mpas\tHint: Compiling unit \"C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-constant-1-none\\NativeCollisionTwo.mpas\"\u044f\r\n1010\t1/62\tNativeCollisionTwo.mpas\tHint: Unit \"NativeCollisionTwo.mpas\" has been recompiled\u044f\r\n1015\t1/1\tNativeCollisionOne.mpas\tHint: Compiling unit \"C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-constant-1-none\\NativeCollisionOne.mpas\"\u044f\r\n1010\t1/62\tNativeCollisionOne.mpas\tHint: Unit \"NativeCollisionOne.mpas\" has been recompiled\u044f\r\n1010\t3/82\tNativeScopeProbe.mpas\tHint: Unit \"NativeScopeProbe.mpas\" has been recompiled\u044f\r\n134\t0/0\tC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-constant-1-none\\NativeScopeProbe.mpas\tCompiled Successfully\u044f\r\n139\t0/0\t \tAll files Compiled in 0 ms\u044f\r\n355\t1\tNativeCollisionOne.mpas\tRedefinition of 'Collision [NativeCollisionOne.mpas] Collision' already defined in 'NativeCollisionTwo.mpas'\u044f\r\n453\t0\t\tUnsuccessful linking 'NativeScopeProbe.mppar'\u044f\r\n"
+    },
+    {
+      "case": "collision-constant-1-one",
+      "mode": "all-cli-project-all",
+      "uses": "uses NativeCollisionOne;",
+      "unitOrder": [
+        "NativeCollisionTwo.mpas",
+        "NativeCollisionOne.mpas"
+      ],
+      "command": [
+        "C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\compiler\\mPARM.exe",
+        "-RA",
+        "-MSF",
+        "-DBG",
+        "-LHF",
+        "-BIN",
+        "-pSTM32F401CC",
+        "-fo16",
+        "-NC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-constant-1-one\\NativeScopeProbe.mppar",
+        "-SPC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\compiler\\Defs\\",
+        "-SPC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\compiler\\Uses\\ST M4\\",
+        "-SPC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-constant-1-one\\",
+        "__Lib_Math.emcl",
+        "__Lib_MathDouble.emcl",
+        "__Lib_Delays.emcl",
+        "__Lib_System_4XX.emcl",
+        "__Lib_GPIO_32F401x_Defs.emcl",
+        "__Lib_GPIO_32F4x1.emcl",
+        "__Lib_Conversions.emcl",
+        "NativeScopeProbe.mpas",
+        "NativeCollisionTwo.mpas",
+        "NativeCollisionOne.mpas"
+      ],
+      "sourceHashes": {
+        "build/native-project-scope/collision-constant-1-one/NativeScopeProbe.mpas": "961088e9287aa744d45c0f6ed6832b94b074a1580a8aab61ef083558a5a99a91",
+        "build/native-project-scope/collision-constant-1-one/NativeCollisionTwo.mpas": "0dc9b93d826f904c48807642df1936766681dc0b07479c4916c1fa2bb57fb368",
+        "build/native-project-scope/collision-constant-1-one/NativeCollisionOne.mpas": "51eca9a08980894ec9295622acabe70068fa2502b5427626cc877b0fd8066536",
+        "build/native-project-scope/collision-constant-1-one/NativeScopeProbe.mppar": "fefee55e85bbe90d35ac8d6c5bff800aeca2b4a0a7480efdda05e9d22c2e4427"
+      },
+      "logSha256": "80134e9d160b1802790c38224604938ecd9b2e5e7b4db37672f5ce6a1da1a302",
+      "compiled": false,
+      "diagnostic": "th zeros (22) in order to match declared size (27)\u044f\r\n1017\t789/127\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (7) in order to match declared size (13)\u044f\r\n1017\t791/156\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (8) in order to match declared size (13)\u044f\r\n1017\t792/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t792/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (16) in order to match declared size (27)\u044f\r\n1017\t800/210\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (2) in order to match declared size (13)\u044f\r\n1017\t801/220\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (2) in order to match declared size (13)\u044f\r\n1017\t802/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t802/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (5) in order to match declared size (27)\u044f\r\n1017\t806/134\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (6) in order to match declared size (13)\u044f\r\n1017\t807/140\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (6) in order to match declared size (13)\u044f\r\n1017\t808/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t808/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (13) in order to match declared size (27)\u044f\r\n1017\t812/75\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (9) in order to match declared size (13)\u044f\r\n1017\t813/72\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (9) in order to match declared size (13)\u044f\r\n1017\t814/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t814/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (19) in order to match declared size (27)\u044f\r\n1010\t825/6\t__Lib_GPIO_32F401x_Defs.mpas\tHint: Unit \"__Lib_GPIO_32F401x_Defs.mpas\" has been recompiled\u044f\r\n134\t0/0\tC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\compiler\\Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.mpas\tCompiled Successfully\u044f\r\n133\t0/0\tC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-constant-1-one\\NativeScopeProbe.mpas\tCompilation Started\u044f\r\n1015\t1/1\tNativeScopeProbe.mpas\tHint: Compiling unit \"C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-constant-1-one\\NativeScopeProbe.mpas\"\u044f\r\n1015\t1/1\tNativeCollisionOne.mpas\tHint: Compiling unit \"C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-constant-1-one\\NativeCollisionOne.mpas\"\u044f\r\n1010\t1/62\tNativeCollisionOne.mpas\tHint: Unit \"NativeCollisionOne.mpas\" has been recompiled\u044f\r\n1015\t1/1\tNativeCollisionTwo.mpas\tHint: Compiling unit \"C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-constant-1-one\\NativeCollisionTwo.mpas\"\u044f\r\n1010\t1/62\tNativeCollisionTwo.mpas\tHint: Unit \"NativeCollisionTwo.mpas\" has been recompiled\u044f\r\n1010\t3/82\tNativeScopeProbe.mpas\tHint: Unit \"NativeScopeProbe.mpas\" has been recompiled\u044f\r\n134\t0/0\tC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-constant-1-one\\NativeScopeProbe.mpas\tCompiled Successfully\u044f\r\n139\t0/0\t \tAll files Compiled in 0 ms\u044f\r\n355\t1\tNativeCollisionOne.mpas\tRedefinition of 'Collision [NativeCollisionOne.mpas] Collision' already defined in 'NativeCollisionTwo.mpas'\u044f\r\n453\t0\t\tUnsuccessful linking 'NativeScopeProbe.mppar'\u044f\r\n"
+    },
+    {
+      "case": "collision-constant-1-two",
+      "mode": "all-cli-project-all",
+      "uses": "uses NativeCollisionTwo;",
+      "unitOrder": [
+        "NativeCollisionTwo.mpas",
+        "NativeCollisionOne.mpas"
+      ],
+      "command": [
+        "C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\compiler\\mPARM.exe",
+        "-RA",
+        "-MSF",
+        "-DBG",
+        "-LHF",
+        "-BIN",
+        "-pSTM32F401CC",
+        "-fo16",
+        "-NC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-constant-1-two\\NativeScopeProbe.mppar",
+        "-SPC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\compiler\\Defs\\",
+        "-SPC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\compiler\\Uses\\ST M4\\",
+        "-SPC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-constant-1-two\\",
+        "__Lib_Math.emcl",
+        "__Lib_MathDouble.emcl",
+        "__Lib_Delays.emcl",
+        "__Lib_System_4XX.emcl",
+        "__Lib_GPIO_32F401x_Defs.emcl",
+        "__Lib_GPIO_32F4x1.emcl",
+        "__Lib_Conversions.emcl",
+        "NativeScopeProbe.mpas",
+        "NativeCollisionTwo.mpas",
+        "NativeCollisionOne.mpas"
+      ],
+      "sourceHashes": {
+        "build/native-project-scope/collision-constant-1-two/NativeScopeProbe.mpas": "b27509a53625462efd5ab3dcfb017b87d5a734a071760eecef5719f9c750450a",
+        "build/native-project-scope/collision-constant-1-two/NativeCollisionTwo.mpas": "0dc9b93d826f904c48807642df1936766681dc0b07479c4916c1fa2bb57fb368",
+        "build/native-project-scope/collision-constant-1-two/NativeCollisionOne.mpas": "51eca9a08980894ec9295622acabe70068fa2502b5427626cc877b0fd8066536",
+        "build/native-project-scope/collision-constant-1-two/NativeScopeProbe.mppar": "fefee55e85bbe90d35ac8d6c5bff800aeca2b4a0a7480efdda05e9d22c2e4427"
+      },
+      "logSha256": "694040b5b51987685b3f8d7ee4f4873e52eb7a14122f68d42ee00b7d7743ed6c",
+      "compiled": false,
+      "diagnostic": "h zeros (22) in order to match declared size (27)\u044f\r\n1017\t789/127\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (7) in order to match declared size (13)\u044f\r\n1017\t791/156\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (8) in order to match declared size (13)\u044f\r\n1017\t792/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t792/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (16) in order to match declared size (27)\u044f\r\n1017\t800/210\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (2) in order to match declared size (13)\u044f\r\n1017\t801/220\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (2) in order to match declared size (13)\u044f\r\n1017\t802/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t802/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (5) in order to match declared size (27)\u044f\r\n1017\t806/134\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (6) in order to match declared size (13)\u044f\r\n1017\t807/140\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (6) in order to match declared size (13)\u044f\r\n1017\t808/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t808/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (13) in order to match declared size (27)\u044f\r\n1017\t812/75\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (9) in order to match declared size (13)\u044f\r\n1017\t813/72\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (9) in order to match declared size (13)\u044f\r\n1017\t814/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t814/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (19) in order to match declared size (27)\u044f\r\n1010\t825/6\t__Lib_GPIO_32F401x_Defs.mpas\tHint: Unit \"__Lib_GPIO_32F401x_Defs.mpas\" has been recompiled\u044f\r\n134\t0/0\tC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\compiler\\Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.mpas\tCompiled Successfully\u044f\r\n133\t0/0\tC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-constant-1-two\\NativeScopeProbe.mpas\tCompilation Started\u044f\r\n1015\t1/1\tNativeScopeProbe.mpas\tHint: Compiling unit \"C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-constant-1-two\\NativeScopeProbe.mpas\"\u044f\r\n1015\t1/1\tNativeCollisionTwo.mpas\tHint: Compiling unit \"C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-constant-1-two\\NativeCollisionTwo.mpas\"\u044f\r\n1010\t1/62\tNativeCollisionTwo.mpas\tHint: Unit \"NativeCollisionTwo.mpas\" has been recompiled\u044f\r\n1015\t1/1\tNativeCollisionOne.mpas\tHint: Compiling unit \"C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-constant-1-two\\NativeCollisionOne.mpas\"\u044f\r\n1010\t1/62\tNativeCollisionOne.mpas\tHint: Unit \"NativeCollisionOne.mpas\" has been recompiled\u044f\r\n1010\t3/82\tNativeScopeProbe.mpas\tHint: Unit \"NativeScopeProbe.mpas\" has been recompiled\u044f\r\n134\t0/0\tC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-constant-1-two\\NativeScopeProbe.mpas\tCompiled Successfully\u044f\r\n139\t0/0\t \tAll files Compiled in 16 ms\u044f\r\n355\t1\tNativeCollisionOne.mpas\tRedefinition of 'Collision [NativeCollisionOne.mpas] Collision' already defined in 'NativeCollisionTwo.mpas'\u044f\r\n453\t0\t\tUnsuccessful linking 'NativeScopeProbe.mppar'\u044f\r\n"
+    },
+    {
+      "case": "collision-type-0-none",
+      "mode": "all-cli-project-all",
+      "uses": "",
+      "unitOrder": [
+        "NativeCollisionOne.mpas",
+        "NativeCollisionTwo.mpas"
+      ],
+      "command": [
+        "C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\compiler\\mPARM.exe",
+        "-RA",
+        "-MSF",
+        "-DBG",
+        "-LHF",
+        "-BIN",
+        "-pSTM32F401CC",
+        "-fo16",
+        "-NC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-type-0-none\\NativeScopeProbe.mppar",
+        "-SPC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\compiler\\Defs\\",
+        "-SPC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\compiler\\Uses\\ST M4\\",
+        "-SPC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-type-0-none\\",
+        "__Lib_Math.emcl",
+        "__Lib_MathDouble.emcl",
+        "__Lib_Delays.emcl",
+        "__Lib_System_4XX.emcl",
+        "__Lib_GPIO_32F401x_Defs.emcl",
+        "__Lib_GPIO_32F4x1.emcl",
+        "__Lib_Conversions.emcl",
+        "NativeScopeProbe.mpas",
+        "NativeCollisionOne.mpas",
+        "NativeCollisionTwo.mpas"
+      ],
+      "sourceHashes": {
+        "build/native-project-scope/collision-type-0-none/NativeScopeProbe.mpas": "253971cc0c3c05ed5d6ce1d040570ccae655b37711ecb9dec642d63fd06fcefe",
+        "build/native-project-scope/collision-type-0-none/NativeCollisionOne.mpas": "388df4994ffecd33aebf7755de21e0941f789a052c24398cdb46edd924483784",
+        "build/native-project-scope/collision-type-0-none/NativeCollisionTwo.mpas": "d9d53546d71373cf4ed8827712d8695231179029c336527a7d2f9c5b6551a6cd",
+        "build/native-project-scope/collision-type-0-none/NativeScopeProbe.mppar": "3272db77c45dc5fabb4b570f07f4b53f8215a18e5afc7512d032ba5c44fd5c59"
+      },
+      "logSha256": "5e1faecbaa652833fa19d1b1e4467d659944cf08c02e2b8dfc190933f6a4f154",
+      "compiled": true,
+      "values": [
+        2,
+        1
+      ],
+      "imageSha256": "0bfa377043cdd33f3d64ae20d269c1f8b13fe40c6a4985aa3b48b30ec10716fd",
+      "listingSha256": "4852db9f6cc7656fbb5cbc2b6cebb07248d991cda3dd1c414ed64f5591990d0f"
+    },
+    {
+      "case": "collision-type-0-one",
+      "mode": "all-cli-project-all",
+      "uses": "uses NativeCollisionOne;",
+      "unitOrder": [
+        "NativeCollisionOne.mpas",
+        "NativeCollisionTwo.mpas"
+      ],
+      "command": [
+        "C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\compiler\\mPARM.exe",
+        "-RA",
+        "-MSF",
+        "-DBG",
+        "-LHF",
+        "-BIN",
+        "-pSTM32F401CC",
+        "-fo16",
+        "-NC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-type-0-one\\NativeScopeProbe.mppar",
+        "-SPC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\compiler\\Defs\\",
+        "-SPC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\compiler\\Uses\\ST M4\\",
+        "-SPC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-type-0-one\\",
+        "__Lib_Math.emcl",
+        "__Lib_MathDouble.emcl",
+        "__Lib_Delays.emcl",
+        "__Lib_System_4XX.emcl",
+        "__Lib_GPIO_32F401x_Defs.emcl",
+        "__Lib_GPIO_32F4x1.emcl",
+        "__Lib_Conversions.emcl",
+        "NativeScopeProbe.mpas",
+        "NativeCollisionOne.mpas",
+        "NativeCollisionTwo.mpas"
+      ],
+      "sourceHashes": {
+        "build/native-project-scope/collision-type-0-one/NativeScopeProbe.mpas": "b4161f6192551819e74569161fbeff27c2dca7f2d1d30b4eb3a423b58db7e6d0",
+        "build/native-project-scope/collision-type-0-one/NativeCollisionOne.mpas": "388df4994ffecd33aebf7755de21e0941f789a052c24398cdb46edd924483784",
+        "build/native-project-scope/collision-type-0-one/NativeCollisionTwo.mpas": "d9d53546d71373cf4ed8827712d8695231179029c336527a7d2f9c5b6551a6cd",
+        "build/native-project-scope/collision-type-0-one/NativeScopeProbe.mppar": "3272db77c45dc5fabb4b570f07f4b53f8215a18e5afc7512d032ba5c44fd5c59"
+      },
+      "logSha256": "18b45f282e6e94f8c9717bdcb1ba965e309db2ee876e3b56b222867545151f1b",
+      "compiled": true,
+      "values": [
+        2,
+        1
+      ],
+      "imageSha256": "0bfa377043cdd33f3d64ae20d269c1f8b13fe40c6a4985aa3b48b30ec10716fd",
+      "listingSha256": "4852db9f6cc7656fbb5cbc2b6cebb07248d991cda3dd1c414ed64f5591990d0f"
+    },
+    {
+      "case": "collision-type-0-two",
+      "mode": "all-cli-project-all",
+      "uses": "uses NativeCollisionTwo;",
+      "unitOrder": [
+        "NativeCollisionOne.mpas",
+        "NativeCollisionTwo.mpas"
+      ],
+      "command": [
+        "C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\compiler\\mPARM.exe",
+        "-RA",
+        "-MSF",
+        "-DBG",
+        "-LHF",
+        "-BIN",
+        "-pSTM32F401CC",
+        "-fo16",
+        "-NC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-type-0-two\\NativeScopeProbe.mppar",
+        "-SPC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\compiler\\Defs\\",
+        "-SPC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\compiler\\Uses\\ST M4\\",
+        "-SPC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-type-0-two\\",
+        "__Lib_Math.emcl",
+        "__Lib_MathDouble.emcl",
+        "__Lib_Delays.emcl",
+        "__Lib_System_4XX.emcl",
+        "__Lib_GPIO_32F401x_Defs.emcl",
+        "__Lib_GPIO_32F4x1.emcl",
+        "__Lib_Conversions.emcl",
+        "NativeScopeProbe.mpas",
+        "NativeCollisionOne.mpas",
+        "NativeCollisionTwo.mpas"
+      ],
+      "sourceHashes": {
+        "build/native-project-scope/collision-type-0-two/NativeScopeProbe.mpas": "621e6e51e126e61f7bfbda6659dfe620b7629a550011d525beb986eb0b6a96d4",
+        "build/native-project-scope/collision-type-0-two/NativeCollisionOne.mpas": "388df4994ffecd33aebf7755de21e0941f789a052c24398cdb46edd924483784",
+        "build/native-project-scope/collision-type-0-two/NativeCollisionTwo.mpas": "d9d53546d71373cf4ed8827712d8695231179029c336527a7d2f9c5b6551a6cd",
+        "build/native-project-scope/collision-type-0-two/NativeScopeProbe.mppar": "3272db77c45dc5fabb4b570f07f4b53f8215a18e5afc7512d032ba5c44fd5c59"
+      },
+      "logSha256": "654ceebdad17853d56891556bd89c00cc1648a813b481f7be0d229973405d0e8",
+      "compiled": true,
+      "values": [
+        1,
+        1
+      ],
+      "imageSha256": "bdf172b4de7a4b3592623dcefd64c42d399d669c377b3a06d7013a2ee66c224a",
+      "listingSha256": "2c3435d73645b113bb62aa21a70151bc3a3ea10623b6bcb05e141c3071695937"
+    },
+    {
+      "case": "collision-type-1-none",
+      "mode": "all-cli-project-all",
+      "uses": "",
+      "unitOrder": [
+        "NativeCollisionTwo.mpas",
+        "NativeCollisionOne.mpas"
+      ],
+      "command": [
+        "C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\compiler\\mPARM.exe",
+        "-RA",
+        "-MSF",
+        "-DBG",
+        "-LHF",
+        "-BIN",
+        "-pSTM32F401CC",
+        "-fo16",
+        "-NC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-type-1-none\\NativeScopeProbe.mppar",
+        "-SPC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\compiler\\Defs\\",
+        "-SPC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\compiler\\Uses\\ST M4\\",
+        "-SPC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-type-1-none\\",
+        "__Lib_Math.emcl",
+        "__Lib_MathDouble.emcl",
+        "__Lib_Delays.emcl",
+        "__Lib_System_4XX.emcl",
+        "__Lib_GPIO_32F401x_Defs.emcl",
+        "__Lib_GPIO_32F4x1.emcl",
+        "__Lib_Conversions.emcl",
+        "NativeScopeProbe.mpas",
+        "NativeCollisionTwo.mpas",
+        "NativeCollisionOne.mpas"
+      ],
+      "sourceHashes": {
+        "build/native-project-scope/collision-type-1-none/NativeScopeProbe.mpas": "253971cc0c3c05ed5d6ce1d040570ccae655b37711ecb9dec642d63fd06fcefe",
+        "build/native-project-scope/collision-type-1-none/NativeCollisionTwo.mpas": "d9d53546d71373cf4ed8827712d8695231179029c336527a7d2f9c5b6551a6cd",
+        "build/native-project-scope/collision-type-1-none/NativeCollisionOne.mpas": "388df4994ffecd33aebf7755de21e0941f789a052c24398cdb46edd924483784",
+        "build/native-project-scope/collision-type-1-none/NativeScopeProbe.mppar": "fefee55e85bbe90d35ac8d6c5bff800aeca2b4a0a7480efdda05e9d22c2e4427"
+      },
+      "logSha256": "c8af7663e1f95f14a2a8201d18fdc961fa965368ba8dab71ab4148c57526aa15",
+      "compiled": true,
+      "values": [
+        1,
+        1
+      ],
+      "imageSha256": "bdf172b4de7a4b3592623dcefd64c42d399d669c377b3a06d7013a2ee66c224a",
+      "listingSha256": "7200a50dd3e4fc52d8ae0c63c90830d0a4630e2b1b04dfdf4e180844ba8d26f8"
+    },
+    {
+      "case": "collision-type-1-one",
+      "mode": "all-cli-project-all",
+      "uses": "uses NativeCollisionOne;",
+      "unitOrder": [
+        "NativeCollisionTwo.mpas",
+        "NativeCollisionOne.mpas"
+      ],
+      "command": [
+        "C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\compiler\\mPARM.exe",
+        "-RA",
+        "-MSF",
+        "-DBG",
+        "-LHF",
+        "-BIN",
+        "-pSTM32F401CC",
+        "-fo16",
+        "-NC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-type-1-one\\NativeScopeProbe.mppar",
+        "-SPC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\compiler\\Defs\\",
+        "-SPC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\compiler\\Uses\\ST M4\\",
+        "-SPC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-type-1-one\\",
+        "__Lib_Math.emcl",
+        "__Lib_MathDouble.emcl",
+        "__Lib_Delays.emcl",
+        "__Lib_System_4XX.emcl",
+        "__Lib_GPIO_32F401x_Defs.emcl",
+        "__Lib_GPIO_32F4x1.emcl",
+        "__Lib_Conversions.emcl",
+        "NativeScopeProbe.mpas",
+        "NativeCollisionTwo.mpas",
+        "NativeCollisionOne.mpas"
+      ],
+      "sourceHashes": {
+        "build/native-project-scope/collision-type-1-one/NativeScopeProbe.mpas": "b4161f6192551819e74569161fbeff27c2dca7f2d1d30b4eb3a423b58db7e6d0",
+        "build/native-project-scope/collision-type-1-one/NativeCollisionTwo.mpas": "d9d53546d71373cf4ed8827712d8695231179029c336527a7d2f9c5b6551a6cd",
+        "build/native-project-scope/collision-type-1-one/NativeCollisionOne.mpas": "388df4994ffecd33aebf7755de21e0941f789a052c24398cdb46edd924483784",
+        "build/native-project-scope/collision-type-1-one/NativeScopeProbe.mppar": "fefee55e85bbe90d35ac8d6c5bff800aeca2b4a0a7480efdda05e9d22c2e4427"
+      },
+      "logSha256": "2a84794724edb3a7618c32ccd2447dc9f7eb8011d193ebe4c18d643e436593e4",
+      "compiled": true,
+      "values": [
+        2,
+        1
+      ],
+      "imageSha256": "0bfa377043cdd33f3d64ae20d269c1f8b13fe40c6a4985aa3b48b30ec10716fd",
+      "listingSha256": "ed8ad6750959f49799f02b74203732bd747a2040e137f7ed7c912d75cb75a6cd"
+    },
+    {
+      "case": "collision-type-1-two",
+      "mode": "all-cli-project-all",
+      "uses": "uses NativeCollisionTwo;",
+      "unitOrder": [
+        "NativeCollisionTwo.mpas",
+        "NativeCollisionOne.mpas"
+      ],
+      "command": [
+        "C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\compiler\\mPARM.exe",
+        "-RA",
+        "-MSF",
+        "-DBG",
+        "-LHF",
+        "-BIN",
+        "-pSTM32F401CC",
+        "-fo16",
+        "-NC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-type-1-two\\NativeScopeProbe.mppar",
+        "-SPC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\compiler\\Defs\\",
+        "-SPC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\compiler\\Uses\\ST M4\\",
+        "-SPC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-type-1-two\\",
+        "__Lib_Math.emcl",
+        "__Lib_MathDouble.emcl",
+        "__Lib_Delays.emcl",
+        "__Lib_System_4XX.emcl",
+        "__Lib_GPIO_32F401x_Defs.emcl",
+        "__Lib_GPIO_32F4x1.emcl",
+        "__Lib_Conversions.emcl",
+        "NativeScopeProbe.mpas",
+        "NativeCollisionTwo.mpas",
+        "NativeCollisionOne.mpas"
+      ],
+      "sourceHashes": {
+        "build/native-project-scope/collision-type-1-two/NativeScopeProbe.mpas": "621e6e51e126e61f7bfbda6659dfe620b7629a550011d525beb986eb0b6a96d4",
+        "build/native-project-scope/collision-type-1-two/NativeCollisionTwo.mpas": "d9d53546d71373cf4ed8827712d8695231179029c336527a7d2f9c5b6551a6cd",
+        "build/native-project-scope/collision-type-1-two/NativeCollisionOne.mpas": "388df4994ffecd33aebf7755de21e0941f789a052c24398cdb46edd924483784",
+        "build/native-project-scope/collision-type-1-two/NativeScopeProbe.mppar": "fefee55e85bbe90d35ac8d6c5bff800aeca2b4a0a7480efdda05e9d22c2e4427"
+      },
+      "logSha256": "d418d9d055f7ecdb4c90baf0f74918c7014ad261b5b0b6dbef0e6ca290d393cc",
+      "compiled": true,
+      "values": [
+        1,
+        1
+      ],
+      "imageSha256": "bdf172b4de7a4b3592623dcefd64c42d399d669c377b3a06d7013a2ee66c224a",
+      "listingSha256": "7200a50dd3e4fc52d8ae0c63c90830d0a4630e2b1b04dfdf4e180844ba8d26f8"
+    },
+    {
+      "case": "collision-variable-0-none",
+      "mode": "all-cli-project-all",
+      "uses": "",
+      "unitOrder": [
+        "NativeCollisionOne.mpas",
+        "NativeCollisionTwo.mpas"
+      ],
+      "command": [
+        "C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\compiler\\mPARM.exe",
+        "-RA",
+        "-MSF",
+        "-DBG",
+        "-LHF",
+        "-BIN",
+        "-pSTM32F401CC",
+        "-fo16",
+        "-NC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-variable-0-none\\NativeScopeProbe.mppar",
+        "-SPC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\compiler\\Defs\\",
+        "-SPC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\compiler\\Uses\\ST M4\\",
+        "-SPC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-variable-0-none\\",
+        "__Lib_Math.emcl",
+        "__Lib_MathDouble.emcl",
+        "__Lib_Delays.emcl",
+        "__Lib_System_4XX.emcl",
+        "__Lib_GPIO_32F401x_Defs.emcl",
+        "__Lib_GPIO_32F4x1.emcl",
+        "__Lib_Conversions.emcl",
+        "NativeScopeProbe.mpas",
+        "NativeCollisionOne.mpas",
+        "NativeCollisionTwo.mpas"
+      ],
+      "sourceHashes": {
+        "build/native-project-scope/collision-variable-0-none/NativeScopeProbe.mpas": "a0b3542c70973d04610e54b4b05e627782b228a5aeb7557edbadee7eee26ae36",
+        "build/native-project-scope/collision-variable-0-none/NativeCollisionOne.mpas": "ce4c856af1548bcae70678cd78ee54abbd9121f381c7ded6fcc5ee89162995ac",
+        "build/native-project-scope/collision-variable-0-none/NativeCollisionTwo.mpas": "a2de0f8d6686c81bfc43b06f6f47a9df6852215db628bd3061b3e90ea16a7c63",
+        "build/native-project-scope/collision-variable-0-none/NativeScopeProbe.mppar": "3272db77c45dc5fabb4b570f07f4b53f8215a18e5afc7512d032ba5c44fd5c59"
+      },
+      "logSha256": "2d0c7130023b9543a249fc616edbcf2472feec8bc3d72ea6c535a6cabb202603",
+      "compiled": false,
+      "diagnostic": "(22) in order to match declared size (27)\u044f\r\n1017\t789/127\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (7) in order to match declared size (13)\u044f\r\n1017\t791/156\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (8) in order to match declared size (13)\u044f\r\n1017\t792/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t792/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (16) in order to match declared size (27)\u044f\r\n1017\t800/210\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (2) in order to match declared size (13)\u044f\r\n1017\t801/220\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (2) in order to match declared size (13)\u044f\r\n1017\t802/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t802/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (5) in order to match declared size (27)\u044f\r\n1017\t806/134\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (6) in order to match declared size (13)\u044f\r\n1017\t807/140\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (6) in order to match declared size (13)\u044f\r\n1017\t808/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t808/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (13) in order to match declared size (27)\u044f\r\n1017\t812/75\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (9) in order to match declared size (13)\u044f\r\n1017\t813/72\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (9) in order to match declared size (13)\u044f\r\n1017\t814/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t814/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (19) in order to match declared size (27)\u044f\r\n1010\t825/6\t__Lib_GPIO_32F401x_Defs.mpas\tHint: Unit \"__Lib_GPIO_32F401x_Defs.mpas\" has been recompiled\u044f\r\n134\t0/0\tC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\compiler\\Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.mpas\tCompiled Successfully\u044f\r\n133\t0/0\tC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-variable-0-none\\NativeScopeProbe.mpas\tCompilation Started\u044f\r\n1015\t1/1\tNativeScopeProbe.mpas\tHint: Compiling unit \"C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-variable-0-none\\NativeScopeProbe.mpas\"\u044f\r\n1015\t1/1\tNativeCollisionOne.mpas\tHint: Compiling unit \"C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-variable-0-none\\NativeCollisionOne.mpas\"\u044f\r\n1010\t1/194\tNativeCollisionOne.mpas\tHint: Unit \"NativeCollisionOne.mpas\" has been recompiled\u044f\r\n1015\t1/1\tNativeCollisionTwo.mpas\tHint: Compiling unit \"C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-variable-0-none\\NativeCollisionTwo.mpas\"\u044f\r\n1010\t1/194\tNativeCollisionTwo.mpas\tHint: Unit \"NativeCollisionTwo.mpas\" has been recompiled\u044f\r\n1010\t3/138\tNativeScopeProbe.mpas\tHint: Unit \"NativeScopeProbe.mpas\" has been recompiled\u044f\r\n134\t0/0\tC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-variable-0-none\\NativeScopeProbe.mpas\tCompiled Successfully\u044f\r\n139\t0/0\t \tAll files Compiled in 78 ms\u044f\r\n355\t1\tNativeCollisionTwo.mpas\tRedefinition of 'Collision [NativeCollisionTwo.mpas] Collision' already defined in 'NativeCollisionOne.mpas'\u044f\r\n453\t0\t\tUnsuccessful linking 'NativeScopeProbe.mppar'\u044f\r\n"
+    },
+    {
+      "case": "collision-variable-0-one",
+      "mode": "all-cli-project-all",
+      "uses": "uses NativeCollisionOne;",
+      "unitOrder": [
+        "NativeCollisionOne.mpas",
+        "NativeCollisionTwo.mpas"
+      ],
+      "command": [
+        "C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\compiler\\mPARM.exe",
+        "-RA",
+        "-MSF",
+        "-DBG",
+        "-LHF",
+        "-BIN",
+        "-pSTM32F401CC",
+        "-fo16",
+        "-NC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-variable-0-one\\NativeScopeProbe.mppar",
+        "-SPC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\compiler\\Defs\\",
+        "-SPC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\compiler\\Uses\\ST M4\\",
+        "-SPC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-variable-0-one\\",
+        "__Lib_Math.emcl",
+        "__Lib_MathDouble.emcl",
+        "__Lib_Delays.emcl",
+        "__Lib_System_4XX.emcl",
+        "__Lib_GPIO_32F401x_Defs.emcl",
+        "__Lib_GPIO_32F4x1.emcl",
+        "__Lib_Conversions.emcl",
+        "NativeScopeProbe.mpas",
+        "NativeCollisionOne.mpas",
+        "NativeCollisionTwo.mpas"
+      ],
+      "sourceHashes": {
+        "build/native-project-scope/collision-variable-0-one/NativeScopeProbe.mpas": "70cade3d7fac374b9eaf8009aa309e63b89b9ae255ee4a8ead7bfad6db17ccd9",
+        "build/native-project-scope/collision-variable-0-one/NativeCollisionOne.mpas": "ce4c856af1548bcae70678cd78ee54abbd9121f381c7ded6fcc5ee89162995ac",
+        "build/native-project-scope/collision-variable-0-one/NativeCollisionTwo.mpas": "a2de0f8d6686c81bfc43b06f6f47a9df6852215db628bd3061b3e90ea16a7c63",
+        "build/native-project-scope/collision-variable-0-one/NativeScopeProbe.mppar": "3272db77c45dc5fabb4b570f07f4b53f8215a18e5afc7512d032ba5c44fd5c59"
+      },
+      "logSha256": "d06fa4055b2b1450b26e6b26ec2624636da27dcb3dcdbcbccd04fafa0fac285a",
+      "compiled": false,
+      "diagnostic": "eros (22) in order to match declared size (27)\u044f\r\n1017\t789/127\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (7) in order to match declared size (13)\u044f\r\n1017\t791/156\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (8) in order to match declared size (13)\u044f\r\n1017\t792/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t792/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (16) in order to match declared size (27)\u044f\r\n1017\t800/210\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (2) in order to match declared size (13)\u044f\r\n1017\t801/220\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (2) in order to match declared size (13)\u044f\r\n1017\t802/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t802/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (5) in order to match declared size (27)\u044f\r\n1017\t806/134\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (6) in order to match declared size (13)\u044f\r\n1017\t807/140\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (6) in order to match declared size (13)\u044f\r\n1017\t808/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t808/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (13) in order to match declared size (27)\u044f\r\n1017\t812/75\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (9) in order to match declared size (13)\u044f\r\n1017\t813/72\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (9) in order to match declared size (13)\u044f\r\n1017\t814/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t814/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (19) in order to match declared size (27)\u044f\r\n1010\t825/6\t__Lib_GPIO_32F401x_Defs.mpas\tHint: Unit \"__Lib_GPIO_32F401x_Defs.mpas\" has been recompiled\u044f\r\n134\t0/0\tC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\compiler\\Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.mpas\tCompiled Successfully\u044f\r\n133\t0/0\tC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-variable-0-one\\NativeScopeProbe.mpas\tCompilation Started\u044f\r\n1015\t1/1\tNativeScopeProbe.mpas\tHint: Compiling unit \"C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-variable-0-one\\NativeScopeProbe.mpas\"\u044f\r\n1015\t1/1\tNativeCollisionOne.mpas\tHint: Compiling unit \"C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-variable-0-one\\NativeCollisionOne.mpas\"\u044f\r\n1010\t1/194\tNativeCollisionOne.mpas\tHint: Unit \"NativeCollisionOne.mpas\" has been recompiled\u044f\r\n1015\t1/1\tNativeCollisionTwo.mpas\tHint: Compiling unit \"C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-variable-0-one\\NativeCollisionTwo.mpas\"\u044f\r\n1010\t1/194\tNativeCollisionTwo.mpas\tHint: Unit \"NativeCollisionTwo.mpas\" has been recompiled\u044f\r\n1010\t3/138\tNativeScopeProbe.mpas\tHint: Unit \"NativeScopeProbe.mpas\" has been recompiled\u044f\r\n134\t0/0\tC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-variable-0-one\\NativeScopeProbe.mpas\tCompiled Successfully\u044f\r\n139\t0/0\t \tAll files Compiled in 31 ms\u044f\r\n355\t1\tNativeCollisionTwo.mpas\tRedefinition of 'Collision [NativeCollisionTwo.mpas] Collision' already defined in 'NativeCollisionOne.mpas'\u044f\r\n453\t0\t\tUnsuccessful linking 'NativeScopeProbe.mppar'\u044f\r\n"
+    },
+    {
+      "case": "collision-variable-0-two",
+      "mode": "all-cli-project-all",
+      "uses": "uses NativeCollisionTwo;",
+      "unitOrder": [
+        "NativeCollisionOne.mpas",
+        "NativeCollisionTwo.mpas"
+      ],
+      "command": [
+        "C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\compiler\\mPARM.exe",
+        "-RA",
+        "-MSF",
+        "-DBG",
+        "-LHF",
+        "-BIN",
+        "-pSTM32F401CC",
+        "-fo16",
+        "-NC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-variable-0-two\\NativeScopeProbe.mppar",
+        "-SPC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\compiler\\Defs\\",
+        "-SPC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\compiler\\Uses\\ST M4\\",
+        "-SPC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-variable-0-two\\",
+        "__Lib_Math.emcl",
+        "__Lib_MathDouble.emcl",
+        "__Lib_Delays.emcl",
+        "__Lib_System_4XX.emcl",
+        "__Lib_GPIO_32F401x_Defs.emcl",
+        "__Lib_GPIO_32F4x1.emcl",
+        "__Lib_Conversions.emcl",
+        "NativeScopeProbe.mpas",
+        "NativeCollisionOne.mpas",
+        "NativeCollisionTwo.mpas"
+      ],
+      "sourceHashes": {
+        "build/native-project-scope/collision-variable-0-two/NativeScopeProbe.mpas": "ba275826535d33b2e149d0e94f2e90cc0c9127cad06fd56fd772b615a09e8774",
+        "build/native-project-scope/collision-variable-0-two/NativeCollisionOne.mpas": "ce4c856af1548bcae70678cd78ee54abbd9121f381c7ded6fcc5ee89162995ac",
+        "build/native-project-scope/collision-variable-0-two/NativeCollisionTwo.mpas": "a2de0f8d6686c81bfc43b06f6f47a9df6852215db628bd3061b3e90ea16a7c63",
+        "build/native-project-scope/collision-variable-0-two/NativeScopeProbe.mppar": "3272db77c45dc5fabb4b570f07f4b53f8215a18e5afc7512d032ba5c44fd5c59"
+      },
+      "logSha256": "13294d2ed97e78bbc2693000bb9c007ddcc4fd006b280b832526c729b719248a",
+      "compiled": false,
+      "diagnostic": "eros (22) in order to match declared size (27)\u044f\r\n1017\t789/127\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (7) in order to match declared size (13)\u044f\r\n1017\t791/156\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (8) in order to match declared size (13)\u044f\r\n1017\t792/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t792/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (16) in order to match declared size (27)\u044f\r\n1017\t800/210\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (2) in order to match declared size (13)\u044f\r\n1017\t801/220\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (2) in order to match declared size (13)\u044f\r\n1017\t802/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t802/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (5) in order to match declared size (27)\u044f\r\n1017\t806/134\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (6) in order to match declared size (13)\u044f\r\n1017\t807/140\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (6) in order to match declared size (13)\u044f\r\n1017\t808/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t808/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (13) in order to match declared size (27)\u044f\r\n1017\t812/75\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (9) in order to match declared size (13)\u044f\r\n1017\t813/72\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (9) in order to match declared size (13)\u044f\r\n1017\t814/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t814/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (19) in order to match declared size (27)\u044f\r\n1010\t825/6\t__Lib_GPIO_32F401x_Defs.mpas\tHint: Unit \"__Lib_GPIO_32F401x_Defs.mpas\" has been recompiled\u044f\r\n134\t0/0\tC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\compiler\\Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.mpas\tCompiled Successfully\u044f\r\n133\t0/0\tC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-variable-0-two\\NativeScopeProbe.mpas\tCompilation Started\u044f\r\n1015\t1/1\tNativeScopeProbe.mpas\tHint: Compiling unit \"C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-variable-0-two\\NativeScopeProbe.mpas\"\u044f\r\n1015\t1/1\tNativeCollisionTwo.mpas\tHint: Compiling unit \"C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-variable-0-two\\NativeCollisionTwo.mpas\"\u044f\r\n1010\t1/194\tNativeCollisionTwo.mpas\tHint: Unit \"NativeCollisionTwo.mpas\" has been recompiled\u044f\r\n1015\t1/1\tNativeCollisionOne.mpas\tHint: Compiling unit \"C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-variable-0-two\\NativeCollisionOne.mpas\"\u044f\r\n1010\t1/194\tNativeCollisionOne.mpas\tHint: Unit \"NativeCollisionOne.mpas\" has been recompiled\u044f\r\n1010\t3/138\tNativeScopeProbe.mpas\tHint: Unit \"NativeScopeProbe.mpas\" has been recompiled\u044f\r\n134\t0/0\tC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-variable-0-two\\NativeScopeProbe.mpas\tCompiled Successfully\u044f\r\n139\t0/0\t \tAll files Compiled in 31 ms\u044f\r\n355\t1\tNativeCollisionTwo.mpas\tRedefinition of 'Collision [NativeCollisionTwo.mpas] Collision' already defined in 'NativeCollisionOne.mpas'\u044f\r\n453\t0\t\tUnsuccessful linking 'NativeScopeProbe.mppar'\u044f\r\n"
+    },
+    {
+      "case": "collision-variable-1-none",
+      "mode": "all-cli-project-all",
+      "uses": "",
+      "unitOrder": [
+        "NativeCollisionTwo.mpas",
+        "NativeCollisionOne.mpas"
+      ],
+      "command": [
+        "C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\compiler\\mPARM.exe",
+        "-RA",
+        "-MSF",
+        "-DBG",
+        "-LHF",
+        "-BIN",
+        "-pSTM32F401CC",
+        "-fo16",
+        "-NC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-variable-1-none\\NativeScopeProbe.mppar",
+        "-SPC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\compiler\\Defs\\",
+        "-SPC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\compiler\\Uses\\ST M4\\",
+        "-SPC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-variable-1-none\\",
+        "__Lib_Math.emcl",
+        "__Lib_MathDouble.emcl",
+        "__Lib_Delays.emcl",
+        "__Lib_System_4XX.emcl",
+        "__Lib_GPIO_32F401x_Defs.emcl",
+        "__Lib_GPIO_32F4x1.emcl",
+        "__Lib_Conversions.emcl",
+        "NativeScopeProbe.mpas",
+        "NativeCollisionTwo.mpas",
+        "NativeCollisionOne.mpas"
+      ],
+      "sourceHashes": {
+        "build/native-project-scope/collision-variable-1-none/NativeScopeProbe.mpas": "a0b3542c70973d04610e54b4b05e627782b228a5aeb7557edbadee7eee26ae36",
+        "build/native-project-scope/collision-variable-1-none/NativeCollisionTwo.mpas": "a2de0f8d6686c81bfc43b06f6f47a9df6852215db628bd3061b3e90ea16a7c63",
+        "build/native-project-scope/collision-variable-1-none/NativeCollisionOne.mpas": "ce4c856af1548bcae70678cd78ee54abbd9121f381c7ded6fcc5ee89162995ac",
+        "build/native-project-scope/collision-variable-1-none/NativeScopeProbe.mppar": "fefee55e85bbe90d35ac8d6c5bff800aeca2b4a0a7480efdda05e9d22c2e4427"
+      },
+      "logSha256": "5401d29da51da4eedb131be3dde9ff7630278dbd709e27becd43e4056f699b96",
+      "compiled": false,
+      "diagnostic": " (22) in order to match declared size (27)\u044f\r\n1017\t789/127\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (7) in order to match declared size (13)\u044f\r\n1017\t791/156\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (8) in order to match declared size (13)\u044f\r\n1017\t792/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t792/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (16) in order to match declared size (27)\u044f\r\n1017\t800/210\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (2) in order to match declared size (13)\u044f\r\n1017\t801/220\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (2) in order to match declared size (13)\u044f\r\n1017\t802/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t802/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (5) in order to match declared size (27)\u044f\r\n1017\t806/134\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (6) in order to match declared size (13)\u044f\r\n1017\t807/140\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (6) in order to match declared size (13)\u044f\r\n1017\t808/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t808/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (13) in order to match declared size (27)\u044f\r\n1017\t812/75\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (9) in order to match declared size (13)\u044f\r\n1017\t813/72\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (9) in order to match declared size (13)\u044f\r\n1017\t814/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t814/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (19) in order to match declared size (27)\u044f\r\n1010\t825/6\t__Lib_GPIO_32F401x_Defs.mpas\tHint: Unit \"__Lib_GPIO_32F401x_Defs.mpas\" has been recompiled\u044f\r\n134\t0/0\tC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\compiler\\Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.mpas\tCompiled Successfully\u044f\r\n133\t0/0\tC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-variable-1-none\\NativeScopeProbe.mpas\tCompilation Started\u044f\r\n1015\t1/1\tNativeScopeProbe.mpas\tHint: Compiling unit \"C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-variable-1-none\\NativeScopeProbe.mpas\"\u044f\r\n1015\t1/1\tNativeCollisionTwo.mpas\tHint: Compiling unit \"C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-variable-1-none\\NativeCollisionTwo.mpas\"\u044f\r\n1010\t1/194\tNativeCollisionTwo.mpas\tHint: Unit \"NativeCollisionTwo.mpas\" has been recompiled\u044f\r\n1015\t1/1\tNativeCollisionOne.mpas\tHint: Compiling unit \"C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-variable-1-none\\NativeCollisionOne.mpas\"\u044f\r\n1010\t1/194\tNativeCollisionOne.mpas\tHint: Unit \"NativeCollisionOne.mpas\" has been recompiled\u044f\r\n1010\t3/138\tNativeScopeProbe.mpas\tHint: Unit \"NativeScopeProbe.mpas\" has been recompiled\u044f\r\n134\t0/0\tC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-variable-1-none\\NativeScopeProbe.mpas\tCompiled Successfully\u044f\r\n139\t0/0\t \tAll files Compiled in 0 ms\u044f\r\n355\t1\tNativeCollisionOne.mpas\tRedefinition of 'Collision [NativeCollisionOne.mpas] Collision' already defined in 'NativeCollisionTwo.mpas'\u044f\r\n453\t0\t\tUnsuccessful linking 'NativeScopeProbe.mppar'\u044f\r\n"
+    },
+    {
+      "case": "collision-variable-1-one",
+      "mode": "all-cli-project-all",
+      "uses": "uses NativeCollisionOne;",
+      "unitOrder": [
+        "NativeCollisionTwo.mpas",
+        "NativeCollisionOne.mpas"
+      ],
+      "command": [
+        "C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\compiler\\mPARM.exe",
+        "-RA",
+        "-MSF",
+        "-DBG",
+        "-LHF",
+        "-BIN",
+        "-pSTM32F401CC",
+        "-fo16",
+        "-NC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-variable-1-one\\NativeScopeProbe.mppar",
+        "-SPC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\compiler\\Defs\\",
+        "-SPC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\compiler\\Uses\\ST M4\\",
+        "-SPC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-variable-1-one\\",
+        "__Lib_Math.emcl",
+        "__Lib_MathDouble.emcl",
+        "__Lib_Delays.emcl",
+        "__Lib_System_4XX.emcl",
+        "__Lib_GPIO_32F401x_Defs.emcl",
+        "__Lib_GPIO_32F4x1.emcl",
+        "__Lib_Conversions.emcl",
+        "NativeScopeProbe.mpas",
+        "NativeCollisionTwo.mpas",
+        "NativeCollisionOne.mpas"
+      ],
+      "sourceHashes": {
+        "build/native-project-scope/collision-variable-1-one/NativeScopeProbe.mpas": "70cade3d7fac374b9eaf8009aa309e63b89b9ae255ee4a8ead7bfad6db17ccd9",
+        "build/native-project-scope/collision-variable-1-one/NativeCollisionTwo.mpas": "a2de0f8d6686c81bfc43b06f6f47a9df6852215db628bd3061b3e90ea16a7c63",
+        "build/native-project-scope/collision-variable-1-one/NativeCollisionOne.mpas": "ce4c856af1548bcae70678cd78ee54abbd9121f381c7ded6fcc5ee89162995ac",
+        "build/native-project-scope/collision-variable-1-one/NativeScopeProbe.mppar": "fefee55e85bbe90d35ac8d6c5bff800aeca2b4a0a7480efdda05e9d22c2e4427"
+      },
+      "logSha256": "725381e65f62cb5a73903094b9c3e663eb255e1eb095c88b8d317b182bdfcc21",
+      "compiled": false,
+      "diagnostic": "zeros (22) in order to match declared size (27)\u044f\r\n1017\t789/127\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (7) in order to match declared size (13)\u044f\r\n1017\t791/156\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (8) in order to match declared size (13)\u044f\r\n1017\t792/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t792/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (16) in order to match declared size (27)\u044f\r\n1017\t800/210\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (2) in order to match declared size (13)\u044f\r\n1017\t801/220\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (2) in order to match declared size (13)\u044f\r\n1017\t802/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t802/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (5) in order to match declared size (27)\u044f\r\n1017\t806/134\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (6) in order to match declared size (13)\u044f\r\n1017\t807/140\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (6) in order to match declared size (13)\u044f\r\n1017\t808/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t808/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (13) in order to match declared size (27)\u044f\r\n1017\t812/75\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (9) in order to match declared size (13)\u044f\r\n1017\t813/72\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (9) in order to match declared size (13)\u044f\r\n1017\t814/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t814/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (19) in order to match declared size (27)\u044f\r\n1010\t825/6\t__Lib_GPIO_32F401x_Defs.mpas\tHint: Unit \"__Lib_GPIO_32F401x_Defs.mpas\" has been recompiled\u044f\r\n134\t0/0\tC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\compiler\\Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.mpas\tCompiled Successfully\u044f\r\n133\t0/0\tC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-variable-1-one\\NativeScopeProbe.mpas\tCompilation Started\u044f\r\n1015\t1/1\tNativeScopeProbe.mpas\tHint: Compiling unit \"C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-variable-1-one\\NativeScopeProbe.mpas\"\u044f\r\n1015\t1/1\tNativeCollisionOne.mpas\tHint: Compiling unit \"C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-variable-1-one\\NativeCollisionOne.mpas\"\u044f\r\n1010\t1/194\tNativeCollisionOne.mpas\tHint: Unit \"NativeCollisionOne.mpas\" has been recompiled\u044f\r\n1015\t1/1\tNativeCollisionTwo.mpas\tHint: Compiling unit \"C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-variable-1-one\\NativeCollisionTwo.mpas\"\u044f\r\n1010\t1/194\tNativeCollisionTwo.mpas\tHint: Unit \"NativeCollisionTwo.mpas\" has been recompiled\u044f\r\n1010\t3/138\tNativeScopeProbe.mpas\tHint: Unit \"NativeScopeProbe.mpas\" has been recompiled\u044f\r\n134\t0/0\tC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-variable-1-one\\NativeScopeProbe.mpas\tCompiled Successfully\u044f\r\n139\t0/0\t \tAll files Compiled in 0 ms\u044f\r\n355\t1\tNativeCollisionOne.mpas\tRedefinition of 'Collision [NativeCollisionOne.mpas] Collision' already defined in 'NativeCollisionTwo.mpas'\u044f\r\n453\t0\t\tUnsuccessful linking 'NativeScopeProbe.mppar'\u044f\r\n"
+    },
+    {
+      "case": "collision-variable-1-two",
+      "mode": "all-cli-project-all",
+      "uses": "uses NativeCollisionTwo;",
+      "unitOrder": [
+        "NativeCollisionTwo.mpas",
+        "NativeCollisionOne.mpas"
+      ],
+      "command": [
+        "C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\compiler\\mPARM.exe",
+        "-RA",
+        "-MSF",
+        "-DBG",
+        "-LHF",
+        "-BIN",
+        "-pSTM32F401CC",
+        "-fo16",
+        "-NC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-variable-1-two\\NativeScopeProbe.mppar",
+        "-SPC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\compiler\\Defs\\",
+        "-SPC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\compiler\\Uses\\ST M4\\",
+        "-SPC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-variable-1-two\\",
+        "__Lib_Math.emcl",
+        "__Lib_MathDouble.emcl",
+        "__Lib_Delays.emcl",
+        "__Lib_System_4XX.emcl",
+        "__Lib_GPIO_32F401x_Defs.emcl",
+        "__Lib_GPIO_32F4x1.emcl",
+        "__Lib_Conversions.emcl",
+        "NativeScopeProbe.mpas",
+        "NativeCollisionTwo.mpas",
+        "NativeCollisionOne.mpas"
+      ],
+      "sourceHashes": {
+        "build/native-project-scope/collision-variable-1-two/NativeScopeProbe.mpas": "ba275826535d33b2e149d0e94f2e90cc0c9127cad06fd56fd772b615a09e8774",
+        "build/native-project-scope/collision-variable-1-two/NativeCollisionTwo.mpas": "a2de0f8d6686c81bfc43b06f6f47a9df6852215db628bd3061b3e90ea16a7c63",
+        "build/native-project-scope/collision-variable-1-two/NativeCollisionOne.mpas": "ce4c856af1548bcae70678cd78ee54abbd9121f381c7ded6fcc5ee89162995ac",
+        "build/native-project-scope/collision-variable-1-two/NativeScopeProbe.mppar": "fefee55e85bbe90d35ac8d6c5bff800aeca2b4a0a7480efdda05e9d22c2e4427"
+      },
+      "logSha256": "926b628e94f8e71668adadb30a746abb81286270845476f96bf59a8f62a3fc46",
+      "compiled": false,
+      "diagnostic": "zeros (22) in order to match declared size (27)\u044f\r\n1017\t789/127\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (7) in order to match declared size (13)\u044f\r\n1017\t791/156\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (8) in order to match declared size (13)\u044f\r\n1017\t792/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t792/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (16) in order to match declared size (27)\u044f\r\n1017\t800/210\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (2) in order to match declared size (13)\u044f\r\n1017\t801/220\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (2) in order to match declared size (13)\u044f\r\n1017\t802/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t802/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (5) in order to match declared size (27)\u044f\r\n1017\t806/134\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (6) in order to match declared size (13)\u044f\r\n1017\t807/140\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (6) in order to match declared size (13)\u044f\r\n1017\t808/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t808/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (13) in order to match declared size (27)\u044f\r\n1017\t812/75\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (9) in order to match declared size (13)\u044f\r\n1017\t813/72\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (9) in order to match declared size (13)\u044f\r\n1017\t814/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (1) in order to match declared size (27)\u044f\r\n1017\t814/3\t__Lib_GPIO_32F401x_Defs.mpas\tWarning: Aggregate padded with zeros (19) in order to match declared size (27)\u044f\r\n1010\t825/6\t__Lib_GPIO_32F401x_Defs.mpas\tHint: Unit \"__Lib_GPIO_32F401x_Defs.mpas\" has been recompiled\u044f\r\n134\t0/0\tC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\compiler\\Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.mpas\tCompiled Successfully\u044f\r\n133\t0/0\tC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-variable-1-two\\NativeScopeProbe.mpas\tCompilation Started\u044f\r\n1015\t1/1\tNativeScopeProbe.mpas\tHint: Compiling unit \"C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-variable-1-two\\NativeScopeProbe.mpas\"\u044f\r\n1015\t1/1\tNativeCollisionTwo.mpas\tHint: Compiling unit \"C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-variable-1-two\\NativeCollisionTwo.mpas\"\u044f\r\n1010\t1/194\tNativeCollisionTwo.mpas\tHint: Unit \"NativeCollisionTwo.mpas\" has been recompiled\u044f\r\n1015\t1/1\tNativeCollisionOne.mpas\tHint: Compiling unit \"C:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-variable-1-two\\NativeCollisionOne.mpas\"\u044f\r\n1010\t1/194\tNativeCollisionOne.mpas\tHint: Unit \"NativeCollisionOne.mpas\" has been recompiled\u044f\r\n1010\t3/138\tNativeScopeProbe.mpas\tHint: Unit \"NativeScopeProbe.mpas\" has been recompiled\u044f\r\n134\t0/0\tC:\\Project\\2026-STM\\ArmPascal\\build\\native-project-scope\\collision-variable-1-two\\NativeScopeProbe.mpas\tCompiled Successfully\u044f\r\n139\t0/0\t \tAll files Compiled in 0 ms\u044f\r\n355\t1\tNativeCollisionOne.mpas\tRedefinition of 'Collision [NativeCollisionOne.mpas] Collision' already defined in 'NativeCollisionTwo.mpas'\u044f\r\n453\t0\t\tUnsuccessful linking 'NativeScopeProbe.mppar'\u044f\r\n"
     }
   ],
   "summary": {
-    "cases": 28,
-    "compiled": 10
+    "cases": 46,
+    "compiled": 16
   }
 }

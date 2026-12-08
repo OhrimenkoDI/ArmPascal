@@ -38,6 +38,20 @@ def scenarios():
         rows.append(dict(name='root-transitive-'+location,uses='uses NativeScopeWorker;',mode='main-cli-project-all',body='Results[0]:=ScopeF(7);Results[1]:=RunScope();',units=[('NativeScopeOne',ONE),('NativeScopeWorker',imported)]))
     for label,comment in [('brace','{ outer { ignored }'),('paren','(* outer (* ignored *)'),('mixed','{ outer (* ignored }')]:
         rows.append(dict(name='comment-'+label,uses='',mode='main-cli-project-main',comment=comment,body='Results[0]:=17;Results[1]:=29;',units=[]))
+    for kind in ('constant','type','variable'):
+        units=[]
+        for suffix,value,typ in [('One',17,'word'),('Two',29,'byte')]:
+            name='NativeCollision'+suffix
+            if kind=='constant':code=f'unit {name};const Collision={value};implementation end.'
+            elif kind=='type':code=f'unit {name};type Collision={typ};implementation end.'
+            else:code=f'unit {name};var Collision:word;procedure Init{suffix};function Read{suffix}:word;implementation procedure Init{suffix};begin Collision:={value};end;function Read{suffix}:word;begin result:=Collision;end;end.'
+            units.append((name,code))
+        body={'constant':'Results[0]:=Collision;Results[1]:=1;',
+              'type':'Results[0]:=SizeOf(Collision);Results[1]:=1;',
+              'variable':'InitOne();InitTwo();Results[0]:=Collision;Collision:=37;Results[1]:=ReadOne()*100+ReadTwo();'}[kind]
+        for reverse in (False,True):
+            for label,uses in [('none',''),('one','uses NativeCollisionOne;'),('two','uses NativeCollisionTwo;')]:
+                rows.append(dict(name=f'collision-{kind}-{int(reverse)}-{label}',uses=uses,mode='all-cli-project-all',body=body,units=units[::-1] if reverse else units))
     return rows
 
 def main():
