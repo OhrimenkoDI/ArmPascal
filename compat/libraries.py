@@ -117,11 +117,14 @@ def resolve_libraries(ids=(),target=None):
             result.append(RuntimeLibrary(name,'MikroNVICF401',ROOT/'libraries/stm32/MikroNVICF401.pas',frozenset(names),
                 'F401 valid external vector indices only; checked IVT-16, write-one ISER/ICER, DSB/ISB after disable; invalid/system/reserved values Halt(206) before NVIC access'))
             continue
-        names={'gpio_digital_input','gpio_digital_output','gpioa_base','gpiob_base','gpioc_base'}
+        names={'gpio_config','gpio_digital_input','gpio_digital_output','gpioa_base','gpiob_base','gpioc_base'}
+        names.update('_gpio_cfg_'+field for field in ('mode_input','mode_output','otype_pp','otype_od','pull_no','pull_up','pull_down',
+                                                     'speed_low','speed_medium','speed_fast','speed_high','speed_max',
+                                                     'speed_2mhz','speed_10mhz','speed_50mhz','speed_100mhz'))
         names.update('_gpio_pinmask_'+str(i) for i in range(16))
         names.update(('_gpio_pinmask_low','_gpio_pinmask_high','_gpio_pinmask_all'))
         result.append(RuntimeLibrary(name,'MikroGPIOF401',ROOT/'libraries/stm32/MikroGPIOF401.pas',frozenset(names),
-            'Uniform floating GPIO input/output; checked A/B/C base and 16-bit mask; explicit correction of native LOW/HIGH/ALL pull omission'))
+            'Checked F401 GPIO A/B/C input/output, explicit drive, speed and pull settings; uniform pulls for all masks'))
     return tuple(result)
 
 

@@ -90,8 +90,8 @@ end.
         report['uartRegression'] = uart_report
         with patch.object(serial, 'WORK', WORK/'project-attempt'):
             serial.project_attempt(report, extra_libraries=[*LIBS, 'timer-tick-f401', LIBRARY],
-                                   expected=(None, 262, 'Identifier not found "GPIO_Config"'))
-        assert 'uADXL345Soft.mpas(262,3)' in report['projectAttempt']['diagnostic']
+                                   expected=(None, 283, 'Argument cannot be assigned to'))
+        assert 'uADXL345Soft.mpas(283,9)' in report['projectAttempt']['diagnostic']
         report['status'] = 'passed'
     except Exception as exc:
         report.update(status='failed', failure=str(exc))
