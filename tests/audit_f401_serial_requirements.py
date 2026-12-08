@@ -33,13 +33,14 @@ def cmsis(text):
             fields[m[1]]=offset;offset+=4*int(m[2] or 1)
         if fields:structs[name]=fields
     def address(name):
-        m=re.fullmatch(r'DMA2_S([57])(CR|NDTR|PAR|M0AR|M1AR|FCR)',name)
-        if m:return value('DMA2_Stream'+m[1]+'_BASE')+structs['DMA_Stream_TypeDef'][m[2]]
+        m=re.fullmatch(r'(DMA[12])_S([0-7])(CR|NDTR|PAR|M0AR|M1AR|FCR)',name)
+        if m:return value(m[1]+'_Stream'+m[2]+'_BASE')+structs['DMA_Stream_TypeDef'][m[3]]
         family,field=name.split('_',1)
-        kind={'USART1':'USART','DMA2':'DMA','RCC':'RCC'}[family]
+        kind={'USART1':'USART','DMA1':'DMA','DMA2':'DMA','RCC':'RCC','TIM3':'TIM'}[family]
+        if kind=='TIM':field=field.removesuffix('_Output').removesuffix('_Input')
         return value(family+'_BASE')+structs[kind+'_TypeDef'][field]
     def bit(alias):
-        m=re.fullmatch(r'([A-Z]+)([012]?)_DMA2_S[57](CR|FCR)_bit',alias)
+        m=re.fullmatch(r'([A-Z]+)([012]?)_DMA[12]_S[0-7](CR|FCR)_bit',alias)
         if not m:raise ValueError(('Unknown named bit',alias))
         return value('DMA_Sx'+m[3]+'_'+m[1]+'_Pos')+int(m[2] or 0)
     return address,bit,value

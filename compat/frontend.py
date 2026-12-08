@@ -215,6 +215,8 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     string_edits.extend(lower_tim3_pins(sig, path, libraries))
     from .tim3_registers import lower_tim3_registers
     string_edits.extend(lower_tim3_registers(sig, path, libraries))
+    from .dma1_config import lower_dma1_config
+    string_edits.extend(lower_dma1_config(sig, path, libraries))
     string_edits.extend(irq_edits)
     from .nop import lower_nop
     string_edits.extend(lower_nop(sig,path,project_string_storage))

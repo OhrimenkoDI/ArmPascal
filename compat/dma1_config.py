@@ -1,0 +1,84 @@
+"""Translate the F401 DMA1 stream configuration used by TIM3."""
+
+LIBRARY = 'dma1-config-f401'
+STREAMS = (2, 4, 5, 7)
+CONTROL = {f'dma1_s{stream}cr': stream for stream in STREAMS}
+FIFO = {f'dma1_s{stream}fcr': stream for stream in STREAMS}
+PERIPHERAL = {f'dma1_s{stream}par': stream for stream in STREAMS}
+FIELD_OFFSETS = {'en': 0, 'htie': 3, 'dir0': 6, 'dir1': 7, 'circ': 8, 'minc': 10,
+                 'psize0': 11, 'psize1': 12, 'msize0': 13, 'msize1': 14,
+                 'chsel0': 25, 'chsel1': 26, 'chsel2': 27}
+BITS = {f'{name}_{register}_bit': (stream, bit) for register, stream in CONTROL.items()
+        for name, bit in FIELD_OFFSETS.items()}
+CLOCK = 'dma1en_bit'
+HELPERS = {'apcenabledma1clock', 'apczerodma1stream', 'apcstopdma1stream',
+           'apcwritedma1configbit', 'apcdma1setdirectmode', 'apcdma1bindtimer3peripheral', 'apcreaddma1streamenable'}
+OWNED = {CLOCK} | set(CONTROL) | set(FIFO) | set(PERIPHERAL) | set(BITS) | HELPERS
+END = {';', 'end', 'else', 'until'}
+
+
+def lower_dma1_config(tokens, path, libraries):
+    if LIBRARY not in libraries:
+        return []
+    from .frontend import CompatibilityError
+    from .tim3_registers import LIBRARY as TIMER_LIBRARY, PAR
+
+    keys = [token.text.lower() for token in tokens]
+    registers = {par: compare for compare, par in PAR.items()}
+    edits = []
+    for i, name in enumerate(keys):
+        if name not in OWNED:
+            continue
+
+        def fail(reason):
+            raise CompatibilityError(path, tokens[i], 'MP036', reason)
+
+        if name in HELPERS or (i and keys[i-1] in {'.', '^', '@'}):
+            fail('Expected a direct DMA1 configuration assignment')
+        operator = i+1
+        stream_enable = BITS[name][0] if name in BITS and BITS[name][1] == 0 else None
+        if name in CONTROL and keys[i+1:i+3] == ['.', 'en']:
+            operator += 2
+            stream_enable = CONTROL[name]
+        if stream_enable is not None and keys[operator:operator+1] != [':=']:
+            if keys[max(0, i-2):i] != ['while', '('] or keys[operator:operator+4] != ['=', '1', ')', 'do']:
+                fail('DMA1 stream EN reads support WHILE (EN = 1) DO')
+            edits.append((tokens[i].start, tokens[i].end, f'APCReadDMA1StreamEnable({stream_enable})'))
+            edits.extend((token.start, token.end, '') for token in tokens[i+1:operator])
+            continue
+        if keys[operator:operator+1] != [':=']:
+            fail('Expected a direct DMA1 configuration assignment')
+        if name in PERIPHERAL:
+            if name == 'dma1_s7par' and keys[i+2:i+5] == ['@', 'i2c1_dr', ';']:
+                # The separate I2C1 client still needs its own transfer policy.
+                continue
+            if (TIMER_LIBRARY not in libraries or keys[i+2:i+4] != ['@', registers[name]]
+                    or not END.intersection(keys[i+4:i+5])):
+                fail('DMA1 PAR requires the matching TIM3 CCR address and the TIM3 register library')
+            edits.extend([(tokens[i].start, tokens[i].end, f'APCDMA1BindTimer3Peripheral({PERIPHERAL[name]},'),
+                          (tokens[i+1].start, tokens[i+1].end, ''), (tokens[i+3].end, tokens[i+3].end, ')')])
+            continue
+
+        if keys[operator+1:operator+2] not in (['0'], ['1']) or not END.intersection(keys[operator+2:operator+3]):
+            fail('DMA1 configuration assignment requires the literal 0 or 1')
+        value = int(keys[operator+1])
+        if name == CLOCK:
+            if value != 1:
+                fail('Disabling a DMA1 clock requires a controller ownership policy')
+            replacement = 'APCEnableDMA1Clock()'
+        elif stream_enable is not None:
+            if value == 1:
+                # Keep the unresolved alias until the transfer validation can own it.
+                continue
+            replacement = f'APCStopDMA1Stream({stream_enable})'
+        elif name in CONTROL or name in FIFO:
+            if value != 0:
+                fail('Whole DMA1 configuration writes are supported only with zero')
+            replacement = (f'APCZeroDMA1Stream({CONTROL[name]})' if name in CONTROL else
+                           f'APCDMA1SetDirectMode({FIFO[name]})')
+        else:
+            stream, bit = BITS[name]
+            replacement = f'APCWriteDMA1ConfigBit({stream}, {bit}, {value})'
+        edits.append((tokens[i].start, tokens[i].end, replacement))
+        edits.extend((token.start, token.end, '') for token in tokens[i+1:operator+2])
+    return edits

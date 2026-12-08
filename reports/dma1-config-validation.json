@@ -1,0 +1,4536 @@
+{
+  "status": "passed",
+  "createdUtc": "2026-12-08T07:08:10.069079+00:00",
+  "hardwareAccessed": false,
+  "compilerSha256": "4591e5beb2bdbb278248ebd05bb259ba1a3b297c785a2662e34b9a9902897d3f",
+  "emulator": {
+    "upstreamRevision": "2bf1098e0defd95dd28553e78f853412e0507958",
+    "dllSha256": "b3e874ddf323d5d2caa4945f24909810fdcb881a4399685f2437455e2c222fee",
+    "architectures": [
+      "arm"
+    ],
+    "reason": "Unicorn #2309: memory hooks corrupt Thumb IT state in released 2.1.4",
+    "upstreamArmTests": "passed",
+    "upstreamArmTestCount": 33
+  },
+  "inputHashes": {
+    "build/dma1-config/inputs/DMA1ConfigProbe.mpas": "ca5ea8c10d5b4081c5d509ddebc46f593ade05ac7405c6be0c2f22a0818e2f47",
+    "legacy-snapshots/autonomy-20261206/GozStend/uTim3DMA401.mpas": "7ee60261665499ec895f0d067c43bdc1065f4edfd48b767d12770062e9d51380",
+    "tests/reference/f401-vector-sources.json": "9601dcf34e1aca88e32f778e4d9f6c32137a37e353da029e61a8f954eb1399c6",
+    "legacy-snapshots/autonomy-20261206/GozStend/F401.mppar": "d70025bd69f1e1d5770723952a337b45b4b9530a11a669be68568c9129f021eb",
+    "legacy-snapshots/autonomy-20261206/GozStend/F401.mpas": "992f5f29c8eba802b4eb1a320b168d8b980401cb63c76b92559e83b8e6a06f58",
+    "legacy-snapshots/autonomy-20261206/GozStend/Dev1585.mpas": "2054b5bf4c05695bb17280bca721226f16cbc47ce39bdfb3df2864cad4e4e1e6",
+    "legacy-snapshots/autonomy-20261206/GozStend/uTimer401.mpas": "306572d1057860456103da381e9f5bb2f24888306c863d6e16518fde865d9433",
+    "legacy-snapshots/autonomy-20261206/GozStend/uHX711.mpas": "12effd88b3f664492613873558e20b8fe7139a1e395dfb58aa84aad9c8cadc1c",
+    "legacy-snapshots/autonomy-20261206/GozStend/uADXL345401.mpas": "7166edf2d829c73deb238bb94ae5fc0f1295b9d2901b2e0af2df7b3160b3fe85",
+    "legacy-snapshots/autonomy-20261206/GozStend/uADXL345Soft.mpas": "ed2d6f475e0e6924c232f9aa69d3befca19818722ffc5dbbf83dfb471b3e5291",
+    "legacy-snapshots/autonomy-20261206/GozStend/uTim1Ext.mpas": "d85f4c1fbd11ee360c68416ca8510355b79e76c2006c7bfe4017d28579e42f93",
+    "build/systick-legacy/input/uTiming.mpas": "dc6fe340d04871068a839b4b0d10dcfe315d16a7fc0122685f36c721ef224464",
+    "legacy-snapshots/autonomy-20261206/GozStend/uUSART1DMA2p401.mpas": "b80e36fe675da1af550b0703bee967df3634028a0448fd1305d43a09bf34bf89"
+  },
+  "sourceHashes": {
+    "tests/run_dma1_config.py": "77bf2878b6b79d98e80da2e24def6ae44c1300072ad1a0411b65158930f3245b",
+    "tests/run_dma_config.py": "47b14051bde09919acfb62cb8953a2aed61fef72b0995b1e2bc31881901e98f7",
+    "tests/audit_f401_serial_requirements.py": "fb86e020cb2f38fd7ac6d0016bd322062cb0a3e241d511dae33a028b076a5063",
+    "tests/investigate_native_uart1.py": "32beb370b2ebdd6be339f50bce2493664b6ff99fcf36b82fd4632bb719680460",
+    "tests/run_serial_reads.py": "68eb92539cedceb5a07b4f04750244a8f243dd7be62a28d5281a0254c3aa445a",
+    "apc.py": "edf754419fcef8a50ee8ceca0f0a347ba1d8d9de38ba47c0661a1b081c991c9f",
+    "libraries/stm32/MikroDMA1ConfigF401.pas": "4f91bc83c96e2170af9e78f047b8e6ae2863f80678b10efc6b49204d9044ec36",
+    "compat/armbuild.py": "e81a1151b20644738394c9b9e365ecd57eb8ad2a523ed47584022e192ef0dc0f",
+    "compat/arrays.py": "ee2fd50443dc00d3a6da705d8477a0b4ec34cfbd026f77b782d28f67c25f441e",
+    "compat/ascii.py": "6d89080516a8e67adf01c2b221dd2b0570a74eb8f7306de47c2bc4138ebf1133",
+    "compat/byte_constants.py": "040d32563af73fad6108183c96140ef3faf31ffa61e919381b7f4bf646e0af07",
+    "compat/callbacks.py": "f5131cf49eca8b76a2ef0e7aad60d08e632b9851d08de5879b596c7dce5bf42c",
+    "compat/callback_project.py": "e89d765575f8767c64b4b0b5b7aff960d5dcfc02b9c1ae598a48c3960b6359be",
+    "compat/capacities.py": "714a2e35ec99c2ab6ad80cb868f88192c49628c8fdc26398898d555859057270",
+    "compat/characters.py": "894c70b72ce1c7bf106b30430ec60511d385905d1592e60e5dc68fc067f454c5",
+    "compat/chararrays.py": "be30204059495b6801654fd65d960ec3fe19d7db09a0c595772e0984771ceddc",
+    "compat/char_calls.py": "4bf106b38b8eae7c47cc5b639992ac60ec6362682360325b91e43f324b60f60e",
+    "compat/concat.py": "4289483366b0e67bba359bdea301c799dfc0dc3b38ef861901a734fe2090ef95",
+    "compat/const_pointers.py": "f9ddaa19effbfb12048e198e6d4b956682a1b7142e9f6b9f673aff2094dad988",
+    "compat/corpus.py": "f1c89987fac827f60da6bf6b23c07e01744be6a7b0b133df76e440fe0eff1746",
+    "compat/device_flags.py": "1fb0891b8abdea1219457281eef0b266011628042c96d40b01460f015ff6122e",
+    "compat/dma1_config.py": "3c473ae8bff854501130e55893247fdda8f369f9564f4a0b8a662b4720e7702e",
+    "compat/dma1_flags.py": "627e419ddba6a7caab7110fd421095874de3d06a75a66250146942831133fa08",
+    "compat/dma_buffers.py": "46b3fb9cb5368b9ed895cead66924327bbd7fca18661c37afec8cdeb7978803f",
+    "compat/dma_config.py": "3b2a205d99738a7325add506a25abdb77e8b747ac49a36f05c199244f159e82d",
+    "compat/fixes.py": "e9dcbedc9bd9b0a7853b963ae71e571a1e2fa2410e19bfcc092ee0240cb01b26",
+    "compat/frontend.py": "f4b4501d66672c605bed142db4ca9e9d46bae66632d375cdc71d77920fe747cf",
+    "compat/gpio.py": "911f59ff4099352b2a0caf5a91bf693f3cd600420e3e59ca7bbcffbf0b566a7a",
+    "compat/includes.py": "e2c711b9b273b71a24e177410259cb1a1a454a601a3619d09f5fbe67c421ddf8",
+    "compat/interrupts.py": "32d9f13eeca1aec1e04bbb28744d606eca57730558189b25851bab38e1f9cebb",
+    "compat/libraries.py": "64933bd6ff7b3e899199ced51c4a4ff2af9786eec53ed21c4ad6f18635af9144",
+    "compat/literals.py": "3e4ab4d8c2cc7b9290dbdd3eeff1ac802e5921f363074d33df00ebc1092608fd",
+    "compat/nop.py": "87f1e99768ca149a6df0352c007934f9d48b1b9fb0dd64d2f0ca59e91e48de0c",
+    "compat/packed.py": "caa6ebad7652b6f421968f0ae632513dc34cb10dea2eb5eda2e64cf438c47723",
+    "compat/pointers.py": "c3ac45d0b75b82add4e618ab9cd9f9b75fe4691da382e05ee3ed3f3754557dde",
+    "compat/preprocessor.py": "e3bb4ead241873566b696a3b1ceb215576fead11fe5b6512f29afe92fdbb38da",
+    "compat/project.py": "ac44085d396565d1418d75fa6c81feee71d05121fac1237922b3b0ad1b5137aa",
+    "compat/project_scope.py": "d6b1fdfe8ed1b663fb2f5e69204486546bdaea211f0866323159f7b74d2c4cc8",
+    "compat/ram_bits.py": "6844a37f49f37eff120ac0896b07ea17dff4b2000c8802f9d2352ed9a210fbb0",
+    "compat/ram_scopes.py": "c13b6aa1748d5f77e2b7b26419a60ab228983d5456f47cbfd6ec23bb8da86bb5",
+    "compat/records.py": "d987c11d556270ef7f3f9a4cf96e1759436d7b99c7056955997f16ddf6390b40",
+    "compat/record_constants.py": "8a4baa1a45d72bbe90698e6b80f1376e6a464c0aeeb0f4c1682b0d715cf7be63",
+    "compat/record_members.py": "67fb9ea97b598d64d1c214a71bfb0ee96f02849dc60fc9f8edf8fc40c6521a83",
+    "compat/rtl.py": "4afb3ead3c0a4682f83c1a2e8036f9b569e8313c76a838108c99bb9556f911c7",
+    "compat/sbits.py": "fac6462e9f25eadfffe10a5608c20b491b7b0d73e47e5a37ef306473916b4e2a",
+    "compat/sbit_bindings.py": "42f983c877fc8137ce4df73652d850745183e183a6c509f9aaa1e97cf9e9be5e",
+    "compat/scoped_aliases.py": "43ad07611720184d6c411844d09781f1534989d4fe380590990ad62e32f373b0",
+    "compat/serial_bits.py": "ce7b55c957e685634f3c120ca5ddd39d6580db6b94f62ec9e9aebc8a7e798a56",
+    "compat/serial_reads.py": "7254268982b859e0e9e2a82aa6199f7dd17bb2843f57cff5d6ed02a5b84351b6",
+    "compat/strings.py": "ac8d38b931eb6cbb4a98368bef3009030a1c93bf4e644a49e3e224ab06a48628",
+    "compat/string_project.py": "b282da231c43cf87930815fb017f38e367e1c9f04146e4267d5415556ebfee65",
+    "compat/systick.py": "c21a401a739edf5d373b9f50a7589f90594e39687202146887abdc350a8cb2c1",
+    "compat/targets.py": "1deaffac0d0f783c7e2dddf56e5712e5b02d32820483fb74191ca3e60ee70889",
+    "compat/tim3_pins.py": "c7707e6a89a99f2c2bef7a18e9b023b2b3238de09417ff9cf2c870949a60877d",
+    "compat/tim3_registers.py": "0912f520495317d5c5d8343e22000e13f72fb47f72e866a2f0ae220513ab9223",
+    "compat/timer_inputs.py": "b90111cf201b252eecd37434f639ddc12a80b02707773f6177aa1ba618acbd67",
+    "compat/with_scopes.py": "b52dfed9588bf7a96edde4591ca238e638d74316f4025a5157eef9dcd50fd5f8",
+    "compat/__init__.py": "a492ae3881504fdd28321c6c430ff8e7abbf47e0166e5af0d9228c7a025127ad"
+  },
+  "images": [
+    {
+      "target": "STM32F401CC",
+      "profile": "debug",
+      "imageSha256": "13c1630b65c5c570b251f8cbd92a810fe55f59ac4d12c3aba6c7e287a394ec89",
+      "disasmSha256": "20b7adcd18494b78bc6bc2f1cda0158b193d41b8ada3979a4ae37da2ee339de7",
+      "staticRamBytes": 148,
+      "flashBytes": 2789,
+      "checks": [
+        {
+          "case": "disabled",
+          "execution": {
+            "executedInstructions": 6516,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 145,
+              "write4": 1001,
+              "read4": 1217
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 236
+          }
+        },
+        {
+          "case": "draining",
+          "execution": {
+            "executedInstructions": 6600,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 145,
+              "write4": 1011,
+              "read4": 1234
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 236
+          }
+        },
+        {
+          "case": "timeout",
+          "halted": true
+        }
+      ]
+    },
+    {
+      "target": "STM32F401CC",
+      "profile": "release",
+      "imageSha256": "70ecd05e01b046b54500768648c89f4d263cb508492189b172cfafced931c36f",
+      "disasmSha256": "1d435fde63f080c2215724352c9bfa9799a1cd70192ef1818263c12c9870b08e",
+      "staticRamBytes": 148,
+      "flashBytes": 2033,
+      "checks": [
+        {
+          "case": "disabled",
+          "execution": {
+            "executedInstructions": 4802,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 145,
+              "write4": 513,
+              "read4": 512
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 36
+          }
+        },
+        {
+          "case": "draining",
+          "execution": {
+            "executedInstructions": 4854,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 145,
+              "write4": 514,
+              "read4": 513
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 36
+          }
+        },
+        {
+          "case": "timeout",
+          "halted": true
+        }
+      ]
+    },
+    {
+      "target": "STM32F401RC",
+      "profile": "debug",
+      "imageSha256": "13c1630b65c5c570b251f8cbd92a810fe55f59ac4d12c3aba6c7e287a394ec89",
+      "disasmSha256": "20b7adcd18494b78bc6bc2f1cda0158b193d41b8ada3979a4ae37da2ee339de7",
+      "staticRamBytes": 148,
+      "flashBytes": 2789,
+      "checks": [
+        {
+          "case": "disabled",
+          "execution": {
+            "executedInstructions": 6516,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 145,
+              "write4": 1001,
+              "read4": 1217
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 236
+          }
+        },
+        {
+          "case": "draining",
+          "execution": {
+            "executedInstructions": 6600,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 145,
+              "write4": 1011,
+              "read4": 1234
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 236
+          }
+        },
+        {
+          "case": "timeout",
+          "halted": true
+        }
+      ]
+    },
+    {
+      "target": "STM32F401RC",
+      "profile": "release",
+      "imageSha256": "70ecd05e01b046b54500768648c89f4d263cb508492189b172cfafced931c36f",
+      "disasmSha256": "1d435fde63f080c2215724352c9bfa9799a1cd70192ef1818263c12c9870b08e",
+      "staticRamBytes": 148,
+      "flashBytes": 2033,
+      "checks": [
+        {
+          "case": "disabled",
+          "execution": {
+            "executedInstructions": 4802,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 145,
+              "write4": 513,
+              "read4": 512
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 36
+          }
+        },
+        {
+          "case": "draining",
+          "execution": {
+            "executedInstructions": 4854,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 145,
+              "write4": 514,
+              "read4": 513
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 36
+          }
+        },
+        {
+          "case": "timeout",
+          "halted": true
+        }
+      ]
+    },
+    {
+      "target": "STM32F401RE",
+      "profile": "debug",
+      "imageSha256": "827ced4edeca276a9c3505178776ec7228837e984d497c9d6b3b3d1e8e9c0970",
+      "disasmSha256": "020436adf4f571ad30afc8bc7dfa3435dc4df288a673db01f7dabd50069830f8",
+      "staticRamBytes": 148,
+      "flashBytes": 2789,
+      "checks": [
+        {
+          "case": "disabled",
+          "execution": {
+            "executedInstructions": 6516,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 145,
+              "write4": 1001,
+              "read4": 1217
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 236
+          }
+        },
+        {
+          "case": "draining",
+          "execution": {
+            "executedInstructions": 6600,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 145,
+              "write4": 1011,
+              "read4": 1234
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 236
+          }
+        },
+        {
+          "case": "timeout",
+          "halted": true
+        }
+      ]
+    },
+    {
+      "target": "STM32F401RE",
+      "profile": "release",
+      "imageSha256": "1600fb054150e6a3e04484872a6ee9d03cf19607ee1b69495b5a3c639bd1bde1",
+      "disasmSha256": "122ae7d9b1c69ea2b0cf14e279da85c657707e8d9132070d2d20f866613909e2",
+      "staticRamBytes": 148,
+      "flashBytes": 2033,
+      "checks": [
+        {
+          "case": "disabled",
+          "execution": {
+            "executedInstructions": 4802,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 145,
+              "write4": 513,
+              "read4": 512
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 36
+          }
+        },
+        {
+          "case": "draining",
+          "execution": {
+            "executedInstructions": 4854,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 145,
+              "write4": 514,
+              "read4": 513
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 36
+          }
+        },
+        {
+          "case": "timeout",
+          "halted": true
+        }
+      ]
+    }
+  ],
+  "negative": [
+    {
+      "case": "clock-off",
+      "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\dma1-config\\negative\\clock-off.mpas(1,36) Error: MP036: Disabling a DMA1 clock requires a controller ownership policy"
+    },
+    {
+      "case": "full-cr",
+      "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\dma1-config\\negative\\full-cr.mpas(1,36) Error: MP036: Whole DMA1 configuration writes are supported only with zero"
+    },
+    {
+      "case": "fifo-config",
+      "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\dma1-config\\negative\\fifo-config.mpas(1,36) Error: MP036: Whole DMA1 configuration writes are supported only with zero"
+    },
+    {
+      "case": "wrong-peripheral",
+      "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\dma1-config\\negative\\wrong-peripheral.mpas(1,36) Error: MP036: DMA1 PAR requires the matching TIM3 CCR address and the TIM3 register library"
+    },
+    {
+      "case": "dynamic-bit",
+      "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\dma1-config\\negative\\dynamic-bit.mpas(1,36) Error: MP036: DMA1 configuration assignment requires the literal 0 or 1"
+    }
+  ],
+  "definitions": {
+    "STM32F401CC": {
+      "definitionsPath": "build\\gpio-layer-tests\\native-definitions\\compiler\\Defs\\STM32F401CC.mpas",
+      "definitionsSha256": "8e6de78dead27687ed5598ed65231939ac3d9ffb0cd38c46b7b65b7c0d234cea",
+      "headerSha256": "f0c3703e752098314383eded7b0ba23e83edfe779f9fa1da9d8aa3f185dc4fb0",
+      "headerUrl": "https://raw.githubusercontent.com/STMicroelectronics/cmsis-device-f4/8c79dcf2f1d866d139a5d66240083ae6194b6dd1/Include/stm32f401xc.h",
+      "wordBytes": 4,
+      "registers": {
+        "RCC_AHB1ENR": 1073887280,
+        "DMA1_S4CR": 1073897584,
+        "DMA1_S4PAR": 1073897592,
+        "DMA1_S4FCR": 1073897604,
+        "DMA1_S4M0AR": 1073897596,
+        "DMA1_S4NDTR": 1073897588,
+        "DMA1_S5CR": 1073897608,
+        "DMA1_S5PAR": 1073897616,
+        "DMA1_S5FCR": 1073897628,
+        "DMA1_S5M0AR": 1073897620,
+        "DMA1_S5NDTR": 1073897612,
+        "DMA1_S7CR": 1073897656,
+        "DMA1_S7PAR": 1073897664,
+        "DMA1_S7FCR": 1073897676,
+        "DMA1_S7M0AR": 1073897668,
+        "DMA1_S7NDTR": 1073897660,
+        "DMA1_S2CR": 1073897536,
+        "DMA1_S2PAR": 1073897544,
+        "DMA1_S2FCR": 1073897556,
+        "DMA1_S2M0AR": 1073897548,
+        "DMA1_S2NDTR": 1073897540,
+        "TIM3_CR1": 1073742848,
+        "TIM3_CR2": 1073742852,
+        "TIM3_CCMR1_Output": 1073742872,
+        "TIM3_CCMR2_Output": 1073742876,
+        "TIM3_EGR": 1073742868,
+        "TIM3_CCR1": 1073742900,
+        "TIM3_CCR2": 1073742904,
+        "TIM3_CCR3": 1073742908,
+        "TIM3_CCR4": 1073742912
+      },
+      "namedBits": {
+        "CHSEL0_DMA1_S2CR_bit": [
+          1073897536,
+          25
+        ],
+        "CHSEL0_DMA1_S4CR_bit": [
+          1073897584,
+          25
+        ],
+        "CHSEL0_DMA1_S5CR_bit": [
+          1073897608,
+          25
+        ],
+        "CHSEL0_DMA1_S7CR_bit": [
+          1073897656,
+          25
+        ],
+        "CHSEL1_DMA1_S2CR_bit": [
+          1073897536,
+          26
+        ],
+        "CHSEL1_DMA1_S4CR_bit": [
+          1073897584,
+          26
+        ],
+        "CHSEL1_DMA1_S5CR_bit": [
+          1073897608,
+          26
+        ],
+        "CHSEL1_DMA1_S7CR_bit": [
+          1073897656,
+          26
+        ],
+        "CHSEL2_DMA1_S2CR_bit": [
+          1073897536,
+          27
+        ],
+        "CHSEL2_DMA1_S4CR_bit": [
+          1073897584,
+          27
+        ],
+        "CHSEL2_DMA1_S5CR_bit": [
+          1073897608,
+          27
+        ],
+        "CHSEL2_DMA1_S7CR_bit": [
+          1073897656,
+          27
+        ],
+        "CIRC_DMA1_S2CR_bit": [
+          1073897536,
+          8
+        ],
+        "CIRC_DMA1_S4CR_bit": [
+          1073897584,
+          8
+        ],
+        "CIRC_DMA1_S5CR_bit": [
+          1073897608,
+          8
+        ],
+        "CIRC_DMA1_S7CR_bit": [
+          1073897656,
+          8
+        ],
+        "DIR0_DMA1_S2CR_bit": [
+          1073897536,
+          6
+        ],
+        "DIR0_DMA1_S4CR_bit": [
+          1073897584,
+          6
+        ],
+        "DIR0_DMA1_S5CR_bit": [
+          1073897608,
+          6
+        ],
+        "DIR0_DMA1_S7CR_bit": [
+          1073897656,
+          6
+        ],
+        "DIR1_DMA1_S2CR_bit": [
+          1073897536,
+          7
+        ],
+        "DIR1_DMA1_S4CR_bit": [
+          1073897584,
+          7
+        ],
+        "DIR1_DMA1_S5CR_bit": [
+          1073897608,
+          7
+        ],
+        "DIR1_DMA1_S7CR_bit": [
+          1073897656,
+          7
+        ],
+        "DMA1EN_bit": [
+          1073887280,
+          21
+        ],
+        "EN_DMA1_S2CR_bit": [
+          1073897536,
+          0
+        ],
+        "EN_DMA1_S4CR_bit": [
+          1073897584,
+          0
+        ],
+        "EN_DMA1_S5CR_bit": [
+          1073897608,
+          0
+        ],
+        "EN_DMA1_S7CR_bit": [
+          1073897656,
+          0
+        ],
+        "HTIE_DMA1_S4CR_bit": [
+          1073897584,
+          3
+        ],
+        "MINC_DMA1_S2CR_bit": [
+          1073897536,
+          10
+        ],
+        "MINC_DMA1_S4CR_bit": [
+          1073897584,
+          10
+        ],
+        "MINC_DMA1_S5CR_bit": [
+          1073897608,
+          10
+        ],
+        "MINC_DMA1_S7CR_bit": [
+          1073897656,
+          10
+        ],
+        "MSIZE0_DMA1_S2CR_bit": [
+          1073897536,
+          13
+        ],
+        "MSIZE0_DMA1_S4CR_bit": [
+          1073897584,
+          13
+        ],
+        "MSIZE0_DMA1_S5CR_bit": [
+          1073897608,
+          13
+        ],
+        "MSIZE0_DMA1_S7CR_bit": [
+          1073897656,
+          13
+        ],
+        "MSIZE1_DMA1_S2CR_bit": [
+          1073897536,
+          14
+        ],
+        "MSIZE1_DMA1_S4CR_bit": [
+          1073897584,
+          14
+        ],
+        "MSIZE1_DMA1_S5CR_bit": [
+          1073897608,
+          14
+        ],
+        "MSIZE1_DMA1_S7CR_bit": [
+          1073897656,
+          14
+        ],
+        "PSIZE0_DMA1_S2CR_bit": [
+          1073897536,
+          11
+        ],
+        "PSIZE0_DMA1_S4CR_bit": [
+          1073897584,
+          11
+        ],
+        "PSIZE0_DMA1_S5CR_bit": [
+          1073897608,
+          11
+        ],
+        "PSIZE0_DMA1_S7CR_bit": [
+          1073897656,
+          11
+        ],
+        "PSIZE1_DMA1_S2CR_bit": [
+          1073897536,
+          12
+        ],
+        "PSIZE1_DMA1_S4CR_bit": [
+          1073897584,
+          12
+        ],
+        "PSIZE1_DMA1_S5CR_bit": [
+          1073897608,
+          12
+        ],
+        "PSIZE1_DMA1_S7CR_bit": [
+          1073897656,
+          12
+        ]
+      }
+    },
+    "STM32F401RC": {
+      "definitionsPath": "build\\gpio-layer-tests\\native-definitions\\compiler\\Defs\\STM32F401RC.mpas",
+      "definitionsSha256": "9075a50a5bd0b2d299aa4b96852a507cf63fed5a9f90263f89c067f41467e9e5",
+      "headerSha256": "f0c3703e752098314383eded7b0ba23e83edfe779f9fa1da9d8aa3f185dc4fb0",
+      "headerUrl": "https://raw.githubusercontent.com/STMicroelectronics/cmsis-device-f4/8c79dcf2f1d866d139a5d66240083ae6194b6dd1/Include/stm32f401xc.h",
+      "wordBytes": 4,
+      "registers": {
+        "RCC_AHB1ENR": 1073887280,
+        "DMA1_S4CR": 1073897584,
+        "DMA1_S4PAR": 1073897592,
+        "DMA1_S4FCR": 1073897604,
+        "DMA1_S4M0AR": 1073897596,
+        "DMA1_S4NDTR": 1073897588,
+        "DMA1_S5CR": 1073897608,
+        "DMA1_S5PAR": 1073897616,
+        "DMA1_S5FCR": 1073897628,
+        "DMA1_S5M0AR": 1073897620,
+        "DMA1_S5NDTR": 1073897612,
+        "DMA1_S7CR": 1073897656,
+        "DMA1_S7PAR": 1073897664,
+        "DMA1_S7FCR": 1073897676,
+        "DMA1_S7M0AR": 1073897668,
+        "DMA1_S7NDTR": 1073897660,
+        "DMA1_S2CR": 1073897536,
+        "DMA1_S2PAR": 1073897544,
+        "DMA1_S2FCR": 1073897556,
+        "DMA1_S2M0AR": 1073897548,
+        "DMA1_S2NDTR": 1073897540,
+        "TIM3_CR1": 1073742848,
+        "TIM3_CR2": 1073742852,
+        "TIM3_CCMR1_Output": 1073742872,
+        "TIM3_CCMR2_Output": 1073742876,
+        "TIM3_EGR": 1073742868,
+        "TIM3_CCR1": 1073742900,
+        "TIM3_CCR2": 1073742904,
+        "TIM3_CCR3": 1073742908,
+        "TIM3_CCR4": 1073742912
+      },
+      "namedBits": {
+        "CHSEL0_DMA1_S2CR_bit": [
+          1073897536,
+          25
+        ],
+        "CHSEL0_DMA1_S4CR_bit": [
+          1073897584,
+          25
+        ],
+        "CHSEL0_DMA1_S5CR_bit": [
+          1073897608,
+          25
+        ],
+        "CHSEL0_DMA1_S7CR_bit": [
+          1073897656,
+          25
+        ],
+        "CHSEL1_DMA1_S2CR_bit": [
+          1073897536,
+          26
+        ],
+        "CHSEL1_DMA1_S4CR_bit": [
+          1073897584,
+          26
+        ],
+        "CHSEL1_DMA1_S5CR_bit": [
+          1073897608,
+          26
+        ],
+        "CHSEL1_DMA1_S7CR_bit": [
+          1073897656,
+          26
+        ],
+        "CHSEL2_DMA1_S2CR_bit": [
+          1073897536,
+          27
+        ],
+        "CHSEL2_DMA1_S4CR_bit": [
+          1073897584,
+          27
+        ],
+        "CHSEL2_DMA1_S5CR_bit": [
+          1073897608,
+          27
+        ],
+        "CHSEL2_DMA1_S7CR_bit": [
+          1073897656,
+          27
+        ],
+        "CIRC_DMA1_S2CR_bit": [
+          1073897536,
+          8
+        ],
+        "CIRC_DMA1_S4CR_bit": [
+          1073897584,
+          8
+        ],
+        "CIRC_DMA1_S5CR_bit": [
+          1073897608,
+          8
+        ],
+        "CIRC_DMA1_S7CR_bit": [
+          1073897656,
+          8
+        ],
+        "DIR0_DMA1_S2CR_bit": [
+          1073897536,
+          6
+        ],
+        "DIR0_DMA1_S4CR_bit": [
+          1073897584,
+          6
+        ],
+        "DIR0_DMA1_S5CR_bit": [
+          1073897608,
+          6
+        ],
+        "DIR0_DMA1_S7CR_bit": [
+          1073897656,
+          6
+        ],
+        "DIR1_DMA1_S2CR_bit": [
+          1073897536,
+          7
+        ],
+        "DIR1_DMA1_S4CR_bit": [
+          1073897584,
+          7
+        ],
+        "DIR1_DMA1_S5CR_bit": [
+          1073897608,
+          7
+        ],
+        "DIR1_DMA1_S7CR_bit": [
+          1073897656,
+          7
+        ],
+        "DMA1EN_bit": [
+          1073887280,
+          21
+        ],
+        "EN_DMA1_S2CR_bit": [
+          1073897536,
+          0
+        ],
+        "EN_DMA1_S4CR_bit": [
+          1073897584,
+          0
+        ],
+        "EN_DMA1_S5CR_bit": [
+          1073897608,
+          0
+        ],
+        "EN_DMA1_S7CR_bit": [
+          1073897656,
+          0
+        ],
+        "HTIE_DMA1_S4CR_bit": [
+          1073897584,
+          3
+        ],
+        "MINC_DMA1_S2CR_bit": [
+          1073897536,
+          10
+        ],
+        "MINC_DMA1_S4CR_bit": [
+          1073897584,
+          10
+        ],
+        "MINC_DMA1_S5CR_bit": [
+          1073897608,
+          10
+        ],
+        "MINC_DMA1_S7CR_bit": [
+          1073897656,
+          10
+        ],
+        "MSIZE0_DMA1_S2CR_bit": [
+          1073897536,
+          13
+        ],
+        "MSIZE0_DMA1_S4CR_bit": [
+          1073897584,
+          13
+        ],
+        "MSIZE0_DMA1_S5CR_bit": [
+          1073897608,
+          13
+        ],
+        "MSIZE0_DMA1_S7CR_bit": [
+          1073897656,
+          13
+        ],
+        "MSIZE1_DMA1_S2CR_bit": [
+          1073897536,
+          14
+        ],
+        "MSIZE1_DMA1_S4CR_bit": [
+          1073897584,
+          14
+        ],
+        "MSIZE1_DMA1_S5CR_bit": [
+          1073897608,
+          14
+        ],
+        "MSIZE1_DMA1_S7CR_bit": [
+          1073897656,
+          14
+        ],
+        "PSIZE0_DMA1_S2CR_bit": [
+          1073897536,
+          11
+        ],
+        "PSIZE0_DMA1_S4CR_bit": [
+          1073897584,
+          11
+        ],
+        "PSIZE0_DMA1_S5CR_bit": [
+          1073897608,
+          11
+        ],
+        "PSIZE0_DMA1_S7CR_bit": [
+          1073897656,
+          11
+        ],
+        "PSIZE1_DMA1_S2CR_bit": [
+          1073897536,
+          12
+        ],
+        "PSIZE1_DMA1_S4CR_bit": [
+          1073897584,
+          12
+        ],
+        "PSIZE1_DMA1_S5CR_bit": [
+          1073897608,
+          12
+        ],
+        "PSIZE1_DMA1_S7CR_bit": [
+          1073897656,
+          12
+        ]
+      }
+    },
+    "STM32F401RE": {
+      "definitionsPath": "build\\gpio-layer-tests\\native-definitions\\compiler\\Defs\\STM32F401RE.mpas",
+      "definitionsSha256": "b5a43c885fbd109a7377ec4013cf33b816018c4c5dbaf36042f9d6e31dcaf7d9",
+      "headerSha256": "43fcc46381c6da7bc94b691ba76370f9fe959189a9720dda5db57f93b1eb5bc4",
+      "headerUrl": "https://raw.githubusercontent.com/STMicroelectronics/cmsis-device-f4/8c79dcf2f1d866d139a5d66240083ae6194b6dd1/Include/stm32f401xe.h",
+      "wordBytes": 4,
+      "registers": {
+        "RCC_AHB1ENR": 1073887280,
+        "DMA1_S4CR": 1073897584,
+        "DMA1_S4PAR": 1073897592,
+        "DMA1_S4FCR": 1073897604,
+        "DMA1_S4M0AR": 1073897596,
+        "DMA1_S4NDTR": 1073897588,
+        "DMA1_S5CR": 1073897608,
+        "DMA1_S5PAR": 1073897616,
+        "DMA1_S5FCR": 1073897628,
+        "DMA1_S5M0AR": 1073897620,
+        "DMA1_S5NDTR": 1073897612,
+        "DMA1_S7CR": 1073897656,
+        "DMA1_S7PAR": 1073897664,
+        "DMA1_S7FCR": 1073897676,
+        "DMA1_S7M0AR": 1073897668,
+        "DMA1_S7NDTR": 1073897660,
+        "DMA1_S2CR": 1073897536,
+        "DMA1_S2PAR": 1073897544,
+        "DMA1_S2FCR": 1073897556,
+        "DMA1_S2M0AR": 1073897548,
+        "DMA1_S2NDTR": 1073897540,
+        "TIM3_CR1": 1073742848,
+        "TIM3_CR2": 1073742852,
+        "TIM3_CCMR1_Output": 1073742872,
+        "TIM3_CCMR2_Output": 1073742876,
+        "TIM3_EGR": 1073742868,
+        "TIM3_CCR1": 1073742900,
+        "TIM3_CCR2": 1073742904,
+        "TIM3_CCR3": 1073742908,
+        "TIM3_CCR4": 1073742912
+      },
+      "namedBits": {
+        "CHSEL0_DMA1_S2CR_bit": [
+          1073897536,
+          25
+        ],
+        "CHSEL0_DMA1_S4CR_bit": [
+          1073897584,
+          25
+        ],
+        "CHSEL0_DMA1_S5CR_bit": [
+          1073897608,
+          25
+        ],
+        "CHSEL0_DMA1_S7CR_bit": [
+          1073897656,
+          25
+        ],
+        "CHSEL1_DMA1_S2CR_bit": [
+          1073897536,
+          26
+        ],
+        "CHSEL1_DMA1_S4CR_bit": [
+          1073897584,
+          26
+        ],
+        "CHSEL1_DMA1_S5CR_bit": [
+          1073897608,
+          26
+        ],
+        "CHSEL1_DMA1_S7CR_bit": [
+          1073897656,
+          26
+        ],
+        "CHSEL2_DMA1_S2CR_bit": [
+          1073897536,
+          27
+        ],
+        "CHSEL2_DMA1_S4CR_bit": [
+          1073897584,
+          27
+        ],
+        "CHSEL2_DMA1_S5CR_bit": [
+          1073897608,
+          27
+        ],
+        "CHSEL2_DMA1_S7CR_bit": [
+          1073897656,
+          27
+        ],
+        "CIRC_DMA1_S2CR_bit": [
+          1073897536,
+          8
+        ],
+        "CIRC_DMA1_S4CR_bit": [
+          1073897584,
+          8
+        ],
+        "CIRC_DMA1_S5CR_bit": [
+          1073897608,
+          8
+        ],
+        "CIRC_DMA1_S7CR_bit": [
+          1073897656,
+          8
+        ],
+        "DIR0_DMA1_S2CR_bit": [
+          1073897536,
+          6
+        ],
+        "DIR0_DMA1_S4CR_bit": [
+          1073897584,
+          6
+        ],
+        "DIR0_DMA1_S5CR_bit": [
+          1073897608,
+          6
+        ],
+        "DIR0_DMA1_S7CR_bit": [
+          1073897656,
+          6
+        ],
+        "DIR1_DMA1_S2CR_bit": [
+          1073897536,
+          7
+        ],
+        "DIR1_DMA1_S4CR_bit": [
+          1073897584,
+          7
+        ],
+        "DIR1_DMA1_S5CR_bit": [
+          1073897608,
+          7
+        ],
+        "DIR1_DMA1_S7CR_bit": [
+          1073897656,
+          7
+        ],
+        "DMA1EN_bit": [
+          1073887280,
+          21
+        ],
+        "EN_DMA1_S2CR_bit": [
+          1073897536,
+          0
+        ],
+        "EN_DMA1_S4CR_bit": [
+          1073897584,
+          0
+        ],
+        "EN_DMA1_S5CR_bit": [
+          1073897608,
+          0
+        ],
+        "EN_DMA1_S7CR_bit": [
+          1073897656,
+          0
+        ],
+        "HTIE_DMA1_S4CR_bit": [
+          1073897584,
+          3
+        ],
+        "MINC_DMA1_S2CR_bit": [
+          1073897536,
+          10
+        ],
+        "MINC_DMA1_S4CR_bit": [
+          1073897584,
+          10
+        ],
+        "MINC_DMA1_S5CR_bit": [
+          1073897608,
+          10
+        ],
+        "MINC_DMA1_S7CR_bit": [
+          1073897656,
+          10
+        ],
+        "MSIZE0_DMA1_S2CR_bit": [
+          1073897536,
+          13
+        ],
+        "MSIZE0_DMA1_S4CR_bit": [
+          1073897584,
+          13
+        ],
+        "MSIZE0_DMA1_S5CR_bit": [
+          1073897608,
+          13
+        ],
+        "MSIZE0_DMA1_S7CR_bit": [
+          1073897656,
+          13
+        ],
+        "MSIZE1_DMA1_S2CR_bit": [
+          1073897536,
+          14
+        ],
+        "MSIZE1_DMA1_S4CR_bit": [
+          1073897584,
+          14
+        ],
+        "MSIZE1_DMA1_S5CR_bit": [
+          1073897608,
+          14
+        ],
+        "MSIZE1_DMA1_S7CR_bit": [
+          1073897656,
+          14
+        ],
+        "PSIZE0_DMA1_S2CR_bit": [
+          1073897536,
+          11
+        ],
+        "PSIZE0_DMA1_S4CR_bit": [
+          1073897584,
+          11
+        ],
+        "PSIZE0_DMA1_S5CR_bit": [
+          1073897608,
+          11
+        ],
+        "PSIZE0_DMA1_S7CR_bit": [
+          1073897656,
+          11
+        ],
+        "PSIZE1_DMA1_S2CR_bit": [
+          1073897536,
+          12
+        ],
+        "PSIZE1_DMA1_S4CR_bit": [
+          1073897584,
+          12
+        ],
+        "PSIZE1_DMA1_S5CR_bit": [
+          1073897608,
+          12
+        ],
+        "PSIZE1_DMA1_S7CR_bit": [
+          1073897656,
+          12
+        ]
+      }
+    }
+  },
+  "native": {
+    "compilerSha256": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+    "command": [
+      "C:\\Project\\2026-STM\\ArmPascal\\build\\dma1-config\\native\\compiler\\mPARM.exe",
+      "-RA",
+      "-MSF",
+      "-DBG",
+      "-LHF",
+      "-BIN",
+      "-pSTM32F401RC",
+      "-fo16",
+      "-NC:\\Project\\2026-STM\\ArmPascal\\build\\dma1-config\\native\\STM32F401RC\\mikroPascal\\DMA1ConfigProbe.mppar",
+      "-SPC:\\Project\\2026-STM\\ArmPascal\\build\\dma1-config\\native\\compiler\\Defs\\",
+      "-SPC:\\Project\\2026-STM\\ArmPascal\\build\\dma1-config\\native\\compiler\\Uses\\ST M4\\",
+      "-SPC:\\Project\\2026-STM\\ArmPascal\\build\\dma1-config\\native\\STM32F401RC\\mikroPascal\\",
+      "__Lib_Math.emcl",
+      "__Lib_MathDouble.emcl",
+      "__Lib_Delays.emcl",
+      "__Lib_System_4XX.emcl",
+      "__Lib_GPIO_32F401x_Defs.emcl",
+      "__Lib_GPIO_32F4x1.emcl",
+      "__Lib_Conversions.emcl",
+      "DMA1ConfigProbe.mpas"
+    ],
+    "disassembler": [
+      "C:\\ST\\STM32CubeIDE_2.1.0\\STM32CubeIDE\\plugins\\com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.win32_1.0.100.202602081740\\tools\\bin\\arm-none-eabi-objdump.exe",
+      "-D",
+      "-b",
+      "binary",
+      "-marm",
+      "-Mforce-thumb",
+      "C:\\Project\\2026-STM\\ArmPascal\\build\\dma1-config\\native\\STM32F401RC\\mikroPascal\\DMA1ConfigProbe.bin"
+    ],
+    "binSha256": "b22f6a081f1fbfed9155772b60006aa78f6dbdae752b8f82dfebf13adec51780",
+    "listingSha256": "c6f370aa215619cb4876cb715decc161559685ca33015051f4f2b05d9fd93057",
+    "disasmSha256": "656e2fd878dad2c85aec43d08070752209d209ea9731e9aa8746f70dae8e9f9f",
+    "trace": [
+      [
+        "write",
+        1111950932,
+        4,
+        1
+      ],
+      [
+        "write",
+        1073897584,
+        4,
+        0
+      ],
+      [
+        "write",
+        1073897608,
+        4,
+        0
+      ],
+      [
+        "write",
+        1073897656,
+        4,
+        0
+      ],
+      [
+        "write",
+        1073897536,
+        4,
+        0
+      ],
+      [
+        "write",
+        1112280684,
+        4,
+        1
+      ],
+      [
+        "write",
+        1112280680,
+        4,
+        0
+      ],
+      [
+        "write",
+        1112280676,
+        4,
+        1
+      ],
+      [
+        "write",
+        1112281452,
+        4,
+        1
+      ],
+      [
+        "write",
+        1112281448,
+        4,
+        0
+      ],
+      [
+        "write",
+        1112281444,
+        4,
+        1
+      ],
+      [
+        "write",
+        1112282988,
+        4,
+        1
+      ],
+      [
+        "write",
+        1112282984,
+        4,
+        0
+      ],
+      [
+        "write",
+        1112282980,
+        4,
+        1
+      ],
+      [
+        "write",
+        1112279148,
+        4,
+        1
+      ],
+      [
+        "write",
+        1112279144,
+        4,
+        0
+      ],
+      [
+        "write",
+        1112279140,
+        4,
+        1
+      ],
+      [
+        "write",
+        1073897592,
+        4,
+        1073742900
+      ],
+      [
+        "write",
+        1073897616,
+        4,
+        1073742904
+      ],
+      [
+        "write",
+        1073897664,
+        4,
+        1073742908
+      ],
+      [
+        "write",
+        1073897544,
+        4,
+        1073742912
+      ],
+      [
+        "write",
+        1112280616,
+        4,
+        1
+      ],
+      [
+        "write",
+        1112280608,
+        4,
+        1
+      ],
+      [
+        "write",
+        1112280604,
+        4,
+        0
+      ],
+      [
+        "write",
+        1112280600,
+        4,
+        1
+      ],
+      [
+        "write",
+        1112280632,
+        4,
+        0
+      ],
+      [
+        "write",
+        1112280628,
+        4,
+        1
+      ],
+      [
+        "write",
+        1112280624,
+        4,
+        0
+      ],
+      [
+        "write",
+        1112280620,
+        4,
+        1
+      ],
+      [
+        "write",
+        1112281384,
+        4,
+        1
+      ],
+      [
+        "write",
+        1112281376,
+        4,
+        1
+      ],
+      [
+        "write",
+        1112281372,
+        4,
+        0
+      ],
+      [
+        "write",
+        1112281368,
+        4,
+        1
+      ],
+      [
+        "write",
+        1112281400,
+        4,
+        0
+      ],
+      [
+        "write",
+        1112281396,
+        4,
+        1
+      ],
+      [
+        "write",
+        1112281392,
+        4,
+        0
+      ],
+      [
+        "write",
+        1112281388,
+        4,
+        1
+      ],
+      [
+        "write",
+        1112282920,
+        4,
+        1
+      ],
+      [
+        "write",
+        1112282912,
+        4,
+        1
+      ],
+      [
+        "write",
+        1112282908,
+        4,
+        0
+      ],
+      [
+        "write",
+        1112282904,
+        4,
+        1
+      ],
+      [
+        "write",
+        1112282936,
+        4,
+        0
+      ],
+      [
+        "write",
+        1112282932,
+        4,
+        1
+      ],
+      [
+        "write",
+        1112282928,
+        4,
+        0
+      ],
+      [
+        "write",
+        1112282924,
+        4,
+        1
+      ],
+      [
+        "write",
+        1112279080,
+        4,
+        1
+      ],
+      [
+        "write",
+        1112279072,
+        4,
+        1
+      ],
+      [
+        "write",
+        1112279068,
+        4,
+        0
+      ],
+      [
+        "write",
+        1112279064,
+        4,
+        1
+      ],
+      [
+        "write",
+        1112279096,
+        4,
+        0
+      ],
+      [
+        "write",
+        1112279092,
+        4,
+        1
+      ],
+      [
+        "write",
+        1112279088,
+        4,
+        0
+      ],
+      [
+        "write",
+        1112279084,
+        4,
+        1
+      ],
+      [
+        "write",
+        1073897604,
+        4,
+        0
+      ],
+      [
+        "write",
+        1073897628,
+        4,
+        0
+      ],
+      [
+        "write",
+        1073897676,
+        4,
+        0
+      ],
+      [
+        "write",
+        1073897556,
+        4,
+        0
+      ],
+      [
+        "write",
+        1112280588,
+        4,
+        1
+      ],
+      [
+        "read",
+        1112282880,
+        4,
+        0
+      ],
+      [
+        "write",
+        1112282880,
+        4,
+        0
+      ]
+    ]
+  },
+  "expectedTraces": {
+    "disabled": [
+      [
+        "write",
+        1111950932,
+        4,
+        1
+      ],
+      [
+        "dsb"
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196608
+      ],
+      [
+        "write",
+        1073897584,
+        4,
+        0
+      ],
+      [
+        "read",
+        1073897608,
+        4,
+        196608
+      ],
+      [
+        "write",
+        1073897608,
+        4,
+        0
+      ],
+      [
+        "read",
+        1073897656,
+        4,
+        196608
+      ],
+      [
+        "write",
+        1073897656,
+        4,
+        0
+      ],
+      [
+        "read",
+        1073897536,
+        4,
+        196608
+      ],
+      [
+        "write",
+        1073897536,
+        4,
+        0
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        0
+      ],
+      [
+        "write",
+        1112280684,
+        4,
+        1
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        134217728
+      ],
+      [
+        "write",
+        1112280680,
+        4,
+        0
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        134217728
+      ],
+      [
+        "write",
+        1112280676,
+        4,
+        1
+      ],
+      [
+        "read",
+        1073897608,
+        4,
+        0
+      ],
+      [
+        "write",
+        1112281452,
+        4,
+        1
+      ],
+      [
+        "read",
+        1073897608,
+        4,
+        134217728
+      ],
+      [
+        "write",
+        1112281448,
+        4,
+        0
+      ],
+      [
+        "read",
+        1073897608,
+        4,
+        134217728
+      ],
+      [
+        "write",
+        1112281444,
+        4,
+        1
+      ],
+      [
+        "read",
+        1073897656,
+        4,
+        0
+      ],
+      [
+        "write",
+        1112282988,
+        4,
+        1
+      ],
+      [
+        "read",
+        1073897656,
+        4,
+        134217728
+      ],
+      [
+        "write",
+        1112282984,
+        4,
+        0
+      ],
+      [
+        "read",
+        1073897656,
+        4,
+        134217728
+      ],
+      [
+        "write",
+        1112282980,
+        4,
+        1
+      ],
+      [
+        "read",
+        1073897536,
+        4,
+        0
+      ],
+      [
+        "write",
+        1112279148,
+        4,
+        1
+      ],
+      [
+        "read",
+        1073897536,
+        4,
+        134217728
+      ],
+      [
+        "write",
+        1112279144,
+        4,
+        0
+      ],
+      [
+        "read",
+        1073897536,
+        4,
+        134217728
+      ],
+      [
+        "write",
+        1112279140,
+        4,
+        1
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        167772160
+      ],
+      [
+        "write",
+        1073897592,
+        4,
+        1073742900
+      ],
+      [
+        "read",
+        1073897608,
+        4,
+        167772160
+      ],
+      [
+        "write",
+        1073897616,
+        4,
+        1073742904
+      ],
+      [
+        "read",
+        1073897656,
+        4,
+        167772160
+      ],
+      [
+        "write",
+        1073897664,
+        4,
+        1073742908
+      ],
+      [
+        "read",
+        1073897536,
+        4,
+        167772160
+      ],
+      [
+        "write",
+        1073897544,
+        4,
+        1073742912
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        167772160
+      ],
+      [
+        "write",
+        1112280616,
+        4,
+        1
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        167773184
+      ],
+      [
+        "write",
+        1112280608,
+        4,
+        1
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        167773440
+      ],
+      [
+        "write",
+        1112280604,
+        4,
+        0
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        167773440
+      ],
+      [
+        "write",
+        1112280600,
+        4,
+        1
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        167773504
+      ],
+      [
+        "write",
+        1112280632,
+        4,
+        0
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        167773504
+      ],
+      [
+        "write",
+        1112280628,
+        4,
+        1
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        167781696
+      ],
+      [
+        "write",
+        1112280624,
+        4,
+        0
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        167781696
+      ],
+      [
+        "write",
+        1112280620,
+        4,
+        1
+      ],
+      [
+        "read",
+        1073897608,
+        4,
+        167772160
+      ],
+      [
+        "write",
+        1112281384,
+        4,
+        1
+      ],
+      [
+        "read",
+        1073897608,
+        4,
+        167773184
+      ],
+      [
+        "write",
+        1112281376,
+        4,
+        1
+      ],
+      [
+        "read",
+        1073897608,
+        4,
+        167773440
+      ],
+      [
+        "write",
+        1112281372,
+        4,
+        0
+      ],
+      [
+        "read",
+        1073897608,
+        4,
+        167773440
+      ],
+      [
+        "write",
+        1112281368,
+        4,
+        1
+      ],
+      [
+        "read",
+        1073897608,
+        4,
+        167773504
+      ],
+      [
+        "write",
+        1112281400,
+        4,
+        0
+      ],
+      [
+        "read",
+        1073897608,
+        4,
+        167773504
+      ],
+      [
+        "write",
+        1112281396,
+        4,
+        1
+      ],
+      [
+        "read",
+        1073897608,
+        4,
+        167781696
+      ],
+      [
+        "write",
+        1112281392,
+        4,
+        0
+      ],
+      [
+        "read",
+        1073897608,
+        4,
+        167781696
+      ],
+      [
+        "write",
+        1112281388,
+        4,
+        1
+      ],
+      [
+        "read",
+        1073897656,
+        4,
+        167772160
+      ],
+      [
+        "write",
+        1112282920,
+        4,
+        1
+      ],
+      [
+        "read",
+        1073897656,
+        4,
+        167773184
+      ],
+      [
+        "write",
+        1112282912,
+        4,
+        1
+      ],
+      [
+        "read",
+        1073897656,
+        4,
+        167773440
+      ],
+      [
+        "write",
+        1112282908,
+        4,
+        0
+      ],
+      [
+        "read",
+        1073897656,
+        4,
+        167773440
+      ],
+      [
+        "write",
+        1112282904,
+        4,
+        1
+      ],
+      [
+        "read",
+        1073897656,
+        4,
+        167773504
+      ],
+      [
+        "write",
+        1112282936,
+        4,
+        0
+      ],
+      [
+        "read",
+        1073897656,
+        4,
+        167773504
+      ],
+      [
+        "write",
+        1112282932,
+        4,
+        1
+      ],
+      [
+        "read",
+        1073897656,
+        4,
+        167781696
+      ],
+      [
+        "write",
+        1112282928,
+        4,
+        0
+      ],
+      [
+        "read",
+        1073897656,
+        4,
+        167781696
+      ],
+      [
+        "write",
+        1112282924,
+        4,
+        1
+      ],
+      [
+        "read",
+        1073897536,
+        4,
+        167772160
+      ],
+      [
+        "write",
+        1112279080,
+        4,
+        1
+      ],
+      [
+        "read",
+        1073897536,
+        4,
+        167773184
+      ],
+      [
+        "write",
+        1112279072,
+        4,
+        1
+      ],
+      [
+        "read",
+        1073897536,
+        4,
+        167773440
+      ],
+      [
+        "write",
+        1112279068,
+        4,
+        0
+      ],
+      [
+        "read",
+        1073897536,
+        4,
+        167773440
+      ],
+      [
+        "write",
+        1112279064,
+        4,
+        1
+      ],
+      [
+        "read",
+        1073897536,
+        4,
+        167773504
+      ],
+      [
+        "write",
+        1112279096,
+        4,
+        0
+      ],
+      [
+        "read",
+        1073897536,
+        4,
+        167773504
+      ],
+      [
+        "write",
+        1112279092,
+        4,
+        1
+      ],
+      [
+        "read",
+        1073897536,
+        4,
+        167781696
+      ],
+      [
+        "write",
+        1112279088,
+        4,
+        0
+      ],
+      [
+        "read",
+        1073897536,
+        4,
+        167781696
+      ],
+      [
+        "write",
+        1112279084,
+        4,
+        1
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        167783744
+      ],
+      [
+        "write",
+        1073897604,
+        4,
+        0
+      ],
+      [
+        "read",
+        1073897608,
+        4,
+        167783744
+      ],
+      [
+        "write",
+        1073897628,
+        4,
+        0
+      ],
+      [
+        "read",
+        1073897656,
+        4,
+        167783744
+      ],
+      [
+        "write",
+        1073897676,
+        4,
+        0
+      ],
+      [
+        "read",
+        1073897536,
+        4,
+        167783744
+      ],
+      [
+        "write",
+        1073897556,
+        4,
+        0
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        167783744
+      ],
+      [
+        "write",
+        1112280588,
+        4,
+        1
+      ],
+      [
+        "read",
+        1073897656,
+        4,
+        167783744
+      ],
+      [
+        "read",
+        1073897656,
+        4,
+        167783744
+      ]
+    ],
+    "draining": [
+      [
+        "write",
+        1111950932,
+        4,
+        1
+      ],
+      [
+        "dsb"
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "write",
+        1112280576,
+        4,
+        0
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196608
+      ],
+      [
+        "write",
+        1073897584,
+        4,
+        0
+      ],
+      [
+        "read",
+        1073897608,
+        4,
+        196608
+      ],
+      [
+        "write",
+        1073897608,
+        4,
+        0
+      ],
+      [
+        "read",
+        1073897656,
+        4,
+        196608
+      ],
+      [
+        "write",
+        1073897656,
+        4,
+        0
+      ],
+      [
+        "read",
+        1073897536,
+        4,
+        196608
+      ],
+      [
+        "write",
+        1073897536,
+        4,
+        0
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        0
+      ],
+      [
+        "write",
+        1112280684,
+        4,
+        1
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        134217728
+      ],
+      [
+        "write",
+        1112280680,
+        4,
+        0
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        134217728
+      ],
+      [
+        "write",
+        1112280676,
+        4,
+        1
+      ],
+      [
+        "read",
+        1073897608,
+        4,
+        0
+      ],
+      [
+        "write",
+        1112281452,
+        4,
+        1
+      ],
+      [
+        "read",
+        1073897608,
+        4,
+        134217728
+      ],
+      [
+        "write",
+        1112281448,
+        4,
+        0
+      ],
+      [
+        "read",
+        1073897608,
+        4,
+        134217728
+      ],
+      [
+        "write",
+        1112281444,
+        4,
+        1
+      ],
+      [
+        "read",
+        1073897656,
+        4,
+        0
+      ],
+      [
+        "write",
+        1112282988,
+        4,
+        1
+      ],
+      [
+        "read",
+        1073897656,
+        4,
+        134217728
+      ],
+      [
+        "write",
+        1112282984,
+        4,
+        0
+      ],
+      [
+        "read",
+        1073897656,
+        4,
+        134217728
+      ],
+      [
+        "write",
+        1112282980,
+        4,
+        1
+      ],
+      [
+        "read",
+        1073897536,
+        4,
+        0
+      ],
+      [
+        "write",
+        1112279148,
+        4,
+        1
+      ],
+      [
+        "read",
+        1073897536,
+        4,
+        134217728
+      ],
+      [
+        "write",
+        1112279144,
+        4,
+        0
+      ],
+      [
+        "read",
+        1073897536,
+        4,
+        134217728
+      ],
+      [
+        "write",
+        1112279140,
+        4,
+        1
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        167772160
+      ],
+      [
+        "write",
+        1073897592,
+        4,
+        1073742900
+      ],
+      [
+        "read",
+        1073897608,
+        4,
+        167772160
+      ],
+      [
+        "write",
+        1073897616,
+        4,
+        1073742904
+      ],
+      [
+        "read",
+        1073897656,
+        4,
+        167772160
+      ],
+      [
+        "write",
+        1073897664,
+        4,
+        1073742908
+      ],
+      [
+        "read",
+        1073897536,
+        4,
+        167772160
+      ],
+      [
+        "write",
+        1073897544,
+        4,
+        1073742912
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        167772160
+      ],
+      [
+        "write",
+        1112280616,
+        4,
+        1
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        167773184
+      ],
+      [
+        "write",
+        1112280608,
+        4,
+        1
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        167773440
+      ],
+      [
+        "write",
+        1112280604,
+        4,
+        0
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        167773440
+      ],
+      [
+        "write",
+        1112280600,
+        4,
+        1
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        167773504
+      ],
+      [
+        "write",
+        1112280632,
+        4,
+        0
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        167773504
+      ],
+      [
+        "write",
+        1112280628,
+        4,
+        1
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        167781696
+      ],
+      [
+        "write",
+        1112280624,
+        4,
+        0
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        167781696
+      ],
+      [
+        "write",
+        1112280620,
+        4,
+        1
+      ],
+      [
+        "read",
+        1073897608,
+        4,
+        167772160
+      ],
+      [
+        "write",
+        1112281384,
+        4,
+        1
+      ],
+      [
+        "read",
+        1073897608,
+        4,
+        167773184
+      ],
+      [
+        "write",
+        1112281376,
+        4,
+        1
+      ],
+      [
+        "read",
+        1073897608,
+        4,
+        167773440
+      ],
+      [
+        "write",
+        1112281372,
+        4,
+        0
+      ],
+      [
+        "read",
+        1073897608,
+        4,
+        167773440
+      ],
+      [
+        "write",
+        1112281368,
+        4,
+        1
+      ],
+      [
+        "read",
+        1073897608,
+        4,
+        167773504
+      ],
+      [
+        "write",
+        1112281400,
+        4,
+        0
+      ],
+      [
+        "read",
+        1073897608,
+        4,
+        167773504
+      ],
+      [
+        "write",
+        1112281396,
+        4,
+        1
+      ],
+      [
+        "read",
+        1073897608,
+        4,
+        167781696
+      ],
+      [
+        "write",
+        1112281392,
+        4,
+        0
+      ],
+      [
+        "read",
+        1073897608,
+        4,
+        167781696
+      ],
+      [
+        "write",
+        1112281388,
+        4,
+        1
+      ],
+      [
+        "read",
+        1073897656,
+        4,
+        167772160
+      ],
+      [
+        "write",
+        1112282920,
+        4,
+        1
+      ],
+      [
+        "read",
+        1073897656,
+        4,
+        167773184
+      ],
+      [
+        "write",
+        1112282912,
+        4,
+        1
+      ],
+      [
+        "read",
+        1073897656,
+        4,
+        167773440
+      ],
+      [
+        "write",
+        1112282908,
+        4,
+        0
+      ],
+      [
+        "read",
+        1073897656,
+        4,
+        167773440
+      ],
+      [
+        "write",
+        1112282904,
+        4,
+        1
+      ],
+      [
+        "read",
+        1073897656,
+        4,
+        167773504
+      ],
+      [
+        "write",
+        1112282936,
+        4,
+        0
+      ],
+      [
+        "read",
+        1073897656,
+        4,
+        167773504
+      ],
+      [
+        "write",
+        1112282932,
+        4,
+        1
+      ],
+      [
+        "read",
+        1073897656,
+        4,
+        167781696
+      ],
+      [
+        "write",
+        1112282928,
+        4,
+        0
+      ],
+      [
+        "read",
+        1073897656,
+        4,
+        167781696
+      ],
+      [
+        "write",
+        1112282924,
+        4,
+        1
+      ],
+      [
+        "read",
+        1073897536,
+        4,
+        167772160
+      ],
+      [
+        "write",
+        1112279080,
+        4,
+        1
+      ],
+      [
+        "read",
+        1073897536,
+        4,
+        167773184
+      ],
+      [
+        "write",
+        1112279072,
+        4,
+        1
+      ],
+      [
+        "read",
+        1073897536,
+        4,
+        167773440
+      ],
+      [
+        "write",
+        1112279068,
+        4,
+        0
+      ],
+      [
+        "read",
+        1073897536,
+        4,
+        167773440
+      ],
+      [
+        "write",
+        1112279064,
+        4,
+        1
+      ],
+      [
+        "read",
+        1073897536,
+        4,
+        167773504
+      ],
+      [
+        "write",
+        1112279096,
+        4,
+        0
+      ],
+      [
+        "read",
+        1073897536,
+        4,
+        167773504
+      ],
+      [
+        "write",
+        1112279092,
+        4,
+        1
+      ],
+      [
+        "read",
+        1073897536,
+        4,
+        167781696
+      ],
+      [
+        "write",
+        1112279088,
+        4,
+        0
+      ],
+      [
+        "read",
+        1073897536,
+        4,
+        167781696
+      ],
+      [
+        "write",
+        1112279084,
+        4,
+        1
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        167783744
+      ],
+      [
+        "write",
+        1073897604,
+        4,
+        0
+      ],
+      [
+        "read",
+        1073897608,
+        4,
+        167783744
+      ],
+      [
+        "write",
+        1073897628,
+        4,
+        0
+      ],
+      [
+        "read",
+        1073897656,
+        4,
+        167783744
+      ],
+      [
+        "write",
+        1073897676,
+        4,
+        0
+      ],
+      [
+        "read",
+        1073897536,
+        4,
+        167783744
+      ],
+      [
+        "write",
+        1073897556,
+        4,
+        0
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        167783744
+      ],
+      [
+        "write",
+        1112280588,
+        4,
+        1
+      ],
+      [
+        "read",
+        1073897656,
+        4,
+        167783744
+      ],
+      [
+        "read",
+        1073897656,
+        4,
+        167783744
+      ]
+    ],
+    "timeout": [
+      [
+        "write",
+        1111950932,
+        4,
+        1
+      ],
+      [
+        "dsb"
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "write",
+        1112280576,
+        4,
+        0
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ],
+      [
+        "read",
+        1073897584,
+        4,
+        196609
+      ]
+    ]
+  },
+  "projectAttempt": {
+    "status": "rejected",
+    "target": "STM32F401RC",
+    "libraries": [
+      "gpio-f401",
+      "nvic-f401",
+      "systick-f401",
+      "serial-reads-f401",
+      "dma-config-f401",
+      "dma-buffers-f401",
+      "uart1-f401",
+      "timer-input-f401",
+      "dma1-flags-f401",
+      "tim3-pins-f401",
+      "tim3-registers-f401",
+      "dma1-config-f401"
+    ],
+    "reloadCorrection": {
+      "originalSha256": "36c49ad9f5ef4394c0c96d9346b078353d27e8e9f9c6c8da1078ab6e8d038e40",
+      "derivedSha256": "dc6fe340d04871068a839b4b0d10dcfe315d16a7fc0122685f36c721ef224464",
+      "line": 49,
+      "before": "STK_LOAD:=0xFFFFFFFF;",
+      "after": "STK_LOAD:=0x00FFFFFF;",
+      "scope": "Explicit derived-copy experiment after user acknowledged source error; assumes intended maximum 24-bit reload. Not an automatic compiler rewrite or confirmation of intended timer period."
+    },
+    "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(274,3) Error: Identifier not found \"DMA1_S4M0AR\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(275,3) Error: Identifier not found \"DMA1_S4NDTR\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(278,3) Error: Identifier not found \"DMA1_S5M0AR\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(279,3) Error: Identifier not found \"DMA1_S5NDTR\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(282,3) Error: Identifier not found \"DMA1_S7M0AR\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(283,3) Error: Identifier not found \"DMA1_S7NDTR\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(286,3) Error: Identifier not found \"DMA1_S2M0AR\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(287,3) Error: Identifier not found \"DMA1_S2NDTR\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(347,3) Error: Identifier not found \"EN_DMA1_S4CR_bit\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(348,3) Error: Identifier not found \"EN_DMA1_S5CR_bit\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(349,3) Error: Identifier not found \"EN_DMA1_S7CR_bit\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(350,3) Error: Identifier not found \"EN_DMA1_S2CR_bit\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(480,7) Error: Identifier not found \"EN_DMA1_S4CR_bit\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(481,7) Error: Identifier not found \"EN_DMA1_S5CR_bit\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(482,7) Error: Identifier not found \"EN_DMA1_S7CR_bit\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(483,7) Error: Identifier not found \"EN_DMA1_S2CR_bit\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(502,7) Error: Identifier not found \"EN_DMA1_S4CR_bit\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(503,7) Error: Identifier not found \"EN_DMA1_S5CR_bit\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(504,7) Error: Identifier not found \"EN_DMA1_S7CR_bit\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(505,7) Error: Identifier not found \"EN_DMA1_S2CR_bit\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(524,7) Error: Identifier not found \"EN_DMA1_S4CR_bit\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(525,7) Error: Identifier not found \"EN_DMA1_S5CR_bit\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(526,7) Error: Identifier not found \"EN_DMA1_S7CR_bit\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(527,7) Error: Identifier not found \"EN_DMA1_S2CR_bit\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(564,11) Error: function header \"SetPWMTimer\" doesn't match forward : var name changes W1 => varW1\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(570,10) Error: Identifier not found \"varW1\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(570,57) Error: Identifier not found \"varW1\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(571,10) Error: Identifier not found \"varW2\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(571,57) Error: Identifier not found \"varW2\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(572,10) Error: Identifier not found \"varW3\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(572,57) Error: Identifier not found \"varW3\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(573,10) Error: Identifier not found \"varW4\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(573,57) Error: Identifier not found \"varW4\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(576,10) Error: Identifier not found \"varW1\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(576,57) Error: Identifier not found \"varW1\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(577,10) Error: Identifier not found \"varW2\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(577,57) Error: Identifier not found \"varW2\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(578,10) Error: Identifier not found \"varW3\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(578,57) Error: Identifier not found \"varW3\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(579,10) Error: Identifier not found \"varW4\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(579,57) Error: Identifier not found \"varW4\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(582,10) Error: Identifier not found \"varW1\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(582,57) Error: Identifier not found \"varW1\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(583,10) Error: Identifier not found \"varW2\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(583,57) Error: Identifier not found \"varW2\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(584,10) Error: Identifier not found \"varW3\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(584,57) Error: Identifier not found \"varW3\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(585,10) Error: Identifier not found \"varW4\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(585,57) Error: Identifier not found \"varW4\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(588,10) Error: Identifier not found \"varW1\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uTim3DMA401.mpas(588,10) Fatal: There were 50 errors compiling module, stopping\nFatal: Compilation aborted\n",
+    "snapshotManifestSha256": "e46482f7bbc5394521fcb5d3cf82c42f49076326dc47794291ba2965086af99e"
+  }
+}
