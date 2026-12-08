@@ -160,7 +160,7 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     validate_library_names(sig,path,library_plan)
     from .strings import lower_strings
     for t in sig:
-        if t.kind == 'id' and t.text.lower() in ('mikrolonginttohex','mikrofloattostr','apcgpio','apcreadgpiobit','apcwritegpiobit','apcrambits','apcreadrambit','apcwriterambit','apcserialbits','apcreadserialbit','apcwriteserialbit','armserialbitsf401'):
+        if t.kind == 'id' and t.text.lower() in ('mikrolonginttohex','mikrofloattostr','mikrobyteslot','apcgpio','apcreadgpiobit','apcwritegpiobit','apcrambits','apcreadrambit','apcwriterambit','apcserialbits','apcreadserialbit','apcwriteserialbit','armserialbitsf401'):
             raise CompatibilityError(path, t, 'MP013', 'Identifier is reserved for generated compatibility support')
         if t.kind == 'id' and t.text.lower().startswith(('__apcstring','__apcconcat','__apcarray')):
             raise CompatibilityError(path, t, 'MP015', 'Identifier prefix is reserved for generated string support')
@@ -175,6 +175,9 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     ascii_edits, ascii_literals = byte_cast_literals(sig)
     string_edits.extend(ascii_edits)
     literal_starts.update(ascii_literals)
+    from .byte_extractors import lower_byte_destinations
+    byte_dest_edits, byte_destinations = lower_byte_destinations(sig, path)
+    string_edits.extend(byte_dest_edits)
     from .byte_constants import lower_byte_constants
     byte_edits,byte_literals=lower_byte_constants(sig,path,project_string_storage,char_constants=char_constants)
     string_edits.extend(byte_edits);literal_starts.update(byte_literals)
@@ -286,7 +289,7 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
         if t.kind == 'hex' and t.text[:2].lower() == '0x':
             if not any(start <= t.start and t.end <= end for start,end,_ in string_edits if start < end):
                 edits.append((t.start, t.end, '$' + t.text[2:]))
-        elif t.kind == 'id' and t.text.lower() in DIRECT_FUNCTIONS:
+        elif t.kind == 'id' and t.text.lower() in DIRECT_FUNCTIONS and t.start not in byte_destinations:
             edits.append((t.start, t.end, DIRECT_FUNCTIONS[t.text.lower()]))
     result, spans, old, size = [], [], 0, 0
     def append(text, start, end):

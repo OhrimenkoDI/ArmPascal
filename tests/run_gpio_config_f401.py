@@ -135,8 +135,8 @@ def main():
             report['negative'].append({'case': case, 'imageSha256': build['sha256'], 'haltedBeforeMmio': True})
         with patch.object(serial, 'WORK', WORK/'project-attempt'):
             serial.project_attempt(report, extra_libraries=[*LIBS, 'timer-tick-f401', 'delay-f401'],
-                                   expected=(None, 283, 'Argument cannot be assigned to'))
-        assert 'uADXL345Soft.mpas(283,9)' in report['projectAttempt']['diagnostic']
+                                   expected=(None, 417, 'Incompatible types'))
+        assert 'uADXL345Soft.mpas(417,40)' in report['projectAttempt']['diagnostic']
         report['status'] = 'passed'
     except Exception as exc:
         report.update(status='failed', failure=str(exc))

@@ -5,6 +5,16 @@ interface
 { Legacy memcpy is a procedure with a 16-bit count and forward byte copying. }
 procedure MikroMemcpy(Destination, Source: Pointer; Count: Word);
 
+{ VAR overloads require integer storage of the exact width. }
+function MikroByteSlot(var Value: Byte; Index: Byte): PByte; overload; inline;
+function MikroByteSlot(var Value: ShortInt; Index: Byte): PByte; overload; inline;
+function MikroByteSlot(var Value: Word; Index: Byte): PByte; overload; inline;
+function MikroByteSlot(var Value: SmallInt; Index: Byte): PByte; overload; inline;
+function MikroByteSlot(var Value: LongWord; Index: Byte): PByte; overload; inline;
+function MikroByteSlot(var Value: LongInt; Index: Byte): PByte; overload; inline;
+function MikroByteSlot(var Value: QWord; Index: Byte): PByte; overload; inline;
+function MikroByteSlot(var Value: Int64; Index: Byte): PByte; overload; inline;
+
 { Extract bytes from representation, never convert a float to an integer. }
 function MikroLo32(Value: LongWord): Byte; overload; inline;
 function MikroLo32(Value: LongInt): Byte; overload; inline;
@@ -32,6 +42,36 @@ function MikroHighest32(Value: Single): Byte; overload; inline;
 function MikroHighest32(Value: Double): Byte; overload; inline;
 
 implementation
+
+function CheckedByteSlot(Address: Pointer; Index, Width: Byte): PByte; inline;
+begin
+  if Index >= Width then Halt(220);
+  Result := PByte(Address)+Index;
+end;
+
+function MikroByteSlot(var Value: Byte; Index: Byte): PByte;
+begin Result := CheckedByteSlot(@Value, Index, SizeOf(Value)); end;
+
+function MikroByteSlot(var Value: ShortInt; Index: Byte): PByte;
+begin Result := CheckedByteSlot(@Value, Index, SizeOf(Value)); end;
+
+function MikroByteSlot(var Value: Word; Index: Byte): PByte;
+begin Result := CheckedByteSlot(@Value, Index, SizeOf(Value)); end;
+
+function MikroByteSlot(var Value: SmallInt; Index: Byte): PByte;
+begin Result := CheckedByteSlot(@Value, Index, SizeOf(Value)); end;
+
+function MikroByteSlot(var Value: LongWord; Index: Byte): PByte;
+begin Result := CheckedByteSlot(@Value, Index, SizeOf(Value)); end;
+
+function MikroByteSlot(var Value: LongInt; Index: Byte): PByte;
+begin Result := CheckedByteSlot(@Value, Index, SizeOf(Value)); end;
+
+function MikroByteSlot(var Value: QWord; Index: Byte): PByte;
+begin Result := CheckedByteSlot(@Value, Index, SizeOf(Value)); end;
+
+function MikroByteSlot(var Value: Int64; Index: Byte): PByte;
+begin Result := CheckedByteSlot(@Value, Index, SizeOf(Value)); end;
 
 procedure MikroMemcpy(Destination, Source: Pointer; Count: Word);
 var DestByte, SourceByte: PByte;
