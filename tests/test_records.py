@@ -157,5 +157,25 @@ class RecordStringTests(unittest.TestCase):
         with self.assertRaisesRegex(CompatibilityError,'unshadowed module variable'):
             translate(shadow)
 
+    def test_record_parameter_can_repeat_a_different_formal_name(self):
+        source=("unit U;type T=record Head:string[4];end;PWord=^word;"
+                "procedure SetHead(var Config:T);procedure ClearWord(Config:PWord);"
+                "implementation procedure SetHead(var Config:T);begin Config.Head:='AB';end;"
+                "procedure ClearWord(Config:PWord);begin Config^:=0;end;end.")
+        generated,_=translate(source)
+        self.assertIn("MikroStringAssignLiteral(Config.Head,'AB')",generated)
+        self.assertIn('begin Config^:=0;end;',generated)
+
+    def test_record_formals_require_disjoint_verified_bodies(self):
+        prefix='program P;type T=record Head:string[4];end;PWord=^word;'
+        for routines in (
+            'procedure F(var Config:T;Config:PWord);begin end;',
+            'procedure F(var Config:T);var Config:PWord;begin end;',
+            'procedure F(var Config:T);procedure G(Config:PWord);begin end;begin end;',
+            'procedure F(var Config:T);begin end;procedure G(Config:^word);begin end;',
+        ):
+            with self.subTest(routines=routines), self.assertRaisesRegex(CompatibilityError,'MP016.*different type'):
+                translate(prefix+routines+'begin end.')
+
 
 if __name__=='__main__':unittest.main()

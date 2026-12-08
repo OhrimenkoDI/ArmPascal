@@ -251,6 +251,38 @@ def plain_with_fields(tokens, keys, path, definitions, records, positions):
     return field_positions
 
 
+def split_record_formals(tokens, keys, path, bindings, names, fail):
+    """Keep differently typed direct parameters tied to their own routines."""
+    from .callback_project import Module
+    from .const_pointers import enum_declarations
+    from .ram_scopes import ScalarScopes
+
+    def unsupported(_index, _reason):
+        raise ValueError
+
+    def ambiguous(name):
+        fail(keys.index(name),'Record variable name also declares a different type')
+
+    module = Module(tokens, path)
+    type_names = {k:k for token,k in zip(tokens,keys) if token.kind=='id'}
+    try:
+        scopes = ScalarScopes(module, type_names, unsupported)
+    except ValueError:
+        ambiguous(min(names,key=keys.index))
+    enums = {keys[i] for i in enum_declarations(module)}
+    record_owners = {}
+    for name in sorted(names,key=keys.index):
+        candidates = scopes.names.get(name, ())
+        if (name in enums or len(candidates)<2 or len({b.scope for b in candidates})!=len(candidates)
+                or any(b.kind is None or b.storage not in ('var-parameter','value-parameter') for b in candidates)):
+            ambiguous(name)
+        record_owners[name] = {b.scope:scopes.bodies[b.scope][0] for b in candidates if b.kind==bindings[name]
+                               and b.storage=='var-parameter' and b.scope in scopes.bodies}
+        if not record_owners[name]:
+            ambiguous(name)
+    return scopes.owners, record_owners
+
+
 def prepare_records(tokens,path,aliases,external_records=(),char_aliases=(),*,constant_names=()):
     from .frontend import CompatibilityError,Token
     from .strings import declaration_names
@@ -295,13 +327,15 @@ def prepare_records(tokens,path,aliases,external_records=(),char_aliases=(),*,co
             name=keys[n]
             if name in bindings and bindings[name]!=kind: fail(n,'Record variable name has conflicting types across scopes')
             bindings[name]=kind
-    for name in bindings.keys() & other:
-        fail(keys.index(name),'Record variable name also declares a different type')
+    conflicting=bindings.keys() & other
+    owners,record_owners=split_record_formals(tokens,keys,path,bindings,conflicting,fail) if conflicting else ((),{})
     merged,accesses=[],{}
     i=0
     while i<len(tokens):
         root=keys[i]
         if tokens[i].start in ignored or root not in bindings or (i and keys[i-1] in ('.','^')):
+            merged.append(tokens[i]);i+=1;continue
+        if root in record_owners and i<=record_owners[root].get(owners[i],len(tokens)):
             merged.append(tokens[i]);i+=1;continue
         kind=bindings[root]
         j=i
