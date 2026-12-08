@@ -26,6 +26,7 @@ procedure APCStopDMA1StreamAt(Address: LongWord);
 function APCReadDMA1StreamEnable(Stream: LongWord): LongWord;
 procedure APCWriteDMA1ConfigBit(Stream, BitIndex, Value: LongWord);
 procedure APCWriteDMA1ConfigBits(Stream: LongWord; Steps: QWord);
+procedure APCWriteDMA1ConfigWords(Stream, LowSteps, HighSteps: LongWord);
 procedure APCDMA1SetDirectMode(Stream: LongWord);
 procedure APCDMA1BindTimer3Peripheral(Stream, Address: LongWord);
 
@@ -123,18 +124,21 @@ begin
 end;
 
 procedure APCWriteDMA1ConfigBits(Stream: LongWord; Steps: QWord);
-var LowSteps, HighSteps, AliasBase, Step, BitIndex: LongWord;
 begin
-  if Steps = 0 then Exit;
+  APCWriteDMA1ConfigWords(Stream, LongWord(Steps), LongWord(Steps shr 32));
+end;
+
+procedure APCWriteDMA1ConfigWords(Stream, LowSteps, HighSteps: LongWord);
+var AliasBase, Step, BitIndex: LongWord;
+begin
+  if (LowSteps or HighSteps) = 0 then Exit;
   CheckStreamIndex(Stream);
   AliasBase := Stream * APCDMA1AliasStride;
-  LowSteps := LongWord(Steps);
-  HighSteps := LongWord(Steps shr 32);
   { Each six-bit step holds a bit position and a value; consume in source order. }
   repeat
     Step := LowSteps and $3F;
     BitIndex := Step and $1F;
-    CheckConfigBit(BitIndex);
+    if ConfigWritableBits and (LongWord(1) shl BitIndex) = 0 then Halt(215);
     if APCDMA1Streams[Stream].CR and 1 <> 0 then Halt(215);
     APCDMA1BitAliases[AliasBase+BitIndex] := Step shr 5;
     LowSteps := (LowSteps shr 6) or (HighSteps shl 26);

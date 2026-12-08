@@ -30,7 +30,7 @@ ARGUMENTS = ((0, 300, 2000, 65535), (301, 1999, 2001, 2000), (1, 5, 374, 375))
 COMPARES = (0x40000434, 0x40000438, 0x4000043C, 0x40000440)
 
 
-def trace_timer(data, symbols):
+def trace_timer(data, symbols, *, init_statistics=None):
     stop = symbols['PASCALMAIN']
     cpu, _ = full.adxl.prepare_image(data, TARGET, flash_base=TARGET.flash_base, stop_before=stop)
     expected_sp = cpu.reg_read(UC_ARM_REG_SP)
@@ -38,6 +38,7 @@ def trace_timer(data, symbols):
     barriers = {address for name, address in symbols.items()
                 if name.endswith(('_$$_COMPLETECLOCKENABLE', '_$$_COMPLETEDMA1START'))}
     events = []
+    instructions = 0
 
     def read(address):
         return struct.unpack('<I', cpu.mem_read(address, 4))[0]
@@ -61,6 +62,8 @@ def trace_timer(data, symbols):
         events.append(('read' if access == UC_MEM_READ else 'write', address, buffers.get(value, value)))
 
     def instruction(uc, address, width, user):
+        nonlocal instructions
+        instructions += 1
         if address in barriers:
             assert bytes(cpu.mem_read(address, width)) == b'\xbf\xf3\x4f\x8f'
             events.append(('dsb',))
@@ -78,6 +81,8 @@ def trace_timer(data, symbols):
         assert cpu.reg_read(UC_ARM_REG_PC) == stop and cpu.reg_read(UC_ARM_REG_SP) == expected_sp, name
 
     call('TIM3DMAINIT')
+    if init_statistics is not None:
+        init_statistics['instructions'] = instructions
     assert all(cpu.mem_read(address, 150) == bytes(150) for address in buffers)
     assert read(0x40000400) & 1 and all(read(address) == 0 for address in COMPARES)
     init_trace = events.copy()
@@ -146,12 +151,43 @@ def compare_images(baseline, project, *, extra_fixes=()):
     return results
 
 
+
+def compare_prebuilt(before, after):
+    profiles = []
+    for profile in ('release', 'debug'):
+        traces = []
+        metadata = []
+        for directory in (before, after):
+            image = directory / profile / 'MyProject.bin'
+            build = json.loads((image.parent / 'build-result.json').read_bytes())
+            assert sha(image) == build['sha256']
+            init = {}
+            traces.append(trace_timer(image.read_bytes(), full.symbols_at(image.with_suffix('.symbols.txt')),
+                                      init_statistics=init))
+            metadata.append({'binSha256': build['sha256'], 'disasmSha256': sha(image.with_suffix('.disasm.txt')),
+                             'flashBytes': build['flashBytes'], 'staticRamBytes': build['staticRamBytes'],
+                             'initInstructions': init['instructions']})
+        assert traces[0] == traces[1], profile
+        trace_hash = hashlib.sha256(json.dumps(traces[1], separators=(',', ':')).encode()).hexdigest()
+        profiles.append({'profile': profile, 'before': metadata[0], 'after': metadata[1],
+                         'traceSha256': trace_hash})
+        print(profile, metadata[0]['initInstructions'], metadata[1]['initInstructions'], flush=True)
+    return {'status': 'passed', 'hardwareAccessed': False, 'profiles': profiles}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     oracle = json.loads((ROOT/'reports/goz-f401-native-debug.json').read_bytes())
     parser.add_argument('--baseline', type=Path, default=BASELINE)
     parser.add_argument('--project', type=Path, default=ROOT/oracle['runPath']/'inputs/F401.mppar')
+    parser.add_argument('--compare-built', type=Path, nargs=2, metavar=('BEFORE', 'AFTER'))
+    parser.add_argument('--comparison-report', type=Path)
     args = parser.parse_args()
+    if args.compare_built:
+        result = compare_prebuilt(*args.compare_built)
+        if args.comparison_report:
+            args.comparison_report.write_text(json.dumps(result, indent=2)+'\n', encoding='utf-8')
+        return
     direct = {'images': [], 'negative': []}
     register_source = registers.build_input()
     registers.native_check(direct, registers.build_input(native_source=True))

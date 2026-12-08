@@ -16,7 +16,8 @@ CLOCK = 'dma1en_bit'
 HELPERS = {'apcenabledma1clock', 'apczerodma1stream', 'apcstopdma1stream',
            'apcstopdma1streamat', 'apcdma1streams', 'tdma1streamregisters',
            'apcdma1bitaliases', 'apcdma1aliasstride',
-           'apcwritedma1configbit', 'apcwritedma1configbits', 'apcdma1setdirectmode',
+           'apcwritedma1configbit', 'apcwritedma1configbits', 'apcwritedma1configwords',
+           'apcdma1setdirectmode',
            'apcdma1bindtimer3peripheral', 'apcreaddma1streamenable'}
 OWNED = {CLOCK} | set(CONTROL) | set(FIFO) | set(PERIPHERAL) | set(BITS) | HELPERS
 END = {';', 'end', 'else', 'until'}
@@ -109,11 +110,13 @@ def lower_dma1_config(tokens, path, libraries):
             run = config_run(keys, i)
             if run is not None:
                 batch_end, steps = run
-                code = f'APCWriteDMA1ConfigBits({stream}, ${steps:X})'
+                low, high = steps & 0xFFFFFFFF, steps >> 32
+                code = f'APCWriteDMA1ConfigWords({stream}, ${low:X}, ${high:X})'
                 edits.append((tokens[i].start, tokens[i].end, code))
                 edits.extend((token.start, token.end, '') for token in tokens[i+1:batch_end-1])
                 continue
-            replacement = f'APCWriteDMA1ConfigBit({stream}, {bit}, {value})'
+            step = bit | (value << 5)
+            replacement = f'APCWriteDMA1ConfigWords({stream}, ${step:X}, 0)'
         edits.append((tokens[i].start, tokens[i].end, replacement))
         edits.extend((token.start, token.end, '') for token in tokens[i+1:operator+2])
     return edits

@@ -191,7 +191,8 @@ def negative(report):
     for name, body in [('clock-off', 'DMA1EN_bit:=0;'), ('full-cr', 'DMA1_S4CR:=1;'), ('fifo-config', 'DMA1_S4FCR:=1;'),
                        ('wrong-peripheral', 'DMA1_S4PAR:=@USART1_DR;'), ('dynamic-bit', 'HTIE_DMA1_S4CR_bit:=X;'),
                        ('direct-stream-storage', 'APCDMA1Streams[4].NDTR:=1;'),
-                       ('direct-alias-storage', 'APCDMA1BitAliases[0]:=1;')]:
+                       ('direct-alias-storage', 'APCDMA1BitAliases[0]:=1;'),
+                       ('direct-configuration-words', 'APCWriteDMA1ConfigWords(4,8,0);')]:
         path = config.write(WORK/'negative'/f'{name}.mpas', f'program Negative;var X:DWord;begin {body} end.\n')
         try:
             apc.build(path, [], WORK/'negative-out'/name, 'debug', target='STM32F401RC', libraries=LIBRARIES)

@@ -1,0 +1,155 @@
+{
+  "status": "passed",
+  "hardwareAccessed": false,
+  "profiles": [
+    {
+      "profile": "release",
+      "before": {
+        "binSha256": "d6f2331611dd2b5c4a5b1e75f0ea869241f40d65fdab4e03cb4e407629775742",
+        "disasmSha256": "b3cce1580c531b51ad75041651f392bc5017997dad663d0f715d8845ea66e7ca",
+        "flashBytes": 19133,
+        "staticRamBytes": 6328,
+        "initInstructions": 5879
+      },
+      "after": {
+        "binSha256": "72eecf48f1ba1a11b9d67c114a09891beb183b7b40ec95fa7db493f16f01b894",
+        "disasmSha256": "58186d803ea03ebe05131f527db8d4dd4256d694d6245646f295518103a40438",
+        "flashBytes": 19053,
+        "staticRamBytes": 6328,
+        "initInstructions": 5605
+      },
+      "traceSha256": "589b2d3a81e156365428478da991945d52c1f5fff80a1905ae0c1b462549d950",
+      "packedHelper": {
+        "instructionBytes": 140,
+        "calls": [
+          "SYSTEM_$$_HALT$LONGINT",
+          "SYSTEM_$$_HALT$LONGINT",
+          "SYSTEM_$$_HALT$LONGINT"
+        ]
+      }
+    },
+    {
+      "profile": "debug",
+      "before": {
+        "binSha256": "709b292ae294b0b7a3601b8d5c51f6e31b06fd279ac73d859eab2d1f83ef43a3",
+        "disasmSha256": "50d657ca9f28bab004d0951fe423562b434776283cab597c6aed2c07f0b468f6",
+        "flashBytes": 27961,
+        "staticRamBytes": 6328,
+        "initInstructions": 10182
+      },
+      "after": {
+        "binSha256": "e3a4788a90ec2a028da714e8b9bb247bdf8b758ad0be49bba648984c95c8afa7",
+        "disasmSha256": "6a9a1240cbd72388bdd885fd92dba4d75017372095ec78a24f02fa6f38c9b5c3",
+        "flashBytes": 27809,
+        "staticRamBytes": 6328,
+        "initInstructions": 9817
+      },
+      "traceSha256": "589b2d3a81e156365428478da991945d52c1f5fff80a1905ae0c1b462549d950",
+      "packedHelper": {
+        "instructionBytes": 272,
+        "calls": [
+          "SYSTEM_$$_HALT$LONGINT",
+          "SYSTEM_$$_HALT$LONGINT",
+          "SYSTEM_$$_HALT$LONGINT"
+        ]
+      }
+    }
+  ],
+  "configuration": {
+    "nativeBinSha256": "b22f6a081f1fbfed9155772b60006aa78f6dbdae752b8f82dfebf13adec51780",
+    "images": [
+      {
+        "target": "STM32F401CC",
+        "profile": "debug",
+        "imageSha256": "d3602adecb48ce34388ffb336421d298becb15652321f74b150e0a9dca2d1fa2",
+        "disasmSha256": "83b572f66827dd0b52ca21348c16d19d2693ad22981f758966796f729af77081",
+        "cases": 4
+      },
+      {
+        "target": "STM32F401CC",
+        "profile": "release",
+        "imageSha256": "c20458f27a467fbd0d5088ede07aad4703572647cceef6d7d604f5800d2bad61",
+        "disasmSha256": "df97c0e39ae3d1197bce9a6d2c965143cd85b1d05c7451fb94218bab3384bd98",
+        "cases": 4
+      },
+      {
+        "target": "STM32F401RC",
+        "profile": "debug",
+        "imageSha256": "d3602adecb48ce34388ffb336421d298becb15652321f74b150e0a9dca2d1fa2",
+        "disasmSha256": "83b572f66827dd0b52ca21348c16d19d2693ad22981f758966796f729af77081",
+        "cases": 4
+      },
+      {
+        "target": "STM32F401RC",
+        "profile": "release",
+        "imageSha256": "c20458f27a467fbd0d5088ede07aad4703572647cceef6d7d604f5800d2bad61",
+        "disasmSha256": "df97c0e39ae3d1197bce9a6d2c965143cd85b1d05c7451fb94218bab3384bd98",
+        "cases": 4
+      },
+      {
+        "target": "STM32F401RE",
+        "profile": "debug",
+        "imageSha256": "6645c21b8bfc5a1d8eb17d037952eff3ef6d98acb98eb96ac1c03db28bf4c701",
+        "disasmSha256": "eb51bc7dde0338a36c60e0ea67820f492e3338e06e1c9c1f0214809e9fa54776",
+        "cases": 4
+      },
+      {
+        "target": "STM32F401RE",
+        "profile": "release",
+        "imageSha256": "0bcd8db6ee459c06d49cda5944169ca8517ebe14de0c0a5d07fca0aa8fd9fe2a",
+        "disasmSha256": "963843c73b4b48d7740cc37783d2abe5b85be9d31601a8d7b0d650cd3b33d932",
+        "cases": 4
+      }
+    ],
+    "frontendRejections": 8
+  },
+  "start": {
+    "nativeBinSha256": "accc0a9704c36cda9d6b0ef77aea80dcb36d544d53028a9202fb63a240f1c583",
+    "images": [
+      {
+        "target": "STM32F401CC",
+        "profile": "debug",
+        "imageSha256": "dceaf87ddc5704949de32aae5809133b5166582adc987924bce9448855091174",
+        "disasmSha256": "c9d733ad10c383b73b5f506c4c5a6481adef6f5cbe9572aac07c5797539bbbf3",
+        "cases": 12
+      },
+      {
+        "target": "STM32F401CC",
+        "profile": "release",
+        "imageSha256": "83fbc4bd0b7614afd946a6479cd68176c0d1a2cc45c8772732da8a5a73c1054d",
+        "disasmSha256": "3329f5b8b58f358c0896230b5b47a9cb1aa161d587774622c92971150d20313e",
+        "cases": 12
+      },
+      {
+        "target": "STM32F401RC",
+        "profile": "debug",
+        "imageSha256": "dceaf87ddc5704949de32aae5809133b5166582adc987924bce9448855091174",
+        "disasmSha256": "c9d733ad10c383b73b5f506c4c5a6481adef6f5cbe9572aac07c5797539bbbf3",
+        "cases": 12
+      },
+      {
+        "target": "STM32F401RC",
+        "profile": "release",
+        "imageSha256": "83fbc4bd0b7614afd946a6479cd68176c0d1a2cc45c8772732da8a5a73c1054d",
+        "disasmSha256": "3329f5b8b58f358c0896230b5b47a9cb1aa161d587774622c92971150d20313e",
+        "cases": 12
+      },
+      {
+        "target": "STM32F401RE",
+        "profile": "debug",
+        "imageSha256": "7a5d0eb97caf450f9f99de475c30d4f81627b4999a3906227e4bc40e0fdbc6f6",
+        "disasmSha256": "a781b35b14bce6a33a8de638df8d379e971e06ea5f698c78100ab2eade6e8e01",
+        "cases": 12
+      },
+      {
+        "target": "STM32F401RE",
+        "profile": "release",
+        "imageSha256": "5186e8cecc23262e1c09ec74857de8df93333d9957bba392e15fde7c9a766c15",
+        "disasmSha256": "e753ec189a56d2cadddde861b3c22ebc1d5f408cfb9b744203892da6e4971213",
+        "cases": 12
+      }
+    ],
+    "frontendRejections": 5
+  },
+  "baselineReportSha256": "26a66e4722589946b057206f6dd1c1d4de450cac828898f065dd655179ed3c9f"
+}
