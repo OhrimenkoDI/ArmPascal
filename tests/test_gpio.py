@@ -1,4 +1,5 @@
 import unittest
+from compat.frontend import CompatibilityError, translate
 from compat.gpio import gpio_profile,render_gpio_unit
 
 
@@ -44,6 +45,13 @@ class GPIOTests(unittest.TestCase):
             ('GPIOA_ODR',-1,True),('GPIOA_ODR',True,False),('GPIOA_ODR','2',False)]:
             with self.subTest(name=name,bit=bit),self.assertRaises(ValueError):p.resolve(name,bit,write=write)
         with self.assertRaises(ValueError):gpio_profile('STM32F103')
+
+    def test_f103_cannot_use_another_devices_gpio_map(self):
+        with self.assertRaisesRegex(ValueError, 'GPIO001.*STM32F103RB'):
+            render_gpio_unit('STM32F103RB')
+        source = 'program P;var Led:sbit at GPIOA_ODR.2;begin Led:=1;end.'
+        with self.assertRaisesRegex(CompatibilityError, 'MP022.*GPIO001.*STM32F103RB'):
+            translate(source, target='STM32F103RB')
 
     def test_generator_is_target_specific_ascii_crlf(self):
         m4=render_gpio_unit('STM32F401RC');m7=render_gpio_unit('STM32F767ZI')

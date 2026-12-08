@@ -35,6 +35,8 @@ class GPIOProfile:
 
 def gpio_profile(target):
     target=get_target(target)
+    if target.name == 'STM32F103RB':
+        raise ValueError(f'GPIO001: GPIO bit bindings are not supported for {target.name}')
     if target.name=='STM32G030F6':base=0x50000000
     elif target.name=='STM32H743VI':base=0x58020000
     else:base=0x40020000
