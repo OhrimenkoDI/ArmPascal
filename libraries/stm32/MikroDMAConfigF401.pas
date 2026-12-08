@@ -12,6 +12,7 @@ procedure APCZeroDMA2DisabledStream(Stream: LongWord);
 function APCReadDMA2StreamEnable(Stream: LongWord): LongWord;
 procedure APCRequestDMA2StreamDisable(Stream: LongWord);
 procedure APCWriteDMA2StreamConfigBit(Stream, BitIndex, Value: LongWord);
+procedure APCWriteDMA2StreamConfigBits(Steps, More: LongWord);
 procedure APCSetDMA2StreamDirectMode(Stream: LongWord);
 procedure APCBindDMA2USART1Peripheral(Stream: LongWord);
 
@@ -85,6 +86,22 @@ begin
     Halt(208);
   end;
   WriteBit(DisabledControlAddress(Stream), BitIndex, Value);
+end;
+
+procedure APCWriteDMA2StreamConfigBits(Steps, More: LongWord);
+var Step: LongWord;
+begin
+  { Each byte encodes the register bit, value, and stream selector.
+    Consume writes in source order. The single-bit helper checks EN each time. }
+  repeat
+    while Steps <> 0 do begin
+      Step := Steps and $FF;
+      APCWriteDMA2StreamConfigBit(5 + ((Step shr 5) and 2), Step and 31, (Step shr 5) and 1);
+      Steps := Steps shr 8;
+    end;
+    Steps := More;
+    More := 0;
+  until Steps = 0;
 end;
 
 procedure APCSetDMA2StreamDirectMode(Stream: LongWord);

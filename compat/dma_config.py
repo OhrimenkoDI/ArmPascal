@@ -13,9 +13,34 @@ BITS = {f'{name}_{register}_bit': (stream, bit, int(name not in ZERO_ONLY))
 BITS.update({'circ_dma2_s5cr_bit': (5, 8, 1), **{f'dmdis_dma2_s{s}fcr_bit': (s, 2, 0) for s in (5, 7)}})
 HELPERS = {'APCEnableDMA2Clock', 'APCZeroDMA2DisabledStream', 'APCReadDMA2StreamEnable',
            'APCRequestDMA2StreamDisable', 'APCWriteDMA2StreamConfigBit', 'APCSetDMA2StreamDirectMode',
-           'APCBindDMA2USART1Peripheral'}
+           'APCBindDMA2USART1Peripheral', 'APCWriteDMA2StreamConfigBits'}
 REGISTERS = set(STREAMS) | set(PERIPHERAL_ADDRESSES) | BUFFER_ADDRESSES | {'rcc_ahb1enr'}
 OWNED = REGISTERS | set(BITS) | {'usart1_dr'} | {name.lower() for name in HELPERS}
+
+
+def config_run(keys, start):
+    """Pack up to eight adjacent, independently executed CR bit writes."""
+    if start == 0 or keys[start-1] not in {'begin', ';'}:
+        return None
+    position = start
+    packed = 0
+    for shift in range(0, 64, 8):
+        statement = keys[position:position+4]
+        if len(statement) != 4:
+            break
+        name, operator, value, end = statement
+        binding = BITS.get(name)
+        if binding is None or binding[1] in (0, 2) or operator != ':=' or end != ';':
+            break
+        stream, bit, maximum = binding
+        if value not in {'0', '1'} or int(value) > maximum:
+            break
+        step = bit | (int(value) << 5) | (int(stream == 7) << 6)
+        packed |= step << shift
+        position += 4
+    if position-start < 12:
+        return None
+    return position, packed & 0xFFFFFFFF, packed >> 32
 
 
 def lower_dma_config(tokens, path, libraries, buffer_starts=()):
@@ -26,8 +51,9 @@ def lower_dma_config(tokens, path, libraries, buffer_starts=()):
     keys = [t.text.lower() for t in tokens]
     edits = []
     address_starts = set()
+    batch_end = 0
     for i, key in enumerate(keys):
-        if (key not in REGISTERS and key not in BITS) or tokens[i].start in buffer_starts:
+        if i < batch_end or (key not in REGISTERS and key not in BITS) or tokens[i].start in buffer_starts:
             continue
 
         def fail(reason):
@@ -79,6 +105,13 @@ def lower_dma_config(tokens, path, libraries, buffer_starts=()):
             elif bit == 2:
                 call = f'APCSetDMA2StreamDirectMode({stream})'
             else:
+                run = config_run(keys, i)
+                if run is not None:
+                    batch_end, first, second = run
+                    call = f'APCWriteDMA2StreamConfigBits(${first:X}, ${second:X})'
+                    edits.append((tokens[i].start, tokens[i].end, call))
+                    edits.extend((token.start, token.end, '') for token in tokens[i+1:batch_end-1])
+                    continue
                 call = f'APCWriteDMA2StreamConfigBit({stream}, {bit}, {value})'
         edits.append((tokens[i].start, tokens[operator+1].end, call))
     return edits, address_starts
