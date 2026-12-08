@@ -97,3 +97,24 @@ class SourceFixTests(unittest.TestCase):
         move_start=source.index('Procedure Move(Src')
         self.assertEqual(repaired[0][fill_start:move_start],source[fill_start:move_start])
         self.assertIn('if Size=0 then Exit;',repaired[0])
+
+    @unittest.skipUnless(WINDOW_HAL.is_file(),'GOZ-Window snapshot is not installed')
+    def test_fillchar_fix_is_pinned_and_composes_with_other_hal_fixes(self):
+        source=read_source(WINDOW_HAL)[0]
+        fixes=['goz-window-hal-byte-access','goz-window-move']
+        earlier,_,_=prepare_fixed_sources([WINDOW_HAL],[source],fixes)
+        repaired,remaining,applied=prepare_fixed_sources([WINDOW_HAL],[source],fixes+['goz-window-fillchar'])
+        self.assertFalse(remaining)
+        self.assertEqual(len(repaired[0]),len(source))
+        self.assertEqual(repaired[0].count('  asm'),source.count('  asm')-12)
+        self.assertEqual(applied[-1]['id'],'goz-window-fillchar')
+        before=source.index('Procedure FillChar (')
+        after=source.index('Procedure Move(Src')
+        self.assertEqual(repaired[0][:before],earlier[0][:before])
+        self.assertEqual(repaired[0][after:],earlier[0][after:])
+        self.assertIn('if Size=0 then Exit;',repaired[0][before:after])
+        with tempfile.TemporaryDirectory() as temp:
+            changed=Path(temp)/WINDOW_HAL.name
+            changed.write_bytes(WINDOW_HAL.read_bytes()+b' ')
+            with self.assertRaisesRegex(ValueError,'FIX001.*goz-window-fillchar'):
+                plan_fixes([changed],[read_source(changed)[0]],['goz-window-fillchar'])

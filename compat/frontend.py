@@ -182,6 +182,10 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     ascii_edits, ascii_literals = byte_cast_literals(sig)
     string_edits.extend(ascii_edits)
     literal_starts.update(ascii_literals)
+    from .fill_char import lower_fill_char
+    fill_edits, fill_literals = lower_fill_char(sig, path, project_string_storage)
+    string_edits.extend(fill_edits)
+    literal_starts.update(fill_literals)
     from .byte_extractors import lower_byte_destinations
     byte_dest_edits, byte_destinations = lower_byte_destinations(sig, path)
     string_edits.extend(byte_dest_edits)

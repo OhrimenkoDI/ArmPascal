@@ -1,0 +1,91 @@
+{
+  "target": "STM32F767ZI",
+  "nativeImageSha256": "8c86c51621dd6968481dc88dccd0e72e3882e563095d056e3862dded187e7570",
+  "sourceFix": {
+    "id": "goz-window-fillchar",
+    "version": 1,
+    "source": "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GOZ-Window\\Ethernet\\HAL_STM32F7xx.mpas",
+    "sha256": "73e9c2a117cfaf74a231ecead46694e882e5f136546b45c03eea8a463d013588",
+    "stage": "before-preprocess",
+    "behavior": "Return at zero length and preserve forward word and byte fills for positive lengths"
+  },
+  "hardwareTested": false,
+  "emulator": {
+    "upstreamRevision": "2bf1098e0defd95dd28553e78f853412e0507958",
+    "dllSha256": "b3e874ddf323d5d2caa4945f24909810fdcb881a4399685f2437455e2c222fee",
+    "architectures": [
+      "arm"
+    ],
+    "reason": "Unicorn #2309: memory hooks corrupt Thumb IT state in released 2.1.4",
+    "upstreamArmTests": "passed",
+    "upstreamArmTestCount": 33
+  },
+  "nativePositiveObservations": 1072,
+  "nativeZero": {
+    "returned": false,
+    "byteWrites": 20,
+    "executedInstructions": 64
+  },
+  "profiles": {
+    "debug": {
+      "binSha256": "7c9d393b35749e7a55a75d7f90355e54f7c86520532e547f05f97112a2046e2f",
+      "entry": "0x08000418",
+      "positiveObservations": 1072,
+      "zero": {
+        "returned": true,
+        "writes": 0,
+        "executedInstructions": 13
+      },
+      "callerValues": [
+        2812782503,
+        2812782503,
+        0,
+        0
+      ],
+      "instructionSamples": {
+        "15": {
+          "nativeInstructions": 52,
+          "armInstructions": 225
+        },
+        "16": {
+          "nativeInstructions": 15,
+          "armInstructions": 53
+        },
+        "1524": {
+          "nativeInstructions": 591,
+          "armInstructions": 2171
+        }
+      }
+    },
+    "release": {
+      "binSha256": "41c37315dbdf7643852943605ad7d04bda1a88969829eaa022b37aadad940e49",
+      "entry": "0x08000364",
+      "positiveObservations": 1072,
+      "zero": {
+        "returned": true,
+        "writes": 0,
+        "executedInstructions": 4
+      },
+      "callerValues": [
+        2812782503,
+        2812782503,
+        0,
+        0
+      ],
+      "instructionSamples": {
+        "15": {
+          "nativeInstructions": 52,
+          "armInstructions": 73
+        },
+        "16": {
+          "nativeInstructions": 15,
+          "armInstructions": 20
+        },
+        "1524": {
+          "nativeInstructions": 591,
+          "armInstructions": 694
+        }
+      }
+    }
+  }
+}

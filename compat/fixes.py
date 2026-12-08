@@ -32,6 +32,7 @@ GOZ_TELEMETRY_SHA256 = '2054b5bf4c05695bb17280bca721226f16cbc47ce39bdfb3df2864ca
 GOZ_WINDOW_ETH_SHA256 = 'b970e9371e4f1deddb83876e46bde060b4b0d2a5f7d24b90792e5426cd456047'
 GOZ_WINDOW_HAL_SHA256 = '73e9c2a117cfaf74a231ecead46694e882e5f136546b45c03eea8a463d013588'
 GOZ_WINDOW_MOVE_HEADER = 'Procedure Move(Src,Tgt : ^Byte; Size : DWord );'
+GOZ_WINDOW_FILLCHAR_HEADER = 'Procedure FillChar (Src : ^Byte; Size : DWord; Value : Byte);'
 ETH_ADDRESS_SOURCES = (
     GOZ_WINDOW_ETH_SHA256,
     'f37cd0620c5116b9c074e2ac5cdefab4b89cc34d750b395d2c9c7df2091a7ab5',  # Aero15t
@@ -43,7 +44,8 @@ FIX_NAMES = ('crc32-bounds','crc16-word-count','goz-systick-reload','goz-adxl-ha
              'goz-uart-startup','goz-real32','goz-share-pwm-cases','goz-pack-telemetry','goz-share-mode-reply',
              'goz-share-greeting','goz-clear-tim3-buffers','goz-direct-command-bytes',
              'goz-share-timer-mode-setup','goz-share-pwm-scales','goz-window-ether-addresses',
-             'ether-address-copies','goz-window-move','goz-window-hal-byte-access','servo-flash-addresses')
+             'ether-address-copies','goz-window-move','goz-window-hal-byte-access','goz-window-fillchar',
+             'servo-flash-addresses')
 
 
 def fixed_width_edit(source, start, end, lines=()):
@@ -492,6 +494,34 @@ def goz_window_move_edits(source):
     return [fit_fixed_width_edit(source,start,stop,lines)]
 
 
+def goz_window_fillchar_edits(source):
+    routine = source.index(GOZ_WINDOW_FILLCHAR_HEADER)
+    start = source.index(' begin',routine)
+    asm_end = source.index('  end;',start)+len('  end;')
+    stop = source.index(' end;',asm_end)+len(' end;')
+    lines = (
+        'var Groups,Pattern:DWord;',
+        'begin',
+        'if Size=0 then Exit;',
+        'Groups:=Size shr 4;',
+        'Size:=Size and 15;',
+        'Pattern:=DWord(Value)*$01010101;',
+        'if Groups<>0 then repeat',
+        'System.PLongWord(Src)^:=Pattern;',
+        'System.PLongWord(Src+4)^:=Pattern;',
+        'System.PLongWord(Src+8)^:=Pattern;',
+        'System.PLongWord(Src+12)^:=Pattern;',
+        'Inc(Src,16); Dec(Groups);',
+        'until Groups=0;',
+        'if Size<>0 then repeat',
+        'Src^:=Value;',
+        'Inc(Src); Dec(Size);',
+        'until Size=0;',
+        'end;',
+    )
+    return [fit_fixed_width_edit(source,start,stop,lines)]
+
+
 def goz_window_hal_byte_access_edits(source):
     """Preserve the native access widths and explicit network byte order."""
     # The inlined System.SwapEndian can evaluate its argument twice. Stage
@@ -759,6 +789,8 @@ def plan_fixes(inputs, source_texts, requested):
          'Return at zero length and preserve forward word and byte copies for positive lengths'),
         ('goz-window-hal-byte-access',goz_window_hal_byte_access_edits,
          'Keep the native byte, halfword and word accesses and explicit big-endian conversions'),
+        ('goz-window-fillchar',goz_window_fillchar_edits,
+         'Return at zero length and preserve forward word and byte fills for positive lengths'),
     )
     selected_hal_fixes=[item for item in hal_fixes if item[0] in requested]
     if selected_hal_fixes:
