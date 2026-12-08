@@ -110,10 +110,11 @@ begin {body} Results[0]:=15; Results[1]:=$600D0099; while true do; end.
         report['delayRangeRejections'].append({'value': value, 'imageSha256': build['sha256']})
 
 
-def project_builds(report):
+def project_builds(report, *, work=None, libraries=LIBRARIES, startup_check=check_startup):
+    work = WORK if work is None else work
     project = SNAPSHOT/'F401.mppar'
     cfg = serial.read_project(project)
-    with patch.object(serial, 'WORK', WORK/'derivation'):
+    with patch.object(serial, 'WORK', work/'derivation'):
         original, derived, correction = serial.corrected_unit()
     listed = [SNAPSHOT/name.replace('\\', '/') for name in cfg['files'] if name.lower().endswith('.mpas')]
     excluded = SNAPSHOT/'uADXL345401.mpas'
@@ -144,11 +145,11 @@ def project_builds(report):
     for profile in ('debug', 'release'):
         def build(out):
             return apc.build(files[0], files[1:], out, profile, target=cfg['target'], legacy_cli_scope=True,
-                             libraries=LIBRARIES, defines_files=definitions, include_dirs=includes)
+                             libraries=libraries, defines_files=definitions, include_dirs=includes)
 
-        out = WORK/profile
+        out = work/profile
         first = build(out)
-        repeat = build(WORK/'repeat'/profile)
+        repeat = build(work/'repeat'/profile)
         assert first['sha256'] == repeat['sha256']
         elf = Path(first['elf'])
         stem = elf.stem
@@ -172,7 +173,7 @@ def project_builds(report):
             assert vector == (symbols[wrapper] | 1)
             assembly = disassembly.split(f'<{wrapper}>:\n', 1)[1].split('\n\n', 1)[0]
             assert re.search(rf'\bbl\s+{symbols[binding["symbol"]]:x}\b', assembly), assembly
-        startup = check_startup(data, TARGETS[cfg['target']], symbols)
+        startup = startup_check(data, TARGETS[cfg['target']], symbols)
         report['images'].append({'profile': profile, 'flashBytes': first['flashBytes'], 'staticRamBytes': first['staticRamBytes'],
                                  'files': {ext: {'path': (out/(stem+'.'+ext)).relative_to(ROOT).as_posix(),
                                                  'sha256': sha(out/(stem+'.'+ext))} for ext in ('elf','hex','bin','disasm.txt')},

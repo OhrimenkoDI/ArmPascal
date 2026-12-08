@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "createdUtc": "2026-12-08T08:07:21.390643+00:00",
+  "createdUtc": "2026-12-08T08:46:53.756991+00:00",
   "hardwareAccessed": false,
   "compilerSha256": "4591e5beb2bdbb278248ebd05bb259ba1a3b297c785a2662e34b9a9902897d3f",
   "emulator": {
@@ -31,57 +31,57 @@
     {
       "target": "STM32F401CC",
       "profile": "debug",
-      "imageSha256": "63b717132dfff27315d2e87d54cf283f006efc7b1c60622a43524f1b6df8b405",
-      "disasmSha256": "c2e83821cdcda1b2544f0e11340fe400308b8e3ab9d617475aaf640877d7b7e1",
-      "staticRamBytes": 288,
-      "flashBytes": 3285,
+      "imageSha256": "6e41b099747bd93c0fde9b965c4f9a5350e10ccb630a3f9fb9d78288c9db1a24",
+      "disasmSha256": "c2cead110267ad624e809b478ac757c9521eb02d01511654eb58efa03e94684d",
+      "staticRamBytes": 292,
+      "flashBytes": 3689,
       "checks": [
         {
           "case": "hsi",
           "execution": {
-            "executedInstructions": 2081,
+            "executedInstructions": 2228,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
-              "write1": 285,
-              "write4": 37,
-              "read4": 48,
+              "write1": 289,
+              "write4": 65,
+              "read4": 84,
               "read1": 2
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
             "rawRecordBytes": {},
-            "observedStackBytes": 228
+            "observedStackBytes": 284
           }
         },
         {
           "case": "ahb-divided-wrap-and-ppre2-ignored",
           "execution": {
-            "executedInstructions": 2068,
+            "executedInstructions": 2215,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
-              "write1": 285,
-              "write4": 36,
-              "read4": 47,
+              "write1": 289,
+              "write4": 64,
+              "read4": 83,
               "read1": 2
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
             "rawRecordBytes": {},
-            "observedStackBytes": 228
+            "observedStackBytes": 284
           }
         },
         {
           "case": "pll-84-mhz",
           "execution": {
-            "executedInstructions": 3378,
+            "executedInstructions": 3550,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
-              "write1": 285,
-              "write4": 247,
-              "read4": 270,
+              "write1": 289,
+              "write4": 276,
+              "read4": 313,
               "read1": 2
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
             "rawRecordBytes": {},
-            "observedStackBytes": 332
+            "observedStackBytes": 384
           }
         },
         {
@@ -105,57 +105,57 @@
     {
       "target": "STM32F401CC",
       "profile": "release",
-      "imageSha256": "ed70eeeb6bd61e3b6d2da766b392384276a460f05ff8e0af7ae8290a75d9c523",
-      "disasmSha256": "982b9e3649d7fbd5b8256cc3790cf6cc7a52a0123ddf06250027f7e000c51a3b",
-      "staticRamBytes": 288,
-      "flashBytes": 2981,
+      "imageSha256": "a84fd1c89b519e0ad503e39572fbc9e5d56c2f9f211e1974e7ea38d528fe3df2",
+      "disasmSha256": "c0482dafc556f7eec53e5b07ce5572a071fed64f69b8e3910579be43738de90a",
+      "staticRamBytes": 292,
+      "flashBytes": 3193,
       "checks": [
         {
           "case": "hsi",
           "execution": {
-            "executedInstructions": 2026,
+            "executedInstructions": 2149,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
-              "write1": 285,
-              "write4": 28,
-              "read4": 27,
+              "write1": 289,
+              "write4": 53,
+              "read4": 52,
               "read1": 2
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
             "rawRecordBytes": {},
-            "observedStackBytes": 72
+            "observedStackBytes": 136
           }
         },
         {
           "case": "ahb-divided-wrap-and-ppre2-ignored",
           "execution": {
-            "executedInstructions": 2011,
+            "executedInstructions": 2134,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
-              "write1": 285,
-              "write4": 28,
-              "read4": 27,
+              "write1": 289,
+              "write4": 53,
+              "read4": 52,
               "read1": 2
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
             "rawRecordBytes": {},
-            "observedStackBytes": 72
+            "observedStackBytes": 136
           }
         },
         {
           "case": "pll-84-mhz",
           "execution": {
-            "executedInstructions": 3295,
+            "executedInstructions": 3436,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
-              "write1": 285,
-              "write4": 232,
-              "read4": 231,
+              "write1": 289,
+              "write4": 257,
+              "read4": 256,
               "read1": 2
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
             "rawRecordBytes": {},
-            "observedStackBytes": 176
+            "observedStackBytes": 172
           }
         },
         {
@@ -179,57 +179,57 @@
     {
       "target": "STM32F401RC",
       "profile": "debug",
-      "imageSha256": "63b717132dfff27315d2e87d54cf283f006efc7b1c60622a43524f1b6df8b405",
-      "disasmSha256": "c2e83821cdcda1b2544f0e11340fe400308b8e3ab9d617475aaf640877d7b7e1",
-      "staticRamBytes": 288,
-      "flashBytes": 3285,
+      "imageSha256": "6e41b099747bd93c0fde9b965c4f9a5350e10ccb630a3f9fb9d78288c9db1a24",
+      "disasmSha256": "c2cead110267ad624e809b478ac757c9521eb02d01511654eb58efa03e94684d",
+      "staticRamBytes": 292,
+      "flashBytes": 3689,
       "checks": [
         {
           "case": "hsi",
           "execution": {
-            "executedInstructions": 2081,
+            "executedInstructions": 2228,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
-              "write1": 285,
-              "write4": 37,
-              "read4": 48,
+              "write1": 289,
+              "write4": 65,
+              "read4": 84,
               "read1": 2
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
             "rawRecordBytes": {},
-            "observedStackBytes": 228
+            "observedStackBytes": 284
           }
         },
         {
           "case": "ahb-divided-wrap-and-ppre2-ignored",
           "execution": {
-            "executedInstructions": 2068,
+            "executedInstructions": 2215,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
-              "write1": 285,
-              "write4": 36,
-              "read4": 47,
+              "write1": 289,
+              "write4": 64,
+              "read4": 83,
               "read1": 2
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
             "rawRecordBytes": {},
-            "observedStackBytes": 228
+            "observedStackBytes": 284
           }
         },
         {
           "case": "pll-84-mhz",
           "execution": {
-            "executedInstructions": 3378,
+            "executedInstructions": 3550,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
-              "write1": 285,
-              "write4": 247,
-              "read4": 270,
+              "write1": 289,
+              "write4": 276,
+              "read4": 313,
               "read1": 2
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
             "rawRecordBytes": {},
-            "observedStackBytes": 332
+            "observedStackBytes": 384
           }
         },
         {
@@ -253,57 +253,57 @@
     {
       "target": "STM32F401RC",
       "profile": "release",
-      "imageSha256": "ed70eeeb6bd61e3b6d2da766b392384276a460f05ff8e0af7ae8290a75d9c523",
-      "disasmSha256": "982b9e3649d7fbd5b8256cc3790cf6cc7a52a0123ddf06250027f7e000c51a3b",
-      "staticRamBytes": 288,
-      "flashBytes": 2981,
+      "imageSha256": "a84fd1c89b519e0ad503e39572fbc9e5d56c2f9f211e1974e7ea38d528fe3df2",
+      "disasmSha256": "c0482dafc556f7eec53e5b07ce5572a071fed64f69b8e3910579be43738de90a",
+      "staticRamBytes": 292,
+      "flashBytes": 3193,
       "checks": [
         {
           "case": "hsi",
           "execution": {
-            "executedInstructions": 2026,
+            "executedInstructions": 2149,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
-              "write1": 285,
-              "write4": 28,
-              "read4": 27,
+              "write1": 289,
+              "write4": 53,
+              "read4": 52,
               "read1": 2
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
             "rawRecordBytes": {},
-            "observedStackBytes": 72
+            "observedStackBytes": 136
           }
         },
         {
           "case": "ahb-divided-wrap-and-ppre2-ignored",
           "execution": {
-            "executedInstructions": 2011,
+            "executedInstructions": 2134,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
-              "write1": 285,
-              "write4": 28,
-              "read4": 27,
+              "write1": 289,
+              "write4": 53,
+              "read4": 52,
               "read1": 2
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
             "rawRecordBytes": {},
-            "observedStackBytes": 72
+            "observedStackBytes": 136
           }
         },
         {
           "case": "pll-84-mhz",
           "execution": {
-            "executedInstructions": 3295,
+            "executedInstructions": 3436,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
-              "write1": 285,
-              "write4": 232,
-              "read4": 231,
+              "write1": 289,
+              "write4": 257,
+              "read4": 256,
               "read1": 2
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
             "rawRecordBytes": {},
-            "observedStackBytes": 176
+            "observedStackBytes": 172
           }
         },
         {
@@ -327,57 +327,57 @@
     {
       "target": "STM32F401RE",
       "profile": "debug",
-      "imageSha256": "652f6b3c9788c7d1a9fce56e7bda7ff03a6961d2a3b9005cbd094128cddfb50a",
-      "disasmSha256": "0171c099ad07d56b52eda6b7d1a1174bc11b756178b49dc6f7385203cea0d7e4",
-      "staticRamBytes": 288,
-      "flashBytes": 3285,
+      "imageSha256": "153f3f385a64a7503a4e10796d031e43fc7b69fa0db0be56977e823e616fa72e",
+      "disasmSha256": "614b70141564e843339d680f28d1eb591743dcd9c5c934b2208faf5c39caa370",
+      "staticRamBytes": 292,
+      "flashBytes": 3689,
       "checks": [
         {
           "case": "hsi",
           "execution": {
-            "executedInstructions": 2081,
+            "executedInstructions": 2228,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
-              "write1": 285,
-              "write4": 37,
-              "read4": 48,
+              "write1": 289,
+              "write4": 65,
+              "read4": 84,
               "read1": 2
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
             "rawRecordBytes": {},
-            "observedStackBytes": 228
+            "observedStackBytes": 284
           }
         },
         {
           "case": "ahb-divided-wrap-and-ppre2-ignored",
           "execution": {
-            "executedInstructions": 2068,
+            "executedInstructions": 2215,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
-              "write1": 285,
-              "write4": 36,
-              "read4": 47,
+              "write1": 289,
+              "write4": 64,
+              "read4": 83,
               "read1": 2
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
             "rawRecordBytes": {},
-            "observedStackBytes": 228
+            "observedStackBytes": 284
           }
         },
         {
           "case": "pll-84-mhz",
           "execution": {
-            "executedInstructions": 3378,
+            "executedInstructions": 3550,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
-              "write1": 285,
-              "write4": 247,
-              "read4": 270,
+              "write1": 289,
+              "write4": 276,
+              "read4": 313,
               "read1": 2
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
             "rawRecordBytes": {},
-            "observedStackBytes": 332
+            "observedStackBytes": 384
           }
         },
         {
@@ -401,57 +401,57 @@
     {
       "target": "STM32F401RE",
       "profile": "release",
-      "imageSha256": "7838a365ea149fb930d4507cd5497a1c238767225601b4be6bff4654202def7f",
-      "disasmSha256": "d62570817f6254f1f9971cefbd7a40b30c8b83dbcbdfc465f7266b467c138114",
-      "staticRamBytes": 288,
-      "flashBytes": 2981,
+      "imageSha256": "b958ac0ceba2fc69cf13a405f6329692e4d34f4c735fca149e12f7d873c3eb60",
+      "disasmSha256": "3fff11626dbe2fec6e033602426d4929aced08624002cd4d54fa7b4f9824b858",
+      "staticRamBytes": 292,
+      "flashBytes": 3193,
       "checks": [
         {
           "case": "hsi",
           "execution": {
-            "executedInstructions": 2026,
+            "executedInstructions": 2149,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
-              "write1": 285,
-              "write4": 28,
-              "read4": 27,
+              "write1": 289,
+              "write4": 53,
+              "read4": 52,
               "read1": 2
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
             "rawRecordBytes": {},
-            "observedStackBytes": 72
+            "observedStackBytes": 136
           }
         },
         {
           "case": "ahb-divided-wrap-and-ppre2-ignored",
           "execution": {
-            "executedInstructions": 2011,
+            "executedInstructions": 2134,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
-              "write1": 285,
-              "write4": 28,
-              "read4": 27,
+              "write1": 289,
+              "write4": 53,
+              "read4": 52,
               "read1": 2
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
             "rawRecordBytes": {},
-            "observedStackBytes": 72
+            "observedStackBytes": 136
           }
         },
         {
           "case": "pll-84-mhz",
           "execution": {
-            "executedInstructions": 3295,
+            "executedInstructions": 3436,
             "unalignedRamAccesses": [],
             "ramAccessWidths": {
-              "write1": 285,
-              "write4": 232,
-              "read4": 231,
+              "write1": 289,
+              "write4": 257,
+              "read4": 256,
               "read1": 2
             },
             "note": "Includes startup; instructions are not cycles or hardware time.",
             "rawRecordBytes": {},
-            "observedStackBytes": 176
+            "observedStackBytes": 172
           }
         },
         {
@@ -474,14 +474,14 @@
     }
   ],
   "sourceHashes": {
-    "tests/run_delay_f401.py": "9cf8c2d03757d3e48d6b429a4fc63af4db36e1065494a3d22940756ccb1e1db3",
+    "tests/run_delay_f401.py": "58fc2993914c6eca5de61cad82a3acb9d4f72b8b4193c76831cd27a4e8d6eee5",
     "tests/run_dma_config.py": "bc89ef5e2a13f54b50e78e31c1a75972fb2383dd4a7ae934a0e53b7051ed7c0a",
     "tests/run_uart1.py": "da8499bdcd6bcdf34d4471d28dc4df2059a7dcbc6788fb9f06ed687dcb9a9f51",
     "tests/run_serial_reads.py": "68eb92539cedceb5a07b4f04750244a8f243dd7be62a28d5281a0254c3aa445a",
     "apc.py": "edf754419fcef8a50ee8ceca0f0a347ba1d8d9de38ba47c0661a1b081c991c9f",
-    "compat/libraries.py": "189b36984eface86a853bc2d87e0b3d4a790a11d7d661cae240f96877053a81a",
-    "libraries/stm32/MikroClockF401.pas": "2155900143df9133c5def154b8f97a5f9d1247e510a88b6e9d053a6f915be62b",
-    "libraries/stm32/MikroDelayF401.pas": "18c24a1ac4d4f96750f05ea5cb54ab10f85b84c998363b7dee13189adcdca72a",
+    "compat/libraries.py": "84703dd62a85aaee13d8f137a967ab9db50d4a5a00f53c3eb1d4b14ade26b59d",
+    "libraries/stm32/MikroClockF401.pas": "6a2a78ec283778649ab3af465bd5fd8b69d8368541a4031272bd8b04e0c0f52b",
+    "libraries/stm32/MikroDelayF401.pas": "c437c7a3a6e2491a16ff13b5b8779803d73e461b033eb1533c9ae037fbb3b1ed",
     "libraries/stm32/MikroUART1F401.pas": "b26630c607bf7fc541f58968d3195bffd99f66dad7139ed473f919a639e1839f"
   },
   "expectedTraces": {
@@ -917,10 +917,10 @@
       {
         "target": "STM32F401CC",
         "profile": "debug",
-        "imageSha256": "9418a2260528083051595d068dcac71e885b0268adf8d73c50fab729c644b326",
-        "disasmSha256": "2f7f3890b7013331cf431a3ae51de2929062ff04eb20a7ecc62303fa3dc50b50",
-        "staticRamBytes": 288,
-        "flashBytes": 3529,
+        "imageSha256": "a932b18dad4e992a66f2eeb85a7b4fe60decdf0683cc60360203ce978bcd86c8",
+        "disasmSha256": "879fdd6f6a6009964b843591bba1087ebbdb9d1d7d639ede2900ae63b075d0d7",
+        "staticRamBytes": 292,
+        "flashBytes": 3681,
         "scenarios": [
           {
             "case": "hsi",
@@ -1058,19 +1058,19 @@
               "40011014": 0
             },
             "execution": {
-              "executedInstructions": 2202,
+              "executedInstructions": 2222,
               "unalignedRamAccesses": [],
               "ramAccessWidths": {
-                "write1": 285,
-                "write4": 58,
-                "read4": 75,
+                "write1": 289,
+                "write4": 59,
+                "read4": 76,
                 "write2": 3,
                 "read2": 3,
                 "read1": 2
               },
               "note": "Includes startup; instructions are not cycles or hardware time.",
               "rawRecordBytes": {},
-              "observedStackBytes": 260
+              "observedStackBytes": 268
             }
           },
           {
@@ -1209,19 +1209,19 @@
               "40011014": 0
             },
             "execution": {
-              "executedInstructions": 2202,
+              "executedInstructions": 2222,
               "unalignedRamAccesses": [],
               "ramAccessWidths": {
-                "write1": 285,
-                "write4": 58,
-                "read4": 75,
+                "write1": 289,
+                "write4": 59,
+                "read4": 76,
                 "write2": 3,
                 "read2": 3,
                 "read1": 2
               },
               "note": "Includes startup; instructions are not cycles or hardware time.",
               "rawRecordBytes": {},
-              "observedStackBytes": 260
+              "observedStackBytes": 268
             }
           },
           {
@@ -1360,19 +1360,19 @@
               "40011014": 0
             },
             "execution": {
-              "executedInstructions": 2202,
+              "executedInstructions": 2222,
               "unalignedRamAccesses": [],
               "ramAccessWidths": {
-                "write1": 285,
-                "write4": 58,
-                "read4": 75,
+                "write1": 289,
+                "write4": 59,
+                "read4": 76,
                 "write2": 3,
                 "read2": 3,
                 "read1": 2
               },
               "note": "Includes startup; instructions are not cycles or hardware time.",
               "rawRecordBytes": {},
-              "observedStackBytes": 260
+              "observedStackBytes": 268
             }
           },
           {
@@ -1511,19 +1511,19 @@
               "40011014": 0
             },
             "execution": {
-              "executedInstructions": 2202,
+              "executedInstructions": 2222,
               "unalignedRamAccesses": [],
               "ramAccessWidths": {
-                "write1": 285,
-                "write4": 58,
-                "read4": 75,
+                "write1": 289,
+                "write4": 59,
+                "read4": 76,
                 "write2": 3,
                 "read2": 3,
                 "read1": 2
               },
               "note": "Includes startup; instructions are not cycles or hardware time.",
               "rawRecordBytes": {},
-              "observedStackBytes": 260
+              "observedStackBytes": 268
             }
           },
           {
@@ -1668,19 +1668,19 @@
               "40011014": 0
             },
             "execution": {
-              "executedInstructions": 3515,
+              "executedInstructions": 3560,
               "unalignedRamAccesses": [],
               "ramAccessWidths": {
-                "write1": 285,
-                "write4": 268,
-                "read4": 299,
+                "write1": 289,
+                "write4": 270,
+                "read4": 307,
                 "write2": 3,
                 "read2": 3,
                 "read1": 2
               },
               "note": "Includes startup; instructions are not cycles or hardware time.",
               "rawRecordBytes": {},
-              "observedStackBytes": 364
+              "observedStackBytes": 372
             }
           },
           {
@@ -1825,19 +1825,19 @@
               "40011014": 0
             },
             "execution": {
-              "executedInstructions": 3515,
+              "executedInstructions": 3560,
               "unalignedRamAccesses": [],
               "ramAccessWidths": {
-                "write1": 285,
-                "write4": 268,
-                "read4": 299,
+                "write1": 289,
+                "write4": 270,
+                "read4": 307,
                 "write2": 3,
                 "read2": 3,
                 "read1": 2
               },
               "note": "Includes startup; instructions are not cycles or hardware time.",
               "rawRecordBytes": {},
-              "observedStackBytes": 364
+              "observedStackBytes": 372
             }
           },
           {
@@ -1938,10 +1938,10 @@
       {
         "target": "STM32F401CC",
         "profile": "release",
-        "imageSha256": "8a4cfaf43ff9e48ebec93f279879e82922d5a1e9c81a27ff57c578a4dc56b0b3",
-        "disasmSha256": "061ec39ba654a78c0d01a426976144b393fa97e4ca922f0e94d6cf448500c5b0",
-        "staticRamBytes": 288,
-        "flashBytes": 3209,
+        "imageSha256": "6e24d43c4e232650350a7e3f6c3d00293666308c82c92dabbf9e79e0374f76ed",
+        "disasmSha256": "a5b3188acc8d9b85123102d1c97d4dcd5bbb80e05a7070ccd99aca1eda830245",
+        "staticRamBytes": 292,
+        "flashBytes": 3293,
         "scenarios": [
           {
             "case": "hsi",
@@ -2079,10 +2079,10 @@
               "40011014": 0
             },
             "execution": {
-              "executedInstructions": 2139,
+              "executedInstructions": 2158,
               "unalignedRamAccesses": [],
               "ramAccessWidths": {
-                "write1": 285,
+                "write1": 289,
                 "write4": 54,
                 "read4": 58,
                 "read1": 2
@@ -2228,10 +2228,10 @@
               "40011014": 0
             },
             "execution": {
-              "executedInstructions": 2139,
+              "executedInstructions": 2158,
               "unalignedRamAccesses": [],
               "ramAccessWidths": {
-                "write1": 285,
+                "write1": 289,
                 "write4": 54,
                 "read4": 58,
                 "read1": 2
@@ -2377,10 +2377,10 @@
               "40011014": 0
             },
             "execution": {
-              "executedInstructions": 2139,
+              "executedInstructions": 2158,
               "unalignedRamAccesses": [],
               "ramAccessWidths": {
-                "write1": 285,
+                "write1": 289,
                 "write4": 54,
                 "read4": 58,
                 "read1": 2
@@ -2526,10 +2526,10 @@
               "40011014": 0
             },
             "execution": {
-              "executedInstructions": 2139,
+              "executedInstructions": 2158,
               "unalignedRamAccesses": [],
               "ramAccessWidths": {
-                "write1": 285,
+                "write1": 289,
                 "write4": 54,
                 "read4": 58,
                 "read1": 2
@@ -2681,10 +2681,10 @@
               "40011014": 0
             },
             "execution": {
-              "executedInstructions": 3424,
+              "executedInstructions": 3461,
               "unalignedRamAccesses": [],
               "ramAccessWidths": {
-                "write1": 285,
+                "write1": 289,
                 "write4": 258,
                 "read4": 262,
                 "read1": 2
@@ -2836,10 +2836,10 @@
               "40011014": 0
             },
             "execution": {
-              "executedInstructions": 3424,
+              "executedInstructions": 3461,
               "unalignedRamAccesses": [],
               "ramAccessWidths": {
-                "write1": 285,
+                "write1": 289,
                 "write4": 258,
                 "read4": 262,
                 "read1": 2
@@ -2947,10 +2947,10 @@
       {
         "target": "STM32F401RC",
         "profile": "debug",
-        "imageSha256": "9418a2260528083051595d068dcac71e885b0268adf8d73c50fab729c644b326",
-        "disasmSha256": "2f7f3890b7013331cf431a3ae51de2929062ff04eb20a7ecc62303fa3dc50b50",
-        "staticRamBytes": 288,
-        "flashBytes": 3529,
+        "imageSha256": "a932b18dad4e992a66f2eeb85a7b4fe60decdf0683cc60360203ce978bcd86c8",
+        "disasmSha256": "879fdd6f6a6009964b843591bba1087ebbdb9d1d7d639ede2900ae63b075d0d7",
+        "staticRamBytes": 292,
+        "flashBytes": 3681,
         "scenarios": [
           {
             "case": "hsi",
@@ -3088,19 +3088,19 @@
               "40011014": 0
             },
             "execution": {
-              "executedInstructions": 2202,
+              "executedInstructions": 2222,
               "unalignedRamAccesses": [],
               "ramAccessWidths": {
-                "write1": 285,
-                "write4": 58,
-                "read4": 75,
+                "write1": 289,
+                "write4": 59,
+                "read4": 76,
                 "write2": 3,
                 "read2": 3,
                 "read1": 2
               },
               "note": "Includes startup; instructions are not cycles or hardware time.",
               "rawRecordBytes": {},
-              "observedStackBytes": 260
+              "observedStackBytes": 268
             }
           },
           {
@@ -3239,19 +3239,19 @@
               "40011014": 0
             },
             "execution": {
-              "executedInstructions": 2202,
+              "executedInstructions": 2222,
               "unalignedRamAccesses": [],
               "ramAccessWidths": {
-                "write1": 285,
-                "write4": 58,
-                "read4": 75,
+                "write1": 289,
+                "write4": 59,
+                "read4": 76,
                 "write2": 3,
                 "read2": 3,
                 "read1": 2
               },
               "note": "Includes startup; instructions are not cycles or hardware time.",
               "rawRecordBytes": {},
-              "observedStackBytes": 260
+              "observedStackBytes": 268
             }
           },
           {
@@ -3390,19 +3390,19 @@
               "40011014": 0
             },
             "execution": {
-              "executedInstructions": 2202,
+              "executedInstructions": 2222,
               "unalignedRamAccesses": [],
               "ramAccessWidths": {
-                "write1": 285,
-                "write4": 58,
-                "read4": 75,
+                "write1": 289,
+                "write4": 59,
+                "read4": 76,
                 "write2": 3,
                 "read2": 3,
                 "read1": 2
               },
               "note": "Includes startup; instructions are not cycles or hardware time.",
               "rawRecordBytes": {},
-              "observedStackBytes": 260
+              "observedStackBytes": 268
             }
           },
           {
@@ -3541,19 +3541,19 @@
               "40011014": 0
             },
             "execution": {
-              "executedInstructions": 2202,
+              "executedInstructions": 2222,
               "unalignedRamAccesses": [],
               "ramAccessWidths": {
-                "write1": 285,
-                "write4": 58,
-                "read4": 75,
+                "write1": 289,
+                "write4": 59,
+                "read4": 76,
                 "write2": 3,
                 "read2": 3,
                 "read1": 2
               },
               "note": "Includes startup; instructions are not cycles or hardware time.",
               "rawRecordBytes": {},
-              "observedStackBytes": 260
+              "observedStackBytes": 268
             }
           },
           {
@@ -3698,19 +3698,19 @@
               "40011014": 0
             },
             "execution": {
-              "executedInstructions": 3515,
+              "executedInstructions": 3560,
               "unalignedRamAccesses": [],
               "ramAccessWidths": {
-                "write1": 285,
-                "write4": 268,
-                "read4": 299,
+                "write1": 289,
+                "write4": 270,
+                "read4": 307,
                 "write2": 3,
                 "read2": 3,
                 "read1": 2
               },
               "note": "Includes startup; instructions are not cycles or hardware time.",
               "rawRecordBytes": {},
-              "observedStackBytes": 364
+              "observedStackBytes": 372
             }
           },
           {
@@ -3855,19 +3855,19 @@
               "40011014": 0
             },
             "execution": {
-              "executedInstructions": 3515,
+              "executedInstructions": 3560,
               "unalignedRamAccesses": [],
               "ramAccessWidths": {
-                "write1": 285,
-                "write4": 268,
-                "read4": 299,
+                "write1": 289,
+                "write4": 270,
+                "read4": 307,
                 "write2": 3,
                 "read2": 3,
                 "read1": 2
               },
               "note": "Includes startup; instructions are not cycles or hardware time.",
               "rawRecordBytes": {},
-              "observedStackBytes": 364
+              "observedStackBytes": 372
             }
           },
           {
@@ -3968,10 +3968,10 @@
       {
         "target": "STM32F401RC",
         "profile": "release",
-        "imageSha256": "8a4cfaf43ff9e48ebec93f279879e82922d5a1e9c81a27ff57c578a4dc56b0b3",
-        "disasmSha256": "061ec39ba654a78c0d01a426976144b393fa97e4ca922f0e94d6cf448500c5b0",
-        "staticRamBytes": 288,
-        "flashBytes": 3209,
+        "imageSha256": "6e24d43c4e232650350a7e3f6c3d00293666308c82c92dabbf9e79e0374f76ed",
+        "disasmSha256": "a5b3188acc8d9b85123102d1c97d4dcd5bbb80e05a7070ccd99aca1eda830245",
+        "staticRamBytes": 292,
+        "flashBytes": 3293,
         "scenarios": [
           {
             "case": "hsi",
@@ -4109,10 +4109,10 @@
               "40011014": 0
             },
             "execution": {
-              "executedInstructions": 2139,
+              "executedInstructions": 2158,
               "unalignedRamAccesses": [],
               "ramAccessWidths": {
-                "write1": 285,
+                "write1": 289,
                 "write4": 54,
                 "read4": 58,
                 "read1": 2
@@ -4258,10 +4258,10 @@
               "40011014": 0
             },
             "execution": {
-              "executedInstructions": 2139,
+              "executedInstructions": 2158,
               "unalignedRamAccesses": [],
               "ramAccessWidths": {
-                "write1": 285,
+                "write1": 289,
                 "write4": 54,
                 "read4": 58,
                 "read1": 2
@@ -4407,10 +4407,10 @@
               "40011014": 0
             },
             "execution": {
-              "executedInstructions": 2139,
+              "executedInstructions": 2158,
               "unalignedRamAccesses": [],
               "ramAccessWidths": {
-                "write1": 285,
+                "write1": 289,
                 "write4": 54,
                 "read4": 58,
                 "read1": 2
@@ -4556,10 +4556,10 @@
               "40011014": 0
             },
             "execution": {
-              "executedInstructions": 2139,
+              "executedInstructions": 2158,
               "unalignedRamAccesses": [],
               "ramAccessWidths": {
-                "write1": 285,
+                "write1": 289,
                 "write4": 54,
                 "read4": 58,
                 "read1": 2
@@ -4711,10 +4711,10 @@
               "40011014": 0
             },
             "execution": {
-              "executedInstructions": 3424,
+              "executedInstructions": 3461,
               "unalignedRamAccesses": [],
               "ramAccessWidths": {
-                "write1": 285,
+                "write1": 289,
                 "write4": 258,
                 "read4": 262,
                 "read1": 2
@@ -4866,10 +4866,10 @@
               "40011014": 0
             },
             "execution": {
-              "executedInstructions": 3424,
+              "executedInstructions": 3461,
               "unalignedRamAccesses": [],
               "ramAccessWidths": {
-                "write1": 285,
+                "write1": 289,
                 "write4": 258,
                 "read4": 262,
                 "read1": 2
@@ -4977,10 +4977,10 @@
       {
         "target": "STM32F401RE",
         "profile": "debug",
-        "imageSha256": "2170dae4ee41a9a6a7ae81845f3ba5614334f6be40eb6ec076eca5efad3e4300",
-        "disasmSha256": "c77886f94c461177bf9d06a3a16cf5136205279b82b6b99c252fde57ab4ede73",
-        "staticRamBytes": 288,
-        "flashBytes": 3529,
+        "imageSha256": "cad9e49c35e998166f670ed5689c5952bd27a3ae8032ee9ed8e19e54e0ed67a0",
+        "disasmSha256": "731e43e04a78e4d6c7210238582af87b3e11c87c516f19102e266fda1eba1221",
+        "staticRamBytes": 292,
+        "flashBytes": 3681,
         "scenarios": [
           {
             "case": "hsi",
@@ -5118,19 +5118,19 @@
               "40011014": 0
             },
             "execution": {
-              "executedInstructions": 2202,
+              "executedInstructions": 2222,
               "unalignedRamAccesses": [],
               "ramAccessWidths": {
-                "write1": 285,
-                "write4": 58,
-                "read4": 75,
+                "write1": 289,
+                "write4": 59,
+                "read4": 76,
                 "write2": 3,
                 "read2": 3,
                 "read1": 2
               },
               "note": "Includes startup; instructions are not cycles or hardware time.",
               "rawRecordBytes": {},
-              "observedStackBytes": 260
+              "observedStackBytes": 268
             }
           },
           {
@@ -5269,19 +5269,19 @@
               "40011014": 0
             },
             "execution": {
-              "executedInstructions": 2202,
+              "executedInstructions": 2222,
               "unalignedRamAccesses": [],
               "ramAccessWidths": {
-                "write1": 285,
-                "write4": 58,
-                "read4": 75,
+                "write1": 289,
+                "write4": 59,
+                "read4": 76,
                 "write2": 3,
                 "read2": 3,
                 "read1": 2
               },
               "note": "Includes startup; instructions are not cycles or hardware time.",
               "rawRecordBytes": {},
-              "observedStackBytes": 260
+              "observedStackBytes": 268
             }
           },
           {
@@ -5420,19 +5420,19 @@
               "40011014": 0
             },
             "execution": {
-              "executedInstructions": 2202,
+              "executedInstructions": 2222,
               "unalignedRamAccesses": [],
               "ramAccessWidths": {
-                "write1": 285,
-                "write4": 58,
-                "read4": 75,
+                "write1": 289,
+                "write4": 59,
+                "read4": 76,
                 "write2": 3,
                 "read2": 3,
                 "read1": 2
               },
               "note": "Includes startup; instructions are not cycles or hardware time.",
               "rawRecordBytes": {},
-              "observedStackBytes": 260
+              "observedStackBytes": 268
             }
           },
           {
@@ -5571,19 +5571,19 @@
               "40011014": 0
             },
             "execution": {
-              "executedInstructions": 2202,
+              "executedInstructions": 2222,
               "unalignedRamAccesses": [],
               "ramAccessWidths": {
-                "write1": 285,
-                "write4": 58,
-                "read4": 75,
+                "write1": 289,
+                "write4": 59,
+                "read4": 76,
                 "write2": 3,
                 "read2": 3,
                 "read1": 2
               },
               "note": "Includes startup; instructions are not cycles or hardware time.",
               "rawRecordBytes": {},
-              "observedStackBytes": 260
+              "observedStackBytes": 268
             }
           },
           {
@@ -5728,19 +5728,19 @@
               "40011014": 0
             },
             "execution": {
-              "executedInstructions": 3515,
+              "executedInstructions": 3560,
               "unalignedRamAccesses": [],
               "ramAccessWidths": {
-                "write1": 285,
-                "write4": 268,
-                "read4": 299,
+                "write1": 289,
+                "write4": 270,
+                "read4": 307,
                 "write2": 3,
                 "read2": 3,
                 "read1": 2
               },
               "note": "Includes startup; instructions are not cycles or hardware time.",
               "rawRecordBytes": {},
-              "observedStackBytes": 364
+              "observedStackBytes": 372
             }
           },
           {
@@ -5885,19 +5885,19 @@
               "40011014": 0
             },
             "execution": {
-              "executedInstructions": 3515,
+              "executedInstructions": 3560,
               "unalignedRamAccesses": [],
               "ramAccessWidths": {
-                "write1": 285,
-                "write4": 268,
-                "read4": 299,
+                "write1": 289,
+                "write4": 270,
+                "read4": 307,
                 "write2": 3,
                 "read2": 3,
                 "read1": 2
               },
               "note": "Includes startup; instructions are not cycles or hardware time.",
               "rawRecordBytes": {},
-              "observedStackBytes": 364
+              "observedStackBytes": 372
             }
           },
           {
@@ -5998,10 +5998,10 @@
       {
         "target": "STM32F401RE",
         "profile": "release",
-        "imageSha256": "508536a7a3e6ba598e00f388d6bc8e0b41a31703e7d57dd14e7730faf0f96b0b",
-        "disasmSha256": "d81fdfa513b1a3f3ef6d97c8fc4f201320f1f05dd7d7d303dc77fe5c0ba892b9",
-        "staticRamBytes": 288,
-        "flashBytes": 3209,
+        "imageSha256": "b98fe063d91881388b7633af6548ddac859541d18f9c55371971cce6258333ec",
+        "disasmSha256": "01f28ce04209ef1bfadc99482402d3b13d5ff24999a2417e87f4be6b6ba4931d",
+        "staticRamBytes": 292,
+        "flashBytes": 3293,
         "scenarios": [
           {
             "case": "hsi",
@@ -6139,10 +6139,10 @@
               "40011014": 0
             },
             "execution": {
-              "executedInstructions": 2139,
+              "executedInstructions": 2158,
               "unalignedRamAccesses": [],
               "ramAccessWidths": {
-                "write1": 285,
+                "write1": 289,
                 "write4": 54,
                 "read4": 58,
                 "read1": 2
@@ -6288,10 +6288,10 @@
               "40011014": 0
             },
             "execution": {
-              "executedInstructions": 2139,
+              "executedInstructions": 2158,
               "unalignedRamAccesses": [],
               "ramAccessWidths": {
-                "write1": 285,
+                "write1": 289,
                 "write4": 54,
                 "read4": 58,
                 "read1": 2
@@ -6437,10 +6437,10 @@
               "40011014": 0
             },
             "execution": {
-              "executedInstructions": 2139,
+              "executedInstructions": 2158,
               "unalignedRamAccesses": [],
               "ramAccessWidths": {
-                "write1": 285,
+                "write1": 289,
                 "write4": 54,
                 "read4": 58,
                 "read1": 2
@@ -6586,10 +6586,10 @@
               "40011014": 0
             },
             "execution": {
-              "executedInstructions": 2139,
+              "executedInstructions": 2158,
               "unalignedRamAccesses": [],
               "ramAccessWidths": {
-                "write1": 285,
+                "write1": 289,
                 "write4": 54,
                 "read4": 58,
                 "read1": 2
@@ -6741,10 +6741,10 @@
               "40011014": 0
             },
             "execution": {
-              "executedInstructions": 3424,
+              "executedInstructions": 3461,
               "unalignedRamAccesses": [],
               "ramAccessWidths": {
-                "write1": 285,
+                "write1": 289,
                 "write4": 258,
                 "read4": 262,
                 "read1": 2
@@ -6896,10 +6896,10 @@
               "40011014": 0
             },
             "execution": {
-              "executedInstructions": 3424,
+              "executedInstructions": 3461,
               "unalignedRamAccesses": [],
               "ramAccessWidths": {
-                "write1": 285,
+                "write1": 289,
                 "write4": 258,
                 "read4": 262,
                 "read1": 2
@@ -7128,22 +7128,22 @@
             8204
           ]
         ],
-        "imageSha256": "9013dc136f25b972753fac5467ffee7d33f487ca80917a83bf57952cd773a5ef",
-        "disasmSha256": "33378b7b192e7971c4561e0c94814d7370dd1d8fcc3fcab52e8253b839ef67fe",
+        "imageSha256": "50f765f6df76a9d78be2c7c47a8c0c5dd7aeb14ae524c17760ad5f2e12d00a5d",
+        "disasmSha256": "9d65654a832a3695d263f2bb96b72b320000d761ba46d3d36eba44ad3985caa8",
         "execution": {
-          "executedInstructions": 2202,
+          "executedInstructions": 2222,
           "unalignedRamAccesses": [],
           "ramAccessWidths": {
-            "write1": 285,
-            "write4": 58,
-            "read4": 75,
+            "write1": 289,
+            "write4": 59,
+            "read4": 76,
             "write2": 3,
             "read2": 3,
             "read1": 2
           },
           "note": "Includes startup; instructions are not cycles or hardware time.",
           "rawRecordBytes": {},
-          "observedStackBytes": 260
+          "observedStackBytes": 268
         }
       },
       {
@@ -7268,13 +7268,13 @@
             8204
           ]
         ],
-        "imageSha256": "25fa665987fbd913aba5f488f28e2f9160108ca010c3f92777cda59fc0b02436",
-        "disasmSha256": "e629b02e04290cec8746aaedbdc11833f84336aedabb50487684e814d72d051c",
+        "imageSha256": "3a3092093e1767f31447eb1526852749c7bdd1cc1854e9a0db3c11ad4baa32c9",
+        "disasmSha256": "3a79872603510afb9b26df8a859741fc35687c6075b11de3339a2f4f610194fc",
         "execution": {
-          "executedInstructions": 2139,
+          "executedInstructions": 2158,
           "unalignedRamAccesses": [],
           "ramAccessWidths": {
-            "write1": 285,
+            "write1": 289,
             "write4": 54,
             "read4": 58,
             "read1": 2
@@ -7315,7 +7315,7 @@
       "after": "STK_LOAD:=0x00FFFFFF;",
       "scope": "Explicit derived-copy experiment after user acknowledged source error; assumes intended maximum 24-bit reload. Not an automatic compiler rewrite or confirmation of intended timer period."
     },
-    "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uADXL345Soft.mpas(283,9) Error: Argument cannot be assigned to\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uADXL345Soft.mpas(284,9) Error: Argument cannot be assigned to\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uADXL345Soft.mpas(289,9) Error: Argument cannot be assigned to\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uADXL345Soft.mpas(290,9) Error: Argument cannot be assigned to\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uADXL345Soft.mpas(295,9) Error: Argument cannot be assigned to\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uADXL345Soft.mpas(296,9) Error: Argument cannot be assigned to\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uADXL345Soft.mpas(417,40) Error: Incompatible types: got \"Single\" expected \"SmallInt\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uADXL345Soft.mpas(469,9) Error: Argument cannot be assigned to\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uADXL345Soft.mpas(470,9) Error: Argument cannot be assigned to\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uADXL345Soft.mpas(475,9) Error: Argument cannot be assigned to\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uADXL345Soft.mpas(476,9) Error: Argument cannot be assigned to\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uADXL345Soft.mpas(481,9) Error: Argument cannot be assigned to\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uADXL345Soft.mpas(482,9) Error: Argument cannot be assigned to\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uADXL345Soft.mpas(519,4) Fatal: There were 13 errors compiling module, stopping\nFatal: Compilation aborted\n",
+    "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uADXL345Soft.mpas(417,40) Error: Incompatible types: got \"Single\" expected \"SmallInt\"\nC:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uADXL345Soft.mpas(519,4) Fatal: There were 1 errors compiling module, stopping\nFatal: Compilation aborted\n",
     "snapshotManifestSha256": "e46482f7bbc5394521fcb5d3cf82c42f49076326dc47794291ba2965086af99e"
   }
 }

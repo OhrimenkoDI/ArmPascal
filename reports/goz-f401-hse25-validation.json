@@ -1,0 +1,5159 @@
+{
+  "status": "passed",
+  "createdUtc": "2026-12-08T08:46:07.001465+00:00",
+  "hardwareAccessed": false,
+  "profileLibrary": "clock-hse25-f401",
+  "inputHashes": {
+    "legacy-snapshots/autonomy-20261206/GozStend/F401.mppar": "d70025bd69f1e1d5770723952a337b45b4b9530a11a669be68568c9129f021eb",
+    "legacy-snapshots/autonomy-20261206/GozStend/uADXL345401.mpas": "7166edf2d829c73deb238bb94ae5fc0f1295b9d2901b2e0af2df7b3160b3fe85",
+    "legacy-snapshots/autonomy-20261206/GozStend/F401.mpas": "992f5f29c8eba802b4eb1a320b168d8b980401cb63c76b92559e83b8e6a06f58",
+    "legacy-snapshots/autonomy-20261206/GozStend/Dev1585.mpas": "2054b5bf4c05695bb17280bca721226f16cbc47ce39bdfb3df2864cad4e4e1e6",
+    "legacy-snapshots/autonomy-20261206/GozStend/uTimer401.mpas": "306572d1057860456103da381e9f5bb2f24888306c863d6e16518fde865d9433",
+    "legacy-snapshots/autonomy-20261206/GozStend/uHX711.mpas": "12effd88b3f664492613873558e20b8fe7139a1e395dfb58aa84aad9c8cadc1c",
+    "legacy-snapshots/autonomy-20261206/GozStend/uADXL345Soft.mpas": "ed2d6f475e0e6924c232f9aa69d3befca19818722ffc5dbbf83dfb471b3e5291",
+    "legacy-snapshots/autonomy-20261206/GozStend/uTim3DMA401.mpas": "7ee60261665499ec895f0d067c43bdc1065f4edfd48b767d12770062e9d51380",
+    "legacy-snapshots/autonomy-20261206/GozStend/uTim1Ext.mpas": "d85f4c1fbd11ee360c68416ca8510355b79e76c2006c7bfe4017d28579e42f93",
+    "build/systick-legacy/input/uTiming.mpas": "dc6fe340d04871068a839b4b0d10dcfe315d16a7fc0122685f36c721ef224464",
+    "legacy-snapshots/autonomy-20261206/GozStend/uUSART1DMA2p401.mpas": "b80e36fe675da1af550b0703bee967df3634028a0448fd1305d43a09bf34bf89"
+  },
+  "sourceHashes": {
+    "tests/run_goz_f401_clock_startup.py": "e5c8a534312c2f39b17d5c2984a118bdea82b580915aed5c718369052b4ce0b9",
+    "tests/run_goz_f401_soft_i2c.py": "3537c3cf8fc8ddac70161915bcaef7ea6f04260cb5ee3c91fdd121054d728b1c",
+    "compat/libraries.py": "84703dd62a85aaee13d8f137a967ab9db50d4a5a00f53c3eb1d4b14ade26b59d",
+    "libraries/stm32/MikroClockF401.pas": "6a2a78ec283778649ab3af465bd5fd8b69d8368541a4031272bd8b04e0c0f52b",
+    "libraries/stm32/MikroClockHse25F401.pas": "4739634fa32167f9eb2e4c9e8d32c8c067be1344731540706746f6dd45da3f33"
+  },
+  "compilerSha256": "4591e5beb2bdbb278248ebd05bb259ba1a3b297c785a2662e34b9a9902897d3f",
+  "emulator": {
+    "upstreamRevision": "2bf1098e0defd95dd28553e78f853412e0507958",
+    "dllSha256": "b3e874ddf323d5d2caa4945f24909810fdcb881a4399685f2437455e2c222fee",
+    "architectures": [
+      "arm"
+    ],
+    "reason": "Unicorn #2309: memory hooks corrupt Thumb IT state in released 2.1.4",
+    "upstreamArmTests": "passed",
+    "upstreamArmTestCount": 33
+  },
+  "nativeClock": {
+    "listingSha256": "386b04626516c51d22c126af45685ab5cd4269bdb954698ad2c93782fc455dde",
+    "reconstructedBytes": 868,
+    "reconstructedBinSha256": "6f4e714ae814d1acac506db178f2479608a65ec4e67e2a061553c742280f6de8",
+    "disasmSha256": "868affb5bde53a21555c532b0608a5eae65f4aa1aae002a3c3d299d60c8d5f53",
+    "configWriteAddress": "0x44BC",
+    "pllEnableAddress": "0x4514",
+    "pllReadyTestAddress": "0x451E",
+    "swsTestAddress": "0x4530"
+  },
+  "decoderImages": [
+    {
+      "target": "STM32F401CC",
+      "profile": "debug",
+      "binSha256": "fa6a118fddd6384cac1b2c7e3726da094e01f54c1e34ca31517caa9c2593d8fa",
+      "disasmSha256": "a0fe803737a7b31a04c2bd5dbb75b13278882fc0e2a7fe6a6414ddda9c6fd01a",
+      "cases": {
+        "hsi": {
+          "values": [
+            16000000,
+            16000000,
+            16000000,
+            16000000
+          ],
+          "mmio": [
+            [
+              "read",
+              1073887240,
+              4,
+              4098
+            ],
+            [
+              "read",
+              1073887240,
+              4,
+              4098
+            ]
+          ],
+          "execution": {
+            "executedInstructions": 2035,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 293,
+              "write4": 35,
+              "read4": 37,
+              "read1": 4
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 152
+          }
+        },
+        "hse-half": {
+          "values": [
+            0,
+            0,
+            12500000,
+            6250000
+          ],
+          "mmio": [
+            [
+              "read",
+              1073887240,
+              4,
+              32900
+            ],
+            [
+              "read",
+              1073887240,
+              4,
+              32900
+            ]
+          ],
+          "execution": {
+            "executedInstructions": 2036,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 293,
+              "write4": 33,
+              "read4": 35,
+              "read1": 2
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 152
+          }
+        },
+        "hse-pll": {
+          "values": [
+            0,
+            0,
+            84000000,
+            84000000
+          ],
+          "mmio": [
+            [
+              "read",
+              1073887240,
+              4,
+              4106
+            ],
+            [
+              "read",
+              1073887236,
+              4,
+              658592793
+            ],
+            [
+              "read",
+              1073887240,
+              4,
+              4106
+            ],
+            [
+              "read",
+              1073887236,
+              4,
+              658592793
+            ]
+          ],
+          "execution": {
+            "executedInstructions": 3413,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 293,
+              "write4": 250,
+              "read4": 274,
+              "read1": 2
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 256
+          }
+        },
+        "hse-pll-dividers": {
+          "values": [
+            0,
+            0,
+            42000000,
+            21000000
+          ],
+          "mmio": [
+            [
+              "read",
+              1073887240,
+              4,
+              37002
+            ],
+            [
+              "read",
+              1073887236,
+              4,
+              658592793
+            ],
+            [
+              "read",
+              1073887240,
+              4,
+              37002
+            ],
+            [
+              "read",
+              1073887236,
+              4,
+              658592793
+            ]
+          ],
+          "execution": {
+            "executedInstructions": 3413,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 293,
+              "write4": 250,
+              "read4": 274,
+              "read1": 2
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 256
+          }
+        },
+        "hse-pll-input-out-of-range": {
+          "values": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "mmio": [
+            [
+              "read",
+              1073887240,
+              4,
+              4106
+            ],
+            [
+              "read",
+              1073887236,
+              4,
+              658592776
+            ],
+            [
+              "read",
+              1073887240,
+              4,
+              4106
+            ],
+            [
+              "read",
+              1073887236,
+              4,
+              658592776
+            ]
+          ],
+          "execution": {
+            "executedInstructions": 2108,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 293,
+              "write4": 41,
+              "read4": 47
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 152
+          }
+        },
+        "hse-pll-n-below-minimum": {
+          "values": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "mmio": [
+            [
+              "read",
+              1073887240,
+              4,
+              4106
+            ],
+            [
+              "read",
+              1073887236,
+              4,
+              658583513
+            ],
+            [
+              "read",
+              1073887240,
+              4,
+              4106
+            ],
+            [
+              "read",
+              1073887236,
+              4,
+              658583513
+            ]
+          ],
+          "execution": {
+            "executedInstructions": 2051,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 293,
+              "write4": 37,
+              "read4": 33
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 152
+          }
+        },
+        "hse-pll-vco-over-limit": {
+          "values": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "mmio": [
+            [
+              "read",
+              1073887240,
+              4,
+              4106
+            ],
+            [
+              "read",
+              1073887236,
+              4,
+              658597901
+            ],
+            [
+              "read",
+              1073887240,
+              4,
+              4106
+            ],
+            [
+              "read",
+              1073887236,
+              4,
+              658597901
+            ]
+          ],
+          "execution": {
+            "executedInstructions": 2159,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 293,
+              "write4": 53,
+              "read4": 65
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 172
+          }
+        },
+        "hse-pll-sysclk-over-limit": {
+          "values": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "mmio": [
+            [
+              "read",
+              1073887240,
+              4,
+              4106
+            ],
+            [
+              "read",
+              1073887236,
+              4,
+              658527257
+            ],
+            [
+              "read",
+              1073887240,
+              4,
+              4106
+            ],
+            [
+              "read",
+              1073887236,
+              4,
+              658527257
+            ]
+          ],
+          "execution": {
+            "executedInstructions": 2189,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 293,
+              "write4": 58,
+              "read4": 74
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 172
+          }
+        },
+        "reserved-sws": {
+          "values": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "mmio": [
+            [
+              "read",
+              1073887240,
+              4,
+              12
+            ],
+            [
+              "read",
+              1073887240,
+              4,
+              12
+            ]
+          ],
+          "execution": {
+            "executedInstructions": 2003,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 293,
+              "write4": 29,
+              "read4": 23
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 152
+          }
+        }
+      }
+    },
+    {
+      "target": "STM32F401CC",
+      "profile": "release",
+      "binSha256": "b63bea7c01500cea1e3d83c158474505e1ee93a2587dbf9398cef8c24e1e1ee8",
+      "disasmSha256": "09a4038916021288768f9b41b8aa33ba2196675582c97b2cf19915ccb252c37b",
+      "cases": {
+        "hsi": {
+          "values": [
+            16000000,
+            16000000,
+            16000000,
+            16000000
+          ],
+          "mmio": [
+            [
+              "read",
+              1073887240,
+              4,
+              4098
+            ],
+            [
+              "read",
+              1073887240,
+              4,
+              4098
+            ]
+          ],
+          "execution": {
+            "executedInstructions": 2004,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 293,
+              "write4": 35,
+              "read4": 30,
+              "read1": 4
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 40
+          }
+        },
+        "hse-half": {
+          "values": [
+            0,
+            0,
+            12500000,
+            6250000
+          ],
+          "mmio": [
+            [
+              "read",
+              1073887240,
+              4,
+              32900
+            ],
+            [
+              "read",
+              1073887240,
+              4,
+              32900
+            ]
+          ],
+          "execution": {
+            "executedInstructions": 2003,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 293,
+              "write4": 33,
+              "read4": 30,
+              "read1": 2
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 40
+          }
+        },
+        "hse-pll": {
+          "values": [
+            0,
+            0,
+            84000000,
+            84000000
+          ],
+          "mmio": [
+            [
+              "read",
+              1073887240,
+              4,
+              4106
+            ],
+            [
+              "read",
+              1073887236,
+              4,
+              658592793
+            ],
+            [
+              "read",
+              1073887240,
+              4,
+              4106
+            ],
+            [
+              "read",
+              1073887236,
+              4,
+              658592793
+            ]
+          ],
+          "execution": {
+            "executedInstructions": 3329,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 293,
+              "write4": 237,
+              "read4": 234,
+              "read1": 2
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 144
+          }
+        },
+        "hse-pll-dividers": {
+          "values": [
+            0,
+            0,
+            42000000,
+            21000000
+          ],
+          "mmio": [
+            [
+              "read",
+              1073887240,
+              4,
+              37002
+            ],
+            [
+              "read",
+              1073887236,
+              4,
+              658592793
+            ],
+            [
+              "read",
+              1073887240,
+              4,
+              37002
+            ],
+            [
+              "read",
+              1073887236,
+              4,
+              658592793
+            ]
+          ],
+          "execution": {
+            "executedInstructions": 3329,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 293,
+              "write4": 237,
+              "read4": 234,
+              "read1": 2
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 144
+          }
+        },
+        "hse-pll-input-out-of-range": {
+          "values": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "mmio": [
+            [
+              "read",
+              1073887240,
+              4,
+              4106
+            ],
+            [
+              "read",
+              1073887236,
+              4,
+              658592776
+            ],
+            [
+              "read",
+              1073887240,
+              4,
+              4106
+            ],
+            [
+              "read",
+              1073887236,
+              4,
+              658592776
+            ]
+          ],
+          "execution": {
+            "executedInstructions": 2042,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 293,
+              "write4": 31,
+              "read4": 28
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 40
+          }
+        },
+        "hse-pll-n-below-minimum": {
+          "values": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "mmio": [
+            [
+              "read",
+              1073887240,
+              4,
+              4106
+            ],
+            [
+              "read",
+              1073887236,
+              4,
+              658583513
+            ],
+            [
+              "read",
+              1073887240,
+              4,
+              4106
+            ],
+            [
+              "read",
+              1073887236,
+              4,
+              658583513
+            ]
+          ],
+          "execution": {
+            "executedInstructions": 2010,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 293,
+              "write4": 31,
+              "read4": 26
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 40
+          }
+        },
+        "hse-pll-vco-over-limit": {
+          "values": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "mmio": [
+            [
+              "read",
+              1073887240,
+              4,
+              4106
+            ],
+            [
+              "read",
+              1073887236,
+              4,
+              658597901
+            ],
+            [
+              "read",
+              1073887240,
+              4,
+              4106
+            ],
+            [
+              "read",
+              1073887236,
+              4,
+              658597901
+            ]
+          ],
+          "execution": {
+            "executedInstructions": 2085,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 293,
+              "write4": 41,
+              "read4": 38
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 60
+          }
+        },
+        "hse-pll-sysclk-over-limit": {
+          "values": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "mmio": [
+            [
+              "read",
+              1073887240,
+              4,
+              4106
+            ],
+            [
+              "read",
+              1073887236,
+              4,
+              658527257
+            ],
+            [
+              "read",
+              1073887240,
+              4,
+              4106
+            ],
+            [
+              "read",
+              1073887236,
+              4,
+              658527257
+            ]
+          ],
+          "execution": {
+            "executedInstructions": 2112,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 293,
+              "write4": 46,
+              "read4": 43
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 60
+          }
+        },
+        "reserved-sws": {
+          "values": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "mmio": [
+            [
+              "read",
+              1073887240,
+              4,
+              12
+            ],
+            [
+              "read",
+              1073887240,
+              4,
+              12
+            ]
+          ],
+          "execution": {
+            "executedInstructions": 1982,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 293,
+              "write4": 31,
+              "read4": 26
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 40
+          }
+        }
+      }
+    },
+    {
+      "target": "STM32F401RC",
+      "profile": "debug",
+      "binSha256": "fa6a118fddd6384cac1b2c7e3726da094e01f54c1e34ca31517caa9c2593d8fa",
+      "disasmSha256": "a0fe803737a7b31a04c2bd5dbb75b13278882fc0e2a7fe6a6414ddda9c6fd01a",
+      "cases": {
+        "hsi": {
+          "values": [
+            16000000,
+            16000000,
+            16000000,
+            16000000
+          ],
+          "mmio": [
+            [
+              "read",
+              1073887240,
+              4,
+              4098
+            ],
+            [
+              "read",
+              1073887240,
+              4,
+              4098
+            ]
+          ],
+          "execution": {
+            "executedInstructions": 2035,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 293,
+              "write4": 35,
+              "read4": 37,
+              "read1": 4
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 152
+          }
+        },
+        "hse-half": {
+          "values": [
+            0,
+            0,
+            12500000,
+            6250000
+          ],
+          "mmio": [
+            [
+              "read",
+              1073887240,
+              4,
+              32900
+            ],
+            [
+              "read",
+              1073887240,
+              4,
+              32900
+            ]
+          ],
+          "execution": {
+            "executedInstructions": 2036,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 293,
+              "write4": 33,
+              "read4": 35,
+              "read1": 2
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 152
+          }
+        },
+        "hse-pll": {
+          "values": [
+            0,
+            0,
+            84000000,
+            84000000
+          ],
+          "mmio": [
+            [
+              "read",
+              1073887240,
+              4,
+              4106
+            ],
+            [
+              "read",
+              1073887236,
+              4,
+              658592793
+            ],
+            [
+              "read",
+              1073887240,
+              4,
+              4106
+            ],
+            [
+              "read",
+              1073887236,
+              4,
+              658592793
+            ]
+          ],
+          "execution": {
+            "executedInstructions": 3413,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 293,
+              "write4": 250,
+              "read4": 274,
+              "read1": 2
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 256
+          }
+        },
+        "hse-pll-dividers": {
+          "values": [
+            0,
+            0,
+            42000000,
+            21000000
+          ],
+          "mmio": [
+            [
+              "read",
+              1073887240,
+              4,
+              37002
+            ],
+            [
+              "read",
+              1073887236,
+              4,
+              658592793
+            ],
+            [
+              "read",
+              1073887240,
+              4,
+              37002
+            ],
+            [
+              "read",
+              1073887236,
+              4,
+              658592793
+            ]
+          ],
+          "execution": {
+            "executedInstructions": 3413,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 293,
+              "write4": 250,
+              "read4": 274,
+              "read1": 2
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 256
+          }
+        },
+        "hse-pll-input-out-of-range": {
+          "values": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "mmio": [
+            [
+              "read",
+              1073887240,
+              4,
+              4106
+            ],
+            [
+              "read",
+              1073887236,
+              4,
+              658592776
+            ],
+            [
+              "read",
+              1073887240,
+              4,
+              4106
+            ],
+            [
+              "read",
+              1073887236,
+              4,
+              658592776
+            ]
+          ],
+          "execution": {
+            "executedInstructions": 2108,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 293,
+              "write4": 41,
+              "read4": 47
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 152
+          }
+        },
+        "hse-pll-n-below-minimum": {
+          "values": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "mmio": [
+            [
+              "read",
+              1073887240,
+              4,
+              4106
+            ],
+            [
+              "read",
+              1073887236,
+              4,
+              658583513
+            ],
+            [
+              "read",
+              1073887240,
+              4,
+              4106
+            ],
+            [
+              "read",
+              1073887236,
+              4,
+              658583513
+            ]
+          ],
+          "execution": {
+            "executedInstructions": 2051,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 293,
+              "write4": 37,
+              "read4": 33
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 152
+          }
+        },
+        "hse-pll-vco-over-limit": {
+          "values": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "mmio": [
+            [
+              "read",
+              1073887240,
+              4,
+              4106
+            ],
+            [
+              "read",
+              1073887236,
+              4,
+              658597901
+            ],
+            [
+              "read",
+              1073887240,
+              4,
+              4106
+            ],
+            [
+              "read",
+              1073887236,
+              4,
+              658597901
+            ]
+          ],
+          "execution": {
+            "executedInstructions": 2159,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 293,
+              "write4": 53,
+              "read4": 65
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 172
+          }
+        },
+        "hse-pll-sysclk-over-limit": {
+          "values": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "mmio": [
+            [
+              "read",
+              1073887240,
+              4,
+              4106
+            ],
+            [
+              "read",
+              1073887236,
+              4,
+              658527257
+            ],
+            [
+              "read",
+              1073887240,
+              4,
+              4106
+            ],
+            [
+              "read",
+              1073887236,
+              4,
+              658527257
+            ]
+          ],
+          "execution": {
+            "executedInstructions": 2189,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 293,
+              "write4": 58,
+              "read4": 74
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 172
+          }
+        },
+        "reserved-sws": {
+          "values": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "mmio": [
+            [
+              "read",
+              1073887240,
+              4,
+              12
+            ],
+            [
+              "read",
+              1073887240,
+              4,
+              12
+            ]
+          ],
+          "execution": {
+            "executedInstructions": 2003,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 293,
+              "write4": 29,
+              "read4": 23
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 152
+          }
+        }
+      }
+    },
+    {
+      "target": "STM32F401RC",
+      "profile": "release",
+      "binSha256": "b63bea7c01500cea1e3d83c158474505e1ee93a2587dbf9398cef8c24e1e1ee8",
+      "disasmSha256": "09a4038916021288768f9b41b8aa33ba2196675582c97b2cf19915ccb252c37b",
+      "cases": {
+        "hsi": {
+          "values": [
+            16000000,
+            16000000,
+            16000000,
+            16000000
+          ],
+          "mmio": [
+            [
+              "read",
+              1073887240,
+              4,
+              4098
+            ],
+            [
+              "read",
+              1073887240,
+              4,
+              4098
+            ]
+          ],
+          "execution": {
+            "executedInstructions": 2004,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 293,
+              "write4": 35,
+              "read4": 30,
+              "read1": 4
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 40
+          }
+        },
+        "hse-half": {
+          "values": [
+            0,
+            0,
+            12500000,
+            6250000
+          ],
+          "mmio": [
+            [
+              "read",
+              1073887240,
+              4,
+              32900
+            ],
+            [
+              "read",
+              1073887240,
+              4,
+              32900
+            ]
+          ],
+          "execution": {
+            "executedInstructions": 2003,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 293,
+              "write4": 33,
+              "read4": 30,
+              "read1": 2
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 40
+          }
+        },
+        "hse-pll": {
+          "values": [
+            0,
+            0,
+            84000000,
+            84000000
+          ],
+          "mmio": [
+            [
+              "read",
+              1073887240,
+              4,
+              4106
+            ],
+            [
+              "read",
+              1073887236,
+              4,
+              658592793
+            ],
+            [
+              "read",
+              1073887240,
+              4,
+              4106
+            ],
+            [
+              "read",
+              1073887236,
+              4,
+              658592793
+            ]
+          ],
+          "execution": {
+            "executedInstructions": 3329,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 293,
+              "write4": 237,
+              "read4": 234,
+              "read1": 2
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 144
+          }
+        },
+        "hse-pll-dividers": {
+          "values": [
+            0,
+            0,
+            42000000,
+            21000000
+          ],
+          "mmio": [
+            [
+              "read",
+              1073887240,
+              4,
+              37002
+            ],
+            [
+              "read",
+              1073887236,
+              4,
+              658592793
+            ],
+            [
+              "read",
+              1073887240,
+              4,
+              37002
+            ],
+            [
+              "read",
+              1073887236,
+              4,
+              658592793
+            ]
+          ],
+          "execution": {
+            "executedInstructions": 3329,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 293,
+              "write4": 237,
+              "read4": 234,
+              "read1": 2
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 144
+          }
+        },
+        "hse-pll-input-out-of-range": {
+          "values": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "mmio": [
+            [
+              "read",
+              1073887240,
+              4,
+              4106
+            ],
+            [
+              "read",
+              1073887236,
+              4,
+              658592776
+            ],
+            [
+              "read",
+              1073887240,
+              4,
+              4106
+            ],
+            [
+              "read",
+              1073887236,
+              4,
+              658592776
+            ]
+          ],
+          "execution": {
+            "executedInstructions": 2042,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 293,
+              "write4": 31,
+              "read4": 28
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 40
+          }
+        },
+        "hse-pll-n-below-minimum": {
+          "values": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "mmio": [
+            [
+              "read",
+              1073887240,
+              4,
+              4106
+            ],
+            [
+              "read",
+              1073887236,
+              4,
+              658583513
+            ],
+            [
+              "read",
+              1073887240,
+              4,
+              4106
+            ],
+            [
+              "read",
+              1073887236,
+              4,
+              658583513
+            ]
+          ],
+          "execution": {
+            "executedInstructions": 2010,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 293,
+              "write4": 31,
+              "read4": 26
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 40
+          }
+        },
+        "hse-pll-vco-over-limit": {
+          "values": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "mmio": [
+            [
+              "read",
+              1073887240,
+              4,
+              4106
+            ],
+            [
+              "read",
+              1073887236,
+              4,
+              658597901
+            ],
+            [
+              "read",
+              1073887240,
+              4,
+              4106
+            ],
+            [
+              "read",
+              1073887236,
+              4,
+              658597901
+            ]
+          ],
+          "execution": {
+            "executedInstructions": 2085,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 293,
+              "write4": 41,
+              "read4": 38
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 60
+          }
+        },
+        "hse-pll-sysclk-over-limit": {
+          "values": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "mmio": [
+            [
+              "read",
+              1073887240,
+              4,
+              4106
+            ],
+            [
+              "read",
+              1073887236,
+              4,
+              658527257
+            ],
+            [
+              "read",
+              1073887240,
+              4,
+              4106
+            ],
+            [
+              "read",
+              1073887236,
+              4,
+              658527257
+            ]
+          ],
+          "execution": {
+            "executedInstructions": 2112,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 293,
+              "write4": 46,
+              "read4": 43
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 60
+          }
+        },
+        "reserved-sws": {
+          "values": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "mmio": [
+            [
+              "read",
+              1073887240,
+              4,
+              12
+            ],
+            [
+              "read",
+              1073887240,
+              4,
+              12
+            ]
+          ],
+          "execution": {
+            "executedInstructions": 1982,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 293,
+              "write4": 31,
+              "read4": 26
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 40
+          }
+        }
+      }
+    },
+    {
+      "target": "STM32F401RE",
+      "profile": "debug",
+      "binSha256": "af1bcadc403a7a32478a36b788c07d8e84392778099f2fab2a820bf0dacef7f6",
+      "disasmSha256": "4123539e4907ddcd030d70bd8b6c552a8f99e5e47e1c53b8bf411c34c74e1084",
+      "cases": {
+        "hsi": {
+          "values": [
+            16000000,
+            16000000,
+            16000000,
+            16000000
+          ],
+          "mmio": [
+            [
+              "read",
+              1073887240,
+              4,
+              4098
+            ],
+            [
+              "read",
+              1073887240,
+              4,
+              4098
+            ]
+          ],
+          "execution": {
+            "executedInstructions": 2035,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 293,
+              "write4": 35,
+              "read4": 37,
+              "read1": 4
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 152
+          }
+        },
+        "hse-half": {
+          "values": [
+            0,
+            0,
+            12500000,
+            6250000
+          ],
+          "mmio": [
+            [
+              "read",
+              1073887240,
+              4,
+              32900
+            ],
+            [
+              "read",
+              1073887240,
+              4,
+              32900
+            ]
+          ],
+          "execution": {
+            "executedInstructions": 2036,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 293,
+              "write4": 33,
+              "read4": 35,
+              "read1": 2
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 152
+          }
+        },
+        "hse-pll": {
+          "values": [
+            0,
+            0,
+            84000000,
+            84000000
+          ],
+          "mmio": [
+            [
+              "read",
+              1073887240,
+              4,
+              4106
+            ],
+            [
+              "read",
+              1073887236,
+              4,
+              658592793
+            ],
+            [
+              "read",
+              1073887240,
+              4,
+              4106
+            ],
+            [
+              "read",
+              1073887236,
+              4,
+              658592793
+            ]
+          ],
+          "execution": {
+            "executedInstructions": 3413,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 293,
+              "write4": 250,
+              "read4": 274,
+              "read1": 2
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 256
+          }
+        },
+        "hse-pll-dividers": {
+          "values": [
+            0,
+            0,
+            42000000,
+            21000000
+          ],
+          "mmio": [
+            [
+              "read",
+              1073887240,
+              4,
+              37002
+            ],
+            [
+              "read",
+              1073887236,
+              4,
+              658592793
+            ],
+            [
+              "read",
+              1073887240,
+              4,
+              37002
+            ],
+            [
+              "read",
+              1073887236,
+              4,
+              658592793
+            ]
+          ],
+          "execution": {
+            "executedInstructions": 3413,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 293,
+              "write4": 250,
+              "read4": 274,
+              "read1": 2
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 256
+          }
+        },
+        "hse-pll-input-out-of-range": {
+          "values": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "mmio": [
+            [
+              "read",
+              1073887240,
+              4,
+              4106
+            ],
+            [
+              "read",
+              1073887236,
+              4,
+              658592776
+            ],
+            [
+              "read",
+              1073887240,
+              4,
+              4106
+            ],
+            [
+              "read",
+              1073887236,
+              4,
+              658592776
+            ]
+          ],
+          "execution": {
+            "executedInstructions": 2108,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 293,
+              "write4": 41,
+              "read4": 47
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 152
+          }
+        },
+        "hse-pll-n-below-minimum": {
+          "values": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "mmio": [
+            [
+              "read",
+              1073887240,
+              4,
+              4106
+            ],
+            [
+              "read",
+              1073887236,
+              4,
+              658583513
+            ],
+            [
+              "read",
+              1073887240,
+              4,
+              4106
+            ],
+            [
+              "read",
+              1073887236,
+              4,
+              658583513
+            ]
+          ],
+          "execution": {
+            "executedInstructions": 2051,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 293,
+              "write4": 37,
+              "read4": 33
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 152
+          }
+        },
+        "hse-pll-vco-over-limit": {
+          "values": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "mmio": [
+            [
+              "read",
+              1073887240,
+              4,
+              4106
+            ],
+            [
+              "read",
+              1073887236,
+              4,
+              658597901
+            ],
+            [
+              "read",
+              1073887240,
+              4,
+              4106
+            ],
+            [
+              "read",
+              1073887236,
+              4,
+              658597901
+            ]
+          ],
+          "execution": {
+            "executedInstructions": 2159,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 293,
+              "write4": 53,
+              "read4": 65
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 172
+          }
+        },
+        "hse-pll-sysclk-over-limit": {
+          "values": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "mmio": [
+            [
+              "read",
+              1073887240,
+              4,
+              4106
+            ],
+            [
+              "read",
+              1073887236,
+              4,
+              658527257
+            ],
+            [
+              "read",
+              1073887240,
+              4,
+              4106
+            ],
+            [
+              "read",
+              1073887236,
+              4,
+              658527257
+            ]
+          ],
+          "execution": {
+            "executedInstructions": 2189,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 293,
+              "write4": 58,
+              "read4": 74
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 172
+          }
+        },
+        "reserved-sws": {
+          "values": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "mmio": [
+            [
+              "read",
+              1073887240,
+              4,
+              12
+            ],
+            [
+              "read",
+              1073887240,
+              4,
+              12
+            ]
+          ],
+          "execution": {
+            "executedInstructions": 2003,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 293,
+              "write4": 29,
+              "read4": 23
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 152
+          }
+        }
+      }
+    },
+    {
+      "target": "STM32F401RE",
+      "profile": "release",
+      "binSha256": "1752e2236951ce882a20752311280176fc597431d6e7dc8d2787ebee1fe804c6",
+      "disasmSha256": "31074783fa953da2688f4b4c94c6ebd83b7e420c357f3195c3c11a7b0feede71",
+      "cases": {
+        "hsi": {
+          "values": [
+            16000000,
+            16000000,
+            16000000,
+            16000000
+          ],
+          "mmio": [
+            [
+              "read",
+              1073887240,
+              4,
+              4098
+            ],
+            [
+              "read",
+              1073887240,
+              4,
+              4098
+            ]
+          ],
+          "execution": {
+            "executedInstructions": 2004,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 293,
+              "write4": 35,
+              "read4": 30,
+              "read1": 4
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 40
+          }
+        },
+        "hse-half": {
+          "values": [
+            0,
+            0,
+            12500000,
+            6250000
+          ],
+          "mmio": [
+            [
+              "read",
+              1073887240,
+              4,
+              32900
+            ],
+            [
+              "read",
+              1073887240,
+              4,
+              32900
+            ]
+          ],
+          "execution": {
+            "executedInstructions": 2003,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 293,
+              "write4": 33,
+              "read4": 30,
+              "read1": 2
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 40
+          }
+        },
+        "hse-pll": {
+          "values": [
+            0,
+            0,
+            84000000,
+            84000000
+          ],
+          "mmio": [
+            [
+              "read",
+              1073887240,
+              4,
+              4106
+            ],
+            [
+              "read",
+              1073887236,
+              4,
+              658592793
+            ],
+            [
+              "read",
+              1073887240,
+              4,
+              4106
+            ],
+            [
+              "read",
+              1073887236,
+              4,
+              658592793
+            ]
+          ],
+          "execution": {
+            "executedInstructions": 3329,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 293,
+              "write4": 237,
+              "read4": 234,
+              "read1": 2
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 144
+          }
+        },
+        "hse-pll-dividers": {
+          "values": [
+            0,
+            0,
+            42000000,
+            21000000
+          ],
+          "mmio": [
+            [
+              "read",
+              1073887240,
+              4,
+              37002
+            ],
+            [
+              "read",
+              1073887236,
+              4,
+              658592793
+            ],
+            [
+              "read",
+              1073887240,
+              4,
+              37002
+            ],
+            [
+              "read",
+              1073887236,
+              4,
+              658592793
+            ]
+          ],
+          "execution": {
+            "executedInstructions": 3329,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 293,
+              "write4": 237,
+              "read4": 234,
+              "read1": 2
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 144
+          }
+        },
+        "hse-pll-input-out-of-range": {
+          "values": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "mmio": [
+            [
+              "read",
+              1073887240,
+              4,
+              4106
+            ],
+            [
+              "read",
+              1073887236,
+              4,
+              658592776
+            ],
+            [
+              "read",
+              1073887240,
+              4,
+              4106
+            ],
+            [
+              "read",
+              1073887236,
+              4,
+              658592776
+            ]
+          ],
+          "execution": {
+            "executedInstructions": 2042,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 293,
+              "write4": 31,
+              "read4": 28
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 40
+          }
+        },
+        "hse-pll-n-below-minimum": {
+          "values": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "mmio": [
+            [
+              "read",
+              1073887240,
+              4,
+              4106
+            ],
+            [
+              "read",
+              1073887236,
+              4,
+              658583513
+            ],
+            [
+              "read",
+              1073887240,
+              4,
+              4106
+            ],
+            [
+              "read",
+              1073887236,
+              4,
+              658583513
+            ]
+          ],
+          "execution": {
+            "executedInstructions": 2010,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 293,
+              "write4": 31,
+              "read4": 26
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 40
+          }
+        },
+        "hse-pll-vco-over-limit": {
+          "values": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "mmio": [
+            [
+              "read",
+              1073887240,
+              4,
+              4106
+            ],
+            [
+              "read",
+              1073887236,
+              4,
+              658597901
+            ],
+            [
+              "read",
+              1073887240,
+              4,
+              4106
+            ],
+            [
+              "read",
+              1073887236,
+              4,
+              658597901
+            ]
+          ],
+          "execution": {
+            "executedInstructions": 2085,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 293,
+              "write4": 41,
+              "read4": 38
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 60
+          }
+        },
+        "hse-pll-sysclk-over-limit": {
+          "values": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "mmio": [
+            [
+              "read",
+              1073887240,
+              4,
+              4106
+            ],
+            [
+              "read",
+              1073887236,
+              4,
+              658527257
+            ],
+            [
+              "read",
+              1073887240,
+              4,
+              4106
+            ],
+            [
+              "read",
+              1073887236,
+              4,
+              658527257
+            ]
+          ],
+          "execution": {
+            "executedInstructions": 2112,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 293,
+              "write4": 46,
+              "read4": 43
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 60
+          }
+        },
+        "reserved-sws": {
+          "values": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "mmio": [
+            [
+              "read",
+              1073887240,
+              4,
+              12
+            ],
+            [
+              "read",
+              1073887240,
+              4,
+              12
+            ]
+          ],
+          "execution": {
+            "executedInstructions": 1982,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 293,
+              "write4": 31,
+              "read4": 26
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 40
+          }
+        }
+      }
+    }
+  ],
+  "configuration": {
+    "mppar": "legacy-snapshots/autonomy-20261206/GozStend/F401.mppar",
+    "target": "STM32F401RC",
+    "reloadCorrection": {
+      "originalSha256": "36c49ad9f5ef4394c0c96d9346b078353d27e8e9f9c6c8da1078ab6e8d038e40",
+      "derivedSha256": "dc6fe340d04871068a839b4b0d10dcfe315d16a7fc0122685f36c721ef224464",
+      "line": 49,
+      "before": "STK_LOAD:=0xFFFFFFFF;",
+      "after": "STK_LOAD:=0x00FFFFFF;",
+      "scope": "Explicit derived-copy experiment after user acknowledged source error; assumes intended maximum 24-bit reload. Not an automatic compiler rewrite or confirmation of intended timer period."
+    },
+    "excludedUnit": "uADXL345401.mpas",
+    "unreferencedPublicNames": [
+      "adxl345init",
+      "adxl345readmem",
+      "c47c16addr",
+      "cadxl345",
+      "cctrl",
+      "csram",
+      "initadxl345",
+      "memdiv"
+    ],
+    "hardwareTested": false
+  },
+  "images": [
+    {
+      "profile": "debug",
+      "flashBytes": 48861,
+      "staticRamBytes": 6724,
+      "files": {
+        "elf": {
+          "path": "build/goz-f401-hse25/project/debug/MyProject.elf",
+          "sha256": "d2975ef15f7cba5719da535de8a826213663ee652844d75fa2a905c0e178ceb5"
+        },
+        "hex": {
+          "path": "build/goz-f401-hse25/project/debug/MyProject.hex",
+          "sha256": "c29f4cd475077a9a3ff118ca955097640da8d8745c6818ad34dbd18048329d9c"
+        },
+        "bin": {
+          "path": "build/goz-f401-hse25/project/debug/MyProject.bin",
+          "sha256": "bc90c38bfb412ddf9d9ddbde05106dfdfbd6156f748a649b7d89b8e2206eb48b"
+        },
+        "disasm.txt": {
+          "path": "build/goz-f401-hse25/project/debug/MyProject.disasm.txt",
+          "sha256": "e6ad984d9f2eae5b9c56e0e8d94ad2dd8d7b61b3f5d8bb07f129b75829cd2ab9"
+        }
+      },
+      "runtimeUnits": {
+        "clock-f401": "6a2a78ec283778649ab3af465bd5fd8b69d8368541a4031272bd8b04e0c0f52b",
+        "gpio-f401": "f941fc876150059b58bbce02c9bac771449cdd82a5f1cfa401d15920e8f45d58",
+        "nvic-f401": "cd358736181ea13a3688547b05debab520ec8236307cd29d86e453b57d1aeca8",
+        "systick-f401": "9138227f99f6f00a076a8eac07cc04c7a82e4be22eac8ed3620290c16644577a",
+        "serial-reads-f401": "ab370fca0cc48c28c8cba9408c4ad4c3160404d4540e66410bd72c2f004c18a9",
+        "dma-config-f401": "796fd2bf81f8628d396fb27003e5ea3c0b85f38cf75704b094800a61c231b0ee",
+        "dma-buffers-f401": "ff1f5217ad4aef0e4452c4f17d84aca34bc99147a7c99e6ad28101000c956e3d",
+        "uart1-f401": "b26630c607bf7fc541f58968d3195bffd99f66dad7139ed473f919a639e1839f",
+        "timer-input-f401": "e7b690570f77078a93e1247b0020effafcf4b223bfe9ac5156fbaa16cc441818",
+        "dma1-flags-f401": "0646a5b26e46ca00a167f36fd8fad4bb084d83209e214f05d4fb572811a37aef",
+        "tim3-pins-f401": "5834e751033af529a3cd933c30dc5db0ce5d84e233cf558c71f2540b05858a51",
+        "tim3-registers-f401": "170690204e36e841a9fec75d66116eadeb24ddba06700f10fd94c88d0f9f5e19",
+        "dma1-config-f401": "4f91bc83c96e2170af9e78f047b8e6ae2863f80678b10efc6b49204d9044ec36",
+        "dma1-buffers-f401": "d3b31557af68a14152be8172a8b3dfeb9061de17826965639ceefa19df43fdbb",
+        "dma1-start-f401": "ec28ee0659ed16d1686f50ee5e3d3296a78255498be3ef14824fc883b34753fd",
+        "timer-tick-f401": "165dbadab94c616ab16a194854e1e1c5526e1ae87dcb3d0b92bc0aa4eba6e575",
+        "delay-f401": "c437c7a3a6e2491a16ff13b5b8779803d73e461b033eb1533c9ae037fbb3b1ed",
+        "integer-sqrt-f401": "329a23ff83f05c7ecd312adcb4fb847627c7dce6f2b8cb43c20ee10dfc816ca4",
+        "clock-hse25-f401": "4739634fa32167f9eb2e4c9e8d32c8c067be1344731540706746f6dd45da3f33"
+      },
+      "interruptVectors": [
+        44,
+        31,
+        32,
+        63,
+        29,
+        15,
+        53,
+        84,
+        86
+      ],
+      "repeatBinIdentical": true,
+      "emulatorStartup": {
+        "success": {
+          "stoppedAt": "unit-initializations-complete",
+          "mmio": [
+            [
+              "read",
+              1073887232,
+              131,
+              1
+            ],
+            [
+              "read",
+              1073887240,
+              0,
+              1
+            ],
+            [
+              "read",
+              1073887296,
+              16384,
+              1
+            ],
+            [
+              "write",
+              1073887296,
+              268451840,
+              1
+            ],
+            [
+              "read",
+              1073887296,
+              16384,
+              2
+            ],
+            [
+              "read",
+              1073887296,
+              268451840,
+              1
+            ],
+            [
+              "read",
+              1073770496,
+              16640,
+              1
+            ],
+            [
+              "write",
+              1073770496,
+              33024,
+              1
+            ],
+            [
+              "read",
+              1073770496,
+              16640,
+              2
+            ],
+            [
+              "read",
+              1073770496,
+              33024,
+              1
+            ],
+            [
+              "read",
+              1073888256,
+              769,
+              1
+            ],
+            [
+              "write",
+              1073888256,
+              517,
+              1
+            ],
+            [
+              "read",
+              1073888256,
+              769,
+              2
+            ],
+            [
+              "read",
+              1073888256,
+              517,
+              1
+            ],
+            [
+              "write",
+              1073887240,
+              4096,
+              1
+            ],
+            [
+              "read",
+              1073887240,
+              0,
+              2
+            ],
+            [
+              "read",
+              1073887240,
+              4096,
+              1
+            ],
+            [
+              "read",
+              1073887236,
+              603992080,
+              1
+            ],
+            [
+              "write",
+              1073887236,
+              658592793,
+              1
+            ],
+            [
+              "read",
+              1073887236,
+              603992080,
+              2
+            ],
+            [
+              "read",
+              1073887236,
+              658592793,
+              1
+            ],
+            [
+              "write",
+              1073887232,
+              65667,
+              1
+            ],
+            [
+              "read",
+              1073887232,
+              65667,
+              2
+            ],
+            [
+              "read",
+              1073887232,
+              196739,
+              1
+            ],
+            [
+              "write",
+              1073887232,
+              16842883,
+              1
+            ],
+            [
+              "read",
+              1073887232,
+              16973955,
+              2
+            ],
+            [
+              "read",
+              1073887232,
+              50528387,
+              1
+            ],
+            [
+              "read",
+              1073770500,
+              0,
+              2
+            ],
+            [
+              "read",
+              1073770500,
+              16384,
+              1
+            ],
+            [
+              "write",
+              1073887240,
+              4098,
+              1
+            ],
+            [
+              "read",
+              1073887240,
+              4098,
+              2
+            ],
+            [
+              "read",
+              1073887240,
+              4106,
+              1
+            ],
+            [
+              "read",
+              1073887240,
+              4106,
+              1
+            ],
+            [
+              "read",
+              1073887236,
+              658592793,
+              1
+            ]
+          ],
+          "nominalClockRates": {
+            "hclkHz": 84000000,
+            "pclk1Hz": 42000000,
+            "pclk2Hz": 84000000,
+            "tim2Hz": 84000000,
+            "pllqHz": 48000000
+          }
+        },
+        "already-active": {
+          "stoppedAt": "halt",
+          "mmio": [
+            [
+              "read",
+              1073887232,
+              16777347,
+              1
+            ],
+            [
+              "read",
+              1073887240,
+              0,
+              1
+            ]
+          ],
+          "nominalClockRates": {}
+        },
+        "pwr-gate": {
+          "stoppedAt": "halt",
+          "mmio": [
+            [
+              "read",
+              1073887232,
+              131,
+              1
+            ],
+            [
+              "read",
+              1073887240,
+              0,
+              1
+            ],
+            [
+              "read",
+              1073887296,
+              16384,
+              1
+            ],
+            [
+              "write",
+              1073887296,
+              268451840,
+              1
+            ],
+            [
+              "read",
+              1073887296,
+              16384,
+              262144
+            ]
+          ],
+          "nominalClockRates": {}
+        },
+        "voltage-write": {
+          "stoppedAt": "halt",
+          "mmio": [
+            [
+              "read",
+              1073887232,
+              131,
+              1
+            ],
+            [
+              "read",
+              1073887240,
+              0,
+              1
+            ],
+            [
+              "read",
+              1073887296,
+              16384,
+              1
+            ],
+            [
+              "write",
+              1073887296,
+              268451840,
+              1
+            ],
+            [
+              "read",
+              1073887296,
+              16384,
+              2
+            ],
+            [
+              "read",
+              1073887296,
+              268451840,
+              1
+            ],
+            [
+              "read",
+              1073770496,
+              16640,
+              1
+            ],
+            [
+              "write",
+              1073770496,
+              33024,
+              1
+            ],
+            [
+              "read",
+              1073770496,
+              16640,
+              262144
+            ]
+          ],
+          "nominalClockRates": {}
+        },
+        "flash": {
+          "stoppedAt": "halt",
+          "mmio": [
+            [
+              "read",
+              1073887232,
+              131,
+              1
+            ],
+            [
+              "read",
+              1073887240,
+              0,
+              1
+            ],
+            [
+              "read",
+              1073887296,
+              16384,
+              1
+            ],
+            [
+              "write",
+              1073887296,
+              268451840,
+              1
+            ],
+            [
+              "read",
+              1073887296,
+              16384,
+              2
+            ],
+            [
+              "read",
+              1073887296,
+              268451840,
+              1
+            ],
+            [
+              "read",
+              1073770496,
+              16640,
+              1
+            ],
+            [
+              "write",
+              1073770496,
+              33024,
+              1
+            ],
+            [
+              "read",
+              1073770496,
+              16640,
+              2
+            ],
+            [
+              "read",
+              1073770496,
+              33024,
+              1
+            ],
+            [
+              "read",
+              1073888256,
+              769,
+              1
+            ],
+            [
+              "write",
+              1073888256,
+              517,
+              1
+            ],
+            [
+              "read",
+              1073888256,
+              769,
+              262144
+            ]
+          ],
+          "nominalClockRates": {}
+        },
+        "prescalers": {
+          "stoppedAt": "halt",
+          "mmio": [
+            [
+              "read",
+              1073887232,
+              131,
+              1
+            ],
+            [
+              "read",
+              1073887240,
+              0,
+              1
+            ],
+            [
+              "read",
+              1073887296,
+              16384,
+              1
+            ],
+            [
+              "write",
+              1073887296,
+              268451840,
+              1
+            ],
+            [
+              "read",
+              1073887296,
+              16384,
+              2
+            ],
+            [
+              "read",
+              1073887296,
+              268451840,
+              1
+            ],
+            [
+              "read",
+              1073770496,
+              16640,
+              1
+            ],
+            [
+              "write",
+              1073770496,
+              33024,
+              1
+            ],
+            [
+              "read",
+              1073770496,
+              16640,
+              2
+            ],
+            [
+              "read",
+              1073770496,
+              33024,
+              1
+            ],
+            [
+              "read",
+              1073888256,
+              769,
+              1
+            ],
+            [
+              "write",
+              1073888256,
+              517,
+              1
+            ],
+            [
+              "read",
+              1073888256,
+              769,
+              2
+            ],
+            [
+              "read",
+              1073888256,
+              517,
+              1
+            ],
+            [
+              "write",
+              1073887240,
+              4096,
+              1
+            ],
+            [
+              "read",
+              1073887240,
+              0,
+              262144
+            ]
+          ],
+          "nominalClockRates": {}
+        },
+        "pll-write": {
+          "stoppedAt": "halt",
+          "mmio": [
+            [
+              "read",
+              1073887232,
+              131,
+              1
+            ],
+            [
+              "read",
+              1073887240,
+              0,
+              1
+            ],
+            [
+              "read",
+              1073887296,
+              16384,
+              1
+            ],
+            [
+              "write",
+              1073887296,
+              268451840,
+              1
+            ],
+            [
+              "read",
+              1073887296,
+              16384,
+              2
+            ],
+            [
+              "read",
+              1073887296,
+              268451840,
+              1
+            ],
+            [
+              "read",
+              1073770496,
+              16640,
+              1
+            ],
+            [
+              "write",
+              1073770496,
+              33024,
+              1
+            ],
+            [
+              "read",
+              1073770496,
+              16640,
+              2
+            ],
+            [
+              "read",
+              1073770496,
+              33024,
+              1
+            ],
+            [
+              "read",
+              1073888256,
+              769,
+              1
+            ],
+            [
+              "write",
+              1073888256,
+              517,
+              1
+            ],
+            [
+              "read",
+              1073888256,
+              769,
+              2
+            ],
+            [
+              "read",
+              1073888256,
+              517,
+              1
+            ],
+            [
+              "write",
+              1073887240,
+              4096,
+              1
+            ],
+            [
+              "read",
+              1073887240,
+              0,
+              2
+            ],
+            [
+              "read",
+              1073887240,
+              4096,
+              1
+            ],
+            [
+              "read",
+              1073887236,
+              603992080,
+              1
+            ],
+            [
+              "write",
+              1073887236,
+              658592793,
+              1
+            ],
+            [
+              "read",
+              1073887236,
+              603992080,
+              262144
+            ]
+          ],
+          "nominalClockRates": {}
+        },
+        "hse": {
+          "stoppedAt": "halt",
+          "mmio": [
+            [
+              "read",
+              1073887232,
+              131,
+              1
+            ],
+            [
+              "read",
+              1073887240,
+              0,
+              1
+            ],
+            [
+              "read",
+              1073887296,
+              16384,
+              1
+            ],
+            [
+              "write",
+              1073887296,
+              268451840,
+              1
+            ],
+            [
+              "read",
+              1073887296,
+              16384,
+              2
+            ],
+            [
+              "read",
+              1073887296,
+              268451840,
+              1
+            ],
+            [
+              "read",
+              1073770496,
+              16640,
+              1
+            ],
+            [
+              "write",
+              1073770496,
+              33024,
+              1
+            ],
+            [
+              "read",
+              1073770496,
+              16640,
+              2
+            ],
+            [
+              "read",
+              1073770496,
+              33024,
+              1
+            ],
+            [
+              "read",
+              1073888256,
+              769,
+              1
+            ],
+            [
+              "write",
+              1073888256,
+              517,
+              1
+            ],
+            [
+              "read",
+              1073888256,
+              769,
+              2
+            ],
+            [
+              "read",
+              1073888256,
+              517,
+              1
+            ],
+            [
+              "write",
+              1073887240,
+              4096,
+              1
+            ],
+            [
+              "read",
+              1073887240,
+              0,
+              2
+            ],
+            [
+              "read",
+              1073887240,
+              4096,
+              1
+            ],
+            [
+              "read",
+              1073887236,
+              603992080,
+              1
+            ],
+            [
+              "write",
+              1073887236,
+              658592793,
+              1
+            ],
+            [
+              "read",
+              1073887236,
+              603992080,
+              2
+            ],
+            [
+              "read",
+              1073887236,
+              658592793,
+              1
+            ],
+            [
+              "write",
+              1073887232,
+              65667,
+              1
+            ],
+            [
+              "read",
+              1073887232,
+              65667,
+              262144
+            ]
+          ],
+          "nominalClockRates": {}
+        },
+        "pll": {
+          "stoppedAt": "halt",
+          "mmio": [
+            [
+              "read",
+              1073887232,
+              131,
+              1
+            ],
+            [
+              "read",
+              1073887240,
+              0,
+              1
+            ],
+            [
+              "read",
+              1073887296,
+              16384,
+              1
+            ],
+            [
+              "write",
+              1073887296,
+              268451840,
+              1
+            ],
+            [
+              "read",
+              1073887296,
+              16384,
+              2
+            ],
+            [
+              "read",
+              1073887296,
+              268451840,
+              1
+            ],
+            [
+              "read",
+              1073770496,
+              16640,
+              1
+            ],
+            [
+              "write",
+              1073770496,
+              33024,
+              1
+            ],
+            [
+              "read",
+              1073770496,
+              16640,
+              2
+            ],
+            [
+              "read",
+              1073770496,
+              33024,
+              1
+            ],
+            [
+              "read",
+              1073888256,
+              769,
+              1
+            ],
+            [
+              "write",
+              1073888256,
+              517,
+              1
+            ],
+            [
+              "read",
+              1073888256,
+              769,
+              2
+            ],
+            [
+              "read",
+              1073888256,
+              517,
+              1
+            ],
+            [
+              "write",
+              1073887240,
+              4096,
+              1
+            ],
+            [
+              "read",
+              1073887240,
+              0,
+              2
+            ],
+            [
+              "read",
+              1073887240,
+              4096,
+              1
+            ],
+            [
+              "read",
+              1073887236,
+              603992080,
+              1
+            ],
+            [
+              "write",
+              1073887236,
+              658592793,
+              1
+            ],
+            [
+              "read",
+              1073887236,
+              603992080,
+              2
+            ],
+            [
+              "read",
+              1073887236,
+              658592793,
+              1
+            ],
+            [
+              "write",
+              1073887232,
+              65667,
+              1
+            ],
+            [
+              "read",
+              1073887232,
+              65667,
+              2
+            ],
+            [
+              "read",
+              1073887232,
+              196739,
+              1
+            ],
+            [
+              "write",
+              1073887232,
+              16842883,
+              1
+            ],
+            [
+              "read",
+              1073887232,
+              16973955,
+              262144
+            ]
+          ],
+          "nominalClockRates": {}
+        },
+        "voltage-ready": {
+          "stoppedAt": "halt",
+          "mmio": [
+            [
+              "read",
+              1073887232,
+              131,
+              1
+            ],
+            [
+              "read",
+              1073887240,
+              0,
+              1
+            ],
+            [
+              "read",
+              1073887296,
+              16384,
+              1
+            ],
+            [
+              "write",
+              1073887296,
+              268451840,
+              1
+            ],
+            [
+              "read",
+              1073887296,
+              16384,
+              2
+            ],
+            [
+              "read",
+              1073887296,
+              268451840,
+              1
+            ],
+            [
+              "read",
+              1073770496,
+              16640,
+              1
+            ],
+            [
+              "write",
+              1073770496,
+              33024,
+              1
+            ],
+            [
+              "read",
+              1073770496,
+              16640,
+              2
+            ],
+            [
+              "read",
+              1073770496,
+              33024,
+              1
+            ],
+            [
+              "read",
+              1073888256,
+              769,
+              1
+            ],
+            [
+              "write",
+              1073888256,
+              517,
+              1
+            ],
+            [
+              "read",
+              1073888256,
+              769,
+              2
+            ],
+            [
+              "read",
+              1073888256,
+              517,
+              1
+            ],
+            [
+              "write",
+              1073887240,
+              4096,
+              1
+            ],
+            [
+              "read",
+              1073887240,
+              0,
+              2
+            ],
+            [
+              "read",
+              1073887240,
+              4096,
+              1
+            ],
+            [
+              "read",
+              1073887236,
+              603992080,
+              1
+            ],
+            [
+              "write",
+              1073887236,
+              658592793,
+              1
+            ],
+            [
+              "read",
+              1073887236,
+              603992080,
+              2
+            ],
+            [
+              "read",
+              1073887236,
+              658592793,
+              1
+            ],
+            [
+              "write",
+              1073887232,
+              65667,
+              1
+            ],
+            [
+              "read",
+              1073887232,
+              65667,
+              2
+            ],
+            [
+              "read",
+              1073887232,
+              196739,
+              1
+            ],
+            [
+              "write",
+              1073887232,
+              16842883,
+              1
+            ],
+            [
+              "read",
+              1073887232,
+              16973955,
+              2
+            ],
+            [
+              "read",
+              1073887232,
+              50528387,
+              1
+            ],
+            [
+              "read",
+              1073770500,
+              0,
+              262144
+            ]
+          ],
+          "nominalClockRates": {}
+        },
+        "sysclk": {
+          "stoppedAt": "halt",
+          "mmio": [
+            [
+              "read",
+              1073887232,
+              131,
+              1
+            ],
+            [
+              "read",
+              1073887240,
+              0,
+              1
+            ],
+            [
+              "read",
+              1073887296,
+              16384,
+              1
+            ],
+            [
+              "write",
+              1073887296,
+              268451840,
+              1
+            ],
+            [
+              "read",
+              1073887296,
+              16384,
+              2
+            ],
+            [
+              "read",
+              1073887296,
+              268451840,
+              1
+            ],
+            [
+              "read",
+              1073770496,
+              16640,
+              1
+            ],
+            [
+              "write",
+              1073770496,
+              33024,
+              1
+            ],
+            [
+              "read",
+              1073770496,
+              16640,
+              2
+            ],
+            [
+              "read",
+              1073770496,
+              33024,
+              1
+            ],
+            [
+              "read",
+              1073888256,
+              769,
+              1
+            ],
+            [
+              "write",
+              1073888256,
+              517,
+              1
+            ],
+            [
+              "read",
+              1073888256,
+              769,
+              2
+            ],
+            [
+              "read",
+              1073888256,
+              517,
+              1
+            ],
+            [
+              "write",
+              1073887240,
+              4096,
+              1
+            ],
+            [
+              "read",
+              1073887240,
+              0,
+              2
+            ],
+            [
+              "read",
+              1073887240,
+              4096,
+              1
+            ],
+            [
+              "read",
+              1073887236,
+              603992080,
+              1
+            ],
+            [
+              "write",
+              1073887236,
+              658592793,
+              1
+            ],
+            [
+              "read",
+              1073887236,
+              603992080,
+              2
+            ],
+            [
+              "read",
+              1073887236,
+              658592793,
+              1
+            ],
+            [
+              "write",
+              1073887232,
+              65667,
+              1
+            ],
+            [
+              "read",
+              1073887232,
+              65667,
+              2
+            ],
+            [
+              "read",
+              1073887232,
+              196739,
+              1
+            ],
+            [
+              "write",
+              1073887232,
+              16842883,
+              1
+            ],
+            [
+              "read",
+              1073887232,
+              16973955,
+              2
+            ],
+            [
+              "read",
+              1073887232,
+              50528387,
+              1
+            ],
+            [
+              "read",
+              1073770500,
+              0,
+              2
+            ],
+            [
+              "read",
+              1073770500,
+              16384,
+              1
+            ],
+            [
+              "write",
+              1073887240,
+              4098,
+              1
+            ],
+            [
+              "read",
+              1073887240,
+              4098,
+              262144
+            ]
+          ],
+          "nominalClockRates": {}
+        }
+      }
+    },
+    {
+      "profile": "release",
+      "flashBytes": 36797,
+      "staticRamBytes": 6724,
+      "files": {
+        "elf": {
+          "path": "build/goz-f401-hse25/project/release/MyProject.elf",
+          "sha256": "cdf01a4e0ca28b79b323968027317b2c518528f6be0450cc83f893a0298acc07"
+        },
+        "hex": {
+          "path": "build/goz-f401-hse25/project/release/MyProject.hex",
+          "sha256": "397b7c961c3e70cf4a5dbadc9884334897bb1b43fe49e4d8cc3980c3cc98fba2"
+        },
+        "bin": {
+          "path": "build/goz-f401-hse25/project/release/MyProject.bin",
+          "sha256": "6012e37705f38db90956ed73ca36625446ce2fa0791ddc9629ff08adf1eaa307"
+        },
+        "disasm.txt": {
+          "path": "build/goz-f401-hse25/project/release/MyProject.disasm.txt",
+          "sha256": "36d8547bbfb9adf71a70695a2a1a80c0e8faad86bd5b28e0c109d27efd2a5de3"
+        }
+      },
+      "runtimeUnits": {
+        "clock-f401": "6a2a78ec283778649ab3af465bd5fd8b69d8368541a4031272bd8b04e0c0f52b",
+        "gpio-f401": "f941fc876150059b58bbce02c9bac771449cdd82a5f1cfa401d15920e8f45d58",
+        "nvic-f401": "cd358736181ea13a3688547b05debab520ec8236307cd29d86e453b57d1aeca8",
+        "systick-f401": "9138227f99f6f00a076a8eac07cc04c7a82e4be22eac8ed3620290c16644577a",
+        "serial-reads-f401": "ab370fca0cc48c28c8cba9408c4ad4c3160404d4540e66410bd72c2f004c18a9",
+        "dma-config-f401": "796fd2bf81f8628d396fb27003e5ea3c0b85f38cf75704b094800a61c231b0ee",
+        "dma-buffers-f401": "ff1f5217ad4aef0e4452c4f17d84aca34bc99147a7c99e6ad28101000c956e3d",
+        "uart1-f401": "b26630c607bf7fc541f58968d3195bffd99f66dad7139ed473f919a639e1839f",
+        "timer-input-f401": "e7b690570f77078a93e1247b0020effafcf4b223bfe9ac5156fbaa16cc441818",
+        "dma1-flags-f401": "0646a5b26e46ca00a167f36fd8fad4bb084d83209e214f05d4fb572811a37aef",
+        "tim3-pins-f401": "5834e751033af529a3cd933c30dc5db0ce5d84e233cf558c71f2540b05858a51",
+        "tim3-registers-f401": "170690204e36e841a9fec75d66116eadeb24ddba06700f10fd94c88d0f9f5e19",
+        "dma1-config-f401": "4f91bc83c96e2170af9e78f047b8e6ae2863f80678b10efc6b49204d9044ec36",
+        "dma1-buffers-f401": "d3b31557af68a14152be8172a8b3dfeb9061de17826965639ceefa19df43fdbb",
+        "dma1-start-f401": "ec28ee0659ed16d1686f50ee5e3d3296a78255498be3ef14824fc883b34753fd",
+        "timer-tick-f401": "165dbadab94c616ab16a194854e1e1c5526e1ae87dcb3d0b92bc0aa4eba6e575",
+        "delay-f401": "c437c7a3a6e2491a16ff13b5b8779803d73e461b033eb1533c9ae037fbb3b1ed",
+        "integer-sqrt-f401": "329a23ff83f05c7ecd312adcb4fb847627c7dce6f2b8cb43c20ee10dfc816ca4",
+        "clock-hse25-f401": "4739634fa32167f9eb2e4c9e8d32c8c067be1344731540706746f6dd45da3f33"
+      },
+      "interruptVectors": [
+        44,
+        31,
+        32,
+        63,
+        29,
+        15,
+        53,
+        84,
+        86
+      ],
+      "repeatBinIdentical": true,
+      "emulatorStartup": {
+        "success": {
+          "stoppedAt": "unit-initializations-complete",
+          "mmio": [
+            [
+              "read",
+              1073887232,
+              131,
+              1
+            ],
+            [
+              "read",
+              1073887240,
+              0,
+              1
+            ],
+            [
+              "read",
+              1073887296,
+              16384,
+              1
+            ],
+            [
+              "write",
+              1073887296,
+              268451840,
+              1
+            ],
+            [
+              "read",
+              1073887296,
+              16384,
+              2
+            ],
+            [
+              "read",
+              1073887296,
+              268451840,
+              1
+            ],
+            [
+              "read",
+              1073770496,
+              16640,
+              1
+            ],
+            [
+              "write",
+              1073770496,
+              33024,
+              1
+            ],
+            [
+              "read",
+              1073770496,
+              16640,
+              2
+            ],
+            [
+              "read",
+              1073770496,
+              33024,
+              1
+            ],
+            [
+              "read",
+              1073888256,
+              769,
+              1
+            ],
+            [
+              "write",
+              1073888256,
+              517,
+              1
+            ],
+            [
+              "read",
+              1073888256,
+              769,
+              2
+            ],
+            [
+              "read",
+              1073888256,
+              517,
+              1
+            ],
+            [
+              "write",
+              1073887240,
+              4096,
+              1
+            ],
+            [
+              "read",
+              1073887240,
+              0,
+              2
+            ],
+            [
+              "read",
+              1073887240,
+              4096,
+              1
+            ],
+            [
+              "read",
+              1073887236,
+              603992080,
+              1
+            ],
+            [
+              "write",
+              1073887236,
+              658592793,
+              1
+            ],
+            [
+              "read",
+              1073887236,
+              603992080,
+              2
+            ],
+            [
+              "read",
+              1073887236,
+              658592793,
+              1
+            ],
+            [
+              "write",
+              1073887232,
+              65667,
+              1
+            ],
+            [
+              "read",
+              1073887232,
+              65667,
+              2
+            ],
+            [
+              "read",
+              1073887232,
+              196739,
+              1
+            ],
+            [
+              "write",
+              1073887232,
+              16842883,
+              1
+            ],
+            [
+              "read",
+              1073887232,
+              16973955,
+              2
+            ],
+            [
+              "read",
+              1073887232,
+              50528387,
+              1
+            ],
+            [
+              "read",
+              1073770500,
+              0,
+              2
+            ],
+            [
+              "read",
+              1073770500,
+              16384,
+              1
+            ],
+            [
+              "write",
+              1073887240,
+              4098,
+              1
+            ],
+            [
+              "read",
+              1073887240,
+              4098,
+              2
+            ],
+            [
+              "read",
+              1073887240,
+              4106,
+              1
+            ],
+            [
+              "read",
+              1073887240,
+              4106,
+              1
+            ],
+            [
+              "read",
+              1073887236,
+              658592793,
+              1
+            ]
+          ],
+          "nominalClockRates": {
+            "hclkHz": 84000000,
+            "pclk1Hz": 42000000,
+            "pclk2Hz": 84000000,
+            "tim2Hz": 84000000,
+            "pllqHz": 48000000
+          }
+        },
+        "already-active": {
+          "stoppedAt": "halt",
+          "mmio": [
+            [
+              "read",
+              1073887232,
+              16777347,
+              1
+            ],
+            [
+              "read",
+              1073887240,
+              0,
+              1
+            ]
+          ],
+          "nominalClockRates": {}
+        },
+        "pwr-gate": {
+          "stoppedAt": "halt",
+          "mmio": [
+            [
+              "read",
+              1073887232,
+              131,
+              1
+            ],
+            [
+              "read",
+              1073887240,
+              0,
+              1
+            ],
+            [
+              "read",
+              1073887296,
+              16384,
+              1
+            ],
+            [
+              "write",
+              1073887296,
+              268451840,
+              1
+            ],
+            [
+              "read",
+              1073887296,
+              16384,
+              262144
+            ]
+          ],
+          "nominalClockRates": {}
+        },
+        "voltage-write": {
+          "stoppedAt": "halt",
+          "mmio": [
+            [
+              "read",
+              1073887232,
+              131,
+              1
+            ],
+            [
+              "read",
+              1073887240,
+              0,
+              1
+            ],
+            [
+              "read",
+              1073887296,
+              16384,
+              1
+            ],
+            [
+              "write",
+              1073887296,
+              268451840,
+              1
+            ],
+            [
+              "read",
+              1073887296,
+              16384,
+              2
+            ],
+            [
+              "read",
+              1073887296,
+              268451840,
+              1
+            ],
+            [
+              "read",
+              1073770496,
+              16640,
+              1
+            ],
+            [
+              "write",
+              1073770496,
+              33024,
+              1
+            ],
+            [
+              "read",
+              1073770496,
+              16640,
+              262144
+            ]
+          ],
+          "nominalClockRates": {}
+        },
+        "flash": {
+          "stoppedAt": "halt",
+          "mmio": [
+            [
+              "read",
+              1073887232,
+              131,
+              1
+            ],
+            [
+              "read",
+              1073887240,
+              0,
+              1
+            ],
+            [
+              "read",
+              1073887296,
+              16384,
+              1
+            ],
+            [
+              "write",
+              1073887296,
+              268451840,
+              1
+            ],
+            [
+              "read",
+              1073887296,
+              16384,
+              2
+            ],
+            [
+              "read",
+              1073887296,
+              268451840,
+              1
+            ],
+            [
+              "read",
+              1073770496,
+              16640,
+              1
+            ],
+            [
+              "write",
+              1073770496,
+              33024,
+              1
+            ],
+            [
+              "read",
+              1073770496,
+              16640,
+              2
+            ],
+            [
+              "read",
+              1073770496,
+              33024,
+              1
+            ],
+            [
+              "read",
+              1073888256,
+              769,
+              1
+            ],
+            [
+              "write",
+              1073888256,
+              517,
+              1
+            ],
+            [
+              "read",
+              1073888256,
+              769,
+              262144
+            ]
+          ],
+          "nominalClockRates": {}
+        },
+        "prescalers": {
+          "stoppedAt": "halt",
+          "mmio": [
+            [
+              "read",
+              1073887232,
+              131,
+              1
+            ],
+            [
+              "read",
+              1073887240,
+              0,
+              1
+            ],
+            [
+              "read",
+              1073887296,
+              16384,
+              1
+            ],
+            [
+              "write",
+              1073887296,
+              268451840,
+              1
+            ],
+            [
+              "read",
+              1073887296,
+              16384,
+              2
+            ],
+            [
+              "read",
+              1073887296,
+              268451840,
+              1
+            ],
+            [
+              "read",
+              1073770496,
+              16640,
+              1
+            ],
+            [
+              "write",
+              1073770496,
+              33024,
+              1
+            ],
+            [
+              "read",
+              1073770496,
+              16640,
+              2
+            ],
+            [
+              "read",
+              1073770496,
+              33024,
+              1
+            ],
+            [
+              "read",
+              1073888256,
+              769,
+              1
+            ],
+            [
+              "write",
+              1073888256,
+              517,
+              1
+            ],
+            [
+              "read",
+              1073888256,
+              769,
+              2
+            ],
+            [
+              "read",
+              1073888256,
+              517,
+              1
+            ],
+            [
+              "write",
+              1073887240,
+              4096,
+              1
+            ],
+            [
+              "read",
+              1073887240,
+              0,
+              262144
+            ]
+          ],
+          "nominalClockRates": {}
+        },
+        "pll-write": {
+          "stoppedAt": "halt",
+          "mmio": [
+            [
+              "read",
+              1073887232,
+              131,
+              1
+            ],
+            [
+              "read",
+              1073887240,
+              0,
+              1
+            ],
+            [
+              "read",
+              1073887296,
+              16384,
+              1
+            ],
+            [
+              "write",
+              1073887296,
+              268451840,
+              1
+            ],
+            [
+              "read",
+              1073887296,
+              16384,
+              2
+            ],
+            [
+              "read",
+              1073887296,
+              268451840,
+              1
+            ],
+            [
+              "read",
+              1073770496,
+              16640,
+              1
+            ],
+            [
+              "write",
+              1073770496,
+              33024,
+              1
+            ],
+            [
+              "read",
+              1073770496,
+              16640,
+              2
+            ],
+            [
+              "read",
+              1073770496,
+              33024,
+              1
+            ],
+            [
+              "read",
+              1073888256,
+              769,
+              1
+            ],
+            [
+              "write",
+              1073888256,
+              517,
+              1
+            ],
+            [
+              "read",
+              1073888256,
+              769,
+              2
+            ],
+            [
+              "read",
+              1073888256,
+              517,
+              1
+            ],
+            [
+              "write",
+              1073887240,
+              4096,
+              1
+            ],
+            [
+              "read",
+              1073887240,
+              0,
+              2
+            ],
+            [
+              "read",
+              1073887240,
+              4096,
+              1
+            ],
+            [
+              "read",
+              1073887236,
+              603992080,
+              1
+            ],
+            [
+              "write",
+              1073887236,
+              658592793,
+              1
+            ],
+            [
+              "read",
+              1073887236,
+              603992080,
+              262144
+            ]
+          ],
+          "nominalClockRates": {}
+        },
+        "hse": {
+          "stoppedAt": "halt",
+          "mmio": [
+            [
+              "read",
+              1073887232,
+              131,
+              1
+            ],
+            [
+              "read",
+              1073887240,
+              0,
+              1
+            ],
+            [
+              "read",
+              1073887296,
+              16384,
+              1
+            ],
+            [
+              "write",
+              1073887296,
+              268451840,
+              1
+            ],
+            [
+              "read",
+              1073887296,
+              16384,
+              2
+            ],
+            [
+              "read",
+              1073887296,
+              268451840,
+              1
+            ],
+            [
+              "read",
+              1073770496,
+              16640,
+              1
+            ],
+            [
+              "write",
+              1073770496,
+              33024,
+              1
+            ],
+            [
+              "read",
+              1073770496,
+              16640,
+              2
+            ],
+            [
+              "read",
+              1073770496,
+              33024,
+              1
+            ],
+            [
+              "read",
+              1073888256,
+              769,
+              1
+            ],
+            [
+              "write",
+              1073888256,
+              517,
+              1
+            ],
+            [
+              "read",
+              1073888256,
+              769,
+              2
+            ],
+            [
+              "read",
+              1073888256,
+              517,
+              1
+            ],
+            [
+              "write",
+              1073887240,
+              4096,
+              1
+            ],
+            [
+              "read",
+              1073887240,
+              0,
+              2
+            ],
+            [
+              "read",
+              1073887240,
+              4096,
+              1
+            ],
+            [
+              "read",
+              1073887236,
+              603992080,
+              1
+            ],
+            [
+              "write",
+              1073887236,
+              658592793,
+              1
+            ],
+            [
+              "read",
+              1073887236,
+              603992080,
+              2
+            ],
+            [
+              "read",
+              1073887236,
+              658592793,
+              1
+            ],
+            [
+              "write",
+              1073887232,
+              65667,
+              1
+            ],
+            [
+              "read",
+              1073887232,
+              65667,
+              262144
+            ]
+          ],
+          "nominalClockRates": {}
+        },
+        "pll": {
+          "stoppedAt": "halt",
+          "mmio": [
+            [
+              "read",
+              1073887232,
+              131,
+              1
+            ],
+            [
+              "read",
+              1073887240,
+              0,
+              1
+            ],
+            [
+              "read",
+              1073887296,
+              16384,
+              1
+            ],
+            [
+              "write",
+              1073887296,
+              268451840,
+              1
+            ],
+            [
+              "read",
+              1073887296,
+              16384,
+              2
+            ],
+            [
+              "read",
+              1073887296,
+              268451840,
+              1
+            ],
+            [
+              "read",
+              1073770496,
+              16640,
+              1
+            ],
+            [
+              "write",
+              1073770496,
+              33024,
+              1
+            ],
+            [
+              "read",
+              1073770496,
+              16640,
+              2
+            ],
+            [
+              "read",
+              1073770496,
+              33024,
+              1
+            ],
+            [
+              "read",
+              1073888256,
+              769,
+              1
+            ],
+            [
+              "write",
+              1073888256,
+              517,
+              1
+            ],
+            [
+              "read",
+              1073888256,
+              769,
+              2
+            ],
+            [
+              "read",
+              1073888256,
+              517,
+              1
+            ],
+            [
+              "write",
+              1073887240,
+              4096,
+              1
+            ],
+            [
+              "read",
+              1073887240,
+              0,
+              2
+            ],
+            [
+              "read",
+              1073887240,
+              4096,
+              1
+            ],
+            [
+              "read",
+              1073887236,
+              603992080,
+              1
+            ],
+            [
+              "write",
+              1073887236,
+              658592793,
+              1
+            ],
+            [
+              "read",
+              1073887236,
+              603992080,
+              2
+            ],
+            [
+              "read",
+              1073887236,
+              658592793,
+              1
+            ],
+            [
+              "write",
+              1073887232,
+              65667,
+              1
+            ],
+            [
+              "read",
+              1073887232,
+              65667,
+              2
+            ],
+            [
+              "read",
+              1073887232,
+              196739,
+              1
+            ],
+            [
+              "write",
+              1073887232,
+              16842883,
+              1
+            ],
+            [
+              "read",
+              1073887232,
+              16973955,
+              262144
+            ]
+          ],
+          "nominalClockRates": {}
+        },
+        "voltage-ready": {
+          "stoppedAt": "halt",
+          "mmio": [
+            [
+              "read",
+              1073887232,
+              131,
+              1
+            ],
+            [
+              "read",
+              1073887240,
+              0,
+              1
+            ],
+            [
+              "read",
+              1073887296,
+              16384,
+              1
+            ],
+            [
+              "write",
+              1073887296,
+              268451840,
+              1
+            ],
+            [
+              "read",
+              1073887296,
+              16384,
+              2
+            ],
+            [
+              "read",
+              1073887296,
+              268451840,
+              1
+            ],
+            [
+              "read",
+              1073770496,
+              16640,
+              1
+            ],
+            [
+              "write",
+              1073770496,
+              33024,
+              1
+            ],
+            [
+              "read",
+              1073770496,
+              16640,
+              2
+            ],
+            [
+              "read",
+              1073770496,
+              33024,
+              1
+            ],
+            [
+              "read",
+              1073888256,
+              769,
+              1
+            ],
+            [
+              "write",
+              1073888256,
+              517,
+              1
+            ],
+            [
+              "read",
+              1073888256,
+              769,
+              2
+            ],
+            [
+              "read",
+              1073888256,
+              517,
+              1
+            ],
+            [
+              "write",
+              1073887240,
+              4096,
+              1
+            ],
+            [
+              "read",
+              1073887240,
+              0,
+              2
+            ],
+            [
+              "read",
+              1073887240,
+              4096,
+              1
+            ],
+            [
+              "read",
+              1073887236,
+              603992080,
+              1
+            ],
+            [
+              "write",
+              1073887236,
+              658592793,
+              1
+            ],
+            [
+              "read",
+              1073887236,
+              603992080,
+              2
+            ],
+            [
+              "read",
+              1073887236,
+              658592793,
+              1
+            ],
+            [
+              "write",
+              1073887232,
+              65667,
+              1
+            ],
+            [
+              "read",
+              1073887232,
+              65667,
+              2
+            ],
+            [
+              "read",
+              1073887232,
+              196739,
+              1
+            ],
+            [
+              "write",
+              1073887232,
+              16842883,
+              1
+            ],
+            [
+              "read",
+              1073887232,
+              16973955,
+              2
+            ],
+            [
+              "read",
+              1073887232,
+              50528387,
+              1
+            ],
+            [
+              "read",
+              1073770500,
+              0,
+              262144
+            ]
+          ],
+          "nominalClockRates": {}
+        },
+        "sysclk": {
+          "stoppedAt": "halt",
+          "mmio": [
+            [
+              "read",
+              1073887232,
+              131,
+              1
+            ],
+            [
+              "read",
+              1073887240,
+              0,
+              1
+            ],
+            [
+              "read",
+              1073887296,
+              16384,
+              1
+            ],
+            [
+              "write",
+              1073887296,
+              268451840,
+              1
+            ],
+            [
+              "read",
+              1073887296,
+              16384,
+              2
+            ],
+            [
+              "read",
+              1073887296,
+              268451840,
+              1
+            ],
+            [
+              "read",
+              1073770496,
+              16640,
+              1
+            ],
+            [
+              "write",
+              1073770496,
+              33024,
+              1
+            ],
+            [
+              "read",
+              1073770496,
+              16640,
+              2
+            ],
+            [
+              "read",
+              1073770496,
+              33024,
+              1
+            ],
+            [
+              "read",
+              1073888256,
+              769,
+              1
+            ],
+            [
+              "write",
+              1073888256,
+              517,
+              1
+            ],
+            [
+              "read",
+              1073888256,
+              769,
+              2
+            ],
+            [
+              "read",
+              1073888256,
+              517,
+              1
+            ],
+            [
+              "write",
+              1073887240,
+              4096,
+              1
+            ],
+            [
+              "read",
+              1073887240,
+              0,
+              2
+            ],
+            [
+              "read",
+              1073887240,
+              4096,
+              1
+            ],
+            [
+              "read",
+              1073887236,
+              603992080,
+              1
+            ],
+            [
+              "write",
+              1073887236,
+              658592793,
+              1
+            ],
+            [
+              "read",
+              1073887236,
+              603992080,
+              2
+            ],
+            [
+              "read",
+              1073887236,
+              658592793,
+              1
+            ],
+            [
+              "write",
+              1073887232,
+              65667,
+              1
+            ],
+            [
+              "read",
+              1073887232,
+              65667,
+              2
+            ],
+            [
+              "read",
+              1073887232,
+              196739,
+              1
+            ],
+            [
+              "write",
+              1073887232,
+              16842883,
+              1
+            ],
+            [
+              "read",
+              1073887232,
+              16973955,
+              2
+            ],
+            [
+              "read",
+              1073887232,
+              50528387,
+              1
+            ],
+            [
+              "read",
+              1073770500,
+              0,
+              2
+            ],
+            [
+              "read",
+              1073770500,
+              16384,
+              1
+            ],
+            [
+              "write",
+              1073887240,
+              4098,
+              1
+            ],
+            [
+              "read",
+              1073887240,
+              4098,
+              262144
+            ]
+          ],
+          "nominalClockRates": {}
+        }
+      }
+    }
+  ]
+}

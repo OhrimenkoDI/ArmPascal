@@ -6,6 +6,7 @@ unit MikroClockF401;
 
 interface
 
+procedure APCSetF401HseFrequency(Hz: LongWord);
 procedure APCReadF401Clock(out AhbHz, Apb2Hz: LongWord);
 
 implementation
@@ -17,13 +18,20 @@ const
   AhbShift: array[0..15] of Byte = (0,0,0,0,0,0,0,0,1,2,3,4,6,7,8,9);
   ApbShift: array[0..7] of Byte = (0,0,0,0,1,2,3,4);
 
+var ExternalHz: LongWord;
+
+procedure APCSetF401HseFrequency(Hz: LongWord);
+begin
+  ExternalHz := Hz;
+end;
+
 function LoadRegister(Address: LongWord): LongWord; assembler; nostackframe;
 asm
   ldr r0, [r0]
 end;
 
 procedure APCReadF401Clock(out AhbHz, Apb2Hz: LongWord);
-var Config, Pll, M, N, P, SysClock: LongWord;
+var Config, Pll, M, N, P, PllInput, SysClock: LongWord;
     VcoNumerator: QWord;
 begin
   AhbHz := 0;
@@ -31,16 +39,26 @@ begin
   Config := LoadRegister(RccCfg);
   case (Config shr 2) and 3 of { SWS: active source. }
     0: SysClock := HsiHz;
+    1: begin
+      SysClock := ExternalHz;
+      if (SysClock < 1000000) or (SysClock > 50000000) then Exit;
+    end;
     2: begin
       Pll := LoadRegister(RccPll);
       M := Pll and $3F;
       N := (Pll shr 6) and $1FF;
-      P := 2 * (((Pll shr 16) and 3)+1);
-      if (Pll and $00400000 <> 0) or (M < 8) or (M > 16) or (N < 50) or (N > 432) then Exit;
-      VcoNumerator := QWord(HsiHz) * N;
-      if (VcoNumerator < QWord(100000000) * M) or (VcoNumerator > QWord(432000000) * M) then Exit;
+      P := 2 * (((Pll shr 16) and 3) + 1);
+      if (M < 2) or (N < 192) or (N > 432) then Exit;
+      PllInput := HsiHz;
+      if Pll and $00400000 <> 0 then begin
+        PllInput := ExternalHz;
+        if PllInput > 50000000 then Exit;
+      end;
+      if (PllInput < 1000000 * M) or (PllInput > 2000000 * M) then Exit;
+      VcoNumerator := QWord(PllInput) * N;
+      if (VcoNumerator < QWord(192000000) * M) or (VcoNumerator > QWord(432000000) * M) or
+         (VcoNumerator > QWord(84000000) * M * P) then Exit;
       SysClock := VcoNumerator div (M * P);
-      if SysClock > 84000000 then Exit;
     end;
   else
     Exit;

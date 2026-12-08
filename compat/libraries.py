@@ -5,7 +5,7 @@ from .callback_project import Module
 from .scoped_aliases import declared_names
 
 ROOT=Path(__file__).resolve().parents[1]
-LIBRARY_IDS=('gpio-f401','nvic-f401','systick-f401','serial-reads-f401','dma-config-f401','dma-buffers-f401','uart1-f401','timer-input-f401','dma1-flags-f401','tim3-pins-f401','tim3-registers-f401','dma1-config-f401','dma1-buffers-f401','dma1-start-f401','timer-tick-f401','delay-f401','clock-f401','integer-sqrt-f401')
+LIBRARY_IDS=('gpio-f401','nvic-f401','systick-f401','serial-reads-f401','dma-config-f401','dma-buffers-f401','uart1-f401','timer-input-f401','dma1-flags-f401','tim3-pins-f401','tim3-registers-f401','dma1-config-f401','dma1-buffers-f401','dma1-start-f401','timer-tick-f401','delay-f401','clock-f401','clock-hse25-f401','integer-sqrt-f401')
 
 
 @dataclass(frozen=True)
@@ -19,7 +19,7 @@ class RuntimeLibrary:
 
 def resolve_libraries(ids=(),target=None):
     ids=tuple(ids)
-    if {'uart1-f401','delay-f401'}.intersection(ids) and 'clock-f401' not in ids:
+    if {'uart1-f401','delay-f401','clock-hse25-f401'}.intersection(ids) and 'clock-f401' not in ids:
         ids=('clock-f401', *ids)
     result=[];seen=set()
     for name in ids:
@@ -35,7 +35,12 @@ def resolve_libraries(ids=(),target=None):
             continue
         if name=='clock-f401':
             result.append(RuntimeLibrary(name,'MikroClockF401',ROOT/'libraries/stm32/MikroClockF401.pas',
-                frozenset({'apcreadf401clock'}), 'Read nominal active HSI or PLL from HSI and decode AHB/APB prescalers'))
+                frozenset({'apcreadf401clock','apcsetf401hsefrequency'}),
+                'Read nominal active HSI, configured HSE, or PLL and decode AHB/APB2 prescalers'))
+            continue
+        if name=='clock-hse25-f401':
+            result.append(RuntimeLibrary(name,'MikroClockHse25F401',ROOT/'libraries/stm32/MikroClockHse25F401.pas',
+                frozenset(), 'Opt-in reset-stage 84 MHz PLL startup for a board with a 25 MHz crystal'))
             continue
         if name=='delay-f401':
             result.append(RuntimeLibrary(name,'MikroDelayF401',ROOT/'libraries/stm32/MikroDelayF401.pas',
@@ -91,7 +96,7 @@ def resolve_libraries(ids=(),target=None):
             names=frozenset(('uart1_init_advanced', '_uart_8_bit_data', '_uart_noparity', '_uart_one_stopbit',
                              '_gpio_module_uart1_pb67', 'tarmikrouart1pins'))
             result.append(RuntimeLibrary(name,'MikroUART1F401',ROOT/'libraries/stm32/MikroUART1F401.pas',names,
-                'USART1 8N1 on PB6/PB7 AF7; BRR derived from the active internal RCC clock and both bus prescalers'))
+                'USART1 8N1 on PB6/PB7 AF7; BRR derived from the active RCC clock and both bus prescalers'))
             continue
         if name=='dma-buffers-f401':
             from .dma_buffers import OWNED
