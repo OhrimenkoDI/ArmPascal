@@ -1,0 +1,170 @@
+{
+  "status": "passed",
+  "hardwareAccessed": false,
+  "squareRoot": {
+    "casesPerImage": 4584,
+    "sourceSha256": "8607d1290c08301c00af66a462255b646ac095b23d9dc985c1cac300d4abfc7c",
+    "images": [
+      {
+        "target": "STM32F401CC",
+        "profile": "debug",
+        "imageSha256": "4f517f79d8a49e88d11efc065eb5c0da9e9fb44a9226c7f45bec06d0144b8216",
+        "instructions": 1049231,
+        "instructionBytes": 356,
+        "directCalls": [
+          "SYSTEM_$$_MOVE$formal$formal$LONGINT"
+        ]
+      },
+      {
+        "target": "STM32F401CC",
+        "profile": "release",
+        "imageSha256": "e064845e5af7e639bebe8f51a32363c4120b17354fe1b87dd25728f42d7d9003",
+        "instructions": 649770,
+        "instructionBytes": 136,
+        "directCalls": [
+          "SYSTEM_$$_MOVE$formal$formal$LONGINT"
+        ]
+      },
+      {
+        "target": "STM32F401RC",
+        "profile": "debug",
+        "imageSha256": "4f517f79d8a49e88d11efc065eb5c0da9e9fb44a9226c7f45bec06d0144b8216",
+        "instructions": 1049231,
+        "instructionBytes": 356,
+        "directCalls": [
+          "SYSTEM_$$_MOVE$formal$formal$LONGINT"
+        ]
+      },
+      {
+        "target": "STM32F401RC",
+        "profile": "release",
+        "imageSha256": "e064845e5af7e639bebe8f51a32363c4120b17354fe1b87dd25728f42d7d9003",
+        "instructions": 649770,
+        "instructionBytes": 136,
+        "directCalls": [
+          "SYSTEM_$$_MOVE$formal$formal$LONGINT"
+        ]
+      },
+      {
+        "target": "STM32F401RE",
+        "profile": "debug",
+        "imageSha256": "2f1c8834b7b871555df21335e55b10ec2a5cb0a99d352874dd0d1b3306d65844",
+        "instructions": 1049231,
+        "instructionBytes": 356,
+        "directCalls": [
+          "SYSTEM_$$_MOVE$formal$formal$LONGINT"
+        ]
+      },
+      {
+        "target": "STM32F401RE",
+        "profile": "release",
+        "imageSha256": "ffe25a7b2fa7e3f4d0b1698f8c6dea2cd6fcbd2a2ede2c42f5e588bb265442b2",
+        "instructions": 649770,
+        "instructionBytes": 136,
+        "directCalls": [
+          "SYSTEM_$$_MOVE$formal$formal$LONGINT"
+        ]
+      }
+    ]
+  },
+  "gozstend": [
+    {
+      "profile": "release",
+      "flashBytes": 22449,
+      "staticRamBytes": 6340,
+      "imageSha256": "6e7d86537768f26e63d27912333fcc654cec2c1862656395fd7dabb29602fe70",
+      "traceSha256": "589b2d3a81e156365428478da991945d52c1f5fff80a1905ae0c1b462549d950",
+      "initEvents": 279,
+      "matchedTransitions": 196,
+      "pulseInputsPerTransition": 3,
+      "functions": {
+        "TIM3DMAINIT": 672,
+        "SETREGTIMER$LONGWORD": 1116,
+        "SETPWMTIMER$WORD$WORD$WORD$WORD": 580
+      },
+      "clockCases": [
+        "success",
+        "already-active",
+        "pwr-gate",
+        "voltage-write",
+        "flash",
+        "prescalers",
+        "pll-write",
+        "hse",
+        "pll",
+        "voltage-ready",
+        "sysclk"
+      ],
+      "adxlFrames": 2,
+      "oldImageSha256": "aa35d15d9c8ed72b25cb5ee2a57f3ccf4782fea086c8d67e0c76cbe1195edf87",
+      "oldFlashBytes": 22621,
+      "oldSquareRoot": {
+        "instructionBytes": 242,
+        "directCalls": [
+          "SYSTEM_$$_MOVE$formal$formal$LONGINT",
+          "fpc_shr_qword",
+          "fpc_shl_qword",
+          "fpc_shr_qword",
+          "fpc_shr_qword",
+          "fpc_shr_qword",
+          "fpc_shr_qword"
+        ]
+      },
+      "squareRoot": {
+        "instructionBytes": 136,
+        "directCalls": [
+          "SYSTEM_$$_MOVE$formal$formal$LONGINT"
+        ]
+      }
+    },
+    {
+      "profile": "debug",
+      "flashBytes": 33105,
+      "staticRamBytes": 6340,
+      "imageSha256": "733b7ca511cee4b3426666a1ad640ee5c8f68ebac002a56201cb019ea18f81a9",
+      "traceSha256": "589b2d3a81e156365428478da991945d52c1f5fff80a1905ae0c1b462549d950",
+      "initEvents": 279,
+      "matchedTransitions": 196,
+      "pulseInputsPerTransition": 3,
+      "functions": {
+        "TIM3DMAINIT": 936,
+        "SETREGTIMER$LONGWORD": 1136,
+        "SETPWMTIMER$WORD$WORD$WORD$WORD": 812
+      },
+      "clockCases": [
+        "success",
+        "already-active",
+        "pwr-gate",
+        "voltage-write",
+        "flash",
+        "prescalers",
+        "pll-write",
+        "hse",
+        "pll",
+        "voltage-ready",
+        "sysclk"
+      ],
+      "adxlFrames": 2,
+      "oldImageSha256": "8dbb8bf29e26cef6acd9e130c47bf1b2f87a228ea93071b0d78bdedcac8993dd",
+      "oldFlashBytes": 33321,
+      "oldSquareRoot": {
+        "instructionBytes": 508,
+        "directCalls": [
+          "SYSTEM_$$_MOVE$formal$formal$LONGINT",
+          "fpc_shr_qword",
+          "fpc_shl_qword",
+          "fpc_shr_qword",
+          "fpc_shr_qword",
+          "fpc_shr_qword",
+          "fpc_shr_qword"
+        ]
+      },
+      "squareRoot": {
+        "instructionBytes": 356,
+        "directCalls": [
+          "SYSTEM_$$_MOVE$formal$formal$LONGINT"
+        ]
+      }
+    }
+  ]
+}
