@@ -1,0 +1,96 @@
+unit ArmUSBF401Rx;
+
+{ The caller configures OTG FS in device mode and gives this routine sole
+  access to the shared RX FIFO. Dispatch completion through the matching
+  endpoint interrupt. FAULT requires controller recovery before the next pop. }
+const
+  USB_FS_RX_EMPTY = 0;
+  USB_FS_RX_GLOBAL_NAK = 1;
+  USB_FS_RX_OUT = 2;
+  USB_FS_RX_OUT_COMPLETE = 3;
+  USB_FS_RX_SETUP_COMPLETE = 4;
+  USB_FS_RX_SETUP = 6;
+  USB_FS_RX_DISCARDED = 7;
+  USB_FS_RX_FAULT = 8;
+
+type TUSBF401RxPacket = record
+  Endpoint : byte;
+  DataPID : byte; { Raw DPID field. DATA0 = 0, DATA1 = 2. }
+  Count : word;
+  Payload : array[0..63] of byte;
+end;
+
+{ Only a recognized event updates Packet. Only data events write Payload,
+  and only the received bytes are changed. }
+function USBF401PollRx(var Packet : TUSBF401RxPacket) : byte;
+
+implementation
+
+var
+  FS_GINTSTS : dword; absolute $50000014; volatile; sfr;
+  FS_GRXSTSP : dword; absolute $50000020; volatile; sfr;
+  FS_DFIFO0  : dword; absolute $50001000; volatile; sfr;
+
+function USBF401PollRx(var Packet : TUSBF401RxPacket) : byte;
+var Raw, FifoWord : dword;
+    Count, I : word;
+    Endpoint, PID, Status : byte;
+    Accept : boolean;
+begin
+  Raw := FS_GINTSTS;
+  result := USB_FS_RX_FAULT;
+  if (Raw and 1) <> 0 then exit;
+  result := USB_FS_RX_EMPTY;
+  if (Raw and $10) = 0 then exit;
+
+  Raw := FS_GRXSTSP;
+  Endpoint := byte(Raw and $F);
+  Count := word((Raw shr 4) and $7FF);
+  PID := byte((Raw shr 15) and 3);
+  Status := byte((Raw shr 17) and $F);
+  Accept := Endpoint <= 3;
+
+  case Status of
+    USB_FS_RX_SETUP, USB_FS_RX_OUT : begin
+      { Full-speed ISO can have up to 1023 bytes. A larger count is a
+        corrupted status. The controller must be recovered by the caller. }
+      if Count > 1023 then begin
+        result := USB_FS_RX_FAULT;
+        exit;
+      end;
+      if Status = USB_FS_RX_SETUP then
+        Accept := (Endpoint = 0) and (Count = 8)
+      else
+        Accept := Accept and (Count <= 64) and ((PID = 0) or (PID = 2));
+
+      { Always drain a recognized data entry, including final word padding. }
+      I := 0;
+      FifoWord := 0;
+      while I < Count do begin
+        if (I and 3) = 0 then FifoWord := FS_DFIFO0;
+        if Accept then Packet.Payload[I] := byte(FifoWord);
+        FifoWord := FifoWord shr 8;
+        inc(I);
+      end;
+    end;
+    USB_FS_RX_GLOBAL_NAK, USB_FS_RX_OUT_COMPLETE, USB_FS_RX_SETUP_COMPLETE : begin
+      if Count <> 0 then begin
+        result := USB_FS_RX_FAULT;
+        exit;
+      end;
+      if Status = USB_FS_RX_SETUP_COMPLETE then Accept := Endpoint = 0;
+    end;
+  else
+    result := USB_FS_RX_FAULT;
+    exit;
+  end;
+
+  result := USB_FS_RX_DISCARDED;
+  if not Accept then exit;
+  Packet.Endpoint := Endpoint;
+  Packet.DataPID := PID;
+  Packet.Count := Count;
+  result := Status;
+end;
+
+end.

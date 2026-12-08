@@ -31,8 +31,12 @@ def lower_absolute_sfr(tokens, path, target):
             value = int(text[1:], 16) if text.startswith('$') else int(text, 16 if text.startswith('0x') else 10)
         except ValueError:
             raise CompatibilityError(path, address, 'MP005', 'Declared SFRs require a literal MMIO address') from None
-        if value % width or not MMIO_START <= value <= MMIO_END - width:
+        ahb1_apb = MMIO_START <= value <= MMIO_END - width
+        otg_fs = 0x50000000 <= value <= 0x50040000 - width
+        if value % width or not (ahb1_apb or otg_fs):
             raise CompatibilityError(path, address, 'MP005', 'SFR address is misaligned or outside the supported F401 peripheral range')
+        if otg_fs and width != 4:
+            raise CompatibilityError(path, address, 'MP005', 'OTG FS registers require DWord accesses')
         # FPC 3.2.2 uses [vol_read, vol_write] when lowering a numeric absolute address.
         end = tokens[index+6]
         edits.append((tp.start, end.end, f'System.{pascal_type} absolute ${value:08X};'))

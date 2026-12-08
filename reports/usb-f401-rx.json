@@ -1,0 +1,40 @@
+{
+  "status": "passed",
+  "images": [
+    {
+      "target": "STM32F401CC",
+      "profile": "debug",
+      "imageSha256": "ccd3490de1ba7fffcdbb2a5004c94df39798e03595468e827e83f9550529a6e1"
+    },
+    {
+      "target": "STM32F401CC",
+      "profile": "release",
+      "imageSha256": "10e6bcf16ba956c6de57427f37130482fb064f76fe615045dcb6dc238ea1723b"
+    },
+    {
+      "target": "STM32F401RC",
+      "profile": "debug",
+      "imageSha256": "ccd3490de1ba7fffcdbb2a5004c94df39798e03595468e827e83f9550529a6e1"
+    },
+    {
+      "target": "STM32F401RC",
+      "profile": "release",
+      "imageSha256": "10e6bcf16ba956c6de57427f37130482fb064f76fe615045dcb6dc238ea1723b"
+    },
+    {
+      "target": "STM32F401RE",
+      "profile": "debug",
+      "imageSha256": "dd6a640e564ec956a54ce9f4ce7968fa06631c01cdf5205130c6ee6c8af596db"
+    },
+    {
+      "target": "STM32F401RE",
+      "profile": "release",
+      "imageSha256": "505bafc2f3655afaf9ecf584a34121b18baa375246856c6fad1390aa6585f24d"
+    }
+  ],
+  "transactionsPerImage": 81,
+  "mmioReadsPerImage": 985,
+  "resultsPerImage": 5508,
+  "rejectedMappings": 5,
+  "hardwareAccessed": false
+}
