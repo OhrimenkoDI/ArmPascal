@@ -173,8 +173,8 @@ def main():
         with patch.object(serial, 'WORK', WORK/'project-attempt'):
             serial.project_attempt(report, extra_libraries=[config.LIBRARY, 'dma-buffers-f401', 'uart1-f401',
                                     'timer-input-f401', 'dma1-flags-f401', 'tim3-pins-f401', *LIBS],
-                                   expected=(None, 564, 'doesn\'t match forward'))
-        assert 'uTim3DMA401.mpas(564,11)' in report['projectAttempt']['diagnostic']
+                                   expected=(None, 95, 'Identifier not found "UIF_TIM2_SR_bit"'))
+        assert 'uTimer401.mpas(95,6)' in report['projectAttempt']['diagnostic']
         report['status'] = 'passed'
     except Exception as exc:
         report.update(status='failed', failure=str(exc))
