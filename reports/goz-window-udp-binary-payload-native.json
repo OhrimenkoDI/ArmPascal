@@ -1,0 +1,78 @@
+{
+  "target": "STM32F767ZI",
+  "nativeBinSha256": "8c86c51621dd6968481dc88dccd0e72e3882e563095d056e3862dded187e7570",
+  "listingSha256": "5dbca3e6ff69acd4b8ed18e2c5bfd4c482c58c653faef5692b8716721921d2a7",
+  "stopBeforeSend": true,
+  "hardwareTested": false,
+  "empty": {
+    "bytes": 14,
+    "frame": "405354422a38414244314436440d",
+    "payloadTransfers": []
+  },
+  "nonempty": {
+    "bytes": 19,
+    "frame": "405354429100a4ff032a46353133313533440d",
+    "payloadTransfers": [
+      [
+        "read",
+        536903936,
+        1,
+        145
+      ],
+      [
+        "write",
+        536914320,
+        1,
+        145
+      ],
+      [
+        "read",
+        536903937,
+        1,
+        0
+      ],
+      [
+        "write",
+        536914321,
+        1,
+        0
+      ],
+      [
+        "read",
+        536903938,
+        1,
+        164
+      ],
+      [
+        "write",
+        536914322,
+        1,
+        164
+      ],
+      [
+        "read",
+        536903939,
+        1,
+        255
+      ],
+      [
+        "write",
+        536914323,
+        1,
+        255
+      ],
+      [
+        "read",
+        536903940,
+        1,
+        3
+      ],
+      [
+        "write",
+        536914324,
+        1,
+        3
+      ]
+    ]
+  }
+}

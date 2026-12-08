@@ -120,15 +120,35 @@ def index_in_bounds(token, storage):
     return index>=storage.lower_bound and (storage.capacity is None or index<=storage.lower_bound+storage.capacity)
 
 
+def direct_byte_pointer(module, scopes, index):
+    keys = module.keys
+    scope = scopes.owners[index]
+    bindings = scopes.names.get(keys[index],())
+    local = [binding for binding in bindings if scope and binding.scope==scope]
+    visible = local or [binding for binding in bindings if binding.scope==0]
+    if len(visible)!=1 or visible[0].declaration>=index or visible[0].storage not in ('local','module','value-parameter'):
+        return False
+    colon = visible[0].declaration+1
+    while keys[colon:colon+1]==[',']:
+        colon += 2
+    return keys[colon:colon+3]==[':','^','byte'] and keys[colon+3:colon+4] in ([')'],[';'])
+
+
 def direct_char_buffer_stores(tokens, variables, module):
-    """Store a literal ordinal or one ordinary string element as a byte."""
+    """Store a literal ordinal, string element or direct Byte pointer dereference."""
     from .ascii import index_operand_types, ordinal, replacement
+    from .ram_scopes import ScalarScopes
 
     keys = module.keys
     edits, literals, allowed = [], set(), set()
     index_types = None
+    pointer_scopes = None
     end_statement = (';','end','else')
     verified_offsets = set('012345678')
+
+    def unsupported(_index,_reason):
+        raise ValueError
+
     for i,key in enumerate(keys[1:-5],1):
         storage = variables.get(key)
         if (storage is None or not storage.character_array or storage.readonly or keys[i+1]!='['
@@ -158,6 +178,13 @@ def direct_char_buffer_stores(tokens, variables, module):
             # byte_cast_literals already translates the explicit inner ordinal.
             cast = ordinal(tokens,start+2)
             if cast is None or cast[1]+1>=len(keys) or keys[cast[1]]!=')' or keys[cast[1]+1] not in end_statement:
+                continue
+        elif (not wrapped and start+2<len(keys) and tokens[start].kind=='id'
+              and keys[start+1]=='^' and keys[start+2] in end_statement):
+            if pointer_scopes is None:
+                try: pointer_scopes = ScalarScopes(module,{},unsupported)
+                except ValueError: pointer_scopes = False
+            if not pointer_scopes or not direct_byte_pointer(module,pointer_scopes,start):
                 continue
         else:
             source = variables.get(keys[start])
