@@ -13,19 +13,25 @@ class SBitBinding:
     name: str
     register: str
     bit: int
-    address: int
+    address: int | None
     declaration_start: int  # significant-token indices, inclusive
     declaration_end: int
     public: bool
     serial: bool = False
     ram_width: int = 0
+    ram_symbol: str | None = None
+
+    def ram_address(self):
+        if self.ram_symbol is not None:
+            return f'System.PtrUInt(@{self.ram_symbol})'
+        return f'${self.address:08X}'
 
     def read_expression(self):
         if self.serial:
             if self.bit not in SERIAL_REGISTERS[self.register][1]:raise ValueError('SER003: Serial flag clear register is write-only')
             return f'APCReadSerialBit(${self.address:08X}, {self.bit})'
         if self.ram_width:
-            return f'APCReadRAMBit(${self.address:08X}, {self.ram_width}, {self.bit})'
+            return f'APCReadRAMBit({self.ram_address()}, {self.ram_width}, {self.bit})'
         return f'APCReadGPIOBit(${self.address:08X}, {self.bit})'
 
     def inverted_expression(self):
@@ -37,7 +43,7 @@ class SBitBinding:
             if self.bit not in SERIAL_REGISTERS[self.register][2]:raise ValueError('SER004: Serial status register is read-only')
             return f'APCWriteSerialBit(${self.address:08X}, {self.bit}, {value})'
         if self.ram_width:
-            return f'APCWriteRAMBit(${self.address:08X}, {self.ram_width}, {self.bit}, {value})'
+            return f'APCWriteRAMBit({self.ram_address()}, {self.ram_width}, {self.bit}, {value})'
         if not self.register.endswith('_ODR'):
             raise ValueError('GPIO003: Input register is read-only')
         return f'APCWriteGPIOBit(${self.address:08X}, {self.bit}, {value})'
@@ -54,6 +60,28 @@ def public_names(module):
             end = next((j for j in range(i+2, module.boundary) if module.keys[j] == ')'), module.boundary)
             exported.update(module.keys[i+2:end])
     return exported | {module.name}
+
+
+def ordinary_ram_symbol(module, declarations, name, alias_start):
+    keys = module.keys
+    matches = [index for index in declarations if keys[index] == name]
+    if len(matches) != 1:
+        return None
+    index = matches[0]
+    if (index >= alias_start or keys[index+1:index+4] not in ([':', 'dword', ';'], [':', 'longword', ';'])
+            or keys[index+4:index+5] in (['absolute'], ['volatile'], ['sfr'], ['external'])):
+        return None
+    boundary = 0 if module.public(index) else module.boundary
+    section = next((key for key in reversed(keys[boundary:index])
+                    if key in ('var', 'const', 'type', 'begin', 'end')), None)
+    if section != 'var' or (not module.public(index)
+                            and any(key in ('procedure', 'function', 'operator', 'begin')
+                                    for key in keys[boundary:index])):
+        return None
+    storage_type = keys[index+2]
+    if any(keys[i] in ('system', storage_type) for i in declarations):
+        return None
+    return module.tokens[index].text
 
 
 def bind_local_sbits(tokens, path, target, project=None):
@@ -82,6 +110,7 @@ def bind_local_sbits(tokens, path, target, project=None):
         if key=='end' and record_depth:record_depth-=1
     from .absolute_ram import bind_absolute_ram
     scalar_ram, _, _, _ = bind_absolute_ram(tokens, path, target)
+    declarations=declared_names(module)
     result={}
     serial_present=any(i+2<len(keys) and keys[i+2].upper() in SERIAL_REGISTERS for i in candidates)
     register_names={n.lower() for n in profile.registers}
@@ -124,17 +153,23 @@ def bind_local_sbits(tokens, path, target, project=None):
         register=tokens[i+2].text.upper()
         serial=register in SERIAL_REGISTERS
         ram_width = 0
+        ram_symbol = None
+        if profile.target == 'STM32F767ZI' and not serial and register not in scalar_ram:
+            ram_symbol = ordinary_ram_symbol(module, declarations, keys[i+2], start)
         try:
             if serial:address=resolve_serial(profile.target,register,bit)
             elif register in scalar_ram:
                 address, ram_width = scalar_ram[register]
+            elif ram_symbol is not None:
+                address, ram_width = None, 32
             else:profile.resolve(register,bit);address=profile.registers[register]
         except ValueError as exc:fail(i+2,str(exc))
-        if register in scalar_ram and not 0 <= bit < ram_width:
-            fail(i+4, 'sbit bit exceeds the fixed integer RAM storage width')
-        result[name]=SBitBinding(name,register,bit,address,start,end,module.public(start),serial,ram_width)
-    declarations=declared_names(module)
+        if (register in scalar_ram or ram_symbol is not None) and not 0 <= bit < ram_width:
+            fail(i+4, 'sbit bit exceeds the integer RAM storage width')
+        result[name]=SBitBinding(name,register,bit,address,start,end,module.public(start),serial,ram_width,ram_symbol)
     protected=set(result)|register_names|support_names
+    if any(binding.ram_symbol is not None for binding in result.values()):
+        protected.add('system')
     starts={b.declaration_start for b in result.values()}
     for i in sorted(declarations):
         if keys[i] in protected and i not in starts:
@@ -172,6 +207,7 @@ def bind_imported_sbits(module, target, project, local_bindings):
     owners = [unit for unit in project.modules if unit.is_unit and unit.name in dependencies]
     used = set(module.keys)
     resolved = {}
+    qualifiers = set()
     for owner in owners:
         candidate = any(owner.public(i) and owner.keys[i] == 'sbit' and owner.keys[i-2] in used
                         for i in range(2, owner.boundary))
@@ -185,6 +221,10 @@ def bind_imported_sbits(module, target, project, local_bindings):
                 fail(at, 'Imported sbit must have exactly one visible owner')
             if any(other is not owner and name in public_names(other) for other in owners):
                 fail(at, 'Imported sbit conflicts with another public declaration')
+            if binding.ram_symbol is not None:
+                unit_name = owner.tokens[1].text
+                binding = replace(binding, ram_symbol=f'{unit_name}.{binding.ram_symbol}')
+                qualifiers.update((owner.name, 'system'))
             resolved[name] = binding
     if not resolved:
         return resolved
@@ -194,11 +234,13 @@ def bind_imported_sbits(module, target, project, local_bindings):
     for i in declared_names(module):
         if module.keys[i] in resolved:
             fail(i, 'Imported sbit is shadowed by a local declaration')
+        if module.keys[i] in qualifiers:
+            fail(i, 'Imported RAM sbit address is shadowed by a local declaration')
     for i, key in enumerate(module.keys):
         if key in resolved and (i == 1 or (i and module.keys[i-1] in ('.','@','^'))):
             fail(i, 'Imported sbit requires a bare expression or assignment')
         if module.keys[i:i+2] == ['=', '(']:
             end = next((j for j in range(i+2, len(module.keys)) if module.keys[j] == ')'), len(module.keys))
-            if resolved.keys() & set(module.keys[i+2:end]):
+            if (resolved.keys() | qualifiers) & set(module.keys[i+2:end]):
                 fail(i, 'Enum/aggregate names may shadow an imported sbit')
     return resolved

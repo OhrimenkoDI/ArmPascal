@@ -104,6 +104,32 @@ class SBitBindingTests(unittest.TestCase):
             with self.subTest(units=units),self.assertRaises(CompatibilityError):bind(source,*units)
         self.assertIn('led',bind(source,'unit U;implementation var Led:byte;end.'))
 
+    def test_f767_sbit_can_bind_a_previously_declared_module_dword(self):
+        source = ('program P;var Storage:DWord; Bit0:sbit at Storage.0;'
+                  ' Bit31:sbit at Storage.31; Alias:sbit at Bit0;'
+                  'begin Alias:=Bit31;end.')
+        bindings = bind(source, target='STM32F767ZI')
+        self.assertEqual(bindings['alias'].ram_symbol,'Storage')
+        self.assertEqual(bindings['bit31'].ram_width,32)
+        generated, mapping = translate(source, target='STM32F767ZI')
+        self.assertIn('APCReadRAMBit(System.PtrUInt(@Storage), 32, 31)', generated)
+        self.assertIn('APCWriteRAMBit(System.PtrUInt(@Storage), 32, 0,', generated)
+        self.assertTrue(mapping['requiresRAMBits'])
+        self.assertFalse(mapping['requiresGPIO'])
+
+    def test_f767_ordinary_ram_sbit_rejects_bad_storage_and_bit_position(self):
+        cases = (
+            'var Storage:DWord; Alias:sbit at Storage.32; begin end.',
+            'var Alias:sbit at Storage.0; Storage:DWord; begin end.',
+            'var Storage:Real; Alias:sbit at Storage.0; begin end.',
+            'var Storage:DWord; absolute 0x20000200; Alias:sbit at Storage.0; begin end.',
+            'var Storage:DWord; Alias:sbit at Storage.0; procedure F(Storage:DWord);begin end;begin end.',
+        )
+        for body in cases:
+            with self.subTest(body=body), self.assertRaises(CompatibilityError) as error:
+                bind('program P;'+body, target='STM32F767ZI')
+            self.assertEqual(error.exception.code, 'MP022')
+
     def test_comments_coordinates_and_no_implicit_activation(self):
         source='program P;\nvar Led: { sbit at GPIOD_ODR.31 } sbit at GPIOA_ODR.B2;\nbegin Led:=1;end.'
         self.assertIn('led',bind(source))

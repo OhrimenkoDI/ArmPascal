@@ -1,0 +1,300 @@
+{
+  "status": "passed",
+  "hardwareTested": false,
+  "target": "STM32F767ZI",
+  "native": {
+    "values": [
+      1,
+      0,
+      17,
+      1
+    ],
+    "binSha256": "fb08a5cdd8642770ade43428fa9a3d64d22424dbd16b3ead29802887ad764d6a",
+    "listingSha256": "118ab8f9552be0513a787eaf06eb9caacb55254db81b336a261ed21dd83f4cd8"
+  },
+  "sourceSha256": {
+    "OrdinaryRAMBit.mpas": "58565200ad3ae3dc6b2d0d13aa7877f593ef2beb8e583338446068223a7021a2",
+    "FlagStore.mpas": "9641843ef029eb6fa9a4a54425c50389b795346d1971faca3d8655e085ab9bf3",
+    "ImportedRAMBit.mpas": "c632e83996c2778dcc229907a19df386375e709923e5c551134a7ee295382e11"
+  },
+  "profiles": {
+    "OrdinaryRAMBit": [
+      {
+        "profile": "debug",
+        "values": [
+          1,
+          0,
+          17,
+          1
+        ],
+        "storageAddress": 537002092,
+        "binSha256": "2fc4a3f2b33415f4d21f066523c3ad8cedd7ef58b463a3261e7d4182671af3d5",
+        "disasmSha256": "0601fcf4ea41f9e03723ee658eb476a232e75cd8d90867377c4ca6fc04ac8c53",
+        "trace": [
+          [
+            "write",
+            537002092,
+            4,
+            2147483664
+          ],
+          [
+            "read",
+            537002092,
+            4,
+            0
+          ],
+          [
+            "read",
+            537002092,
+            4,
+            0
+          ],
+          [
+            "read",
+            537002092,
+            4,
+            0
+          ],
+          [
+            "write",
+            537002092,
+            4,
+            2147483665
+          ],
+          [
+            "read",
+            537002092,
+            4,
+            0
+          ],
+          [
+            "write",
+            537002092,
+            4,
+            17
+          ],
+          [
+            "read",
+            537002092,
+            4,
+            0
+          ],
+          [
+            "read",
+            537002092,
+            4,
+            0
+          ]
+        ]
+      },
+      {
+        "profile": "release",
+        "values": [
+          1,
+          0,
+          17,
+          1
+        ],
+        "storageAddress": 537002092,
+        "binSha256": "6cbe2f9122f422e0cb9352439fd4e58f22eac7ef2bfc8a1a26f3cb8babcdd2c6",
+        "disasmSha256": "b1c6f79113f1d7f83b20df9b5a85febd64880bf25586b1856c287754970ddc3f",
+        "trace": [
+          [
+            "write",
+            537002092,
+            4,
+            2147483664
+          ],
+          [
+            "read",
+            537002092,
+            4,
+            0
+          ],
+          [
+            "read",
+            537002092,
+            4,
+            0
+          ],
+          [
+            "read",
+            537002092,
+            4,
+            0
+          ],
+          [
+            "write",
+            537002092,
+            4,
+            2147483665
+          ],
+          [
+            "read",
+            537002092,
+            4,
+            0
+          ],
+          [
+            "write",
+            537002092,
+            4,
+            17
+          ],
+          [
+            "read",
+            537002092,
+            4,
+            0
+          ],
+          [
+            "read",
+            537002092,
+            4,
+            0
+          ]
+        ]
+      }
+    ],
+    "ImportedRAMBit": [
+      {
+        "profile": "debug",
+        "values": [
+          1,
+          17,
+          1,
+          23
+        ],
+        "storageAddress": 537002140,
+        "binSha256": "e826333ed42efff81e264259d3981e6c44a9b60678e3c88dec0aac0beedf08f1",
+        "disasmSha256": "4a7c93c339483ecd6fb583d3c2d018ee2f3e9774e46ced357f2f75784add7cf0",
+        "trace": [
+          [
+            "write",
+            537002140,
+            4,
+            2147483664
+          ],
+          [
+            "read",
+            537002140,
+            4,
+            0
+          ],
+          [
+            "read",
+            537002140,
+            4,
+            0
+          ],
+          [
+            "write",
+            537002140,
+            4,
+            2147483665
+          ],
+          [
+            "read",
+            537002140,
+            4,
+            0
+          ],
+          [
+            "write",
+            537002140,
+            4,
+            17
+          ],
+          [
+            "read",
+            537002140,
+            4,
+            0
+          ],
+          [
+            "read",
+            537002140,
+            4,
+            0
+          ]
+        ]
+      },
+      {
+        "profile": "release",
+        "values": [
+          1,
+          17,
+          1,
+          23
+        ],
+        "storageAddress": 537002136,
+        "binSha256": "0140a9b0e1ca39c3612e85169d77e72672966a3dce1bb3c10cadfdf09af88f07",
+        "disasmSha256": "c39d8f1b4fdad015eb07de394a04a0da3ecb9817e67570000d68b534ce0388da",
+        "trace": [
+          [
+            "write",
+            537002136,
+            4,
+            2147483664
+          ],
+          [
+            "read",
+            537002136,
+            4,
+            0
+          ],
+          [
+            "read",
+            537002136,
+            4,
+            0
+          ],
+          [
+            "write",
+            537002136,
+            4,
+            2147483665
+          ],
+          [
+            "read",
+            537002136,
+            4,
+            0
+          ],
+          [
+            "write",
+            537002136,
+            4,
+            17
+          ],
+          [
+            "read",
+            537002136,
+            4,
+            0
+          ],
+          [
+            "read",
+            537002136,
+            4,
+            0
+          ]
+        ]
+      }
+    ]
+  },
+  "projects": {
+    "Aero15t": {
+      "status": "stopped",
+      "diagnostic": "$SNAPSHOT\\uPerf.mpas(46,26) Error: MP006: Fixed-address placement requires the target memory profile",
+      "projectSha256": "93c1d70ee181688c640e617cbf3ed4905064dfd0c64bfceebcef14b842305baa",
+      "snapshotsVerified": true
+    },
+    "GOZ-Shuttle": {
+      "status": "stopped",
+      "diagnostic": "$SNAPSHOT\\G3D.mpas(196,13) Error: MP022: sbit expression requires an unambiguous directly declared scalar with a supported explicit storage type",
+      "projectSha256": "1540c70b53e1acbab03dc4dcf74945d697a9bb36013aa294c79212771d912624",
+      "snapshotsVerified": true
+    }
+  }
+}
