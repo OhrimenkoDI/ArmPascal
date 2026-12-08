@@ -101,7 +101,7 @@ def project_symbols(sources, paths=None, *, with_types=False, with_records=False
     return (routines, strings, aliases) if with_types else (routines, strings)
 
 
-def lower_strings(tokens, path, routines=(), external_strings=(), external_types=(), external_records=(), external_char_types=(), project_storage=None, *, record_constants=(), checked_char_addresses=()):
+def lower_strings(tokens, path, routines=(), external_strings=(), external_types=(), external_records=(), external_char_types=(), project_storage=None, *, record_constants=(), checked_char_addresses=(), checked_string_pointer_types=()):
     from .frontend import CompatibilityError
     from .records import prepare_records, parameter_regions
     imported_storage=project_storage.context(tokens,path) if project_storage is not None else {}
@@ -134,7 +134,8 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
     def fixed_capacity(j):
         try: return constants.string_capacity(j)
         except ValueError as exc: fail(j, str(exc))
-    all_string_positions = [i for i,key in enumerate(keys) if key=='string' and tokens[i].kind=='id']
+    all_string_positions = [i for i,key in enumerate(keys) if key=='string' and tokens[i].kind=='id'
+                            and tokens[i].start not in checked_string_pointer_types]
     string_positions = [i for i in all_string_positions if tokens[i].start not in record_members]
     length_positions = [i for i,t in enumerate(tokens) if t.kind=='id' and keys[i]=='length' and t.start not in record_members and t.start not in length_members]
     conversion_positions=[i for i,t in enumerate(tokens) if t.kind=='id' and keys[i] in ('wordtostr','ltrim','longinttohex','floattostr')]

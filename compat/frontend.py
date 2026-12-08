@@ -171,8 +171,11 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     const_edits,const_literals,const_names,char_constants=lower_record_constants(sig,path,project_string_storage)
     from .uart2_rx_dma_f767 import lower_uart2_rx_dma
     rx_dma_edits,rx_address_starts,dtcm_uart2_rx=lower_uart2_rx_dma(sig,path,libraries)
-    string_edits, literal_starts, fixed_types = lower_strings(sig, path, project_routines, project_strings, project_string_types, project_records, project_char_types,project_string_storage,record_constants=const_names,checked_char_addresses=rx_address_starts)
+    from .byte_string_pointer_aliases import lower_byte_string_pointer_aliases
+    pointer_alias_edits,checked_pointer_types=lower_byte_string_pointer_aliases(sig,path,project_string_storage)
+    string_edits, literal_starts, fixed_types = lower_strings(sig, path, project_routines, project_strings, project_string_types, project_records, project_char_types,project_string_storage,record_constants=const_names,checked_char_addresses=rx_address_starts,checked_string_pointer_types=checked_pointer_types)
     string_edits.extend(rx_dma_edits)
+    string_edits.extend(pointer_alias_edits)
     string_edits.extend(const_edits);literal_starts.update(const_literals)
     from .ascii import byte_cast_literals
     ascii_edits, ascii_literals = byte_cast_literals(sig)
