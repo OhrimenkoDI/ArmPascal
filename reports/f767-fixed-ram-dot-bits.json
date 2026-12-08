@@ -1,0 +1,232 @@
+{
+  "status": "passed",
+  "hardwareTested": false,
+  "profiles": [
+    {
+      "profile": "release",
+      "imageSha256": "e075eccd25959205d39a1ef7db2c414bd04bf13ec516a5aaef84b0ff68d7c729",
+      "disasmSha256": "8b8281cc7c0d78f098722bc922a25b26f817d7870054adcb329abb37cbef0555",
+      "values": [
+        0,
+        3221225473,
+        1,
+        1,
+        77,
+        1,
+        0,
+        32768,
+        3221225473,
+        1611467543
+      ],
+      "trace": [
+        [
+          "read",
+          536932352,
+          4,
+          1073741824
+        ],
+        [
+          "read",
+          536932352,
+          4,
+          1073741824
+        ],
+        [
+          "write",
+          536932352,
+          4,
+          1073741825
+        ],
+        [
+          "read",
+          536932352,
+          4,
+          1073741825
+        ],
+        [
+          "write",
+          536932352,
+          4,
+          3221225473
+        ],
+        [
+          "read",
+          536932352,
+          4,
+          3221225473
+        ],
+        [
+          "read",
+          536932352,
+          4,
+          3221225473
+        ],
+        [
+          "read",
+          536932352,
+          4,
+          3221225473
+        ],
+        [
+          "read",
+          536932356,
+          2,
+          32769
+        ],
+        [
+          "read",
+          536932356,
+          2,
+          32769
+        ],
+        [
+          "write",
+          536932356,
+          2,
+          1
+        ],
+        [
+          "read",
+          536932356,
+          2,
+          1
+        ],
+        [
+          "read",
+          536932356,
+          2,
+          1
+        ],
+        [
+          "read",
+          536932352,
+          4,
+          3221225473
+        ]
+      ]
+    },
+    {
+      "profile": "debug",
+      "imageSha256": "aee0d6c7b8b2ec8959036c7ff85c62fed087c5c041bb1ba21d44a22d9bf3031f",
+      "disasmSha256": "5911965eb78a90a0876229436b55617f4a01a306c5ea4c3237a2f63b8453476c",
+      "values": [
+        0,
+        3221225473,
+        1,
+        1,
+        77,
+        1,
+        0,
+        32768,
+        3221225473,
+        1611467543
+      ],
+      "trace": [
+        [
+          "read",
+          536932352,
+          4,
+          1073741824
+        ],
+        [
+          "read",
+          536932352,
+          4,
+          1073741824
+        ],
+        [
+          "write",
+          536932352,
+          4,
+          1073741825
+        ],
+        [
+          "read",
+          536932352,
+          4,
+          1073741825
+        ],
+        [
+          "write",
+          536932352,
+          4,
+          3221225473
+        ],
+        [
+          "read",
+          536932352,
+          4,
+          3221225473
+        ],
+        [
+          "read",
+          536932352,
+          4,
+          3221225473
+        ],
+        [
+          "read",
+          536932352,
+          4,
+          3221225473
+        ],
+        [
+          "read",
+          536932356,
+          2,
+          32769
+        ],
+        [
+          "read",
+          536932356,
+          2,
+          32769
+        ],
+        [
+          "write",
+          536932356,
+          2,
+          1
+        ],
+        [
+          "read",
+          536932356,
+          2,
+          1
+        ],
+        [
+          "read",
+          536932356,
+          2,
+          1
+        ],
+        [
+          "read",
+          536932352,
+          4,
+          3221225473
+        ]
+      ]
+    }
+  ],
+  "negative": {
+    "outside-window": "<source>(1,50) Error: MP022: A fixed-address SFR bit requires a peripheral register access rule",
+    "misaligned": "<source>(1,34) Error: MP006: Fixed DTCM address is misaligned or exceeds the application window",
+    "other-target": "<source>(1,50) Error: MP022: A fixed-address SFR bit requires a peripheral register access rule",
+    "peripheral": "<source>(1,63) Error: MP022: A fixed-address SFR bit requires a peripheral register access rule",
+    "volatile-dtcm": "<source>(1,59) Error: MP022: A fixed-address SFR bit requires a peripheral register access rule",
+    "word-limit": "<source>(1,51) Error: MP022: RAM bit index exceeds the declared storage width",
+    "dword-limit": "<source>(1,52) Error: MP022: RAM bit index exceeds the declared storage width",
+    "real": "<source>(1,49) Error: MP022: RAM bit expression needs one visible directly declared scalar; types/constants, missing or ambiguous bindings are not storage",
+    "local-width": "<source>(1,75) Error: MP022: RAM bit index exceeds the declared storage width"
+  },
+  "inputSha256": "3ca139d1adc3ed60d4d939583e64a9bcbf57b0da3ae43109142a97fea31976c3",
+  "unitTestsPassed": 261,
+  "fullProjectNextDiagnostic": {
+    "path": "uTranslate.mpas",
+    "line": 153,
+    "column": 39,
+    "code": "MP016",
+    "case": "Length(cVER), named string constant"
+  }
+}

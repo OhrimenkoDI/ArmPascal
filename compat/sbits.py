@@ -21,7 +21,7 @@ class Expr:
     canonical: bool = False
 
 
-def lower_sbits(tokens,path,target,project=None,record_members=()):
+def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram_starts=()):
     from .frontend import CompatibilityError
     if target is None:return [],set(),False,False,False
     local_bindings=bind_local_sbits(tokens,path,target,project)
@@ -68,7 +68,8 @@ def lower_sbits(tokens,path,target,project=None,record_members=()):
     for i in candidates:
         if tokens[i].kind!='id':fail(i,'RAM bit storage must be a directly named stored variable')
         binding=scopes.resolve(i)
-        if keys[binding.declaration+4:binding.declaration+5] == ['absolute']:
+        placement = binding.declaration + 4
+        if keys[placement:placement+1] == ['absolute'] and tokens[placement].start not in absolute_ram_starts:
             fail(i,'A fixed-address SFR bit requires a peripheral register access rule')
         kind=binding.kind
         if kind not in ('u8','u16','u32','i16','i32'):
