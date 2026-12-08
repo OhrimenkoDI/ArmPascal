@@ -1,0 +1,555 @@
+{
+  "status": "confirmed pre-fix defects",
+  "hardwareTested": false,
+  "baselineCompilerSha256": "400e8a169773aa86a4326c5996ffcbb0feaaab6e1d71675ba6cdf5a22643cd0f",
+  "scope": "Read-only audit of captured emulator failures. No claim that these are the user-reported mikroPascal defect. Index reproduction used old compiler with current compact RTL; the incorrect STR is in the test procedure itself.",
+  "sourceHashes": {
+    "tests/summarize_thumb_failures.py": "20e69ee23c9c15ceae33419a78e4c1580140dfaa4f0b7948bde5202ee8b3733f"
+  },
+  "savedReturnOverwrite": {
+    "entry": "0x8000770",
+    "writesToSavedReturn": [
+      {
+        "pc": "0x8000770",
+        "sp": "0x20001f84",
+        "address": "0x20001f80",
+        "size": 4,
+        "value": "0x8001d67"
+      },
+      {
+        "pc": "0x8000ab2",
+        "sp": "0x20001ef0",
+        "address": "0x20001f80",
+        "size": 4,
+        "value": "0x1000001"
+      }
+    ],
+    "entrySp": 536878980,
+    "returnAddress": 134225255,
+    "completed": false,
+    "error": "Invalid memory fetch (UC_ERR_FETCH_UNMAPPED)",
+    "finalPC": "0x1000000",
+    "imageSha256": "5367405eeec690bc7b7852672cdcda57e935b6da422894b04415a51fa5d56c83"
+  },
+  "longFrameCases": [
+    {
+      "name": "StackProbe8Plain",
+      "incomingStackParameters": false,
+      "calls": 8,
+      "target": "STM32G030F6",
+      "profile": "debug",
+      "imageSha256": "6b329b17e46692f27962abe8b2dc7d28db9b6e430ccbb2863aa8800eadc6778c",
+      "passed": false,
+      "error": "Invalid memory read (UC_ERR_READ_UNMAPPED)",
+      "sourceSha256": "5fa2fdb0d27088a0b00e30f52c3c905658dd5723c7eeba1907a2a05ef062a151"
+    },
+    {
+      "name": "StackProbe8Plain",
+      "incomingStackParameters": false,
+      "calls": 8,
+      "target": "STM32G030F6",
+      "profile": "release",
+      "imageSha256": "3a8999b28788c352bb3f87b955a4fa26f22105ac45c79fb95eb8d0bdd7c31851",
+      "passed": false,
+      "error": "Invalid memory read (UC_ERR_READ_UNMAPPED)",
+      "sourceSha256": "5fa2fdb0d27088a0b00e30f52c3c905658dd5723c7eeba1907a2a05ef062a151"
+    },
+    {
+      "name": "StackProbe8Plain",
+      "incomingStackParameters": false,
+      "calls": 8,
+      "target": "STM32F401CC",
+      "profile": "debug",
+      "imageSha256": "375318657ff0ccb9b6bafd54b4a85b5780b8b6111125f8d341df2f02efbb8a45",
+      "values": [
+        0,
+        826366246,
+        655894552
+      ],
+      "execution": {
+        "executedInstructions": 2746,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 213,
+          "write4": 494,
+          "read4": 662
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 432
+      },
+      "passed": true,
+      "sourceSha256": "5fa2fdb0d27088a0b00e30f52c3c905658dd5723c7eeba1907a2a05ef062a151"
+    },
+    {
+      "name": "StackProbe8Plain",
+      "incomingStackParameters": false,
+      "calls": 8,
+      "target": "STM32F401CC",
+      "profile": "release",
+      "imageSha256": "3a2db9584453f571075777524f064384b15bac02b5f68323f022bef18809ddac",
+      "values": [
+        0,
+        826366246,
+        655894552
+      ],
+      "execution": {
+        "executedInstructions": 2546,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 201,
+          "write4": 453,
+          "read4": 622
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 376
+      },
+      "passed": true,
+      "sourceSha256": "5fa2fdb0d27088a0b00e30f52c3c905658dd5723c7eeba1907a2a05ef062a151"
+    },
+    {
+      "name": "StackProbe32Plain",
+      "incomingStackParameters": false,
+      "calls": 32,
+      "target": "STM32G030F6",
+      "profile": "debug",
+      "imageSha256": "17c4c573a4aac6382d2aac88515d42ae58feac8c6b97e144b37e0aab467139b0",
+      "passed": false,
+      "error": "Invalid memory read (UC_ERR_READ_UNMAPPED)",
+      "sourceSha256": "6448b2b7e2e2d94f297e8e49b7c98c0d7d6c539d274be0a4be68c7ed63e0d10c"
+    },
+    {
+      "name": "StackProbe32Plain",
+      "incomingStackParameters": false,
+      "calls": 32,
+      "target": "STM32G030F6",
+      "profile": "release",
+      "imageSha256": "331357dccebb8cf6a22ec3cfe83623bff65980bca51d6aade16e86cb2fc98f4f",
+      "passed": false,
+      "error": "Invalid memory read (UC_ERR_READ_UNMAPPED)",
+      "sourceSha256": "6448b2b7e2e2d94f297e8e49b7c98c0d7d6c539d274be0a4be68c7ed63e0d10c"
+    },
+    {
+      "name": "StackProbe32Plain",
+      "incomingStackParameters": false,
+      "calls": 32,
+      "target": "STM32F401CC",
+      "profile": "debug",
+      "imageSha256": "610b8230c2a4a7719ca2bc7946e1b56ce726ffe85b4d0cbd4c7037d12588dbb2",
+      "values": [
+        0,
+        826366246,
+        655894552
+      ],
+      "execution": {
+        "executedInstructions": 6371,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 213,
+          "write4": 1670,
+          "read4": 2318
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 432
+      },
+      "passed": true,
+      "sourceSha256": "6448b2b7e2e2d94f297e8e49b7c98c0d7d6c539d274be0a4be68c7ed63e0d10c"
+    },
+    {
+      "name": "StackProbe32Plain",
+      "incomingStackParameters": false,
+      "calls": 32,
+      "target": "STM32F401CC",
+      "profile": "release",
+      "imageSha256": "52cd29420afd564391cbb192c4132e1f3e6a508b0bcb0eeeb91e668f2385c4bf",
+      "values": [
+        0,
+        826366246,
+        655894552
+      ],
+      "execution": {
+        "executedInstructions": 5859,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 201,
+          "write4": 1533,
+          "read4": 2182
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 376
+      },
+      "passed": true,
+      "sourceSha256": "6448b2b7e2e2d94f297e8e49b7c98c0d7d6c539d274be0a4be68c7ed63e0d10c"
+    },
+    {
+      "name": "StackProbe64Plain",
+      "incomingStackParameters": false,
+      "calls": 64,
+      "target": "STM32G030F6",
+      "profile": "debug",
+      "imageSha256": "f0f987c6cf3b55a6cf3b4e6fff254f42e360b6be1adea3cae52ab96ee768b526",
+      "passed": false,
+      "error": "Invalid memory read (UC_ERR_READ_UNMAPPED)",
+      "sourceSha256": "fedefd22c2847cae8e56f557cbbdb2ae5c9d944ad7a4f84afdf5b903f1c48e9b"
+    },
+    {
+      "name": "StackProbe64Plain",
+      "incomingStackParameters": false,
+      "calls": 64,
+      "target": "STM32G030F6",
+      "profile": "release",
+      "imageSha256": "f9b5cd1330e0912e1c973071ae076c4d16bece6e48baf6c71f5a72246acacb64",
+      "passed": false,
+      "error": "Invalid memory read (UC_ERR_READ_UNMAPPED)",
+      "sourceSha256": "fedefd22c2847cae8e56f557cbbdb2ae5c9d944ad7a4f84afdf5b903f1c48e9b"
+    },
+    {
+      "name": "StackProbe64Plain",
+      "incomingStackParameters": false,
+      "calls": 64,
+      "target": "STM32F401CC",
+      "profile": "debug",
+      "imageSha256": "54cea7fb3bb276629b4d5006ee62738d87f5709a78edfd94e8279f902444e603",
+      "values": [
+        0,
+        826366246,
+        655894552
+      ],
+      "execution": {
+        "executedInstructions": 11204,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 213,
+          "write4": 3238,
+          "read4": 4526
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 432
+      },
+      "passed": true,
+      "sourceSha256": "fedefd22c2847cae8e56f557cbbdb2ae5c9d944ad7a4f84afdf5b903f1c48e9b"
+    },
+    {
+      "name": "StackProbe64Plain",
+      "incomingStackParameters": false,
+      "calls": 64,
+      "target": "STM32F401CC",
+      "profile": "release",
+      "imageSha256": "e30f828053262e90e4da22a98a7956df56fbe14c5a20a9667df99df4cfc7d6ca",
+      "values": [
+        0,
+        826366246,
+        655894552
+      ],
+      "execution": {
+        "executedInstructions": 10276,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 201,
+          "write4": 2973,
+          "read4": 4262
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 376
+      },
+      "passed": true,
+      "sourceSha256": "fedefd22c2847cae8e56f557cbbdb2ae5c9d944ad7a4f84afdf5b903f1c48e9b"
+    },
+    {
+      "name": "StackProbe8Args",
+      "incomingStackParameters": true,
+      "calls": 8,
+      "target": "STM32G030F6",
+      "profile": "debug",
+      "imageSha256": "e465fedcaf8ddfea9728a38dfdfd7e7d867b667a1923c7c03fde7e4b11e67f3d",
+      "passed": false,
+      "error": "Invalid memory read (UC_ERR_READ_UNMAPPED)",
+      "sourceSha256": "854df701b62c5a2572e6803bd88876f65e059b2a8d4007893e899b46acf5a251"
+    },
+    {
+      "name": "StackProbe8Args",
+      "incomingStackParameters": true,
+      "calls": 8,
+      "target": "STM32G030F6",
+      "profile": "release",
+      "imageSha256": "350744479334c5593dda162d1c07ca5cc3ea4d9f7b5871ce9b0b8eb8ae98c9cf",
+      "passed": false,
+      "error": "Invalid memory read (UC_ERR_READ_UNMAPPED)",
+      "sourceSha256": "854df701b62c5a2572e6803bd88876f65e059b2a8d4007893e899b46acf5a251"
+    },
+    {
+      "name": "StackProbe8Args",
+      "incomingStackParameters": true,
+      "calls": 8,
+      "target": "STM32F401CC",
+      "profile": "debug",
+      "imageSha256": "601b13fa239d1f1a2ad228fe43d2645d22e554b9a0a48a29c082655c901179b3",
+      "values": [
+        0,
+        826366246,
+        655894552
+      ],
+      "execution": {
+        "executedInstructions": 2834,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 213,
+          "write4": 508,
+          "read4": 682
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 464
+      },
+      "passed": true,
+      "sourceSha256": "854df701b62c5a2572e6803bd88876f65e059b2a8d4007893e899b46acf5a251"
+    },
+    {
+      "name": "StackProbe8Args",
+      "incomingStackParameters": true,
+      "calls": 8,
+      "target": "STM32F401CC",
+      "profile": "release",
+      "imageSha256": "de78c85531461284320c5c4450630bc8c3844000a558e56d6c77615163fd7653",
+      "values": [
+        0,
+        826366246,
+        655894552
+      ],
+      "execution": {
+        "executedInstructions": 2626,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 201,
+          "write4": 463,
+          "read4": 637
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 460
+      },
+      "passed": true,
+      "sourceSha256": "854df701b62c5a2572e6803bd88876f65e059b2a8d4007893e899b46acf5a251"
+    },
+    {
+      "name": "StackProbe32Args",
+      "incomingStackParameters": true,
+      "calls": 32,
+      "target": "STM32G030F6",
+      "profile": "debug",
+      "imageSha256": "66a46e1667bc2445d267f77fb3fbcd6ecd8c461f6686866134c2429960266970",
+      "passed": false,
+      "error": "Invalid memory read (UC_ERR_READ_UNMAPPED)",
+      "sourceSha256": "f11a19474daa7922a9059f4580d9b8b40654e034e61754597726353d28fae249"
+    },
+    {
+      "name": "StackProbe32Args",
+      "incomingStackParameters": true,
+      "calls": 32,
+      "target": "STM32G030F6",
+      "profile": "release",
+      "imageSha256": "f4d901c2d1a9acb501e6b66dabd70319f16563144277f4f66f584bb5a673ec2b",
+      "passed": false,
+      "error": "Invalid memory read (UC_ERR_READ_UNMAPPED)",
+      "sourceSha256": "f11a19474daa7922a9059f4580d9b8b40654e034e61754597726353d28fae249"
+    },
+    {
+      "name": "StackProbe32Args",
+      "incomingStackParameters": true,
+      "calls": 32,
+      "target": "STM32F401CC",
+      "profile": "debug",
+      "imageSha256": "877e8e491030d72c3afa4135119c4efd592fa789688a87f37def26da337a39ae",
+      "values": [
+        0,
+        826366246,
+        655894552
+      ],
+      "execution": {
+        "executedInstructions": 6459,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 213,
+          "write4": 1684,
+          "read4": 2338
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 464
+      },
+      "passed": true,
+      "sourceSha256": "f11a19474daa7922a9059f4580d9b8b40654e034e61754597726353d28fae249"
+    },
+    {
+      "name": "StackProbe32Args",
+      "incomingStackParameters": true,
+      "calls": 32,
+      "target": "STM32F401CC",
+      "profile": "release",
+      "imageSha256": "16464997f280acc282483d971cb9d33315e2761195773f06c31a0e2220342a95",
+      "values": [
+        0,
+        826366246,
+        655894552
+      ],
+      "execution": {
+        "executedInstructions": 5939,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 201,
+          "write4": 1543,
+          "read4": 2197
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 460
+      },
+      "passed": true,
+      "sourceSha256": "f11a19474daa7922a9059f4580d9b8b40654e034e61754597726353d28fae249"
+    },
+    {
+      "name": "StackProbe64Args",
+      "incomingStackParameters": true,
+      "calls": 64,
+      "target": "STM32G030F6",
+      "profile": "debug",
+      "imageSha256": "eeeba483bf57da610a5750e9d884169abc078673fb73a437aa39606358b54527",
+      "passed": false,
+      "error": "Invalid memory read (UC_ERR_READ_UNMAPPED)",
+      "sourceSha256": "ee80bda82340f0b5eba6e1fb4084c42bf7fad779e7ec95d3e9cc9a1e79170ef4"
+    },
+    {
+      "name": "StackProbe64Args",
+      "incomingStackParameters": true,
+      "calls": 64,
+      "target": "STM32G030F6",
+      "profile": "release",
+      "imageSha256": "35c298c0c267dbac19656724a6a66f6af4f1a113b89fe5101e3b9b35857cac66",
+      "passed": false,
+      "error": "Invalid memory read (UC_ERR_READ_UNMAPPED)",
+      "sourceSha256": "ee80bda82340f0b5eba6e1fb4084c42bf7fad779e7ec95d3e9cc9a1e79170ef4"
+    },
+    {
+      "name": "StackProbe64Args",
+      "incomingStackParameters": true,
+      "calls": 64,
+      "target": "STM32F401CC",
+      "profile": "debug",
+      "imageSha256": "561889701eaa5ce090a659dadac36aefc20d9b8a7a018f1187fd8e3de4452182",
+      "values": [
+        0,
+        826366246,
+        655894552
+      ],
+      "execution": {
+        "executedInstructions": 11292,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 213,
+          "write4": 3252,
+          "read4": 4546
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 464
+      },
+      "passed": true,
+      "sourceSha256": "ee80bda82340f0b5eba6e1fb4084c42bf7fad779e7ec95d3e9cc9a1e79170ef4"
+    },
+    {
+      "name": "StackProbe64Args",
+      "incomingStackParameters": true,
+      "calls": 64,
+      "target": "STM32F401CC",
+      "profile": "release",
+      "imageSha256": "b1e3965119d1587e781a790060224fb4f0b2d249edfd508131ea31661cf6db96",
+      "values": [
+        0,
+        826366246,
+        655894552
+      ],
+      "execution": {
+        "executedInstructions": 10356,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 201,
+          "write4": 2983,
+          "read4": 4277
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 460
+      },
+      "passed": true,
+      "sourceSha256": "ee80bda82340f0b5eba6e1fb4084c42bf7fad779e7ec95d3e9cc9a1e79170ef4"
+    }
+  ],
+  "localIndexCases": [
+    {
+      "profile": "debug",
+      "imageSha256": "802d0567008b459bf1489b0038a59c977fc900b04c7e1f35aa780370b922f26e",
+      "expected": [
+        305419896,
+        17,
+        32,
+        99
+      ],
+      "actual": [
+        18,
+        19,
+        2779096485,
+        99
+      ],
+      "execution": {
+        "executedInstructions": 1338,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 141,
+          "write4": 30,
+          "read4": 27,
+          "write2": 17,
+          "read2": 64
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 152
+      },
+      "passed": false
+    },
+    {
+      "profile": "release",
+      "imageSha256": "28188efe011148525471ac477b3982006b4f8adc9bb3e84de19fc73684e6fff5",
+      "expected": [
+        305419896,
+        17,
+        32,
+        99
+      ],
+      "actual": [
+        305419896,
+        17,
+        32,
+        99
+      ],
+      "execution": {
+        "executedInstructions": 1158,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 141,
+          "write4": 30,
+          "read4": 12
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 160
+      },
+      "passed": true
+    }
+  ],
+  "localIndexSourceSha256": "2fe20a4e082608f6279812dded8fdc5398746911ab7e320658871fafd804208a"
+}

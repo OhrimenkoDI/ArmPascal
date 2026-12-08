@@ -1,0 +1,1951 @@
+{
+  "status": "passed on physical F401",
+  "createdUtc": "2026-12-08T01:46:35.139255+00:00",
+  "hardwareTested": true,
+  "fpcSha256": "4591e5beb2bdbb278248ebd05bb259ba1a3b297c785a2662e34b9a9902897d3f",
+  "softwareReportSha256": "59c2cc8b36924dd3ea48274984b6af786d617edfacf34865103244ab63b82c57",
+  "sourceHashes": {
+    "tests/run_thumb_stack.py": "b35ea65fc345545791baa4e737fac42b547253a16e8beb7e44372fec3040c698",
+    "tests/run_record_layout.py": "85342917c218b258c745790fafba04a87f56d8154b9e5b35e3b22b3599b84f49",
+    "tests/fixtures/ThumbStackABIProbe.mpas": "b3b57b5a90448a120ca0e1f106605c6ee7772380177e5eaa2acc3616dac1a7d7",
+    "tests/fixtures/ThumbIndexProbe.mpas": "2e34de2bbc0580b30c8a2d613b8cef7bb2f8f0579d0aeef9031c839231cecdbc",
+    "fpc-arm/patch_thumb_stack.py": "7507e8b285fdde516b0a2094c650db7e40a05d408bcaab8fbe32886cc3cd38f5",
+    "fpc-arm/rebuild_toolchain.py": "ecc6404ed82b220d6cb87b3cf5c51455233607f4ed212739bc40a851946b6efd",
+    "fpc-arm/fpc-3.2.2-g030.patch": "b256819af7278e311597cd9ba0a2aac5f77e4260516ad0558858810b9273a36e",
+    "apc.py": "8f10228dff7a6b60951f7c86ae722c57b7f147f17c4c69d75947c36b09adaa48",
+    "compat/__init__.py": "a492ae3881504fdd28321c6c430ff8e7abbf47e0166e5af0d9228c7a025127ad",
+    "compat/armbuild.py": "e81a1151b20644738394c9b9e365ecd57eb8ad2a523ed47584022e192ef0dc0f",
+    "compat/arrays.py": "ee2fd50443dc00d3a6da705d8477a0b4ec34cfbd026f77b782d28f67c25f441e",
+    "compat/ascii.py": "6d89080516a8e67adf01c2b221dd2b0570a74eb8f7306de47c2bc4138ebf1133",
+    "compat/byte_constants.py": "040d32563af73fad6108183c96140ef3faf31ffa61e919381b7f4bf646e0af07",
+    "compat/callback_project.py": "e89d765575f8767c64b4b0b5b7aff960d5dcfc02b9c1ae598a48c3960b6359be",
+    "compat/callbacks.py": "f5131cf49eca8b76a2ef0e7aad60d08e632b9851d08de5879b596c7dce5bf42c",
+    "compat/capacities.py": "714a2e35ec99c2ab6ad80cb868f88192c49628c8fdc26398898d555859057270",
+    "compat/char_calls.py": "4bf106b38b8eae7c47cc5b639992ac60ec6362682360325b91e43f324b60f60e",
+    "compat/characters.py": "894c70b72ce1c7bf106b30430ec60511d385905d1592e60e5dc68fc067f454c5",
+    "compat/chararrays.py": "be30204059495b6801654fd65d960ec3fe19d7db09a0c595772e0984771ceddc",
+    "compat/concat.py": "4289483366b0e67bba359bdea301c799dfc0dc3b38ef861901a734fe2090ef95",
+    "compat/const_pointers.py": "f9ddaa19effbfb12048e198e6d4b956682a1b7142e9f6b9f673aff2094dad988",
+    "compat/corpus.py": "f1c89987fac827f60da6bf6b23c07e01744be6a7b0b133df76e440fe0eff1746",
+    "compat/device_flags.py": "1fb0891b8abdea1219457281eef0b266011628042c96d40b01460f015ff6122e",
+    "compat/fixes.py": "e9dcbedc9bd9b0a7853b963ae71e571a1e2fa2410e19bfcc092ee0240cb01b26",
+    "compat/frontend.py": "8541fa6faade13eff20ef321906fc8549608cd9232befaf247aa9281efe39a52",
+    "compat/gpio.py": "911f59ff4099352b2a0caf5a91bf693f3cd600420e3e59ca7bbcffbf0b566a7a",
+    "compat/includes.py": "e2c711b9b273b71a24e177410259cb1a1a454a601a3619d09f5fbe67c421ddf8",
+    "compat/interrupts.py": "32d9f13eeca1aec1e04bbb28744d606eca57730558189b25851bab38e1f9cebb",
+    "compat/libraries.py": "4a006ad94174c2ae5285598d7ff8c2259bcf6a0b39e6f9933136141feaafe298",
+    "compat/literals.py": "3e4ab4d8c2cc7b9290dbdd3eeff1ac802e5921f363074d33df00ebc1092608fd",
+    "compat/packed.py": "caa6ebad7652b6f421968f0ae632513dc34cb10dea2eb5eda2e64cf438c47723",
+    "compat/pointers.py": "c3ac45d0b75b82add4e618ab9cd9f9b75fe4691da382e05ee3ed3f3754557dde",
+    "compat/preprocessor.py": "aa29e23b184daf11f8dd080cd486a1be24993b2a37f37917b19ddb3ce7074e48",
+    "compat/project.py": "ac44085d396565d1418d75fa6c81feee71d05121fac1237922b3b0ad1b5137aa",
+    "compat/ram_bits.py": "6844a37f49f37eff120ac0896b07ea17dff4b2000c8802f9d2352ed9a210fbb0",
+    "compat/ram_scopes.py": "c13b6aa1748d5f77e2b7b26419a60ab228983d5456f47cbfd6ec23bb8da86bb5",
+    "compat/record_constants.py": "8a4baa1a45d72bbe90698e6b80f1376e6a464c0aeeb0f4c1682b0d715cf7be63",
+    "compat/record_members.py": "0fa272e0574bcac231da337f7fb5615612fc6bb91d8575f0c2aa17e3ca8892a7",
+    "compat/records.py": "d987c11d556270ef7f3f9a4cf96e1759436d7b99c7056955997f16ddf6390b40",
+    "compat/rtl.py": "4afb3ead3c0a4682f83c1a2e8036f9b569e8313c76a838108c99bb9556f911c7",
+    "compat/sbit_bindings.py": "eeafa83d1fd74e47e79b0edd550daeef668a9d4a930710bd7ea5e6fc6a9d01d0",
+    "compat/sbits.py": "f79946b0c20fd4f8fea855c4035c604b425c053acd9f5dc4756635670e95d9a7",
+    "compat/scoped_aliases.py": "43ad07611720184d6c411844d09781f1534989d4fe380590990ad62e32f373b0",
+    "compat/string_project.py": "b282da231c43cf87930815fb017f38e367e1c9f04146e4267d5415556ebfee65",
+    "compat/strings.py": "793c4fb581e047e723255860f33fa24f4cbfe917573263a6622c8c8db86a130f",
+    "compat/systick.py": "c21a401a739edf5d373b9f50a7589f90594e39687202146887abdc350a8cb2c1",
+    "compat/targets.py": "1deaffac0d0f783c7e2dddf56e5712e5b02d32820483fb74191ca3e60ee70889",
+    "compat/with_scopes.py": "b52dfed9588bf7a96edde4591ca238e638d74316f4025a5157eef9dcd50fd5f8",
+    "tests/run_hardware_f401_thumb_stack.py": "5bb28d12e7d4f7f3d78677a642ce18de0bcc9f43649780cb8158a12ed08e3f8e",
+    "tests/f401_flash_runner.py": "d4115a74461a60a48518009c55ff0b90387abab1fe43efd2fad8dd3d2dd4bbbd",
+    "tests/f401_ram_runner.py": "4e51bafafc52e48a14779b919e9c70e91707c3f29606d45352256bb425aed4ff"
+  },
+  "scope": "F401 Thumb2 control tests. Physical M0+/Thumb1 correction is not tested: only G030 emulator evidence exists. No GPIO or peripheral control.",
+  "cases": [
+    {
+      "probe": "StackProbe8Plain",
+      "profile": "debug",
+      "imageSha256": "375318657ff0ccb9b6bafd54b4a85b5780b8b6111125f8d341df2f02efbb8a45",
+      "hardwareTested": true,
+      "expected": [
+        0,
+        826366246,
+        655894552
+      ],
+      "hardware": {
+        "probeSerial": "37FF71064E573436A69C1B43",
+        "identity": {
+          "deviceIdRegister": 91171,
+          "flashKiB": 256,
+          "package": "not determined"
+        },
+        "hardwareTested": true,
+        "flashWritten": true,
+        "imageSha256": "375318657ff0ccb9b6bafd54b4a85b5780b8b6111125f8d341df2f02efbb8a45",
+        "imageBytes": 2597,
+        "loadAddress": 134217728,
+        "programReadbackSha256": "375318657ff0ccb9b6bafd54b4a85b5780b8b6111125f8d341df2f02efbb8a45",
+        "resultSha256": "2d57cbfd97f2b3ceece999001555dc2439423193f9cb28019b13c404e8aa06e4",
+        "readbackAttempts": {
+          "program": [
+            {
+              "file": "program-readback-1.bin",
+              "sha256": "375318657ff0ccb9b6bafd54b4a85b5780b8b6111125f8d341df2f02efbb8a45",
+              "bytes": 2597,
+              "matchesExpected": true
+            },
+            {
+              "file": "program-readback-2.bin",
+              "sha256": "375318657ff0ccb9b6bafd54b4a85b5780b8b6111125f8d341df2f02efbb8a45",
+              "bytes": 2597,
+              "matchesExpected": true
+            }
+          ],
+          "results": [
+            {
+              "file": "results-1.bin",
+              "sha256": "2d57cbfd97f2b3ceece999001555dc2439423193f9cb28019b13c404e8aa06e4",
+              "bytes": 16,
+              "matchesExpected": null
+            },
+            {
+              "file": "results-2.bin",
+              "sha256": "2d57cbfd97f2b3ceece999001555dc2439423193f9cb28019b13c404e8aa06e4",
+              "bytes": 16,
+              "matchesExpected": null
+            }
+          ],
+          "faults": [
+            {
+              "file": "faults-1.bin",
+              "sha256": "d3556b505912c8c884e2dd6a8b9f639893014b990d2e8580a3aa5c47fce3435c",
+              "bytes": 24,
+              "matchesExpected": null
+            },
+            {
+              "file": "faults-2.bin",
+              "sha256": "d3556b505912c8c884e2dd6a8b9f639893014b990d2e8580a3aa5c47fce3435c",
+              "bytes": 24,
+              "matchesExpected": null
+            }
+          ]
+        },
+        "resultReadbackRepeated": true,
+        "completionPoisonedBeforeReset": true,
+        "cubeProgrammerSha256": "269db404ed3f2cdd7cfcccc257ab0a907f2364c3d44e39edab6b007cb5f668ed",
+        "cfsr": 0,
+        "hfsr": 0,
+        "runMode": "Flash program/verify/readback; reset/run; halt and two matching result reads",
+        "logs": {
+          "core-registers.log": "96fbeaf2f8361c112aaa6bb67b8fd55f2878ea5d2101d89a23ed99123298b2ed",
+          "faults-1.log": "e82c942fd4604c11da543b03e5315959ed703d311c4b757bf14e878607272962",
+          "faults-2.log": "374dfcc1625c6079a33fad96e9b113b1e36b3c05467ad6bf8eb7d5eea42f2208",
+          "identity.log": "8acee652d49db927fa19b1f5ecb484f7d24e121277642f73575dc5c9fda1161e",
+          "program-readback-1.log": "05a89a13b08395079515dab6c61b6e30dfca98ef28bd6814c5ce7287e8d22d3a",
+          "program-readback-2.log": "e2a9edf4129c4bb9aafb248962466dd4fd8fb8d5eed5906a1aa83816082f7d12",
+          "program.log": "96585e9b29e28c1b6bb885cfba9e8f125bb41198986e0cb4d8e0d1e27cd8afdc",
+          "results-1.log": "aa3c4278f76ec1c6e390f8bd4d186b797e3eabd347bb67921f23887e77012113",
+          "results-2.log": "e91f559d63b1f4ca87a9a926b43741cdb8a6871b2b275b44490d4caa4a41a09d",
+          "start.log": "c214af76525c225e650ea11bebc7d556e804b4807c68692281bef901eb103dbd"
+        }
+      },
+      "actual": [
+        0,
+        826366246,
+        655894552
+      ],
+      "completionMarker": 1611464817
+    },
+    {
+      "probe": "StackProbe8Plain",
+      "profile": "release",
+      "imageSha256": "3a2db9584453f571075777524f064384b15bac02b5f68323f022bef18809ddac",
+      "hardwareTested": true,
+      "expected": [
+        0,
+        826366246,
+        655894552
+      ],
+      "hardware": {
+        "probeSerial": "37FF71064E573436A69C1B43",
+        "identity": {
+          "deviceIdRegister": 91171,
+          "flashKiB": 256,
+          "package": "not determined"
+        },
+        "hardwareTested": true,
+        "flashWritten": true,
+        "imageSha256": "3a2db9584453f571075777524f064384b15bac02b5f68323f022bef18809ddac",
+        "imageBytes": 2421,
+        "loadAddress": 134217728,
+        "programReadbackSha256": "3a2db9584453f571075777524f064384b15bac02b5f68323f022bef18809ddac",
+        "resultSha256": "2d57cbfd97f2b3ceece999001555dc2439423193f9cb28019b13c404e8aa06e4",
+        "readbackAttempts": {
+          "program": [
+            {
+              "file": "program-readback-1.bin",
+              "sha256": "3a2db9584453f571075777524f064384b15bac02b5f68323f022bef18809ddac",
+              "bytes": 2421,
+              "matchesExpected": true
+            },
+            {
+              "file": "program-readback-2.bin",
+              "sha256": "3a2db9584453f571075777524f064384b15bac02b5f68323f022bef18809ddac",
+              "bytes": 2421,
+              "matchesExpected": true
+            }
+          ],
+          "results": [
+            {
+              "file": "results-1.bin",
+              "sha256": "2d57cbfd97f2b3ceece999001555dc2439423193f9cb28019b13c404e8aa06e4",
+              "bytes": 16,
+              "matchesExpected": null
+            },
+            {
+              "file": "results-2.bin",
+              "sha256": "2d57cbfd97f2b3ceece999001555dc2439423193f9cb28019b13c404e8aa06e4",
+              "bytes": 16,
+              "matchesExpected": null
+            }
+          ],
+          "faults": [
+            {
+              "file": "faults-1.bin",
+              "sha256": "18d4478273a5cef06197b4093399e7039ab1de3ff97f52858d788de075553b00",
+              "bytes": 24,
+              "matchesExpected": null
+            },
+            {
+              "file": "faults-2.bin",
+              "sha256": "18d4478273a5cef06197b4093399e7039ab1de3ff97f52858d788de075553b00",
+              "bytes": 24,
+              "matchesExpected": null
+            }
+          ]
+        },
+        "resultReadbackRepeated": true,
+        "completionPoisonedBeforeReset": true,
+        "cubeProgrammerSha256": "269db404ed3f2cdd7cfcccc257ab0a907f2364c3d44e39edab6b007cb5f668ed",
+        "cfsr": 0,
+        "hfsr": 0,
+        "runMode": "Flash program/verify/readback; reset/run; halt and two matching result reads",
+        "logs": {
+          "core-registers.log": "30d04e4f4e77e811c58f3c7af12d86fc87a50f629fb30d19ee21ce5baf42c1b7",
+          "faults-1.log": "aa57cd313301e030257fb7c3f14d4aa6676835162b595fabd6a7d6b8ccb13606",
+          "faults-2.log": "886beec8ac970c9f11b9e27b0e94af53723096c20edba0c7858e955467359524",
+          "identity.log": "8acee652d49db927fa19b1f5ecb484f7d24e121277642f73575dc5c9fda1161e",
+          "program-readback-1.log": "1730682d9e46309d6c14b7cc96c8ffe94e8a4dfe6312137f1b5bca22a5df13ac",
+          "program-readback-2.log": "6e46d90078b918fa5887611e3c91470be13576f89e8cfa0e1d31e79984927193",
+          "program.log": "50b772c23b18b898363099cad5a425fcf3376443cb84bef4351ef6a8a4ebeb57",
+          "results-1.log": "f2ec8c4aa604c394e2055e3a55b72952f8b3ca9d9e5d2833361f6c87141c3d80",
+          "results-2.log": "8a7b4bac5334fdf35792a70187217af435873d4291d6a6e22232f1e8c49ee9ea",
+          "start.log": "540673dd84a1fc9369095202cbb9b61767432b43b6e5f79bb0069e4c96827e68"
+        }
+      },
+      "actual": [
+        0,
+        826366246,
+        655894552
+      ],
+      "completionMarker": 1611464817
+    },
+    {
+      "probe": "StackProbe8Args",
+      "profile": "debug",
+      "imageSha256": "601b13fa239d1f1a2ad228fe43d2645d22e554b9a0a48a29c082655c901179b3",
+      "hardwareTested": true,
+      "expected": [
+        0,
+        826366246,
+        655894552
+      ],
+      "hardware": {
+        "probeSerial": "37FF71064E573436A69C1B43",
+        "identity": {
+          "deviceIdRegister": 91171,
+          "flashKiB": 256,
+          "package": "not determined"
+        },
+        "hardwareTested": true,
+        "flashWritten": true,
+        "imageSha256": "601b13fa239d1f1a2ad228fe43d2645d22e554b9a0a48a29c082655c901179b3",
+        "imageBytes": 2841,
+        "loadAddress": 134217728,
+        "programReadbackSha256": "601b13fa239d1f1a2ad228fe43d2645d22e554b9a0a48a29c082655c901179b3",
+        "resultSha256": "2d57cbfd97f2b3ceece999001555dc2439423193f9cb28019b13c404e8aa06e4",
+        "readbackAttempts": {
+          "program": [
+            {
+              "file": "program-readback-1.bin",
+              "sha256": "601b13fa239d1f1a2ad228fe43d2645d22e554b9a0a48a29c082655c901179b3",
+              "bytes": 2841,
+              "matchesExpected": true
+            },
+            {
+              "file": "program-readback-2.bin",
+              "sha256": "601b13fa239d1f1a2ad228fe43d2645d22e554b9a0a48a29c082655c901179b3",
+              "bytes": 2841,
+              "matchesExpected": true
+            }
+          ],
+          "results": [
+            {
+              "file": "results-1.bin",
+              "sha256": "2d57cbfd97f2b3ceece999001555dc2439423193f9cb28019b13c404e8aa06e4",
+              "bytes": 16,
+              "matchesExpected": null
+            },
+            {
+              "file": "results-2.bin",
+              "sha256": "2d57cbfd97f2b3ceece999001555dc2439423193f9cb28019b13c404e8aa06e4",
+              "bytes": 16,
+              "matchesExpected": null
+            }
+          ],
+          "faults": [
+            {
+              "file": "faults-1.bin",
+              "sha256": "d3556b505912c8c884e2dd6a8b9f639893014b990d2e8580a3aa5c47fce3435c",
+              "bytes": 24,
+              "matchesExpected": null
+            },
+            {
+              "file": "faults-2.bin",
+              "sha256": "d3556b505912c8c884e2dd6a8b9f639893014b990d2e8580a3aa5c47fce3435c",
+              "bytes": 24,
+              "matchesExpected": null
+            }
+          ]
+        },
+        "resultReadbackRepeated": true,
+        "completionPoisonedBeforeReset": true,
+        "cubeProgrammerSha256": "269db404ed3f2cdd7cfcccc257ab0a907f2364c3d44e39edab6b007cb5f668ed",
+        "cfsr": 0,
+        "hfsr": 0,
+        "runMode": "Flash program/verify/readback; reset/run; halt and two matching result reads",
+        "logs": {
+          "core-registers.log": "110538266c2ee96ebf2f3dc0b43cc441927fcb477ef0be9ed9224e89415a7bcc",
+          "faults-1.log": "ded247f519cdc2fff1096713ea98de095f83de0aeebfd6db195f20da7438d399",
+          "faults-2.log": "f04df0f3a62d211f1a722361af1a260c652b711a8331f6a81149eaac103fed50",
+          "identity.log": "8acee652d49db927fa19b1f5ecb484f7d24e121277642f73575dc5c9fda1161e",
+          "program-readback-1.log": "9ad3ec5c19e17b2554f8322c269f8fc1437d3dbbbdd42bafcebf224c69d739c5",
+          "program-readback-2.log": "48111d8eedcdd27694e6a505a4cebf546517a08a73c9f859e8a3782de924c195",
+          "program.log": "bde95a72bf7ea888676ca95c6d1bdaf21f3136251ba56da9c8d29c9f6f1be057",
+          "results-1.log": "8e53228606393cde6ca5c6fc90c7a2c58a2bfc6d96d77c46b408feb2998efc1a",
+          "results-2.log": "6c2a04b03450b8a5132f909530aac0051584959945d72bcc4dc5a68a40982a0f",
+          "start.log": "c214af76525c225e650ea11bebc7d556e804b4807c68692281bef901eb103dbd"
+        }
+      },
+      "actual": [
+        0,
+        826366246,
+        655894552
+      ],
+      "completionMarker": 1611464817
+    },
+    {
+      "probe": "StackProbe8Args",
+      "profile": "release",
+      "imageSha256": "de78c85531461284320c5c4450630bc8c3844000a558e56d6c77615163fd7653",
+      "hardwareTested": true,
+      "expected": [
+        0,
+        826366246,
+        655894552
+      ],
+      "hardware": {
+        "probeSerial": "37FF71064E573436A69C1B43",
+        "identity": {
+          "deviceIdRegister": 91171,
+          "flashKiB": 256,
+          "package": "not determined"
+        },
+        "hardwareTested": true,
+        "flashWritten": true,
+        "imageSha256": "de78c85531461284320c5c4450630bc8c3844000a558e56d6c77615163fd7653",
+        "imageBytes": 2605,
+        "loadAddress": 134217728,
+        "programReadbackSha256": "de78c85531461284320c5c4450630bc8c3844000a558e56d6c77615163fd7653",
+        "resultSha256": "2d57cbfd97f2b3ceece999001555dc2439423193f9cb28019b13c404e8aa06e4",
+        "readbackAttempts": {
+          "program": [
+            {
+              "file": "program-readback-1.bin",
+              "sha256": "de78c85531461284320c5c4450630bc8c3844000a558e56d6c77615163fd7653",
+              "bytes": 2605,
+              "matchesExpected": true
+            },
+            {
+              "file": "program-readback-2.bin",
+              "sha256": "de78c85531461284320c5c4450630bc8c3844000a558e56d6c77615163fd7653",
+              "bytes": 2605,
+              "matchesExpected": true
+            }
+          ],
+          "results": [
+            {
+              "file": "results-1.bin",
+              "sha256": "2d57cbfd97f2b3ceece999001555dc2439423193f9cb28019b13c404e8aa06e4",
+              "bytes": 16,
+              "matchesExpected": null
+            },
+            {
+              "file": "results-2.bin",
+              "sha256": "2d57cbfd97f2b3ceece999001555dc2439423193f9cb28019b13c404e8aa06e4",
+              "bytes": 16,
+              "matchesExpected": null
+            }
+          ],
+          "faults": [
+            {
+              "file": "faults-1.bin",
+              "sha256": "18d4478273a5cef06197b4093399e7039ab1de3ff97f52858d788de075553b00",
+              "bytes": 24,
+              "matchesExpected": null
+            },
+            {
+              "file": "faults-2.bin",
+              "sha256": "18d4478273a5cef06197b4093399e7039ab1de3ff97f52858d788de075553b00",
+              "bytes": 24,
+              "matchesExpected": null
+            }
+          ]
+        },
+        "resultReadbackRepeated": true,
+        "completionPoisonedBeforeReset": true,
+        "cubeProgrammerSha256": "269db404ed3f2cdd7cfcccc257ab0a907f2364c3d44e39edab6b007cb5f668ed",
+        "cfsr": 0,
+        "hfsr": 0,
+        "runMode": "Flash program/verify/readback; reset/run; halt and two matching result reads",
+        "logs": {
+          "core-registers.log": "361fa21c89897d5b4791b3ae7c5c554196ca6d5de54b7587f1a0296e809e398f",
+          "faults-1.log": "7e64b02cebef9ddfec9e57641437443efd272f56e7da83a84c46546d0074d213",
+          "faults-2.log": "c4c71b5c0ee3c9fe01af1fe22aa55a7de222584618fc97e55b602f957af47d12",
+          "identity.log": "8acee652d49db927fa19b1f5ecb484f7d24e121277642f73575dc5c9fda1161e",
+          "program-readback-1.log": "f7ca99fc4faf30054c013194c23997a08f41ed7e5fa69a3c2d114d75e44b3169",
+          "program-readback-2.log": "1e960150523c7870344b1a11d158ee17ac3b9d7c9a7c7f1cb023937251adfc5a",
+          "program.log": "ca95dbc67f0f3f374da470f8ab7adceac4fda09bc146d26cc4ed8b0623c2f308",
+          "results-1.log": "0108629ac8619d3fe26f010200337855003af924a5f1b220465b3be76b0ff702",
+          "results-2.log": "2cbfee54c14fa492a1d1d7e1795f4aedbec05c496cd346e9690de693e5574c40",
+          "start.log": "540673dd84a1fc9369095202cbb9b61767432b43b6e5f79bb0069e4c96827e68"
+        }
+      },
+      "actual": [
+        0,
+        826366246,
+        655894552
+      ],
+      "completionMarker": 1611464817
+    },
+    {
+      "probe": "StackProbe32Plain",
+      "profile": "debug",
+      "imageSha256": "610b8230c2a4a7719ca2bc7946e1b56ce726ffe85b4d0cbd4c7037d12588dbb2",
+      "hardwareTested": true,
+      "expected": [
+        0,
+        826366246,
+        655894552
+      ],
+      "hardware": {
+        "probeSerial": "37FF71064E573436A69C1B43",
+        "identity": {
+          "deviceIdRegister": 91171,
+          "flashKiB": 256,
+          "package": "not determined"
+        },
+        "hardwareTested": true,
+        "flashWritten": true,
+        "imageSha256": "610b8230c2a4a7719ca2bc7946e1b56ce726ffe85b4d0cbd4c7037d12588dbb2",
+        "imageBytes": 5697,
+        "loadAddress": 134217728,
+        "programReadbackSha256": "610b8230c2a4a7719ca2bc7946e1b56ce726ffe85b4d0cbd4c7037d12588dbb2",
+        "resultSha256": "2d57cbfd97f2b3ceece999001555dc2439423193f9cb28019b13c404e8aa06e4",
+        "readbackAttempts": {
+          "program": [
+            {
+              "file": "program-readback-1.bin",
+              "sha256": "610b8230c2a4a7719ca2bc7946e1b56ce726ffe85b4d0cbd4c7037d12588dbb2",
+              "bytes": 5697,
+              "matchesExpected": true
+            },
+            {
+              "file": "program-readback-2.bin",
+              "sha256": "610b8230c2a4a7719ca2bc7946e1b56ce726ffe85b4d0cbd4c7037d12588dbb2",
+              "bytes": 5697,
+              "matchesExpected": true
+            }
+          ],
+          "results": [
+            {
+              "file": "results-1.bin",
+              "sha256": "2d57cbfd97f2b3ceece999001555dc2439423193f9cb28019b13c404e8aa06e4",
+              "bytes": 16,
+              "matchesExpected": null
+            },
+            {
+              "file": "results-2.bin",
+              "sha256": "2d57cbfd97f2b3ceece999001555dc2439423193f9cb28019b13c404e8aa06e4",
+              "bytes": 16,
+              "matchesExpected": null
+            }
+          ],
+          "faults": [
+            {
+              "file": "faults-1.bin",
+              "sha256": "d3556b505912c8c884e2dd6a8b9f639893014b990d2e8580a3aa5c47fce3435c",
+              "bytes": 24,
+              "matchesExpected": null
+            },
+            {
+              "file": "faults-2.bin",
+              "sha256": "d3556b505912c8c884e2dd6a8b9f639893014b990d2e8580a3aa5c47fce3435c",
+              "bytes": 24,
+              "matchesExpected": null
+            }
+          ]
+        },
+        "resultReadbackRepeated": true,
+        "completionPoisonedBeforeReset": true,
+        "cubeProgrammerSha256": "269db404ed3f2cdd7cfcccc257ab0a907f2364c3d44e39edab6b007cb5f668ed",
+        "cfsr": 0,
+        "hfsr": 0,
+        "runMode": "Flash program/verify/readback; reset/run; halt and two matching result reads",
+        "logs": {
+          "core-registers.log": "f9a0e68ce8228f7b24a74d42f6651ef10aba2f4e1339015e1b4083d2f6414ca0",
+          "faults-1.log": "0081d63aed0e10e0364f8b0a91d4c2e614456276c51943a05f30ffd9b482f678",
+          "faults-2.log": "06af48a585c7ec5374f3386d88860f8820600f33c36dce12614982ba2cb604e4",
+          "identity.log": "8acee652d49db927fa19b1f5ecb484f7d24e121277642f73575dc5c9fda1161e",
+          "program-readback-1.log": "aecb1c060fce9011d1741bae3478ca0a8924c730a45e1fc9cc5ef7a52bdbd5d5",
+          "program-readback-2.log": "c452b0ed8d8355ee56e9ed41f06d90860d0236ee997db85c0de87349c7fabe47",
+          "program.log": "86363069afa59d908dde00e53c23834fc064192dc0b7b8fc09d5b55b91e6bd99",
+          "results-1.log": "1da98b894bc59feb42c0e573234ebc5379117688420fb3f4c9157ba760adc865",
+          "results-2.log": "fbffd8f06198deae493568bc69ad9b309baed477f46955f96dad3a33996d5fdb",
+          "start.log": "c214af76525c225e650ea11bebc7d556e804b4807c68692281bef901eb103dbd"
+        }
+      },
+      "actual": [
+        0,
+        826366246,
+        655894552
+      ],
+      "completionMarker": 1611464817
+    },
+    {
+      "probe": "StackProbe32Plain",
+      "profile": "release",
+      "imageSha256": "52cd29420afd564391cbb192c4132e1f3e6a508b0bcb0eeeb91e668f2385c4bf",
+      "hardwareTested": true,
+      "expected": [
+        0,
+        826366246,
+        655894552
+      ],
+      "hardware": {
+        "probeSerial": "37FF71064E573436A69C1B43",
+        "identity": {
+          "deviceIdRegister": 91171,
+          "flashKiB": 256,
+          "package": "not determined"
+        },
+        "hardwareTested": true,
+        "flashWritten": true,
+        "imageSha256": "52cd29420afd564391cbb192c4132e1f3e6a508b0bcb0eeeb91e668f2385c4bf",
+        "imageBytes": 5669,
+        "loadAddress": 134217728,
+        "programReadbackSha256": "52cd29420afd564391cbb192c4132e1f3e6a508b0bcb0eeeb91e668f2385c4bf",
+        "resultSha256": "2d57cbfd97f2b3ceece999001555dc2439423193f9cb28019b13c404e8aa06e4",
+        "readbackAttempts": {
+          "program": [
+            {
+              "file": "program-readback-1.bin",
+              "sha256": "52cd29420afd564391cbb192c4132e1f3e6a508b0bcb0eeeb91e668f2385c4bf",
+              "bytes": 5669,
+              "matchesExpected": true
+            },
+            {
+              "file": "program-readback-2.bin",
+              "sha256": "52cd29420afd564391cbb192c4132e1f3e6a508b0bcb0eeeb91e668f2385c4bf",
+              "bytes": 5669,
+              "matchesExpected": true
+            }
+          ],
+          "results": [
+            {
+              "file": "results-1.bin",
+              "sha256": "2d57cbfd97f2b3ceece999001555dc2439423193f9cb28019b13c404e8aa06e4",
+              "bytes": 16,
+              "matchesExpected": null
+            },
+            {
+              "file": "results-2.bin",
+              "sha256": "2d57cbfd97f2b3ceece999001555dc2439423193f9cb28019b13c404e8aa06e4",
+              "bytes": 16,
+              "matchesExpected": null
+            }
+          ],
+          "faults": [
+            {
+              "file": "faults-1.bin",
+              "sha256": "18d4478273a5cef06197b4093399e7039ab1de3ff97f52858d788de075553b00",
+              "bytes": 24,
+              "matchesExpected": null
+            },
+            {
+              "file": "faults-2.bin",
+              "sha256": "18d4478273a5cef06197b4093399e7039ab1de3ff97f52858d788de075553b00",
+              "bytes": 24,
+              "matchesExpected": null
+            }
+          ]
+        },
+        "resultReadbackRepeated": true,
+        "completionPoisonedBeforeReset": true,
+        "cubeProgrammerSha256": "269db404ed3f2cdd7cfcccc257ab0a907f2364c3d44e39edab6b007cb5f668ed",
+        "cfsr": 0,
+        "hfsr": 0,
+        "runMode": "Flash program/verify/readback; reset/run; halt and two matching result reads",
+        "logs": {
+          "core-registers.log": "ab5294c68438d8f244e0d0878722c68ac03cdf7c9eeade3247bbef872212212b",
+          "faults-1.log": "035af4c91ebaf139cd8cc766da688eaa2a2abe844c906e0be3e0f8009beb59ca",
+          "faults-2.log": "a7ed58416d7486d3a7e4396e1d7e4958c3eb8d16d3975d485daa9f09aa3602b0",
+          "identity.log": "8acee652d49db927fa19b1f5ecb484f7d24e121277642f73575dc5c9fda1161e",
+          "program-readback-1.log": "bdaf78393f1cfefe795e17630b849b9d124e779a887dac8dd594e54f3d94b649",
+          "program-readback-2.log": "c121f6a74abb2b8ba86596213df3097bb88839d7bbd9f5227db651f0fdb7182e",
+          "program.log": "5434f17ecf67265f17a5e06e8aa645a9bd34c3014055ba91d832ea0701670f54",
+          "results-1.log": "cafda4a2892c5a5f3c3ff773dcec3f9df1402ad20a52aa3efce85739487a9b91",
+          "results-2.log": "550963761e9844604f1ac809689ce4b1e3897bf3b9b76ca902d15821f58d81ce",
+          "start.log": "540673dd84a1fc9369095202cbb9b61767432b43b6e5f79bb0069e4c96827e68"
+        }
+      },
+      "actual": [
+        0,
+        826366246,
+        655894552
+      ],
+      "completionMarker": 1611464817
+    },
+    {
+      "probe": "StackProbe32Args",
+      "profile": "debug",
+      "imageSha256": "877e8e491030d72c3afa4135119c4efd592fa789688a87f37def26da337a39ae",
+      "hardwareTested": true,
+      "expected": [
+        0,
+        826366246,
+        655894552
+      ],
+      "hardware": {
+        "probeSerial": "37FF71064E573436A69C1B43",
+        "identity": {
+          "deviceIdRegister": 91171,
+          "flashKiB": 256,
+          "package": "not determined"
+        },
+        "hardwareTested": true,
+        "flashWritten": true,
+        "imageSha256": "877e8e491030d72c3afa4135119c4efd592fa789688a87f37def26da337a39ae",
+        "imageBytes": 5937,
+        "loadAddress": 134217728,
+        "programReadbackSha256": "877e8e491030d72c3afa4135119c4efd592fa789688a87f37def26da337a39ae",
+        "resultSha256": "2d57cbfd97f2b3ceece999001555dc2439423193f9cb28019b13c404e8aa06e4",
+        "readbackAttempts": {
+          "program": [
+            {
+              "file": "program-readback-1.bin",
+              "sha256": "877e8e491030d72c3afa4135119c4efd592fa789688a87f37def26da337a39ae",
+              "bytes": 5937,
+              "matchesExpected": true
+            },
+            {
+              "file": "program-readback-2.bin",
+              "sha256": "877e8e491030d72c3afa4135119c4efd592fa789688a87f37def26da337a39ae",
+              "bytes": 5937,
+              "matchesExpected": true
+            }
+          ],
+          "results": [
+            {
+              "file": "results-1.bin",
+              "sha256": "2d57cbfd97f2b3ceece999001555dc2439423193f9cb28019b13c404e8aa06e4",
+              "bytes": 16,
+              "matchesExpected": null
+            },
+            {
+              "file": "results-2.bin",
+              "sha256": "2d57cbfd97f2b3ceece999001555dc2439423193f9cb28019b13c404e8aa06e4",
+              "bytes": 16,
+              "matchesExpected": null
+            }
+          ],
+          "faults": [
+            {
+              "file": "faults-1.bin",
+              "sha256": "d3556b505912c8c884e2dd6a8b9f639893014b990d2e8580a3aa5c47fce3435c",
+              "bytes": 24,
+              "matchesExpected": null
+            },
+            {
+              "file": "faults-2.bin",
+              "sha256": "d3556b505912c8c884e2dd6a8b9f639893014b990d2e8580a3aa5c47fce3435c",
+              "bytes": 24,
+              "matchesExpected": null
+            }
+          ]
+        },
+        "resultReadbackRepeated": true,
+        "completionPoisonedBeforeReset": true,
+        "cubeProgrammerSha256": "269db404ed3f2cdd7cfcccc257ab0a907f2364c3d44e39edab6b007cb5f668ed",
+        "cfsr": 0,
+        "hfsr": 0,
+        "runMode": "Flash program/verify/readback; reset/run; halt and two matching result reads",
+        "logs": {
+          "core-registers.log": "b0b6cb1d15978a8489b200999bcdaeacf59bd46b6c587c41069555adc35beb1c",
+          "faults-1.log": "ef26744a502ce3ac1de017e1b44df5b4ac9e78d8da1ffb807ecabb258c9c2256",
+          "faults-2.log": "d8fa51b5bc31f0b53f06f484ce470878ec73c5b457a2f8aef8b7b937366c830c",
+          "identity.log": "8acee652d49db927fa19b1f5ecb484f7d24e121277642f73575dc5c9fda1161e",
+          "program-readback-1.log": "5f4ce2e5527c8125e142f8b0fc5064eb63bedb87ad3de3556e59622a196c203c",
+          "program-readback-2.log": "173fede44c79c44d7c4377d8efebab4dc9fecfd341283b19b6daeb0f4a70fbb7",
+          "program.log": "dcab9320888e722af8373c20ae4d0ec444c78afa0ad98b89b92be0f0844e9095",
+          "results-1.log": "1f4336c1226cd93be5a335f460513c99c847839564c11c0696c9e2816d7a00f6",
+          "results-2.log": "0b589e800489963c922f66a3b3d8f7dc2ff9f23d33544a737cc682fe18dc6a74",
+          "start.log": "c214af76525c225e650ea11bebc7d556e804b4807c68692281bef901eb103dbd"
+        }
+      },
+      "actual": [
+        0,
+        826366246,
+        655894552
+      ],
+      "completionMarker": 1611464817
+    },
+    {
+      "probe": "StackProbe32Args",
+      "profile": "release",
+      "imageSha256": "16464997f280acc282483d971cb9d33315e2761195773f06c31a0e2220342a95",
+      "hardwareTested": true,
+      "expected": [
+        0,
+        826366246,
+        655894552
+      ],
+      "hardware": {
+        "probeSerial": "37FF71064E573436A69C1B43",
+        "identity": {
+          "deviceIdRegister": 91171,
+          "flashKiB": 256,
+          "package": "not determined"
+        },
+        "hardwareTested": true,
+        "flashWritten": true,
+        "imageSha256": "16464997f280acc282483d971cb9d33315e2761195773f06c31a0e2220342a95",
+        "imageBytes": 5749,
+        "loadAddress": 134217728,
+        "programReadbackSha256": "16464997f280acc282483d971cb9d33315e2761195773f06c31a0e2220342a95",
+        "resultSha256": "2d57cbfd97f2b3ceece999001555dc2439423193f9cb28019b13c404e8aa06e4",
+        "readbackAttempts": {
+          "program": [
+            {
+              "file": "program-readback-1.bin",
+              "sha256": "16464997f280acc282483d971cb9d33315e2761195773f06c31a0e2220342a95",
+              "bytes": 5749,
+              "matchesExpected": true
+            },
+            {
+              "file": "program-readback-2.bin",
+              "sha256": "16464997f280acc282483d971cb9d33315e2761195773f06c31a0e2220342a95",
+              "bytes": 5749,
+              "matchesExpected": true
+            }
+          ],
+          "results": [
+            {
+              "file": "results-1.bin",
+              "sha256": "2d57cbfd97f2b3ceece999001555dc2439423193f9cb28019b13c404e8aa06e4",
+              "bytes": 16,
+              "matchesExpected": null
+            },
+            {
+              "file": "results-2.bin",
+              "sha256": "2d57cbfd97f2b3ceece999001555dc2439423193f9cb28019b13c404e8aa06e4",
+              "bytes": 16,
+              "matchesExpected": null
+            }
+          ],
+          "faults": [
+            {
+              "file": "faults-1.bin",
+              "sha256": "18d4478273a5cef06197b4093399e7039ab1de3ff97f52858d788de075553b00",
+              "bytes": 24,
+              "matchesExpected": null
+            },
+            {
+              "file": "faults-2.bin",
+              "sha256": "18d4478273a5cef06197b4093399e7039ab1de3ff97f52858d788de075553b00",
+              "bytes": 24,
+              "matchesExpected": null
+            }
+          ]
+        },
+        "resultReadbackRepeated": true,
+        "completionPoisonedBeforeReset": true,
+        "cubeProgrammerSha256": "269db404ed3f2cdd7cfcccc257ab0a907f2364c3d44e39edab6b007cb5f668ed",
+        "cfsr": 0,
+        "hfsr": 0,
+        "runMode": "Flash program/verify/readback; reset/run; halt and two matching result reads",
+        "logs": {
+          "core-registers.log": "66d8bc1c06f6cc0ea853a7311f855f7028571b4160a110712102477a92d692ff",
+          "faults-1.log": "9fe60ba15d4b09d718f3d5fe935e9c4bca003fa18234b09dec704b130ea01a06",
+          "faults-2.log": "1e416d776b5e9f6535f3a609723db93ebbd9cd79aa71ff50f13fbacf61542206",
+          "identity.log": "8acee652d49db927fa19b1f5ecb484f7d24e121277642f73575dc5c9fda1161e",
+          "program-readback-1.log": "1b673d767e095fc9092fba0b02b1ce5bd501b2c595197b1c4290ffbc2ae99a61",
+          "program-readback-2.log": "5c6b97125b6573220516275bce4a8bf818881d9049139e717197947cb8c66184",
+          "program.log": "7917d6c7f81af670b6ea3633b2f259406f12c158c22cc847b5deeff6d82bb78a",
+          "results-1.log": "b20c55c801a177262dc8fd6b4d5be5112c060fe92d3ce1ecfeec7ff647a0d1c3",
+          "results-2.log": "dca6fa5f66a6e3714635294955a01d8316963aa24d9035b696506c0c27836406",
+          "start.log": "540673dd84a1fc9369095202cbb9b61767432b43b6e5f79bb0069e4c96827e68"
+        }
+      },
+      "actual": [
+        0,
+        826366246,
+        655894552
+      ],
+      "completionMarker": 1611464817
+    },
+    {
+      "probe": "StackProbe64Plain",
+      "profile": "debug",
+      "imageSha256": "54cea7fb3bb276629b4d5006ee62738d87f5709a78edfd94e8279f902444e603",
+      "hardwareTested": true,
+      "expected": [
+        0,
+        826366246,
+        655894552
+      ],
+      "hardware": {
+        "probeSerial": "37FF71064E573436A69C1B43",
+        "identity": {
+          "deviceIdRegister": 91171,
+          "flashKiB": 256,
+          "package": "not determined"
+        },
+        "hardwareTested": true,
+        "flashWritten": true,
+        "imageSha256": "54cea7fb3bb276629b4d5006ee62738d87f5709a78edfd94e8279f902444e603",
+        "imageBytes": 9841,
+        "loadAddress": 134217728,
+        "programReadbackSha256": "54cea7fb3bb276629b4d5006ee62738d87f5709a78edfd94e8279f902444e603",
+        "resultSha256": "2d57cbfd97f2b3ceece999001555dc2439423193f9cb28019b13c404e8aa06e4",
+        "readbackAttempts": {
+          "program": [
+            {
+              "file": "program-readback-1.bin",
+              "sha256": "54cea7fb3bb276629b4d5006ee62738d87f5709a78edfd94e8279f902444e603",
+              "bytes": 9841,
+              "matchesExpected": true
+            },
+            {
+              "file": "program-readback-2.bin",
+              "sha256": "54cea7fb3bb276629b4d5006ee62738d87f5709a78edfd94e8279f902444e603",
+              "bytes": 9841,
+              "matchesExpected": true
+            }
+          ],
+          "results": [
+            {
+              "file": "results-1.bin",
+              "sha256": "2d57cbfd97f2b3ceece999001555dc2439423193f9cb28019b13c404e8aa06e4",
+              "bytes": 16,
+              "matchesExpected": null
+            },
+            {
+              "file": "results-2.bin",
+              "sha256": "2d57cbfd97f2b3ceece999001555dc2439423193f9cb28019b13c404e8aa06e4",
+              "bytes": 16,
+              "matchesExpected": null
+            }
+          ],
+          "faults": [
+            {
+              "file": "faults-1.bin",
+              "sha256": "d3556b505912c8c884e2dd6a8b9f639893014b990d2e8580a3aa5c47fce3435c",
+              "bytes": 24,
+              "matchesExpected": null
+            },
+            {
+              "file": "faults-2.bin",
+              "sha256": "d3556b505912c8c884e2dd6a8b9f639893014b990d2e8580a3aa5c47fce3435c",
+              "bytes": 24,
+              "matchesExpected": null
+            }
+          ]
+        },
+        "resultReadbackRepeated": true,
+        "completionPoisonedBeforeReset": true,
+        "cubeProgrammerSha256": "269db404ed3f2cdd7cfcccc257ab0a907f2364c3d44e39edab6b007cb5f668ed",
+        "cfsr": 0,
+        "hfsr": 0,
+        "runMode": "Flash program/verify/readback; reset/run; halt and two matching result reads",
+        "logs": {
+          "core-registers.log": "7dfff0e63f0e0b3f2236b13662cebb32679a0e35d3effbbf94582ca7c954f680",
+          "faults-1.log": "ab235c55df225bf06453ccd21c31b149290a83d30c639a20505bd4750a7d570a",
+          "faults-2.log": "3c94b38f80f292a3b94dfab205d2662bfc98394f4c4f744598e9e13e5a15bab3",
+          "identity.log": "8acee652d49db927fa19b1f5ecb484f7d24e121277642f73575dc5c9fda1161e",
+          "program-readback-1.log": "358b879c8947f5a0eac653055bcf84582fa17d036d75de9916809de519f8bde5",
+          "program-readback-2.log": "6428b5015b3b4dde1def74ac2db62ed7c9671a5af591f7d85c958f9eda333a66",
+          "program.log": "3abdb4f4225f8ba4c8d43d64473f088ac9b77d4f9d72d5e4a14073db3b7bfd69",
+          "results-1.log": "58129950d7c7dca9733af5dd693164e07cc5e1cbc5357290ca5d804aba7b2c02",
+          "results-2.log": "27ca253be871ff6bb0c61aa589bf367da521fae4a26105c221bc765997705ec0",
+          "start.log": "c214af76525c225e650ea11bebc7d556e804b4807c68692281bef901eb103dbd"
+        }
+      },
+      "actual": [
+        0,
+        826366246,
+        655894552
+      ],
+      "completionMarker": 1611464817
+    },
+    {
+      "probe": "StackProbe64Plain",
+      "profile": "release",
+      "imageSha256": "e30f828053262e90e4da22a98a7956df56fbe14c5a20a9667df99df4cfc7d6ca",
+      "hardwareTested": true,
+      "expected": [
+        0,
+        826366246,
+        655894552
+      ],
+      "hardware": {
+        "probeSerial": "37FF71064E573436A69C1B43",
+        "identity": {
+          "deviceIdRegister": 91171,
+          "flashKiB": 256,
+          "package": "not determined"
+        },
+        "hardwareTested": true,
+        "flashWritten": true,
+        "imageSha256": "e30f828053262e90e4da22a98a7956df56fbe14c5a20a9667df99df4cfc7d6ca",
+        "imageBytes": 10017,
+        "loadAddress": 134217728,
+        "programReadbackSha256": "e30f828053262e90e4da22a98a7956df56fbe14c5a20a9667df99df4cfc7d6ca",
+        "resultSha256": "2d57cbfd97f2b3ceece999001555dc2439423193f9cb28019b13c404e8aa06e4",
+        "readbackAttempts": {
+          "program": [
+            {
+              "file": "program-readback-1.bin",
+              "sha256": "e30f828053262e90e4da22a98a7956df56fbe14c5a20a9667df99df4cfc7d6ca",
+              "bytes": 10017,
+              "matchesExpected": true
+            },
+            {
+              "file": "program-readback-2.bin",
+              "sha256": "e30f828053262e90e4da22a98a7956df56fbe14c5a20a9667df99df4cfc7d6ca",
+              "bytes": 10017,
+              "matchesExpected": true
+            }
+          ],
+          "results": [
+            {
+              "file": "results-1.bin",
+              "sha256": "2d57cbfd97f2b3ceece999001555dc2439423193f9cb28019b13c404e8aa06e4",
+              "bytes": 16,
+              "matchesExpected": null
+            },
+            {
+              "file": "results-2.bin",
+              "sha256": "2d57cbfd97f2b3ceece999001555dc2439423193f9cb28019b13c404e8aa06e4",
+              "bytes": 16,
+              "matchesExpected": null
+            }
+          ],
+          "faults": [
+            {
+              "file": "faults-1.bin",
+              "sha256": "18d4478273a5cef06197b4093399e7039ab1de3ff97f52858d788de075553b00",
+              "bytes": 24,
+              "matchesExpected": null
+            },
+            {
+              "file": "faults-2.bin",
+              "sha256": "18d4478273a5cef06197b4093399e7039ab1de3ff97f52858d788de075553b00",
+              "bytes": 24,
+              "matchesExpected": null
+            }
+          ]
+        },
+        "resultReadbackRepeated": true,
+        "completionPoisonedBeforeReset": true,
+        "cubeProgrammerSha256": "269db404ed3f2cdd7cfcccc257ab0a907f2364c3d44e39edab6b007cb5f668ed",
+        "cfsr": 0,
+        "hfsr": 0,
+        "runMode": "Flash program/verify/readback; reset/run; halt and two matching result reads",
+        "logs": {
+          "core-registers.log": "d2cf0e13d3c146fb2f0136848db1cf15fd5d405cca6093901f138a1794e8044f",
+          "faults-1.log": "0f6ae3a3a8df244a59c743ea2cf1a6bc7938703a1633fb1490263d9d5e547bf5",
+          "faults-2.log": "67f59a54a985ff05fcf65de3863c61bff8ff6f626c5d628c9cec696b16fe9093",
+          "identity.log": "8acee652d49db927fa19b1f5ecb484f7d24e121277642f73575dc5c9fda1161e",
+          "program-readback-1.log": "9cfd735972f8998ee126069876beb02ddd3c168808e457f59362fdfcc07eae3c",
+          "program-readback-2.log": "25b72e7bf4565fed2adace389ad020d30bb3063940e2aef466a36f21a505e3e2",
+          "program.log": "ac4fe54c2c8f7a056f671f9e1f65e34e2d6096f689afe1274320f4d5f726a162",
+          "results-1.log": "84c160466afd0aa962eabdfe85d736836e832e6a44e8b211633e9a51aaccc6b6",
+          "results-2.log": "20a5e184e308ca6a31eb4cc1072c7db81b4b0d56a4b85fcecc45127875ce2d16",
+          "start.log": "540673dd84a1fc9369095202cbb9b61767432b43b6e5f79bb0069e4c96827e68"
+        }
+      },
+      "actual": [
+        0,
+        826366246,
+        655894552
+      ],
+      "completionMarker": 1611464817
+    },
+    {
+      "probe": "StackProbe64Args",
+      "profile": "debug",
+      "imageSha256": "561889701eaa5ce090a659dadac36aefc20d9b8a7a018f1187fd8e3de4452182",
+      "hardwareTested": true,
+      "expected": [
+        0,
+        826366246,
+        655894552
+      ],
+      "hardware": {
+        "probeSerial": "37FF71064E573436A69C1B43",
+        "identity": {
+          "deviceIdRegister": 91171,
+          "flashKiB": 256,
+          "package": "not determined"
+        },
+        "hardwareTested": true,
+        "flashWritten": true,
+        "imageSha256": "561889701eaa5ce090a659dadac36aefc20d9b8a7a018f1187fd8e3de4452182",
+        "imageBytes": 10081,
+        "loadAddress": 134217728,
+        "programReadbackSha256": "561889701eaa5ce090a659dadac36aefc20d9b8a7a018f1187fd8e3de4452182",
+        "resultSha256": "2d57cbfd97f2b3ceece999001555dc2439423193f9cb28019b13c404e8aa06e4",
+        "readbackAttempts": {
+          "program": [
+            {
+              "file": "program-readback-1.bin",
+              "sha256": "561889701eaa5ce090a659dadac36aefc20d9b8a7a018f1187fd8e3de4452182",
+              "bytes": 10081,
+              "matchesExpected": true
+            },
+            {
+              "file": "program-readback-2.bin",
+              "sha256": "561889701eaa5ce090a659dadac36aefc20d9b8a7a018f1187fd8e3de4452182",
+              "bytes": 10081,
+              "matchesExpected": true
+            }
+          ],
+          "results": [
+            {
+              "file": "results-1.bin",
+              "sha256": "2d57cbfd97f2b3ceece999001555dc2439423193f9cb28019b13c404e8aa06e4",
+              "bytes": 16,
+              "matchesExpected": null
+            },
+            {
+              "file": "results-2.bin",
+              "sha256": "2d57cbfd97f2b3ceece999001555dc2439423193f9cb28019b13c404e8aa06e4",
+              "bytes": 16,
+              "matchesExpected": null
+            }
+          ],
+          "faults": [
+            {
+              "file": "faults-1.bin",
+              "sha256": "d3556b505912c8c884e2dd6a8b9f639893014b990d2e8580a3aa5c47fce3435c",
+              "bytes": 24,
+              "matchesExpected": null
+            },
+            {
+              "file": "faults-2.bin",
+              "sha256": "d3556b505912c8c884e2dd6a8b9f639893014b990d2e8580a3aa5c47fce3435c",
+              "bytes": 24,
+              "matchesExpected": null
+            }
+          ]
+        },
+        "resultReadbackRepeated": true,
+        "completionPoisonedBeforeReset": true,
+        "cubeProgrammerSha256": "269db404ed3f2cdd7cfcccc257ab0a907f2364c3d44e39edab6b007cb5f668ed",
+        "cfsr": 0,
+        "hfsr": 0,
+        "runMode": "Flash program/verify/readback; reset/run; halt and two matching result reads",
+        "logs": {
+          "core-registers.log": "67727224e8e1997d010f4a77ccd53e6d8cf99677eddba267ba14f47ec8164e7a",
+          "faults-1.log": "cad301b0a166a6bb8f2f41479d42b9f70c6184048c7868b8324e91d3efb6233c",
+          "faults-2.log": "597e037e13da527a7d630dfb5ac35ddd27a7ec17ca5e26eaeb913a8e212cec5f",
+          "identity.log": "8acee652d49db927fa19b1f5ecb484f7d24e121277642f73575dc5c9fda1161e",
+          "program-readback-1.log": "30cc33852943dfbf014a5302618f6730a1ce85e73cb1e45425d075de03c05efa",
+          "program-readback-2.log": "88db1c6493f79e4204f43d007eb74fcbca91ecc7a93f37e5ae885b763622d248",
+          "program.log": "621a17ed3636d32a18e81b4ea0c132109924cacdd0da38c40f445631260e7ac3",
+          "results-1.log": "678c4692128c6a12cc1eb1d0141b8fc4e0c0793a43992ce2f8483afb5398a5e0",
+          "results-2.log": "c9b6cea64aa1c12a9740422671a83a54c8aea4396e5ad6a082da27e7b3e7f086",
+          "start.log": "c214af76525c225e650ea11bebc7d556e804b4807c68692281bef901eb103dbd"
+        }
+      },
+      "actual": [
+        0,
+        826366246,
+        655894552
+      ],
+      "completionMarker": 1611464817
+    },
+    {
+      "probe": "StackProbe64Args",
+      "profile": "release",
+      "imageSha256": "b1e3965119d1587e781a790060224fb4f0b2d249edfd508131ea31661cf6db96",
+      "hardwareTested": true,
+      "expected": [
+        0,
+        826366246,
+        655894552
+      ],
+      "hardware": {
+        "probeSerial": "37FF71064E573436A69C1B43",
+        "identity": {
+          "deviceIdRegister": 91171,
+          "flashKiB": 256,
+          "package": "not determined"
+        },
+        "hardwareTested": true,
+        "flashWritten": true,
+        "imageSha256": "b1e3965119d1587e781a790060224fb4f0b2d249edfd508131ea31661cf6db96",
+        "imageBytes": 9973,
+        "loadAddress": 134217728,
+        "programReadbackSha256": "b1e3965119d1587e781a790060224fb4f0b2d249edfd508131ea31661cf6db96",
+        "resultSha256": "2d57cbfd97f2b3ceece999001555dc2439423193f9cb28019b13c404e8aa06e4",
+        "readbackAttempts": {
+          "program": [
+            {
+              "file": "program-readback-1.bin",
+              "sha256": "b1e3965119d1587e781a790060224fb4f0b2d249edfd508131ea31661cf6db96",
+              "bytes": 9973,
+              "matchesExpected": true
+            },
+            {
+              "file": "program-readback-2.bin",
+              "sha256": "b1e3965119d1587e781a790060224fb4f0b2d249edfd508131ea31661cf6db96",
+              "bytes": 9973,
+              "matchesExpected": true
+            }
+          ],
+          "results": [
+            {
+              "file": "results-1.bin",
+              "sha256": "2d57cbfd97f2b3ceece999001555dc2439423193f9cb28019b13c404e8aa06e4",
+              "bytes": 16,
+              "matchesExpected": null
+            },
+            {
+              "file": "results-2.bin",
+              "sha256": "2d57cbfd97f2b3ceece999001555dc2439423193f9cb28019b13c404e8aa06e4",
+              "bytes": 16,
+              "matchesExpected": null
+            }
+          ],
+          "faults": [
+            {
+              "file": "faults-1.bin",
+              "sha256": "18d4478273a5cef06197b4093399e7039ab1de3ff97f52858d788de075553b00",
+              "bytes": 24,
+              "matchesExpected": null
+            },
+            {
+              "file": "faults-2.bin",
+              "sha256": "18d4478273a5cef06197b4093399e7039ab1de3ff97f52858d788de075553b00",
+              "bytes": 24,
+              "matchesExpected": null
+            }
+          ]
+        },
+        "resultReadbackRepeated": true,
+        "completionPoisonedBeforeReset": true,
+        "cubeProgrammerSha256": "269db404ed3f2cdd7cfcccc257ab0a907f2364c3d44e39edab6b007cb5f668ed",
+        "cfsr": 0,
+        "hfsr": 0,
+        "runMode": "Flash program/verify/readback; reset/run; halt and two matching result reads",
+        "logs": {
+          "core-registers.log": "5a5152a0dd2bad205fccaccbf6ac5af675e4120e08ced57f116c151561ef8c32",
+          "faults-1.log": "467f44596095b9ebb4fbff2202da2c9c864d3089e9adfee4a6ba5e718e61539e",
+          "faults-2.log": "9ad09f6ffac565a484726448b4679db2b0824c5d80a5d5ebf176e62a6d2b6b8d",
+          "identity.log": "8acee652d49db927fa19b1f5ecb484f7d24e121277642f73575dc5c9fda1161e",
+          "program-readback-1.log": "4777b5fa0a286c207ffe17038bb193121ab9236853d6710c9b7bd6d585ee06de",
+          "program-readback-2.log": "a91d9744910390b0c34593d90de9b2303bc0a75b1c5288e906a43e5bf77eeb34",
+          "program.log": "6e0b4db6446419a3754cc7c7228f45fda2f516c8beab1151655b37d2a5f35db9",
+          "results-1.log": "c1786af761db5421d98ec7695431cc75e851580b7bf1ad61efd396957726451a",
+          "results-2.log": "ffb269b381912c5ad8eec527c934062f16f1498925d80397da98ee65401c6d51",
+          "start.log": "540673dd84a1fc9369095202cbb9b61767432b43b6e5f79bb0069e4c96827e68"
+        }
+      },
+      "actual": [
+        0,
+        826366246,
+        655894552
+      ],
+      "completionMarker": 1611464817
+    },
+    {
+      "probe": "StackProbe128Plain",
+      "profile": "debug",
+      "imageSha256": "afcc62eedc08edf34e11ba7d45885fef2e6f6baffa76f39d6f1d236347527bf4",
+      "hardwareTested": true,
+      "expected": [
+        0,
+        826366246,
+        655894552
+      ],
+      "hardware": {
+        "probeSerial": "37FF71064E573436A69C1B43",
+        "identity": {
+          "deviceIdRegister": 91171,
+          "flashKiB": 256,
+          "package": "not determined"
+        },
+        "hardwareTested": true,
+        "flashWritten": true,
+        "imageSha256": "afcc62eedc08edf34e11ba7d45885fef2e6f6baffa76f39d6f1d236347527bf4",
+        "imageBytes": 18061,
+        "loadAddress": 134217728,
+        "programReadbackSha256": "afcc62eedc08edf34e11ba7d45885fef2e6f6baffa76f39d6f1d236347527bf4",
+        "resultSha256": "2d57cbfd97f2b3ceece999001555dc2439423193f9cb28019b13c404e8aa06e4",
+        "readbackAttempts": {
+          "program": [
+            {
+              "file": "program-readback-1.bin",
+              "sha256": "afcc62eedc08edf34e11ba7d45885fef2e6f6baffa76f39d6f1d236347527bf4",
+              "bytes": 18061,
+              "matchesExpected": true
+            },
+            {
+              "file": "program-readback-2.bin",
+              "sha256": "afcc62eedc08edf34e11ba7d45885fef2e6f6baffa76f39d6f1d236347527bf4",
+              "bytes": 18061,
+              "matchesExpected": true
+            }
+          ],
+          "results": [
+            {
+              "file": "results-1.bin",
+              "sha256": "2d57cbfd97f2b3ceece999001555dc2439423193f9cb28019b13c404e8aa06e4",
+              "bytes": 16,
+              "matchesExpected": null
+            },
+            {
+              "file": "results-2.bin",
+              "sha256": "2d57cbfd97f2b3ceece999001555dc2439423193f9cb28019b13c404e8aa06e4",
+              "bytes": 16,
+              "matchesExpected": null
+            }
+          ],
+          "faults": [
+            {
+              "file": "faults-1.bin",
+              "sha256": "d3556b505912c8c884e2dd6a8b9f639893014b990d2e8580a3aa5c47fce3435c",
+              "bytes": 24,
+              "matchesExpected": null
+            },
+            {
+              "file": "faults-2.bin",
+              "sha256": "d3556b505912c8c884e2dd6a8b9f639893014b990d2e8580a3aa5c47fce3435c",
+              "bytes": 24,
+              "matchesExpected": null
+            }
+          ]
+        },
+        "resultReadbackRepeated": true,
+        "completionPoisonedBeforeReset": true,
+        "cubeProgrammerSha256": "269db404ed3f2cdd7cfcccc257ab0a907f2364c3d44e39edab6b007cb5f668ed",
+        "cfsr": 0,
+        "hfsr": 0,
+        "runMode": "Flash program/verify/readback; reset/run; halt and two matching result reads",
+        "logs": {
+          "core-registers.log": "6b3181435822873fe233e0c294836681916af7f994060391bad671aea13d633b",
+          "faults-1.log": "530feb9ad027e1aab961bce7bd2f689db8645672e8e574bd5a7fff8112e98bf5",
+          "faults-2.log": "0120c3290101e46151994dff085928f0e60873b198c7eb135e17deea4099f77c",
+          "identity.log": "8acee652d49db927fa19b1f5ecb484f7d24e121277642f73575dc5c9fda1161e",
+          "program-readback-1.log": "18f0e3c36cbeaccac2223283ed1f302ebaefe1dc7c7fd21e1468cdfe3e67f636",
+          "program-readback-2.log": "6ab0ed6aeaaa114f16b803bab0dac6cd2451f92413026f5f718f53dbe7455fbd",
+          "program.log": "f3b8985b2ee52df160696dc885b035343cddeabb06a438d1164483e4a8073a31",
+          "results-1.log": "384cdb1ce60d2ab220ec8a3058ef58a389f29b8b870db5dffd70a7ba2b5a9735",
+          "results-2.log": "c6471c297f1a46925cfd5691b3615ed55318e229f4b9f940f14401a50e558072",
+          "start.log": "c214af76525c225e650ea11bebc7d556e804b4807c68692281bef901eb103dbd"
+        }
+      },
+      "actual": [
+        0,
+        826366246,
+        655894552
+      ],
+      "completionMarker": 1611464817
+    },
+    {
+      "probe": "StackProbe128Plain",
+      "profile": "release",
+      "imageSha256": "6a0f6ce484bdf0bc1ebfafc030745f2a54b96d00cb75196e54b86a72cdb07098",
+      "hardwareTested": true,
+      "expected": [
+        0,
+        826366246,
+        655894552
+      ],
+      "hardware": {
+        "probeSerial": "37FF71064E573436A69C1B43",
+        "identity": {
+          "deviceIdRegister": 91171,
+          "flashKiB": 256,
+          "package": "not determined"
+        },
+        "hardwareTested": true,
+        "flashWritten": true,
+        "imageSha256": "6a0f6ce484bdf0bc1ebfafc030745f2a54b96d00cb75196e54b86a72cdb07098",
+        "imageBytes": 18641,
+        "loadAddress": 134217728,
+        "programReadbackSha256": "6a0f6ce484bdf0bc1ebfafc030745f2a54b96d00cb75196e54b86a72cdb07098",
+        "resultSha256": "2d57cbfd97f2b3ceece999001555dc2439423193f9cb28019b13c404e8aa06e4",
+        "readbackAttempts": {
+          "program": [
+            {
+              "file": "program-readback-1.bin",
+              "sha256": "6a0f6ce484bdf0bc1ebfafc030745f2a54b96d00cb75196e54b86a72cdb07098",
+              "bytes": 18641,
+              "matchesExpected": true
+            },
+            {
+              "file": "program-readback-2.bin",
+              "sha256": "6a0f6ce484bdf0bc1ebfafc030745f2a54b96d00cb75196e54b86a72cdb07098",
+              "bytes": 18641,
+              "matchesExpected": true
+            }
+          ],
+          "results": [
+            {
+              "file": "results-1.bin",
+              "sha256": "2d57cbfd97f2b3ceece999001555dc2439423193f9cb28019b13c404e8aa06e4",
+              "bytes": 16,
+              "matchesExpected": null
+            },
+            {
+              "file": "results-2.bin",
+              "sha256": "2d57cbfd97f2b3ceece999001555dc2439423193f9cb28019b13c404e8aa06e4",
+              "bytes": 16,
+              "matchesExpected": null
+            }
+          ],
+          "faults": [
+            {
+              "file": "faults-1.bin",
+              "sha256": "18d4478273a5cef06197b4093399e7039ab1de3ff97f52858d788de075553b00",
+              "bytes": 24,
+              "matchesExpected": null
+            },
+            {
+              "file": "faults-2.bin",
+              "sha256": "18d4478273a5cef06197b4093399e7039ab1de3ff97f52858d788de075553b00",
+              "bytes": 24,
+              "matchesExpected": null
+            }
+          ]
+        },
+        "resultReadbackRepeated": true,
+        "completionPoisonedBeforeReset": true,
+        "cubeProgrammerSha256": "269db404ed3f2cdd7cfcccc257ab0a907f2364c3d44e39edab6b007cb5f668ed",
+        "cfsr": 0,
+        "hfsr": 0,
+        "runMode": "Flash program/verify/readback; reset/run; halt and two matching result reads",
+        "logs": {
+          "core-registers.log": "278100a9b81a2199ae01a0e48acd6e34f016ab2eccdc7b85351043d4c5d4d11d",
+          "faults-1.log": "40102c3e3e8c918cf36ca3c5a1becf3fb68558203006959822deb27549421751",
+          "faults-2.log": "b5707151575c2488f2f6babbb58b5b8b810bd0dd7ceb7db30635982d6155d663",
+          "identity.log": "8acee652d49db927fa19b1f5ecb484f7d24e121277642f73575dc5c9fda1161e",
+          "program-readback-1.log": "7e2d538647f170bd12b14242490c3932d38302113abeb1fd10cd03a8f107c2c8",
+          "program-readback-2.log": "0e7912f99d1a685857295883a972693d7e334c2a8285a9a352998281e93a85b4",
+          "program.log": "924ee8525264a23386b0a356680fa82b07882424d0ae9de4bf6c0cb574b77688",
+          "results-1.log": "2ea21e3c0ab086b61b341ee60806962f457f957af778b2516098cde2800716c6",
+          "results-2.log": "c0ad7acf94d3540ecd6a6b2cbba18b56209b31136b8f7bbbf6d55e193928e8c8",
+          "start.log": "540673dd84a1fc9369095202cbb9b61767432b43b6e5f79bb0069e4c96827e68"
+        }
+      },
+      "actual": [
+        0,
+        826366246,
+        655894552
+      ],
+      "completionMarker": 1611464817
+    },
+    {
+      "probe": "StackProbe128Args",
+      "profile": "debug",
+      "imageSha256": "3f855fbe72373c584523156c8f75e097f5cc660d303e9cac5d10cd8ce662dd9c",
+      "hardwareTested": true,
+      "expected": [
+        0,
+        826366246,
+        655894552
+      ],
+      "hardware": {
+        "probeSerial": "37FF71064E573436A69C1B43",
+        "identity": {
+          "deviceIdRegister": 91171,
+          "flashKiB": 256,
+          "package": "not determined"
+        },
+        "hardwareTested": true,
+        "flashWritten": true,
+        "imageSha256": "3f855fbe72373c584523156c8f75e097f5cc660d303e9cac5d10cd8ce662dd9c",
+        "imageBytes": 18313,
+        "loadAddress": 134217728,
+        "programReadbackSha256": "3f855fbe72373c584523156c8f75e097f5cc660d303e9cac5d10cd8ce662dd9c",
+        "resultSha256": "2d57cbfd97f2b3ceece999001555dc2439423193f9cb28019b13c404e8aa06e4",
+        "readbackAttempts": {
+          "program": [
+            {
+              "file": "program-readback-1.bin",
+              "sha256": "3f855fbe72373c584523156c8f75e097f5cc660d303e9cac5d10cd8ce662dd9c",
+              "bytes": 18313,
+              "matchesExpected": true
+            },
+            {
+              "file": "program-readback-2.bin",
+              "sha256": "3f855fbe72373c584523156c8f75e097f5cc660d303e9cac5d10cd8ce662dd9c",
+              "bytes": 18313,
+              "matchesExpected": true
+            }
+          ],
+          "results": [
+            {
+              "file": "results-1.bin",
+              "sha256": "2d57cbfd97f2b3ceece999001555dc2439423193f9cb28019b13c404e8aa06e4",
+              "bytes": 16,
+              "matchesExpected": null
+            },
+            {
+              "file": "results-2.bin",
+              "sha256": "2d57cbfd97f2b3ceece999001555dc2439423193f9cb28019b13c404e8aa06e4",
+              "bytes": 16,
+              "matchesExpected": null
+            }
+          ],
+          "faults": [
+            {
+              "file": "faults-1.bin",
+              "sha256": "d3556b505912c8c884e2dd6a8b9f639893014b990d2e8580a3aa5c47fce3435c",
+              "bytes": 24,
+              "matchesExpected": null
+            },
+            {
+              "file": "faults-2.bin",
+              "sha256": "d3556b505912c8c884e2dd6a8b9f639893014b990d2e8580a3aa5c47fce3435c",
+              "bytes": 24,
+              "matchesExpected": null
+            }
+          ]
+        },
+        "resultReadbackRepeated": true,
+        "completionPoisonedBeforeReset": true,
+        "cubeProgrammerSha256": "269db404ed3f2cdd7cfcccc257ab0a907f2364c3d44e39edab6b007cb5f668ed",
+        "cfsr": 0,
+        "hfsr": 0,
+        "runMode": "Flash program/verify/readback; reset/run; halt and two matching result reads",
+        "logs": {
+          "core-registers.log": "0fd6ed1b8c58e746f8f539f357d00fc76ace2c14af87d0086715e8c8aa3bc541",
+          "faults-1.log": "eb030252dcb33144029f5aa5ea2e520f4b932ee8d7f29c08fb23fa0cb8a5c243",
+          "faults-2.log": "e5eb91d12f01e115b140e7a8c68e1dd2cc4e5ecbc7a6d0beea104d698c9b660b",
+          "identity.log": "8acee652d49db927fa19b1f5ecb484f7d24e121277642f73575dc5c9fda1161e",
+          "program-readback-1.log": "0d9f9c6359abedba36742b9bbea87e103009f746a56f5c03b453f891c7dc2206",
+          "program-readback-2.log": "6ebc053ba06f31b3413d4f5116861070e14a6bbf418262121c7672723e5b9b54",
+          "program.log": "088594060236fb10ab308140666a84eb766af321ef1c25fb043fc650df990758",
+          "results-1.log": "739cc8979a187536b2a06c5574ef12520b124f988d2775e04117ecb14be88a4a",
+          "results-2.log": "53194532a6d366cb10d5e3e4cd2a0791862163e029e9232cb6636acce3ab6bc8",
+          "start.log": "c214af76525c225e650ea11bebc7d556e804b4807c68692281bef901eb103dbd"
+        }
+      },
+      "actual": [
+        0,
+        826366246,
+        655894552
+      ],
+      "completionMarker": 1611464817
+    },
+    {
+      "probe": "StackProbe128Args",
+      "profile": "release",
+      "imageSha256": "11e4a5be3929efc625e0ab2499214cf1ea9546513e4433abcc978a9f124a81fd",
+      "hardwareTested": true,
+      "expected": [
+        0,
+        826366246,
+        655894552
+      ],
+      "hardware": {
+        "probeSerial": "37FF71064E573436A69C1B43",
+        "identity": {
+          "deviceIdRegister": 91171,
+          "flashKiB": 256,
+          "package": "not determined"
+        },
+        "hardwareTested": true,
+        "flashWritten": true,
+        "imageSha256": "11e4a5be3929efc625e0ab2499214cf1ea9546513e4433abcc978a9f124a81fd",
+        "imageBytes": 18337,
+        "loadAddress": 134217728,
+        "programReadbackSha256": "11e4a5be3929efc625e0ab2499214cf1ea9546513e4433abcc978a9f124a81fd",
+        "resultSha256": "2d57cbfd97f2b3ceece999001555dc2439423193f9cb28019b13c404e8aa06e4",
+        "readbackAttempts": {
+          "program": [
+            {
+              "file": "program-readback-1.bin",
+              "sha256": "11e4a5be3929efc625e0ab2499214cf1ea9546513e4433abcc978a9f124a81fd",
+              "bytes": 18337,
+              "matchesExpected": true
+            },
+            {
+              "file": "program-readback-2.bin",
+              "sha256": "11e4a5be3929efc625e0ab2499214cf1ea9546513e4433abcc978a9f124a81fd",
+              "bytes": 18337,
+              "matchesExpected": true
+            }
+          ],
+          "results": [
+            {
+              "file": "results-1.bin",
+              "sha256": "2d57cbfd97f2b3ceece999001555dc2439423193f9cb28019b13c404e8aa06e4",
+              "bytes": 16,
+              "matchesExpected": null
+            },
+            {
+              "file": "results-2.bin",
+              "sha256": "2d57cbfd97f2b3ceece999001555dc2439423193f9cb28019b13c404e8aa06e4",
+              "bytes": 16,
+              "matchesExpected": null
+            }
+          ],
+          "faults": [
+            {
+              "file": "faults-1.bin",
+              "sha256": "18d4478273a5cef06197b4093399e7039ab1de3ff97f52858d788de075553b00",
+              "bytes": 24,
+              "matchesExpected": null
+            },
+            {
+              "file": "faults-2.bin",
+              "sha256": "18d4478273a5cef06197b4093399e7039ab1de3ff97f52858d788de075553b00",
+              "bytes": 24,
+              "matchesExpected": null
+            }
+          ]
+        },
+        "resultReadbackRepeated": true,
+        "completionPoisonedBeforeReset": true,
+        "cubeProgrammerSha256": "269db404ed3f2cdd7cfcccc257ab0a907f2364c3d44e39edab6b007cb5f668ed",
+        "cfsr": 0,
+        "hfsr": 0,
+        "runMode": "Flash program/verify/readback; reset/run; halt and two matching result reads",
+        "logs": {
+          "core-registers.log": "d728b57c58fe69426d73f0de9d6d912877a78c63ce1a005200bea43c83dedda9",
+          "faults-1.log": "a17edda0b5b66a3b447dbaccaec90b0ac314fcd0ef4919ca366a341ce0b0cb14",
+          "faults-2.log": "12447560ac4be54ab677703bfb796c66dc482228515aabd68e26d98db90e7c15",
+          "identity.log": "8acee652d49db927fa19b1f5ecb484f7d24e121277642f73575dc5c9fda1161e",
+          "program-readback-1.log": "8a5f5859bb66b460280da1098e94fcafc37848b2baf8d65d7eeab17da379fd51",
+          "program-readback-2.log": "19eb5b75bdcf40c4e05126b256a0e54fd9fd36d064cf137ba8877ac9540d7d38",
+          "program.log": "934ab60c184fef44b223ebe2ce30df0461ced3388c5c0d338361e7c19017a25a",
+          "results-1.log": "a0761215ff3eb9199ac05d0a1bf1ebfefe1d3ad13ac0823daca4118c07b805cb",
+          "results-2.log": "c4fc4a6b72571a8a716b60cb49fa602433bf742314ff47a44b1bf6ba0c656050",
+          "start.log": "540673dd84a1fc9369095202cbb9b61767432b43b6e5f79bb0069e4c96827e68"
+        }
+      },
+      "actual": [
+        0,
+        826366246,
+        655894552
+      ],
+      "completionMarker": 1611464817
+    },
+    {
+      "probe": "ThumbStackABIProbe",
+      "profile": "debug",
+      "imageSha256": "b3139b4eb9d313f6c8e2a96a6d2793df71e0cfdc726f1eab7415de3a17db2a04",
+      "hardwareTested": true,
+      "expected": [
+        0,
+        826366246,
+        655894552
+      ],
+      "hardware": {
+        "probeSerial": "37FF71064E573436A69C1B43",
+        "identity": {
+          "deviceIdRegister": 91171,
+          "flashKiB": 256,
+          "package": "not determined"
+        },
+        "hardwareTested": true,
+        "flashWritten": true,
+        "imageSha256": "b3139b4eb9d313f6c8e2a96a6d2793df71e0cfdc726f1eab7415de3a17db2a04",
+        "imageBytes": 2813,
+        "loadAddress": 134217728,
+        "programReadbackSha256": "b3139b4eb9d313f6c8e2a96a6d2793df71e0cfdc726f1eab7415de3a17db2a04",
+        "resultSha256": "2d57cbfd97f2b3ceece999001555dc2439423193f9cb28019b13c404e8aa06e4",
+        "readbackAttempts": {
+          "program": [
+            {
+              "file": "program-readback-1.bin",
+              "sha256": "b3139b4eb9d313f6c8e2a96a6d2793df71e0cfdc726f1eab7415de3a17db2a04",
+              "bytes": 2813,
+              "matchesExpected": true
+            },
+            {
+              "file": "program-readback-2.bin",
+              "sha256": "b3139b4eb9d313f6c8e2a96a6d2793df71e0cfdc726f1eab7415de3a17db2a04",
+              "bytes": 2813,
+              "matchesExpected": true
+            }
+          ],
+          "results": [
+            {
+              "file": "results-1.bin",
+              "sha256": "2d57cbfd97f2b3ceece999001555dc2439423193f9cb28019b13c404e8aa06e4",
+              "bytes": 16,
+              "matchesExpected": null
+            },
+            {
+              "file": "results-2.bin",
+              "sha256": "2d57cbfd97f2b3ceece999001555dc2439423193f9cb28019b13c404e8aa06e4",
+              "bytes": 16,
+              "matchesExpected": null
+            }
+          ],
+          "faults": [
+            {
+              "file": "faults-1.bin",
+              "sha256": "a551fcc0dce02336e8f9ef38f04d6c6b59c009179f7159925239e3e45de04982",
+              "bytes": 24,
+              "matchesExpected": null
+            },
+            {
+              "file": "faults-2.bin",
+              "sha256": "a551fcc0dce02336e8f9ef38f04d6c6b59c009179f7159925239e3e45de04982",
+              "bytes": 24,
+              "matchesExpected": null
+            }
+          ]
+        },
+        "resultReadbackRepeated": true,
+        "completionPoisonedBeforeReset": true,
+        "cubeProgrammerSha256": "269db404ed3f2cdd7cfcccc257ab0a907f2364c3d44e39edab6b007cb5f668ed",
+        "cfsr": 0,
+        "hfsr": 0,
+        "runMode": "Flash program/verify/readback; reset/run; halt and two matching result reads",
+        "logs": {
+          "core-registers.log": "f8eb4e21869f7cfb79fbae982f0ce7e7e836174856d54382a60c8397e16102e3",
+          "faults-1.log": "3309a41a342a92f6806e86a5cf6685f7f6f9106758b1b749082bb06750055345",
+          "faults-2.log": "f9ab1188bf4783fbd87a7d4d88fe7c5799af9e991b9d1264e1673acd92a14667",
+          "identity.log": "8acee652d49db927fa19b1f5ecb484f7d24e121277642f73575dc5c9fda1161e",
+          "program-readback-1.log": "8b7da772b45bcc1217779f97e9521a50cf0f70e015d0031fbf0b755514db2a9b",
+          "program-readback-2.log": "053d8e025bdae0a23f158cb4dba083ddb4400c502c4063e9025f69bf17d5986a",
+          "program.log": "3321a5318c690f63ce5eb36f273255bca1d1938ee27e842982c31363f8d7e089",
+          "results-1.log": "77fab36a8cd986a9ccacdbacfb665d066c565ae893703e0f3e0277f04d4f9cd8",
+          "results-2.log": "84d4552b8d69061874a638486319605c51dcf4399a86a2180b48b7331b1fb135",
+          "start.log": "b0c570448c7b088be3a833b946f53f44be0ced7ae45901754996e143025dbb38"
+        }
+      },
+      "actual": [
+        0,
+        826366246,
+        655894552
+      ],
+      "completionMarker": 1611464817
+    },
+    {
+      "probe": "ThumbStackABIProbe",
+      "profile": "release",
+      "imageSha256": "c909f6c748c2dbfd614f6b45001e7ab144b1bba5573230e5f2c46162b2d10e4a",
+      "hardwareTested": true,
+      "expected": [
+        0,
+        826366246,
+        655894552
+      ],
+      "hardware": {
+        "probeSerial": "37FF71064E573436A69C1B43",
+        "identity": {
+          "deviceIdRegister": 91171,
+          "flashKiB": 256,
+          "package": "not determined"
+        },
+        "hardwareTested": true,
+        "flashWritten": true,
+        "imageSha256": "c909f6c748c2dbfd614f6b45001e7ab144b1bba5573230e5f2c46162b2d10e4a",
+        "imageBytes": 2105,
+        "loadAddress": 134217728,
+        "programReadbackSha256": "c909f6c748c2dbfd614f6b45001e7ab144b1bba5573230e5f2c46162b2d10e4a",
+        "resultSha256": "2d57cbfd97f2b3ceece999001555dc2439423193f9cb28019b13c404e8aa06e4",
+        "readbackAttempts": {
+          "program": [
+            {
+              "file": "program-readback-1.bin",
+              "sha256": "c909f6c748c2dbfd614f6b45001e7ab144b1bba5573230e5f2c46162b2d10e4a",
+              "bytes": 2105,
+              "matchesExpected": true
+            },
+            {
+              "file": "program-readback-2.bin",
+              "sha256": "c909f6c748c2dbfd614f6b45001e7ab144b1bba5573230e5f2c46162b2d10e4a",
+              "bytes": 2105,
+              "matchesExpected": true
+            }
+          ],
+          "results": [
+            {
+              "file": "results-1.bin",
+              "sha256": "2d57cbfd97f2b3ceece999001555dc2439423193f9cb28019b13c404e8aa06e4",
+              "bytes": 16,
+              "matchesExpected": null
+            },
+            {
+              "file": "results-2.bin",
+              "sha256": "2d57cbfd97f2b3ceece999001555dc2439423193f9cb28019b13c404e8aa06e4",
+              "bytes": 16,
+              "matchesExpected": null
+            }
+          ],
+          "faults": [
+            {
+              "file": "faults-1.bin",
+              "sha256": "7226e2a75405b787250f18cff7f4ff3d264d8a2d27cad25b93ed4970897657dd",
+              "bytes": 24,
+              "matchesExpected": null
+            },
+            {
+              "file": "faults-2.bin",
+              "sha256": "7226e2a75405b787250f18cff7f4ff3d264d8a2d27cad25b93ed4970897657dd",
+              "bytes": 24,
+              "matchesExpected": null
+            }
+          ]
+        },
+        "resultReadbackRepeated": true,
+        "completionPoisonedBeforeReset": true,
+        "cubeProgrammerSha256": "269db404ed3f2cdd7cfcccc257ab0a907f2364c3d44e39edab6b007cb5f668ed",
+        "cfsr": 0,
+        "hfsr": 0,
+        "runMode": "Flash program/verify/readback; reset/run; halt and two matching result reads",
+        "logs": {
+          "core-registers.log": "cf5c792fde3368c096ede00b2c07ca9efda8a0eca09b7cd19f61e02758e7bb11",
+          "faults-1.log": "39607d384a60c1362afd15c5d41124c1282efe7a69c503cbeee5f111d353ed88",
+          "faults-2.log": "3a61077260e93772ac6aa7f1813bf59bce2103ed58ba46252d82f9955990ca11",
+          "identity.log": "8acee652d49db927fa19b1f5ecb484f7d24e121277642f73575dc5c9fda1161e",
+          "program-readback-1.log": "970582768bb519b3dd6246c2313f4db01fea3c1543e3da257793e70866f9557f",
+          "program-readback-2.log": "54b339483194c807a81878318039ae7cf8cb834e90350c049039652fd392f550",
+          "program.log": "f830a0bb31ae15f26e2e5054a659e67171a7a321cb6dd510c0707854c19289cb",
+          "results-1.log": "bceb8eb1d05be43c47c30f3b5927129d47b0b7a22d950fd9538b02ce002a0789",
+          "results-2.log": "880437c1532659e3371731b061e1006aa97723cd002d4c4d11130912ce12c644",
+          "start.log": "b39fdf5f607bef6ef882dca4e38dc45e54f8f03a0f11769afa69817c0955d28c"
+        }
+      },
+      "actual": [
+        0,
+        826366246,
+        655894552
+      ],
+      "completionMarker": 1611464817
+    },
+    {
+      "probe": "ThumbIndexProbe",
+      "profile": "debug",
+      "imageSha256": "e2655e18e990b66848f7d62c928697c527102d9fde75ee6dbff334b4675b5d79",
+      "hardwareTested": true,
+      "expected": [
+        305419896,
+        17,
+        32,
+        99
+      ],
+      "hardware": {
+        "probeSerial": "37FF71064E573436A69C1B43",
+        "identity": {
+          "deviceIdRegister": 91171,
+          "flashKiB": 256,
+          "package": "not determined"
+        },
+        "hardwareTested": true,
+        "flashWritten": true,
+        "imageSha256": "e2655e18e990b66848f7d62c928697c527102d9fde75ee6dbff334b4675b5d79",
+        "imageBytes": 1053,
+        "loadAddress": 134217728,
+        "programReadbackSha256": "e2655e18e990b66848f7d62c928697c527102d9fde75ee6dbff334b4675b5d79",
+        "resultSha256": "6101304abe8104b3aa9737b9557cc2cd9c28852b5000cb58939a6c1b828f24f6",
+        "readbackAttempts": {
+          "program": [
+            {
+              "file": "program-readback-1.bin",
+              "sha256": "e2655e18e990b66848f7d62c928697c527102d9fde75ee6dbff334b4675b5d79",
+              "bytes": 1053,
+              "matchesExpected": true
+            },
+            {
+              "file": "program-readback-2.bin",
+              "sha256": "e2655e18e990b66848f7d62c928697c527102d9fde75ee6dbff334b4675b5d79",
+              "bytes": 1053,
+              "matchesExpected": true
+            }
+          ],
+          "results": [
+            {
+              "file": "results-1.bin",
+              "sha256": "6101304abe8104b3aa9737b9557cc2cd9c28852b5000cb58939a6c1b828f24f6",
+              "bytes": 20,
+              "matchesExpected": null
+            },
+            {
+              "file": "results-2.bin",
+              "sha256": "6101304abe8104b3aa9737b9557cc2cd9c28852b5000cb58939a6c1b828f24f6",
+              "bytes": 20,
+              "matchesExpected": null
+            }
+          ],
+          "faults": [
+            {
+              "file": "faults-1.bin",
+              "sha256": "efc9c46f13058caf83e26091a49ef7c064a13955ce2baff1ea57916973b055ac",
+              "bytes": 24,
+              "matchesExpected": null
+            },
+            {
+              "file": "faults-2.bin",
+              "sha256": "efc9c46f13058caf83e26091a49ef7c064a13955ce2baff1ea57916973b055ac",
+              "bytes": 24,
+              "matchesExpected": null
+            }
+          ]
+        },
+        "resultReadbackRepeated": true,
+        "completionPoisonedBeforeReset": true,
+        "cubeProgrammerSha256": "269db404ed3f2cdd7cfcccc257ab0a907f2364c3d44e39edab6b007cb5f668ed",
+        "cfsr": 0,
+        "hfsr": 0,
+        "runMode": "Flash program/verify/readback; reset/run; halt and two matching result reads",
+        "logs": {
+          "core-registers.log": "c26db33aa1c421b1475ab173366b0898f24e9c1575cf21810ab0d19a295c7bf0",
+          "faults-1.log": "34f6aa375af1a2dd9049250d468f743b9f547dbc2fde714c7c67fd9ef049f622",
+          "faults-2.log": "6ba0b5797564290b79b323abed6866d4b46d2b4cfb9152fdfde935f417e3f5f2",
+          "identity.log": "8acee652d49db927fa19b1f5ecb484f7d24e121277642f73575dc5c9fda1161e",
+          "program-readback-1.log": "ab0567d5a41a9d2bb68dfb4f01e8842e2897cdb24fd9c8325ebce2b6f1577db9",
+          "program-readback-2.log": "b0e9d9ed810d1ad442741e2373a4deb2ceffe1eb8bbdb338e911ca17197067de",
+          "program.log": "08604b726397b74a93f6a201cdf98fc227c602112c0acd542f3aa7ce5b16fbd5",
+          "results-1.log": "49180e567fcc3658759bc48b1e40406e3dc90581ba39243c4e61992bcdfa006c",
+          "results-2.log": "472af7daf11f9ebee66afdfa972521c7100017e907ac92bf1f92d13f4d0c9b9c",
+          "start.log": "032b3357b1bccf646430033789f371a96c918f4bab29542fb05586389f3091a7"
+        }
+      },
+      "actual": [
+        305419896,
+        17,
+        32,
+        99
+      ],
+      "completionMarker": 1611464817
+    },
+    {
+      "probe": "ThumbIndexProbe",
+      "profile": "release",
+      "imageSha256": "01602cdca7f1b6ee05fa315663d932070e3ea0b44b7a4a12a1c4443197d87413",
+      "hardwareTested": true,
+      "expected": [
+        305419896,
+        17,
+        32,
+        99
+      ],
+      "hardware": {
+        "probeSerial": "37FF71064E573436A69C1B43",
+        "identity": {
+          "deviceIdRegister": 91171,
+          "flashKiB": 256,
+          "package": "not determined"
+        },
+        "hardwareTested": true,
+        "flashWritten": true,
+        "imageSha256": "01602cdca7f1b6ee05fa315663d932070e3ea0b44b7a4a12a1c4443197d87413",
+        "imageBytes": 821,
+        "loadAddress": 134217728,
+        "programReadbackSha256": "01602cdca7f1b6ee05fa315663d932070e3ea0b44b7a4a12a1c4443197d87413",
+        "resultSha256": "6101304abe8104b3aa9737b9557cc2cd9c28852b5000cb58939a6c1b828f24f6",
+        "readbackAttempts": {
+          "program": [
+            {
+              "file": "program-readback-1.bin",
+              "sha256": "01602cdca7f1b6ee05fa315663d932070e3ea0b44b7a4a12a1c4443197d87413",
+              "bytes": 821,
+              "matchesExpected": true
+            },
+            {
+              "file": "program-readback-2.bin",
+              "sha256": "01602cdca7f1b6ee05fa315663d932070e3ea0b44b7a4a12a1c4443197d87413",
+              "bytes": 821,
+              "matchesExpected": true
+            }
+          ],
+          "results": [
+            {
+              "file": "results-1.bin",
+              "sha256": "6101304abe8104b3aa9737b9557cc2cd9c28852b5000cb58939a6c1b828f24f6",
+              "bytes": 20,
+              "matchesExpected": null
+            },
+            {
+              "file": "results-2.bin",
+              "sha256": "6101304abe8104b3aa9737b9557cc2cd9c28852b5000cb58939a6c1b828f24f6",
+              "bytes": 20,
+              "matchesExpected": null
+            }
+          ],
+          "faults": [
+            {
+              "file": "faults-1.bin",
+              "sha256": "a551fcc0dce02336e8f9ef38f04d6c6b59c009179f7159925239e3e45de04982",
+              "bytes": 24,
+              "matchesExpected": null
+            },
+            {
+              "file": "faults-2.bin",
+              "sha256": "a551fcc0dce02336e8f9ef38f04d6c6b59c009179f7159925239e3e45de04982",
+              "bytes": 24,
+              "matchesExpected": null
+            }
+          ]
+        },
+        "resultReadbackRepeated": true,
+        "completionPoisonedBeforeReset": true,
+        "cubeProgrammerSha256": "269db404ed3f2cdd7cfcccc257ab0a907f2364c3d44e39edab6b007cb5f668ed",
+        "cfsr": 0,
+        "hfsr": 0,
+        "runMode": "Flash program/verify/readback; reset/run; halt and two matching result reads",
+        "logs": {
+          "core-registers.log": "c25ab2fcc9c26123985e234aaf08be9eefbbae7b2ff5a6f6c30cf582ea16a980",
+          "faults-1.log": "4742c2562d1b559710e6c930419429e2fdcd00d140e5ecc1f336976977703914",
+          "faults-2.log": "89c8a682509bd4bc283f5db1b64588da565566cdb7016a7aa814524acf4234f0",
+          "identity.log": "8acee652d49db927fa19b1f5ecb484f7d24e121277642f73575dc5c9fda1161e",
+          "program-readback-1.log": "94d4f40aa19068b7791bd1844aff7c8b1e486dd09b68f638b2832a3f33328fd2",
+          "program-readback-2.log": "c29e63a51d2948724bb63fa4df8a4a15efd5c24b080f14c21e5a648c799c4a2a",
+          "program.log": "c89e51906745829619d1f59af8baa6795ee62918d44e79c8d5087c9e024aec04",
+          "results-1.log": "9f8a9bb9fc01153b6cafa5b8e6069f40dac2318a00855bc4dd9a5ec728cdc9c9",
+          "results-2.log": "6c0816ab0f94359115bca88fb074dd73e2d873062d4f59ae17beae709f4bcd69",
+          "start.log": "b0c570448c7b088be3a833b946f53f44be0ced7ae45901754996e143025dbb38"
+        }
+      },
+      "actual": [
+        305419896,
+        17,
+        32,
+        99
+      ],
+      "completionMarker": 1611464817
+    }
+  ],
+  "summary": {
+    "images": 20,
+    "checkedValues": 62
+  }
+}

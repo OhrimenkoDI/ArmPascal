@@ -1,10 +1,10 @@
 {
   "status": "passed",
-  "createdUtc": "2026-12-07T22:06:54.775447+00:00",
+  "createdUtc": "2026-12-08T01:15:35.751548+00:00",
   "phase": "after",
   "hardwareTested": true,
   "scope": "RAM calculations only; record value parameters and integer extraction. Before phase records defects; after phase requires independent integer oracle.",
-  "fpcSha256": "400e8a169773aa86a4326c5996ffcbb0feaaab6e1d71675ba6cdf5a22643cd0f",
+  "fpcSha256": "4591e5beb2bdbb278248ebd05bb259ba1a3b297c785a2662e34b9a9902897d3f",
   "emulator": {
     "upstreamRevision": "2bf1098e0defd95dd28553e78f853412e0507958",
     "dllSha256": "b3e874ddf323d5d2caa4945f24909810fdcb881a4399685f2437455e2c222fee",
@@ -459,7 +459,7 @@
     {
       "target": "STM32G030F6",
       "profile": "debug",
-      "imageSha256": "63a07508f1e4ea35eea844d8bd62880b9cb7d4ca5452f1a6cb052bd6b9bd6ccb",
+      "imageSha256": "a270b00d9db57494a74c814666e6b3b70e3a81b15bca20418dbc6c5518bb27b2",
       "matchesExpected": true,
       "actual": [
         4386,
@@ -800,10 +800,10 @@
         1
       ],
       "mismatches": [],
-      "flashBytes": 2477,
+      "flashBytes": 2457,
       "staticRamBytes": 1500,
       "execution": {
-        "executedInstructions": 18360,
+        "executedInstructions": 18356,
         "unalignedRamAccesses": [],
         "ramAccessWidths": {
           "write1": 1705,
@@ -815,13 +815,13 @@
         },
         "note": "Includes startup; instructions are not cycles or hardware time.",
         "rawRecordBytes": {},
-        "observedStackBytes": 124
+        "observedStackBytes": 20
       }
     },
     {
       "target": "STM32G030F6",
       "profile": "release",
-      "imageSha256": "e6c96a30e3c4cd8856efaf545b32f15cfaf8245f4bd7281f8830c5c48ba6072d",
+      "imageSha256": "3e19c576a05654ac17df8d337728c6494e302cc4dce4b9ca6828fb3e489185b2",
       "matchesExpected": true,
       "actual": [
         4386,
@@ -1162,10 +1162,10 @@
         1
       ],
       "mismatches": [],
-      "flashBytes": 2397,
+      "flashBytes": 2333,
       "staticRamBytes": 1496,
       "execution": {
-        "executedInstructions": 17524,
+        "executedInstructions": 17136,
         "unalignedRamAccesses": [],
         "ramAccessWidths": {
           "write1": 1653,
@@ -1177,7 +1177,7 @@
         },
         "note": "Includes startup; instructions are not cycles or hardware time.",
         "rawRecordBytes": {},
-        "observedStackBytes": 156
+        "observedStackBytes": 28
       }
     },
     {
@@ -1611,11 +1611,11 @@
             "faults-1.log": "e680ed144a050276b503e18404950c892dccd08fba8e736c263ec7252e6444ae",
             "faults-2.log": "2ab17cc95e9a335b17d50a83ce5015b913e4eae851b5cd50c680aef65a9b804a",
             "identity.log": "8acee652d49db927fa19b1f5ecb484f7d24e121277642f73575dc5c9fda1161e",
-            "program-readback-1.log": "70af17b07bef8ef5b221bd838e1d4d583ada583db0b0e82e60fc60fad2df8f6f",
-            "program-readback-2.log": "dc2a35b7a5b3254ecd4459e2ec4977d22e18d7f9a46d8dea154a4d8af2de6fb2",
-            "program.log": "de9dee9c33eda2d6a82dfc3633844284a036e2f017a3c85a51f4a470e0f2b690",
-            "results-1.log": "d764e3b54e8960f86379e527f722914cc47888d9b565e9e57c2bd691e17395a8",
-            "results-2.log": "0800035511c1e738ffa0183b8028c09333df9fd966c53f1fa12a5a115ba49f87",
+            "program-readback-1.log": "64d02e541d8ea800ca9961a3baec79562a68687d85913e18de0a5829f5f6b220",
+            "program-readback-2.log": "665fad1dbe7a10abaec9e3e4a26a0aab2074674550c960146f8d2515e22e7458",
+            "program.log": "ad72d90d9ba132289eebb865c0c445a1f60559c52ab4dc8fcde6472ffd6791c9",
+            "results-1.log": "fea7d27be5a62c107455fedb7188ecb4be896b21011413a4b92ca086e8f24a5a",
+            "results-2.log": "375d6776d9b69a438704b1f8a2b6fa4a7954b41ae67994a8a2e931ae651a2226",
             "start.log": "ac331d7e354acecd58422b9f8dd1ec7794c27f20b531a2fcb3ab4be0740ecee7"
           }
         },
@@ -2389,14 +2389,14 @@
           "runMode": "Flash program/verify/readback; reset/run; halt and two matching result reads",
           "logs": {
             "core-registers.log": "dd9c60c617ad5a2d1d9e7ed96bc30481bb51b039f855278302cd51f324361160",
-            "faults-1.log": "ba81962cf1189abcfc7f3f558d647ad910da844f40508c742fef6cfae9aba771",
+            "faults-1.log": "6fc5cb9f3968712b6eaf40ca639569d8c54e089736d0f09b5427fd0f9b52fc05",
             "faults-2.log": "e88401a472874d5dc45a9d35ee4524fd4a2ac15aaae438d260de00cc101aacbb",
             "identity.log": "8acee652d49db927fa19b1f5ecb484f7d24e121277642f73575dc5c9fda1161e",
-            "program-readback-1.log": "d13af3a66aaffc47e0c323b64ab4d4aeb885fe9814e20b399043306e10211cb0",
-            "program-readback-2.log": "2394bf572c38d1e54cb82c7bec4e652fff66660154763a1e1184a4b7af942d87",
-            "program.log": "5fc7480c6011cc634845a91eeb73fc801e44258bca0720deb3105081b70010c5",
-            "results-1.log": "47c770ad04022edfe8ab8b22d494ddcbd595c4b33af09c70ef0bf30d8d1727b2",
-            "results-2.log": "b2f9b8a0b648e76ce8d0db27eca6a414daafd96fb1f074ace137b73c69c4d1ed",
+            "program-readback-1.log": "312d77bca4e15da0301de0d424b2dcc3dd113df3edc2bd92776236b5ae00c541",
+            "program-readback-2.log": "170d4e915bb4fdd8462fd97ef488325c3fec09e7a4650eb0c14512bae2d2514a",
+            "program.log": "0b9776250a4607881e3d4a831ade7a7bb81958c4356f1039cb81b4d4e94a8fec",
+            "results-1.log": "e6fd57bbb2568cfc553cf1efa2ec05a6d88fcddd9cb20e5b62fc05d6e9ce2c8c",
+            "results-2.log": "2d088b5003bd8e0dc5a75c950df9cd63937dd39518f34ccc457b3459517b615e",
             "start.log": "f2fcb6378c308c3cb43560e933999d3cfb852c5f2be2bb3b0cd5905f026e9651"
           }
         },

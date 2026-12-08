@@ -1,0 +1,42 @@
+program ThumbStackABIProbe;
+type TData=record A,B,C,D,E,F,G,H,I,J:dword;end;
+var Results:array[0..3]of dword;RecordInput,Other:TData;Seed,Value:dword;Wide:UInt64;
+ Values:array[0..8]of dword;
+procedure Check(V:boolean);begin if not V then inc(Results[0]);end;
+function Recurse(A,B,C,D,E,Depth:dword):dword;
+var Local:TData;Nested:dword;
+begin
+ Local.A:=A;Local.B:=B;Local.C:=C;Local.D:=D;Local.E:=E;Local.J:=Depth;
+ if Depth=0 then Nested:=0 else Nested:=Recurse(A+1,B+2,C+3,D+4,E+5,Depth-1);
+ Check((Local.A=A)and(Local.B=B)and(Local.C=C)and(Local.D=D)and(Local.E=E)and(Local.J=Depth));
+ result:=Nested+A+B+C+D+E;
+end;
+function Mixed(A,B,C,D:dword;E:UInt64;F:word;var G:dword;H:TData):UInt64;
+var Buffer:array[0..300]of dword;I:word;Sum:dword;
+begin
+ for I:=0 to 300 do Buffer[I]:=A+B+C+D+I;
+ Sum:=Recurse(A,B,C,D,G,3);
+ Check(Sum=4*(A+B+C+D+G)+90);
+ for I:=0 to 300 do Check(Buffer[I]=A+B+C+D+I);
+ Check((H.A=17)and(H.J=99));G:=G+H.A;
+ result:=E+F+G;
+end;
+function OpenSum(A,B,C,D:dword;const Items:array of dword):dword;
+var I:dword;Sum:dword;
+begin Sum:=A+B+C+D;for I:=0 to High(Items) do Sum:=Sum+Items[I];result:=Sum;end;
+function RecordResult(A,B,C,D,E,F:dword):TData;
+var Local:TData;
+begin Local.A:=A;Local.B:=B;Local.C:=C;Local.D:=D;Local.E:=E;Local.F:=F;
+ Local.G:=7;Local.H:=8;Local.I:=9;Local.J:=10;result:=Local;end;
+begin
+ Seed:=3;RecordInput.A:=17;RecordInput.J:=99;Value:=11;
+ Wide:=Mixed(Seed,4,5,6,UInt64($11223344)shl 32 or $55667788,13,Value,RecordInput);
+ Check(Value=28);Check(Wide=(UInt64($11223344)shl 32 or $556677B1));
+ Check((RecordInput.A=17)and(RecordInput.J=99));
+ for Value:=0 to 8 do Values[Value]:=Value*3;
+ Check(OpenSum(1,2,3,4,Values)=118);
+ Other:=RecordResult(11,22,33,44,55,66);
+ Check((Other.A=11)and(Other.B=22)and(Other.C=33)and(Other.D=44)and(Other.E=55)and(Other.F=66)and(Other.J=10));
+ Results[1]:=$31415926;Results[2]:=$27182818;Results[3]:=$600D0071;
+ while true do;
+end.

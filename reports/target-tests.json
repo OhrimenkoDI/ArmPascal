@@ -20,38 +20,38 @@
       },
       "builds": {
         "debug-TypeProbe": {
-          "flashBytes": 7689,
+          "flashBytes": 7581,
           "ramBytes": 824,
-          "sha256": "543b185db1ad9f0cead9cb9034f818123f865a777bf7726185971c81a1a435d8",
+          "sha256": "21cf331ef4e31f9e58e5e79c2b76fcb8aa92c770846fc34a47563bd89364133a",
           "matches": 55,
           "execution": {
-            "executedInstructions": 6874,
+            "executedInstructions": 6848,
             "mmio": [],
             "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
-            "observedStackBytes": 484,
+            "observedStackBytes": 140,
             "cpuModel": "cortex-m0 (ARMv6-M instruction model)"
           }
         },
         "debug-StringLengthProbe": {
-          "flashBytes": 1537,
+          "flashBytes": 1513,
           "ramBytes": 492,
-          "sha256": "b354d05af5e837035306e6cac89feec392dbeee64111c9aa90ef19aaae6a75c1",
+          "sha256": "82d7ceb12a9d65cee99db7fddbc2b63519767f05669a4005977d5e109175e03c",
           "matches": 12,
           "execution": {
-            "executedInstructions": 20745,
+            "executedInstructions": 20747,
             "mmio": [],
             "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
-            "observedStackBytes": 348,
+            "observedStackBytes": 48,
             "cpuModel": "cortex-m0 (ARMv6-M instruction model)"
           }
         },
         "debug-CpuMmioProbe": {
-          "flashBytes": 929,
+          "flashBytes": 905,
           "ramBytes": 136,
-          "sha256": "ad7dacb8018dd7e74891172563fd1f369e074c0623504859eaf78e14603761fb",
+          "sha256": "2509c036d3190f15977296802bd4ea01705f1652bbb934f9dda6d751b4e61d86",
           "matches": 2,
           "execution": {
-            "executedInstructions": 968,
+            "executedInstructions": 963,
             "mmio": [
               {
                 "operation": "write",
@@ -79,82 +79,82 @@
               }
             ],
             "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
-            "observedStackBytes": 124,
+            "observedStackBytes": 20,
             "cpuModel": "cortex-m0 (ARMv6-M instruction model)"
           }
         },
         "debug-LegacyCrcProbe": {
-          "flashBytes": 3957,
+          "flashBytes": 3937,
           "ramBytes": 336,
-          "sha256": "9da40df899e006d2545b47527cbe6af7e91390b42a04048aa64c73958961e76e",
+          "sha256": "10cc45fa5a52f47d9f3330cd5ea403326ca68e6bad9ebf02c80f2f3658c7964d",
           "matches": 38,
           "execution": {
-            "executedInstructions": 4610,
+            "executedInstructions": 4612,
             "mmio": [],
             "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
-            "observedStackBytes": 356,
+            "observedStackBytes": 76,
             "cpuModel": "cortex-m0 (ARMv6-M instruction model)"
           }
         },
         "debug-RuntimeProbe": {
-          "flashBytes": 15877,
+          "flashBytes": 15501,
           "ramBytes": 2772,
-          "sha256": "5adfa1a9320f475e234e13c9e51d5df68cac0e84bdf00168769a2824e2c3ea17",
+          "sha256": "3fe3bac7477d986cd9fb1b979265c864971b0d12c65851cfdf1b00961822996b",
           "matches": 9,
           "execution": {
-            "executedInstructions": 19880,
+            "executedInstructions": 19696,
             "mmio": [],
             "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
-            "observedStackBytes": 780,
+            "observedStackBytes": 396,
             "cpuModel": "cortex-m0 (ARMv6-M instruction model)"
           }
         },
         "debug-LifecycleProbe": {
-          "flashBytes": 865,
+          "flashBytes": 833,
           "ramBytes": 132,
-          "sha256": "ba95e1e6c946cbdf2c3a99ded2bae796ef2fdbe21adcb33a1ef1d6282f593ba2",
+          "sha256": "3046159fb03e35d636479338a2c95bab23c817ceff87944b9d889d573647bc96",
           "matches": 3,
           "execution": {
-            "executedInstructions": 980,
+            "executedInstructions": 965,
             "mmio": [],
             "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
-            "observedStackBytes": 200,
+            "observedStackBytes": 24,
             "cpuModel": "cortex-m0 (ARMv6-M instruction model)"
           }
         },
         "release-TypeProbe": {
-          "flashBytes": 7541,
+          "flashBytes": 7433,
           "ramBytes": 808,
-          "sha256": "113a2d706da4661d946a55b0034588b718137837184f63125cdb32908e2e0a9b",
+          "sha256": "71e23f14dda0d381e7d570f29d386bd02c8ce5556af05175aacbbd3ecc9c8686",
           "matches": 55,
           "execution": {
-            "executedInstructions": 6745,
+            "executedInstructions": 6719,
             "mmio": [],
             "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
-            "observedStackBytes": 524,
+            "observedStackBytes": 148,
             "cpuModel": "cortex-m0 (ARMv6-M instruction model)"
           }
         },
         "release-StringLengthProbe": {
-          "flashBytes": 1453,
+          "flashBytes": 1433,
           "ramBytes": 492,
-          "sha256": "738f11827810c0880d1b8682d66bad30a93d20dc491e926ca2da4a6c30b8cbfe",
+          "sha256": "a6779a9543e22704eaa99d7005915e847810a342250cffc83cab69303db40021",
           "matches": 12,
           "execution": {
-            "executedInstructions": 15255,
+            "executedInstructions": 15263,
             "mmio": [],
             "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
-            "observedStackBytes": 348,
+            "observedStackBytes": 24,
             "cpuModel": "cortex-m0 (ARMv6-M instruction model)"
           }
         },
         "release-CpuMmioProbe": {
-          "flashBytes": 905,
+          "flashBytes": 873,
           "ramBytes": 136,
-          "sha256": "8f817e982ca4d3854f5c0c47af2d692e7e1143c709a25152d9cf9306f66ec763",
+          "sha256": "23387f30d541b6e7b8f83d7b92bd64af9e51a1569fa956f6ef136f3d9a1fee33",
           "matches": 2,
           "execution": {
-            "executedInstructions": 944,
+            "executedInstructions": 931,
             "mmio": [
               {
                 "operation": "write",
@@ -182,46 +182,46 @@
               }
             ],
             "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
-            "observedStackBytes": 124,
+            "observedStackBytes": 20,
             "cpuModel": "cortex-m0 (ARMv6-M instruction model)"
           }
         },
         "release-LegacyCrcProbe": {
-          "flashBytes": 3685,
+          "flashBytes": 3661,
           "ramBytes": 332,
-          "sha256": "65ffdd4698ce8318f229030a321af151d203669b9bdfc8eb1beca7525bde24b4",
+          "sha256": "8dddc539104164c84bc6cd389e04e32f5b190468b0bd57e17fdc2792b818c10b",
           "matches": 38,
           "execution": {
-            "executedInstructions": 3916,
+            "executedInstructions": 3898,
             "mmio": [],
             "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
-            "observedStackBytes": 356,
+            "observedStackBytes": 64,
             "cpuModel": "cortex-m0 (ARMv6-M instruction model)"
           }
         },
         "release-RuntimeProbe": {
-          "flashBytes": 15813,
+          "flashBytes": 15441,
           "ramBytes": 2772,
-          "sha256": "2ad2e8f9fa73a4a5435dc934a83bf58a6837bd7f1156d23b371e00d254f7157d",
+          "sha256": "4969efcd9cee0f1878dfa1c43d265c62a476cc6cea9e0b7bcce3c6d241a84da6",
           "matches": 9,
           "execution": {
-            "executedInstructions": 19845,
+            "executedInstructions": 19649,
             "mmio": [],
             "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
-            "observedStackBytes": 780,
+            "observedStackBytes": 396,
             "cpuModel": "cortex-m0 (ARMv6-M instruction model)"
           }
         },
         "release-LifecycleProbe": {
-          "flashBytes": 861,
+          "flashBytes": 829,
           "ramBytes": 132,
-          "sha256": "9ac5e20b93507089ff53115647d4f1fed99d2d0a5d5fd6da936911f33015fb9d",
+          "sha256": "0f956d3c35c969e85d04a6c7b3ee83d9ecbfc216790988bd968587d4d5bb4a34",
           "matches": 3,
           "execution": {
-            "executedInstructions": 978,
+            "executedInstructions": 963,
             "mmio": [],
             "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
-            "observedStackBytes": 200,
+            "observedStackBytes": 24,
             "cpuModel": "cortex-m0 (ARMv6-M instruction model)"
           }
         }
@@ -1363,7 +1363,7 @@
     "upstreamArmTests": "passed",
     "upstreamArmTestCount": 33
   },
-  "compilerSha256": "400e8a169773aa86a4326c5996ffcbb0feaaab6e1d71675ba6cdf5a22643cd0f",
+  "compilerSha256": "4591e5beb2bdbb278248ebd05bb259ba1a3b297c785a2662e34b9a9902897d3f",
   "limits": [
     "MMIO is a width/order test on mock cells, not STM32 peripheral emulation",
     "M0 instruction model stands in for M0+; no timing/cache/FPU/DMA claim",
@@ -1378,8 +1378,8 @@
     "LifecycleProbe.pp": "ecd7ce104fe170827ce2348f67f7726d3647a1bd43b157c743d229a80fd2b0a5"
   },
   "rtlCaches": {
-    "ARMV6M": "C:\\Project\\2026-STM\\ArmPascal\\build\\compat-rtl\\4bc66735f2c229f1",
-    "ARMV7EM": "C:\\Project\\2026-STM\\ArmPascal\\build\\compat-rtl\\80b9f5ac92baeafb"
+    "ARMV6M": "C:\\Project\\2026-STM\\ArmPascal\\build\\compat-rtl\\b1dd78baf9e67721",
+    "ARMV7EM": "C:\\Project\\2026-STM\\ArmPascal\\build\\compat-rtl\\8a88de612c30f655"
   },
   "unknownTargetInvalidatesMarker": true
 }

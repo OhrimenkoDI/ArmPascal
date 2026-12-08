@@ -38,6 +38,111 @@ index bbb50a32..3031f071 100644
                        GetNextInstructionUsingReg(p,hp1,taicpu(p).oper[0]^.reg) and
                        MatchInstruction(hp1, A_AND, [C_None], [PF_None]) and
                        (taicpu(hp1).ops=3) and
+diff --git a/compiler/arm/cgcpu.pas b/compiler/arm/cgcpu.pas
+index 48d4cd94..2fb1000d 100644
+--- a/compiler/arm/cgcpu.pas
++++ b/compiler/arm/cgcpu.pas
+@@ -1281,18 +1281,11 @@ unit cgcpu;
+         if not((op in [A_FLDS,A_FLDD,A_FSTS,A_FSTD]) or (op=A_VSTR) or (op=A_VLDR)) and
+            (ref.base<>NR_NO) and (ref.index<>NR_NO) and (ref.offset<>0) then
+           begin
+-            if tmpreg1<>NR_NO then
+-              begin
+-                tmpreg2:=getintregister(list,OS_ADDR);
+-                a_op_const_reg_reg(list,OP_ADD,OS_ADDR,ref.offset,tmpreg1,tmpreg2);
+-                tmpreg1:=tmpreg2;
+-              end
+-            else
+-              begin
+-                tmpreg1:=getintregister(list,OS_ADDR);
+-                a_op_const_reg_reg(list,OP_ADD,OS_ADDR,ref.offset,ref.base,tmpreg1);
+-                ref.base:=tmpreg1;
+-              end;
++            { Keep the adjusted base in the actual memory reference.
++              A copied SP/index temporary must not lose the constant offset. }
++            tmpreg1:=getintregister(list,OS_ADDR);
++            a_op_const_reg_reg(list,OP_ADD,OS_ADDR,ref.offset,ref.base,tmpreg1);
++            ref.base:=tmpreg1;
+             ref.offset:=0;
+           end;
+ 
+@@ -3546,7 +3539,11 @@ unit cgcpu;
+     procedure tthumbcgarm.init_register_allocators;
+       begin
+         inherited init_register_allocators;
+-        if assigned(current_procinfo) and (current_procinfo.framepointer=NR_R7) then
++        { Thumb incoming arguments use a preserved entry-SP anchor. }
++        if assigned(current_procinfo) and
++           ((current_procinfo.framepointer=NR_R7) or
++            (not(po_nostackframe in current_procinfo.procdef.procoptions) and
++             current_procinfo.procdef.stack_tainting_parameter(calleeside))) then
+           rg[R_INTREGISTER]:=trgintcputhumb.create(R_INTREGISTER,R_SUBWHOLE,
+               [RS_R0,RS_R1,RS_R2,RS_R3,RS_R4,RS_R5,RS_R6],first_int_imreg,[])
+         else
+@@ -3604,6 +3601,9 @@ unit cgcpu;
+               // if (regs<>[]) or (pi_do_call in current_procinfo.flags) then
+               include(regs,RS_R14);
+ 
++            if stack_parameters then
++              include(regs,RS_R7);
++
+             { safely estimate stack size }
+             if localsize+current_settings.alignment.localalignmax+4>508 then
+               begin
+@@ -3620,6 +3620,9 @@ unit cgcpu;
+                  list.concat(taicpu.op_regset(A_PUSH,R_INTREGISTER,R_SUBWHOLE,regs));
+                end;
+ 
++            if stack_parameters then
++              list.concat(taicpu.op_reg_reg_const(A_ADD,NR_R7,NR_STACK_POINTER_REG,registerarea));
++
+             stackmisalignment:=registerarea mod current_settings.alignment.localalignmax;
+ 
+             if stack_parameters or (LocalSize<>0) or
+@@ -3627,21 +3630,7 @@ unit cgcpu;
+                 ((pi_do_call in current_procinfo.flags) or
+                  (po_assembler in current_procinfo.procdef.procoptions))) then
+               begin
+-                { do we access stack parameters?
+-                  if yes, the previously estimated stacksize must be used }
+-                if stack_parameters then
+-                  begin
+-                    if localsize>tcpuprocinfo(current_procinfo).stackframesize then
+-                      begin
+-                        writeln(localsize);
+-                        writeln(tcpuprocinfo(current_procinfo).stackframesize);
+-                        internalerror(2013040601);
+-                      end
+-                    else
+-                      localsize:=tcpuprocinfo(current_procinfo).stackframesize-registerarea;
+-                  end
+-                else
+-                  localsize:=align(localsize+stackmisalignment,current_settings.alignment.localalignmax)-stackmisalignment;
++                localsize:=align(localsize+stackmisalignment,current_settings.alignment.localalignmax)-stackmisalignment;
+ 
+                 if localsize<508 then
+                   begin
+@@ -3689,6 +3678,8 @@ unit cgcpu;
+             regs:=rg[R_INTREGISTER].used_in_proc-paramanager.get_volatile_registers_int(pocall_stdcall);
+ 
+             include(regs,RS_R15);
++            if stack_parameters then
++              include(regs,RS_R7);
+ 
+             if current_procinfo.framepointer<>NR_STACK_POINTER_REG then
+               include(regs,getsupreg(current_procinfo.framepointer));
+@@ -3701,10 +3692,7 @@ unit cgcpu;
+             stackmisalignment:=registerarea mod current_settings.alignment.localalignmax;
+ 
+             LocalSize:=current_procinfo.calc_stackframe_size;
+-            if stack_parameters then
+-              localsize:=tcpuprocinfo(current_procinfo).stackframesize-registerarea
+-            else
+-              localsize:=align(localsize+stackmisalignment,current_settings.alignment.localalignmax)-stackmisalignment;
++            localsize:=align(localsize+stackmisalignment,current_settings.alignment.localalignmax)-stackmisalignment;
+ 
+             if (current_procinfo.framepointer=NR_STACK_POINTER_REG) or
+                (target_info.system in systems_darwin) then
 diff --git a/compiler/arm/cpuinfo.pas b/compiler/arm/cpuinfo.pas
 index 467655fb..1075571b 100644
 --- a/compiler/arm/cpuinfo.pas
@@ -63,6 +168,53 @@ index 467655fb..1075571b 100644
        { STM32F0 series }
        (controllertypestr:'STM32F030C6';     controllerunitstr:'STM32F0XX';        cputype:cpu_armv6m; fputype:fpu_soft; flashbase:$08000000; flashsize:$00008000; srambase:$20000000; sramsize:$00001000),
        (controllertypestr:'STM32F030C8';     controllerunitstr:'STM32F0XX';        cputype:cpu_armv6m; fputype:fpu_soft; flashbase:$08000000; flashsize:$00010000; srambase:$20000000; sramsize:$00002000),
+diff --git a/compiler/arm/cpupara.pas b/compiler/arm/cpupara.pas
+index d82cb374..11c74bf6 100644
+--- a/compiler/arm/cpupara.pas
++++ b/compiler/arm/cpupara.pas
+@@ -313,7 +313,8 @@ unit cpupara;
+         curfloatreg:=RS_F0;
+         curmmreg:=RS_D0;
+ 
+-        if (side=calleeside) and (GenerateThumbCode or (pi_estimatestacksize in current_procinfo.flags)) then
++        if (side=calleeside) and not(GenerateThumbCode) and
++           (pi_estimatestacksize in current_procinfo.flags) then
+           cur_stack_offset:=(p as tcpuprocdef).total_stackframe_size
+         else
+           cur_stack_offset:=0;
+@@ -596,8 +597,13 @@ unit cpupara;
+                    begin
+                      if paraloc^.loc=LOC_REFERENCE then
+                        begin
+-                         paraloc^.reference.index:=current_procinfo.framepointer;
+-                         if current_procinfo.framepointer=NR_FRAME_POINTER_REG then
++                         { Thumb stack arguments are relative to entry SP held in R7. }
++                         if GenerateThumbCode and not(po_nostackframe in p.procoptions) then
++                           paraloc^.reference.index:=NR_R7
++                         else
++                           paraloc^.reference.index:=current_procinfo.framepointer;
++                         if not(GenerateThumbCode) and
++                            (current_procinfo.framepointer=NR_FRAME_POINTER_REG) then
+                            begin
+                              { on non-Darwin, the framepointer contains the value
+                                of the stack pointer on entry. On Darwin, the
+diff --git a/compiler/arm/cpupi.pas b/compiler/arm/cpupi.pas
+index 4474dec2..a75a5d3f 100644
+--- a/compiler/arm/cpupi.pas
++++ b/compiler/arm/cpupi.pas
+@@ -147,7 +147,11 @@ unit cpupi;
+          floatsavesize : aword;
+          regs: tcpuregisterset;
+       begin
+-        if GenerateThumbCode or (pi_estimatestacksize in flags) then
++        { Thumb locals and spills are allocated before prologue emission.
++          Use actual allocation, including spills, rather than the early estimate. }
++        if GenerateThumbCode then
++          result:=Align(tg.direction*tg.lasttemp,max(current_settings.alignment.localalignmin,4))
++        else if (pi_estimatestacksize in flags) then
+           result:=stackframesize
+         else
+           begin
 diff --git a/compiler/hlcgobj.pas b/compiler/hlcgobj.pas
 index e4ca5bcb..b2cbf775 100644
 --- a/compiler/hlcgobj.pas

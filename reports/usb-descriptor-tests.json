@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "createdUtc": "2026-12-07T23:07:57.206237+00:00",
+  "createdUtc": "2026-12-08T01:24:19.465577+00:00",
   "hardwareTested": false,
   "scope": "Read-only descriptor span/language/catalog lookup. Full unchanged ServoEEPROM and H743 descriptor units. One configuration, three text strings, one text language; no class/endpoint validation, USB transfer or peripheral.",
   "sourceHashes": {
@@ -53,7 +53,7 @@
     "legacy-snapshots/autonomy-20261206/ServoEEPROM/USBdsc.mpas": "7ce50223a5982d55b822b3e166b2397865ec8e390c43051a0e85067a2c6cb8bd",
     "legacy-snapshots/autonomy-20261206/RFGrountH743/USB/uUSBDescCDC.mpas": "429f0fcdb17f100e4cb69ca0ea2a04197f643a78d2d5207e83ebac9c7aaf7df1"
   },
-  "fpcSha256": "400e8a169773aa86a4326c5996ffcbb0feaaab6e1d71675ba6cdf5a22643cd0f",
+  "fpcSha256": "4591e5beb2bdbb278248ebd05bb259ba1a3b297c785a2662e34b9a9902897d3f",
   "emulator": {
     "upstreamRevision": "2bf1098e0defd95dd28553e78f853412e0507958",
     "dllSha256": "b3e874ddf323d5d2caa4945f24909810fdcb881a4399685f2437455e2c222fee",
@@ -71,16 +71,16 @@
       "family": "span",
       "batch": 0,
       "profile": "debug",
-      "imageSha256": "5cfbb5470a2f5584c56f9811ab3dab9498f7ff76a19d9d76367d18c85f68bc6c",
+      "imageSha256": "378a3dce38f23ecf07f075b69d160ee87e0cb4151b93c7820e4a85c97dcda355",
       "sourceSha256": "afb9fb2728493c15beef5060a3a99bb3e315b821ceb675985166a6d896daf9b5",
       "expectedSha256": "6b8705350eacbd9153ad24ccc55f834aaf4c6ce9acb908d6fe7e293f5e404cca",
       "caseDataSha256": "7ebae01370128b3a510b00fcdf7da20386eaf1fdcbd9c108533c87ec5615712f",
       "cases": 24,
       "checkedValues": 120,
-      "flashBytes": 2741,
+      "flashBytes": 2721,
       "staticRamBytes": 904,
       "execution": {
-        "executedInstructions": 123537,
+        "executedInstructions": 123533,
         "unalignedRamAccesses": [],
         "ramAccessWidths": {
           "write1": 7519,
@@ -92,7 +92,7 @@
         },
         "note": "Includes startup; instructions are not cycles or hardware time.",
         "rawRecordBytes": {},
-        "observedStackBytes": 176,
+        "observedStackBytes": 84,
         "descriptorReads": {
           "byteLoads": 88,
           "traceSha256": "bda365de07f926f8c9172fce6514a03f93a8a07e18bbb2a99aa7ad72f1ace400",
@@ -105,16 +105,16 @@
       "family": "span",
       "batch": 0,
       "profile": "release",
-      "imageSha256": "2a0d7bae02d58fe9ac54f2395b5dceb7b4d3b8338a111886acb15e51fd245b74",
+      "imageSha256": "41a12f0e9af71e1694c37109af90479da6c4f7aff5fafa8908080ab5b5cd9bce",
       "sourceSha256": "afb9fb2728493c15beef5060a3a99bb3e315b821ceb675985166a6d896daf9b5",
       "expectedSha256": "6b8705350eacbd9153ad24ccc55f834aaf4c6ce9acb908d6fe7e293f5e404cca",
       "caseDataSha256": "7ebae01370128b3a510b00fcdf7da20386eaf1fdcbd9c108533c87ec5615712f",
       "cases": 24,
       "checkedValues": 120,
-      "flashBytes": 2457,
+      "flashBytes": 2433,
       "staticRamBytes": 888,
       "execution": {
-        "executedInstructions": 107303,
+        "executedInstructions": 107201,
         "unalignedRamAccesses": [],
         "ramAccessWidths": {
           "write1": 7318,
@@ -126,7 +126,7 @@
         },
         "note": "Includes startup; instructions are not cycles or hardware time.",
         "rawRecordBytes": {},
-        "observedStackBytes": 224,
+        "observedStackBytes": 76,
         "descriptorReads": {
           "byteLoads": 88,
           "traceSha256": "bda365de07f926f8c9172fce6514a03f93a8a07e18bbb2a99aa7ad72f1ace400",
@@ -139,16 +139,16 @@
       "family": "span",
       "batch": 1,
       "profile": "debug",
-      "imageSha256": "4231eb430b93ced2fddb9d0b4a3f182f11b6affcaad145c66aa711b3163657e4",
+      "imageSha256": "d2637f8abef5f96790b94484e9cf815f5d8f5f6ad7eec840848fe38a492041f5",
       "sourceSha256": "87bbfe7b9c75c66ea86c1479338c38276caec66e0cb434a2e99553e9fb5d22de",
       "expectedSha256": "cde01ab7a91c0a0c8c900616f170c16a4df9ced45192c1b0912ed4d029d86148",
       "caseDataSha256": "6800e0c231e6157b27d5dd16376918b1eb9cb69f9865fca0b9900afbb01dcab1",
       "cases": 24,
       "checkedValues": 120,
-      "flashBytes": 2741,
+      "flashBytes": 2721,
       "staticRamBytes": 904,
       "execution": {
-        "executedInstructions": 123603,
+        "executedInstructions": 123599,
         "unalignedRamAccesses": [],
         "ramAccessWidths": {
           "write1": 7504,
@@ -160,7 +160,7 @@
         },
         "note": "Includes startup; instructions are not cycles or hardware time.",
         "rawRecordBytes": {},
-        "observedStackBytes": 176,
+        "observedStackBytes": 84,
         "descriptorReads": {
           "byteLoads": 90,
           "traceSha256": "b75612512fd7017aea1b688f88b5496ed1d0c3f87a1facc4ff2dc74ab4b213b8",
@@ -173,16 +173,16 @@
       "family": "span",
       "batch": 1,
       "profile": "release",
-      "imageSha256": "7075ec4d4f3a33fad9ab7d844d8cdde39adbc3ca2acf540332e5108619c01cae",
+      "imageSha256": "8c5e250c6f97135bf270b4fd2a25d97add77d62747c3358eee623ce7705e138b",
       "sourceSha256": "87bbfe7b9c75c66ea86c1479338c38276caec66e0cb434a2e99553e9fb5d22de",
       "expectedSha256": "cde01ab7a91c0a0c8c900616f170c16a4df9ced45192c1b0912ed4d029d86148",
       "caseDataSha256": "6800e0c231e6157b27d5dd16376918b1eb9cb69f9865fca0b9900afbb01dcab1",
       "cases": 24,
       "checkedValues": 120,
-      "flashBytes": 2457,
+      "flashBytes": 2433,
       "staticRamBytes": 888,
       "execution": {
-        "executedInstructions": 107294,
+        "executedInstructions": 107192,
         "unalignedRamAccesses": [],
         "ramAccessWidths": {
           "write1": 7318,
@@ -194,7 +194,7 @@
         },
         "note": "Includes startup; instructions are not cycles or hardware time.",
         "rawRecordBytes": {},
-        "observedStackBytes": 224,
+        "observedStackBytes": 76,
         "descriptorReads": {
           "byteLoads": 90,
           "traceSha256": "b75612512fd7017aea1b688f88b5496ed1d0c3f87a1facc4ff2dc74ab4b213b8",
@@ -207,16 +207,16 @@
       "family": "span",
       "batch": 2,
       "profile": "debug",
-      "imageSha256": "cd93cef254fa4744472e2f65a20015db27e2635b58bc3d71c2a5e55bc1d24a4a",
+      "imageSha256": "8df558532a8f2ac37546445f4c48398d08c20310e7c7ad7a2d89a0157911e02f",
       "sourceSha256": "2d71b9fcf5542577ff89534892ddb3dffb0ec380bb9d732affaedbd606f84775",
       "expectedSha256": "b9e60c2ad5a25200af78c622206fd88caf3b26ea420a11e2b88a94facebb4142",
       "caseDataSha256": "88b638581bb3c3229d02979d09216ff7325498e1696689e47fd83df7a24b3e7d",
       "cases": 24,
       "checkedValues": 120,
-      "flashBytes": 2741,
+      "flashBytes": 2721,
       "staticRamBytes": 904,
       "execution": {
-        "executedInstructions": 123709,
+        "executedInstructions": 123705,
         "unalignedRamAccesses": [],
         "ramAccessWidths": {
           "write1": 7519,
@@ -228,7 +228,7 @@
         },
         "note": "Includes startup; instructions are not cycles or hardware time.",
         "rawRecordBytes": {},
-        "observedStackBytes": 176,
+        "observedStackBytes": 84,
         "descriptorReads": {
           "byteLoads": 92,
           "traceSha256": "635082ddefb5b8f694329d40c03425c26d94dfc0f9a1acebe9a2c445e8c402d4",
@@ -241,16 +241,16 @@
       "family": "span",
       "batch": 2,
       "profile": "release",
-      "imageSha256": "f7507beea74d17530ccde09b45ec3cb0a83eddc08eb0908938d635f0b12f37dc",
+      "imageSha256": "ff3b62bec2f462c8efac04d4b1fdf2b4b844ef91c74910c44cc61d53ebadcc0c",
       "sourceSha256": "2d71b9fcf5542577ff89534892ddb3dffb0ec380bb9d732affaedbd606f84775",
       "expectedSha256": "b9e60c2ad5a25200af78c622206fd88caf3b26ea420a11e2b88a94facebb4142",
       "caseDataSha256": "88b638581bb3c3229d02979d09216ff7325498e1696689e47fd83df7a24b3e7d",
       "cases": 24,
       "checkedValues": 120,
-      "flashBytes": 2457,
+      "flashBytes": 2433,
       "staticRamBytes": 888,
       "execution": {
-        "executedInstructions": 107420,
+        "executedInstructions": 107318,
         "unalignedRamAccesses": [],
         "ramAccessWidths": {
           "write1": 7318,
@@ -262,7 +262,7 @@
         },
         "note": "Includes startup; instructions are not cycles or hardware time.",
         "rawRecordBytes": {},
-        "observedStackBytes": 224,
+        "observedStackBytes": 76,
         "descriptorReads": {
           "byteLoads": 92,
           "traceSha256": "635082ddefb5b8f694329d40c03425c26d94dfc0f9a1acebe9a2c445e8c402d4",
@@ -275,16 +275,16 @@
       "family": "span",
       "batch": 3,
       "profile": "debug",
-      "imageSha256": "e3e2824aa85c05d94acea20bd463674219b6a39c02ef6a1db58ac63a185fa0dc",
+      "imageSha256": "a9dbe87cc2fddfbaa484be9ec2358fb0876b0e515b7b2db66f63245d9481c39a",
       "sourceSha256": "744efc02194ba07457b935f307e6bc3216313e13a6b5e8badadc318998851822",
       "expectedSha256": "7eaf96ecc0f57d50922808e939211b788b9bdd69321077a02615096714354af8",
       "caseDataSha256": "27189dddfd860f46f9a6089363b1340d48787e7ad7b476ee24e14e32e64b7eeb",
       "cases": 24,
       "checkedValues": 120,
-      "flashBytes": 2741,
+      "flashBytes": 2721,
       "staticRamBytes": 904,
       "execution": {
-        "executedInstructions": 123516,
+        "executedInstructions": 123512,
         "unalignedRamAccesses": [],
         "ramAccessWidths": {
           "write1": 7504,
@@ -296,7 +296,7 @@
         },
         "note": "Includes startup; instructions are not cycles or hardware time.",
         "rawRecordBytes": {},
-        "observedStackBytes": 176,
+        "observedStackBytes": 84,
         "descriptorReads": {
           "byteLoads": 94,
           "traceSha256": "cfe2fe4ccb707387b6ce55dae955d6b733ddcf18e874403302c6c3e34e595501",
@@ -309,16 +309,16 @@
       "family": "span",
       "batch": 3,
       "profile": "release",
-      "imageSha256": "c8ac52466cebd797b7fd7b4a749619c103ae2fc0aa5753fbf079610ed5ec7bd3",
+      "imageSha256": "b13fe68f0924cf1a05b8a7cc67e8d057004f21bc7b8f3d9636747f2b503b26eb",
       "sourceSha256": "744efc02194ba07457b935f307e6bc3216313e13a6b5e8badadc318998851822",
       "expectedSha256": "7eaf96ecc0f57d50922808e939211b788b9bdd69321077a02615096714354af8",
       "caseDataSha256": "27189dddfd860f46f9a6089363b1340d48787e7ad7b476ee24e14e32e64b7eeb",
       "cases": 24,
       "checkedValues": 120,
-      "flashBytes": 2457,
+      "flashBytes": 2433,
       "staticRamBytes": 888,
       "execution": {
-        "executedInstructions": 107252,
+        "executedInstructions": 107150,
         "unalignedRamAccesses": [],
         "ramAccessWidths": {
           "write1": 7318,
@@ -330,7 +330,7 @@
         },
         "note": "Includes startup; instructions are not cycles or hardware time.",
         "rawRecordBytes": {},
-        "observedStackBytes": 224,
+        "observedStackBytes": 76,
         "descriptorReads": {
           "byteLoads": 94,
           "traceSha256": "cfe2fe4ccb707387b6ce55dae955d6b733ddcf18e874403302c6c3e34e595501",
@@ -343,16 +343,16 @@
       "family": "span",
       "batch": 4,
       "profile": "debug",
-      "imageSha256": "2d3642646888550fda2d304b272b945e7177331ac12c109fea9d1b6de5f1b823",
+      "imageSha256": "711e6438817ef38cc758caa6a7a79571de6ea3538ce22273c109bbee15d99382",
       "sourceSha256": "b1ceead3eaaf586bb6d832d9b38ec7bc3fb78e4c81fd9a1235ee32d7f488d2ee",
       "expectedSha256": "c1d726afd656f1169450ce59b172402a1c0fe956830fa995653fee306c44b7b1",
       "caseDataSha256": "1e8de8838faa66b4e9d836536abcb5d0045d9cde0ba3b6f3b956f0a8f3494c59",
       "cases": 24,
       "checkedValues": 120,
-      "flashBytes": 2741,
+      "flashBytes": 2721,
       "staticRamBytes": 904,
       "execution": {
-        "executedInstructions": 124158,
+        "executedInstructions": 124154,
         "unalignedRamAccesses": [],
         "ramAccessWidths": {
           "write1": 7519,
@@ -364,7 +364,7 @@
         },
         "note": "Includes startup; instructions are not cycles or hardware time.",
         "rawRecordBytes": {},
-        "observedStackBytes": 176,
+        "observedStackBytes": 84,
         "descriptorReads": {
           "byteLoads": 96,
           "traceSha256": "d465f80d396bfbba3bc78a10878801708e9eb78d6e447b21836569b730260bbd",
@@ -377,16 +377,16 @@
       "family": "span",
       "batch": 4,
       "profile": "release",
-      "imageSha256": "b38389487f60a9da51b41796f068900703dffa4732a78ba1dfc8fc60bd93ffe5",
+      "imageSha256": "5615805cb58f1ff1ec6ad63d2f4d550f465023fa50419db25b3b46daaf719acd",
       "sourceSha256": "b1ceead3eaaf586bb6d832d9b38ec7bc3fb78e4c81fd9a1235ee32d7f488d2ee",
       "expectedSha256": "c1d726afd656f1169450ce59b172402a1c0fe956830fa995653fee306c44b7b1",
       "caseDataSha256": "1e8de8838faa66b4e9d836536abcb5d0045d9cde0ba3b6f3b956f0a8f3494c59",
       "cases": 24,
       "checkedValues": 120,
-      "flashBytes": 2457,
+      "flashBytes": 2433,
       "staticRamBytes": 888,
       "execution": {
-        "executedInstructions": 107750,
+        "executedInstructions": 107648,
         "unalignedRamAccesses": [],
         "ramAccessWidths": {
           "write1": 7318,
@@ -398,7 +398,7 @@
         },
         "note": "Includes startup; instructions are not cycles or hardware time.",
         "rawRecordBytes": {},
-        "observedStackBytes": 224,
+        "observedStackBytes": 76,
         "descriptorReads": {
           "byteLoads": 96,
           "traceSha256": "d465f80d396bfbba3bc78a10878801708e9eb78d6e447b21836569b730260bbd",
@@ -411,16 +411,16 @@
       "family": "span",
       "batch": 5,
       "profile": "debug",
-      "imageSha256": "f96315cbf5b014a4eb0182f1a2e67eae2125af7a43a9ddb8ee1842c9d50ab7c4",
+      "imageSha256": "93247fbc4c2b73b1bfd8eff4eb941c48479eaf7ef9dc274c1d44af5576f5dd1b",
       "sourceSha256": "8252dec18d312e3e877d7908eb54e2f3dd5a14ee48ebb54c919d11a92228b312",
       "expectedSha256": "0146c7012959a585aa4ee3f91488b495364bc0a168d7a7cb2a2b5f77e72c66d1",
       "caseDataSha256": "697fce9f02295e53c7c09d4a2ba3f0ca795ab877b7cc51ed21e593712097f7d7",
       "cases": 24,
       "checkedValues": 120,
-      "flashBytes": 2741,
+      "flashBytes": 2721,
       "staticRamBytes": 904,
       "execution": {
-        "executedInstructions": 125504,
+        "executedInstructions": 125500,
         "unalignedRamAccesses": [],
         "ramAccessWidths": {
           "write1": 7511,
@@ -432,7 +432,7 @@
         },
         "note": "Includes startup; instructions are not cycles or hardware time.",
         "rawRecordBytes": {},
-        "observedStackBytes": 176,
+        "observedStackBytes": 84,
         "descriptorReads": {
           "byteLoads": 118,
           "traceSha256": "572034db57cd3189a0cb6b564da18203bdd6c306bee84aa674a43002c94d72e5",
@@ -445,16 +445,16 @@
       "family": "span",
       "batch": 5,
       "profile": "release",
-      "imageSha256": "8c70d9dccdb2bca78320cbed89ab574f1146f5ba8cb740318aa68916fd546388",
+      "imageSha256": "cd08e47e95c9538b0412ea67177ee1613a95dd55711dc07dcb3e2cbcf9a8a184",
       "sourceSha256": "8252dec18d312e3e877d7908eb54e2f3dd5a14ee48ebb54c919d11a92228b312",
       "expectedSha256": "0146c7012959a585aa4ee3f91488b495364bc0a168d7a7cb2a2b5f77e72c66d1",
       "caseDataSha256": "697fce9f02295e53c7c09d4a2ba3f0ca795ab877b7cc51ed21e593712097f7d7",
       "cases": 24,
       "checkedValues": 120,
-      "flashBytes": 2457,
+      "flashBytes": 2433,
       "staticRamBytes": 888,
       "execution": {
-        "executedInstructions": 108666,
+        "executedInstructions": 108564,
         "unalignedRamAccesses": [],
         "ramAccessWidths": {
           "write1": 7318,
@@ -466,7 +466,7 @@
         },
         "note": "Includes startup; instructions are not cycles or hardware time.",
         "rawRecordBytes": {},
-        "observedStackBytes": 224,
+        "observedStackBytes": 76,
         "descriptorReads": {
           "byteLoads": 118,
           "traceSha256": "572034db57cd3189a0cb6b564da18203bdd6c306bee84aa674a43002c94d72e5",
@@ -479,16 +479,16 @@
       "family": "span",
       "batch": 6,
       "profile": "debug",
-      "imageSha256": "dc7ee0c9cbfa99fea5f59128c42a307856448419b5882e91f21767fcbd446f30",
+      "imageSha256": "7a929e86c75a93c98686f491fdd56f0ac99102fceeb492dbf1d7b780dee2ae3b",
       "sourceSha256": "afabc666724c2f8de6b1ec91893aa18856267d99395c59f7d15ddb56850cc729",
       "expectedSha256": "50dcdf2ea19e1e1ad27dd0521e1bd562bc54cea47786efee9abb44d05011972d",
       "caseDataSha256": "c2651bcb30472c8946921fdc5b1308b76f7f0fa3a9a6713efea0759b251576c6",
       "cases": 24,
       "checkedValues": 120,
-      "flashBytes": 2741,
+      "flashBytes": 2721,
       "staticRamBytes": 904,
       "execution": {
-        "executedInstructions": 125283,
+        "executedInstructions": 125279,
         "unalignedRamAccesses": [],
         "ramAccessWidths": {
           "write1": 7514,
@@ -500,7 +500,7 @@
         },
         "note": "Includes startup; instructions are not cycles or hardware time.",
         "rawRecordBytes": {},
-        "observedStackBytes": 176,
+        "observedStackBytes": 84,
         "descriptorReads": {
           "byteLoads": 126,
           "traceSha256": "9ea4ad6ae6222ca7a5d2b1898d02025a854b2faa95d5d70bef3913dd2bad88af",
@@ -513,16 +513,16 @@
       "family": "span",
       "batch": 6,
       "profile": "release",
-      "imageSha256": "0e41095ecd1737ff3733c59b07b35e75b773ab80ef0a0ab882d2fbcc03a0bae9",
+      "imageSha256": "0583ef2490ce99df8b63850ef81e42adc97bdc876e0e6bcc5dfd929415cbad75",
       "sourceSha256": "afabc666724c2f8de6b1ec91893aa18856267d99395c59f7d15ddb56850cc729",
       "expectedSha256": "50dcdf2ea19e1e1ad27dd0521e1bd562bc54cea47786efee9abb44d05011972d",
       "caseDataSha256": "c2651bcb30472c8946921fdc5b1308b76f7f0fa3a9a6713efea0759b251576c6",
       "cases": 24,
       "checkedValues": 120,
-      "flashBytes": 2457,
+      "flashBytes": 2433,
       "staticRamBytes": 888,
       "execution": {
-        "executedInstructions": 108518,
+        "executedInstructions": 108416,
         "unalignedRamAccesses": [],
         "ramAccessWidths": {
           "write1": 7318,
@@ -534,7 +534,7 @@
         },
         "note": "Includes startup; instructions are not cycles or hardware time.",
         "rawRecordBytes": {},
-        "observedStackBytes": 224,
+        "observedStackBytes": 76,
         "descriptorReads": {
           "byteLoads": 126,
           "traceSha256": "9ea4ad6ae6222ca7a5d2b1898d02025a854b2faa95d5d70bef3913dd2bad88af",
@@ -547,16 +547,16 @@
       "family": "span",
       "batch": 7,
       "profile": "debug",
-      "imageSha256": "830cba32abb68669484677b81f0a17168d32c057e95fe5b929e07d41b35a5da6",
+      "imageSha256": "fcd1f79c583122792f64e7ac67580540b400f0cb1200cd92bb85495635473db2",
       "sourceSha256": "a437abff16479dd120b3e65ce4b6cae2efafef368b78771037f278e295dc0f93",
       "expectedSha256": "4406d17b10456bea3dc458e8ffcb25f694dd005cb8c35d69b238aa62bb60afd1",
       "caseDataSha256": "5331071674cb01d54d45da45f9e70f4710c8be9d7b327018ea61dc399cff81ec",
       "cases": 11,
       "checkedValues": 55,
-      "flashBytes": 2429,
+      "flashBytes": 2409,
       "staticRamBytes": 644,
       "execution": {
-        "executedInstructions": 63873,
+        "executedInstructions": 63869,
         "unalignedRamAccesses": [],
         "ramAccessWidths": {
           "write1": 3670,
@@ -568,7 +568,7 @@
         },
         "note": "Includes startup; instructions are not cycles or hardware time.",
         "rawRecordBytes": {},
-        "observedStackBytes": 176,
+        "observedStackBytes": 84,
         "descriptorReads": {
           "byteLoads": 304,
           "traceSha256": "fecff960e80e434cf15d65d22bf760f5f42f8210f70a2f52a97a0c2c5dd6e627",
@@ -581,16 +581,16 @@
       "family": "span",
       "batch": 7,
       "profile": "release",
-      "imageSha256": "fd5d6bbfbd457ba2d1ef98e7c4e0874343b992753fa672fd357f411c583871c4",
+      "imageSha256": "b50e8a2598146b2898df83f9d9069fffbde3a1a2e04ac38f94c7b7fe6bdfd7ba",
       "sourceSha256": "a437abff16479dd120b3e65ce4b6cae2efafef368b78771037f278e295dc0f93",
       "expectedSha256": "4406d17b10456bea3dc458e8ffcb25f694dd005cb8c35d69b238aa62bb60afd1",
       "caseDataSha256": "5331071674cb01d54d45da45f9e70f4710c8be9d7b327018ea61dc399cff81ec",
       "cases": 11,
       "checkedValues": 55,
-      "flashBytes": 2145,
+      "flashBytes": 2121,
       "staticRamBytes": 628,
       "execution": {
-        "executedInstructions": 53484,
+        "executedInstructions": 53434,
         "unalignedRamAccesses": [],
         "ramAccessWidths": {
           "write1": 3574,
@@ -602,7 +602,7 @@
         },
         "note": "Includes startup; instructions are not cycles or hardware time.",
         "rawRecordBytes": {},
-        "observedStackBytes": 224,
+        "observedStackBytes": 76,
         "descriptorReads": {
           "byteLoads": 304,
           "traceSha256": "fecff960e80e434cf15d65d22bf760f5f42f8210f70a2f52a97a0c2c5dd6e627",
@@ -615,28 +615,28 @@
       "family": "servo",
       "batch": 0,
       "profile": "debug",
-      "imageSha256": "97dd4135c9337286c5b2ff0bef2d7ed5940d444e6e01457c2730624ec39ba001",
+      "imageSha256": "625a9244137f85a9f33b39d48fbf52f3da45de1c44cda8a8eb4345ec52296167",
       "sourceSha256": "063e73df8ebdf634385da1612a4d8ac06e706ac64252695665d9dad0f6f23694",
       "expectedSha256": "ee4951c6ba96353e80d2ec26452a6523daf52a45fd5764b48e5d8edbe3611944",
       "caseDataSha256": "b837b2130d690a6d93b384f0dbe5d7dd82e4a332a0cdc7a46fcb96849a92d564",
       "cases": 24,
       "checkedValues": 90,
-      "flashBytes": 8249,
+      "flashBytes": 8225,
       "staticRamBytes": 584,
       "execution": {
-        "executedInstructions": 19324,
+        "executedInstructions": 19272,
         "unalignedRamAccesses": [],
         "ramAccessWidths": {
           "write1": 2360,
-          "write4": 405,
-          "read4": 277,
+          "write4": 429,
+          "read4": 301,
           "write2": 240,
           "read1": 1787,
           "read2": 370
         },
         "note": "Includes startup; instructions are not cycles or hardware time.",
         "rawRecordBytes": {},
-        "observedStackBytes": 292
+        "observedStackBytes": 208
       }
     },
     {
@@ -644,28 +644,28 @@
       "family": "servo",
       "batch": 0,
       "profile": "release",
-      "imageSha256": "f7f13a65ebc8d0d399f5b8162e621f5d1713f6642df6b93e047c0254e3264af9",
+      "imageSha256": "4773ba9eb4b95f122776d341f1b6823a890782d1346e6716cafa4ee847881813",
       "sourceSha256": "063e73df8ebdf634385da1612a4d8ac06e706ac64252695665d9dad0f6f23694",
       "expectedSha256": "ee4951c6ba96353e80d2ec26452a6523daf52a45fd5764b48e5d8edbe3611944",
       "caseDataSha256": "b837b2130d690a6d93b384f0dbe5d7dd82e4a332a0cdc7a46fcb96849a92d564",
       "cases": 24,
       "checkedValues": 90,
-      "flashBytes": 7433,
+      "flashBytes": 7417,
       "staticRamBytes": 572,
       "execution": {
-        "executedInstructions": 18406,
+        "executedInstructions": 18404,
         "unalignedRamAccesses": [],
         "ramAccessWidths": {
           "write1": 2297,
-          "write4": 588,
-          "read4": 467,
+          "write4": 612,
+          "read4": 493,
           "write2": 81,
           "read1": 1728,
           "read2": 73
         },
         "note": "Includes startup; instructions are not cycles or hardware time.",
         "rawRecordBytes": {},
-        "observedStackBytes": 304
+        "observedStackBytes": 188
       }
     },
     {
@@ -673,28 +673,28 @@
       "family": "servo",
       "batch": 1,
       "profile": "debug",
-      "imageSha256": "0041b11293c772ad583167213f165d4819f2c38b3ec83b375019e344085e1041",
+      "imageSha256": "d664cda34ecfeca946a9c1d7ca94844047e82df73ba7e31ba2fdff29cee69288",
       "sourceSha256": "8b388f23f826b4b02980448a15bb4f0142b490093b35e984dc2618f9e005628a",
       "expectedSha256": "a54087a6c1efb6eaf92a7b5f173be63e7435a715e8a3b52fd7c1c0c89eeaadcf",
       "caseDataSha256": "90126f5121f9087c879ff31ca11709fb06e2dd97ac97696259cb6ba71ccb9fc8",
       "cases": 24,
       "checkedValues": 139,
-      "flashBytes": 8249,
+      "flashBytes": 8225,
       "staticRamBytes": 780,
       "execution": {
-        "executedInstructions": 21853,
+        "executedInstructions": 21801,
         "unalignedRamAccesses": [],
         "ramAccessWidths": {
           "write1": 2556,
-          "write4": 504,
-          "read4": 378,
+          "write4": 528,
+          "read4": 402,
           "write2": 340,
           "read1": 1787,
           "read2": 570
         },
         "note": "Includes startup; instructions are not cycles or hardware time.",
         "rawRecordBytes": {},
-        "observedStackBytes": 292
+        "observedStackBytes": 208
       }
     },
     {
@@ -702,28 +702,28 @@
       "family": "servo",
       "batch": 1,
       "profile": "release",
-      "imageSha256": "a28ecfb22260383d2238dbdaee95a2ec29e73d235e2331434288471df882f41e",
+      "imageSha256": "476b387c2b9eca20f067f9133728ca59d9e258f92466bdb37b91e400e3d02517",
       "sourceSha256": "8b388f23f826b4b02980448a15bb4f0142b490093b35e984dc2618f9e005628a",
       "expectedSha256": "a54087a6c1efb6eaf92a7b5f173be63e7435a715e8a3b52fd7c1c0c89eeaadcf",
       "caseDataSha256": "90126f5121f9087c879ff31ca11709fb06e2dd97ac97696259cb6ba71ccb9fc8",
       "cases": 24,
       "checkedValues": 139,
-      "flashBytes": 7433,
+      "flashBytes": 7417,
       "staticRamBytes": 768,
       "execution": {
-        "executedInstructions": 20333,
+        "executedInstructions": 20331,
         "unalignedRamAccesses": [],
         "ramAccessWidths": {
           "write1": 2493,
-          "write4": 735,
-          "read4": 565,
+          "write4": 759,
+          "read4": 591,
           "write2": 81,
           "read1": 1728,
           "read2": 73
         },
         "note": "Includes startup; instructions are not cycles or hardware time.",
         "rawRecordBytes": {},
-        "observedStackBytes": 304
+        "observedStackBytes": 188
       }
     },
     {
@@ -731,28 +731,28 @@
       "family": "servo",
       "batch": 2,
       "profile": "debug",
-      "imageSha256": "b0df4d36ba6f2ad8de617d3a43311d2003976f203e8f8b52de4a2975868fe451",
+      "imageSha256": "6f23169021911b5a919eebae72b40d16eeb8454fd8d3be02b54037a6704752c3",
       "sourceSha256": "c5b24ea17562207e1048eae73045af541568c5cdd02c520800471015ef7a7824",
       "expectedSha256": "0e7990c29b3e4b437b55ca73a59cc19664116584861875058641a831e723e3c0",
       "caseDataSha256": "45834689f3c78d3444b330d20a01a29d007d5903611fb056ba50d51f5d9d1063",
       "cases": 24,
       "checkedValues": 172,
-      "flashBytes": 8873,
+      "flashBytes": 8849,
       "staticRamBytes": 912,
       "execution": {
-        "executedInstructions": 25380,
+        "executedInstructions": 25328,
         "unalignedRamAccesses": [],
         "ramAccessWidths": {
           "write1": 2715,
-          "write4": 725,
-          "read4": 621,
+          "write4": 749,
+          "read4": 645,
           "write2": 446,
           "read1": 1906,
           "read2": 794
         },
         "note": "Includes startup; instructions are not cycles or hardware time.",
         "rawRecordBytes": {},
-        "observedStackBytes": 352
+        "observedStackBytes": 244
       }
     },
     {
@@ -760,28 +760,28 @@
       "family": "servo",
       "batch": 2,
       "profile": "release",
-      "imageSha256": "39f0a43fa4a08c2fec737a4efd13d7e58c59e73c09c5ae9686b4bcc0e5a8b6cf",
+      "imageSha256": "24a026b73c83a3f15ce6fd0eefd9b644e0becd10f0a7997a8d9d893da5324c3c",
       "sourceSha256": "c5b24ea17562207e1048eae73045af541568c5cdd02c520800471015ef7a7824",
       "expectedSha256": "0e7990c29b3e4b437b55ca73a59cc19664116584861875058641a831e723e3c0",
       "caseDataSha256": "45834689f3c78d3444b330d20a01a29d007d5903611fb056ba50d51f5d9d1063",
       "cases": 24,
       "checkedValues": 172,
-      "flashBytes": 7789,
+      "flashBytes": 7773,
       "staticRamBytes": 900,
       "execution": {
-        "executedInstructions": 22969,
+        "executedInstructions": 22979,
         "unalignedRamAccesses": [],
         "ramAccessWidths": {
           "write1": 2625,
-          "write4": 942,
-          "read4": 766,
+          "write4": 966,
+          "read4": 804,
           "write2": 96,
           "read1": 1728,
           "read2": 101
         },
         "note": "Includes startup; instructions are not cycles or hardware time.",
         "rawRecordBytes": {},
-        "observedStackBytes": 376
+        "observedStackBytes": 208
       }
     },
     {
@@ -789,28 +789,28 @@
       "family": "servo",
       "batch": 3,
       "profile": "debug",
-      "imageSha256": "1528fa338b050e91de4163c46f5954b8d2e3e95ec9391f31a32f6f73408a8c31",
+      "imageSha256": "c4a41caa3675c183d61859d7ef434ae8b88be847e30d537fc609e8488656b747",
       "sourceSha256": "8ee2dfee57c363adda5db8219e0aded43ca873020e9a2ea643db2f4e8825e1fe",
       "expectedSha256": "88bc381ea3789ebf38efd52d250ca8209d4d5aed4f90aaa20d768a048cab55ff",
       "caseDataSha256": "b1326e25b03fba859f9811fed6063294638b2230fbbf51a5689b7359368efbe3",
       "cases": 5,
       "checkedValues": 15,
-      "flashBytes": 3621,
+      "flashBytes": 3597,
       "staticRamBytes": 280,
       "execution": {
-        "executedInstructions": 4909,
+        "executedInstructions": 4895,
         "unalignedRamAccesses": [],
         "ramAccessWidths": {
           "write1": 647,
-          "write4": 87,
-          "read4": 52,
+          "write4": 92,
+          "read4": 57,
           "write2": 48,
           "read1": 365,
           "read2": 60
         },
         "note": "Includes startup; instructions are not cycles or hardware time.",
         "rawRecordBytes": {},
-        "observedStackBytes": 212
+        "observedStackBytes": 164
       }
     },
     {
@@ -818,28 +818,28 @@
       "family": "servo",
       "batch": 3,
       "profile": "release",
-      "imageSha256": "d00846f23bf29e90b16096375aaa2241ca9816a38f4b4def5e731e24b91fd471",
+      "imageSha256": "572d6f7ef8272f32845d202e8629ccc35e86e362da42deef43a3ea818a95ea32",
       "sourceSha256": "8ee2dfee57c363adda5db8219e0aded43ca873020e9a2ea643db2f4e8825e1fe",
       "expectedSha256": "88bc381ea3789ebf38efd52d250ca8209d4d5aed4f90aaa20d768a048cab55ff",
       "caseDataSha256": "b1326e25b03fba859f9811fed6063294638b2230fbbf51a5689b7359368efbe3",
       "cases": 5,
       "checkedValues": 15,
-      "flashBytes": 3253,
+      "flashBytes": 3237,
       "staticRamBytes": 272,
       "execution": {
-        "executedInstructions": 4786,
+        "executedInstructions": 4782,
         "unalignedRamAccesses": [],
         "ramAccessWidths": {
           "write1": 629,
-          "write4": 123,
-          "read4": 93,
+          "write4": 128,
+          "read4": 98,
           "write2": 22,
           "read1": 360,
           "read2": 15
         },
         "note": "Includes startup; instructions are not cycles or hardware time.",
         "rawRecordBytes": {},
-        "observedStackBytes": 212
+        "observedStackBytes": 160
       }
     },
     {
@@ -847,28 +847,28 @@
       "family": "h743",
       "batch": 0,
       "profile": "debug",
-      "imageSha256": "7dc7dc71ad995d56adb96ec6a5cbf79e4401c1999e0fe75a167f4e94a94d6e88",
+      "imageSha256": "7835c00aad2a43f14ac286b76ed20f254469cb7f0392a9ac2e2ad913d1373d16",
       "sourceSha256": "033a1e250bdec323b12f0034e5447d9b97bdf869ee636bc99e786031dfb4795d",
       "expectedSha256": "c35b9030d108632be313de9ddb71bed0880040490c10194b9a2b8918583d3993",
       "caseDataSha256": "b837b2130d690a6d93b384f0dbe5d7dd82e4a332a0cdc7a46fcb96849a92d564",
       "cases": 24,
       "checkedValues": 90,
-      "flashBytes": 8241,
+      "flashBytes": 8217,
       "staticRamBytes": 576,
       "execution": {
-        "executedInstructions": 19268,
+        "executedInstructions": 19216,
         "unalignedRamAccesses": [],
         "ramAccessWidths": {
           "write1": 2352,
-          "write4": 405,
-          "read4": 277,
+          "write4": 429,
+          "read4": 301,
           "write2": 240,
           "read1": 1787,
           "read2": 370
         },
         "note": "Includes startup; instructions are not cycles or hardware time.",
         "rawRecordBytes": {},
-        "observedStackBytes": 292
+        "observedStackBytes": 208
       }
     },
     {
@@ -876,28 +876,28 @@
       "family": "h743",
       "batch": 0,
       "profile": "release",
-      "imageSha256": "228d85b2aa50135fd16eef59b32857485f7d8c1e14184dcc190cb570817dee4b",
+      "imageSha256": "2e83a77b07077807507fb794932e0716fc504b92f9ebfea3bd7810c64a54fb83",
       "sourceSha256": "033a1e250bdec323b12f0034e5447d9b97bdf869ee636bc99e786031dfb4795d",
       "expectedSha256": "c35b9030d108632be313de9ddb71bed0880040490c10194b9a2b8918583d3993",
       "caseDataSha256": "b837b2130d690a6d93b384f0dbe5d7dd82e4a332a0cdc7a46fcb96849a92d564",
       "cases": 24,
       "checkedValues": 90,
-      "flashBytes": 7425,
+      "flashBytes": 7409,
       "staticRamBytes": 564,
       "execution": {
-        "executedInstructions": 18350,
+        "executedInstructions": 18348,
         "unalignedRamAccesses": [],
         "ramAccessWidths": {
           "write1": 2289,
-          "write4": 588,
-          "read4": 467,
+          "write4": 612,
+          "read4": 493,
           "write2": 81,
           "read1": 1728,
           "read2": 73
         },
         "note": "Includes startup; instructions are not cycles or hardware time.",
         "rawRecordBytes": {},
-        "observedStackBytes": 304
+        "observedStackBytes": 188
       }
     },
     {
@@ -905,28 +905,28 @@
       "family": "h743",
       "batch": 1,
       "profile": "debug",
-      "imageSha256": "dda3570a24574bb4631f81ba5020dcd12145690f60d56f93eecfc9a01fa566a1",
+      "imageSha256": "562c7b407b40c87d239f13496bcd1b50e8d4fb7aa91ce5523944632d1c759a5e",
       "sourceSha256": "22668e6baced8387a14cde44934bb21e8aab009a5deaba38d94c8299f51030b4",
       "expectedSha256": "a54087a6c1efb6eaf92a7b5f173be63e7435a715e8a3b52fd7c1c0c89eeaadcf",
       "caseDataSha256": "90126f5121f9087c879ff31ca11709fb06e2dd97ac97696259cb6ba71ccb9fc8",
       "cases": 24,
       "checkedValues": 139,
-      "flashBytes": 8241,
+      "flashBytes": 8217,
       "staticRamBytes": 772,
       "execution": {
-        "executedInstructions": 21797,
+        "executedInstructions": 21745,
         "unalignedRamAccesses": [],
         "ramAccessWidths": {
           "write1": 2548,
-          "write4": 504,
-          "read4": 378,
+          "write4": 528,
+          "read4": 402,
           "write2": 340,
           "read1": 1787,
           "read2": 570
         },
         "note": "Includes startup; instructions are not cycles or hardware time.",
         "rawRecordBytes": {},
-        "observedStackBytes": 292
+        "observedStackBytes": 208
       }
     },
     {
@@ -934,28 +934,28 @@
       "family": "h743",
       "batch": 1,
       "profile": "release",
-      "imageSha256": "39a10c5de09131ec5b503f10f30877e9ba787fdd5ab083402de3198c9f846472",
+      "imageSha256": "b9e4f49d88d8ac238db5392bd5665759bde6693bca15f82b080c324dc26e43aa",
       "sourceSha256": "22668e6baced8387a14cde44934bb21e8aab009a5deaba38d94c8299f51030b4",
       "expectedSha256": "a54087a6c1efb6eaf92a7b5f173be63e7435a715e8a3b52fd7c1c0c89eeaadcf",
       "caseDataSha256": "90126f5121f9087c879ff31ca11709fb06e2dd97ac97696259cb6ba71ccb9fc8",
       "cases": 24,
       "checkedValues": 139,
-      "flashBytes": 7425,
+      "flashBytes": 7409,
       "staticRamBytes": 760,
       "execution": {
-        "executedInstructions": 20277,
+        "executedInstructions": 20275,
         "unalignedRamAccesses": [],
         "ramAccessWidths": {
           "write1": 2485,
-          "write4": 735,
-          "read4": 565,
+          "write4": 759,
+          "read4": 591,
           "write2": 81,
           "read1": 1728,
           "read2": 73
         },
         "note": "Includes startup; instructions are not cycles or hardware time.",
         "rawRecordBytes": {},
-        "observedStackBytes": 304
+        "observedStackBytes": 188
       }
     },
     {
@@ -963,28 +963,28 @@
       "family": "h743",
       "batch": 2,
       "profile": "debug",
-      "imageSha256": "23c02f1890c60015e9bf0a76e6ed1a68b08d67cf2ba74ac47231e9d5bc3bbc90",
+      "imageSha256": "82770eddc8f04cbde555702348a2e0f0f2d3a6f9a2bff05f0ca71c1705aa06de",
       "sourceSha256": "cbd76144f58a490d6f33722e559a086b2f917fcf088c9532acc9f7a5566959e4",
       "expectedSha256": "737db26e8b6f0d1e1766c4a23a259eb596db3b9b24ddbc6f29b01b62f973dbf7",
       "caseDataSha256": "45834689f3c78d3444b330d20a01a29d007d5903611fb056ba50d51f5d9d1063",
       "cases": 24,
       "checkedValues": 174,
-      "flashBytes": 8865,
+      "flashBytes": 8841,
       "staticRamBytes": 912,
       "execution": {
-        "executedInstructions": 25426,
+        "executedInstructions": 25374,
         "unalignedRamAccesses": [],
         "ramAccessWidths": {
           "write1": 2715,
-          "write4": 729,
-          "read4": 625,
+          "write4": 753,
+          "read4": 649,
           "write2": 450,
           "read1": 1906,
           "read2": 802
         },
         "note": "Includes startup; instructions are not cycles or hardware time.",
         "rawRecordBytes": {},
-        "observedStackBytes": 352
+        "observedStackBytes": 244
       }
     },
     {
@@ -992,28 +992,28 @@
       "family": "h743",
       "batch": 2,
       "profile": "release",
-      "imageSha256": "c9d598cca145fe572fae4500b9346909e74487979f22a5a60023a52aa79523fe",
+      "imageSha256": "1d0beea4400e8cb2e567c9e6469e37b18112086b514cbf2bc73d1fa767e270d1",
       "sourceSha256": "cbd76144f58a490d6f33722e559a086b2f917fcf088c9532acc9f7a5566959e4",
       "expectedSha256": "737db26e8b6f0d1e1766c4a23a259eb596db3b9b24ddbc6f29b01b62f973dbf7",
       "caseDataSha256": "45834689f3c78d3444b330d20a01a29d007d5903611fb056ba50d51f5d9d1063",
       "cases": 24,
       "checkedValues": 174,
-      "flashBytes": 7781,
+      "flashBytes": 7765,
       "staticRamBytes": 900,
       "execution": {
-        "executedInstructions": 22989,
+        "executedInstructions": 22999,
         "unalignedRamAccesses": [],
         "ramAccessWidths": {
           "write1": 2625,
-          "write4": 948,
-          "read4": 770,
+          "write4": 972,
+          "read4": 808,
           "write2": 96,
           "read1": 1728,
           "read2": 101
         },
         "note": "Includes startup; instructions are not cycles or hardware time.",
         "rawRecordBytes": {},
-        "observedStackBytes": 376
+        "observedStackBytes": 208
       }
     },
     {
@@ -1021,28 +1021,28 @@
       "family": "h743",
       "batch": 3,
       "profile": "debug",
-      "imageSha256": "c9e8b280767b8bfb7c1e5253aa6ac19ac589cbdec89ed29a7a3823bc209a0198",
+      "imageSha256": "2072a4e0ac9468386885ba6e12ad4a57169254d6d62812d2e3ac9e19151030e5",
       "sourceSha256": "8763c129aac1c6b4268d4fd969c1cf5b3d4beb0a096a89655316fb45f95780a5",
       "expectedSha256": "88bc381ea3789ebf38efd52d250ca8209d4d5aed4f90aaa20d768a048cab55ff",
       "caseDataSha256": "b1326e25b03fba859f9811fed6063294638b2230fbbf51a5689b7359368efbe3",
       "cases": 5,
       "checkedValues": 15,
-      "flashBytes": 3613,
+      "flashBytes": 3589,
       "staticRamBytes": 272,
       "execution": {
-        "executedInstructions": 4853,
+        "executedInstructions": 4839,
         "unalignedRamAccesses": [],
         "ramAccessWidths": {
           "write1": 639,
-          "write4": 87,
-          "read4": 52,
+          "write4": 92,
+          "read4": 57,
           "write2": 48,
           "read1": 365,
           "read2": 60
         },
         "note": "Includes startup; instructions are not cycles or hardware time.",
         "rawRecordBytes": {},
-        "observedStackBytes": 212
+        "observedStackBytes": 164
       }
     },
     {
@@ -1050,28 +1050,28 @@
       "family": "h743",
       "batch": 3,
       "profile": "release",
-      "imageSha256": "8969b0f69d85aaa6c3d7b3267c0e86eb66dd6dba6a9ae503f728e3fe778a8a4c",
+      "imageSha256": "ad94aa401e2acf5e1e520d8ef19fe094120c017ef03b423f1145051abd9c2678",
       "sourceSha256": "8763c129aac1c6b4268d4fd969c1cf5b3d4beb0a096a89655316fb45f95780a5",
       "expectedSha256": "88bc381ea3789ebf38efd52d250ca8209d4d5aed4f90aaa20d768a048cab55ff",
       "caseDataSha256": "b1326e25b03fba859f9811fed6063294638b2230fbbf51a5689b7359368efbe3",
       "cases": 5,
       "checkedValues": 15,
-      "flashBytes": 3245,
+      "flashBytes": 3229,
       "staticRamBytes": 264,
       "execution": {
-        "executedInstructions": 4730,
+        "executedInstructions": 4726,
         "unalignedRamAccesses": [],
         "ramAccessWidths": {
           "write1": 621,
-          "write4": 123,
-          "read4": 93,
+          "write4": 128,
+          "read4": 98,
           "write2": 22,
           "read1": 360,
           "read2": 15
         },
         "note": "Includes startup; instructions are not cycles or hardware time.",
         "rawRecordBytes": {},
-        "observedStackBytes": 212
+        "observedStackBytes": 160
       }
     },
     {

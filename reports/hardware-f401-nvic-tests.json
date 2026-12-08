@@ -1,6 +1,6 @@
 {
   "status": "passed on physical F401",
-  "createdUtc": "2026-12-07T22:39:41.324240+00:00",
+  "createdUtc": "2026-12-08T01:14:23.955384+00:00",
   "hardwareTested": true,
   "scope": "Production IV/ICS handlers and owned NVIC_IntEnable/Disable for TIM2/TIM3; actual core delivery/priority/nesting/queue/MSP/PSP. Test-only helpers supply core assembly and software pending. No peripheral timer/GPIO/DMA/FPU or timing claim.",
   "sourceHashes": {
@@ -16,7 +16,7 @@
     "compat/armbuild.py": "e81a1151b20644738394c9b9e365ecd57eb8ad2a523ed47584022e192ef0dc0f",
     "apc.py": "8f10228dff7a6b60951f7c86ae722c57b7f147f17c4c69d75947c36b09adaa48"
   },
-  "fpcSha256": "400e8a169773aa86a4326c5996ffcbb0feaaab6e1d71675ba6cdf5a22643cd0f",
+  "fpcSha256": "4591e5beb2bdbb278248ebd05bb259ba1a3b297c785a2662e34b9a9902897d3f",
   "cases": [
     {
       "profile": "debug",
@@ -525,11 +525,11 @@
           "faults-1.log": "f2e1ba0fa1e5dc8089b4f877d6aaea750f35d9d5298a8f843635ae0f02b37f61",
           "faults-2.log": "8e7bae18716ef15c363e059d2458125075110aeff565ba8593fd103317b9387d",
           "identity.log": "8acee652d49db927fa19b1f5ecb484f7d24e121277642f73575dc5c9fda1161e",
-          "program-readback-1.log": "9b0111f9cae0c8516ea193e30d2c3fd8b43ececf648880e47ecc440cb9707dbd",
-          "program-readback-2.log": "090ad90f5fc73ee715b202acb40dd92c15756bf381bf0968a695544e3ab718f8",
-          "program.log": "7527213e5526b68fbcd07a770900ec695432c3b0774527c0e4f0659249136370",
-          "results-1.log": "1482d221f7cffce9dafed6a0f77fbd1c538dbdf2fefa24d2d234d2c148b58d48",
-          "results-2.log": "1a61782056682f416e8367f499d9053553e567a1b79e00f4fcaaadf55e1f5230",
+          "program-readback-1.log": "a940e0264d9174d9fd86da95187b0b2ce5fd20db81dca9c3c1198d8c42fb66c6",
+          "program-readback-2.log": "21a2048870d68cc35f81b7db359ac25b18fe80849abcaefa7db91f007e367536",
+          "program.log": "036aa8f356ceba80918c467611d0ef158886c5a586312db5c0296ae632958a2f",
+          "results-1.log": "cff071e6e147cc36988e2c5b080ec239c82cfedd699ddd3509d5f3764dbf63d4",
+          "results-2.log": "90a89e6a68c3d7b345e6176e13d0c62b3a3c1ca5507f6beaca4b9e1030fb03e1",
           "start.log": "6e709486e53ab4d1430bee597a4e9f2d119df0e0c1ab9145013d36e89f2e8c5a"
         }
       },
@@ -1428,11 +1428,11 @@
           "faults-1.log": "cd47c6fdfddc356b79e8f7481a5fdfc25102ff6af7e407d09360316d5ab5b418",
           "faults-2.log": "6c69ae38d5ad241f4a45672adab17291292264e406dd94d3b5f6736c7a52cc9b",
           "identity.log": "8acee652d49db927fa19b1f5ecb484f7d24e121277642f73575dc5c9fda1161e",
-          "program-readback-1.log": "356a73136b23a9f7c69ed4f78d2e9468e19aac5a0b7828bbc20ca80cb57bb6de",
-          "program-readback-2.log": "88e84fb848adf453caf810c91cfcf1cc01e2feb017d7e9886606510aee895165",
-          "program.log": "2326082898b1ab6c6e299df452cd5a9ecc48bf553f00f1592692c02b4f8f0bad",
-          "results-1.log": "cb22bbc0245f782271b963acac880d8c6cf1deca33abd0edcb9592c30686845d",
-          "results-2.log": "06d5941ef9dbc79c564aa92a8fec3553781b063c34aac29769e7f5d1b3d51a56",
+          "program-readback-1.log": "596ced2c072af94cc0412051352f73cc39fd5c386c861179cdbd2cb0eb93b895",
+          "program-readback-2.log": "afcb74d665c5c3e08a5fd7f0161729554aa0e9f160cd229d114799145e245419",
+          "program.log": "29af1774d89270bad2541d2b19cb810010321db22733c15b504dfbd9401ea5ed",
+          "results-1.log": "cc28b18b58d64c60099b157eba7cb1744ecae519a3382cf0d8188a4be1ecd9c2",
+          "results-2.log": "eeabb8207f0cd8d6aec141aa6ac4e1d84f3fa7128ea00841fa97ef56234ceba6",
           "start.log": "6e709486e53ab4d1430bee597a4e9f2d119df0e0c1ab9145013d36e89f2e8c5a"
         }
       },

@@ -1,0 +1,7 @@
+program ThumbIndexProbe;
+var Results:array[0..4]of dword;
+procedure Probe(A:dword);
+var Header:dword;Buffer:array[0..15]of dword;I:word;
+begin Header:=$12345678;for I:=0 to 15 do Buffer[I]:=A+I;
+ Results[0]:=Header;Results[1]:=Buffer[0];Results[2]:=Buffer[15];end;
+begin Probe(17);Results[3]:=99;Results[4]:=$600D0071;while true do;end.

@@ -14,8 +14,9 @@ def main():
         if value['status']!=status:raise ValueError(name+' has not passed: '+value['status'])
         return value
     compiler_regression=None
-    if (ROOT/'reports/extraction-regressions.json').exists():
-        compiler_regression=read('extraction-regressions.json')
+    regression_name='thumb-regressions.json' if (ROOT/'reports/thumb-regressions.json').exists() else 'extraction-regressions.json'
+    if (ROOT/'reports'/regression_name).exists():
+        compiler_regression=read(regression_name)
         assert compiler_regression['fpcSha256']==hashlib.sha256((ROOT/'fpc-arm/source/compiler/ppcrossarm.exe').read_bytes()).hexdigest()
         for path,digest in compiler_regression['sourceHashes'].items():
             assert digest==hashlib.sha256((ROOT/path).read_bytes()).hexdigest(),('Compiler regression source stale',path)
@@ -58,7 +59,7 @@ def main():
            '|---|---:|---:|---:|---:|---:|---:|']
     if compiler_regression:
         at=lines.index('## Условия сравнения')
-        lines[at:at]=['В этом этапе заново выполнены53 задания, перечисленные в [актуальном манифесте](extraction-regressions.json). Остальные разделы сохраняют ранее полученные измерения; они не являются новым прогоном текущего компилятора. Аппаратные результаты и моделирование разделены в исходных отчётах.', '']
+        lines[at:at]=[f"В этом этапе заново выполнены{compiler_regression['summary']['reports']} заданий, перечисленных в [актуальном манифесте]({regression_name}). Остальные разделы сохраняют ранее полученные измерения; они не являются новым прогоном текущего компилятора. Аппаратные результаты и моделирование разделены в исходных отчётах.", '']
     if optimization:
         section=['## Сравнение с лучшим проверенным режимом mikroPascal','',
                  'Дополнительно выполнены **48 сборок и 144 исполнения** mikroPascal:',
@@ -1100,7 +1101,7 @@ def main():
             prefix='unit-' if label=='unit' else '';a,b=rows[prefix+'debug'],rows[prefix+'release']
             lines += [f"| {label} | {a['flashBytes']} / {a['staticRamBytes']} | {b['flashBytes']} / {b['staticRamBytes']} |"]
         a,b=physical['cases'];lines += [f"| hardware NVIC | {a['flashBytes']} / {a['staticRamBytes']} | {b['flashBytes']} / {b['staticRamBytes']} |", '',
-            ('Изменения BIN после исправления компилятора перечислены в extraction-regressions.json; аппаратные IRQ/NVIC/SysTick повторены.' if compiler_regression else 'Предыдущие сравниваемые BIN не изменились. Числа регрессионного отчёта относятся к записям хешей, включая повторные ссылки на один образ.'),
+            (f'Изменения BIN после исправления компилятора перечислены в {regression_name}; аппаратные IRQ/NVIC/SysTick повторены.' if compiler_regression else 'Предыдущие сравниваемые BIN не изменились. Числа регрессионного отчёта относятся к записям хешей, включая повторные ссылки на один образ.'),
             '[Контракт и оставшиеся блокеры](../docs/INTERRUPTS.md), [регрессии](interrupt-regressions.json), [аппаратура](hardware-f401-interrupt-tests.json).']
         if physical.get('buildRevalidation'):
             lines += ['', 'Аппаратный прогон production IRQ выполнен ранее. При текущем изменении выполнена только повторная сборка: оба полных BIN совпали с образами аппаратного прогона; его исходные хеши сохранены отдельно. Плата повторно не запускалась.']
@@ -1180,7 +1181,7 @@ def main():
             '[Контракт](../docs/RECORD_CONSTANTS.md), [проверки констант](record-constant-tests.json), [регрессии](record-constant-regressions.json), [попытка полного USBdsc](record-constant-full-usb-attempt.json), спорный пунктSD23.']
     if (ROOT/'reports/named-byte-constant-tests.json').exists():
         named=read('named-byte-constant-tests.json');legacy_usb=read('legacy-usb-descriptor-tests.json')
-        named_reg_name='extraction-regressions.json' if compiler_regression else ('const-pointer-regressions.json' if (ROOT/'reports/const-pointer-regressions.json').exists() else 'named-byte-regressions.json')
+        named_reg_name=regression_name if compiler_regression else ('const-pointer-regressions.json' if (ROOT/'reports/const-pointer-regressions.json').exists() else 'named-byte-regressions.json')
         named_reg=regression_read(named_reg_name)
         for report in (named,legacy_usb,named_reg):
             for name,digest in report['sourceHashes'].items():
@@ -1325,9 +1326,9 @@ def main():
             f"{ts['images']} ARM-образа, {ts['scenarios']} сценария, {ts['checkedValues']} значений. Отдельно физический F401: {hs['images']} образа/{hs['checkedValues']} значений без расхождений.",
             f"В {calls} вызовах NextIN дополнительно проверены фактические Byte-чтения выбранного view и Byte-записи назначения: правильные Offset/Count, отсутствие доступа к payload при отказе и нулевом пакете.",
             'SETUP, выбор неизменённых дескрипторов ServoEEPROM, усечение wLength, повтор, ACK/Status и отмена соединены. Проверены буферы, пересечения областей, токены и каждый байт ответа. Это RAM/Flash-вычисления, без USB-периферии и обмена по кабелю.',
-            'Остальные стандартные запросы и применение адреса/конфигурации, control-write, CDC и OTG FS ещё не реализованы в общем диспетчере.',
+            'Остальные стандартные запросы и применение адреса/конфигурации вынесены в отдельный ArmUSBStandardControl. Control-write, CDC и OTG FS остаются дальнейшими этапами.',
             '[Контракт](../docs/USB_DESCRIPTOR_TRANSFER.md), [ARM](usb-descriptor-transfer-tests.json), [физический F401](hardware-f401-usb-descriptor-transfer-tests.json), [аудит](usb-descriptor-transfer-evidence-audit.json).']
-    if compiler_regression:
+    if compiler_regression and regression_name=='extraction-regressions.json':
         fix=read('record-extraction-after.json');fs=fix['summary'];rs=compiler_regression['summary']
         classification=read('extraction-image-classification.json','classified')
         assert classification['regressionReportSha256']==hashlib.sha256((ROOT/'reports/extraction-regressions.json').read_bytes()).hexdigest()
@@ -1338,6 +1339,35 @@ def main():
             f"Актуальная регрессия нового компилятора: {rs['reports']} отчётов, {rs['baselineImageHashEntriesMatched']} совпавших и {rs['changedImageHashEntries']} изменившихся записей хешей образов. Повторено {rs['physicalJobs']} аппаратных заданий. Старые interrupt/record-constant/const-pointer-regressions.json сохраняют историю предыдущих этапов; текущие связи проверяются по extraction-regressions.json.",
             f"Побайтово проверены все{classification['summary']['changedEntries']} изменившихся записей: в прежних пробах отличается только дата идентификации компилятора. Исполняемый код этих прежних проб не изменился. У нового регрессионного примера изменились инструкции, исправляющие результат. Полные SHA образов сохраняются.",
             '[Разбор](../docs/ARM_EXTRACTION_FIX.md), [проверка после исправления](record-extraction-after.json), [текущие регрессии](extraction-regressions.json).']
+    if compiler_regression and regression_name=='thumb-regressions.json':
+        fixed=read('thumb-stack-tests.json');physical=read('hardware-f401-thumb-stack-tests.json','passed on physical F401')
+        classification=read('thumb-image-classification.json','classified');audit=read('thumb-evidence-audit.json')
+        assert classification['regressionReportSha256']==hashlib.sha256((ROOT/'reports'/regression_name).read_bytes()).hexdigest()
+        for name,digest in audit['inputReports'].items():assert hashlib.sha256((ROOT/'reports'/name).read_bytes()).hexdigest()==digest,name
+        for report in (fixed,physical):
+            assert report['fpcSha256']==compiler_regression['fpcSha256']
+            for name,digest in report['sourceHashes'].items():assert hashlib.sha256((ROOT/name).read_bytes()).hexdigest()==digest,name
+        assert physical['softwareReportSha256']==hashlib.sha256((ROOT/'reports/thumb-stack-tests.json').read_bytes()).hexdigest()
+        fs=fixed['summary'];rs=compiler_regression['summary'];cs=classification['summary']
+        lines += ['', '## Исправления локальной памяти ARMv6-M', '',
+          'Выявлены два независимых дефекта FPC3.2.2: недооценка стека после распределения регистров и потеря постоянного смещения при индексировании локального массива. В первом случае повреждался адрес возврата, во втором — соседняя переменная.',
+          'Кадр Thumb1 теперь выделяется по фактическому размеру. Для входных стековых параметров сохраняется R7 с исходным SP. Исправленная ссылка массива сохраняет вычисленное смещение.',
+          f"{fs['images']} новых ARM-образов/{fs['checkedValues']} выходных значений; Debug/Release, шесть CPU. Проверены длинные процедуры, рекурсия, большой локальный массив, UInt64/VAR/record и возврат записи. Физический F401: {physical['summary']['images']} контрольных образов. Физический G030 не проверялся.",
+          f"Новая регрессия: {rs['reports']} отчётов, {rs['physicalJobs']} аппаратных заданий, {rs['baselineImageHashEntriesMatched']} совпавших и {rs['changedImageHashEntries']} изменившихся записей хешей. Сопоставлены {cs['pairedBinariesCompared']} пары полных BIN; отсутствующих baseline-образов: {cs['missingBaselineImages']}. Изменения кода не выдаются за тождественные старым образам.",
+          'Предыдущее исправление UXTH также повторно проверено в record-extraction-after.json. extraction-regressions.json и его классификация сохраняют исторические результаты предыдущего компилятора.',
+          '[Разбор](../docs/THUMB_STACK_FIX.md), [регрессии](thumb-regressions.json), [образы](thumb-image-classification.json), [аудит](thumb-evidence-audit.json).']
+    if (ROOT/'reports/hardware-f401-usb-standard-control-tests.json').exists():
+        software=read('usb-standard-control-tests.json');physical=read('hardware-f401-usb-standard-control-tests.json','passed on physical F401');audit=read('usb-standard-control-evidence-audit.json')
+        assert physical['softwareReportSha256']==hashlib.sha256((ROOT/'reports/usb-standard-control-tests.json').read_bytes()).hexdigest()
+        for name,digest in audit['inputReports'].items():assert hashlib.sha256((ROOT/'reports'/name).read_bytes()).hexdigest()==digest,name
+        for report in (software,physical):
+            assert report['fpcSha256']==compiler_regression['fpcSha256']
+            for name,digest in report['sourceHashes'].items():assert hashlib.sha256((ROOT/name).read_bytes()).hexdigest()==digest,name
+        lines += ['', '## Стандартные запросы и отложенные изменения состояния USB', '',
+          f"{software['summary']['images']} ARM-образов/{software['summary']['checkedValues']} значений. Физический F401: {physical['summary']['images']} образов/{physical['summary']['checkedValues']} значений.",
+          'GET_STATUS/GET_CONFIGURATION используют постоянный буфер контекста; SET_ADDRESS применяется после ACK Status IN; SET_CONFIGURATION ждёт явного результата операции класса. Проверены отмена, сброс, старые и повторные токены, отказ класса и буферы.',
+          'Операции класса в тестах задаются явными true/false. USB-класс, control-write, OTG FS и обмен по кабелю не реализованы этим unit; полные Servo/Goz по-прежнему не собраны.',
+          '[Контракт](../docs/USB_STANDARD_CONTROL.md), [ARM](usb-standard-control-tests.json), [физический F401](hardware-f401-usb-standard-control-tests.json).']
     lines+=['','## Воспроизведение и исходные данные','',
             '```bat',
             'python tools\\build_test_emulator.py',

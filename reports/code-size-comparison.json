@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "sourceCommit": "ac38d0ca0183e47450a3de4f9f698619cbda741b",
+  "sourceCommit": "05af1c17940bca0fd1c737bbbc3bf5a7542997e3",
   "metric": "BIN bytes including vectors, code, constants, initial data and padding; excludes DWARF",
   "mikroPascalFlags": "-RA -MSF -DBG -LHF -BIN -pSTM32G030F6_Experimental -fo16",
   "fpcProfiles": {
@@ -9,7 +9,7 @@
   },
   "compilerSha256": {
     "mikroPascal": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
-    "armPascal": "400e8a169773aa86a4326c5996ffcbb0feaaab6e1d71675ba6cdf5a22643cd0f"
+    "armPascal": "4591e5beb2bdbb278248ebd05bb259ba1a3b297c785a2662e34b9a9902897d3f"
   },
   "hardwareTested": false,
   "programs": {
@@ -41,15 +41,15 @@
         "values": []
       },
       "debug": {
-        "flashBinBytes": 809,
+        "flashBinBytes": 789,
         "staticRamAllocatedBytes": 124,
         "rtlProfile": "compact",
-        "rtlFingerprint": "4bc66735f2c229f1c2028ba3f488120b49091873d7d910e693c27dad21a76fe2",
-        "sha256": "2a962c5bc436efd2b6793c9b49f7e0d892d22eb43792f5b905c387e69dfea96f",
-        "sections": "C:\\Project\\2026-STM\\ArmPascal\\build\\size-comparison\\EmptyBaseline\\debug\\EmptyBaseline.elf  :\nsection            size        addr\n.text               712   134217728\n.data                97   536870912\n.bss                 24   536871012\n.ARM.attributes      34           0\n.debug_line        2142           0\n.debug_abbrev       514           0\n.debug_info        6953           0\n.debug_aranges      464           0\nTotal             10940\n\n\n",
+        "rtlFingerprint": "b1dd78baf9e67721402fa311f730b65900866381c6a43fff6da65f1483c176d9",
+        "sha256": "05a17230e874004bcc6296cc24262a121968c318144cc0875fb964d3ab493ad3",
+        "sections": "C:\\Project\\2026-STM\\ArmPascal\\build\\size-comparison\\EmptyBaseline\\debug\\EmptyBaseline.elf  :\nsection            size        addr\n.text               692   134217728\n.data                97   536870912\n.bss                 24   536871012\n.ARM.attributes      34           0\n.debug_line        2142           0\n.debug_abbrev       514           0\n.debug_info        6953           0\n.debug_aranges      464           0\nTotal             10920\n\n\n",
         "symbols": [
           {
-            "address": 134218436,
+            "address": 134218416,
             "bytes": 4,
             "section": "T",
             "name": "_haltproc"
@@ -97,28 +97,28 @@
             "name": "U_$SYSTEM_$$_SOFTFLOAT_EXCEPTION_MASK"
           },
           {
-            "address": 134218292,
-            "bytes": 16,
+            "address": 134218280,
+            "bytes": 12,
             "section": "T",
             "name": "fpc_do_exit"
           },
           {
-            "address": 134218308,
+            "address": 134218292,
             "bytes": 16,
             "section": "T",
             "name": "SYSTEM_$$_SYSTEM_EXIT"
           },
           {
-            "address": 134217920,
-            "bytes": 24,
-            "section": "T",
-            "name": "main"
-          },
-          {
-            "address": 134218324,
-            "bytes": 24,
+            "address": 134218308,
+            "bytes": 20,
             "section": "T",
             "name": "STM32G030_$$_SYSTICKHANDLER"
+          },
+          {
+            "address": 134217920,
+            "bytes": 22,
+            "section": "T",
+            "name": "main"
           },
           {
             "address": 536870968,
@@ -128,49 +128,49 @@
           },
           {
             "address": 134217944,
-            "bytes": 52,
+            "bytes": 48,
             "section": "t",
             "name": "SYSTEM_$$_FPC_CPUINIT"
           },
           {
-            "address": 134218348,
+            "address": 134218328,
             "bytes": 60,
             "section": "T",
             "name": "_START"
           },
           {
-            "address": 134218116,
+            "address": 134218104,
             "bytes": 84,
             "section": "T",
             "name": "SYSTEM_$$_FINALIZEUNITS"
           },
           {
-            "address": 134218200,
+            "address": 134218188,
             "bytes": 92,
             "section": "t",
             "name": "SYSTEM_$$_INTERNALEXIT"
           },
           {
-            "address": 134217996,
-            "bytes": 120,
+            "address": 134217992,
+            "bytes": 112,
             "section": "T",
             "name": "fpc_initializeunits"
           }
         ],
         "values": [],
         "differenceIndices": [],
-        "ratioToMikroPascal": 2.974
+        "ratioToMikroPascal": 2.901
       },
       "release": {
-        "flashBinBytes": 809,
+        "flashBinBytes": 789,
         "staticRamAllocatedBytes": 124,
         "rtlProfile": "compact",
-        "rtlFingerprint": "4bc66735f2c229f1c2028ba3f488120b49091873d7d910e693c27dad21a76fe2",
-        "sha256": "2a962c5bc436efd2b6793c9b49f7e0d892d22eb43792f5b905c387e69dfea96f",
-        "sections": "C:\\Project\\2026-STM\\ArmPascal\\build\\size-comparison\\EmptyBaseline\\release\\EmptyBaseline.elf  :\nsection            size        addr\n.text               712   134217728\n.data                97   536870912\n.bss                 24   536871012\n.ARM.attributes      34           0\n.debug_line        2124           0\n.debug_abbrev       514           0\n.debug_info        7027           0\n.debug_aranges      464           0\nTotal             10996\n\n\n",
+        "rtlFingerprint": "b1dd78baf9e67721402fa311f730b65900866381c6a43fff6da65f1483c176d9",
+        "sha256": "05a17230e874004bcc6296cc24262a121968c318144cc0875fb964d3ab493ad3",
+        "sections": "C:\\Project\\2026-STM\\ArmPascal\\build\\size-comparison\\EmptyBaseline\\release\\EmptyBaseline.elf  :\nsection            size        addr\n.text               692   134217728\n.data                97   536870912\n.bss                 24   536871012\n.ARM.attributes      34           0\n.debug_line        2129           0\n.debug_abbrev       514           0\n.debug_info        7027           0\n.debug_aranges      464           0\nTotal             10981\n\n\n",
         "symbols": [
           {
-            "address": 134218436,
+            "address": 134218416,
             "bytes": 4,
             "section": "T",
             "name": "_haltproc"
@@ -218,28 +218,28 @@
             "name": "U_$SYSTEM_$$_SOFTFLOAT_EXCEPTION_MASK"
           },
           {
-            "address": 134218292,
-            "bytes": 16,
+            "address": 134218280,
+            "bytes": 12,
             "section": "T",
             "name": "fpc_do_exit"
           },
           {
-            "address": 134218308,
+            "address": 134218292,
             "bytes": 16,
             "section": "T",
             "name": "SYSTEM_$$_SYSTEM_EXIT"
           },
           {
-            "address": 134217920,
-            "bytes": 24,
-            "section": "T",
-            "name": "main"
-          },
-          {
-            "address": 134218324,
-            "bytes": 24,
+            "address": 134218308,
+            "bytes": 20,
             "section": "T",
             "name": "STM32G030_$$_SYSTICKHANDLER"
+          },
+          {
+            "address": 134217920,
+            "bytes": 22,
+            "section": "T",
+            "name": "main"
           },
           {
             "address": 536870968,
@@ -249,38 +249,38 @@
           },
           {
             "address": 134217944,
-            "bytes": 52,
+            "bytes": 48,
             "section": "t",
             "name": "SYSTEM_$$_FPC_CPUINIT"
           },
           {
-            "address": 134218348,
+            "address": 134218328,
             "bytes": 60,
             "section": "T",
             "name": "_START"
           },
           {
-            "address": 134218116,
+            "address": 134218104,
             "bytes": 84,
             "section": "T",
             "name": "SYSTEM_$$_FINALIZEUNITS"
           },
           {
-            "address": 134218200,
+            "address": 134218188,
             "bytes": 92,
             "section": "t",
             "name": "SYSTEM_$$_INTERNALEXIT"
           },
           {
-            "address": 134217996,
-            "bytes": 120,
+            "address": 134217992,
+            "bytes": 112,
             "section": "T",
             "name": "fpc_initializeunits"
           }
         ],
         "values": [],
         "differenceIndices": [],
-        "ratioToMikroPascal": 2.974
+        "ratioToMikroPascal": 2.901
       }
     },
     "StringProbe": {
@@ -406,15 +406,15 @@
         ]
       },
       "debug": {
-        "flashBinBytes": 2069,
+        "flashBinBytes": 2053,
         "staticRamAllocatedBytes": 604,
         "rtlProfile": "compact",
-        "rtlFingerprint": "4bc66735f2c229f1c2028ba3f488120b49091873d7d910e693c27dad21a76fe2",
-        "sha256": "32fa509b6e0f846b28bd626c985e180d6277aab0edfee01fe37b029fbb354a54",
-        "sections": "C:\\Project\\2026-STM\\ArmPascal\\build\\size-comparison\\StringProbe\\debug\\StringProbe.elf  :\nsection            size        addr\n.text              1972   134217728\n.data                97   536870912\n.bss                504   536871012\n.ARM.attributes      34           0\n.debug_line        2410           0\n.debug_abbrev       603           0\n.debug_info        7539           0\n.debug_aranges      488           0\nTotal             13647\n\n\n",
+        "rtlFingerprint": "b1dd78baf9e67721402fa311f730b65900866381c6a43fff6da65f1483c176d9",
+        "sha256": "191a4881bd6b22d359148febd4a622a0bd321beedfa9e093c6e08252aa76f24d",
+        "sections": "C:\\Project\\2026-STM\\ArmPascal\\build\\size-comparison\\StringProbe\\debug\\StringProbe.elf  :\nsection            size        addr\n.text              1956   134217728\n.data                97   536870912\n.bss                504   536871012\n.ARM.attributes      34           0\n.debug_line        2410           0\n.debug_abbrev       603           0\n.debug_info        7539           0\n.debug_aranges      488           0\nTotal             13631\n\n\n",
         "symbols": [
           {
-            "address": 134219648,
+            "address": 134219632,
             "bytes": 2,
             "section": "T",
             "name": "_$STRINGPROBE$_Ld2"
@@ -426,13 +426,13 @@
             "name": "U_$P$STRINGPROBE_$$_I"
           },
           {
-            "address": 134219664,
+            "address": 134219648,
             "bytes": 3,
             "section": "T",
             "name": "_$STRINGPROBE$_Ld4"
           },
           {
-            "address": 134219160,
+            "address": 134219136,
             "bytes": 4,
             "section": "T",
             "name": "_haltproc"
@@ -468,7 +468,7 @@
             "name": "U_$STM32G030_$$_TICKMS"
           },
           {
-            "address": 134219640,
+            "address": 134219624,
             "bytes": 5,
             "section": "T",
             "name": "_$STRINGPROBE$_Ld1"
@@ -504,10 +504,16 @@
             "name": "U_$P$STRINGPROBE_$$_TEXT"
           },
           {
-            "address": 134219652,
+            "address": 134219636,
             "bytes": 10,
             "section": "T",
             "name": "_$STRINGPROBE$_Ld3"
+          },
+          {
+            "address": 134218960,
+            "bytes": 12,
+            "section": "T",
+            "name": "fpc_do_exit"
           },
           {
             "address": 536871161,
@@ -516,52 +522,52 @@
             "name": "U_$P$STRINGPROBE_$$_COPYTEXT"
           },
           {
-            "address": 134219668,
+            "address": 134219652,
             "bytes": 14,
             "section": "T",
             "name": "_$STRINGPROBE$_Ld5"
           },
           {
-            "address": 134218972,
-            "bytes": 16,
-            "section": "T",
-            "name": "fpc_do_exit"
-          },
-          {
-            "address": 134219032,
+            "address": 134219012,
             "bytes": 16,
             "section": "T",
             "name": "SYSTEM_$$_SYSTEM_EXIT"
           },
           {
-            "address": 134219682,
+            "address": 134219666,
             "bytes": 16,
             "section": "t",
             "name": "TC_$MIKROSTRINGS$_$MIKROLONGWORDTOHEX$LONGWORD$array_of_BYTE_$$_DIGITS"
           },
           {
             "address": 134217920,
-            "bytes": 18,
+            "bytes": 20,
             "section": "T",
             "name": "P$STRINGPROBE_$$_CHANGEFIRST$array_of_BYTE"
           },
           {
-            "address": 134217940,
+            "address": 134219028,
             "bytes": 20,
-            "section": "T",
-            "name": "P$STRINGPROBE_$$_PASSTHROUGH$array_of_BYTE"
-          },
-          {
-            "address": 134219048,
-            "bytes": 24,
             "section": "T",
             "name": "STM32G030_$$_SYSTICKHANDLER"
           },
           {
-            "address": 134217960,
-            "bytes": 30,
+            "address": 134217940,
+            "bytes": 22,
+            "section": "T",
+            "name": "P$STRINGPROBE_$$_PASSTHROUGH$array_of_BYTE"
+          },
+          {
+            "address": 134217964,
+            "bytes": 32,
             "section": "T",
             "name": "P$STRINGPROBE_$$_SETTEXT$array_of_BYTE"
+          },
+          {
+            "address": 134218972,
+            "bytes": 40,
+            "section": "T",
+            "name": "SYSTEM_$$_HALT$LONGINT"
           },
           {
             "address": 536870968,
@@ -570,44 +576,38 @@
             "name": "__fpc_ident"
           },
           {
-            "address": 134218988,
-            "bytes": 44,
-            "section": "T",
-            "name": "SYSTEM_$$_HALT$LONGINT"
-          },
-          {
             "address": 134218624,
-            "bytes": 52,
+            "bytes": 48,
             "section": "t",
             "name": "SYSTEM_$$_FPC_CPUINIT"
           },
           {
-            "address": 134219072,
+            "address": 134219048,
             "bytes": 60,
             "section": "T",
             "name": "_START"
           },
           {
-            "address": 134218796,
+            "address": 134218784,
             "bytes": 84,
             "section": "T",
             "name": "SYSTEM_$$_FINALIZEUNITS"
           },
           {
-            "address": 134218880,
+            "address": 134218868,
             "bytes": 92,
             "section": "t",
             "name": "SYSTEM_$$_INTERNALEXIT"
           },
           {
-            "address": 134218676,
-            "bytes": 120,
+            "address": 134218672,
+            "bytes": 112,
             "section": "T",
             "name": "fpc_initializeunits"
           },
           {
-            "address": 134219164,
-            "bytes": 120,
+            "address": 134219140,
+            "bytes": 124,
             "section": "T",
             "name": "MIKROSTRINGS_$$_MIKROSTRINGASSIGNLITERAL$array_of_BYTE$SHORTSTRING"
           },
@@ -618,13 +618,13 @@
             "name": "U_$P$STRINGPROBE_$$_RESULTS"
           },
           {
-            "address": 134219284,
-            "bytes": 172,
+            "address": 134219264,
+            "bytes": 176,
             "section": "T",
             "name": "MIKROSTRINGS_$$_MIKROSTRINGCOPY$array_of_BYTE$array_of_BYTE"
           },
           {
-            "address": 134219456,
+            "address": 134219440,
             "bytes": 184,
             "section": "T",
             "name": "MIKROSTRINGS_$$_MIKROLONGWORDTOHEX$LONGWORD$array_of_BYTE"
@@ -636,8 +636,8 @@
             "name": "U_$P$STRINGPROBE_$$_BIGTEXT"
           },
           {
-            "address": 134217992,
-            "bytes": 632,
+            "address": 134217996,
+            "bytes": 628,
             "section": "T",
             "name": "main"
           }
@@ -679,30 +679,30 @@
           0
         ],
         "differenceIndices": [],
-        "ratioToMikroPascal": 1.747
+        "ratioToMikroPascal": 1.734
       },
       "release": {
-        "flashBinBytes": 1933,
+        "flashBinBytes": 1909,
         "staticRamAllocatedBytes": 600,
         "rtlProfile": "compact",
-        "rtlFingerprint": "4bc66735f2c229f1c2028ba3f488120b49091873d7d910e693c27dad21a76fe2",
-        "sha256": "55fa9b2481d1d24f525f5276d81015705469021f352b32ec425f117ba7d70ef9",
-        "sections": "C:\\Project\\2026-STM\\ArmPascal\\build\\size-comparison\\StringProbe\\release\\StringProbe.elf  :\nsection            size        addr\n.text              1836   134217728\n.data                97   536870912\n.bss                500   536871012\n.ARM.attributes      34           0\n.debug_line        2411           0\n.debug_abbrev       603           0\n.debug_info        7610           0\n.debug_aranges      488           0\nTotal             13579\n\n\n",
+        "rtlFingerprint": "b1dd78baf9e67721402fa311f730b65900866381c6a43fff6da65f1483c176d9",
+        "sha256": "0dfceaf724802789f98ef7fa8083e178ca3d3a6e51e54e5d05e4c87c2fc5100c",
+        "sections": "C:\\Project\\2026-STM\\ArmPascal\\build\\size-comparison\\StringProbe\\release\\StringProbe.elf  :\nsection            size        addr\n.text              1812   134217728\n.data                97   536870912\n.bss                500   536871012\n.ARM.attributes      34           0\n.debug_line        2416           0\n.debug_abbrev       603           0\n.debug_info        7610           0\n.debug_aranges      488           0\nTotal             13560\n\n\n",
         "symbols": [
           {
-            "address": 134219512,
+            "address": 134219488,
             "bytes": 2,
             "section": "T",
             "name": "_$STRINGPROBE$_Ld2"
           },
           {
-            "address": 134219528,
+            "address": 134219504,
             "bytes": 3,
             "section": "T",
             "name": "_$STRINGPROBE$_Ld4"
           },
           {
-            "address": 134219116,
+            "address": 134219092,
             "bytes": 4,
             "section": "T",
             "name": "_haltproc"
@@ -738,7 +738,7 @@
             "name": "U_$STM32G030_$$_TICKMS"
           },
           {
-            "address": 134219504,
+            "address": 134219480,
             "bytes": 5,
             "section": "T",
             "name": "_$STRINGPROBE$_Ld1"
@@ -774,10 +774,16 @@
             "name": "U_$P$STRINGPROBE_$$_TEXT"
           },
           {
-            "address": 134219516,
+            "address": 134219492,
             "bytes": 10,
             "section": "T",
             "name": "_$STRINGPROBE$_Ld3"
+          },
+          {
+            "address": 134218916,
+            "bytes": 12,
+            "section": "T",
+            "name": "fpc_do_exit"
           },
           {
             "address": 134217936,
@@ -792,7 +798,7 @@
             "name": "U_$P$STRINGPROBE_$$_COPYTEXT"
           },
           {
-            "address": 134219532,
+            "address": 134219508,
             "bytes": 14,
             "section": "T",
             "name": "_$STRINGPROBE$_Ld5"
@@ -804,22 +810,22 @@
             "name": "P$STRINGPROBE_$$_CHANGEFIRST$array_of_BYTE"
           },
           {
-            "address": 134218928,
-            "bytes": 16,
-            "section": "T",
-            "name": "fpc_do_exit"
-          },
-          {
-            "address": 134218988,
+            "address": 134218968,
             "bytes": 16,
             "section": "T",
             "name": "SYSTEM_$$_SYSTEM_EXIT"
           },
           {
-            "address": 134219546,
+            "address": 134219522,
             "bytes": 16,
             "section": "t",
             "name": "TC_$MIKROSTRINGS$_$MIKROLONGWORDTOHEX$LONGWORD$array_of_BYTE_$$_DIGITS"
+          },
+          {
+            "address": 134218984,
+            "bytes": 20,
+            "section": "T",
+            "name": "STM32G030_$$_SYSTICKHANDLER"
           },
           {
             "address": 134217948,
@@ -828,10 +834,10 @@
             "name": "P$STRINGPROBE_$$_SETTEXT$array_of_BYTE"
           },
           {
-            "address": 134219004,
-            "bytes": 24,
+            "address": 134218928,
+            "bytes": 40,
             "section": "T",
-            "name": "STM32G030_$$_SYSTICKHANDLER"
+            "name": "SYSTEM_$$_HALT$LONGINT"
           },
           {
             "address": 536870968,
@@ -840,50 +846,44 @@
             "name": "__fpc_ident"
           },
           {
-            "address": 134218944,
-            "bytes": 44,
-            "section": "T",
-            "name": "SYSTEM_$$_HALT$LONGINT"
-          },
-          {
             "address": 134218580,
-            "bytes": 52,
+            "bytes": 48,
             "section": "t",
             "name": "SYSTEM_$$_FPC_CPUINIT"
           },
           {
-            "address": 134219028,
+            "address": 134219004,
             "bytes": 60,
             "section": "T",
             "name": "_START"
           },
           {
-            "address": 134218752,
+            "address": 134218740,
             "bytes": 84,
             "section": "T",
             "name": "SYSTEM_$$_FINALIZEUNITS"
           },
           {
-            "address": 134219120,
-            "bytes": 88,
+            "address": 134219096,
+            "bytes": 92,
             "section": "T",
             "name": "MIKROSTRINGS_$$_MIKROSTRINGASSIGNLITERAL$array_of_BYTE$SHORTSTRING"
           },
           {
-            "address": 134218836,
+            "address": 134218824,
             "bytes": 92,
             "section": "t",
             "name": "SYSTEM_$$_INTERNALEXIT"
           },
           {
-            "address": 134218632,
-            "bytes": 120,
+            "address": 134218628,
+            "bytes": 112,
             "section": "T",
             "name": "fpc_initializeunits"
           },
           {
-            "address": 134219208,
-            "bytes": 136,
+            "address": 134219188,
+            "bytes": 132,
             "section": "T",
             "name": "MIKROSTRINGS_$$_MIKROSTRINGCOPY$array_of_BYTE$array_of_BYTE"
           },
@@ -894,7 +894,7 @@
             "name": "U_$P$STRINGPROBE_$$_RESULTS"
           },
           {
-            "address": 134219344,
+            "address": 134219320,
             "bytes": 160,
             "section": "T",
             "name": "MIKROSTRINGS_$$_MIKROLONGWORDTOHEX$LONGWORD$array_of_BYTE"
@@ -949,7 +949,7 @@
           0
         ],
         "differenceIndices": [],
-        "ratioToMikroPascal": 1.633
+        "ratioToMikroPascal": 1.612
       }
     },
     "LegacyCrcProbe": {
@@ -1086,12 +1086,12 @@
         ]
       },
       "debug": {
-        "flashBinBytes": 3865,
+        "flashBinBytes": 3845,
         "staticRamAllocatedBytes": 336,
         "rtlProfile": "compact",
-        "rtlFingerprint": "4bc66735f2c229f1c2028ba3f488120b49091873d7d910e693c27dad21a76fe2",
-        "sha256": "fcc06b96cdd90f6c270dd7432fe0937543513d1fc239e3a6e1729271a2c8ea0d",
-        "sections": "C:\\Project\\2026-STM\\ArmPascal\\build\\size-comparison\\LegacyCrcProbe\\debug\\LegacyCrcProbe.elf  :\nsection            size        addr\n.text              3760   134217728\n.data               105   536870912\n.bss                225   536871020\n.ARM.attributes      34           0\n.debug_line        2499           0\n.debug_abbrev       713           0\n.debug_info        8039           0\n.debug_aranges      520           0\nTotal             15895\n\n\n",
+        "rtlFingerprint": "b1dd78baf9e67721402fa311f730b65900866381c6a43fff6da65f1483c176d9",
+        "sha256": "b7419f507719aa72d3f4089ad1409032a7ac3d52da98761b02db71480cb052ee",
+        "sections": "C:\\Project\\2026-STM\\ArmPascal\\build\\size-comparison\\LegacyCrcProbe\\debug\\LegacyCrcProbe.elf  :\nsection            size        addr\n.text              3740   134217728\n.data               105   536870912\n.bss                225   536871020\n.ARM.attributes      34           0\n.debug_line        2499           0\n.debug_abbrev       713           0\n.debug_info        8039           0\n.debug_aranges      520           0\nTotal             15875\n\n\n",
         "symbols": [
           {
             "address": 536871244,
@@ -1106,7 +1106,7 @@
             "name": "U_$P$LEGACYCRCPROBE_$$_I"
           },
           {
-            "address": 134219380,
+            "address": 134219356,
             "bytes": 4,
             "section": "T",
             "name": "_haltproc"
@@ -1172,25 +1172,25 @@
             "name": "U_$P$LEGACYCRCPROBE_$$_HEXOUTPUT"
           },
           {
-            "address": 134220436,
+            "address": 134220416,
             "bytes": 11,
             "section": "T",
             "name": "_$LEGACYCRCPROBE$_Ld1"
           },
           {
-            "address": 134219192,
-            "bytes": 16,
+            "address": 134219180,
+            "bytes": 12,
             "section": "T",
             "name": "fpc_do_exit"
           },
           {
-            "address": 134219252,
+            "address": 134219232,
             "bytes": 16,
             "section": "T",
             "name": "SYSTEM_$$_SYSTEM_EXIT"
           },
           {
-            "address": 134220447,
+            "address": 134220427,
             "bytes": 16,
             "section": "t",
             "name": "TC_$MIKROSTRINGS$_$MIKROLONGWORDTOHEX$LONGWORD$array_of_BYTE_$$_DIGITS"
@@ -1202,10 +1202,16 @@
             "name": "U_$P$LEGACYCRCPROBE_$$_PAYLOAD"
           },
           {
-            "address": 134219268,
-            "bytes": 24,
+            "address": 134219248,
+            "bytes": 20,
             "section": "T",
             "name": "STM32G030_$$_SYSTICKHANDLER"
+          },
+          {
+            "address": 134219192,
+            "bytes": 40,
+            "section": "T",
+            "name": "SYSTEM_$$_HALT$LONGINT"
           },
           {
             "address": 536870976,
@@ -1214,55 +1220,49 @@
             "name": "__fpc_ident"
           },
           {
-            "address": 134219208,
-            "bytes": 44,
-            "section": "T",
-            "name": "SYSTEM_$$_HALT$LONGINT"
-          },
-          {
             "address": 134218416,
-            "bytes": 52,
+            "bytes": 48,
             "section": "t",
             "name": "SYSTEM_$$_FPC_CPUINIT"
           },
           {
-            "address": 134219292,
+            "address": 134219268,
             "bytes": 60,
             "section": "T",
             "name": "_START"
           },
           {
-            "address": 134220228,
+            "address": 134220208,
             "bytes": 60,
             "section": "T",
             "name": "UCRC32_$$_CALCCRC32$BYTE$LONGWORD"
           },
           {
-            "address": 134219016,
+            "address": 134219004,
             "bytes": 84,
             "section": "T",
             "name": "SYSTEM_$$_FINALIZEUNITS"
           },
           {
-            "address": 134219100,
+            "address": 134219088,
             "bytes": 92,
             "section": "t",
             "name": "SYSTEM_$$_INTERNALEXIT"
           },
           {
-            "address": 134218896,
-            "bytes": 120,
+            "address": 134218892,
+            "bytes": 112,
             "section": "T",
             "name": "fpc_initializeunits"
           },
           {
-            "address": 134219384,
-            "bytes": 120,
+            "address": 134219360,
+            "bytes": 124,
             "section": "T",
             "name": "MIKROSTRINGS_$$_MIKROSTRINGASSIGNLITERAL$array_of_BYTE$SHORTSTRING"
           },
           {
-            "address": 134220288,
+            "address": 134220268,
             "bytes": 148,
             "section": "T",
             "name": "UCRC32_$$_CALCCRC32ST$array_of_BYTE$array_of_BYTE$WORD$LONGBOOL"
@@ -1274,25 +1274,25 @@
             "name": "U_$P$LEGACYCRCPROBE_$$_RESULTS"
           },
           {
-            "address": 134219504,
+            "address": 134219484,
             "bytes": 184,
             "section": "T",
             "name": "MIKROSTRINGS_$$_MIKROLONGWORDTOHEX$LONGWORD$array_of_BYTE"
           },
           {
-            "address": 134219688,
+            "address": 134219668,
             "bytes": 244,
             "section": "T",
             "name": "UCRC32_$$_CALCCRC32DWORD$LONGWORD$LONGWORD"
           },
           {
-            "address": 134219932,
+            "address": 134219912,
             "bytes": 296,
             "section": "T",
             "name": "UCRC32_$$_CALCCRC32REAL$SINGLE$LONGWORD"
           },
           {
-            "address": 134218468,
+            "address": 134218464,
             "bytes": 428,
             "section": "T",
             "name": "SYSTEM_$$_MOVE$formal$formal$LONGINT"
@@ -1304,7 +1304,7 @@
             "name": "main"
           },
           {
-            "address": 134220464,
+            "address": 134220444,
             "bytes": 1024,
             "section": "T",
             "name": "TC_$UCRC32_$$_CRC32TABLE"
@@ -1351,15 +1351,15 @@
           0
         ],
         "differenceIndices": [],
-        "ratioToMikroPascal": 1.548
+        "ratioToMikroPascal": 1.54
       },
       "release": {
-        "flashBinBytes": 3605,
+        "flashBinBytes": 3581,
         "staticRamAllocatedBytes": 332,
         "rtlProfile": "compact",
-        "rtlFingerprint": "4bc66735f2c229f1c2028ba3f488120b49091873d7d910e693c27dad21a76fe2",
-        "sha256": "0c5c6106a08ca83269c475c865d2b0f3da5c40b0b6ac4687b472b3d069c4c2fd",
-        "sections": "C:\\Project\\2026-STM\\ArmPascal\\build\\size-comparison\\LegacyCrcProbe\\release\\LegacyCrcProbe.elf  :\nsection            size        addr\n.text              3500   134217728\n.data               105   536870912\n.bss                221   536871020\n.ARM.attributes      34           0\n.debug_line        2482           0\n.debug_abbrev       713           0\n.debug_info        8112           0\n.debug_aranges      520           0\nTotal             15687\n\n\n",
+        "rtlFingerprint": "b1dd78baf9e67721402fa311f730b65900866381c6a43fff6da65f1483c176d9",
+        "sha256": "9dde80e838b7a2b1c2559c421f69bdbb9d37c2226e27fde327cc4f30e171eb86",
+        "sections": "C:\\Project\\2026-STM\\ArmPascal\\build\\size-comparison\\LegacyCrcProbe\\release\\LegacyCrcProbe.elf  :\nsection            size        addr\n.text              3476   134217728\n.data               105   536870912\n.bss                221   536871020\n.ARM.attributes      34           0\n.debug_line        2487           0\n.debug_abbrev       713           0\n.debug_info        8112           0\n.debug_aranges      520           0\nTotal             15668\n\n\n",
         "symbols": [
           {
             "address": 536871240,
@@ -1368,7 +1368,7 @@
             "name": "U_$UCRC32_$$_LVB"
           },
           {
-            "address": 134219300,
+            "address": 134219276,
             "bytes": 4,
             "section": "T",
             "name": "_haltproc"
@@ -1434,25 +1434,25 @@
             "name": "U_$P$LEGACYCRCPROBE_$$_HEXOUTPUT"
           },
           {
-            "address": 134220176,
+            "address": 134220152,
             "bytes": 11,
             "section": "T",
             "name": "_$LEGACYCRCPROBE$_Ld1"
           },
           {
-            "address": 134219112,
-            "bytes": 16,
+            "address": 134219100,
+            "bytes": 12,
             "section": "T",
             "name": "fpc_do_exit"
           },
           {
-            "address": 134219172,
+            "address": 134219152,
             "bytes": 16,
             "section": "T",
             "name": "SYSTEM_$$_SYSTEM_EXIT"
           },
           {
-            "address": 134220187,
+            "address": 134220163,
             "bytes": 16,
             "section": "t",
             "name": "TC_$MIKROSTRINGS$_$MIKROLONGWORDTOHEX$LONGWORD$array_of_BYTE_$$_DIGITS"
@@ -1464,10 +1464,16 @@
             "name": "U_$P$LEGACYCRCPROBE_$$_PAYLOAD"
           },
           {
-            "address": 134219188,
-            "bytes": 24,
+            "address": 134219168,
+            "bytes": 20,
             "section": "T",
             "name": "STM32G030_$$_SYSTICKHANDLER"
+          },
+          {
+            "address": 134219112,
+            "bytes": 40,
+            "section": "T",
+            "name": "SYSTEM_$$_HALT$LONGINT"
           },
           {
             "address": 536870976,
@@ -1476,61 +1482,55 @@
             "name": "__fpc_ident"
           },
           {
-            "address": 134219128,
+            "address": 134219988,
             "bytes": 44,
-            "section": "T",
-            "name": "SYSTEM_$$_HALT$LONGINT"
-          },
-          {
-            "address": 134220012,
-            "bytes": 48,
             "section": "T",
             "name": "UCRC32_$$_CALCCRC32$BYTE$LONGWORD"
           },
           {
             "address": 134218336,
-            "bytes": 52,
+            "bytes": 48,
             "section": "t",
             "name": "SYSTEM_$$_FPC_CPUINIT"
           },
           {
-            "address": 134219212,
+            "address": 134219188,
             "bytes": 60,
             "section": "T",
             "name": "_START"
           },
           {
-            "address": 134218936,
+            "address": 134218924,
             "bytes": 84,
             "section": "T",
             "name": "SYSTEM_$$_FINALIZEUNITS"
           },
           {
-            "address": 134219304,
-            "bytes": 88,
+            "address": 134219280,
+            "bytes": 92,
             "section": "T",
             "name": "MIKROSTRINGS_$$_MIKROSTRINGASSIGNLITERAL$array_of_BYTE$SHORTSTRING"
           },
           {
-            "address": 134219020,
+            "address": 134219008,
             "bytes": 92,
             "section": "t",
             "name": "SYSTEM_$$_INTERNALEXIT"
           },
           {
-            "address": 134220060,
-            "bytes": 116,
-            "section": "T",
-            "name": "UCRC32_$$_CALCCRC32ST$array_of_BYTE$array_of_BYTE$WORD$LONGBOOL"
-          },
-          {
-            "address": 134218816,
-            "bytes": 120,
+            "address": 134218812,
+            "bytes": 112,
             "section": "T",
             "name": "fpc_initializeunits"
           },
           {
-            "address": 134219392,
+            "address": 134220032,
+            "bytes": 120,
+            "section": "T",
+            "name": "UCRC32_$$_CALCCRC32ST$array_of_BYTE$array_of_BYTE$WORD$LONGBOOL"
+          },
+          {
+            "address": 134219372,
             "bytes": 160,
             "section": "T",
             "name": "MIKROSTRINGS_$$_MIKROLONGWORDTOHEX$LONGWORD$array_of_BYTE"
@@ -1542,13 +1542,13 @@
             "name": "U_$P$LEGACYCRCPROBE_$$_RESULTS"
           },
           {
-            "address": 134219552,
-            "bytes": 204,
+            "address": 134219532,
+            "bytes": 200,
             "section": "T",
             "name": "UCRC32_$$_CALCCRC32DWORD$LONGWORD$LONGWORD"
           },
           {
-            "address": 134219756,
+            "address": 134219732,
             "bytes": 256,
             "section": "T",
             "name": "UCRC32_$$_CALCCRC32REAL$SINGLE$LONGWORD"
@@ -1560,13 +1560,13 @@
             "name": "main"
           },
           {
-            "address": 134218388,
+            "address": 134218384,
             "bytes": 428,
             "section": "T",
             "name": "SYSTEM_$$_MOVE$formal$formal$LONGINT"
           },
           {
-            "address": 134220204,
+            "address": 134220180,
             "bytes": 1024,
             "section": "T",
             "name": "TC_$UCRC32_$$_CRC32TABLE"
@@ -1613,7 +1613,7 @@
           0
         ],
         "differenceIndices": [],
-        "ratioToMikroPascal": 1.444
+        "ratioToMikroPascal": 1.435
       }
     },
     "TypeProbe": {
@@ -1760,12 +1760,12 @@
         ]
       },
       "debug": {
-        "flashBinBytes": 7689,
+        "flashBinBytes": 7581,
         "staticRamAllocatedBytes": 824,
         "rtlProfile": "compact",
-        "rtlFingerprint": "4bc66735f2c229f1c2028ba3f488120b49091873d7d910e693c27dad21a76fe2",
-        "sha256": "543b185db1ad9f0cead9cb9034f818123f865a777bf7726185971c81a1a435d8",
-        "sections": "C:\\Project\\2026-STM\\ArmPascal\\build\\size-comparison\\TypeProbe\\debug\\TypeProbe.elf  :\nsection            size        addr\n.text              7256   134217728\n.data               433   536870912\n.bss                388   536871348\n.ARM.attributes      34           0\n.debug_line        2454           0\n.debug_abbrev       601           0\n.debug_info        7678           0\n.debug_aranges      464           0\nTotal             19308\n\n\n",
+        "rtlFingerprint": "b1dd78baf9e67721402fa311f730b65900866381c6a43fff6da65f1483c176d9",
+        "sha256": "21cf331ef4e31f9e58e5e79c2b76fcb8aa92c770846fc34a47563bd89364133a",
+        "sections": "C:\\Project\\2026-STM\\ArmPascal\\build\\size-comparison\\TypeProbe\\debug\\TypeProbe.elf  :\nsection            size        addr\n.text              7148   134217728\n.data               433   536870912\n.bss                388   536871348\n.ARM.attributes      34           0\n.debug_line        2454           0\n.debug_abbrev       601           0\n.debug_info        7678           0\n.debug_aranges      464           0\nTotal             19200\n\n\n",
         "symbols": [
           {
             "address": 536870952,
@@ -1798,7 +1798,7 @@
             "name": "U_$P$TYPEPROBE_$$_WORDVALUE"
           },
           {
-            "address": 134224980,
+            "address": 134224872,
             "bytes": 4,
             "section": "T",
             "name": "_haltproc"
@@ -1880,6 +1880,12 @@
             "bytes": 4,
             "section": "b",
             "name": "U_$STM32G030_$$_TICKMS"
+          },
+          {
+            "address": 134224080,
+            "bytes": 6,
+            "section": "T",
+            "name": "SYSTEM_$$_GET_PC_ADDR$$POINTER"
           },
           {
             "address": 536871656,
@@ -1966,10 +1972,10 @@
             "name": "U_$SYSTEM_$$_STACKLENGTH"
           },
           {
-            "address": 134224144,
-            "bytes": 10,
+            "address": 134224408,
+            "bytes": 12,
             "section": "T",
-            "name": "SYSTEM_$$_GET_PC_ADDR$$POINTER"
+            "name": "fpc_do_exit"
           },
           {
             "address": 536871632,
@@ -1978,13 +1984,19 @@
             "name": "U_$P$TYPEPROBE_$$_FLAGS"
           },
           {
-            "address": 134224488,
+            "address": 134224732,
             "bytes": 16,
             "section": "T",
-            "name": "fpc_do_exit"
+            "name": "fpc_getmem"
           },
           {
-            "address": 134224852,
+            "address": 134224716,
+            "bytes": 16,
+            "section": "T",
+            "name": "SYSTEM_$$_REALLOCMEM$POINTER$LONGWORD$$POINTER"
+          },
+          {
+            "address": 134224748,
             "bytes": 16,
             "section": "T",
             "name": "SYSTEM_$$_SYSTEM_EXIT"
@@ -1996,16 +2008,22 @@
             "name": "U_$P$TYPEPROBE_$$_WIDERECORD"
           },
           {
-            "address": 134224832,
-            "bytes": 20,
+            "address": 134222952,
+            "bytes": 18,
             "section": "T",
-            "name": "fpc_getmem"
+            "name": "SYSTEM_$$_FLOAT_RAISE$TFPUEXCEPTION"
           },
           {
-            "address": 134224812,
+            "address": 134224632,
             "bytes": 20,
             "section": "T",
-            "name": "SYSTEM_$$_REALLOCMEM$POINTER$LONGWORD$$POINTER"
+            "name": "fpc_handleerror"
+          },
+          {
+            "address": 134224764,
+            "bytes": 20,
+            "section": "T",
+            "name": "STM32G030_$$_SYSTICKHANDLER"
           },
           {
             "address": 536871596,
@@ -2014,52 +2032,46 @@
             "name": "U_$P$TYPEPROBE_$$_RECORDVALUE"
           },
           {
-            "address": 134222992,
-            "bytes": 22,
-            "section": "T",
-            "name": "SYSTEM_$$_FLOAT_RAISE$TFPUEXCEPTION"
-          },
-          {
-            "address": 134224724,
+            "address": 134219716,
             "bytes": 24,
-            "section": "T",
-            "name": "fpc_handleerror"
-          },
-          {
-            "address": 134224868,
-            "bytes": 24,
-            "section": "T",
-            "name": "STM32G030_$$_SYSTICKHANDLER"
-          },
-          {
-            "address": 134219736,
-            "bytes": 28,
             "section": "T",
             "name": "SYSTEM_$$_FLOAT32_IS_NAN$LONGWORD$$BYTE"
           },
           {
-            "address": 134224692,
+            "address": 134224088,
+            "bytes": 32,
+            "section": "T",
+            "name": "SYSTEM_$$_GET_CALLER_STACKINFO$POINTER$POINTER"
+          },
+          {
+            "address": 134224600,
             "bytes": 32,
             "section": "t",
             "name": "SYSTEM_$$_HANDLEERRORADDRFRAMEIND$LONGINT$POINTER$POINTER"
           },
           {
-            "address": 134224156,
-            "bytes": 36,
-            "section": "T",
-            "name": "SYSTEM_$$_GET_CALLER_STACKINFO$POINTER$POINTER"
-          },
-          {
-            "address": 134220152,
-            "bytes": 38,
+            "address": 134220124,
+            "bytes": 34,
             "section": "t",
             "name": "SYSTEM_$$_NORMALIZEFLOAT32SUBNORMAL$LONGWORD$SMALLINT$LONGWORD"
           },
           {
-            "address": 134220696,
-            "bytes": 40,
+            "address": 134220664,
+            "bytes": 36,
             "section": "t",
             "name": "SYSTEM_$$_NORMALIZEROUNDANDPACKFLOAT32$BYTE$SMALLINT$LONGWORD$$LONGWORD"
+          },
+          {
+            "address": 134219360,
+            "bytes": 38,
+            "section": "T",
+            "name": "fpc_longjmp"
+          },
+          {
+            "address": 134224420,
+            "bytes": 40,
+            "section": "T",
+            "name": "SYSTEM_$$_HALT$LONGINT"
           },
           {
             "address": 536871304,
@@ -2068,116 +2080,104 @@
             "name": "__fpc_ident"
           },
           {
-            "address": 134219360,
-            "bytes": 42,
-            "section": "T",
-            "name": "fpc_longjmp"
-          },
-          {
-            "address": 134224504,
-            "bytes": 44,
-            "section": "T",
-            "name": "SYSTEM_$$_HALT$LONGINT"
-          },
-          {
             "address": 536871216,
             "bytes": 48,
             "section": "D",
             "name": "FPC_SYSTEM_MEMORYMANAGER"
           },
           {
-            "address": 134222512,
-            "bytes": 52,
+            "address": 134222476,
+            "bytes": 48,
             "section": "t",
             "name": "SYSTEM_$$_FPC_CPUINIT"
           },
           {
-            "address": 134219404,
-            "bytes": 56,
+            "address": 134219400,
+            "bytes": 52,
             "section": "t",
             "name": "SYSTEM_$$_SET_INEXACT_FLAG"
           },
           {
-            "address": 134224892,
+            "address": 134224784,
             "bytes": 60,
             "section": "T",
             "name": "_START"
           },
           {
-            "address": 134224748,
+            "address": 134219740,
+            "bytes": 64,
+            "section": "T",
+            "name": "SYSTEM_$$_FLOAT32_IS_SIGNALING_NAN$LONGWORD$$BYTE"
+          },
+          {
+            "address": 134224652,
             "bytes": 64,
             "section": "T",
             "name": "SYSTEM_$$_RUNERROR$WORD"
           },
           {
-            "address": 134221896,
+            "address": 134221860,
             "bytes": 66,
             "section": "T",
             "name": "float32_add"
           },
           {
-            "address": 134219764,
-            "bytes": 68,
-            "section": "T",
-            "name": "SYSTEM_$$_FLOAT32_IS_SIGNALING_NAN$LONGWORD$$BYTE"
+            "address": 134219452,
+            "bytes": 82,
+            "section": "t",
+            "name": "SYSTEM_$$_SHIFT32RIGHTJAMMING$LONGWORD$SMALLINT$LONGWORD"
           },
           {
-            "address": 134224312,
+            "address": 134224232,
             "bytes": 84,
             "section": "T",
             "name": "SYSTEM_$$_FINALIZEUNITS"
           },
           {
-            "address": 134219460,
-            "bytes": 86,
-            "section": "t",
-            "name": "SYSTEM_$$_SHIFT32RIGHTJAMMING$LONGWORD$SMALLINT$LONGWORD"
-          },
-          {
-            "address": 134224056,
-            "bytes": 88,
+            "address": 134223996,
+            "bytes": 84,
             "section": "T",
             "name": "SYSTEM_$$_STACKTOP$$POINTER"
           },
           {
-            "address": 134223256,
-            "bytes": 92,
+            "address": 134223208,
+            "bytes": 88,
             "section": "T",
             "name": "fpc_shr_qword"
           },
           {
-            "address": 134224396,
+            "address": 134219536,
+            "bytes": 88,
+            "section": "t",
+            "name": "SYSTEM_$$_MUL32TO64$LONGWORD$LONGWORD$LONGWORD$LONGWORD"
+          },
+          {
+            "address": 134219624,
+            "bytes": 92,
+            "section": "t",
+            "name": "SYSTEM_$$_COUNTLEADINGZEROS32$LONGWORD$$SHORTINT"
+          },
+          {
+            "address": 134224316,
             "bytes": 92,
             "section": "t",
             "name": "SYSTEM_$$_INTERNALEXIT"
           },
           {
-            "address": 134219548,
-            "bytes": 92,
-            "section": "t",
-            "name": "SYSTEM_$$_MUL32TO64$LONGWORD$LONGWORD$LONGWORD$LONGWORD"
-          },
-          {
-            "address": 134219640,
-            "bytes": 96,
-            "section": "t",
-            "name": "SYSTEM_$$_COUNTLEADINGZEROS32$LONGWORD$$SHORTINT"
-          },
-          {
-            "address": 134224192,
-            "bytes": 120,
+            "address": 134224120,
+            "bytes": 112,
             "section": "T",
             "name": "fpc_initializeunits"
           },
           {
-            "address": 134224548,
-            "bytes": 144,
+            "address": 134224460,
+            "bytes": 140,
             "section": "T",
             "name": "SYSTEM_$$_HANDLEERRORADDRFRAME$LONGINT$POINTER$POINTER"
           },
           {
-            "address": 134223616,
-            "bytes": 152,
+            "address": 134223564,
+            "bytes": 148,
             "section": "t",
             "name": "SYSTEM_$$_DOUNHANDLEDEXCEPTION"
           },
@@ -2188,8 +2188,8 @@
             "name": "U_$P$TYPEPROBE_$$_RESULTS"
           },
           {
-            "address": 134223016,
-            "bytes": 240,
+            "address": 134222972,
+            "bytes": 236,
             "section": "T",
             "name": "SYSTEM_$$_FLOAT_RAISE$TFPUEXCEPTIONMASK"
           },
@@ -2200,49 +2200,49 @@
             "name": "TC_$SYSTEM$_$COUNTLEADINGZEROS32$LONGWORD$$SHORTINT_$$_COUNTLEADINGZEROSHIGH"
           },
           {
-            "address": 134223348,
+            "address": 134223296,
             "bytes": 268,
             "section": "t",
             "name": "SYSTEM_$$_PUSHEXCEPTOBJECT$TOBJECT$POINTER$POINTER"
           },
           {
-            "address": 134223768,
-            "bytes": 288,
+            "address": 134223712,
+            "bytes": 284,
             "section": "T",
             "name": "fpc_raiseexception"
           },
           {
-            "address": 134219832,
+            "address": 134219804,
             "bytes": 320,
             "section": "t",
             "name": "SYSTEM_$$_PROPAGATEFLOAT32NAN$LONGWORD$LONGWORD$$LONGWORD"
           },
           {
-            "address": 134222564,
+            "address": 134222524,
             "bytes": 428,
             "section": "T",
             "name": "SYSTEM_$$_MOVE$formal$formal$LONGINT"
           },
           {
-            "address": 134220192,
+            "address": 134220160,
             "bytes": 504,
             "section": "t",
             "name": "SYSTEM_$$_ROUNDANDPACKFLOAT32$BYTE$SMALLINT$LONGWORD$$LONGWORD"
           },
           {
-            "address": 134221964,
+            "address": 134221928,
             "bytes": 548,
             "section": "T",
             "name": "float32_mul"
           },
           {
-            "address": 134220736,
+            "address": 134220700,
             "bytes": 548,
             "section": "t",
             "name": "SYSTEM_$$_ADDFLOAT32SIGS$LONGWORD$LONGWORD$BYTE$$LONGWORD"
           },
           {
-            "address": 134221284,
+            "address": 134221248,
             "bytes": 612,
             "section": "t",
             "name": "SYSTEM_$$_SUBFLOAT32SIGS$LONGWORD$LONGWORD$BYTE$$LONGWORD"
@@ -2315,15 +2315,15 @@
           41,
           54
         ],
-        "ratioToMikroPascal": 6.083
+        "ratioToMikroPascal": 5.998
       },
       "release": {
-        "flashBinBytes": 7541,
+        "flashBinBytes": 7433,
         "staticRamAllocatedBytes": 808,
         "rtlProfile": "compact",
-        "rtlFingerprint": "4bc66735f2c229f1c2028ba3f488120b49091873d7d910e693c27dad21a76fe2",
-        "sha256": "113a2d706da4661d946a55b0034588b718137837184f63125cdb32908e2e0a9b",
-        "sections": "C:\\Project\\2026-STM\\ArmPascal\\build\\size-comparison\\TypeProbe\\release\\TypeProbe.elf  :\nsection            size        addr\n.text              7108   134217728\n.data               433   536870912\n.bss                372   536871348\n.ARM.attributes      34           0\n.debug_line        2492           0\n.debug_abbrev       601           0\n.debug_info        7746           0\n.debug_aranges      464           0\nTotal             19250\n\n\n",
+        "rtlFingerprint": "b1dd78baf9e67721402fa311f730b65900866381c6a43fff6da65f1483c176d9",
+        "sha256": "71e23f14dda0d381e7d570f29d386bd02c8ce5556af05175aacbbd3ecc9c8686",
+        "sections": "C:\\Project\\2026-STM\\ArmPascal\\build\\size-comparison\\TypeProbe\\release\\TypeProbe.elf  :\nsection            size        addr\n.text              7000   134217728\n.data               433   536870912\n.bss                372   536871348\n.ARM.attributes      34           0\n.debug_line        2497           0\n.debug_abbrev       601           0\n.debug_info        7746           0\n.debug_aranges      464           0\nTotal             19147\n\n\n",
         "symbols": [
           {
             "address": 536870952,
@@ -2338,7 +2338,7 @@
             "name": "TC_$SYSTEM_$$_ERRORCODE"
           },
           {
-            "address": 134224832,
+            "address": 134224724,
             "bytes": 4,
             "section": "T",
             "name": "_haltproc"
@@ -2422,6 +2422,12 @@
             "name": "U_$STM32G030_$$_TICKMS"
           },
           {
+            "address": 134223932,
+            "bytes": 6,
+            "section": "T",
+            "name": "SYSTEM_$$_GET_PC_ADDR$$POINTER"
+          },
+          {
             "address": 536871640,
             "bytes": 6,
             "section": "B",
@@ -2500,10 +2506,10 @@
             "name": "U_$SYSTEM_$$_STACKLENGTH"
           },
           {
-            "address": 134223996,
-            "bytes": 10,
+            "address": 134224260,
+            "bytes": 12,
             "section": "T",
-            "name": "SYSTEM_$$_GET_PC_ADDR$$POINTER"
+            "name": "fpc_do_exit"
           },
           {
             "address": 536871624,
@@ -2512,13 +2518,19 @@
             "name": "U_$P$TYPEPROBE_$$_FLAGS"
           },
           {
-            "address": 134224340,
+            "address": 134224584,
             "bytes": 16,
             "section": "T",
-            "name": "fpc_do_exit"
+            "name": "fpc_getmem"
           },
           {
-            "address": 134224704,
+            "address": 134224568,
+            "bytes": 16,
+            "section": "T",
+            "name": "SYSTEM_$$_REALLOCMEM$POINTER$LONGWORD$$POINTER"
+          },
+          {
+            "address": 134224600,
             "bytes": 16,
             "section": "T",
             "name": "SYSTEM_$$_SYSTEM_EXIT"
@@ -2530,16 +2542,22 @@
             "name": "U_$P$TYPEPROBE_$$_WIDERECORD"
           },
           {
-            "address": 134224684,
-            "bytes": 20,
+            "address": 134222804,
+            "bytes": 18,
             "section": "T",
-            "name": "fpc_getmem"
+            "name": "SYSTEM_$$_FLOAT_RAISE$TFPUEXCEPTION"
           },
           {
-            "address": 134224664,
+            "address": 134224484,
             "bytes": 20,
             "section": "T",
-            "name": "SYSTEM_$$_REALLOCMEM$POINTER$LONGWORD$$POINTER"
+            "name": "fpc_handleerror"
+          },
+          {
+            "address": 134224616,
+            "bytes": 20,
+            "section": "T",
+            "name": "STM32G030_$$_SYSTICKHANDLER"
           },
           {
             "address": 536871588,
@@ -2548,52 +2566,46 @@
             "name": "U_$P$TYPEPROBE_$$_RECORDVALUE"
           },
           {
-            "address": 134222844,
-            "bytes": 22,
-            "section": "T",
-            "name": "SYSTEM_$$_FLOAT_RAISE$TFPUEXCEPTION"
-          },
-          {
-            "address": 134224576,
+            "address": 134219568,
             "bytes": 24,
-            "section": "T",
-            "name": "fpc_handleerror"
-          },
-          {
-            "address": 134224720,
-            "bytes": 24,
-            "section": "T",
-            "name": "STM32G030_$$_SYSTICKHANDLER"
-          },
-          {
-            "address": 134219588,
-            "bytes": 28,
             "section": "T",
             "name": "SYSTEM_$$_FLOAT32_IS_NAN$LONGWORD$$BYTE"
           },
           {
-            "address": 134224544,
+            "address": 134223940,
+            "bytes": 32,
+            "section": "T",
+            "name": "SYSTEM_$$_GET_CALLER_STACKINFO$POINTER$POINTER"
+          },
+          {
+            "address": 134224452,
             "bytes": 32,
             "section": "t",
             "name": "SYSTEM_$$_HANDLEERRORADDRFRAMEIND$LONGINT$POINTER$POINTER"
           },
           {
-            "address": 134224008,
-            "bytes": 36,
-            "section": "T",
-            "name": "SYSTEM_$$_GET_CALLER_STACKINFO$POINTER$POINTER"
-          },
-          {
-            "address": 134220004,
-            "bytes": 38,
+            "address": 134219976,
+            "bytes": 34,
             "section": "t",
             "name": "SYSTEM_$$_NORMALIZEFLOAT32SUBNORMAL$LONGWORD$SMALLINT$LONGWORD"
           },
           {
-            "address": 134220548,
-            "bytes": 40,
+            "address": 134220516,
+            "bytes": 36,
             "section": "t",
             "name": "SYSTEM_$$_NORMALIZEROUNDANDPACKFLOAT32$BYTE$SMALLINT$LONGWORD$$LONGWORD"
+          },
+          {
+            "address": 134219212,
+            "bytes": 38,
+            "section": "T",
+            "name": "fpc_longjmp"
+          },
+          {
+            "address": 134224272,
+            "bytes": 40,
+            "section": "T",
+            "name": "SYSTEM_$$_HALT$LONGINT"
           },
           {
             "address": 536871304,
@@ -2602,116 +2614,104 @@
             "name": "__fpc_ident"
           },
           {
-            "address": 134219212,
-            "bytes": 42,
-            "section": "T",
-            "name": "fpc_longjmp"
-          },
-          {
-            "address": 134224356,
-            "bytes": 44,
-            "section": "T",
-            "name": "SYSTEM_$$_HALT$LONGINT"
-          },
-          {
             "address": 536871216,
             "bytes": 48,
             "section": "D",
             "name": "FPC_SYSTEM_MEMORYMANAGER"
           },
           {
-            "address": 134222364,
-            "bytes": 52,
+            "address": 134222328,
+            "bytes": 48,
             "section": "t",
             "name": "SYSTEM_$$_FPC_CPUINIT"
           },
           {
-            "address": 134219256,
-            "bytes": 56,
+            "address": 134219252,
+            "bytes": 52,
             "section": "t",
             "name": "SYSTEM_$$_SET_INEXACT_FLAG"
           },
           {
-            "address": 134224744,
+            "address": 134224636,
             "bytes": 60,
             "section": "T",
             "name": "_START"
           },
           {
-            "address": 134224600,
+            "address": 134219592,
+            "bytes": 64,
+            "section": "T",
+            "name": "SYSTEM_$$_FLOAT32_IS_SIGNALING_NAN$LONGWORD$$BYTE"
+          },
+          {
+            "address": 134224504,
             "bytes": 64,
             "section": "T",
             "name": "SYSTEM_$$_RUNERROR$WORD"
           },
           {
-            "address": 134221748,
+            "address": 134221712,
             "bytes": 66,
             "section": "T",
             "name": "float32_add"
           },
           {
-            "address": 134219616,
-            "bytes": 68,
-            "section": "T",
-            "name": "SYSTEM_$$_FLOAT32_IS_SIGNALING_NAN$LONGWORD$$BYTE"
+            "address": 134219304,
+            "bytes": 82,
+            "section": "t",
+            "name": "SYSTEM_$$_SHIFT32RIGHTJAMMING$LONGWORD$SMALLINT$LONGWORD"
           },
           {
-            "address": 134224164,
+            "address": 134224084,
             "bytes": 84,
             "section": "T",
             "name": "SYSTEM_$$_FINALIZEUNITS"
           },
           {
-            "address": 134219312,
-            "bytes": 86,
-            "section": "t",
-            "name": "SYSTEM_$$_SHIFT32RIGHTJAMMING$LONGWORD$SMALLINT$LONGWORD"
-          },
-          {
-            "address": 134223908,
-            "bytes": 88,
+            "address": 134223848,
+            "bytes": 84,
             "section": "T",
             "name": "SYSTEM_$$_STACKTOP$$POINTER"
           },
           {
-            "address": 134223108,
-            "bytes": 92,
+            "address": 134223060,
+            "bytes": 88,
             "section": "T",
             "name": "fpc_shr_qword"
           },
           {
-            "address": 134224248,
+            "address": 134219388,
+            "bytes": 88,
+            "section": "t",
+            "name": "SYSTEM_$$_MUL32TO64$LONGWORD$LONGWORD$LONGWORD$LONGWORD"
+          },
+          {
+            "address": 134219476,
+            "bytes": 92,
+            "section": "t",
+            "name": "SYSTEM_$$_COUNTLEADINGZEROS32$LONGWORD$$SHORTINT"
+          },
+          {
+            "address": 134224168,
             "bytes": 92,
             "section": "t",
             "name": "SYSTEM_$$_INTERNALEXIT"
           },
           {
-            "address": 134219400,
-            "bytes": 92,
-            "section": "t",
-            "name": "SYSTEM_$$_MUL32TO64$LONGWORD$LONGWORD$LONGWORD$LONGWORD"
-          },
-          {
-            "address": 134219492,
-            "bytes": 96,
-            "section": "t",
-            "name": "SYSTEM_$$_COUNTLEADINGZEROS32$LONGWORD$$SHORTINT"
-          },
-          {
-            "address": 134224044,
-            "bytes": 120,
+            "address": 134223972,
+            "bytes": 112,
             "section": "T",
             "name": "fpc_initializeunits"
           },
           {
-            "address": 134224400,
-            "bytes": 144,
+            "address": 134224312,
+            "bytes": 140,
             "section": "T",
             "name": "SYSTEM_$$_HANDLEERRORADDRFRAME$LONGINT$POINTER$POINTER"
           },
           {
-            "address": 134223468,
-            "bytes": 152,
+            "address": 134223416,
+            "bytes": 148,
             "section": "t",
             "name": "SYSTEM_$$_DOUNHANDLEDEXCEPTION"
           },
@@ -2722,8 +2722,8 @@
             "name": "U_$P$TYPEPROBE_$$_RESULTS"
           },
           {
-            "address": 134222868,
-            "bytes": 240,
+            "address": 134222824,
+            "bytes": 236,
             "section": "T",
             "name": "SYSTEM_$$_FLOAT_RAISE$TFPUEXCEPTIONMASK"
           },
@@ -2734,49 +2734,49 @@
             "name": "TC_$SYSTEM$_$COUNTLEADINGZEROS32$LONGWORD$$SHORTINT_$$_COUNTLEADINGZEROSHIGH"
           },
           {
-            "address": 134223200,
+            "address": 134223148,
             "bytes": 268,
             "section": "t",
             "name": "SYSTEM_$$_PUSHEXCEPTOBJECT$TOBJECT$POINTER$POINTER"
           },
           {
-            "address": 134223620,
-            "bytes": 288,
+            "address": 134223564,
+            "bytes": 284,
             "section": "T",
             "name": "fpc_raiseexception"
           },
           {
-            "address": 134219684,
+            "address": 134219656,
             "bytes": 320,
             "section": "t",
             "name": "SYSTEM_$$_PROPAGATEFLOAT32NAN$LONGWORD$LONGWORD$$LONGWORD"
           },
           {
-            "address": 134222416,
+            "address": 134222376,
             "bytes": 428,
             "section": "T",
             "name": "SYSTEM_$$_MOVE$formal$formal$LONGINT"
           },
           {
-            "address": 134220044,
+            "address": 134220012,
             "bytes": 504,
             "section": "t",
             "name": "SYSTEM_$$_ROUNDANDPACKFLOAT32$BYTE$SMALLINT$LONGWORD$$LONGWORD"
           },
           {
-            "address": 134221816,
+            "address": 134221780,
             "bytes": 548,
             "section": "T",
             "name": "float32_mul"
           },
           {
-            "address": 134220588,
+            "address": 134220552,
             "bytes": 548,
             "section": "t",
             "name": "SYSTEM_$$_ADDFLOAT32SIGS$LONGWORD$LONGWORD$BYTE$$LONGWORD"
           },
           {
-            "address": 134221136,
+            "address": 134221100,
             "bytes": 612,
             "section": "t",
             "name": "SYSTEM_$$_SUBFLOAT32SIGS$LONGWORD$LONGWORD$BYTE$$LONGWORD"
@@ -2849,7 +2849,7 @@
           41,
           54
         ],
-        "ratioToMikroPascal": 5.966
+        "ratioToMikroPascal": 5.881
       }
     }
   }

@@ -1,11 +1,12 @@
 * text=auto
+.gitattributes text eol=lf
 *.py text eol=lf
 *.md text eol=lf
 *.json text eol=lf
 *.pp text eol=crlf
 *.pas text eol=crlf
 *.mpas text eol=crlf
-*.patch text eol=lf
+*.patch text eol=lf whitespace=-blank-at-eol
 *.s text eol=crlf
 *.cmd text eol=crlf
 # Legacy fixtures must remain byte-identical, including CP1251 and CRLF.

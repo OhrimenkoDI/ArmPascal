@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "createdUtc": "2026-12-07T22:56:26.797210+00:00",
+  "createdUtc": "2026-12-08T01:19:38.918298+00:00",
   "hardwareTested": false,
   "scope": "Pure full-speed control-read/no-data packet scheduling, retries, token checks and completion. No MMIO, payload movement, control-write, CDC, USB timing or enumeration. Boundary cases seed Sent; they do not execute all preceding packets.",
   "sourceHashes": {
@@ -49,7 +49,7 @@
     "compat/targets.py": "1deaffac0d0f783c7e2dddf56e5712e5b02d32820483fb74191ca3e60ee70889",
     "compat/with_scopes.py": "b52dfed9588bf7a96edde4591ca238e638d74316f4025a5157eef9dcd50fd5f8"
   },
-  "fpcSha256": "400e8a169773aa86a4326c5996ffcbb0feaaab6e1d71675ba6cdf5a22643cd0f",
+  "fpcSha256": "4591e5beb2bdbb278248ebd05bb259ba1a3b297c785a2662e34b9a9902897d3f",
   "emulator": {
     "upstreamRevision": "2bf1098e0defd95dd28553e78f853412e0507958",
     "dllSha256": "b3e874ddf323d5d2caa4945f24909810fdcb881a4399685f2437455e2c222fee",
@@ -656,616 +656,616 @@
       "target": "STM32G030F6",
       "batch": 0,
       "profile": "debug",
-      "imageSha256": "16d09829a6faf9a23b3fa47300a8522a4c033d59f2c7b9c3a7afeaf6a5c283da",
+      "imageSha256": "a6a89b29da0ebbf26c2923d01c32e3b2fdd31e249c9f493c05ee7400456c4e87",
       "sourceSha256": "664f1da467de4b04a62c640a18f47dba80127a8e9aa87532fd8007b8de5ead9d",
       "caseDataSha256": "6b4267611a40f172c771688cd63ce5611844b796c6fd88992aa4a4bb847dbefd",
       "expectedSha256": "b28778ac3c8772cea642262dcdf17e298d51ea611bbdd6473008d52e1c8d064a",
       "cases": 8,
       "checkedValues": 130,
-      "flashBytes": 11125,
+      "flashBytes": 11045,
       "staticRamBytes": 1156,
       "execution": {
-        "executedInstructions": 123586,
+        "executedInstructions": 123324,
         "unalignedRamAccesses": [],
         "ramAccessWidths": {
           "write1": 1549,
-          "write4": 13341,
-          "read4": 15309,
+          "write4": 13810,
+          "read4": 15778,
           "write2": 1531,
           "read2": 7828,
           "read1": 4254
         },
         "note": "Includes startup; instructions are not cycles or hardware time.",
         "rawRecordBytes": {},
-        "observedStackBytes": 560
+        "observedStackBytes": 232
       }
     },
     {
       "target": "STM32G030F6",
       "batch": 0,
       "profile": "release",
-      "imageSha256": "2dd02db377e51935bc52cb67c686e9db334963e67bf12bdda669f458f5ec3ba4",
+      "imageSha256": "34a21d0c46bb7ac4bd8146faa1630b24305a0c92af237fe1140a2c73b4007cb9",
       "sourceSha256": "664f1da467de4b04a62c640a18f47dba80127a8e9aa87532fd8007b8de5ead9d",
       "caseDataSha256": "6b4267611a40f172c771688cd63ce5611844b796c6fd88992aa4a4bb847dbefd",
       "expectedSha256": "b28778ac3c8772cea642262dcdf17e298d51ea611bbdd6473008d52e1c8d064a",
       "cases": 8,
       "checkedValues": 130,
-      "flashBytes": 10365,
+      "flashBytes": 10265,
       "staticRamBytes": 1136,
       "execution": {
-        "executedInstructions": 103550,
+        "executedInstructions": 101288,
         "unalignedRamAccesses": [],
         "ramAccessWidths": {
           "write1": 1529,
-          "write4": 12752,
-          "read4": 13959,
+          "write4": 13221,
+          "read4": 14428,
           "write2": 472,
           "read2": 5255,
           "read1": 4240
         },
         "note": "Includes startup; instructions are not cycles or hardware time.",
         "rawRecordBytes": {},
-        "observedStackBytes": 668
+        "observedStackBytes": 256
       }
     },
     {
       "target": "STM32G030F6",
       "batch": 1,
       "profile": "debug",
-      "imageSha256": "fbd89ebf5cbf70a2bdce99eff8ca1f02941ce43d779e3c3d414fb56ea1a496f4",
+      "imageSha256": "705058366074792de39177c1c04ddfda1ab42be411abeb0fdf7a89df09c6364d",
       "sourceSha256": "f6f98afcd930e0a191f0825df459d1c013e652d3bfffa8755663972db2ac5154",
       "caseDataSha256": "57e63b431e2bc51089fb8c1193d688a6e02694a567a7aeef95b8949ea82eb17e",
       "expectedSha256": "e8e6123ceb22e3e7d0d8afa9fe3256e3dccfe74c15e60d18d4b2c4bc815f8b39",
       "cases": 8,
       "checkedValues": 170,
-      "flashBytes": 11125,
+      "flashBytes": 11045,
       "staticRamBytes": 1316,
       "execution": {
-        "executedInstructions": 222306,
+        "executedInstructions": 219758,
         "unalignedRamAccesses": [],
         "ramAccessWidths": {
           "write1": 1791,
-          "write4": 22132,
-          "read4": 25079,
+          "write4": 22803,
+          "read4": 25750,
           "write2": 2102,
           "read2": 12348,
           "read1": 7152
         },
         "note": "Includes startup; instructions are not cycles or hardware time.",
         "rawRecordBytes": {},
-        "observedStackBytes": 560
+        "observedStackBytes": 232
       }
     },
     {
       "target": "STM32G030F6",
       "batch": 1,
       "profile": "release",
-      "imageSha256": "572e7fad1d2fe76f9161a3e51ac154f08d9e4ca754a5669648fbb392849d55ba",
+      "imageSha256": "973251d99430d762f0ec16cc469b410c85b83a6b0004905390de82ebf8808f29",
       "sourceSha256": "f6f98afcd930e0a191f0825df459d1c013e652d3bfffa8755663972db2ac5154",
       "caseDataSha256": "57e63b431e2bc51089fb8c1193d688a6e02694a567a7aeef95b8949ea82eb17e",
       "expectedSha256": "e8e6123ceb22e3e7d0d8afa9fe3256e3dccfe74c15e60d18d4b2c4bc815f8b39",
       "cases": 8,
       "checkedValues": 170,
-      "flashBytes": 10365,
+      "flashBytes": 10265,
       "staticRamBytes": 1296,
       "execution": {
-        "executedInstructions": 193843,
+        "executedInstructions": 188587,
         "unalignedRamAccesses": [],
         "ramAccessWidths": {
           "write1": 1771,
-          "write4": 21151,
-          "read4": 22843,
+          "write4": 21822,
+          "read4": 23514,
           "write2": 558,
           "read2": 8902,
           "read1": 7142
         },
         "note": "Includes startup; instructions are not cycles or hardware time.",
         "rawRecordBytes": {},
-        "observedStackBytes": 668
+        "observedStackBytes": 256
       }
     },
     {
       "target": "STM32G030F6",
       "batch": 2,
       "profile": "debug",
-      "imageSha256": "daa3d331143dbf39f0a98ec0d42a012a390c4845a066246d7ed9ed17d57355cf",
+      "imageSha256": "394a48c81e06d8eb312dc8e66406d15f44bf929b28208fc75b2016b239790be7",
       "sourceSha256": "89721c21d20a18f7539eb7ab3860afc0858e7e1a910d3b7fb92b74944e39784e",
       "caseDataSha256": "73d17f7e8a9dbabcf86e944b135b72389e7d53429c3e8823b4ded47a39049271",
       "expectedSha256": "4da7be4fdea099e8f640e9ca8b9b8003d7df1f4228814f41c27f6c3c216237c4",
       "cases": 8,
       "checkedValues": 150,
-      "flashBytes": 11125,
+      "flashBytes": 11045,
       "staticRamBytes": 1236,
       "execution": {
-        "executedInstructions": 170564,
+        "executedInstructions": 169882,
         "unalignedRamAccesses": [],
         "ramAccessWidths": {
           "write1": 1665,
-          "write4": 16577,
-          "read4": 19005,
+          "write4": 17146,
+          "read4": 19574,
           "write2": 1815,
           "read2": 9715,
           "read1": 5474
         },
         "note": "Includes startup; instructions are not cycles or hardware time.",
         "rawRecordBytes": {},
-        "observedStackBytes": 560
+        "observedStackBytes": 232
       }
     },
     {
       "target": "STM32G030F6",
       "batch": 2,
       "profile": "release",
-      "imageSha256": "d8ff5537e458e77a4cd9061fb7cf5f29a153f4099d7ec8a80a7c2bababfe9195",
+      "imageSha256": "1ad3b5aa59cbfc7551f7f734048058a289f89c46bc8ec233f1cbd97ef3d25a12",
       "sourceSha256": "89721c21d20a18f7539eb7ab3860afc0858e7e1a910d3b7fb92b74944e39784e",
       "caseDataSha256": "73d17f7e8a9dbabcf86e944b135b72389e7d53429c3e8823b4ded47a39049271",
       "expectedSha256": "4da7be4fdea099e8f640e9ca8b9b8003d7df1f4228814f41c27f6c3c216237c4",
       "cases": 8,
       "checkedValues": 150,
-      "flashBytes": 10365,
+      "flashBytes": 10265,
       "staticRamBytes": 1216,
       "execution": {
-        "executedInstructions": 146370,
+        "executedInstructions": 143336,
         "unalignedRamAccesses": [],
         "ramAccessWidths": {
           "write1": 1645,
-          "write4": 15796,
-          "read4": 17239,
+          "write4": 16365,
+          "read4": 17808,
           "write2": 512,
           "read2": 6707,
           "read1": 5460
         },
         "note": "Includes startup; instructions are not cycles or hardware time.",
         "rawRecordBytes": {},
-        "observedStackBytes": 668
+        "observedStackBytes": 256
       }
     },
     {
       "target": "STM32G030F6",
       "batch": 3,
       "profile": "debug",
-      "imageSha256": "884997a597ad80900a0bd325139c1b1eac64552b69b4e19427834161f586c93c",
+      "imageSha256": "fbfa28bf818ff5c7ba7dda6d0070402e2c5497d7df876237cde670b73da1c534",
       "sourceSha256": "cbbb16e07c6792597f2366e935d75fbb4a9e3384c65d5dcf5c92effb72a3c210",
       "caseDataSha256": "e77d0d19daf4ead1b961f10715d4d359554f95ef03d0430c00b12ce4faa400c6",
       "expectedSha256": "574d506ff3cfa65b4a8888a0b58df0309ea049ef719122fdf28b0530336ec74d",
       "cases": 8,
       "checkedValues": 145,
-      "flashBytes": 11125,
+      "flashBytes": 11045,
       "staticRamBytes": 1216,
       "execution": {
-        "executedInstructions": 161419,
+        "executedInstructions": 160301,
         "unalignedRamAccesses": [],
         "ramAccessWidths": {
           "write1": 1644,
-          "write4": 16700,
-          "read4": 19063,
+          "write4": 17246,
+          "read4": 19609,
           "write2": 1774,
           "read2": 9839,
           "read1": 5352
         },
         "note": "Includes startup; instructions are not cycles or hardware time.",
         "rawRecordBytes": {},
-        "observedStackBytes": 560
+        "observedStackBytes": 232
       }
     },
     {
       "target": "STM32G030F6",
       "batch": 3,
       "profile": "release",
-      "imageSha256": "8f478e255ed1080175ac86188320a84550e7836343fbd62ba777e667c5ce5605",
+      "imageSha256": "bd82cf3ff02fa38d79fc1833a522473f879291584874df23232f2e2d65c8f502",
       "sourceSha256": "cbbb16e07c6792597f2366e935d75fbb4a9e3384c65d5dcf5c92effb72a3c210",
       "caseDataSha256": "e77d0d19daf4ead1b961f10715d4d359554f95ef03d0430c00b12ce4faa400c6",
       "expectedSha256": "574d506ff3cfa65b4a8888a0b58df0309ea049ef719122fdf28b0530336ec74d",
       "cases": 8,
       "checkedValues": 145,
-      "flashBytes": 10365,
+      "flashBytes": 10265,
       "staticRamBytes": 1196,
       "execution": {
-        "executedInstructions": 137740,
+        "executedInstructions": 134354,
         "unalignedRamAccesses": [],
         "ramAccessWidths": {
           "write1": 1624,
-          "write4": 15959,
-          "read4": 17349,
+          "write4": 16505,
+          "read4": 17895,
           "write2": 508,
           "read2": 6697,
           "read1": 5342
         },
         "note": "Includes startup; instructions are not cycles or hardware time.",
         "rawRecordBytes": {},
-        "observedStackBytes": 668
+        "observedStackBytes": 256
       }
     },
     {
       "target": "STM32G030F6",
       "batch": 4,
       "profile": "debug",
-      "imageSha256": "7d01da1941492b032be700191f8ab412c2408c8678c1b0417b2f15029fdc5ef1",
+      "imageSha256": "74de07610e9ee14efed57127f5294a95b0ea6fe0a483f4522770ca495b035aad",
       "sourceSha256": "5b5a779dc994945c25297fe00da813f5a62d32d38ef309067bc3f1860e992ea0",
       "caseDataSha256": "23fff42c708e546ad10ac83ba54e34a0b856a1b56fe1ce2273c70f74a015728c",
       "expectedSha256": "9b8adf24b546e3c31aebfda95d92bbe21eac04cf5cbe2e803aa4d28599c249e5",
       "cases": 8,
       "checkedValues": 175,
-      "flashBytes": 11125,
+      "flashBytes": 11045,
       "staticRamBytes": 1336,
       "execution": {
-        "executedInstructions": 220363,
+        "executedInstructions": 218406,
         "unalignedRamAccesses": [],
         "ramAccessWidths": {
           "write1": 1816,
-          "write4": 21954,
-          "read4": 25007,
+          "write4": 22650,
+          "read4": 25703,
           "write2": 2198,
           "read2": 12799,
           "read1": 7177
         },
         "note": "Includes startup; instructions are not cycles or hardware time.",
         "rawRecordBytes": {},
-        "observedStackBytes": 560
+        "observedStackBytes": 232
       }
     },
     {
       "target": "STM32G030F6",
       "batch": 4,
       "profile": "release",
-      "imageSha256": "51cce2c2fa739a1e03a884a5d785b51b682e45976e55744b70c4a36fe154bcfe",
+      "imageSha256": "6b8c9b4bd16d1d52573a753464a07f3cf3a0b46bc715eb0a755dfc1724a9573e",
       "sourceSha256": "5b5a779dc994945c25297fe00da813f5a62d32d38ef309067bc3f1860e992ea0",
       "caseDataSha256": "23fff42c708e546ad10ac83ba54e34a0b856a1b56fe1ce2273c70f74a015728c",
       "expectedSha256": "9b8adf24b546e3c31aebfda95d92bbe21eac04cf5cbe2e803aa4d28599c249e5",
       "cases": 8,
       "checkedValues": 175,
-      "flashBytes": 10365,
+      "flashBytes": 10265,
       "staticRamBytes": 1316,
       "execution": {
-        "executedInstructions": 190421,
+        "executedInstructions": 185668,
         "unalignedRamAccesses": [],
         "ramAccessWidths": {
           "write1": 1796,
-          "write4": 20925,
-          "read4": 22670,
+          "write4": 21621,
+          "read4": 23366,
           "write2": 568,
           "read2": 9002,
           "read1": 7167
         },
         "note": "Includes startup; instructions are not cycles or hardware time.",
         "rawRecordBytes": {},
-        "observedStackBytes": 668
+        "observedStackBytes": 256
       }
     },
     {
       "target": "STM32G030F6",
       "batch": 5,
       "profile": "debug",
-      "imageSha256": "c9a3b3764ee083619dd73fb8bb8b6216e058797e9a5fea6d39b2ef9e707c107e",
+      "imageSha256": "9b3f98fdd2d925e08740481ab5db829b35468d037fd40e08587517e59fd1d8ba",
       "sourceSha256": "a75c993ee119c868f1f55f02956ffb67fbd24605459e6211b2b1bd901c939051",
       "caseDataSha256": "4d227262d66d222d22d5b3790e55b7e25bf83a99e00a831786b08269d0dc21fb",
       "expectedSha256": "8d4fa0b4c41e53e3d2d6c23d2fabb58f199bd5922c4ae4c58283c477e1b139c6",
       "cases": 8,
       "checkedValues": 130,
-      "flashBytes": 11125,
+      "flashBytes": 11045,
       "staticRamBytes": 1156,
       "execution": {
-        "executedInstructions": 139762,
+        "executedInstructions": 139237,
         "unalignedRamAccesses": [],
         "ramAccessWidths": {
           "write1": 1553,
-          "write4": 13694,
-          "read4": 15686,
+          "write4": 14165,
+          "read4": 16157,
           "write2": 1540,
           "read2": 8197,
           "read1": 4404
         },
         "note": "Includes startup; instructions are not cycles or hardware time.",
         "rawRecordBytes": {},
-        "observedStackBytes": 560
+        "observedStackBytes": 232
       }
     },
     {
       "target": "STM32G030F6",
       "batch": 5,
       "profile": "release",
-      "imageSha256": "8faee857f84586a4eafa74ebdfec5c39253a6e12445cb23dd8b0a07e9964486e",
+      "imageSha256": "50b4d243d8d9fa7e471ff7f8f380efec5e95643fedc0ca5f826f3558b08ccf05",
       "sourceSha256": "a75c993ee119c868f1f55f02956ffb67fbd24605459e6211b2b1bd901c939051",
       "caseDataSha256": "4d227262d66d222d22d5b3790e55b7e25bf83a99e00a831786b08269d0dc21fb",
       "expectedSha256": "8d4fa0b4c41e53e3d2d6c23d2fabb58f199bd5922c4ae4c58283c477e1b139c6",
       "cases": 8,
       "checkedValues": 130,
-      "flashBytes": 10365,
+      "flashBytes": 10265,
       "staticRamBytes": 1136,
       "execution": {
-        "executedInstructions": 119096,
+        "executedInstructions": 116567,
         "unalignedRamAccesses": [],
         "ramAccessWidths": {
           "write1": 1533,
-          "write4": 13101,
-          "read4": 14313,
+          "write4": 13572,
+          "read4": 14784,
           "write2": 474,
           "read2": 5361,
           "read1": 4390
         },
         "note": "Includes startup; instructions are not cycles or hardware time.",
         "rawRecordBytes": {},
-        "observedStackBytes": 668
+        "observedStackBytes": 256
       }
     },
     {
       "target": "STM32G030F6",
       "batch": 6,
       "profile": "debug",
-      "imageSha256": "35a0c29515979994689e0bea5d61fa859c96b65d94e291a018bf0dee5068d39c",
+      "imageSha256": "0f37834bcd6844e69e3fd4a681ad6267cbc715e94b5ae90a25cb331da5bc579d",
       "sourceSha256": "128e0ede82fc792ab7155cabbdd074c35b42e143e2201af215bf0d53841d6390",
       "caseDataSha256": "e751340cb71b64c04eb18c880462dd42e282dba0482ec63e0fdc980e4bed93c2",
       "expectedSha256": "47d4e6e33328f9b1d9b86b0bea28a06b90f9c9d9378e695428de9dc898b14cca",
       "cases": 8,
       "checkedValues": 170,
-      "flashBytes": 11125,
+      "flashBytes": 11045,
       "staticRamBytes": 1316,
       "execution": {
-        "executedInstructions": 222144,
+        "executedInstructions": 219788,
         "unalignedRamAccesses": [],
         "ramAccessWidths": {
           "write1": 1791,
-          "write4": 21892,
-          "read4": 24837,
+          "write4": 22563,
+          "read4": 25508,
           "write2": 2102,
           "read2": 12796,
           "read1": 7104
         },
         "note": "Includes startup; instructions are not cycles or hardware time.",
         "rawRecordBytes": {},
-        "observedStackBytes": 560
+        "observedStackBytes": 232
       }
     },
     {
       "target": "STM32G030F6",
       "batch": 6,
       "profile": "release",
-      "imageSha256": "bb44027b40d9e5c828d942652969fa1932bca2fba31b0fa77e955c7b7d8e7bb0",
+      "imageSha256": "078354ceb64ad643f67e1ccc76f5188d0d9eec4f6c5aa1b9c35d75748c3ba6be",
       "sourceSha256": "128e0ede82fc792ab7155cabbdd074c35b42e143e2201af215bf0d53841d6390",
       "caseDataSha256": "e751340cb71b64c04eb18c880462dd42e282dba0482ec63e0fdc980e4bed93c2",
       "expectedSha256": "47d4e6e33328f9b1d9b86b0bea28a06b90f9c9d9378e695428de9dc898b14cca",
       "cases": 8,
       "checkedValues": 170,
-      "flashBytes": 10365,
+      "flashBytes": 10265,
       "staticRamBytes": 1296,
       "execution": {
-        "executedInstructions": 192687,
+        "executedInstructions": 187623,
         "unalignedRamAccesses": [],
         "ramAccessWidths": {
           "write1": 1771,
-          "write4": 20911,
-          "read4": 22599,
+          "write4": 21582,
+          "read4": 23270,
           "write2": 558,
           "read2": 8856,
           "read1": 7094
         },
         "note": "Includes startup; instructions are not cycles or hardware time.",
         "rawRecordBytes": {},
-        "observedStackBytes": 668
+        "observedStackBytes": 256
       }
     },
     {
       "target": "STM32G030F6",
       "batch": 7,
       "profile": "debug",
-      "imageSha256": "e7cf0f9187d5f5e13e57a45f04165fcedeece349a4af2e20c27f6f64d1752fd0",
+      "imageSha256": "c3a16473a78d5a9baa4f8350ab20b346778fe4465a36a3aa33034205be4e5f18",
       "sourceSha256": "06d2c2e20cdda209b87aba51a12ab9d5998202f744d460b1f3bc9750542ca6ab",
       "caseDataSha256": "ef083d5be50e3fc847e4a346aa20bacaaef9efea5cd7cf143323e253648402b7",
       "expectedSha256": "b56b67448780981fff61d203265b7b174951aaad1688c6760a2acffab078624c",
       "cases": 8,
       "checkedValues": 150,
-      "flashBytes": 11125,
+      "flashBytes": 11045,
       "staticRamBytes": 1236,
       "execution": {
-        "executedInstructions": 173205,
+        "executedInstructions": 172369,
         "unalignedRamAccesses": [],
         "ramAccessWidths": {
           "write1": 1667,
-          "write4": 16782,
-          "read4": 19242,
+          "write4": 17353,
+          "read4": 19813,
           "write2": 1847,
           "read2": 10203,
           "read1": 5527
         },
         "note": "Includes startup; instructions are not cycles or hardware time.",
         "rawRecordBytes": {},
-        "observedStackBytes": 560
+        "observedStackBytes": 232
       }
     },
     {
       "target": "STM32G030F6",
       "batch": 7,
       "profile": "release",
-      "imageSha256": "10456d14ca580130ee0267e562b48a7df9ea7e2a122122d15309798f11393b97",
+      "imageSha256": "d31cdee45675a0fdb91dbca2cb00bf3a5e11851a86575f8abf15fcc1d08d5db3",
       "sourceSha256": "06d2c2e20cdda209b87aba51a12ab9d5998202f744d460b1f3bc9750542ca6ab",
       "caseDataSha256": "ef083d5be50e3fc847e4a346aa20bacaaef9efea5cd7cf143323e253648402b7",
       "expectedSha256": "b56b67448780981fff61d203265b7b174951aaad1688c6760a2acffab078624c",
       "cases": 8,
       "checkedValues": 150,
-      "flashBytes": 10365,
+      "flashBytes": 10265,
       "staticRamBytes": 1216,
       "execution": {
-        "executedInstructions": 148165,
+        "executedInstructions": 144973,
         "unalignedRamAccesses": [],
         "ramAccessWidths": {
           "write1": 1647,
-          "write4": 15995,
-          "read4": 17441,
+          "write4": 16566,
+          "read4": 18012,
           "write2": 516,
           "read2": 6784,
           "read1": 5515
         },
         "note": "Includes startup; instructions are not cycles or hardware time.",
         "rawRecordBytes": {},
-        "observedStackBytes": 668
+        "observedStackBytes": 256
       }
     },
     {
       "target": "STM32G030F6",
       "batch": 8,
       "profile": "debug",
-      "imageSha256": "525d2e1933e51b7a7bb5eaa988e7f5d48ddcb5c89c209fb1e04380885cd5c0e4",
+      "imageSha256": "4cb25e888d95c5b37bcf8dc7ec69cae531c63639a275e92bcb150d71f230aa9b",
       "sourceSha256": "db0d430d0546ccddcb6c2a66e5ceae389e3458ec4848f719a080d6633df9f3e6",
       "caseDataSha256": "0477be92c62ef117ccfea5dd2b15e72aac1b825ad0f351f8776a086e58bf2d1e",
       "expectedSha256": "7c60d7475c24b16fcaa804dc3f3d0c36303fc8d704b9e356a7226eaedaf1db8b",
       "cases": 8,
       "checkedValues": 135,
-      "flashBytes": 11125,
+      "flashBytes": 11045,
       "staticRamBytes": 1176,
       "execution": {
-        "executedInstructions": 140635,
+        "executedInstructions": 139950,
         "unalignedRamAccesses": [],
         "ramAccessWidths": {
           "write1": 1582,
-          "write4": 14669,
-          "read4": 16768,
+          "write4": 15163,
+          "read4": 17262,
           "write2": 1613,
           "read2": 8981,
           "read1": 4657
         },
         "note": "Includes startup; instructions are not cycles or hardware time.",
         "rawRecordBytes": {},
-        "observedStackBytes": 560
+        "observedStackBytes": 232
       }
     },
     {
       "target": "STM32G030F6",
       "batch": 8,
       "profile": "release",
-      "imageSha256": "2dd7a298432a7278120043639f1b088e00307815d955352a38a5393c8be1f0d8",
+      "imageSha256": "1ac129501925d1fd4633edd988a0ca52ca37d1db68a996cef17fadea2b6e1baf",
       "sourceSha256": "db0d430d0546ccddcb6c2a66e5ceae389e3458ec4848f719a080d6633df9f3e6",
       "caseDataSha256": "0477be92c62ef117ccfea5dd2b15e72aac1b825ad0f351f8776a086e58bf2d1e",
       "expectedSha256": "7c60d7475c24b16fcaa804dc3f3d0c36303fc8d704b9e356a7226eaedaf1db8b",
       "cases": 8,
       "checkedValues": 135,
-      "flashBytes": 10365,
+      "flashBytes": 10265,
       "staticRamBytes": 1156,
       "execution": {
-        "executedInstructions": 118581,
+        "executedInstructions": 115808,
         "unalignedRamAccesses": [],
         "ramAccessWidths": {
           "write1": 1562,
-          "write4": 14030,
-          "read4": 15300,
+          "write4": 14524,
+          "read4": 15794,
           "write2": 484,
           "read2": 5803,
           "read1": 4645
         },
         "note": "Includes startup; instructions are not cycles or hardware time.",
         "rawRecordBytes": {},
-        "observedStackBytes": 668
+        "observedStackBytes": 256
       }
     },
     {
       "target": "STM32G030F6",
       "batch": 9,
       "profile": "debug",
-      "imageSha256": "b9be8f7103a59b271f60b49ce7b33ae81447afafb1f413b83f233d5a863826c6",
+      "imageSha256": "4b9dc14d66e569e2f2dce3d0feb09cbf08ae2acb98741167d74fabee166caec0",
       "sourceSha256": "d32f43ce93aaaa1ff759ccd64438f32ac952a14d254b49d0d18c8cf56a8de2a1",
       "caseDataSha256": "3025cbc639d2a29bfdcec3eedbe43131dd52ff1b44edb8cdc0b120046dac83c4",
       "expectedSha256": "711d2b36de685c6f566e3b364bf54391ad207e16b94f0acdd56916bddecb114c",
       "cases": 8,
       "checkedValues": 175,
-      "flashBytes": 11125,
+      "flashBytes": 11045,
       "staticRamBytes": 1336,
       "execution": {
-        "executedInstructions": 227130,
+        "executedInstructions": 224854,
         "unalignedRamAccesses": [],
         "ramAccessWidths": {
           "write1": 1818,
-          "write4": 22440,
-          "read4": 25497,
+          "write4": 23136,
+          "read4": 26193,
           "write2": 2185,
           "read2": 13461,
           "read1": 7295
         },
         "note": "Includes startup; instructions are not cycles or hardware time.",
         "rawRecordBytes": {},
-        "observedStackBytes": 560
+        "observedStackBytes": 232
       }
     },
     {
       "target": "STM32G030F6",
       "batch": 9,
       "profile": "release",
-      "imageSha256": "c7f46d6da9438ff75de5adda8a6c842e46e6fbe3cc9448994ce2d64ef0677dbc",
+      "imageSha256": "6b4c1bdc289d8334f878fccd3eb6932f8192552ec8a6625d78cfcd9899558b10",
       "sourceSha256": "d32f43ce93aaaa1ff759ccd64438f32ac952a14d254b49d0d18c8cf56a8de2a1",
       "caseDataSha256": "3025cbc639d2a29bfdcec3eedbe43131dd52ff1b44edb8cdc0b120046dac83c4",
       "expectedSha256": "711d2b36de685c6f566e3b364bf54391ad207e16b94f0acdd56916bddecb114c",
       "cases": 8,
       "checkedValues": 175,
-      "flashBytes": 10365,
+      "flashBytes": 10265,
       "staticRamBytes": 1316,
       "execution": {
-        "executedInstructions": 196115,
+        "executedInstructions": 191043,
         "unalignedRamAccesses": [],
         "ramAccessWidths": {
           "write1": 1798,
-          "write4": 21411,
-          "read4": 23159,
+          "write4": 22107,
+          "read4": 23855,
           "write2": 568,
           "read2": 9139,
           "read1": 7285
         },
         "note": "Includes startup; instructions are not cycles or hardware time.",
         "rawRecordBytes": {},
-        "observedStackBytes": 668
+        "observedStackBytes": 256
       }
     },
     {
       "target": "STM32G030F6",
       "batch": 10,
       "profile": "debug",
-      "imageSha256": "189aa031595f4d8630ad85df48029108eab26a8cef98ae07105ede1c134c1c55",
+      "imageSha256": "def4bc7d982fb7edce02f9c6a46973b3736c6607366e4095d4b26b34e91f781f",
       "sourceSha256": "5a14e43eea59fe7a8b511762c21fc4885b040b1a6954b95bbfeb49b8a6f13cc6",
       "caseDataSha256": "74e0777c33eabb93e408a6141e6bbf4c6cfb8def4802bad1259e3bf802c748d9",
       "expectedSha256": "ff802c0cc44c41b45cc489acf33107673268a6f3460313dd0dd0d6c34507ca8c",
       "cases": 4,
       "checkedValues": 76,
-      "flashBytes": 11029,
+      "flashBytes": 10949,
       "staticRamBytes": 940,
       "execution": {
-        "executedInstructions": 124032,
+        "executedInstructions": 123485,
         "unalignedRamAccesses": [],
         "ramAccessWidths": {
           "write1": 1269,
-          "write4": 11659,
-          "read4": 13356,
+          "write4": 12058,
+          "read4": 13755,
           "write2": 1347,
           "read2": 7095,
           "read1": 3732
         },
         "note": "Includes startup; instructions are not cycles or hardware time.",
         "rawRecordBytes": {},
-        "observedStackBytes": 560
+        "observedStackBytes": 232
       }
     },
     {
       "target": "STM32G030F6",
       "batch": 10,
       "profile": "release",
-      "imageSha256": "1818b65fe7e70c7a58e62884754e0bc21862da56f897ab0d15e81f006ed75a67",
+      "imageSha256": "64b49441b95e78a9f1e435679960469e400877e512f2fd224680384771447017",
       "sourceSha256": "5a14e43eea59fe7a8b511762c21fc4885b040b1a6954b95bbfeb49b8a6f13cc6",
       "caseDataSha256": "74e0777c33eabb93e408a6141e6bbf4c6cfb8def4802bad1259e3bf802c748d9",
       "expectedSha256": "ff802c0cc44c41b45cc489acf33107673268a6f3460313dd0dd0d6c34507ca8c",
       "cases": 4,
       "checkedValues": 76,
-      "flashBytes": 10269,
+      "flashBytes": 10169,
       "staticRamBytes": 920,
       "execution": {
-        "executedInstructions": 106225,
+        "executedInstructions": 103950,
         "unalignedRamAccesses": [],
         "ramAccessWidths": {
           "write1": 1249,
-          "write4": 11098,
-          "read4": 12109,
+          "write4": 11497,
+          "read4": 12508,
           "write2": 400,
           "read2": 4538,
           "read1": 3726
         },
         "note": "Includes startup; instructions are not cycles or hardware time.",
         "rawRecordBytes": {},
-        "observedStackBytes": 668
+        "observedStackBytes": 256
       }
     },
     {

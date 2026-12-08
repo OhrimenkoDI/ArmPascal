@@ -23,14 +23,14 @@
     "debug": "FPC -O- -CX -XX -CfSOFT",
     "release": "FPC -O2 -CX -XX -CfSOFT"
   },
-  "sourceCommit": "ac38d0ca0183e47450a3de4f9f698619cbda741b",
+  "sourceCommit": "05af1c17940bca0fd1c737bbbc3bf5a7542997e3",
   "sourceSha256": "ba7cd5e4d3b02d9b6e90eb04ff4d9628bd342ed6d597d722f69b958f3355a18d",
   "unitSha256": "4d219c1d02822d1e5ffef06512ebca3191cfd521e621c1119c58a729cee558df",
   "measurementScriptsSha256": {
     "compare_targets.py": "becbd1b43fa3887eb7bbf7e72775582880c478c3d30a01091b7978b97f2e0510",
     "compare_speed.py": "6d16bd790de4a5aa2a1226b8029d261283fcc31a079b93658ec3cb83af890728"
   },
-  "fpcSha256": "400e8a169773aa86a4326c5996ffcbb0feaaab6e1d71675ba6cdf5a22643cd0f",
+  "fpcSha256": "4591e5beb2bdbb278248ebd05bb259ba1a3b297c785a2662e34b9a9902897d3f",
   "datasets": {
     "zero": {
       "bytesSha256": "5341e6b2646979a70e57653007a1f310169421ec9bdd9f1a5648f75ade005af1",
@@ -134,7 +134,7 @@
             "Uses\\ST M0\\__Lib_MathDouble.emcl": "552b9dd7d227c669152d80284b4f7ba8fc560e16fb703628ccb8a2c61bdcb21b",
             "Uses\\ST M0\\__Lib_Delays.emcl": "d6e49b832f757143853badf502a0421777b9d51ba01226c8ebafc929d5d6b6a1",
             "Uses\\ST M0\\__Lib_System_G0xx.emcl": "24a9fb7593ca0a5222e3fdf2ebf37ddf83ed63e95dcd717225398798da2b3076",
-            "Uses\\ST M0\\__Lib_GPIO_G0xx_Defs.emcl": "5929a084a4897291045544d87f7ac5e7190dce9a9839b0e057b83393ddefe43f",
+            "Uses\\ST M0\\__Lib_GPIO_G0xx_Defs.emcl": "a7fdca47695444c7524ccc849fba2636dbb6ee24bf982e2e92e6acfd09b85061",
             "Uses\\ST M0\\__Lib_GPIO_G0xx.emcl": "877f9b637e69acf49a1c92f890d9f94711df9e51959a826e51eeafd547dd5131",
             "Uses\\ST M0\\__Lib_Conversions.emcl": "0b0b3fd44944551c54647e5eddbfc88dbe777a9dc2567018d02592616f094d63"
           },
@@ -268,9 +268,9 @@
           }
         },
         "debug": {
-          "flashBinBytes": 2397,
+          "flashBinBytes": 2369,
           "staticRamBytes": 3484,
-          "sha256": "d84823a7960b951e94ce046bb2b1f132441d46ae417c5dc8f73d331a4c761de1",
+          "sha256": "019254d689fc656ad76f49d098ec01b0ad5635c52d3dd74a0a844fdacce18b1d",
           "datasets": {
             "zero": {
               "crc32": "0D968558",
@@ -283,16 +283,16 @@
                   "dataWrites": 1284,
                   "dataReadBytes": 11284,
                   "dataWriteBytes": 3854,
-                  "observedStackBytes": 88
+                  "observedStackBytes": 24
                 },
                 "hexKernel": {
                   "calls": 1,
-                  "instructions": 78088,
-                  "dataReads": 27138,
-                  "dataWrites": 7938,
-                  "dataReadBytes": 74248,
-                  "dataWriteBytes": 13574,
-                  "observedStackBytes": 92
+                  "instructions": 78344,
+                  "dataReads": 27394,
+                  "dataWrites": 8194,
+                  "dataReadBytes": 75272,
+                  "dataWriteBytes": 14598,
+                  "observedStackBytes": 32
                 },
                 "crcRoutine": {
                   "calls": 256,
@@ -301,16 +301,16 @@
                   "dataWrites": 1024,
                   "dataReadBytes": 8448,
                   "dataWriteBytes": 3328,
-                  "observedStackBytes": 44
+                  "observedStackBytes": 12
                 },
                 "hexRoutine": {
                   "calls": 256,
-                  "instructions": 21248,
-                  "dataReads": 8960,
-                  "dataWrites": 3328,
-                  "dataReadBytes": 29696,
-                  "dataWriteBytes": 6400,
-                  "observedStackBytes": 48
+                  "instructions": 21504,
+                  "dataReads": 9216,
+                  "dataWrites": 3584,
+                  "dataReadBytes": 30720,
+                  "dataWriteBytes": 7424,
+                  "observedStackBytes": 20
                 }
               }
             },
@@ -325,16 +325,16 @@
                   "dataWrites": 1284,
                   "dataReadBytes": 11284,
                   "dataWriteBytes": 3854,
-                  "observedStackBytes": 88
+                  "observedStackBytes": 24
                 },
                 "hexKernel": {
                   "calls": 1,
-                  "instructions": 78088,
-                  "dataReads": 27138,
-                  "dataWrites": 7938,
-                  "dataReadBytes": 74248,
-                  "dataWriteBytes": 13574,
-                  "observedStackBytes": 92
+                  "instructions": 78344,
+                  "dataReads": 27394,
+                  "dataWrites": 8194,
+                  "dataReadBytes": 75272,
+                  "dataWriteBytes": 14598,
+                  "observedStackBytes": 32
                 },
                 "crcRoutine": {
                   "calls": 256,
@@ -343,16 +343,16 @@
                   "dataWrites": 1024,
                   "dataReadBytes": 8448,
                   "dataWriteBytes": 3328,
-                  "observedStackBytes": 44
+                  "observedStackBytes": 12
                 },
                 "hexRoutine": {
                   "calls": 256,
-                  "instructions": 21248,
-                  "dataReads": 8960,
-                  "dataWrites": 3328,
-                  "dataReadBytes": 29696,
-                  "dataWriteBytes": 6400,
-                  "observedStackBytes": 48
+                  "instructions": 21504,
+                  "dataReads": 9216,
+                  "dataWrites": 3584,
+                  "dataReadBytes": 30720,
+                  "dataWriteBytes": 7424,
+                  "observedStackBytes": 20
                 }
               }
             },
@@ -367,16 +367,16 @@
                   "dataWrites": 1284,
                   "dataReadBytes": 11284,
                   "dataWriteBytes": 3854,
-                  "observedStackBytes": 88
+                  "observedStackBytes": 24
                 },
                 "hexKernel": {
                   "calls": 1,
-                  "instructions": 78088,
-                  "dataReads": 27138,
-                  "dataWrites": 7938,
-                  "dataReadBytes": 74248,
-                  "dataWriteBytes": 13574,
-                  "observedStackBytes": 92
+                  "instructions": 78344,
+                  "dataReads": 27394,
+                  "dataWrites": 8194,
+                  "dataReadBytes": 75272,
+                  "dataWriteBytes": 14598,
+                  "observedStackBytes": 32
                 },
                 "crcRoutine": {
                   "calls": 256,
@@ -385,25 +385,25 @@
                   "dataWrites": 1024,
                   "dataReadBytes": 8448,
                   "dataWriteBytes": 3328,
-                  "observedStackBytes": 44
+                  "observedStackBytes": 12
                 },
                 "hexRoutine": {
                   "calls": 256,
-                  "instructions": 21248,
-                  "dataReads": 8960,
-                  "dataWrites": 3328,
-                  "dataReadBytes": 29696,
-                  "dataWriteBytes": 6400,
-                  "observedStackBytes": 48
+                  "instructions": 21504,
+                  "dataReads": 9216,
+                  "dataWrites": 3584,
+                  "dataReadBytes": 30720,
+                  "dataWriteBytes": 7424,
+                  "observedStackBytes": 20
                 }
               }
             }
           }
         },
         "release": {
-          "flashBinBytes": 2305,
+          "flashBinBytes": 2269,
           "staticRamBytes": 3484,
-          "sha256": "68cae21b31a435dd12fcbcf1461666d3077b043cc8e86b89b343244d0933ba20",
+          "sha256": "24cc714620eabcb7e6a6686de5abf926d270ecaeb421cb2c092867beb1904d0b",
           "datasets": {
             "zero": {
               "crc32": "0D968558",
@@ -411,39 +411,39 @@
               "counters": {
                 "crcKernel": {
                   "calls": 1,
-                  "instructions": 8204,
+                  "instructions": 7692,
                   "dataReads": 1798,
                   "dataWrites": 516,
                   "dataReadBytes": 6424,
                   "dataWriteBytes": 2064,
-                  "observedStackBytes": 92
+                  "observedStackBytes": 16
                 },
                 "hexKernel": {
                   "calls": 1,
-                  "instructions": 52486,
-                  "dataReads": 12036,
-                  "dataWrites": 5123,
-                  "dataReadBytes": 35856,
-                  "dataWriteBytes": 7436,
-                  "observedStackBytes": 100
+                  "instructions": 52483,
+                  "dataReads": 12292,
+                  "dataWrites": 5379,
+                  "dataReadBytes": 36880,
+                  "dataWriteBytes": 8460,
+                  "observedStackBytes": 28
                 },
                 "crcRoutine": {
                   "calls": 256,
-                  "instructions": 5376,
+                  "instructions": 4864,
                   "dataReads": 1280,
                   "dataWrites": 512,
                   "dataReadBytes": 5120,
                   "dataWriteBytes": 2048,
-                  "observedStackBytes": 44
+                  "observedStackBytes": 4
                 },
                 "hexRoutine": {
                   "calls": 256,
                   "instructions": 18176,
-                  "dataReads": 4864,
-                  "dataWrites": 3072,
-                  "dataReadBytes": 13312,
-                  "dataWriteBytes": 5376,
-                  "observedStackBytes": 48
+                  "dataReads": 5120,
+                  "dataWrites": 3328,
+                  "dataReadBytes": 14336,
+                  "dataWriteBytes": 6400,
+                  "observedStackBytes": 16
                 }
               }
             },
@@ -453,39 +453,39 @@
               "counters": {
                 "crcKernel": {
                   "calls": 1,
-                  "instructions": 8204,
+                  "instructions": 7692,
                   "dataReads": 1798,
                   "dataWrites": 516,
                   "dataReadBytes": 6424,
                   "dataWriteBytes": 2064,
-                  "observedStackBytes": 92
+                  "observedStackBytes": 16
                 },
                 "hexKernel": {
                   "calls": 1,
-                  "instructions": 52486,
-                  "dataReads": 12036,
-                  "dataWrites": 5123,
-                  "dataReadBytes": 35856,
-                  "dataWriteBytes": 7436,
-                  "observedStackBytes": 100
+                  "instructions": 52483,
+                  "dataReads": 12292,
+                  "dataWrites": 5379,
+                  "dataReadBytes": 36880,
+                  "dataWriteBytes": 8460,
+                  "observedStackBytes": 28
                 },
                 "crcRoutine": {
                   "calls": 256,
-                  "instructions": 5376,
+                  "instructions": 4864,
                   "dataReads": 1280,
                   "dataWrites": 512,
                   "dataReadBytes": 5120,
                   "dataWriteBytes": 2048,
-                  "observedStackBytes": 44
+                  "observedStackBytes": 4
                 },
                 "hexRoutine": {
                   "calls": 256,
                   "instructions": 18176,
-                  "dataReads": 4864,
-                  "dataWrites": 3072,
-                  "dataReadBytes": 13312,
-                  "dataWriteBytes": 5376,
-                  "observedStackBytes": 48
+                  "dataReads": 5120,
+                  "dataWrites": 3328,
+                  "dataReadBytes": 14336,
+                  "dataWriteBytes": 6400,
+                  "observedStackBytes": 16
                 }
               }
             },
@@ -495,39 +495,39 @@
               "counters": {
                 "crcKernel": {
                   "calls": 1,
-                  "instructions": 8204,
+                  "instructions": 7692,
                   "dataReads": 1798,
                   "dataWrites": 516,
                   "dataReadBytes": 6424,
                   "dataWriteBytes": 2064,
-                  "observedStackBytes": 92
+                  "observedStackBytes": 16
                 },
                 "hexKernel": {
                   "calls": 1,
-                  "instructions": 52486,
-                  "dataReads": 12036,
-                  "dataWrites": 5123,
-                  "dataReadBytes": 35856,
-                  "dataWriteBytes": 7436,
-                  "observedStackBytes": 100
+                  "instructions": 52483,
+                  "dataReads": 12292,
+                  "dataWrites": 5379,
+                  "dataReadBytes": 36880,
+                  "dataWriteBytes": 8460,
+                  "observedStackBytes": 28
                 },
                 "crcRoutine": {
                   "calls": 256,
-                  "instructions": 5376,
+                  "instructions": 4864,
                   "dataReads": 1280,
                   "dataWrites": 512,
                   "dataReadBytes": 5120,
                   "dataWriteBytes": 2048,
-                  "observedStackBytes": 44
+                  "observedStackBytes": 4
                 },
                 "hexRoutine": {
                   "calls": 256,
                   "instructions": 18176,
-                  "dataReads": 4864,
-                  "dataWrites": 3072,
-                  "dataReadBytes": 13312,
-                  "dataWriteBytes": 5376,
-                  "observedStackBytes": 48
+                  "dataReads": 5120,
+                  "dataWrites": 3328,
+                  "dataReadBytes": 14336,
+                  "dataWriteBytes": 6400,
+                  "observedStackBytes": 16
                 }
               }
             }
@@ -623,7 +623,7 @@
             "Uses\\ST M4\\__Lib_MathDouble.emcl": "037a11d7ccb450eadca79beca77b1b4b9cf8899a88d160a9d6722ec368142619",
             "Uses\\ST M4\\__Lib_Delays.emcl": "fca4e3feeef2dd10c46220d1c93aa28e4f96f44205a470bf7d727f57ad9563fe",
             "Uses\\ST M4\\__Lib_System_4XX.emcl": "7ec3c160a1c57dc3dd136eeb1b12e11080def7b0af985ed2ac433a96d4556b22",
-            "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "83733ecfe83f9065e24101ab38e7892dbb964b72bc9e27233c09f36b85fa85a9",
+            "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "7f94ebf0186fa031e52625d9816070c69eb4246546d72630b7f181f437919300",
             "Uses\\ST M4\\__Lib_GPIO_32F4x1.emcl": "97df502f9b7250335dab2b545d9377238430292015fd9987f6e3bf60f08cdd66",
             "Uses\\ST M4\\__Lib_Conversions.emcl": "0aa2dd63016b128bd9ef2ec673e926cbe2cd29477a6b6a372a53e996af5d1e53"
           },
@@ -1112,7 +1112,7 @@
             "Uses\\ST M4\\__Lib_MathDouble.emcl": "037a11d7ccb450eadca79beca77b1b4b9cf8899a88d160a9d6722ec368142619",
             "Uses\\ST M4\\__Lib_Delays.emcl": "b14e2563de2fbbbff76ebdb4568ecbd835a2868063a767920266aa24662500fc",
             "Uses\\ST M4\\__Lib_System_4XX.emcl": "7ec3c160a1c57dc3dd136eeb1b12e11080def7b0af985ed2ac433a96d4556b22",
-            "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "acb1e0741de4afe24a0a8e5f474a6cfb65719b826ee731e2d24ed4e5a796ff34",
+            "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "8cfc972fe2002fa0cf3a994fdd7d859b8b8693796c48551f5079774b917b6fe6",
             "Uses\\ST M4\\__Lib_GPIO_32F4x1.emcl": "97df502f9b7250335dab2b545d9377238430292015fd9987f6e3bf60f08cdd66",
             "Uses\\ST M4\\__Lib_Conversions.emcl": "0aa2dd63016b128bd9ef2ec673e926cbe2cd29477a6b6a372a53e996af5d1e53"
           },
@@ -1601,7 +1601,7 @@
             "Uses\\ST M4\\__Lib_MathDouble.emcl": "037a11d7ccb450eadca79beca77b1b4b9cf8899a88d160a9d6722ec368142619",
             "Uses\\ST M4\\__Lib_Delays.emcl": "508c95fd5731a511bea63504600ab6562e7c487d426c6ee54c944372452909f3",
             "Uses\\ST M4\\__Lib_System_4XX.emcl": "7ec3c160a1c57dc3dd136eeb1b12e11080def7b0af985ed2ac433a96d4556b22",
-            "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "bb8da94323662bc2ef32ac909b306f863ced019d47e2b5e3beb1af85dbd6e6f3",
+            "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "8395adedf6303008de5ac24841b0ee22b7380b6476d14ea4663791b0426af486",
             "Uses\\ST M4\\__Lib_GPIO_32F4x1.emcl": "97df502f9b7250335dab2b545d9377238430292015fd9987f6e3bf60f08cdd66",
             "Uses\\ST M4\\__Lib_Conversions.emcl": "0aa2dd63016b128bd9ef2ec673e926cbe2cd29477a6b6a372a53e996af5d1e53"
           },
@@ -2090,7 +2090,7 @@
             "Uses\\ST M7\\__Lib_MathDouble.emcl": "fcdd5d8c866647b92161ee22dcd31ecf251675aff23c0facd13219674aae5671",
             "Uses\\ST M7\\__Lib_Delays.emcl": "3b2f4ce5dce819cbd434ca306bef152edf89778f43e012277be84a3d8c232228",
             "Uses\\ST M7\\__Lib_System_F7xx.emcl": "38dbb7d66bfbfbc061630aaf56d01dfb7d5b423ea2765283fd73bf385e1abe3a",
-            "Uses\\ST M7\\__Lib_GPIO_32F76x_77x_Defs.emcl": "4942e972f88d71c40b3f9c77c1a365e455d308dc84f5d26ef982590263efdbff",
+            "Uses\\ST M7\\__Lib_GPIO_32F76x_77x_Defs.emcl": "810f8b52421fd363116bf5653cc97b14f2717d4897a1d3b950dfeb90dfda0b40",
             "Uses\\ST M7\\__Lib_GPIO_32F7xx.emcl": "3ea3d70620a21288aa1870630298e983633a93ce9ccd6730d75e061593eb2069",
             "Uses\\ST M7\\__Lib_Conversions.emcl": "73d19170ca64623d2c06db54a01920cd546687add79da5e49b3594ba87759269"
           },
@@ -2587,7 +2587,7 @@
             "Uses\\ST M7\\__Lib_MathDouble.emcl": "fcdd5d8c866647b92161ee22dcd31ecf251675aff23c0facd13219674aae5671",
             "Uses\\ST M7\\__Lib_Delays.emcl": "0e28cade94c66b8ae6304a43a59b90dc3d8409513f8405e1e80058771f75c8a7",
             "Uses\\ST M7\\__Lib_System_H7xx.emcl": "29a798f8432f6ab27bf67e61a82d443c7a480d8f90388fe9f3a11e8e61d212fa",
-            "Uses\\ST M7\\__Lib_GPIO_32H7xx_Defs.emcl": "0932609f20c3864f37654a9ab40c0223ce7f49b5c17d6855746bd338225d01d3",
+            "Uses\\ST M7\\__Lib_GPIO_32H7xx_Defs.emcl": "8cae4fffcc5b4518167766202426a087aa09fc8266bae1d94424f70598de2ed7",
             "Uses\\ST M7\\__Lib_GPIO_32H7xx.emcl": "68733aa3176043d7e03d4160eedb733f35114d5642149a1a48589de4cd3d56d4",
             "Uses\\ST M7\\__Lib_Conversions.emcl": "73d19170ca64623d2c06db54a01920cd546687add79da5e49b3594ba87759269"
           },

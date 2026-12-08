@@ -1,0 +1,159 @@
+unit ArmUSBStandardControl;
+
+uses ArmUSBDeviceState,ArmUSBSetup,ArmUSBDescriptors,ArmUSBEP0,ArmUSBDescriptorTransfer;
+
+{ Owns the embedded stream and its view. Context must remain at a stable address.
+  Pure device-standard control logic; no class callbacks, MMIO or wire traffic. }
+type TUSBStandardControl = record
+  Transfer:TUSBDescriptorTransfer;
+  State:TUSBDeviceState;
+  Reply0,Reply1:byte;
+  DeferredAddress,PendingConfiguration:word;
+  AddressPending,ConfigurationPending:byte;
+end;
+
+procedure USBStandardInit(var Control:TUSBStandardControl);
+procedure USBStandardAbort(var Control:TUSBStandardControl);
+procedure USBStandardReset(var Control:TUSBStandardControl);
+function USBStandardValid(Control:TUSBStandardControl):boolean;
+function USBStandardSetup(var Control:TUSBStandardControl;Catalog:TUSBDescriptorCatalog;
+  Raw:^byte;Count,MaxPacket,DeviceStatus:word):boolean;
+function USBStandardNextIN(var Control:TUSBStandardControl;Destination:^byte;
+  Capacity:word;var Packet:TUSBEP0Packet):boolean;
+function USBStandardAckIN(var Control:TUSBStandardControl;Packet:TUSBEP0Packet):boolean;
+function USBStandardStatusOUT(var Control:TUSBStandardControl;Generation:dword;Count:word):boolean;
+function USBStandardCompleteConfiguration(var Control:TUSBStandardControl;
+  Generation:dword;Succeeded:boolean):boolean;
+
+implementation
+
+procedure ClearPending(var Control:TUSBStandardControl);
+begin
+  Control.DeferredAddress:=0;Control.PendingConfiguration:=0;
+  Control.AddressPending:=0;Control.ConfigurationPending:=0;
+end;
+
+procedure Stall(var Control:TUSBStandardControl);
+begin
+  ClearPending(Control);USBEP0Stall(Control.Transfer.Flow);
+  Control.Transfer.View.Address:=0;Control.Transfer.View.Count:=0;
+  Control.Reply0:=0;Control.Reply1:=0;
+end;
+
+procedure USBStandardInit(var Control:TUSBStandardControl);
+begin
+  USBDescriptorTransferInit(Control.Transfer);USBStateReset(Control.State);
+  ClearPending(Control);Control.Reply0:=0;Control.Reply1:=0;
+end;
+
+procedure USBStandardAbort(var Control:TUSBStandardControl);
+begin
+  USBDescriptorTransferAbort(Control.Transfer);ClearPending(Control);
+  Control.Reply0:=0;Control.Reply1:=0;
+end;
+
+procedure USBStandardReset(var Control:TUSBStandardControl);
+begin USBStandardAbort(Control);USBStateReset(Control.State);end;
+
+function USBStandardValid(Control:TUSBStandardControl):boolean;
+begin
+  result:=false;
+  if not USBStateValid(Control.State) or not USBEP0Valid(Control.Transfer.Flow) then exit;
+  if (Control.AddressPending>1)or(Control.ConfigurationPending>1) then exit;
+  if (Control.AddressPending<>0)and(Control.ConfigurationPending<>0) then exit;
+  if Control.AddressPending<>0 then begin
+    if (Control.DeferredAddress>127)or(Control.State.Configuration<>0) then exit;
+    if Control.Transfer.Flow.Phase<>USB_EP0_STATUS_IN then exit;
+  end else if Control.DeferredAddress<>0 then exit;
+  if Control.ConfigurationPending<>0 then begin
+    if (Control.PendingConfiguration>1)or(Control.State.DeviceAddress=0) then exit;
+    if (Control.Transfer.Flow.Phase<>USB_EP0_STATUS_IN)or(Control.Transfer.Flow.Pending<>0) then exit;
+  end else if Control.PendingConfiguration<>0 then exit;
+  result:=true;
+end;
+
+function USBStandardSetup(var Control:TUSBStandardControl;Catalog:TUSBDescriptorCatalog;
+  Raw:^byte;Count,MaxPacket,DeviceStatus:word):boolean;
+var Setup:TUSBSetupPacket;Plan:TUSBControlPlan;View:TUSBDescriptorView;
+begin
+  result:=false;
+  if not USBStandardValid(Control) then exit;
+  if (MaxPacket<>8)and(MaxPacket<>16)and(MaxPacket<>32)and(MaxPacket<>64) then exit;
+  if not USBDecodeSetup(Raw,Count,Setup) then exit;
+  if not USBPlanStandardDevice(Control.State,Setup,DeviceStatus,Plan) then begin Stall(Control);exit;end;
+  ClearPending(Control);Control.Reply0:=0;Control.Reply1:=0;
+  case Plan.Action of
+    USB_CTRL_LOOKUP_DESCRIPTOR:begin
+      if not USBFindDescriptor(Catalog,Plan.ResponseValue,Plan.DescriptorLanguage,View) then begin Stall(Control);exit;end;
+      if not USBEP0StartRead(Control.Transfer.Flow,Setup.RequestedLength,View.Count,MaxPacket) then begin Stall(Control);exit;end;
+      Control.Transfer.View:=View;
+    end;
+    USB_CTRL_DATA:begin
+      if not USBEP0StartRead(Control.Transfer.Flow,Setup.RequestedLength,Plan.ResponseLength,MaxPacket) then begin Stall(Control);exit;end;
+      Control.Reply0:=byte(Plan.ResponseValue and $FF);Control.Reply1:=byte(Plan.ResponseValue shr 8);
+      Control.Transfer.View.Address:=dword(@Control.Reply0);Control.Transfer.View.Count:=Plan.ResponseLength;
+    end;
+    USB_CTRL_ADDRESS_AFTER_STATUS,USB_CTRL_CONFIG_BEFORE_STATUS:begin
+      if not USBEP0StartRead(Control.Transfer.Flow,0,0,MaxPacket) then begin Stall(Control);exit;end;
+      Control.Transfer.View.Address:=0;Control.Transfer.View.Count:=0;
+      if Plan.Action=USB_CTRL_ADDRESS_AFTER_STATUS then begin
+        Control.DeferredAddress:=Plan.ResponseValue;Control.AddressPending:=1;
+      end else begin
+        Control.PendingConfiguration:=Plan.ResponseValue;Control.ConfigurationPending:=1;
+      end;
+    end;
+    else begin Stall(Control);exit;end;
+  end;
+  result:=true;
+end;
+
+function USBStandardNextIN(var Control:TUSBStandardControl;Destination:^byte;
+  Capacity:word;var Packet:TUSBEP0Packet):boolean;
+var Flow:TUSBEP0Flow;Probe:TUSBEP0Packet;DestAddress,ControlAddress:dword;
+begin
+  result:=false;
+  if not USBStandardValid(Control) or (Control.ConfigurationPending<>0) then exit;
+  Flow:=Control.Transfer.Flow;if not USBEP0NextIN(Flow,Probe) then exit;
+  if Probe.Count<>0 then begin
+    DestAddress:=dword(Destination);ControlAddress:=dword(@Control);
+    if (DestAddress=0)or(dword(Probe.Count-1)>$FFFFFFFF-DestAddress) then exit;
+    if dword(SizeOf(Control)-1)>$FFFFFFFF-ControlAddress then exit;
+    if (DestAddress<=ControlAddress+dword(SizeOf(Control)-1))and
+      (ControlAddress<=DestAddress+dword(Probe.Count-1)) then exit;
+  end;
+  result:=USBDescriptorTransferNextIN(Control.Transfer,Destination,Capacity,Packet);
+end;
+
+function USBStandardAckIN(var Control:TUSBStandardControl;Packet:TUSBEP0Packet):boolean;
+var NextState:TUSBDeviceState;
+begin
+  result:=false;
+  if not USBStandardValid(Control) or (Control.ConfigurationPending<>0) then exit;
+  NextState:=Control.State;
+  if Control.AddressPending<>0 then
+    if not USBStateConfirmAddress(NextState,Control.DeferredAddress) then exit;
+  if not USBDescriptorTransferAckIN(Control.Transfer,Packet) then exit;
+  if (Control.AddressPending<>0)and(Control.Transfer.Flow.Phase=USB_EP0_COMPLETE) then begin
+    Control.State:=NextState;Control.AddressPending:=0;Control.DeferredAddress:=0;
+  end;
+  result:=true;
+end;
+
+function USBStandardStatusOUT(var Control:TUSBStandardControl;Generation:dword;Count:word):boolean;
+begin
+  result:=false;if not USBStandardValid(Control) or (Control.ConfigurationPending<>0) then exit;
+  result:=USBDescriptorTransferStatusOUT(Control.Transfer,Generation,Count);
+end;
+
+function USBStandardCompleteConfiguration(var Control:TUSBStandardControl;
+  Generation:dword;Succeeded:boolean):boolean;
+begin
+  result:=false;
+  if not USBStandardValid(Control) or (Control.ConfigurationPending=0) then exit;
+  if Generation<>Control.Transfer.Flow.Generation then exit;
+  if not Succeeded then begin Stall(Control);exit;end;
+  if not USBStateConfirmConfiguration(Control.State,Control.PendingConfiguration,true) then begin Stall(Control);exit;end;
+  Control.ConfigurationPending:=0;Control.PendingConfiguration:=0;result:=true;
+end;
+
+end.

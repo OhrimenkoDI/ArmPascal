@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "createdUtc": "2026-12-07T22:37:21.055322+00:00",
+  "createdUtc": "2026-12-08T01:12:05.887448+00:00",
   "hardwareTested": false,
   "scope": "Owned protocol-state bookkeeping after caller-confirmed address/configuration/reset events, independent of hardware. Not a complete USB stack, request parser, endpoint implementation, or replacement of the legacy application yet.",
   "sourceHashes": {
@@ -49,7 +49,7 @@
     "compat/targets.py": "1deaffac0d0f783c7e2dddf56e5712e5b02d32820483fb74191ca3e60ee70889",
     "compat/with_scopes.py": "b52dfed9588bf7a96edde4591ca238e638d74316f4025a5157eef9dcd50fd5f8"
   },
-  "fpcSha256": "400e8a169773aa86a4326c5996ffcbb0feaaab6e1d71675ba6cdf5a22643cd0f",
+  "fpcSha256": "4591e5beb2bdbb278248ebd05bb259ba1a3b297c785a2662e34b9a9902897d3f",
   "emulator": {
     "upstreamRevision": "2bf1098e0defd95dd28553e78f853412e0507958",
     "dllSha256": "b3e874ddf323d5d2caa4945f24909810fdcb881a4399685f2437455e2c222fee",
@@ -3404,12 +3404,12 @@
   "targets": {
     "STM32G030F6": {
       "debug": {
-        "imageSha256": "98dcd109e2e8b637dca5b7fcaa11ddd0737188d898d308ea1f49baa69b5a0af5",
-        "flashBytes": 4597,
+        "imageSha256": "d21267c5f9cb2f06af619233af603f9561504e1f1781cf13a14dbd7cc074adb1",
+        "flashBytes": 4573,
         "staticRamBytes": 5712,
         "checkedValues": 1390,
         "execution": {
-          "executedInstructions": 114766,
+          "executedInstructions": 114760,
           "unalignedRamAccesses": [],
           "ramAccessWidths": {
             "write1": 6255,
@@ -3421,16 +3421,16 @@
           },
           "note": "Includes startup; instructions are not cycles or hardware time.",
           "rawRecordBytes": {},
-          "observedStackBytes": 132
+          "observedStackBytes": 36
         }
       },
       "release": {
-        "imageSha256": "dbba0a729c6e0913d93ad4753efb9f119f911f95883e42d281e454e29dccf72c",
-        "flashBytes": 4413,
+        "imageSha256": "24d3f946f619b2cc865619333b35d51f1c48326e17acec7fcc2c1a885cb71dda",
+        "flashBytes": 4369,
         "staticRamBytes": 5700,
         "checkedValues": 1390,
         "execution": {
-          "executedInstructions": 93553,
+          "executedInstructions": 90801,
           "unalignedRamAccesses": [],
           "ramAccessWidths": {
             "write1": 6243,
@@ -3440,7 +3440,7 @@
           },
           "note": "Includes startup; instructions are not cycles or hardware time.",
           "rawRecordBytes": {},
-          "observedStackBytes": 164
+          "observedStackBytes": 44
         }
       }
     },

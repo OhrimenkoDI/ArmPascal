@@ -1,0 +1,5121 @@
+{
+  "status": "passed",
+  "createdUtc": "2026-12-08T01:36:41.057263+00:00",
+  "hardwareTested": false,
+  "scope": "Pure device-standard GET_STATUS/SET_ADDRESS/GET_DESCRIPTOR/GET_CONFIGURATION/SET_CONFIGURATION controller; simulated explicit class-operation outcomes, no class implementation, OTG registers or wire protocol.",
+  "sourceHashes": {
+    "tests/run_usb_standard_control.py": "35e7d41f2872464329de0c9c8059cadb50a1d19a9cfee8e048b8d8ab17ce1a8c",
+    "tests/run_usb_setup.py": "48bac00f21ee2df205139d7eb2f9c2d7360884f70b79db21e49a29ece3e691d7",
+    "tests/run_usb_descriptors.py": "aaf81016656dc40f3326f195c6c223839e416b0ce43d1e13a08ace129cec391d",
+    "tests/run_record_layout.py": "85342917c218b258c745790fafba04a87f56d8154b9e5b35e3b22b3599b84f49",
+    "apc.py": "8f10228dff7a6b60951f7c86ae722c57b7f147f17c4c69d75947c36b09adaa48",
+    "libraries/usb/ArmUSBDeviceState.mpas": "8251147fad1e9f7ff80556fc2a2160a2b221df7613e85558174fe78d29edd961",
+    "libraries/usb/ArmUSBSetup.mpas": "4fa407d74b711aec797c7c11fff08d28561ed6d1e2296714165dc9dabb229def",
+    "libraries/usb/ArmUSBDescriptors.mpas": "337a6502c8f8a31cc2552d667bb39fbf5120374dfafa336c97218cf659ff5133",
+    "libraries/usb/ArmUSBEP0.mpas": "4584ca74fded2f4d94b54374be2c5d3bd262473481a6cc41bc4f9223cacb3ccb",
+    "libraries/usb/ArmUSBDescriptorTransfer.mpas": "513f85db4f358ff1a7eb191f1213ba55248f3f30d9321957722ac36002f2df2c",
+    "libraries/usb/ArmUSBStandardControl.mpas": "eac21827d50c389144d35e768fe7355cdbf6836961a6111a02f3423f5d21a243",
+    "compat/__init__.py": "a492ae3881504fdd28321c6c430ff8e7abbf47e0166e5af0d9228c7a025127ad",
+    "compat/armbuild.py": "e81a1151b20644738394c9b9e365ecd57eb8ad2a523ed47584022e192ef0dc0f",
+    "compat/arrays.py": "ee2fd50443dc00d3a6da705d8477a0b4ec34cfbd026f77b782d28f67c25f441e",
+    "compat/ascii.py": "6d89080516a8e67adf01c2b221dd2b0570a74eb8f7306de47c2bc4138ebf1133",
+    "compat/byte_constants.py": "040d32563af73fad6108183c96140ef3faf31ffa61e919381b7f4bf646e0af07",
+    "compat/callback_project.py": "e89d765575f8767c64b4b0b5b7aff960d5dcfc02b9c1ae598a48c3960b6359be",
+    "compat/callbacks.py": "f5131cf49eca8b76a2ef0e7aad60d08e632b9851d08de5879b596c7dce5bf42c",
+    "compat/capacities.py": "714a2e35ec99c2ab6ad80cb868f88192c49628c8fdc26398898d555859057270",
+    "compat/char_calls.py": "4bf106b38b8eae7c47cc5b639992ac60ec6362682360325b91e43f324b60f60e",
+    "compat/characters.py": "894c70b72ce1c7bf106b30430ec60511d385905d1592e60e5dc68fc067f454c5",
+    "compat/chararrays.py": "be30204059495b6801654fd65d960ec3fe19d7db09a0c595772e0984771ceddc",
+    "compat/concat.py": "4289483366b0e67bba359bdea301c799dfc0dc3b38ef861901a734fe2090ef95",
+    "compat/const_pointers.py": "f9ddaa19effbfb12048e198e6d4b956682a1b7142e9f6b9f673aff2094dad988",
+    "compat/corpus.py": "f1c89987fac827f60da6bf6b23c07e01744be6a7b0b133df76e440fe0eff1746",
+    "compat/device_flags.py": "1fb0891b8abdea1219457281eef0b266011628042c96d40b01460f015ff6122e",
+    "compat/fixes.py": "e9dcbedc9bd9b0a7853b963ae71e571a1e2fa2410e19bfcc092ee0240cb01b26",
+    "compat/frontend.py": "8541fa6faade13eff20ef321906fc8549608cd9232befaf247aa9281efe39a52",
+    "compat/gpio.py": "911f59ff4099352b2a0caf5a91bf693f3cd600420e3e59ca7bbcffbf0b566a7a",
+    "compat/includes.py": "e2c711b9b273b71a24e177410259cb1a1a454a601a3619d09f5fbe67c421ddf8",
+    "compat/interrupts.py": "32d9f13eeca1aec1e04bbb28744d606eca57730558189b25851bab38e1f9cebb",
+    "compat/libraries.py": "4a006ad94174c2ae5285598d7ff8c2259bcf6a0b39e6f9933136141feaafe298",
+    "compat/literals.py": "3e4ab4d8c2cc7b9290dbdd3eeff1ac802e5921f363074d33df00ebc1092608fd",
+    "compat/packed.py": "caa6ebad7652b6f421968f0ae632513dc34cb10dea2eb5eda2e64cf438c47723",
+    "compat/pointers.py": "c3ac45d0b75b82add4e618ab9cd9f9b75fe4691da382e05ee3ed3f3754557dde",
+    "compat/preprocessor.py": "aa29e23b184daf11f8dd080cd486a1be24993b2a37f37917b19ddb3ce7074e48",
+    "compat/project.py": "ac44085d396565d1418d75fa6c81feee71d05121fac1237922b3b0ad1b5137aa",
+    "compat/ram_bits.py": "6844a37f49f37eff120ac0896b07ea17dff4b2000c8802f9d2352ed9a210fbb0",
+    "compat/ram_scopes.py": "c13b6aa1748d5f77e2b7b26419a60ab228983d5456f47cbfd6ec23bb8da86bb5",
+    "compat/record_constants.py": "8a4baa1a45d72bbe90698e6b80f1376e6a464c0aeeb0f4c1682b0d715cf7be63",
+    "compat/record_members.py": "0fa272e0574bcac231da337f7fb5615612fc6bb91d8575f0c2aa17e3ca8892a7",
+    "compat/records.py": "d987c11d556270ef7f3f9a4cf96e1759436d7b99c7056955997f16ddf6390b40",
+    "compat/rtl.py": "4afb3ead3c0a4682f83c1a2e8036f9b569e8313c76a838108c99bb9556f911c7",
+    "compat/sbit_bindings.py": "eeafa83d1fd74e47e79b0edd550daeef668a9d4a930710bd7ea5e6fc6a9d01d0",
+    "compat/sbits.py": "f79946b0c20fd4f8fea855c4035c604b425c053acd9f5dc4756635670e95d9a7",
+    "compat/scoped_aliases.py": "43ad07611720184d6c411844d09781f1534989d4fe380590990ad62e32f373b0",
+    "compat/string_project.py": "b282da231c43cf87930815fb017f38e367e1c9f04146e4267d5415556ebfee65",
+    "compat/strings.py": "793c4fb581e047e723255860f33fa24f4cbfe917573263a6622c8c8db86a130f",
+    "compat/systick.py": "c21a401a739edf5d373b9f50a7589f90594e39687202146887abdc350a8cb2c1",
+    "compat/targets.py": "1deaffac0d0f783c7e2dddf56e5712e5b02d32820483fb74191ca3e60ee70889",
+    "compat/with_scopes.py": "b52dfed9588bf7a96edde4591ca238e638d74316f4025a5157eef9dcd50fd5f8"
+  },
+  "legacyHashes": {
+    "legacy-snapshots/autonomy-20261206/ServoEEPROM/USBdsc.mpas": "7ce50223a5982d55b822b3e166b2397865ec8e390c43051a0e85067a2c6cb8bd"
+  },
+  "fpcSha256": "4591e5beb2bdbb278248ebd05bb259ba1a3b297c785a2662e34b9a9902897d3f",
+  "emulator": {
+    "upstreamRevision": "2bf1098e0defd95dd28553e78f853412e0507958",
+    "dllSha256": "b3e874ddf323d5d2caa4945f24909810fdcb881a4399685f2437455e2c222fee",
+    "architectures": [
+      "arm"
+    ],
+    "reason": "Unicorn #2309: memory hooks corrupt Thumb IT state in released 2.1.4",
+    "upstreamArmTests": "passed",
+    "upstreamArmTestCount": 33
+  },
+  "datasetSha256": "e29944c7cfd1907a9155332c63596e31a090a6ddc82dd28a58066757bb389e19",
+  "images": [
+    {
+      "target": "STM32G030F6",
+      "batch": 0,
+      "profile": "debug",
+      "imageSha256": "b600fe7567ce2a9136eede84e216eb209ffb3d1e254913f786038bbf617666a5",
+      "sourceSha256": "f4e71802a152de1a207c766526aa291fdef1631b7c297130e105d5fcd92f1518",
+      "expectedSha256": "b3c7006bb07e522f7f699efc0beeb3d03dafda00c1f35eb97cbbd950d05da8f4",
+      "caseDataSha256": "7b667b5ad989ca690f404b896b326f72082c83274638fb44da7b23a5a7104299",
+      "cases": 8,
+      "checkedValues": 301,
+      "flashBytes": 18985,
+      "staticRamBytes": 2108,
+      "execution": {
+        "executedInstructions": 136678,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 7328,
+          "write4": 10794,
+          "read4": 12989,
+          "write2": 2385,
+          "read2": 6719,
+          "read1": 8169
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 856
+      }
+    },
+    {
+      "target": "STM32G030F6",
+      "batch": 0,
+      "profile": "release",
+      "imageSha256": "25090361986d638894c4c183e6fe87bf656272abe9c708be9537bbae5fd89a28",
+      "sourceSha256": "f4e71802a152de1a207c766526aa291fdef1631b7c297130e105d5fcd92f1518",
+      "expectedSha256": "b3c7006bb07e522f7f699efc0beeb3d03dafda00c1f35eb97cbbd950d05da8f4",
+      "caseDataSha256": "7b667b5ad989ca690f404b896b326f72082c83274638fb44da7b23a5a7104299",
+      "cases": 8,
+      "checkedValues": 301,
+      "flashBytes": 17813,
+      "staticRamBytes": 2096,
+      "execution": {
+        "executedInstructions": 120595,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 7277,
+          "write4": 9222,
+          "read4": 11157,
+          "write2": 1523,
+          "read2": 4800,
+          "read1": 7482
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 828
+      }
+    },
+    {
+      "target": "STM32G030F6",
+      "batch": 1,
+      "profile": "debug",
+      "imageSha256": "4d895eeab80dc16f0922627057bb813ab8c6501d82d76cf07f847c72a2d93678",
+      "sourceSha256": "079aaf9df0644fa805d39a061691293124c387b480a8dd26c893e002900ba342",
+      "expectedSha256": "3e6fa0e562533cec675ab348d94e5ef7b95c7c9ce2139f495f892c403317fee4",
+      "caseDataSha256": "6dcaa45d11cb55a137e47faeb0aee30c05638521071dc11596f14d35f59ba2b6",
+      "cases": 8,
+      "checkedValues": 283,
+      "flashBytes": 18985,
+      "staticRamBytes": 2036,
+      "execution": {
+        "executedInstructions": 113976,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 6430,
+          "write4": 9008,
+          "read4": 10965,
+          "write2": 2005,
+          "read2": 5289,
+          "read1": 6775
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 856
+      }
+    },
+    {
+      "target": "STM32G030F6",
+      "batch": 1,
+      "profile": "release",
+      "imageSha256": "8d4df61227604fd5413515557368a59eea18aea28abd69f42973c9fff1555a10",
+      "sourceSha256": "079aaf9df0644fa805d39a061691293124c387b480a8dd26c893e002900ba342",
+      "expectedSha256": "3e6fa0e562533cec675ab348d94e5ef7b95c7c9ce2139f495f892c403317fee4",
+      "caseDataSha256": "6dcaa45d11cb55a137e47faeb0aee30c05638521071dc11596f14d35f59ba2b6",
+      "cases": 8,
+      "checkedValues": 283,
+      "flashBytes": 17813,
+      "staticRamBytes": 2024,
+      "execution": {
+        "executedInstructions": 100113,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 6379,
+          "write4": 7688,
+          "read4": 9365,
+          "write2": 1205,
+          "read2": 3540,
+          "read1": 6154
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 828
+      }
+    },
+    {
+      "target": "STM32G030F6",
+      "batch": 2,
+      "profile": "debug",
+      "imageSha256": "81b18930635d7b25f791da1e895d89153a9b2d585821898bed0544f76261b9b0",
+      "sourceSha256": "a0442fa978733c11d9b24ae414347a96bba7c57c56902c49068fc7d0e511d094",
+      "expectedSha256": "b5d7f9456a69282782a5af580513e859b19e1d0c409f3bf812e00060bf595401",
+      "caseDataSha256": "aba6ad26e1d60dc44b0273a0aaf01fb2cac62a35f82088fa3c8896985acc6852",
+      "cases": 8,
+      "checkedValues": 386,
+      "flashBytes": 18985,
+      "staticRamBytes": 2448,
+      "execution": {
+        "executedInstructions": 152171,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 7981,
+          "write4": 12071,
+          "read4": 14671,
+          "write2": 2799,
+          "read2": 7982,
+          "read1": 8489
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 856
+      }
+    },
+    {
+      "target": "STM32G030F6",
+      "batch": 2,
+      "profile": "release",
+      "imageSha256": "e4c7f2011e3bb7f04a722d59de9e48ef3793bc1fc8e504783042a107292aa18a",
+      "sourceSha256": "a0442fa978733c11d9b24ae414347a96bba7c57c56902c49068fc7d0e511d094",
+      "expectedSha256": "b5d7f9456a69282782a5af580513e859b19e1d0c409f3bf812e00060bf595401",
+      "caseDataSha256": "aba6ad26e1d60dc44b0273a0aaf01fb2cac62a35f82088fa3c8896985acc6852",
+      "cases": 8,
+      "checkedValues": 386,
+      "flashBytes": 17813,
+      "staticRamBytes": 2436,
+      "execution": {
+        "executedInstructions": 132390,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 7916,
+          "write4": 9925,
+          "read4": 11854,
+          "write2": 1618,
+          "read2": 5380,
+          "read1": 7801
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 828
+      }
+    },
+    {
+      "target": "STM32G030F6",
+      "batch": 3,
+      "profile": "debug",
+      "imageSha256": "051ce3a486cce3f6f8040599e5bbacfc70250bd3e864be4195c2242828d40d72",
+      "sourceSha256": "64588e6d5544770c80caee1790f0a556b7c8a0a64184243e6c6619c2c3a32815",
+      "expectedSha256": "af7cece61927f0f7c03466619401f1c05f3eaad0b1c2328f10f4d27430d6071f",
+      "caseDataSha256": "31c6ffd094b9549e6cf941c0cee0ee1ae51b98f1d90c009e16420bf9719a57ad",
+      "cases": 8,
+      "checkedValues": 327,
+      "flashBytes": 18985,
+      "staticRamBytes": 2212,
+      "execution": {
+        "executedInstructions": 149105,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 7875,
+          "write4": 11781,
+          "read4": 14192,
+          "write2": 2607,
+          "read2": 7457,
+          "read1": 8678
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 856
+      }
+    },
+    {
+      "target": "STM32G030F6",
+      "batch": 3,
+      "profile": "release",
+      "imageSha256": "a40e2bf5912e6a331f439170af76518c3c98fee161c4ba6a6fcf68ffd4cb2be3",
+      "sourceSha256": "64588e6d5544770c80caee1790f0a556b7c8a0a64184243e6c6619c2c3a32815",
+      "expectedSha256": "af7cece61927f0f7c03466619401f1c05f3eaad0b1c2328f10f4d27430d6071f",
+      "caseDataSha256": "31c6ffd094b9549e6cf941c0cee0ee1ae51b98f1d90c009e16420bf9719a57ad",
+      "cases": 8,
+      "checkedValues": 327,
+      "flashBytes": 17813,
+      "staticRamBytes": 2200,
+      "execution": {
+        "executedInstructions": 131201,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 7789,
+          "write4": 9962,
+          "read4": 11991,
+          "write2": 1582,
+          "read2": 5170,
+          "read1": 7934
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 828
+      }
+    },
+    {
+      "target": "STM32G030F6",
+      "batch": 4,
+      "profile": "debug",
+      "imageSha256": "5a642ac8d61c3052e572141c384e285c1703e8ab9b5e996e907f041a0d29207a",
+      "sourceSha256": "abc27b597edb6e1bc40ec15891be67d5a9829931581aebaa1f2ddf9a0e684bc3",
+      "expectedSha256": "54100437ca3f2a0d91673f2840e4bab4f46d3b7147468bb94e2a6ef9e1f1941d",
+      "caseDataSha256": "c3c9ecca066c22017f7ed9738a5f6ad091cd3687213e37207d02ea96898b41ff",
+      "cases": 8,
+      "checkedValues": 296,
+      "flashBytes": 18985,
+      "staticRamBytes": 2088,
+      "execution": {
+        "executedInstructions": 129528,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 6899,
+          "write4": 10386,
+          "read4": 12582,
+          "write2": 2305,
+          "read2": 6443,
+          "read1": 7461
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 856
+      }
+    },
+    {
+      "target": "STM32G030F6",
+      "batch": 4,
+      "profile": "release",
+      "imageSha256": "e7d423e0b2e8caf1f8de1155284abee44dbe75247b453a24ab0f743934049ee3",
+      "sourceSha256": "abc27b597edb6e1bc40ec15891be67d5a9829931581aebaa1f2ddf9a0e684bc3",
+      "expectedSha256": "54100437ca3f2a0d91673f2840e4bab4f46d3b7147468bb94e2a6ef9e1f1941d",
+      "caseDataSha256": "c3c9ecca066c22017f7ed9738a5f6ad091cd3687213e37207d02ea96898b41ff",
+      "cases": 8,
+      "checkedValues": 296,
+      "flashBytes": 17813,
+      "staticRamBytes": 2076,
+      "execution": {
+        "executedInstructions": 113737,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 6848,
+          "write4": 8818,
+          "read4": 10691,
+          "write2": 1374,
+          "read2": 4408,
+          "read1": 6849
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 828
+      }
+    },
+    {
+      "target": "STM32G030F6",
+      "batch": 5,
+      "profile": "debug",
+      "imageSha256": "ac8e4d45c19aee41d37ab8e4b80c98f9edcf5cf4d87f6268c0f6eef904c368fe",
+      "sourceSha256": "d3ec4dbae2e4a1402a1a95ec59a7e2dfebe1da5c49c1c7f5122fe76a2d98563d",
+      "expectedSha256": "91f5ee03008bb908dd1845f4c48dc53c1ce71d92f331697a284e3f591bf1e4ee",
+      "caseDataSha256": "17bf0ef9e7d921949dee4c6ebed07091b0e95291ff387dd4cb026cd441c8a768",
+      "cases": 8,
+      "checkedValues": 332,
+      "flashBytes": 18985,
+      "staticRamBytes": 2232,
+      "execution": {
+        "executedInstructions": 174719,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 8695,
+          "write4": 13957,
+          "read4": 16629,
+          "write2": 3065,
+          "read2": 9313,
+          "read1": 10199
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 856
+      }
+    },
+    {
+      "target": "STM32G030F6",
+      "batch": 5,
+      "profile": "release",
+      "imageSha256": "df9939a6c3e13f1e2c9b96d92fb696bfe9aacacda90aee7f3d3d72204f68066b",
+      "sourceSha256": "d3ec4dbae2e4a1402a1a95ec59a7e2dfebe1da5c49c1c7f5122fe76a2d98563d",
+      "expectedSha256": "91f5ee03008bb908dd1845f4c48dc53c1ce71d92f331697a284e3f591bf1e4ee",
+      "caseDataSha256": "17bf0ef9e7d921949dee4c6ebed07091b0e95291ff387dd4cb026cd441c8a768",
+      "cases": 8,
+      "checkedValues": 332,
+      "flashBytes": 17813,
+      "staticRamBytes": 2220,
+      "execution": {
+        "executedInstructions": 154655,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 8644,
+          "write4": 11885,
+          "read4": 14283,
+          "write2": 2010,
+          "read2": 6928,
+          "read1": 9504
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 828
+      }
+    },
+    {
+      "target": "STM32G030F6",
+      "batch": 6,
+      "profile": "debug",
+      "imageSha256": "8a2fda25ceec24cfa2895bd87931baa2f5ed2ac6746d974908a041ba777b98f3",
+      "sourceSha256": "a1ebee5742ef8663b87c61feeeebc7ea60e80a5c3ff9a2170deb2af6f711a22d",
+      "expectedSha256": "33fcfc0bd20881ada9979b6070683fa19b21b7963de5c4b4bd3b73441cb8126f",
+      "caseDataSha256": "95453bed4b3642fcfdf3da041a009008e45cc93f19464bf6eb6a3c1928ca4664",
+      "cases": 8,
+      "checkedValues": 302,
+      "flashBytes": 18985,
+      "staticRamBytes": 2112,
+      "execution": {
+        "executedInstructions": 151971,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 8148,
+          "write4": 12089,
+          "read4": 14489,
+          "write2": 2495,
+          "read2": 7349,
+          "read1": 9307
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 856
+      }
+    },
+    {
+      "target": "STM32G030F6",
+      "batch": 6,
+      "profile": "release",
+      "imageSha256": "2260382d10d2763c082016ec707de5c5f44288b963e63a09b2b0f5ee9cc29406",
+      "sourceSha256": "a1ebee5742ef8663b87c61feeeebc7ea60e80a5c3ff9a2170deb2af6f711a22d",
+      "expectedSha256": "33fcfc0bd20881ada9979b6070683fa19b21b7963de5c4b4bd3b73441cb8126f",
+      "caseDataSha256": "95453bed4b3642fcfdf3da041a009008e45cc93f19464bf6eb6a3c1928ca4664",
+      "cases": 8,
+      "checkedValues": 302,
+      "flashBytes": 17813,
+      "staticRamBytes": 2100,
+      "execution": {
+        "executedInstructions": 134705,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 8097,
+          "write4": 10381,
+          "read4": 12588,
+          "write2": 1553,
+          "read2": 5232,
+          "read1": 8657
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 828
+      }
+    },
+    {
+      "target": "STM32G030F6",
+      "batch": 7,
+      "profile": "debug",
+      "imageSha256": "c85f7249212f5a355b4e01535f2672e3d8cd258b5414c6ba3aa7d5babd7352e2",
+      "sourceSha256": "5836b35401f62f3200eee556ca05bc4955832bfffcdde3e6ca058765945a8d50",
+      "expectedSha256": "bf1f929991c9043c4e1e2e236c1dc03ba5160a87d2e8f09246abf76138ce1423",
+      "caseDataSha256": "ed344a54f85520359edc52fb65c9f50cdcc34d9c1414611afa5bd41ff30e4167",
+      "cases": 8,
+      "checkedValues": 430,
+      "flashBytes": 18985,
+      "staticRamBytes": 2624,
+      "execution": {
+        "executedInstructions": 184830,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 9188,
+          "write4": 14785,
+          "read4": 17819,
+          "write2": 3375,
+          "read2": 10109,
+          "read1": 10096
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 856
+      }
+    },
+    {
+      "target": "STM32G030F6",
+      "batch": 7,
+      "profile": "release",
+      "imageSha256": "d609124e7cb22df0b067ff3fd8dabef86970ea26bad42c96389e541432feabe6",
+      "sourceSha256": "5836b35401f62f3200eee556ca05bc4955832bfffcdde3e6ca058765945a8d50",
+      "expectedSha256": "bf1f929991c9043c4e1e2e236c1dc03ba5160a87d2e8f09246abf76138ce1423",
+      "caseDataSha256": "ed344a54f85520359edc52fb65c9f50cdcc34d9c1414611afa5bd41ff30e4167",
+      "cases": 8,
+      "checkedValues": 430,
+      "flashBytes": 17813,
+      "staticRamBytes": 2612,
+      "execution": {
+        "executedInstructions": 161351,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 9106,
+          "write4": 12145,
+          "read4": 14405,
+          "write2": 1977,
+          "read2": 6994,
+          "read1": 9383
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 828
+      }
+    },
+    {
+      "target": "STM32G030F6",
+      "batch": 8,
+      "profile": "debug",
+      "imageSha256": "8b43d7fac422d48c69b5fd592827bce3fdbef8a1d623ce82a477d3d0a374c128",
+      "sourceSha256": "976d81473f4f1c55af7f1491f836df0a80f0d7a6cc7abb031581d69f9b874c5c",
+      "expectedSha256": "95724945453e3a2649281d3dd65b1ea820971ef3ca0f8226f23f69ef3ceba469",
+      "caseDataSha256": "8cf356a554188d502759580fe653430ddb36449f8fd95f111e9119d15130ad29",
+      "cases": 8,
+      "checkedValues": 283,
+      "flashBytes": 18985,
+      "staticRamBytes": 2036,
+      "execution": {
+        "executedInstructions": 115791,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 6668,
+          "write4": 9067,
+          "read4": 11044,
+          "write2": 2031,
+          "read2": 5337,
+          "read1": 6956
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 856
+      }
+    },
+    {
+      "target": "STM32G030F6",
+      "batch": 8,
+      "profile": "release",
+      "imageSha256": "486fc968ff9e46c2ec980b7faa2f6fda6da43e147756acf7a0603ab532a717a8",
+      "sourceSha256": "976d81473f4f1c55af7f1491f836df0a80f0d7a6cc7abb031581d69f9b874c5c",
+      "expectedSha256": "95724945453e3a2649281d3dd65b1ea820971ef3ca0f8226f23f69ef3ceba469",
+      "caseDataSha256": "8cf356a554188d502759580fe653430ddb36449f8fd95f111e9119d15130ad29",
+      "cases": 8,
+      "checkedValues": 283,
+      "flashBytes": 17813,
+      "staticRamBytes": 2024,
+      "execution": {
+        "executedInstructions": 101947,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 6599,
+          "write4": 7742,
+          "read4": 9445,
+          "write2": 1223,
+          "read2": 3556,
+          "read1": 6352
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 828
+      }
+    },
+    {
+      "target": "STM32G030F6",
+      "batch": 9,
+      "profile": "debug",
+      "imageSha256": "dde8800a0def6436e529efe9e4d46be022cdc42626c9a971984e4be7fa0a2d85",
+      "sourceSha256": "9b18a7776a7069dc413946c114572e08a973eedfd925dc8cdc18486c7d8b7a3c",
+      "expectedSha256": "c3ea543c94d9eb8d8ba344e147c7f8d3ac240b3a87086e14b1e5c215ed6b6950",
+      "caseDataSha256": "a808ebcd554f21cb908ee4333e02e991aa74aed0c4356ab5f904040dd5372e94",
+      "cases": 8,
+      "checkedValues": 318,
+      "flashBytes": 18985,
+      "staticRamBytes": 2176,
+      "execution": {
+        "executedInstructions": 156380,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 7817,
+          "write4": 12656,
+          "read4": 15210,
+          "write2": 2795,
+          "read2": 8320,
+          "read1": 8826
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 856
+      }
+    },
+    {
+      "target": "STM32G030F6",
+      "batch": 9,
+      "profile": "release",
+      "imageSha256": "92ede7196fae75e6480c8164d1466211732bb66d2364b88f619e3c2690a5a61f",
+      "sourceSha256": "9b18a7776a7069dc413946c114572e08a973eedfd925dc8cdc18486c7d8b7a3c",
+      "expectedSha256": "c3ea543c94d9eb8d8ba344e147c7f8d3ac240b3a87086e14b1e5c215ed6b6950",
+      "caseDataSha256": "a808ebcd554f21cb908ee4333e02e991aa74aed0c4356ab5f904040dd5372e94",
+      "cases": 8,
+      "checkedValues": 318,
+      "flashBytes": 17813,
+      "staticRamBytes": 2164,
+      "execution": {
+        "executedInstructions": 137639,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 7766,
+          "write4": 10714,
+          "read4": 12919,
+          "write2": 1702,
+          "read2": 5906,
+          "read1": 8207
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 828
+      }
+    },
+    {
+      "target": "STM32G030F6",
+      "batch": 10,
+      "profile": "debug",
+      "imageSha256": "b050098c65a91d4b77c98dee9708ac3f3b807f834aa7fdde51951205fe874e3c",
+      "sourceSha256": "7c1d6d89c75581b403fd5e09e9dad7f03e46da8bbf22a4fe6f43b661c10aa85a",
+      "expectedSha256": "859e5fa929600fed123372a36944ee24279319e0f9dd0feb47072493ac0e1d02",
+      "caseDataSha256": "cecdc80495454b1de62b6c59b04e39acc9126ecac3cee53877d95eddf7e1e4f6",
+      "cases": 8,
+      "checkedValues": 274,
+      "flashBytes": 18985,
+      "staticRamBytes": 2000,
+      "execution": {
+        "executedInstructions": 102371,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 5981,
+          "write4": 8115,
+          "read4": 9953,
+          "write2": 1815,
+          "read2": 4572,
+          "read1": 6039
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 856
+      }
+    },
+    {
+      "target": "STM32G030F6",
+      "batch": 10,
+      "profile": "release",
+      "imageSha256": "28c3de6e3c7ac9b7570a56e3933398ab721f87c2dfc44f6e39cff6f0c1348a1b",
+      "sourceSha256": "7c1d6d89c75581b403fd5e09e9dad7f03e46da8bbf22a4fe6f43b661c10aa85a",
+      "expectedSha256": "859e5fa929600fed123372a36944ee24279319e0f9dd0feb47072493ac0e1d02",
+      "caseDataSha256": "cecdc80495454b1de62b6c59b04e39acc9126ecac3cee53877d95eddf7e1e4f6",
+      "cases": 8,
+      "checkedValues": 274,
+      "flashBytes": 17813,
+      "staticRamBytes": 1988,
+      "execution": {
+        "executedInstructions": 89755,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 5930,
+          "write4": 6921,
+          "read4": 8464,
+          "write2": 1046,
+          "read2": 2910,
+          "read1": 5490
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 828
+      }
+    },
+    {
+      "target": "STM32G030F6",
+      "batch": 11,
+      "profile": "debug",
+      "imageSha256": "1222efdf1b315d3f5a9c5abd914ff182777035d9a18861aaae11586aaac34082",
+      "sourceSha256": "ca36cfbc4502b2fc507bd275b1cdbb41429ca206c59e9d9da616b0ae36253cf1",
+      "expectedSha256": "c0b72d04c01232dbbecf5d74594251469242817a397b576d9c0ffc4923a70218",
+      "caseDataSha256": "879a6a4c828ab70e420cc03cf6c2b7ee389a3922aa3ae71004765e0e6b5e85ed",
+      "cases": 8,
+      "checkedValues": 302,
+      "flashBytes": 18985,
+      "staticRamBytes": 2112,
+      "execution": {
+        "executedInstructions": 151995,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 8148,
+          "write4": 12089,
+          "read4": 14489,
+          "write2": 2495,
+          "read2": 7348,
+          "read1": 9307
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 856
+      }
+    },
+    {
+      "target": "STM32G030F6",
+      "batch": 11,
+      "profile": "release",
+      "imageSha256": "2c41eed42722ffae6034e04a38b5ddcb90bf7207efd93f1082548dca79ea0f7f",
+      "sourceSha256": "ca36cfbc4502b2fc507bd275b1cdbb41429ca206c59e9d9da616b0ae36253cf1",
+      "expectedSha256": "c0b72d04c01232dbbecf5d74594251469242817a397b576d9c0ffc4923a70218",
+      "caseDataSha256": "879a6a4c828ab70e420cc03cf6c2b7ee389a3922aa3ae71004765e0e6b5e85ed",
+      "cases": 8,
+      "checkedValues": 302,
+      "flashBytes": 17813,
+      "staticRamBytes": 2100,
+      "execution": {
+        "executedInstructions": 134713,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 8097,
+          "write4": 10381,
+          "read4": 12587,
+          "write2": 1553,
+          "read2": 5232,
+          "read1": 8657
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 828
+      }
+    },
+    {
+      "target": "STM32G030F6",
+      "batch": 12,
+      "profile": "debug",
+      "imageSha256": "7394c60f4d5e379d5ce2633e3a53b9dcb0de4af343b57917a4ff7c9f9043e90c",
+      "sourceSha256": "2e2023660fc98bafeb0dfc62f60e594a26c413314eeb622ea4007af1db868455",
+      "expectedSha256": "c7f7902ff32aa41ca2601c0965f1a1068d7a60479ce4c5b2e477f1bb511cdb76",
+      "caseDataSha256": "adcc8b0efea65a98b2fbb257674c7efe640ff78a150d240b048ea5542bc93cfa",
+      "cases": 8,
+      "checkedValues": 439,
+      "flashBytes": 18985,
+      "staticRamBytes": 2660,
+      "execution": {
+        "executedInstructions": 197605,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 9794,
+          "write4": 15724,
+          "read4": 18887,
+          "write2": 3582,
+          "read2": 10860,
+          "read1": 10937
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 856
+      }
+    },
+    {
+      "target": "STM32G030F6",
+      "batch": 12,
+      "profile": "release",
+      "imageSha256": "ea5aa55aa1fbe6c319adf4def0cbceba0e1c53442d46afd0e6cb3d127ca008b0",
+      "sourceSha256": "2e2023660fc98bafeb0dfc62f60e594a26c413314eeb622ea4007af1db868455",
+      "expectedSha256": "c7f7902ff32aa41ca2601c0965f1a1068d7a60479ce4c5b2e477f1bb511cdb76",
+      "caseDataSha256": "adcc8b0efea65a98b2fbb257674c7efe640ff78a150d240b048ea5542bc93cfa",
+      "cases": 8,
+      "checkedValues": 439,
+      "flashBytes": 17813,
+      "staticRamBytes": 2648,
+      "execution": {
+        "executedInstructions": 172936,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 9698,
+          "write4": 12952,
+          "read4": 15357,
+          "write2": 2147,
+          "read2": 7636,
+          "read1": 10171
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 828
+      }
+    },
+    {
+      "target": "STM32G030F6",
+      "batch": 13,
+      "profile": "debug",
+      "imageSha256": "eb6781eded1bc696790f949fe4aed2e588ec940ffa6b991cbfb8b9c61e982946",
+      "sourceSha256": "3791fc1073168b11968f353296ee9499dc5ef9c72dbf9696e3b9b566be552e9d",
+      "expectedSha256": "859e5fa929600fed123372a36944ee24279319e0f9dd0feb47072493ac0e1d02",
+      "caseDataSha256": "299ead8a252648ed17d8bf3899bd8a782d4563df07081e37d3e3508effe1d683",
+      "cases": 8,
+      "checkedValues": 274,
+      "flashBytes": 18985,
+      "staticRamBytes": 2000,
+      "execution": {
+        "executedInstructions": 103050,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 6062,
+          "write4": 8128,
+          "read4": 9976,
+          "write2": 1824,
+          "read2": 4584,
+          "read1": 6115
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 856
+      }
+    },
+    {
+      "target": "STM32G030F6",
+      "batch": 13,
+      "profile": "release",
+      "imageSha256": "4966190964cc101f6443a24d30d01e40159310589f0c7db129522062ac587b3c",
+      "sourceSha256": "3791fc1073168b11968f353296ee9499dc5ef9c72dbf9696e3b9b566be552e9d",
+      "expectedSha256": "859e5fa929600fed123372a36944ee24279319e0f9dd0feb47072493ac0e1d02",
+      "caseDataSha256": "299ead8a252648ed17d8bf3899bd8a782d4563df07081e37d3e3508effe1d683",
+      "cases": 8,
+      "checkedValues": 274,
+      "flashBytes": 17813,
+      "staticRamBytes": 1988,
+      "execution": {
+        "executedInstructions": 90393,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 6007,
+          "write4": 6935,
+          "read4": 8491,
+          "write2": 1053,
+          "read2": 2914,
+          "read1": 5564
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 828
+      }
+    },
+    {
+      "target": "STM32G030F6",
+      "batch": 14,
+      "profile": "debug",
+      "imageSha256": "e9f6c65a68af83bac982e170fb91451cdb8878a1ef81a5c527a40c1af985a4b4",
+      "sourceSha256": "99dd115febc83a4f31cdbdeb73c295293a27efbb60a4dcc0e466cca121fcd751",
+      "expectedSha256": "f8cd85b6a71412fe820ade545bc9ab81baac06819b99e01d5b2c4132888ea236",
+      "caseDataSha256": "51d93c69e36bfd979da867fe96e1f1b745175dee7517af89b93ae93caf616ca8",
+      "cases": 8,
+      "checkedValues": 628,
+      "flashBytes": 18985,
+      "staticRamBytes": 3416,
+      "execution": {
+        "executedInstructions": 382509,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 14911,
+          "write4": 29788,
+          "read4": 34828,
+          "write2": 6436,
+          "read2": 21008,
+          "read1": 18452
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 856
+      }
+    },
+    {
+      "target": "STM32G030F6",
+      "batch": 14,
+      "profile": "release",
+      "imageSha256": "dfdf1ee12d08b27cbe1abea5c21e4e8de917682e9d19b4275b85dd2a704a5d8a",
+      "sourceSha256": "99dd115febc83a4f31cdbdeb73c295293a27efbb60a4dcc0e466cca121fcd751",
+      "expectedSha256": "f8cd85b6a71412fe820ade545bc9ab81baac06819b99e01d5b2c4132888ea236",
+      "caseDataSha256": "51d93c69e36bfd979da867fe96e1f1b745175dee7517af89b93ae93caf616ca8",
+      "cases": 8,
+      "checkedValues": 628,
+      "flashBytes": 17813,
+      "staticRamBytes": 3404,
+      "execution": {
+        "executedInstructions": 341789,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 14839,
+          "write4": 24717,
+          "read4": 28288,
+          "write2": 3901,
+          "read2": 16294,
+          "read1": 17628
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 828
+      }
+    },
+    {
+      "target": "STM32F401CC",
+      "batch": 0,
+      "profile": "debug",
+      "imageSha256": "9ced21886ad98a7ac38bf3b0b7f936f653052cab6b531620d11f139d00bcd5c7",
+      "sourceSha256": "f4e71802a152de1a207c766526aa291fdef1631b7c297130e105d5fcd92f1518",
+      "expectedSha256": "b3c7006bb07e522f7f699efc0beeb3d03dafda00c1f35eb97cbbd950d05da8f4",
+      "caseDataSha256": "7b667b5ad989ca690f404b896b326f72082c83274638fb44da7b23a5a7104299",
+      "cases": 8,
+      "checkedValues": 301,
+      "flashBytes": 18717,
+      "staticRamBytes": 1728,
+      "execution": {
+        "executedInstructions": 93608,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2836,
+          "write4": 13033,
+          "read4": 14894,
+          "write2": 2385,
+          "read2": 6779,
+          "read1": 4057
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 992
+      }
+    },
+    {
+      "target": "STM32F401CC",
+      "batch": 0,
+      "profile": "release",
+      "imageSha256": "c311076b8eb3aa582b9498a8e8da242215d92656d98d98a55862e26f1735dd6f",
+      "sourceSha256": "f4e71802a152de1a207c766526aa291fdef1631b7c297130e105d5fcd92f1518",
+      "expectedSha256": "b3c7006bb07e522f7f699efc0beeb3d03dafda00c1f35eb97cbbd950d05da8f4",
+      "caseDataSha256": "7b667b5ad989ca690f404b896b326f72082c83274638fb44da7b23a5a7104299",
+      "cases": 8,
+      "checkedValues": 301,
+      "flashBytes": 14285,
+      "staticRamBytes": 1704,
+      "execution": {
+        "executedInstructions": 71862,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2773,
+          "write4": 8959,
+          "read4": 9607,
+          "write2": 1523,
+          "read2": 4800,
+          "read1": 3370
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 916
+      }
+    },
+    {
+      "target": "STM32F401CC",
+      "batch": 1,
+      "profile": "debug",
+      "imageSha256": "ac7cc223b1d9154ad94dd78b17ff71ec08912dce90032e214049c604f91bc563",
+      "sourceSha256": "079aaf9df0644fa805d39a061691293124c387b480a8dd26c893e002900ba342",
+      "expectedSha256": "3e6fa0e562533cec675ab348d94e5ef7b95c7c9ce2139f495f892c403317fee4",
+      "caseDataSha256": "6dcaa45d11cb55a137e47faeb0aee30c05638521071dc11596f14d35f59ba2b6",
+      "cases": 8,
+      "checkedValues": 283,
+      "flashBytes": 18717,
+      "staticRamBytes": 1656,
+      "execution": {
+        "executedInstructions": 76998,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2578,
+          "write4": 10837,
+          "read4": 12510,
+          "write2": 2005,
+          "read2": 5349,
+          "read1": 3303
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 992
+      }
+    },
+    {
+      "target": "STM32F401CC",
+      "batch": 1,
+      "profile": "release",
+      "imageSha256": "a5932691fa74c2ec88163f01df23479bb699aea5ada48c9a1fcd62f495e763e0",
+      "sourceSha256": "079aaf9df0644fa805d39a061691293124c387b480a8dd26c893e002900ba342",
+      "expectedSha256": "3e6fa0e562533cec675ab348d94e5ef7b95c7c9ce2139f495f892c403317fee4",
+      "caseDataSha256": "6dcaa45d11cb55a137e47faeb0aee30c05638521071dc11596f14d35f59ba2b6",
+      "cases": 8,
+      "checkedValues": 283,
+      "flashBytes": 14285,
+      "staticRamBytes": 1632,
+      "execution": {
+        "executedInstructions": 58606,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2515,
+          "write4": 7493,
+          "read4": 8055,
+          "write2": 1205,
+          "read2": 3540,
+          "read1": 2682
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 916
+      }
+    },
+    {
+      "target": "STM32F401CC",
+      "batch": 2,
+      "profile": "debug",
+      "imageSha256": "566dbe793ba8ddcae23f6bae502d68a6cf3517db39d2d93973316d03dd372ced",
+      "sourceSha256": "a0442fa978733c11d9b24ae414347a96bba7c57c56902c49068fc7d0e511d094",
+      "expectedSha256": "b5d7f9456a69282782a5af580513e859b19e1d0c409f3bf812e00060bf595401",
+      "caseDataSha256": "aba6ad26e1d60dc44b0273a0aaf01fb2cac62a35f82088fa3c8896985acc6852",
+      "cases": 8,
+      "checkedValues": 386,
+      "flashBytes": 18717,
+      "staticRamBytes": 2068,
+      "execution": {
+        "executedInstructions": 104605,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 3345,
+          "write4": 14181,
+          "read4": 16440,
+          "write2": 2799,
+          "read2": 8106,
+          "read1": 4209
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 992
+      }
+    },
+    {
+      "target": "STM32F401CC",
+      "batch": 2,
+      "profile": "release",
+      "imageSha256": "3b3610d0aca9f1f72fc73c34276040ea15da6fac4b40d284b5796ecb1ab41857",
+      "sourceSha256": "a0442fa978733c11d9b24ae414347a96bba7c57c56902c49068fc7d0e511d094",
+      "expectedSha256": "b5d7f9456a69282782a5af580513e859b19e1d0c409f3bf812e00060bf595401",
+      "caseDataSha256": "aba6ad26e1d60dc44b0273a0aaf01fb2cac62a35f82088fa3c8896985acc6852",
+      "cases": 8,
+      "checkedValues": 386,
+      "flashBytes": 14285,
+      "staticRamBytes": 2044,
+      "execution": {
+        "executedInstructions": 78993,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 3268,
+          "write4": 9318,
+          "read4": 9922,
+          "write2": 1618,
+          "read2": 5380,
+          "read1": 3521
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 916
+      }
+    },
+    {
+      "target": "STM32F401CC",
+      "batch": 3,
+      "profile": "debug",
+      "imageSha256": "e3d10b9583bb81b00351c4f5d348648d175aa9a6454e5a417ecd9bb58822e25d",
+      "sourceSha256": "64588e6d5544770c80caee1790f0a556b7c8a0a64184243e6c6619c2c3a32815",
+      "expectedSha256": "af7cece61927f0f7c03466619401f1c05f3eaad0b1c2328f10f4d27430d6071f",
+      "caseDataSha256": "31c6ffd094b9549e6cf941c0cee0ee1ae51b98f1d90c009e16420bf9719a57ad",
+      "cases": 8,
+      "checkedValues": 327,
+      "flashBytes": 18717,
+      "staticRamBytes": 1832,
+      "execution": {
+        "executedInstructions": 99920,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 3023,
+          "write4": 13804,
+          "read4": 15872,
+          "write2": 2607,
+          "read2": 7601,
+          "read1": 4162
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 992
+      }
+    },
+    {
+      "target": "STM32F401CC",
+      "batch": 3,
+      "profile": "release",
+      "imageSha256": "5624f9c0c07ce5ada64e78a43fc5228c0fac4b7c33ff027ee5ebc4919a898489",
+      "sourceSha256": "64588e6d5544770c80caee1790f0a556b7c8a0a64184243e6c6619c2c3a32815",
+      "expectedSha256": "af7cece61927f0f7c03466619401f1c05f3eaad0b1c2328f10f4d27430d6071f",
+      "caseDataSha256": "31c6ffd094b9549e6cf941c0cee0ee1ae51b98f1d90c009e16420bf9719a57ad",
+      "cases": 8,
+      "checkedValues": 327,
+      "flashBytes": 14285,
+      "staticRamBytes": 1808,
+      "execution": {
+        "executedInstructions": 76067,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2925,
+          "write4": 9365,
+          "read4": 10035,
+          "write2": 1582,
+          "read2": 5148,
+          "read1": 3418
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 916
+      }
+    },
+    {
+      "target": "STM32F401CC",
+      "batch": 4,
+      "profile": "debug",
+      "imageSha256": "c24ce8c01bc4e72bf282a7006bc66df45e63a0df5844c2bbe7f091cc2b5b268c",
+      "sourceSha256": "abc27b597edb6e1bc40ec15891be67d5a9829931581aebaa1f2ddf9a0e684bc3",
+      "expectedSha256": "54100437ca3f2a0d91673f2840e4bab4f46d3b7147468bb94e2a6ef9e1f1941d",
+      "caseDataSha256": "c3c9ecca066c22017f7ed9738a5f6ad091cd3687213e37207d02ea96898b41ff",
+      "cases": 8,
+      "checkedValues": 296,
+      "flashBytes": 18717,
+      "staticRamBytes": 1708,
+      "execution": {
+        "executedInstructions": 88228,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2727,
+          "write4": 12282,
+          "read4": 14163,
+          "write2": 2305,
+          "read2": 6543,
+          "read1": 3669
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 992
+      }
+    },
+    {
+      "target": "STM32F401CC",
+      "batch": 4,
+      "profile": "release",
+      "imageSha256": "e2fabb5c55a69a1e7b8dd607d0ee98c37a70ef542e2f073b89cfee0faf8277a4",
+      "sourceSha256": "abc27b597edb6e1bc40ec15891be67d5a9829931581aebaa1f2ddf9a0e684bc3",
+      "expectedSha256": "54100437ca3f2a0d91673f2840e4bab4f46d3b7147468bb94e2a6ef9e1f1941d",
+      "caseDataSha256": "c3c9ecca066c22017f7ed9738a5f6ad091cd3687213e37207d02ea96898b41ff",
+      "cases": 8,
+      "checkedValues": 296,
+      "flashBytes": 14285,
+      "staticRamBytes": 1684,
+      "execution": {
+        "executedInstructions": 67270,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2664,
+          "write4": 8408,
+          "read4": 9049,
+          "write2": 1374,
+          "read2": 4408,
+          "read1": 3057
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 916
+      }
+    },
+    {
+      "target": "STM32F401CC",
+      "batch": 5,
+      "profile": "debug",
+      "imageSha256": "b3a8fdb364a531ac4380d2cd1abc7d7ccd2d67d4f1fa7383a2b8edb95b3333b9",
+      "sourceSha256": "d3ec4dbae2e4a1402a1a95ec59a7e2dfebe1da5c49c1c7f5122fe76a2d98563d",
+      "expectedSha256": "91f5ee03008bb908dd1845f4c48dc53c1ce71d92f331697a284e3f591bf1e4ee",
+      "caseDataSha256": "17bf0ef9e7d921949dee4c6ebed07091b0e95291ff387dd4cb026cd441c8a768",
+      "cases": 8,
+      "checkedValues": 332,
+      "flashBytes": 18717,
+      "staticRamBytes": 1852,
+      "execution": {
+        "executedInstructions": 121308,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 3243,
+          "write4": 16673,
+          "read4": 18930,
+          "write2": 3065,
+          "read2": 9413,
+          "read1": 5127
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 992
+      }
+    },
+    {
+      "target": "STM32F401CC",
+      "batch": 5,
+      "profile": "release",
+      "imageSha256": "e9a9414ec54afe9f6678c73745f3413e7849bb238667fde18e118e562b80f4ae",
+      "sourceSha256": "d3ec4dbae2e4a1402a1a95ec59a7e2dfebe1da5c49c1c7f5122fe76a2d98563d",
+      "expectedSha256": "91f5ee03008bb908dd1845f4c48dc53c1ce71d92f331697a284e3f591bf1e4ee",
+      "caseDataSha256": "17bf0ef9e7d921949dee4c6ebed07091b0e95291ff387dd4cb026cd441c8a768",
+      "cases": 8,
+      "checkedValues": 332,
+      "flashBytes": 14285,
+      "staticRamBytes": 1828,
+      "execution": {
+        "executedInstructions": 93719,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 3180,
+          "write4": 11340,
+          "read4": 12153,
+          "write2": 2010,
+          "read2": 6928,
+          "read1": 4432
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 916
+      }
+    },
+    {
+      "target": "STM32F401CC",
+      "batch": 6,
+      "profile": "debug",
+      "imageSha256": "9aa4debbad81f6a8aa079a9f2abf86fbdee03f46dadc1905ff87500d71feb951",
+      "sourceSha256": "a1ebee5742ef8663b87c61feeeebc7ea60e80a5c3ff9a2170deb2af6f711a22d",
+      "expectedSha256": "33fcfc0bd20881ada9979b6070683fa19b21b7963de5c4b4bd3b73441cb8126f",
+      "caseDataSha256": "95453bed4b3642fcfdf3da041a009008e45cc93f19464bf6eb6a3c1928ca4664",
+      "cases": 8,
+      "checkedValues": 302,
+      "flashBytes": 18717,
+      "staticRamBytes": 1732,
+      "execution": {
+        "executedInstructions": 101506,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2856,
+          "write4": 14528,
+          "read4": 16531,
+          "write2": 2495,
+          "read2": 7429,
+          "read1": 4395
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 992
+      }
+    },
+    {
+      "target": "STM32F401CC",
+      "batch": 6,
+      "profile": "release",
+      "imageSha256": "465b0bbdc04568fe871325c5f82aec5c7f3708aedc0ad0526d7f5579e4785269",
+      "sourceSha256": "a1ebee5742ef8663b87c61feeeebc7ea60e80a5c3ff9a2170deb2af6f711a22d",
+      "expectedSha256": "33fcfc0bd20881ada9979b6070683fa19b21b7963de5c4b4bd3b73441cb8126f",
+      "caseDataSha256": "95453bed4b3642fcfdf3da041a009008e45cc93f19464bf6eb6a3c1928ca4664",
+      "cases": 8,
+      "checkedValues": 302,
+      "flashBytes": 14285,
+      "staticRamBytes": 1708,
+      "execution": {
+        "executedInstructions": 78324,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2793,
+          "write4": 10185,
+          "read4": 10992,
+          "write2": 1553,
+          "read2": 5232,
+          "read1": 3745
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 916
+      }
+    },
+    {
+      "target": "STM32F401CC",
+      "batch": 7,
+      "profile": "debug",
+      "imageSha256": "045d1c9d8471017bc03b0642690eb0e37738245981d709e4faa4e684540feafe",
+      "sourceSha256": "5836b35401f62f3200eee556ca05bc4955832bfffcdde3e6ca058765945a8d50",
+      "expectedSha256": "bf1f929991c9043c4e1e2e236c1dc03ba5160a87d2e8f09246abf76138ce1423",
+      "caseDataSha256": "ed344a54f85520359edc52fb65c9f50cdcc34d9c1414611afa5bd41ff30e4167",
+      "cases": 8,
+      "checkedValues": 430,
+      "flashBytes": 18717,
+      "staticRamBytes": 2244,
+      "execution": {
+        "executedInstructions": 126696,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 3768,
+          "write4": 17018,
+          "read4": 19655,
+          "write2": 3375,
+          "read2": 10317,
+          "read1": 4988
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 992
+      }
+    },
+    {
+      "target": "STM32F401CC",
+      "batch": 7,
+      "profile": "release",
+      "imageSha256": "7924d367e12a0cc97b02fafc529d4e29e95e2bdd33983a25291d08c66e6b68b3",
+      "sourceSha256": "5836b35401f62f3200eee556ca05bc4955832bfffcdde3e6ca058765945a8d50",
+      "expectedSha256": "bf1f929991c9043c4e1e2e236c1dc03ba5160a87d2e8f09246abf76138ce1423",
+      "caseDataSha256": "ed344a54f85520359edc52fb65c9f50cdcc34d9c1414611afa5bd41ff30e4167",
+      "cases": 8,
+      "checkedValues": 430,
+      "flashBytes": 14285,
+      "staticRamBytes": 2220,
+      "execution": {
+        "executedInstructions": 95942,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 3674,
+          "write4": 11082,
+          "read4": 11786,
+          "write2": 1977,
+          "read2": 6972,
+          "read1": 4275
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 916
+      }
+    },
+    {
+      "target": "STM32F401CC",
+      "batch": 8,
+      "profile": "debug",
+      "imageSha256": "2ea316ce99b93c9b4469341408366769ab4803383058735efe1fa11d39c52b6a",
+      "sourceSha256": "976d81473f4f1c55af7f1491f836df0a80f0d7a6cc7abb031581d69f9b874c5c",
+      "expectedSha256": "95724945453e3a2649281d3dd65b1ea820971ef3ca0f8226f23f69ef3ceba469",
+      "caseDataSha256": "8cf356a554188d502759580fe653430ddb36449f8fd95f111e9119d15130ad29",
+      "cases": 8,
+      "checkedValues": 283,
+      "flashBytes": 18717,
+      "staticRamBytes": 1656,
+      "execution": {
+        "executedInstructions": 77389,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2600,
+          "write4": 10967,
+          "read4": 12657,
+          "write2": 2031,
+          "read2": 5397,
+          "read1": 3268
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 992
+      }
+    },
+    {
+      "target": "STM32F401CC",
+      "batch": 8,
+      "profile": "release",
+      "imageSha256": "6e1ad5207f12a7fa6b9e8d2709794c434efb6a7aeb83257aaf5528e6a0ca47d4",
+      "sourceSha256": "976d81473f4f1c55af7f1491f836df0a80f0d7a6cc7abb031581d69f9b874c5c",
+      "expectedSha256": "95724945453e3a2649281d3dd65b1ea820971ef3ca0f8226f23f69ef3ceba469",
+      "caseDataSha256": "8cf356a554188d502759580fe653430ddb36449f8fd95f111e9119d15130ad29",
+      "cases": 8,
+      "checkedValues": 283,
+      "flashBytes": 14285,
+      "staticRamBytes": 1632,
+      "execution": {
+        "executedInstructions": 58918,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2519,
+          "write4": 7601,
+          "read4": 8171,
+          "write2": 1223,
+          "read2": 3556,
+          "read1": 2664
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 916
+      }
+    },
+    {
+      "target": "STM32F401CC",
+      "batch": 9,
+      "profile": "debug",
+      "imageSha256": "27d4277b20225ca54367529005ffc3cde2eaa662e3c40e23ccc651dac80fa5a6",
+      "sourceSha256": "9b18a7776a7069dc413946c114572e08a973eedfd925dc8cdc18486c7d8b7a3c",
+      "expectedSha256": "c3ea543c94d9eb8d8ba344e147c7f8d3ac240b3a87086e14b1e5c215ed6b6950",
+      "caseDataSha256": "a808ebcd554f21cb908ee4333e02e991aa74aed0c4356ab5f904040dd5372e94",
+      "cases": 8,
+      "checkedValues": 318,
+      "flashBytes": 18717,
+      "staticRamBytes": 1796,
+      "execution": {
+        "executedInstructions": 107718,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 3005,
+          "write4": 14824,
+          "read4": 17007,
+          "write2": 2795,
+          "read2": 8460,
+          "read1": 4394
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 992
+      }
+    },
+    {
+      "target": "STM32F401CC",
+      "batch": 9,
+      "profile": "release",
+      "imageSha256": "9ac21fca4c26bc8692f7ada5fb54b21aa4db47f7fb417e7b6e8f6cddebd9bf68",
+      "sourceSha256": "9b18a7776a7069dc413946c114572e08a973eedfd925dc8cdc18486c7d8b7a3c",
+      "expectedSha256": "c3ea543c94d9eb8d8ba344e147c7f8d3ac240b3a87086e14b1e5c215ed6b6950",
+      "caseDataSha256": "a808ebcd554f21cb908ee4333e02e991aa74aed0c4356ab5f904040dd5372e94",
+      "cases": 8,
+      "checkedValues": 318,
+      "flashBytes": 14285,
+      "staticRamBytes": 1772,
+      "execution": {
+        "executedInstructions": 82582,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2942,
+          "write4": 10056,
+          "read4": 10819,
+          "write2": 1702,
+          "read2": 5906,
+          "read1": 3775
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 916
+      }
+    },
+    {
+      "target": "STM32F401CC",
+      "batch": 10,
+      "profile": "debug",
+      "imageSha256": "08481cd62bb12b6ebbee69fe275bb61f608a8673dc49c30580df741621973b54",
+      "sourceSha256": "7c1d6d89c75581b403fd5e09e9dad7f03e46da8bbf22a4fe6f43b661c10aa85a",
+      "expectedSha256": "859e5fa929600fed123372a36944ee24279319e0f9dd0feb47072493ac0e1d02",
+      "caseDataSha256": "cecdc80495454b1de62b6c59b04e39acc9126ecac3cee53877d95eddf7e1e4f6",
+      "cases": 8,
+      "checkedValues": 274,
+      "flashBytes": 18717,
+      "staticRamBytes": 1620,
+      "execution": {
+        "executedInstructions": 68498,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2449,
+          "write4": 9739,
+          "read4": 11318,
+          "write2": 1815,
+          "read2": 4632,
+          "read1": 2887
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 992
+      }
+    },
+    {
+      "target": "STM32F401CC",
+      "batch": 10,
+      "profile": "release",
+      "imageSha256": "845bc23379d292d1bf1adf30d618a149dde03b1d2f6a5fecda87ae22a4015dd9",
+      "sourceSha256": "7c1d6d89c75581b403fd5e09e9dad7f03e46da8bbf22a4fe6f43b661c10aa85a",
+      "expectedSha256": "859e5fa929600fed123372a36944ee24279319e0f9dd0feb47072493ac0e1d02",
+      "caseDataSha256": "cecdc80495454b1de62b6c59b04e39acc9126ecac3cee53877d95eddf7e1e4f6",
+      "cases": 8,
+      "checkedValues": 274,
+      "flashBytes": 14285,
+      "staticRamBytes": 1596,
+      "execution": {
+        "executedInstructions": 51941,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2386,
+          "write4": 6760,
+          "read4": 7279,
+          "write2": 1046,
+          "read2": 2910,
+          "read1": 2338
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 916
+      }
+    },
+    {
+      "target": "STM32F401CC",
+      "batch": 11,
+      "profile": "debug",
+      "imageSha256": "6e323c62b4ebb71b62ae5ee511d615ae14382c3e0c486e2b24f881715610a5d3",
+      "sourceSha256": "ca36cfbc4502b2fc507bd275b1cdbb41429ca206c59e9d9da616b0ae36253cf1",
+      "expectedSha256": "c0b72d04c01232dbbecf5d74594251469242817a397b576d9c0ffc4923a70218",
+      "caseDataSha256": "879a6a4c828ab70e420cc03cf6c2b7ee389a3922aa3ae71004765e0e6b5e85ed",
+      "cases": 8,
+      "checkedValues": 302,
+      "flashBytes": 18717,
+      "staticRamBytes": 1732,
+      "execution": {
+        "executedInstructions": 101514,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2856,
+          "write4": 14528,
+          "read4": 16531,
+          "write2": 2495,
+          "read2": 7428,
+          "read1": 4395
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 992
+      }
+    },
+    {
+      "target": "STM32F401CC",
+      "batch": 11,
+      "profile": "release",
+      "imageSha256": "aa859b1f6e2dabfbf7566da8b9bff32d92f014c9b1dc292c32e4c79aba4aba8b",
+      "sourceSha256": "ca36cfbc4502b2fc507bd275b1cdbb41429ca206c59e9d9da616b0ae36253cf1",
+      "expectedSha256": "c0b72d04c01232dbbecf5d74594251469242817a397b576d9c0ffc4923a70218",
+      "caseDataSha256": "879a6a4c828ab70e420cc03cf6c2b7ee389a3922aa3ae71004765e0e6b5e85ed",
+      "cases": 8,
+      "checkedValues": 302,
+      "flashBytes": 14285,
+      "staticRamBytes": 1708,
+      "execution": {
+        "executedInstructions": 78358,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2793,
+          "write4": 10185,
+          "read4": 10992,
+          "write2": 1553,
+          "read2": 5232,
+          "read1": 3745
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 916
+      }
+    },
+    {
+      "target": "STM32F401CC",
+      "batch": 12,
+      "profile": "debug",
+      "imageSha256": "e90c92a2c18663603005e04623241aec5dac9e7c2119eca2886cfc7c3265a617",
+      "sourceSha256": "2e2023660fc98bafeb0dfc62f60e594a26c413314eeb622ea4007af1db868455",
+      "expectedSha256": "c7f7902ff32aa41ca2601c0965f1a1068d7a60479ce4c5b2e477f1bb511cdb76",
+      "caseDataSha256": "adcc8b0efea65a98b2fbb257674c7efe640ff78a150d240b048ea5542bc93cfa",
+      "cases": 8,
+      "checkedValues": 439,
+      "flashBytes": 18717,
+      "staticRamBytes": 2280,
+      "execution": {
+        "executedInstructions": 135396,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 3910,
+          "write4": 18208,
+          "read4": 20947,
+          "write2": 3582,
+          "read2": 11068,
+          "read1": 5365
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 992
+      }
+    },
+    {
+      "target": "STM32F401CC",
+      "batch": 12,
+      "profile": "release",
+      "imageSha256": "50c41bcbcfa52239bdebad41bf4ed939f6c279616e527369c58ef91092ef7e24",
+      "sourceSha256": "2e2023660fc98bafeb0dfc62f60e594a26c413314eeb622ea4007af1db868455",
+      "expectedSha256": "c7f7902ff32aa41ca2601c0965f1a1068d7a60479ce4c5b2e477f1bb511cdb76",
+      "caseDataSha256": "adcc8b0efea65a98b2fbb257674c7efe640ff78a150d240b048ea5542bc93cfa",
+      "cases": 8,
+      "checkedValues": 439,
+      "flashBytes": 14285,
+      "staticRamBytes": 2256,
+      "execution": {
+        "executedInstructions": 102879,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 3802,
+          "write4": 11891,
+          "read4": 12643,
+          "write2": 2147,
+          "read2": 7614,
+          "read1": 4599
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 916
+      }
+    },
+    {
+      "target": "STM32F401CC",
+      "batch": 13,
+      "profile": "debug",
+      "imageSha256": "1d98c2ceac1d14227cbb3269a962197f35b0f519d09101f4affe4b2ceb1ef1fb",
+      "sourceSha256": "3791fc1073168b11968f353296ee9499dc5ef9c72dbf9696e3b9b566be552e9d",
+      "expectedSha256": "859e5fa929600fed123372a36944ee24279319e0f9dd0feb47072493ac0e1d02",
+      "caseDataSha256": "299ead8a252648ed17d8bf3899bd8a782d4563df07081e37d3e3508effe1d683",
+      "cases": 8,
+      "checkedValues": 274,
+      "flashBytes": 18717,
+      "staticRamBytes": 1620,
+      "execution": {
+        "executedInstructions": 68679,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2458,
+          "write4": 9777,
+          "read4": 11365,
+          "write2": 1824,
+          "read2": 4644,
+          "read1": 2891
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 992
+      }
+    },
+    {
+      "target": "STM32F401CC",
+      "batch": 13,
+      "profile": "release",
+      "imageSha256": "abe587722361f46b1cc3a7ac4d1095b7b09cb97b9d218d18c57964daca3da074",
+      "sourceSha256": "3791fc1073168b11968f353296ee9499dc5ef9c72dbf9696e3b9b566be552e9d",
+      "expectedSha256": "859e5fa929600fed123372a36944ee24279319e0f9dd0feb47072493ac0e1d02",
+      "caseDataSha256": "299ead8a252648ed17d8bf3899bd8a782d4563df07081e37d3e3508effe1d683",
+      "cases": 8,
+      "checkedValues": 274,
+      "flashBytes": 14285,
+      "staticRamBytes": 1596,
+      "execution": {
+        "executedInstructions": 52070,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2391,
+          "write4": 6792,
+          "read4": 7314,
+          "write2": 1053,
+          "read2": 2914,
+          "read1": 2340
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 916
+      }
+    },
+    {
+      "target": "STM32F401CC",
+      "batch": 14,
+      "profile": "debug",
+      "imageSha256": "073be6d6987f67739a831245361fc3e78e7fb3deec60f57413f082cf3ef1c077",
+      "sourceSha256": "99dd115febc83a4f31cdbdeb73c295293a27efbb60a4dcc0e466cca121fcd751",
+      "expectedSha256": "f8cd85b6a71412fe820ade545bc9ab81baac06819b99e01d5b2c4132888ea236",
+      "caseDataSha256": "51d93c69e36bfd979da867fe96e1f1b745175dee7517af89b93ae93caf616ca8",
+      "cases": 8,
+      "checkedValues": 628,
+      "flashBytes": 18717,
+      "staticRamBytes": 3036,
+      "execution": {
+        "executedInstructions": 238497,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 5723,
+          "write4": 31249,
+          "read4": 35610,
+          "write2": 6436,
+          "read2": 21866,
+          "read1": 8906
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 992
+      }
+    },
+    {
+      "target": "STM32F401CC",
+      "batch": 14,
+      "profile": "release",
+      "imageSha256": "cf5e293d6c3a2f657ee18f83a4064ada21946d88ae3d23a48a3c0c6ddc674840",
+      "sourceSha256": "99dd115febc83a4f31cdbdeb73c295293a27efbb60a4dcc0e466cca121fcd751",
+      "expectedSha256": "f8cd85b6a71412fe820ade545bc9ab81baac06819b99e01d5b2c4132888ea236",
+      "caseDataSha256": "51d93c69e36bfd979da867fe96e1f1b745175dee7517af89b93ae93caf616ca8",
+      "cases": 8,
+      "checkedValues": 628,
+      "flashBytes": 14285,
+      "staticRamBytes": 3012,
+      "execution": {
+        "executedInstructions": 183058,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 5639,
+          "write4": 19902,
+          "read4": 21008,
+          "write2": 3901,
+          "read2": 16093,
+          "read1": 8082
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 916
+      }
+    },
+    {
+      "target": "STM32F401RC",
+      "batch": 0,
+      "profile": "debug",
+      "imageSha256": "9ced21886ad98a7ac38bf3b0b7f936f653052cab6b531620d11f139d00bcd5c7",
+      "sourceSha256": "f4e71802a152de1a207c766526aa291fdef1631b7c297130e105d5fcd92f1518",
+      "expectedSha256": "b3c7006bb07e522f7f699efc0beeb3d03dafda00c1f35eb97cbbd950d05da8f4",
+      "caseDataSha256": "7b667b5ad989ca690f404b896b326f72082c83274638fb44da7b23a5a7104299",
+      "cases": 8,
+      "checkedValues": 301,
+      "flashBytes": 18717,
+      "staticRamBytes": 1728,
+      "execution": {
+        "executedInstructions": 93608,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2836,
+          "write4": 13033,
+          "read4": 14894,
+          "write2": 2385,
+          "read2": 6779,
+          "read1": 4057
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 992
+      }
+    },
+    {
+      "target": "STM32F401RC",
+      "batch": 0,
+      "profile": "release",
+      "imageSha256": "c311076b8eb3aa582b9498a8e8da242215d92656d98d98a55862e26f1735dd6f",
+      "sourceSha256": "f4e71802a152de1a207c766526aa291fdef1631b7c297130e105d5fcd92f1518",
+      "expectedSha256": "b3c7006bb07e522f7f699efc0beeb3d03dafda00c1f35eb97cbbd950d05da8f4",
+      "caseDataSha256": "7b667b5ad989ca690f404b896b326f72082c83274638fb44da7b23a5a7104299",
+      "cases": 8,
+      "checkedValues": 301,
+      "flashBytes": 14285,
+      "staticRamBytes": 1704,
+      "execution": {
+        "executedInstructions": 71862,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2773,
+          "write4": 8959,
+          "read4": 9607,
+          "write2": 1523,
+          "read2": 4800,
+          "read1": 3370
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 916
+      }
+    },
+    {
+      "target": "STM32F401RC",
+      "batch": 1,
+      "profile": "debug",
+      "imageSha256": "ac7cc223b1d9154ad94dd78b17ff71ec08912dce90032e214049c604f91bc563",
+      "sourceSha256": "079aaf9df0644fa805d39a061691293124c387b480a8dd26c893e002900ba342",
+      "expectedSha256": "3e6fa0e562533cec675ab348d94e5ef7b95c7c9ce2139f495f892c403317fee4",
+      "caseDataSha256": "6dcaa45d11cb55a137e47faeb0aee30c05638521071dc11596f14d35f59ba2b6",
+      "cases": 8,
+      "checkedValues": 283,
+      "flashBytes": 18717,
+      "staticRamBytes": 1656,
+      "execution": {
+        "executedInstructions": 76998,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2578,
+          "write4": 10837,
+          "read4": 12510,
+          "write2": 2005,
+          "read2": 5349,
+          "read1": 3303
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 992
+      }
+    },
+    {
+      "target": "STM32F401RC",
+      "batch": 1,
+      "profile": "release",
+      "imageSha256": "a5932691fa74c2ec88163f01df23479bb699aea5ada48c9a1fcd62f495e763e0",
+      "sourceSha256": "079aaf9df0644fa805d39a061691293124c387b480a8dd26c893e002900ba342",
+      "expectedSha256": "3e6fa0e562533cec675ab348d94e5ef7b95c7c9ce2139f495f892c403317fee4",
+      "caseDataSha256": "6dcaa45d11cb55a137e47faeb0aee30c05638521071dc11596f14d35f59ba2b6",
+      "cases": 8,
+      "checkedValues": 283,
+      "flashBytes": 14285,
+      "staticRamBytes": 1632,
+      "execution": {
+        "executedInstructions": 58606,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2515,
+          "write4": 7493,
+          "read4": 8055,
+          "write2": 1205,
+          "read2": 3540,
+          "read1": 2682
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 916
+      }
+    },
+    {
+      "target": "STM32F401RC",
+      "batch": 2,
+      "profile": "debug",
+      "imageSha256": "566dbe793ba8ddcae23f6bae502d68a6cf3517db39d2d93973316d03dd372ced",
+      "sourceSha256": "a0442fa978733c11d9b24ae414347a96bba7c57c56902c49068fc7d0e511d094",
+      "expectedSha256": "b5d7f9456a69282782a5af580513e859b19e1d0c409f3bf812e00060bf595401",
+      "caseDataSha256": "aba6ad26e1d60dc44b0273a0aaf01fb2cac62a35f82088fa3c8896985acc6852",
+      "cases": 8,
+      "checkedValues": 386,
+      "flashBytes": 18717,
+      "staticRamBytes": 2068,
+      "execution": {
+        "executedInstructions": 104605,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 3345,
+          "write4": 14181,
+          "read4": 16440,
+          "write2": 2799,
+          "read2": 8106,
+          "read1": 4209
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 992
+      }
+    },
+    {
+      "target": "STM32F401RC",
+      "batch": 2,
+      "profile": "release",
+      "imageSha256": "3b3610d0aca9f1f72fc73c34276040ea15da6fac4b40d284b5796ecb1ab41857",
+      "sourceSha256": "a0442fa978733c11d9b24ae414347a96bba7c57c56902c49068fc7d0e511d094",
+      "expectedSha256": "b5d7f9456a69282782a5af580513e859b19e1d0c409f3bf812e00060bf595401",
+      "caseDataSha256": "aba6ad26e1d60dc44b0273a0aaf01fb2cac62a35f82088fa3c8896985acc6852",
+      "cases": 8,
+      "checkedValues": 386,
+      "flashBytes": 14285,
+      "staticRamBytes": 2044,
+      "execution": {
+        "executedInstructions": 78993,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 3268,
+          "write4": 9318,
+          "read4": 9922,
+          "write2": 1618,
+          "read2": 5380,
+          "read1": 3521
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 916
+      }
+    },
+    {
+      "target": "STM32F401RC",
+      "batch": 3,
+      "profile": "debug",
+      "imageSha256": "e3d10b9583bb81b00351c4f5d348648d175aa9a6454e5a417ecd9bb58822e25d",
+      "sourceSha256": "64588e6d5544770c80caee1790f0a556b7c8a0a64184243e6c6619c2c3a32815",
+      "expectedSha256": "af7cece61927f0f7c03466619401f1c05f3eaad0b1c2328f10f4d27430d6071f",
+      "caseDataSha256": "31c6ffd094b9549e6cf941c0cee0ee1ae51b98f1d90c009e16420bf9719a57ad",
+      "cases": 8,
+      "checkedValues": 327,
+      "flashBytes": 18717,
+      "staticRamBytes": 1832,
+      "execution": {
+        "executedInstructions": 99920,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 3023,
+          "write4": 13804,
+          "read4": 15872,
+          "write2": 2607,
+          "read2": 7601,
+          "read1": 4162
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 992
+      }
+    },
+    {
+      "target": "STM32F401RC",
+      "batch": 3,
+      "profile": "release",
+      "imageSha256": "5624f9c0c07ce5ada64e78a43fc5228c0fac4b7c33ff027ee5ebc4919a898489",
+      "sourceSha256": "64588e6d5544770c80caee1790f0a556b7c8a0a64184243e6c6619c2c3a32815",
+      "expectedSha256": "af7cece61927f0f7c03466619401f1c05f3eaad0b1c2328f10f4d27430d6071f",
+      "caseDataSha256": "31c6ffd094b9549e6cf941c0cee0ee1ae51b98f1d90c009e16420bf9719a57ad",
+      "cases": 8,
+      "checkedValues": 327,
+      "flashBytes": 14285,
+      "staticRamBytes": 1808,
+      "execution": {
+        "executedInstructions": 76067,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2925,
+          "write4": 9365,
+          "read4": 10035,
+          "write2": 1582,
+          "read2": 5148,
+          "read1": 3418
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 916
+      }
+    },
+    {
+      "target": "STM32F401RC",
+      "batch": 4,
+      "profile": "debug",
+      "imageSha256": "c24ce8c01bc4e72bf282a7006bc66df45e63a0df5844c2bbe7f091cc2b5b268c",
+      "sourceSha256": "abc27b597edb6e1bc40ec15891be67d5a9829931581aebaa1f2ddf9a0e684bc3",
+      "expectedSha256": "54100437ca3f2a0d91673f2840e4bab4f46d3b7147468bb94e2a6ef9e1f1941d",
+      "caseDataSha256": "c3c9ecca066c22017f7ed9738a5f6ad091cd3687213e37207d02ea96898b41ff",
+      "cases": 8,
+      "checkedValues": 296,
+      "flashBytes": 18717,
+      "staticRamBytes": 1708,
+      "execution": {
+        "executedInstructions": 88228,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2727,
+          "write4": 12282,
+          "read4": 14163,
+          "write2": 2305,
+          "read2": 6543,
+          "read1": 3669
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 992
+      }
+    },
+    {
+      "target": "STM32F401RC",
+      "batch": 4,
+      "profile": "release",
+      "imageSha256": "e2fabb5c55a69a1e7b8dd607d0ee98c37a70ef542e2f073b89cfee0faf8277a4",
+      "sourceSha256": "abc27b597edb6e1bc40ec15891be67d5a9829931581aebaa1f2ddf9a0e684bc3",
+      "expectedSha256": "54100437ca3f2a0d91673f2840e4bab4f46d3b7147468bb94e2a6ef9e1f1941d",
+      "caseDataSha256": "c3c9ecca066c22017f7ed9738a5f6ad091cd3687213e37207d02ea96898b41ff",
+      "cases": 8,
+      "checkedValues": 296,
+      "flashBytes": 14285,
+      "staticRamBytes": 1684,
+      "execution": {
+        "executedInstructions": 67270,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2664,
+          "write4": 8408,
+          "read4": 9049,
+          "write2": 1374,
+          "read2": 4408,
+          "read1": 3057
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 916
+      }
+    },
+    {
+      "target": "STM32F401RC",
+      "batch": 5,
+      "profile": "debug",
+      "imageSha256": "b3a8fdb364a531ac4380d2cd1abc7d7ccd2d67d4f1fa7383a2b8edb95b3333b9",
+      "sourceSha256": "d3ec4dbae2e4a1402a1a95ec59a7e2dfebe1da5c49c1c7f5122fe76a2d98563d",
+      "expectedSha256": "91f5ee03008bb908dd1845f4c48dc53c1ce71d92f331697a284e3f591bf1e4ee",
+      "caseDataSha256": "17bf0ef9e7d921949dee4c6ebed07091b0e95291ff387dd4cb026cd441c8a768",
+      "cases": 8,
+      "checkedValues": 332,
+      "flashBytes": 18717,
+      "staticRamBytes": 1852,
+      "execution": {
+        "executedInstructions": 121308,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 3243,
+          "write4": 16673,
+          "read4": 18930,
+          "write2": 3065,
+          "read2": 9413,
+          "read1": 5127
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 992
+      }
+    },
+    {
+      "target": "STM32F401RC",
+      "batch": 5,
+      "profile": "release",
+      "imageSha256": "e9a9414ec54afe9f6678c73745f3413e7849bb238667fde18e118e562b80f4ae",
+      "sourceSha256": "d3ec4dbae2e4a1402a1a95ec59a7e2dfebe1da5c49c1c7f5122fe76a2d98563d",
+      "expectedSha256": "91f5ee03008bb908dd1845f4c48dc53c1ce71d92f331697a284e3f591bf1e4ee",
+      "caseDataSha256": "17bf0ef9e7d921949dee4c6ebed07091b0e95291ff387dd4cb026cd441c8a768",
+      "cases": 8,
+      "checkedValues": 332,
+      "flashBytes": 14285,
+      "staticRamBytes": 1828,
+      "execution": {
+        "executedInstructions": 93719,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 3180,
+          "write4": 11340,
+          "read4": 12153,
+          "write2": 2010,
+          "read2": 6928,
+          "read1": 4432
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 916
+      }
+    },
+    {
+      "target": "STM32F401RC",
+      "batch": 6,
+      "profile": "debug",
+      "imageSha256": "9aa4debbad81f6a8aa079a9f2abf86fbdee03f46dadc1905ff87500d71feb951",
+      "sourceSha256": "a1ebee5742ef8663b87c61feeeebc7ea60e80a5c3ff9a2170deb2af6f711a22d",
+      "expectedSha256": "33fcfc0bd20881ada9979b6070683fa19b21b7963de5c4b4bd3b73441cb8126f",
+      "caseDataSha256": "95453bed4b3642fcfdf3da041a009008e45cc93f19464bf6eb6a3c1928ca4664",
+      "cases": 8,
+      "checkedValues": 302,
+      "flashBytes": 18717,
+      "staticRamBytes": 1732,
+      "execution": {
+        "executedInstructions": 101506,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2856,
+          "write4": 14528,
+          "read4": 16531,
+          "write2": 2495,
+          "read2": 7429,
+          "read1": 4395
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 992
+      }
+    },
+    {
+      "target": "STM32F401RC",
+      "batch": 6,
+      "profile": "release",
+      "imageSha256": "465b0bbdc04568fe871325c5f82aec5c7f3708aedc0ad0526d7f5579e4785269",
+      "sourceSha256": "a1ebee5742ef8663b87c61feeeebc7ea60e80a5c3ff9a2170deb2af6f711a22d",
+      "expectedSha256": "33fcfc0bd20881ada9979b6070683fa19b21b7963de5c4b4bd3b73441cb8126f",
+      "caseDataSha256": "95453bed4b3642fcfdf3da041a009008e45cc93f19464bf6eb6a3c1928ca4664",
+      "cases": 8,
+      "checkedValues": 302,
+      "flashBytes": 14285,
+      "staticRamBytes": 1708,
+      "execution": {
+        "executedInstructions": 78324,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2793,
+          "write4": 10185,
+          "read4": 10992,
+          "write2": 1553,
+          "read2": 5232,
+          "read1": 3745
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 916
+      }
+    },
+    {
+      "target": "STM32F401RC",
+      "batch": 7,
+      "profile": "debug",
+      "imageSha256": "045d1c9d8471017bc03b0642690eb0e37738245981d709e4faa4e684540feafe",
+      "sourceSha256": "5836b35401f62f3200eee556ca05bc4955832bfffcdde3e6ca058765945a8d50",
+      "expectedSha256": "bf1f929991c9043c4e1e2e236c1dc03ba5160a87d2e8f09246abf76138ce1423",
+      "caseDataSha256": "ed344a54f85520359edc52fb65c9f50cdcc34d9c1414611afa5bd41ff30e4167",
+      "cases": 8,
+      "checkedValues": 430,
+      "flashBytes": 18717,
+      "staticRamBytes": 2244,
+      "execution": {
+        "executedInstructions": 126696,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 3768,
+          "write4": 17018,
+          "read4": 19655,
+          "write2": 3375,
+          "read2": 10317,
+          "read1": 4988
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 992
+      }
+    },
+    {
+      "target": "STM32F401RC",
+      "batch": 7,
+      "profile": "release",
+      "imageSha256": "7924d367e12a0cc97b02fafc529d4e29e95e2bdd33983a25291d08c66e6b68b3",
+      "sourceSha256": "5836b35401f62f3200eee556ca05bc4955832bfffcdde3e6ca058765945a8d50",
+      "expectedSha256": "bf1f929991c9043c4e1e2e236c1dc03ba5160a87d2e8f09246abf76138ce1423",
+      "caseDataSha256": "ed344a54f85520359edc52fb65c9f50cdcc34d9c1414611afa5bd41ff30e4167",
+      "cases": 8,
+      "checkedValues": 430,
+      "flashBytes": 14285,
+      "staticRamBytes": 2220,
+      "execution": {
+        "executedInstructions": 95942,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 3674,
+          "write4": 11082,
+          "read4": 11786,
+          "write2": 1977,
+          "read2": 6972,
+          "read1": 4275
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 916
+      }
+    },
+    {
+      "target": "STM32F401RC",
+      "batch": 8,
+      "profile": "debug",
+      "imageSha256": "2ea316ce99b93c9b4469341408366769ab4803383058735efe1fa11d39c52b6a",
+      "sourceSha256": "976d81473f4f1c55af7f1491f836df0a80f0d7a6cc7abb031581d69f9b874c5c",
+      "expectedSha256": "95724945453e3a2649281d3dd65b1ea820971ef3ca0f8226f23f69ef3ceba469",
+      "caseDataSha256": "8cf356a554188d502759580fe653430ddb36449f8fd95f111e9119d15130ad29",
+      "cases": 8,
+      "checkedValues": 283,
+      "flashBytes": 18717,
+      "staticRamBytes": 1656,
+      "execution": {
+        "executedInstructions": 77389,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2600,
+          "write4": 10967,
+          "read4": 12657,
+          "write2": 2031,
+          "read2": 5397,
+          "read1": 3268
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 992
+      }
+    },
+    {
+      "target": "STM32F401RC",
+      "batch": 8,
+      "profile": "release",
+      "imageSha256": "6e1ad5207f12a7fa6b9e8d2709794c434efb6a7aeb83257aaf5528e6a0ca47d4",
+      "sourceSha256": "976d81473f4f1c55af7f1491f836df0a80f0d7a6cc7abb031581d69f9b874c5c",
+      "expectedSha256": "95724945453e3a2649281d3dd65b1ea820971ef3ca0f8226f23f69ef3ceba469",
+      "caseDataSha256": "8cf356a554188d502759580fe653430ddb36449f8fd95f111e9119d15130ad29",
+      "cases": 8,
+      "checkedValues": 283,
+      "flashBytes": 14285,
+      "staticRamBytes": 1632,
+      "execution": {
+        "executedInstructions": 58918,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2519,
+          "write4": 7601,
+          "read4": 8171,
+          "write2": 1223,
+          "read2": 3556,
+          "read1": 2664
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 916
+      }
+    },
+    {
+      "target": "STM32F401RC",
+      "batch": 9,
+      "profile": "debug",
+      "imageSha256": "27d4277b20225ca54367529005ffc3cde2eaa662e3c40e23ccc651dac80fa5a6",
+      "sourceSha256": "9b18a7776a7069dc413946c114572e08a973eedfd925dc8cdc18486c7d8b7a3c",
+      "expectedSha256": "c3ea543c94d9eb8d8ba344e147c7f8d3ac240b3a87086e14b1e5c215ed6b6950",
+      "caseDataSha256": "a808ebcd554f21cb908ee4333e02e991aa74aed0c4356ab5f904040dd5372e94",
+      "cases": 8,
+      "checkedValues": 318,
+      "flashBytes": 18717,
+      "staticRamBytes": 1796,
+      "execution": {
+        "executedInstructions": 107718,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 3005,
+          "write4": 14824,
+          "read4": 17007,
+          "write2": 2795,
+          "read2": 8460,
+          "read1": 4394
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 992
+      }
+    },
+    {
+      "target": "STM32F401RC",
+      "batch": 9,
+      "profile": "release",
+      "imageSha256": "9ac21fca4c26bc8692f7ada5fb54b21aa4db47f7fb417e7b6e8f6cddebd9bf68",
+      "sourceSha256": "9b18a7776a7069dc413946c114572e08a973eedfd925dc8cdc18486c7d8b7a3c",
+      "expectedSha256": "c3ea543c94d9eb8d8ba344e147c7f8d3ac240b3a87086e14b1e5c215ed6b6950",
+      "caseDataSha256": "a808ebcd554f21cb908ee4333e02e991aa74aed0c4356ab5f904040dd5372e94",
+      "cases": 8,
+      "checkedValues": 318,
+      "flashBytes": 14285,
+      "staticRamBytes": 1772,
+      "execution": {
+        "executedInstructions": 82582,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2942,
+          "write4": 10056,
+          "read4": 10819,
+          "write2": 1702,
+          "read2": 5906,
+          "read1": 3775
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 916
+      }
+    },
+    {
+      "target": "STM32F401RC",
+      "batch": 10,
+      "profile": "debug",
+      "imageSha256": "08481cd62bb12b6ebbee69fe275bb61f608a8673dc49c30580df741621973b54",
+      "sourceSha256": "7c1d6d89c75581b403fd5e09e9dad7f03e46da8bbf22a4fe6f43b661c10aa85a",
+      "expectedSha256": "859e5fa929600fed123372a36944ee24279319e0f9dd0feb47072493ac0e1d02",
+      "caseDataSha256": "cecdc80495454b1de62b6c59b04e39acc9126ecac3cee53877d95eddf7e1e4f6",
+      "cases": 8,
+      "checkedValues": 274,
+      "flashBytes": 18717,
+      "staticRamBytes": 1620,
+      "execution": {
+        "executedInstructions": 68498,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2449,
+          "write4": 9739,
+          "read4": 11318,
+          "write2": 1815,
+          "read2": 4632,
+          "read1": 2887
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 992
+      }
+    },
+    {
+      "target": "STM32F401RC",
+      "batch": 10,
+      "profile": "release",
+      "imageSha256": "845bc23379d292d1bf1adf30d618a149dde03b1d2f6a5fecda87ae22a4015dd9",
+      "sourceSha256": "7c1d6d89c75581b403fd5e09e9dad7f03e46da8bbf22a4fe6f43b661c10aa85a",
+      "expectedSha256": "859e5fa929600fed123372a36944ee24279319e0f9dd0feb47072493ac0e1d02",
+      "caseDataSha256": "cecdc80495454b1de62b6c59b04e39acc9126ecac3cee53877d95eddf7e1e4f6",
+      "cases": 8,
+      "checkedValues": 274,
+      "flashBytes": 14285,
+      "staticRamBytes": 1596,
+      "execution": {
+        "executedInstructions": 51941,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2386,
+          "write4": 6760,
+          "read4": 7279,
+          "write2": 1046,
+          "read2": 2910,
+          "read1": 2338
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 916
+      }
+    },
+    {
+      "target": "STM32F401RC",
+      "batch": 11,
+      "profile": "debug",
+      "imageSha256": "6e323c62b4ebb71b62ae5ee511d615ae14382c3e0c486e2b24f881715610a5d3",
+      "sourceSha256": "ca36cfbc4502b2fc507bd275b1cdbb41429ca206c59e9d9da616b0ae36253cf1",
+      "expectedSha256": "c0b72d04c01232dbbecf5d74594251469242817a397b576d9c0ffc4923a70218",
+      "caseDataSha256": "879a6a4c828ab70e420cc03cf6c2b7ee389a3922aa3ae71004765e0e6b5e85ed",
+      "cases": 8,
+      "checkedValues": 302,
+      "flashBytes": 18717,
+      "staticRamBytes": 1732,
+      "execution": {
+        "executedInstructions": 101514,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2856,
+          "write4": 14528,
+          "read4": 16531,
+          "write2": 2495,
+          "read2": 7428,
+          "read1": 4395
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 992
+      }
+    },
+    {
+      "target": "STM32F401RC",
+      "batch": 11,
+      "profile": "release",
+      "imageSha256": "aa859b1f6e2dabfbf7566da8b9bff32d92f014c9b1dc292c32e4c79aba4aba8b",
+      "sourceSha256": "ca36cfbc4502b2fc507bd275b1cdbb41429ca206c59e9d9da616b0ae36253cf1",
+      "expectedSha256": "c0b72d04c01232dbbecf5d74594251469242817a397b576d9c0ffc4923a70218",
+      "caseDataSha256": "879a6a4c828ab70e420cc03cf6c2b7ee389a3922aa3ae71004765e0e6b5e85ed",
+      "cases": 8,
+      "checkedValues": 302,
+      "flashBytes": 14285,
+      "staticRamBytes": 1708,
+      "execution": {
+        "executedInstructions": 78358,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2793,
+          "write4": 10185,
+          "read4": 10992,
+          "write2": 1553,
+          "read2": 5232,
+          "read1": 3745
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 916
+      }
+    },
+    {
+      "target": "STM32F401RC",
+      "batch": 12,
+      "profile": "debug",
+      "imageSha256": "e90c92a2c18663603005e04623241aec5dac9e7c2119eca2886cfc7c3265a617",
+      "sourceSha256": "2e2023660fc98bafeb0dfc62f60e594a26c413314eeb622ea4007af1db868455",
+      "expectedSha256": "c7f7902ff32aa41ca2601c0965f1a1068d7a60479ce4c5b2e477f1bb511cdb76",
+      "caseDataSha256": "adcc8b0efea65a98b2fbb257674c7efe640ff78a150d240b048ea5542bc93cfa",
+      "cases": 8,
+      "checkedValues": 439,
+      "flashBytes": 18717,
+      "staticRamBytes": 2280,
+      "execution": {
+        "executedInstructions": 135396,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 3910,
+          "write4": 18208,
+          "read4": 20947,
+          "write2": 3582,
+          "read2": 11068,
+          "read1": 5365
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 992
+      }
+    },
+    {
+      "target": "STM32F401RC",
+      "batch": 12,
+      "profile": "release",
+      "imageSha256": "50c41bcbcfa52239bdebad41bf4ed939f6c279616e527369c58ef91092ef7e24",
+      "sourceSha256": "2e2023660fc98bafeb0dfc62f60e594a26c413314eeb622ea4007af1db868455",
+      "expectedSha256": "c7f7902ff32aa41ca2601c0965f1a1068d7a60479ce4c5b2e477f1bb511cdb76",
+      "caseDataSha256": "adcc8b0efea65a98b2fbb257674c7efe640ff78a150d240b048ea5542bc93cfa",
+      "cases": 8,
+      "checkedValues": 439,
+      "flashBytes": 14285,
+      "staticRamBytes": 2256,
+      "execution": {
+        "executedInstructions": 102879,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 3802,
+          "write4": 11891,
+          "read4": 12643,
+          "write2": 2147,
+          "read2": 7614,
+          "read1": 4599
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 916
+      }
+    },
+    {
+      "target": "STM32F401RC",
+      "batch": 13,
+      "profile": "debug",
+      "imageSha256": "1d98c2ceac1d14227cbb3269a962197f35b0f519d09101f4affe4b2ceb1ef1fb",
+      "sourceSha256": "3791fc1073168b11968f353296ee9499dc5ef9c72dbf9696e3b9b566be552e9d",
+      "expectedSha256": "859e5fa929600fed123372a36944ee24279319e0f9dd0feb47072493ac0e1d02",
+      "caseDataSha256": "299ead8a252648ed17d8bf3899bd8a782d4563df07081e37d3e3508effe1d683",
+      "cases": 8,
+      "checkedValues": 274,
+      "flashBytes": 18717,
+      "staticRamBytes": 1620,
+      "execution": {
+        "executedInstructions": 68679,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2458,
+          "write4": 9777,
+          "read4": 11365,
+          "write2": 1824,
+          "read2": 4644,
+          "read1": 2891
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 992
+      }
+    },
+    {
+      "target": "STM32F401RC",
+      "batch": 13,
+      "profile": "release",
+      "imageSha256": "abe587722361f46b1cc3a7ac4d1095b7b09cb97b9d218d18c57964daca3da074",
+      "sourceSha256": "3791fc1073168b11968f353296ee9499dc5ef9c72dbf9696e3b9b566be552e9d",
+      "expectedSha256": "859e5fa929600fed123372a36944ee24279319e0f9dd0feb47072493ac0e1d02",
+      "caseDataSha256": "299ead8a252648ed17d8bf3899bd8a782d4563df07081e37d3e3508effe1d683",
+      "cases": 8,
+      "checkedValues": 274,
+      "flashBytes": 14285,
+      "staticRamBytes": 1596,
+      "execution": {
+        "executedInstructions": 52070,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2391,
+          "write4": 6792,
+          "read4": 7314,
+          "write2": 1053,
+          "read2": 2914,
+          "read1": 2340
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 916
+      }
+    },
+    {
+      "target": "STM32F401RC",
+      "batch": 14,
+      "profile": "debug",
+      "imageSha256": "073be6d6987f67739a831245361fc3e78e7fb3deec60f57413f082cf3ef1c077",
+      "sourceSha256": "99dd115febc83a4f31cdbdeb73c295293a27efbb60a4dcc0e466cca121fcd751",
+      "expectedSha256": "f8cd85b6a71412fe820ade545bc9ab81baac06819b99e01d5b2c4132888ea236",
+      "caseDataSha256": "51d93c69e36bfd979da867fe96e1f1b745175dee7517af89b93ae93caf616ca8",
+      "cases": 8,
+      "checkedValues": 628,
+      "flashBytes": 18717,
+      "staticRamBytes": 3036,
+      "execution": {
+        "executedInstructions": 238497,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 5723,
+          "write4": 31249,
+          "read4": 35610,
+          "write2": 6436,
+          "read2": 21866,
+          "read1": 8906
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 992
+      }
+    },
+    {
+      "target": "STM32F401RC",
+      "batch": 14,
+      "profile": "release",
+      "imageSha256": "cf5e293d6c3a2f657ee18f83a4064ada21946d88ae3d23a48a3c0c6ddc674840",
+      "sourceSha256": "99dd115febc83a4f31cdbdeb73c295293a27efbb60a4dcc0e466cca121fcd751",
+      "expectedSha256": "f8cd85b6a71412fe820ade545bc9ab81baac06819b99e01d5b2c4132888ea236",
+      "caseDataSha256": "51d93c69e36bfd979da867fe96e1f1b745175dee7517af89b93ae93caf616ca8",
+      "cases": 8,
+      "checkedValues": 628,
+      "flashBytes": 14285,
+      "staticRamBytes": 3012,
+      "execution": {
+        "executedInstructions": 183058,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 5639,
+          "write4": 19902,
+          "read4": 21008,
+          "write2": 3901,
+          "read2": 16093,
+          "read1": 8082
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 916
+      }
+    },
+    {
+      "target": "STM32F401RE",
+      "batch": 0,
+      "profile": "debug",
+      "imageSha256": "1df8d9089e8166b2a3e77fb6d9d7b02b1a9a0f7e5808619690a234729a967e62",
+      "sourceSha256": "f4e71802a152de1a207c766526aa291fdef1631b7c297130e105d5fcd92f1518",
+      "expectedSha256": "b3c7006bb07e522f7f699efc0beeb3d03dafda00c1f35eb97cbbd950d05da8f4",
+      "caseDataSha256": "7b667b5ad989ca690f404b896b326f72082c83274638fb44da7b23a5a7104299",
+      "cases": 8,
+      "checkedValues": 301,
+      "flashBytes": 18717,
+      "staticRamBytes": 1728,
+      "execution": {
+        "executedInstructions": 93608,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2836,
+          "write4": 13033,
+          "read4": 14894,
+          "write2": 2385,
+          "read2": 6779,
+          "read1": 4057
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 992
+      }
+    },
+    {
+      "target": "STM32F401RE",
+      "batch": 0,
+      "profile": "release",
+      "imageSha256": "4ffda52900e11f14294e9e6d8924a545279e182642168ef2078838beb1554285",
+      "sourceSha256": "f4e71802a152de1a207c766526aa291fdef1631b7c297130e105d5fcd92f1518",
+      "expectedSha256": "b3c7006bb07e522f7f699efc0beeb3d03dafda00c1f35eb97cbbd950d05da8f4",
+      "caseDataSha256": "7b667b5ad989ca690f404b896b326f72082c83274638fb44da7b23a5a7104299",
+      "cases": 8,
+      "checkedValues": 301,
+      "flashBytes": 14285,
+      "staticRamBytes": 1704,
+      "execution": {
+        "executedInstructions": 71862,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2773,
+          "write4": 8959,
+          "read4": 9607,
+          "write2": 1523,
+          "read2": 4800,
+          "read1": 3370
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 916
+      }
+    },
+    {
+      "target": "STM32F401RE",
+      "batch": 1,
+      "profile": "debug",
+      "imageSha256": "ec58c339abedc46e7932e81c0ba57bfae52dbc7835a63d11b3b2a04fd721beda",
+      "sourceSha256": "079aaf9df0644fa805d39a061691293124c387b480a8dd26c893e002900ba342",
+      "expectedSha256": "3e6fa0e562533cec675ab348d94e5ef7b95c7c9ce2139f495f892c403317fee4",
+      "caseDataSha256": "6dcaa45d11cb55a137e47faeb0aee30c05638521071dc11596f14d35f59ba2b6",
+      "cases": 8,
+      "checkedValues": 283,
+      "flashBytes": 18717,
+      "staticRamBytes": 1656,
+      "execution": {
+        "executedInstructions": 76998,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2578,
+          "write4": 10837,
+          "read4": 12510,
+          "write2": 2005,
+          "read2": 5349,
+          "read1": 3303
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 992
+      }
+    },
+    {
+      "target": "STM32F401RE",
+      "batch": 1,
+      "profile": "release",
+      "imageSha256": "5afc7e39780254a58b951d8c04b85a22a8b4e2a059d4db531c253d6f35467d05",
+      "sourceSha256": "079aaf9df0644fa805d39a061691293124c387b480a8dd26c893e002900ba342",
+      "expectedSha256": "3e6fa0e562533cec675ab348d94e5ef7b95c7c9ce2139f495f892c403317fee4",
+      "caseDataSha256": "6dcaa45d11cb55a137e47faeb0aee30c05638521071dc11596f14d35f59ba2b6",
+      "cases": 8,
+      "checkedValues": 283,
+      "flashBytes": 14285,
+      "staticRamBytes": 1632,
+      "execution": {
+        "executedInstructions": 58606,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2515,
+          "write4": 7493,
+          "read4": 8055,
+          "write2": 1205,
+          "read2": 3540,
+          "read1": 2682
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 916
+      }
+    },
+    {
+      "target": "STM32F401RE",
+      "batch": 2,
+      "profile": "debug",
+      "imageSha256": "2c46de77d2f8beb88a148a8040ed0226125250837b848a19fd28d3a7c940e723",
+      "sourceSha256": "a0442fa978733c11d9b24ae414347a96bba7c57c56902c49068fc7d0e511d094",
+      "expectedSha256": "b5d7f9456a69282782a5af580513e859b19e1d0c409f3bf812e00060bf595401",
+      "caseDataSha256": "aba6ad26e1d60dc44b0273a0aaf01fb2cac62a35f82088fa3c8896985acc6852",
+      "cases": 8,
+      "checkedValues": 386,
+      "flashBytes": 18717,
+      "staticRamBytes": 2068,
+      "execution": {
+        "executedInstructions": 104605,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 3345,
+          "write4": 14181,
+          "read4": 16440,
+          "write2": 2799,
+          "read2": 8106,
+          "read1": 4209
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 992
+      }
+    },
+    {
+      "target": "STM32F401RE",
+      "batch": 2,
+      "profile": "release",
+      "imageSha256": "cf0fe97ada339eadab221dc36733aa8a986de1842901d2401e9ecb5d9a62252b",
+      "sourceSha256": "a0442fa978733c11d9b24ae414347a96bba7c57c56902c49068fc7d0e511d094",
+      "expectedSha256": "b5d7f9456a69282782a5af580513e859b19e1d0c409f3bf812e00060bf595401",
+      "caseDataSha256": "aba6ad26e1d60dc44b0273a0aaf01fb2cac62a35f82088fa3c8896985acc6852",
+      "cases": 8,
+      "checkedValues": 386,
+      "flashBytes": 14285,
+      "staticRamBytes": 2044,
+      "execution": {
+        "executedInstructions": 78993,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 3268,
+          "write4": 9318,
+          "read4": 9922,
+          "write2": 1618,
+          "read2": 5380,
+          "read1": 3521
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 916
+      }
+    },
+    {
+      "target": "STM32F401RE",
+      "batch": 3,
+      "profile": "debug",
+      "imageSha256": "257d3c827fdd69ae9a5b738b2f51e4ddec1729f9a30ce6f18e263232881cec02",
+      "sourceSha256": "64588e6d5544770c80caee1790f0a556b7c8a0a64184243e6c6619c2c3a32815",
+      "expectedSha256": "af7cece61927f0f7c03466619401f1c05f3eaad0b1c2328f10f4d27430d6071f",
+      "caseDataSha256": "31c6ffd094b9549e6cf941c0cee0ee1ae51b98f1d90c009e16420bf9719a57ad",
+      "cases": 8,
+      "checkedValues": 327,
+      "flashBytes": 18717,
+      "staticRamBytes": 1832,
+      "execution": {
+        "executedInstructions": 99920,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 3023,
+          "write4": 13804,
+          "read4": 15872,
+          "write2": 2607,
+          "read2": 7601,
+          "read1": 4162
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 992
+      }
+    },
+    {
+      "target": "STM32F401RE",
+      "batch": 3,
+      "profile": "release",
+      "imageSha256": "af5c5a056ae0b2a92a84c00663f8ca982463a74fb2a2e1f0f02356822fa5f09e",
+      "sourceSha256": "64588e6d5544770c80caee1790f0a556b7c8a0a64184243e6c6619c2c3a32815",
+      "expectedSha256": "af7cece61927f0f7c03466619401f1c05f3eaad0b1c2328f10f4d27430d6071f",
+      "caseDataSha256": "31c6ffd094b9549e6cf941c0cee0ee1ae51b98f1d90c009e16420bf9719a57ad",
+      "cases": 8,
+      "checkedValues": 327,
+      "flashBytes": 14285,
+      "staticRamBytes": 1808,
+      "execution": {
+        "executedInstructions": 76067,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2925,
+          "write4": 9365,
+          "read4": 10035,
+          "write2": 1582,
+          "read2": 5148,
+          "read1": 3418
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 916
+      }
+    },
+    {
+      "target": "STM32F401RE",
+      "batch": 4,
+      "profile": "debug",
+      "imageSha256": "19a52f69c1caa031f64754f3e0d4a987d7a1e8be21579b7d5f2452c79589df8c",
+      "sourceSha256": "abc27b597edb6e1bc40ec15891be67d5a9829931581aebaa1f2ddf9a0e684bc3",
+      "expectedSha256": "54100437ca3f2a0d91673f2840e4bab4f46d3b7147468bb94e2a6ef9e1f1941d",
+      "caseDataSha256": "c3c9ecca066c22017f7ed9738a5f6ad091cd3687213e37207d02ea96898b41ff",
+      "cases": 8,
+      "checkedValues": 296,
+      "flashBytes": 18717,
+      "staticRamBytes": 1708,
+      "execution": {
+        "executedInstructions": 88228,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2727,
+          "write4": 12282,
+          "read4": 14163,
+          "write2": 2305,
+          "read2": 6543,
+          "read1": 3669
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 992
+      }
+    },
+    {
+      "target": "STM32F401RE",
+      "batch": 4,
+      "profile": "release",
+      "imageSha256": "6e68c6bd04214c8ebab546e30a2e2c9c4fc124dabb94854e691fbc12ce032224",
+      "sourceSha256": "abc27b597edb6e1bc40ec15891be67d5a9829931581aebaa1f2ddf9a0e684bc3",
+      "expectedSha256": "54100437ca3f2a0d91673f2840e4bab4f46d3b7147468bb94e2a6ef9e1f1941d",
+      "caseDataSha256": "c3c9ecca066c22017f7ed9738a5f6ad091cd3687213e37207d02ea96898b41ff",
+      "cases": 8,
+      "checkedValues": 296,
+      "flashBytes": 14285,
+      "staticRamBytes": 1684,
+      "execution": {
+        "executedInstructions": 67270,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2664,
+          "write4": 8408,
+          "read4": 9049,
+          "write2": 1374,
+          "read2": 4408,
+          "read1": 3057
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 916
+      }
+    },
+    {
+      "target": "STM32F401RE",
+      "batch": 5,
+      "profile": "debug",
+      "imageSha256": "286b3ac2d7f37e9198459bb3add61d2a1d60d006ca2f8bf931c8c1d256681211",
+      "sourceSha256": "d3ec4dbae2e4a1402a1a95ec59a7e2dfebe1da5c49c1c7f5122fe76a2d98563d",
+      "expectedSha256": "91f5ee03008bb908dd1845f4c48dc53c1ce71d92f331697a284e3f591bf1e4ee",
+      "caseDataSha256": "17bf0ef9e7d921949dee4c6ebed07091b0e95291ff387dd4cb026cd441c8a768",
+      "cases": 8,
+      "checkedValues": 332,
+      "flashBytes": 18717,
+      "staticRamBytes": 1852,
+      "execution": {
+        "executedInstructions": 121308,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 3243,
+          "write4": 16673,
+          "read4": 18930,
+          "write2": 3065,
+          "read2": 9413,
+          "read1": 5127
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 992
+      }
+    },
+    {
+      "target": "STM32F401RE",
+      "batch": 5,
+      "profile": "release",
+      "imageSha256": "340156b1b08b674764f0df89c4bfb7804c345948b9ab8ad4d06d512606a4bd8c",
+      "sourceSha256": "d3ec4dbae2e4a1402a1a95ec59a7e2dfebe1da5c49c1c7f5122fe76a2d98563d",
+      "expectedSha256": "91f5ee03008bb908dd1845f4c48dc53c1ce71d92f331697a284e3f591bf1e4ee",
+      "caseDataSha256": "17bf0ef9e7d921949dee4c6ebed07091b0e95291ff387dd4cb026cd441c8a768",
+      "cases": 8,
+      "checkedValues": 332,
+      "flashBytes": 14285,
+      "staticRamBytes": 1828,
+      "execution": {
+        "executedInstructions": 93719,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 3180,
+          "write4": 11340,
+          "read4": 12153,
+          "write2": 2010,
+          "read2": 6928,
+          "read1": 4432
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 916
+      }
+    },
+    {
+      "target": "STM32F401RE",
+      "batch": 6,
+      "profile": "debug",
+      "imageSha256": "bbd9ccc799c09dfc492ba17feeecf1d58245fe13ffab562b1b0a1dd15b9ee28c",
+      "sourceSha256": "a1ebee5742ef8663b87c61feeeebc7ea60e80a5c3ff9a2170deb2af6f711a22d",
+      "expectedSha256": "33fcfc0bd20881ada9979b6070683fa19b21b7963de5c4b4bd3b73441cb8126f",
+      "caseDataSha256": "95453bed4b3642fcfdf3da041a009008e45cc93f19464bf6eb6a3c1928ca4664",
+      "cases": 8,
+      "checkedValues": 302,
+      "flashBytes": 18717,
+      "staticRamBytes": 1732,
+      "execution": {
+        "executedInstructions": 101506,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2856,
+          "write4": 14528,
+          "read4": 16531,
+          "write2": 2495,
+          "read2": 7429,
+          "read1": 4395
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 992
+      }
+    },
+    {
+      "target": "STM32F401RE",
+      "batch": 6,
+      "profile": "release",
+      "imageSha256": "f40bc8dd136ec85895e76a69e3bef0c34397f612a5d071e911d23b6cdc0b762a",
+      "sourceSha256": "a1ebee5742ef8663b87c61feeeebc7ea60e80a5c3ff9a2170deb2af6f711a22d",
+      "expectedSha256": "33fcfc0bd20881ada9979b6070683fa19b21b7963de5c4b4bd3b73441cb8126f",
+      "caseDataSha256": "95453bed4b3642fcfdf3da041a009008e45cc93f19464bf6eb6a3c1928ca4664",
+      "cases": 8,
+      "checkedValues": 302,
+      "flashBytes": 14285,
+      "staticRamBytes": 1708,
+      "execution": {
+        "executedInstructions": 78324,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2793,
+          "write4": 10185,
+          "read4": 10992,
+          "write2": 1553,
+          "read2": 5232,
+          "read1": 3745
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 916
+      }
+    },
+    {
+      "target": "STM32F401RE",
+      "batch": 7,
+      "profile": "debug",
+      "imageSha256": "7c26cd11ef20a41494d90486a35d517f631729ea62185b0e8e2edb1797ec23b7",
+      "sourceSha256": "5836b35401f62f3200eee556ca05bc4955832bfffcdde3e6ca058765945a8d50",
+      "expectedSha256": "bf1f929991c9043c4e1e2e236c1dc03ba5160a87d2e8f09246abf76138ce1423",
+      "caseDataSha256": "ed344a54f85520359edc52fb65c9f50cdcc34d9c1414611afa5bd41ff30e4167",
+      "cases": 8,
+      "checkedValues": 430,
+      "flashBytes": 18717,
+      "staticRamBytes": 2244,
+      "execution": {
+        "executedInstructions": 126696,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 3768,
+          "write4": 17018,
+          "read4": 19655,
+          "write2": 3375,
+          "read2": 10317,
+          "read1": 4988
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 992
+      }
+    },
+    {
+      "target": "STM32F401RE",
+      "batch": 7,
+      "profile": "release",
+      "imageSha256": "cac4eb697f21886b172151263d45b9a88795a851b7f7482aff251dd728c05580",
+      "sourceSha256": "5836b35401f62f3200eee556ca05bc4955832bfffcdde3e6ca058765945a8d50",
+      "expectedSha256": "bf1f929991c9043c4e1e2e236c1dc03ba5160a87d2e8f09246abf76138ce1423",
+      "caseDataSha256": "ed344a54f85520359edc52fb65c9f50cdcc34d9c1414611afa5bd41ff30e4167",
+      "cases": 8,
+      "checkedValues": 430,
+      "flashBytes": 14285,
+      "staticRamBytes": 2220,
+      "execution": {
+        "executedInstructions": 95942,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 3674,
+          "write4": 11082,
+          "read4": 11786,
+          "write2": 1977,
+          "read2": 6972,
+          "read1": 4275
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 916
+      }
+    },
+    {
+      "target": "STM32F401RE",
+      "batch": 8,
+      "profile": "debug",
+      "imageSha256": "460735c923f6aa4f90f321b47a77c60eb3ceb777d73ee3d4625eea3c2d734f52",
+      "sourceSha256": "976d81473f4f1c55af7f1491f836df0a80f0d7a6cc7abb031581d69f9b874c5c",
+      "expectedSha256": "95724945453e3a2649281d3dd65b1ea820971ef3ca0f8226f23f69ef3ceba469",
+      "caseDataSha256": "8cf356a554188d502759580fe653430ddb36449f8fd95f111e9119d15130ad29",
+      "cases": 8,
+      "checkedValues": 283,
+      "flashBytes": 18717,
+      "staticRamBytes": 1656,
+      "execution": {
+        "executedInstructions": 77389,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2600,
+          "write4": 10967,
+          "read4": 12657,
+          "write2": 2031,
+          "read2": 5397,
+          "read1": 3268
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 992
+      }
+    },
+    {
+      "target": "STM32F401RE",
+      "batch": 8,
+      "profile": "release",
+      "imageSha256": "b6353ce7b66d3e1af6363a6b1d4307044a1e16daff72ba91209d7192dcb95c1a",
+      "sourceSha256": "976d81473f4f1c55af7f1491f836df0a80f0d7a6cc7abb031581d69f9b874c5c",
+      "expectedSha256": "95724945453e3a2649281d3dd65b1ea820971ef3ca0f8226f23f69ef3ceba469",
+      "caseDataSha256": "8cf356a554188d502759580fe653430ddb36449f8fd95f111e9119d15130ad29",
+      "cases": 8,
+      "checkedValues": 283,
+      "flashBytes": 14285,
+      "staticRamBytes": 1632,
+      "execution": {
+        "executedInstructions": 58918,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2519,
+          "write4": 7601,
+          "read4": 8171,
+          "write2": 1223,
+          "read2": 3556,
+          "read1": 2664
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 916
+      }
+    },
+    {
+      "target": "STM32F401RE",
+      "batch": 9,
+      "profile": "debug",
+      "imageSha256": "bcc623a9e0e017891a075cff8637eada8f76c7a56a3f6232acff416ac73bbaba",
+      "sourceSha256": "9b18a7776a7069dc413946c114572e08a973eedfd925dc8cdc18486c7d8b7a3c",
+      "expectedSha256": "c3ea543c94d9eb8d8ba344e147c7f8d3ac240b3a87086e14b1e5c215ed6b6950",
+      "caseDataSha256": "a808ebcd554f21cb908ee4333e02e991aa74aed0c4356ab5f904040dd5372e94",
+      "cases": 8,
+      "checkedValues": 318,
+      "flashBytes": 18717,
+      "staticRamBytes": 1796,
+      "execution": {
+        "executedInstructions": 107718,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 3005,
+          "write4": 14824,
+          "read4": 17007,
+          "write2": 2795,
+          "read2": 8460,
+          "read1": 4394
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 992
+      }
+    },
+    {
+      "target": "STM32F401RE",
+      "batch": 9,
+      "profile": "release",
+      "imageSha256": "5117a141c80f9f41af3a59ac5ca33f5fd1d887da6f55bb20362f72fc26cd8443",
+      "sourceSha256": "9b18a7776a7069dc413946c114572e08a973eedfd925dc8cdc18486c7d8b7a3c",
+      "expectedSha256": "c3ea543c94d9eb8d8ba344e147c7f8d3ac240b3a87086e14b1e5c215ed6b6950",
+      "caseDataSha256": "a808ebcd554f21cb908ee4333e02e991aa74aed0c4356ab5f904040dd5372e94",
+      "cases": 8,
+      "checkedValues": 318,
+      "flashBytes": 14285,
+      "staticRamBytes": 1772,
+      "execution": {
+        "executedInstructions": 82582,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2942,
+          "write4": 10056,
+          "read4": 10819,
+          "write2": 1702,
+          "read2": 5906,
+          "read1": 3775
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 916
+      }
+    },
+    {
+      "target": "STM32F401RE",
+      "batch": 10,
+      "profile": "debug",
+      "imageSha256": "a5168897350d7803621390a2c3b240a10138a0da4e72e1080347c3c71683f2fc",
+      "sourceSha256": "7c1d6d89c75581b403fd5e09e9dad7f03e46da8bbf22a4fe6f43b661c10aa85a",
+      "expectedSha256": "859e5fa929600fed123372a36944ee24279319e0f9dd0feb47072493ac0e1d02",
+      "caseDataSha256": "cecdc80495454b1de62b6c59b04e39acc9126ecac3cee53877d95eddf7e1e4f6",
+      "cases": 8,
+      "checkedValues": 274,
+      "flashBytes": 18717,
+      "staticRamBytes": 1620,
+      "execution": {
+        "executedInstructions": 68498,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2449,
+          "write4": 9739,
+          "read4": 11318,
+          "write2": 1815,
+          "read2": 4632,
+          "read1": 2887
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 992
+      }
+    },
+    {
+      "target": "STM32F401RE",
+      "batch": 10,
+      "profile": "release",
+      "imageSha256": "076da2d17ca7bbe466e6f531e9a64a90bec881d5b2c4403618e8dda08cc7e090",
+      "sourceSha256": "7c1d6d89c75581b403fd5e09e9dad7f03e46da8bbf22a4fe6f43b661c10aa85a",
+      "expectedSha256": "859e5fa929600fed123372a36944ee24279319e0f9dd0feb47072493ac0e1d02",
+      "caseDataSha256": "cecdc80495454b1de62b6c59b04e39acc9126ecac3cee53877d95eddf7e1e4f6",
+      "cases": 8,
+      "checkedValues": 274,
+      "flashBytes": 14285,
+      "staticRamBytes": 1596,
+      "execution": {
+        "executedInstructions": 51941,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2386,
+          "write4": 6760,
+          "read4": 7279,
+          "write2": 1046,
+          "read2": 2910,
+          "read1": 2338
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 916
+      }
+    },
+    {
+      "target": "STM32F401RE",
+      "batch": 11,
+      "profile": "debug",
+      "imageSha256": "b66a6c4de2ce382bee35cba69ff25b4e2575d52163ba364e44d8d7916a3be77d",
+      "sourceSha256": "ca36cfbc4502b2fc507bd275b1cdbb41429ca206c59e9d9da616b0ae36253cf1",
+      "expectedSha256": "c0b72d04c01232dbbecf5d74594251469242817a397b576d9c0ffc4923a70218",
+      "caseDataSha256": "879a6a4c828ab70e420cc03cf6c2b7ee389a3922aa3ae71004765e0e6b5e85ed",
+      "cases": 8,
+      "checkedValues": 302,
+      "flashBytes": 18717,
+      "staticRamBytes": 1732,
+      "execution": {
+        "executedInstructions": 101514,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2856,
+          "write4": 14528,
+          "read4": 16531,
+          "write2": 2495,
+          "read2": 7428,
+          "read1": 4395
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 992
+      }
+    },
+    {
+      "target": "STM32F401RE",
+      "batch": 11,
+      "profile": "release",
+      "imageSha256": "bccb71f21d7921fdd2550d97343baca2c6edcf3a71e1db4591392918b2429865",
+      "sourceSha256": "ca36cfbc4502b2fc507bd275b1cdbb41429ca206c59e9d9da616b0ae36253cf1",
+      "expectedSha256": "c0b72d04c01232dbbecf5d74594251469242817a397b576d9c0ffc4923a70218",
+      "caseDataSha256": "879a6a4c828ab70e420cc03cf6c2b7ee389a3922aa3ae71004765e0e6b5e85ed",
+      "cases": 8,
+      "checkedValues": 302,
+      "flashBytes": 14285,
+      "staticRamBytes": 1708,
+      "execution": {
+        "executedInstructions": 78358,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2793,
+          "write4": 10185,
+          "read4": 10992,
+          "write2": 1553,
+          "read2": 5232,
+          "read1": 3745
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 916
+      }
+    },
+    {
+      "target": "STM32F401RE",
+      "batch": 12,
+      "profile": "debug",
+      "imageSha256": "6052022d98c9fba90307cdb6b87cc406e280c5cf2b2b21c43ef3ea9d522e1244",
+      "sourceSha256": "2e2023660fc98bafeb0dfc62f60e594a26c413314eeb622ea4007af1db868455",
+      "expectedSha256": "c7f7902ff32aa41ca2601c0965f1a1068d7a60479ce4c5b2e477f1bb511cdb76",
+      "caseDataSha256": "adcc8b0efea65a98b2fbb257674c7efe640ff78a150d240b048ea5542bc93cfa",
+      "cases": 8,
+      "checkedValues": 439,
+      "flashBytes": 18717,
+      "staticRamBytes": 2280,
+      "execution": {
+        "executedInstructions": 135396,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 3910,
+          "write4": 18208,
+          "read4": 20947,
+          "write2": 3582,
+          "read2": 11068,
+          "read1": 5365
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 992
+      }
+    },
+    {
+      "target": "STM32F401RE",
+      "batch": 12,
+      "profile": "release",
+      "imageSha256": "d5f30edb86fa35911816916309f616b611775d89a3691873d797ab9ecd51b94d",
+      "sourceSha256": "2e2023660fc98bafeb0dfc62f60e594a26c413314eeb622ea4007af1db868455",
+      "expectedSha256": "c7f7902ff32aa41ca2601c0965f1a1068d7a60479ce4c5b2e477f1bb511cdb76",
+      "caseDataSha256": "adcc8b0efea65a98b2fbb257674c7efe640ff78a150d240b048ea5542bc93cfa",
+      "cases": 8,
+      "checkedValues": 439,
+      "flashBytes": 14285,
+      "staticRamBytes": 2256,
+      "execution": {
+        "executedInstructions": 102879,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 3802,
+          "write4": 11891,
+          "read4": 12643,
+          "write2": 2147,
+          "read2": 7614,
+          "read1": 4599
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 916
+      }
+    },
+    {
+      "target": "STM32F401RE",
+      "batch": 13,
+      "profile": "debug",
+      "imageSha256": "3c49e83b514933902f1c3991820356346db8c7c24df6f028720833accef1cb31",
+      "sourceSha256": "3791fc1073168b11968f353296ee9499dc5ef9c72dbf9696e3b9b566be552e9d",
+      "expectedSha256": "859e5fa929600fed123372a36944ee24279319e0f9dd0feb47072493ac0e1d02",
+      "caseDataSha256": "299ead8a252648ed17d8bf3899bd8a782d4563df07081e37d3e3508effe1d683",
+      "cases": 8,
+      "checkedValues": 274,
+      "flashBytes": 18717,
+      "staticRamBytes": 1620,
+      "execution": {
+        "executedInstructions": 68679,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2458,
+          "write4": 9777,
+          "read4": 11365,
+          "write2": 1824,
+          "read2": 4644,
+          "read1": 2891
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 992
+      }
+    },
+    {
+      "target": "STM32F401RE",
+      "batch": 13,
+      "profile": "release",
+      "imageSha256": "7a73a1099bac48f85aeb9aba52252fca61543b5e18fa8663b8f09758578b71c5",
+      "sourceSha256": "3791fc1073168b11968f353296ee9499dc5ef9c72dbf9696e3b9b566be552e9d",
+      "expectedSha256": "859e5fa929600fed123372a36944ee24279319e0f9dd0feb47072493ac0e1d02",
+      "caseDataSha256": "299ead8a252648ed17d8bf3899bd8a782d4563df07081e37d3e3508effe1d683",
+      "cases": 8,
+      "checkedValues": 274,
+      "flashBytes": 14285,
+      "staticRamBytes": 1596,
+      "execution": {
+        "executedInstructions": 52070,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2391,
+          "write4": 6792,
+          "read4": 7314,
+          "write2": 1053,
+          "read2": 2914,
+          "read1": 2340
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 916
+      }
+    },
+    {
+      "target": "STM32F401RE",
+      "batch": 14,
+      "profile": "debug",
+      "imageSha256": "a6a2e7e4162af3eeb52506d103de4c6b582bfa0308b1b8dd5cae3d262d534f26",
+      "sourceSha256": "99dd115febc83a4f31cdbdeb73c295293a27efbb60a4dcc0e466cca121fcd751",
+      "expectedSha256": "f8cd85b6a71412fe820ade545bc9ab81baac06819b99e01d5b2c4132888ea236",
+      "caseDataSha256": "51d93c69e36bfd979da867fe96e1f1b745175dee7517af89b93ae93caf616ca8",
+      "cases": 8,
+      "checkedValues": 628,
+      "flashBytes": 18717,
+      "staticRamBytes": 3036,
+      "execution": {
+        "executedInstructions": 238497,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 5723,
+          "write4": 31249,
+          "read4": 35610,
+          "write2": 6436,
+          "read2": 21866,
+          "read1": 8906
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 992
+      }
+    },
+    {
+      "target": "STM32F401RE",
+      "batch": 14,
+      "profile": "release",
+      "imageSha256": "c8b0627982ac4147b314f3dcd2bd6b0f8651796c35b583442e3f5ccc3d9ca02b",
+      "sourceSha256": "99dd115febc83a4f31cdbdeb73c295293a27efbb60a4dcc0e466cca121fcd751",
+      "expectedSha256": "f8cd85b6a71412fe820ade545bc9ab81baac06819b99e01d5b2c4132888ea236",
+      "caseDataSha256": "51d93c69e36bfd979da867fe96e1f1b745175dee7517af89b93ae93caf616ca8",
+      "cases": 8,
+      "checkedValues": 628,
+      "flashBytes": 14285,
+      "staticRamBytes": 3012,
+      "execution": {
+        "executedInstructions": 183058,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 5639,
+          "write4": 19902,
+          "read4": 21008,
+          "write2": 3901,
+          "read2": 16093,
+          "read1": 8082
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 916
+      }
+    },
+    {
+      "target": "STM32F767ZI",
+      "batch": 0,
+      "profile": "debug",
+      "imageSha256": "5b820483561e36d473cf307094ca0aa84394487608f7a345e1a0bc7dbff8dc0d",
+      "sourceSha256": "f4e71802a152de1a207c766526aa291fdef1631b7c297130e105d5fcd92f1518",
+      "expectedSha256": "b3c7006bb07e522f7f699efc0beeb3d03dafda00c1f35eb97cbbd950d05da8f4",
+      "caseDataSha256": "7b667b5ad989ca690f404b896b326f72082c83274638fb44da7b23a5a7104299",
+      "cases": 8,
+      "checkedValues": 301,
+      "flashBytes": 18817,
+      "staticRamBytes": 1728,
+      "execution": {
+        "executedInstructions": 93608,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2836,
+          "write4": 13033,
+          "read4": 14894,
+          "write2": 2385,
+          "read2": 6779,
+          "read1": 4057
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 992
+      }
+    },
+    {
+      "target": "STM32F767ZI",
+      "batch": 0,
+      "profile": "release",
+      "imageSha256": "b9ed785886b7e08d52267a32f833e974f0f984b6b437c1e8dc75b378410439ab",
+      "sourceSha256": "f4e71802a152de1a207c766526aa291fdef1631b7c297130e105d5fcd92f1518",
+      "expectedSha256": "b3c7006bb07e522f7f699efc0beeb3d03dafda00c1f35eb97cbbd950d05da8f4",
+      "caseDataSha256": "7b667b5ad989ca690f404b896b326f72082c83274638fb44da7b23a5a7104299",
+      "cases": 8,
+      "checkedValues": 301,
+      "flashBytes": 14385,
+      "staticRamBytes": 1704,
+      "execution": {
+        "executedInstructions": 71862,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2773,
+          "write4": 8959,
+          "read4": 9607,
+          "write2": 1523,
+          "read2": 4800,
+          "read1": 3370
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 916
+      }
+    },
+    {
+      "target": "STM32F767ZI",
+      "batch": 1,
+      "profile": "debug",
+      "imageSha256": "7affd31fa6ca223abcf8b2882950b89ae9a07d2d970130858389fd7f52b80c87",
+      "sourceSha256": "079aaf9df0644fa805d39a061691293124c387b480a8dd26c893e002900ba342",
+      "expectedSha256": "3e6fa0e562533cec675ab348d94e5ef7b95c7c9ce2139f495f892c403317fee4",
+      "caseDataSha256": "6dcaa45d11cb55a137e47faeb0aee30c05638521071dc11596f14d35f59ba2b6",
+      "cases": 8,
+      "checkedValues": 283,
+      "flashBytes": 18817,
+      "staticRamBytes": 1656,
+      "execution": {
+        "executedInstructions": 76998,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2578,
+          "write4": 10837,
+          "read4": 12510,
+          "write2": 2005,
+          "read2": 5349,
+          "read1": 3303
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 992
+      }
+    },
+    {
+      "target": "STM32F767ZI",
+      "batch": 1,
+      "profile": "release",
+      "imageSha256": "7c70f02f2288cd2921860c6f7c3716a96f55a0302e38e468b997261b108cca0c",
+      "sourceSha256": "079aaf9df0644fa805d39a061691293124c387b480a8dd26c893e002900ba342",
+      "expectedSha256": "3e6fa0e562533cec675ab348d94e5ef7b95c7c9ce2139f495f892c403317fee4",
+      "caseDataSha256": "6dcaa45d11cb55a137e47faeb0aee30c05638521071dc11596f14d35f59ba2b6",
+      "cases": 8,
+      "checkedValues": 283,
+      "flashBytes": 14385,
+      "staticRamBytes": 1632,
+      "execution": {
+        "executedInstructions": 58606,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2515,
+          "write4": 7493,
+          "read4": 8055,
+          "write2": 1205,
+          "read2": 3540,
+          "read1": 2682
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 916
+      }
+    },
+    {
+      "target": "STM32F767ZI",
+      "batch": 2,
+      "profile": "debug",
+      "imageSha256": "67bc17ae4c9ca60a391bacb30b4a24e2bccd8bee7a7ec692c44fe42765f45069",
+      "sourceSha256": "a0442fa978733c11d9b24ae414347a96bba7c57c56902c49068fc7d0e511d094",
+      "expectedSha256": "b5d7f9456a69282782a5af580513e859b19e1d0c409f3bf812e00060bf595401",
+      "caseDataSha256": "aba6ad26e1d60dc44b0273a0aaf01fb2cac62a35f82088fa3c8896985acc6852",
+      "cases": 8,
+      "checkedValues": 386,
+      "flashBytes": 18817,
+      "staticRamBytes": 2068,
+      "execution": {
+        "executedInstructions": 104605,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 3345,
+          "write4": 14181,
+          "read4": 16440,
+          "write2": 2799,
+          "read2": 8106,
+          "read1": 4209
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 992
+      }
+    },
+    {
+      "target": "STM32F767ZI",
+      "batch": 2,
+      "profile": "release",
+      "imageSha256": "9cf42f7793f886210a1518b7e446286f625044a742da8319ac97015cce69d0e3",
+      "sourceSha256": "a0442fa978733c11d9b24ae414347a96bba7c57c56902c49068fc7d0e511d094",
+      "expectedSha256": "b5d7f9456a69282782a5af580513e859b19e1d0c409f3bf812e00060bf595401",
+      "caseDataSha256": "aba6ad26e1d60dc44b0273a0aaf01fb2cac62a35f82088fa3c8896985acc6852",
+      "cases": 8,
+      "checkedValues": 386,
+      "flashBytes": 14385,
+      "staticRamBytes": 2044,
+      "execution": {
+        "executedInstructions": 78993,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 3268,
+          "write4": 9318,
+          "read4": 9922,
+          "write2": 1618,
+          "read2": 5380,
+          "read1": 3521
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 916
+      }
+    },
+    {
+      "target": "STM32F767ZI",
+      "batch": 3,
+      "profile": "debug",
+      "imageSha256": "76284bea098e67bbd7c8ea18541624797b106071db0665850ee6153080ff523e",
+      "sourceSha256": "64588e6d5544770c80caee1790f0a556b7c8a0a64184243e6c6619c2c3a32815",
+      "expectedSha256": "af7cece61927f0f7c03466619401f1c05f3eaad0b1c2328f10f4d27430d6071f",
+      "caseDataSha256": "31c6ffd094b9549e6cf941c0cee0ee1ae51b98f1d90c009e16420bf9719a57ad",
+      "cases": 8,
+      "checkedValues": 327,
+      "flashBytes": 18817,
+      "staticRamBytes": 1832,
+      "execution": {
+        "executedInstructions": 99920,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 3023,
+          "write4": 13804,
+          "read4": 15872,
+          "write2": 2607,
+          "read2": 7601,
+          "read1": 4162
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 992
+      }
+    },
+    {
+      "target": "STM32F767ZI",
+      "batch": 3,
+      "profile": "release",
+      "imageSha256": "d35d30e44ed8908a621a58aed9820745898618dd1332072043bd610f5e812074",
+      "sourceSha256": "64588e6d5544770c80caee1790f0a556b7c8a0a64184243e6c6619c2c3a32815",
+      "expectedSha256": "af7cece61927f0f7c03466619401f1c05f3eaad0b1c2328f10f4d27430d6071f",
+      "caseDataSha256": "31c6ffd094b9549e6cf941c0cee0ee1ae51b98f1d90c009e16420bf9719a57ad",
+      "cases": 8,
+      "checkedValues": 327,
+      "flashBytes": 14385,
+      "staticRamBytes": 1808,
+      "execution": {
+        "executedInstructions": 76067,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2925,
+          "write4": 9365,
+          "read4": 10035,
+          "write2": 1582,
+          "read2": 5148,
+          "read1": 3418
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 916
+      }
+    },
+    {
+      "target": "STM32F767ZI",
+      "batch": 4,
+      "profile": "debug",
+      "imageSha256": "1fdfe04277333f235e613ad6223fc02f2e56783d7b7a6f91a136580bfbb417ac",
+      "sourceSha256": "abc27b597edb6e1bc40ec15891be67d5a9829931581aebaa1f2ddf9a0e684bc3",
+      "expectedSha256": "54100437ca3f2a0d91673f2840e4bab4f46d3b7147468bb94e2a6ef9e1f1941d",
+      "caseDataSha256": "c3c9ecca066c22017f7ed9738a5f6ad091cd3687213e37207d02ea96898b41ff",
+      "cases": 8,
+      "checkedValues": 296,
+      "flashBytes": 18817,
+      "staticRamBytes": 1708,
+      "execution": {
+        "executedInstructions": 88228,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2727,
+          "write4": 12282,
+          "read4": 14163,
+          "write2": 2305,
+          "read2": 6543,
+          "read1": 3669
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 992
+      }
+    },
+    {
+      "target": "STM32F767ZI",
+      "batch": 4,
+      "profile": "release",
+      "imageSha256": "41ca8019238ff61636c47d87367169e96c1ee6fab90420da017c6b9357a4866a",
+      "sourceSha256": "abc27b597edb6e1bc40ec15891be67d5a9829931581aebaa1f2ddf9a0e684bc3",
+      "expectedSha256": "54100437ca3f2a0d91673f2840e4bab4f46d3b7147468bb94e2a6ef9e1f1941d",
+      "caseDataSha256": "c3c9ecca066c22017f7ed9738a5f6ad091cd3687213e37207d02ea96898b41ff",
+      "cases": 8,
+      "checkedValues": 296,
+      "flashBytes": 14385,
+      "staticRamBytes": 1684,
+      "execution": {
+        "executedInstructions": 67270,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2664,
+          "write4": 8408,
+          "read4": 9049,
+          "write2": 1374,
+          "read2": 4408,
+          "read1": 3057
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 916
+      }
+    },
+    {
+      "target": "STM32F767ZI",
+      "batch": 5,
+      "profile": "debug",
+      "imageSha256": "030cba9082d5e248b7e901120213ead2c3701d69a243c60dd0ea0667a6aee91d",
+      "sourceSha256": "d3ec4dbae2e4a1402a1a95ec59a7e2dfebe1da5c49c1c7f5122fe76a2d98563d",
+      "expectedSha256": "91f5ee03008bb908dd1845f4c48dc53c1ce71d92f331697a284e3f591bf1e4ee",
+      "caseDataSha256": "17bf0ef9e7d921949dee4c6ebed07091b0e95291ff387dd4cb026cd441c8a768",
+      "cases": 8,
+      "checkedValues": 332,
+      "flashBytes": 18817,
+      "staticRamBytes": 1852,
+      "execution": {
+        "executedInstructions": 121308,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 3243,
+          "write4": 16673,
+          "read4": 18930,
+          "write2": 3065,
+          "read2": 9413,
+          "read1": 5127
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 992
+      }
+    },
+    {
+      "target": "STM32F767ZI",
+      "batch": 5,
+      "profile": "release",
+      "imageSha256": "8a6786b864f8d4cdede5262367d30d999dd13456a80b6ec802eec83991ac9fdf",
+      "sourceSha256": "d3ec4dbae2e4a1402a1a95ec59a7e2dfebe1da5c49c1c7f5122fe76a2d98563d",
+      "expectedSha256": "91f5ee03008bb908dd1845f4c48dc53c1ce71d92f331697a284e3f591bf1e4ee",
+      "caseDataSha256": "17bf0ef9e7d921949dee4c6ebed07091b0e95291ff387dd4cb026cd441c8a768",
+      "cases": 8,
+      "checkedValues": 332,
+      "flashBytes": 14385,
+      "staticRamBytes": 1828,
+      "execution": {
+        "executedInstructions": 93719,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 3180,
+          "write4": 11340,
+          "read4": 12153,
+          "write2": 2010,
+          "read2": 6928,
+          "read1": 4432
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 916
+      }
+    },
+    {
+      "target": "STM32F767ZI",
+      "batch": 6,
+      "profile": "debug",
+      "imageSha256": "c343d605e98029f32cca64326bb093793c0ccdddad0cf71f09ebace0f4597bf0",
+      "sourceSha256": "a1ebee5742ef8663b87c61feeeebc7ea60e80a5c3ff9a2170deb2af6f711a22d",
+      "expectedSha256": "33fcfc0bd20881ada9979b6070683fa19b21b7963de5c4b4bd3b73441cb8126f",
+      "caseDataSha256": "95453bed4b3642fcfdf3da041a009008e45cc93f19464bf6eb6a3c1928ca4664",
+      "cases": 8,
+      "checkedValues": 302,
+      "flashBytes": 18817,
+      "staticRamBytes": 1732,
+      "execution": {
+        "executedInstructions": 101506,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2856,
+          "write4": 14528,
+          "read4": 16531,
+          "write2": 2495,
+          "read2": 7429,
+          "read1": 4395
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 992
+      }
+    },
+    {
+      "target": "STM32F767ZI",
+      "batch": 6,
+      "profile": "release",
+      "imageSha256": "7f58fed8e913a8bba4732274d85eb03a38330cddb017d9beb25f8fc1065cc4ef",
+      "sourceSha256": "a1ebee5742ef8663b87c61feeeebc7ea60e80a5c3ff9a2170deb2af6f711a22d",
+      "expectedSha256": "33fcfc0bd20881ada9979b6070683fa19b21b7963de5c4b4bd3b73441cb8126f",
+      "caseDataSha256": "95453bed4b3642fcfdf3da041a009008e45cc93f19464bf6eb6a3c1928ca4664",
+      "cases": 8,
+      "checkedValues": 302,
+      "flashBytes": 14385,
+      "staticRamBytes": 1708,
+      "execution": {
+        "executedInstructions": 78324,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2793,
+          "write4": 10185,
+          "read4": 10992,
+          "write2": 1553,
+          "read2": 5232,
+          "read1": 3745
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 916
+      }
+    },
+    {
+      "target": "STM32F767ZI",
+      "batch": 7,
+      "profile": "debug",
+      "imageSha256": "5dbb29767f621a0187ded78d45121348ee1f443dc9909fa9563946adfd7b7b13",
+      "sourceSha256": "5836b35401f62f3200eee556ca05bc4955832bfffcdde3e6ca058765945a8d50",
+      "expectedSha256": "bf1f929991c9043c4e1e2e236c1dc03ba5160a87d2e8f09246abf76138ce1423",
+      "caseDataSha256": "ed344a54f85520359edc52fb65c9f50cdcc34d9c1414611afa5bd41ff30e4167",
+      "cases": 8,
+      "checkedValues": 430,
+      "flashBytes": 18817,
+      "staticRamBytes": 2244,
+      "execution": {
+        "executedInstructions": 126696,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 3768,
+          "write4": 17018,
+          "read4": 19655,
+          "write2": 3375,
+          "read2": 10317,
+          "read1": 4988
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 992
+      }
+    },
+    {
+      "target": "STM32F767ZI",
+      "batch": 7,
+      "profile": "release",
+      "imageSha256": "87f57da8f68504c7f6092167a8c23136e111ac9c1b6ab7335aa2e00b199b5a46",
+      "sourceSha256": "5836b35401f62f3200eee556ca05bc4955832bfffcdde3e6ca058765945a8d50",
+      "expectedSha256": "bf1f929991c9043c4e1e2e236c1dc03ba5160a87d2e8f09246abf76138ce1423",
+      "caseDataSha256": "ed344a54f85520359edc52fb65c9f50cdcc34d9c1414611afa5bd41ff30e4167",
+      "cases": 8,
+      "checkedValues": 430,
+      "flashBytes": 14385,
+      "staticRamBytes": 2220,
+      "execution": {
+        "executedInstructions": 95942,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 3674,
+          "write4": 11082,
+          "read4": 11786,
+          "write2": 1977,
+          "read2": 6972,
+          "read1": 4275
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 916
+      }
+    },
+    {
+      "target": "STM32F767ZI",
+      "batch": 8,
+      "profile": "debug",
+      "imageSha256": "b7f8e00ca67404de08b986672201c328cb142b843363cd5552d7a809a1dd5930",
+      "sourceSha256": "976d81473f4f1c55af7f1491f836df0a80f0d7a6cc7abb031581d69f9b874c5c",
+      "expectedSha256": "95724945453e3a2649281d3dd65b1ea820971ef3ca0f8226f23f69ef3ceba469",
+      "caseDataSha256": "8cf356a554188d502759580fe653430ddb36449f8fd95f111e9119d15130ad29",
+      "cases": 8,
+      "checkedValues": 283,
+      "flashBytes": 18817,
+      "staticRamBytes": 1656,
+      "execution": {
+        "executedInstructions": 77389,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2600,
+          "write4": 10967,
+          "read4": 12657,
+          "write2": 2031,
+          "read2": 5397,
+          "read1": 3268
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 992
+      }
+    },
+    {
+      "target": "STM32F767ZI",
+      "batch": 8,
+      "profile": "release",
+      "imageSha256": "fea788968500ad9bf0b26c3d4a8821267ccddddf9a61e082566c7067b1fa002b",
+      "sourceSha256": "976d81473f4f1c55af7f1491f836df0a80f0d7a6cc7abb031581d69f9b874c5c",
+      "expectedSha256": "95724945453e3a2649281d3dd65b1ea820971ef3ca0f8226f23f69ef3ceba469",
+      "caseDataSha256": "8cf356a554188d502759580fe653430ddb36449f8fd95f111e9119d15130ad29",
+      "cases": 8,
+      "checkedValues": 283,
+      "flashBytes": 14385,
+      "staticRamBytes": 1632,
+      "execution": {
+        "executedInstructions": 58918,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2519,
+          "write4": 7601,
+          "read4": 8171,
+          "write2": 1223,
+          "read2": 3556,
+          "read1": 2664
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 916
+      }
+    },
+    {
+      "target": "STM32F767ZI",
+      "batch": 9,
+      "profile": "debug",
+      "imageSha256": "a047a607876270854978279edcacde65eef8edc749391fe67ad11a904f2ce64c",
+      "sourceSha256": "9b18a7776a7069dc413946c114572e08a973eedfd925dc8cdc18486c7d8b7a3c",
+      "expectedSha256": "c3ea543c94d9eb8d8ba344e147c7f8d3ac240b3a87086e14b1e5c215ed6b6950",
+      "caseDataSha256": "a808ebcd554f21cb908ee4333e02e991aa74aed0c4356ab5f904040dd5372e94",
+      "cases": 8,
+      "checkedValues": 318,
+      "flashBytes": 18817,
+      "staticRamBytes": 1796,
+      "execution": {
+        "executedInstructions": 107718,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 3005,
+          "write4": 14824,
+          "read4": 17007,
+          "write2": 2795,
+          "read2": 8460,
+          "read1": 4394
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 992
+      }
+    },
+    {
+      "target": "STM32F767ZI",
+      "batch": 9,
+      "profile": "release",
+      "imageSha256": "57068bd4995e62363e459e37a9764b437729463238b033a7c752da493bae74ed",
+      "sourceSha256": "9b18a7776a7069dc413946c114572e08a973eedfd925dc8cdc18486c7d8b7a3c",
+      "expectedSha256": "c3ea543c94d9eb8d8ba344e147c7f8d3ac240b3a87086e14b1e5c215ed6b6950",
+      "caseDataSha256": "a808ebcd554f21cb908ee4333e02e991aa74aed0c4356ab5f904040dd5372e94",
+      "cases": 8,
+      "checkedValues": 318,
+      "flashBytes": 14385,
+      "staticRamBytes": 1772,
+      "execution": {
+        "executedInstructions": 82582,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2942,
+          "write4": 10056,
+          "read4": 10819,
+          "write2": 1702,
+          "read2": 5906,
+          "read1": 3775
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 916
+      }
+    },
+    {
+      "target": "STM32F767ZI",
+      "batch": 10,
+      "profile": "debug",
+      "imageSha256": "f5bdfbec3e34c8497ba9aa009f77c835bf48394efdc4828a6e96bc131820a0e4",
+      "sourceSha256": "7c1d6d89c75581b403fd5e09e9dad7f03e46da8bbf22a4fe6f43b661c10aa85a",
+      "expectedSha256": "859e5fa929600fed123372a36944ee24279319e0f9dd0feb47072493ac0e1d02",
+      "caseDataSha256": "cecdc80495454b1de62b6c59b04e39acc9126ecac3cee53877d95eddf7e1e4f6",
+      "cases": 8,
+      "checkedValues": 274,
+      "flashBytes": 18817,
+      "staticRamBytes": 1620,
+      "execution": {
+        "executedInstructions": 68498,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2449,
+          "write4": 9739,
+          "read4": 11318,
+          "write2": 1815,
+          "read2": 4632,
+          "read1": 2887
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 992
+      }
+    },
+    {
+      "target": "STM32F767ZI",
+      "batch": 10,
+      "profile": "release",
+      "imageSha256": "1130d3cd2648c643c89463d8a71ffba7b0fda4aab127560c1cb089586431b6cd",
+      "sourceSha256": "7c1d6d89c75581b403fd5e09e9dad7f03e46da8bbf22a4fe6f43b661c10aa85a",
+      "expectedSha256": "859e5fa929600fed123372a36944ee24279319e0f9dd0feb47072493ac0e1d02",
+      "caseDataSha256": "cecdc80495454b1de62b6c59b04e39acc9126ecac3cee53877d95eddf7e1e4f6",
+      "cases": 8,
+      "checkedValues": 274,
+      "flashBytes": 14385,
+      "staticRamBytes": 1596,
+      "execution": {
+        "executedInstructions": 51941,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2386,
+          "write4": 6760,
+          "read4": 7279,
+          "write2": 1046,
+          "read2": 2910,
+          "read1": 2338
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 916
+      }
+    },
+    {
+      "target": "STM32F767ZI",
+      "batch": 11,
+      "profile": "debug",
+      "imageSha256": "869dbe1cbb7e9e635ea79b4a3e223c8123318cc18eed24620073c533dada8677",
+      "sourceSha256": "ca36cfbc4502b2fc507bd275b1cdbb41429ca206c59e9d9da616b0ae36253cf1",
+      "expectedSha256": "c0b72d04c01232dbbecf5d74594251469242817a397b576d9c0ffc4923a70218",
+      "caseDataSha256": "879a6a4c828ab70e420cc03cf6c2b7ee389a3922aa3ae71004765e0e6b5e85ed",
+      "cases": 8,
+      "checkedValues": 302,
+      "flashBytes": 18817,
+      "staticRamBytes": 1732,
+      "execution": {
+        "executedInstructions": 101514,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2856,
+          "write4": 14528,
+          "read4": 16531,
+          "write2": 2495,
+          "read2": 7428,
+          "read1": 4395
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 992
+      }
+    },
+    {
+      "target": "STM32F767ZI",
+      "batch": 11,
+      "profile": "release",
+      "imageSha256": "51d964bf9818b54048e0552c8f3aca203a4060fde6d4c010bc7bb51900d03d6e",
+      "sourceSha256": "ca36cfbc4502b2fc507bd275b1cdbb41429ca206c59e9d9da616b0ae36253cf1",
+      "expectedSha256": "c0b72d04c01232dbbecf5d74594251469242817a397b576d9c0ffc4923a70218",
+      "caseDataSha256": "879a6a4c828ab70e420cc03cf6c2b7ee389a3922aa3ae71004765e0e6b5e85ed",
+      "cases": 8,
+      "checkedValues": 302,
+      "flashBytes": 14385,
+      "staticRamBytes": 1708,
+      "execution": {
+        "executedInstructions": 78358,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2793,
+          "write4": 10185,
+          "read4": 10992,
+          "write2": 1553,
+          "read2": 5232,
+          "read1": 3745
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 916
+      }
+    },
+    {
+      "target": "STM32F767ZI",
+      "batch": 12,
+      "profile": "debug",
+      "imageSha256": "ea427c9f7925aa77cd68abbeb30f7e2749d92b7981563c5b691ff677f5f0eb7f",
+      "sourceSha256": "2e2023660fc98bafeb0dfc62f60e594a26c413314eeb622ea4007af1db868455",
+      "expectedSha256": "c7f7902ff32aa41ca2601c0965f1a1068d7a60479ce4c5b2e477f1bb511cdb76",
+      "caseDataSha256": "adcc8b0efea65a98b2fbb257674c7efe640ff78a150d240b048ea5542bc93cfa",
+      "cases": 8,
+      "checkedValues": 439,
+      "flashBytes": 18817,
+      "staticRamBytes": 2280,
+      "execution": {
+        "executedInstructions": 135396,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 3910,
+          "write4": 18208,
+          "read4": 20947,
+          "write2": 3582,
+          "read2": 11068,
+          "read1": 5365
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 992
+      }
+    },
+    {
+      "target": "STM32F767ZI",
+      "batch": 12,
+      "profile": "release",
+      "imageSha256": "7e0f229bddf71156798cc57fd8c4ec7974c54bdd0cf07e06ff97d30166416ad4",
+      "sourceSha256": "2e2023660fc98bafeb0dfc62f60e594a26c413314eeb622ea4007af1db868455",
+      "expectedSha256": "c7f7902ff32aa41ca2601c0965f1a1068d7a60479ce4c5b2e477f1bb511cdb76",
+      "caseDataSha256": "adcc8b0efea65a98b2fbb257674c7efe640ff78a150d240b048ea5542bc93cfa",
+      "cases": 8,
+      "checkedValues": 439,
+      "flashBytes": 14385,
+      "staticRamBytes": 2256,
+      "execution": {
+        "executedInstructions": 102879,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 3802,
+          "write4": 11891,
+          "read4": 12643,
+          "write2": 2147,
+          "read2": 7614,
+          "read1": 4599
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 916
+      }
+    },
+    {
+      "target": "STM32F767ZI",
+      "batch": 13,
+      "profile": "debug",
+      "imageSha256": "3e6b1cf94b30d8b465e57f09c8a4f8a80fca0060a63d6273e19c78b119257c61",
+      "sourceSha256": "3791fc1073168b11968f353296ee9499dc5ef9c72dbf9696e3b9b566be552e9d",
+      "expectedSha256": "859e5fa929600fed123372a36944ee24279319e0f9dd0feb47072493ac0e1d02",
+      "caseDataSha256": "299ead8a252648ed17d8bf3899bd8a782d4563df07081e37d3e3508effe1d683",
+      "cases": 8,
+      "checkedValues": 274,
+      "flashBytes": 18817,
+      "staticRamBytes": 1620,
+      "execution": {
+        "executedInstructions": 68679,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2458,
+          "write4": 9777,
+          "read4": 11365,
+          "write2": 1824,
+          "read2": 4644,
+          "read1": 2891
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 992
+      }
+    },
+    {
+      "target": "STM32F767ZI",
+      "batch": 13,
+      "profile": "release",
+      "imageSha256": "ad3921994f3890d9028efce681d97e452fc61e2e20fedc3d880e824ef1331edb",
+      "sourceSha256": "3791fc1073168b11968f353296ee9499dc5ef9c72dbf9696e3b9b566be552e9d",
+      "expectedSha256": "859e5fa929600fed123372a36944ee24279319e0f9dd0feb47072493ac0e1d02",
+      "caseDataSha256": "299ead8a252648ed17d8bf3899bd8a782d4563df07081e37d3e3508effe1d683",
+      "cases": 8,
+      "checkedValues": 274,
+      "flashBytes": 14385,
+      "staticRamBytes": 1596,
+      "execution": {
+        "executedInstructions": 52070,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2391,
+          "write4": 6792,
+          "read4": 7314,
+          "write2": 1053,
+          "read2": 2914,
+          "read1": 2340
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 916
+      }
+    },
+    {
+      "target": "STM32F767ZI",
+      "batch": 14,
+      "profile": "debug",
+      "imageSha256": "ea6bf523d41ac41dc74250abd84974b23c4cd29dd8b8a098069549bf09d92b57",
+      "sourceSha256": "99dd115febc83a4f31cdbdeb73c295293a27efbb60a4dcc0e466cca121fcd751",
+      "expectedSha256": "f8cd85b6a71412fe820ade545bc9ab81baac06819b99e01d5b2c4132888ea236",
+      "caseDataSha256": "51d93c69e36bfd979da867fe96e1f1b745175dee7517af89b93ae93caf616ca8",
+      "cases": 8,
+      "checkedValues": 628,
+      "flashBytes": 18817,
+      "staticRamBytes": 3036,
+      "execution": {
+        "executedInstructions": 238497,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 5723,
+          "write4": 31249,
+          "read4": 35610,
+          "write2": 6436,
+          "read2": 21866,
+          "read1": 8906
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 992
+      }
+    },
+    {
+      "target": "STM32F767ZI",
+      "batch": 14,
+      "profile": "release",
+      "imageSha256": "9f61920219c1368a32d7b6b07eeb6960fb6eb2d66412f859471a73a75f0ae245",
+      "sourceSha256": "99dd115febc83a4f31cdbdeb73c295293a27efbb60a4dcc0e466cca121fcd751",
+      "expectedSha256": "f8cd85b6a71412fe820ade545bc9ab81baac06819b99e01d5b2c4132888ea236",
+      "caseDataSha256": "51d93c69e36bfd979da867fe96e1f1b745175dee7517af89b93ae93caf616ca8",
+      "cases": 8,
+      "checkedValues": 628,
+      "flashBytes": 14385,
+      "staticRamBytes": 3012,
+      "execution": {
+        "executedInstructions": 183058,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 5639,
+          "write4": 19902,
+          "read4": 21008,
+          "write2": 3901,
+          "read2": 16093,
+          "read1": 8082
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 916
+      }
+    },
+    {
+      "target": "STM32H743VI",
+      "batch": 0,
+      "profile": "debug",
+      "imageSha256": "2c26eb4addcd3ba754872ff60fb813e4d55239f6706ea5ff4e103e518bc2a20c",
+      "sourceSha256": "f4e71802a152de1a207c766526aa291fdef1631b7c297130e105d5fcd92f1518",
+      "expectedSha256": "b3c7006bb07e522f7f699efc0beeb3d03dafda00c1f35eb97cbbd950d05da8f4",
+      "caseDataSha256": "7b667b5ad989ca690f404b896b326f72082c83274638fb44da7b23a5a7104299",
+      "cases": 8,
+      "checkedValues": 301,
+      "flashBytes": 18977,
+      "staticRamBytes": 1728,
+      "execution": {
+        "executedInstructions": 93608,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2836,
+          "write4": 13033,
+          "read4": 14894,
+          "write2": 2385,
+          "read2": 6779,
+          "read1": 4057
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 992
+      }
+    },
+    {
+      "target": "STM32H743VI",
+      "batch": 0,
+      "profile": "release",
+      "imageSha256": "bef15395c82aa766e898761719edf0530890e2e5d89b16e09259c843f68beddc",
+      "sourceSha256": "f4e71802a152de1a207c766526aa291fdef1631b7c297130e105d5fcd92f1518",
+      "expectedSha256": "b3c7006bb07e522f7f699efc0beeb3d03dafda00c1f35eb97cbbd950d05da8f4",
+      "caseDataSha256": "7b667b5ad989ca690f404b896b326f72082c83274638fb44da7b23a5a7104299",
+      "cases": 8,
+      "checkedValues": 301,
+      "flashBytes": 14545,
+      "staticRamBytes": 1704,
+      "execution": {
+        "executedInstructions": 71862,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2773,
+          "write4": 8959,
+          "read4": 9607,
+          "write2": 1523,
+          "read2": 4800,
+          "read1": 3370
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 916
+      }
+    },
+    {
+      "target": "STM32H743VI",
+      "batch": 1,
+      "profile": "debug",
+      "imageSha256": "4678102debe1c5585c201e8fae282b1abdd28999831a27e04796ba7419903cc7",
+      "sourceSha256": "079aaf9df0644fa805d39a061691293124c387b480a8dd26c893e002900ba342",
+      "expectedSha256": "3e6fa0e562533cec675ab348d94e5ef7b95c7c9ce2139f495f892c403317fee4",
+      "caseDataSha256": "6dcaa45d11cb55a137e47faeb0aee30c05638521071dc11596f14d35f59ba2b6",
+      "cases": 8,
+      "checkedValues": 283,
+      "flashBytes": 18977,
+      "staticRamBytes": 1656,
+      "execution": {
+        "executedInstructions": 76998,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2578,
+          "write4": 10837,
+          "read4": 12510,
+          "write2": 2005,
+          "read2": 5349,
+          "read1": 3303
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 992
+      }
+    },
+    {
+      "target": "STM32H743VI",
+      "batch": 1,
+      "profile": "release",
+      "imageSha256": "1e1e1df242f120886af09562378825dfc645a7331b788a4492c8d5dd802d31b6",
+      "sourceSha256": "079aaf9df0644fa805d39a061691293124c387b480a8dd26c893e002900ba342",
+      "expectedSha256": "3e6fa0e562533cec675ab348d94e5ef7b95c7c9ce2139f495f892c403317fee4",
+      "caseDataSha256": "6dcaa45d11cb55a137e47faeb0aee30c05638521071dc11596f14d35f59ba2b6",
+      "cases": 8,
+      "checkedValues": 283,
+      "flashBytes": 14545,
+      "staticRamBytes": 1632,
+      "execution": {
+        "executedInstructions": 58606,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2515,
+          "write4": 7493,
+          "read4": 8055,
+          "write2": 1205,
+          "read2": 3540,
+          "read1": 2682
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 916
+      }
+    },
+    {
+      "target": "STM32H743VI",
+      "batch": 2,
+      "profile": "debug",
+      "imageSha256": "b5041ccc1ef9a88429ee0c88fcb7f4444b321a2fec031099899d422d7f733989",
+      "sourceSha256": "a0442fa978733c11d9b24ae414347a96bba7c57c56902c49068fc7d0e511d094",
+      "expectedSha256": "b5d7f9456a69282782a5af580513e859b19e1d0c409f3bf812e00060bf595401",
+      "caseDataSha256": "aba6ad26e1d60dc44b0273a0aaf01fb2cac62a35f82088fa3c8896985acc6852",
+      "cases": 8,
+      "checkedValues": 386,
+      "flashBytes": 18977,
+      "staticRamBytes": 2068,
+      "execution": {
+        "executedInstructions": 104605,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 3345,
+          "write4": 14181,
+          "read4": 16440,
+          "write2": 2799,
+          "read2": 8106,
+          "read1": 4209
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 992
+      }
+    },
+    {
+      "target": "STM32H743VI",
+      "batch": 2,
+      "profile": "release",
+      "imageSha256": "532de3c9107332443b374867b5f413b99021ad939f01a8b01b4dde577e8b9a06",
+      "sourceSha256": "a0442fa978733c11d9b24ae414347a96bba7c57c56902c49068fc7d0e511d094",
+      "expectedSha256": "b5d7f9456a69282782a5af580513e859b19e1d0c409f3bf812e00060bf595401",
+      "caseDataSha256": "aba6ad26e1d60dc44b0273a0aaf01fb2cac62a35f82088fa3c8896985acc6852",
+      "cases": 8,
+      "checkedValues": 386,
+      "flashBytes": 14545,
+      "staticRamBytes": 2044,
+      "execution": {
+        "executedInstructions": 78993,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 3268,
+          "write4": 9318,
+          "read4": 9922,
+          "write2": 1618,
+          "read2": 5380,
+          "read1": 3521
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 916
+      }
+    },
+    {
+      "target": "STM32H743VI",
+      "batch": 3,
+      "profile": "debug",
+      "imageSha256": "6f870c7f965152084d991486885d91b6b3599e2d906153b29bafb8ba672f62ed",
+      "sourceSha256": "64588e6d5544770c80caee1790f0a556b7c8a0a64184243e6c6619c2c3a32815",
+      "expectedSha256": "af7cece61927f0f7c03466619401f1c05f3eaad0b1c2328f10f4d27430d6071f",
+      "caseDataSha256": "31c6ffd094b9549e6cf941c0cee0ee1ae51b98f1d90c009e16420bf9719a57ad",
+      "cases": 8,
+      "checkedValues": 327,
+      "flashBytes": 18977,
+      "staticRamBytes": 1832,
+      "execution": {
+        "executedInstructions": 99920,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 3023,
+          "write4": 13804,
+          "read4": 15872,
+          "write2": 2607,
+          "read2": 7601,
+          "read1": 4162
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 992
+      }
+    },
+    {
+      "target": "STM32H743VI",
+      "batch": 3,
+      "profile": "release",
+      "imageSha256": "1f4edc1291a7d87b0ea914485a3007d386d25c8a7c70aef5b9451ecd898bc770",
+      "sourceSha256": "64588e6d5544770c80caee1790f0a556b7c8a0a64184243e6c6619c2c3a32815",
+      "expectedSha256": "af7cece61927f0f7c03466619401f1c05f3eaad0b1c2328f10f4d27430d6071f",
+      "caseDataSha256": "31c6ffd094b9549e6cf941c0cee0ee1ae51b98f1d90c009e16420bf9719a57ad",
+      "cases": 8,
+      "checkedValues": 327,
+      "flashBytes": 14545,
+      "staticRamBytes": 1808,
+      "execution": {
+        "executedInstructions": 76067,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2925,
+          "write4": 9365,
+          "read4": 10035,
+          "write2": 1582,
+          "read2": 5148,
+          "read1": 3418
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 916
+      }
+    },
+    {
+      "target": "STM32H743VI",
+      "batch": 4,
+      "profile": "debug",
+      "imageSha256": "525cc3e6e17ddbddfde42658d2c118738358d93f22315cb92561ef0150f0f6b0",
+      "sourceSha256": "abc27b597edb6e1bc40ec15891be67d5a9829931581aebaa1f2ddf9a0e684bc3",
+      "expectedSha256": "54100437ca3f2a0d91673f2840e4bab4f46d3b7147468bb94e2a6ef9e1f1941d",
+      "caseDataSha256": "c3c9ecca066c22017f7ed9738a5f6ad091cd3687213e37207d02ea96898b41ff",
+      "cases": 8,
+      "checkedValues": 296,
+      "flashBytes": 18977,
+      "staticRamBytes": 1708,
+      "execution": {
+        "executedInstructions": 88228,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2727,
+          "write4": 12282,
+          "read4": 14163,
+          "write2": 2305,
+          "read2": 6543,
+          "read1": 3669
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 992
+      }
+    },
+    {
+      "target": "STM32H743VI",
+      "batch": 4,
+      "profile": "release",
+      "imageSha256": "73a98ba18ec16e54c23d730e914e4d8730ef24204ad294a384b72d070ff96734",
+      "sourceSha256": "abc27b597edb6e1bc40ec15891be67d5a9829931581aebaa1f2ddf9a0e684bc3",
+      "expectedSha256": "54100437ca3f2a0d91673f2840e4bab4f46d3b7147468bb94e2a6ef9e1f1941d",
+      "caseDataSha256": "c3c9ecca066c22017f7ed9738a5f6ad091cd3687213e37207d02ea96898b41ff",
+      "cases": 8,
+      "checkedValues": 296,
+      "flashBytes": 14545,
+      "staticRamBytes": 1684,
+      "execution": {
+        "executedInstructions": 67270,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2664,
+          "write4": 8408,
+          "read4": 9049,
+          "write2": 1374,
+          "read2": 4408,
+          "read1": 3057
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 916
+      }
+    },
+    {
+      "target": "STM32H743VI",
+      "batch": 5,
+      "profile": "debug",
+      "imageSha256": "807ab4a20e458e9de0b51cbf1416d0a0715ea132d0b2f43102f619b93e9df9c1",
+      "sourceSha256": "d3ec4dbae2e4a1402a1a95ec59a7e2dfebe1da5c49c1c7f5122fe76a2d98563d",
+      "expectedSha256": "91f5ee03008bb908dd1845f4c48dc53c1ce71d92f331697a284e3f591bf1e4ee",
+      "caseDataSha256": "17bf0ef9e7d921949dee4c6ebed07091b0e95291ff387dd4cb026cd441c8a768",
+      "cases": 8,
+      "checkedValues": 332,
+      "flashBytes": 18977,
+      "staticRamBytes": 1852,
+      "execution": {
+        "executedInstructions": 121308,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 3243,
+          "write4": 16673,
+          "read4": 18930,
+          "write2": 3065,
+          "read2": 9413,
+          "read1": 5127
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 992
+      }
+    },
+    {
+      "target": "STM32H743VI",
+      "batch": 5,
+      "profile": "release",
+      "imageSha256": "99639fa0017b186c30f012ac7abdb663a2e7c42fb24b31e5ca773962fa1b4813",
+      "sourceSha256": "d3ec4dbae2e4a1402a1a95ec59a7e2dfebe1da5c49c1c7f5122fe76a2d98563d",
+      "expectedSha256": "91f5ee03008bb908dd1845f4c48dc53c1ce71d92f331697a284e3f591bf1e4ee",
+      "caseDataSha256": "17bf0ef9e7d921949dee4c6ebed07091b0e95291ff387dd4cb026cd441c8a768",
+      "cases": 8,
+      "checkedValues": 332,
+      "flashBytes": 14545,
+      "staticRamBytes": 1828,
+      "execution": {
+        "executedInstructions": 93719,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 3180,
+          "write4": 11340,
+          "read4": 12153,
+          "write2": 2010,
+          "read2": 6928,
+          "read1": 4432
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 916
+      }
+    },
+    {
+      "target": "STM32H743VI",
+      "batch": 6,
+      "profile": "debug",
+      "imageSha256": "784906438b223b724c85f00af356695358a0492f9ee70002f569523bae95e89e",
+      "sourceSha256": "a1ebee5742ef8663b87c61feeeebc7ea60e80a5c3ff9a2170deb2af6f711a22d",
+      "expectedSha256": "33fcfc0bd20881ada9979b6070683fa19b21b7963de5c4b4bd3b73441cb8126f",
+      "caseDataSha256": "95453bed4b3642fcfdf3da041a009008e45cc93f19464bf6eb6a3c1928ca4664",
+      "cases": 8,
+      "checkedValues": 302,
+      "flashBytes": 18977,
+      "staticRamBytes": 1732,
+      "execution": {
+        "executedInstructions": 101506,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2856,
+          "write4": 14528,
+          "read4": 16531,
+          "write2": 2495,
+          "read2": 7429,
+          "read1": 4395
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 992
+      }
+    },
+    {
+      "target": "STM32H743VI",
+      "batch": 6,
+      "profile": "release",
+      "imageSha256": "4ed893fe92a428d0e4db8e729f7e7941f45fe768e6a9746e2a4321eee85fbaca",
+      "sourceSha256": "a1ebee5742ef8663b87c61feeeebc7ea60e80a5c3ff9a2170deb2af6f711a22d",
+      "expectedSha256": "33fcfc0bd20881ada9979b6070683fa19b21b7963de5c4b4bd3b73441cb8126f",
+      "caseDataSha256": "95453bed4b3642fcfdf3da041a009008e45cc93f19464bf6eb6a3c1928ca4664",
+      "cases": 8,
+      "checkedValues": 302,
+      "flashBytes": 14545,
+      "staticRamBytes": 1708,
+      "execution": {
+        "executedInstructions": 78324,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2793,
+          "write4": 10185,
+          "read4": 10992,
+          "write2": 1553,
+          "read2": 5232,
+          "read1": 3745
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 916
+      }
+    },
+    {
+      "target": "STM32H743VI",
+      "batch": 7,
+      "profile": "debug",
+      "imageSha256": "3ede021c8476eab5e8340e72515e08d12d383d95c0ab0597686582230bbdbcbf",
+      "sourceSha256": "5836b35401f62f3200eee556ca05bc4955832bfffcdde3e6ca058765945a8d50",
+      "expectedSha256": "bf1f929991c9043c4e1e2e236c1dc03ba5160a87d2e8f09246abf76138ce1423",
+      "caseDataSha256": "ed344a54f85520359edc52fb65c9f50cdcc34d9c1414611afa5bd41ff30e4167",
+      "cases": 8,
+      "checkedValues": 430,
+      "flashBytes": 18977,
+      "staticRamBytes": 2244,
+      "execution": {
+        "executedInstructions": 126696,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 3768,
+          "write4": 17018,
+          "read4": 19655,
+          "write2": 3375,
+          "read2": 10317,
+          "read1": 4988
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 992
+      }
+    },
+    {
+      "target": "STM32H743VI",
+      "batch": 7,
+      "profile": "release",
+      "imageSha256": "36bb9642430156194df9be6b7e63991058a572df09e5781d191c63749b8c4586",
+      "sourceSha256": "5836b35401f62f3200eee556ca05bc4955832bfffcdde3e6ca058765945a8d50",
+      "expectedSha256": "bf1f929991c9043c4e1e2e236c1dc03ba5160a87d2e8f09246abf76138ce1423",
+      "caseDataSha256": "ed344a54f85520359edc52fb65c9f50cdcc34d9c1414611afa5bd41ff30e4167",
+      "cases": 8,
+      "checkedValues": 430,
+      "flashBytes": 14545,
+      "staticRamBytes": 2220,
+      "execution": {
+        "executedInstructions": 95942,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 3674,
+          "write4": 11082,
+          "read4": 11786,
+          "write2": 1977,
+          "read2": 6972,
+          "read1": 4275
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 916
+      }
+    },
+    {
+      "target": "STM32H743VI",
+      "batch": 8,
+      "profile": "debug",
+      "imageSha256": "6d34787abca9029197608ab3b100e5ce9e6745a83e4f07566102f806c1627422",
+      "sourceSha256": "976d81473f4f1c55af7f1491f836df0a80f0d7a6cc7abb031581d69f9b874c5c",
+      "expectedSha256": "95724945453e3a2649281d3dd65b1ea820971ef3ca0f8226f23f69ef3ceba469",
+      "caseDataSha256": "8cf356a554188d502759580fe653430ddb36449f8fd95f111e9119d15130ad29",
+      "cases": 8,
+      "checkedValues": 283,
+      "flashBytes": 18977,
+      "staticRamBytes": 1656,
+      "execution": {
+        "executedInstructions": 77389,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2600,
+          "write4": 10967,
+          "read4": 12657,
+          "write2": 2031,
+          "read2": 5397,
+          "read1": 3268
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 992
+      }
+    },
+    {
+      "target": "STM32H743VI",
+      "batch": 8,
+      "profile": "release",
+      "imageSha256": "dc368513e931cb70ca4ba2b02de712d149b4e7d8d8e604914708695e49490688",
+      "sourceSha256": "976d81473f4f1c55af7f1491f836df0a80f0d7a6cc7abb031581d69f9b874c5c",
+      "expectedSha256": "95724945453e3a2649281d3dd65b1ea820971ef3ca0f8226f23f69ef3ceba469",
+      "caseDataSha256": "8cf356a554188d502759580fe653430ddb36449f8fd95f111e9119d15130ad29",
+      "cases": 8,
+      "checkedValues": 283,
+      "flashBytes": 14545,
+      "staticRamBytes": 1632,
+      "execution": {
+        "executedInstructions": 58918,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2519,
+          "write4": 7601,
+          "read4": 8171,
+          "write2": 1223,
+          "read2": 3556,
+          "read1": 2664
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 916
+      }
+    },
+    {
+      "target": "STM32H743VI",
+      "batch": 9,
+      "profile": "debug",
+      "imageSha256": "d508dc3a374313f84395c182c215f0461dc0aa1de7f1749e49b4148a41e2031c",
+      "sourceSha256": "9b18a7776a7069dc413946c114572e08a973eedfd925dc8cdc18486c7d8b7a3c",
+      "expectedSha256": "c3ea543c94d9eb8d8ba344e147c7f8d3ac240b3a87086e14b1e5c215ed6b6950",
+      "caseDataSha256": "a808ebcd554f21cb908ee4333e02e991aa74aed0c4356ab5f904040dd5372e94",
+      "cases": 8,
+      "checkedValues": 318,
+      "flashBytes": 18977,
+      "staticRamBytes": 1796,
+      "execution": {
+        "executedInstructions": 107718,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 3005,
+          "write4": 14824,
+          "read4": 17007,
+          "write2": 2795,
+          "read2": 8460,
+          "read1": 4394
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 992
+      }
+    },
+    {
+      "target": "STM32H743VI",
+      "batch": 9,
+      "profile": "release",
+      "imageSha256": "357d71305d0158a0d9bf4ece58541c03b662d0dfcc82775b0201411cae5cda79",
+      "sourceSha256": "9b18a7776a7069dc413946c114572e08a973eedfd925dc8cdc18486c7d8b7a3c",
+      "expectedSha256": "c3ea543c94d9eb8d8ba344e147c7f8d3ac240b3a87086e14b1e5c215ed6b6950",
+      "caseDataSha256": "a808ebcd554f21cb908ee4333e02e991aa74aed0c4356ab5f904040dd5372e94",
+      "cases": 8,
+      "checkedValues": 318,
+      "flashBytes": 14545,
+      "staticRamBytes": 1772,
+      "execution": {
+        "executedInstructions": 82582,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2942,
+          "write4": 10056,
+          "read4": 10819,
+          "write2": 1702,
+          "read2": 5906,
+          "read1": 3775
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 916
+      }
+    },
+    {
+      "target": "STM32H743VI",
+      "batch": 10,
+      "profile": "debug",
+      "imageSha256": "614f259385e6029854fe957eb19a7036d29af4b626c3b5e14cc34ffefc297380",
+      "sourceSha256": "7c1d6d89c75581b403fd5e09e9dad7f03e46da8bbf22a4fe6f43b661c10aa85a",
+      "expectedSha256": "859e5fa929600fed123372a36944ee24279319e0f9dd0feb47072493ac0e1d02",
+      "caseDataSha256": "cecdc80495454b1de62b6c59b04e39acc9126ecac3cee53877d95eddf7e1e4f6",
+      "cases": 8,
+      "checkedValues": 274,
+      "flashBytes": 18977,
+      "staticRamBytes": 1620,
+      "execution": {
+        "executedInstructions": 68498,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2449,
+          "write4": 9739,
+          "read4": 11318,
+          "write2": 1815,
+          "read2": 4632,
+          "read1": 2887
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 992
+      }
+    },
+    {
+      "target": "STM32H743VI",
+      "batch": 10,
+      "profile": "release",
+      "imageSha256": "214080f882df5450083f8df5e7615ea928b6e6d53a1a8e78a2728ce5b5299599",
+      "sourceSha256": "7c1d6d89c75581b403fd5e09e9dad7f03e46da8bbf22a4fe6f43b661c10aa85a",
+      "expectedSha256": "859e5fa929600fed123372a36944ee24279319e0f9dd0feb47072493ac0e1d02",
+      "caseDataSha256": "cecdc80495454b1de62b6c59b04e39acc9126ecac3cee53877d95eddf7e1e4f6",
+      "cases": 8,
+      "checkedValues": 274,
+      "flashBytes": 14545,
+      "staticRamBytes": 1596,
+      "execution": {
+        "executedInstructions": 51941,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2386,
+          "write4": 6760,
+          "read4": 7279,
+          "write2": 1046,
+          "read2": 2910,
+          "read1": 2338
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 916
+      }
+    },
+    {
+      "target": "STM32H743VI",
+      "batch": 11,
+      "profile": "debug",
+      "imageSha256": "5fcb727bcc9743e200d475292e0de1115f0dabd132650fc995ca069fa66e7a2b",
+      "sourceSha256": "ca36cfbc4502b2fc507bd275b1cdbb41429ca206c59e9d9da616b0ae36253cf1",
+      "expectedSha256": "c0b72d04c01232dbbecf5d74594251469242817a397b576d9c0ffc4923a70218",
+      "caseDataSha256": "879a6a4c828ab70e420cc03cf6c2b7ee389a3922aa3ae71004765e0e6b5e85ed",
+      "cases": 8,
+      "checkedValues": 302,
+      "flashBytes": 18977,
+      "staticRamBytes": 1732,
+      "execution": {
+        "executedInstructions": 101514,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2856,
+          "write4": 14528,
+          "read4": 16531,
+          "write2": 2495,
+          "read2": 7428,
+          "read1": 4395
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 992
+      }
+    },
+    {
+      "target": "STM32H743VI",
+      "batch": 11,
+      "profile": "release",
+      "imageSha256": "ffcba120e061ba1cbdb757c9ccd8f22a1814439dc1fda73c3066eda2990fdca2",
+      "sourceSha256": "ca36cfbc4502b2fc507bd275b1cdbb41429ca206c59e9d9da616b0ae36253cf1",
+      "expectedSha256": "c0b72d04c01232dbbecf5d74594251469242817a397b576d9c0ffc4923a70218",
+      "caseDataSha256": "879a6a4c828ab70e420cc03cf6c2b7ee389a3922aa3ae71004765e0e6b5e85ed",
+      "cases": 8,
+      "checkedValues": 302,
+      "flashBytes": 14545,
+      "staticRamBytes": 1708,
+      "execution": {
+        "executedInstructions": 78358,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2793,
+          "write4": 10185,
+          "read4": 10992,
+          "write2": 1553,
+          "read2": 5232,
+          "read1": 3745
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 916
+      }
+    },
+    {
+      "target": "STM32H743VI",
+      "batch": 12,
+      "profile": "debug",
+      "imageSha256": "6f97fff52570cb05f064c46ee4928f251cba88e156df8af17b1ca99065990cbb",
+      "sourceSha256": "2e2023660fc98bafeb0dfc62f60e594a26c413314eeb622ea4007af1db868455",
+      "expectedSha256": "c7f7902ff32aa41ca2601c0965f1a1068d7a60479ce4c5b2e477f1bb511cdb76",
+      "caseDataSha256": "adcc8b0efea65a98b2fbb257674c7efe640ff78a150d240b048ea5542bc93cfa",
+      "cases": 8,
+      "checkedValues": 439,
+      "flashBytes": 18977,
+      "staticRamBytes": 2280,
+      "execution": {
+        "executedInstructions": 135396,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 3910,
+          "write4": 18208,
+          "read4": 20947,
+          "write2": 3582,
+          "read2": 11068,
+          "read1": 5365
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 992
+      }
+    },
+    {
+      "target": "STM32H743VI",
+      "batch": 12,
+      "profile": "release",
+      "imageSha256": "01bfab90f8bfa1f2e27cdf2643c1c016abbe47b91deb83cedc211756c47e3a50",
+      "sourceSha256": "2e2023660fc98bafeb0dfc62f60e594a26c413314eeb622ea4007af1db868455",
+      "expectedSha256": "c7f7902ff32aa41ca2601c0965f1a1068d7a60479ce4c5b2e477f1bb511cdb76",
+      "caseDataSha256": "adcc8b0efea65a98b2fbb257674c7efe640ff78a150d240b048ea5542bc93cfa",
+      "cases": 8,
+      "checkedValues": 439,
+      "flashBytes": 14545,
+      "staticRamBytes": 2256,
+      "execution": {
+        "executedInstructions": 102879,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 3802,
+          "write4": 11891,
+          "read4": 12643,
+          "write2": 2147,
+          "read2": 7614,
+          "read1": 4599
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 916
+      }
+    },
+    {
+      "target": "STM32H743VI",
+      "batch": 13,
+      "profile": "debug",
+      "imageSha256": "cfc6942d77a4e4ba414bf0ec3d6c483575140fccc6ae13c2a1a3babd29415428",
+      "sourceSha256": "3791fc1073168b11968f353296ee9499dc5ef9c72dbf9696e3b9b566be552e9d",
+      "expectedSha256": "859e5fa929600fed123372a36944ee24279319e0f9dd0feb47072493ac0e1d02",
+      "caseDataSha256": "299ead8a252648ed17d8bf3899bd8a782d4563df07081e37d3e3508effe1d683",
+      "cases": 8,
+      "checkedValues": 274,
+      "flashBytes": 18977,
+      "staticRamBytes": 1620,
+      "execution": {
+        "executedInstructions": 68679,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2458,
+          "write4": 9777,
+          "read4": 11365,
+          "write2": 1824,
+          "read2": 4644,
+          "read1": 2891
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 992
+      }
+    },
+    {
+      "target": "STM32H743VI",
+      "batch": 13,
+      "profile": "release",
+      "imageSha256": "eb8468fbee2c26510676b6f1698b30882e00bdb407f6aac7df8f70441124be01",
+      "sourceSha256": "3791fc1073168b11968f353296ee9499dc5ef9c72dbf9696e3b9b566be552e9d",
+      "expectedSha256": "859e5fa929600fed123372a36944ee24279319e0f9dd0feb47072493ac0e1d02",
+      "caseDataSha256": "299ead8a252648ed17d8bf3899bd8a782d4563df07081e37d3e3508effe1d683",
+      "cases": 8,
+      "checkedValues": 274,
+      "flashBytes": 14545,
+      "staticRamBytes": 1596,
+      "execution": {
+        "executedInstructions": 52070,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 2391,
+          "write4": 6792,
+          "read4": 7314,
+          "write2": 1053,
+          "read2": 2914,
+          "read1": 2340
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 916
+      }
+    },
+    {
+      "target": "STM32H743VI",
+      "batch": 14,
+      "profile": "debug",
+      "imageSha256": "89e839e619efdffc286e8a832f54e3442328a0c2b7d7132ffef172ea76cf9689",
+      "sourceSha256": "99dd115febc83a4f31cdbdeb73c295293a27efbb60a4dcc0e466cca121fcd751",
+      "expectedSha256": "f8cd85b6a71412fe820ade545bc9ab81baac06819b99e01d5b2c4132888ea236",
+      "caseDataSha256": "51d93c69e36bfd979da867fe96e1f1b745175dee7517af89b93ae93caf616ca8",
+      "cases": 8,
+      "checkedValues": 628,
+      "flashBytes": 18977,
+      "staticRamBytes": 3036,
+      "execution": {
+        "executedInstructions": 238497,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 5723,
+          "write4": 31249,
+          "read4": 35610,
+          "write2": 6436,
+          "read2": 21866,
+          "read1": 8906
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 992
+      }
+    },
+    {
+      "target": "STM32H743VI",
+      "batch": 14,
+      "profile": "release",
+      "imageSha256": "239b91d4c3052265f15157c728c5df9d4b07fa3646bf0d801b2a8bb38f100d35",
+      "sourceSha256": "99dd115febc83a4f31cdbdeb73c295293a27efbb60a4dcc0e466cca121fcd751",
+      "expectedSha256": "f8cd85b6a71412fe820ade545bc9ab81baac06819b99e01d5b2c4132888ea236",
+      "caseDataSha256": "51d93c69e36bfd979da867fe96e1f1b745175dee7517af89b93ae93caf616ca8",
+      "cases": 8,
+      "checkedValues": 628,
+      "flashBytes": 14545,
+      "staticRamBytes": 3012,
+      "execution": {
+        "executedInstructions": 183058,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 5639,
+          "write4": 19902,
+          "read4": 21008,
+          "write2": 3901,
+          "read2": 16093,
+          "read1": 8082
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 916
+      }
+    }
+  ],
+  "summary": {
+    "images": 180,
+    "scenarios": 120,
+    "checkedValues": 62100
+  }
+}

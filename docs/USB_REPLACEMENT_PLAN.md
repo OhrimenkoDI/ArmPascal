@@ -69,7 +69,7 @@ ArmUSBDeviceState.12ARM-образов/16680 значений, физическ�
 См.[USB_SETUP.md](USB_SETUP.md). Вычислительная модель control-read/no-data EP0
 теперь проверена отдельно: [USB_EP0.md](USB_EP0.md). Проверен и ограниченный
 выбор дескрипторов из неизменённых Servo/H743 unit: [USB_DESCRIPTORS.md](USB_DESCRIPTORS.md).
-Control-write, CDC, связка компонентов и аппаратный драйвер ещё не реализованы.
+Control-write, CDC и аппаратный драйвер ещё не реализованы. Вычислительная связка стандартных запросов проверена отдельно.
 Планировщик не принимает class/interface/endpoint запросы.
 
 ## Реализация по проверяемым этапам
@@ -97,8 +97,9 @@ Control-write, CDC, связка компонентов и аппаратный 
 Полный ServoEEPROM также запускает PWM/DMA, поэтому его нельзя исполнять
 автоматически только на основании успешной сборки.
 
-Путь GET_DESCRIPTOR теперь соединён и проверен отдельно:
-[USB_DESCRIPTOR_TRANSFER.md](USB_DESCRIPTOR_TRANSFER.md). Он копирует payload
-с ограничением по wLength и проверками буфера, но не обслуживает остальные
-стандартные запросы и не выполняет передачу по USB. Следующие пункты плана —
-диспетчер/адрес/конфигурация, control-write, CDC и аппаратный слой — остаются открытыми.
+Путь GET_DESCRIPTOR соединён и проверен:
+[USB_DESCRIPTOR_TRANSFER.md](USB_DESCRIPTOR_TRANSFER.md). Собственный диспетчер
+GET_STATUS/SET_ADDRESS/GET_CONFIGURATION/SET_CONFIGURATION также проверен:
+[USB_STANDARD_CONTROL.md](USB_STANDARD_CONTROL.md). Подтверждение операции класса
+пока подаётся явно; самого класса и передачи по USB нет. Следующие пункты —
+control-write, CDC и аппаратный слой — остаются открытыми.

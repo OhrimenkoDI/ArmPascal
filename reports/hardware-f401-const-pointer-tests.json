@@ -1,8 +1,8 @@
 {
   "status": "passed on physical F401",
-  "createdUtc": "2026-12-07T22:40:06.465805+00:00",
+  "createdUtc": "2026-12-08T01:14:48.351533+00:00",
   "hardwareTested": true,
-  "softwareReportSha256": "b73968d71df573d6a4e9ca443be66dced042f1443e53938abb705fcb62b8d101",
+  "softwareReportSha256": "d326ea2b68a0fddd349d56266143f833d0b110e368967a5e428f64ab9bd2ab27",
   "sourceHashes": {
     "tests/run_const_pointers.py": "e14f491b6178ff635202aabbe090c1717e3c613d90ea375ceafe252c65e7b20e",
     "tests/test_const_pointers.py": "c5d8b06d72398295aa89d8354fe401b6860c6ab3648578fe92e03d7b2aebe888",
@@ -373,14 +373,14 @@
         "runMode": "Flash program/verify/readback; reset/run; halt and two matching result reads",
         "logs": {
           "core-registers.log": "332397737ab97900d6ef3a88f8be13ad500bfcb2f59d73ce527c3a87f7a18daf",
-          "faults-1.log": "179a11dec93d2a91a4c7014d9569f2e2e1fbd1f548ad24a7242cb46a43451808",
+          "faults-1.log": "5cb0f8109516f244f52a8135dfa60608bec224d7d6de921147ad98d21e02fb96",
           "faults-2.log": "e5aee8e49436d5401b03a0452f2edf586e917b6cb3d41f1789db29a384b823e6",
           "identity.log": "8acee652d49db927fa19b1f5ecb484f7d24e121277642f73575dc5c9fda1161e",
-          "program-readback-1.log": "b3b50b631020be700301cb99a1ccbb42d47df550798271497314053ff0cf21b2",
+          "program-readback-1.log": "7a1ab48541a226f4a318269a6106d5691b9f69395828a3be4c6b9de3056bbc63",
           "program-readback-2.log": "380b27db3d7120e6b270c937a5733cd75082630ac57bbb0026e86742928aeca8",
-          "program.log": "0dcc0173fc4930e1cdd403078f57133a455d2803eff24daaab39a73a144e081a",
-          "results-1.log": "fd5e4af0e1709ebacab3295d93a485ad6aadda35b417becf358833668faf18b8",
-          "results-2.log": "1b940a82530b5ac6c8e03c453283178954e295ea3f6ffe49bc7f04a8038ae41b",
+          "program.log": "56ce86b9629fa6c611db5ac1bc761f22a9c0d622701f36775442283f7c970f4d",
+          "results-1.log": "171ec2dbdb551e5f87666dba3db1795d80c6f77cf939cdff544b8f103367856c",
+          "results-2.log": "263addd2b98f1a7492179daee5bd3dd764b9248719983793bcddecca2dce5265",
           "start.log": "ae981e158b4d6fdec9fceb5893bdcdc6bfef6300b350b8092623f222a12c35b8"
         }
       },
@@ -1002,12 +1002,12 @@
         "logs": {
           "core-registers.log": "e5f19610817a8c623590483acc5deca4529ab7099d2d56abf7356414567ab8ab",
           "faults-1.log": "6348fe22dceb60798cabe527450a6c9929692b6f6f67494193b243dd63d47f97",
-          "faults-2.log": "b28442c272703e18e62f51a796483516255b99fdb443b9fc1d9212ea4622d10b",
+          "faults-2.log": "caea832c154dbcc6eb2bbb5baf56628016ff28eea773a97500bccfcd8b7dea14",
           "identity.log": "8acee652d49db927fa19b1f5ecb484f7d24e121277642f73575dc5c9fda1161e",
-          "program-readback-1.log": "6dec03727926e4e889d3de3a36c08890dcde38df5ed91c46675e378df413a499",
-          "program-readback-2.log": "721d510f66b488fda1391c59bdd91105432d5e229c9d16c83592127d47264f66",
-          "program.log": "14f71e125737025ae6210c6bfd5711068c226082e9390bf2073a8bb9ce0e674f",
-          "results-1.log": "02126dadc64cd5411fafd3fa84909d883205bc1e15192a89ff51cc009a85f3ea",
+          "program-readback-1.log": "f3b3bae34166dd46222b66f279e7337b0179b85e09ddd5d4fbdd0eece03d9cc6",
+          "program-readback-2.log": "157f6d8b4f046335aa6eb77e786fde37aceb7609ac21426f228978307a507034",
+          "program.log": "e5200fb6d665f7e1d7188db3ce3aa49c1770f1bd8b650264277c20af06004b35",
+          "results-1.log": "5623bc4907ffc601dad41d85dfd8c394c6380185b5c8f7fceadf6917835fe861",
           "results-2.log": "209aa4a3c000d61d037e46f4ea7da8bb674a08b4d0131168b36641cbc36adac9",
           "start.log": "d0bb8eff93d717cf83c6e50ba9c9afe1677642de7ece37961723f74aee31d010"
         }
@@ -1629,14 +1629,14 @@
         "runMode": "Flash program/verify/readback; reset/run; halt and two matching result reads",
         "logs": {
           "core-registers.log": "332397737ab97900d6ef3a88f8be13ad500bfcb2f59d73ce527c3a87f7a18daf",
-          "faults-1.log": "9cde1aafc0ab5ed17dea9adba103345da27fb46639e85d69dc5feabc1429e6a7",
+          "faults-1.log": "5e36006a1feaa728e055ebdd8d828ca33141f96bece122fcc8d627032faf54cc",
           "faults-2.log": "d98a418e57b33bff3c818dd899bbb1e2b7e404fe7faeafa4f46c216f1ea269ef",
           "identity.log": "8acee652d49db927fa19b1f5ecb484f7d24e121277642f73575dc5c9fda1161e",
-          "program-readback-1.log": "d5f6d1ecf3290f961d800b532eed7d69679942e316ed29a7eeaf7a79c667c158",
-          "program-readback-2.log": "256a3c14aea35203a0930688cc4a67944eff84e0656c878e41e08dccabca2028",
-          "program.log": "920ce5202ab3da973f5b1bcdbadfb69143dff23a5a86b462db1c205ef90f42ef",
-          "results-1.log": "0453e7c8a60659642b959403085ff91efe465d6bb48ff4b49916b0c880778886",
-          "results-2.log": "5d6359a88ee10627c5f88ac1691267f172bba5945bfb57905b344bb123d8af75",
+          "program-readback-1.log": "40b78502772d0cc90c7c4f81425eb10fcfadb28de000456aa884992ecbb9bb41",
+          "program-readback-2.log": "6bd0dad4159b783cea497e36556145c02b573f7b9db587848f257ef4bfdddae9",
+          "program.log": "9ed7d1d486d8f40725860322597917cffa27300377f2a8c85cbb1c41906fd6a4",
+          "results-1.log": "230766e0e0211e9af3b7577fc9beb83cc7b76a200da497be2e84a3c1f7f9d602",
+          "results-2.log": "17108932593b4d94166cc6518c6ab1bf300672bd278dd8d6765579dea68b9d35",
           "start.log": "c3804beb4fb346c0a9ed78375ae51add2e616923b9e0a95fda2e9f46a38c0a27"
         }
       },
@@ -2260,11 +2260,11 @@
           "faults-1.log": "f2df24d3640881a67dab3019f65d5cb1a14497434e8def862a370de1690aaea3",
           "faults-2.log": "2c0e4f531a67f33063e76399a30316a090bffdcf94a16da4b604bd341e9c5809",
           "identity.log": "8acee652d49db927fa19b1f5ecb484f7d24e121277642f73575dc5c9fda1161e",
-          "program-readback-1.log": "4c93dfef73111458632514e7205d4db9084ab32769ef128c9b572fc03e614aa8",
-          "program-readback-2.log": "c4804b25c406e276c78034cacd3e53382f693d82d872b96d3987648573c18305",
-          "program.log": "ff0df537ed94ed9769be2d06e26edfdab3b79a5bb492ea82a0add8474e9ede39",
-          "results-1.log": "aec9610088cca0b47cde9933ef5c8bea68df8b8353b9b69bf27d8972d377e1f3",
-          "results-2.log": "1bc0095589d7671528f61672017c5f646b3a1ffa050e9dc6ecdd311c5a12bcb1",
+          "program-readback-1.log": "be730593e4a34392d180c83ac2323ee6806007d8a0c0c4cdc461c677d0ca693c",
+          "program-readback-2.log": "5685f70c4a9411b5c7096f5a13fdc46deef3751431450be6d84e54205c12f380",
+          "program.log": "0865c5c0ab485ad255d926e9f3abd4c32b20ea01748288883a7597de0b16486d",
+          "results-1.log": "8214ce6dd2834ee6a839a6235eecfb970638802758457989e633097d09d91627",
+          "results-2.log": "726c2cdf79ed7e0b48764500f26b4166cbf52e77f56b1e53382d026f37f8a6a0",
           "start.log": "b7039c9ca3235f7d75436947b9245cc4c8bcdef42fedccb992f309dae3b7f95f"
         }
       },
@@ -2788,13 +2788,13 @@
         "logs": {
           "core-registers.log": "458a405d9bf2762a3b032e7320fb79da89dd0433d49e3b1167f2f585922b6e99",
           "faults-1.log": "be851a04885028e005af968bd39cec0afaf6bc759d8ab5db2474176b3f2e203c",
-          "faults-2.log": "9588bfa5b6aa19736baa8ad3ec573d55387b2f6b7fe898c4dde7cbf2ff876988",
+          "faults-2.log": "8c1e0474b1dfc8dcbfd9fb1cc1c6644772f6e3a85b6cf7587978ec703be26482",
           "identity.log": "8acee652d49db927fa19b1f5ecb484f7d24e121277642f73575dc5c9fda1161e",
-          "program-readback-1.log": "4b9ce4acf8b3b8827e14bd1b6cfb68e10fe65f47447d8d3d67a36f0b21c1c238",
+          "program-readback-1.log": "0c9e9733816f1bfd252d9e43e2dce87ea27f0d8f3baddf8c12fecafba523590a",
           "program-readback-2.log": "808778fc36f41c2112044ea1b4a8f9a9a7ee0befbca2c512e6c886cd345f6b95",
-          "program.log": "13bbf84f0e26c4902e0d1c091b7f53394ddb75abbd0282e5a9e15415380343da",
-          "results-1.log": "174a19a55210e55cd0356b66863bcf48ffa05cc815243a14aa62af49e09c786e",
-          "results-2.log": "cdf3dd705f20614c9ee418a64cda936f55c051af568693404c78406f29357169",
+          "program.log": "aee6b8b87b070dcb5fdf674c34d48d8d3c6ef307867d1954f5f4564ef96ec4db",
+          "results-1.log": "e98696232147aaa768625c0cffa2c35a34381d9c0d7bc502a1cc5f85c9ebee10",
+          "results-2.log": "3bf2a7fc1f1be0a43a79dc0b2096608cb7d3a74108dcbf79259198174b8b939c",
           "start.log": "7e860dc637584ef476e28eaca1be162224d30d92147926d22db58adee5c4b3c1"
         }
       },
@@ -3222,11 +3222,11 @@
           "faults-1.log": "e9125e156f4d06f8be7d1a7083cae6eb8b1992c1bc0ef927566cf343c6f47212",
           "faults-2.log": "ee7ccb7fda2fef0848586feb5efb19793a8e88f8b0ef70a888df372dd9f2f871",
           "identity.log": "8acee652d49db927fa19b1f5ecb484f7d24e121277642f73575dc5c9fda1161e",
-          "program-readback-1.log": "2bb0ff72a986947b42e5d3ab03c321e449179eaa5138ff9814ea48a76f516a31",
-          "program-readback-2.log": "81cff95a21f5917157ce702c034dc0ddd82091d5fc357e8e6b5b315c8793f11b",
-          "program.log": "e4af7183ebc82c986d6e44115cbbc391afa9bb093ec282dd9c8d8bf5a15c6b66",
+          "program-readback-1.log": "463df516a4112723870c288bf4ce945764d759e6da9aebf8aa2c0dafe83c61d5",
+          "program-readback-2.log": "f69dd51e9f71d015b7afe952c8cf980971ffff46b4a1f7d7744024a171114e46",
+          "program.log": "439307d011fba5c51a78be8d491cd3b0b8b6d609854d8e9877d449887878a481",
           "results-1.log": "3597b13bbe3ebd77abc24b4b96fa9fb8dd0c30fe7a64540ce9ba841332478ff0",
-          "results-2.log": "6ea4cda479b09c6720bc6d0296aca783c11f3d5f4da7a099428d52895218320f",
+          "results-2.log": "c5d45a7b3538131da5d1f41a8a997285ef39882a4f5941f8fc9e67236a8a6302",
           "start.log": "de9cf957808c16bde62ac39f02faa5cfb8c6bebfe033f7d5dc41d84532ccf818"
         }
       },
