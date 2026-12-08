@@ -177,5 +177,32 @@ class RecordStringTests(unittest.TestCase):
             with self.subTest(routines=routines), self.assertRaisesRegex(CompatibilityError,'MP016.*different type'):
                 translate(prefix+routines+'begin end.')
 
+    def test_string_field_of_named_pointer_uses_its_direct_record_type(self):
+        source=('program P;type T=record Lead:word;Head:string[4];end;PConfig=^T;'
+                'var State:T; Count,Value:word; Ptr:^byte;'
+                'procedure Write(var Config:T);begin Config.Head:=\'AB\';end;'
+                'procedure Inspect(Config:PConfig);begin Count:=Length(Config^.Head);'
+                'Value:=Byte(Config^.Head[0]);Ptr:=@Config^.Head;end;'
+                'begin Write(State);Inspect(@State);end.')
+        generated,_=translate(source)
+        self.assertIn("MikroStringAssignLiteral(Config.Head,'AB')",generated)
+        self.assertIn('MikroStringLength(Config^.Head)',generated)
+        self.assertIn('Byte(Config^.Head[0])',generated)
+        self.assertIn('@Config^.Head',generated)
+
+    def test_string_pointer_fields_keep_unverified_access_diagnostic(self):
+        prefix=('program P;type T=record Head:string[4];end;PConfig=^T;'
+                'TOther=record Head:string[8];end;POther=^TOther;'
+                'var Count:word; State:T; Ptr:PConfig;')
+        for declarations, body in (
+            ('','Count:=Length(PConfig(Ptr)^.Head)'),
+            ('','Count:=Length(Ptr^.Missing)'),
+            ('procedure Run(Ptr:word);begin Count:=Length(Ptr^.Head);end;','Run(0)'),
+            ('procedure Run(Arg:PConfig);begin Count:=Length(Arg^.Head);end;'
+             'procedure RunOther(Arg:POther);begin Count:=Length(Arg^.Head);end;','Run(@State)'),
+        ):
+            with self.subTest(body=body),self.assertRaisesRegex(CompatibilityError,'MP016'):
+                translate(prefix+declarations+'begin '+body+';end.')
+
 
 if __name__=='__main__':unittest.main()

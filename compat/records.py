@@ -329,19 +329,62 @@ def prepare_records(tokens,path,aliases,external_records=(),char_aliases=(),*,co
             bindings[name]=kind
     conflicting=bindings.keys() & other
     owners,record_owners=split_record_formals(tokens,keys,path,bindings,conflicting,fail) if conflicting else ((),{})
+
+    pointer_scopes=None
+    pointer_types=None
+
+    def pointed_type(root):
+        nonlocal pointer_scopes,pointer_types
+        if pointer_types is None:
+            from .callback_project import Module
+            from .record_members import named_pointer_scopes
+            from .scoped_aliases import declared_names
+            module=Module(tokens,path)
+            fields={i for d in definitions for i in range(d['start'],d['end']+1)}
+            pointer_scopes,pointer_types=named_pointer_scopes(module,declared_names(module)-fields)
+        if not pointer_types:return None
+        try:
+            binding=pointer_scopes.resolve(root)
+        except ValueError:
+            return None
+        alias=pointer_types.get(binding.kind)
+        if alias is None:return None
+        declaration,kind=alias
+        if binding.declaration<=declaration or kind not in records:return None
+        local=[d for d in definitions if d['name']==kind]
+        if len(local)!=1:return None
+        record,=local
+        name_index=record['start']-(3 if record['packed'] else 2)
+        if (record['end']>=declaration or record['fields']!=records[kind]
+                or {b.declaration for b in pointer_scopes.names.get(kind,())}!={name_index}
+                or pointer_scopes.owners[name_index]):
+            return None
+        return kind
+
     merged,accesses=[],{}
     i=0
     while i<len(tokens):
         root=keys[i]
-        if tokens[i].start in ignored or root not in bindings or (i and keys[i-1] in ('.','^')):
+        if tokens[i].start in ignored or tokens[i].kind!='id' or (i and keys[i-1] in ('.','^')):
             merged.append(tokens[i]);i+=1;continue
-        if root in record_owners and i<=record_owners[root].get(owners[i],len(tokens)):
+        pointer=i+3<len(keys) and keys[i+1:i+3]==['^','.'] and keys[i+3] in field_names
+        if pointer:
+            kind=pointed_type(i)
+            field=keys[i+3]
+            descriptor=records[kind].get(field) if kind is not None else None
+            if descriptor is None or descriptor[0]!='string':
+                merged.append(tokens[i]);i+=1;continue
+            j=i+3
+            path_names=[root+'^',field]
+            string_descriptor=descriptor
+        elif root not in bindings or (root in record_owners and i<=record_owners[root].get(owners[i],len(tokens))):
             merged.append(tokens[i]);i+=1;continue
-        kind=bindings[root]
-        j=i
-        path_names=[root]
-        string_descriptor=None
-        while j+2<len(keys) and keys[j+1]=='.' and tokens[j+2].kind=='id':
+        else:
+            kind=bindings[root]
+            j=i
+            path_names=[root]
+            string_descriptor=None
+        while string_descriptor is None and j+2<len(keys) and keys[j+1]=='.' and tokens[j+2].kind=='id':
             field=keys[j+2]
             table=records.get(kind)
             descriptor=table.get(field) if table else None
@@ -353,6 +396,8 @@ def prepare_records(tokens,path,aliases,external_records=(),char_aliases=(),*,co
         if string_descriptor is None:
             merged.append(tokens[i]);i+=1;continue
         name='.'.join(path_names)
+        if name in accesses and accesses[name]!=string_descriptor:
+            fail(i,'A record string field name has conflicting types across scopes')
         accesses[name]=string_descriptor
         first,last=tokens[i],tokens[j]
         merged.append(Token('id',name,first.start,last.end,first.line,first.column))

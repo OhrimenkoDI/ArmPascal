@@ -1,0 +1,132 @@
+{
+  "target": "STM32F767ZI",
+  "hardwareTested": false,
+  "mPARM": {
+    "values": [
+      0,
+      0,
+      165,
+      165,
+      165,
+      2,
+      1,
+      1,
+      88,
+      165,
+      165,
+      2,
+      7,
+      7,
+      115,
+      165,
+      165,
+      2,
+      16,
+      16,
+      48,
+      70,
+      165,
+      2,
+      51966
+    ],
+    "binSha256": "70589572e063691e77bb381e6eb2be89308d5865bedd9d423f0af73cf0b7e3ca"
+  },
+  "profiles": {
+    "debug": {
+      "values": [
+        0,
+        0,
+        165,
+        165,
+        165,
+        2,
+        1,
+        1,
+        88,
+        165,
+        165,
+        2,
+        7,
+        7,
+        115,
+        165,
+        165,
+        2,
+        16,
+        16,
+        48,
+        70,
+        165,
+        2,
+        51966
+      ],
+      "execution": {
+        "executedInstructions": 3925,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 333,
+          "write4": 237,
+          "read4": 572,
+          "write2": 68,
+          "read1": 92,
+          "read2": 157
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {
+          "Buf": "30313233343536373839414243444546a5",
+          "StateBlock": "0000303132333435363738394142434445460000feca"
+        },
+        "observedStackBytes": 244
+      },
+      "binSha256": "62a81c9a18aef10d516e353f9bffde8dc6e3b876e7f8b66c75b184f5dd627342"
+    },
+    "release": {
+      "values": [
+        0,
+        0,
+        165,
+        165,
+        165,
+        2,
+        1,
+        1,
+        88,
+        165,
+        165,
+        2,
+        7,
+        7,
+        115,
+        165,
+        165,
+        2,
+        16,
+        16,
+        48,
+        70,
+        165,
+        2,
+        51966
+      ],
+      "execution": {
+        "executedInstructions": 2964,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 333,
+          "write4": 101,
+          "read4": 76,
+          "write2": 37,
+          "read1": 92,
+          "read2": 37
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {
+          "Buf": "30313233343536373839414243444546a5",
+          "StateBlock": "0000303132333435363738394142434445460000feca"
+        },
+        "observedStackBytes": 124
+      },
+      "binSha256": "702326d093f301e7efff0125692862d551c5bb3f66b6f9b4cfc91e903dfd6475"
+    }
+  }
+}
