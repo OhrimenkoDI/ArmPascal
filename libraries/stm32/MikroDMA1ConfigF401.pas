@@ -11,6 +11,7 @@ procedure APCZeroDMA1Stream(Stream: LongWord);
 procedure APCStopDMA1Stream(Stream: LongWord);
 function APCReadDMA1StreamEnable(Stream: LongWord): LongWord;
 procedure APCWriteDMA1ConfigBit(Stream, BitIndex, Value: LongWord);
+procedure APCWriteDMA1ConfigBits(Stream: LongWord; Steps: QWord);
 procedure APCDMA1SetDirectMode(Stream: LongWord);
 procedure APCDMA1BindTimer3Peripheral(Stream, Address: LongWord);
 
@@ -99,6 +100,17 @@ begin
     Halt(215);
   end;
   WriteBit(DisabledControlAddress(Stream), BitIndex, Value);
+end;
+
+procedure APCWriteDMA1ConfigBits(Stream: LongWord; Steps: QWord);
+var Step: LongWord;
+begin
+  { Low bits encode the next bit position and value. Zero ends the sequence. }
+  while Steps <> 0 do begin
+    Step := LongWord(Steps) and $3F;
+    APCWriteDMA1ConfigBit(Stream, Step and $1F, Step shr 5);
+    Steps := Steps shr 6;
+  end;
 end;
 
 procedure APCDMA1SetDirectMode(Stream: LongWord);

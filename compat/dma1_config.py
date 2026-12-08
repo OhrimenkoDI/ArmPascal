@@ -12,9 +12,31 @@ BITS = {f'{name}_{register}_bit': (stream, bit) for register, stream in CONTROL.
         for name, bit in FIELD_OFFSETS.items()}
 CLOCK = 'dma1en_bit'
 HELPERS = {'apcenabledma1clock', 'apczerodma1stream', 'apcstopdma1stream',
-           'apcwritedma1configbit', 'apcdma1setdirectmode', 'apcdma1bindtimer3peripheral', 'apcreaddma1streamenable'}
+           'apcwritedma1configbit', 'apcwritedma1configbits', 'apcdma1setdirectmode',
+           'apcdma1bindtimer3peripheral', 'apcreaddma1streamenable'}
 OWNED = {CLOCK} | set(CONTROL) | set(FIFO) | set(PERIPHERAL) | set(BITS) | HELPERS
 END = {';', 'end', 'else', 'until'}
+
+
+def config_run(keys, start):
+    """Pack adjacent standalone bit writes, in execution order, for one stream."""
+    if start == 0 or keys[start-1] not in {'begin', ';'}:
+        return None
+    stream, _ = BITS[keys[start]]
+    position, steps = start, 0
+    for index in range(10):
+        statement = keys[position:position+4]
+        if len(statement) != 4:
+            break
+        name, operator, value, end = statement
+        binding = BITS.get(name)
+        if binding is None or binding[0] != stream or binding[1] == 0:
+            break
+        if operator != ':=' or value not in {'0', '1'} or end != ';':
+            break
+        steps |= (binding[1] | (int(value) << 5)) << (6*index)
+        position += 4
+    return (position, steps) if position-start >= 12 else None
 
 
 def lower_dma1_config(tokens, path, libraries):
@@ -26,8 +48,9 @@ def lower_dma1_config(tokens, path, libraries):
     keys = [token.text.lower() for token in tokens]
     registers = {par: compare for compare, par in PAR.items()}
     edits = []
+    batch_end = 0
     for i, name in enumerate(keys):
-        if name not in OWNED:
+        if i < batch_end or name not in OWNED:
             continue
 
         def fail(reason):
@@ -78,6 +101,13 @@ def lower_dma1_config(tokens, path, libraries):
                            f'APCDMA1SetDirectMode({FIFO[name]})')
         else:
             stream, bit = BITS[name]
+            run = config_run(keys, i)
+            if run is not None:
+                batch_end, steps = run
+                code = f'APCWriteDMA1ConfigBits({stream}, ${steps:X})'
+                edits.append((tokens[i].start, tokens[i].end, code))
+                edits.extend((token.start, token.end, '') for token in tokens[i+1:batch_end-1])
+                continue
             replacement = f'APCWriteDMA1ConfigBit({stream}, {bit}, {value})'
         edits.append((tokens[i].start, tokens[i].end, replacement))
         edits.extend((token.start, token.end, '') for token in tokens[i+1:operator+2])

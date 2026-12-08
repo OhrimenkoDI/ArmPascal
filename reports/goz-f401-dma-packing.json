@@ -1,0 +1,97 @@
+{
+  "status": "passed",
+  "hardwareAccessed": false,
+  "gozStend": [
+    {
+      "profile": "release",
+      "beforeFlashBytes": 27617,
+      "flashBytes": 23337,
+      "staticRamBytes": 6340,
+      "imageSha256": "c78b916ceb60755ddc5123a507a978c5519d2a8cceacee71df92e6e78f8845c9",
+      "traceSha256": "589b2d3a81e156365428478da991945d52c1f5fff80a1905ae0c1b462549d950",
+      "initEvents": 279,
+      "matchedTransitions": 196,
+      "pulseInputsPerTransition": 3,
+      "functions": {
+        "TIM3DMAINIT": 696,
+        "SETREGTIMER$LONGWORD": 1116,
+        "SETPWMTIMER$WORD$WORD$WORD$WORD": 1088
+      },
+      "clockCases": [
+        "success",
+        "already-active",
+        "pwr-gate",
+        "voltage-write",
+        "flash",
+        "prescalers",
+        "pll-write",
+        "hse",
+        "pll",
+        "voltage-ready",
+        "sysclk"
+      ],
+      "adxlFrames": 2,
+      "statistics": {
+        "beforePacking": {
+          "flashBytes": 23629,
+          "instructionBytes": 1048,
+          "single": 45,
+          "packed": 0
+        },
+        "afterPacking": {
+          "flashBytes": 23337,
+          "instructionBytes": 696,
+          "single": 1,
+          "packed": 8
+        }
+      }
+    },
+    {
+      "profile": "debug",
+      "beforeFlashBytes": 39241,
+      "flashBytes": 34481,
+      "staticRamBytes": 6340,
+      "imageSha256": "c3324aaee0aaa37051851eb092e9925058a83a087de81ca06ac73e0c4457871d",
+      "traceSha256": "589b2d3a81e156365428478da991945d52c1f5fff80a1905ae0c1b462549d950",
+      "initEvents": 279,
+      "matchedTransitions": 196,
+      "pulseInputsPerTransition": 3,
+      "functions": {
+        "TIM3DMAINIT": 968,
+        "SETREGTIMER$LONGWORD": 1136,
+        "SETPWMTIMER$WORD$WORD$WORD$WORD": 1700
+      },
+      "clockCases": [
+        "success",
+        "already-active",
+        "pwr-gate",
+        "voltage-write",
+        "flash",
+        "prescalers",
+        "pll-write",
+        "hse",
+        "pll",
+        "voltage-ready",
+        "sysclk"
+      ],
+      "adxlFrames": 2,
+      "statistics": {
+        "beforePacking": {
+          "flashBytes": 35025,
+          "instructionBytes": 1628,
+          "single": 45,
+          "packed": 0
+        },
+        "afterPacking": {
+          "flashBytes": 34481,
+          "instructionBytes": 968,
+          "single": 1,
+          "packed": 8
+        }
+      }
+    }
+  ],
+  "dmaProbeScenarios": 18,
+  "frontendRejections": 5,
+  "guardCases": 4
+}
