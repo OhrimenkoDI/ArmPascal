@@ -17,6 +17,7 @@ function MikroStrToWord(const Source: array of Byte): Word;
 function MikroStrToInt(const Source: array of Byte): System.SmallInt;
 function MikroHexToLong(const Source: array of Byte): LongWord;
 function MikroStrStr(const Source, Pattern: array of Byte): LongWord; overload;
+function MikroStrCmp(const Left, Right: array of Byte): System.SmallInt;
 function MikroStrStr(const Source: array of Byte; const Pattern: ShortString): LongWord; overload;
 function MikroStringLength(const Source: array of Byte): LongWord;
 function MikroStringLastIndex(const Source: array of Byte): LongWord;
@@ -155,6 +156,21 @@ begin
     if (UpperDigit >= 0) and (LowerDigit >= 0) then
       Result := Result or (LongWord((UpperDigit shl 4) + LowerDigit) shl (24 - 8*i));
   end;
+end;
+
+function MikroStrCmp(const Left, Right: array of Byte): System.SmallInt;
+var LeftLength, RightLength, Last, i: SizeInt;
+begin
+  LeftLength := MikroStringLength(Left);
+  RightLength := MikroStringLength(Right);
+  Last := LeftLength;
+  if RightLength < Last then Last := RightLength;
+  { Include the first terminator so prefixes return the original byte difference. }
+  for i := 0 to Last do begin
+    Result := System.SmallInt(Left[i]) - System.SmallInt(Right[i]);
+    if Result <> 0 then Exit;
+  end;
+  Result := 0;
 end;
 
 function SearchBytes(const Source: array of Byte; Pattern: PByte; PatternLength: SizeInt): LongWord;

@@ -1,0 +1,39 @@
+program StrCmpProbe;
+const FixedLeft: string[2]='Az';
+      FixedRight: string[1]='A';
+var Results: array[0..20] of dword;
+    FirstText: string[24];
+    SecondText: string[16];
+    Buffer: array[8] of Char;
+
+function Compare(var FirstValue, LastValue: string): Integer;
+begin
+  Result:=StrCmp(FirstValue,LastValue);
+end;
+
+begin
+  FirstText:=''; SecondText:=''; Results[0]:=DWord(LongInt(StrCmp(FirstText,SecondText)));
+  FirstText:=''; SecondText:='a'; Results[1]:=DWord(LongInt(StrCmp(FirstText,SecondText)));
+  FirstText:='a'; SecondText:=''; Results[2]:=DWord(LongInt(StrCmp(FirstText,SecondText)));
+  FirstText:='AB'; SecondText:='AB'; Results[3]:=DWord(LongInt(StrCmp(FirstText,SecondText)));
+  FirstText:='A'; SecondText:='Z'; Results[4]:=DWord(LongInt(StrCmp(FirstText,SecondText)));
+  FirstText:='Z'; SecondText:='A'; Results[5]:=DWord(LongInt(StrCmp(FirstText,SecondText)));
+  FirstText:='ab'; SecondText:='abc'; Results[6]:=DWord(LongInt(StrCmp(FirstText,SecondText)));
+  FirstText:='abc'; SecondText:='ab'; Results[7]:=DWord(LongInt(StrCmp(FirstText,SecondText)));
+  FirstText:='abcX'; SecondText:='abcY'; Results[8]:=DWord(LongInt(StrCmp(FirstText,SecondText)));
+  FirstText:='ABC'; SecondText:='abc'; Results[9]:=DWord(LongInt(StrCmp(FirstText,SecondText)));
+  FirstText:='same-tail'; SecondText:='same-tall'; Results[10]:=DWord(LongInt(StrCmp(FirstText,SecondText)));
+
+  FirstText:='abCX'; SecondText:='abYZ'; FirstText[2]:=0; SecondText[2]:=0;
+  Results[11]:=DWord(LongInt(Compare(FirstText,SecondText)));
+  Results[17]:=FirstText[3]; Results[18]:=SecondText[3];
+  Results[12]:=DWord(LongInt(StrCmp(FixedLeft,FixedRight)));
+  FirstText:='A'; FirstText[0]:=255; SecondText:='b'; SecondText[0]:=1;
+  Results[13]:=DWord(LongInt(StrCmp(FirstText,SecondText)));
+  Results[14]:=DWord(LongInt(StrCmp(SecondText,FirstText)));
+  SecondText:=''; Results[15]:=DWord(LongInt(StrCmp(SecondText,FirstText)));
+  Results[16]:=SizeOf(StrCmp(FirstText,SecondText));
+  Buffer:='same'; Results[19]:=DWord(LongInt(StrCmp(Buffer,Buffer)));
+  Results[20]:=0x600D007D;
+  while True do;
+end.

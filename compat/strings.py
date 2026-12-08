@@ -141,7 +141,8 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
     local_routines = {keys[i+1] for i, key in enumerate(keys[:-1]) if key in ('procedure', 'function')}
     declared_routines = set(routines) | local_routines
     owned_calls = {'rtrim': 'MikroRtrim', 'strtoword': 'MikroStrToWord',
-                   'strtoint': 'MikroStrToInt', 'hextolong': 'MikroHexToLong', 'strstr': 'MikroStrStr'}
+                   'strtoint': 'MikroStrToInt', 'hextolong': 'MikroHexToLong',
+                   'strstr': 'MikroStrStr', 'strcmp': 'MikroStrCmp'}
     owned_calls = {name: helper for name, helper in owned_calls.items() if name not in declared_routines}
     conversions = {'bytetohex', 'wordtostr', 'ltrim', 'longinttohex', 'floattostr'}
     conversion_positions = [i for i,key in enumerate(keys) if key in conversions or
@@ -367,7 +368,12 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
                 depth-=1
                 if depth==0:closing=j;break
             elif keys[j]==',' and depth==1:commas.append(j)
-        if keys[i] == 'strstr':
+        if keys[i] == 'strcmp':
+            if (closing != i+5 or commas != [i+3]
+                    or keys[i+2] not in variables or keys[i+4] not in variables):
+                fail(i, 'StrCmp requires two directly declared string buffers')
+            valid = True
+        elif keys[i] == 'strstr':
             if closing != i+5 or commas != [i+3] or keys[i+2] not in variables:
                 fail(i, 'Strstr requires a directly declared string and one string or ASCII literal pattern')
             pattern = tokens[i+4]
@@ -554,8 +560,8 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
         if (opening not in copy_calls and opening not in owned_openings
                 and (callee not in callable_names or callee in forbidden_calls)):
             fail(i, 'String argument requires a declared routine or a supported compatibility function')
-        readonly_search = callee == 'strstr' and opening in owned_openings
-        if variables[key].readonly and callee not in ('sizeof','length') and not readonly_search:
+        readonly_call = callee in ('strstr','strcmp') and opening in owned_openings
+        if variables[key].readonly and callee not in ('sizeof','length') and not readonly_call:
             fail(i,'String constant cannot be passed as a mutable or unverified whole-string argument')
         if callee == 'sizeof' and variables[key].parameter:
             fail(i, 'SizeOf an unsized string parameter has not been validated')
