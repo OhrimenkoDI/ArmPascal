@@ -35,16 +35,46 @@ def byte_cast_literals(tokens):
     return edits,handled
 
 
-def string_index_literals(tokens,variables):
+def index_operand_types(module):
+    from .scoped_aliases import declared_names
+    keys, tokens = module.keys, module.tokens
+    types = {}
+    for i in declared_names(module):
+        end = i+1
+        while end+1 < len(keys) and keys[end] == ',' and tokens[end+1].kind == 'id':
+            end += 2
+        kind = None
+        if (end+2 < len(keys) and keys[end] == ':' and keys[end+2] in (';',')')
+                and keys[i-1] not in ('function','procedure','operator')):
+            kind = keys[end+1]
+        types.setdefault(keys[i],set()).add(kind)
+    return types
+
+
+def string_index_literals(tokens,variables,module):
     edits,handled=[],set()
     keys=[t.text.lower() for t in tokens]
     relations={'=','<>','<','>','<=','>='}
     starts={'(',':=','if','while','until','and','or'}
     ends={')','then','do','and','or',';','end','else'}
-    for i,t in enumerate(tokens):
-        if (keys[i] not in variables or variables[keys[i]].character_array or
-                i+4>=len(tokens) or keys[i+1]!='[' or keys[i+3]!=']' or
-                tokens[i+2].kind not in ('id','number','hex')):continue
+    operand_types = None
+    for i,key in enumerate(keys):
+        if key not in variables or variables[key].character_array or i+4>=len(tokens) or keys[i+1]!='[':
+            continue
+        if keys[i+3]!=']' or tokens[i+2].kind not in ('id','number','hex'):
+            # The native Copy terminator uses a signed 16-bit index. Only
+            # the observed Integer-Word+1 form on an open string is handled.
+            if (variables[key].parameter and i+11<len(tokens) and i and keys[i-1] in ('begin',';','then','else','do')
+                    and keys[i+3]=='-' and keys[i+5:i+10]==['+','1',']',':=','#']
+                    and keys[i+10]=='0' and keys[i+11] in (';','end','else') and ordinal(tokens,i+9)==(0,i+11)):
+                if operand_types is None:
+                    operand_types = index_operand_types(module)
+                if operand_types.get(keys[i+2])=={'integer'} and operand_types.get(keys[i+4])=={'word'}:
+                    edits.append((tokens[i+2].start,tokens[i+2].start,'System.SmallInt('))
+                    edits.append((tokens[i+6].end,tokens[i+6].end,')'))
+                    edits.extend(replacement(tokens,i+9,0,i+11))
+                    handled.add(tokens[i+9].start)
+            continue
         op=keys[i+4]
         if op in relations|{':='} and i+5<len(tokens):
             parsed=ordinal(tokens,i+5)

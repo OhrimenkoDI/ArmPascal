@@ -309,7 +309,7 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
         fail(next(i for i, k in enumerate(keys) if k == name), 'A string name also declares a non-string value in this module')
 
     from .ascii import string_index_literals
-    ascii_edits, ascii_literals = string_index_literals(tokens,variables)
+    ascii_edits, ascii_literals = string_index_literals(tokens,variables,local_module)
     edits.extend(ascii_edits)
     handled_literals.update(ascii_literals)
 
@@ -372,6 +372,8 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
     # These have FPC array meanings or unimplemented legacy library semantics.
     forbidden_calls = {'high', 'low', 'setlength', 'concat', 'copy', 'delete',
                        'insert', 'pos', 'str', 'write', 'writeln', 'read', 'readln', 'pchar'}
+    from .string_copy import visible_copy_calls
+    copy_calls = visible_copy_calls(local_module,project_storage,variables)
     imported_names = set(external_strings)-variables.keys()-declared_other
     used = set()
     for i, key in enumerate(keys):
@@ -462,7 +464,7 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
                     break
                 depth -= 1
         callee = keys[opening-1] if opening and tokens[opening-1].kind == 'id' else ''
-        if callee not in callable_names or callee in forbidden_calls:
+        if opening not in copy_calls and (callee not in callable_names or callee in forbidden_calls):
             fail(i, 'String argument requires a declared routine or a supported compatibility function')
         if variables[key].readonly and callee not in ('sizeof','length'):
             fail(i,'String constant cannot be passed as a mutable or unverified whole-string argument')
