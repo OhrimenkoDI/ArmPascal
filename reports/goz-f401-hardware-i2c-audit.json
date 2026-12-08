@@ -1,0 +1,21 @@
+{
+  "status": "passed static audit",
+  "i2c1Cr1Word": "0x000720A6",
+  "pe": 0,
+  "start": 0,
+  "alert": 1,
+  "nonzeroUpperHalfword": 7,
+  "dma1Stream7Assignments": [
+    "I2C1_DR",
+    "TIM3_CCR3"
+  ],
+  "nativeRoutineInSavedListing": false,
+  "hardwareAccessed": false,
+  "sourceHashes": {
+    "legacy-snapshots/autonomy-20261206/GozStend/uADXL345401.mpas": "7166edf2d829c73deb238bb94ae5fc0f1295b9d2901b2e0af2df7b3160b3fe85",
+    "legacy-snapshots/autonomy-20261206/GozStend/uTim3DMA401.mpas": "7ee60261665499ec895f0d067c43bdc1065f4edfd48b767d12770062e9d51380",
+    "build/f401-irq-audit/stm32f401xc.h": "f0c3703e752098314383eded7b0ba23e83edfe779f9fa1da9d8aa3f185dc4fb0",
+    "tests/reference/f401-vector-sources.json": "9601dcf34e1aca88e32f778e4d9f6c32137a37e353da029e61a8f954eb1399c6",
+    "legacy-snapshots/listings-20261207/GozStend/F401.lst": "386b04626516c51d22c126af45685ab5cd4269bdb954698ad2c93782fc455dde"
+  }
+}
