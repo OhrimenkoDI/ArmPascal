@@ -158,6 +158,7 @@ def statistics(image):
     calls = [indexed.get(call['target'], '') for call in entry['calls']]
     return {'flashBytes': report['memory']['flashUsed'], 'instructionBytes': entry['instructionBytes'],
             'scaledCountSites': sum('APCTIM3SCALEDCOUNT' in name for name in calls),
+            'counterValueSites': sum('APCTIM3COUNTERVALUE' in name for name in calls),
             'scaledCountLinked': any('APCTIM3SCALEDCOUNT' in name for name in indexed.values())}
 
 
@@ -210,6 +211,7 @@ def main():
         assert stats['flashBytes'] < old['statistics']['flashBytes']
         assert old['statistics']['scaledCountSites'] == 8 and stats['scaledCountSites'] == 0
         assert not stats['scaledCountLinked']
+        assert stats['counterValueSites'] == 0
         assert result['traceSha256'] == old['traceSha256'] and result['staticRamBytes'] == old['staticRamBytes']
         assert modes.arm_trace(after) == modes.arm_trace(before)
         assert dma2.arm_trace(after) == dma2.arm_trace(before)

@@ -262,7 +262,7 @@ def goz_share_pwm_scales_edits(source):
     for i in range(1, 5):
         lines.extend((f'  if varW{i}>Limit then varW{i}:=0 else',
                       f'    varW{i}:=Word(DWord(varW{i})*Factor div Denominator);',
-                      f'  TIM3_CCR{i}:=varW{i};'))
+                      f'  TIM3_CCR{i}:=System.Word(varW{i});'))
     lines.append('end;')
     return [fit_fixed_width_edit(source, start, stop, lines)]
 
@@ -599,7 +599,7 @@ def plan_fixes(inputs, source_texts, requested):
         if path.read_bytes().decode('cp1251') != source:
             raise ValueError('FIX001: Source changed while planning goz-share-pwm-scales')
         edits.setdefault(path, []).extend(goz_share_pwm_scales_edits(source))
-        applied.append({'id': 'goz-share-pwm-scales', 'version': 1, 'source': str(path),
+        applied.append({'id': 'goz-share-pwm-scales', 'version': 2, 'source': str(path),
                         'sha256': GOZ_TIM3_PWM_SHA256, 'stage': 'before-preprocess',
                         'supersedes': 'goz-share-pwm-cases',
                         'behavior': 'Use one compare update with bounded integer scales and preserve DShot commands'})

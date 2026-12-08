@@ -97,6 +97,12 @@ def lower_tim3_registers(tokens, path, libraries, handled=()):
         else:
             register = DATA[name]
             scale = len(rhs) == 3 and rhs[0].kind == 'id' and rhs[1].text == '*' and rhs[2].kind == 'real_number'
+            word_cast = (len(rhs) == 6 and keys[start:start+4] == ['system', '.', 'word', '(']
+                         and rhs[4].kind == 'id' and keys[end-1] == ')')
+            if word_cast and name in COMPARE:
+                # The explicit Pascal cast makes the value a Word before the 32-bit store.
+                edits.append((tokens[i].start, tokens[i].end, f'{RUNTIME}.APCTIM3Registers[{register//4}]'))
+                continue
             if scale and name in COMPARE:
                 code = (f'{RUNTIME}.APCTIM3Registers[{register//4}] := '
                         f'{RUNTIME}.APCTIM3ScaledCount({rhs[0].text}, System.Single({rhs[2].text}))')
