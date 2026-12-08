@@ -79,7 +79,8 @@ def observe(out, target, events, *, halt=False, image_name='DMAConfigProbe'):
     original = layout.Uc
     symbols = {p[2]: int(p[0], 16) for line in (out/(image_name+'.symbols.txt')).read_text().splitlines() if len(p:=line.split()) == 3}
     barriers = {address for name, address in symbols.items() if name in {
-        'MIKRODMACONFIGF401_$$_COMPLETECLOCKENABLE', 'MIKRODMABUFFERSF401_$$_COMPLETESTREAMSETUP'}}
+        'MIKRODMACONFIGF401_$$_COMPLETECLOCKENABLE', 'MIKRODMABUFFERSF401_$$_COMPLETESTREAMSETUP',
+        'MIKROUART1F401_$$_COMPLETECLOCKENABLE'}}
     halted = []
 
     def factory(*args):
