@@ -33,7 +33,8 @@ GOZ_WINDOW_ETH_SHA256 = 'b970e9371e4f1deddb83876e46bde060b4b0d2a5f7d24b90792e542
 SERVO_FLASH_SHA256 = '6f77554c7dc4201b0e89bcbba9fa52b88d011ef07389c6bdb38bf034010363f2'
 FIX_NAMES = ('crc32-bounds','crc16-word-count','goz-systick-reload','goz-adxl-hardware-i2c',
              'goz-uart-startup','goz-real32','goz-share-pwm-cases','goz-pack-telemetry','goz-share-mode-reply',
-             'goz-share-greeting','goz-clear-tim3-buffers','goz-direct-command-bytes','goz-window-ether-addresses',
+             'goz-share-greeting','goz-clear-tim3-buffers','goz-direct-command-bytes',
+             'goz-share-timer-mode-setup','goz-window-ether-addresses',
              'servo-flash-addresses')
 
 
@@ -143,6 +144,81 @@ def goz_clear_tim3_buffers_edits(source):
         '    Clear(arTIM3Ch1); Clear(arTIM3Ch2);',
         '    Clear(arTIM3Ch3); Clear(arTIM3Ch4);',
     ))]
+
+
+def goz_share_timer_mode_setup_edits(source):
+    """Move the identical TIM3 SetRegTimer writes after exact mode selection."""
+    header = 'Procedure SetRegTimer(RegRab:Dword);'
+    start = source.rindex(header)
+    select = source.index('  case RegRab of', start)
+    end_select = source.index('  end;\r\nend;', select)
+    stop = end_select + len('  end;\r\nend;')
+    arms = list(re.finditer(r'(?ms)^    (cReg_\w+):begin\r?\n(.*?)^    end;',
+                            source[select:end_select]))
+    names = [entry[1] for entry in arms]
+    assert names == [
+        *(f'cReg_PWM{rate}' for rate in (50, 100, 200, 300, 400, 500)),
+        'cReg_DShot150', 'cReg_DShot300', 'cReg_DShot600',
+        'cReg_MultiShot', 'cReg_OneShot42', 'cReg_OneShot125',
+    ]
+
+    def assignments(text):
+        text = re.sub(r'//[^\r\n]*', '', text)
+        return [''.join(part.split()) for part in text.split(';') if part.strip()]
+
+    channels = [f'TIM3_CCR{i}:=0' for i in range(1, 5)]
+    update = [*channels, 'UG_TIM3_EGR_bit:=1']
+    start_timer = 'CEN_TIM3_CR1_bit:=1'
+    streams = (4, 5, 7, 2)
+    start_dma = ['URS_TIM3_CR1_bit:=1', 'UDIS_TIM3_CR1_bit:=0', start_timer,
+                 *(f'EN_DMA1_S{i}CR_bit:=1' for i in streams)]
+    reset = [*(f'EN_DMA1_S{i}CR_bit:=0' for i in streams), 'CEN_TIM3_CR1_bit:=0',
+             *(f'TIM3_CCR{i}:=0xFFFF' for i in range(1, 5)), 'TIM3_CNT:=0']
+    assert assignments(source[start+len(header):select].split('begin', 1)[1]) == reset
+
+    lines = [header, 'var Psc, Top, Pulse0, Pulse1: Word;', 'begin',
+             *(f'  {statement};' for statement in reset),
+             '  Psc:=0; Pulse0:=0; Pulse1:=0;', '  case RegRab of']
+    for name, body in (entry.groups() for entry in arms):
+        psc, top, *rest = assignments(body)
+        register, prescaler = psc.split(':=')
+        assert register == 'TIM3_PSC' and prescaler in ('28-1', '1-1')
+        register, period = top.split(':=')
+        assert register == 'TIM3_ARR'
+        lines.extend((f'    {name}:begin', f'      Top:={period};'))
+        if prescaler != '1-1':
+            lines.append(f'      Psc:={prescaler};')
+        if name.startswith('cReg_DShot'):
+            pulse0, pulse1, *rest = rest
+            assert pulse0.startswith('VarCW0:=') and pulse1.startswith('VarCW1:=')
+            assert int(pulse1.split(':=')[1]) > 0
+            lines.extend((f'      Pulse0:={pulse0.split(":=")[1]};',
+                          f'      Pulse1:={pulse1.split(":=")[1]};'))
+            assert rest == [*update, *start_dma]
+        else:
+            assert rest == [*update, start_timer]
+        lines.append('    end;')
+    lines.extend(('  else Exit;', '  end;',
+                  '  TIM3_PSC:=Psc;', '  TIM3_ARR:=Top;',
+                  '  if Pulse1<>0 then begin', '    VarCW0:=Pulse0;', '    VarCW1:=Pulse1;', '  end;',
+                  *(f'  {statement};' for statement in update),
+                  '  if Pulse1<>0 then begin', *(f'    {statement};' for statement in start_dma),
+                  '  end else begin', f'    {start_timer};', '  end;', 'end;'))
+
+    # Keep offsets and line lengths even where the old case labels leave narrow lines.
+    fitted = []
+    remaining = iter(lines)
+    line = next(remaining)
+    for old in re.findall(r'[^\r\n]+', source[start:stop]):
+        if line is None:
+            break
+        if len(line) <= len(old):
+            fitted.append(line)
+            line = next(remaining, None)
+        else:
+            fitted.append('')
+    assert line is None
+    return [fixed_width_edit(source, start, stop, fitted)]
 
 
 def goz_pack_telemetry_edits(source):
@@ -454,6 +530,19 @@ def plan_fixes(inputs, source_texts, requested):
         applied.append({'id': 'goz-clear-tim3-buffers', 'version': 1, 'source': str(path),
                         'sha256': GOZ_TIM3_PWM_SHA256, 'stage': 'before-preprocess',
                         'behavior': 'Use a shared halfword clear loop for the four DMA buffers before peripheral setup'})
+    if 'goz-share-timer-mode-setup' in requested:
+        matches = [(path, source) for path, source in zip(inputs, source_texts)
+                   if hashlib.sha256(path.read_bytes()).hexdigest() == GOZ_TIM3_PWM_SHA256]
+        if len(matches) != 1:
+            raise ValueError('FIX001: goz-share-timer-mode-setup requires the unchanged GozStend uTim3DMA401 source, '
+                             'SHA-256 ' + GOZ_TIM3_PWM_SHA256)
+        path, source = matches[0]
+        if path.read_bytes().decode('cp1251') != source:
+            raise ValueError('FIX001: Source changed while planning goz-share-timer-mode-setup')
+        edits.setdefault(path, []).extend(goz_share_timer_mode_setup_edits(source))
+        applied.append({'id': 'goz-share-timer-mode-setup', 'version': 1, 'source': str(path),
+                        'sha256': GOZ_TIM3_PWM_SHA256, 'stage': 'before-preprocess',
+                        'behavior': 'Use shared TIM3/DMA writes with exact mode values and preserve their order'})
     if 'goz-pack-telemetry' in requested:
         matches = [(path, source) for path, source in zip(inputs, source_texts)
                    if hashlib.sha256(path.read_bytes()).hexdigest() == GOZ_TELEMETRY_SHA256]
