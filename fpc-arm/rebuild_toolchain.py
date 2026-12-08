@@ -48,7 +48,7 @@ def main():
     run([make,'-C','rtl','all',*opts],source,'rtl-build.log')
     patch=subprocess.check_output(['git','diff','--','compiler/arm/cpuinfo.pas',
         'compiler/systems/t_embed.pas','compiler/hlcgobj.pas','compiler/arm/aoptcpu.pas','compiler/arm/cpupi.pas',
-        'compiler/arm/cgcpu.pas','compiler/arm/cpupara.pas','compiler/arm/narmcon.pas'],cwd=source)
+        'compiler/arm/cgcpu.pas','compiler/arm/cpupara.pas','compiler/arm/narmcon.pas','compiler/arm/narmcnv.pas'],cwd=source)
     (ROOT/'fpc-3.2.2-g030.patch').write_bytes(patch)
     print('FPC ARM compiler and ARMv6-M embedded RTL rebuilt successfully.')
 

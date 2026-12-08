@@ -261,6 +261,23 @@ index 4474dec2..a75a5d3f 100644
            result:=stackframesize
          else
            begin
+diff --git a/compiler/arm/narmcnv.pas b/compiler/arm/narmcnv.pas
+index 8af7553b..26058a5c 100644
+--- a/compiler/arm/narmcnv.pas
++++ b/compiler/arm/narmcnv.pas
+@@ -78,7 +78,11 @@ implementation
+ {$ifdef cpufpemu}
+           (current_settings.fputype=fpu_soft) or
+ {$endif cpufpemu}
+-          (current_settings.fputype=fpu_fpv4_s16) then
++          { FPv4-SP converts signed and unsigned 32-bit operands directly.
++            Keep the RTL path for 64-bit inputs and double results. }
++          ((current_settings.fputype=fpu_fpv4_s16) and
++           ((tfloatdef(resultdef).floattype<>s32real) or
++            is_64bitint(left.resultdef) or is_currency(left.resultdef))) then
+           result:=inherited first_int_to_real
+         else
+           begin
 diff --git a/compiler/arm/narmcon.pas b/compiler/arm/narmcon.pas
 index 31843142..9e75e4cb 100644
 --- a/compiler/arm/narmcon.pas

@@ -19,6 +19,19 @@ def patch_immediates(source):
     return updated
 
 
+def patch_int_to_single(source):
+    original = '          (current_settings.fputype=fpu_fpv4_s16) then\n          result:=inherited first_int_to_real'
+    replacement = ('          { FPv4-SP converts signed and unsigned 32-bit operands directly.\n'
+                   '            Keep the RTL path for 64-bit inputs and double results. }\n'
+                   '          ((current_settings.fputype=fpu_fpv4_s16) and\n'
+                   '           ((tfloatdef(resultdef).floattype<>s32real) or\n'
+                   '            is_64bitint(left.resultdef) or is_currency(left.resultdef))) then\n'
+                   '          result:=inherited first_int_to_real')
+    if source.count(original)+source.count(replacement) != 1:
+        raise ValueError('Unexpected ARM integer-to-real conversion source')
+    return source.replace(original, replacement)
+
+
 def patch_double_moves(source):
     instructions = {
         'reg_reg': 'list,fromsize,tosize,reg1,reg2,shuffle',
@@ -63,7 +76,8 @@ def patch_thumb2_fpu(source):
 
 
 def main():
-    for file, patch in (('narmcon.pas', patch_immediates), ('cgcpu.pas', patch_thumb2_fpu)):
+    for file, patch in (('narmcon.pas', patch_immediates), ('narmcnv.pas', patch_int_to_single),
+                        ('cgcpu.pas', patch_thumb2_fpu)):
         path = ROOT/'source/compiler/arm'/file
         original = path.read_bytes()
         newline = b'\r\n' if b'\r\n' in original else b'\n'

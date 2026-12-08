@@ -1,0 +1,139 @@
+{
+  "status": "passed",
+  "hardwareAccessed": false,
+  "roundingModes": {
+    "nearest": 0,
+    "up": 4194304,
+    "down": 8388608,
+    "zero": 12582912
+  },
+  "compilerSha256": "e927cde32a6a6b3f5d045a6ecd357e9d5bb17ffe871d0f71edf7c0a959832daa",
+  "probeImages": [
+    {
+      "target": "STM32F401CC",
+      "profile": "release",
+      "fpu": "FPV4_S16",
+      "valuesChecked": 324,
+      "sha256": "598d357c09197294d5d30eeb4fc3ef49e6775ed7e48120c324f1ad52900efb77",
+      "hardwareConversions": 6
+    },
+    {
+      "target": "STM32F401CC",
+      "profile": "debug",
+      "fpu": "FPV4_S16",
+      "valuesChecked": 324,
+      "sha256": "ff073f7d2b9491ce30b2bdcf1332a7df505b3f4a14cfbd0c1ced011b7478f1b7",
+      "hardwareConversions": 6
+    },
+    {
+      "target": "STM32F401RC",
+      "profile": "release",
+      "fpu": "FPV4_S16",
+      "valuesChecked": 324,
+      "sha256": "598d357c09197294d5d30eeb4fc3ef49e6775ed7e48120c324f1ad52900efb77",
+      "hardwareConversions": 6
+    },
+    {
+      "target": "STM32F401RC",
+      "profile": "release",
+      "fpu": "SOFT",
+      "valuesChecked": 81,
+      "sha256": "f9cce17267ae2dc3cfab198d2ccba68b4996dfe1f4175d7446191a5bb426486c",
+      "hardwareConversions": 0
+    },
+    {
+      "target": "STM32F401RC",
+      "profile": "debug",
+      "fpu": "FPV4_S16",
+      "valuesChecked": 324,
+      "sha256": "ff073f7d2b9491ce30b2bdcf1332a7df505b3f4a14cfbd0c1ced011b7478f1b7",
+      "hardwareConversions": 6
+    },
+    {
+      "target": "STM32F401RC",
+      "profile": "debug",
+      "fpu": "SOFT",
+      "valuesChecked": 81,
+      "sha256": "ba7bfb6b28cee189cf20221b113386b7310aecdac343edb80658b35410276dc8",
+      "hardwareConversions": 0
+    },
+    {
+      "target": "STM32F401RE",
+      "profile": "release",
+      "fpu": "FPV4_S16",
+      "valuesChecked": 324,
+      "sha256": "6d0218ad49109048b818ce5c8ae3540cd706d7f60d112b32f76085300a684a35",
+      "hardwareConversions": 6
+    },
+    {
+      "target": "STM32F401RE",
+      "profile": "debug",
+      "fpu": "FPV4_S16",
+      "valuesChecked": 324,
+      "sha256": "d508a7b9560df9016eeb24d6f34d91401f443fd7256829d2598f68d9d87f7d2b",
+      "hardwareConversions": 6
+    }
+  ],
+  "gozStend": [
+    {
+      "profile": "release",
+      "beforeFlashBytes": 27617,
+      "flashBytes": 25077,
+      "staticRamBytes": 6456,
+      "imageSha256": "ee7476a701029ef5425e218e636c550d56c1fa95ea24d393366f73d984b8ec8e",
+      "traceSha256": "589b2d3a81e156365428478da991945d52c1f5fff80a1905ae0c1b462549d950",
+      "initEvents": 279,
+      "matchedTransitions": 196,
+      "pulseInputsPerTransition": 3,
+      "functions": {
+        "TIM3DMAINIT": 1048,
+        "SETREGTIMER$LONGWORD": 1116,
+        "SETPWMTIMER$WORD$WORD$WORD$WORD": 1088
+      },
+      "clockCases": [
+        "success",
+        "already-active",
+        "pwr-gate",
+        "voltage-write",
+        "flash",
+        "prescalers",
+        "pll-write",
+        "hse",
+        "pll",
+        "voltage-ready",
+        "sysclk"
+      ],
+      "adxlFrames": 2
+    },
+    {
+      "profile": "debug",
+      "beforeFlashBytes": 39241,
+      "flashBytes": 36389,
+      "staticRamBytes": 6456,
+      "imageSha256": "bdefa3930110b6512afd00be811ab084cd749117e19bf5cdd2f66f6bab2d8199",
+      "traceSha256": "589b2d3a81e156365428478da991945d52c1f5fff80a1905ae0c1b462549d950",
+      "initEvents": 279,
+      "matchedTransitions": 196,
+      "pulseInputsPerTransition": 3,
+      "functions": {
+        "TIM3DMAINIT": 1628,
+        "SETREGTIMER$LONGWORD": 1136,
+        "SETPWMTIMER$WORD$WORD$WORD$WORD": 1700
+      },
+      "clockCases": [
+        "success",
+        "already-active",
+        "pwr-gate",
+        "voltage-write",
+        "flash",
+        "prescalers",
+        "pll-write",
+        "hse",
+        "pll",
+        "voltage-ready",
+        "sysclk"
+      ],
+      "adxlFrames": 2
+    }
+  ]
+}
