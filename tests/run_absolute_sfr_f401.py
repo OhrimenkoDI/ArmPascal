@@ -6,6 +6,7 @@ from pathlib import Path
 
 import apc
 from compat.frontend import CompatibilityError, translate
+from compat.project_scope import SourceScope
 from compat.targets import TARGETS
 from emulator_version import engine_info
 import run_dma_config as config
@@ -27,6 +28,10 @@ def rejection_checks():
         ('address-expression', 'dword; absolute Unknown; volatile; sfr;', 'STM32F401RC', 'literal MMIO address'),
         ('ordinary-absolute', 'dword; absolute $40000400;', 'STM32F401RC', 'Fixed-address placement'),
     ]
+    source = ('unit Regs; var Saved: DWord; absolute $2000F000; '
+              'Mmio: TRegisters; absolute ETH; volatile; sfr; far; Ordinary: Word; implementation end.')
+    exports = SourceScope(source, 'Regs.mpas', 'unit').exports()
+    assert [entry.token.text for entry in exports] == ['Saved', 'Mmio', 'Ordinary']
     diagnostics = {}
     for label, declaration, target, expected in cases:
         source = f'program BadSFR; var Reg: {declaration} begin end.'
@@ -89,6 +94,7 @@ end.
               ('read', CR1, 4, 0x5)]
     expected = [0xFFAB0040, 0xABC01280, 0x81, 0xFEDC, 5, 123]
     tracked = [Path(__file__), ROOT/'compat/absolute_sfr.py', ROOT/'compat/frontend.py', ROOT/'compat/sbits.py',
+               ROOT/'compat/project_scope.py',
                ROOT/'fpc-arm/source/compiler/ncgld.pas']
     report = {'status': 'passed', 'createdUtc': datetime.now(timezone.utc).isoformat(),
               'emulator': engine_info(), 'hardwareAccessed': False,
@@ -99,7 +105,7 @@ end.
     for target in ('STM32F401CC', 'STM32F401RC', 'STM32F401RE'):
         for profile in ('debug', 'release'):
             out = WORK/target/profile
-            built = apc.build(source, [block], out, profile, target=target)
+            built = apc.build(source, [block], out, profile, target=target, legacy_cli_scope=True)
             values, execution = config.observe(out, TARGETS[target], events, image_name=PROBE, result_count=6)
             assert values == expected, values
             compiled = (out/'generated/Regs.pas').read_text(encoding='ascii')

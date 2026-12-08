@@ -101,6 +101,13 @@ class SourceScope:
             if j >= len(self.keys) or self.keys[j] not in separator:
                 self.fail(j, 'Expected a public declaration separator')
             end = self.declaration_end(j+1)
+            if section == 'var' and self.keys[end+1:end+2] == ['absolute']:
+                # After the type's semicolon, MikroE permits a placement clause.
+                # The frontend validates the address, memory region and qualifiers.
+                end = self.declaration_end(end+2)
+                while (self.keys[end+1:end+2] in (['volatile'], ['sfr'], ['far'])
+                       and self.keys[end+2:end+3] == [';']):
+                    end += 2
             scalar = section == 'type' and end == j+2 and self.keys[j+1] in SCALAR_ALIASES
             exports.extend(Export(self.name, self.tokens[n], section, scalar) for n in names)
             if section == 'type' and self.keys[j+1:j+2] == ['(']:
