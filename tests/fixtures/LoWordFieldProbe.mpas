@@ -1,0 +1,33 @@
+program LoWordFieldProbe;
+type TSample=record
+  LeftValue, Payload, RightValue: Word;
+end;
+var Results: array[0..16] of dword;
+    ProbeAddress: DWord;
+
+procedure CheckWord(InitialValue, Incoming, LeftSeed, RightSeed: Word; Slot: Byte);
+var FrameValue: TSample;
+    TmpWord: Word;
+begin
+  FrameValue.LeftValue:=LeftSeed;
+  FrameValue.Payload:=InitialValue;
+  FrameValue.RightValue:=RightSeed;
+  TmpWord:=Incoming;
+  ProbeAddress:=DWord(@FrameValue.Payload);
+  if ProbeAddress=0 then while True do;
+  Lo(FrameValue.Payload):=Hi(TmpWord);
+  ProbeAddress:=0;
+  Results[Slot]:=FrameValue.Payload;
+  Results[Slot+1]:=FrameValue.LeftValue;
+  Results[Slot+2]:=FrameValue.RightValue;
+  Results[Slot+3]:=SizeOf(FrameValue);
+end;
+
+begin
+  CheckWord($ABCD,$1234,$3001,$4002,0);
+  CheckWord($00FF,$FF00,$50AA,$60BB,4);
+  CheckWord($FF42,$A5FF,$70CC,$80DD,8);
+  CheckWord($FFFE,$8000,$90EE,$A0FF,12);
+  Results[16]:=0x600D0080;
+  while True do;
+end.

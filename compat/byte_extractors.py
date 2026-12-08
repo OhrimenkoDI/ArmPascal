@@ -22,7 +22,7 @@ def lower_byte_destinations(tokens, path):
         if keys[close+1:close+2] != [':=']:
             continue
         assignments.append((i,close))
-        if (key == 'hi' and close == i+5 and keys[i+3] == '.'
+        if (key in ('lo', 'hi') and close == i+5 and keys[i+3] == '.'
                 and tokens[i+2].kind == tokens[i+4].kind == 'id'):
             word_fields[i] = tokens[i+4].start
 
@@ -36,7 +36,7 @@ def lower_byte_destinations(tokens, path):
         if ((not direct and word_fields.get(i) not in verified_fields) or
                 (i and keys[i-1] in ('.', '@', '^'))):
             raise CompatibilityError(path, tokens[i], 'MP040',
-                                     'Writable byte selectors require a named integer variable or Hi of an ordinary Word field')
+                                     'Writable byte selectors require a named integer variable or Lo/Hi of an ordinary Word field')
         edits.append((tokens[i].start, tokens[i].end, 'MikroByteSlot'))
         edits.append((tokens[close].start, tokens[close].end, f', {INDEX[keys[i]]})^'))
         destinations.add(tokens[i].start)

@@ -1,4 +1,5 @@
 """Compare a local Word-field assignment and trace its exact byte writes."""
+import argparse
 from contextlib import contextmanager
 import json
 from pathlib import Path
@@ -14,19 +15,12 @@ from emulator_version import engine_info
 from unicorn import UC_HOOK_MEM_WRITE
 
 ROOT = Path(__file__).resolve().parents[1]
-WORK = ROOT / 'build/legacy-hi-word-field'
-SOURCE = ROOT / 'tests/fixtures/HiWordFieldProbe.mpas'
-MARKER = 0x600D007F
 CASES = [(0xABCD,0x1234,0x3001,0x4002), (0x00FF,0xFF00,0x50AA,0x60BB),
          (0xFF42,0xA5FF,0x70CC,0x80DD), (0xFFFE,0x8000,0x90EE,0xA0FF)]
-EXPECTED = []
-for before,incoming,left,right in CASES:
-    EXPECTED.extend(((before & 0xFF) | ((incoming & 0xFF) << 8), left, right, 6))
-EXPECTED_WRITES = [[(1,1,incoming & 0xFF)] for _,incoming,_,_ in CASES]
 
 
 @contextmanager
-def watch_record(emulator, probe_address):
+def watch_record(emulator, probe_address, expected_writes):
     original = emulator.Uc
     writes = []
 
@@ -53,40 +47,59 @@ def watch_record(emulator, probe_address):
 
     with patch.object(emulator, 'Uc', factory):
         yield writes
-    assert writes == EXPECTED_WRITES, writes
+    assert writes == expected_writes, writes
 
 
-def main():
-    native.WORK = WORK/'native'
-    report = {'sourceSha256': sha(SOURCE), 'emulator': engine_info(), 'targets': {}}
+def main(selector, native_only):
+    source = ROOT / 'tests/fixtures' / f'{selector.title()}WordFieldProbe.mpas'
+    work = ROOT / 'build' / f'legacy-{selector}-word-field'
+    offset = int(selector == 'hi')
+    marker = 0x600D007F if offset else 0x600D0080
+    shift = offset * 8
+    mask = 0xFF << shift
+    expected, expected_writes = [], []
+    for before,incoming,left,right in CASES:
+        value = (incoming >> (8-shift)) & 0xFF
+        expected.extend(((before & ~mask) | (value << shift), left, right, 6))
+        expected_writes.append([(offset,1,value)])
+
+    native.WORK = work/'native'
+    report = {'sourceSha256': sha(source), 'selector': selector, 'emulator': engine_info(), 'targets': {}}
     for name in ('STM32F767ZI','STM32F401RC'):
         target = TARGETS[name]
         compiler = native.prepare_native(target)
-        out, built = native.build_native(compiler, target, SOURCE, [])
+        out, built = native.build_native(compiler, target, source, [])
         probe_address = next(s['address'] for s in built['symbols'] if s['name']=='_ProbeAddress')
-        with watch_record(native_execution, probe_address) as writes:
-            values, stats = native_execution.native_values(out, built, target, compiler, SOURCE.stem,
-                                                           len(EXPECTED), MARKER, include_stats=True)
-        assert values == EXPECTED, (name, values)
+        with watch_record(native_execution, probe_address, expected_writes) as writes:
+            values, stats = native_execution.native_values(out, built, target, compiler, source.stem,
+                                                           len(expected), marker, include_stats=True)
+        assert values == expected, (name, values)
         report['targets'][name] = {'nativeValues': values, 'nativeWrites': writes, 'nativeBinSha256': built['sha256'],
-                                   'nativeListingSha256': sha(out/(SOURCE.stem+'.lst')),
+                                   'nativeListingSha256': sha(out/(source.stem+'.lst')),
                                    'nativeInputs': built['inputHashes'], 'nativeExecution': stats, 'profiles': {}}
+        print(name, 'mPARM', values, flush=True)
+        if native_only:
+            continue
         for profile in ('debug', 'release'):
-            out = WORK/name/profile
-            result = apc.build(SOURCE, [], out, profile, target=name)
-            symbols = (out/(SOURCE.stem+'.symbols.txt')).read_text(encoding='ascii').splitlines()
+            out = work/name/profile
+            result = apc.build(source, [], out, profile, target=name)
+            symbols = (out/(source.stem+'.symbols.txt')).read_text(encoding='ascii').splitlines()
             probe_address = next(int(fields[0],16) for line in symbols if len(fields := line.split()) == 3
                                  and fields[2].endswith('_$$_PROBEADDRESS'))
-            with watch_record(arm, probe_address) as writes:
-                values, _ = arm.execute_target(out, SOURCE.stem, len(EXPECTED), MARKER, target)
-            assert values == EXPECTED, (name, profile, values)
+            with watch_record(arm, probe_address, expected_writes) as writes:
+                values, _ = arm.execute_target(out, source.stem, len(expected), marker, target)
+            assert values == expected, (name, profile, values)
             report['targets'][name]['profiles'][profile] = {'values': values, 'writes': writes,
                                                            'binSha256': result['sha256'],
-                                                           'disasmSha256': sha(out/(SOURCE.stem+'.disasm.txt'))}
+                                                           'disasmSha256': sha(out/(source.stem+'.disasm.txt'))}
             print(name, profile, 'four one-byte writes, six-byte layouts and adjacent fields passed', flush=True)
     report['status'] = 'passed'
-    (WORK/'results.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
+    (work / ('native.json' if native_only else 'results.json')).write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
 
 
 if __name__ == '__main__':
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--selector', choices=('hi', 'lo'), default='hi')
+    parser.add_argument('--native-only', action='store_true')
+    arguments = parser.parse_args()
+    main(arguments.selector, arguments.native_only)
