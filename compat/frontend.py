@@ -202,6 +202,9 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     from .absolute_sfr import lower_absolute_sfr
     sfr_edits, sfr_starts = lower_absolute_sfr(sig, path, target)
     string_edits.extend(sfr_edits)
+    from .absolute_ram import bind_absolute_ram
+    _, ram_edits, absolute_ram_starts = bind_absolute_ram(sig, path, target)
+    string_edits.extend(ram_edits)
     from .systick import lower_systick
     core_edits,core_starts=lower_systick(sig,path,libraries)
     string_edits.extend(core_edits)
@@ -240,7 +243,7 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     barrier_starts = barrier_blocks(sig, target)
     from .nop import lower_nop
     string_edits.extend(lower_nop(sig,path,project_string_storage,barrier_starts))
-    issues = findings(tokens, literal_starts, alias_starts | gpio_starts | irq_allowed | sfr_starts | barrier_starts,
+    issues = findings(tokens, literal_starts, alias_starts | gpio_starts | irq_allowed | sfr_starts | absolute_ram_starts | barrier_starts,
                       member_starts | gpio_starts)
     if issues:
         t, code, message = issues[0]

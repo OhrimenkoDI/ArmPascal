@@ -252,4 +252,6 @@ def lower_sbits(tokens,path,target,project=None,record_members=()):
         next_i=next((j for j in range(i+1,len(keys)) if j not in removed),None)
         if next_i is not None and keys[next_i] in ('var','type','const','procedure','function','operator','implementation','begin','end'):
             edits.append((tokens[i].start,tokens[i].end,''))
-    return edits,allowed,any(not b.serial for b in bindings.values()),bool(ram),any(b.serial for b in bindings.values())
+    needs_gpio = any(not b.serial and not b.ram_width for b in bindings.values())
+    needs_ram = bool(ram) or any(b.ram_width for b in bindings.values())
+    return edits,allowed,needs_gpio,needs_ram,any(b.serial for b in bindings.values())

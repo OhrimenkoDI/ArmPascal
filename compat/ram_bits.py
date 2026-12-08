@@ -1,5 +1,6 @@
 """CPU-specific checked RAM bit access, separate from peripheral registers."""
 from .targets import get_target
+from .absolute_ram import TARGET, WINDOW_START, WINDOW_END
 
 
 def render_ram_bits_unit(target):
@@ -16,6 +17,10 @@ def render_ram_bits_unit(target):
     16: Store16(Address, Prior);
     32: Write32(Address, Prior);
   end;''')
+    address_check = f'(Address < ${t.ram_base:08X}) or (Address > ${t.stack_top:08X} - (Width shr 3))'
+    if t.name == TARGET:
+        dtcm_check = f'(Address < ${WINDOW_START:08X}) or (Address > ${WINDOW_END:08X} - (Width shr 3))'
+        address_check = f'({address_check}) and ({dtcm_check})'
     text=f'''unit APCRAMBits;
 {{$mode objfpc}}{{$H-}}{{$R-}}{{$Q-}}
 interface
@@ -35,7 +40,7 @@ procedure Validate(Address, Width, BitIndex: LongWord);
 begin
   if ((Width <> 8) and (Width <> 16) and (Width <> 32)) then Halt(204);
   if BitIndex >= Width then Halt(204);
-  if (Address < ${t.ram_base:08X}) or (Address > ${t.stack_top:08X} - (Width shr 3)) then Halt(204);
+  if {address_check} then Halt(204);
   if (Address and ((Width shr 3) - 1)) <> 0 then Halt(204);
 end;
 function ReadStorage(Address, Width: LongWord): LongWord;

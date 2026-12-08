@@ -18,11 +18,14 @@ class SBitBinding:
     declaration_end: int
     public: bool
     serial: bool = False
+    ram_width: int = 0
 
     def read_expression(self):
         if self.serial:
             if self.bit not in SERIAL_REGISTERS[self.register][1]:raise ValueError('SER003: Serial flag clear register is write-only')
             return f'APCReadSerialBit(${self.address:08X}, {self.bit})'
+        if self.ram_width:
+            return f'APCReadRAMBit(${self.address:08X}, {self.ram_width}, {self.bit})'
         return f'APCReadGPIOBit(${self.address:08X}, {self.bit})'
 
     def inverted_expression(self):
@@ -33,6 +36,8 @@ class SBitBinding:
         if self.serial:
             if self.bit not in SERIAL_REGISTERS[self.register][2]:raise ValueError('SER004: Serial status register is read-only')
             return f'APCWriteSerialBit(${self.address:08X}, {self.bit}, {value})'
+        if self.ram_width:
+            return f'APCWriteRAMBit(${self.address:08X}, {self.ram_width}, {self.bit}, {value})'
         if not self.register.endswith('_ODR'):
             raise ValueError('GPIO003: Input register is read-only')
         return f'APCWriteGPIOBit(${self.address:08X}, {self.bit}, {value})'
@@ -71,11 +76,14 @@ def bind_local_sbits(tokens, path, target, project=None):
         if key=='record':record_depth+=1
         if record_depth:record_indices.add(i)
         if key=='end' and record_depth:record_depth-=1
+    from .absolute_ram import bind_absolute_ram
+    scalar_ram, _, _ = bind_absolute_ram(tokens, path, target)
     result={}
     serial_present=any(i+2<len(keys) and keys[i+2].upper() in SERIAL_REGISTERS for i in candidates)
     register_names={n.lower() for n in profile.registers}
     if serial_present:register_names.update(n.lower() for n in SERIAL_REGISTERS)
-    support_names={'sbit','apcgpio','apcreadgpiobit','apcwritegpiobit'}|SERIAL_SUPPORT
+    support_names={'sbit','apcgpio','apcreadgpiobit','apcwritegpiobit',
+                   'apcrambits','apcreadrambit','apcwriterambit'}|SERIAL_SUPPORT
     for i in candidates:
         # Exactly one name and a literal bit: x: sbit at GPIOA_ODR.2;
         start=i-2;end=i+5
@@ -98,15 +106,20 @@ def bind_local_sbits(tokens, path, target, project=None):
         else:fail(i+4,'sbit bit number must be a decimal literal or Bn')
         register=tokens[i+2].text.upper()
         serial=register in SERIAL_REGISTERS
+        ram_width = 0
         try:
             if serial:address=resolve_serial(profile.target,register,bit)
+            elif register in scalar_ram:
+                address, ram_width = scalar_ram[register]
             else:profile.resolve(register,bit);address=profile.registers[register]
         except ValueError as exc:fail(i+2,str(exc))
+        if register in scalar_ram and not 0 <= bit < ram_width:
+            fail(i+4, 'sbit bit exceeds the fixed integer RAM storage width')
         name=keys[start]
         if name in register_names|support_names:
             fail(start,'sbit alias name conflicts with a register or generated support')
         if name in result:fail(start,'Duplicate sbit alias')
-        result[name]=SBitBinding(name,register,bit,address,start,end,module.public(start),serial)
+        result[name]=SBitBinding(name,register,bit,address,start,end,module.public(start),serial,ram_width)
     declarations=declared_names(module)
     protected=set(result)|register_names|support_names
     starts={b.declaration_start for b in result.values()}
