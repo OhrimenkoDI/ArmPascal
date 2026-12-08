@@ -1,0 +1,291 @@
+{
+  "createdUtc": "2026-12-08T09:23:55.502580+00:00",
+  "emulator": {
+    "upstreamRevision": "2bf1098e0defd95dd28553e78f853412e0507958",
+    "dllSha256": "b3e874ddf323d5d2caa4945f24909810fdcb881a4399685f2437455e2c222fee",
+    "architectures": [
+      "arm"
+    ],
+    "reason": "Unicorn #2309: memory hooks corrupt Thumb IT state in released 2.1.4",
+    "upstreamArmTests": "passed",
+    "upstreamArmTestCount": 33
+  },
+  "images": [
+    {
+      "profile": "debug",
+      "binSha256": "f141b6cc632a4e64aaa9553c37d2497c54388e2b0e599ef587b4bb8ee9a2c8ea",
+      "cases": [
+        {
+          "case": "address-53",
+          "values": [
+            3,
+            0,
+            255,
+            229
+          ],
+          "mmioEvents": 619,
+          "execution": {
+            "executedInstructions": 31849,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 347,
+              "write4": 5530,
+              "read4": 7235,
+              "read1": 216,
+              "write2": 36,
+              "read2": 88
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 588
+          }
+        },
+        {
+          "case": "address-1d",
+          "values": [
+            3,
+            2,
+            0,
+            229
+          ],
+          "mmioEvents": 788,
+          "execution": {
+            "executedInstructions": 40089,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 352,
+              "write4": 7080,
+              "read4": 9218,
+              "read1": 277,
+              "write2": 45,
+              "read2": 112
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 588
+          }
+        },
+        {
+          "case": "both-addresses-nack",
+          "values": [
+            3,
+            2,
+            2,
+            255
+          ],
+          "mmioEvents": 387,
+          "execution": {
+            "executedInstructions": 20549,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 341,
+              "write4": 3411,
+              "read4": 4506,
+              "read1": 137,
+              "write2": 18,
+              "read2": 48
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 588
+          }
+        },
+        {
+          "case": "sda-held-low",
+          "values": [
+            2,
+            255,
+            255,
+            255
+          ],
+          "mmioEvents": 13,
+          "execution": {
+            "executedInstructions": 2763,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 327,
+              "write4": 108,
+              "read4": 175,
+              "read1": 5
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 320
+          }
+        },
+        {
+          "case": "scl-timeout",
+          "values": [
+            3,
+            7,
+            255,
+            255
+          ],
+          "mmioEvents": 62,
+          "execution": {
+            "executedInstructions": 4768,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 336,
+              "write4": 444,
+              "read4": 706,
+              "read1": 23
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 576
+          }
+        }
+      ],
+      "disasmSha256": "792d0f3e617767d3700bde14f77ffacd9c4e46c07e79c5d2ad080fdbe98fe07a"
+    },
+    {
+      "profile": "release",
+      "binSha256": "e469b9cefa1ed7b1334d6721aa3abbf8e200514b2b4ac55ecd591872737eab3b",
+      "cases": [
+        {
+          "case": "address-53",
+          "values": [
+            3,
+            0,
+            255,
+            229
+          ],
+          "mmioEvents": 619,
+          "execution": {
+            "executedInstructions": 23479,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 337,
+              "write4": 4490,
+              "read4": 4698,
+              "read1": 174
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 208
+          }
+        },
+        {
+          "case": "address-1d",
+          "values": [
+            3,
+            2,
+            0,
+            229
+          ],
+          "mmioEvents": 788,
+          "execution": {
+            "executedInstructions": 29448,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 337,
+              "write4": 5780,
+              "read4": 6036,
+              "read1": 222
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 208
+          }
+        },
+        {
+          "case": "both-addresses-nack",
+          "values": [
+            3,
+            2,
+            2,
+            255
+          ],
+          "mmioEvents": 387,
+          "execution": {
+            "executedInstructions": 15319,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 328,
+              "write4": 2744,
+              "read4": 2887,
+              "read1": 99
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 208
+          }
+        },
+        {
+          "case": "sda-held-low",
+          "values": [
+            2,
+            255,
+            255,
+            255
+          ],
+          "mmioEvents": 13,
+          "execution": {
+            "executedInstructions": 2531,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 326,
+              "write4": 59,
+              "read4": 71,
+              "read1": 1
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 208
+          }
+        },
+        {
+          "case": "scl-timeout",
+          "values": [
+            3,
+            7,
+            255,
+            255
+          ],
+          "mmioEvents": 62,
+          "execution": {
+            "executedInstructions": 3889,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 328,
+              "write4": 277,
+              "read4": 328,
+              "read1": 7
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 208
+          }
+        }
+      ],
+      "disasmSha256": "84d39a14e3e22c68b789cc3504bfa87d8915de4f24afa4274cb6bc33ff10003d"
+    }
+  ],
+  "sourceSha256": "60ea33b84b723dfee30b5c81f628ee9575776edc988622d655f14d1b10e9611f",
+  "hardware": {
+    "probeSerial": "37FF71064E57343649991E43",
+    "loadAddress": 536870912,
+    "entry": 536873913,
+    "imageSha256": "e469b9cefa1ed7b1334d6721aa3abbf8e200514b2b4ac55ecd591872737eab3b",
+    "resultSha256": "1bf243a8c2f9bacf290335c29b99a3dc62482bb56fac97c8ca0abebd8c58f932",
+    "openocdSha256": "1bd69b7a3fd93da15ae4de96a91eea8ff9b125dfd67fa8ed0e512c47cf3167fb",
+    "logSha256": "7842506258d6cdfb535b42ed00336c957c57f640e50dcc31c85d6e729561463a",
+    "scriptSha256": "e3d4d33f0cc8a55a9d50169a6bd2ddf070fde88ee1824b58b715ebe0d7083641",
+    "resultReadbackCrossToolMatched": true,
+    "runMode": "RAM-only load, software reset/halt, 400 ms run, halted for readout",
+    "flashWritten": false,
+    "hardwareTested": true,
+    "values": [
+      3,
+      2,
+      2,
+      255,
+      1611464857
+    ],
+    "evidence": "build/f401-adxl-id/board/20261208T092357Z",
+    "postprobeLogSha256": "4bb49fa49b30051f63020d6b7b94870760ed9e03507b17e4f248bdc7bebb91d4",
+    "status": "sensor-unconfirmed",
+    "pinsRestoredToInput": true
+  }
+}

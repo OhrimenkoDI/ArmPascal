@@ -1,0 +1,124 @@
+program F401AdxlIdProbe;
+
+var
+  SDAi : sbit at GPIOA_IDR.4;
+  SCLi : sbit at GPIOA_IDR.5;
+  SDAo : sbit at GPIOA_ODR.4;
+  SCLo : sbit at GPIOA_ODR.5;
+  Results: array[0..4] of DWord;
+  DeviceId: Byte;
+  ClockFailed: Boolean;
+
+function ClockHigh: Boolean;
+begin
+  SCLo := 1;
+  Delay_1ms();
+  if SCLi = 0 then begin
+    ClockFailed := True;
+    Exit(False);
+  end;
+  Result := True;
+end;
+
+function StartSignal: Boolean;
+begin
+  SDAo := 1;
+  Delay_1ms();
+  if not ClockHigh() then Exit(False);
+  if SDAi = 0 then Exit(False);
+  SDAo := 0;
+  Delay_1ms();
+  SCLo := 0;
+  Result := True;
+end;
+
+function StopSignal: Boolean;
+begin
+  SCLo := 0;
+  SDAo := 0;
+  Delay_1ms();
+  Result := ClockHigh();
+  SDAo := 1;
+  Delay_1ms();
+  if SDAi = 0 then Result := False;
+end;
+
+function WriteByte(Value: Byte): Boolean;
+var BitNo: Integer;
+    Latch: DWord;
+begin
+  for BitNo:=7 downto 0 do begin
+    Latch := (Value shr BitNo) and 1;
+    SDAo := Latch;
+    Delay_1ms();
+    if not ClockHigh() then Exit(False);
+    SCLo := 0;
+  end;
+  SDAo := 1;
+  Delay_1ms();
+  if not ClockHigh() then Exit(False);
+  Result := False;
+  if SDAi = 0 then Result := True;
+  SCLo := 0;
+end;
+
+function ReadByteAndNack(var Value: Byte): Boolean;
+var BitNo: Integer;
+    Sample: DWord;
+begin
+  SDAo := 1;
+  Value := 0;
+  for BitNo:=7 downto 0 do begin
+    Delay_1ms();
+    if not ClockHigh() then Exit(False);
+    Sample := SDAi;
+    Value := (Value shl 1) or Sample;
+    SCLo := 0;
+  end;
+  Delay_1ms();
+  Result := ClockHigh();
+  SCLo := 0;
+end;
+
+function ReadIdentity(Address: Byte; var Value: Byte): Byte;
+begin
+  if not StartSignal() then Exit(1);
+  if not WriteByte(Address shl 1) then Exit(2);
+  if not WriteByte(0) then Exit(3);
+  if not StartSignal() then Exit(4);
+  if not WriteByte((Address shl 1) or 1) then Exit(5);
+  if not ReadByteAndNack(Value) then Exit(6);
+  Result := 0;
+end;
+
+function Probe(Address: Byte): Byte;
+begin
+  ClockFailed := False;
+  Result := ReadIdentity(Address, DeviceId);
+  if Result <> 1 then
+    if not StopSignal() then Result := 7;
+  if ClockFailed then Result := 7;
+end;
+
+begin
+  GPIO_Config(@GPIOA_BASE, _GPIO_PINMASK_4 or _GPIO_PINMASK_5,
+              _GPIO_CFG_MODE_INPUT or _GPIO_CFG_PULL_NO);
+  Results[0] := SCLi;
+  Results[0] := Results[0] shl 1;
+  if SDAi = 1 then Results[0] := Results[0] or 1;
+  Results[1] := $FF;
+  Results[2] := $FF;
+  Results[3] := $FF;
+  if Results[0] = 3 then begin
+    SDAo := 1;
+    SCLo := 1;
+    GPIO_Config(@GPIOA_BASE, _GPIO_PINMASK_4 or _GPIO_PINMASK_5,
+                _GPIO_CFG_MODE_OUTPUT or _GPIO_CFG_OTYPE_OD or _GPIO_CFG_PULL_NO);
+    Results[1] := Probe($53);
+    if Results[1] = 2 then Results[2] := Probe($1D);
+    if (Results[1] = 0) or (Results[2] = 0) then Results[3] := DeviceId;
+    GPIO_Config(@GPIOA_BASE, _GPIO_PINMASK_4 or _GPIO_PINMASK_5,
+                _GPIO_CFG_MODE_INPUT or _GPIO_CFG_PULL_NO);
+  end;
+  Results[4] := $600D0099; while true do;
+end.

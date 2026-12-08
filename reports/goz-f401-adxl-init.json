@@ -1,0 +1,262 @@
+{
+  "createdUtc": "2026-12-08T09:29:29.379132+00:00",
+  "hardwareAccessed": false,
+  "emulator": {
+    "upstreamRevision": "2bf1098e0defd95dd28553e78f853412e0507958",
+    "dllSha256": "b3e874ddf323d5d2caa4945f24909810fdcb881a4399685f2437455e2c222fee",
+    "architectures": [
+      "arm"
+    ],
+    "reason": "Unicorn #2309: memory hooks corrupt Thumb IT state in released 2.1.4",
+    "upstreamArmTests": "passed",
+    "upstreamArmTestCount": 33
+  },
+  "native": {
+    "listingSha256": "386b04626516c51d22c126af45685ab5cd4269bdb954698ad2c93782fc455dde",
+    "binSha256": "9a349a2a45ba77a31225dfde2327c4529b20065ee9853ea9c56c64eb6ac9d13d",
+    "disasmSha256": "31a52e63caf6438ddc86171100f948e314e57a70eafbe8532117b80ea4f52c8c",
+    "initStepAddress": "0x3D5C",
+    "readStepAddress": "0x3D62",
+    "loopCounterIncrementAddress": "0x3E6E"
+  },
+  "tableFrames": {
+    "init": [
+      166,
+      44,
+      13,
+      8,
+      0,
+      0,
+      2,
+      11
+    ],
+    "readPointer": [
+      166,
+      50
+    ],
+    "readAddress": [
+      167
+    ]
+  },
+  "originalSha256": "ed2d6f475e0e6924c232f9aa69d3befca19818722ffc5dbbf83dfb471b3e5291",
+  "inputHashes": {
+    "legacy-snapshots/autonomy-20261206/GozStend/F401.mppar": "d70025bd69f1e1d5770723952a337b45b4b9530a11a669be68568c9129f021eb",
+    "legacy-snapshots/autonomy-20261206/GozStend/uADXL345401.mpas": "7166edf2d829c73deb238bb94ae5fc0f1295b9d2901b2e0af2df7b3160b3fe85",
+    "legacy-snapshots/autonomy-20261206/GozStend/F401.mpas": "992f5f29c8eba802b4eb1a320b168d8b980401cb63c76b92559e83b8e6a06f58",
+    "legacy-snapshots/autonomy-20261206/GozStend/Dev1585.mpas": "2054b5bf4c05695bb17280bca721226f16cbc47ce39bdfb3df2864cad4e4e1e6",
+    "legacy-snapshots/autonomy-20261206/GozStend/uTimer401.mpas": "306572d1057860456103da381e9f5bb2f24888306c863d6e16518fde865d9433",
+    "legacy-snapshots/autonomy-20261206/GozStend/uHX711.mpas": "12effd88b3f664492613873558e20b8fe7139a1e395dfb58aa84aad9c8cadc1c",
+    "legacy-snapshots/autonomy-20261206/GozStend/uADXL345Soft.mpas": "ed2d6f475e0e6924c232f9aa69d3befca19818722ffc5dbbf83dfb471b3e5291",
+    "legacy-snapshots/autonomy-20261206/GozStend/uTim3DMA401.mpas": "7ee60261665499ec895f0d067c43bdc1065f4edfd48b767d12770062e9d51380",
+    "legacy-snapshots/autonomy-20261206/GozStend/uTim1Ext.mpas": "d85f4c1fbd11ee360c68416ca8510355b79e76c2006c7bfe4017d28579e42f93",
+    "build/systick-legacy/input/uTiming.mpas": "dc6fe340d04871068a839b4b0d10dcfe315d16a7fc0122685f36c721ef224464",
+    "legacy-snapshots/autonomy-20261206/GozStend/uUSART1DMA2p401.mpas": "b80e36fe675da1af550b0703bee967df3634028a0448fd1305d43a09bf34bf89"
+  },
+  "scriptSha256": "448e41f76ec68ff89d5d92d4e2f97a9603240b7f5e37a87cad47c7af95e2d901",
+  "configuration": {
+    "mppar": "legacy-snapshots/autonomy-20261206/GozStend/F401.mppar",
+    "target": "STM32F401RC",
+    "reloadCorrection": {
+      "originalSha256": "36c49ad9f5ef4394c0c96d9346b078353d27e8e9f9c6c8da1078ab6e8d038e40",
+      "derivedSha256": "dc6fe340d04871068a839b4b0d10dcfe315d16a7fc0122685f36c721ef224464",
+      "line": 49,
+      "before": "STK_LOAD:=0xFFFFFFFF;",
+      "after": "STK_LOAD:=0x00FFFFFF;",
+      "scope": "Explicit derived-copy experiment after user acknowledged source error; assumes intended maximum 24-bit reload. Not an automatic compiler rewrite or confirmation of intended timer period."
+    },
+    "excludedUnit": "uADXL345401.mpas",
+    "unreferencedPublicNames": [
+      "adxl345init",
+      "adxl345readmem",
+      "c47c16addr",
+      "cadxl345",
+      "cctrl",
+      "csram",
+      "initadxl345",
+      "memdiv"
+    ],
+    "hardwareTested": false
+  },
+  "images": [
+    {
+      "profile": "debug",
+      "flashBytes": 48245,
+      "staticRamBytes": 6708,
+      "files": {
+        "elf": {
+          "path": "build/goz-f401-adxl-init/original/debug/MyProject.elf",
+          "sha256": "fd021ca2133cb76359fd87f6b0e446361681f365ab9584cdae77838cf28034e2"
+        },
+        "hex": {
+          "path": "build/goz-f401-adxl-init/original/debug/MyProject.hex",
+          "sha256": "78ac5b24efa89e02074ffacda2b293679024e8aa6808641856e0b33438868743"
+        },
+        "bin": {
+          "path": "build/goz-f401-adxl-init/original/debug/MyProject.bin",
+          "sha256": "274e5fc991547486f7b89853c0a02bc8f6458472312dcbd0ea8120f3196cc9cd"
+        },
+        "disasm.txt": {
+          "path": "build/goz-f401-adxl-init/original/debug/MyProject.disasm.txt",
+          "sha256": "da704d48bd584d06d396b1e9b2415f744ca040d5e0bcd48a89a4b7ddc8cce768"
+        }
+      },
+      "runtimeUnits": {
+        "clock-f401": "e7715fd7c3d176f2ba6a15dde283f309bd5499d3cf7633b24ae235f50903eec7",
+        "gpio-f401": "f941fc876150059b58bbce02c9bac771449cdd82a5f1cfa401d15920e8f45d58",
+        "nvic-f401": "cd358736181ea13a3688547b05debab520ec8236307cd29d86e453b57d1aeca8",
+        "systick-f401": "9138227f99f6f00a076a8eac07cc04c7a82e4be22eac8ed3620290c16644577a",
+        "serial-reads-f401": "ab370fca0cc48c28c8cba9408c4ad4c3160404d4540e66410bd72c2f004c18a9",
+        "dma-config-f401": "796fd2bf81f8628d396fb27003e5ea3c0b85f38cf75704b094800a61c231b0ee",
+        "dma-buffers-f401": "ff1f5217ad4aef0e4452c4f17d84aca34bc99147a7c99e6ad28101000c956e3d",
+        "uart1-f401": "b26630c607bf7fc541f58968d3195bffd99f66dad7139ed473f919a639e1839f",
+        "timer-input-f401": "e7b690570f77078a93e1247b0020effafcf4b223bfe9ac5156fbaa16cc441818",
+        "dma1-flags-f401": "0646a5b26e46ca00a167f36fd8fad4bb084d83209e214f05d4fb572811a37aef",
+        "tim3-pins-f401": "5834e751033af529a3cd933c30dc5db0ce5d84e233cf558c71f2540b05858a51",
+        "tim3-registers-f401": "170690204e36e841a9fec75d66116eadeb24ddba06700f10fd94c88d0f9f5e19",
+        "dma1-config-f401": "4f91bc83c96e2170af9e78f047b8e6ae2863f80678b10efc6b49204d9044ec36",
+        "dma1-buffers-f401": "d3b31557af68a14152be8172a8b3dfeb9061de17826965639ceefa19df43fdbb",
+        "dma1-start-f401": "ec28ee0659ed16d1686f50ee5e3d3296a78255498be3ef14824fc883b34753fd",
+        "timer-tick-f401": "165dbadab94c616ab16a194854e1e1c5526e1ae87dcb3d0b92bc0aa4eba6e575",
+        "delay-f401": "c437c7a3a6e2491a16ff13b5b8779803d73e461b033eb1533c9ae037fbb3b1ed",
+        "integer-sqrt-f401": "329a23ff83f05c7ecd312adcb4fb847627c7dce6f2b8cb43c20ee10dfc816ca4"
+      },
+      "interruptVectors": [
+        44,
+        31,
+        32,
+        63,
+        29,
+        15,
+        53,
+        84,
+        86
+      ],
+      "repeatBinIdentical": true,
+      "emulatorStartup": {
+        "startup": {
+          "stepAfterInit": 0,
+          "outputModeWithLowLatch": true,
+          "counterReads": 950,
+          "sdaSamples": 0,
+          "gpioBitWrites": 950
+        },
+        "frames": [
+          {
+            "firstStep": 0,
+            "lastStep": 475,
+            "gpioEvents": 524,
+            "sampledBytes": "0080ffff3412",
+            "axes": [
+              -32768,
+              -1,
+              4660
+            ]
+          },
+          {
+            "firstStep": 224,
+            "lastStep": 475,
+            "gpioEvents": 299,
+            "sampledBytes": "0100feff0180",
+            "axes": [
+              1,
+              -2,
+              -32767
+            ]
+          }
+        ],
+        "filterStepsPerCycle": 6,
+        "restartStep": 224
+      }
+    },
+    {
+      "profile": "release",
+      "flashBytes": 36341,
+      "staticRamBytes": 6708,
+      "files": {
+        "elf": {
+          "path": "build/goz-f401-adxl-init/original/release/MyProject.elf",
+          "sha256": "fa0e3d0fee70b20c9e01350216867420f127319ddabbce35f1cc8767a44e1206"
+        },
+        "hex": {
+          "path": "build/goz-f401-adxl-init/original/release/MyProject.hex",
+          "sha256": "3cae7042758d5450cd1fa5a3eac27fdd13d1ea3cd9f198b92e69714d386e253d"
+        },
+        "bin": {
+          "path": "build/goz-f401-adxl-init/original/release/MyProject.bin",
+          "sha256": "9b836ec51dca61c886f8ff12b6fdcf36be60b702bb6b623dc215725c4a9e471e"
+        },
+        "disasm.txt": {
+          "path": "build/goz-f401-adxl-init/original/release/MyProject.disasm.txt",
+          "sha256": "2acb56a3f5467d52af808b36b3941826684a94a18cfafd766fe84b4850599824"
+        }
+      },
+      "runtimeUnits": {
+        "clock-f401": "e7715fd7c3d176f2ba6a15dde283f309bd5499d3cf7633b24ae235f50903eec7",
+        "gpio-f401": "f941fc876150059b58bbce02c9bac771449cdd82a5f1cfa401d15920e8f45d58",
+        "nvic-f401": "cd358736181ea13a3688547b05debab520ec8236307cd29d86e453b57d1aeca8",
+        "systick-f401": "9138227f99f6f00a076a8eac07cc04c7a82e4be22eac8ed3620290c16644577a",
+        "serial-reads-f401": "ab370fca0cc48c28c8cba9408c4ad4c3160404d4540e66410bd72c2f004c18a9",
+        "dma-config-f401": "796fd2bf81f8628d396fb27003e5ea3c0b85f38cf75704b094800a61c231b0ee",
+        "dma-buffers-f401": "ff1f5217ad4aef0e4452c4f17d84aca34bc99147a7c99e6ad28101000c956e3d",
+        "uart1-f401": "b26630c607bf7fc541f58968d3195bffd99f66dad7139ed473f919a639e1839f",
+        "timer-input-f401": "e7b690570f77078a93e1247b0020effafcf4b223bfe9ac5156fbaa16cc441818",
+        "dma1-flags-f401": "0646a5b26e46ca00a167f36fd8fad4bb084d83209e214f05d4fb572811a37aef",
+        "tim3-pins-f401": "5834e751033af529a3cd933c30dc5db0ce5d84e233cf558c71f2540b05858a51",
+        "tim3-registers-f401": "170690204e36e841a9fec75d66116eadeb24ddba06700f10fd94c88d0f9f5e19",
+        "dma1-config-f401": "4f91bc83c96e2170af9e78f047b8e6ae2863f80678b10efc6b49204d9044ec36",
+        "dma1-buffers-f401": "d3b31557af68a14152be8172a8b3dfeb9061de17826965639ceefa19df43fdbb",
+        "dma1-start-f401": "ec28ee0659ed16d1686f50ee5e3d3296a78255498be3ef14824fc883b34753fd",
+        "timer-tick-f401": "165dbadab94c616ab16a194854e1e1c5526e1ae87dcb3d0b92bc0aa4eba6e575",
+        "delay-f401": "c437c7a3a6e2491a16ff13b5b8779803d73e461b033eb1533c9ae037fbb3b1ed",
+        "integer-sqrt-f401": "329a23ff83f05c7ecd312adcb4fb847627c7dce6f2b8cb43c20ee10dfc816ca4"
+      },
+      "interruptVectors": [
+        44,
+        31,
+        32,
+        63,
+        29,
+        15,
+        53,
+        84,
+        86
+      ],
+      "repeatBinIdentical": true,
+      "emulatorStartup": {
+        "startup": {
+          "stepAfterInit": 0,
+          "outputModeWithLowLatch": true,
+          "counterReads": 950,
+          "sdaSamples": 0,
+          "gpioBitWrites": 950
+        },
+        "frames": [
+          {
+            "firstStep": 0,
+            "lastStep": 475,
+            "gpioEvents": 524,
+            "sampledBytes": "0080ffff3412",
+            "axes": [
+              -32768,
+              -1,
+              4660
+            ]
+          },
+          {
+            "firstStep": 224,
+            "lastStep": 475,
+            "gpioEvents": 299,
+            "sampledBytes": "0100feff0180",
+            "axes": [
+              1,
+              -2,
+              -32767
+            ]
+          }
+        ],
+        "filterStepsPerCycle": 6,
+        "restartStep": 224
+      }
+    }
+  ]
+}

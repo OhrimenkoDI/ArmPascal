@@ -61,7 +61,7 @@ def tcl_path(path):
     return '{'+value+'}'
 
 
-def run(image,symbols,result_address,result_count,folder,*,flash_check=False):
+def run(image,symbols,result_address,result_count,folder,*,flash_check=False,run_ms=100):
     image=Path(image).resolve();folder=Path(folder).resolve()
     assert image.is_relative_to(ROOT/'build') and folder.is_relative_to(ROOT/'build')
     data=image.read_bytes()
@@ -70,6 +70,7 @@ def run(image,symbols,result_address,result_count,folder,*,flash_check=False):
     assert sp==0x20010000 and entry&1 and 0x20000000<=entry-1<0x20000000+len(data)
     assert symbols['_bss_end']<=0x2000fc00
     assert 0x20008000<=result_address<result_address+result_count*4<=symbols['_bss_end']
+    if not isinstance(run_ms,int) or not 1<=run_ms<=5000:raise ValueError('RAM run duration must be 1..5000 ms')
     folder.mkdir(parents=True,exist_ok=True)
     tools=apc.backend().tools({'root':ROOT},debug=True)
     result_file=folder/'results.bin';result_file.unlink(missing_ok=True)
@@ -99,7 +100,7 @@ def run(image,symbols,result_address,result_count,folder,*,flash_check=False):
         'verify_image '+tcl_path(image)+' 0x20000000 bin',
         'reg msp 0x20010000','reg psp 0x2000f000','reg control 0',
         'reg xpsr 0x01000000','reg primask 1','reg basepri 0','reg faultmask 0',
-        f'resume 0x{entry&~1:08x}','sleep 100','halt',
+        f'resume 0x{entry&~1:08x}',f'sleep {run_ms}','halt',
         'dump_image '+tcl_path(result_file)+f' 0x{result_address:08x} {result_count*4}',
         'reg pc','reg xpsr','mdw 0xE000ED28 6']
 
@@ -119,7 +120,7 @@ def run(image,symbols,result_address,result_count,folder,*,flash_check=False):
         'imageSha256':sha(image),'resultSha256':sha(result_file),'openocdSha256':sha(tools['openocd']),
         'logSha256':sha(folder/'openocd.log'),'scriptSha256':sha(script),
         'resultReadbackCrossToolMatched':True,
-        'runMode':'RAM-only load, software reset/halt, 100 ms run, halted for readout',
+        'runMode':f'RAM-only load, software reset/halt, {run_ms} ms run, halted for readout',
         'flashWritten':False,'hardwareTested':True}
     if flash_check:
         after=flash_snapshot('cube-flash-after')
