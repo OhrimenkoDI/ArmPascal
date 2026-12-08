@@ -24,3 +24,11 @@ td meter { width: clamp(45px,9vw,100px); margin-left: 9px; }
 select { max-width: 100%; margin-bottom: 12px; }
 summary { cursor: pointer; padding: 5px 0; }
 .branch { margin-left: 16px; padding-left: 10px; border-left: 1px solid var(--vscode-panel-border); }
+header { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px 18px; }
+.memory section p { overflow-wrap: anywhere; }
+.memory + table { margin-top: 16px; }
+.filters { flex-wrap: wrap; }
+.filters label { display: flex; align-items: center; gap: 5px; }
+.table-scroll { overflow-x: auto; }
+.increase { color: var(--vscode-editorWarning-foreground, inherit); }
+.decrease { color: var(--vscode-testing-iconPassed, inherit); }

@@ -24,6 +24,7 @@ OpenOCD/GDB. Расширение ARM Pascal связывает их с Pascal-�
 | Собрать | `ARM Pascal: Build`, **Alt-F9** |
 | Стандартная задача сборки | **Ctrl-Shift-B** |
 | Открыть подробный отчёт сборки | `ARM Pascal: Show Build Statistics` |
+| Сравнить два отчёта сборки | `ARM Pascal: Compare Build Statistics` |
 | Собрать, записать и отлаживать | `ARM Pascal: Build and Debug (ST-Link)`, **F5** после настройки |
 | Записать и запустить без отладки | `ARM Pascal: Build and Flash (ST-Link)` |
 | Шаг с заходом / без захода | **F11 / F10** во время отладки |
@@ -40,6 +41,14 @@ F11 сохраняет стандартное назначение VS Code — �
 Команда открывает `build-statistics.json` в панели расширения. Рядом
 сохраняется `build-statistics.md` для просмотра вне VS Code.
 [Состав и проверка отчёта](../reports/BUILD_STATISTICS_2026-12-08.md).
+
+Для сравнения выберите базовую сборку и вторую сборку в палитре команд.
+Кнопка **Compare with…** в открытом отчёте использует его как базовый.
+Панель показывает разницу по Flash, RAM, секциям, размерам функций и
+местам вызова. Секции и функции можно фильтровать и сортировать.
+**Swap builds** меняет направление расчёта разницы. Файлы должны лежать
+рядом с соответствующими `build-result.json` успешных сборок.
+[Проверка сравнения Debug и Release](../reports/VSCODE_BUILD_COMPARISON_2026-12-09.md).
 
 ## Проект
 
@@ -75,6 +84,8 @@ F11 сохраняет стандартное назначение VS Code — �
 `backend/arm_pascal.py` — сборка, проверка образа, конфигурация OpenOCD и прошивка.
 `resources/stm32g030.cfg` — ограничение рабочей RAM OpenOCD и проверка целевой платы.
 `test/integration.js` — тесты внутри настоящего Extension Host: компиляция и диагностика.
+`python vscode-arm-pascal/tools/run_integration.py --statistics` из корня проекта
+проверяет сравнение сохранённых образов GozStend без запуска компилятора.
 `tools/package_extension.py` — сборка VSIX без npm-зависимостей; пакет не включает FPC,
 GNU-инструменты, Cortex-Debug, пользовательские прошивки или настройки компьютера.
 

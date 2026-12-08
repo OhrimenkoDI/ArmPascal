@@ -29,7 +29,7 @@ exports.run = async function () {
         assert(vscode.extensions.getExtension('marus25.cortex-debug'), 'Cortex-Debug missing');
         const folder = vscode.workspace.workspaceFolders[0];
         const commands = await vscode.commands.getCommands(true);
-        for (const command of ['build', 'flash', 'debug', 'configure', 'doctor', 'showStatistics']) {
+        for (const command of ['build', 'flash', 'debug', 'configure', 'doctor', 'showStatistics', 'compareStatistics']) {
             assert(commands.includes('armPascal.' + command));
         }
         done('extension_activation_and_commands');

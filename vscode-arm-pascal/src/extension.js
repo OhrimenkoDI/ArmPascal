@@ -3,7 +3,7 @@ const vscode = require('vscode');
 const path = require('path');
 const fs = require('fs');
 const { execFile } = require('child_process');
-const { showStatistics } = require('./statistics');
+const { showStatistics, compareStatistics } = require('./statistics');
 let context, output;
 
 function config(folder) { return vscode.workspace.getConfiguration('armPascal', folder.uri); }
@@ -109,10 +109,11 @@ function activate(ctx) {
     }));
     const handlers = { build: () => execute('build'), flash: () => execute('flash'), debug, configure,
         showStatistics: () => showStatistics(context),
+        compareStatistics: (before, after) => compareStatistics(context, before, after),
         doctor: async () => { const f = await selectFolder(); if (f) { output.appendLine(await invoke(f, 'doctor')); output.show(true); } } };
     for (const [name, handler] of Object.entries(handlers)) {
-        ctx.subscriptions.push(vscode.commands.registerCommand('armPascal.' + name, async () => {
-            try { return await handler(); }
+        ctx.subscriptions.push(vscode.commands.registerCommand('armPascal.' + name, async (...args) => {
+            try { return await handler(...args); }
             catch (e) { output.appendLine(String(e.stack || e)); vscode.window.showErrorMessage('ARM Pascal: ' + e.message); return false; }
         }));
     }

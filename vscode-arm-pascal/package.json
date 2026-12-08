@@ -2,7 +2,7 @@
   "name": "arm-pascal",
   "displayName": "ARM Pascal",
   "description": "Build and debug STM32G030 firmware with ST-Link and inspect ARM Pascal build statistics.",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "publisher": "local-arm-pascal",
   "license": "MIT",
   "engines": { "vscode": "^1.85.0" },
@@ -18,6 +18,7 @@
     "commands": [
       { "command": "armPascal.build", "title": "ARM Pascal: Build" },
       { "command": "armPascal.showStatistics", "title": "ARM Pascal: Show Build Statistics" },
+      { "command": "armPascal.compareStatistics", "title": "ARM Pascal: Compare Build Statistics" },
       { "command": "armPascal.flash", "title": "ARM Pascal: Build and Flash (ST-Link)" },
       { "command": "armPascal.debug", "title": "ARM Pascal: Build and Debug (ST-Link)" },
       { "command": "armPascal.configure", "title": "ARM Pascal: Configure VS Code Project" },

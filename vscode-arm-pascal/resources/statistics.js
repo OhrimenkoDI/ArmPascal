@@ -6,7 +6,9 @@ const tabs = [
     ['summary','Summary'],['functions','Functions'],['variables','RAM variables'],['locals','Locals'],
     ['constants','Flash constants'],['registers','SFR'],['calls','Call tree']
 ];
-let report, active = 'summary', query = '', sortKey = 'address', ascending = true;
+const compareTabs = [['summary','Summary'],['sections','Sections'],['functions','Functions']];
+let report, comparison, active = 'summary', query = '', sortKey = 'address', ascending = true;
+let showUnchanged = false;
 let functions = new Map(), selectedFunction;
 const number = new Intl.NumberFormat();
 const hex = value => '0x'+value.toString(16).toUpperCase().padStart(8,'0');
@@ -50,14 +52,14 @@ function summary() {
         meter.max = maximum;
         meter.value = used;
         meter.setAttribute('aria-label',title+' used');
-        const metric = number.format(used)+' / '+number.format(maximum)+' B · '+(used/maximum*100).toFixed(1)+'%';
+        const metric = number.format(used)+' / '+number.format(maximum)+' B В· '+(used/maximum*100).toFixed(1)+'%';
         card.append(node('h2',title),node('p',metric),meter,node('p',note));
         layout.append(card);
     }
     main.append(layout);
     if (data.fixedDTCMRecord) {
         const {address, bytes} = data.fixedDTCMRecord;
-        main.append(node('p','Fixed DTCM record · '+number.format(bytes)+' bytes at '+hex(address)));
+        main.append(node('p','Fixed DTCM record В· '+number.format(bytes)+' bytes at '+hex(address)));
     }
     main.append(node('h2','Sections'));
     const table = node('table');
@@ -66,7 +68,7 @@ function summary() {
     for (const section of report.sections) {
         const row = node('tr');
         for (const value of [section.name,hex(section.address),number.format(section.bytes),
-            section.loaded ? hex(section.loadAddress) : '—']) row.append(node('td',value));
+            section.loaded ? hex(section.loadAddress) : 'вЂ”']) row.append(node('td',value));
         body.append(row);
     }
     table.append(body);
@@ -112,7 +114,7 @@ function viewTable() {
         });
         count.textContent = visible.length+' / '+source.length;
         for (const [button,caption,key] of buttons) {
-            button.textContent = caption+(key === sortKey ? ascending ? ' ↑' : ' ↓' : '');
+            button.textContent = caption+(key === sortKey ? ascending ? ' в†‘' : ' в†“' : '');
             button.parentElement.setAttribute('aria-sort',key === sortKey ? ascending ? 'ascending' : 'descending' : 'none');
         }
         rows.replaceChildren();
@@ -146,7 +148,7 @@ function viewTable() {
 
 function treeNode(item, ancestors) {
     const details = node('details');
-    details.append(node('summary',label(item)+' · '+number.format(item.bytes)+' B · '+hex(item.address)));
+    details.append(node('summary',label(item)+' В· '+number.format(item.bytes)+' B В· '+hex(item.address)));
     details.addEventListener('toggle',() => {
         if (!details.open || details.childElementCount > 1) return;
         const path = new Set([...ancestors,item.address]);
@@ -156,7 +158,7 @@ function treeNode(item, ancestors) {
         for (const address of children) {
             const child = functions.get(address);
             if (child && !path.has(address)) group.append(treeNode(child,path));
-            else group.append(node('p',child ? label(child)+' · recursion' : address === null ? 'Indirect call' : hex(address)));
+            else group.append(node('p',child ? label(child)+' В· recursion' : address === null ? 'Indirect call' : hex(address)));
         }
         if (!children.length) group.append(node('p','No outgoing calls in the linked code'));
         details.append(group);
@@ -196,7 +198,7 @@ function viewLocals() {
     const body = node('tbody');
     for (const local of report.locals || []) {
         const row = node('tr');
-        for (const value of [label({name:local.scope}),local.name,local.location,local.bytes ?? '—']) {
+        for (const value of [label({name:local.scope}),local.name,local.location,local.bytes ?? 'вЂ”']) {
             row.append(node('td',value));
         }
         body.append(row);
@@ -205,32 +207,199 @@ function viewLocals() {
     main.append(table);
 }
 
+function signed(value) {
+    if (value === undefined) return '—';
+    return (value > 0 ? '+' : '')+number.format(value);
+}
+
+function deltaCell(value) {
+    const cell = node('td',signed(value));
+    if (value !== undefined && value !== 0) cell.className = value > 0 ? 'increase' : 'decrease';
+    return cell;
+}
+
+function comparisonSummary() {
+    const builds = node('div');
+    builds.className = 'memory';
+    for (const [title, build] of [['Baseline',comparison.before],['Comparison',comparison.after]]) {
+        const card = node('section');
+        card.append(node('h2',title),node('p',build.name+' · '+[build.target,build.profile,build.fpu].join(' · ')),
+            node('p',build.location));
+        builds.append(card);
+    }
+    const table = node('table');
+    tableHeader(table,['Memory','Baseline (B)','Comparison (B)','Δ (B)']);
+    const body = node('tbody');
+    for (const metric of comparison.comparison.memory) {
+        const row = node('tr');
+        row.append(node('td',metric.label),node('td',number.format(metric.before)),
+            node('td',number.format(metric.after)),deltaCell(metric.delta));
+        body.append(row);
+    }
+    table.append(body);
+    main.append(builds,table);
+}
+
+function comparisonSize(row, side) {
+    const symbol = row[side];
+    if (!symbol) return node('td','—');
+    const size = number.format(symbol.bytes);
+    const cell = node('td');
+    cell.title = 'Address '+hex(symbol.address);
+    if (symbol.loadAddress !== undefined) cell.title += '\nLoad address '+hex(symbol.loadAddress);
+    if (symbol.hasSource) {
+        const button = node('button',size);
+        button.className = 'link';
+        button.title = (side === 'before' ? 'Open baseline source' : 'Open comparison source')+' · '+hex(symbol.address);
+        button.setAttribute('aria-label',button.title+' · '+row.name);
+        button.addEventListener('click',() => vscode.postMessage({action:'openSource',side,address:symbol.address}));
+        cell.append(button);
+    } else cell.textContent = size;
+    return cell;
+}
+
+function comparisonTable() {
+    const areFunctions = active === 'functions';
+    const rows = comparison.comparison[active];
+    const controls = node('div');
+    controls.className = 'filters';
+    const search = node('input');
+    search.type = 'search';
+    search.placeholder = 'Filter by name or address';
+    search.setAttribute('aria-label',search.placeholder);
+    search.value = query;
+    controls.append(search);
+    if (areFunctions) {
+        const label = node('label');
+        const unchanged = node('input');
+        unchanged.type = 'checkbox';
+        unchanged.checked = showUnchanged;
+        unchanged.addEventListener('change',() => { showUnchanged = unchanged.checked; update(); });
+        label.append(unchanged,'Show unchanged');
+        controls.append(label);
+    }
+    const count = node('span');
+    count.setAttribute('aria-live','polite');
+    controls.append(count);
+    const table = node('table');
+    const columns = [['Name','name',row => row.name],
+        ['Baseline (B)','before',row => row.before?.bytes],
+        ['Comparison (B)','after',row => row.after?.bytes],
+        ['Δ size (B)','bytes',row => row.delta?.bytes]];
+    if (areFunctions) columns.push(['Δ instructions (B)','instructionBytes',row => row.delta?.instructionBytes],
+        ['Δ call sites','callSites',row => row.delta?.callSites]);
+    const buttons = columns.map(([caption,key]) => {
+        const button = node('button',caption);
+        button.addEventListener('click',() => {
+            ascending = sortKey === key ? !ascending : true;
+            sortKey = key;
+            update();
+        });
+        return button;
+    });
+    tableHeader(table,[...buttons,'Change']);
+    const body = node('tbody');
+    table.append(body);
+    const scroll = node('div');
+    scroll.className = 'table-scroll';
+    scroll.append(table);
+    main.append(controls,scroll);
+
+    function update() {
+        const filter = query.trim().toLowerCase();
+        const getValue = columns.find(([,key]) => key === sortKey)?.[2] ?? columns[0][2];
+        const visible = rows.filter(row => (!areFunctions || showUnchanged || row.status !== 'unchanged')
+            && [row.name,label(row),...['before','after'].flatMap(side => row[side] ? [hex(row[side].address)] : [])]
+                .some(value => value.toLowerCase().includes(filter)));
+        visible.sort((a,b) => {
+            const left = getValue(a), right = getValue(b);
+            if (left === undefined && right !== undefined) return 1;
+            if (right === undefined && left !== undefined) return -1;
+            const delta = sortKey === 'name' ? left.localeCompare(right) : (left ?? 0)-(right ?? 0);
+            return (ascending ? delta : -delta) || a.name.localeCompare(b.name);
+        });
+        count.textContent = visible.length+' / '+rows.length;
+        buttons.forEach((button,index) => {
+            const [caption,key] = columns[index];
+            button.textContent = caption+(key === sortKey ? ascending ? ' ↑' : ' ↓' : '');
+            button.parentElement.setAttribute('aria-sort',key === sortKey ? ascending ? 'ascending' : 'descending' : 'none');
+        });
+        body.replaceChildren();
+        for (const item of visible) {
+            const row = node('tr');
+            const name = node('td',areFunctions ? label(item) : item.name);
+            name.title = item.name;
+            row.append(name,comparisonSize(item,'before'),comparisonSize(item,'after'),deltaCell(item.delta?.bytes));
+            if (areFunctions) row.append(deltaCell(item.delta?.instructionBytes),deltaCell(item.delta?.callSites));
+            row.append(node('td',item.status === 'unmatched' ? 'Ambiguous name'
+                : item.status.charAt(0).toUpperCase()+item.status.slice(1)));
+            body.append(row);
+        }
+        if (!visible.length) {
+            const row = node('tr');
+            const message = node('td',filter ? 'No matching entries' : 'No differences');
+            message.colSpan = columns.length+1;
+            row.append(message);
+            body.append(row);
+        }
+    }
+
+    search.addEventListener('input',() => { query = search.value; update(); });
+    update();
+}
+
 function render() {
     main.replaceChildren();
     for (const button of navigation.children) button.setAttribute('aria-pressed',String(button.dataset.tab === active));
-    if (active === 'summary') summary();
+    if (comparison) {
+        if (active === 'summary') comparisonSummary();
+        else comparisonTable();
+    } else if (active === 'summary') summary();
     else if (active === 'calls') callTree();
     else if (active === 'locals') viewLocals();
     else viewTable();
 }
 
-for (const [key,title] of tabs) {
-    const button = node('button',title);
-    button.dataset.tab = key;
-    button.addEventListener('click',() => {
-        active = key;
-        query = '';
-        sortKey = key === 'functions' ? 'bytes' : 'address';
-        ascending = key !== 'functions';
-        render();
-    });
-    navigation.append(button);
+function setupNavigation() {
+    navigation.replaceChildren();
+    for (const [key,title] of comparison ? compareTabs : tabs) {
+        const button = node('button',title);
+        button.dataset.tab = key;
+        button.addEventListener('click',() => {
+            active = key;
+            query = '';
+            sortKey = comparison ? 'bytes' : key === 'functions' ? 'bytes' : 'address';
+            ascending = comparison ? true : key !== 'functions';
+            render();
+        });
+        navigation.append(button);
+    }
 }
+
 window.addEventListener('message',event => {
-    report = event.data;
-    functions = new Map(report.functions.map(row => [row.address,row]));
-    document.querySelector('#project').textContent = report.name;
-    document.querySelector('#build').textContent = [report.target,report.profile,report.fpu].join(' · ');
+    const payload = event.data;
+    const wasComparison = Boolean(comparison);
+    if (payload.kind === 'comparison') {
+        comparison = payload;
+        document.querySelector('#project').textContent = 'Compare Build Statistics';
+        document.querySelector('#build').textContent = payload.before.profile+' → '+payload.after.profile;
+    } else if (payload.kind === 'statistics') {
+        report = payload.report;
+        comparison = undefined;
+        functions = new Map(report.functions.map(row => [row.address,row]));
+        document.querySelector('#project').textContent = report.name;
+        document.querySelector('#build').textContent = [report.target,report.profile,report.fpu].join(' · ');
+    } else return;
+    if (!navigation.children.length || wasComparison !== Boolean(comparison)) {
+        active = 'summary';
+        query = '';
+        showUnchanged = false;
+        setupNavigation();
+    }
+    const actions = document.querySelector('#actions');
+    const button = node('button',comparison ? 'Swap builds' : 'Compare with…');
+    button.addEventListener('click',() => vscode.postMessage({action:comparison ? 'swap' : 'compare'}));
+    actions.replaceChildren(button);
     render();
     vscode.postMessage({action:'rendered'});
 });

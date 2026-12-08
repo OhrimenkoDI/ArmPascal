@@ -1,0 +1,47 @@
+{
+  "status": "passed",
+  "installedExtensionChanged": false,
+  "compilerInvoked": false,
+  "cases": [
+    "matching_builds_by_symbol_not_address",
+    "added_removed_and_ambiguous_names",
+    "search_sort_show_unchanged_swap_and_source_messages",
+    "single_report_in_isolated_extension_host",
+    "mismatched_statistics_rejected_by_the_compare_command",
+    "comparison_command_renders_saved_reports_in_isolated_extension_host"
+  ],
+  "extensionVersion": "0.2.1",
+  "vsCodeVersion": "1.149.0",
+  "inputs": [
+    {
+      "path": "build\\parallel-f401-size\\pwm-scales\\debug\\build-statistics.json",
+      "sha256": "575bfc464392c7eceb93d4cc8cf2fba4af28ef5a3721eac36b3d8cfd3708d923",
+      "target": "STM32F401RC",
+      "profile": "debug"
+    },
+    {
+      "path": "build\\parallel-f401-size\\pwm-scales\\release\\build-statistics.json",
+      "sha256": "23ed3a63fc485f52c40c11476e570c9c344d07479fa229f82c7765e4658926e0",
+      "target": "STM32F401RC",
+      "profile": "release"
+    }
+  ],
+  "flash": {
+    "label": "Flash used",
+    "before": 28525,
+    "after": 19417,
+    "delta": -9108
+  },
+  "staticRam": {
+    "label": "Static RAM",
+    "before": 6340,
+    "after": 6340,
+    "delta": 0
+  },
+  "instructions": {
+    "label": "Thumb instructions",
+    "before": 24546,
+    "after": 15344,
+    "delta": -9202
+  }
+}
