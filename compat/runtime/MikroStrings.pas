@@ -159,12 +159,11 @@ end;
 procedure MikroFloatToStr(Value: System.Single; var Dest: array of Byte);
 var
   Bits: record case Byte of 0: (Float: System.Single); 1: (Raw: LongWord); end;
-  Magnitude, Mantissa, Whole, Remainder, Fraction, Divisor: LongWord;
+  Magnitude, Mantissa, Whole, Remainder, Fraction, Divisor, Quotient: LongWord;
   Wide, Top, Mask, Half, Tail: QWord;
   Shift, Discard, Count, Cursor, i: LongInt;
   Negative: Boolean;
   Digits: array[0..9] of Byte;
-  Buffer: array[0..17] of Byte;
 begin
   Bits.Float := Value;
   Magnitude := Bits.Raw and $7FFFFFFF;
@@ -203,25 +202,28 @@ begin
       scaled fraction gives the same integer, without relying on an FPU. }
     Fraction := LongWord(Wide shr Shift);
   end;
-  Cursor := 0;
-  if Negative then begin Buffer[Cursor] := 45; Inc(Cursor); end;
   Count := 0;
   repeat
-    Digits[Count] := 48 + Whole mod 10;
-    Whole := Whole div 10;
+    Quotient := Whole div 10;
+    Digits[Count] := 48 + (Whole - Quotient * 10);
+    Whole := Quotient;
     Inc(Count);
   until Whole = 0;
-  while Count > 0 do begin Dec(Count); Buffer[Cursor] := Digits[Count]; Inc(Cursor); end;
-  Buffer[Cursor] := 46; Inc(Cursor);
+  Cursor := Ord(Negative);
+  { Check space for the whole digits, decimal point, five fractional
+    digits and final NUL before the first destination store. }
+  if Length(Dest) <= Cursor+Count+6 then Halt(201);
+  if Negative then Dest[0] := 45;
+  while Count > 0 do begin Dec(Count); Dest[Cursor] := Digits[Count]; Inc(Cursor); end;
+  Dest[Cursor] := 46; Inc(Cursor);
   Divisor := 10000;
   for i := 0 to 4 do begin
-    Buffer[Cursor] := 48 + Fraction div Divisor; Inc(Cursor);
-    Fraction := Fraction mod Divisor;
+    Quotient := Fraction div Divisor;
+    Dest[Cursor] := 48 + Quotient; Inc(Cursor);
+    Fraction := Fraction - Quotient * Divisor;
     Divisor := Divisor div 10;
   end;
-  Buffer[Cursor] := 0;
-  if Length(Dest) <= Cursor then Halt(201);
-  for i := 0 to Cursor do Dest[i] := Buffer[i];
+  Dest[Cursor] := 0;
 end;
 
 end.
