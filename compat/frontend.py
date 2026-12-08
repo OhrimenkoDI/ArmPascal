@@ -199,6 +199,8 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     from .sbits import lower_sbits
     gpio_edits, gpio_starts, needs_gpio, needs_ram_bits, needs_serial_bits = lower_sbits(sig, path, target, project_string_storage, member_starts)
     string_edits.extend(gpio_edits)
+    from .serial_reads import lower_serial_reads
+    string_edits.extend(lower_serial_reads(sig, path, libraries, gpio_starts))
     string_edits.extend(irq_edits)
     from .nop import lower_nop
     string_edits.extend(lower_nop(sig,path,project_string_storage))

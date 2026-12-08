@@ -1,0 +1,2734 @@
+{
+  "status": "passed",
+  "createdUtc": "2026-12-08T04:25:49.925897+00:00",
+  "hardwareAccessed": false,
+  "compilerSha256": "4591e5beb2bdbb278248ebd05bb259ba1a3b297c785a2662e34b9a9902897d3f",
+  "emulator": {
+    "upstreamRevision": "2bf1098e0defd95dd28553e78f853412e0507958",
+    "dllSha256": "b3e874ddf323d5d2caa4945f24909810fdcb881a4399685f2437455e2c222fee",
+    "architectures": [
+      "arm"
+    ],
+    "reason": "Unicorn #2309: memory hooks corrupt Thumb IT state in released 2.1.4",
+    "upstreamArmTests": "passed",
+    "upstreamArmTestCount": 33
+  },
+  "inputHashes": {
+    "build/serial-reads/inputs/SerialWordProbe.mpas": "0253622e49529fa504ec9c596f701566ce00756bf28ba82a5ff51e8f214d3002",
+    "legacy-snapshots/autonomy-20261206/GozStend/F401.mppar": "d70025bd69f1e1d5770723952a337b45b4b9530a11a669be68568c9129f021eb",
+    "legacy-snapshots/autonomy-20261206/GozStend/F401.mpas": "992f5f29c8eba802b4eb1a320b168d8b980401cb63c76b92559e83b8e6a06f58",
+    "legacy-snapshots/autonomy-20261206/GozStend/Dev1585.mpas": "2054b5bf4c05695bb17280bca721226f16cbc47ce39bdfb3df2864cad4e4e1e6",
+    "legacy-snapshots/autonomy-20261206/GozStend/uTimer401.mpas": "306572d1057860456103da381e9f5bb2f24888306c863d6e16518fde865d9433",
+    "legacy-snapshots/autonomy-20261206/GozStend/uHX711.mpas": "12effd88b3f664492613873558e20b8fe7139a1e395dfb58aa84aad9c8cadc1c",
+    "legacy-snapshots/autonomy-20261206/GozStend/uADXL345401.mpas": "7166edf2d829c73deb238bb94ae5fc0f1295b9d2901b2e0af2df7b3160b3fe85",
+    "legacy-snapshots/autonomy-20261206/GozStend/uADXL345Soft.mpas": "ed2d6f475e0e6924c232f9aa69d3befca19818722ffc5dbbf83dfb471b3e5291",
+    "legacy-snapshots/autonomy-20261206/GozStend/uTim3DMA401.mpas": "7ee60261665499ec895f0d067c43bdc1065f4edfd48b767d12770062e9d51380",
+    "legacy-snapshots/autonomy-20261206/GozStend/uTim1Ext.mpas": "d85f4c1fbd11ee360c68416ca8510355b79e76c2006c7bfe4017d28579e42f93",
+    "build/systick-legacy/input/uTiming.mpas": "dc6fe340d04871068a839b4b0d10dcfe315d16a7fc0122685f36c721ef224464",
+    "legacy-snapshots/autonomy-20261206/GozStend/uUSART1DMA2p401.mpas": "b80e36fe675da1af550b0703bee967df3634028a0448fd1305d43a09bf34bf89"
+  },
+  "sourceHashes": {
+    "tests/run_serial_reads.py": "73cea7141e9163102847f051f62f6f49876754ad7dbc685f5cda93418094237b",
+    "tests/run_record_layout.py": "85342917c218b258c745790fafba04a87f56d8154b9e5b35e3b22b3599b84f49",
+    "tests/run_project_scope.py": "38e87ffc9a91c279e2bdb3a193922d35f0d327b18db7c27f3a2e33344f784e63",
+    "tests/run_systick_legacy.py": "93c32f702b89cd5a0e9d66c66a121a2b73d891b110b45bbbaa333c368431e3b9",
+    "tests/emulator_version.py": "337cb472bd5feaf7377a4c7a8cde60cb3c6069ca249fe7e84dedebbf8cc0ebb3",
+    "apc.py": "edf754419fcef8a50ee8ceca0f0a347ba1d8d9de38ba47c0661a1b081c991c9f",
+    "libraries/stm32/MikroSerialReadsF401.pas": "ab370fca0cc48c28c8cba9408c4ad4c3160404d4540e66410bd72c2f004c18a9",
+    "libraries/stm32/ArmSerialBitsF401.pas": "c16d1aeb459986613f7c4a6c07a9b4ba80d3cea57e2253d98bf6411307c4ed2d",
+    "compat/armbuild.py": "e81a1151b20644738394c9b9e365ecd57eb8ad2a523ed47584022e192ef0dc0f",
+    "compat/arrays.py": "ee2fd50443dc00d3a6da705d8477a0b4ec34cfbd026f77b782d28f67c25f441e",
+    "compat/ascii.py": "6d89080516a8e67adf01c2b221dd2b0570a74eb8f7306de47c2bc4138ebf1133",
+    "compat/byte_constants.py": "040d32563af73fad6108183c96140ef3faf31ffa61e919381b7f4bf646e0af07",
+    "compat/callbacks.py": "f5131cf49eca8b76a2ef0e7aad60d08e632b9851d08de5879b596c7dce5bf42c",
+    "compat/callback_project.py": "e89d765575f8767c64b4b0b5b7aff960d5dcfc02b9c1ae598a48c3960b6359be",
+    "compat/capacities.py": "714a2e35ec99c2ab6ad80cb868f88192c49628c8fdc26398898d555859057270",
+    "compat/characters.py": "894c70b72ce1c7bf106b30430ec60511d385905d1592e60e5dc68fc067f454c5",
+    "compat/chararrays.py": "be30204059495b6801654fd65d960ec3fe19d7db09a0c595772e0984771ceddc",
+    "compat/char_calls.py": "4bf106b38b8eae7c47cc5b639992ac60ec6362682360325b91e43f324b60f60e",
+    "compat/concat.py": "4289483366b0e67bba359bdea301c799dfc0dc3b38ef861901a734fe2090ef95",
+    "compat/const_pointers.py": "f9ddaa19effbfb12048e198e6d4b956682a1b7142e9f6b9f673aff2094dad988",
+    "compat/corpus.py": "f1c89987fac827f60da6bf6b23c07e01744be6a7b0b133df76e440fe0eff1746",
+    "compat/device_flags.py": "1fb0891b8abdea1219457281eef0b266011628042c96d40b01460f015ff6122e",
+    "compat/fixes.py": "e9dcbedc9bd9b0a7853b963ae71e571a1e2fa2410e19bfcc092ee0240cb01b26",
+    "compat/frontend.py": "1e7e5395b932c62ec72191c721937e0de1c3817570eb06c2a9df0d44d88c6010",
+    "compat/gpio.py": "911f59ff4099352b2a0caf5a91bf693f3cd600420e3e59ca7bbcffbf0b566a7a",
+    "compat/includes.py": "e2c711b9b273b71a24e177410259cb1a1a454a601a3619d09f5fbe67c421ddf8",
+    "compat/interrupts.py": "32d9f13eeca1aec1e04bbb28744d606eca57730558189b25851bab38e1f9cebb",
+    "compat/libraries.py": "c265e87b94486dc4d9697a675a20c871834f11951a0e0c8e120730fc5200065e",
+    "compat/literals.py": "3e4ab4d8c2cc7b9290dbdd3eeff1ac802e5921f363074d33df00ebc1092608fd",
+    "compat/nop.py": "87f1e99768ca149a6df0352c007934f9d48b1b9fb0dd64d2f0ca59e91e48de0c",
+    "compat/packed.py": "caa6ebad7652b6f421968f0ae632513dc34cb10dea2eb5eda2e64cf438c47723",
+    "compat/pointers.py": "c3ac45d0b75b82add4e618ab9cd9f9b75fe4691da382e05ee3ed3f3754557dde",
+    "compat/preprocessor.py": "e3bb4ead241873566b696a3b1ceb215576fead11fe5b6512f29afe92fdbb38da",
+    "compat/project.py": "ac44085d396565d1418d75fa6c81feee71d05121fac1237922b3b0ad1b5137aa",
+    "compat/project_scope.py": "d6b1fdfe8ed1b663fb2f5e69204486546bdaea211f0866323159f7b74d2c4cc8",
+    "compat/ram_bits.py": "6844a37f49f37eff120ac0896b07ea17dff4b2000c8802f9d2352ed9a210fbb0",
+    "compat/ram_scopes.py": "c13b6aa1748d5f77e2b7b26419a60ab228983d5456f47cbfd6ec23bb8da86bb5",
+    "compat/records.py": "d987c11d556270ef7f3f9a4cf96e1759436d7b99c7056955997f16ddf6390b40",
+    "compat/record_constants.py": "8a4baa1a45d72bbe90698e6b80f1376e6a464c0aeeb0f4c1682b0d715cf7be63",
+    "compat/record_members.py": "67fb9ea97b598d64d1c214a71bfb0ee96f02849dc60fc9f8edf8fc40c6521a83",
+    "compat/rtl.py": "4afb3ead3c0a4682f83c1a2e8036f9b569e8313c76a838108c99bb9556f911c7",
+    "compat/sbits.py": "fac6462e9f25eadfffe10a5608c20b491b7b0d73e47e5a37ef306473916b4e2a",
+    "compat/sbit_bindings.py": "42f983c877fc8137ce4df73652d850745183e183a6c509f9aaa1e97cf9e9be5e",
+    "compat/scoped_aliases.py": "43ad07611720184d6c411844d09781f1534989d4fe380590990ad62e32f373b0",
+    "compat/serial_bits.py": "ce7b55c957e685634f3c120ca5ddd39d6580db6b94f62ec9e9aebc8a7e798a56",
+    "compat/serial_reads.py": "7254268982b859e0e9e2a82aa6199f7dd17bb2843f57cff5d6ed02a5b84351b6",
+    "compat/strings.py": "ac8d38b931eb6cbb4a98368bef3009030a1c93bf4e644a49e3e224ab06a48628",
+    "compat/string_project.py": "b282da231c43cf87930815fb017f38e367e1c9f04146e4267d5415556ebfee65",
+    "compat/systick.py": "c21a401a739edf5d373b9f50a7589f90594e39687202146887abdc350a8cb2c1",
+    "compat/targets.py": "1deaffac0d0f783c7e2dddf56e5712e5b02d32820483fb74191ca3e60ee70889",
+    "compat/with_scopes.py": "b52dfed9588bf7a96edde4591ca238e638d74316f4025a5157eef9dcd50fd5f8",
+    "compat/__init__.py": "a492ae3881504fdd28321c6c430ff8e7abbf47e0166e5af0d9228c7a025127ad"
+  },
+  "images": [
+    {
+      "target": "STM32F401CC",
+      "profile": "debug",
+      "imageSha256": "7673bd69f678e93c1f0592a075aef514d1548b350cf3cc87d0e2d42d2cefd428",
+      "flashBytes": 1653,
+      "staticRamBytes": 196,
+      "scenarios": [
+        {
+          "inputs": [
+            249,
+            305,
+            0
+          ],
+          "values": [
+            1,
+            249,
+            128,
+            305,
+            0,
+            192
+          ],
+          "trace": [
+            [
+              "read",
+              1073811456,
+              4,
+              249
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              249
+            ],
+            [
+              "read",
+              1073811460,
+              4,
+              305
+            ],
+            [
+              "read",
+              1073898636,
+              4,
+              0
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              192
+            ],
+            [
+              "read",
+              1073811460,
+              4,
+              305
+            ],
+            [
+              "read",
+              1073898636,
+              4,
+              0
+            ],
+            [
+              "read",
+              1073811460,
+              4,
+              305
+            ],
+            [
+              "read",
+              1073898636,
+              4,
+              0
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              192
+            ]
+          ],
+          "execution": {
+            "executedInstructions": 1509,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 196,
+              "write4": 67,
+              "read4": 60,
+              "read1": 2
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 252
+          }
+        },
+        {
+          "inputs": [
+            176,
+            255,
+            1
+          ],
+          "values": [
+            0,
+            176,
+            127,
+            255,
+            1,
+            128
+          ],
+          "trace": [
+            [
+              "read",
+              1073811456,
+              4,
+              176
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              176
+            ],
+            [
+              "read",
+              1073811460,
+              4,
+              255
+            ],
+            [
+              "read",
+              1073898636,
+              4,
+              1
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              128
+            ],
+            [
+              "read",
+              1073811460,
+              4,
+              255
+            ],
+            [
+              "read",
+              1073898636,
+              4,
+              1
+            ],
+            [
+              "read",
+              1073811460,
+              4,
+              255
+            ],
+            [
+              "read",
+              1073898636,
+              4,
+              1
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              128
+            ]
+          ],
+          "execution": {
+            "executedInstructions": 1509,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 196,
+              "write4": 67,
+              "read4": 60,
+              "read1": 2
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 252
+          }
+        },
+        {
+          "inputs": [
+            144,
+            0,
+            128
+          ],
+          "values": [
+            0,
+            144,
+            0,
+            0,
+            128,
+            128
+          ],
+          "trace": [
+            [
+              "read",
+              1073811456,
+              4,
+              144
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              144
+            ],
+            [
+              "read",
+              1073811460,
+              4,
+              0
+            ],
+            [
+              "read",
+              1073898636,
+              4,
+              128
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              128
+            ],
+            [
+              "read",
+              1073811460,
+              4,
+              0
+            ],
+            [
+              "read",
+              1073898636,
+              4,
+              128
+            ],
+            [
+              "read",
+              1073811460,
+              4,
+              0
+            ],
+            [
+              "read",
+              1073898636,
+              4,
+              128
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              128
+            ]
+          ],
+          "execution": {
+            "executedInstructions": 1509,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 196,
+              "write4": 67,
+              "read4": 60,
+              "read1": 2
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 252
+          }
+        },
+        {
+          "inputs": [
+            235,
+            165,
+            65535
+          ],
+          "values": [
+            1,
+            235,
+            255,
+            165,
+            65535,
+            192
+          ],
+          "trace": [
+            [
+              "read",
+              1073811456,
+              4,
+              235
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              235
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              235
+            ],
+            [
+              "read",
+              1073811460,
+              4,
+              165
+            ],
+            [
+              "read",
+              1073898636,
+              4,
+              65535
+            ],
+            [
+              "read",
+              1073811460,
+              4,
+              165
+            ],
+            [
+              "read",
+              1073898636,
+              4,
+              65535
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              192
+            ]
+          ],
+          "execution": {
+            "executedInstructions": 1479,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 196,
+              "write4": 60,
+              "read4": 54,
+              "read1": 2
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 252
+          }
+        },
+        {
+          "inputs": [
+            128,
+            15,
+            127
+          ],
+          "values": [
+            0,
+            128,
+            255,
+            15,
+            127,
+            128
+          ],
+          "trace": [
+            [
+              "read",
+              1073811456,
+              4,
+              128
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              128
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              128
+            ],
+            [
+              "read",
+              1073811460,
+              4,
+              15
+            ],
+            [
+              "read",
+              1073898636,
+              4,
+              127
+            ],
+            [
+              "read",
+              1073811460,
+              4,
+              15
+            ],
+            [
+              "read",
+              1073898636,
+              4,
+              127
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              128
+            ]
+          ],
+          "execution": {
+            "executedInstructions": 1479,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 196,
+              "write4": 60,
+              "read4": 54,
+              "read1": 2
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 252
+          }
+        }
+      ]
+    },
+    {
+      "target": "STM32F401CC",
+      "profile": "release",
+      "imageSha256": "39cf30a6d1e4ef34043b352f89f883c857413c6d3cbf34c2eb1f090221f68442",
+      "flashBytes": 1317,
+      "staticRamBytes": 176,
+      "scenarios": [
+        {
+          "inputs": [
+            249,
+            305,
+            0
+          ],
+          "values": [
+            1,
+            249,
+            128,
+            305,
+            0,
+            192
+          ],
+          "trace": [
+            [
+              "read",
+              1073811456,
+              4,
+              249
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              249
+            ],
+            [
+              "read",
+              1073811460,
+              4,
+              305
+            ],
+            [
+              "read",
+              1073898636,
+              4,
+              0
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              192
+            ],
+            [
+              "read",
+              1073811460,
+              4,
+              305
+            ],
+            [
+              "read",
+              1073898636,
+              4,
+              0
+            ],
+            [
+              "read",
+              1073811460,
+              4,
+              305
+            ],
+            [
+              "read",
+              1073898636,
+              4,
+              0
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              192
+            ]
+          ],
+          "execution": {
+            "executedInstructions": 1295,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 173,
+              "write4": 34,
+              "read4": 25
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 48
+          }
+        },
+        {
+          "inputs": [
+            176,
+            255,
+            1
+          ],
+          "values": [
+            0,
+            176,
+            127,
+            255,
+            1,
+            128
+          ],
+          "trace": [
+            [
+              "read",
+              1073811456,
+              4,
+              176
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              176
+            ],
+            [
+              "read",
+              1073811460,
+              4,
+              255
+            ],
+            [
+              "read",
+              1073898636,
+              4,
+              1
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              128
+            ],
+            [
+              "read",
+              1073811460,
+              4,
+              255
+            ],
+            [
+              "read",
+              1073898636,
+              4,
+              1
+            ],
+            [
+              "read",
+              1073811460,
+              4,
+              255
+            ],
+            [
+              "read",
+              1073898636,
+              4,
+              1
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              128
+            ]
+          ],
+          "execution": {
+            "executedInstructions": 1295,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 173,
+              "write4": 34,
+              "read4": 25
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 48
+          }
+        },
+        {
+          "inputs": [
+            144,
+            0,
+            128
+          ],
+          "values": [
+            0,
+            144,
+            0,
+            0,
+            128,
+            128
+          ],
+          "trace": [
+            [
+              "read",
+              1073811456,
+              4,
+              144
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              144
+            ],
+            [
+              "read",
+              1073811460,
+              4,
+              0
+            ],
+            [
+              "read",
+              1073898636,
+              4,
+              128
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              128
+            ],
+            [
+              "read",
+              1073811460,
+              4,
+              0
+            ],
+            [
+              "read",
+              1073898636,
+              4,
+              128
+            ],
+            [
+              "read",
+              1073811460,
+              4,
+              0
+            ],
+            [
+              "read",
+              1073898636,
+              4,
+              128
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              128
+            ]
+          ],
+          "execution": {
+            "executedInstructions": 1295,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 173,
+              "write4": 34,
+              "read4": 25
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 48
+          }
+        },
+        {
+          "inputs": [
+            235,
+            165,
+            65535
+          ],
+          "values": [
+            1,
+            235,
+            255,
+            165,
+            65535,
+            192
+          ],
+          "trace": [
+            [
+              "read",
+              1073811456,
+              4,
+              235
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              235
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              235
+            ],
+            [
+              "read",
+              1073811460,
+              4,
+              165
+            ],
+            [
+              "read",
+              1073898636,
+              4,
+              65535
+            ],
+            [
+              "read",
+              1073811460,
+              4,
+              165
+            ],
+            [
+              "read",
+              1073898636,
+              4,
+              65535
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              192
+            ]
+          ],
+          "execution": {
+            "executedInstructions": 1277,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 173,
+              "write4": 32,
+              "read4": 23
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 48
+          }
+        },
+        {
+          "inputs": [
+            128,
+            15,
+            127
+          ],
+          "values": [
+            0,
+            128,
+            255,
+            15,
+            127,
+            128
+          ],
+          "trace": [
+            [
+              "read",
+              1073811456,
+              4,
+              128
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              128
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              128
+            ],
+            [
+              "read",
+              1073811460,
+              4,
+              15
+            ],
+            [
+              "read",
+              1073898636,
+              4,
+              127
+            ],
+            [
+              "read",
+              1073811460,
+              4,
+              15
+            ],
+            [
+              "read",
+              1073898636,
+              4,
+              127
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              128
+            ]
+          ],
+          "execution": {
+            "executedInstructions": 1277,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 173,
+              "write4": 32,
+              "read4": 23
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 48
+          }
+        }
+      ]
+    },
+    {
+      "target": "STM32F401RC",
+      "profile": "debug",
+      "imageSha256": "7673bd69f678e93c1f0592a075aef514d1548b350cf3cc87d0e2d42d2cefd428",
+      "flashBytes": 1653,
+      "staticRamBytes": 196,
+      "scenarios": [
+        {
+          "inputs": [
+            249,
+            305,
+            0
+          ],
+          "values": [
+            1,
+            249,
+            128,
+            305,
+            0,
+            192
+          ],
+          "trace": [
+            [
+              "read",
+              1073811456,
+              4,
+              249
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              249
+            ],
+            [
+              "read",
+              1073811460,
+              4,
+              305
+            ],
+            [
+              "read",
+              1073898636,
+              4,
+              0
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              192
+            ],
+            [
+              "read",
+              1073811460,
+              4,
+              305
+            ],
+            [
+              "read",
+              1073898636,
+              4,
+              0
+            ],
+            [
+              "read",
+              1073811460,
+              4,
+              305
+            ],
+            [
+              "read",
+              1073898636,
+              4,
+              0
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              192
+            ]
+          ],
+          "execution": {
+            "executedInstructions": 1509,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 196,
+              "write4": 67,
+              "read4": 60,
+              "read1": 2
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 252
+          }
+        },
+        {
+          "inputs": [
+            176,
+            255,
+            1
+          ],
+          "values": [
+            0,
+            176,
+            127,
+            255,
+            1,
+            128
+          ],
+          "trace": [
+            [
+              "read",
+              1073811456,
+              4,
+              176
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              176
+            ],
+            [
+              "read",
+              1073811460,
+              4,
+              255
+            ],
+            [
+              "read",
+              1073898636,
+              4,
+              1
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              128
+            ],
+            [
+              "read",
+              1073811460,
+              4,
+              255
+            ],
+            [
+              "read",
+              1073898636,
+              4,
+              1
+            ],
+            [
+              "read",
+              1073811460,
+              4,
+              255
+            ],
+            [
+              "read",
+              1073898636,
+              4,
+              1
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              128
+            ]
+          ],
+          "execution": {
+            "executedInstructions": 1509,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 196,
+              "write4": 67,
+              "read4": 60,
+              "read1": 2
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 252
+          }
+        },
+        {
+          "inputs": [
+            144,
+            0,
+            128
+          ],
+          "values": [
+            0,
+            144,
+            0,
+            0,
+            128,
+            128
+          ],
+          "trace": [
+            [
+              "read",
+              1073811456,
+              4,
+              144
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              144
+            ],
+            [
+              "read",
+              1073811460,
+              4,
+              0
+            ],
+            [
+              "read",
+              1073898636,
+              4,
+              128
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              128
+            ],
+            [
+              "read",
+              1073811460,
+              4,
+              0
+            ],
+            [
+              "read",
+              1073898636,
+              4,
+              128
+            ],
+            [
+              "read",
+              1073811460,
+              4,
+              0
+            ],
+            [
+              "read",
+              1073898636,
+              4,
+              128
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              128
+            ]
+          ],
+          "execution": {
+            "executedInstructions": 1509,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 196,
+              "write4": 67,
+              "read4": 60,
+              "read1": 2
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 252
+          }
+        },
+        {
+          "inputs": [
+            235,
+            165,
+            65535
+          ],
+          "values": [
+            1,
+            235,
+            255,
+            165,
+            65535,
+            192
+          ],
+          "trace": [
+            [
+              "read",
+              1073811456,
+              4,
+              235
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              235
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              235
+            ],
+            [
+              "read",
+              1073811460,
+              4,
+              165
+            ],
+            [
+              "read",
+              1073898636,
+              4,
+              65535
+            ],
+            [
+              "read",
+              1073811460,
+              4,
+              165
+            ],
+            [
+              "read",
+              1073898636,
+              4,
+              65535
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              192
+            ]
+          ],
+          "execution": {
+            "executedInstructions": 1479,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 196,
+              "write4": 60,
+              "read4": 54,
+              "read1": 2
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 252
+          }
+        },
+        {
+          "inputs": [
+            128,
+            15,
+            127
+          ],
+          "values": [
+            0,
+            128,
+            255,
+            15,
+            127,
+            128
+          ],
+          "trace": [
+            [
+              "read",
+              1073811456,
+              4,
+              128
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              128
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              128
+            ],
+            [
+              "read",
+              1073811460,
+              4,
+              15
+            ],
+            [
+              "read",
+              1073898636,
+              4,
+              127
+            ],
+            [
+              "read",
+              1073811460,
+              4,
+              15
+            ],
+            [
+              "read",
+              1073898636,
+              4,
+              127
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              128
+            ]
+          ],
+          "execution": {
+            "executedInstructions": 1479,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 196,
+              "write4": 60,
+              "read4": 54,
+              "read1": 2
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 252
+          }
+        }
+      ]
+    },
+    {
+      "target": "STM32F401RC",
+      "profile": "release",
+      "imageSha256": "39cf30a6d1e4ef34043b352f89f883c857413c6d3cbf34c2eb1f090221f68442",
+      "flashBytes": 1317,
+      "staticRamBytes": 176,
+      "scenarios": [
+        {
+          "inputs": [
+            249,
+            305,
+            0
+          ],
+          "values": [
+            1,
+            249,
+            128,
+            305,
+            0,
+            192
+          ],
+          "trace": [
+            [
+              "read",
+              1073811456,
+              4,
+              249
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              249
+            ],
+            [
+              "read",
+              1073811460,
+              4,
+              305
+            ],
+            [
+              "read",
+              1073898636,
+              4,
+              0
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              192
+            ],
+            [
+              "read",
+              1073811460,
+              4,
+              305
+            ],
+            [
+              "read",
+              1073898636,
+              4,
+              0
+            ],
+            [
+              "read",
+              1073811460,
+              4,
+              305
+            ],
+            [
+              "read",
+              1073898636,
+              4,
+              0
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              192
+            ]
+          ],
+          "execution": {
+            "executedInstructions": 1295,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 173,
+              "write4": 34,
+              "read4": 25
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 48
+          }
+        },
+        {
+          "inputs": [
+            176,
+            255,
+            1
+          ],
+          "values": [
+            0,
+            176,
+            127,
+            255,
+            1,
+            128
+          ],
+          "trace": [
+            [
+              "read",
+              1073811456,
+              4,
+              176
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              176
+            ],
+            [
+              "read",
+              1073811460,
+              4,
+              255
+            ],
+            [
+              "read",
+              1073898636,
+              4,
+              1
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              128
+            ],
+            [
+              "read",
+              1073811460,
+              4,
+              255
+            ],
+            [
+              "read",
+              1073898636,
+              4,
+              1
+            ],
+            [
+              "read",
+              1073811460,
+              4,
+              255
+            ],
+            [
+              "read",
+              1073898636,
+              4,
+              1
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              128
+            ]
+          ],
+          "execution": {
+            "executedInstructions": 1295,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 173,
+              "write4": 34,
+              "read4": 25
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 48
+          }
+        },
+        {
+          "inputs": [
+            144,
+            0,
+            128
+          ],
+          "values": [
+            0,
+            144,
+            0,
+            0,
+            128,
+            128
+          ],
+          "trace": [
+            [
+              "read",
+              1073811456,
+              4,
+              144
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              144
+            ],
+            [
+              "read",
+              1073811460,
+              4,
+              0
+            ],
+            [
+              "read",
+              1073898636,
+              4,
+              128
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              128
+            ],
+            [
+              "read",
+              1073811460,
+              4,
+              0
+            ],
+            [
+              "read",
+              1073898636,
+              4,
+              128
+            ],
+            [
+              "read",
+              1073811460,
+              4,
+              0
+            ],
+            [
+              "read",
+              1073898636,
+              4,
+              128
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              128
+            ]
+          ],
+          "execution": {
+            "executedInstructions": 1295,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 173,
+              "write4": 34,
+              "read4": 25
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 48
+          }
+        },
+        {
+          "inputs": [
+            235,
+            165,
+            65535
+          ],
+          "values": [
+            1,
+            235,
+            255,
+            165,
+            65535,
+            192
+          ],
+          "trace": [
+            [
+              "read",
+              1073811456,
+              4,
+              235
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              235
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              235
+            ],
+            [
+              "read",
+              1073811460,
+              4,
+              165
+            ],
+            [
+              "read",
+              1073898636,
+              4,
+              65535
+            ],
+            [
+              "read",
+              1073811460,
+              4,
+              165
+            ],
+            [
+              "read",
+              1073898636,
+              4,
+              65535
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              192
+            ]
+          ],
+          "execution": {
+            "executedInstructions": 1277,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 173,
+              "write4": 32,
+              "read4": 23
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 48
+          }
+        },
+        {
+          "inputs": [
+            128,
+            15,
+            127
+          ],
+          "values": [
+            0,
+            128,
+            255,
+            15,
+            127,
+            128
+          ],
+          "trace": [
+            [
+              "read",
+              1073811456,
+              4,
+              128
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              128
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              128
+            ],
+            [
+              "read",
+              1073811460,
+              4,
+              15
+            ],
+            [
+              "read",
+              1073898636,
+              4,
+              127
+            ],
+            [
+              "read",
+              1073811460,
+              4,
+              15
+            ],
+            [
+              "read",
+              1073898636,
+              4,
+              127
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              128
+            ]
+          ],
+          "execution": {
+            "executedInstructions": 1277,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 173,
+              "write4": 32,
+              "read4": 23
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 48
+          }
+        }
+      ]
+    },
+    {
+      "target": "STM32F401RE",
+      "profile": "debug",
+      "imageSha256": "56a6780c1d5fe8750194b2ed5a1c8720b115debea823fa3a0850d737aa6afdbc",
+      "flashBytes": 1653,
+      "staticRamBytes": 196,
+      "scenarios": [
+        {
+          "inputs": [
+            249,
+            305,
+            0
+          ],
+          "values": [
+            1,
+            249,
+            128,
+            305,
+            0,
+            192
+          ],
+          "trace": [
+            [
+              "read",
+              1073811456,
+              4,
+              249
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              249
+            ],
+            [
+              "read",
+              1073811460,
+              4,
+              305
+            ],
+            [
+              "read",
+              1073898636,
+              4,
+              0
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              192
+            ],
+            [
+              "read",
+              1073811460,
+              4,
+              305
+            ],
+            [
+              "read",
+              1073898636,
+              4,
+              0
+            ],
+            [
+              "read",
+              1073811460,
+              4,
+              305
+            ],
+            [
+              "read",
+              1073898636,
+              4,
+              0
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              192
+            ]
+          ],
+          "execution": {
+            "executedInstructions": 1509,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 196,
+              "write4": 67,
+              "read4": 60,
+              "read1": 2
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 252
+          }
+        },
+        {
+          "inputs": [
+            176,
+            255,
+            1
+          ],
+          "values": [
+            0,
+            176,
+            127,
+            255,
+            1,
+            128
+          ],
+          "trace": [
+            [
+              "read",
+              1073811456,
+              4,
+              176
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              176
+            ],
+            [
+              "read",
+              1073811460,
+              4,
+              255
+            ],
+            [
+              "read",
+              1073898636,
+              4,
+              1
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              128
+            ],
+            [
+              "read",
+              1073811460,
+              4,
+              255
+            ],
+            [
+              "read",
+              1073898636,
+              4,
+              1
+            ],
+            [
+              "read",
+              1073811460,
+              4,
+              255
+            ],
+            [
+              "read",
+              1073898636,
+              4,
+              1
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              128
+            ]
+          ],
+          "execution": {
+            "executedInstructions": 1509,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 196,
+              "write4": 67,
+              "read4": 60,
+              "read1": 2
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 252
+          }
+        },
+        {
+          "inputs": [
+            144,
+            0,
+            128
+          ],
+          "values": [
+            0,
+            144,
+            0,
+            0,
+            128,
+            128
+          ],
+          "trace": [
+            [
+              "read",
+              1073811456,
+              4,
+              144
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              144
+            ],
+            [
+              "read",
+              1073811460,
+              4,
+              0
+            ],
+            [
+              "read",
+              1073898636,
+              4,
+              128
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              128
+            ],
+            [
+              "read",
+              1073811460,
+              4,
+              0
+            ],
+            [
+              "read",
+              1073898636,
+              4,
+              128
+            ],
+            [
+              "read",
+              1073811460,
+              4,
+              0
+            ],
+            [
+              "read",
+              1073898636,
+              4,
+              128
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              128
+            ]
+          ],
+          "execution": {
+            "executedInstructions": 1509,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 196,
+              "write4": 67,
+              "read4": 60,
+              "read1": 2
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 252
+          }
+        },
+        {
+          "inputs": [
+            235,
+            165,
+            65535
+          ],
+          "values": [
+            1,
+            235,
+            255,
+            165,
+            65535,
+            192
+          ],
+          "trace": [
+            [
+              "read",
+              1073811456,
+              4,
+              235
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              235
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              235
+            ],
+            [
+              "read",
+              1073811460,
+              4,
+              165
+            ],
+            [
+              "read",
+              1073898636,
+              4,
+              65535
+            ],
+            [
+              "read",
+              1073811460,
+              4,
+              165
+            ],
+            [
+              "read",
+              1073898636,
+              4,
+              65535
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              192
+            ]
+          ],
+          "execution": {
+            "executedInstructions": 1479,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 196,
+              "write4": 60,
+              "read4": 54,
+              "read1": 2
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 252
+          }
+        },
+        {
+          "inputs": [
+            128,
+            15,
+            127
+          ],
+          "values": [
+            0,
+            128,
+            255,
+            15,
+            127,
+            128
+          ],
+          "trace": [
+            [
+              "read",
+              1073811456,
+              4,
+              128
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              128
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              128
+            ],
+            [
+              "read",
+              1073811460,
+              4,
+              15
+            ],
+            [
+              "read",
+              1073898636,
+              4,
+              127
+            ],
+            [
+              "read",
+              1073811460,
+              4,
+              15
+            ],
+            [
+              "read",
+              1073898636,
+              4,
+              127
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              128
+            ]
+          ],
+          "execution": {
+            "executedInstructions": 1479,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 196,
+              "write4": 60,
+              "read4": 54,
+              "read1": 2
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 252
+          }
+        }
+      ]
+    },
+    {
+      "target": "STM32F401RE",
+      "profile": "release",
+      "imageSha256": "c63835d6ca1fa23554ec3c660efd4b9e2c657cab57013136c4c3509197fc95b9",
+      "flashBytes": 1317,
+      "staticRamBytes": 176,
+      "scenarios": [
+        {
+          "inputs": [
+            249,
+            305,
+            0
+          ],
+          "values": [
+            1,
+            249,
+            128,
+            305,
+            0,
+            192
+          ],
+          "trace": [
+            [
+              "read",
+              1073811456,
+              4,
+              249
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              249
+            ],
+            [
+              "read",
+              1073811460,
+              4,
+              305
+            ],
+            [
+              "read",
+              1073898636,
+              4,
+              0
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              192
+            ],
+            [
+              "read",
+              1073811460,
+              4,
+              305
+            ],
+            [
+              "read",
+              1073898636,
+              4,
+              0
+            ],
+            [
+              "read",
+              1073811460,
+              4,
+              305
+            ],
+            [
+              "read",
+              1073898636,
+              4,
+              0
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              192
+            ]
+          ],
+          "execution": {
+            "executedInstructions": 1295,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 173,
+              "write4": 34,
+              "read4": 25
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 48
+          }
+        },
+        {
+          "inputs": [
+            176,
+            255,
+            1
+          ],
+          "values": [
+            0,
+            176,
+            127,
+            255,
+            1,
+            128
+          ],
+          "trace": [
+            [
+              "read",
+              1073811456,
+              4,
+              176
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              176
+            ],
+            [
+              "read",
+              1073811460,
+              4,
+              255
+            ],
+            [
+              "read",
+              1073898636,
+              4,
+              1
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              128
+            ],
+            [
+              "read",
+              1073811460,
+              4,
+              255
+            ],
+            [
+              "read",
+              1073898636,
+              4,
+              1
+            ],
+            [
+              "read",
+              1073811460,
+              4,
+              255
+            ],
+            [
+              "read",
+              1073898636,
+              4,
+              1
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              128
+            ]
+          ],
+          "execution": {
+            "executedInstructions": 1295,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 173,
+              "write4": 34,
+              "read4": 25
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 48
+          }
+        },
+        {
+          "inputs": [
+            144,
+            0,
+            128
+          ],
+          "values": [
+            0,
+            144,
+            0,
+            0,
+            128,
+            128
+          ],
+          "trace": [
+            [
+              "read",
+              1073811456,
+              4,
+              144
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              144
+            ],
+            [
+              "read",
+              1073811460,
+              4,
+              0
+            ],
+            [
+              "read",
+              1073898636,
+              4,
+              128
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              128
+            ],
+            [
+              "read",
+              1073811460,
+              4,
+              0
+            ],
+            [
+              "read",
+              1073898636,
+              4,
+              128
+            ],
+            [
+              "read",
+              1073811460,
+              4,
+              0
+            ],
+            [
+              "read",
+              1073898636,
+              4,
+              128
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              128
+            ]
+          ],
+          "execution": {
+            "executedInstructions": 1295,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 173,
+              "write4": 34,
+              "read4": 25
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 48
+          }
+        },
+        {
+          "inputs": [
+            235,
+            165,
+            65535
+          ],
+          "values": [
+            1,
+            235,
+            255,
+            165,
+            65535,
+            192
+          ],
+          "trace": [
+            [
+              "read",
+              1073811456,
+              4,
+              235
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              235
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              235
+            ],
+            [
+              "read",
+              1073811460,
+              4,
+              165
+            ],
+            [
+              "read",
+              1073898636,
+              4,
+              65535
+            ],
+            [
+              "read",
+              1073811460,
+              4,
+              165
+            ],
+            [
+              "read",
+              1073898636,
+              4,
+              65535
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              192
+            ]
+          ],
+          "execution": {
+            "executedInstructions": 1277,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 173,
+              "write4": 32,
+              "read4": 23
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 48
+          }
+        },
+        {
+          "inputs": [
+            128,
+            15,
+            127
+          ],
+          "values": [
+            0,
+            128,
+            255,
+            15,
+            127,
+            128
+          ],
+          "trace": [
+            [
+              "read",
+              1073811456,
+              4,
+              128
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              128
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              128
+            ],
+            [
+              "read",
+              1073811460,
+              4,
+              15
+            ],
+            [
+              "read",
+              1073898636,
+              4,
+              127
+            ],
+            [
+              "read",
+              1073811460,
+              4,
+              15
+            ],
+            [
+              "read",
+              1073898636,
+              4,
+              127
+            ],
+            [
+              "read",
+              1073811456,
+              4,
+              128
+            ]
+          ],
+          "execution": {
+            "executedInstructions": 1277,
+            "unalignedRamAccesses": [],
+            "ramAccessWidths": {
+              "write1": 173,
+              "write4": 32,
+              "read4": 23
+            },
+            "note": "Includes startup; instructions are not cycles or hardware time.",
+            "rawRecordBytes": {},
+            "observedStackBytes": 48
+          }
+        }
+      ]
+    }
+  ],
+  "negative": [
+    {
+      "case": "write",
+      "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\serial-reads\\inputs\\write.mpas(2,7) Error: MP029: Whole serial register writes require a separate register policy"
+    },
+    {
+      "case": "count-write",
+      "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\serial-reads\\inputs\\count-write.mpas(2,7) Error: MP029: Whole serial register writes require a separate register policy"
+    },
+    {
+      "case": "address",
+      "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\serial-reads\\inputs\\address.mpas(2,19) Error: MP029: Serial register address binding requires a separate DMA policy"
+    },
+    {
+      "case": "compound",
+      "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\serial-reads\\inputs\\compound.mpas(2,12) Error: MP029: Expected a direct whole-register read into a named variable or a scalar minus DMA2_S5NDTR"
+    },
+    {
+      "case": "field",
+      "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\serial-reads\\inputs\\field.mpas(2,12) Error: MP029: Expected a direct whole-register read into a named variable or a scalar minus DMA2_S5NDTR"
+    },
+    {
+      "case": "bit-field",
+      "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\serial-reads\\inputs\\bit-field.mpas(2,12) Error: MP022: RAM bit expression needs one visible directly declared scalar; types/constants, missing or ambiguous bindings are not storage"
+    },
+    {
+      "case": "shadow",
+      "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\serial-reads\\inputs\\shadow.mpas(1,33) Error: MP023: Declaration shadows a selected runtime library identifier: USART1_SR"
+    },
+    {
+      "case": "foreign-cpu",
+      "diagnostic": "LIB001: serial-reads-f401 requires an explicit STM32F401CC/RC/RE target"
+    }
+  ],
+  "projectAttempt": {
+    "status": "rejected",
+    "target": "STM32F401RC",
+    "reloadCorrection": {
+      "originalSha256": "36c49ad9f5ef4394c0c96d9346b078353d27e8e9f9c6c8da1078ab6e8d038e40",
+      "derivedSha256": "dc6fe340d04871068a839b4b0d10dcfe315d16a7fc0122685f36c721ef224464",
+      "line": 49,
+      "before": "STK_LOAD:=0xFFFFFFFF;",
+      "after": "STK_LOAD:=0x00FFFFFF;",
+      "scope": "Explicit derived-copy experiment after user acknowledged source error; assumes intended maximum 24-bit reload. Not an automatic compiler rewrite or confirmation of intended timer period."
+    },
+    "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uUSART1DMA2p401.mpas(217,18) Error: MP029: Serial register address binding requires a separate DMA policy",
+    "snapshotManifestSha256": "e46482f7bbc5394521fcb5d3cf82c42f49076326dc47794291ba2965086af99e"
+  },
+  "scopeRegression": {
+    "baselineReportSha256": "cc1ff38abd63e5f8f3dff798595f67790d7a8bb4e9e9dd261e8cd4c6f455f8b9",
+    "imagesUnchanged": 32,
+    "rejectionsRepeated": 66
+  }
+}

@@ -5,7 +5,7 @@ from .callback_project import Module
 from .scoped_aliases import declared_names
 
 ROOT=Path(__file__).resolve().parents[1]
-LIBRARY_IDS=('gpio-f401','nvic-f401','systick-f401')
+LIBRARY_IDS=('gpio-f401','nvic-f401','systick-f401','serial-reads-f401')
 
 
 @dataclass(frozen=True)
@@ -25,6 +25,11 @@ def resolve_libraries(ids=(),target=None):
         seen.add(name)
         if target not in ('STM32F401CC','STM32F401RC','STM32F401RE'):
             raise ValueError('LIB001: '+name+' requires an explicit STM32F401CC/RC/RE target')
+        if name=='serial-reads-f401':
+            from .serial_reads import OWNED
+            result.append(RuntimeLibrary(name,'MikroSerialReadsF401',ROOT/'libraries/stm32/MikroSerialReadsF401.pas',frozenset(OWNED),
+                'One word load per USART1_SR/DR or DMA2_S5NDTR read; preserves source order for separate assignments'))
+            continue
         if name=='systick-f401':
             from .systick import OWNED
             result.append(RuntimeLibrary(name,'MikroSysTickF401',ROOT/'libraries/stm32/MikroSysTickF401.pas',frozenset(OWNED),
