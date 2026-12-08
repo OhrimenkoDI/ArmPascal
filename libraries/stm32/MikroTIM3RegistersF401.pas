@@ -15,6 +15,8 @@ procedure APCTIM3Write(Offset: LongWord; Value: Int64);
 procedure APCTIM3WriteBit(Offset, BitIndex, Value: LongWord);
 procedure APCTIM3WriteScaledCompare(Offset, Operand: LongWord; Factor: Single);
 function APCTIM3CompareAddress(Offset: LongWord): LongWord;
+function APCTIM3CounterValue(Value: Int64): LongWord;
+function APCTIM3ScaledCount(Operand: LongWord; Factor: Single): LongWord;
 
 implementation
 
@@ -27,12 +29,18 @@ asm
   str r1, [r0]
 end;
 
+function APCTIM3CounterValue(Value: Int64): LongWord;
+begin
+  if (Value < 0) or (Value > 65535) then Halt(214);
+  Result := LongWord(Value);
+end;
+
 procedure APCTIM3Write(Offset: LongWord; Value: Int64);
 begin
   case Offset of
     $00, $04, $0C, $20: if Value <> 0 then Halt(214);
     $18, $1C: if Value <> $6868 then Halt(214);
-    $24, $28, $2C, $34, $38, $3C, $40: if (Value < 0) or (Value > 65535) then Halt(214);
+    $24, $28, $2C, $34, $38, $3C, $40: Value := APCTIM3CounterValue(Value);
   else
     Halt(214);
   end;
@@ -68,14 +76,14 @@ begin
   end;
 end;
 
-procedure APCTIM3WriteScaledCompare(Offset, Operand: LongWord; Factor: Single);
-var Bits, Exponent, Count: LongWord;
+function APCTIM3ScaledCount(Operand: LongWord; Factor: Single): LongWord;
+var Bits, Exponent: LongWord;
     Product: QWord;
 begin
   Move(Factor, Bits, SizeOf(Bits));
   Exponent := (Bits shr 23) and $FF;
   if (Operand > 65535) or ((Bits and $80000000) <> 0) or (Exponent = $FF) then Halt(214);
-  Count := 0;
+  Result := 0;
   if (Operand <> 0) and (Exponent > 110) then begin
     if Exponent >= 143 then Halt(214);
     { Operand is exactly representable. Truncating the positive binary32
@@ -84,8 +92,14 @@ begin
     Product := QWord(Operand) * ((Bits and $7FFFFF) or $800000);
     Product := Product shr (150-Exponent);
     if Product > 65535 then Halt(214);
-    Count := LongWord(Product);
+    Result := LongWord(Product);
   end;
+end;
+
+procedure APCTIM3WriteScaledCompare(Offset, Operand: LongWord; Factor: Single);
+var Count: LongWord;
+begin
+  Count := APCTIM3ScaledCount(Operand, Factor);
   StoreRegister(APCTIM3CompareAddress(Offset), Count);
 end;
 

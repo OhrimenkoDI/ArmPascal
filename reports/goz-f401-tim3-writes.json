@@ -1,0 +1,308 @@
+{
+  "status": "passed",
+  "hardwareAccessed": false,
+  "profiles": [
+    {
+      "profile": "release",
+      "flashBytes": 22621,
+      "staticRamBytes": 6340,
+      "imageSha256": "aa35d15d9c8ed72b25cb5ee2a57f3ccf4782fea086c8d67e0c76cbe1195edf87",
+      "traceSha256": "589b2d3a81e156365428478da991945d52c1f5fff80a1905ae0c1b462549d950",
+      "initEvents": 279,
+      "matchedTransitions": 196,
+      "pulseInputsPerTransition": 3,
+      "functions": {
+        "TIM3DMAINIT": 672,
+        "SETREGTIMER$LONGWORD": 1116,
+        "SETPWMTIMER$WORD$WORD$WORD$WORD": 580
+      },
+      "clockCases": [
+        "success",
+        "already-active",
+        "pwr-gate",
+        "voltage-write",
+        "flash",
+        "prescalers",
+        "pll-write",
+        "hse",
+        "pll",
+        "voltage-ready",
+        "sysclk"
+      ],
+      "adxlFrames": 2,
+      "previous": {
+        "sha256": "0598671e60951be9303174254a043cd79e53c05a1c9452ee34d8fe127a4db5ab",
+        "flashBytes": 22797,
+        "tim3RegisterCalls": {
+          "STOREREGISTER": 2,
+          "APCTIM3COMPAREADDRESS": 5,
+          "APCTIM3WRITE": 8,
+          "APCTIM3WRITESCALEDCOMPARE": 8
+        },
+        "imageDirectCallSites": 836
+      },
+      "statistics": {
+        "tim3RegisterCalls": {
+          "APCTIM3COUNTERVALUE": 8,
+          "APCTIM3SCALEDCOUNT": 8
+        },
+        "imageDirectCallSites": 825
+      }
+    },
+    {
+      "profile": "debug",
+      "flashBytes": 33321,
+      "staticRamBytes": 6340,
+      "imageSha256": "8dbb8bf29e26cef6acd9e130c47bf1b2f87a228ea93071b0d78bdedcac8993dd",
+      "traceSha256": "589b2d3a81e156365428478da991945d52c1f5fff80a1905ae0c1b462549d950",
+      "initEvents": 279,
+      "matchedTransitions": 196,
+      "pulseInputsPerTransition": 3,
+      "functions": {
+        "TIM3DMAINIT": 936,
+        "SETREGTIMER$LONGWORD": 1136,
+        "SETPWMTIMER$WORD$WORD$WORD$WORD": 812
+      },
+      "clockCases": [
+        "success",
+        "already-active",
+        "pwr-gate",
+        "voltage-write",
+        "flash",
+        "prescalers",
+        "pll-write",
+        "hse",
+        "pll",
+        "voltage-ready",
+        "sysclk"
+      ],
+      "adxlFrames": 2,
+      "previous": {
+        "sha256": "efed30508cceb0138ff7fd8e5a807340c5a27bf657351057e50a252df24f3158",
+        "flashBytes": 33593,
+        "tim3RegisterCalls": {
+          "STOREREGISTER": 2,
+          "APCTIM3COMPAREADDRESS": 5,
+          "APCTIM3WRITE": 8,
+          "APCTIM3WRITESCALEDCOMPARE": 8
+        },
+        "imageDirectCallSites": 837
+      },
+      "statistics": {
+        "tim3RegisterCalls": {
+          "APCTIM3COUNTERVALUE": 8,
+          "APCTIM3SCALEDCOUNT": 8
+        },
+        "imageDirectCallSites": 826
+      }
+    }
+  ],
+  "registerProbes": [
+    {
+      "target": "STM32F401CC",
+      "profile": "debug",
+      "imageSha256": "6b4f29b81ff87701b53efa78765ff5aaa4e6d4d384f0b294cc1b94293a23a908",
+      "disasmSha256": "a5af39d38ed5726468e862f1c832272748e658a3eb21c15298e60694d05d8182",
+      "staticRamBytes": 172,
+      "flashBytes": 2277,
+      "execution": {
+        "executedInstructions": 5806,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 313,
+          "write4": 616,
+          "read4": 920,
+          "write2": 12,
+          "read2": 48,
+          "read1": 144
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 204
+      }
+    },
+    {
+      "target": "STM32F401CC",
+      "profile": "release",
+      "imageSha256": "ecd7fd0dff316eda1428b23e64cfdd9e9ba5c808dbf8e0d0f026cb8d57566e18",
+      "disasmSha256": "eb524fa0ffc7908e6b8a80721012aad227952a33e18f088fc99993cfec1b4e12",
+      "staticRamBytes": 156,
+      "flashBytes": 1913,
+      "execution": {
+        "executedInstructions": 4822,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 297,
+          "write4": 413,
+          "read4": 510,
+          "read1": 144
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 88
+      }
+    },
+    {
+      "target": "STM32F401RC",
+      "profile": "debug",
+      "imageSha256": "6b4f29b81ff87701b53efa78765ff5aaa4e6d4d384f0b294cc1b94293a23a908",
+      "disasmSha256": "a5af39d38ed5726468e862f1c832272748e658a3eb21c15298e60694d05d8182",
+      "staticRamBytes": 172,
+      "flashBytes": 2277,
+      "execution": {
+        "executedInstructions": 5806,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 313,
+          "write4": 616,
+          "read4": 920,
+          "write2": 12,
+          "read2": 48,
+          "read1": 144
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 204
+      }
+    },
+    {
+      "target": "STM32F401RC",
+      "profile": "release",
+      "imageSha256": "ecd7fd0dff316eda1428b23e64cfdd9e9ba5c808dbf8e0d0f026cb8d57566e18",
+      "disasmSha256": "eb524fa0ffc7908e6b8a80721012aad227952a33e18f088fc99993cfec1b4e12",
+      "staticRamBytes": 156,
+      "flashBytes": 1913,
+      "execution": {
+        "executedInstructions": 4822,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 297,
+          "write4": 413,
+          "read4": 510,
+          "read1": 144
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 88
+      }
+    },
+    {
+      "target": "STM32F401RE",
+      "profile": "debug",
+      "imageSha256": "05addd159d93dc4ef6d59c9afc9e4c25a60202cbf634eacaeed9357d03aea11a",
+      "disasmSha256": "992a06770955a6e3a6f440d6443e3333a93429e09a521861b838a879e1ba0046",
+      "staticRamBytes": 172,
+      "flashBytes": 2277,
+      "execution": {
+        "executedInstructions": 5806,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 313,
+          "write4": 616,
+          "read4": 920,
+          "write2": 12,
+          "read2": 48,
+          "read1": 144
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 204
+      }
+    },
+    {
+      "target": "STM32F401RE",
+      "profile": "release",
+      "imageSha256": "412445424b3c7b68e8eb7228080158c0b2a63eb9bd0780cdd2dcbcd5d432851c",
+      "disasmSha256": "abce02ff0626da1e1cc399007862e1ce3ee2f2814f9e15ccdf5675db085e77e2",
+      "staticRamBytes": 156,
+      "flashBytes": 1913,
+      "execution": {
+        "executedInstructions": 4822,
+        "unalignedRamAccesses": [],
+        "ramAccessWidths": {
+          "write1": 297,
+          "write4": 413,
+          "read4": 510,
+          "read1": 144
+        },
+        "note": "Includes startup; instructions are not cycles or hardware time.",
+        "rawRecordBytes": {},
+        "observedStackBytes": 88
+      }
+    }
+  ],
+  "negative": [
+    {
+      "case": "reserved-bits",
+      "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\goz-f401-tim3-write\\registers\\negative\\reserved-bits.mpas(1,47) Error: MP035: TIM3 control write requires the supported literal 0"
+    },
+    {
+      "case": "unsupported-read",
+      "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\goz-f401-tim3-write\\registers\\negative\\unsupported-read.mpas(1,50) Error: MP035: Expected a direct supported TIM3 write or matching DMA1 PAR assignment"
+    },
+    {
+      "case": "zero-event",
+      "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\goz-f401-tim3-write\\registers\\negative\\zero-event.mpas(1,47) Error: MP035: Expected a literal 0 or 1 for a TIM3 bit, or 1 for the EGR update event"
+    },
+    {
+      "case": "wrong-dma-stream",
+      "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\goz-f401-tim3-write\\registers\\negative\\wrong-dma-stream.mpas(1,60) Error: MP035: Expected a direct supported TIM3 write or matching DMA1 PAR assignment"
+    },
+    {
+      "case": "direct-alias",
+      "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\goz-f401-tim3-write\\registers\\negative\\direct-alias.mpas(1,70) Error: MP035: Expected a direct supported TIM3 write or matching DMA1 PAR assignment"
+    },
+    {
+      "case": "float-counter",
+      "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\goz-f401-tim3-write\\registers\\negative\\float-counter.mpas(1,47) Error: MP035: Expected a scalar integer expression or a single-precision compare product"
+    },
+    {
+      "case": "overflow",
+      "profile": "debug",
+      "imageSha256": "c1f64ed77c85001f0e06befbf8aeac92d3c1fb4d445e02c63c8dc52ff0a027bc",
+      "haltBeforeMMIO": true
+    },
+    {
+      "case": "overflow",
+      "profile": "release",
+      "imageSha256": "f1eeb26073dd58ce2923e31056205485bc6c91fbc2941a5168649cfa87ec2bf3",
+      "haltBeforeMMIO": true
+    },
+    {
+      "case": "literal-overflow",
+      "profile": "debug",
+      "imageSha256": "807bd59e19db949aeeaefd6baec88676c3dbee5ccf6a34937d7eb50d5defd08c",
+      "haltBeforeMMIO": true
+    },
+    {
+      "case": "literal-overflow",
+      "profile": "release",
+      "imageSha256": "c09d5ae97421762f57fb6e7fa93fc1884794c07af640c7c68f0e2c6abcebb91c",
+      "haltBeforeMMIO": true
+    },
+    {
+      "case": "signed-underflow",
+      "profile": "debug",
+      "imageSha256": "92b07e117736808bdcf072d8e7de5cd39ce18d4117fb0238b4a8deb3e61a78fe",
+      "haltBeforeMMIO": true
+    },
+    {
+      "case": "signed-underflow",
+      "profile": "release",
+      "imageSha256": "1059bb0cfcd74c9841a55ee0fb9d8195ae47db4f5cf106c3d645c874598742a6",
+      "haltBeforeMMIO": true
+    },
+    {
+      "case": "scaled-overflow",
+      "profile": "debug",
+      "imageSha256": "26c2bd835460a6cc1f4bd00d11eff0adcfb70fcdcab3323c24ec5326bef97758",
+      "haltBeforeMMIO": true
+    },
+    {
+      "case": "scaled-overflow",
+      "profile": "release",
+      "imageSha256": "1975443a7f78e2e840b639ff4e6f3b7d68414544fd8325f882f727be96d37765",
+      "haltBeforeMMIO": true
+    }
+  ]
+}

@@ -13,17 +13,18 @@ ROOT = tim3.ROOT
 WORK = ROOT / 'build/goz-f401-pwm-cases'
 FIX = 'goz-share-pwm-cases'
 PWM_ROUTINE = tim3.PREFIX + 'SETPWMTIMER$WORD$WORD$WORD$WORD'
-CHECKED_WRITE = 'MIKROTIM3REGISTERSF401_$$_APCTIM3WRITE$LONGWORD$INT64'
+CHECKED_VALUES = {'MIKROTIM3REGISTERSF401_$$_APCTIM3WRITE$LONGWORD$INT64',
+                  'MIKROTIM3REGISTERSF401_$$_APCTIM3COUNTERVALUE$INT64$$LONGWORD'}
 
 
 def pwm_sites(out):
     stats = json.loads((out / 'build-statistics.json').read_bytes())
     routines = stats['functions']
     pwm, = (function for function in routines if function['name'] == PWM_ROUTINE)
-    callee, = (function['address'] for function in routines if function['name'] == CHECKED_WRITE)
+    callees = {function['address'] for function in routines if function['name'] in CHECKED_VALUES}
     return {
         'pwmThumbBytes': pwm['instructionBytes'],
-        'pwmCheckedWriteSites': sum(site.get('target') == callee for site in pwm['calls']),
+        'pwmCheckedWriteSites': sum(site.get('target') in callees for site in pwm['calls']),
         'imageDirectCallSites': sum(site.get('target') is not None
                                     for routine in routines for site in routine['calls']),
     }

@@ -1,6 +1,7 @@
 """Translate the supported whole-word writes and bit aliases for F401 TIM3."""
 
 LIBRARY = 'tim3-registers-f401'
+TIM3_BASE = 0x40000400
 CONFIG = {'tim3_cr1': (0x00, 0), 'tim3_cr2': (0x04, 0), 'tim3_dier': (0x0C, 0),
           'tim3_ccmr1_output': (0x18, 0x6868), 'tim3_ccmr2_output': (0x1C, 0x6868),
           'tim3_ccer': (0x20, 0)}
@@ -15,7 +16,7 @@ for n in range(1, 5):
     FIELDS[f'cc{n}e_tim3_ccer_bit'] = (0x20, 4*(n-1))
 PAR = dict(zip(COMPARE, ('dma1_s4par', 'dma1_s5par', 'dma1_s7par', 'dma1_s2par')))
 HELPERS = {'apctim3write', 'apctim3writebit', 'apctim3writescaledcompare', 'apctim3compareaddress',
-           'apctim3registers', 'apctim3aliases'}
+           'apctim3countervalue', 'apctim3scaledcount', 'apctim3registers', 'apctim3aliases'}
 OWNED = set(CONFIG) | set(DATA) | set(FIELDS) | HELPERS
 END_STATEMENT = {';', 'end', 'else', 'until'}
 RUNTIME = 'MikroTIM3RegistersF401'
@@ -62,8 +63,9 @@ def lower_tim3_registers(tokens, path, libraries, handled=()):
         before = keys[i-1:i]
         if (name in COMPARE and before == ['@'] and keys[i-3:i-1] == [PAR[name], ':=']
                 and END_STATEMENT.intersection(keys[i+1:i+2])):
+            address = TIM3_BASE + COMPARE[name]
             edits.extend([(tokens[i-1].start, tokens[i-1].end, ''),
-                          (tokens[i].start, tokens[i].end, f'APCTIM3CompareAddress({COMPARE[name]})')])
+                          (tokens[i].start, tokens[i].end, f'System.LongWord(${address:X})')])
             continue
         if name in HELPERS or before in (['.'], ['^'], ['@']) or keys[i+1:i+2] != [':=']:
             fail('Expected a direct supported TIM3 write or matching DMA1 PAR assignment')
@@ -93,9 +95,11 @@ def lower_tim3_registers(tokens, path, libraries, handled=()):
                 fail(f'TIM3 control write requires the supported literal {expected}')
             code = f'{RUNTIME}.APCTIM3Registers[{register//4}] := {expected}'
         else:
+            register = DATA[name]
             scale = len(rhs) == 3 and rhs[0].kind == 'id' and rhs[1].text == '*' and rhs[2].kind == 'real_number'
             if scale and name in COMPARE:
-                code = f'APCTIM3WriteScaledCompare({DATA[name]}, {rhs[0].text}, System.Single({rhs[2].text}))'
+                code = (f'{RUNTIME}.APCTIM3Registers[{register//4}] := '
+                        f'{RUNTIME}.APCTIM3ScaledCount({rhs[0].text}, System.Single({rhs[2].text}))')
             else:
                 value_tokens = rhs[::2]
                 operands_ok = all(token.kind in ('id', 'number', 'hex') for token in value_tokens)
@@ -103,10 +107,11 @@ def lower_tim3_registers(tokens, path, libraries, handled=()):
                 if len(rhs) % 2 == 0 or not operands_ok or not operators_ok:
                     fail('Expected a scalar integer expression or a single-precision compare product')
                 constant = small_constant(rhs)
-                register = DATA[name]
                 if constant is None:
-                    edits.extend([(tokens[i].start, tokens[i].end, f'APCTIM3Write({register},'),
-                                  (tokens[i+1].start, tokens[i+1].end, ''), (rhs[-1].end, rhs[-1].end, ')')])
+                    lhs = f'{RUNTIME}.APCTIM3Registers[{register//4}]'
+                    edits.extend([(tokens[i].start, tokens[i].end, lhs),
+                                  (rhs[0].start, rhs[0].start, f'{RUNTIME}.APCTIM3CounterValue('),
+                                  (rhs[-1].end, rhs[-1].end, ')')])
                     continue
                 code = f'{RUNTIME}.APCTIM3Registers[{register//4}] := {constant}'
         edits.append((tokens[i].start, tokens[i].end, code))
