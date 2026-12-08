@@ -1,0 +1,40 @@
+program RamPredicateProbe;
+uses RamPredicateStorage;
+var Results: array[0..8] of DWord;
+
+function DirectOrd: DWord;
+begin
+  if OrdinaryFlag then Result:=1 else Result:=0;
+end;
+
+function NegatedOrd: DWord;
+begin
+  if not OrdinaryFlag then Result:=1 else Result:=0;
+end;
+
+function DirectFixed: DWord;
+begin
+  if FixedFlag then Result:=1 else Result:=0;
+end;
+
+function NegatedFixed: DWord;
+begin
+  if not FixedFlag then Result:=1 else Result:=0;
+end;
+
+begin
+  OrdinaryWord:=$01234567;
+  FixedWord:=$07654321;
+  Results[0]:=DirectOrd;
+  Results[1]:=NegatedFixed;
+  Results[2]:=NegatedOrd;
+  Results[3]:=DirectFixed;
+  OrdinaryWord:=$81234567;
+  FixedWord:=$07654301;
+  Results[4]:=DirectOrd;
+  Results[5]:=NegatedFixed;
+  Results[6]:=NegatedOrd;
+  Results[7]:=DirectFixed;
+  Results[8]:=0x600D0083;
+  while true do;
+end.

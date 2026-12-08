@@ -33,6 +33,28 @@ class SBitLoweringTests(unittest.TestCase):
                 convert(body,'var Led:sbit at GPIOA_ODR.2;Key:sbit at GPIOA_IDR.B1;X:dword;A:array[0..3]of dword;')
             self.assertEqual(c.exception.code,'MP022')
 
+    def test_bare_if_predicates_for_named_ram_bits(self):
+        decl='var Storage:DWord; Flag:sbit at Storage.3; X:DWord;'
+        code,mapping=convert('if Flag then X:=1; if not Flag then X:=0;',decl,target='STM32F767ZI')
+        read='APCReadRAMBit(System.PtrUInt(@Storage), 32, 3)'
+        self.assertIn(f'if ({read} <> 0) then',code)
+        self.assertIn(f'if ({read} = 0) then',code)
+        self.assertEqual(code.count(read),2)
+        self.assertTrue(mapping['requiresRAMBits'])
+        self.assertFalse(mapping['requiresGPIO'])
+
+    def test_bare_predicate_keeps_other_bindings_and_expression_shapes_guarded(self):
+        decl='var Storage:DWord; Flag:sbit at Storage.3; X:DWord;'
+        for statement in ('while Flag do X:=0;', 'repeat X:=0; until not Flag;',
+                          'if not (Flag) then X:=0;', 'if not not Flag then X:=0;',
+                          'if Flag or Flag then X:=0;', 'if not Byte(Flag) then X:=0;',
+                          'if not Storage.B3 then X:=0;'):
+            with self.subTest(statement=statement),self.assertRaisesRegex(CompatibilityError,'MP022'):
+                convert(statement,decl,target='STM32F767ZI')
+        for statement in ('if Key then Led:=0;', 'if not Key then Led:=0;'):
+            with self.subTest(statement=statement),self.assertRaisesRegex(CompatibilityError,'MP022'):
+                convert(statement)
+
     def test_eager_predicates_and_raw_boolean_guard(self):
         code,_=convert('if ((Key=0) and (Led=1)) or (Key=1) then X:=1;',
             'var Led:sbit at GPIOA_ODR.2;Key:sbit at GPIOA_IDR.B1;X:dword;')

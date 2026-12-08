@@ -1,0 +1,7 @@
+unit RamPredicateStorage;
+var OrdinaryWord: DWord;
+    FixedWord: DWord; absolute 0x2000F000 + 4;
+    OrdinaryFlag: sbit at OrdinaryWord.B31;
+    FixedFlag: sbit at FixedWord.5;
+implementation
+end.

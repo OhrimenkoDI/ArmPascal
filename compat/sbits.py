@@ -1,7 +1,7 @@
 """Bounded sbit expression lowering with an explicit target and local bindings.
 
-Scalar assignments, IF/WHILE/UNTIL comparisons and verified Boolean procedure
-arguments are lowered. Other uses fail closed, including VAR/addressing/loop counters.
+Scalar assignments, IF/WHILE/UNTIL comparisons, simple RAM-alias IF predicates
+and verified Boolean procedure arguments are lowered. Other uses fail closed, including VAR/addressing/loop counters.
 """
 from dataclasses import dataclass
 import re
@@ -244,7 +244,15 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
         elif key in ('if','while','until'):
             first=i+1;last=end_expression(first)
             if not has_bits(first,last):continue
-            value=parse(first,last)
+            negated = last == first+2 and keys[first] == 'not'
+            bare = last == first+1 or negated
+            binding = (bindings.get(keys[last-1])
+                       if key == 'if' and bare and keys[last:last+1] == ['then'] else None)
+            if binding is not None and binding.ram_width:
+                relation = '= 0' if negated else '<> 0'
+                value = Expr(f'({binding.read_expression()} {relation})','bool',True,canonical=True)
+            else:
+                value=parse(first,last)
             if value.kind=='bit' and value.origin in bindings and bindings[value.origin].serial:
                 value=Expr('('+value.code+' <> 0)','bool',True,canonical=True)
             if value.kind!='bool':fail(first,'sbit condition requires an explicit comparison')
