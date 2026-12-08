@@ -44,7 +44,11 @@ class SBitBinding:
 
 
 def public_names(module):
-    exported = {module.keys[i] for i in declared_names(module) if module.public(i)}
+    # Formal names shadow in their own module, but callers only import the
+    # routine declaration. Module.declarations already excludes typed formals.
+    parameters = parameter_regions(module.tokens)
+    exported = {module.keys[i] for i in module.declarations
+                if module.public(i) and not any(first <= i < end for first,end,_ in parameters)}
     for i in range(max(module.boundary-1, 0)):
         if module.keys[i:i+2] == ['=', '(']:
             end = next((j for j in range(i+2, module.boundary) if module.keys[j] == ')'), module.boundary)
