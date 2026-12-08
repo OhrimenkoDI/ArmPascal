@@ -114,6 +114,8 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
     if conflicts:
         token=next((t for t in tokens if t.text.lower() in conflicts),tokens[0])
         raise CompatibilityError(path,token,'MP016','Named type is ambiguous between string and Char array')
+    from .record_members import length_field_tokens
+    length_members=length_field_tokens(tokens,path,project_storage)
     tokens, edits, record_members, field_accesses, field_names = prepare_records(tokens,path,aliases,external_records,char_aliases,constant_names=record_constants)
     external_strings = set(external_strings) | field_names
     handled_literals, fixed_types = set(), set()
@@ -128,7 +130,7 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
         except ValueError as exc: fail(j, str(exc))
     all_string_positions = [i for i,key in enumerate(keys) if key=='string' and tokens[i].kind=='id']
     string_positions = [i for i in all_string_positions if tokens[i].start not in record_members]
-    length_positions = [i for i,t in enumerate(tokens) if t.kind=='id' and keys[i]=='length' and t.start not in record_members]
+    length_positions = [i for i,t in enumerate(tokens) if t.kind=='id' and keys[i]=='length' and t.start not in record_members and t.start not in length_members]
     conversion_positions=[i for i,t in enumerate(tokens) if t.kind=='id' and keys[i] in ('wordtostr','ltrim','longinttohex','floattostr')]
     scalar_char_positions=[i for i,k in enumerate(keys) if k=='char' and i and keys[i-1]==':']
     if not string_positions and not char_positions and not scalar_char_positions and not external_strings and not length_positions and not conversion_positions and not aliases and not char_aliases and not field_accesses and not imported_storage:

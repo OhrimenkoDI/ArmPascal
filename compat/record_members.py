@@ -19,9 +19,9 @@ def definitions(module):
     return result
 
 
-def allowed_members(tokens,path,project=None):
+def allowed_members(tokens,path,project=None,*,include_length=False):
     candidates=[i for i,t in enumerate(tokens) if i>=2 and t.kind=='id'
-                and re.fullmatch(r'b\d+',t.text.lower()) and tokens[i-1].text=='.']
+                and (re.fullmatch(r'b\d+',t.text.lower()) or (include_length and t.text.lower()=='length')) and tokens[i-1].text=='.']
     if not candidates:return set()
     module=Module(tokens,path);keys=module.keys
     if any(k in ('with','class','object') for k in keys):return set()
@@ -90,4 +90,22 @@ def allowed_members(tokens,path,project=None):
                 end=next((k for k in range(j+2,len(keys)) if keys[k]==')'),len(keys))
                 if name in keys[j+2:end]:ambiguous=True;break
         if not ambiguous:result.add(tokens[i].start)
+    return result
+
+
+def length_field_tokens(tokens,path,project=None):
+    """Exempt verified record fields from the legacy string LENGTH intrinsic.
+
+    Declarations are taken from complete named record layouts. Accesses keep
+    the same scope/type restrictions as ordinary bN members; no dotted-name
+    exemption for unknown objects, unit-qualified calls or pointer expressions.
+    """
+    if not any(t.kind=='id' and t.text.lower()=='length' for t in tokens):return set()
+    from .records import field_spans
+    result=allowed_members(tokens,path,project,include_length=True)
+    module=Module(tokens,path)
+    for definition in definitions(module):
+        if definition['fields'] is None or 'length' not in definition['fields']:continue
+        for names,first,end in field_spans(tokens,definition['start'],definition['end']):
+            result.update(tokens[i].start for i in names if module.keys[i]=='length')
     return result

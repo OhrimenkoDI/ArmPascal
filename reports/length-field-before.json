@@ -1,0 +1,15 @@
+{
+  "status": "reproduced",
+  "hardwareTested": false,
+  "scope": "Frontend rejection before the record Length fix; no ARM compilation or execution.",
+  "source": "program P; type T=record Length:word;end; var V:T; begin V.Length:=8;end.",
+  "code": "MP016",
+  "line": 1,
+  "column": 26,
+  "diagnostic": "Length requires one directly declared string variable; overrides and qualified calls are unsupported",
+  "sourceHashes": {
+    "compat/frontend.py": "0a75fd7d78de1e28f33682618d534b3019dffe49d6602aeae40da91ed8e6918d",
+    "compat/strings.py": "793c4fb581e047e723255860f33fa24f4cbfe917573263a6622c8c8db86a130f",
+    "compat/record_members.py": "0fa272e0574bcac231da337f7fb5615612fc6bb91d8575f0c2aa17e3ca8892a7"
+  }
+}
