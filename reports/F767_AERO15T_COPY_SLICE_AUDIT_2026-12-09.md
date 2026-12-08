@@ -23,6 +23,14 @@ F767ZI и F401RC выполнили по восемь проверок с точ
 
 Из `Aero15t.mppar` импортируется подходящая сигнатура `uLibProc.Copy`, а `uTranslate` также содержит `uses uModelData`. В разрешённых путях проверенной копии есть единственная `Model/uModelData.mpas`, но этого модуля нет в `[FILES]` проекта. Поэтому проверка видимости не может подтвердить уникальность `Copy`. При временном добавлении этого модуля в таблицу видимости в памяти существующий resolver принимает вызов на строке 78. Покомпонентная диагностика в таком эксперименте дошла до `sForceMoveBit` на строке 176.
 
-Следующий проверяемый способ — передать единственный найденный модуль через существующий явный `--unit`. Для автоматического импорта стоит рассматривать только уникального текстового владельца из проверенных каталогов `.mppar`, сохраняя проверку конфликтов и неизвестных `uses`. Подмена по имени `Copy` не нужна.
+Явный `--unit` с единственным найденным модулем прошёл вызов `Copy` в штатном импорте Release. Для возможного автоматического импорта подходит уникальный текстовый владелец из проверенных каталогов `.mppar` с сохранением проверки конфликтов и неизвестных `uses`.
+
+## Воспроизведение явного импорта
+
+```powershell
+python apc.py build legacy-snapshots/autonomy-20261206/Aero15t/Aero15t.mppar --unit legacy-snapshots/autonomy-20261206/Aero15t/Model/uModelData.mpas --include-dir legacy-snapshots/include-dependencies/3ce0184da6850537 --profile release --output build/legacy-copy-aero/explicit-model --fix ether-address-copies
+```
+
+Штатный запуск вернул код 1 с `MP022: sbit condition requires an explicit comparison` в `uTranslate.mpas:176:12`, строка `if not sForceMoveBit then exit;`. Входом для проверки были 73 файла снимка Aero15t и пять файлов снимка include. Их манифесты и SHA-256 совпали до и после запуска. Команда и точный вывод сохранены в `build/legacy-copy-aero/explicit-model-attempt.json`.
 
 Снимок Aero15t сверён по манифесту. SHA-256 исходных `uTranslate.mpas`, `Libs/uLibProc.mpas` и добавочного `Model/uModelData.mpas` соответственно `76654fe443409fbe45d5d0aa143775efe23d8984d4cb8cd3487da0901e250c62`, `57b19e5247805c55fead80fa4733ab4c2d6fee622496b0fc8a59f393d30a7704` и `782abe801e747786ae75a550e99d006150b344a825ad35a3123078e7dd03dae8`. Листинг совпал по SHA-256 `6e196911a7378dcb7d5a11e5f4809d1f1e6ac90b971b977933722232a64e01ed`. Сценарий `python tests/run_copy_slice_audit.py` с `PYTHONPATH=.;tests;tmp/testdeps` повторяет синтетические проверки, сохраняет SHA-256 и трассы в `build/legacy-copy-aero/results.json`.
