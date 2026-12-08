@@ -33,18 +33,28 @@ def bind_absolute_ram(tokens, path, target):
 
     declarations = declared_names(module)
     for i, key in enumerate(keys):
-        if (key != 'absolute' or i < 5 or keys[i+2:i+3] != [';']
-                or tokens[i+1].kind not in ('number', 'hex')
-                or keys[i-3] != ':' or keys[i-1] != ';'
+        if (key != 'absolute' or i < 5 or keys[i-3] != ':' or keys[i-1] != ';'
                 or keys[i-5] not in ('var', ';') or tokens[i-2].kind != 'id'):
             continue
-        if keys[i+3:i+4] in (['volatile'], ['sfr'], ['far']):
+        end = i+2
+        terms = (i+1,)
+        if keys[i-2] in SCALARS and keys[end:end+1] == ['+']:
+            end = i+4
+            terms = (i+1,i+3)
+        if keys[end:end+1] != [';'] or any(tokens[term].kind not in ('number', 'hex') for term in terms):
+            continue
+        if keys[end+1:end+2] in (['volatile'], ['sfr'], ['far']):
             continue  # These qualifiers belong to the separate peripheral path.
-        value = keys[i+1]
+        address = 0
         try:
-            address = int(value[1:], 16) if value.startswith('$') else int(value, 16 if value.startswith('0x') else 10)
+            for term in terms:
+                value = keys[term]
+                if value.startswith('$'):
+                    address += int(value[1:], 16)
+                else:
+                    address += int(value, 16 if value.startswith('0x') else 10)
         except ValueError:
-            fail(i+1, 'Fixed DTCM storage requires a literal byte address')
+            fail(i+1, 'Fixed DTCM storage requires a literal byte address or two added literals')
         if not WINDOW_START <= address < WINDOW_END:
             continue
         start = i - 4
@@ -69,7 +79,7 @@ def bind_absolute_ram(tokens, path, target):
                      '{$error MP006: Fixed DTCM record must fill the 240-byte application window}'
                      '{$endif} ')
             edits.append((tokens[start].start, tokens[start].start, guard))
-            edits.append((tokens[i-1].start, tokens[i+2].end, f' absolute ${address:08X};'))
+            edits.append((tokens[i-1].start, tokens[end].end, f' absolute ${address:08X};'))
             covered.add(tokens[i].start)
             clear_record = True
             continue
@@ -82,6 +92,6 @@ def bind_absolute_ram(tokens, path, target):
         if name in bindings:
             fail(start, 'Duplicate fixed DTCM scalar name')
         bindings[name] = (address, 0 if keys[i-2] == 'real' else width * 8)
-        edits.append((tokens[i-2].start, tokens[i+2].end, f'System.{pascal_type} absolute ${address:08X};'))
+        edits.append((tokens[i-2].start, tokens[end].end, f'System.{pascal_type} absolute ${address:08X};'))
         covered.add(tokens[i].start)
     return bindings, edits, covered, clear_record

@@ -1,0 +1,20 @@
+program AbsoluteSumProbe;
+uses AbsoluteSumStorage;
+var Results: array[0..6] of DWord;
+begin
+  SameBase:=$A1B2C3D4;
+  ByteAtBase:=$11;
+  ByteNext:=$22;
+  HighHalf:=$3344;
+  Results[0]:=DWord(@ByteAtBase);
+  Results[1]:=DWord(@HighHalf);
+  Results[2]:=SameBase;
+  TailCell:=$00112233;
+  TailHalf:=$ABCD;
+  TailFlag:=0;
+  Results[3]:=DWord(@TailHalf);
+  Results[4]:=TailCell;
+  Results[5]:=TailHalf;
+  Results[6]:=0x600D0081;
+  while true do;
+end.

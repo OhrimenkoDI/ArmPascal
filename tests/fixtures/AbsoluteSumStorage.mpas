@@ -1,0 +1,10 @@
+unit AbsoluteSumStorage;
+var SameBase: DWord; absolute $2000F000;
+    ByteAtBase: Byte; absolute 0x2000F000+0;
+    ByteNext: Byte; absolute 0x2000F000 + $1;
+    HighHalf: Word; absolute 536932352 + 2;
+    TailCell: DWord; absolute 0x2000F000 + $EC;
+    TailHalf: Word; absolute 0x2000F0EC + 2;
+    TailFlag: sbit at TailCell.16;
+implementation
+end.
