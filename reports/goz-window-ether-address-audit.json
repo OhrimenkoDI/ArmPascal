@@ -1,0 +1,146 @@
+{
+  "listingSha256": "4feda7e74d9b3863251d89f43f446bf9a22554c9a619ed0e6856cc3a90d226f0",
+  "nativeBinSha256": "8c86c51621dd6968481dc88dccd0e72e3882e563095d056e3862dded187e7570",
+  "routines": {
+    "GetMAC": [
+      {
+        "address": "0x8004B60",
+        "opcode": "50f8042b",
+        "instruction": "LDR R2, [R0], #4"
+      },
+      {
+        "address": "0x8004B64",
+        "opcode": "41f8042b",
+        "instruction": "STR R2, [R1], #4"
+      },
+      {
+        "address": "0x8004B68",
+        "opcode": "0288",
+        "instruction": "LDRH R2, [R0, #0]"
+      },
+      {
+        "address": "0x8004B6A",
+        "opcode": "0a80",
+        "instruction": "STRH R2, [R1, #0]"
+      },
+      {
+        "address": "0x8004B6C",
+        "opcode": "7047",
+        "instruction": "BX LR"
+      }
+    ],
+    "SetMAC": [
+      {
+        "address": "0x8001AA4",
+        "opcode": "51f8042b",
+        "instruction": "LDR R2, [R1], #4"
+      },
+      {
+        "address": "0x8001AA8",
+        "opcode": "40f8042b",
+        "instruction": "STR R2, [R0], #4"
+      },
+      {
+        "address": "0x8001AAC",
+        "opcode": "0a88",
+        "instruction": "LDRH R2, [R1, #0]"
+      },
+      {
+        "address": "0x8001AAE",
+        "opcode": "0280",
+        "instruction": "STRH R2, [R0, #0]"
+      },
+      {
+        "address": "0x8001AB0",
+        "opcode": "7047",
+        "instruction": "BX LR"
+      }
+    ],
+    "GetIP": [
+      {
+        "address": "0x8004E14",
+        "opcode": "0268",
+        "instruction": "LDR R2, [R0, #0]"
+      },
+      {
+        "address": "0x8004E16",
+        "opcode": "0a60",
+        "instruction": "STR R2, [R1, #0]"
+      },
+      {
+        "address": "0x8004E18",
+        "opcode": "7047",
+        "instruction": "BX LR"
+      }
+    ],
+    "SetIP": [
+      {
+        "address": "0x8000C54",
+        "opcode": "0a68",
+        "instruction": "LDR R2, [R1, #0]"
+      },
+      {
+        "address": "0x8000C56",
+        "opcode": "0260",
+        "instruction": "STR R2, [R0, #0]"
+      },
+      {
+        "address": "0x8000C58",
+        "opcode": "7047",
+        "instruction": "BX LR"
+      }
+    ]
+  },
+  "overlapProbe": {
+    "sourceOffset": 1,
+    "destinationOffset": 2,
+    "initial": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "nativeExpected": [
+      0,
+      1,
+      1,
+      2,
+      3,
+      4,
+      4,
+      6,
+      8,
+      9
+    ],
+    "directUnalignedObserved": [
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      8,
+      9
+    ],
+    "temporariesObserved": [
+      0,
+      1,
+      1,
+      2,
+      3,
+      4,
+      4,
+      6,
+      8,
+      9
+    ]
+  }
+}
