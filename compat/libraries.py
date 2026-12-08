@@ -175,17 +175,14 @@ def validate_library_names(tokens,path,libraries):
     if not owned.intersection(keys):
         return
 
-    from .with_scopes import structured_with_end
+    from .with_scopes import named_label_positions,structured_with_end
 
     for i,key in enumerate(keys):
         if key in ('class','object'):
             fail(i,'Runtime library names in object/class scopes require a full scope checker')
         if key=='label':
-            end = next((j for j in range(i+1,len(keys)) if keys[j]==';'),len(keys))
-            names = range(i+1,end,2)
-            if (end==len(keys) or (end-i)%2 or not names
-                    or any(tokens[j].kind!='id' for j in names)
-                    or any(keys[j]!=',' for j in range(i+2,end,2))):
+            names = named_label_positions(tokens,keys,i)
+            if names is None:
                 fail(i,'Runtime libraries require an explicit list of named labels')
             for j in names:
                 if keys[j] in owned:

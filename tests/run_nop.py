@@ -35,7 +35,7 @@ Results[2]:=$600D009C;while true do;end.
         path=folder/(name+'.mpas');path.write_bytes(text.replace('\n','\r\n').encode('ascii'));paths[name]=path
     return paths
 
-def traced(module,address,run,*,mutate_pc=None):
+def traced(module,address,run,*,mutate_pc=None,expected_nops=10):
     original=module.Uc;events=[];pending=[];mutated=[]
     registers=[getattr(regs,'UC_ARM_REG_R'+str(i)) for i in range(13)]+[regs.UC_ARM_REG_SP,regs.UC_ARM_REG_LR]
     def state(cpu):return [cpu.reg_read(r) for r in registers]+[cpu.reg_read(regs.UC_ARM_REG_XPSR)&0xF8000000]
@@ -57,7 +57,7 @@ def traced(module,address,run,*,mutate_pc=None):
         cpu.emu_start=begin
         return cpu
     with patch.object(module,'Uc',factory):result=run()
-    assert len(events)==10,('executed NOP count',len(events),events)
+    assert len(events)==expected_nops,('executed NOP count',len(events),events)
     return result,{'executedNops':len(events),'pcs':events,'registersAndFlagsUnchanged':True}
 
 def main():

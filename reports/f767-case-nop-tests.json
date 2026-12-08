@@ -1,0 +1,67 @@
+{
+  "target": "STM32F767ZI",
+  "hardwareTested": false,
+  "originalSites": {
+    "2232": {
+      "address": "0x08005722",
+      "opcode": "BF00"
+    },
+    "2951": {
+      "address": "0x08007936",
+      "opcode": "BF00"
+    }
+  },
+  "mPARM": {
+    "values": [
+      2,
+      17,
+      305419896
+    ],
+    "trace": {
+      "executedNops": 3,
+      "pcs": [
+        134218410,
+        134218244,
+        134218244
+      ],
+      "registersAndFlagsUnchanged": true
+    },
+    "binSha256": "a579d25e431a6c632c114d1a7d7c36354c10d7bd527b22206b0ea89d6c98e57c"
+  },
+  "profiles": {
+    "debug": {
+      "values": [
+        2,
+        17,
+        305419896
+      ],
+      "trace": {
+        "executedNops": 3,
+        "pcs": [
+          134218332,
+          134218270,
+          134218270
+        ],
+        "registersAndFlagsUnchanged": true
+      },
+      "binSha256": "9fd49688de37f4e776c2ad5bf92d1df00ade999a84a5b8ce9d4b74e5216e54cb"
+    },
+    "release": {
+      "values": [
+        2,
+        17,
+        305419896
+      ],
+      "trace": {
+        "executedNops": 3,
+        "pcs": [
+          134218326,
+          134218268,
+          134218268
+        ],
+        "registersAndFlagsUnchanged": true
+      },
+      "binSha256": "1a125460fb5f526f09101d315e8dcfc2e6c9a8adc0928d90e793f5d65851ca10"
+    }
+  }
+}

@@ -1,4 +1,14 @@
-"""Fail closed for a measured mikroPascal/FPC WITH evaluation difference."""
+"""Bounded checks for Pascal WITH statements and named LABEL lists."""
+
+
+def named_label_positions(tokens,keys,index):
+    end=next((i for i in range(index+1,len(keys)) if keys[i]==';'),len(keys))
+    names=range(index+1,end,2)
+    if (end==len(keys) or (end-index)%2 or not names
+            or any(tokens[i].kind!='id' for i in names)
+            or any(keys[i]!=',' for i in range(index+2,end,2))):
+        return None
+    return names
 
 
 def structured_with_end(tokens, keys, index):

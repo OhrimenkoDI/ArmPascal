@@ -37,4 +37,26 @@ class NopTests(unittest.TestCase):
             with self.assertRaises(CompatibilityError):convert('program P;uses U;begin Nop;end.',unit)
         with self.assertRaises(CompatibilityError):translate('program P;uses Missing;begin Nop;end.')
 
+    def test_numeric_case_and_unrelated_structured_scopes(self):
+        source=('program P;type R=record Field:word;end;var V:R;K:word;'
+                'procedure Local;label Jump_Err;begin Jump_Err:;end;'
+                'begin with V do begin Field:=1;end;Nop;'
+                'case K of 0:V.Field:=2;$FFFF:nop else V.Field:=3;end;end.')
+        code,_=translate(source)
+        self.assertIn('$FFFF:asm nop end else',code)
+        self.assertEqual(code.count('asm nop end'),2)
+        self.assertIn('label Jump_Err',code)
+
+    def test_unverified_case_labels_and_with_remain_rejected(self):
+        for source in (
+            'program P;label 1;begin 1:Nop;end.',
+            'program P;begin case K of 1,2:Nop else K:=0;end;end.',
+            'program P;begin case K of 1..2:Nop else K:=0;end;end.',
+            'program P;begin case K of 1:Nop+1 else K:=0;end;end.',
+            'program P;begin with R do begin case K of 1:Nop;end;end;end.',
+            'program P;procedure Nop;begin end;begin case K of 1:Nop;end;end.',
+        ):
+            with self.subTest(source=source),self.assertRaisesRegex(CompatibilityError,'MP027'):
+                translate(source)
+
 if __name__=='__main__':unittest.main()
