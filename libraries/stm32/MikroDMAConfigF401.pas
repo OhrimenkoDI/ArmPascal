@@ -6,6 +6,11 @@ unit MikroDMAConfigF401;
 
 interface
 
+var
+  { Numeric absolute references are volatile in the pinned ARM compiler. }
+  APCDMA2S5Control: LongWord absolute $40026488;
+  APCDMA2S7Control: LongWord absolute $400264B8;
+
 { The caller owns the stream throughout disable, poll and configuration. }
 procedure APCEnableDMA2Clock;
 procedure APCZeroDMA2DisabledStream(Stream: LongWord);
@@ -36,8 +41,8 @@ end;
 function ControlAddress(Stream: LongWord): LongWord;
 begin
   case Stream of
-    5: Result := $40026488;
-    7: Result := $400264B8;
+    5: Result := PtrUInt(@APCDMA2S5Control);
+    7: Result := PtrUInt(@APCDMA2S7Control);
   else
     Halt(208);
   end;

@@ -1,4 +1,5 @@
 """Exercise the actual GozStend DMA config statements on ARM with a modeled bus."""
+import argparse
 from datetime import datetime, timezone
 import json
 from pathlib import Path
@@ -186,6 +187,7 @@ def negative(report):
             ('unknown-buffer', 'DMA2_S5M0AR := @X;', 'requires a validated buffer and transfer count'),
             ('address', 'X := DWord(@DMA2_S5CR);', 'Qualified or addressed'),
             ('arithmetic', 'X := EN_DMA2_S5CR_bit + 1;', 'Stream EN reads require'),
+            ('raw-poll-storage', 'APCDMA2S7Control := 0;', 'reserved for validated polling'),
             ('bit-var', 'MINC_DMA2_S7CR_bit := X;', 'require a single 0 or 1 literal')):
         source = write(WORK/'negative'/f'{case}.mpas', f'program Negative; var X: DWord; begin {statement} end.\n')
         out = WORK/'negative'/case
@@ -213,6 +215,13 @@ def regression_and_project(report):
 
 
 def main():
+    global WORK
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output', type=Path, default=WORK)
+    parser.add_argument('--report', type=Path, default=ROOT/'reports/dma-config-validation.json')
+    parser.add_argument('--probes-only', action='store_true', help='Run DMA tests without the archived import attempt')
+    args = parser.parse_args()
+    WORK = args.output.resolve()
     tracked = [Path(__file__), ROOT/'tests/run_record_layout.py', ROOT/'tests/run_serial_reads.py',
                ROOT/'libraries/stm32/MikroDMAConfigF401.pas', ROOT/'libraries/stm32/MikroSerialReadsF401.pas',
                ROOT/'apc.py', *(ROOT/'compat').glob('*.py')]
@@ -224,14 +233,15 @@ def main():
     try:
         positive(report)
         negative(report)
-        regression_and_project(report)
+        if not args.probes_only:
+            regression_and_project(report)
         assert all(sha(ROOT/p) == h for p, h in report['inputHashes'].items())
         report['status'] = 'passed'
     except Exception as exc:
         report.update(status='failed', failure=str(exc))
         raise
     finally:
-        (ROOT/'reports/dma-config-validation.json').write_bytes((json.dumps(report, indent=2)+'\n').encode())
+        args.report.write_bytes((json.dumps(report, indent=2)+'\n').encode())
     print(len(report['images']), 'images passed', len(report['negative']), 'frontend rejections')
 
 

@@ -1,6 +1,8 @@
 """Bound the F401 DMA2 stream 5/7 configuration syntax used by USART1."""
 
 STREAMS = {f'dma2_s{stream}cr': stream for stream in (5, 7)}
+CONTROL_READS = {stream: f'APCDMA2S{stream}Control' for stream in STREAMS.values()}
+DIRECT_READ_NAMES = {name.lower() for name in CONTROL_READS.values()}
 PERIPHERAL_ADDRESSES = {f'dma2_s{stream}par': stream for stream in (5, 7)}
 BUFFER_ADDRESSES = {'dma2_s5m0ar', 'dma2_s7m0ar'}
 # The zero-only bits cover the direct, 8-bit, DMA-flow-controlled policy.
@@ -15,7 +17,8 @@ HELPERS = {'APCEnableDMA2Clock', 'APCZeroDMA2DisabledStream', 'APCReadDMA2Stream
            'APCRequestDMA2StreamDisable', 'APCWriteDMA2StreamConfigBit', 'APCSetDMA2StreamDirectMode',
            'APCBindDMA2USART1Peripheral', 'APCWriteDMA2StreamConfigBits'}
 REGISTERS = set(STREAMS) | set(PERIPHERAL_ADDRESSES) | BUFFER_ADDRESSES | {'rcc_ahb1enr'}
-OWNED = REGISTERS | set(BITS) | {'usart1_dr'} | {name.lower() for name in HELPERS}
+CONFIGURATION_NAMES = REGISTERS | set(BITS) | DIRECT_READ_NAMES
+OWNED = CONFIGURATION_NAMES | {'usart1_dr'} | {name.lower() for name in HELPERS}
 
 
 def config_run(keys, start):
@@ -53,11 +56,14 @@ def lower_dma_config(tokens, path, libraries, buffer_starts=()):
     address_starts = set()
     batch_end = 0
     for i, key in enumerate(keys):
-        if i < batch_end or (key not in REGISTERS and key not in BITS) or tokens[i].start in buffer_starts:
+        if i < batch_end or key not in CONFIGURATION_NAMES or tokens[i].start in buffer_starts:
             continue
 
         def fail(reason):
             raise CompatibilityError(path, tokens[i], 'MP030', reason)
+
+        if key in DIRECT_READ_NAMES:
+            fail('DMA2 stream control registers are reserved for validated polling')
 
         if i and keys[i-1] in {'.', '^', '@'}:
             fail('Qualified or addressed DMA configuration access is outside the supported forms')
@@ -74,7 +80,8 @@ def lower_dma_config(tokens, path, libraries, buffer_starts=()):
             stream = BITS[key][0]
             if keys[max(0, i-2):i] != ['while', '('] or keys[i+1:i+5] != ['=', '1', ')', 'do']:
                 fail('Stream EN reads require WHILE (EN_DMA2_SxCR_bit = 1) DO')
-            edits.append((tokens[i].start, tokens[i].end, f'APCReadDMA2StreamEnable({stream})'))
+            register = CONTROL_READS[stream]
+            edits.append((tokens[i].start, tokens[i].end, f'(MikroDMAConfigF401.{register} and 1)'))
             continue
 
         operator = i+1

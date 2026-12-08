@@ -1,0 +1,1131 @@
+{
+  "status": "passed",
+  "hardwareAccessed": false,
+  "profiles": [
+    {
+      "profile": "release",
+      "before": {
+        "binSha256": "944e46f461bcde44271319b3c2bd1c1cb98ad67f7930465bcc39c0244dfcdadb",
+        "disasmSha256": "78edd202c2aa6d2f9601385c86214a91c8cab9b8372e814bbabbce616ae7ed67",
+        "flashBytes": 19049
+      },
+      "after": {
+        "binSha256": "8c83676ff8d1d1880124d49ce48e41565bf0b0cd56031e3da00e8f0f79c65391",
+        "disasmSha256": "55d49fe708482abf3f181f8e7e225ee490520749f8219b8875a3514fa0fdcdec",
+        "flashBytes": 19069
+      },
+      "scenarios": [
+        {
+          "bytes": 1,
+          "source": "SRAM",
+          "sourceOffset": 0,
+          "events": 16,
+          "before": 347,
+          "after": 312,
+          "maxStoreWidth": 1
+        },
+        {
+          "bytes": 2,
+          "source": "SRAM",
+          "sourceOffset": 0,
+          "events": 16,
+          "before": 351,
+          "after": 316,
+          "maxStoreWidth": 1
+        },
+        {
+          "bytes": 7,
+          "source": "SRAM",
+          "sourceOffset": 0,
+          "events": 16,
+          "before": 371,
+          "after": 336,
+          "maxStoreWidth": 1
+        },
+        {
+          "bytes": 8,
+          "source": "SRAM",
+          "sourceOffset": 0,
+          "events": 16,
+          "before": 358,
+          "after": 323,
+          "maxStoreWidth": 4
+        },
+        {
+          "bytes": 63,
+          "source": "SRAM",
+          "sourceOffset": 0,
+          "events": 16,
+          "before": 435,
+          "after": 400,
+          "maxStoreWidth": 4
+        },
+        {
+          "bytes": 130,
+          "source": "SRAM",
+          "sourceOffset": 0,
+          "events": 16,
+          "before": 516,
+          "after": 481,
+          "maxStoreWidth": 4
+        },
+        {
+          "bytes": 1,
+          "source": "SRAM",
+          "sourceOffset": 1,
+          "events": 16,
+          "before": 347,
+          "after": 312,
+          "maxStoreWidth": 1
+        },
+        {
+          "bytes": 2,
+          "source": "SRAM",
+          "sourceOffset": 1,
+          "events": 16,
+          "before": 351,
+          "after": 316,
+          "maxStoreWidth": 1
+        },
+        {
+          "bytes": 7,
+          "source": "SRAM",
+          "sourceOffset": 1,
+          "events": 16,
+          "before": 371,
+          "after": 336,
+          "maxStoreWidth": 1
+        },
+        {
+          "bytes": 8,
+          "source": "SRAM",
+          "sourceOffset": 1,
+          "events": 16,
+          "before": 378,
+          "after": 343,
+          "maxStoreWidth": 1
+        },
+        {
+          "bytes": 63,
+          "source": "SRAM",
+          "sourceOffset": 1,
+          "events": 16,
+          "before": 598,
+          "after": 563,
+          "maxStoreWidth": 1
+        },
+        {
+          "bytes": 130,
+          "source": "SRAM",
+          "sourceOffset": 1,
+          "events": 16,
+          "before": 866,
+          "after": 831,
+          "maxStoreWidth": 1
+        },
+        {
+          "bytes": 1,
+          "source": "SRAM",
+          "sourceOffset": 2,
+          "events": 16,
+          "before": 347,
+          "after": 312,
+          "maxStoreWidth": 1
+        },
+        {
+          "bytes": 2,
+          "source": "SRAM",
+          "sourceOffset": 2,
+          "events": 16,
+          "before": 351,
+          "after": 316,
+          "maxStoreWidth": 1
+        },
+        {
+          "bytes": 7,
+          "source": "SRAM",
+          "sourceOffset": 2,
+          "events": 16,
+          "before": 371,
+          "after": 336,
+          "maxStoreWidth": 1
+        },
+        {
+          "bytes": 8,
+          "source": "SRAM",
+          "sourceOffset": 2,
+          "events": 16,
+          "before": 378,
+          "after": 343,
+          "maxStoreWidth": 1
+        },
+        {
+          "bytes": 63,
+          "source": "SRAM",
+          "sourceOffset": 2,
+          "events": 16,
+          "before": 598,
+          "after": 563,
+          "maxStoreWidth": 1
+        },
+        {
+          "bytes": 130,
+          "source": "SRAM",
+          "sourceOffset": 2,
+          "events": 16,
+          "before": 866,
+          "after": 831,
+          "maxStoreWidth": 1
+        },
+        {
+          "bytes": 1,
+          "source": "SRAM",
+          "sourceOffset": 3,
+          "events": 16,
+          "before": 347,
+          "after": 312,
+          "maxStoreWidth": 1
+        },
+        {
+          "bytes": 2,
+          "source": "SRAM",
+          "sourceOffset": 3,
+          "events": 16,
+          "before": 351,
+          "after": 316,
+          "maxStoreWidth": 1
+        },
+        {
+          "bytes": 7,
+          "source": "SRAM",
+          "sourceOffset": 3,
+          "events": 16,
+          "before": 371,
+          "after": 336,
+          "maxStoreWidth": 1
+        },
+        {
+          "bytes": 8,
+          "source": "SRAM",
+          "sourceOffset": 3,
+          "events": 16,
+          "before": 378,
+          "after": 343,
+          "maxStoreWidth": 1
+        },
+        {
+          "bytes": 63,
+          "source": "SRAM",
+          "sourceOffset": 3,
+          "events": 16,
+          "before": 598,
+          "after": 563,
+          "maxStoreWidth": 1
+        },
+        {
+          "bytes": 130,
+          "source": "SRAM",
+          "sourceOffset": 3,
+          "events": 16,
+          "before": 866,
+          "after": 831,
+          "maxStoreWidth": 1
+        },
+        {
+          "bytes": 1,
+          "source": "Flash",
+          "sourceOffset": 0,
+          "events": 16,
+          "before": 365,
+          "after": 330,
+          "maxStoreWidth": 1
+        },
+        {
+          "bytes": 2,
+          "source": "Flash",
+          "sourceOffset": 0,
+          "events": 16,
+          "before": 369,
+          "after": 334,
+          "maxStoreWidth": 1
+        },
+        {
+          "bytes": 7,
+          "source": "Flash",
+          "sourceOffset": 0,
+          "events": 16,
+          "before": 389,
+          "after": 354,
+          "maxStoreWidth": 1
+        },
+        {
+          "bytes": 8,
+          "source": "Flash",
+          "sourceOffset": 0,
+          "events": 16,
+          "before": 376,
+          "after": 341,
+          "maxStoreWidth": 4
+        },
+        {
+          "bytes": 63,
+          "source": "Flash",
+          "sourceOffset": 0,
+          "events": 16,
+          "before": 453,
+          "after": 418,
+          "maxStoreWidth": 4
+        },
+        {
+          "bytes": 130,
+          "source": "Flash",
+          "sourceOffset": 0,
+          "events": 16,
+          "before": 534,
+          "after": 499,
+          "maxStoreWidth": 4
+        },
+        {
+          "bytes": 1,
+          "source": "Flash",
+          "sourceOffset": 1,
+          "events": 16,
+          "before": 365,
+          "after": 330,
+          "maxStoreWidth": 1
+        },
+        {
+          "bytes": 2,
+          "source": "Flash",
+          "sourceOffset": 1,
+          "events": 16,
+          "before": 369,
+          "after": 334,
+          "maxStoreWidth": 1
+        },
+        {
+          "bytes": 7,
+          "source": "Flash",
+          "sourceOffset": 1,
+          "events": 16,
+          "before": 389,
+          "after": 354,
+          "maxStoreWidth": 1
+        },
+        {
+          "bytes": 8,
+          "source": "Flash",
+          "sourceOffset": 1,
+          "events": 16,
+          "before": 396,
+          "after": 361,
+          "maxStoreWidth": 1
+        },
+        {
+          "bytes": 63,
+          "source": "Flash",
+          "sourceOffset": 1,
+          "events": 16,
+          "before": 616,
+          "after": 581,
+          "maxStoreWidth": 1
+        },
+        {
+          "bytes": 130,
+          "source": "Flash",
+          "sourceOffset": 1,
+          "events": 16,
+          "before": 884,
+          "after": 849,
+          "maxStoreWidth": 1
+        },
+        {
+          "bytes": 1,
+          "source": "Flash",
+          "sourceOffset": 2,
+          "events": 16,
+          "before": 365,
+          "after": 330,
+          "maxStoreWidth": 1
+        },
+        {
+          "bytes": 2,
+          "source": "Flash",
+          "sourceOffset": 2,
+          "events": 16,
+          "before": 369,
+          "after": 334,
+          "maxStoreWidth": 1
+        },
+        {
+          "bytes": 7,
+          "source": "Flash",
+          "sourceOffset": 2,
+          "events": 16,
+          "before": 389,
+          "after": 354,
+          "maxStoreWidth": 1
+        },
+        {
+          "bytes": 8,
+          "source": "Flash",
+          "sourceOffset": 2,
+          "events": 16,
+          "before": 396,
+          "after": 361,
+          "maxStoreWidth": 1
+        },
+        {
+          "bytes": 63,
+          "source": "Flash",
+          "sourceOffset": 2,
+          "events": 16,
+          "before": 616,
+          "after": 581,
+          "maxStoreWidth": 1
+        },
+        {
+          "bytes": 130,
+          "source": "Flash",
+          "sourceOffset": 2,
+          "events": 16,
+          "before": 884,
+          "after": 849,
+          "maxStoreWidth": 1
+        },
+        {
+          "bytes": 1,
+          "source": "Flash",
+          "sourceOffset": 3,
+          "events": 16,
+          "before": 365,
+          "after": 330,
+          "maxStoreWidth": 1
+        },
+        {
+          "bytes": 2,
+          "source": "Flash",
+          "sourceOffset": 3,
+          "events": 16,
+          "before": 369,
+          "after": 334,
+          "maxStoreWidth": 1
+        },
+        {
+          "bytes": 7,
+          "source": "Flash",
+          "sourceOffset": 3,
+          "events": 16,
+          "before": 389,
+          "after": 354,
+          "maxStoreWidth": 1
+        },
+        {
+          "bytes": 8,
+          "source": "Flash",
+          "sourceOffset": 3,
+          "events": 16,
+          "before": 396,
+          "after": 361,
+          "maxStoreWidth": 1
+        },
+        {
+          "bytes": 63,
+          "source": "Flash",
+          "sourceOffset": 3,
+          "events": 16,
+          "before": 616,
+          "after": 581,
+          "maxStoreWidth": 1
+        },
+        {
+          "bytes": 130,
+          "source": "Flash",
+          "sourceOffset": 3,
+          "events": 16,
+          "before": 884,
+          "after": 849,
+          "maxStoreWidth": 1
+        }
+      ],
+      "alignedCopy": [
+        {
+          "bytes": 130,
+          "source": "SRAM",
+          "instructions": 267,
+          "maxStoreWidth": 4
+        },
+        {
+          "bytes": 130,
+          "source": "Flash",
+          "instructions": 279,
+          "maxStoreWidth": 4
+        }
+      ],
+      "dma2Init": {
+        "before": 4039,
+        "after": 4007,
+        "events": 147
+      }
+    },
+    {
+      "profile": "debug",
+      "before": {
+        "binSha256": "bed5791249db640882c7b9eaa9b4b884eca1097445d5e9cefd36e9d5a4e984a2",
+        "disasmSha256": "80b7391e0fa8436b16654f9dfa338f3a2ddf506f25373241647d753ee6ee2a58",
+        "flashBytes": 27773
+      },
+      "after": {
+        "binSha256": "5d7d067b04a99c8ad7a2f6cfe5ac6315ea59a7080d20a89f2a6b412b19899933",
+        "disasmSha256": "9c3b34cc30f21a927edafc01b3c9e5a25e15215c1b40f70d8a7a552433241617",
+        "flashBytes": 27789
+      },
+      "scenarios": [
+        {
+          "bytes": 1,
+          "source": "SRAM",
+          "sourceOffset": 0,
+          "events": 16,
+          "before": 575,
+          "after": 511,
+          "maxStoreWidth": 1
+        },
+        {
+          "bytes": 2,
+          "source": "SRAM",
+          "sourceOffset": 0,
+          "events": 16,
+          "before": 579,
+          "after": 515,
+          "maxStoreWidth": 1
+        },
+        {
+          "bytes": 7,
+          "source": "SRAM",
+          "sourceOffset": 0,
+          "events": 16,
+          "before": 599,
+          "after": 535,
+          "maxStoreWidth": 1
+        },
+        {
+          "bytes": 8,
+          "source": "SRAM",
+          "sourceOffset": 0,
+          "events": 16,
+          "before": 586,
+          "after": 522,
+          "maxStoreWidth": 4
+        },
+        {
+          "bytes": 63,
+          "source": "SRAM",
+          "sourceOffset": 0,
+          "events": 16,
+          "before": 663,
+          "after": 599,
+          "maxStoreWidth": 4
+        },
+        {
+          "bytes": 130,
+          "source": "SRAM",
+          "sourceOffset": 0,
+          "events": 16,
+          "before": 744,
+          "after": 680,
+          "maxStoreWidth": 4
+        },
+        {
+          "bytes": 1,
+          "source": "SRAM",
+          "sourceOffset": 1,
+          "events": 16,
+          "before": 575,
+          "after": 511,
+          "maxStoreWidth": 1
+        },
+        {
+          "bytes": 2,
+          "source": "SRAM",
+          "sourceOffset": 1,
+          "events": 16,
+          "before": 579,
+          "after": 515,
+          "maxStoreWidth": 1
+        },
+        {
+          "bytes": 7,
+          "source": "SRAM",
+          "sourceOffset": 1,
+          "events": 16,
+          "before": 599,
+          "after": 535,
+          "maxStoreWidth": 1
+        },
+        {
+          "bytes": 8,
+          "source": "SRAM",
+          "sourceOffset": 1,
+          "events": 16,
+          "before": 606,
+          "after": 542,
+          "maxStoreWidth": 1
+        },
+        {
+          "bytes": 63,
+          "source": "SRAM",
+          "sourceOffset": 1,
+          "events": 16,
+          "before": 826,
+          "after": 762,
+          "maxStoreWidth": 1
+        },
+        {
+          "bytes": 130,
+          "source": "SRAM",
+          "sourceOffset": 1,
+          "events": 16,
+          "before": 1094,
+          "after": 1030,
+          "maxStoreWidth": 1
+        },
+        {
+          "bytes": 1,
+          "source": "SRAM",
+          "sourceOffset": 2,
+          "events": 16,
+          "before": 575,
+          "after": 511,
+          "maxStoreWidth": 1
+        },
+        {
+          "bytes": 2,
+          "source": "SRAM",
+          "sourceOffset": 2,
+          "events": 16,
+          "before": 579,
+          "after": 515,
+          "maxStoreWidth": 1
+        },
+        {
+          "bytes": 7,
+          "source": "SRAM",
+          "sourceOffset": 2,
+          "events": 16,
+          "before": 599,
+          "after": 535,
+          "maxStoreWidth": 1
+        },
+        {
+          "bytes": 8,
+          "source": "SRAM",
+          "sourceOffset": 2,
+          "events": 16,
+          "before": 606,
+          "after": 542,
+          "maxStoreWidth": 1
+        },
+        {
+          "bytes": 63,
+          "source": "SRAM",
+          "sourceOffset": 2,
+          "events": 16,
+          "before": 826,
+          "after": 762,
+          "maxStoreWidth": 1
+        },
+        {
+          "bytes": 130,
+          "source": "SRAM",
+          "sourceOffset": 2,
+          "events": 16,
+          "before": 1094,
+          "after": 1030,
+          "maxStoreWidth": 1
+        },
+        {
+          "bytes": 1,
+          "source": "SRAM",
+          "sourceOffset": 3,
+          "events": 16,
+          "before": 575,
+          "after": 511,
+          "maxStoreWidth": 1
+        },
+        {
+          "bytes": 2,
+          "source": "SRAM",
+          "sourceOffset": 3,
+          "events": 16,
+          "before": 579,
+          "after": 515,
+          "maxStoreWidth": 1
+        },
+        {
+          "bytes": 7,
+          "source": "SRAM",
+          "sourceOffset": 3,
+          "events": 16,
+          "before": 599,
+          "after": 535,
+          "maxStoreWidth": 1
+        },
+        {
+          "bytes": 8,
+          "source": "SRAM",
+          "sourceOffset": 3,
+          "events": 16,
+          "before": 606,
+          "after": 542,
+          "maxStoreWidth": 1
+        },
+        {
+          "bytes": 63,
+          "source": "SRAM",
+          "sourceOffset": 3,
+          "events": 16,
+          "before": 826,
+          "after": 762,
+          "maxStoreWidth": 1
+        },
+        {
+          "bytes": 130,
+          "source": "SRAM",
+          "sourceOffset": 3,
+          "events": 16,
+          "before": 1094,
+          "after": 1030,
+          "maxStoreWidth": 1
+        },
+        {
+          "bytes": 1,
+          "source": "Flash",
+          "sourceOffset": 0,
+          "events": 16,
+          "before": 610,
+          "after": 546,
+          "maxStoreWidth": 1
+        },
+        {
+          "bytes": 2,
+          "source": "Flash",
+          "sourceOffset": 0,
+          "events": 16,
+          "before": 614,
+          "after": 550,
+          "maxStoreWidth": 1
+        },
+        {
+          "bytes": 7,
+          "source": "Flash",
+          "sourceOffset": 0,
+          "events": 16,
+          "before": 634,
+          "after": 570,
+          "maxStoreWidth": 1
+        },
+        {
+          "bytes": 8,
+          "source": "Flash",
+          "sourceOffset": 0,
+          "events": 16,
+          "before": 621,
+          "after": 557,
+          "maxStoreWidth": 4
+        },
+        {
+          "bytes": 63,
+          "source": "Flash",
+          "sourceOffset": 0,
+          "events": 16,
+          "before": 698,
+          "after": 634,
+          "maxStoreWidth": 4
+        },
+        {
+          "bytes": 130,
+          "source": "Flash",
+          "sourceOffset": 0,
+          "events": 16,
+          "before": 779,
+          "after": 715,
+          "maxStoreWidth": 4
+        },
+        {
+          "bytes": 1,
+          "source": "Flash",
+          "sourceOffset": 1,
+          "events": 16,
+          "before": 610,
+          "after": 546,
+          "maxStoreWidth": 1
+        },
+        {
+          "bytes": 2,
+          "source": "Flash",
+          "sourceOffset": 1,
+          "events": 16,
+          "before": 614,
+          "after": 550,
+          "maxStoreWidth": 1
+        },
+        {
+          "bytes": 7,
+          "source": "Flash",
+          "sourceOffset": 1,
+          "events": 16,
+          "before": 634,
+          "after": 570,
+          "maxStoreWidth": 1
+        },
+        {
+          "bytes": 8,
+          "source": "Flash",
+          "sourceOffset": 1,
+          "events": 16,
+          "before": 641,
+          "after": 577,
+          "maxStoreWidth": 1
+        },
+        {
+          "bytes": 63,
+          "source": "Flash",
+          "sourceOffset": 1,
+          "events": 16,
+          "before": 861,
+          "after": 797,
+          "maxStoreWidth": 1
+        },
+        {
+          "bytes": 130,
+          "source": "Flash",
+          "sourceOffset": 1,
+          "events": 16,
+          "before": 1129,
+          "after": 1065,
+          "maxStoreWidth": 1
+        },
+        {
+          "bytes": 1,
+          "source": "Flash",
+          "sourceOffset": 2,
+          "events": 16,
+          "before": 610,
+          "after": 546,
+          "maxStoreWidth": 1
+        },
+        {
+          "bytes": 2,
+          "source": "Flash",
+          "sourceOffset": 2,
+          "events": 16,
+          "before": 614,
+          "after": 550,
+          "maxStoreWidth": 1
+        },
+        {
+          "bytes": 7,
+          "source": "Flash",
+          "sourceOffset": 2,
+          "events": 16,
+          "before": 634,
+          "after": 570,
+          "maxStoreWidth": 1
+        },
+        {
+          "bytes": 8,
+          "source": "Flash",
+          "sourceOffset": 2,
+          "events": 16,
+          "before": 641,
+          "after": 577,
+          "maxStoreWidth": 1
+        },
+        {
+          "bytes": 63,
+          "source": "Flash",
+          "sourceOffset": 2,
+          "events": 16,
+          "before": 861,
+          "after": 797,
+          "maxStoreWidth": 1
+        },
+        {
+          "bytes": 130,
+          "source": "Flash",
+          "sourceOffset": 2,
+          "events": 16,
+          "before": 1129,
+          "after": 1065,
+          "maxStoreWidth": 1
+        },
+        {
+          "bytes": 1,
+          "source": "Flash",
+          "sourceOffset": 3,
+          "events": 16,
+          "before": 610,
+          "after": 546,
+          "maxStoreWidth": 1
+        },
+        {
+          "bytes": 2,
+          "source": "Flash",
+          "sourceOffset": 3,
+          "events": 16,
+          "before": 614,
+          "after": 550,
+          "maxStoreWidth": 1
+        },
+        {
+          "bytes": 7,
+          "source": "Flash",
+          "sourceOffset": 3,
+          "events": 16,
+          "before": 634,
+          "after": 570,
+          "maxStoreWidth": 1
+        },
+        {
+          "bytes": 8,
+          "source": "Flash",
+          "sourceOffset": 3,
+          "events": 16,
+          "before": 641,
+          "after": 577,
+          "maxStoreWidth": 1
+        },
+        {
+          "bytes": 63,
+          "source": "Flash",
+          "sourceOffset": 3,
+          "events": 16,
+          "before": 861,
+          "after": 797,
+          "maxStoreWidth": 1
+        },
+        {
+          "bytes": 130,
+          "source": "Flash",
+          "sourceOffset": 3,
+          "events": 16,
+          "before": 1129,
+          "after": 1065,
+          "maxStoreWidth": 1
+        }
+      ],
+      "alignedCopy": [
+        {
+          "bytes": 130,
+          "source": "SRAM",
+          "instructions": 338,
+          "maxStoreWidth": 4
+        },
+        {
+          "bytes": 130,
+          "source": "Flash",
+          "instructions": 364,
+          "maxStoreWidth": 4
+        }
+      ],
+      "dma2Init": {
+        "before": 7021,
+        "after": 6959,
+        "events": 147
+      }
+    }
+  ],
+  "configTests": {
+    "images": [
+      {
+        "target": "STM32F401CC",
+        "profile": "debug",
+        "pollsWhileActive": 0,
+        "imageSha256": "10e35b1a66c4f27d66d2e8e3b6cf94ce41175f4886937ff8af0a06ae0db5d57b",
+        "flashBytes": 1905
+      },
+      {
+        "target": "STM32F401CC",
+        "profile": "release",
+        "pollsWhileActive": 0,
+        "imageSha256": "02b1187b41137db5ae817792a578105bf2e1df97c7c7582a3d5e3ec2446fdf24",
+        "flashBytes": 1549
+      },
+      {
+        "target": "STM32F401RC",
+        "profile": "debug",
+        "pollsWhileActive": 0,
+        "imageSha256": "10e35b1a66c4f27d66d2e8e3b6cf94ce41175f4886937ff8af0a06ae0db5d57b",
+        "flashBytes": 1905
+      },
+      {
+        "target": "STM32F401RC",
+        "profile": "release",
+        "pollsWhileActive": 0,
+        "imageSha256": "02b1187b41137db5ae817792a578105bf2e1df97c7c7582a3d5e3ec2446fdf24",
+        "flashBytes": 1549
+      },
+      {
+        "target": "STM32F401RE",
+        "profile": "debug",
+        "pollsWhileActive": 0,
+        "imageSha256": "8112a217382d473eb41905a23ce23c0c18b7c77ab503ccd2789daf30934cfa11",
+        "flashBytes": 1905
+      },
+      {
+        "target": "STM32F401RE",
+        "profile": "release",
+        "pollsWhileActive": 0,
+        "imageSha256": "0a4754658ffd388669a2b16b3f7f727352b7634801b3e65549afffce76b621c8",
+        "flashBytes": 1549
+      },
+      {
+        "target": "STM32F401CC",
+        "profile": "debug",
+        "pollsWhileActive": 3,
+        "imageSha256": "29be61680dd9c8f5435c63dd3a6851e1050bb0581c829943879c9ecbaadffef9",
+        "flashBytes": 1977
+      },
+      {
+        "target": "STM32F401CC",
+        "profile": "release",
+        "pollsWhileActive": 3,
+        "imageSha256": "67eadeb264c17fa090348c663d849888975c67933589848cb8159a9fa177645a",
+        "flashBytes": 1585
+      },
+      {
+        "target": "STM32F401RC",
+        "profile": "debug",
+        "pollsWhileActive": 3,
+        "imageSha256": "29be61680dd9c8f5435c63dd3a6851e1050bb0581c829943879c9ecbaadffef9",
+        "flashBytes": 1977
+      },
+      {
+        "target": "STM32F401RC",
+        "profile": "release",
+        "pollsWhileActive": 3,
+        "imageSha256": "67eadeb264c17fa090348c663d849888975c67933589848cb8159a9fa177645a",
+        "flashBytes": 1585
+      },
+      {
+        "target": "STM32F401RE",
+        "profile": "debug",
+        "pollsWhileActive": 3,
+        "imageSha256": "aadc485cc12959456e96444d76b9f27d20d415a74b83b686ce09956e383abff6",
+        "flashBytes": 1977
+      },
+      {
+        "target": "STM32F401RE",
+        "profile": "release",
+        "pollsWhileActive": 3,
+        "imageSha256": "5a4f75a03b4d673278230c3006f0e04d1cc384e29ca2e8c6ace62544a2727d20",
+        "flashBytes": 1585
+      }
+    ],
+    "rejects": [
+      {
+        "case": "enable",
+        "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\f401-direct-dma2-enable\\recheck\\negative\\enable.mpas(1,39) Error: MP030: Starting a DMA stream requires a validated address and transfer-count policy"
+      },
+      {
+        "case": "whole",
+        "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\f401-direct-dma2-enable\\recheck\\negative\\whole.mpas(1,39) Error: MP030: Whole stream configuration only supports zero on a disabled stream"
+      },
+      {
+        "case": "clock-disable",
+        "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\f401-direct-dma2-enable\\recheck\\negative\\clock-disable.mpas(1,39) Error: MP030: Disabling a DMA2 clock requires an ownership and idle check"
+      },
+      {
+        "case": "not-direct",
+        "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\f401-direct-dma2-enable\\recheck\\negative\\not-direct.mpas(1,39) Error: MP030: Bit value is outside the supported DMA direct-mode configuration"
+      },
+      {
+        "case": "wrong-flow",
+        "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\f401-direct-dma2-enable\\recheck\\negative\\wrong-flow.mpas(1,39) Error: MP030: Bit value is outside the supported DMA direct-mode configuration"
+      },
+      {
+        "case": "wrong-peripheral",
+        "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\f401-direct-dma2-enable\\recheck\\negative\\wrong-peripheral.mpas(1,39) Error: MP030: DMA PAR writes only support a direct assignment of @USART1_DR"
+      },
+      {
+        "case": "unknown-buffer",
+        "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\f401-direct-dma2-enable\\recheck\\negative\\unknown-buffer.mpas(1,39) Error: MP030: DMA memory address binding requires a validated buffer and transfer count"
+      },
+      {
+        "case": "address",
+        "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\f401-direct-dma2-enable\\recheck\\negative\\address.mpas(1,51) Error: MP030: Qualified or addressed DMA configuration access is outside the supported forms"
+      },
+      {
+        "case": "arithmetic",
+        "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\f401-direct-dma2-enable\\recheck\\negative\\arithmetic.mpas(1,44) Error: MP030: Stream EN reads require WHILE (EN_DMA2_SxCR_bit = 1) DO"
+      },
+      {
+        "case": "raw-poll-storage",
+        "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\f401-direct-dma2-enable\\recheck\\negative\\raw-poll-storage.mpas(1,39) Error: MP030: DMA2 stream control registers are reserved for validated polling"
+      },
+      {
+        "case": "bit-var",
+        "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\f401-direct-dma2-enable\\recheck\\negative\\bit-var.mpas(1,39) Error: MP030: DMA configuration writes require a single 0 or 1 literal"
+      }
+    ]
+  },
+  "startTests": {
+    "images": [
+      {
+        "target": "STM32F401CC",
+        "profile": "debug",
+        "imageSha256": "4291b4f887a9f01ddf96defdefa2e42e49a921157a4c4cdc966b1b9c72ba9183",
+        "disasmSha256": "c2fb8665a700eae9c7639eda15706b322fe6eafaea811ddaeaa83d356e4778e8"
+      },
+      {
+        "target": "STM32F401CC",
+        "profile": "release",
+        "imageSha256": "8d5773de41f408c7ada45832f915b0105e18246a82772733d36aaeee0cf06042",
+        "disasmSha256": "97637a8a53c507b2ca5f0460868a984b8fba259978c91351e4991a3c34672a26"
+      },
+      {
+        "target": "STM32F401RC",
+        "profile": "debug",
+        "imageSha256": "4291b4f887a9f01ddf96defdefa2e42e49a921157a4c4cdc966b1b9c72ba9183",
+        "disasmSha256": "c2fb8665a700eae9c7639eda15706b322fe6eafaea811ddaeaa83d356e4778e8"
+      },
+      {
+        "target": "STM32F401RC",
+        "profile": "release",
+        "imageSha256": "8d5773de41f408c7ada45832f915b0105e18246a82772733d36aaeee0cf06042",
+        "disasmSha256": "97637a8a53c507b2ca5f0460868a984b8fba259978c91351e4991a3c34672a26"
+      },
+      {
+        "target": "STM32F401RE",
+        "profile": "debug",
+        "imageSha256": "83c435fb86ade9082b36072e05021431aaedc8a1dc1160f02a30569289c798eb",
+        "disasmSha256": "4face9a4c78774816d061f4f3b8fb6f762a1f1e3d2ba443bc2d38312a986f57e"
+      },
+      {
+        "target": "STM32F401RE",
+        "profile": "release",
+        "imageSha256": "954adc9804df679aa574bd52ce4a5b9b2306d7cb32053cacc600b0f80019c0d1",
+        "disasmSha256": "f9f4068247421f7e271c42a42615e38b0561a3445bd370c87a36abcebeb8dead"
+      }
+    ],
+    "startScenarios": 84,
+    "bufferScenarios": 60
+  },
+  "fullRegression": [
+    {
+      "profile": "release",
+      "imageSha256": "8c83676ff8d1d1880124d49ce48e41565bf0b0cd56031e3da00e8f0f79c65391",
+      "traceSha256": "589b2d3a81e156365428478da991945d52c1f5fff80a1905ae0c1b462549d950",
+      "staticRamBytes": 6340,
+      "matchedTransitions": 196
+    },
+    {
+      "profile": "debug",
+      "imageSha256": "5d7d067b04a99c8ad7a2f6cfe5ac6315ea59a7080d20a89f2a6b412b19899933",
+      "traceSha256": "589b2d3a81e156365428478da991945d52c1f5fff80a1905ae0c1b462549d950",
+      "staticRamBytes": 6340,
+      "matchedTransitions": 196
+    }
+  ],
+  "baselineReportSha256": "5cf4f56c0c7ec80e37ae6e6a2df422dc0a1697c82687de2a63f3da13c02ceefa"
+}

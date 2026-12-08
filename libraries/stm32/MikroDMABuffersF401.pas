@@ -81,7 +81,7 @@ begin
   if not (InRange(SourceAddress, Count, SramStart, SramEnd) or
           InRange(SourceAddress, Count, FlashStart, FlashEnd)) then Halt(209);
   if (SourceAddress < DestAddress+Count) and (DestAddress < SourceAddress+Count) then Halt(209);
-  if APCReadDMA2StreamEnable(7) <> 0 then Halt(209);
+  if (APCDMA2S7Control and 1) <> 0 then Halt(209);
   Result := Word(Count);
 end;
 
