@@ -132,7 +132,7 @@ def negative(report):
 def relative_buffer_trace(trace):
     # Both images already verified the programmed address against their own symbols.
     return [(*event[:3], 'buffer')
-            if len(event) == 4 and event[0] == 'write' and event[1] in (CR5 + 12, CR7 + 12)
+            if len(event) == 4 and event[1] in (CR5 + 12, CR7 + 12)
             else tuple(event) for event in trace]
 
 

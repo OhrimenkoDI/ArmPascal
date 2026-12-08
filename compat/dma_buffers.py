@@ -41,6 +41,7 @@ def lower_dma_buffers(tokens, path, libraries):
     arrays = char_arrays(tokens)
     constants = CapacityConstants(tokens)
     edits, covered = [], set()
+    aligned_buffers = set()
 
     def binding(index):
         candidates = scopes.names.get(keys[index], [])
@@ -105,6 +106,16 @@ def lower_dma_buffers(tokens, path, libraries):
             edits.append((copy_name.start, copy_name.end, 'APCCopyDMA2Buffer'))
             edits.append((count_argument.start, count_argument.start, size+', '))
             covered.add(copy_name.start)
+            declaration = buffer.declaration
+            end = descriptor[1] + 1
+            if (declaration not in aligned_buffers and keys[declaration-1] in {'var', ';'}
+                    and keys[declaration+1] == ':' and keys[end+1] not in
+                    {'absolute', 'external', 'volatile', 'sfr', 'public', 'export', 'section', 'cvar', 'weakexternal'}):
+                # FPC allocates a static variable after reading the token after its semicolon.
+                first = tokens[declaration+1].end
+                last = tokens[end+1].end
+                edits.extend([(first, first, ' {$push}{$codealign varmin=4} '), (last, last, ' {$pop}')])
+                aligned_buffers.add(declaration)
 
         # Preserve whitespace/comments and source coordinates between the
         # two original statements. The helper validates both before storing.
