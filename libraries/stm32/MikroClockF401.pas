@@ -33,7 +33,7 @@ end;
 
 function ReadAhbClock(out Config: LongWord): LongWord;
 var Pll, M, N, P, PllInput, SysClock: LongWord;
-    VcoNumerator: QWord;
+    InputWhole, ProductRemainder, VcoPart, VcoHz, VcoLimit: LongWord;
 begin
   Result := 0;
   Config := LoadRegister(RccCfg);
@@ -55,10 +55,18 @@ begin
         if PllInput > 50000000 then Exit;
       end;
       if (PllInput < 1000000 * M) or (PllInput > 2000000 * M) then Exit;
-      VcoNumerator := QWord(PllInput) * N;
-      if (VcoNumerator < QWord(192000000) * M) or (VcoNumerator > QWord(432000000) * M) or
-         (VcoNumerator > QWord(84000000) * M * P) then Exit;
-      SysClock := VcoNumerator div (M * P);
+      { Split before multiplying. The checked input ratio and N bound the
+        whole product to 864 MHz and the remainder product below 27216. }
+      InputWhole := PllInput div M;
+      ProductRemainder := (PllInput - InputWhole * M) * N;
+      VcoPart := ProductRemainder div M;
+      VcoHz := InputWhole * N + VcoPart;
+      VcoLimit := 84000000 * P;
+      if VcoLimit > 432000000 then VcoLimit := 432000000;
+      { Reject even a fractional overflow at the upper limit. }
+      if (VcoHz < 192000000) or (VcoHz > VcoLimit) or
+         ((VcoHz = VcoLimit) and (ProductRemainder <> VcoPart * M)) then Exit;
+      SysClock := VcoHz div P;
     end;
   else
     Exit;

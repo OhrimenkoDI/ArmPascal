@@ -55,7 +55,7 @@ begin
 end;
 
 procedure Delay_ms(Milliseconds: Int64);
-var AhbHz, Apb2Hz, Control: LongWord;
+var AhbHz, Apb2Hz, Control, Remaining, WholeCycles, PartialCycles: LongWord;
 begin
   if (Milliseconds < 0) or (Milliseconds > High(LongWord)) then Halt(219);
   if Milliseconds = 0 then Exit;
@@ -74,11 +74,14 @@ begin
   end;
   { Round the decoded rate upward. Keep each interval below a counter wrap. }
   Inc(AhbHz);
-  while Milliseconds > 1000 do begin
+  Remaining := LongWord(Milliseconds);
+  while Remaining > 1000 do begin
     WaitCycles(AhbHz);
-    Dec(Milliseconds, 1000);
+    Dec(Remaining, 1000);
   end;
-  WaitCycles(LongWord((QWord(AhbHz)*QWord(Milliseconds)+999) div 1000));
+  WholeCycles := AhbHz div 1000;
+  PartialCycles := (AhbHz - WholeCycles * 1000) * Remaining + 999;
+  WaitCycles(WholeCycles * Remaining + PartialCycles div 1000);
 end;
 
 procedure Delay_1ms;

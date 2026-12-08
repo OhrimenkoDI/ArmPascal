@@ -1,0 +1,281 @@
+{
+  "status": "passed",
+  "hardwareAccessed": false,
+  "images": [
+    {
+      "target": "STM32F401CC",
+      "profile": "release",
+      "clock": {
+        "sha256": "4cf718cc00cb40c4426c1e450e9d6a19ea03768cffb4ecaf3913a3d3de045bc4",
+        "cases": 51
+      },
+      "delay": {
+        "sha256": "fe67cd02a5c09e62e354a0fd9c0b41678b4a8f8453357ac0abb851008b4657eb",
+        "milliseconds": [
+          0,
+          1,
+          7,
+          999,
+          1000,
+          1001,
+          2501
+        ],
+        "waitCycles": [
+          25001,
+          175001,
+          24975002,
+          25000002,
+          25000002,
+          25001,
+          25000002,
+          25000002,
+          12525002
+        ],
+        "rejectedBeforeMMIO": [
+          -1,
+          4294967296
+        ]
+      }
+    },
+    {
+      "target": "STM32F401CC",
+      "profile": "debug",
+      "clock": {
+        "sha256": "01032b1457cad591203e8603929d92fe4a92c6ce7419dab7157166fc394f4fcc",
+        "cases": 51
+      },
+      "delay": {
+        "sha256": "56927098ef1aebb19a02b4d75ace25099e578dcfa3fb5288cf49aecd2ba6000a",
+        "milliseconds": [
+          0,
+          1,
+          7,
+          999,
+          1000,
+          1001,
+          2501
+        ],
+        "waitCycles": [
+          25001,
+          175001,
+          24975002,
+          25000002,
+          25000002,
+          25001,
+          25000002,
+          25000002,
+          12525002
+        ],
+        "rejectedBeforeMMIO": [
+          -1,
+          4294967296
+        ]
+      }
+    },
+    {
+      "target": "STM32F401RC",
+      "profile": "release",
+      "clock": {
+        "sha256": "4cf718cc00cb40c4426c1e450e9d6a19ea03768cffb4ecaf3913a3d3de045bc4",
+        "cases": 51
+      },
+      "delay": {
+        "sha256": "fe67cd02a5c09e62e354a0fd9c0b41678b4a8f8453357ac0abb851008b4657eb",
+        "milliseconds": [
+          0,
+          1,
+          7,
+          999,
+          1000,
+          1001,
+          2501
+        ],
+        "waitCycles": [
+          25001,
+          175001,
+          24975002,
+          25000002,
+          25000002,
+          25001,
+          25000002,
+          25000002,
+          12525002
+        ],
+        "rejectedBeforeMMIO": [
+          -1,
+          4294967296
+        ]
+      }
+    },
+    {
+      "target": "STM32F401RC",
+      "profile": "debug",
+      "clock": {
+        "sha256": "01032b1457cad591203e8603929d92fe4a92c6ce7419dab7157166fc394f4fcc",
+        "cases": 51
+      },
+      "delay": {
+        "sha256": "56927098ef1aebb19a02b4d75ace25099e578dcfa3fb5288cf49aecd2ba6000a",
+        "milliseconds": [
+          0,
+          1,
+          7,
+          999,
+          1000,
+          1001,
+          2501
+        ],
+        "waitCycles": [
+          25001,
+          175001,
+          24975002,
+          25000002,
+          25000002,
+          25001,
+          25000002,
+          25000002,
+          12525002
+        ],
+        "rejectedBeforeMMIO": [
+          -1,
+          4294967296
+        ]
+      }
+    },
+    {
+      "target": "STM32F401RE",
+      "profile": "release",
+      "clock": {
+        "sha256": "ba1d29198c7c6b3784c498577648eaeea30e03bc16b2ea1303a19f85ce4cebf5",
+        "cases": 51
+      },
+      "delay": {
+        "sha256": "b7b0465bac9db99ac08912bb31059714fff3a562f25ea652560580b0d7f49363",
+        "milliseconds": [
+          0,
+          1,
+          7,
+          999,
+          1000,
+          1001,
+          2501
+        ],
+        "waitCycles": [
+          25001,
+          175001,
+          24975002,
+          25000002,
+          25000002,
+          25001,
+          25000002,
+          25000002,
+          12525002
+        ],
+        "rejectedBeforeMMIO": [
+          -1,
+          4294967296
+        ]
+      }
+    },
+    {
+      "target": "STM32F401RE",
+      "profile": "debug",
+      "clock": {
+        "sha256": "763fea24e49d171920cdb95be7b786a8a4ed8e0c2cb228f6c3325b27fdf274d0",
+        "cases": 51
+      },
+      "delay": {
+        "sha256": "be7eeffc3fc127f565edf214b6cd03bc537b24e4179017b0fa886985934048b7",
+        "milliseconds": [
+          0,
+          1,
+          7,
+          999,
+          1000,
+          1001,
+          2501
+        ],
+        "waitCycles": [
+          25001,
+          175001,
+          24975002,
+          25000002,
+          25000002,
+          25001,
+          25000002,
+          25000002,
+          12525002
+        ],
+        "rejectedBeforeMMIO": [
+          -1,
+          4294967296
+        ]
+      }
+    }
+  ],
+  "gozStend": [
+    {
+      "profile": "release",
+      "beforeFlashBytes": 27617,
+      "flashBytes": 23629,
+      "staticRamBytes": 6340,
+      "imageSha256": "2af655234cf487fe6e785151f5b9eb8f217e6ea7aff0b4e43785975bf4457389",
+      "traceSha256": "589b2d3a81e156365428478da991945d52c1f5fff80a1905ae0c1b462549d950",
+      "initEvents": 279,
+      "matchedTransitions": 196,
+      "pulseInputsPerTransition": 3,
+      "functions": {
+        "TIM3DMAINIT": 1048,
+        "SETREGTIMER$LONGWORD": 1116,
+        "SETPWMTIMER$WORD$WORD$WORD$WORD": 1088
+      },
+      "clockCases": [
+        "success",
+        "already-active",
+        "pwr-gate",
+        "voltage-write",
+        "flash",
+        "prescalers",
+        "pll-write",
+        "hse",
+        "pll",
+        "voltage-ready",
+        "sysclk"
+      ],
+      "adxlFrames": 2
+    },
+    {
+      "profile": "debug",
+      "beforeFlashBytes": 39241,
+      "flashBytes": 35025,
+      "staticRamBytes": 6340,
+      "imageSha256": "556792b6534297c9fefb0478483b3538c297ef74c152b660a2b345580d5b5353",
+      "traceSha256": "589b2d3a81e156365428478da991945d52c1f5fff80a1905ae0c1b462549d950",
+      "initEvents": 279,
+      "matchedTransitions": 196,
+      "pulseInputsPerTransition": 3,
+      "functions": {
+        "TIM3DMAINIT": 1628,
+        "SETREGTIMER$LONGWORD": 1136,
+        "SETPWMTIMER$WORD$WORD$WORD$WORD": 1700
+      },
+      "clockCases": [
+        "success",
+        "already-active",
+        "pwr-gate",
+        "voltage-write",
+        "flash",
+        "prescalers",
+        "pll-write",
+        "hse",
+        "pll",
+        "voltage-ready",
+        "sysclk"
+      ],
+      "adxlFrames": 2
+    }
+  ],
+  "uartImages": 6,
+  "removedSymbol": "fpc_div_qword",
+  "compilerSha256": "e927cde32a6a6b3f5d045a6ecd357e9d5bb17ffe871d0f71edf7c0a959832daa"
+}
