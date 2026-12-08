@@ -115,8 +115,8 @@ def main():
                                          'flashBytes': build['flashBytes'], 'execution': execution})
         with patch.object(serial, 'WORK', WORK/'project-attempt'):
             serial.project_attempt(report, extra_libraries=[*LIBS, 'timer-tick-f401', 'delay-f401', LIBRARY],
-                                   expected=(None, 491, 'Identifier not found "DTR"'))
-        assert 'Dev1585.mpas(491,6)' in report['projectAttempt']['diagnostic']
+                                   expected=(None, 502, 'Identifier not found "Delay_ms"'))
+        assert 'Dev1585.mpas(502,47)' in report['projectAttempt']['diagnostic']
         report['status'] = 'passed'
     except Exception as exc:
         report.update(status='failed', failure=str(exc))

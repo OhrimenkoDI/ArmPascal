@@ -5,7 +5,7 @@ uses fail closed, including VAR/calls/addressing/loop counters. No generic MMIO.
 """
 from dataclasses import dataclass
 import re
-from .sbit_bindings import bind_local_sbits
+from .sbit_bindings import bind_imported_sbits, bind_local_sbits
 from .callback_project import Module
 from .scoped_aliases import declared_names
 from .strings import declaration_names
@@ -24,9 +24,10 @@ class Expr:
 def lower_sbits(tokens,path,target,project=None,record_members=()):
     from .frontend import CompatibilityError
     if target is None:return [],set(),False,False,False
-    bindings=bind_local_sbits(tokens,path,target,project)
+    local_bindings=bind_local_sbits(tokens,path,target,project)
     keys=[t.text.lower() for t in tokens];module=Module(tokens,path)
-    removed={i for b in bindings.values() for i in range(b.declaration_start,b.declaration_end+1)}
+    bindings={**local_bindings, **bind_imported_sbits(module,target,project,local_bindings)}
+    removed={i for b in local_bindings.values() for i in range(b.declaration_start,b.declaration_end+1)}
     allowed={tokens[i].start for i in removed};covered=set(removed);edits=[]
     def fail(i,message):raise CompatibilityError(path,tokens[i],'MP022',message)
     candidates=[i for i in range(len(keys)-2) if i not in removed

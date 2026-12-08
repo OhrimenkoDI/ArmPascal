@@ -1,8 +1,4 @@
-"""Bind module-local sbit declarations without rewriting executable Pascal.
-
-This is a scope/address analysis stage. Expression lowering and imported sbit
-access require separate verification; the production MP003 guard remains.
-"""
+"""Bind declared sbit names and resolve direct imports for expression lowering."""
 from dataclasses import dataclass
 import re
 from .callback_project import Module
@@ -42,6 +38,15 @@ class SBitBinding:
         return f'APCWriteGPIOBit(${self.address:08X}, {self.bit}, {value})'
 
 
+def public_names(module):
+    exported = {module.keys[i] for i in declared_names(module) if module.public(i)}
+    for i in range(max(module.boundary-1, 0)):
+        if module.keys[i:i+2] == ['=', '(']:
+            end = next((j for j in range(i+2, module.boundary) if module.keys[j] == ')'), module.boundary)
+            exported.update(module.keys[i+2:end])
+    return exported | {module.name}
+
+
 def bind_local_sbits(tokens, path, target, project=None):
     """Return checked local declarations; never infer aliases from flat names.
 
@@ -49,7 +54,7 @@ def bind_local_sbits(tokens, path, target, project=None):
     declarations must precede the first routine/body. Local/nested/record sbit
     declarations and any shadowing of aliases/registers are rejected. Direct
     USES sources must be supplied to rule out conflicting exported identifiers.
-    This does NOT validate or lower expression contexts, VAR calls, or imports.
+    Expression contexts are validated by the lowering pass.
     """
     from .frontend import CompatibilityError
     module=Module(tokens,path);keys=module.keys
@@ -118,14 +123,7 @@ def bind_local_sbits(tokens, path, target, project=None):
     for dependency,position in module.imports:
         owners=[m for m in getattr(project,'modules',[]) if m.is_unit and m.name==dependency]
         if len(owners)!=1:fail(position,'sbit binding requires a unique source for each direct USES unit')
-        owner=owners[0]
-        exported={owner.keys[j] for j in declared_names(owner) if owner.public(j)}
-        # Public enums and module names also participate in name resolution.
-        for j in range(max(owner.boundary-1,0)):
-            if owner.keys[j:j+2]==['=','(']:
-                end=next((k for k in range(j+2,owner.boundary) if owner.keys[k]==')'),owner.boundary)
-                exported.update(owner.keys[j+2:end])
-        if (exported|{owner.name}) & protected:
+        if public_names(owners[0]) & protected:
             fail(position,'Imported declaration conflicts with local sbit alias/register/support name')
     for name,binding in result.items():
         for i,key in enumerate(keys):
@@ -134,3 +132,47 @@ def bind_local_sbits(tokens, path, target, project=None):
             if i and keys[i-1] in ('.','@','^'):
                 fail(i,'Qualified/addressed sbit references require separate expression support')
     return result
+
+
+def bind_imported_sbits(module, target, project, local_bindings):
+    from .frontend import CompatibilityError
+
+    def fail(i, message):
+        raise CompatibilityError(module.path, module.tokens[i], 'MP022', message)
+
+    if not module.imports or project is None:
+        return {}
+    dependencies = {name for name, _ in module.imports}
+    owners = [unit for unit in project.modules if unit.is_unit and unit.name in dependencies]
+    used = set(module.keys)
+    resolved = {}
+    for owner in owners:
+        candidate = any(owner.public(i) and owner.keys[i] == 'sbit' and owner.keys[i-2] in used
+                        for i in range(2, owner.boundary))
+        if not candidate:
+            continue
+        for name, binding in bind_local_sbits(owner.tokens, owner.path, target, project).items():
+            if not binding.public or name not in used:
+                continue
+            at = module.keys.index(name)
+            if sum(unit.name == owner.name for unit in owners) != 1 or name in local_bindings or name in resolved:
+                fail(at, 'Imported sbit must have exactly one visible owner')
+            if any(other is not owner and name in public_names(other) for other in owners):
+                fail(at, 'Imported sbit conflicts with another public declaration')
+            resolved[name] = binding
+    if not resolved:
+        return resolved
+    if any(key in ('with','class','object','label') for key in module.keys):
+        fail(next(i for i, key in enumerate(module.keys) if key in resolved),
+             'Imported sbit in WITH/object/class/label scope requires a full scope checker')
+    for i in declared_names(module):
+        if module.keys[i] in resolved:
+            fail(i, 'Imported sbit is shadowed by a local declaration')
+    for i, key in enumerate(module.keys):
+        if key in resolved and (i == 1 or (i and module.keys[i-1] in ('.','@','^'))):
+            fail(i, 'Imported sbit requires a bare expression or assignment')
+        if module.keys[i:i+2] == ['=', '(']:
+            end = next((j for j in range(i+2, len(module.keys)) if module.keys[j] == ')'), len(module.keys))
+            if resolved.keys() & set(module.keys[i+2:end]):
+                fail(i, 'Enum/aggregate names may shadow an imported sbit')
+    return resolved
