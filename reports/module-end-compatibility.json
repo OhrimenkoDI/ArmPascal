@@ -1,0 +1,202 @@
+{
+  "status": "passed",
+  "hardwareTested": false,
+  "target": "STM32F767ZI",
+  "cases": [
+    {
+      "case": "baseline",
+      "inputSha256": {
+        "BoundaryProbe.mpas": "8958d07e1d42f8aa9aae21c070ef3f4b28a951b0498d7d4ba7469529338034fb",
+        "TailUnit.mpas": "f1923295bdb7f7f40242579d026ed6d87288e8723246de0242274f9649d31194"
+      },
+      "profiles": {
+        "release": {
+          "sha256": "135ea0e96b55ebdcf9246f0cb479dc9aab7da0367a37ca2ccec87146e5a51684",
+          "values": [
+            6599
+          ],
+          "archivedAfterLines": {}
+        },
+        "debug": {
+          "sha256": "f755e2acef59739b590f13bf66e10269818ee41b7a0004198cb8139ea04e25ed",
+          "values": [
+            6599
+          ],
+          "archivedAfterLines": {}
+        }
+      },
+      "nativeSha256": "d8b635ebe669c25e10c5f5c6bcf9b84d89cd8f413adb7f014d411ebd85a5639e",
+      "nativeListingSha256": "7eabe2353622ef45b101781e3878766db28ab88dbe9a8989f3f59caa23e1fe0b"
+    },
+    {
+      "case": "archived-unit",
+      "inputSha256": {
+        "BoundaryProbe.mpas": "8958d07e1d42f8aa9aae21c070ef3f4b28a951b0498d7d4ba7469529338034fb",
+        "TailUnit.mpas": "f9b4b8f0813754d3af9df9e00c42c3bae519b0e2678f516cf998f354681a60c0"
+      },
+      "profiles": {
+        "release": {
+          "sha256": "135ea0e96b55ebdcf9246f0cb479dc9aab7da0367a37ca2ccec87146e5a51684",
+          "values": [
+            6599
+          ],
+          "archivedAfterLines": {
+            "TailUnit": 5
+          }
+        },
+        "debug": {
+          "sha256": "f755e2acef59739b590f13bf66e10269818ee41b7a0004198cb8139ea04e25ed",
+          "values": [
+            6599
+          ],
+          "archivedAfterLines": {
+            "TailUnit": 5
+          }
+        }
+      },
+      "nativeSha256": "d8b635ebe669c25e10c5f5c6bcf9b84d89cd8f413adb7f014d411ebd85a5639e",
+      "nativeListingSha256": "f33422302b53975d0e3b1ad78eb2a44ceb1c7472829488cb3b10643435e5dbf4"
+    },
+    {
+      "case": "archived-program",
+      "inputSha256": {
+        "BoundaryProbe.mpas": "5a233cfe48a3b9e8b47eea2b1da8405a8cac64b33e7273e2a66ac157a7c8ab1c",
+        "TailUnit.mpas": "f1923295bdb7f7f40242579d026ed6d87288e8723246de0242274f9649d31194"
+      },
+      "profiles": {
+        "release": {
+          "sha256": "135ea0e96b55ebdcf9246f0cb479dc9aab7da0367a37ca2ccec87146e5a51684",
+          "values": [
+            6599
+          ],
+          "archivedAfterLines": {
+            "BoundaryProbe": 4
+          }
+        },
+        "debug": {
+          "sha256": "f755e2acef59739b590f13bf66e10269818ee41b7a0004198cb8139ea04e25ed",
+          "values": [
+            6599
+          ],
+          "archivedAfterLines": {
+            "BoundaryProbe": 4
+          }
+        }
+      },
+      "nativeSha256": "d8b635ebe669c25e10c5f5c6bcf9b84d89cd8f413adb7f014d411ebd85a5639e",
+      "nativeListingSha256": "49dd6cf534f7f630fab5fa74f2cf31ad71c363c10fe4386b61ee0113bd977d41"
+    },
+    {
+      "case": "comment-between-end-and-dot",
+      "inputSha256": {
+        "BoundaryProbe.mpas": "8958d07e1d42f8aa9aae21c070ef3f4b28a951b0498d7d4ba7469529338034fb",
+        "TailUnit.mpas": "40bc0985c1db24bcef1fb84be8ff70b52bdd1bc7dc1aee70dc70225221e6da1c"
+      },
+      "profiles": {
+        "release": {
+          "sha256": "135ea0e96b55ebdcf9246f0cb479dc9aab7da0367a37ca2ccec87146e5a51684",
+          "values": [
+            6599
+          ],
+          "archivedAfterLines": {
+            "TailUnit": 5
+          }
+        },
+        "debug": {
+          "sha256": "f755e2acef59739b590f13bf66e10269818ee41b7a0004198cb8139ea04e25ed",
+          "values": [
+            6599
+          ],
+          "archivedAfterLines": {
+            "TailUnit": 5
+          }
+        }
+      },
+      "nativeSha256": "d8b635ebe669c25e10c5f5c6bcf9b84d89cd8f413adb7f014d411ebd85a5639e",
+      "nativeListingSha256": "fb3a456a7c4138b2b3b74a212649c6a25fbfb9972cbef896867cc01a9c940f45"
+    },
+    {
+      "case": "inactive-then-active-end",
+      "inputSha256": {
+        "BoundaryProbe.mpas": "8958d07e1d42f8aa9aae21c070ef3f4b28a951b0498d7d4ba7469529338034fb",
+        "TailUnit.mpas": "9f7fe075a84423f5d14ec5de3213bc31eb9ed49f7eddea0c0447ff067830382f"
+      },
+      "profiles": {
+        "release": {
+          "sha256": "135ea0e96b55ebdcf9246f0cb479dc9aab7da0367a37ca2ccec87146e5a51684",
+          "values": [
+            6599
+          ],
+          "archivedAfterLines": {
+            "TailUnit": 9
+          }
+        },
+        "debug": {
+          "sha256": "f755e2acef59739b590f13bf66e10269818ee41b7a0004198cb8139ea04e25ed",
+          "values": [
+            6599
+          ],
+          "archivedAfterLines": {
+            "TailUnit": 9
+          }
+        }
+      },
+      "nativeSha256": "d8b635ebe669c25e10c5f5c6bcf9b84d89cd8f413adb7f014d411ebd85a5639e",
+      "nativeListingSha256": "e51510e5b814c690b34c7e60899efc36625dfc91a5a9367242872dc1daa6a192"
+    },
+    {
+      "case": "invalid-unit-literal",
+      "inputSha256": {
+        "BoundaryProbe.mpas": "8958d07e1d42f8aa9aae21c070ef3f4b28a951b0498d7d4ba7469529338034fb",
+        "TailUnit.mpas": "4c59818b8769d68e806621c32c40ebbe80288d8c215ce0e1213730d7fb7369fb"
+      },
+      "profiles": {},
+      "diagnostics": {
+        "native": "String not terminated",
+        "armPascal": "LEX002"
+      }
+    },
+    {
+      "case": "invalid-program-literal",
+      "inputSha256": {
+        "BoundaryProbe.mpas": "b1c4cdaa9a5956d4a7d0fdc4726ac27a0ab4710825e9da9f36cc4ce06d353b2b",
+        "TailUnit.mpas": "f1923295bdb7f7f40242579d026ed6d87288e8723246de0242274f9649d31194"
+      },
+      "profiles": {},
+      "diagnostics": {
+        "native": "String not terminated",
+        "armPascal": "LEX002"
+      }
+    },
+    {
+      "case": "invalid-unit-conditional",
+      "inputSha256": {
+        "BoundaryProbe.mpas": "8958d07e1d42f8aa9aae21c070ef3f4b28a951b0498d7d4ba7469529338034fb",
+        "TailUnit.mpas": "b33e64858d1b199568888a229fad86e6df03ae3e66553635152648d3a76f492e"
+      },
+      "profiles": {},
+      "diagnostics": {
+        "native": "ENDIF expected",
+        "armPascal": "PP001"
+      }
+    },
+    {
+      "case": "invalid-program-conditional",
+      "inputSha256": {
+        "BoundaryProbe.mpas": "0fc6b6f9150e38f7c3abcb07c6f218bd0f947f5f6956c10f345d3f44ff815f75",
+        "TailUnit.mpas": "f1923295bdb7f7f40242579d026ed6d87288e8723246de0242274f9649d31194"
+      },
+      "profiles": {},
+      "diagnostics": {
+        "native": "ENDIF expected",
+        "armPascal": "PP001"
+      }
+    }
+  ],
+  "nativeCompilerSha256": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+  "unitTestsPassed": 258,
+  "gozStendF401Unchanged": {
+    "release": "aa35d15d9c8ed72b25cb5ee2a57f3ccf4782fea086c8d67e0c76cbe1195edf87",
+    "debug": "8dbb8bf29e26cef6acd9e130c47bf1b2f87a228ea93071b0d78bdedcac8993dd"
+  }
+}

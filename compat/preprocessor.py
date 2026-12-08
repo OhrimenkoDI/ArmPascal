@@ -31,6 +31,17 @@ def normalize_flags(flags):
     return result
 
 
+def module_end_before_tail(text, path):
+    """mPARM parses one unit or program after preprocessing the entire file."""
+    significant = [token for token in tokenize(text, path) if token.kind not in ('space', 'comment')]
+    if not significant or significant[0].text.lower() not in ('unit', 'program'):
+        return None
+    for end, dot in zip(significant, significant[1:-1]):
+        if end.text.lower() == 'end' and dot.text == '.':
+            return dot
+    return None
+
+
 def preprocess(source,path='<source>',defines=(),*,include_loader=None,known_flags=(),_chain=()):
     path=str(path)
     if path in _chain or len(_chain)>=16:
@@ -124,10 +135,18 @@ def preprocess(source,path='<source>',defines=(),*,include_loader=None,known_fla
     if stack:error(stack[-1]['token'],'Unclosed IFDEF/IFNDEF in this source file')
     text=''.join(chunks)
     if not includes:assert len(text)==len(source)
-    return text,{'directives':count,'initialFlags':sorted(normalize_flags(defines)),
-                 'finalLocalFlags':sorted(flags),'policy':'local flags per source; mapped constant includes',
-                 'includes':includes,'segments':segments,'origins':origins,'text':text,'knownFlags':sorted(known),
-                 **({'fpuDirectives':fpu_directives} if fpu_directives else {})}
+    info = {'directives':count,'initialFlags':sorted(normalize_flags(defines)),
+            'finalLocalFlags':sorted(flags),'policy':'local flags per source; mapped constant includes',
+            'includes':includes,'segments':segments,'origins':origins,'text':text,'knownFlags':sorted(known),
+            **({'fpuDirectives':fpu_directives} if fpu_directives else {})}
+    if not _chain:
+        dot = module_end_before_tail(text, path)
+        if dot:
+            file, line, column = source_location(info, dot.line, dot.column)
+            info['ignoredAfterModuleEnd'] = {'path': file, 'line': line, 'column': column}
+            text = text[:dot.end] + blank(text[dot.end:])
+            info['text'] = text
+    return text, info
 
 
 def validate_constants(text,path):

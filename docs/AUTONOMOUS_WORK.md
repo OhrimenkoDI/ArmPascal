@@ -8,7 +8,7 @@
 
 По уточнению пользователя установлен проверенный образ ServoEEPROM. Windows зарегистрировала USB CDC как COM20. Это аппаратный эталон для следующей проверки USB-прошивки, собранной ARM Pascal. [Отчёт USB CDC](../reports/SERVO_EEPROM_USB_BENCH_2026-12-08.md)
 
-Подключён отдельный NUCLEO-F767ZI. FPU Real и Extended проверены из SRAM. Штатная GOZ-Window отвечает на 10.17.3.15, содержимое Flash совпало с присланным HEX. ARM Pascal проходит аппаратный тест восьми векторов F767ZI. Полная сборка GOZ-Window остановилась на втором тексте unit в uUSART2DMA.mpas. [Прерывания](../reports/F767_INTERRUPTS_2026-12-08.md) · [Сетевой эталон](../reports/GOZ_WINDOW_F767_2026-12-08.md) · [Проверка FPU](../reports/F767_RAM_FPU_2026-12-08.md)
+Подключён отдельный NUCLEO-F767ZI. FPU Real и Extended проверены из SRAM. Штатная GOZ-Window отвечает на 10.17.3.15, содержимое Flash совпало с присланным HEX. ARM Pascal проходит аппаратный тест восьми векторов F767ZI. Импорт GOZ-Window проходит архивный исходник после end. и останавливается на asm в Drv_Ethernet.mpas. [Граница модуля](../reports/MODULE_END_COMPATIBILITY_2026-12-08.md). [Прерывания](../reports/F767_INTERRUPTS_2026-12-08.md) · [Сетевой эталон](../reports/GOZ_WINDOW_F767_2026-12-08.md) · [Проверка FPU](../reports/F767_RAM_FPU_2026-12-08.md)
 
 ## Окно 8 декабря до 16:00 по Хельсинки
 
