@@ -14,7 +14,7 @@ import compare_speed as speed
 from emulator_version import engine_info
 import apc
 from compat.targets import TARGETS
-from unicorn.arm_const import UC_CPU_ARM_CORTEX_M0, UC_CPU_ARM_CORTEX_M4, UC_CPU_ARM_CORTEX_M7
+from unicorn.arm_const import UC_CPU_ARM_CORTEX_M0, UC_CPU_ARM_CORTEX_M3, UC_CPU_ARM_CORTEX_M4, UC_CPU_ARM_CORTEX_M7
 
 ROOT=sizes.ROOT
 WORK=ROOT/'build/target-comparison'
@@ -24,6 +24,12 @@ MARKER=speed.MARKER
 def native_config(target):
     if target.cpu=='cortex-m0plus':
         return 'STM32G030F6_Experimental','ST M0',sizes.LIBRARIES
+    if target.name == 'STM32F103RB':
+        return 'STM32F103RB', 'ST M3', [
+            '__Lib_Math.emcl', '__Lib_MathDouble.emcl', '__Lib_Delays.emcl',
+            '__Lib_System_101_102_103.emcl', '__Lib_GPIO_32F10x_Defs.emcl',
+            '__Lib_GPIO_32F10x.emcl', '__Lib_Conversions.emcl',
+        ]
     family='4XX' if target.cpu=='cortex-m4' else ('F7xx' if 'F767' in target.name else 'H7xx')
     gpio='32F401x' if target.cpu=='cortex-m4' else ('32F76x_77x' if 'F767' in target.name else '32H7xx')
     driver='32F4x1' if target.cpu=='cortex-m4' else ('32F7xx' if 'F767' in target.name else '32H7xx')
@@ -46,7 +52,8 @@ def prepare_native(target):
 
 
 def machine(target, compiler=None):
-    model={'cortex-m0plus':UC_CPU_ARM_CORTEX_M0,'cortex-m4':UC_CPU_ARM_CORTEX_M4,'cortex-m7':UC_CPU_ARM_CORTEX_M7}[target.cpu]
+    model={'cortex-m0plus':UC_CPU_ARM_CORTEX_M0,'cortex-m3':UC_CPU_ARM_CORTEX_M3,
+           'cortex-m4':UC_CPU_ARM_CORTEX_M4,'cortex-m7':UC_CPU_ARM_CORTEX_M7}[target.cpu]
     flash_base=target.flash_base;flash_size=target.flash_bytes
     ram=[(target.ram_base,target.ram_bytes)]
     if compiler:

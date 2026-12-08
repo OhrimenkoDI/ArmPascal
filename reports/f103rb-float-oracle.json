@@ -1,0 +1,104 @@
+{
+  "status": "passed",
+  "hardwareTested": false,
+  "cliEnabled": false,
+  "target": {
+    "name": "STM32F103RB",
+    "cpu": "cortex-m3",
+    "arch": "ARMV7M",
+    "unit": "STM32F10X_MD",
+    "flash_bytes": 131072,
+    "ram_base": 536870912,
+    "ram_bytes": 20480,
+    "irqs": 43,
+    "ram_region": "SRAM",
+    "flash_base": 134217728,
+    "fpu": "SOFT",
+    "hardware_fpu": "SOFT",
+    "peripheralSupport": "not implied",
+    "hardwareTested": false
+  },
+  "linkerSelector": "STM32F103XB",
+  "emulator": {
+    "upstreamRevision": "2bf1098e0defd95dd28553e78f853412e0507958",
+    "dllSha256": "b3e874ddf323d5d2caa4945f24909810fdcb881a4399685f2437455e2c222fee",
+    "architectures": [
+      "arm"
+    ],
+    "reason": "Unicorn #2309: memory hooks corrupt Thumb IT state in released 2.1.4",
+    "upstreamArmTests": "passed",
+    "upstreamArmTestCount": 33
+  },
+  "sourceSha256": "c94f421a0191d54db306fac0b7b5720f6c7d7727a12562db558b2a423a8cb4d3",
+  "fpcSha256": "e927cde32a6a6b3f5d045a6ecd357e9d5bb17ffe871d0f71edf7c0a959832daa",
+  "native": {
+    "binSha256": "cccd98e3ec07bccf52d18086e629fcc469a34b5401b8b86367426b62d3e02362",
+    "inputs": {
+      "mPARM.exe": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+      "Defs\\STM32F103RB.mlk": "e81de836e0d1450c56e618a256df2281ddbdf5d35d20ba7aee2ceac5aaa8d232",
+      "Defs\\STM32F103RB.mpas": "5ee44ea21f63bdaf6cb1ed66c91c669adc1755946834af745dbbdbbb0ddf211a",
+      "Uses\\ST M3\\__Lib_Math.emcl": "f5fb1f73e15fea4d0729db5bcba33ef51c49e7515b5a7153a813597052709034",
+      "Uses\\ST M3\\__Lib_MathDouble.emcl": "451d4c8973df005e16879e9b278c500002a8f16ecd8ca2d7be71f77c60a4fc2f",
+      "Uses\\ST M3\\__Lib_Delays.emcl": "6b2725accfd072dd281df518bb8ac10b462c231fb6bf023f0cd16e31b8a13a5a",
+      "Uses\\ST M3\\__Lib_System_101_102_103.emcl": "dd9fc8d679f8ee9ef87587b8c71f1985eb5272f423cdda0117dd50152e217862",
+      "Uses\\ST M3\\__Lib_GPIO_32F10x_Defs.emcl": "e17f0d1486873198d95291baa805d5366a5d1102f351493ddbc4cd3afdb52481",
+      "Uses\\ST M3\\__Lib_GPIO_32F10x.emcl": "53125fd5c2d8c59b0937e6d4e0db244f6be0f0f0b389e4611b5569de726fcc46",
+      "Uses\\ST M3\\__Lib_Conversions.emcl": "60d769cd25dc2d4dac165a7e4b48f6b2933685816e2a0252e71952659f15aaf8"
+    },
+    "listingSha256": "ba416e3676de3172fc6637935182358efb16a72579779598c41e8dd9fa16a390",
+    "values": [
+      27,
+      6,
+      16777217
+    ],
+    "flags": {
+      "defined": [
+        "ARM",
+        "ARM_M3",
+        "STM32",
+        "STM32F1XX",
+        "STM32F103RB"
+      ],
+      "binSha256": "6f400c44965ca8aaed017629a0a523a3a9dec6824c42993962d12973beb143eb",
+      "sourceSha256": "64e5a2634b1109d1cbd777e0b9ebc371ba62574465f121377519d936498265de"
+    }
+  },
+  "profiles": {
+    "debug": {
+      "binSha256": "acbf62bcbddf28544d87fec78935a4d3b136d9ae559c86b2a2f1ddfe9ef39b73",
+      "disasmSha256": "16eb3cfc8b5a7907e11120a727b95e4de76704b640def9afbee5e1d31658cad6",
+      "values": [
+        27,
+        6,
+        16777217
+      ],
+      "flashBytes": 8605,
+      "staticRamBytes": 576,
+      "execution": {
+        "executedInstructions": 5089,
+        "mmio": [],
+        "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+        "observedStackBytes": 544,
+        "cpuModel": "cortex-m3"
+      }
+    },
+    "release": {
+      "binSha256": "c029fd0e1c52bb7eaea16203c508c069a652fc21fe3e3d72457c9bad5906199d",
+      "disasmSha256": "a2c866eec11dc5b65af28872a06d131434a081bfd26d8a33e968a58c93ac0e64",
+      "values": [
+        27,
+        6,
+        16777217
+      ],
+      "flashBytes": 8553,
+      "staticRamBytes": 576,
+      "execution": {
+        "executedInstructions": 5085,
+        "mmio": [],
+        "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+        "observedStackBytes": 500,
+        "cpuModel": "cortex-m3"
+      }
+    }
+  }
+}

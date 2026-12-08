@@ -16,7 +16,7 @@ def sha(path):
 
 
 def ensure_compact_rtl(backend, arch='ARMV6M', fpu='SOFT'):
-    if arch not in ('ARMV6M','ARMV7EM'):
+    if arch not in ('ARMV6M','ARMV7M','ARMV7EM'):
         raise ValueError('Unsupported compact RTL architecture')
     compiler = ROOT/'fpc-arm/source/compiler/ppcrossarm.exe'
     rtl = ROOT/'fpc-arm/source/rtl'

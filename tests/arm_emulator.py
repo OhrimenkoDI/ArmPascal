@@ -8,13 +8,13 @@ sys.path.insert(0,str(ROOT/'tmp/testdeps'))
 from unicorn import (Uc, UC_ARCH_ARM, UC_MODE_THUMB, UC_MODE_MCLASS, UC_HOOK_CODE,
                      UC_HOOK_MEM_WRITE, UC_HOOK_MEM_READ, UC_MEM_READ, UC_PROT_READ, UC_PROT_EXEC)
 from unicorn.arm_const import (UC_ARM_REG_SP, UC_ARM_REG_XPSR, UC_ARM_REG_PC,
-    UC_CPU_ARM_CORTEX_M0, UC_CPU_ARM_CORTEX_M4, UC_CPU_ARM_CORTEX_M7)
+    UC_CPU_ARM_CORTEX_M0, UC_CPU_ARM_CORTEX_M3, UC_CPU_ARM_CORTEX_M4, UC_CPU_ARM_CORTEX_M7)
 
 
 def execute_target(out,name,count,marker,target,*,halt=False,inspect_dtcm=False):
     cpu=Uc(UC_ARCH_ARM,UC_MODE_THUMB|UC_MODE_MCLASS)
     model={'cortex-m0plus':UC_CPU_ARM_CORTEX_M0,
-           'cortex-m4':UC_CPU_ARM_CORTEX_M4,'cortex-m7':UC_CPU_ARM_CORTEX_M7}[target.cpu]
+           'cortex-m3':UC_CPU_ARM_CORTEX_M3,'cortex-m4':UC_CPU_ARM_CORTEX_M4,'cortex-m7':UC_CPU_ARM_CORTEX_M7}[target.cpu]
     cpu.ctl_set_cpu_model(model)
     cpu.mem_map(target.flash_base,target.flash_bytes)
     cpu.mem_map(target.ram_base,target.ram_bytes)
