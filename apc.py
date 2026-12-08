@@ -20,7 +20,7 @@ def backend():
 
 
 def build(main, units, output, profile, *, rtl_profile='compact', fixes=(), target=None, defines=(),
-          defines_files=(), include_dirs=(), libraries=(), legacy_cli_scope=False, exclude_units=()):
+          defines_files=(), include_dirs=(), libraries=(), legacy_cli_scope=False, exclude_units=(), mparm=None):
     if rtl_profile not in ('compact', 'full'):
         raise ValueError('RTL profile must be compact or full')
     libraries=tuple(libraries)
@@ -40,6 +40,8 @@ def build(main, units, output, profile, *, rtl_profile='compact', fixes=(), targ
         if manifest is not None:
             (output/'build-result.json').unlink(missing_ok=True)
             listed, flags, include_dirs, project = build_inputs(manifest, exclude_units, include_dirs)
+            if mparm is not None and mparm['projectSha256'] != project['sha256']:
+                raise ValueError('MPARM001: The .mppar changed between command validation and compilation')
             project['additionalSources'] = [str(path) for path in inputs[1:]]
             inputs = [*listed, *inputs[1:]]
             if any(path.is_relative_to(output) for path in inputs):
@@ -49,11 +51,11 @@ def build(main, units, output, profile, *, rtl_profile='compact', fixes=(), targ
             legacy_cli_scope = True
         target = 'STM32G030F6' if target is None else target
         return build_locked(inputs, output, profile, module, rtl_profile, fixes, target, defines, defines_files,
-                            include_dirs, libraries, legacy_cli_scope, project)
+                            include_dirs, libraries, legacy_cli_scope, project, mparm)
 
 
 def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, defines, defines_files,
-                 include_dirs, libraries=(), legacy_cli_scope=False, project=None):
+                 include_dirs, libraries=(), legacy_cli_scope=False, project=None, mparm=None):
     marker = output/'build-result.json'
     marker.unlink(missing_ok=True)
     from compat.targets import get_target
@@ -168,6 +170,8 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
         result['moduleScope'] = {'mode': 'legacy-cli', 'implicitMainUnits': implicit_units}
     if project is not None:
         result['legacyProject'] = project
+    if mparm is not None:
+        result['mparmInvocation'] = mparm
     result['preprocessing']={'flags':sorted(flags),'predefinedFlags':sorted(automatic_flags),'definesFiles':flag_files,
                              'sources':{str(p):public_info(info) for p,(text,info) in zip(inputs,prepared)}}
     for fix in applied_fixes:
@@ -207,6 +211,15 @@ def main(argv=None):
     from compat.fixes import FIX_NAMES
     compile_cmd.add_argument('--fix', choices=FIX_NAMES, action='append', default=[],
                              help='Apply an explicit fix to the exact known source version')
+    mparm_cmd = commands.add_parser('mparm', help='Build using legacy mPARM arguments after --')
+    mparm_cmd.add_argument('--output', type=Path, default=ROOT/'build/compat')
+    mparm_cmd.add_argument('--profile', choices=('debug', 'release'))
+    mparm_cmd.add_argument('--library', choices=LIBRARY_IDS, action='append', default=[])
+    mparm_cmd.add_argument('--exclude-unit', action='append', default=[])
+    mparm_cmd.add_argument('--fix', choices=FIX_NAMES, action='append', default=[])
+    mparm_cmd.add_argument('--fpc-settings', action='store_true',
+                           help='Use FPC settings and explicit runtime units in place of recognized vendor options and libraries')
+    mparm_cmd.add_argument('legacy', nargs=argparse.REMAINDER)
     args = parser.parse_args(argv)
     try:
         if args.command == 'inspect':
@@ -220,6 +233,19 @@ def main(argv=None):
             report_file.parent.mkdir(parents=True, exist_ok=True)
             report_file.write_text(json.dumps(report, indent=2, ensure_ascii=False)+'\n', encoding='utf-8')
             print(f"{report['project']}: {report['sourceFiles']} source files; target {report['target']}")
+        elif args.command == 'mparm':
+            from compat.mparm import parse_mparm
+            legacy = args.legacy[1:] if args.legacy[:1] == ['--'] else args.legacy
+            project, include_dirs, plds, info = parse_mparm(legacy, fpc_settings=args.fpc_settings,
+                                                           exclude_units=args.exclude_unit)
+            if info['vendorOptionsReplaced'] or info['vendorLibrariesReplaced']:
+                print('MPARM002: FPC replaces: ' + ', '.join(info['vendorOptionsReplaced'] +
+                                                             info['vendorLibrariesReplaced']), file=sys.stderr)
+            profile = args.profile or ('debug' if '-DBG' in info['translatedFlags'] else 'release')
+            result = build(project, [], args.output, profile, fixes=args.fix, include_dirs=include_dirs,
+                           defines_files=plds, libraries=args.library, exclude_units=args.exclude_unit, mparm=info)
+            if '-MSF' not in info['translatedFlags']:
+                print(json.dumps(result, indent=2))
         else:
             result = build(args.source, args.unit, args.output, args.profile,
                            rtl_profile=args.rtl_profile, fixes=args.fix, target=args.target,

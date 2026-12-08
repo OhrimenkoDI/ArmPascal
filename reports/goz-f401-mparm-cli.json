@@ -1,0 +1,253 @@
+{
+  "status": "passed",
+  "createdUtc": "2026-12-08T10:20:03.296146+00:00",
+  "scriptSha256": "c2d3516124aff85db661cbaa1d5ce544f3d0dd28db72d8b6b530ed74a61ee162",
+  "images": [
+    {
+      "profile": "debug",
+      "binSha256": "274e5fc991547486f7b89853c0a02bc8f6458472312dcbd0ea8120f3196cc9cd",
+      "image": "build/goz-f401-mparm-cli/debug/MyProject.bin",
+      "buildResult": "build/goz-f401-mparm-cli/debug/build-result.json",
+      "invocation": {
+        "projectSha256": "d70025bd69f1e1d5770723952a337b45b4b9530a11a669be68568c9129f021eb",
+        "deviceOption": "STM32F401RC",
+        "clockOptionHz": 84000000,
+        "translatedFlags": [
+          "-MSF",
+          "-DBG",
+          "-LHF",
+          "-BIN",
+          "-RA"
+        ],
+        "positionalSources": [
+          "F401.mpas",
+          "Dev1585.mpas",
+          "uTimer401.mpas",
+          "uHX711.mpas",
+          "uADXL345401.mpas",
+          "uADXL345Soft.mpas",
+          "uTim3DMA401.mpas",
+          "uTim1Ext.mpas",
+          "uTiming.mpas",
+          "uUSART1DMA2p401.mpas"
+        ],
+        "vendorOptionsReplaced": [
+          "-Y",
+          "-DL",
+          "-SSA",
+          "-O11111114"
+        ],
+        "vendorLibrariesReplaced": [
+          "__Lib_Math.emcl",
+          "__Lib_MathDouble.emcl",
+          "__Lib_Delays.emcl",
+          "__Lib_System_4XX.emcl",
+          "__Lib_GPIO_32F401x_Defs.emcl",
+          "__Lib_GPIO_32F4x1.emcl",
+          "__Lib_String.emcl",
+          "__Lib_Conversions.emcl",
+          "__Lib_Trigon.emcl",
+          "__Lib_Button.emcl",
+          "__Lib_I2C_32F4x1_123.emcl",
+          "__Lib_UART_126.emcl"
+        ]
+      },
+      "adxl": {
+        "startup": {
+          "stepAfterInit": 0,
+          "outputModeWithLowLatch": true,
+          "counterReads": 950,
+          "delayCalls": 475,
+          "sdaSamples": 0,
+          "gpioBitWrites": 950,
+          "gpioFields": {
+            "mode": 1280,
+            "type": 48,
+            "speed": 3840,
+            "pull": 1280
+          }
+        },
+        "frames": [
+          {
+            "firstStep": 0,
+            "lastStep": 475,
+            "gpioEvents": 524,
+            "sampledBytes": "0080ffff3412",
+            "axes": [
+              -32768,
+              -1,
+              4660
+            ],
+            "gpioTraceSha256": "f18ce19f331a460cb3ea46fbc922e555cb6107b9021ebfc288a1cafcacd4a382"
+          },
+          {
+            "firstStep": 224,
+            "lastStep": 475,
+            "gpioEvents": 299,
+            "sampledBytes": "0100feff0180",
+            "axes": [
+              1,
+              -2,
+              -32767
+            ],
+            "gpioTraceSha256": "ed2b2d35592b8e39333872cb3e5217012e346ba75486957bd1c3b42741179c47"
+          }
+        ],
+        "filterStepsPerCycle": 6,
+        "restartStep": 224
+      }
+    },
+    {
+      "profile": "release",
+      "binSha256": "9b836ec51dca61c886f8ff12b6fdcf36be60b702bb6b623dc215725c4a9e471e",
+      "image": "build/goz-f401-mparm-cli/release/MyProject.bin",
+      "buildResult": "build/goz-f401-mparm-cli/release/build-result.json",
+      "invocation": {
+        "projectSha256": "d70025bd69f1e1d5770723952a337b45b4b9530a11a669be68568c9129f021eb",
+        "deviceOption": "STM32F401RC",
+        "clockOptionHz": 84000000,
+        "translatedFlags": [
+          "-MSF",
+          "-DBG",
+          "-LHF",
+          "-BIN",
+          "-RA"
+        ],
+        "positionalSources": [
+          "F401.mpas",
+          "Dev1585.mpas",
+          "uTimer401.mpas",
+          "uHX711.mpas",
+          "uADXL345401.mpas",
+          "uADXL345Soft.mpas",
+          "uTim3DMA401.mpas",
+          "uTim1Ext.mpas",
+          "uTiming.mpas",
+          "uUSART1DMA2p401.mpas"
+        ],
+        "vendorOptionsReplaced": [
+          "-Y",
+          "-DL",
+          "-SSA",
+          "-O11111114"
+        ],
+        "vendorLibrariesReplaced": [
+          "__Lib_Math.emcl",
+          "__Lib_MathDouble.emcl",
+          "__Lib_Delays.emcl",
+          "__Lib_System_4XX.emcl",
+          "__Lib_GPIO_32F401x_Defs.emcl",
+          "__Lib_GPIO_32F4x1.emcl",
+          "__Lib_String.emcl",
+          "__Lib_Conversions.emcl",
+          "__Lib_Trigon.emcl",
+          "__Lib_Button.emcl",
+          "__Lib_I2C_32F4x1_123.emcl",
+          "__Lib_UART_126.emcl"
+        ]
+      },
+      "adxl": {
+        "startup": {
+          "stepAfterInit": 0,
+          "outputModeWithLowLatch": true,
+          "counterReads": 950,
+          "delayCalls": 475,
+          "sdaSamples": 0,
+          "gpioBitWrites": 950,
+          "gpioFields": {
+            "mode": 1280,
+            "type": 48,
+            "speed": 3840,
+            "pull": 1280
+          }
+        },
+        "frames": [
+          {
+            "firstStep": 0,
+            "lastStep": 475,
+            "gpioEvents": 524,
+            "sampledBytes": "0080ffff3412",
+            "axes": [
+              -32768,
+              -1,
+              4660
+            ],
+            "gpioTraceSha256": "f18ce19f331a460cb3ea46fbc922e555cb6107b9021ebfc288a1cafcacd4a382"
+          },
+          {
+            "firstStep": 224,
+            "lastStep": 475,
+            "gpioEvents": 299,
+            "sampledBytes": "0100feff0180",
+            "axes": [
+              1,
+              -2,
+              -32767
+            ],
+            "gpioTraceSha256": "ed2b2d35592b8e39333872cb3e5217012e346ba75486957bd1c3b42741179c47"
+          }
+        ],
+        "filterStepsPerCycle": 6,
+        "restartStep": 224
+      }
+    }
+  ],
+  "rejections": [
+    {
+      "case": "needs-explicit-fpc-settings",
+      "diagnostic": "MPARM001: Options and libraries specific to mPARM require --fpc-settings: -Y, -DL, -SSA, -O11111114, __Lib_Math.emcl, __Lib_MathDouble.emcl, __Lib_Delays.emcl, __Lib_System_4XX.emcl, __Lib_GPIO_32F401x_Defs.emcl, __Lib_GPIO_32F4x1.emcl, __Lib_String.emcl, __Lib_Conversions.emcl, __Lib_Trigon.emcl, __Lib_Button.emcl, __Lib_I2C_32F4x1_123.emcl, __Lib_UART_126.emcl"
+    },
+    {
+      "case": "unsupported-flag",
+      "diagnostic": "MPARM001: Unsupported option -HEAP2000"
+    },
+    {
+      "case": "unknown-library",
+      "diagnostic": "MPARM001: No project migration rule for vendor library Custom.emcl"
+    },
+    {
+      "case": "wrong-device",
+      "diagnostic": "MPARM001: -P STM32F401CC differs from the project device STM32F401RC"
+    },
+    {
+      "case": "oscillator-mismatch",
+      "diagnostic": "MPARM001: -FO 16 MHz differs from the project clock 84000000 Hz"
+    },
+    {
+      "case": "unit-order",
+      "diagnostic": "MPARM001: Positional Pascal files must match the order of the project sources"
+    },
+    {
+      "case": "nonmanifest-output",
+      "diagnostic": "MPARM001: Expected -N with a .mppar project path"
+    },
+    {
+      "case": "full-manifest",
+      "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GozStend\\uADXL345401.mpas(45,7) Error: Identifier not found \"PE_I2C1_CR1_bit\""
+    }
+  ],
+  "positionalPld": {
+    "binSha256": "765cf21fd79d3a2efafb22a73c265e070f4621bfdc57857fb025ee0a739104e9",
+    "flagFile": "C:\\Project\\2026-STM\\ArmPascal\\build\\goz-f401-mparm-cli\\project with spaces\\search path\\flags.pld",
+    "values": [
+      17
+    ],
+    "execution": {
+      "executedInstructions": 800,
+      "unalignedRamAccesses": [],
+      "ramAccessWidths": {
+        "write1": 113,
+        "write4": 9,
+        "read4": 8
+      },
+      "note": "Includes startup; instructions are not cycles or hardware time.",
+      "rawRecordBytes": {},
+      "observedStackBytes": 24
+    }
+  },
+  "sources": {
+    "apc.py": "476ce5870dcc73ae57f3dd3e543209e2c0fcbc7f14c045f7cdbe5e95cf17c465",
+    "compat/mparm.py": "97538eff23649f5608a13994c14ac83b0ba9d7060975bfbe967925219ae6d80a",
+    "compat/project.py": "a78e46f1b2efbd46a8748631db658f9caa2297da8b744726c18d5093d5351cca"
+  }
+}

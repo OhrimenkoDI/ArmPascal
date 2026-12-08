@@ -21,6 +21,10 @@
   старого проекта. Сборка конфигурации GozStend с программным I²C по
   `.mppar` воспроизводит BIN Debug и Release.
   [Команда и проверки](reports/GOZ_F401_PROJECT_CLI_2026-12-08.md).
+- `apc.py mparm ... -- ...` принимает проверенное подмножество
+  старой команды сборки. Использование настроек FPC вместо
+  параметров MikroE задаётся явно.
+  [Вход mPARM и проверка GozStend](reports/GOZ_F401_MPARM_CLI_2026-12-08.md).
 - Для F401 поддержаны явные объявления `absolute; volatile; sfr`
   типа Byte, Word и DWord. Проверены ширина и порядок прямых MMIO
   обращений. [Пример TIM3_CR1](reports/ABSOLUTE_SFR_F401_2026-12-08.md).
