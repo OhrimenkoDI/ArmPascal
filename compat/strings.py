@@ -320,9 +320,11 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
     char_edits, char_literals, char_elements = lower_characters(tokens,variables,path,local_module,project_storage)
     edits.extend(char_edits)
     handled_literals.update(char_literals)
-    from .chararrays import casted_element_stores
+    from .chararrays import casted_element_stores,direct_char_buffer_stores
     cast_edits,cast_elements=casted_element_stores(tokens,variables)
     edits.extend(cast_edits);char_elements.update(cast_elements)
+    store_edits,store_literals,store_elements=direct_char_buffer_stores(tokens,variables,local_module)
+    edits.extend(store_edits);handled_literals.update(store_literals);char_elements.update(store_elements)
     from .char_calls import byte_call_elements
     char_elements.update(byte_call_elements(tokens,variables,path,project_storage))
     var_literal_edits,var_literals = lower_var_string_literals(local_module,project_storage,variables)

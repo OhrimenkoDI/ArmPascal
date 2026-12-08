@@ -105,3 +105,68 @@ def casted_element_stores(tokens,variables):
                       (tokens[end-1].end,tokens[end-1].end,')')])
         allowed.add(i)
     return edits,allowed
+
+
+def index_in_bounds(token, storage):
+    if token.kind=='id':
+        return True
+    key = token.text.lower()
+    if token.kind=='hex':
+        index = int(key[1:] if key.startswith('$') else key[2:],16)
+    elif token.kind=='number' and key.isascii() and key.isdecimal() and len(key)<=10:
+        index = int(key)
+    else:
+        return False
+    return index>=storage.lower_bound and (storage.capacity is None or index<=storage.lower_bound+storage.capacity)
+
+
+def direct_char_buffer_stores(tokens, variables, module):
+    """Store a literal ordinal or one ordinary string element as a byte."""
+    from .ascii import index_operand_types, ordinal, replacement
+
+    keys = module.keys
+    edits, literals, allowed = [], set(), set()
+    index_types = None
+    end_statement = (';','end','else')
+    verified_offsets = set('012345678')
+    for i,key in enumerate(keys[1:-5],1):
+        storage = variables.get(key)
+        if (storage is None or not storage.character_array or storage.readonly or keys[i+1]!='['
+                or keys[i-1] not in ('begin',';','then','else','do')):
+            continue
+        end = i+3
+        if keys[end]==']' and index_in_bounds(tokens[i+2],storage):
+            wrapped = False
+        elif keys[i+3]=='+' and keys[i+4] in verified_offsets and keys[i+5]==']':
+            if index_types is None:
+                index_types = index_operand_types(module)
+            if 'word' in index_types or index_types.get(keys[i+2])!={'word'}:
+                continue
+            wrapped = True
+            end = i+5
+        else:
+            continue
+        if end+2>=len(keys) or keys[end+1]!=':=':
+            continue
+        start = end+2
+        parsed = ordinal(tokens,start)
+        if parsed is not None and parsed[1]<len(keys) and keys[parsed[1]] in end_statement:
+            value,stop = parsed
+            edits.extend(replacement(tokens,start,value,stop))
+            literals.add(tokens[start].start)
+        elif keys[start:start+2]==['byte','('] and start+2<len(keys):
+            # byte_cast_literals already translates the explicit inner ordinal.
+            cast = ordinal(tokens,start+2)
+            if cast is None or cast[1]+1>=len(keys) or keys[cast[1]]!=')' or keys[cast[1]+1] not in end_statement:
+                continue
+        else:
+            source = variables.get(keys[start])
+            if (source is None or source.character_array or start+4>=len(keys)
+                    or keys[start+1]!='[' or keys[start+3]!=']' or keys[start+4] not in end_statement
+                    or not index_in_bounds(tokens[start+2],source)):
+                continue
+        if wrapped:
+            edits.append((tokens[i+2].start,tokens[i+2].start,'System.Word('))
+            edits.append((tokens[end-1].end,tokens[end-1].end,')'))
+        allowed.add(i)
+    return edits,literals,allowed
