@@ -9,7 +9,8 @@ REGISTERS={
  'DMA2_HISR':(0x40026404,frozenset((6,10,11,22,26,27)),frozenset()),
  'DMA2_HIFCR':(0x4002640C,frozenset(),frozenset((6,10,11,22,26,27))),
 }
-SUPPORT={'apcserialbits','apcreadserialbit','apcwriteserialbit','armserialbitsf401'}
+SUPPORT={'apcserialbits','apcreadserialbit','apcwriteserialbit','armserialbitsf401',
+         'apcdma2highstatus','apcdma2highclear'}
 
 def resolve(target,register,bit):
     if target not in F401_TARGETS:raise ValueError('SER001: Serial bit policies require STM32F401CC/RC/RE')
@@ -24,6 +25,10 @@ def render_serial_unit(target):
 {{$mode objfpc}}{{$H-}}{{$R-}}{{$Q-}}
 interface
 {{$ifndef FPC_MCU_{target}}}{{$fatal APCSerialBits target mismatch}}{{$endif}}
+var
+  {{ Numeric absolute references are volatile in the pinned ARM compiler. }}
+  APCDMA2HighStatus: LongWord absolute $40026404;
+  APCDMA2HighClear: LongWord absolute $4002640C;
 function APCReadSerialBit(Address,BitIndex:LongWord):LongWord;
 procedure APCWriteSerialBit(Address,BitIndex,Value:LongWord);
 implementation

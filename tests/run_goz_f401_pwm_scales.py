@@ -235,7 +235,11 @@ def main():
         result['modeInstructionCounts'] = {
             mode: trace['instructionCount'] for mode, trace in observed_modes.items()
         }
-        assert dma2.arm_trace(after) == dma2.arm_trace(before)
+        previous_dma2, observed_dma2 = dma2.arm_trace(before), dma2.arm_trace(after)
+        for key in ('events', 'configBitWrites'):
+            assert observed_dma2[key] == previous_dma2[key], (profile, key)
+        result['dma2InitInstructions'] = observed_dma2['instructions']
+        result['previousDma2InitInstructions'] = previous_dma2['instructions']
         assert greeting.trace(greeting.arm(after)) == greeting.trace(greeting.arm(before))
         assert clear.arm(after) == clear.arm(before)
         assert commands.trace(commands.arm_model(after)) == commands.trace(commands.arm_model(before))

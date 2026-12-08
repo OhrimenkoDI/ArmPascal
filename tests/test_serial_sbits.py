@@ -23,13 +23,16 @@ class SerialSBitTests(unittest.TestCase):
         decl='var Flag:sbit at DMA2_HISR.B10;Clear:sbit at DMA2_HIFCR.B10;Led:sbit at GPIOC_ODR.13;'
         code,m=convert('if Flag then Clear:=1;if not (Flag) then Led:=0;while Flag do Clear:=1;repeat Clear:=1;until Flag;',decl)
         self.assertTrue(m['requiresSerialBits']);self.assertTrue(m['requiresGPIO'])
-        self.assertIn('APCReadSerialBit($40026404, 10)',code)
-        self.assertIn('APCWriteSerialBit($4002640C, 10, $1)',code)
+        self.assertIn('((APCSerialBits.APCDMA2HighStatus shr 10) and 1)',code)
+        self.assertIn('APCSerialBits.APCDMA2HighClear := $400',code)
         with self.assertRaises(CompatibilityError):convert('if Led then Led:=0;','var Led:sbit at GPIOC_ODR.13;')
 
     def test_low_bit_and_constant_rejection(self):
         code,_=convert('Flag:=Value;','var Flag:sbit at USART1_CR2.B11;Value:dword;')
         self.assertIn('APCWriteSerialBit($40011010, 11, Value)',code)
+        decl = 'var Flag:sbit at DMA2_HISR.27;Clear:sbit at DMA2_HIFCR.27;Value:dword;'
+        code,_ = convert('if Flag then Clear:=0 else Clear:=Value;', decl)
+        self.assertIn('then begin end else APCWriteSerialBit($4002640C, 27, Value)', code)
         with self.assertRaises(CompatibilityError):convert('Flag:=2;')
 
     def test_scope_and_generated_names(self):

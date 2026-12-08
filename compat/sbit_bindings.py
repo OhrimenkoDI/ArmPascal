@@ -29,6 +29,8 @@ class SBitBinding:
     def read_expression(self):
         if self.serial:
             if self.bit not in SERIAL_REGISTERS[self.register][1]:raise ValueError('SER003: Serial flag clear register is write-only')
+            if self.register == 'DMA2_HISR':
+                return f'((APCSerialBits.APCDMA2HighStatus shr {self.bit}) and 1)'
             return f'APCReadSerialBit(${self.address:08X}, {self.bit})'
         if self.ram_width:
             return f'APCReadRAMBit({self.ram_address()}, {self.ram_width}, {self.bit})'
@@ -41,6 +43,11 @@ class SBitBinding:
     def write_statement(self, value):
         if self.serial:
             if self.bit not in SERIAL_REGISTERS[self.register][2]:raise ValueError('SER004: Serial status register is read-only')
+            if self.register == 'DMA2_HIFCR':
+                if value in ('0', '$0'):
+                    return 'begin end'
+                if value in ('1', '$1'):
+                    return f'APCSerialBits.APCDMA2HighClear := ${1 << self.bit:X}'
             return f'APCWriteSerialBit(${self.address:08X}, {self.bit}, {value})'
         if self.ram_width:
             return f'APCWriteRAMBit({self.ram_address()}, {self.ram_width}, {self.bit}, {value})'

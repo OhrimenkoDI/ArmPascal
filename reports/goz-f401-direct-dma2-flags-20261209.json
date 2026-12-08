@@ -1,0 +1,281 @@
+{
+  "status": "passed",
+  "hardwareAccessed": false,
+  "profiles": [
+    {
+      "profile": "debug",
+      "before": {
+        "binSha256": "c8a51c4ada8892b3ab4b31f7e6530fd534ff26f0ee54e62699ac4eae67032598",
+        "flashBytes": 28057,
+        "disasmSha256": "ebabc61ff885ee1b1370bf051ebde6a3b9985a79a3a8fbb3f2388d949c71d320",
+        "flagCallSites": 12,
+        "handlerInstructionBytes": 216
+      },
+      "after": {
+        "binSha256": "3186f6e41feb55f20331c3e6d96942af49c00acdf5bf27d39ec78e2d3b0e5c14",
+        "flashBytes": 27765,
+        "disasmSha256": "eb99ac3010fdbf8589250e5bb161b9f9aa9060c0bab5528d5524d2c52cf3135a",
+        "flagCallSites": 0,
+        "handlerInstructionBytes": 192
+      },
+      "scenarios": [
+        {
+          "stream": 5,
+          "pending": 0,
+          "changedChannels": false,
+          "before": 297,
+          "after": 27
+        },
+        {
+          "stream": 5,
+          "pending": 1,
+          "changedChannels": false,
+          "before": 390,
+          "after": 29
+        },
+        {
+          "stream": 5,
+          "pending": 2,
+          "changedChannels": false,
+          "before": 390,
+          "after": 29
+        },
+        {
+          "stream": 5,
+          "pending": 3,
+          "changedChannels": false,
+          "before": 483,
+          "after": 31
+        },
+        {
+          "stream": 5,
+          "pending": 4,
+          "changedChannels": false,
+          "before": 390,
+          "after": 29
+        },
+        {
+          "stream": 5,
+          "pending": 5,
+          "changedChannels": false,
+          "before": 483,
+          "after": 31
+        },
+        {
+          "stream": 5,
+          "pending": 6,
+          "changedChannels": false,
+          "before": 483,
+          "after": 31
+        },
+        {
+          "stream": 5,
+          "pending": 7,
+          "changedChannels": false,
+          "before": 576,
+          "after": 33
+        },
+        {
+          "stream": 7,
+          "pending": 0,
+          "changedChannels": false,
+          "before": 297,
+          "after": 27
+        },
+        {
+          "stream": 7,
+          "pending": 1,
+          "changedChannels": false,
+          "before": 390,
+          "after": 29
+        },
+        {
+          "stream": 7,
+          "pending": 2,
+          "changedChannels": false,
+          "before": 390,
+          "after": 29
+        },
+        {
+          "stream": 7,
+          "pending": 3,
+          "changedChannels": false,
+          "before": 483,
+          "after": 31
+        },
+        {
+          "stream": 7,
+          "pending": 4,
+          "changedChannels": false,
+          "before": 390,
+          "after": 29
+        },
+        {
+          "stream": 7,
+          "pending": 5,
+          "changedChannels": false,
+          "before": 483,
+          "after": 31
+        },
+        {
+          "stream": 7,
+          "pending": 6,
+          "changedChannels": false,
+          "before": 483,
+          "after": 31
+        },
+        {
+          "stream": 7,
+          "pending": 7,
+          "changedChannels": false,
+          "before": 576,
+          "after": 33
+        }
+      ],
+      "dma2Init": {
+        "events": 147,
+        "configBitWrites": 39,
+        "before": 7220,
+        "after": 7038
+      }
+    },
+    {
+      "profile": "release",
+      "before": {
+        "binSha256": "9886cc38849adf280982099617cd07a5786df126f51963aa702cae391da67b73",
+        "flashBytes": 19185,
+        "disasmSha256": "286e4db9ae4b0cbee82af86417dca02d41aad8907e13913d89fabcdc8fbed61e",
+        "flagCallSites": 12,
+        "handlerInstructionBytes": 144
+      },
+      "after": {
+        "binSha256": "ee7ccb36d089f1f728856ff2ff66112f119a23aee96a9747bd970000b21033ba",
+        "flashBytes": 19041,
+        "disasmSha256": "cbfd183e37d81b7ef2c21cc9e882fa1fb8d74896fc144cb1e7b13a3f134d30e1",
+        "flagCallSites": 0,
+        "handlerInstructionBytes": 136
+      },
+      "scenarios": [
+        {
+          "stream": 5,
+          "pending": 0,
+          "changedChannels": false,
+          "before": 185,
+          "after": 16
+        },
+        {
+          "stream": 5,
+          "pending": 1,
+          "changedChannels": false,
+          "before": 240,
+          "after": 19
+        },
+        {
+          "stream": 5,
+          "pending": 2,
+          "changedChannels": false,
+          "before": 240,
+          "after": 19
+        },
+        {
+          "stream": 5,
+          "pending": 3,
+          "changedChannels": false,
+          "before": 295,
+          "after": 22
+        },
+        {
+          "stream": 5,
+          "pending": 4,
+          "changedChannels": false,
+          "before": 240,
+          "after": 19
+        },
+        {
+          "stream": 5,
+          "pending": 5,
+          "changedChannels": false,
+          "before": 295,
+          "after": 22
+        },
+        {
+          "stream": 5,
+          "pending": 6,
+          "changedChannels": false,
+          "before": 295,
+          "after": 22
+        },
+        {
+          "stream": 5,
+          "pending": 7,
+          "changedChannels": false,
+          "before": 350,
+          "after": 25
+        },
+        {
+          "stream": 7,
+          "pending": 0,
+          "changedChannels": false,
+          "before": 185,
+          "after": 16
+        },
+        {
+          "stream": 7,
+          "pending": 1,
+          "changedChannels": false,
+          "before": 240,
+          "after": 19
+        },
+        {
+          "stream": 7,
+          "pending": 2,
+          "changedChannels": false,
+          "before": 240,
+          "after": 19
+        },
+        {
+          "stream": 7,
+          "pending": 3,
+          "changedChannels": false,
+          "before": 295,
+          "after": 22
+        },
+        {
+          "stream": 7,
+          "pending": 4,
+          "changedChannels": false,
+          "before": 240,
+          "after": 19
+        },
+        {
+          "stream": 7,
+          "pending": 5,
+          "changedChannels": false,
+          "before": 295,
+          "after": 22
+        },
+        {
+          "stream": 7,
+          "pending": 6,
+          "changedChannels": false,
+          "before": 295,
+          "after": 22
+        },
+        {
+          "stream": 7,
+          "pending": 7,
+          "changedChannels": false,
+          "before": 350,
+          "after": 25
+        }
+      ],
+      "dma2Init": {
+        "events": 147,
+        "configBitWrites": 39,
+        "before": 4159,
+        "after": 4055
+      }
+    }
+  ],
+  "nativeListingSha256": "386b04626516c51d22c126af45685ab5cd4269bdb954698ad2c93782fc455dde"
+}
