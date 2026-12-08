@@ -75,6 +75,29 @@ class VarStringLiteralTests(unittest.TestCase):
             with self.subTest(call=call,header=header), self.assertRaisesRegex(CompatibilityError,'MP00[1-9]|MP016'):
                 self.convert(call,header=header)
 
+    def test_local_wrapper_is_declared_between_callee_and_caller(self):
+        source = ("unit Probe; procedure Send; implementation var Value:byte; "
+                  "procedure Packet(var Text:string; Payload:^byte; Count:dword); "
+                  "begin Text[0]:=#90; end; "
+                  "procedure Send; begin Packet('STB',@Value,1); end; end.")
+        code,_ = translate(source)
+        body = code.index('Text[0]:=System.Byte(90)')
+        helper = code.index('procedure __APCStringLiteral0')
+        caller = code.rindex('procedure Send;')
+        self.assertLess(body,helper)
+        self.assertLess(helper,caller)
+        self.assertIn("__APCStringLiteral0('STB',@Value,1)",code)
+
+    def test_local_body_keeps_escape_and_scope_guards(self):
+        prefix = ('program Probe; var Value:byte; Saved:^byte; '
+                  'procedure Packet(var Text:string; Payload:^byte; Count:dword); ')
+        call = "begin Packet('STB',@Value,1); end."
+        for body,reason in (('begin Saved:=@Text[0]; end; ','MP016.*bounded accesses'),
+                            ("begin Packet('STB',Payload,Count); end; ",'MP001'),
+                            ('var I:word; begin I:=255; Text[I]:=#90; end; ','MP016.*bounded accesses')):
+            with self.subTest(body=body),self.assertRaisesRegex(CompatibilityError,reason):
+                translate(prefix+body+call)
+
 
 if __name__ == '__main__':
     unittest.main()

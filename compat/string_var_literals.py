@@ -126,10 +126,33 @@ def wrapper(name, callee, kind, size):
             +buffer+copy+f'{callee}(Buffer, Payload, Count); end; ')
 
 
+def local_callee(module, scopes, name, call):
+    bindings = scopes.names[name]
+    caller = scopes.owners[call]
+    if caller and any(binding.scope==caller for binding in bindings):
+        return None
+    declarations = [binding.declaration for binding in bindings if binding.scope==0]
+    definitions = [index for index in declarations if index in scopes.bodies]
+    if len(definitions)!=1 or len(declarations)>2:
+        return None
+    routine = definitions[0]
+    signature = header(module,routine)
+    if signature is None:
+        return None
+    for index in declarations:
+        if index==routine:
+            continue
+        previous = header(module,index)
+        if not module.public(index) or previous is None or previous[0]!=signature[0]:
+            return None
+    # Private procedures are visible to generated code after their complete
+    # body. A recursive or earlier call cannot use that insertion point.
+    end = scopes.bodies[routine][1]+1
+    return (routine,end) if end<call and scopes.owners[call]!=routine else None
+
+
 def lower_var_string_literals(module, project, strings):
     keys,tokens = module.keys,module.tokens
-    if project is None or not module.imports:
-        return [],set()
     candidates = []
     for i in range(1,len(keys)-2):
         if (tokens[i].kind!='id' or keys[i+1]!='('
@@ -141,7 +164,7 @@ def lower_var_string_literals(module, project, strings):
     if not candidates or any(key in ('with','class','object','label','overload') for key in keys):
         return [],set()
     try:
-        scopes = ScalarScopes(module,{},unsupported)
+        scopes = ScalarScopes(module,{'byte':'byte','word':'word'},unsupported)
     except ValueError:
         return [],set()
 
@@ -149,7 +172,7 @@ def lower_var_string_literals(module, project, strings):
     from .sbit_bindings import public_names
 
     units = {}
-    for owner in project.modules:
+    for owner in getattr(project,'modules',()):
         if owner.is_unit:
             units.setdefault(owner.name,[]).append(owner)
     exports = {}
@@ -160,17 +183,27 @@ def lower_var_string_literals(module, project, strings):
         start = module.boundary if module.is_unit and not module.public(position) else 0
         exports[dependency] = owners[0], min(start,exports.get(dependency,(None,start))[1]), public_names(owners[0])
     placement = min(scopes.bodies)-1 if scopes.bodies else next((i for i,key in enumerate(keys) if key=='begin'),len(keys))
-    source_scopes, wrappers, edits, literals = {}, {}, [], set()
+    source_scopes = {id(module):scopes}
+    wrappers, edits, literals = {}, [], set()
     for i,spans in candidates:
         name = keys[i]
         owners = [owner for owner,start,names in exports.values() if name in names and start<=i]
-        if i<placement or name in scopes.names or len(owners)!=1:
+        if i<placement:
             continue
-        owner = owners[0]
-        public = {j for j in owner.declarations if owner.public(j) and owner.keys[j]==name}
-        if len(public)!=1:
-            continue
-        signature = header(owner,next(iter(public)))
+        if name in scopes.names:
+            local = None if owners else local_callee(module,scopes,name,i)
+            if local is None:
+                continue
+            owner, declaration, at = module, local[0], tokens[local[1]].end
+        else:
+            if len(owners)!=1:
+                continue
+            owner = owners[0]
+            public = {j for j in owner.declarations if owner.public(j) and owner.keys[j]==name}
+            if len(public)!=1:
+                continue
+            declaration, at = next(iter(public)), tokens[placement].start
+        signature = header(owner,declaration)
         if signature is None:
             continue
         kind,_,argument = signature
@@ -191,10 +224,11 @@ def lower_var_string_literals(module, project, strings):
                     or stop!=other+1 or keys[other] not in strings or strings[keys[other]].readonly
                     or strings[keys[other]].character_array):
                 continue
-        if owner.name not in source_scopes:
-            try: source_scopes[owner.name] = ScalarScopes(owner,{'byte':'byte','word':'word'},unsupported)
-            except ValueError: source_scopes[owner.name] = None
-        actual = source_scopes[owner.name]
+        owner_id = id(owner)
+        if owner_id not in source_scopes:
+            try: source_scopes[owner_id] = ScalarScopes(owner,{'byte':'byte','word':'word'},unsupported)
+            except ValueError: source_scopes[owner_id] = None
+        actual = source_scopes[owner_id]
         bodies = [] if actual is None else [j for j in actual.bodies if owner.keys[j]==name]
         if len(bodies)!=1 or (body_header:=header(owner,bodies[0])) is None or body_header[0]!=kind:
             raise CompatibilityError(module.path,tokens[first],'MP016','VAR string literal requires one inspectable matching procedure body')
@@ -212,7 +246,6 @@ def lower_var_string_literals(module, project, strings):
         binding = (name,len(value))
         if binding not in wrappers:
             wrappers[binding] = f'__APCStringLiteral{len(wrappers)}'
-            at = tokens[placement].start
             edits.append((at,at,wrapper(wrappers[binding],tokens[i].text,kind,len(value))))
         edits.append((tokens[i].start,tokens[i].end,wrappers[binding]))
         literals.add(tokens[first].start)
