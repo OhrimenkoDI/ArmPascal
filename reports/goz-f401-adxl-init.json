@@ -1,5 +1,5 @@
 {
-  "createdUtc": "2026-12-08T09:29:29.379132+00:00",
+  "createdUtc": "2026-12-08T09:46:01.551460+00:00",
   "hardwareAccessed": false,
   "emulator": {
     "upstreamRevision": "2bf1098e0defd95dd28553e78f853412e0507958",
@@ -52,7 +52,7 @@
     "build/systick-legacy/input/uTiming.mpas": "dc6fe340d04871068a839b4b0d10dcfe315d16a7fc0122685f36c721ef224464",
     "legacy-snapshots/autonomy-20261206/GozStend/uUSART1DMA2p401.mpas": "b80e36fe675da1af550b0703bee967df3634028a0448fd1305d43a09bf34bf89"
   },
-  "scriptSha256": "448e41f76ec68ff89d5d92d4e2f97a9603240b7f5e37a87cad47c7af95e2d901",
+  "scriptSha256": "a8c493325fee4026896ce4e875697616c208cd10e11652585378135dd4d340ee",
   "configuration": {
     "mppar": "legacy-snapshots/autonomy-20261206/GozStend/F401.mppar",
     "target": "STM32F401RC",
@@ -137,8 +137,15 @@
           "stepAfterInit": 0,
           "outputModeWithLowLatch": true,
           "counterReads": 950,
+          "delayCalls": 475,
           "sdaSamples": 0,
-          "gpioBitWrites": 950
+          "gpioBitWrites": 950,
+          "gpioFields": {
+            "mode": 1280,
+            "type": 48,
+            "speed": 3840,
+            "pull": 1280
+          }
         },
         "frames": [
           {
@@ -150,7 +157,8 @@
               -32768,
               -1,
               4660
-            ]
+            ],
+            "gpioTraceSha256": "f18ce19f331a460cb3ea46fbc922e555cb6107b9021ebfc288a1cafcacd4a382"
           },
           {
             "firstStep": 224,
@@ -161,7 +169,8 @@
               1,
               -2,
               -32767
-            ]
+            ],
+            "gpioTraceSha256": "ed2b2d35592b8e39333872cb3e5217012e346ba75486957bd1c3b42741179c47"
           }
         ],
         "filterStepsPerCycle": 6,
@@ -227,8 +236,15 @@
           "stepAfterInit": 0,
           "outputModeWithLowLatch": true,
           "counterReads": 950,
+          "delayCalls": 475,
           "sdaSamples": 0,
-          "gpioBitWrites": 950
+          "gpioBitWrites": 950,
+          "gpioFields": {
+            "mode": 1280,
+            "type": 48,
+            "speed": 3840,
+            "pull": 1280
+          }
         },
         "frames": [
           {
@@ -240,7 +256,8 @@
               -32768,
               -1,
               4660
-            ]
+            ],
+            "gpioTraceSha256": "f18ce19f331a460cb3ea46fbc922e555cb6107b9021ebfc288a1cafcacd4a382"
           },
           {
             "firstStep": 224,
@@ -251,7 +268,8 @@
               1,
               -2,
               -32767
-            ]
+            ],
+            "gpioTraceSha256": "ed2b2d35592b8e39333872cb3e5217012e346ba75486957bd1c3b42741179c47"
           }
         ],
         "filterStepsPerCycle": 6,

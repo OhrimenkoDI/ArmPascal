@@ -1,6 +1,7 @@
 """Exercise the existing GozStend software-I2C program on real Thumb code."""
 
 from datetime import datetime, timezone
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -114,31 +115,36 @@ def expected_io(steps, samples):
     return visits
 
 
-def simulate(data, target, symbols, *, steps):
+def prepare_image(data, target, *, flash_base, stop_before, prepare_mmio=None):
     cpu = goz.Uc(goz.UC_ARCH_ARM, goz.UC_MODE_THUMB | goz.UC_MODE_MCLASS)
     machine = goz.native.machine(target)
     cpu.ctl_set_cpu_model(machine['cpuModel'])
     for base, size in machine['regions']:
         cpu.mem_map(base, size)
+    if flash_base != target.flash_base:
+        cpu.mem_map(flash_base, target.flash_bytes)
     cpu.mem_map(0x42000000, 0x01000000)
     cpu.mem_map(0xE0001000, 0x1000)
-    cpu.mem_write(target.flash_base, data)
-    cpu.mem_protect(target.flash_base, target.flash_bytes, goz.UC_PROT_READ | goz.UC_PROT_EXEC)
+    cpu.mem_write(flash_base, data)
+    cpu.mem_protect(flash_base, target.flash_bytes, goz.UC_PROT_READ | goz.UC_PROT_EXEC)
     stack, reset = struct.unpack_from('<II', data)
     cpu.reg_write(goz.UC_ARM_REG_SP, stack)
     cpu.reg_write(goz.UC_ARM_REG_XPSR, 1 << 24)
-    main = symbols['PASCALMAIN']
     at_main = []
 
     def stop(uc, pc, width, user):
         at_main.append(pc)
         uc.emu_stop()
 
-    cpu.hook_add(goz.UC_HOOK_CODE, stop, begin=main, end=main)
-    cpu.emu_start(reset, 0, count=200000)
-    assert at_main == [main]
-    init = symbols['UADXL345SOFT_$$_ADXL34SOTTINIT']
-    step = symbols['U_$UADXL345SOFT_$$_STEP']
+    cpu.hook_add(goz.UC_HOOK_CODE, stop, begin=stop_before, end=stop_before)
+    if prepare_mmio is not None:
+        prepare_mmio(cpu)
+    cpu.emu_start(reset, -1, count=200000)
+    assert at_main == [stop_before]
+    return cpu, at_main
+
+
+def replay_controller(cpu, returns, *, steps, entry, delay_entry, init, tick, step, axis_addresses, native=False):
     first_bytes = bytes.fromhex('0080ffff3412')
     second_bytes = bytes.fromhex('0100feff0180')
     first_samples, second_samples = [[(value >> bit) & 1 for value in group for bit in range(7, -1, -1)]
@@ -148,6 +154,7 @@ def simulate(data, target, symbols, *, steps):
     enabled_with_low_latch = False
     latches = {'sda': 0, 'scl': 0}
     counter_reads = 0
+    delay_calls = 0
 
     def bus(uc, access, addr, width, value, user):
         assert width == 4
@@ -173,28 +180,40 @@ def simulate(data, target, symbols, *, steps):
         uc.mem_write(addr, struct.pack('<I', counter_reads*16001))
         counter_reads += 1
 
+    def at_delay(uc, pc, width, user):
+        nonlocal delay_calls
+        delay_calls += 1
+
     cpu.hook_add(UC_HOOK_MEM_READ | UC_HOOK_MEM_WRITE, bus, begin=0x42000000, end=0x42FFFFFF)
     cpu.hook_add(UC_HOOK_MEM_WRITE, gpio_mode, begin=diagnostic.GPIOA, end=diagnostic.GPIOA+3)
     cpu.hook_add(UC_HOOK_MEM_READ, cycles, begin=DELAY.COUNT, end=DELAY.COUNT+3)
-    def call(address):
-        cpu.reg_write(UC_ARM_REG_LR, main | 1)
-        cpu.emu_start(address | 1, 0, count=600000)
+    cpu.hook_add(goz.UC_HOOK_CODE, at_delay, begin=delay_entry, end=delay_entry)
+
+    def call(address, limit=600000):
+        cpu.reg_write(UC_ARM_REG_LR, entry | 1)
+        cpu.emu_start(address | 1, -1, count=limit)
 
     def current_step():
         return struct.unpack('<H', cpu.mem_read(step, 2))[0]
 
     def axes():
-        return [struct.unpack('<h', cpu.mem_read(symbols[f'U_$UADXL345SOFT_$$_ACC{axis}'], 2))[0] for axis in 'XYZ']
+        return [struct.unpack('<h', cpu.mem_read(address, 2))[0] for address in axis_addresses]
 
-    call(init)
-    assert at_main == [main, main]
+    call(init, 32_000_000 if native else 600_000)
+    assert returns == [entry, entry]
     assert current_step() == 0
     assert trace == expected_io(steps[:1]*len(steps), iter(()))
-    assert counter_reads == 950 and enabled_with_low_latch
+    expected_reads = 0 if native else 950
+    assert delay_calls == 475 and counter_reads == expected_reads and enabled_with_low_latch
     assert latches == {'sda': 1, 'scl': 1}
+    gpio_fields = {}
+    for name, offset, mask, expected in (('mode', 0x00, 0xF00, 0x500), ('type', 0x04, 0x30, 0x30),
+                                         ('speed', 0x08, 0xF00, 0xF00), ('pull', 0x0C, 0xF00, 0x500)):
+        value, = struct.unpack('<I', cpu.mem_read(diagnostic.GPIOA+offset, 4))
+        assert value & mask == expected, (name, value)
+        gpio_fields[name] = value & mask
     startup = {'stepAfterInit': 0, 'outputModeWithLowLatch': enabled_with_low_latch, 'counterReads': counter_reads,
-               'sdaSamples': 0, 'gpioBitWrites': len(trace)}
-    tick = symbols['UADXL345SOFT_$$_ADXL34REALTIME']
+               'delayCalls': delay_calls, 'sdaSamples': 0, 'gpioBitWrites': len(trace), 'gpioFields': gpio_fields}
     frames = []
     for start_step, samples, values in ((0, first_samples, [-32768, -1, 0x1234]), (224, second_samples, [1, -2, -32767])):
         assert current_step() == start_step
@@ -206,14 +225,25 @@ def simulate(data, target, symbols, *, steps):
         assert trace == expected_io(steps[start_step:], iter(samples))
         assert latches == {'sda': 1, 'scl': 1}
         frames.append({'firstStep': start_step, 'lastStep': current_step(), 'gpioEvents': len(trace),
-                       'sampledBytes': (first_bytes if start_step == 0 else second_bytes).hex(), 'axes': values})
+                       'sampledBytes': (first_bytes if start_step == 0 else second_bytes).hex(), 'axes': values,
+                       'gpioTraceSha256': hashlib.sha256(json.dumps(trace).encode('ascii')).hexdigest()})
         trace.clear()
         for _ in range(6):
             call(tick)
         assert current_step() == 224 and not trace
-    assert counter_reads == 950
-    assert len(at_main) == 2 + 475 + 251 + 12
+    assert counter_reads == expected_reads and delay_calls == 475
+    assert len(returns) == 2 + 475 + 251 + 12
     return {'startup': startup, 'frames': frames, 'filterStepsPerCycle': 6, 'restartStep': 224}
+
+
+def simulate(data, target, symbols, *, steps):
+    main = symbols['PASCALMAIN']
+    cpu, returns = prepare_image(data, target, flash_base=target.flash_base, stop_before=main)
+    return replay_controller(
+        cpu, returns, steps=steps, entry=main, delay_entry=symbols['MIKRODELAYF401_$$_DELAY_1MS'],
+        init=symbols['UADXL345SOFT_$$_ADXL34SOTTINIT'], tick=symbols['UADXL345SOFT_$$_ADXL34REALTIME'],
+        step=symbols['U_$UADXL345SOFT_$$_STEP'],
+        axis_addresses=[symbols[f'U_$UADXL345SOFT_$$_ACC{axis}'] for axis in 'XYZ'])
 
 
 def main():

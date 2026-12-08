@@ -1,0 +1,160 @@
+{
+  "status": "passed",
+  "createdUtc": "2026-12-08T09:46:51.744017+00:00",
+  "emulator": {
+    "upstreamRevision": "2bf1098e0defd95dd28553e78f853412e0507958",
+    "dllSha256": "b3e874ddf323d5d2caa4945f24909810fdcb881a4399685f2437455e2c222fee",
+    "architectures": [
+      "arm"
+    ],
+    "reason": "Unicorn #2309: memory hooks corrupt Thumb IT state in released 2.1.4",
+    "upstreamArmTests": "passed",
+    "upstreamArmTestCount": 33
+  },
+  "hardwareAccessed": false,
+  "scope": "Modeled reset, isolated sensor routines and GPIO bit transactions",
+  "nativeClockModel": "HSERDY/PLLRDY follow enables and SWS follows selected ready source",
+  "scriptSha256": "ef4b0af2419b9901ee2fe7246c0a1f771d68715bf8af66fc5cd2ecb8d50ff92a",
+  "replayScriptSha256": "a8c493325fee4026896ce4e875697616c208cd10e11652585378135dd4d340ee",
+  "nativeDebug": {
+    "binSha256": "c80d76df399540cfd13d547ffd5181aa495ac7ade41f29cdd432a1a39cf931c2",
+    "listingSha256": "043e6323daa34c816ccde711362836667473106005a9e483d041483015ffd268",
+    "modeledBootStoppedAt": 16752,
+    "startup": {
+      "stepAfterInit": 0,
+      "outputModeWithLowLatch": true,
+      "counterReads": 0,
+      "delayCalls": 475,
+      "sdaSamples": 0,
+      "gpioBitWrites": 950,
+      "gpioFields": {
+        "mode": 1280,
+        "type": 48,
+        "speed": 3840,
+        "pull": 1280
+      }
+    },
+    "frames": [
+      {
+        "firstStep": 0,
+        "lastStep": 475,
+        "gpioEvents": 524,
+        "sampledBytes": "0080ffff3412",
+        "axes": [
+          -32768,
+          -1,
+          4660
+        ],
+        "gpioTraceSha256": "f18ce19f331a460cb3ea46fbc922e555cb6107b9021ebfc288a1cafcacd4a382"
+      },
+      {
+        "firstStep": 224,
+        "lastStep": 475,
+        "gpioEvents": 299,
+        "sampledBytes": "0100feff0180",
+        "axes": [
+          1,
+          -2,
+          -32767
+        ],
+        "gpioTraceSha256": "ed2b2d35592b8e39333872cb3e5217012e346ba75486957bd1c3b42741179c47"
+      }
+    ],
+    "filterStepsPerCycle": 6,
+    "restartStep": 224
+  },
+  "armPascal": [
+    {
+      "profile": "debug",
+      "binSha256": "274e5fc991547486f7b89853c0a02bc8f6458472312dcbd0ea8120f3196cc9cd",
+      "startup": {
+        "stepAfterInit": 0,
+        "outputModeWithLowLatch": true,
+        "counterReads": 950,
+        "delayCalls": 475,
+        "sdaSamples": 0,
+        "gpioBitWrites": 950,
+        "gpioFields": {
+          "mode": 1280,
+          "type": 48,
+          "speed": 3840,
+          "pull": 1280
+        }
+      },
+      "frames": [
+        {
+          "firstStep": 0,
+          "lastStep": 475,
+          "gpioEvents": 524,
+          "sampledBytes": "0080ffff3412",
+          "axes": [
+            -32768,
+            -1,
+            4660
+          ],
+          "gpioTraceSha256": "f18ce19f331a460cb3ea46fbc922e555cb6107b9021ebfc288a1cafcacd4a382"
+        },
+        {
+          "firstStep": 224,
+          "lastStep": 475,
+          "gpioEvents": 299,
+          "sampledBytes": "0100feff0180",
+          "axes": [
+            1,
+            -2,
+            -32767
+          ],
+          "gpioTraceSha256": "ed2b2d35592b8e39333872cb3e5217012e346ba75486957bd1c3b42741179c47"
+        }
+      ],
+      "filterStepsPerCycle": 6,
+      "restartStep": 224
+    },
+    {
+      "profile": "release",
+      "binSha256": "9b836ec51dca61c886f8ff12b6fdcf36be60b702bb6b623dc215725c4a9e471e",
+      "startup": {
+        "stepAfterInit": 0,
+        "outputModeWithLowLatch": true,
+        "counterReads": 950,
+        "delayCalls": 475,
+        "sdaSamples": 0,
+        "gpioBitWrites": 950,
+        "gpioFields": {
+          "mode": 1280,
+          "type": 48,
+          "speed": 3840,
+          "pull": 1280
+        }
+      },
+      "frames": [
+        {
+          "firstStep": 0,
+          "lastStep": 475,
+          "gpioEvents": 524,
+          "sampledBytes": "0080ffff3412",
+          "axes": [
+            -32768,
+            -1,
+            4660
+          ],
+          "gpioTraceSha256": "f18ce19f331a460cb3ea46fbc922e555cb6107b9021ebfc288a1cafcacd4a382"
+        },
+        {
+          "firstStep": 224,
+          "lastStep": 475,
+          "gpioEvents": 299,
+          "sampledBytes": "0100feff0180",
+          "axes": [
+            1,
+            -2,
+            -32767
+          ],
+          "gpioTraceSha256": "ed2b2d35592b8e39333872cb3e5217012e346ba75486957bd1c3b42741179c47"
+        }
+      ],
+      "filterStepsPerCycle": 6,
+      "restartStep": 224
+    }
+  ]
+}
