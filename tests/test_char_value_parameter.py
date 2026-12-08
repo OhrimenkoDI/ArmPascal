@@ -1,0 +1,44 @@
+import unittest
+
+from compat.frontend import CompatibilityError, translate
+from compat.string_project import StringProject
+
+
+FUNCTION = ("function Receive(Incoming:char):byte; begin "
+            "if Incoming='$' then begin Incoming:=#0; end; "
+            'Stored[0]:=Incoming; result:=Byte(Incoming); end; ')
+
+
+class CharValueParameterTests(unittest.TestCase):
+    def test_scoped_body_and_three_local_argument_forms(self):
+        code,_ = translate('program Probe; var Stored:string[4]; Original:char; N:byte; '+FUNCTION+
+                           "begin Original:='A'; N:=Receive(Original); Receive(Stored[N]); Receive(#13); end.")
+        self.assertIn('Incoming=System.AnsiChar(36)',code)
+        self.assertIn('Incoming:=System.AnsiChar(0)',code)
+        self.assertIn('Stored[0]:=System.Byte(Incoming)',code)
+        self.assertIn('N:=Receive(Original)',code)
+        self.assertIn('Receive(System.AnsiChar(Stored[N]))',code)
+        self.assertIn('Receive(System.AnsiChar(13))',code)
+
+    def test_interface_prototype_and_unrelated_lexical_name(self):
+        code,_ = translate('unit Probe; function Receive(InterfaceName:char):byte; implementation '
+                           'var Stored:string[4]; '+FUNCTION+
+                           'procedure Separate; var Incoming:byte; begin Incoming:=1; end; end.')
+        self.assertIn('function Receive(Incoming:char):byte;',code)
+        self.assertIn('begin Incoming:=1; end;',code)
+
+    def test_unverified_modes_and_imported_calls_remain_guarded(self):
+        for signature in ('var Incoming:char','const Incoming:char','Incoming:byte'):
+            source = ('program Probe; var Stored:string[4]; '+FUNCTION.replace('Incoming:char',signature)+
+                      'begin end.')
+            with self.subTest(signature=signature), self.assertRaisesRegex(CompatibilityError,'MP001'):
+                translate(source)
+        owner = 'unit Recv; function Receive(Incoming:char):byte; implementation end.'
+        caller = 'program Probe; uses Recv; begin Receive(#13); end.'
+        project = StringProject([owner,caller],['Recv.mpas','Probe.mpas'])
+        with self.assertRaisesRegex(CompatibilityError,'MP001'):
+            translate(caller,'Probe.mpas',project_string_storage=project)
+
+
+if __name__ == '__main__':
+    unittest.main()

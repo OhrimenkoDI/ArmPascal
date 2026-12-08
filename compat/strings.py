@@ -314,7 +314,7 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
     handled_literals.update(ascii_literals)
 
     from .characters import lower_characters
-    char_edits, char_literals, char_elements = lower_characters(tokens,variables,path)
+    char_edits, char_literals, char_elements = lower_characters(tokens,variables,path,local_module,project_storage)
     edits.extend(char_edits)
     handled_literals.update(char_literals)
     from .chararrays import casted_element_stores

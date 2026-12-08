@@ -30,7 +30,7 @@ def char_function_bodies(tokens):
     return result
 
 
-def lower_characters(tokens,strings,path):
+def lower_characters(tokens,strings,path,module,project):
     from .frontend import CompatibilityError
     from .strings import declaration_names
     from .records import parameter_regions
@@ -52,12 +52,13 @@ def lower_characters(tokens,strings,path):
             chars.update(keys[n] for n in names)
             declarations.update(names)
         else:other.update(keys[n] for n in names)
+    from .char_value_parameters import local_char_values
+    formal_uses,used,edits,handled,allowed_elements=local_char_values(module,project,strings)
     result_bodies=char_function_bodies(tokens)
-    def is_char(i):return keys[i] in chars or (keys[i]=='result' and any(a<i<b for a,b in result_bodies))
-    if not chars and not result_bodies:return [],set(),set()
+    def is_char(i):return i in formal_uses or keys[i] in chars or (keys[i]=='result' and any(a<i<b for a,b in result_bodies))
+    if not chars and not result_bodies and not formal_uses:return edits,handled,allowed_elements
     if chars & other:fail(next(i for i,k in enumerate(keys) if k in chars & other),'Char name has another declaration; scope is ambiguous')
     if any(k in ('with','class','object') for k in keys):fail(next((i for i,k in enumerate(keys) if is_char(i)),result_bodies[0][0] if result_bodies else 0),'Char variables in WITH/object/class modules need a full scope checker')
-    edits,handled,used,allowed_elements=[],set(),set(),set()
     relations={'=','<>','<','>','<=','>='}
     ends={')','then','do','and','or',';','end','else'}
     starts={'(',':=','if','while','until','and','or'}
