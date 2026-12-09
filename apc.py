@@ -134,6 +134,8 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
     prepared=apply_shuttle_cam(prepared,inputs,applied_fixes,selected.name)
     from compat.goz_f767_prefix import apply_project as apply_f767_prefix
     prepared=apply_f767_prefix(prepared,inputs,applied_fixes,selected.name,dtcm_layout)
+    from compat.aero15t_real_declarations import apply_project as apply_aero_real_declarations
+    prepared=apply_aero_real_declarations(prepared,inputs,applied_fixes,selected.name)
     from compat.legacy_f767_powergraph import prepare_project as prepare_f767_powergraph
     prepared=prepare_f767_powergraph(prepared,inputs,applied_fixes,selected.name)
     from compat.goz_f767_eeprom_regs import apply_project as apply_f767_eeprom_regs
