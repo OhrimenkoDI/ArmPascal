@@ -383,7 +383,55 @@ def split_record_formals(tokens, keys, path, bindings, names, fail):
     return scopes.owners, record_owners
 
 
-def prepare_records(tokens,path,aliases,external_records=(),char_aliases=(),*,constant_names=(),project=None,approved_with=None,string_arrays=None):
+def fixed_record_bindings(tokens, path, records, project, fixed_record, approved_with):
+    """Bind record paths through a verified public absolute record."""
+    from .callback_project import Module
+    from .const_pointers import enum_declarations
+    from .record_members import public_plain_record
+    from .scoped_aliases import declared_names
+    from .sbit_bindings import named_with_scopes, public_names
+
+    if fixed_record is None or project is None:
+        return {}
+    owner_path, layout, _ = fixed_record
+    module = Module(tokens,path)
+    if any(key in ('class','object') for key in module.keys):
+        return {}
+    scopes = named_with_scopes(module,approved_with)
+    if scopes is None:
+        return {}
+    locals_ = {module.keys[i] for i in declared_names(module) | enum_declarations(module)}
+    if 'system' in locals_ or module.name == 'system':
+        return {}
+    imports = {}
+    for dependency, position in module.imports:
+        candidates = [m for m in project.modules if m.is_unit and m.name == dependency]
+        if len(candidates) != 1:
+            return {}
+        source, = candidates
+        imports[dependency] = source, not module.is_unit or module.public(position), public_names(source)
+    owners = [entry for entry in imports.values() if entry[0].path == owner_path and entry[1]]
+    if len(owners) != 1:
+        return {}
+    owner, _, exported = owners[0]
+    roots = {key for i,key in enumerate(module.keys[:-2]) if key in exported and module.keys[i+1] == '.'
+             and tokens[i+2].kind == 'id' and not (i and module.keys[i-1] in ('.','^'))}
+    bindings = {}
+    for name in roots-locals_:
+        if sum(name in names for _,_,names in imports.values()) != 1:
+            continue
+        if any(module.keys[i] == name for first,last in scopes for i in range(first,last+1)):
+            continue
+        binding = public_plain_record(owner,name,'char',project,fixed_dtcm=True,dtcm_layout=layout)
+        if binding is None:
+            continue
+        _, record = binding
+        if records.get(record['name']) is not None:
+            bindings[name] = record['name']
+    return bindings
+
+
+def prepare_records(tokens,path,aliases,external_records=(),char_aliases=(),*,constant_names=(),project=None,approved_with=None,string_arrays=None,fixed_record=None):
     from .frontend import CompatibilityError,Token
     from .strings import declaration_names
     def fail(i,message): raise CompatibilityError(path,tokens[i],'MP016',message)
@@ -430,6 +478,7 @@ def prepare_records(tokens,path,aliases,external_records=(),char_aliases=(),*,co
             name=keys[n]
             if name in bindings and bindings[name]!=kind: fail(n,'Record variable name has conflicting types across scopes')
             bindings[name]=kind
+    bindings.update(fixed_record_bindings(tokens,path,records,project,fixed_record,approved_with))
     conflicting=bindings.keys() & other
     owners,record_owners=split_record_formals(tokens,keys,path,bindings,conflicting,fail) if conflicting else ((),{})
 

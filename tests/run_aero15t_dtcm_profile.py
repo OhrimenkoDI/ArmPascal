@@ -151,6 +151,11 @@ def fixtures():
     statements.append("  HeadMainVar[1499] := 'Z';")
     writes.append((STORAGE_END-1,1,90))
     read('HeadMainVar[1499]',90)
+    for field,address,tag in (('Head',0x2000F0E8,'$SRL4**'), ('PackEnd',0x2000F310,'@SRL4**')):
+        statements.append(f"  MainVar.SRL4Pack.{field} := '{tag}';")
+        writes.extend((address+i,1,byte) for i,byte in enumerate(tag.encode('ascii')+b'\x00'))
+        read(f'Byte(MainVar.SRL4Pack.{field}[1])',ord(tag[0]))
+        read(f'Byte(MainVar.SRL4Pack.{field}[8])',0)
     pressure = RECORD_START+0x400
     for channel in (1,2,3,4,0,5):
         values = (0x80+channel,0x7E,0x11,channel)

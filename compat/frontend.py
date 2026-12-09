@@ -191,7 +191,8 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     from .byte_string_pointer_aliases import lower_byte_string_pointer_aliases
     pointer_alias_edits,checked_pointer_types=lower_byte_string_pointer_aliases(sig,path,project_string_storage)
     string_edits, literal_starts, fixed_types = lower_strings(sig, path, project_routines, project_strings, project_string_types, project_records, project_char_types,project_string_storage,record_constants=const_names,checked_char_addresses=rx_address_starts,checked_string_pointer_types=checked_pointer_types,approved_with=approved_with,goz_window_strtofloat=goz_window_strtofloat,
-        string_arrays=SHUTTLE_DISPLAY_STRINGS if goz_shuttle_display else None, decimal_append=decimal_append)
+        string_arrays=SHUTTLE_DISPLAY_STRINGS if goz_shuttle_display else None, decimal_append=decimal_append,
+        fixed_record=fixed_bit_record)
     string_edits.extend(decimal_edits)
     string_edits.extend(rx_dma_edits)
     string_edits.extend(pointer_alias_edits)
