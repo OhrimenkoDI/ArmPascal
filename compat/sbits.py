@@ -97,7 +97,7 @@ def public_integer_literal(owner, name, *, field_selector=False):
 
 
 def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram_starts=(),direct_adxl_gpio=False,
-                shuttle_fixed_sbits=False, approved_with=None):
+                shuttle_fixed_sbits=False, approved_with=None, goz_shuttle_track_stop=False):
     from .frontend import CompatibilityError
     if target is None:return [],set(),False,False,False
     local_bindings=bind_local_sbits(tokens,path,target,project,approved_with=approved_with)
@@ -159,7 +159,7 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
     timer_reads={i:timer_counter_enable_read(key) for i,key in enumerate(keys)
                  if target==F767_TIMER_TARGET and key in F767_TIMER_COUNTER_ENABLE}
     timer_selectors=timer_counter_selectors(tokens) if target==F767_TIMER_TARGET else {}
-    if not bindings and not candidates and not timer_reads and not timer_selectors:
+    if not bindings and not candidates and not timer_reads and not timer_selectors and not goz_shuttle_track_stop:
         return [],set(),False,False,False
     def scoped_reference(positions):
         if any(k in ('class','object','label') for k in keys):
@@ -721,6 +721,28 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
         return Expr(f'${value}', 'literal', False, value)
 
     checked_scope = target=='STM32F767ZI' and approved_with is not None
+    stop_bounds = None
+    if goz_shuttle_track_stop:
+        from .goz_shuttle_track_stop import GENERATED_NAMES, PREDICATE, stop_edits
+
+        starts = [i+1 for i,key in enumerate(keys) if key=='if' and keys[i+1:i+1+len(PREDICATE)]==PREDICATE]
+        if len(starts)!=1 or not checked_scope:
+            fail(0,'TrackFind stop requires one verified condition in a checked unit')
+        first, = starts
+        last = first+len(PREDICATE)
+        if scoped_reference(range(first,last)):
+            fail(first,'TrackFind stop requires an unambiguous routine scope')
+        if (GENERATED_NAMES & (declared | {module.name}) or any(
+                (GENERATED_NAMES | {'system'}).intersection(names) for _,_,names in imports.values())):
+            fail(first,'TrackFind stop helpers conflict with a visible declaration')
+        flag = bindings.get('olddubflag')
+        timer_position = keys.index('timerdubflag', first,last)
+        timer = predicate_scalar(timer_position) or Expr(tokens[timer_position].text,scalar(timer_position))
+        if flag is None or flag.ram_width!=32 or timer.kind!='u16':
+            fail(first,'TrackFind stop requires an ordinary DWord bit and a Word timer')
+        edits.extend(stop_edits(module,first,last,flag.read_expression(),timer.code,fail))
+        covered.update(range(first,last))
+        stop_bounds = first,last
     from .sbit_calls import boolean_arguments, integer_arguments
     for first,last in boolean_arguments(module,project,bindings):
         value=parse(first,last)
@@ -778,7 +800,7 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
                 edits.append((tokens[first].start,tokens[last-1].end,value.code));covered.update(range(first,last))
         elif key in ('if','while','until'):
             first=i+1;last=end_expression(first)
-            if not has_bits(first,last):continue
+            if (first,last)==stop_bounds or not has_bits(first,last):continue
             conditional = key=='if' and keys[last:last+1]==['then']
             checked = conditional and checked_scope and not scoped_reference(range(first,last))
             negated = last == first+2 and keys[first] == 'not'

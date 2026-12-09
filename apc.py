@@ -159,6 +159,8 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
     sqrt_f4_source = verify_sqrt_f4(inputs, source_texts, applied_fixes, selected.name, fpu)
     from compat.goz_window_compile_with import verify_project as verify_indexed_with
     from compat.goz_shuttle_primitive_with import verify_project as verify_shuttle_with
+    from compat.goz_shuttle_track_stop import source_for_target as shuttle_track_stop_source
+    stop_source = shuttle_track_stop_source(applied_fixes, selected.name)
     from compat.goz_g2t_primitive_with import verify_project as verify_g2t_with
     indexed_with = verify_indexed_with(string_storage.modules, applied_fixes, selected.name)
     indexed_with.update(verify_shuttle_with(string_storage.modules, applied_fixes, selected.name))
@@ -192,6 +194,7 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
                                       legacy_delay_cycle=str(source)==delay_cycle_source,
                                       legacy_sqrt_f4=fpu if str(source)==sqrt_f4_source else None,
                                       approved_with=indexed_with.get(str(source)),
+                                      goz_shuttle_track_stop=str(source)==stop_source,
                                       goz_window_strtofloat=str(source)==strtofloat_source,
                                       goz_window_vector_real=str(source)==vector_real_source,
                                       goz_window_atan2=str(source)==angle_source,
