@@ -124,7 +124,7 @@ def board_sources(target, *, fixed_dtcm_record=False, fixed_uart2_rx=False, fixe
   b 3b
 4:
 '''
-    if target.name == 'STM32H743VI':
+    if target.name in ('STM32H743VI', 'STM32H723ZG'):
         # AXI SRAM has a 64-bit ECC granule. Touch whole doublewords before
         # copying any bytes or using the stack. The image executes from Flash.
         axi_init = f'''  ldr r0, ={target.ram_base:#010x}

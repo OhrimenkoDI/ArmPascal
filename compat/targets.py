@@ -50,6 +50,10 @@ TARGETS = {t.name:t for t in [
     Target('STM32H743VI','cortex-m7','ARMV7EM','STM32H743',0x200000,0x24000000,0x80000,150,
            'AXI SRAM; optional D2/D3 sections',hardware_fpu='VFPV3_D16',
            reserved_irqs=(42,64,65,66,67,79,123,126,143,147,148)),
+    Target('STM32H723ZG','cortex-m7','ARMV7EM','STM32H723',0x100000,0x24000000,0x20000,163,
+           'Unshared AXI SRAM1',hardware_fpu='VFPV3_D16',
+           reserved_irqs=(42,64,65,66,67,79,91,98,99,100,101,103,104,105,106,107,
+                          108,109,114,121,123,126,143,148,151,152)),
 ]}
 
 

@@ -26,6 +26,7 @@ EXPECTED_DEFAULTS = {
     'STM32F407VG': 'FPV4_S16',
     'STM32F767ZI': 'VFPV3_D16',
     'STM32H743VI': 'VFPV3_D16',
+    'STM32H723ZG': 'VFPV3_D16',
 }
 PROGRAM = '''program FpuModes;
 var Left32, Right32, Product32: Real;

@@ -1,4 +1,4 @@
-"""Exercise the STM32H723ZG core profile before providing a board startup."""
+"""Verify STM32H723ZG builds through the normal source and project entry points."""
 import json
 from pathlib import Path
 import re
@@ -9,37 +9,31 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import apc
 import arm_emulator as emulator
-from compat import armbuild
-from compat.frontend import translate
-from compat.rtl import ensure_compact_rtl, sha
-from compat.targets import Target, select_fpu
+from compat.rtl import sha
+from compat.targets import get_target
+from unicorn import UC_HOOK_MEM_READ, UC_HOOK_MEM_WRITE, UC_MEM_READ
 from emulator_version import engine_info
 from run_fpu_modes import EXPECTED, MARKER, PROGRAM, vfpv3_model
 
 
 ROOT = apc.ROOT
 WORK = ROOT / 'build/h723zg-oracle'
-TARGET = Target(
-    'STM32H723ZG', 'cortex-m7', 'ARMV7EM', 'STM32H723', 0x100000, 0x24000000, 0x20000, 163,
-    'Unshared AXI SRAM1', hardware_fpu='VFPV3_D16',
-    reserved_irqs=(42, 64, 65, 66, 67, 79, 91, 98, 99, 100, 101, 103, 104, 105, 106, 107,
-                   108, 109, 114, 121, 123, 126, 143, 148, 151, 152),
-)
+TARGET = get_target('STM32H723ZG')
 COMPILER = ROOT / 'fpc-arm/source/compiler/ppcrossarm.exe'
 
 
-def run_mode(source, name, request, profile, backend):
-    fpu = select_fpu(TARGET, request, ())
+def run_mode(source, project, request, profile):
+    name = source.stem
     out = WORK / request / profile
-    cfg = {
-        'root': ROOT, 'name': name, 'source': source, 'output': out, 'compiler': COMPILER,
-        'rtl': ensure_compact_rtl(backend, TARGET.arch, fpu), 'board': ROOT/'fpc-arm/board',
-        'unitPaths': [ROOT/'compat/runtime'], 'target': TARGET.name, 'fpu': fpu,
-    }
-    with backend.project_lock(out), patch.object(armbuild, 'get_target', return_value=TARGET):
-        result = armbuild.build(cfg, profile, backend)
+    if profile == 'debug':
+        result = apc.build(source, [], out, profile, target=TARGET.name, fpu=request)
+    else:
+        result = apc.build(project, [], out, profile, fpu=request)
+        assert result['legacyProject']['device'] == TARGET.name
+    assert result['fpu'] == ('VFPV3_D16' if request == 'auto' else 'SOFT')
     image = out / (name+'.bin')
     vectors = struct.unpack_from('<179I', image.read_bytes())
+    assert vectors[-1] != 0
     assert vectors[0] == 0x24020000
     assert tuple(i for i, value in enumerate(vectors[16:]) if value == 0) == TARGET.reserved_irqs
     listing = out / (name+'.disasm.txt')
@@ -50,16 +44,41 @@ def run_mode(source, name, request, profile, backend):
     assert fpu_asm == (hardware, hardware)
     assert fpu_calls == (not hardware, not hardware)
     startup = asm.split('<_START>:', 1)[1].split('<_haltproc>:', 1)[0]
+    assert re.search(r'\bstrd\b[\s\S]*?\bdsb\b', startup)
     assert ('e000ed88' in startup) == ('e000ef34' in startup) == hardware
     if hardware:
         assert re.search(r'\bdsb\b[^\n]*\n[^\n]*\bisb\b', startup)
     engine = vfpv3_model if hardware else emulator.Uc
-    with patch.object(emulator, 'Uc', engine):
+    cursor = TARGET.ram_base
+
+    def track_startup(arch, mode):
+        cpu = engine(arch, mode)
+
+        def observe(_, operation, address, width, value, __):
+            nonlocal cursor
+            if cursor < TARGET.stack_top:
+                assert operation != UC_MEM_READ and address == cursor and width in (4, 8) and value == 0
+                cursor += width
+
+        set_model = cpu.ctl_set_cpu_model
+
+        def select(model):
+            set_model(model)
+            cpu.hook_add(UC_HOOK_MEM_READ | UC_HOOK_MEM_WRITE, observe,
+                         begin=TARGET.ram_base, end=TARGET.stack_top - 1)
+
+        cpu.ctl_set_cpu_model = select
+        return cpu
+
+    with patch.object(emulator, 'Uc', track_startup):
         values, stats = emulator.execute_target(out, name, len(EXPECTED), MARKER, TARGET)
+    assert cursor == TARGET.stack_top
     assert values == EXPECTED
     assert sha(image) == result['sha256']
     return {
-        'fpu': fpu, 'values': values, 'flashBytes': result['flashBytes'],
+        'fpu': result['fpu'], 'values': values, 'flashBytes': result['flashBytes'],
+        'entryPoint': source.suffix if profile == 'debug' else project.suffix,
+        'startupAxiZeroBytes': cursor - TARGET.ram_base,
         'staticRamBytes': result['staticRamBytes'], 'binSha256': result['sha256'],
         'disasmSha256': sha(listing), 'executedInstructions': stats['executedInstructions'],
         'executionModel': 'Unicorn Cortex-A7 VFPv3 instruction model' if hardware else 'Unicorn Cortex-M7',
@@ -71,18 +90,18 @@ def main():
     directory.mkdir(parents=True, exist_ok=True)
     source = directory / 'FpuModes.mpas'
     source.write_bytes(PROGRAM.replace('\n', '\r\n').encode('ascii'))
-    code, mapping = translate(source.read_text(), str(source), target=TARGET.name)
-    generated = directory / 'FpuModes.pas'
-    generated.write_bytes(code.replace('\n', '\r\n').encode('ascii'))
+    project = directory / 'FpuModes.mppar'
+    project.write_bytes(
+        b'[DEVICE]\r\nName=STM32H723ZG\r\nClock=64000000\r\n[FILES]\r\nFile0=FpuModes.mpas\r\n'
+    )
     report = {
-        'status': 'passed', 'cliEnabled': False, 'hardwareTested': False,
+        'status': 'passed', 'cliEnabled': True, 'hardwareTested': False,
         'target': TARGET.report(), 'emulator': engine_info(), 'fpcSha256': sha(COMPILER),
-        'sourceSha256': sha(source), 'generatedSha256': sha(generated), 'profiles': {},
+        'sourceSha256': sha(source), 'projectSha256': sha(project), 'profiles': {},
     }
-    backend = apc.backend()
     for request in ('auto', 'soft'):
         for profile in ('debug', 'release'):
-            report['profiles'][request+'-'+profile] = run_mode(generated, mapping['unit'], request, profile, backend)
+            report['profiles'][request+'-'+profile] = run_mode(source, project, request, profile)
             print(f'{TARGET.name} {request}/{profile}: exact Real and Extended results', flush=True)
     path = ROOT / 'reports/h723zg-float-oracle.json'
     path.write_text(json.dumps(report, indent=2)+'\n', encoding='utf-8')

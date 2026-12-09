@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "cliEnabled": false,
+  "cliEnabled": true,
   "hardwareTested": false,
   "target": {
     "name": "STM32H723ZG",
@@ -59,7 +59,7 @@
   },
   "fpcSha256": "c9eb701dbec207f0748c0e740020af88e4a364b49dffafea0d1aaf1e17ef7db0",
   "sourceSha256": "8b39fca0cf81f45addb30fe29957e95a3c3b816a2e201167dd3afc6c802160d2",
-  "generatedSha256": "8fe0d926faabd9ad57e135e82f4f28fa9f8b536447e72c7e3b5a0e40a03da542",
+  "projectSha256": "4022b7d3dc0fa03ef6f0ce9f832f83295e331c3c71d979c366cca50da4a22dd5",
   "profiles": {
     "auto-debug": {
       "fpu": "VFPV3_D16",
@@ -69,10 +69,12 @@
         16777217
       ],
       "flashBytes": 2237,
+      "entryPoint": ".mpas",
+      "startupAxiZeroBytes": 131072,
       "staticRamBytes": 196,
-      "binSha256": "953d011c9f3f158fd1f134bb0d441a46c159775d08b32f8c9110de8687a8fd90",
-      "disasmSha256": "3b345c5027b91d32aab5a23feabc7268f428216dc80bf02b53686cce5a358cfc",
-      "executedInstructions": 1521,
+      "binSha256": "222ea84ae591e160b636ec9ed0e5da3e0707127b96b337fd8ef3ca2ab4a46aa0",
+      "disasmSha256": "30d2d93c0976b4969dec4a74bbaa3a65d69531311a1056970b895e1dd5b65ac8",
+      "executedInstructions": 50313,
       "executionModel": "Unicorn Cortex-A7 VFPv3 instruction model"
     },
     "auto-release": {
@@ -83,10 +85,12 @@
         16777217
       ],
       "flashBytes": 2025,
+      "entryPoint": ".mppar",
+      "startupAxiZeroBytes": 131072,
       "staticRamBytes": 136,
-      "binSha256": "9078c405dca1808cdcad565b5d1abbb1e631a9c86b78c32b0ee1fa16884246a8",
-      "disasmSha256": "ac78b6867bfcb2e11dc2e6ab8a93a1647b3a89aebd68483eb264f17019e6569c",
-      "executedInstructions": 1198,
+      "binSha256": "879ca8a1b5a69bb131a0be2aeb5934f7322dcbce6818a54299daa85821a5329d",
+      "disasmSha256": "0010585e48e3c953e68ab74a342b7ca014a3aff31184d9ea2d0c9738e45ba193",
+      "executedInstructions": 50270,
       "executionModel": "Unicorn Cortex-A7 VFPv3 instruction model"
     },
     "soft-debug": {
@@ -97,10 +101,12 @@
         16777217
       ],
       "flashBytes": 11617,
+      "entryPoint": ".mpas",
+      "startupAxiZeroBytes": 131072,
       "staticRamBytes": 600,
-      "binSha256": "f0a9fc8b86b7cb1bc0d00a257623ef9d0f2e79651873323695b6e21660a13d35",
-      "disasmSha256": "e22e815911fe30e9489d5db2b1143a60255f6f66a60ff53e73f9f935e4362c2c",
-      "executedInstructions": 7324,
+      "binSha256": "822001673d4587f5baca859ddf339277d7282f3ce3becb609daf798feb60482e",
+      "disasmSha256": "b49eda59e60f1969851380ba159d6eee8eb95ff0cf1fcda0ccd0dab736f02500",
+      "executedInstructions": 55776,
       "executionModel": "Unicorn Cortex-M7"
     },
     "soft-release": {
@@ -111,10 +117,12 @@
         16777217
       ],
       "flashBytes": 11565,
+      "entryPoint": ".mppar",
+      "startupAxiZeroBytes": 131072,
       "staticRamBytes": 600,
-      "binSha256": "cd8185beeddfda9db945ee77f97b64bb260e3762792db474423dfd197fc74a36",
-      "disasmSha256": "071b616aa0b4a88507b65e8d272e1079e0ac02d9d9c19f580b40d703e197e9db",
-      "executedInstructions": 7320,
+      "binSha256": "9c7fad06ca2ddf73797dfaf5f8384a9a012a9732a0dc0fbaee777c79333552f0",
+      "disasmSha256": "da04465d97858f8b3a70c87491bbbb46c1eabd6634bcdc9263e5e453e3091d87",
+      "executedInstructions": 55772,
       "executionModel": "Unicorn Cortex-M7"
     }
   }

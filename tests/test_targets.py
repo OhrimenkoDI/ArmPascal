@@ -7,10 +7,10 @@ from compat.gpio import gpio_profile
 
 class TargetTests(unittest.TestCase):
     def test_explicit_target_profiles(self):
-        self.assertEqual(len(TARGETS),9)
+        self.assertEqual(len(TARGETS),10)
         self.assertEqual(get_target('stm32h743vi').ram_base,0x24000000)
         self.assertEqual(get_target('STM32F767ZI').ram_base,0x20020000)
-        for value in ['STM32H723ZG','unknown','',None]:
+        for value in ['unknown','',None]:
             with self.subTest(value=value),self.assertRaisesRegex(ValueError,'TARGET001'):
                 get_target(value)
 
@@ -29,6 +29,15 @@ class TargetTests(unittest.TestCase):
         self.assertIn('unit STM32H743;',unit)
         self.assertIn('ldr r0, [r0]',unit)
         self.assertNotIn('BoardInit',unit)
+
+    def test_h723_uses_only_unshared_axi_sram(self):
+        target = get_target('stm32h723zg')
+        self.assertEqual((target.flash_bytes, target.ram_base, target.stack_top),
+                         (0x100000, 0x24000000, 0x24020000))
+        self.assertEqual((target.hardware_fpu, target.vector_bytes, len(target.reserved_irqs)),
+                         ('VFPV3_D16', 716, 26))
+        startup, _ = board_sources(target)
+        self.assertLess(startup.index('strd r2, r3, [r0], #8'), startup.index('ldr r0, =_etext'))
 
     def test_f103_profile_uses_the_medium_density_fpc_device(self):
         target = get_target('stm32f103rb')

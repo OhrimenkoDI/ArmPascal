@@ -9,7 +9,13 @@
 
 Все четыре образа получили 27, 6 и 16 777 217. В аппаратных сборках по дизассемблированию проверены CPACR, FPCCR, DSB и ISB. Пробу инструкций VFPv3 исполняли на модели Cortex-A7 из-за ограничения `VMOV.F64` в модели Cortex-M7 Unicorn. Программные образы исполнялись на модели Cortex-M7. В установленном mPARM определения H723 отсутствуют. [Параметры образов и SHA-256](h723zg-float-oracle.json).
 
-Профиль ядра проверен напрямую через сборочный backend. Для CLI и холодного старта предстоит подтвердить инициализацию ECC AXI SRAM и стартовую конфигурацию питания; проба эти механизмы не моделирует. [Руководство RM0468](https://www.st.com/resource/en/reference_manual/rm0468-stm32h723733-stm32h725735-and-stm32h730-value-line-advanced-armbased-32bit-mcus-stmicroelectronics.pdf#page=144) · [AN5342](https://www.st.com/content/st_com/en/technical-documents/an5342--how-to-use-error-correction-code-ecc-management-for-internal-memories-protection-on-stm32-mcus-stmicroelectronics_asset/chunk-001-topic-an5342-ecc-overview.html).
+Цель `STM32H723ZG` доступна в обычном CLI и в поле устройства .mppar.
+Debug собран из исходника, Release — из .mppar. Обе сборки проходят штатный
+фронтенд и линковщик. В каждом из четырёх запусков модель подтвердила
+последовательную запись 131 072 байт нулей в AXI SRAM1 до первого чтения.
+Дизассемблирование подтвердило STRD и DSB. Профиль ядра сохраняет
+конфигурацию питания платы. Физическую работу ECC и холодный старт
+предстоит подтвердить на H723ZG. [Руководство RM0468](https://www.st.com/resource/en/reference_manual/rm0468-stm32h723733-stm32h725735-and-stm32h730-value-line-advanced-armbased-32bit-mcus-stmicroelectronics.pdf#page=144) · [AN5342](https://www.st.com/content/st_com/en/technical-documents/an5342--how-to-use-error-correction-code-ecc-management-for-internal-memories-protection-on-stm32-mcus-stmicroelectronics_asset/chunk-001-topic-an5342-ecc-overview.html).
 
 ```sh
 python fpc-arm/rebuild_toolchain.py
