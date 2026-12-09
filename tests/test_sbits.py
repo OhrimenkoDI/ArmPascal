@@ -43,6 +43,24 @@ class SBitLoweringTests(unittest.TestCase):
         self.assertTrue(mapping['requiresRAMBits'])
         self.assertFalse(mapping['requiresGPIO'])
 
+    def test_instruction_suffixes_keep_assembly_diagnostics(self):
+        source = ('program P;\nprocedure Earlier;\n'
+                  'begin asm NOP end; end;\n'
+                  'procedure LoadReal;\n'
+                  'begin asm { end } VLDR.32 S0,[R0]; VSTR.32 S0,[R1] end; end;\n'
+                  'begin end.')
+        with self.assertRaises(CompatibilityError) as error:
+            translate(source,target='STM32F767ZI')
+        self.assertEqual((error.exception.code,error.exception.line,error.exception.column),('MP009',3,7))
+
+    def test_bit_candidate_after_assembly_is_still_checked(self):
+        source = ('program P;\nvar RawWord:DWord;\nbegin\n'
+                  '  asm DMB end;\n  RawWord.32:=1;\nend.')
+        with self.assertRaises(CompatibilityError) as error:
+            translate(source,target='STM32F767ZI')
+        self.assertEqual((error.exception.code,error.exception.line),('MP022',5))
+        self.assertIn('exceeds the declared storage width',error.exception.message)
+
     def test_bare_predicate_keeps_other_bindings_and_expression_shapes_guarded(self):
         decl='var Storage:DWord; Flag:sbit at Storage.3; X:DWord;'
         for statement in ('while Flag do X:=0;', 'repeat X:=0; until not Flag;',

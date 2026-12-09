@@ -60,10 +60,18 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
     removed={i for b in local_bindings.values() for i in range(b.declaration_start,b.declaration_end+1)}
     allowed={tokens[i].start for i in removed};covered=set(removed);edits=[]
     def fail(i,message):raise CompatibilityError(path,tokens[i],'MP022',message)
-    candidates=[i for i in range(len(keys)-2) if i not in removed
-        and keys[i+1]=='.'
-        and re.fullmatch(r'b?[0-9]+',keys[i+2])
-        and tokens[i+2].start not in record_members]
+    candidates = []
+    assembly_end = 0
+    for i in range(len(keys)-2):
+        if i < assembly_end:
+            continue
+        if keys[i] == 'asm':
+            # Instruction suffixes such as VLDR.32 do not denote Pascal bits.
+            assembly_end = next((j+1 for j in range(i+1,len(keys)) if keys[j] == 'end'),len(keys))
+            continue
+        if (i not in removed and keys[i+1]=='.' and re.fullmatch(r'b?[0-9]+',keys[i+2])
+                and tokens[i+2].start not in record_members):
+            candidates.append(i)
     from .device_memory import F767_TIMER_COUNTER_ENABLE, F767_TIMER_TARGET, timer_counter_enable_read
     timer_reads={i:timer_counter_enable_read(key) for i,key in enumerate(keys)
                  if target==F767_TIMER_TARGET and key in F767_TIMER_COUNTER_ENABLE}
