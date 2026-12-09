@@ -2,13 +2,14 @@
 
 import hashlib
 
-from .goz_window_strtofloat import G2T_SOURCE_SHA, SHUTTLE_SOURCE_SHA, SOURCE_SHA, TARGET, UNIT
+from .goz_window_strtofloat import AERO_SOURCE_SHA, G2T_SOURCE_SHA, SHUTTLE_SOURCE_SHA, SOURCE_SHA, TARGET, UNIT
 
 
 FIX = 'goz-window-vector-real'
 SHUTTLE_FIX = 'goz-shuttle-vector-real'
 G2T_FIX = 'goz-g2t-vector-real'
-PROFILES = {FIX:SOURCE_SHA,SHUTTLE_FIX:SHUTTLE_SOURCE_SHA,G2T_FIX:G2T_SOURCE_SHA}
+AERO_FIX = 'aero15t-vector-real'
+PROFILES = {FIX:SOURCE_SHA,SHUTTLE_FIX:SHUTTLE_SOURCE_SHA,G2T_FIX:G2T_SOURCE_SHA,AERO_FIX:AERO_SOURCE_SHA}
 STATE_POINT = 'function statepoint ( lpx0 , lpy0 , lpx1 , lpy1 , ppx , ppy : real ) : double ;'.split()
 STATE_POINT_BODY = ('begin result := ( ppx - lpx0 ) * ( lpy1 - lpy0 ) - '
                     '( ppy - lpy0 ) * ( lpx1 - lpx0 ) ; end ;').split()
