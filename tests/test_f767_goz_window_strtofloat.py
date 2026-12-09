@@ -4,7 +4,7 @@ import unittest
 
 from compat.fixes import prepare_fixed_sources
 from compat.frontend import CompatibilityError, tokenize, translate
-from compat.goz_window_strtofloat import FIX, G2T_FIX, TARGET, source_for_target, verify_call
+from compat.goz_window_strtofloat import AERO_FIX, FIX, G2T_FIX, TARGET, source_for_target, verify_call
 from compat.project import read_source
 
 
@@ -64,6 +64,23 @@ class GozWindowStrToFloatTests(unittest.TestCase):
         unrelated = 'program Test; var S:string[50]; Number:Real; begin Number:=StrToFloat(S); end.'
         with self.assertRaisesRegex(CompatibilityError,'MP016.*String argument'):
             translate(unrelated,target=TARGET)
+
+class AeroStrToFloatTests(unittest.TestCase):
+    def test_pinned_aero_extractor_and_decimal_suffix(self):
+        path = SOURCE.parents[2]/'Aero15t'/'Libs/uLibProc.mpas'
+        if not path.is_file():
+            self.skipTest('Aero15t snapshot is not installed')
+        source = read_source(path)[0]
+        prepared,remaining,applied = prepare_fixed_sources([path],[source],(AERO_FIX,))
+        self.assertFalse(remaining)
+        self.assertEqual(prepared,[source])
+        self.assertEqual(source_for_target(applied,TARGET,'VFPV3_D16'),str(path))
+        guards,append = verify_call(significant(source))
+        self.assertEqual(len(guards),3)
+        self.assertEqual(source[append:append+5],'str50')
+        with self.assertRaisesRegex(ValueError,'aero15t-strtofloat.*unchanged uLibProc'):
+            prepare_fixed_sources([SOURCE],[read_source(SOURCE)[0]],(AERO_FIX,))
+
 
 class GozG2TStrToFloatTests(unittest.TestCase):
     def test_exact_g2t_extractor_and_suffix(self):

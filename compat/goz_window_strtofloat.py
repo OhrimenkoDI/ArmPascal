@@ -6,11 +6,13 @@ import hashlib
 FIX = 'goz-window-strtofloat'
 SHUTTLE_FIX = 'goz-shuttle-strtofloat'
 G2T_FIX = 'goz-g2t-strtofloat'
+AERO_FIX = 'aero15t-strtofloat'
 TARGET = 'STM32F767ZI'
 SOURCE_SHA = '12e3efdb4fcb2dc3538d3da018d65c486f51962e56acf8bc79d31020ab927169'
 SHUTTLE_SOURCE_SHA = '7199923a421148d3e69a37b930047065856cbaed2d8e3e0994f3b4cc75b81f63'
 G2T_SOURCE_SHA = 'e3e3e9be5bcb0d32f8e91682ef42a89ce74c5ce72a8f1955aff6efe588c12d49'
-PROFILES = {FIX:SOURCE_SHA, SHUTTLE_FIX:SHUTTLE_SOURCE_SHA, G2T_FIX:G2T_SOURCE_SHA}
+AERO_SOURCE_SHA = '57b19e5247805c55fead80fa4733ab4c2d6fee622496b0fc8a59f393d30a7704'
+PROFILES = {FIX:SOURCE_SHA, SHUTTLE_FIX:SHUTTLE_SOURCE_SHA, G2T_FIX:G2T_SOURCE_SHA, AERO_FIX:AERO_SOURCE_SHA}
 UNIT = 'APCGozWindowReal'
 HEADER = 'function numstrf ( var source : string ; n : word ) : real ;'.split()
 BODY_PREFIX = 'begin numstrs ( source , str50 , n ) ; ltrim ( str50 ) ; rtrim ( str50 ) ;'
@@ -95,7 +97,7 @@ def verify_call(tokens):
         fail('requires the proven NumStrF call on str50 and its preprocessing order')
     extractors = [i-1 for i,key in enumerate(keys) if key=='numstrs' and keys[i-1]=='procedure' and i>boundary]
     if len(extractors)!=1 or keys[extractors[0]:extractors[0]+len(EXTRACTOR)]!=EXTRACTOR:
-        fail('requires the proven GOZ-G2T NumStrS field extractor',G2T_FIX)
+        fail('requires the proven NumStrS field extractor with decimal suffix')
     extractor, = extractors
     entry = extractor+EXTRACTOR.index('begin')+1
     copy = extractor+EXTRACTOR.index('receiver',EXTRACTOR.index('begin'))
