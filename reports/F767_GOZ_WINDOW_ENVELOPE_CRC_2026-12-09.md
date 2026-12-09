@@ -21,6 +21,15 @@
 
 ## Воспроизведение
 
+Обычная команда сборки из корня ARM Pascal.
+
+```powershell
+$env:PYTHONPATH='.;tests;tmp/testdeps'
+python tests/build_goz_window.py --profile release --compact --optimize-size --feature tcp-control --feature envelope-crc
+```
+
+Стандартный отдельный каталог этой комбинации `build/goz-window-arm-compact-size-tcp-control-envelope-crc/release`. Собранный этой командой BIN побайтно совпал с проверенным Release на 34 089 байт. Для сборки только с общей обработкой TCP ACK и FIN укажите один раз `--feature tcp-control`.
+
 Из корня ARM Pascal при доступных архивных BIN и листинге mPARM, сохранённых контрольных сборках GOZ-Window с общей сборкой TCP ACK/FIN и проверке стартовых FP-значений.
 
 ```powershell

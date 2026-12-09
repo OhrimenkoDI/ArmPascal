@@ -4,6 +4,8 @@ from pathlib import Path
 
 import apc
 from compat.corpus import verify_snapshot
+from compat.goz_window_envelopes import FIX as ENVELOPE_CRC_FIX
+from compat.goz_window_tcp_control import FIX as TCP_CONTROL_FIX
 
 
 SNAPSHOT = apc.ROOT / 'legacy-snapshots/autonomy-20261206/GOZ-Window'
@@ -26,12 +28,20 @@ LIBRARIES = (
 )
 
 
-def build(output, profile, *, compact=False, optimize_size=False):
+FEATURES = {'tcp-control': TCP_CONTROL_FIX, 'envelope-crc': ENVELOPE_CRC_FIX}
+
+
+def build(output, profile, *, compact=False, optimize_size=False, features=()):
+    selected = set(features)
+    unknown = selected.difference(FEATURES)
+    if unknown:
+        raise ValueError(f'Unknown GOZ-Window build features: {", ".join(sorted(unknown))}')
     files = (verify_snapshot(SNAPSHOT), verify_snapshot(INCLUDES))
     fixes, libraries = FIXES, LIBRARIES
     if compact:
         fixes += ('goz-window-startup-fp', 'goz-window-compact-io', 'goz-window-command-prefixes')
         libraries += ('startup-fp-goz-f767', 'window-io-f767', 'goz-commands-f767')
+    fixes += tuple(fix for name, fix in FEATURES.items() if name in selected)
     result = apc.build(SNAPSHOT / 'GOZWindow.mppar', [], output, profile,
                        include_dirs=(INCLUDES,), fixes=fixes, libraries=libraries, optimize_size=optimize_size)
     if files != (verify_snapshot(SNAPSHOT), verify_snapshot(INCLUDES)):
@@ -50,12 +60,17 @@ def main():
     parser.add_argument('--compact', action='store_true',
                         help='Use the verified compact startup, fixed I/O and command prefixes')
     parser.add_argument('--optimize-size', action='store_true', help='Use size optimization for Release')
+    parser.add_argument('--feature', action='append', choices=tuple(FEATURES), default=[],
+                        help='Enable an additional verified optimization (repeat to select multiple)')
     args = parser.parse_args()
     directory = 'goz-window-arm-compact' if args.compact else 'goz-window-arm'
     if args.optimize_size:
         directory += '-size'
+    for feature in FEATURES:
+        if feature in args.feature:
+            directory += f'-{feature}'
     output = args.output or apc.ROOT/'build'/directory/args.profile
-    build(output,args.profile,compact=args.compact,optimize_size=args.optimize_size)
+    build(output, args.profile, compact=args.compact, optimize_size=args.optimize_size, features=args.feature)
 
 
 if __name__ == '__main__':
