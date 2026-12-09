@@ -124,6 +124,8 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
     if goz_g2t_legacy_fpscr:
         from compat.goz_g2t_dtcm import validate_legacy_fpscr
         validate_legacy_fpscr(selected.name, fpu, dtcm_layout)
+    from compat.goz_shuttle_ramp_with import FIX as SHUTTLE_RAMP_FIX, apply_project as apply_shuttle_ramp
+    prepared=apply_shuttle_ramp(prepared,inputs,applied_fixes,selected.name)
     source_texts=[text for text,info in prepared]
     source_indices = {str(source): index for index, source in enumerate(inputs)}
 
@@ -169,6 +171,9 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
     indexed_with = verify_indexed_with(string_storage.modules, applied_fixes, selected.name)
     indexed_with.update(verify_shuttle_with(string_storage.modules, applied_fixes, selected.name))
     indexed_with.update(verify_g2t_with(string_storage.modules, applied_fixes, selected.name))
+    for fix in applied_fixes:
+        if fix['id']==SHUTTLE_RAMP_FIX:
+            indexed_with[fix['source']]={}
     from compat.goz_window_strtofloat import source_for_target as strtofloat_source_for_target
     strtofloat_source = strtofloat_source_for_target(applied_fixes,selected.name,fpu)
     from compat.goz_shuttle_dtcm import PROFILE as SHUTTLE_DTCM_PROFILE, verify_project as verify_shuttle_dtcm

@@ -65,12 +65,12 @@ def imported_scalar(owner, name, project, scalar_type, *, fixed_target=None):
     return f'{owner.tokens[1].text}.{owner.tokens[index].text}'
 
 
-def public_integer_literal(owner, name, *, field_selector=False):
+def public_integer_literal(owner, name, *, field_selector=False, case_labels=()):
     from .capacities import CapacityConstants
     from .const_pointers import enum_declarations
 
     declarations = [i for i in declared_names(owner) | enum_declarations(owner)
-                    if owner.keys[i] == name]
+                    if owner.keys[i] == name and i not in case_labels]
     if len(declarations) != 1 or not owner.public(declarations[0]):
         return None
     index, = declarations
@@ -78,13 +78,15 @@ def public_integer_literal(owner, name, *, field_selector=False):
     if constants.definitions.get(name) != [(index, (index+2,index+3))]:
         return None
     if name in constants.shadowed:
-        # CapacityConstants treats any other use before "=" as a potential declaration.
-        # An indexed Word selector comparison in the owner cannot declare that name.
-        if not field_selector or any(
-            owner.keys[j:j+2] == [name, '='] and j != index
-            and (j < 4 or owner.keys[j-4:j-2] != [']', '.'] or owner.keys[j-1] != '.')
-            for j in range(len(owner.keys)-1)
-        ):
+        # CapacityConstants conservatively records CASE labels and equality
+        # operands as declarations. Only callers which proved the shape may
+        # exclude those occurrences.
+        equalities = [j for j in range(len(owner.keys)-1)
+                      if owner.keys[j:j+2]==[name,'='] and j!=index]
+        indexed = field_selector and all(j>=4 and owner.keys[j-4:j-2]==[']','.']
+                                         and owner.keys[j-1]=='.' for j in equalities)
+        labelled = not equalities and any(owner.keys[j]==name for j in case_labels)
+        if not (indexed or labelled):
             return None
     token = owner.tokens[index+2]
     if token.kind not in ('number','hex'):
@@ -411,6 +413,9 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
     def predicate_scalar(i):
         name=keys[i]
         if name in declared:
+            constant=public_integer_literal(module,name,case_labels=branch_labels)
+            if constant is not None:
+                return Expr('$'+format(constant,'X'),'literal',constant=constant)
             return None
         visible=[owner for owner,start,names in imports.values()
                  if start<=i and name in names and name in predicate_names(owner,names)]
@@ -562,8 +567,12 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
                                     cursor=end
                                     return Expr(member,expression_kind)
                             if end==i+3:
-                                member=(predicate_record_field(i,end,'byte')
-                                        or predicate_record_field(i,end,'byte',fixed_dtcm=False))
+                                from .record_members import ordinary_record_byte_field
+
+                                member=(predicate_record_field(i,end,'byte') or
+                                        predicate_record_field(i,end,'byte',fixed_dtcm=False))
+                                if member is None and ordinary_record_byte_field(module,i,keys[i+2]):
+                                    member=f'{tokens[i].text}.{tokens[i+2].text}'
                                 if member is not None:
                                     cursor=end
                                     return Expr(member,'u8')
