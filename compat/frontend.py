@@ -239,7 +239,13 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     gpio_mmio_edits, gpio_mmio_starts = lower_gpio_mmio(sig, gpio_mmio_role, target)
     string_edits.extend(gpio_mmio_edits)
     fixed_sfr_starts = eth_starts | dwt_starts | scb_starts | gpio_mmio_starts
-    if ethernet_mmio_role or gpio_mmio_role or dwt_starts or scb_starts or goz_window_hal_dac_scb:
+    from .goz_window_device_sfr import AERO_CRC_ROLE, lower_aero_crc
+    aero_crc = goz_window_device_sfr == AERO_CRC_ROLE
+    if aero_crc:
+        crc_edits, crc_members = lower_aero_crc(sig, path, target)
+        string_edits.extend(crc_edits)
+        member_starts.update(crc_members)
+    if ethernet_mmio_role or gpio_mmio_role or dwt_starts or scb_starts or goz_window_hal_dac_scb or aero_crc:
         implementation = next(t.start for t in sig if t.text.lower() == 'implementation')
         string_edits.append((implementation,implementation,'{$OPTIMIZATION NOCSE} '))
     from .absolute_sfr import lower_absolute_sfr
@@ -358,9 +364,10 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
                         if edit[0] not in hal_delay_nops)
     if goz_window_device_sfr:
         from .goz_window_device_sfr import UNIT as GOZ_SFR_UNIT, lower as lower_goz_sfr
-        goz_sfr_edits,goz_sfr_members = lower_goz_sfr(sig,goz_window_device_sfr,string_edits)
-        string_edits.extend(goz_sfr_edits)
-        member_starts.update(goz_sfr_members)
+        if not aero_crc:
+            goz_sfr_edits,goz_sfr_members = lower_goz_sfr(sig,goz_window_device_sfr,string_edits)
+            string_edits.extend(goz_sfr_edits)
+            member_starts.update(goz_sfr_members)
     issues = findings(tokens, literal_starts, alias_starts | gpio_starts | irq_allowed | sfr_starts | fixed_sfr_starts | absolute_ram_starts | barrier_starts | delay_asm | sqrt_asm | vector_types,
                       member_starts | gpio_starts)
     if issues:

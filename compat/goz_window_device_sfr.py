@@ -9,6 +9,12 @@ from .eth_mmio_f767 import TARGET,pin_sources
 FIX='goz-window-device-sfr'
 SHUTTLE_FIX='goz-shuttle-uart2-sfr'
 G2T_FIX='goz-g2t-serial-sfr'
+AERO_CRC_FIX = 'aero15t-crc-sfr'
+AERO_CRC_ROLE = 'aero-ether-crc'
+AERO_CRC_SHA = '5458b8ed5ca0ac02b065c571d211f35127a017cdd336b0435c5d51aa13bbced8'
+CRC_REGISTERS = {'crc_dr':0x40023000, 'crc_cr':0x40023008,
+                 'crc_init':0x40023010, 'crc_pol':0x40023014}
+CRC_BITS = {'b0':0, 'b5':5, 'b6':6, 'b7':7}
 SHUTTLE_ROLE='shuttle-uusart2dma'
 SHUTTLE_UART_SHA='5334a7f662a8c1a0ce549d6ac9ee389bce63a2a9eb5c48a73b91ec5e29f24c7e'
 UNIT='APCGozWindowSFR'
@@ -43,10 +49,22 @@ def plan_g2t(inputs,texts):
             'behavior':'Bind the verified G2T UART5 and USART2 register words and DMA channels'}
 
 
+def plan_aero_crc(inputs, texts):
+    module = 'uetherfun'
+
+    def diagnostic(message):
+        raise ValueError(f'FIX001: {AERO_CRC_FIX} {message}')
+
+    selected = pin_sources(inputs, texts, {module:AERO_CRC_SHA}, diagnostic)
+    return {'id':AERO_CRC_FIX, 'version':1, 'stage':'frontend', 'source':selected[module],
+            'sha256':AERO_CRC_SHA, 'modules':{selected[module]:AERO_CRC_ROLE},
+            'behavior':'Retain the F767 CRC control bits and byte and word data accesses'}
+
+
 def roles_for_target(applied,target):
     roles={}
     for selected in applied:
-        if selected['id'] not in (FIX,SHUTTLE_FIX,G2T_FIX):
+        if selected['id'] not in (FIX,SHUTTLE_FIX,G2T_FIX,AERO_CRC_FIX):
             continue
         if target!=TARGET:
             fail(f'requires {TARGET}')
@@ -59,9 +77,49 @@ def roles_for_target(applied,target):
 def render():
     lines=[f'unit {UNIT};','{$mode objfpc}','interface','var']
     lines.extend(f'  Reg_{name}: System.LongWord absolute \u0024{address:08X};'
-                 for name,address in DATA['registers'].items())
+                 for name,address in (DATA['registers'] | CRC_REGISTERS).items())
     lines.extend(('implementation','end.',''))
     return '\r\n'.join(lines).encode('ascii')
+
+
+def lower_aero_crc(tokens, path, target):
+    from .frontend import CompatibilityError
+
+    keys = [token.text.lower() for token in tokens]
+    if target != TARGET or keys[:3] != ['unit','uetherfun',';']:
+        raise ValueError(f'FIX001: {AERO_CRC_FIX} requires {TARGET} and uEtherFun')
+
+    def reject(index, message):
+        raise CompatibilityError(path, tokens[index], 'MP022', message)
+
+    edits, members = [], set()
+    for i, name in enumerate(keys):
+        clock_enable = name == 'rcc_ahb1enr' and keys[i+1:i+3] == ['.', 'crcen']
+        if not clock_enable and name not in CRC_REGISTERS:
+            continue
+        if keys[i-1] in ('.','^'):
+            reject(i,'CRC registers require a bare verified identifier')
+        register = f'{UNIT}.Reg_{name}'
+        selector = keys[i+2] if keys[i+1:i+2] == ['.'] and i+2 < len(keys) else None
+        if selector is not None:
+            bit = 12 if clock_enable else CRC_BITS.get(selector) if name == 'crc_cr' else None
+            value = keys[i+4:i+5]
+            if (bit is None or keys[i+3:i+4] != [':='] or value not in (['0'], ['1'])
+                    or keys[i+5:i+6] not in ([';'], ['end'], ['else'])):
+                reject(i,'CRC control bits require a verified literal assignment')
+            if (clock_enable or bit == 0) and value != ['1']:
+                reject(i,'CRC clock enable and RESET only accept one')
+            mask = f'${1 << bit:08X}'
+            expression = f'{register} or {mask}' if value == ['1'] else f'{register} and not System.LongWord({mask})'
+            edits.append((tokens[i].start, tokens[i+4].end, f'{register} := {expression}'))
+            members.add(tokens[i+2].start)
+        elif keys[i-1] == '@':
+            if name != 'crc_dr' or keys[i-2] != ':=' or keys[i+1:i+2] not in ([';'], ['end'], ['else']):
+                reject(i,'Only the CRC data register can supply a typed data pointer')
+            edits.append((tokens[i-1].start, tokens[i].end, 'System.Pointer($40023000)'))
+        else:
+            edits.append((tokens[i].start, tokens[i].end, register))
+    return edits, members
 
 
 def lower(tokens,role,previous_edits):
