@@ -14,10 +14,10 @@
   Настройка и запуск DMA2 убрали 14 мест вызова за три этапа. На стенде проверен предыдущий образ.
   [Запуск DMA2](reports/GOZ_F401_DMA2_START_FIELDS_2026-12-09.md) · [Границы буферов DMA2](reports/GOZ_F401_DMA2_BUFFER_WORDS_2026-12-09.md) · [Допустимые биты DMA2](reports/GOZ_F401_DMA2_CONFIG_MASK_2026-12-09.md) · [Настройка DMA2](reports/GOZ_F401_DMA2_CONFIG_DIRECT_2026-12-09.md) · [Границы буферов DMA1](reports/GOZ_F401_DMA1_RANGE_2026-12-09.md) · [Проверки запуска DMA1](reports/GOZ_F401_DMA1_START_GUARDS_2026-12-09.md) · [Поля DMA1](reports/GOZ_F401_DMA1_CONFIG_FIELDS_2026-12-09.md) · [Остановка DMA1](reports/GOZ_F401_DMA1_STOP_POLL_2026-12-09.md) · [Настройка TIM3/DMA1](reports/GOZ_F401_DMA1_PACKED_WORDS_2026-12-09.md) · [Отправка USART1](reports/GOZ_F401_DIRECT_DMA2_ENABLE_2026-12-09.md) · [Замеры DMA2](reports/GOZ_F401_DIRECT_DMA2_FLAGS_2026-12-09.md) · [Замеры DMA1](reports/GOZ_F401_DIRECT_DMA1_FLAGS_2026-12-09.md)
 - Полный ServoEEPROM для STM32F401CC собирается с собственным USB OTG FS.
-  Release занимает 25 229 байт. На плате Windows зарегистрировала COM20,
+  Release занимает 24 569 байтов. На плате Windows зарегистрировала COM20,
   команды `help` и `servo get` прошли. Чтение, запись и стирание EEPROM
   проверены отдельно на том же F401.
-  [Сборка и USB-стенд](reports/SERVO_F401_OTG_2026-12-08.md) · [EEPROM](reports/SERVO_FLASH_HARDWARE_2026-12-08.md)
+  [Свежая сборка и USB-стенд](reports/SERVO_F401_COMPILER_REGRESSION_2026-12-09.md) · [EEPROM](reports/SERVO_FLASH_HARDWARE_2026-12-08.md)
 
 - [Что осталось для F401](docs/F401_NEXT_STEPS.md).
 - [Технические дефекты и пробелы](docs/COMPILER_ISSUES.md),

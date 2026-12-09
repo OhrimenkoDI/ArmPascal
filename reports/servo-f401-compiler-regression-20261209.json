@@ -1,0 +1,243 @@
+{
+  "status": "passed",
+  "profiles": [
+    {
+      "profile": "release",
+      "oldBinSha256": "d1bd5a77f947b5db1272f249bfe1d82f4775b37538515eb8617f9ad9ffbf04d1",
+      "binSha256": "e6f582f7ccf02e83ab9f7925e89c0201c2e0b6be3ed6e67413ac3fcbe9f3e6e0",
+      "disasmSha256": "fa483bc6f4acd39beaed2a034e60fc37717029b4ced516435b01237dbc25887a",
+      "flashBytes": 24569,
+      "ramBytes": 2036,
+      "oldFlashBytes": 25229,
+      "identical": false
+    },
+    {
+      "profile": "debug",
+      "oldBinSha256": "7c81aaa24dbedabbd6a2f492acdb7fce2bcccd651b1ecadbd88c29e06d2662b6",
+      "binSha256": "0ecc699247463bed8c4717ddffd04033858173ac13d799ab5fdd4474cfd7b614",
+      "disasmSha256": "2488edcf862d073cf7284d44e063572d0d1bb536bbf267e55a82347ed9276d20",
+      "flashBytes": 37857,
+      "ramBytes": 2040,
+      "oldFlashBytes": 38929,
+      "identical": false
+    }
+  ],
+  "usbArmProbes": {
+    "rx": {
+      "status": "passed",
+      "images": [
+        {
+          "target": "STM32F401CC",
+          "profile": "debug",
+          "imageSha256": "1a6ae118eb752319daf985fa7f641a0b35a944bafca8747d56c20bd8bb90019f"
+        },
+        {
+          "target": "STM32F401CC",
+          "profile": "release",
+          "imageSha256": "18e7803ea448785fec4d8c8c0685308452042e7a07b4600927351dd25d0e2671"
+        },
+        {
+          "target": "STM32F401RC",
+          "profile": "debug",
+          "imageSha256": "1a6ae118eb752319daf985fa7f641a0b35a944bafca8747d56c20bd8bb90019f"
+        },
+        {
+          "target": "STM32F401RC",
+          "profile": "release",
+          "imageSha256": "18e7803ea448785fec4d8c8c0685308452042e7a07b4600927351dd25d0e2671"
+        },
+        {
+          "target": "STM32F401RE",
+          "profile": "debug",
+          "imageSha256": "ae64afdec8f84ef548107fc788134bbea19a73f4a1db1f746879c7fa3930f28d"
+        },
+        {
+          "target": "STM32F401RE",
+          "profile": "release",
+          "imageSha256": "39a3204c1742c37a001269ae55f0a0c3a31b159426d715e4807f741a02c3f29b"
+        }
+      ],
+      "transactionsPerImage": 81,
+      "mmioReadsPerImage": 985,
+      "resultsPerImage": 5508,
+      "rejectedMappings": 5,
+      "hardwareAccessed": false
+    },
+    "tx": {
+      "status": "passed",
+      "images": [
+        {
+          "target": "STM32F401CC",
+          "profile": "debug",
+          "imageSha256": "a414b9f2f40148edfb19dc19b3c97845271644aa11ee398e9c753fcf6533f3fa"
+        },
+        {
+          "target": "STM32F401CC",
+          "profile": "release",
+          "imageSha256": "715214870a6809ba76aca95514f9c1d0053a2987317639687f713bb8e3594347"
+        },
+        {
+          "target": "STM32F401RC",
+          "profile": "debug",
+          "imageSha256": "a414b9f2f40148edfb19dc19b3c97845271644aa11ee398e9c753fcf6533f3fa"
+        },
+        {
+          "target": "STM32F401RC",
+          "profile": "release",
+          "imageSha256": "715214870a6809ba76aca95514f9c1d0053a2987317639687f713bb8e3594347"
+        },
+        {
+          "target": "STM32F401RE",
+          "profile": "debug",
+          "imageSha256": "7f12ff4bd6f0a04316034ebb149537f6e6969a4dbeaee3b7cfed43d0aae7c777"
+        },
+        {
+          "target": "STM32F401RE",
+          "profile": "release",
+          "imageSha256": "2bb8c3523aa5ab159e066c859be6b362bba072b51711fab270b8a937c5ce04e6"
+        }
+      ],
+      "transactionsPerImage": 75,
+      "mmioEventsPerImage": 888,
+      "hardwareAccessed": false
+    }
+  },
+  "hardware": {
+    "status": "passed",
+    "probeSerial": "37FF71064E573436A69C1B43",
+    "identity": {
+      "deviceIdRegister": 91171,
+      "flashKiB": 256,
+      "package": "not determined"
+    },
+    "programSha256": "e6f582f7ccf02e83ab9f7925e89c0201c2e0b6be3ed6e67413ac3fcbe9f3e6e0",
+    "programBytes": 24569,
+    "originalSha256": "70d47541e086dbbb44433382d2d989cfee407bb1636440cd88b8b5aad4c744e9",
+    "originalReads": [
+      {
+        "file": "original-1.bin",
+        "sha256": "70d47541e086dbbb44433382d2d989cfee407bb1636440cd88b8b5aad4c744e9",
+        "bytes": 262144,
+        "matchesExpected": null
+      },
+      {
+        "file": "original-2.bin",
+        "sha256": "70d47541e086dbbb44433382d2d989cfee407bb1636440cd88b8b5aad4c744e9",
+        "bytes": 262144,
+        "matchesExpected": null
+      }
+    ],
+    "programReads": [
+      {
+        "file": "program-prefix-1.bin",
+        "sha256": "e6f582f7ccf02e83ab9f7925e89c0201c2e0b6be3ed6e67413ac3fcbe9f3e6e0",
+        "bytes": 24569,
+        "matchesExpected": true
+      },
+      {
+        "file": "program-prefix-2.bin",
+        "sha256": "e6f582f7ccf02e83ab9f7925e89c0201c2e0b6be3ed6e67413ac3fcbe9f3e6e0",
+        "bytes": 24569,
+        "matchesExpected": true
+      }
+    ],
+    "previousSequence": 6,
+    "appendedSequence": 7,
+    "appendedSlot": 6,
+    "previousPulse": 1150,
+    "newPulse": 1850,
+    "eepromBeforeSha256": "c905e3fb961cd82619af45603e3270122707d287ae7d26f0cc9ac4d433948499",
+    "eepromAfterSha256": "e50ec90f7874fb2f255a995df251f045a616adddc3801502006af021c05de272",
+    "eepromReads": [
+      {
+        "file": "eeprom-after-boot-1.bin",
+        "sha256": "e50ec90f7874fb2f255a995df251f045a616adddc3801502006af021c05de272",
+        "bytes": 131072,
+        "matchesExpected": true
+      },
+      {
+        "file": "eeprom-after-boot-2.bin",
+        "sha256": "e50ec90f7874fb2f255a995df251f045a616adddc3801502006af021c05de272",
+        "bytes": 131072,
+        "matchesExpected": true
+      }
+    ],
+    "usbBeforeProgramming": {
+      "port": "COM20",
+      "hwid": "USB VID:PID=2DBC:0402 SER= LOCATION=1-13",
+      "replies": {
+        "help": "servo 1000..2000 | servo get | servo off",
+        "servo get": "SERVO CH1=1150 us"
+      }
+    },
+    "usb": {
+      "port": "COM20",
+      "hwid": "USB VID:PID=2DBC:0402 SER= LOCATION=1-13",
+      "replies": {
+        "help": "servo 1000..2000 | servo get | servo off",
+        "servo get": "SERVO CH1=1850 us"
+      }
+    },
+    "registers": {
+      "RCC_CR": 50545283,
+      "RCC_PLLCFGR": 658592793,
+      "RCC_CFGR": 4106,
+      "GINTSTS": 75533352,
+      "GINTMSK": 798736,
+      "DCFG": 99,
+      "DCTL": 0,
+      "DSTS": 441350,
+      "DAINT": 0,
+      "DIEPCTL0": 32768,
+      "DIEPINT0": 8400,
+      "DIEPTSIZ0": 0,
+      "DOEPCTL0": 163840,
+      "DOEPINT0": 8208,
+      "DOEPTSIZ0": 1611137048,
+      "CFSR": 0,
+      "HFSR": 0,
+      "COREREADY": 4294967295,
+      "SETUPWAITING": 0,
+      "CONTROLONWIRE": 0,
+      "USBFSRESETS": 2,
+      "USBFSENUMERATIONS": 2,
+      "USBFSSETUPS": 33,
+      "USBFSRXFAULTS": 0,
+      "USBFSLASTREQUEST": 8737
+    },
+    "logs": "build/servo-f401-compiler-regression/hardware/20261209T012545Z"
+  },
+  "pythonTestsPassed": 414,
+  "initialRun": {
+    "cause": "Host check wrongly required the PWM pulse to remain the same after reset.",
+    "result": {
+      "status": "failed",
+      "failure": "({'port': 'COM20', 'hwid': 'USB VID:PID=2DBC:0402 SER= LOCATION=1-13', 'replies': {'help': 'servo 1000..2000 | servo get | servo off', 'servo get': 'SERVO CH1=1850 us'}}, {'port': 'COM20', 'hwid': 'USB VID:PID=2DBC:0402 SER= LOCATION=1-13', 'replies': {'help': 'servo 1000..2000 | servo get | servo off', 'servo get': 'SERVO CH1=1850 us'}}, {'port': 'COM20', 'hwid': 'USB VID:PID=2DBC:0402 SER= LOCATION=1-13', 'replies': {'help': 'servo 1000..2000 | servo get | servo off', 'servo get': 'SERVO CH1=1150 us'}})",
+      "rollback": {
+        "programReads": [
+          {
+            "file": "rollback-prefix-1.bin",
+            "sha256": "400709237de1894e2d2290343502b93aadd9a18a7c005524fb8f110aa033f65c",
+            "bytes": 32768,
+            "matchesExpected": true
+          },
+          {
+            "file": "rollback-prefix-2.bin",
+            "sha256": "400709237de1894e2d2290343502b93aadd9a18a7c005524fb8f110aa033f65c",
+            "bytes": 32768,
+            "matchesExpected": true
+          }
+        ],
+        "usb": {
+          "port": "COM20",
+          "hwid": "USB VID:PID=2DBC:0402 SER= LOCATION=1-13",
+          "replies": {
+            "help": "servo 1000..2000 | servo get | servo off",
+            "servo get": "SERVO CH1=1150 us"
+          }
+        }
+      }
+    },
+    "logDirectory": "build/servo-f401-compiler-regression/hardware/20261209T012028Z"
+  }
+}
