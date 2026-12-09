@@ -7,7 +7,8 @@ from unittest.mock import patch
 
 import apc
 import arm_emulator as emulator
-from unicorn import UC_HOOK_MEM_READ, UC_HOOK_MEM_WRITE, UC_MEM_READ
+from unicorn import UC_HOOK_CODE, UC_HOOK_MEM_READ, UC_HOOK_MEM_WRITE, UC_MEM_READ
+from unicorn.arm_const import UC_ARM_REG_R0, UC_ARM_REG_R1
 from audit_aero15t_dtcm_types import project_modules
 from audit_aero15t_frontend import INCLUDES, PROJECT, SNAPSHOT, UNITS
 from compat import rtl
@@ -17,11 +18,13 @@ from compat.callback_project import Module
 from compat.corpus import sha, verify_snapshot
 from compat.frontend import CompatibilityError, tokenize
 from compat.targets import get_target
+from run_crc16 import SOURCES, crc16
 
 
 WORK = apc.ROOT/'build/aero15t-dtcm-profile'
 TARGET = get_target('STM32F767ZI')
 MARKER = 0x600D00B5
+WIRE_START, WIRE_BYTES = 0x2000F0E8, 562
 STATUS_WORDS = tuple(0x2000F324+16*index for index in range(9))
 PANEL_BITS = (
     ('CONTROL_PULT', 0x2000F02C, 'cpb_EmergeReady', 0, 'ProbeReady', 7),
@@ -80,6 +83,9 @@ def fixtures():
                   *(f'{name}: sbit at MainStatus.{bit};' for _,_,_,_,name,bit in PANEL_BITS),
                   'implementation','end.','']))
     units.append(aliases)
+    crc_source = SNAPSHOT/'Libs/uCRC16.mpas'
+    assert sha(crc_source) == SOURCES['Aero15t']
+    units.append(crc_source)
 
     expected,writes,statements = [],[],[]
     def read(expression,value):
@@ -156,6 +162,15 @@ def fixtures():
         writes.extend((address+i,1,byte) for i,byte in enumerate(tag.encode('ascii')+b'\x00'))
         read(f'Byte(MainVar.SRL4Pack.{field}[1])',ord(tag[0]))
         read(f'Byte(MainVar.SRL4Pack.{field}[8])',0)
+    wire_bytes = bytearray(WIRE_BYTES)
+    for address,width,value in writes:
+        if WIRE_START <= address and address+width <= WIRE_START+WIRE_BYTES:
+            offset = address-WIRE_START
+            wire_bytes[offset:offset+width] = value.to_bytes(width,'little')
+    statements.append('  MainVar.SRL4Pack.crc16 := crc161(@MainVar.SRL4Pack.Head[1], SizeOf(TSRL4Pack)-2);')
+    wire_crc = crc16(wire_bytes)
+    writes.append((WIRE_START+WIRE_BYTES,2,wire_crc))
+    read('MainVar.SRL4Pack.crc16',wire_crc)
     pressure = RECORD_START+0x400
     for channel in (1,2,3,4,0,5):
         values = (0x80+channel,0x7E,0x11,channel)
@@ -167,7 +182,7 @@ def fixtures():
         writes.extend((address+3-i,1,value) for i,value in enumerate(values))
         read(f'HeadMainVar32[{(address-STORAGE_START)//4}]',int.from_bytes(bytes(values),'big'))
     entry = WORK/'probe/AeroDTCMProfileProbe.mpas'
-    write_fixture(entry,'\n'.join(['program AeroDTCMProfileProbe;', 'uses uMainVar,uPerf,uDriveDCPC,uModelData;',
+    write_fixture(entry,'\n'.join(['program AeroDTCMProfileProbe;', 'uses uMainVar,uPerf,uDriveDCPC,uModelData,uCRC16;',
                   f'var Results: array[0..{len(expected)}] of DWord;',
                   '    ProbeIndex: Word;',
                   '    ProbeChannel: Byte;',
@@ -291,6 +306,26 @@ def named_bit_guard_cases(entry, units):
     return 4
 
 
+def crc_span_guard_cases(entry, units):
+    source = entry.read_text(encoding='ascii')
+    for label,old,new in (
+        ('crc-index','@MainVar.SRL4Pack.Head[1]', '@MainVar.SRL4Pack.Head[2]'),
+        ('crc-record-type','SizeOf(TSRL4Pack)-2','SizeOf(TSRL1Pack)-2'),
+        ('crc-trailer-width','SizeOf(TSRL4Pack)-2','SizeOf(TSRL4Pack)-1'),
+    ):
+        assert source.count(old) == 1
+        path = WORK/'guard-inputs'/label/entry.name
+        write_fixture(path,source.replace(old,new))
+        with patch.object(rtl,'ensure_compact_rtl',side_effect=AssertionError('unexpected build of unsupported CRC span')):
+            try:
+                apc.build(path,units,WORK/'guard-builds'/label,'release',target=TARGET.name,dtcm_layout=PROFILE)
+            except CompatibilityError as error:
+                assert error.code == 'MP016' and 'Char buffer elements' in str(error), error
+            else:
+                raise AssertionError(f'Unsupported CRC span accepted: {label}')
+    return 3
+
+
 def observe_bit_assignments(out, name, count):
     from arm_emulator import Uc
 
@@ -301,6 +336,12 @@ def observe_bit_assignments(out, name, count):
     flags = RECORD_START+768
     panel_words = {address for _,address,_,_,_,_ in PANEL_BITS}
     events = []
+    entry, = (value for symbol,value in symbols.items() if symbol.startswith('UCRC16_$$_CRC161$'))
+    crc_calls = []
+
+    def observe_crc(cpu, _address, _width, _context):
+        crc_calls.append((cpu.reg_read(UC_ARM_REG_R0),cpu.reg_read(UC_ARM_REG_R1)))
+
 
     def memory(_, operation, address, width, value, __):
         if address in (timer, array+2, flags, RECORD_START) or address in STATUS_WORDS or address in panel_words:
@@ -313,12 +354,15 @@ def observe_bit_assignments(out, name, count):
         def configure(model):
             select(model)
             cpu.hook_add(UC_HOOK_MEM_READ | UC_HOOK_MEM_WRITE, memory)
+            cpu.hook_add(UC_HOOK_CODE,observe_crc,begin=entry,end=entry)
 
         cpu.ctl_set_cpu_model = configure
         return cpu
 
     with patch.object(emulator,'Uc',instrumented):
         values, trace = emulator.execute_target(out,name,count,MARKER,TARGET,inspect_dtcm=True)
+    assert crc_calls == [(WIRE_START,WIRE_BYTES)], crc_calls
+    trace['crcArguments'] = crc_calls
     for address, expected in ((timer,0x91223344),(array+2,0x91223340)):
         position = events.index((flags,4,expected))
         assert events[position-2:position] == [(address,2,None),(flags,4,None)], events
@@ -347,6 +391,7 @@ def main():
     result = {'sourceSha256':hashes,'derivedOwnerSha256':normalized,
               'negativeCases':guard_cases(entry,units),
               'namedBitNegativeCases':named_bit_guard_cases(entry,units),
+              'crcSpanNegativeCases':crc_span_guard_cases(entry,units),
               'archivedPressureWrites':archived_pressure_writes(),
               'projectDiagnostic':full_import_diagnostic(),'profiles':{}}
     stores = [(address,4,0) for address in range(STORAGE_START,STORAGE_END,4)]
@@ -373,7 +418,8 @@ def main():
             assert bytes.fromhex(trace['dtcmWithGuards'])==memory
             result['profiles'][profile] = {'sha256':metadata['sha256'],'values':values,
                                            'startupWordStores':len(stores),'programWrites':writes,
-                                           'nestedBitAccesses':trace['nestedBitAccesses']}
+                                           'nestedBitAccesses':trace['nestedBitAccesses'],
+                                           'crcArguments':trace['crcArguments']}
     assert snapshot==verify_snapshot(SNAPSHOT) and includes==verify_snapshot(INCLUDES)
     assert hashes=={path.name:sha(path) for path in (entry,*units)}
     (WORK/'results.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8')

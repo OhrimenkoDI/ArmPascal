@@ -14,6 +14,7 @@ PROFILES={
         'ulibproc':'57b19e5247805c55fead80fa4733ab4c2d6fee622496b0fc8a59f393d30a7704',
         'umastermodel':'7d87df47d7a91714996be4055b585fea9978c1e1b7c984e756af268dd495e41d',
         'uethetconsttypevar':'5029027211fd9861352ca6293b39acaec1113490617a6cd7c1879b81cfc18159',
+        'ucrc16':'1a3757677a9c8922f48902a772402be20bb2000e3ecc5d213b5384a6da77c072',
     },
     'goz-g2t':{
         'utranslate':'cac7dd77871bad18451bb0ded13180812ccefa2d223b6b099b178425f0e4e4ac',
@@ -58,6 +59,8 @@ def apply_project(prepared,inputs,applied,target,layout):
         index=next(i for i,source in enumerate(inputs) if str(source)==path)
         source,mapping=prepared[index]
         tokens=[token for token in tokenize(source,path) if token.kind not in ('comment','space')]
+        if module=='ucrc16':
+            continue  # The source supplies the two public CRC routines.
         if module=='ulibproc':
             edits=helper_edits(tokens)
         elif module=='umastermodel':
@@ -126,7 +129,15 @@ def aero_packet_edits(tokens):
     first_statement_end = tokens[flag+len(cleared)-1].end
     guard = (' if (PultRUCount < System.SizeOf(TSRL1Pack)) or '
              '(PultRUCount > System.SizeOf(PultRUbuf)) then Exit;')
-    return literal_edits(tokens, raw_alias=('bufstring','PultRUbuf')) + [
+    edits = literal_edits(tokens, raw_alias=('bufstring','PultRUbuf'))
+    if 'uses' not in keys:
+        fail('requires a direct USES clause for the CRC source dependency')
+    uses = keys.index('uses')
+    uses_end = keys.index(';',uses+1)
+    if 'ucrc16' not in keys[uses+1:uses_end]:
+        offset = tokens[uses_end].start
+        edits.append((offset,offset,', uCRC16'))
+    return edits + [
         (tokens[first_var].start,tokens[flag-2].end,''),
         (first_statement_end,first_statement_end,guard),
         (tokens[pointer].start,tokens[pointer+len(address)-1].end,''),

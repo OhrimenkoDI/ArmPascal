@@ -431,6 +431,43 @@ def fixed_record_bindings(tokens, path, records, project, fixed_record, approved
     return bindings
 
 
+def record_crc_span(tokens, keys, path, project, start, field, kind, table, descriptor):
+    """Recognize CRC16 of a verified record up to its trailing Word checksum."""
+    from .callback_project import Module
+    from .const_pointers import enum_declarations
+    from .scoped_aliases import declared_names
+    from .sbit_bindings import public_names
+
+    if (start < 3 or keys[start-3:start] != ['crc161','(','@']
+            or (start > 3 and keys[start-4] in ('.','^'))
+            or descriptor[0] != 'char_array' or next(iter(table)) != keys[field]
+            or list(table)[-2:] != ['crc16',''] or table['crc16'] != ('named','word')
+            or keys[field+1:field+11] != ['[',str(descriptor[2]),']',',','sizeof','(',kind,')','-','2']
+            or keys[field+11:field+12] != [')']):
+        return False
+
+    module = Module(tokens,path)
+    protected = {'crc161','sizeof',kind}
+    if module.name in protected or any(keys[i] in protected for i in declared_names(module) | enum_declarations(module)):
+        return False
+    providers = []
+    for dependency, _ in module.imports:
+        units = [unit for unit in project.modules if unit.is_unit and unit.name == dependency]
+        if len(units) != 1:
+            return False
+        unit, = units
+        providers.append((unit,public_names(unit)))
+    routines = [unit for unit,names in providers if 'crc161' in names]
+    if (len(routines) != 1 or routines[0].name != 'ucrc16'
+            or sum(kind in names for _,names in providers) != 1
+            or any('sizeof' in names for _,names in providers)):
+        return False
+    signature = 'function crc161 ( b : ^ byte ; size : word ) : word ;'.split()
+    unit, = routines
+    return sum(unit.public(i) and unit.keys[i:i+len(signature)] == signature
+               for i in range(len(unit.keys))) == 1
+
+
 def prepare_records(tokens,path,aliases,external_records=(),char_aliases=(),*,constant_names=(),project=None,approved_with=None,string_arrays=None,fixed_record=None):
     from .frontend import CompatibilityError,Token
     from .strings import declaration_names
@@ -439,7 +476,7 @@ def prepare_records(tokens,path,aliases,external_records=(),char_aliases=(),*,co
         measured={kind for kind,_ in string_arrays}
         external_records={kind:fields for kind,fields in dict(external_records).items() if kind not in measured}
     records=collect_records([tokens],aliases,external_records,char_aliases,string_arrays=string_arrays)
-    if not records: return tokens,[],set(),{},set()
+    if not records: return tokens,[],set(),{},set(),set()
     field_names={name for table in records.values() if table for name,kind in table.items() if kind[0] in ('string','char_array','string_array')}
     keys=[t.text.lower() for t in tokens]
     definitions=record_definitions(tokens,aliases,char_aliases,string_arrays=string_arrays)
@@ -478,7 +515,8 @@ def prepare_records(tokens,path,aliases,external_records=(),char_aliases=(),*,co
             name=keys[n]
             if name in bindings and bindings[name]!=kind: fail(n,'Record variable name has conflicting types across scopes')
             bindings[name]=kind
-    bindings.update(fixed_record_bindings(tokens,path,records,project,fixed_record,approved_with))
+    fixed_bindings = fixed_record_bindings(tokens,path,records,project,fixed_record,approved_with)
+    bindings.update(fixed_bindings)
     conflicting=bindings.keys() & other
     owners,record_owners=split_record_formals(tokens,keys,path,bindings,conflicting,fail) if conflicting else ((),{})
 
@@ -514,7 +552,7 @@ def prepare_records(tokens,path,aliases,external_records=(),char_aliases=(),*,co
         return kind
 
     array_scopes=None
-    merged,accesses=[],{}
+    merged,accesses,crc_addresses=[],{},set()
     i=0
     while i<len(tokens):
         root=keys[i]
@@ -587,7 +625,10 @@ def prepare_records(tokens,path,aliases,external_records=(),char_aliases=(),*,co
         if name in accesses and accesses[name]!=string_descriptor:
             fail(i,'A record string field name has conflicting types across scopes')
         accesses[name]=string_descriptor
+        if root in fixed_bindings and not pointer and all('[' not in part for part in path_names):
+            if record_crc_span(tokens,keys,path,project,i,j,kind,records[kind],string_descriptor):
+                crc_addresses.add(tokens[i].start)
         first,last=tokens[i],tokens[j]
         merged.append(Token('id',name,first.start,last.end,first.line,first.column))
         i=j+1
-    return merged,edits,ignored,accesses,field_names
+    return merged,edits,ignored,accesses,field_names,crc_addresses

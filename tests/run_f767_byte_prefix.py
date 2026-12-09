@@ -46,7 +46,7 @@ end;
 end.
 '''
 CONSUMER = '''unit PrefixConsumer;
-uses PrefixHelper, uCRC16;
+uses PrefixHelper;
 procedure MasterRealtimePult;
 type
 @WIRE_TYPES@
