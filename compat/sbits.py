@@ -100,7 +100,8 @@ def public_integer_literal(owner, name, *, field_selector=False, case_labels=())
 
 
 def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram_starts=(),direct_adxl_gpio=False,
-                shuttle_fixed_sbits=False, approved_with=None, goz_shuttle_track_stop=False, timer_starts=()):
+                shuttle_fixed_sbits=False, approved_with=None, goz_shuttle_track_stop=False, timer_starts=(),
+                g2t_ethernet_driver=False):
     from .frontend import CompatibilityError
     if target is None:return [],set(),False,False,False
     local_bindings=bind_local_sbits(tokens,path,target,project,approved_with=approved_with)
@@ -109,7 +110,8 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
         local_bindings = bind_direct(local_bindings, target)
     keys=[t.text.lower() for t in tokens];module=Module(tokens,path)
     imported = bind_imported_sbits(module, target, project, local_bindings,
-                                  shuttle_fixed_sbits=shuttle_fixed_sbits,approved_with=approved_with)
+                                  shuttle_fixed_sbits=shuttle_fixed_sbits,approved_with=approved_with,
+                                  g2t_ethernet_driver=g2t_ethernet_driver)
     bindings = {**local_bindings, **imported}
     removed={i for b in local_bindings.values() for i in range(b.declaration_start,b.declaration_end+1)}
     allowed={tokens[i].start for i in removed};covered=set(removed);edits=[]

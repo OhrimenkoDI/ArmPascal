@@ -275,7 +275,8 @@ def bind_local_sbits(tokens, path, target, project=None, *, import_gpio_aliases=
     return result
 
 
-def bind_imported_sbits(module, target, project, local_bindings, *, shuttle_fixed_sbits=False, approved_with=None):
+def bind_imported_sbits(module, target, project, local_bindings, *, shuttle_fixed_sbits=False,
+                        approved_with=None, g2t_ethernet_driver=False):
     from .frontend import CompatibilityError
 
     def fail(i, message):
@@ -317,6 +318,13 @@ def bind_imported_sbits(module, target, project, local_bindings, *, shuttle_fixe
             defining_units[name] = owner
     if not resolved:
         return resolved
+    verified_g2t = frozenset()
+    if g2t_ethernet_driver and target=='STM32F767ZI':
+        from .goz_g2t_ethernet_flags import verified_arp_stores
+
+        verified_g2t = verified_arp_stores(module,resolved,defining_units)
+        if not verified_g2t:
+            fail(min(uses[name] for name in resolved),'Expected the two verified fixed GOZ-G2T ARP status stores')
     scoped = any(key in ('class','object') for key in module.keys)
     if 'label' in module.keys:
         from .with_scopes import declared_named_labels
@@ -325,7 +333,7 @@ def bind_imported_sbits(module, target, project, local_bindings, *, shuttle_fixe
             'system','byte','word','dword','longword','integer','longint','ptruint','boolean',
             'apcrambits','apcreadrambit','apcwriterambit'}
         labels = declared_named_labels(module.tokens,module.keys)
-        scoped |= (not shuttle_fixed_sbits or target!='STM32F767ZI' or labels is None
+        scoped |= (not (shuttle_fixed_sbits or verified_g2t) or target!='STM32F767ZI' or labels is None
                    or bool(protected.intersection(labels)))
     if scoped:
         fail(min(uses[name] for name in resolved), 'Imported sbit in WITH/object/class/label scope requires a full scope checker')
@@ -338,7 +346,7 @@ def bind_imported_sbits(module, target, project, local_bindings, *, shuttle_fixe
                        if module.keys[i] in resolved),None)
         if inside is not None:
             fail(inside, 'Imported sbit in WITH/object/class/label scope requires a full scope checker')
-        approved = frozenset()
+        approved = verified_g2t
         if shuttle_fixed_sbits and target == 'STM32F767ZI':
             from .goz_shuttle_cycle_toggle import verified_cycle_toggle
             from .goz_shuttle_directions import verified_direction_sources

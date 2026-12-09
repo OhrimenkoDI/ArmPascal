@@ -217,7 +217,7 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     alias_starts = allowed_single(sig, path, project_string_storage)
     from .record_members import allowed_members
     member_starts = allowed_members(sig, path, project_string_storage)
-    from .eth_mmio_f767 import lower as lower_eth_mmio
+    from .eth_mmio_f767 import G2T_DRIVER, lower as lower_eth_mmio
     eth_edits, eth_starts = lower_eth_mmio(sig, ethernet_mmio_role, target)
     string_edits.extend(eth_edits)
     from .dwt_sfr_f767 import lower as lower_dwt_sfr
@@ -253,7 +253,8 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     gpio_edits, gpio_starts, needs_gpio, needs_ram_bits, needs_serial_bits = lower_sbits(
         sig, path, target, project_string_storage, member_starts, absolute_ram_starts=absolute_ram_starts,
         direct_adxl_gpio=direct_adxl_gpio, shuttle_fixed_sbits=shuttle_fixed_sbits, approved_with=approved_with,
-        goz_shuttle_track_stop=goz_shuttle_track_stop, timer_starts=timer_starts)
+        goz_shuttle_track_stop=goz_shuttle_track_stop, timer_starts=timer_starts,
+        g2t_ethernet_driver=ethernet_mmio_role==G2T_DRIVER)
     string_edits.extend(gpio_edits)
     from .dma_buffers import lower_dma_buffers
     buffer_edits, buffer_starts = lower_dma_buffers(sig, path, libraries)
@@ -351,7 +352,7 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     is_unit = sig[0].text.lower() == 'unit'
     pos = 3
     mode_directives = '{$mode objfpc}{$modeswitch nestedcomments-}{$H-}{$R-}{$Q-}{$J-}{$PACKRECORDS 4}'
-    if shuttle_fixed_sbits and target=='STM32F767ZI':
+    if (shuttle_fixed_sbits or ethernet_mmio_role==G2T_DRIVER) and target=='STM32F767ZI':
         from .with_scopes import declared_named_labels
 
         if declared_named_labels(sig,[token.text.lower() for token in sig]):

@@ -4,6 +4,8 @@ import hashlib
 
 FIX = 'goz-window-ether-mmio'
 SHUTTLE_FIX = 'goz-shuttle-ether-mmio'
+G2T_FIX = 'goz-g2t-ether-mmio'
+G2T_DRIVER = 'g2t-driver'
 TARGET = 'STM32F767ZI'
 BASE = 0x40028000
 SIZE = 0x1058
@@ -17,7 +19,9 @@ MODULES = {
 }
 SHUTTLE_MODULES = {**MODULES,
                    'drv_ethernet':'131af4982b50cb1d75fe7467e4b59c97e312eb0cf4a84e423068102c3b7584bb'}
-FIX_MODULES = {FIX:MODULES, SHUTTLE_FIX:SHUTTLE_MODULES}
+G2T_MODULES = {**MODULES,
+               'drv_ethernet':'1891759acbbed3728dfc75fea7090d45021fe0b1fd520486665d4fda3397de47'}
+FIX_MODULES = {FIX:MODULES, SHUTTLE_FIX:SHUTTLE_MODULES, G2T_FIX:G2T_MODULES}
 
 
 def fail(message):
@@ -107,13 +111,14 @@ def verify_project(inputs, source_texts, applied, target):
                 clause = definition.split()
                 if sum(keys[i:i+len(clause)] == clause for i,key in enumerate(keys) if key == clause[0]) != 1:
                     fail('requires the proven ETH address $40028000')
-    return {path:role for path,role in roles.items() if role != 'device'}
+    driver_role = G2T_DRIVER if selected['id']==G2T_FIX else 'driver'
+    return {path:driver_role if role=='driver' else role for path,role in roles.items() if role!='device'}
 
 
 def lower(tokens, role, target):
     if role is None:
         return [], set()
-    if role not in ('registers','driver') or target != TARGET:
+    if role not in ('registers','driver',G2T_DRIVER) or target != TARGET:
         fail(f'requires {TARGET} and an authorized Ethernet module')
     keys = [token.text.lower() for token in tokens]
     name = 'hal_ethernet' if role == 'registers' else 'drv_ethernet'
