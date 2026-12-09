@@ -57,9 +57,13 @@ class GPIOTests(unittest.TestCase):
         m4=render_gpio_unit('STM32F401RC');m7=render_gpio_unit('STM32F767ZI')
         self.assertIn('FPC_MCU_STM32F401RC',m4);self.assertIn('$42000000 +',m4)
         self.assertNotIn('$42000000',m7);self.assertIn('Prior := Read32(RegisterAddress)',m7)
-        for text in (m4,m7):
-            text.encode('ascii');self.assertNotIn('\n',text.replace('\r\n',''))
-            self.assertLess(text.index('then Halt(203)',text.index('procedure APCWriteGPIOBit',text.index('implementation'))),text.index('Write32(',text.index('implementation')))
+        for text, first_access in ((m4, 'PLongWord('), (m7, 'Read32(')):
+            text.encode('ascii')
+            self.assertNotIn('\n', text.replace('\r\n', ''))
+            implementation = text.index('implementation')
+            for routine in ('function APCReadGPIOBit', 'procedure APCWriteGPIOBit'):
+                body = text.index(routine, implementation)
+                self.assertLess(text.index('then Halt(203)', body), text.index(first_access, body))
 
 
 if __name__=='__main__':unittest.main()

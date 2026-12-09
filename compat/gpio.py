@@ -50,8 +50,15 @@ def render_gpio_unit(target):
     # Parenthesize comparisons independently: Pascal AND/OR bind before '='.
     readable='('+readable.replace(' or ',') or (')+')'
     writable='('+writable.replace(' or ',') or (')+')'
-    reader='Result := Read32($42000000 + (RegisterAddress - $40000000) * 32 + BitIndex * 4);' if profile.bit_band else 'Result := (Read32(RegisterAddress) shr BitIndex) and 1;'
-    writer='Write32($42000000 + (RegisterAddress - $40000000) * 32 + BitIndex * 4, Value);' if profile.bit_band else '''Prior := Read32(RegisterAddress);
+    if profile.bit_band:
+        # The checked GPIO registers lie in the first peripheral megabyte.
+        # The LongWord shift discards the peripheral base before alias formation.
+        alias = '$42000000 + (RegisterAddress shl 5) + (BitIndex shl 2)'
+        reader = f'Result := PLongWord({alias})^;'
+        writer = f'PLongWord({alias})^ := Value;'
+    else:
+        reader = 'Result := (Read32(RegisterAddress) shr BitIndex) and 1;'
+        writer = '''Prior := Read32(RegisterAddress);
   Mask := LongWord(1) shl BitIndex;
   Write32(RegisterAddress, (Prior and not Mask) or ((Value and 1) shl BitIndex));'''
     text=f'''unit APCGPIO;
