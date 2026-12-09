@@ -30,6 +30,13 @@ def render_ram_bits_unit(target, *, dtcm_layout=None, fpu=None):
     range_signature = ''
     range_implementation = ''
     if t.name == TARGET and dtcm_layout == 'aero15t':
+        masked_signature = 'function APCTwoMaskedWordsZero(FirstAddress, SecondAddress, Mask: LongWord): LongWord;\n'
+        range_signature += masked_signature
+        range_implementation += masked_signature+'''begin
+  Result := Ord(Read32(FirstAddress) = 0);
+  Result := Result and Ord((Read32(SecondAddress) and Mask) = 0);
+end;
+'''
         signed_signature = 'function APCInt32Outside(Address: LongWord; Lower, Upper: LongInt): LongWord;\n'
         range_signature += signed_signature
         range_implementation += signed_signature+'''begin

@@ -66,7 +66,9 @@ def fixtures():
     write_fixture(aliases,'\n'.join(['unit uPerf;',
                   'type TProbeTimer = record Tick: Word; end;',
                   'var', *bindings, 'ProbeTimer: Word;',
-                  'ProbeTimers: array[0..1] of TProbeTimer;', 'implementation','end.','']))
+                  'ProbeTimers: array[0..1] of TProbeTimer;',
+                  'ProbeGateA: sbit at OutProg.24;', 'ProbeGateB: sbit at OutProg.25;',
+                  'implementation','end.','']))
     units.append(aliases)
 
     expected,writes,statements = [],[],[]
@@ -135,9 +137,9 @@ def full_import_diagnostic():
             apc.build(PROJECT,UNITS,WORK/'full-import','release',include_dirs=(INCLUDES,),
                       fixes=('ether-address-copies',),dtcm_layout=PROFILE)
         except CompatibilityError as error:
-            assert (error.code,error.line,error.column)==('MP022',211,22),error
+            assert (error.code,error.line,error.column)==('MP022',294,23),error
             return str(error).replace(str(SNAPSHOT),'$SNAPSHOT')
-    raise AssertionError('Expected the next still-unsupported Aero15t imported DTCM bit')
+    raise AssertionError('Expected the next still-unsupported Aero15t bit expression')
 
 
 def guard_cases(entry,units):

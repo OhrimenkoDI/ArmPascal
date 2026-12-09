@@ -836,6 +836,39 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
             return None
         return Expr(f'System.Ord({value} {operation} 0)','bit',True)
 
+    def fixed_masked_dword_pair(first,last,connection):
+        if (not fixed_bit_record or connection is None or connection.ram_width!=32
+                or connection.address is None or last-first!=21 or scoped_reference(range(first,last))):
+            return None
+        root = keys[first+1]
+        left = (tokens[first+3].text,tokens[first+5].text)
+        right = (tokens[first+13].text,tokens[first+15].text)
+        mask = keys[first+17]
+        if keys[first:last] != [
+                '(',root,'.',left[0].lower(),'.',left[1].lower(),'=','0',')','and',
+                '(',root,'.',right[0].lower(),'.',right[1].lower(),'and',mask,'=','0',')']:
+            return None
+        if any(tokens[first+i].kind!='id' for i in (1,3,5,11,13,15)):
+            return None
+        if tokens[first+17].kind not in ('number','hex'):
+            return None
+        number = int(mask[1:],16) if mask.startswith('$') else int(mask,16 if mask.startswith('0x') else 10)
+        if not 0 <= number <= 0xFFFFFFFF:
+            return None
+        owner = predicate_record_owner(first+1,'dword')
+        owner_path,layout,_ = fixed_bit_record
+        if owner is None or owner.path!=owner_path:
+            return None
+        from .record_members import public_record_field
+
+        values = [public_record_field(owner,root,members,'dword',project,fixed_dtcm=True,dtcm_layout=layout)
+                  for members in (left,right)]
+        if any(value is None for value in values):
+            return None
+        a,b = values
+        return Expr(f'APCTwoMaskedWordsZero(System.LongWord(@{a}), System.LongWord(@{b}), ${number:X})',
+                    'bit',True)
+
     def aero_range_comparison(first,last,destination):
         if not fixed_bit_record or destination not in nested_assignments or first+8>=last:
             return None
@@ -972,6 +1005,7 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
                    or gpio_comparison(first,last,connection)
                    or fixed_ram_word_comparison(first,last,connection)
                    or fixed_record_word_comparison(first,last,connection)
+                   or fixed_masked_dword_pair(first,last,connection)
                    or parse(first,last,checked_predicate=checked))
             if checked and value.kind=='bool' and value.canonical:
                 value=Expr(f'System.Ord({value.code})','bit',True)
