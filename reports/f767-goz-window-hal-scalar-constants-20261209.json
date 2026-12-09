@@ -1,0 +1,164 @@
+{
+  "machine": {
+    "target": "STM32F767ZI",
+    "fix": "goz-window-hal-scalar-constants",
+    "hardwareTested": false,
+    "originalConstants": 2132,
+    "normalizedConstants": 539,
+    "typeWidthChecks": 539,
+    "sample": {
+      "periph_base": 1073741824,
+      "apb1periph_base": 1073741824,
+      "apb2periph_base": 1073807360,
+      "ahb1periph_base": 1073872896,
+      "eth_dma_base": 1073909760,
+      "dma2_stream7": 1073898680,
+      "gpiog": 1073879040,
+      "rcc": 1073887232,
+      "scb_dccisw_way_msk": 3221225472
+    },
+    "nativeBinSha256": "f3224aceb6b35079fdd35206080ca78a7e5d24bb2151b53a1acd6901afccb23b",
+    "nativeListingSha256": "6ba211a1efe2b9ef1b5932fb2119c3c5eee42baf2674f1ef094bbb07dad1a04e",
+    "valueSha256": "b3fab477e8b577bf5052d292fda3d7af7784840f291096833a02addc03b41fe4",
+    "profiles": {
+      "debug": {
+        "valuesAndWidths": 2671,
+        "binSha256": "65b7a789616034254d17ebb0692392ed4aba5b1c2e29b2ebf69e5d0df80d8c08",
+        "disasmSha256": "839cf7f5d04a179f0618163f0c56f47cf54b3628cb7191478e1a409460062f62"
+      },
+      "release": {
+        "valuesAndWidths": 2671,
+        "binSha256": "246b2df09febc1e86ced31994d2410dbabb988d76db720db8a3e23e7d24f765d",
+        "disasmSha256": "6f96451d60a1c77e92cdec7665374de14ce7b7d267340da70fcc8a520f761b97"
+      }
+    }
+  },
+  "fullRelease": {
+    "status": "stopped in FPC",
+    "diagnostics": [
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(2984,21) Error: Incompatible types: got \"Char\" expected \"Byte\"",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(2990,11) Error: function header \"MODIFY_REG\" doesn't match forward : var name changes ClearMsk => ClearMask",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(2992,23) Error: Identifier not found \"ClearMask\"",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3011,3) Error: Identifier not found \"RCC_APB2ENR\"",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3012,3) Error: Identifier not found \"NOP\"",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3017,3) Error: Identifier not found \"RCC_AHB1ENR\"",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3018,3) Error: Identifier not found \"NOP\"",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3023,3) Error: Identifier not found \"RCC_AHB1ENR\"",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3024,3) Error: Identifier not found \"NOP\"",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3029,3) Error: Identifier not found \"RCC_AHB1ENR\"",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3030,3) Error: Identifier not found \"NOP\"",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3035,3) Error: Identifier not found \"RCC_AHB1ENR\"",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3036,3) Error: Identifier not found \"NOP\"",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3041,3) Error: Identifier not found \"RCC_AHB1ENR\"",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3042,3) Error: Identifier not found \"NOP\"",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3047,3) Error: Identifier not found \"RCC_AHB1ENR\"",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3048,3) Error: Identifier not found \"NOP\"",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3053,3) Error: Identifier not found \"RCC_AHB1ENR\"",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3054,3) Error: Identifier not found \"NOP\"",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3059,3) Error: Identifier not found \"RCC_AHB1ENR\"",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3060,3) Error: Identifier not found \"NOP\"",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3065,3) Error: Identifier not found \"RCC_AHB1ENR\"",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3066,3) Error: Identifier not found \"NOP\"",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3071,3) Error: Identifier not found \"RCC_AHB1ENR\"",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3072,3) Error: Identifier not found \"NOP\"",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3111,16) Error: Identifier not found \"RCC_CFGR\"",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3127,16) Error: Identifier not found \"RCC_CFGR\"",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3239,30) Error: Incompatible types: got \"LongWord\" expected \"PLongWord\"",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3241,30) Error: Incompatible types: got \"LongWord\" expected \"PLongWord\"",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3256,12) Error: Identifier not found \"RCC_AHB1ENR\"",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3256,27) Error: Identifier not found \"RCC_AHB1ENR\"",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3257,12) Error: Identifier not found \"RCC_AHB1ENR\"",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3257,27) Error: Identifier not found \"RCC_AHB1ENR\"",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3265,12) Error: Identifier not found \"RCC_AHB2ENR\"",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3265,27) Error: Identifier not found \"RCC_AHB2ENR\"",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3266,12) Error: Identifier not found \"RCC_AHB2ENR\"",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3266,27) Error: Identifier not found \"RCC_AHB2ENR\"",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3273,12) Error: Identifier not found \"RCC_AHB3ENR\"",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3273,27) Error: Identifier not found \"RCC_AHB3ENR\"",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3274,12) Error: Identifier not found \"RCC_AHB3ENR\"",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3274,27) Error: Identifier not found \"RCC_AHB3ENR\"",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3282,12) Error: Identifier not found \"RCC_APB1ENR\"",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3282,27) Error: Identifier not found \"RCC_APB1ENR\"",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3283,12) Error: Identifier not found \"RCC_APB1ENR\"",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3283,27) Error: Identifier not found \"RCC_APB1ENR\"",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3291,12) Error: Identifier not found \"RCC_APB2ENR\"",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3291,27) Error: Identifier not found \"RCC_APB2ENR\"",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3292,12) Error: Identifier not found \"RCC_APB2ENR\"",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3292,27) Error: Identifier not found \"RCC_APB2ENR\"",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3346,21) Error: Incompatible types: got \"LongWord\" expected \"PLongWord\"",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3346,21) Fatal: There were 50 errors compiling module, stopping",
+      "Fatal: Compilation aborted"
+    ]
+  },
+  "f401BinaryRegression": [
+    {
+      "profile": "release",
+      "beforeFlashBytes": 27617,
+      "flashBytes": 18545,
+      "staticRamBytes": 6328,
+      "imageSha256": "f99b0a978ce8bc8d170fcf51254f806e08819eed0b860529f02c2b4d99099bae",
+      "traceSha256": "589b2d3a81e156365428478da991945d52c1f5fff80a1905ae0c1b462549d950",
+      "initEvents": 279,
+      "matchedTransitions": 196,
+      "pulseInputsPerTransition": 3,
+      "functions": {
+        "TIM3DMAINIT": 600,
+        "SETREGTIMER$LONGWORD": 412,
+        "SETPWMTIMER$WORD$WORD$WORD$WORD": 220
+      },
+      "clockCases": [
+        "success",
+        "already-active",
+        "pwr-gate",
+        "voltage-write",
+        "flash",
+        "prescalers",
+        "pll-write",
+        "hse",
+        "pll",
+        "voltage-ready",
+        "sysclk"
+      ],
+      "adxlFrames": 2
+    },
+    {
+      "profile": "debug",
+      "beforeFlashBytes": 39241,
+      "flashBytes": 27177,
+      "staticRamBytes": 6328,
+      "imageSha256": "ba2a0eaed87af6d15e69c381248b36e1bc6bffded9627208f3e7112faf7d3a57",
+      "traceSha256": "589b2d3a81e156365428478da991945d52c1f5fff80a1905ae0c1b462549d950",
+      "initEvents": 279,
+      "matchedTransitions": 196,
+      "pulseInputsPerTransition": 3,
+      "functions": {
+        "TIM3DMAINIT": 768,
+        "SETREGTIMER$LONGWORD": 576,
+        "SETPWMTIMER$WORD$WORD$WORD$WORD": 476
+      },
+      "clockCases": [
+        "success",
+        "already-active",
+        "pwr-gate",
+        "voltage-write",
+        "flash",
+        "prescalers",
+        "pll-write",
+        "hse",
+        "pll",
+        "voltage-ready",
+        "sysclk"
+      ],
+      "adxlFrames": 2
+    }
+  ],
+  "generalTestsPassed": 508,
+  "sourceSha256": {
+    "apc.py": "66402bec6dd7ac87b293afe94e73ca708f7a0ba5dcdb7319b1450c5e810ff49f",
+    "compat/fixes.py": "4151662a3087faf94c08fc750bfce7420710c6526c4c82cf348f641c4cc7787a",
+    "compat/frontend.py": "771855674f07c0a22420d4d1061948a179ec835a4d4db863b8ebf6bd5eb69ced",
+    "compat/goz_window_hal_scalar_constants.py": "df81d8cd29b8b36c584855a0eaa9bb6a40cb3e3a1aca62ebfc0d38861c30bd09",
+    "tests/run_f767_goz_window_hal_scalars.py": "b8c3d41f471a8b04f34f2559d36c5778e002ccf866d7039ca1d9f14c7a75c09f",
+    "tests/test_f767_goz_window_hal_scalars.py": "0e1721bad187092add40d96274547570b1669e57e97f426896f9cc0c35f3a3a5"
+  }
+}

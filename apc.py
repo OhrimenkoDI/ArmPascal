@@ -74,6 +74,8 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
     source_texts = [read_source(source)[0] for source in inputs]
     from compat.fixes import prepare_fixed_sources
     source_texts, fix_edits, applied_fixes = prepare_fixed_sources(inputs, source_texts, fixes)
+    from compat.goz_window_hal_scalar_constants import source_for_target as hal_scalar_source_for_target
+    hal_scalar_source = hal_scalar_source_for_target(applied_fixes,selected.name)
     from compat.preprocessor import normalize_flags, flags_from_pld, preprocess, public_info, source_location, remap_error
     from compat.includes import IncludeResolver
     from compat.device_flags import predefined_flags,KNOWN_PREDEFINED
@@ -158,6 +160,7 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
                                       goz_window_strtofloat=str(source)==strtofloat_source,
                                       goz_window_vector_real=str(source)==vector_real_source,
                                       goz_window_atan2=str(source)==angle_source,
+                                      goz_window_hal_scalars=str(source)==hal_scalar_source,
                                       goz_window_uart5_rx=str(source)==uart5_rx_source,
                                       dtcm_layout=dtcm_layout if str(source) == dtcm_owner else None,
                                       shuttle_fixed_sbits=dtcm_owner is not None)
