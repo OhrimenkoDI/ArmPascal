@@ -2,7 +2,7 @@
 import unittest
 
 from audit_goz_shuttle_arpr import FILES, module
-from compat.goz_shuttle_primitive_with import plan, track_verified_scopes, verify_project, verified_scopes
+from compat.goz_shuttle_primitive_with import plan, track_init_scope, track_verified_scopes, verify_project, verified_scopes
 from compat.project import read_source
 from compat.with_scopes import structured_with_end
 
@@ -21,11 +21,14 @@ class ShuttlePrimitiveWithTests(unittest.TestCase):
             self.assertEqual(len(scope.field_positions),11)
         track=sources[1]
         scopes=verify_project(sources,[staged],'STM32F767ZI')[track.path]
-        self.assertEqual([track.tokens[i].line for i in scopes],[176,222])
+        self.assertEqual([track.tokens[i].line for i in scopes],[176,222,777])
         for start,scope in scopes.items():
             self.assertEqual(structured_with_end(track.tokens,track.keys,start,scopes),scope.end)
-            self.assertIsNone(structured_with_end(track.tokens,track.keys,start))
-            self.assertEqual(len(scope.field_positions),2)
+            if track.tokens[start].line==777:
+                self.assertEqual(len(scope.field_positions),3)
+            else:
+                self.assertIsNone(structured_with_end(track.tokens,track.keys,start))
+                self.assertEqual(len(scope.field_positions),2)
         with self.assertRaisesRegex(ValueError,'FIX001'):
             verify_project(sources,[staged],'STM32F401RC')
         with self.assertRaisesRegex(ValueError,'FIX001'):
@@ -50,6 +53,13 @@ class ShuttlePrimitiveWithTests(unittest.TestCase):
                 track.keys[track.keys.index(old,start,scope.end)]=new
                 with self.assertRaisesRegex(ValueError,'FIX001'):
                     track_verified_scopes(track)
+
+    def test_rejects_rebinding_track_initialization(self):
+        track=module(FILES[1])
+        scope=track_init_scope(track)
+        track.keys[track.keys.index('pt_cosfi',scope.start,scope.end)]='pt_sinfi'
+        with self.assertRaisesRegex(ValueError,'FIX001'):
+            track_init_scope(track)
 
 
 if __name__=='__main__':

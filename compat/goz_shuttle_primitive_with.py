@@ -17,6 +17,9 @@ TRACK_HEADER = 'with arpr [ trst . primcount ] do begin'.split()
 TRACK_BODY = ('if trst . primcount = 0 then begin disttofinish := 0.0 ; end else begin '
               'disttofinish := arpr [ trst . primcount - 1 ] . disttofinish + '
               'arpr [ trst . primcount - 1 ] . len ; end ;').split()
+INIT_HEADER = 'with trst do begin'.split()
+INIT_BODY = ('primcount := 0 ; trst . pt_x := 0.0 ; trst . pt_y := 0.0 ; '
+             'pt_cosfi := 1.0 ; pt_sinfi := 0.0 ;').split()
 ARRAY = 'arpr : array [ 0 .. cprimitivemaxcount - 1 ] of tprimitive ;'.split()
 COORDINATES = ('fieldwintargetx','fieldwintargety','fieldwinx','fieldwiny')
 COORDINATE_ORDERS = (('x1','y1','x2','y2'),('x2','y2','x1','y1'))
@@ -31,9 +34,9 @@ def fail(message):
 
 def plan(inputs,texts):
     modules = pin_sources(inputs,texts,MODULES,fail)
-    return {'id':FIX,'version':2,'stage':'frontend','source':modules[SOURCE],'sha256':MODULES[SOURCE],
+    return {'id':FIX,'version':3,'stage':'frontend','source':modules[SOURCE],'sha256':MODULES[SOURCE],
             'modules':modules,
-            'behavior':'Preserve the verified arPr[0] coordinate writes and indexed track distance updates'}
+            'behavior':'Preserve the verified primitive writes, distance updates and track state initialization'}
 
 
 def verify_project(modules,applied,target):
@@ -69,7 +72,9 @@ def verify_project(modules,applied,target):
     if (len(states)!=1 or not track.public(states[0])
             or track.keys[states[0]:states[0]+4]!=['trst',':','ttrackstate',';']):
         fail('requires a single unshadowed public track state')
-    return {cycle.path:verified_scopes(cycle), track.path:track_verified_scopes(track)}
+    track_scopes=track_verified_scopes(track)
+    init=track_init_scope(track)
+    return {cycle.path:verified_scopes(cycle), track.path:{**track_scopes, init.start:init}}
 
 
 def verified_scopes(cycle):
@@ -105,3 +110,18 @@ def track_verified_scopes(track):
                          if track.keys[i:i+2]==['disttofinish',':='])
         scopes[start]=ApprovedWith(start,end,fields)
     return scopes
+
+
+def track_init_scope(track):
+    candidates=[i for i,key in enumerate(track.keys) if key=='with' and track.keys[i+1]=='trst']
+    if len(candidates)!=1:
+        fail('requires a single TrackInit WITH statement')
+    start,=candidates
+    body_start=start+len(INIT_HEADER)
+    end=body_start+len(INIT_BODY)
+    if (track.keys[start-6:start]!='procedure trackinit ( ) ; begin'.split()
+            or track.keys[start:end+2]!=INIT_HEADER+INIT_BODY+['end',';']):
+        fail('requires the verified TrackInit assignments and record ownership')
+    implicit={'primcount','pt_cosfi','pt_sinfi'}
+    fields=frozenset(track.tokens[i].start for i in range(body_start,end) if track.keys[i] in implicit)
+    return ApprovedWith(start,end,fields)

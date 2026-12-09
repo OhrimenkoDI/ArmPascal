@@ -51,7 +51,10 @@ def fixture():
         assert original.keys[scope.end+2:last] == 'inc ( trst . primcount ) ; end'.split()
         block = ' '.join(t.text for t in original.tokens[start:last-1])
         code.extend([f'procedure Probe{number};', 'begin', block, 'end;'])
-    code += ['begin', '  Probe1; Probe2;', '  while true do;', 'end.']
+    init = bridge.track_init_scope(original)
+    block = ' '.join(t.text for t in original.tokens[init.start:init.end+2])
+    code.extend(['procedure TrackInit();', 'begin', block, 'end;'])
+    code += ['begin', '  Probe1; Probe2; TrackInit;', '  while true do;', 'end.']
     path = WORK / 'inputs/ShuttleTrackProbe.mpas'
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_bytes('\n'.join(code).replace('\r\n', '\n').replace('\n', '\r\n').encode('cp1251'))
@@ -114,6 +117,31 @@ def check_case(image, symbols, number, index, values):
     return len(events), count_reads, tuple(place for place, _ in geometry)
 
 
+def check_init(image, symbols):
+    start = symbols[f'{PROGRAM}_$$_TRACKINIT']
+    track = symbols[f'U_${PROGRAM}_$$_TRST']
+    expected = struct.pack('<Iffff', 0, 0.0, 0.0, 1.0, 0.0)
+    expected_writes = [(offset, 4, struct.unpack_from('<I', expected, offset)[0])
+                       for offset in range(0, len(expected), 4)]
+    for seed in (0xA7, 0x5C):
+        cpu = build_machine(image, symbols)
+        cpu.reg_write(UC_ARM_REG_C1_C0_2, 0xF00000)
+        cpu.reg_write(UC_ARM_REG_FPEXC, 1 << 30)
+        before = bytes([seed])*STATE_SIZE
+        cpu.mem_write(track, before)
+        writes = []
+
+        def access(_core, _operation, address, width, value, _):
+            writes.append((address-track, width, value))
+
+        cpu.hook_add(UC_HOOK_MEM_WRITE, access, begin=track, end=track+STATE_SIZE-1)
+        cpu.emu_start(start | 1, EXIT, count=2000)
+        assert cpu.reg_read(UC_ARM_REG_PC) == EXIT
+        assert bytes(cpu.mem_read(track, STATE_SIZE)) == expected+before[len(expected):]
+        assert writes == expected_writes
+    return expected_writes
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--reuse', action='store_true')
@@ -129,7 +157,8 @@ def main():
             def fixture_scopes(modules, _, target):
                 assert target == bridge.TARGET
                 probe, = (m for m in modules if m.path == str(source))
-                return {probe.path: bridge.track_verified_scopes(probe)}
+                init = bridge.track_init_scope(probe)
+                return {probe.path: {**bridge.track_verified_scopes(probe), init.start: init}}
 
             with patch.object(existing, 'verify_project', fixture_scopes):
                 apc.build(source, [], out, profile, target=bridge.TARGET)
@@ -138,6 +167,7 @@ def main():
         image = binary.read_bytes()
         observations = {check_case(image, symbols, *case) for case in cases}
         print(profile, len(cases), sorted(observations), sha(binary))
+        print(profile, 'TrackInit', check_init(image, symbols))
 
 
 if __name__ == '__main__':
