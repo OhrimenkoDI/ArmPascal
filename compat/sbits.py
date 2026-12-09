@@ -439,9 +439,7 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
                         imported_predicates[cache_key]=Expr(operand,'i16')
         return imported_predicates[cache_key]
 
-    def predicate_record_field(first,last,kind,*,fixed_dtcm=True,array_index=None):
-        from .record_members import public_record_field
-
+    def predicate_record_owner(first,kind):
         name=keys[first]
         visible=[owner for owner,start,names in imports.values() if start<=first and name in names]
         if len(visible)!=1:
@@ -453,8 +451,29 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
                 or any(reserved.intersection(names) or (other is not owner and owner.name in names)
                        for other,start,names in imports.values() if start<=first)):
             return None
+        return owner
+
+    def predicate_record_field(first,last,kind,*,fixed_dtcm=True,array_index=None):
+        from .record_members import public_record_field
+
+        owner=predicate_record_owner(first,kind)
+        if owner is None:
+            return None
         members=tuple(tokens[index].text for index in range(first+2,last,2))
-        return public_record_field(owner,name,members,kind,project,fixed_dtcm=fixed_dtcm,array_index=array_index)
+        return public_record_field(owner,keys[first],members,kind,project,fixed_dtcm=fixed_dtcm,array_index=array_index)
+
+    def predicate_indexed_word(first,last):
+        if (first+6>last or keys[first+3:first+5]!=[']','.'] or tokens[first+5].kind!='id'
+                or not re.fullmatch(r'[0-9]{1,10}',keys[first+2])):
+            return None
+        owner=predicate_record_owner(first,'word')
+        if owner is None:
+            return None
+        layout=array_layout(owner,keys[first],keys[first+5])
+        index=int(keys[first+2])
+        if layout is None or not layout[1]<=index<=layout[2]:
+            return None
+        return f'{owner.tokens[1].text}.{layout[0]}[{index}].{tokens[first+5].text}'
 
     def boolean_cast_literal(first,last):
         if (first+4>last or keys[first:first+2]!=['boolean','('] or keys[first+3]!=')'
@@ -518,6 +537,12 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
                 constant=None if value.constant is None else value.constant & mask
                 return Expr('System.'+cast+'('+value.code+')',types[key],value.bits,constant)
             if tokens[i].kind=='id':
+                if checked_predicate and keys[cursor:cursor+1]==['[']:
+                    member=predicate_indexed_word(i,last)
+                    if member is None:
+                        fail(i,'Indexed sbit predicate requires a public ordinary Word field and a literal index in bounds')
+                    cursor=i+6
+                    return Expr(member,'u16')
                 if checked_predicate and keys[cursor:cursor+1]==['.']:
                     end=cursor
                     while end+1<last and keys[end]=='.' and tokens[end+1].kind=='id':

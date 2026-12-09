@@ -15,10 +15,10 @@ NAMED_SOURCE = ('program P; uses Drive; var Flags:DWord; begin '
                 'Channels[4].ControlWord.EnableBit:=not Flags.5; end.')
 
 
-def convert(source=SOURCE, owners=(OWNER,), target='STM32F767ZI'):
+def convert(source=SOURCE, owners=(OWNER,), target='STM32F767ZI', scope=None):
     paths = ['P.mpas'] + [f'owner{i}.mpas' for i in range(len(owners))]
     project = StringProject([source, *owners], paths)
-    return translate(source, paths[0], target=target, project_string_storage=project)[0]
+    return translate(source, paths[0], target=target, project_string_storage=project, approved_with=scope)[0]
 
 
 class IndexedWordBitTests(unittest.TestCase):
@@ -112,6 +112,30 @@ class NamedWordBitTests(unittest.TestCase):
         code = convert(source, (owner,))
         self.assertIn('Channels[1].StatusWord.ReadyBit', code)
         self.assertNotIn('APCReadRAMBit', code)
+
+
+class IndexedWordOperandTests(unittest.TestCase):
+    SOURCE = ('program P; uses Drive; var Flags:DWord; Online:sbit at Flags.3; '
+              'begin Online:=(Channels[1].StatusWord = 0); end.')
+
+    def test_literal_array_element_in_checked_predicate(self):
+        for index in (1, 2, 4):
+            code = convert(self.SOURCE.replace('[1]', f'[{index}]'), scope={})
+            self.assertIn(f'Drive.Channels[{index}].StatusWord = $0',code)
+
+    def test_rejects_dynamic_index_unproven_layout_and_unchecked_context(self):
+        for operand in ('Channels[0].StatusWord', 'Channels[5].StatusWord',
+                        'Channels[1+0].StatusWord', 'Channels[Flags].StatusWord',
+                        'Channels[1].Other', 'Drive.Channels[1].StatusWord'):
+            with self.subTest(operand=operand), self.assertRaisesRegex(CompatibilityError, 'MP022'):
+                convert(self.SOURCE.replace('Channels[1].StatusWord',operand),scope={})
+        for owner in (OWNER.replace('of TChannel;', 'of TChannel; absolute $2000F000;'),
+                      OWNER.replace('=record', '=packed record'),
+                      OWNER.replace('ControlWord,StatusWord:Word', 'ControlWord,StatusWord:DWord')):
+            with self.subTest(owner=owner), self.assertRaisesRegex(CompatibilityError, 'MP022'):
+                convert(self.SOURCE,owners=(owner,),scope={})
+        with self.assertRaisesRegex(CompatibilityError,'MP022'):
+            convert(self.SOURCE)
 
 
 if __name__ == '__main__':
