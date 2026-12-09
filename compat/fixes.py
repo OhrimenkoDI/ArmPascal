@@ -13,6 +13,7 @@ from .goz_shuttle_primitive_with import FIX as SHUTTLE_WITH_FIX, plan as plan_sh
 from .goz_window_commands import FIX as WINDOW_COMMAND_FIX, plan as plan_window_commands
 from .goz_window_io import FIX as WINDOW_COMPACT_IO_FIX, plan as plan_window_io
 from .goz_window_startup_fp import FIX as WINDOW_STARTUP_FP_FIX, plan as plan_window_startup_fp
+from .goz_window_tcp_control import FIX as WINDOW_TCP_CONTROL_FIX, plan as plan_window_tcp_control
 from .goz_window_usart_division import FIX as WINDOW_USART_DIV_FIX, plan as plan_window_usart_division
 
 CRC_SHA256 = '4d219c1d02822d1e5ffef06512ebca3191cfd521e621c1119c58a729cee558df'
@@ -58,7 +59,7 @@ FIX_NAMES = ('crc32-bounds','crc16-word-count','goz-systick-reload','goz-adxl-ha
              'goz-window-ether-mmio','goz-window-ether-constants','goz-window-ether-casts','goz-window-device-sfr','goz-window-modbus-counts',WINDOW_COMPACT_IO_FIX,'goz-window-hal-set','goz-window-dwt','goz-window-scb-cache-sfr',
              'goz-window-gpio-mmio','goz-window-hal-scalar-constants','goz-window-hal-rcc','goz-window-hal-word-pointers','goz-window-hal-dac-scb','goz-window-moveex','goz-window-delay-cycle','goz-window-sqrt-f4',
              'goz-window-compile-with','goz-window-strtofloat','goz-window-vector-real','goz-window-uart5-rx',
-             'goz-window-atan2','goz-window-position-char', SHUTTLE_LOADPG_FIX, SHUTTLE_WITH_FIX, WINDOW_USART_DIV_FIX, WINDOW_STARTUP_FP_FIX, WINDOW_COMMAND_FIX, 'servo-flash-addresses')
+             'goz-window-atan2','goz-window-position-char', SHUTTLE_LOADPG_FIX, SHUTTLE_WITH_FIX, WINDOW_USART_DIV_FIX, WINDOW_STARTUP_FP_FIX, WINDOW_COMMAND_FIX, WINDOW_TCP_CONTROL_FIX, 'servo-flash-addresses')
 
 
 def fixed_width_edit(source, start, end, lines=()):
@@ -638,6 +639,8 @@ def plan_fixes(inputs, source_texts, requested):
         plan_shuttle_loadpg(inputs, source_texts, edits, applied)
     if WINDOW_COMPACT_IO_FIX in requested:
         plan_window_io(inputs, source_texts, edits, applied)
+    if WINDOW_TCP_CONTROL_FIX in requested:
+        plan_window_tcp_control(inputs, source_texts, edits, applied)
     if WINDOW_COMMAND_FIX in requested:
         plan_window_commands(inputs, source_texts, edits, applied)
     if WINDOW_STARTUP_FP_FIX in requested:
