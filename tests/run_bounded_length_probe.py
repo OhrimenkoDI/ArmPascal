@@ -45,20 +45,21 @@ def scenarios():
 
 
 class Probe:
-    def __init__(self,out,target):
+    def __init__(self,out,target,*,name=NAME,error=ERROR):
         cpu = emulator.Uc(emulator.UC_ARCH_ARM,emulator.UC_MODE_THUMB|UC_MODE_MCLASS)
         model = {'cortex-m4':emulator.UC_CPU_ARM_CORTEX_M4,'cortex-m7':emulator.UC_CPU_ARM_CORTEX_M7}
         cpu.ctl_set_cpu_model(model[target.cpu])
         cpu.mem_map(target.flash_base,target.flash_bytes)
         cpu.mem_map(target.ram_base,target.ram_bytes)
         cpu.mem_map(BUFFER,PAGE)
-        image = (out/f'{NAME}.bin').read_bytes()
+        image = (out/f'{name}.bin').read_bytes()
         cpu.mem_write(target.flash_base,image)
         cpu.mem_protect(target.flash_base,target.flash_bytes,UC_PROT_READ|UC_PROT_EXEC)
         self.stack, = struct.unpack_from('<I',image)
         self.stop = target.flash_base+target.flash_bytes-2
-        self.symbols = {parts[2]:int(parts[0],16) for line in (out/f'{NAME}.symbols.txt').read_text().splitlines()
+        self.symbols = {parts[2]:int(parts[0],16) for line in (out/f'{name}.symbols.txt').read_text().splitlines()
                         if len(parts:=line.split())==3}
+        self.halt = self.symbols[error]
         self.cpu = cpu
 
     def trace(self,name,payload,offset):
@@ -80,7 +81,7 @@ class Probe:
         def execute(uc,pc,_size,_user):
             nonlocal steps,lowest,halted
             lowest = min(lowest,uc.reg_read(UC_ARM_REG_SP))
-            if pc==self.symbols[ERROR]:
+            if pc==self.halt:
                 halted = True
                 uc.emu_stop()
                 return
