@@ -13,9 +13,15 @@ function APCF767ReadUART2RxCount: LongWord;
 implementation
 
 const
+{$ifdef APCGoZShuttleUART2RxDMALayout}
+  BufferAddress = $2000EBC8;
+  BufferBytes = 252;
+  TransferBytes = 250;
+{$else}
   BufferAddress = $2000EC82;
   BufferBytes = 130;
   TransferBytes = 128;
+{$endif}
   ClockRegister = $40023830;
   ClockMask = (1 shl 21) or (1 shl 20); { DMA1 and DTCM RAM }
   Control = $40026088;

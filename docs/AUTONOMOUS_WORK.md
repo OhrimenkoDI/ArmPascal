@@ -6,11 +6,13 @@
 по Москве) и три параллельных направления: совместимость GOZ-Shuttle,
 размер GOZ-Window и ServoEEPROM USB CDC. На обеих платах разрешены прошивки
 в стендовых условиях. Для F401 пользователь ограничил ШИМ значением 1200.
-Подписанный GozStend 18 329 байт оставлен на F401 для пользовательской
-проверки COM8. На Nucleo F767ZI проверен Release GOZ-Window 34 229 байт.
-После обычного сброса восстановились ARP, пинг и UDP-эхо.
-[Статистика и проверка Nucleo](../reports/F767_GOZ_WINDOW_TCP_CONTROL_2026-12-09.md) ·
-[Подписанный GozStend](../reports/GOZ_F401_CODEX_GREETING_2026-12-09.md)
+На F401 проверена подписанная сборка GozStend 18 065 байт. COM8 отвечает,
+ADXL345 выдаёт отсчёты, TIM3_CCR равны нулю. Отдельно проверена ServoEEPROM
+25 137 байт с COM20. Затем на F401 возвращён GozStend. На Nucleo F767ZI
+проверен Release GOZ-Window 34 049 байт с ARP, ICMP и UDP после сброса.
+[Проверка Nucleo](../reports/F767_GOZ_WINDOW_INPUT_CRC_HARDWARE_2026-12-09.md) ·
+[Проверка GozStend](../reports/GOZ_F401_HX711_SIGN_HARDWARE_2026-12-09.md) ·
+[COM20 ServoEEPROM](../reports/SERVO_F401_USB_DECONFIGURATION_2026-12-09.md)
 
 ## Окно до 06:00 9 декабря по Хельсинки
 

@@ -45,11 +45,13 @@ def board_sources(target, *, fixed_dtcm_record=False, fixed_uart2_rx=False, fixe
   bne 6b
 """
     if fixed_uart2_rx:
-        from .uart2_rx_dma_f767 import TARGET, WINDOW_START, WINDOW_END
+        from .uart2_rx_dma_f767 import TARGET, buffer_layout
         if target.name != TARGET:
             raise ValueError('MP044: Fixed UART2 RX DMA requires STM32F767ZI')
-        dtcm_startup += f"""  ldr r1, ={WINDOW_START:#010x}
-  ldr r2, ={WINDOW_END:#010x}
+        uart2_start, uart2_bytes, _ = buffer_layout(dtcm_layout)
+        uart2_end = uart2_start + uart2_bytes
+        dtcm_startup += f"""  ldr r1, ={uart2_start:#010x}
+  ldr r2, ={uart2_end:#010x}
 7:
   strb r3, [r1], #1
   cmp r1, r2
@@ -59,6 +61,8 @@ def board_sources(target, *, fixed_dtcm_record=False, fixed_uart2_rx=False, fixe
         from .goz_window_uart5_rx import TARGET, WINDOW_START, WINDOW_END
         if target.name != TARGET:
             raise ValueError('MP045: Fixed UART5 RX DMA requires STM32F767ZI')
+        if fixed_uart2_rx and max(uart2_start, WINDOW_START) < min(uart2_end, WINDOW_END):
+            raise ValueError('MP045: Fixed UART2 and UART5 RX buffers overlap')
         dtcm_startup += f"""  ldr r1, ={WINDOW_START:#010x}
   ldr r2, ={WINDOW_END:#010x}
 8:
@@ -278,8 +282,9 @@ def build(cfg, profile, backend):
         if dtcm_layout is not None:
             result['dtcmLayout'] = dtcm_layout
     if fixed_uart2_rx:
-        from .uart2_rx_dma_f767 import WINDOW_START, BYTES, TRANSFERS
-        result['fixedUART2RxDMABuffer'] = {'address': WINDOW_START, 'bytes': BYTES, 'transferBytes': TRANSFERS}
+        from .uart2_rx_dma_f767 import buffer_layout
+        address, byte_size, transfers = buffer_layout(dtcm_layout)
+        result['fixedUART2RxDMABuffer'] = {'address': address, 'bytes': byte_size, 'transferBytes': transfers}
     if fixed_uart5_rx:
         from .goz_window_uart5_rx import WINDOW_START, BYTES, TRANSFERS
         result['fixedUART5RxDMABuffer'] = {'address': WINDOW_START, 'bytes': BYTES, 'transferBytes': TRANSFERS}

@@ -47,6 +47,23 @@ class F767UART2RxDMATests(unittest.TestCase):
             with self.subTest(source=source),self.assertRaisesRegex(CompatibilityError,'MP044'):
                 translate(source,target=TARGET,libraries=(LIBRARY,))
 
+    def test_shuttle_contract_and_overlapping_buffer_rejection(self):
+        from compat.armbuild import board_sources
+        from compat.targets import get_target
+
+        source = UNIT.replace('Buf=128;', 'Buf=250;')
+        code, metadata = translate(source,target=TARGET,libraries=(LIBRARY,),uart2_rx_dtcm_layout='goz-shuttle')
+        self.assertTrue(metadata['fixedUART2RxDMABuffer'])
+        self.assertIn('array[0..251] of System.Byte absolute $2000EBC8',code)
+        self.assertIn('APCF767ProgramUART2Rx(@UART2ResiveBuf[0], System.SizeOf(UART2ResiveBuf), 250)',code)
+        with self.assertRaisesRegex(CompatibilityError,'MP044.*130-byte'):
+            translate(source,target=TARGET,libraries=(LIBRARY,))
+        with self.assertRaisesRegex(CompatibilityError,'MP044.*252-byte'):
+            translate(UNIT,target=TARGET,libraries=(LIBRARY,),uart2_rx_dtcm_layout='goz-shuttle')
+        with self.assertRaisesRegex(ValueError,'MP045.*overlap'):
+            board_sources(get_target(TARGET),fixed_dtcm_record=True,fixed_uart2_rx=True,
+                          fixed_uart5_rx=True,dtcm_layout='goz-shuttle')
+
     def test_requires_explicit_f767_library(self):
         with self.assertRaisesRegex(CompatibilityError,'MP016'):
             translate(UNIT,target=TARGET)

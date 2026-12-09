@@ -189,7 +189,8 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
                                       goz_window_device_sfr=goz_sfr_roles.get(str(source)),
                                       goz_window_uart5_rx=str(source)==uart5_rx_source,
                                       dtcm_layout=dtcm_layout if str(source) == dtcm_owner else None,
-                                      shuttle_fixed_sbits=dtcm_owner is not None)
+                                      shuttle_fixed_sbits=dtcm_owner is not None,
+                                      uart2_rx_dtcm_layout=dtcm_layout)
         except CompatibilityError as exc:
             raise_source_error(exc)
         mapping['preprocessor']=prepared[index][1]
@@ -229,7 +230,10 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
         from compat.goz_window_device_sfr import UNIT as GOZ_SFR_UNIT, render as render_goz_sfr
         (generated/(GOZ_SFR_UNIT+'.pas')).write_bytes(render_goz_sfr())
     for lib in library_plan:
-        (generated/(lib.unit+'.pas')).write_bytes(lib.source.read_bytes())
+        content = lib.source.read_bytes()
+        if lib.id == 'uart2-rx-dma-f767' and dtcm_layout == 'goz-shuttle':
+            content = b'{$define APCGoZShuttleUART2RxDMALayout}\r\n' + content
+        (generated/(lib.unit+'.pas')).write_bytes(content)
     from compat.rtl import ensure_compact_rtl
     rtl = ensure_compact_rtl(module, selected.arch, fpu) if rtl_profile == 'compact' else ROOT/'fpc-arm/source/rtl/units/arm-embedded'
     from compat.goz_window_startup_fp import FIX as goz_startup_fp_fix, LIBRARY as goz_startup_fp_library, verify_build as verify_goz_startup_fp

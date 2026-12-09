@@ -1,4 +1,4 @@
-"""Bind the GOZ-Window circular USART2 receive buffer to its fixed DTCM range."""
+"""Bind verified circular USART2 receive buffers to fixed F767 DTCM ranges."""
 
 from .callback_project import Module
 from .capacities import CapacityConstants
@@ -10,6 +10,7 @@ LIBRARY = 'uart2-rx-dma-f767'
 TARGET = 'STM32F767ZI'
 WINDOW_START, WINDOW_END = 0x2000EC82, 0x2000ED04
 BYTES, TRANSFERS = WINDOW_END-WINDOW_START, 128
+SHUTTLE_WINDOW_START, SHUTTLE_BYTES, SHUTTLE_TRANSFERS = 0x2000EBC8, 252, 250
 ADDRESS, REMAINING = 'dma1_s5m0ar', 'dma1_s5ndtr'
 HELPERS = {'apcf767programuart2rx','apcf767startuart2rx','apcf767readuart2rxcount'}
 OWNED = {ADDRESS,REMAINING} | HELPERS
@@ -17,7 +18,15 @@ BUFFER = 'uart2resivebuf'
 END = {';','end','else'}
 
 
-def lower_uart2_rx_dma(tokens, path, libraries):
+def buffer_layout(dtcm_layout):
+    if dtcm_layout is None:
+        return WINDOW_START, BYTES, TRANSFERS
+    if dtcm_layout == 'goz-shuttle':
+        return SHUTTLE_WINDOW_START, SHUTTLE_BYTES, SHUTTLE_TRANSFERS
+    raise ValueError(f'MP044: No UART2 RX configuration for {dtcm_layout}')
+
+
+def lower_uart2_rx_dma(tokens, path, libraries, *, dtcm_layout=None):
     if LIBRARY not in libraries:
         return [],set(),False
 
@@ -58,17 +67,18 @@ def lower_uart2_rx_dma(tokens, path, libraries):
     descriptor = char_arrays(tokens).get(declaration+2)
     if not descriptor or keys[declaration+1]!=':':
         fail(start+3,'UART2 RX requires a direct Char array type')
+    address, byte_size, transfers = buffer_layout(dtcm_layout)
     capacity, type_end, lower = descriptor
-    if capacity!=BYTES-1 or lower!=0 or keys[type_end+1:type_end+2]!=[';']:
-        fail(start+3,'UART2 RX requires a zero-based 130-byte Char buffer')
+    if capacity!=byte_size-1 or lower!=0 or keys[type_end+1:type_end+2]!=[';']:
+        fail(start+3,f'UART2 RX requires a zero-based {byte_size}-byte Char buffer')
 
     constants = CapacityConstants(tokens)
     try:
         count = constants.expression(start+10,start+11)
     except ValueError as exc:
         fail(start+10,f'Expected a statically resolved UART2 RX transfer count: {exc}')
-    if count!=TRANSFERS or keys[start+11:start+12]!=[';']:
-        fail(start+10,'UART2 RX requires exactly 128 byte transfers')
+    if count!=transfers or keys[start+11:start+12]!=[';']:
+        fail(start+10,f'UART2 RX requires exactly {transfers} byte transfers')
 
     tail = ['uart2strbuf',':=','0',';','uart2endbuf',':=','0',';','dma1_s5cr','.','en',':=','1']
     arm = start+12
@@ -83,7 +93,7 @@ def lower_uart2_rx_dma(tokens, path, libraries):
 
     buffer = tokens[start+3].text
     args = f'@{buffer}[0], System.SizeOf({buffer}), {count}'
-    edits = [(tokens[type_end].end,tokens[type_end].end,f' absolute ${WINDOW_START:08X}'),
+    edits = [(tokens[type_end].end,tokens[type_end].end,f' absolute ${address:08X}'),
              (tokens[start].start,tokens[start+6].end,f'APCF767ProgramUART2Rx({args})'),
              (tokens[arm+8].start,tokens[arm+12].end,f'APCF767StartUART2Rx({args})')]
     edits.extend((tokens[i].start,tokens[i].end,'') for i in range(start+8,start+12))
