@@ -91,7 +91,40 @@ def ordinary_ram_symbol(module, declarations, name, alias_start):
     return module.tokens[index].text
 
 
-def bind_local_sbits(tokens, path, target, project=None):
+F767_IMPORTED_GPIO_OUTPUTS = frozenset({('GPIOD_ODR',15), ('GPIOB_ODR',9), ('GPIOA_ODR',15)})
+
+
+def imported_gpio_alias(module, declarations, name, position, target, project, cache):
+    from .const_pointers import enum_declarations
+
+    if target!='STM32F767ZI' or project is None:
+        return None
+    if any(module.keys[i]==name for i in declarations | enum_declarations(module)):
+        return None
+    matches = {}
+    for dependency, start in module.imports:
+        if start>=position:
+            continue
+        owners = [owner for owner in project.modules if owner.is_unit and owner.name==dependency]
+        if len(owners)!=1:
+            return None
+        owner, = owners
+        if name in public_names(owner):
+            matches[dependency] = owner
+    if len(matches)!=1:
+        return None
+    owner, = matches.values()
+    if owner.name not in cache:
+        cache[owner.name] = bind_local_sbits(owner.tokens,owner.path,target,project,import_gpio_aliases=False)
+    binding = cache[owner.name].get(name)
+    if (binding is None or not binding.public or binding.ram_width or binding.serial
+            or (binding.register,binding.bit) not in F767_IMPORTED_GPIO_OUTPUTS
+            or owner.keys[binding.declaration_start+5:binding.declaration_start+6]!=['.']):
+        return None
+    return binding
+
+
+def bind_local_sbits(tokens, path, target, project=None, *, import_gpio_aliases=True):
     """Return checked local declarations; never infer aliases from flat names.
 
     Unit interface prototypes may precede declarations. Implementation/program
@@ -119,6 +152,7 @@ def bind_local_sbits(tokens, path, target, project=None):
     scalar_ram, _, _, _ = bind_absolute_ram(tokens, path, target)
     declarations=declared_names(module)
     result={}
+    imported_sources={}
     serial_present=any(i+2<len(keys) and keys[i+2].upper() in SERIAL_REGISTERS for i in candidates)
     register_names={n.lower() for n in profile.registers}
     if serial_present:register_names.update(n.lower() for n in SERIAL_REGISTERS)
@@ -148,8 +182,10 @@ def bind_local_sbits(tokens, path, target, project=None):
         if name in result:fail(start,'Duplicate sbit alias')
         if chained:
             original = result.get(keys[i+2])
+            if original is None and import_gpio_aliases:
+                original = imported_gpio_alias(module,declarations,keys[i+2],start,profile.target,project,imported_sources)
             if original is None:
-                fail(i+2,'Expected a previously declared sbit alias in the same module')
+                fail(i+2,'Expected a previously declared sbit alias in the same module or a verified F767 GPIO output import')
             result[name] = replace(original, name=name, declaration_start=start, declaration_end=end,
                                    public=module.public(start))
             continue
