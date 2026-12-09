@@ -150,7 +150,7 @@ def findings(tokens, allowed_literals=(), allowed_identifiers=(), allowed_member
     return result
 
 
-def translate(source, path='<source>', *, project_routines=(), project_strings=(), project_string_types=(), project_records=(), project_char_types=(), project_callbacks=None, project_string_storage=None, project_interrupts=None, extra_edits=(), target=None, libraries=(), ethernet_mmio_role=None, legacy_dwt_sfr=False, legacy_scb_cache_sfr=False, gpio_mmio_role=None, legacy_delay_cycle=False, legacy_sqrt_f4=None, approved_with=None, direct_adxl_gpio=False, goz_window_strtofloat=False, goz_window_vector_real=False, dtcm_layout=None, shuttle_fixed_sbits=False):
+def translate(source, path='<source>', *, project_routines=(), project_strings=(), project_string_types=(), project_records=(), project_char_types=(), project_callbacks=None, project_string_storage=None, project_interrupts=None, extra_edits=(), target=None, libraries=(), ethernet_mmio_role=None, legacy_dwt_sfr=False, legacy_scb_cache_sfr=False, gpio_mmio_role=None, legacy_delay_cycle=False, legacy_sqrt_f4=None, approved_with=None, direct_adxl_gpio=False, goz_window_strtofloat=False, goz_window_vector_real=False, goz_window_uart5_rx=False, dtcm_layout=None, shuttle_fixed_sbits=False):
     tokens = tokenize(source, path)
     sig = [t for t in tokens if t.kind not in ('space', 'comment')]
     from .goz_window_strtofloat import UNIT as GOZ_REAL_UNIT, verify_call as verify_strtofloat
@@ -175,6 +175,10 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     const_edits,const_literals,const_names,char_constants=lower_record_constants(sig,path,project_string_storage)
     from .uart2_rx_dma_f767 import lower_uart2_rx_dma
     rx_dma_edits,rx_address_starts,dtcm_uart2_rx=lower_uart2_rx_dma(sig,path,libraries)
+    from .goz_window_uart5_rx import lower as lower_uart5_rx
+    uart5_edits, uart5_addresses, dtcm_uart5_rx = lower_uart5_rx(sig,path,goz_window_uart5_rx,target)
+    rx_dma_edits.extend(uart5_edits)
+    rx_address_starts.update(uart5_addresses)
     from .byte_string_pointer_aliases import lower_byte_string_pointer_aliases
     pointer_alias_edits,checked_pointer_types=lower_byte_string_pointer_aliases(sig,path,project_string_storage)
     string_edits, literal_starts, fixed_types = lower_strings(sig, path, project_routines, project_strings, project_string_types, project_records, project_char_types,project_string_storage,record_constants=const_names,checked_char_addresses=rx_address_starts,checked_string_pointer_types=checked_pointer_types,approved_with=approved_with,goz_window_strtofloat=goz_window_strtofloat)
@@ -369,7 +373,7 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     return generated, {'source': str(path), 'unit': sig[1].text, 'kind': sig[0].text.lower(),
                        'spans': spans, 'original': source, 'generated': generated, 'requiresGPIO': needs_gpio, 'requiresRAMBits': needs_ram_bits, 'requiresSerialBits': needs_serial_bits,
                        'requiresDeviceMemory': needs_device_memory, 'interrupts': irq_bindings, 'fixedDTCMRecord': dtcm_record,
-                       'fixedUART2RxDMABuffer': dtcm_uart2_rx}
+                       'fixedUART2RxDMABuffer': dtcm_uart2_rx, 'fixedUART5RxDMABuffer': dtcm_uart5_rx}
 
 
 def original_location(mapping, line, column):

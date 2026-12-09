@@ -1,0 +1,101 @@
+"""Preserve the verified GOZ-Window UART5 RX DMA buffer and setup order."""
+
+import hashlib
+
+from .callback_project import Module
+from .capacities import CapacityConstants
+from .chararrays import char_arrays
+from .ram_scopes import ScalarScopes
+
+
+FIX = 'goz-window-uart5-rx'
+TARGET = 'STM32F767ZI'
+SOURCE_SHA = 'b3e3ab708e88b944e08cbc0a3d4b4a53b9ca0ffeafcebdb3b34478e6a154eede'
+WINDOW_START = 0x2000EB94
+BYTES, TRANSFERS = 130, 128
+WINDOW_END = WINDOW_START + BYTES
+BUFFER = 'uart5resivebuf'
+SETUP = (
+    'dma1_s0cr . circ := 1 ; dma1_s0m0ar := @ uart5resivebuf [ 0 ] ; '
+    'dma1_s0ndtr := uart5lengthresivebuf ; uart5strbuf := 0 ; uart5endbuf := 0 ; '
+    'dma1_s0cr . en := 1 ;'
+).split()
+
+
+def plan(inputs,texts):
+    owners = []
+    for path,text in zip(inputs,texts):
+        raw = path.read_bytes()
+        if hashlib.sha256(raw).hexdigest()==SOURCE_SHA:
+            if raw.decode('cp1251')!=text:
+                raise ValueError(f'FIX001: {FIX} input changed during verification')
+            owners.append(str(path))
+    if len(owners)!=1:
+        raise ValueError(f'FIX001: {FIX} requires the original uUART5DMA SHA-256 {SOURCE_SHA}')
+    return {'id':FIX,'version':1,'stage':'frontend','source':owners[0],'sha256':SOURCE_SHA,
+            'behavior':'Retain the archived UART5 RX DTCM buffer and ordered DMA1 Stream 0 setup'}
+
+
+def source_for_target(applied,target):
+    source = next((row['source'] for row in applied if row['id']==FIX),None)
+    if source is not None and target!=TARGET:
+        raise ValueError(f'FIX001: {FIX} requires {TARGET}')
+    return source
+
+
+def lower(tokens,path,enabled,target):
+    if not enabled:
+        return [],set(),False
+    from .frontend import CompatibilityError
+
+    module = Module(tokens,path)
+    keys = module.keys
+    starts = [i for i,key in enumerate(keys) if key=='dma1_s0m0ar']
+
+    def fail(i,reason):
+        raise CompatibilityError(path,tokens[i],'MP045',reason)
+
+    if target!=TARGET:
+        fail(0,'The fixed UART5 RX binding requires STM32F767ZI')
+    if module.name!='uuart5dma' or len(starts)!=1:
+        fail(0,'The fixed UART5 RX binding requires uUART5DMA and one Stream 0 M0AR assignment')
+    start = starts[0]-6
+    end = start+len(SETUP)
+    if start<0 or keys[start:end]!=SETUP:
+        fail(starts[0],'The circular configuration, address, count, byte indices and enable must remain in their verified order')
+    scopes = ScalarScopes(module,{'byte':'byte'},fail)
+    routine = scopes.owners[start]
+    body = scopes.bodies.get(routine)
+    if not body or keys[routine]!='uart5dmainit' or not body[0]<start<end<=body[1]:
+        fail(start,'UART5 RX Stream 0 setup must be in UART5DMAinit')
+    storage = scopes.names.get(BUFFER,())
+    if len(storage)!=1 or storage[0].storage!='module' or storage[0].declaration>=start:
+        fail(start,'UART5 RX requires one directly declared module buffer')
+    declaration = storage[0].declaration
+    layout = char_arrays(tokens).get(declaration+2)
+    if layout is None:
+        fail(start,'UART5 RX requires a direct Char array')
+    capacity, type_end, lower_bound = layout
+    if capacity!=BYTES-1 or lower_bound!=0 or keys[type_end+1:type_end+2]!=[';']:
+        fail(start,'UART5 RX requires 130 bytes of zero-based Char storage')
+    for index in ('uart5strbuf','uart5endbuf'):
+        bindings = scopes.names.get(index,())
+        if len(bindings)!=1 or bindings[0].storage!='module' or bindings[0].kind!='byte':
+            fail(start,'UART5 RX indices must be ordinary module bytes')
+    try:
+        count = CapacityConstants(tokens).expression(start+16,start+17)
+    except ValueError as exc:
+        fail(start+16,f'UART5 RX count must be statically known: {exc}')
+    if count!=TRANSFERS:
+        fail(start+16,'UART5 RX requires 128 transfers')
+    buffer = tokens[declaration].text
+    control = 'System.PLongWord($40026010)^'
+    edits = [
+        (tokens[type_end].end,tokens[type_end].end,f' absolute ${WINDOW_START:08X}'),
+        (tokens[start].start,tokens[start+4].end,f'{control} := {control} or $100'),
+        (tokens[start+6].start,tokens[start+12].end,
+         f'System.PLongWord($4002601C)^ := System.PtrUInt(@{buffer}[0])'),
+        (tokens[start+14].start,tokens[start+16].end,f'System.PLongWord($40026014)^ := {count}'),
+        (tokens[end-6].start,tokens[end-2].end,f'{control} := {control} or 1'),
+    ]
+    return edits,{tokens[start+9].start},True

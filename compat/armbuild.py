@@ -9,7 +9,7 @@ import struct
 from .targets import get_target
 
 
-def board_sources(target, *, fixed_dtcm_record=False, fixed_uart2_rx=False, dtcm_layout=None):
+def board_sources(target, *, fixed_dtcm_record=False, fixed_uart2_rx=False, fixed_uart5_rx=False, dtcm_layout=None):
     if dtcm_layout is not None and not fixed_dtcm_record:
         raise ValueError('DTCM001: A fixed DTCM layout requires a verified record')
     dtcm_startup = ''
@@ -35,6 +35,17 @@ def board_sources(target, *, fixed_dtcm_record=False, fixed_uart2_rx=False, dtcm
   strb r3, [r1], #1
   cmp r1, r2
   bne 7b
+"""
+    if fixed_uart5_rx:
+        from .goz_window_uart5_rx import TARGET, WINDOW_START, WINDOW_END
+        if target.name != TARGET:
+            raise ValueError('MP045: Fixed UART5 RX DMA requires STM32F767ZI')
+        dtcm_startup += f"""  ldr r1, ={WINDOW_START:#010x}
+  ldr r2, ={WINDOW_END:#010x}
+8:
+  strb r3, [r1], #1
+  cmp r1, r2
+  bne 8b
 """
     fpu_start = ''
     if target.fpu != 'SOFT':
@@ -184,9 +195,11 @@ def build(cfg, profile, backend):
     board = out/'core-board'; board.mkdir(exist_ok=True)
     fixed_dtcm_record = cfg.get('fixedDTCMRecord', False)
     fixed_uart2_rx = cfg.get('fixedUART2RxDMABuffer',False)
+    fixed_uart5_rx = cfg.get('fixedUART5RxDMABuffer',False)
     dtcm_layout = cfg.get('dtcmLayout')
     assembly, unit = board_sources(target, fixed_dtcm_record=fixed_dtcm_record,
-                                   fixed_uart2_rx=fixed_uart2_rx, dtcm_layout=dtcm_layout)
+                                   fixed_uart2_rx=fixed_uart2_rx, fixed_uart5_rx=fixed_uart5_rx,
+                                   dtcm_layout=dtcm_layout)
     bindings=cfg.get('interruptBindings',[])
     if bindings:
         from .interrupts import render_startup
@@ -241,6 +254,9 @@ def build(cfg, profile, backend):
     if fixed_uart2_rx:
         from .uart2_rx_dma_f767 import WINDOW_START, BYTES, TRANSFERS
         result['fixedUART2RxDMABuffer'] = {'address': WINDOW_START, 'bytes': BYTES, 'transferBytes': TRANSFERS}
+    if fixed_uart5_rx:
+        from .goz_window_uart5_rx import WINDOW_START, BYTES, TRANSFERS
+        result['fixedUART5RxDMABuffer'] = {'address': WINDOW_START, 'bytes': BYTES, 'transferBytes': TRANSFERS}
     marker.write_text(json.dumps(result,indent=2)+'\n')
     print(f"BUILD OK: {name}; {target.name}; Flash {len(data)}/{target.flash_bytes}; RAM {result['staticRamBytes']}/{target.ram_bytes}; {profile}")
     return result

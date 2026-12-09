@@ -135,6 +135,8 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
     dtcm_owner = verify_shuttle_dtcm(dtcm_layout, selected.name, string_storage.modules)
     from compat.goz_window_vector_real import source_for_target as vector_real_source_for_target
     vector_real_source = vector_real_source_for_target(applied_fixes,selected.name,fpu)
+    from compat.goz_window_uart5_rx import source_for_target as uart5_rx_source_for_target
+    uart5_rx_source = uart5_rx_source_for_target(applied_fixes,selected.name)
     for index, (source, text) in enumerate(zip(inputs, source_texts)):
         try:
             code, mapping = translate(text, str(source), project_routines=routines, project_strings=strings,
@@ -153,6 +155,7 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
                                       approved_with=indexed_with.get(str(source)),
                                       goz_window_strtofloat=str(source)==strtofloat_source,
                                       goz_window_vector_real=str(source)==vector_real_source,
+                                      goz_window_uart5_rx=str(source)==uart5_rx_source,
                                       dtcm_layout=dtcm_layout if str(source) == dtcm_owner else None,
                                       shuttle_fixed_sbits=dtcm_owner is not None)
         except CompatibilityError as exc:
@@ -200,7 +203,9 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
            'unitPaths': [generated, ROOT/'compat/runtime'], 'target':selected.name, 'fpu':fpu,
            'interruptBindings':interrupt_plan.report(), 'deferStatistics':True,
            'fixedDTCMRecord': any(mapping['fixedDTCMRecord'] for mapping in maps.values()),
-           'fixedUART2RxDMABuffer': bool(fixed_uart2_rx), 'dtcmLayout': dtcm_layout}
+           'fixedUART2RxDMABuffer': bool(fixed_uart2_rx),
+           'fixedUART5RxDMABuffer': any(mapping['fixedUART5RxDMABuffer'] for mapping in maps.values()),
+           'dtcmLayout': dtcm_layout}
     def remap(message):
         def replace(match):
             key = Path(match[1]).stem.lower()
