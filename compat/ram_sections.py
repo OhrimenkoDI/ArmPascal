@@ -1,9 +1,9 @@
-"""Linker-owned uninitialized buffers in STM32H743VI D2 and D3 SRAM."""
+"""Linker-owned uninitialized storage outside the default SRAM bank."""
 
-TARGET = 'STM32H743VI'
 REGIONS = {
-    'd2': (0x30000000, 0x48000),
-    'd3': (0x38000000, 0x10000),
+    'd2': ('STM32H743VI', 0x30000000, 0x48000),
+    'd3': ('STM32H743VI', 0x38000000, 0x10000),
+    'dtcm': ('STM32F767ZI', 0x20000000, 0x20000),
 }
 SECTIONS = {f'.apc.sram_{region}': region for region in REGIONS}
 D2_CLOCK_REGISTER = 0x580244DC
@@ -11,8 +11,11 @@ D2_CLOCK_ENABLE = 0xE0000000
 
 
 def section_literals(tokens, path, target):
+    from .callback_project import Module
     from .frontend import CompatibilityError
+    from .ram_scopes import ScalarScopes
 
+    scopes = None
     keys = [token.text.casefold() for token in tokens]
     approved = {}
     for i, key in enumerate(keys[:-1]):
@@ -21,8 +24,10 @@ def section_literals(tokens, path, target):
         region = SECTIONS.get(tokens[i+1].text[1:-1])
         if region is None:
             continue
-        if target != TARGET:
-            raise CompatibilityError(path, tokens[i], 'RAM001', 'D2/D3 SRAM sections require STM32H743VI')
+        required_target = REGIONS[region][0]
+        if target != required_target:
+            raise CompatibilityError(path, tokens[i], 'RAM001',
+                                     f'{region.upper()} storage requires {required_target}')
         start = i - 2
         while start >= 0 and keys[start] not in (';', 'var', 'threadvar', 'const'):
             start -= 1
@@ -31,16 +36,39 @@ def section_literals(tokens, path, target):
                 '=' in declaration or 'absolute' in declaration or
                 keys[start] in ('const', 'threadvar')):
             raise CompatibilityError(path, tokens[i], 'RAM001',
-                                     'D2/D3 SRAM sections require an uninitialized global VAR declaration')
+                                     'Named RAM sections require an uninitialized global VAR declaration')
+        if scopes is None:
+            def fail(index, reason):
+                raise CompatibilityError(path, tokens[index], 'RAM001', reason)
+            scopes = ScalarScopes(Module(tokens, path), {}, fail)
+        colon = start + 1 + declaration.index(':')
+        variable = colon - 1
+        if not any(binding.declaration == variable and binding.storage == 'module'
+                   for binding in scopes.names.get(keys[variable], ())):
+            raise CompatibilityError(path, tokens[i], 'RAM001',
+                                     'Named RAM sections require an uninitialized global VAR declaration')
         approved[tokens[i+1].start] = region
     return approved
 
 
-def linker_script(regions):
+def memory_window(region, target, occupied_dtcm=()):
+    required_target, origin, capacity = REGIONS[region]
+    if target != required_target:
+        raise ValueError(f'RAM001: {region.upper()} storage requires {required_target}')
+    if region == 'dtcm' and occupied_dtcm:
+        # Keep linker-managed objects below all reserved legacy DTCM windows.
+        first_reserved = min(occupied_dtcm)
+        capacity = min(capacity, (first_reserved - origin) & ~31)
+        if capacity <= 0:
+            raise ValueError('RAM001: No DTCM space precedes the reserved storage')
+    return origin, capacity
+
+
+def linker_script(regions, target, occupied_dtcm=()):
     memory = []
     sections = []
     for region in regions:
-        origin, capacity = REGIONS[region]
+        origin, capacity = memory_window(region, target, occupied_dtcm)
         section = f'.apc.sram_{region}'
         memory.append(f'  apc_ram_{region} (rw) : ORIGIN = {origin:#010x}, LENGTH = {capacity:#x}')
         sections.append(f'''  {section} (NOLOAD) : ALIGN(32) {{
@@ -79,14 +107,15 @@ def startup(regions):
     return ''.join(result)
 
 
-def placements(regions, symbols):
+def placements(regions, symbols, target, occupied_dtcm=()):
     result = []
     for region in regions:
-        origin, capacity = REGIONS[region]
+        origin, capacity = memory_window(region, target, occupied_dtcm)
         begin = symbols[f'__apc_{region}_start']
         end = symbols[f'__apc_{region}_end']
         if begin != origin or not begin <= end <= origin + capacity or end % 32:
             raise ValueError(f'RAM002: Invalid linked {region.upper()} SRAM section')
-        result.append({'name': region.upper()+' SRAM', 'address': begin,
+        name = 'DTCM RAM' if region == 'dtcm' else region.upper()+' SRAM'
+        result.append({'name': name, 'address': begin,
                        'bytes': end - begin, 'capacityBytes': capacity})
     return result

@@ -3,7 +3,7 @@ from collections import defaultdict
 from dataclasses import dataclass
 
 from .frontend import CompatibilityError, Token, tokenize
-from .h743_sram import SECTIONS as STM32H743_SRAM_SECTIONS
+from .ram_sections import SECTIONS as RAM_SECTIONS
 
 
 SCALAR_ALIASES = {'byte', 'word', 'dword', 'longword', 'integer', 'longint', 'boolean'}
@@ -113,7 +113,7 @@ class SourceScope:
             if (section == 'var' and self.keys[end+1:end+2] == ['section']
                     and self.keys[end+3:end+4] == [';']
                     and self.tokens[end+2].kind == 'literal'
-                    and self.tokens[end+2].text[1:-1] in STM32H743_SRAM_SECTIONS):
+                    and self.tokens[end+2].text[1:-1] in RAM_SECTIONS):
                 end += 3  # Target and storage semantics are checked by the frontend.
             scalar = section == 'type' and end == j+2 and self.keys[j+1] in SCALAR_ALIASES
             definition = self.keys[j+1:end]

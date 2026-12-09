@@ -140,9 +140,9 @@ def board_sources(target, *, fixed_dtcm_record=False, fixed_uart2_rx=False, fixe
         bss_init = ''
     extended_ram_init = ''
     if sram_sections:
-        from .h743_sram import TARGET, startup as sram_startup
-        if target.name != TARGET:
-            raise ValueError('RAM001: D2/D3 SRAM sections require STM32H743VI')
+        from .ram_sections import memory_window, startup as sram_startup
+        for region in sram_sections:
+            memory_window(region, target.name)
         extended_ram_init = sram_startup(sram_sections)
     startup = f'''.syntax unified
 .cpu {target.cpu}
@@ -303,9 +303,24 @@ def build(cfg, profile, backend):
     run(flags+['-B','-Ur',unit_file])
     placement_flags = []
     if sram_sections:
-        from .h743_sram import linker_script
+        from .ram_sections import linker_script
+
+        occupied_dtcm = []
+        if 'dtcm' in sram_sections:
+            first_absolute_dtcm = cfg.get('firstAbsoluteDTCM')
+            if first_absolute_dtcm is not None:
+                occupied_dtcm.append(first_absolute_dtcm)
+            if fixed_dtcm_record:
+                from .absolute_ram import storage_window
+                occupied_dtcm.append(storage_window(dtcm_layout)[0])
+            if fixed_uart2_rx:
+                from .uart2_rx_dma_f767 import buffer_layout as uart2_buffer
+                occupied_dtcm.append(uart2_buffer(dtcm_layout)[0])
+            if fixed_uart5_rx:
+                from .goz_window_uart5_rx import buffer_layout as uart5_buffer
+                occupied_dtcm.append(uart5_buffer(dtcm_layout)[0])
         sram_script = out/'apc-sram.ld'
-        sram_script.write_text(linker_script(sram_sections), encoding='ascii')
+        sram_script.write_text(linker_script(sram_sections, target.name, occupied_dtcm), encoding='ascii')
         placement_flags.append('-k-T'+sram_script.name)
     link = flags+placement_flags+org_flags+['-B','-Wp'+target.linker_device,'-o'+name,cfg['source']]
     try:
@@ -345,8 +360,8 @@ def build(cfg, profile, backend):
               'abi':'soft-float; no FPU initialization' if target.fpu=='SOFT' else 'core-register float arguments; hardware FPU initialized',
               'interruptBindings':bindings}
     if sram_sections:
-        from .h743_sram import placements
-        result['additionalRam'] = placements(sram_sections, symbols)
+        from .ram_sections import placements
+        result['additionalRam'] = placements(sram_sections, symbols, target.name, occupied_dtcm)
     if boot_units:
         result['irqOrgBootUnits'] = list(boot_units)
     if fixed_dtcm_record:
