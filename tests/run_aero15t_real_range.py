@@ -35,7 +35,12 @@ end;''')
                       'begin',*calls,'  while true do;','end.',''])
 
 
-def observe(binary, entry, address, mask, first, second, before):
+def real_decision(first, second):
+    a, b = real(first), real(second)
+    return not a >= real(LOW) or b > real(HIGH), math.isnan(a) or math.isnan(b)
+
+
+def observe(binary, entry, address, mask, first, second, before, decide=real_decision):
     cpu = Uc(UC_ARCH_ARM, UC_MODE_THUMB)
     cpu.ctl_set_cpu_model(UC_CPU_ARM_CORTEX_A7)
     cpu.mem_map(TARGET.flash_base,TARGET.flash_bytes)
@@ -63,13 +68,13 @@ def observe(binary, entry, address, mask, first, second, before):
         cpu.hook_add(UC_HOOK_MEM_READ | UC_HOOK_MEM_WRITE,memory,begin=location,end=location)
     cpu.emu_start(entry | 1,EXIT,count=300)
     assert cpu.reg_read(UC_ARM_REG_PC) == EXIT
-    a,b = real(first),real(second)
+    outside, invalid = decide(first,second)
     after = before & ~mask
-    if not a >= real(LOW) or b > real(HIGH):
+    if outside:
         after |= mask
     assert events == [('read',address,4,first),('read',address,4,second),
                       ('read',FLAGS,4,before),('write',FLAGS,4,after)], (events, hex(first), hex(second))
-    assert cpu.reg_read(UC_ARM_REG_FPSCR) & 1 == (math.isnan(a) or math.isnan(b))
+    assert cpu.reg_read(UC_ARM_REG_FPSCR) & 1 == invalid
 
 
 def main():

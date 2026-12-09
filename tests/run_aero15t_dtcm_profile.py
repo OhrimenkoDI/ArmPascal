@@ -122,9 +122,9 @@ def full_import_diagnostic():
             apc.build(PROJECT,UNITS,WORK/'full-import','release',include_dirs=(INCLUDES,),
                       fixes=('ether-address-copies',),dtcm_layout=PROFILE)
         except CompatibilityError as error:
-            assert (error.code,error.line,error.column)==('MP022',164,38),error
+            assert (error.code,error.line,error.column)==('MP022',174,38),error
             return str(error).replace(str(SNAPSHOT),'$SNAPSHOT')
-    raise AssertionError('Expected the next still-unsupported Aero15t signed array predicate')
+    raise AssertionError('Expected the next still-unsupported Aero15t nested named bit predicate')
 
 
 def guard_cases(entry,units):

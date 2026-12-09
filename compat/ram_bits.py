@@ -29,9 +29,18 @@ def render_ram_bits_unit(target, *, dtcm_layout=None, fpu=None):
         address_check = f'({address_check}) and ({dtcm_check})'
     range_signature = ''
     range_implementation = ''
-    if t.name == TARGET and dtcm_layout == 'aero15t' and fpu == 'VFPV3_D16':
-        range_signature = 'function APCReal32Outside(Address, LowerBits, UpperBits: LongWord): LongWord;\n'
-        range_implementation = range_signature+'''assembler; nostackframe;
+    if t.name == TARGET and dtcm_layout == 'aero15t':
+        signed_signature = 'function APCInt32Outside(Address: LongWord; Lower, Upper: LongInt): LongWord;\n'
+        range_signature += signed_signature
+        range_implementation += signed_signature+'''begin
+  Result := Ord(LongInt(Read32(Address)) < Lower);
+  Result := Result or Ord(LongInt(Read32(Address)) > Upper);
+end;
+'''
+        if fpu == 'VFPV3_D16':
+            real_signature = 'function APCReal32Outside(Address, LowerBits, UpperBits: LongWord): LongWord;\n'
+            range_signature += real_signature
+            range_implementation += real_signature+'''assembler; nostackframe;
 asm
   vmov s0, r1
   vldr s1, [r0]
