@@ -8,6 +8,7 @@ import re
 from .adxl_gpio_f401 import FIX as ADXL_GPIO_FIX, SOURCE_SHA256 as GOZ_ADXL_SOFT_SHA256
 from .adxl_gpio_f401 import plan as plan_adxl_direct_gpio
 from .frontend import tokenize
+from .goz_shuttle_loadpg import FIX as SHUTTLE_LOADPG_FIX, plan as plan_shuttle_loadpg
 
 CRC_SHA256 = '4d219c1d02822d1e5ffef06512ebca3191cfd521e621c1119c58a729cee558df'
 CRC16_AERO_SHA256 = '1a3757677a9c8922f48902a772402be20bb2000e3ecc5d213b5384a6da77c072'
@@ -52,7 +53,7 @@ FIX_NAMES = ('crc32-bounds','crc16-word-count','goz-systick-reload','goz-adxl-ha
              'goz-window-ether-mmio','goz-window-hal-set','goz-window-dwt','goz-window-scb-cache-sfr',
              'goz-window-gpio-mmio','goz-window-moveex','goz-window-delay-cycle','goz-window-sqrt-f4',
              'goz-window-compile-with','goz-window-strtofloat','goz-window-vector-real','goz-window-uart5-rx',
-             'servo-flash-addresses')
+             SHUTTLE_LOADPG_FIX, 'servo-flash-addresses')
 
 
 def fixed_width_edit(source, start, end, lines=()):
@@ -596,6 +597,8 @@ def plan_fixes(inputs, source_texts, requested):
     if set(requested)-set(FIX_NAMES):
         raise ValueError('FIX001: Unknown source fix')
     edits, applied = {}, []
+    if SHUTTLE_LOADPG_FIX in requested:
+        plan_shuttle_loadpg(inputs, source_texts, edits, applied)
     from .eth_mmio_f767 import FIX as eth_mmio_fix, plan as plan_eth_mmio
     if eth_mmio_fix in requested:
         applied.append(plan_eth_mmio(inputs, source_texts))
