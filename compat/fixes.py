@@ -44,7 +44,7 @@ FIX_NAMES = ('crc32-bounds','crc16-word-count','goz-systick-reload','goz-adxl-ha
              'goz-uart-startup','goz-real32','goz-share-pwm-cases','goz-pack-telemetry','goz-share-mode-reply',
              'goz-share-greeting','goz-clear-tim3-buffers','goz-direct-command-bytes',
              'goz-share-timer-mode-setup','goz-share-pwm-scales','goz-window-ether-addresses',
-             'ether-address-copies','goz-window-move','goz-window-hal-byte-access','goz-window-fillchar',
+             'ether-address-copies','goz-window-move','goz-window-hal-byte-access','goz-window-fillchar','goz-window-ether-mmio',
              'servo-flash-addresses')
 
 
@@ -561,6 +561,9 @@ def plan_fixes(inputs, source_texts, requested):
     if set(requested)-set(FIX_NAMES):
         raise ValueError('FIX001: Unknown source fix')
     edits, applied = {}, []
+    from .eth_mmio_f767 import FIX as eth_mmio_fix, plan as plan_eth_mmio
+    if eth_mmio_fix in requested:
+        applied.append(plan_eth_mmio(inputs, source_texts))
     if 'crc32-bounds' in requested:
         matches = [(path,text) for path,text in zip(inputs,source_texts)
                    if hashlib.sha256(path.read_bytes()).hexdigest() == CRC_SHA256]

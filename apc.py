@@ -112,6 +112,8 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
         routines, strings, string_types, record_types, char_types = project_symbols(source_texts, paths=inputs, with_char_types=True)
     except CompatibilityError as exc:
         raise_source_error(exc)
+    from compat.eth_mmio_f767 import verify_project as verify_eth_mmio
+    eth_mmio_roles = verify_eth_mmio(inputs, source_texts, applied_fixes, selected.name)
     for index, (source, text) in enumerate(zip(inputs, source_texts)):
         try:
             code, mapping = translate(text, str(source), project_routines=routines, project_strings=strings,
@@ -119,7 +121,8 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
                                       project_records=record_types,
                                       project_char_types=char_types, project_callbacks=callbacks,
                                       project_string_storage=string_storage, project_interrupts=interrupt_plan,
-                                      extra_edits=fix_edits.get(source,()), target=selected.name, libraries=libraries)
+                                      extra_edits=fix_edits.get(source,()), target=selected.name, libraries=libraries,
+                                      ethernet_mmio_role=eth_mmio_roles.get(str(source)))
         except CompatibilityError as exc:
             raise_source_error(exc)
         mapping['preprocessor']=prepared[index][1]

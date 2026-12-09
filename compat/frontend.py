@@ -150,7 +150,7 @@ def findings(tokens, allowed_literals=(), allowed_identifiers=(), allowed_member
     return result
 
 
-def translate(source, path='<source>', *, project_routines=(), project_strings=(), project_string_types=(), project_records=(), project_char_types=(), project_callbacks=None, project_string_storage=None, project_interrupts=None, extra_edits=(), target=None, libraries=()):
+def translate(source, path='<source>', *, project_routines=(), project_strings=(), project_string_types=(), project_records=(), project_char_types=(), project_callbacks=None, project_string_storage=None, project_interrupts=None, extra_edits=(), target=None, libraries=(), ethernet_mmio_role=None):
     tokens = tokenize(source, path)
     sig = [t for t in tokens if t.kind not in ('space', 'comment')]
     from .interrupts import InterruptProject
@@ -210,8 +210,11 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     alias_starts = allowed_single(sig, path, project_string_storage)
     from .record_members import allowed_members
     member_starts = allowed_members(sig, path, project_string_storage)
+    from .eth_mmio_f767 import lower as lower_eth_mmio
+    eth_edits, eth_starts = lower_eth_mmio(sig, ethernet_mmio_role, target)
+    string_edits.extend(eth_edits)
     from .absolute_sfr import lower_absolute_sfr
-    sfr_edits, sfr_starts = lower_absolute_sfr(sig, path, target)
+    sfr_edits, sfr_starts = lower_absolute_sfr(sig, path, target, eth_starts)
     string_edits.extend(sfr_edits)
     from .absolute_ram import bind_absolute_ram
     _, ram_edits, absolute_ram_starts, dtcm_record = bind_absolute_ram(sig, path, target)
@@ -255,7 +258,7 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     barrier_starts = barrier_blocks(sig, target)
     from .nop import lower_nop
     string_edits.extend(lower_nop(sig,path,project_string_storage,barrier_starts))
-    issues = findings(tokens, literal_starts, alias_starts | gpio_starts | irq_allowed | sfr_starts | absolute_ram_starts | barrier_starts,
+    issues = findings(tokens, literal_starts, alias_starts | gpio_starts | irq_allowed | sfr_starts | eth_starts | absolute_ram_starts | barrier_starts,
                       member_starts | gpio_starts)
     if issues:
         t, code, message = issues[0]

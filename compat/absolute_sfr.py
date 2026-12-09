@@ -7,13 +7,13 @@ MMIO_START = 0x40000000
 MMIO_END = 0x40030000
 
 
-def lower_absolute_sfr(tokens, path, target):
+def lower_absolute_sfr(tokens, path, target, handled=()):
     from .frontend import CompatibilityError
 
     keys = [token.text.lower() for token in tokens]
     edits, covered = [], set()
     for index, key in enumerate(keys):
-        if key != 'absolute' or index < 4 or index+6 >= len(tokens):
+        if key != 'absolute' or tokens[index].start in handled or index < 4 or index+6 >= len(tokens):
             continue
         if keys[index+2:index+7:2] != [';', ';', ';'] or set(keys[index+3:index+6:2]) != {'volatile', 'sfr'}:
             continue
