@@ -24,11 +24,11 @@ PWR_CR, PWR_CSR, FLASH_ACR = 0x40007000, 0x40007004, 0x40023C00
 POLL_LIMIT = 262144
 BASE_CFG = 0x00800000
 EXPECTED = [216, 216000000, 54000000, 108000000]
-FAILURES = ('active-pll', 'active-switch', 'pwr-gate', 'voltage-write', 'bypass', 'hse', 'pll-write',
+FAILURES = ('active-pll', 'active-hse', 'ready-hse', 'active-switch', 'pwr-gate', 'voltage-write', 'bypass', 'hse', 'pll-write',
             'overdrive', 'overdrive-switch', 'flash', 'prescalers', 'voltage-ready', 'pll-ready', 'sysclk')
 
 
-def expected_trace(failure):
+def expected_trace(failure, retained_bypass=False):
     events = []
 
     def read(address, value):
@@ -44,9 +44,12 @@ def expected_trace(failure):
         read(address,after)
         return True
 
-    read(RCC_CR,0x03070083 if failure=='active-pll' else 0x83)
-    read(RCC_CFG,BASE_CFG | (8 if failure=='active-switch' else 0))
-    if failure in ('active-pll','active-switch'):
+    hsi = 0x8883 if retained_bypass else 0x83
+    base_cfg = 0 if retained_bypass else BASE_CFG
+    initial_status = {'active-pll':0x03040000,'active-hse':0x00050000,'ready-hse':0x00060000}
+    read(RCC_CR,hsi | initial_status.get(failure,0x00040000 if retained_bypass else 0))
+    read(RCC_CFG,base_cfg | (8 if failure=='active-switch' else 0))
+    if failure in (*initial_status,'active-switch'):
         return events
     read(RCC_APB1,0x4000)
     write(RCC_APB1,0x10004000)
@@ -56,17 +59,19 @@ def expected_trace(failure):
     write(PWR_CR,0xC100)
     if not confirm('voltage-write',PWR_CR,0x4100,0xC100):
         return events
-    write(RCC_CR,0x00040083)
-    if not confirm('bypass',RCC_CR,0x83,0x00040083):
+    write(RCC_CR,hsi | 0x00040000)
+    if retained_bypass:
+        read(RCC_CR,hsi | 0x00040000)
+    elif not confirm('bypass',RCC_CR,hsi,hsi | 0x00040000):
         return events
-    write(RCC_CR,0x00050083)
-    if not confirm('hse',RCC_CR,0x00050083,0x00070083):
+    write(RCC_CR,hsi | 0x00050000)
+    if not confirm('hse',RCC_CR,hsi | 0x00050000,hsi | 0x00070000):
         return events
     read(RCC_PLL,0x24003010)
     write(RCC_PLL,0x29403604)
     if not confirm('pll-write',RCC_PLL,0x24003010,0x29403604):
         return events
-    write(RCC_CR,0x01050083)
+    write(RCC_CR,hsi | 0x01050000)
     write(PWR_CR,0x0001C100)
     if not confirm('overdrive',PWR_CSR,0,0x00010000):
         return events
@@ -77,24 +82,24 @@ def expected_trace(failure):
     write(FLASH_ACR,0x307)
     if not confirm('flash',FLASH_ACR,0x202,0x307):
         return events
-    write(RCC_CFG,BASE_CFG | 0x9400)
-    if not confirm('prescalers',RCC_CFG,BASE_CFG,BASE_CFG | 0x9400):
+    write(RCC_CFG,base_cfg | 0x9400)
+    if not confirm('prescalers',RCC_CFG,base_cfg,BASE_CFG | 0x9400):
         return events
     if not confirm('voltage-ready',PWR_CSR,0x30000,0x34000):
         return events
-    if not confirm('pll-ready',RCC_CR,0x01070083,0x03070083):
+    if not confirm('pll-ready',RCC_CR,hsi | 0x01070000,hsi | 0x03070000):
         return events
-    write(RCC_CFG,BASE_CFG | 0x9402)
-    if not confirm('sysclk',RCC_CFG,BASE_CFG | 0x9402,BASE_CFG | 0x940A):
+    write(RCC_CFG,base_cfg | 0x9402)
+    if not confirm('sysclk',RCC_CFG,base_cfg | 0x9402,BASE_CFG | 0x940A):
         return events
     for _ in range(2):
-        read(RCC_CFG,BASE_CFG | 0x940A)
+        read(RCC_CFG,base_cfg | 0x940A)
         read(RCC_PLL,0x29403604)
     return events
 
 
-def observe(out,failure):
-    events = expected_trace(failure)
+def observe(out,failure,retained_bypass=False):
+    events = expected_trace(failure,retained_bypass)
     trace_index, step_read = 0, 0
     barriers, stops = [], []
     symbols = {parts[2]: int(parts[0],16) for line in (out/(NAME+'.symbols.txt')).read_text().splitlines()
@@ -186,7 +191,8 @@ end.
     report = {'target':TARGET.name,'hardwareTested':False,'fixtureSha256':sha(source),'profiles':{}}
     for profile,result in configurations.items():
         out=WORK/profile
-        checks={case or 'success':observe(out,case) for case in (None,*FAILURES)}
+        checks={case or 'power-on':observe(out,case) for case in (None,*FAILURES)}
+        checks['soft-reset-retained-bypass'] = observe(out,None,retained_bypass=True)
         report['profiles'][profile]={'binSha256':result['sha256'],'cases':checks,
                                      'disasmSha256':sha(out/(NAME+'.disasm.txt'))}
         print(profile,len(checks),'checked startup paths',flush=True)

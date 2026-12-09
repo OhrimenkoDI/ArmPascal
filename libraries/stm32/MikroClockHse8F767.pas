@@ -23,7 +23,8 @@ const
   HseBypass = $00040000;
   PllOn = $01000000;
   PllReady = $02000000;
-  ExternalAndPllStatus = $3F0F0000;
+  { Software reset may retain HSE bypass with both clocks stopped. }
+  ExternalAndPllStatus = $3F0F0000 and not HseBypass;
   PwrEnable = $10000000;
   VoltageScaleMask = $0000C000;
   VoltageScale1 = $0000C000;
