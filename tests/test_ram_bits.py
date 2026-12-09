@@ -38,6 +38,25 @@ class RAMBitTests(unittest.TestCase):
             with self.assertRaises(CompatibilityError):translate(f'program P;var {name}:byte;begin end.',target='STM32F401RC')
         with self.assertRaises(CompatibilityError):translate('program P;uses U;var V:byte;begin V.0:=1;end.',target='STM32F401RC')
 
+    def test_f767_writes_bits_of_a_public_nested_dword(self):
+        from compat.string_project import StringProject
+
+        unit = ('unit Storage; type TInner = record Flags: DWord; end;'
+                ' TOuter = record Inner: TInner; end;'
+                ' var Item: TOuter; Tick: Word; implementation end.')
+        source = 'program P; uses Storage; begin Item.Inner.Flags.31 := Tick = 0; end.'
+        project = StringProject([source, unit], ['P.mpas', 'Storage.mpas'])
+        code, mapping = translate(source, 'P.mpas', target='STM32F767ZI', project_string_storage=project)
+        self.assertTrue(mapping['requiresRAMBits'])
+        self.assertIn('APCWriteRAMBit(System.LongWord(@Storage.Item.Inner.Flags), 32, 31,', code)
+        self.assertIn('System.Ord((Storage.Tick = $0))', code)
+        for variant in (source.replace('Flags.31', 'Flags.32'),
+                        source.replace('begin', 'var Item: DWord; begin'),
+                        source.replace('Flags.31 := Tick = 0', 'Tick := Item.Inner.Flags.31')):
+            with self.subTest(variant=variant), self.assertRaisesRegex(CompatibilityError, 'MP022'):
+                project = StringProject([variant, unit], ['P.mpas', 'Storage.mpas'])
+                translate(variant, 'P.mpas', target='STM32F767ZI', project_string_storage=project)
+
     def test_f767_ram_bit_guard_matches_the_selected_dtcm_layout(self):
         default = render_ram_bits_unit('STM32F767ZI')
         aero = render_ram_bits_unit('STM32F767ZI', dtcm_layout='aero15t')

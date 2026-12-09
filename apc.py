@@ -263,6 +263,7 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
                                       goz_window_device_sfr=goz_sfr_roles.get(str(source)),
                                       goz_window_uart5_rx=str(source)==uart5_rx_source,
                                       dtcm_layout=dtcm_layout if str(source) == dtcm_owner else None,
+                                      fixed_bit_record=(dtcm_owner,dtcm_layout) if dtcm_layout==AERO_DTCM_PROFILE else None,
                                       shuttle_fixed_sbits=dtcm_layout==SHUTTLE_DTCM_PROFILE,
                                       uart2_rx_dtcm_layout=dtcm_layout)
         except CompatibilityError as exc:

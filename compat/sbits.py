@@ -101,7 +101,7 @@ def public_integer_literal(owner, name, *, field_selector=False, case_labels=())
 
 def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram_starts=(),direct_adxl_gpio=False,
                 shuttle_fixed_sbits=False, approved_with=None, goz_shuttle_track_stop=False, timer_starts=(),
-                g2t_ethernet_driver=False, goz_g2t_manual=False):
+                g2t_ethernet_driver=False, goz_g2t_manual=False, fixed_bit_record=None):
     from .frontend import CompatibilityError
     if target is None:return [],set(),False,False,False
     local_bindings=bind_local_sbits(tokens,path,target,project,approved_with=approved_with)
@@ -246,7 +246,8 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
         return items[0][1]
     ram={}
     qualified={}
-    indexed_assignments = {}
+    member_assignments = {}
+    nested_assignments = set()
     indexed_reads = {}
     bit_constants = {}
 
@@ -300,16 +301,54 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
         value = f'{prefix}{layout[0]}[{index}].{tokens[field_index].text}'
         return root, (value, 16, bit)
 
+    def nested_word_target(field):
+        if (target != 'STM32F767ZI' or keys[field + 3:field + 4] != [':=']
+                or not re.fullmatch(r'[0-9]{1,10}', keys[field + 2])):
+            return None
+        root = field
+        while root >= 2 and keys[root - 1] == '.' and tokens[root - 2].kind == 'id':
+            root -= 2
+        if root == field or not root or keys[root - 1] in ('.', '@', '^') or module.public(root):
+            return None
+        name = keys[root]
+        visible = [owner for owner, start, names in imports.values() if start <= root and name in names]
+        if len(visible) != 1:
+            return None
+        owner, = visible
+        from .const_pointers import enum_declarations
+        from .record_members import public_record_field
+
+        support = {'system', 'dword', 'apcrambits', 'apcreadrambit', 'apcwriterambit'}
+        protected = support | {name, owner.name}
+        if (module.name in protected or protected.intersection(scopes.names)
+                or any(keys[i] in protected for i in enum_declarations(module))
+                or any(support.intersection(names) or (other is not owner and owner.name in names)
+                       for other, start, names in imports.values() if start <= root)):
+            return None
+        members = tuple(tokens[i].text for i in range(root + 2, field + 1, 2))
+        layout = fixed_bit_record[1] if fixed_bit_record and owner.path == fixed_bit_record[0] else None
+        value = public_record_field(owner, name, members, 'dword', project, fixed_dtcm=layout is not None,
+                                    dtcm_layout=layout)
+        if value is None:
+            return None
+        bit = int(keys[field + 2])
+        if bit >= 32:
+            fail(field + 2, 'RAM bit index exceeds the declared DWord field width')
+        return root, (value, 32, bit)
+
     for i in candidates:
         if tokens[i].kind!='id':fail(i,'RAM bit storage must be a directly named stored variable')
         name=keys[i]
         if i and keys[i-1] in ('.','@','^'):
-            indexed = indexed_word_target(i)
-            if indexed is None:
-                fail(i,'Qualified/addressed RAM bit access is not supported')
-            root, ram[i] = indexed
+            member = indexed_word_target(i)
+            if member is None:
+                member = nested_word_target(i)
+                if member is None:
+                    fail(i,'Qualified/addressed RAM bit access is not supported')
+                nested_assignments.add(i)
+            root, ram[i] = member
             if keys[i+3:i+4] == [':=']:
-                indexed_assignments[i] = root
+                member_assignments[i] = root
             else:
                 indexed_reads[root] = i
             allowed.add(tokens[i+2].start)
@@ -830,15 +869,16 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
             if not write and not has_bits(first,last):continue
             if write:
                 name=ram_lhs if ram_lhs is not None else i-1
-                lhs_start=indexed_assignments.get(name,name)
+                lhs_start=member_assignments.get(name,name)
                 if lhs_start==0 or keys[lhs_start-1] not in (';','begin','then','else','do','repeat',':'):
                     fail(name,'sbit cannot be a loop counter or complex assignment target')
             else:lhs=validate_lhs(i)
             if last<len(keys) and keys[last] in ('to','downto'):fail(i,'sbit cannot be used in a FOR control assignment')
             connection=bindings.get(keys[name]) if write and ram_lhs is None else None
             ram_destination = target=='STM32F767ZI' and connection is not None and connection.ram_width==32
-            direct_ram = ram_destination and not scoped_reference(range(name,last))
-            checked = (checked_scope and direct_ram
+            nested_write = ram_lhs in nested_assignments
+            direct_ram = (ram_destination or nested_write) and not scoped_reference(range(name,last))
+            checked = ((checked_scope or nested_write) and direct_ram
                        and all(bindings[keys[j]].ram_width==32 for j in range(first,last)
                                if keys[j] in bindings))
             literal=boolean_bit_literal(first,last) if write else None

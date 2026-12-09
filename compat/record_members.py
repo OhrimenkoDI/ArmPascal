@@ -97,7 +97,7 @@ def ordinary_record_byte_field(module, root, field):
     return ordinary_record_field(module,root,field,'byte')==('named','byte')
 
 
-def public_plain_record(owner, name, scalar_kind, project, *, fixed_dtcm=False):
+def public_plain_record(owner, name, scalar_kind, project, *, fixed_dtcm=False, dtcm_layout=None):
     """Resolve one public root and its locally declared record type."""
     from .const_pointers import enum_declarations
     from .ram_scopes import ScalarScopes
@@ -125,7 +125,7 @@ def public_plain_record(owner, name, scalar_kind, project, *, fixed_dtcm=False):
         modifier = root.declaration+4
         if owner.keys[modifier:modifier+1]!=['absolute']:
             return None
-        _, _, covered, clears_record = bind_absolute_ram(owner.tokens, owner.path, TARGET)
+        _, _, covered, clears_record = bind_absolute_ram(owner.tokens, owner.path, TARGET, dtcm_layout=dtcm_layout)
         if not clears_record or owner.tokens[modifier].start not in covered:
             return None
     elif not public_ordinary_storage(owner,root):
@@ -184,32 +184,58 @@ def fixed_array_index(owner, record, field, scalar_kind, index):
     return lower<=index<=upper
 
 
-def public_record_field(owner, name, members, scalar_kind, project, *, fixed_dtcm, array_index=None):
-    """Resolve a named scalar through plain local records in a public root."""
+def public_record_field(owner, name, members, scalar_kind, project, *, fixed_dtcm, array_index=None,
+                        dtcm_layout=None):
+    """Resolve a named scalar through plain records in a public root."""
     from .const_pointers import enum_declarations
+    from .sbit_bindings import public_names
 
-    binding = public_plain_record(owner, name, scalar_kind, project, fixed_dtcm=fixed_dtcm)
+    binding = public_plain_record(owner, name, scalar_kind, project, fixed_dtcm=fixed_dtcm,
+                                  dtcm_layout=dtcm_layout)
     if binding is None:
         return None
     root, record = binding
+    record_owner = owner
     if len(members) > 1:
-        records = definitions(owner)
-        declarations = declared_names(owner) | enum_declarations(owner)
         for member in members[:-1]:
             field = record['fields'].get(member.casefold())
             if field is None or field[0] != 'named':
                 return None
             type_name = field[1]
-            candidates = [child for child in records if child['name'] == type_name]
+            type_owner = record_owner
+            local_names = declared_names(record_owner) | enum_declarations(record_owner)
+            if dtcm_layout is not None and not any(record_owner.keys[i] == type_name for i in local_names):
+                # The verified layout can use a public record from an interface USES unit.
+                imports = {dependency for dependency, position in record_owner.imports
+                           if record_owner.public(position)}
+                owners = [source for source in project.modules
+                          if source.is_unit and source.name in imports and type_name in public_names(source)]
+                if len(owners) != 1:
+                    return None
+                type_owner, = owners
+                protected = {scalar_kind, 'system'}
+                if any(type_owner.keys[i] in protected
+                       for i in declared_names(type_owner) | enum_declarations(type_owner)):
+                    return None
+                for dependency, position in type_owner.imports:
+                    if not type_owner.public(position):
+                        continue
+                    sources = [source for source in project.modules
+                               if source.is_unit and source.name == dependency]
+                    if len(sources) != 1 or protected.intersection(public_names(sources[0])):
+                        return None
+            candidates = [child for child in definitions(type_owner) if child['name'] == type_name]
             if len(candidates) != 1:
                 return None
             child, = candidates
             type_index = child['nameIndex']
-            if (not child['moduleScope'] or not owner.public(type_index)
-                    or child['packed'] or not child['fields'] or child['end'] >= record['start']
-                    or {j for j in declarations if owner.keys[j] == type_name} != {type_index}):
+            declarations = declared_names(type_owner) | enum_declarations(type_owner)
+            if (not child['moduleScope'] or not type_owner.public(type_index)
+                    or child['packed'] or not child['fields']
+                    or (type_owner is record_owner and child['end'] >= record['start'])
+                    or {j for j in declarations if type_owner.keys[j] == type_name} != {type_index}):
                 return None
-            record = child
+            record_owner, record = type_owner, child
     field = record['fields'].get(members[-1].casefold())
     code = '.'.join((owner.tokens[1].text, owner.tokens[root].text, *members))
     if array_index is not None:
@@ -219,7 +245,7 @@ def public_record_field(owner, name, members, scalar_kind, project, *, fixed_dtc
                     and keys[5:]==(']','of',scalar_kind)
                     and all(re.fullmatch(r'[0-9]{1,10}', bound) for bound in (keys[2],keys[4]))):
                 return f'{code}[{array_index}]' if int(keys[2])<=array_index<=int(keys[4]) else None
-        return f'{code}[{array_index}]' if fixed_array_index(owner,record,field,scalar_kind,array_index) else None
+        return f'{code}[{array_index}]' if fixed_array_index(record_owner,record,field,scalar_kind,array_index) else None
     return code if field==('named',scalar_kind) else None
 
 

@@ -6,7 +6,8 @@ from pathlib import Path
 from unittest.mock import patch
 
 import apc
-from arm_emulator import execute_target
+import arm_emulator as emulator
+from unicorn import UC_HOOK_MEM_READ, UC_HOOK_MEM_WRITE, UC_MEM_READ
 from audit_aero15t_dtcm_types import project_modules
 from audit_aero15t_frontend import INCLUDES, PROJECT, SNAPSHOT, UNITS
 from compat import rtl
@@ -59,7 +60,10 @@ def fixtures():
     aliases = WORK/'probe/uperf.mpas'
     bindings = [f'  {name}: {kind}; absolute '+(f'0x2000F000+{offset};' if kind=='byte' else f'0x{RECORD_START+offset:08X};')
                 for name,(offset,kind) in OVERLAYS.items()]
-    write_fixture(aliases,'\n'.join(['unit uPerf;','var',*bindings,'implementation','end.','']))
+    write_fixture(aliases,'\n'.join(['unit uPerf;',
+                  'type TProbeTimer = record Tick: Word; end;',
+                  'var', *bindings, 'ProbeTimer: Word;',
+                  'ProbeTimers: array[0..1] of TProbeTimer;', 'implementation','end.','']))
     units.append(aliases)
 
     expected,writes,statements = [],[],[]
@@ -96,6 +100,13 @@ def fixtures():
     store('uMainVar.MainVar.SRL4Pack.SafStatus1',RECORD_START+768,4,0x11223344)
     read(f'uMainVar.HeadMainVar32[{(4+768)//4}]',0x11223344)
     read(f'uMainVar.HeadMainVar[{4+768}]',0x44)
+    nested = 'MainVar.SRL4Pack.SafStatus1'
+    statements.extend(('  ProbeTimer := 0;', f'  {nested}.31 := ProbeTimer = 0;'))
+    writes.append((RECORD_START+768,4,0x91223344))
+    read(f'uMainVar.HeadMainVar32[{(4+768)//4}]',0x91223344)
+    statements.extend(('  ProbeTimers[1].Tick := 5;', f'  {nested}.2 := ProbeTimers[1].Tick = 0;'))
+    writes.append((RECORD_START+768,4,0x91223340))
+    read(f'uMainVar.HeadMainVar32[{(4+768)//4}]',0x91223340)
     store('uMainVar.HeadMainVar[1499]',STORAGE_END-1,1,0x7B)
     read('uMainVar.HeadMainVar32[374]',0x7B000000)
     entry = WORK/'probe/AeroDTCMProfileProbe.mpas'
@@ -111,9 +122,9 @@ def full_import_diagnostic():
             apc.build(PROJECT,UNITS,WORK/'full-import','release',include_dirs=(INCLUDES,),
                       fixes=('ether-address-copies',),dtcm_layout=PROFILE)
         except CompatibilityError as error:
-            assert (error.code,error.line,error.column)==('MP022',135,20),error
+            assert (error.code,error.line,error.column)==('MP022',151,38),error
             return str(error).replace(str(SNAPSHOT),'$SNAPSHOT')
-    raise AssertionError('Expected the next still-unsupported Aero15t bit-field write')
+    raise AssertionError('Expected the next still-unsupported Aero15t Real array predicate')
 
 
 def guard_cases(entry,units):
@@ -145,6 +156,40 @@ def guard_cases(entry,units):
     return 5
 
 
+def observe_bit_assignments(out, name, count):
+    from arm_emulator import Uc
+
+    symbols = {parts[2]: int(parts[0],16) for line in (out/(name+'.symbols.txt')).read_text().splitlines()
+               if len(parts := line.split()) == 3}
+    timer = next(value for symbol,value in symbols.items() if symbol.endswith('_$$_PROBETIMER'))
+    array = next(value for symbol,value in symbols.items() if symbol.endswith('_$$_PROBETIMERS'))
+    flags = RECORD_START+768
+    events = []
+
+    def memory(_, operation, address, width, value, __):
+        if address in (timer, array+2, flags):
+            events.append((address,width,None if operation==UC_MEM_READ else value))
+
+    def instrumented(arch, mode):
+        cpu = Uc(arch,mode)
+        select = cpu.ctl_set_cpu_model
+
+        def configure(model):
+            select(model)
+            cpu.hook_add(UC_HOOK_MEM_READ | UC_HOOK_MEM_WRITE, memory)
+
+        cpu.ctl_set_cpu_model = configure
+        return cpu
+
+    with patch.object(emulator,'Uc',instrumented):
+        values, trace = emulator.execute_target(out,name,count,MARKER,TARGET,inspect_dtcm=True)
+    for address, expected in ((timer,0x91223344),(array+2,0x91223340)):
+        position = events.index((flags,4,expected))
+        assert events[position-2:position] == [(address,2,None),(flags,4,None)], events
+    trace['nestedBitAccesses'] = events
+    return values, trace
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--reuse',action='store_true')
@@ -172,11 +217,12 @@ def main():
             assert metadata['fixedDTCMStorage']=={'address':STORAGE_START,'bytes':STORAGE_END-STORAGE_START}
             assert metadata['dtcmLayout']==PROFILE and metadata['sha256']==sha(out/(entry.stem+'.bin'))
             with patch('compat.absolute_ram.WINDOW_START',STORAGE_START),patch('compat.absolute_ram.WINDOW_END',STORAGE_END):
-                values,trace = execute_target(out,entry.stem,len(expected),MARKER,TARGET,inspect_dtcm=True)
+                values,trace = observe_bit_assignments(out,entry.stem,len(expected))
             assert values==expected and trace['dtcmWrites']==stores+writes
             assert bytes.fromhex(trace['dtcmWithGuards'])==memory
             result['profiles'][profile] = {'sha256':metadata['sha256'],'values':values,
-                                           'startupWordStores':len(stores),'programWrites':writes}
+                                           'startupWordStores':len(stores),'programWrites':writes,
+                                           'nestedBitAccesses':trace['nestedBitAccesses']}
     assert snapshot==verify_snapshot(SNAPSHOT) and includes==verify_snapshot(INCLUDES)
     assert hashes=={path.name:sha(path) for path in (entry,*units)}
     (WORK/'results.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8')
