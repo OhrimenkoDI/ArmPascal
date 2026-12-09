@@ -20,6 +20,20 @@ def named_label_positions(tokens,keys,index):
     return names
 
 
+def declared_named_labels(tokens, keys):
+    labels = set()
+    for i, key in enumerate(keys):
+        if key=='label':
+            positions=named_label_positions(tokens,keys,i)
+            if positions is None:
+                return None
+            labels.update(keys[position] for position in positions)
+    for i, key in enumerate(keys):
+        if key=='goto' and (i+1>=len(keys) or keys[i+1] not in labels):
+            return None
+    return labels
+
+
 def approved_with_at(approved, index):
     if approved is None:
         return None

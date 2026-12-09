@@ -317,7 +317,17 @@ def bind_imported_sbits(module, target, project, local_bindings, *, shuttle_fixe
             defining_units[name] = owner
     if not resolved:
         return resolved
-    if any(key in ('class','object','label') for key in module.keys):
+    scoped = any(key in ('class','object') for key in module.keys)
+    if 'label' in module.keys:
+        from .with_scopes import declared_named_labels
+
+        protected = resolved.keys() | qualifiers | {
+            'system','byte','word','dword','longword','integer','longint','ptruint','boolean',
+            'apcrambits','apcreadrambit','apcwriterambit'}
+        labels = declared_named_labels(module.tokens,module.keys)
+        scoped |= (not shuttle_fixed_sbits or target!='STM32F767ZI' or labels is None
+                   or bool(protected.intersection(labels)))
+    if scoped:
         fail(min(uses[name] for name in resolved), 'Imported sbit in WITH/object/class/label scope requires a full scope checker')
     if 'with' in module.keys:
         from .with_scopes import approved_with_at
