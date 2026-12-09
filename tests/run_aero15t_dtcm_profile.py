@@ -23,6 +23,12 @@ WORK = apc.ROOT/'build/aero15t-dtcm-profile'
 TARGET = get_target('STM32F767ZI')
 MARKER = 0x600D00B5
 STATUS_WORDS = tuple(0x2000F324+16*index for index in range(9))
+PANEL_BITS = (
+    ('CONTROL_PULT', 0x2000F02C, 'cpb_EmergeReady', 0, 'ProbeReady', 7),
+    ('CONTROL_PULT', 0x2000F02C, 'cpb_SwitchOn', 1, 'ProbeSwitch', 9),
+    ('CONTROL_PULT_Service', 0x2000F030, 'cps_DoLift', 6, 'ProbeLift', 5),
+    ('CONTROL_PULT_Service', 0x2000F030, 'cps_EmergeReady', 0, 'ProbeService', 6),
+)
 
 
 def write_fixture(path,text):
@@ -58,6 +64,9 @@ def fixtures():
                           '  MainVar: tMainVar; absolute 0x2000F000;'))
         if owner=='udrivedcpc':
             lines.extend(('const','  swb_Fault = 3;'))
+        if owner=='umodeldata':
+            lines.append('const')
+            lines.extend(f'  {name} = {bit};' for _,_,name,bit,_,_ in PANEL_BITS)
         write_fixture(unit,'\n'.join([*lines,'implementation','end.','']))
         units.append(unit)
     aliases = WORK/'probe/uperf.mpas'
@@ -68,6 +77,7 @@ def fixtures():
                   'var', *bindings, 'ProbeTimer: Word;',
                   'ProbeTimers: array[0..1] of TProbeTimer;',
                   'ProbeGateA: sbit at OutProg.24;', 'ProbeGateB: sbit at OutProg.25;',
+                  *(f'{name}: sbit at MainStatus.{bit};' for _,_,_,_,name,bit in PANEL_BITS),
                   'implementation','end.','']))
     units.append(aliases)
 
@@ -122,10 +132,19 @@ def fixtures():
             status = (status & ~(1 << bit)) | (((sample >> 3) & 1) << bit)
             writes.append((RECORD_START+768,4,status))
             read(f'uMainVar.HeadMainVar32[{(4+768)//4}]',status)
+    main_status = 0x0C0B0A09
+    for field,address,selector,source_bit,destination,target_bit in PANEL_BITS:
+        value = f'MainVar.SRL1Pack.{field}'
+        for sample in (0xFFFFFFFF & ~(1 << source_bit),1 << source_bit):
+            store(f'uMainVar.{value}',address,4,sample)
+            statements.append(f'  {destination} := {value}.{selector};')
+            main_status = (main_status & ~(1 << target_bit)) | (((sample >> source_bit) & 1) << target_bit)
+            writes.append((RECORD_START,4,main_status))
+            read('uMainVar.MainVar.MainStatus',main_status)
     store('uMainVar.HeadMainVar[1499]',STORAGE_END-1,1,0x7B)
     read('uMainVar.HeadMainVar32[374]',0x7B000000)
     entry = WORK/'probe/AeroDTCMProfileProbe.mpas'
-    write_fixture(entry,'\n'.join(['program AeroDTCMProfileProbe;', 'uses uMainVar,uPerf,uDriveDCPC;',
+    write_fixture(entry,'\n'.join(['program AeroDTCMProfileProbe;', 'uses uMainVar,uPerf,uDriveDCPC,uModelData;',
                   f'var Results: array[0..{len(expected)}] of DWord;', 'begin', *statements,
                   f'  Results[{len(expected)}] := ${MARKER:X};', '  while true do;', 'end.', '']))
     return entry, units, expected, writes, sha(control)
@@ -137,9 +156,9 @@ def full_import_diagnostic():
             apc.build(PROJECT,UNITS,WORK/'full-import','release',include_dirs=(INCLUDES,),
                       fixes=('ether-address-copies',),dtcm_layout=PROFILE)
         except CompatibilityError as error:
-            assert (error.code,error.line,error.column)==('MP022',294,23),error
+            assert (error.code,error.line,error.column)==('MP022',49,3),error
             return str(error).replace(str(SNAPSHOT),'$SNAPSHOT')
-    raise AssertionError('Expected the next still-unsupported Aero15t bit expression')
+    raise AssertionError('Expected the next still-unsupported Aero15t timer counter-enable expression')
 
 
 def guard_cases(entry,units):
@@ -173,19 +192,25 @@ def guard_cases(entry,units):
 
 def named_bit_guard_cases(entry, units):
     source = entry.read_text(encoding='ascii')
-    constants = next(unit for unit in units if unit.stem=='udrivedcpc')
+    word_constants = next(unit for unit in units if unit.stem=='udrivedcpc')
+    dword_constants = next(unit for unit in units if unit.stem=='umodeldata')
     for label,old,new,expected in (
         ('array-bound','arDriveWord[1].STATUS_WORD.swb_Fault','arDriveWord[10].STATUS_WORD.swb_Fault',
          'sbit predicate needs a verified'),
         ('shadowing','var Results','const swb_Fault = 2; var Results',
          'one unshadowed public integer literal'),
-        ('bit-width','swb_Fault = 3;','swb_Fault = 16;',
+        ('word-width','swb_Fault = 3;','swb_Fault = 16;',
          'Named Word bit must be a public integer literal in 0..15'),
+        ('dword-width','cpb_EmergeReady = 0;','cpb_EmergeReady = 32;',
+         'Named DWord bit must be a public integer literal in 0..31'),
     ):
         folder = WORK/'guard-inputs'/label
-        if label == 'bit-width':
+        if label in ('word-width','dword-width'):
+            constants = word_constants if label=='word-width' else dword_constants
             replacement = folder/constants.name
-            write_fixture(replacement,constants.read_text(encoding='ascii').replace(old,new,1))
+            original = constants.read_text(encoding='ascii')
+            assert old in original
+            write_fixture(replacement,original.replace(old,new,1))
             source_path = entry
             unit_paths = [replacement if unit==constants else unit for unit in units]
         else:
@@ -200,7 +225,7 @@ def named_bit_guard_cases(entry, units):
             assert error.code=='MP022' and expected in str(error), error
         else:
             raise AssertionError(f'Named Word bit accepted {label}')
-    return 3
+    return 4
 
 
 def observe_bit_assignments(out, name, count):
@@ -211,10 +236,11 @@ def observe_bit_assignments(out, name, count):
     timer = next(value for symbol,value in symbols.items() if symbol.endswith('_$$_PROBETIMER'))
     array = next(value for symbol,value in symbols.items() if symbol.endswith('_$$_PROBETIMERS'))
     flags = RECORD_START+768
+    panel_words = {address for _,address,_,_,_,_ in PANEL_BITS}
     events = []
 
     def memory(_, operation, address, width, value, __):
-        if address in (timer, array+2, flags) or address in STATUS_WORDS:
+        if address in (timer, array+2, flags, RECORD_START) or address in STATUS_WORDS or address in panel_words:
             events.append((address,width,None if operation==UC_MEM_READ else value))
 
     def instrumented(arch, mode):
@@ -238,6 +264,11 @@ def observe_bit_assignments(out, name, count):
     for position,_ in reads:
         assert events[position+1] == (flags,4,None)
         assert events[position+2][:2] == (flags,4) and events[position+2][2] is not None
+    reads = [(i,event) for i,event in enumerate(events) if event[0] in panel_words and event[2] is None]
+    assert [event for _,event in reads] == [(address,4,None) for _,address,_,_,_,_ in PANEL_BITS for _ in range(2)]
+    for position,_ in reads:
+        assert events[position+1] == (RECORD_START,4,None)
+        assert events[position+2][:2] == (RECORD_START,4) and events[position+2][2] is not None
     trace['nestedBitAccesses'] = events
     return values, trace
 

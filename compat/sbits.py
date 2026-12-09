@@ -542,20 +542,48 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
                                       dtcm_layout=layout, indexed_member=(len(members)-2,index))
         if address is None:
             return None
-        selector_position = bracket+6
+        return named_dtcm_bit(address,bracket+6,16)
+
+    def named_dtcm_bit(address, selector_position, width):
         selector = keys[selector_position]
         visible = [source for source,start,names in imports.values()
                    if start<=selector_position and selector in names and selector in predicate_names(source,names)]
+        kind = 'Word' if width==16 else 'DWord'
         if len(visible)!=1 or selector in declared or selector==module.name:
-            fail(selector_position,'Named Word bit requires one unshadowed public integer literal')
+            fail(selector_position,f'Named {kind} bit requires one unshadowed public integer literal')
         enum_owner, = visible
         cache_key = enum_owner.path, selector
         if cache_key not in bit_constants:
             bit_constants[cache_key] = public_integer_literal(enum_owner,selector,field_selector=True)
         bit = bit_constants[cache_key]
-        if bit is None or bit >= 16:
-            fail(selector_position,'Named Word bit must be a public integer literal in 0..15')
-        return Expr(f'APCReadRAMBit(System.LongWord(@{address}), 16, {bit})','bit',True)
+        if bit is None or bit >= width:
+            fail(selector_position,f'Named {kind} bit must be a public integer literal in 0..{width-1}')
+        return Expr(f'APCReadRAMBit(System.LongWord(@{address}), {width}, {bit})','bit',True)
+
+    def fixed_named_dword_bit(first,last,connection):
+        if (not fixed_bit_record or connection is None or connection.ram_width!=32
+                or connection.address is None or scoped_reference(range(first,last))):
+            return None
+        if keys[first]=='(' and keys[last-1]==')':
+            first+=1
+            last-=1
+        if last-first<5 or (last-first)%2==0:
+            return None
+        if any(tokens[i].kind!='id' for i in range(first,last,2)) or any(
+                keys[i]!='.' for i in range(first+1,last,2)):
+            return None
+        owner = predicate_record_owner(first,'dword')
+        owner_path,layout,_ = fixed_bit_record
+        if owner is None or owner.path!=owner_path:
+            return None
+        from .record_members import public_record_field
+
+        members = tuple(tokens[i].text for i in range(first+2,last-1,2))
+        address = public_record_field(owner,keys[first],members,'dword',project,
+                                      fixed_dtcm=True,dtcm_layout=layout)
+        if address is None:
+            return None
+        return named_dtcm_bit(address,last-1,32)
 
     def boolean_cast_literal(first,last):
         if (first+4>last or keys[first:first+2]!=['boolean','('] or keys[first+3]!=')'
@@ -1005,6 +1033,7 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
                    or gpio_comparison(first,last,connection)
                    or fixed_ram_word_comparison(first,last,connection)
                    or fixed_record_word_comparison(first,last,connection)
+                   or fixed_named_dword_bit(first,last,connection)
                    or fixed_masked_dword_pair(first,last,connection)
                    or parse(first,last,checked_predicate=checked))
             if checked and value.kind=='bool' and value.canonical:

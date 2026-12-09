@@ -15,10 +15,12 @@ LocLog исключён из ночных проверок. Последнее �
 перед изменением поля. Полный Aero15t проходит четыре условия Real
 и восемь условий LongInt. Девять именованных битов Word проверены по
 двум состояниям в Debug и Release. Проверено условие двух DWord и маски
-с сохранением порядка обращений к RAM. Следующая точка —
-`uMainCycle.mpas:294:23`, именованный бит вложенного поля без индекса.
+с сохранением порядка обращений к RAM. Четыре именованных бита вложенных
+DWord прошли Debug и Release. Полный `uMainCycle` принят. Следующая точка
+базовой сборки — `Timer/uTimers.mpas:49:3`, проверка библиотек таймеров.
 [Проверка Word](../reports/F767_AERO15T_NAMED_WORD_BIT_2026-12-09.md) ·
-[Проверка маски](../reports/F767_AERO15T_MASKED_DWORD_PAIR_2026-12-09.md).
+[Проверка маски](../reports/F767_AERO15T_MASKED_DWORD_PAIR_2026-12-09.md) ·
+[Чтение DWord](../reports/F767_AERO15T_NESTED_DWORD_READ_2026-12-09.md).
 [Проверка вложенного DWord](../reports/F767_AERO15T_NESTED_DWORD_BIT_2026-12-09.md) ·
 [Проверка Real](../reports/F767_AERO15T_REAL_RANGE_2026-12-09.md) ·
 [Проверка LongInt](../reports/F767_AERO15T_SIGNED_RANGE_2026-12-09.md).
