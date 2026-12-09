@@ -187,7 +187,7 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     string_edits.extend(fill_edits)
     literal_starts.update(fill_literals)
     from .byte_extractors import lower_byte_destinations
-    byte_dest_edits, byte_destinations = lower_byte_destinations(sig, path)
+    byte_dest_edits, byte_destinations = lower_byte_destinations(sig, path, target=target, project=project_string_storage)
     string_edits.extend(byte_dest_edits)
     from .byte_constants import lower_byte_constants
     byte_edits,byte_literals=lower_byte_constants(sig,path,project_string_storage,char_constants=char_constants)

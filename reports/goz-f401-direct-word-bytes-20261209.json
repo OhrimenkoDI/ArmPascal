@@ -1,0 +1,2046 @@
+{
+  "sourceHashes": {
+    "F401.mppar": "e060ad3f6e12c8f0998fd9503bcf96cef8fb435ce4a5a402ffdea9b8a2304dca",
+    "F401.cfg": "338062030978509f07316a9680cc786907dc39abe53f13f12a9c88c364c07e85",
+    "F401.mpas": "992f5f29c8eba802b4eb1a320b168d8b980401cb63c76b92559e83b8e6a06f58",
+    "Dev1585.mpas": "2054b5bf4c05695bb17280bca721226f16cbc47ce39bdfb3df2864cad4e4e1e6",
+    "uTimer401.mpas": "306572d1057860456103da381e9f5bb2f24888306c863d6e16518fde865d9433",
+    "uHX711.mpas": "12effd88b3f664492613873558e20b8fe7139a1e395dfb58aa84aad9c8cadc1c",
+    "uADXL345401.mpas": "7166edf2d829c73deb238bb94ae5fc0f1295b9d2901b2e0af2df7b3160b3fe85",
+    "uADXL345Soft.mpas": "ed2d6f475e0e6924c232f9aa69d3befca19818722ffc5dbbf83dfb471b3e5291",
+    "uTim3DMA401.mpas": "7ee60261665499ec895f0d067c43bdc1065f4edfd48b767d12770062e9d51380",
+    "uTim1Ext.mpas": "d85f4c1fbd11ee360c68416ca8510355b79e76c2006c7bfe4017d28579e42f93",
+    "uTiming.mpas": "36c49ad9f5ef4394c0c96d9346b078353d27e8e9f9c6c8da1078ab6e8d038e40",
+    "uUSART1DMA2p401.mpas": "b80e36fe675da1af550b0703bee967df3634028a0448fd1305d43a09bf34bf89"
+  },
+  "profiles": {
+    "default": [
+      {
+        "profile": "release",
+        "before": {
+          "binSha256": "0f36bbc9c8572cea6bd2f075aa27ba4fa9d509f9ca8730fe8d88c8ac577ef013",
+          "disasmSha256": "4996af8d6a9a5013adcf58f0d2382410ae4e186f7724487a0034a31f5aaaf31b",
+          "flashBytes": 18713,
+          "staticRamBytes": 6328,
+          "initInstructions": 5326,
+          "adxl": {
+            "startup": {
+              "stepAfterInit": 0,
+              "outputModeWithLowLatch": true,
+              "counterReads": 950,
+              "delayCalls": 475,
+              "sdaSamples": 0,
+              "gpioBitWrites": 950,
+              "gpioFields": {
+                "mode": 1280,
+                "type": 48,
+                "speed": 3840,
+                "pull": 1280
+              }
+            },
+            "frames": [
+              {
+                "firstStep": 0,
+                "lastStep": 475,
+                "gpioEvents": 524,
+                "sampledBytes": "0080ffff3412",
+                "axes": [
+                  -32768,
+                  -1,
+                  4660
+                ],
+                "gpioTraceSha256": "f18ce19f331a460cb3ea46fbc922e555cb6107b9021ebfc288a1cafcacd4a382"
+              },
+              {
+                "firstStep": 224,
+                "lastStep": 475,
+                "gpioEvents": 299,
+                "sampledBytes": "0100feff0180",
+                "axes": [
+                  1,
+                  -2,
+                  -32767
+                ],
+                "gpioTraceSha256": "ed2b2d35592b8e39333872cb3e5217012e346ba75486957bd1c3b42741179c47"
+              }
+            ],
+            "filterStepsPerCycle": 6,
+            "restartStep": 224,
+            "initInstructions": 91197,
+            "tickInstructions": 38373,
+            "functions": {
+              "UADXL345SOFT_$$_ADXL34SOTTINIT": {
+                "instructionBytes": 390,
+                "gpioCalls": 17
+              },
+              "UADXL345SOFT_$$_ADXL34REALTIME": {
+                "instructionBytes": 1108,
+                "gpioCalls": 17
+              }
+            },
+            "axisStores": [
+              [
+                "X",
+                0,
+                1,
+                0
+              ],
+              [
+                "X",
+                1,
+                1,
+                128
+              ],
+              [
+                "Y",
+                0,
+                1,
+                255
+              ],
+              [
+                "Y",
+                1,
+                1,
+                255
+              ],
+              [
+                "Z",
+                0,
+                1,
+                52
+              ],
+              [
+                "Z",
+                1,
+                1,
+                18
+              ],
+              [
+                "X",
+                0,
+                1,
+                1
+              ],
+              [
+                "X",
+                1,
+                1,
+                0
+              ],
+              [
+                "Y",
+                0,
+                1,
+                254
+              ],
+              [
+                "Y",
+                1,
+                1,
+                255
+              ],
+              [
+                "Z",
+                0,
+                1,
+                1
+              ],
+              [
+                "Z",
+                1,
+                1,
+                128
+              ]
+            ],
+            "byteHelperSites": 12
+          }
+        },
+        "after": {
+          "binSha256": "f8d594c7811873867b8609594e6101354d70a4e63b6847b27d63f5d404094474",
+          "disasmSha256": "caf2ee20984036f46487bd9e36b8d1d0171ff3900ff58177a3a4efeb98e930ee",
+          "flashBytes": 18629,
+          "staticRamBytes": 6328,
+          "initInstructions": 5326,
+          "adxl": {
+            "startup": {
+              "stepAfterInit": 0,
+              "outputModeWithLowLatch": true,
+              "counterReads": 950,
+              "delayCalls": 475,
+              "sdaSamples": 0,
+              "gpioBitWrites": 950,
+              "gpioFields": {
+                "mode": 1280,
+                "type": 48,
+                "speed": 3840,
+                "pull": 1280
+              }
+            },
+            "frames": [
+              {
+                "firstStep": 0,
+                "lastStep": 475,
+                "gpioEvents": 524,
+                "sampledBytes": "0080ffff3412",
+                "axes": [
+                  -32768,
+                  -1,
+                  4660
+                ],
+                "gpioTraceSha256": "f18ce19f331a460cb3ea46fbc922e555cb6107b9021ebfc288a1cafcacd4a382"
+              },
+              {
+                "firstStep": 224,
+                "lastStep": 475,
+                "gpioEvents": 299,
+                "sampledBytes": "0100feff0180",
+                "axes": [
+                  1,
+                  -2,
+                  -32767
+                ],
+                "gpioTraceSha256": "ed2b2d35592b8e39333872cb3e5217012e346ba75486957bd1c3b42741179c47"
+              }
+            ],
+            "filterStepsPerCycle": 6,
+            "restartStep": 224,
+            "initInstructions": 91197,
+            "tickInstructions": 38271,
+            "functions": {
+              "UADXL345SOFT_$$_ADXL34SOTTINIT": {
+                "instructionBytes": 362,
+                "gpioCalls": 17
+              },
+              "UADXL345SOFT_$$_ADXL34REALTIME": {
+                "instructionBytes": 1076,
+                "gpioCalls": 17
+              }
+            },
+            "axisStores": [
+              [
+                "X",
+                0,
+                1,
+                0
+              ],
+              [
+                "X",
+                1,
+                1,
+                128
+              ],
+              [
+                "Y",
+                0,
+                1,
+                255
+              ],
+              [
+                "Y",
+                1,
+                1,
+                255
+              ],
+              [
+                "Z",
+                0,
+                1,
+                52
+              ],
+              [
+                "Z",
+                1,
+                1,
+                18
+              ],
+              [
+                "X",
+                0,
+                1,
+                1
+              ],
+              [
+                "X",
+                1,
+                1,
+                0
+              ],
+              [
+                "Y",
+                0,
+                1,
+                254
+              ],
+              [
+                "Y",
+                1,
+                1,
+                255
+              ],
+              [
+                "Z",
+                0,
+                1,
+                1
+              ],
+              [
+                "Z",
+                1,
+                1,
+                128
+              ]
+            ],
+            "byteHelperSites": 0
+          }
+        },
+        "traceSha256": "589b2d3a81e156365428478da991945d52c1f5fff80a1905ae0c1b462549d950"
+      },
+      {
+        "profile": "debug",
+        "before": {
+          "binSha256": "2e1e3977d1771e932b31b6f23cc2f612d52462dc7c84524554b2b545cbf51e8c",
+          "disasmSha256": "f9bbaece40aeb5f707a59c917f9c53ee29dca93fccf70b2d28e718b4b43815c8",
+          "flashBytes": 27441,
+          "staticRamBytes": 6328,
+          "initInstructions": 9522,
+          "adxl": {
+            "startup": {
+              "stepAfterInit": 0,
+              "outputModeWithLowLatch": true,
+              "counterReads": 950,
+              "delayCalls": 475,
+              "sdaSamples": 0,
+              "gpioBitWrites": 950,
+              "gpioFields": {
+                "mode": 1280,
+                "type": 48,
+                "speed": 3840,
+                "pull": 1280
+              }
+            },
+            "frames": [
+              {
+                "firstStep": 0,
+                "lastStep": 475,
+                "gpioEvents": 524,
+                "sampledBytes": "0080ffff3412",
+                "axes": [
+                  -32768,
+                  -1,
+                  4660
+                ],
+                "gpioTraceSha256": "f18ce19f331a460cb3ea46fbc922e555cb6107b9021ebfc288a1cafcacd4a382"
+              },
+              {
+                "firstStep": 224,
+                "lastStep": 475,
+                "gpioEvents": 299,
+                "sampledBytes": "0100feff0180",
+                "axes": [
+                  1,
+                  -2,
+                  -32767
+                ],
+                "gpioTraceSha256": "ed2b2d35592b8e39333872cb3e5217012e346ba75486957bd1c3b42741179c47"
+              }
+            ],
+            "filterStepsPerCycle": 6,
+            "restartStep": 224,
+            "initInstructions": 134184,
+            "tickInstructions": 62150,
+            "functions": {
+              "UADXL345SOFT_$$_ADXL34SOTTINIT": {
+                "instructionBytes": 660,
+                "gpioCalls": 17
+              },
+              "UADXL345SOFT_$$_ADXL34REALTIME": {
+                "instructionBytes": 1432,
+                "gpioCalls": 17
+              }
+            },
+            "axisStores": [
+              [
+                "X",
+                0,
+                1,
+                0
+              ],
+              [
+                "X",
+                1,
+                1,
+                128
+              ],
+              [
+                "Y",
+                0,
+                1,
+                255
+              ],
+              [
+                "Y",
+                1,
+                1,
+                255
+              ],
+              [
+                "Z",
+                0,
+                1,
+                52
+              ],
+              [
+                "Z",
+                1,
+                1,
+                18
+              ],
+              [
+                "X",
+                0,
+                1,
+                1
+              ],
+              [
+                "X",
+                1,
+                1,
+                0
+              ],
+              [
+                "Y",
+                0,
+                1,
+                254
+              ],
+              [
+                "Y",
+                1,
+                1,
+                255
+              ],
+              [
+                "Z",
+                0,
+                1,
+                1
+              ],
+              [
+                "Z",
+                1,
+                1,
+                128
+              ]
+            ],
+            "byteHelperSites": 12
+          }
+        },
+        "after": {
+          "binSha256": "fe077ade78538ce1087c858cb873f00a69365d29671de4d79adec6050fe22bb7",
+          "disasmSha256": "e12f8a0a6402a1068df4a9ed710c6f1364ffc3a0019e37b6e89b9ac76afd97bf",
+          "flashBytes": 27269,
+          "staticRamBytes": 6328,
+          "initInstructions": 9522,
+          "adxl": {
+            "startup": {
+              "stepAfterInit": 0,
+              "outputModeWithLowLatch": true,
+              "counterReads": 950,
+              "delayCalls": 475,
+              "sdaSamples": 0,
+              "gpioBitWrites": 950,
+              "gpioFields": {
+                "mode": 1280,
+                "type": 48,
+                "speed": 3840,
+                "pull": 1280
+              }
+            },
+            "frames": [
+              {
+                "firstStep": 0,
+                "lastStep": 475,
+                "gpioEvents": 524,
+                "sampledBytes": "0080ffff3412",
+                "axes": [
+                  -32768,
+                  -1,
+                  4660
+                ],
+                "gpioTraceSha256": "f18ce19f331a460cb3ea46fbc922e555cb6107b9021ebfc288a1cafcacd4a382"
+              },
+              {
+                "firstStep": 224,
+                "lastStep": 475,
+                "gpioEvents": 299,
+                "sampledBytes": "0100feff0180",
+                "axes": [
+                  1,
+                  -2,
+                  -32767
+                ],
+                "gpioTraceSha256": "ed2b2d35592b8e39333872cb3e5217012e346ba75486957bd1c3b42741179c47"
+              }
+            ],
+            "filterStepsPerCycle": 6,
+            "restartStep": 224,
+            "initInstructions": 134184,
+            "tickInstructions": 61898,
+            "functions": {
+              "UADXL345SOFT_$$_ADXL34SOTTINIT": {
+                "instructionBytes": 612,
+                "gpioCalls": 17
+              },
+              "UADXL345SOFT_$$_ADXL34REALTIME": {
+                "instructionBytes": 1380,
+                "gpioCalls": 17
+              }
+            },
+            "axisStores": [
+              [
+                "X",
+                0,
+                1,
+                0
+              ],
+              [
+                "X",
+                1,
+                1,
+                128
+              ],
+              [
+                "Y",
+                0,
+                1,
+                255
+              ],
+              [
+                "Y",
+                1,
+                1,
+                255
+              ],
+              [
+                "Z",
+                0,
+                1,
+                52
+              ],
+              [
+                "Z",
+                1,
+                1,
+                18
+              ],
+              [
+                "X",
+                0,
+                1,
+                1
+              ],
+              [
+                "X",
+                1,
+                1,
+                0
+              ],
+              [
+                "Y",
+                0,
+                1,
+                254
+              ],
+              [
+                "Y",
+                1,
+                1,
+                255
+              ],
+              [
+                "Z",
+                0,
+                1,
+                1
+              ],
+              [
+                "Z",
+                1,
+                1,
+                128
+              ]
+            ],
+            "byteHelperSites": 0
+          }
+        },
+        "traceSha256": "589b2d3a81e156365428478da991945d52c1f5fff80a1905ae0c1b462549d950"
+      }
+    ],
+    "direct-gpio": [
+      {
+        "profile": "release",
+        "before": {
+          "binSha256": "d6c7d99a8564f4dd34ef35fc033a545b90a2dd41efd936466da2d1901f0815ba",
+          "disasmSha256": "c27d3296b7da1fe1d2690a11514d0e96aa63e840d092050fbd0c322b5e1d9924",
+          "flashBytes": 18585,
+          "staticRamBytes": 6328,
+          "initInstructions": 5326,
+          "adxl": {
+            "startup": {
+              "stepAfterInit": 0,
+              "outputModeWithLowLatch": true,
+              "counterReads": 950,
+              "delayCalls": 475,
+              "sdaSamples": 0,
+              "gpioBitWrites": 950,
+              "gpioFields": {
+                "mode": 1280,
+                "type": 48,
+                "speed": 3840,
+                "pull": 1280
+              }
+            },
+            "frames": [
+              {
+                "firstStep": 0,
+                "lastStep": 475,
+                "gpioEvents": 524,
+                "sampledBytes": "0080ffff3412",
+                "axes": [
+                  -32768,
+                  -1,
+                  4660
+                ],
+                "gpioTraceSha256": "f18ce19f331a460cb3ea46fbc922e555cb6107b9021ebfc288a1cafcacd4a382"
+              },
+              {
+                "firstStep": 224,
+                "lastStep": 475,
+                "gpioEvents": 299,
+                "sampledBytes": "0100feff0180",
+                "axes": [
+                  1,
+                  -2,
+                  -32767
+                ],
+                "gpioTraceSha256": "ed2b2d35592b8e39333872cb3e5217012e346ba75486957bd1c3b42741179c47"
+              }
+            ],
+            "filterStepsPerCycle": 6,
+            "restartStep": 224,
+            "initInstructions": 71247,
+            "tickInstructions": 21282,
+            "functions": {
+              "UADXL345SOFT_$$_ADXL34SOTTINIT": {
+                "instructionBytes": 322,
+                "gpioCalls": 0
+              },
+              "UADXL345SOFT_$$_ADXL34REALTIME": {
+                "instructionBytes": 1040,
+                "gpioCalls": 0
+              }
+            },
+            "axisStores": [
+              [
+                "X",
+                0,
+                1,
+                0
+              ],
+              [
+                "X",
+                1,
+                1,
+                128
+              ],
+              [
+                "Y",
+                0,
+                1,
+                255
+              ],
+              [
+                "Y",
+                1,
+                1,
+                255
+              ],
+              [
+                "Z",
+                0,
+                1,
+                52
+              ],
+              [
+                "Z",
+                1,
+                1,
+                18
+              ],
+              [
+                "X",
+                0,
+                1,
+                1
+              ],
+              [
+                "X",
+                1,
+                1,
+                0
+              ],
+              [
+                "Y",
+                0,
+                1,
+                254
+              ],
+              [
+                "Y",
+                1,
+                1,
+                255
+              ],
+              [
+                "Z",
+                0,
+                1,
+                1
+              ],
+              [
+                "Z",
+                1,
+                1,
+                128
+              ]
+            ],
+            "byteHelperSites": 12
+          }
+        },
+        "after": {
+          "binSha256": "25eb31fa1ea6d0f044920a51612542dff85453ab2f49991419e260ec18954c84",
+          "disasmSha256": "b64ab6f49208811eaf8e7f212da376c457fd64a2f93797a26eac6e44f74b1a29",
+          "flashBytes": 18501,
+          "staticRamBytes": 6328,
+          "initInstructions": 5326,
+          "adxl": {
+            "startup": {
+              "stepAfterInit": 0,
+              "outputModeWithLowLatch": true,
+              "counterReads": 950,
+              "delayCalls": 475,
+              "sdaSamples": 0,
+              "gpioBitWrites": 950,
+              "gpioFields": {
+                "mode": 1280,
+                "type": 48,
+                "speed": 3840,
+                "pull": 1280
+              }
+            },
+            "frames": [
+              {
+                "firstStep": 0,
+                "lastStep": 475,
+                "gpioEvents": 524,
+                "sampledBytes": "0080ffff3412",
+                "axes": [
+                  -32768,
+                  -1,
+                  4660
+                ],
+                "gpioTraceSha256": "f18ce19f331a460cb3ea46fbc922e555cb6107b9021ebfc288a1cafcacd4a382"
+              },
+              {
+                "firstStep": 224,
+                "lastStep": 475,
+                "gpioEvents": 299,
+                "sampledBytes": "0100feff0180",
+                "axes": [
+                  1,
+                  -2,
+                  -32767
+                ],
+                "gpioTraceSha256": "ed2b2d35592b8e39333872cb3e5217012e346ba75486957bd1c3b42741179c47"
+              }
+            ],
+            "filterStepsPerCycle": 6,
+            "restartStep": 224,
+            "initInstructions": 71247,
+            "tickInstructions": 21180,
+            "functions": {
+              "UADXL345SOFT_$$_ADXL34SOTTINIT": {
+                "instructionBytes": 294,
+                "gpioCalls": 0
+              },
+              "UADXL345SOFT_$$_ADXL34REALTIME": {
+                "instructionBytes": 1008,
+                "gpioCalls": 0
+              }
+            },
+            "axisStores": [
+              [
+                "X",
+                0,
+                1,
+                0
+              ],
+              [
+                "X",
+                1,
+                1,
+                128
+              ],
+              [
+                "Y",
+                0,
+                1,
+                255
+              ],
+              [
+                "Y",
+                1,
+                1,
+                255
+              ],
+              [
+                "Z",
+                0,
+                1,
+                52
+              ],
+              [
+                "Z",
+                1,
+                1,
+                18
+              ],
+              [
+                "X",
+                0,
+                1,
+                1
+              ],
+              [
+                "X",
+                1,
+                1,
+                0
+              ],
+              [
+                "Y",
+                0,
+                1,
+                254
+              ],
+              [
+                "Y",
+                1,
+                1,
+                255
+              ],
+              [
+                "Z",
+                0,
+                1,
+                1
+              ],
+              [
+                "Z",
+                1,
+                1,
+                128
+              ]
+            ],
+            "byteHelperSites": 0
+          }
+        },
+        "traceSha256": "589b2d3a81e156365428478da991945d52c1f5fff80a1905ae0c1b462549d950"
+      },
+      {
+        "profile": "debug",
+        "before": {
+          "binSha256": "fe4ef85b716a2535b22e4a44d3019806e146b32c9b45bc75e6f68c840fc6fbbd",
+          "disasmSha256": "d65c7054ae78b02253950d227a155a2bf20b6c39827359a3e8e8366fa6fab1d2",
+          "flashBytes": 27241,
+          "staticRamBytes": 6328,
+          "initInstructions": 9522,
+          "adxl": {
+            "startup": {
+              "stepAfterInit": 0,
+              "outputModeWithLowLatch": true,
+              "counterReads": 950,
+              "delayCalls": 475,
+              "sdaSamples": 0,
+              "gpioBitWrites": 950,
+              "gpioFields": {
+                "mode": 1280,
+                "type": 48,
+                "speed": 3840,
+                "pull": 1280
+              }
+            },
+            "frames": [
+              {
+                "firstStep": 0,
+                "lastStep": 475,
+                "gpioEvents": 524,
+                "sampledBytes": "0080ffff3412",
+                "axes": [
+                  -32768,
+                  -1,
+                  4660
+                ],
+                "gpioTraceSha256": "f18ce19f331a460cb3ea46fbc922e555cb6107b9021ebfc288a1cafcacd4a382"
+              },
+              {
+                "firstStep": 224,
+                "lastStep": 475,
+                "gpioEvents": 299,
+                "sampledBytes": "0100feff0180",
+                "axes": [
+                  1,
+                  -2,
+                  -32767
+                ],
+                "gpioTraceSha256": "ed2b2d35592b8e39333872cb3e5217012e346ba75486957bd1c3b42741179c47"
+              }
+            ],
+            "filterStepsPerCycle": 6,
+            "restartStep": 224,
+            "initInstructions": 103784,
+            "tickInstructions": 35814,
+            "functions": {
+              "UADXL345SOFT_$$_ADXL34SOTTINIT": {
+                "instructionBytes": 556,
+                "gpioCalls": 0
+              },
+              "UADXL345SOFT_$$_ADXL34REALTIME": {
+                "instructionBytes": 1328,
+                "gpioCalls": 0
+              }
+            },
+            "axisStores": [
+              [
+                "X",
+                0,
+                1,
+                0
+              ],
+              [
+                "X",
+                1,
+                1,
+                128
+              ],
+              [
+                "Y",
+                0,
+                1,
+                255
+              ],
+              [
+                "Y",
+                1,
+                1,
+                255
+              ],
+              [
+                "Z",
+                0,
+                1,
+                52
+              ],
+              [
+                "Z",
+                1,
+                1,
+                18
+              ],
+              [
+                "X",
+                0,
+                1,
+                1
+              ],
+              [
+                "X",
+                1,
+                1,
+                0
+              ],
+              [
+                "Y",
+                0,
+                1,
+                254
+              ],
+              [
+                "Y",
+                1,
+                1,
+                255
+              ],
+              [
+                "Z",
+                0,
+                1,
+                1
+              ],
+              [
+                "Z",
+                1,
+                1,
+                128
+              ]
+            ],
+            "byteHelperSites": 12
+          }
+        },
+        "after": {
+          "binSha256": "79931db199b645f4c0d9d5a4de536c2b8bdbd0c125ad0a06327771b330b213a4",
+          "disasmSha256": "880446195c6443bbdef404d02b550c3256c1d1c50eea13c0e7b4ba8df952e69e",
+          "flashBytes": 27073,
+          "staticRamBytes": 6328,
+          "initInstructions": 9522,
+          "adxl": {
+            "startup": {
+              "stepAfterInit": 0,
+              "outputModeWithLowLatch": true,
+              "counterReads": 950,
+              "delayCalls": 475,
+              "sdaSamples": 0,
+              "gpioBitWrites": 950,
+              "gpioFields": {
+                "mode": 1280,
+                "type": 48,
+                "speed": 3840,
+                "pull": 1280
+              }
+            },
+            "frames": [
+              {
+                "firstStep": 0,
+                "lastStep": 475,
+                "gpioEvents": 524,
+                "sampledBytes": "0080ffff3412",
+                "axes": [
+                  -32768,
+                  -1,
+                  4660
+                ],
+                "gpioTraceSha256": "f18ce19f331a460cb3ea46fbc922e555cb6107b9021ebfc288a1cafcacd4a382"
+              },
+              {
+                "firstStep": 224,
+                "lastStep": 475,
+                "gpioEvents": 299,
+                "sampledBytes": "0100feff0180",
+                "axes": [
+                  1,
+                  -2,
+                  -32767
+                ],
+                "gpioTraceSha256": "ed2b2d35592b8e39333872cb3e5217012e346ba75486957bd1c3b42741179c47"
+              }
+            ],
+            "filterStepsPerCycle": 6,
+            "restartStep": 224,
+            "initInstructions": 103784,
+            "tickInstructions": 35562,
+            "functions": {
+              "UADXL345SOFT_$$_ADXL34SOTTINIT": {
+                "instructionBytes": 508,
+                "gpioCalls": 0
+              },
+              "UADXL345SOFT_$$_ADXL34REALTIME": {
+                "instructionBytes": 1280,
+                "gpioCalls": 0
+              }
+            },
+            "axisStores": [
+              [
+                "X",
+                0,
+                1,
+                0
+              ],
+              [
+                "X",
+                1,
+                1,
+                128
+              ],
+              [
+                "Y",
+                0,
+                1,
+                255
+              ],
+              [
+                "Y",
+                1,
+                1,
+                255
+              ],
+              [
+                "Z",
+                0,
+                1,
+                52
+              ],
+              [
+                "Z",
+                1,
+                1,
+                18
+              ],
+              [
+                "X",
+                0,
+                1,
+                1
+              ],
+              [
+                "X",
+                1,
+                1,
+                0
+              ],
+              [
+                "Y",
+                0,
+                1,
+                254
+              ],
+              [
+                "Y",
+                1,
+                1,
+                255
+              ],
+              [
+                "Z",
+                0,
+                1,
+                1
+              ],
+              [
+                "Z",
+                1,
+                1,
+                128
+              ]
+            ],
+            "byteHelperSites": 0
+          }
+        },
+        "traceSha256": "589b2d3a81e156365428478da991945d52c1f5fff80a1905ae0c1b462549d950"
+      }
+    ]
+  },
+  "nativeAdxl": {
+    "binSha256": "c80d76df399540cfd13d547ffd5181aa495ac7ade41f29cdd432a1a39cf931c2",
+    "listingSha256": "043e6323daa34c816ccde711362836667473106005a9e483d041483015ffd268",
+    "modeledBootStoppedAt": 16752,
+    "startup": {
+      "stepAfterInit": 0,
+      "outputModeWithLowLatch": true,
+      "counterReads": 0,
+      "delayCalls": 475,
+      "sdaSamples": 0,
+      "gpioBitWrites": 950,
+      "gpioFields": {
+        "mode": 1280,
+        "type": 48,
+        "speed": 3840,
+        "pull": 1280
+      }
+    },
+    "frames": [
+      {
+        "firstStep": 0,
+        "lastStep": 475,
+        "gpioEvents": 524,
+        "sampledBytes": "0080ffff3412",
+        "axes": [
+          -32768,
+          -1,
+          4660
+        ],
+        "gpioTraceSha256": "f18ce19f331a460cb3ea46fbc922e555cb6107b9021ebfc288a1cafcacd4a382"
+      },
+      {
+        "firstStep": 224,
+        "lastStep": 475,
+        "gpioEvents": 299,
+        "sampledBytes": "0100feff0180",
+        "axes": [
+          1,
+          -2,
+          -32767
+        ],
+        "gpioTraceSha256": "ed2b2d35592b8e39333872cb3e5217012e346ba75486957bd1c3b42741179c47"
+      }
+    ],
+    "filterStepsPerCycle": 6,
+    "restartStep": 224,
+    "axisStores": [
+      [
+        "X",
+        0,
+        1,
+        0
+      ],
+      [
+        "X",
+        1,
+        1,
+        128
+      ],
+      [
+        "Y",
+        0,
+        1,
+        255
+      ],
+      [
+        "Y",
+        1,
+        1,
+        255
+      ],
+      [
+        "Z",
+        0,
+        1,
+        52
+      ],
+      [
+        "Z",
+        1,
+        1,
+        18
+      ],
+      [
+        "X",
+        0,
+        1,
+        1
+      ],
+      [
+        "X",
+        1,
+        1,
+        0
+      ],
+      [
+        "Y",
+        0,
+        1,
+        254
+      ],
+      [
+        "Y",
+        1,
+        1,
+        255
+      ],
+      [
+        "Z",
+        0,
+        1,
+        1
+      ],
+      [
+        "Z",
+        1,
+        1,
+        128
+      ]
+    ]
+  },
+  "hardwareAccessed": false,
+  "probes": {
+    "images": [
+      {
+        "target": "STM32F401CC",
+        "profile": "release",
+        "binSha256": "00ceb67f30430f12126b77b870a15596d258d250aa18125a6865b98e0b03e902",
+        "disasmSha256": "922bd0bc37936bbebd8d6e8805e3e287e24822a0b2b0d6459623b437791811b5",
+        "values": [
+          43794,
+          13330,
+          2712847156,
+          2712801844,
+          2704544308,
+          305402420
+        ],
+        "byteWrites": [
+          [
+            "shortvalue",
+            0,
+            18
+          ],
+          [
+            "shortvalue",
+            1,
+            52
+          ],
+          [
+            "wide",
+            0,
+            52
+          ],
+          [
+            "wide",
+            1,
+            18
+          ],
+          [
+            "wide",
+            2,
+            52
+          ],
+          [
+            "wide",
+            3,
+            18
+          ]
+        ],
+        "execution": {
+          "executedInstructions": 1143,
+          "unalignedRamAccesses": [],
+          "ramAccessWidths": {
+            "write1": 163,
+            "write4": 28,
+            "read4": 24,
+            "write2": 1,
+            "read2": 4
+          },
+          "note": "Includes startup; instructions are not cycles or hardware time.",
+          "rawRecordBytes": {},
+          "observedStackBytes": 76
+        }
+      },
+      {
+        "target": "STM32F401CC",
+        "profile": "debug",
+        "binSha256": "d0fe26c4f7429ec7605bd2a40ccbaccfb5cfcc83c6bc7a778451ef43b772f370",
+        "disasmSha256": "4dedac10a99a752343e62c2ad612468e2165a934cdc4515a692ed2c05d0efafa",
+        "values": [
+          43794,
+          13330,
+          2712847156,
+          2712801844,
+          2704544308,
+          305402420
+        ],
+        "byteWrites": [
+          [
+            "shortvalue",
+            0,
+            18
+          ],
+          [
+            "shortvalue",
+            1,
+            52
+          ],
+          [
+            "wide",
+            0,
+            52
+          ],
+          [
+            "wide",
+            1,
+            18
+          ],
+          [
+            "wide",
+            2,
+            52
+          ],
+          [
+            "wide",
+            3,
+            18
+          ]
+        ],
+        "execution": {
+          "executedInstructions": 1237,
+          "unalignedRamAccesses": [],
+          "ramAccessWidths": {
+            "write1": 167,
+            "write4": 45,
+            "read4": 44,
+            "write2": 3,
+            "read2": 9,
+            "read1": 8
+          },
+          "note": "Includes startup; instructions are not cycles or hardware time.",
+          "rawRecordBytes": {},
+          "observedStackBytes": 124
+        }
+      },
+      {
+        "target": "STM32F401RC",
+        "profile": "release",
+        "binSha256": "00ceb67f30430f12126b77b870a15596d258d250aa18125a6865b98e0b03e902",
+        "disasmSha256": "922bd0bc37936bbebd8d6e8805e3e287e24822a0b2b0d6459623b437791811b5",
+        "values": [
+          43794,
+          13330,
+          2712847156,
+          2712801844,
+          2704544308,
+          305402420
+        ],
+        "byteWrites": [
+          [
+            "shortvalue",
+            0,
+            18
+          ],
+          [
+            "shortvalue",
+            1,
+            52
+          ],
+          [
+            "wide",
+            0,
+            52
+          ],
+          [
+            "wide",
+            1,
+            18
+          ],
+          [
+            "wide",
+            2,
+            52
+          ],
+          [
+            "wide",
+            3,
+            18
+          ]
+        ],
+        "execution": {
+          "executedInstructions": 1143,
+          "unalignedRamAccesses": [],
+          "ramAccessWidths": {
+            "write1": 163,
+            "write4": 28,
+            "read4": 24,
+            "write2": 1,
+            "read2": 4
+          },
+          "note": "Includes startup; instructions are not cycles or hardware time.",
+          "rawRecordBytes": {},
+          "observedStackBytes": 76
+        }
+      },
+      {
+        "target": "STM32F401RC",
+        "profile": "debug",
+        "binSha256": "d0fe26c4f7429ec7605bd2a40ccbaccfb5cfcc83c6bc7a778451ef43b772f370",
+        "disasmSha256": "4dedac10a99a752343e62c2ad612468e2165a934cdc4515a692ed2c05d0efafa",
+        "values": [
+          43794,
+          13330,
+          2712847156,
+          2712801844,
+          2704544308,
+          305402420
+        ],
+        "byteWrites": [
+          [
+            "shortvalue",
+            0,
+            18
+          ],
+          [
+            "shortvalue",
+            1,
+            52
+          ],
+          [
+            "wide",
+            0,
+            52
+          ],
+          [
+            "wide",
+            1,
+            18
+          ],
+          [
+            "wide",
+            2,
+            52
+          ],
+          [
+            "wide",
+            3,
+            18
+          ]
+        ],
+        "execution": {
+          "executedInstructions": 1237,
+          "unalignedRamAccesses": [],
+          "ramAccessWidths": {
+            "write1": 167,
+            "write4": 45,
+            "read4": 44,
+            "write2": 3,
+            "read2": 9,
+            "read1": 8
+          },
+          "note": "Includes startup; instructions are not cycles or hardware time.",
+          "rawRecordBytes": {},
+          "observedStackBytes": 124
+        }
+      },
+      {
+        "target": "STM32F401RE",
+        "profile": "release",
+        "binSha256": "e15f2306bf6f67a8c68b5c3ffabd13852bfb7b2c14dc1e4d517fb231286673d8",
+        "disasmSha256": "b51392c39dd4354ebb5cf2b2fc79481e4d2a928b54385aaf2b3e40912495d78c",
+        "values": [
+          43794,
+          13330,
+          2712847156,
+          2712801844,
+          2704544308,
+          305402420
+        ],
+        "byteWrites": [
+          [
+            "shortvalue",
+            0,
+            18
+          ],
+          [
+            "shortvalue",
+            1,
+            52
+          ],
+          [
+            "wide",
+            0,
+            52
+          ],
+          [
+            "wide",
+            1,
+            18
+          ],
+          [
+            "wide",
+            2,
+            52
+          ],
+          [
+            "wide",
+            3,
+            18
+          ]
+        ],
+        "execution": {
+          "executedInstructions": 1143,
+          "unalignedRamAccesses": [],
+          "ramAccessWidths": {
+            "write1": 163,
+            "write4": 28,
+            "read4": 24,
+            "write2": 1,
+            "read2": 4
+          },
+          "note": "Includes startup; instructions are not cycles or hardware time.",
+          "rawRecordBytes": {},
+          "observedStackBytes": 76
+        }
+      },
+      {
+        "target": "STM32F401RE",
+        "profile": "debug",
+        "binSha256": "cc46de28f5c040b44310f992fedac402212f4f30a2fb670687d16f828aec09c8",
+        "disasmSha256": "8dcf0d52bcde7dcac9e4eed7069593632fa316998cc415c5f857fb89ca0606dd",
+        "values": [
+          43794,
+          13330,
+          2712847156,
+          2712801844,
+          2704544308,
+          305402420
+        ],
+        "byteWrites": [
+          [
+            "shortvalue",
+            0,
+            18
+          ],
+          [
+            "shortvalue",
+            1,
+            52
+          ],
+          [
+            "wide",
+            0,
+            52
+          ],
+          [
+            "wide",
+            1,
+            18
+          ],
+          [
+            "wide",
+            2,
+            52
+          ],
+          [
+            "wide",
+            3,
+            18
+          ]
+        ],
+        "execution": {
+          "executedInstructions": 1237,
+          "unalignedRamAccesses": [],
+          "ramAccessWidths": {
+            "write1": 167,
+            "write4": 45,
+            "read4": 44,
+            "write2": 3,
+            "read2": 9,
+            "read1": 8
+          },
+          "note": "Includes startup; instructions are not cycles or hardware time.",
+          "rawRecordBytes": {},
+          "observedStackBytes": 124
+        }
+      },
+      {
+        "target": "STM32G030F6",
+        "profile": "release",
+        "binSha256": "a23f1316ad1ae16d94492222d59ae82d3be2d897a3c61c7b26bbe75caa7d6b55",
+        "disasmSha256": "be39fd31e8d98f7d651e5a805fb245ee1f5df3eea4394739e194f52d338205d0",
+        "values": [
+          43794,
+          13330,
+          2712847156,
+          2712801844,
+          2704544308,
+          305402420
+        ],
+        "byteWrites": [
+          [
+            "shortvalue",
+            0,
+            18
+          ],
+          [
+            "shortvalue",
+            1,
+            52
+          ],
+          [
+            "wide",
+            0,
+            52
+          ],
+          [
+            "wide",
+            1,
+            18
+          ],
+          [
+            "wide",
+            2,
+            52
+          ],
+          [
+            "wide",
+            3,
+            18
+          ]
+        ],
+        "execution": {
+          "executedInstructions": 1248,
+          "unalignedRamAccesses": [],
+          "ramAccessWidths": {
+            "write1": 175,
+            "write4": 36,
+            "read4": 32,
+            "write2": 1,
+            "read2": 4
+          },
+          "note": "Includes startup; instructions are not cycles or hardware time.",
+          "rawRecordBytes": {},
+          "observedStackBytes": 32
+        }
+      },
+      {
+        "target": "STM32G030F6",
+        "profile": "debug",
+        "binSha256": "dba5efc87493f7bd5040af0387c353ceac1ecab74c343ff04209778290cdfd37",
+        "disasmSha256": "a0f88b03bfde67524dcdc30e9a87c7ddd70d298b3fcbaa1d4bd5698efcc407d0",
+        "values": [
+          43794,
+          13330,
+          2712847156,
+          2712801844,
+          2704544308,
+          305402420
+        ],
+        "byteWrites": [
+          [
+            "shortvalue",
+            0,
+            18
+          ],
+          [
+            "shortvalue",
+            1,
+            52
+          ],
+          [
+            "wide",
+            0,
+            52
+          ],
+          [
+            "wide",
+            1,
+            18
+          ],
+          [
+            "wide",
+            2,
+            52
+          ],
+          [
+            "wide",
+            3,
+            18
+          ]
+        ],
+        "execution": {
+          "executedInstructions": 1353,
+          "unalignedRamAccesses": [],
+          "ramAccessWidths": {
+            "write1": 181,
+            "write4": 46,
+            "read4": 46,
+            "write2": 3,
+            "read2": 9,
+            "read1": 12
+          },
+          "note": "Includes startup; instructions are not cycles or hardware time.",
+          "rawRecordBytes": {},
+          "observedStackBytes": 44
+        }
+      },
+      {
+        "target": "STM32F767ZI",
+        "profile": "release",
+        "binSha256": "b587ad0e23dc0864d2b568dd4b351def3b231862187ecbcc942ff59260195acf",
+        "disasmSha256": "7bacd465fcc4fc8508a5ce9d22c4b7b0d749dad04edc1b21c7bfa82d1cb46f28",
+        "values": [
+          43794,
+          13330,
+          2712847156,
+          2712801844,
+          2704544308,
+          305402420
+        ],
+        "byteWrites": [
+          [
+            "shortvalue",
+            0,
+            18
+          ],
+          [
+            "shortvalue",
+            1,
+            52
+          ],
+          [
+            "wide",
+            0,
+            52
+          ],
+          [
+            "wide",
+            1,
+            18
+          ],
+          [
+            "wide",
+            2,
+            52
+          ],
+          [
+            "wide",
+            3,
+            18
+          ]
+        ],
+        "execution": {
+          "executedInstructions": 1166,
+          "unalignedRamAccesses": [],
+          "ramAccessWidths": {
+            "write1": 163,
+            "write4": 37,
+            "read4": 33,
+            "write2": 1,
+            "read2": 4
+          },
+          "note": "Includes startup; instructions are not cycles or hardware time.",
+          "rawRecordBytes": {},
+          "observedStackBytes": 76
+        }
+      },
+      {
+        "target": "STM32F767ZI",
+        "profile": "debug",
+        "binSha256": "c33630bbf9ae2efb5419f553351d8fe65600f41170f64e00de9e3978924c9c21",
+        "disasmSha256": "f2900b83183901b341e500d9c34654f7b064fdd1f73edd1a71c9506461b84c5c",
+        "values": [
+          43794,
+          13330,
+          2712847156,
+          2712801844,
+          2704544308,
+          305402420
+        ],
+        "byteWrites": [
+          [
+            "shortvalue",
+            0,
+            18
+          ],
+          [
+            "shortvalue",
+            1,
+            52
+          ],
+          [
+            "wide",
+            0,
+            52
+          ],
+          [
+            "wide",
+            1,
+            18
+          ],
+          [
+            "wide",
+            2,
+            52
+          ],
+          [
+            "wide",
+            3,
+            18
+          ]
+        ],
+        "execution": {
+          "executedInstructions": 1279,
+          "unalignedRamAccesses": [],
+          "ramAccessWidths": {
+            "write1": 169,
+            "write4": 55,
+            "read4": 54,
+            "write2": 3,
+            "read2": 9,
+            "read1": 12
+          },
+          "note": "Includes startup; instructions are not cycles or hardware time.",
+          "rawRecordBytes": {},
+          "observedStackBytes": 188
+        }
+      },
+      {
+        "target": "STM32H743VI",
+        "profile": "release",
+        "binSha256": "915af1f68364d0f830d12c510ab311f8ff5b4a6c4f26e99071c0363ee81233af",
+        "disasmSha256": "72b2457886090da04e1151fd9e012a0da2afd5045609785c153662dad979d45e",
+        "values": [
+          43794,
+          13330,
+          2712847156,
+          2712801844,
+          2704544308,
+          305402420
+        ],
+        "byteWrites": [
+          [
+            "shortvalue",
+            0,
+            18
+          ],
+          [
+            "shortvalue",
+            1,
+            52
+          ],
+          [
+            "wide",
+            0,
+            52
+          ],
+          [
+            "wide",
+            1,
+            18
+          ],
+          [
+            "wide",
+            2,
+            52
+          ],
+          [
+            "wide",
+            3,
+            18
+          ]
+        ],
+        "execution": {
+          "executedInstructions": 1166,
+          "unalignedRamAccesses": [],
+          "ramAccessWidths": {
+            "write1": 163,
+            "write4": 37,
+            "read4": 33,
+            "write2": 1,
+            "read2": 4
+          },
+          "note": "Includes startup; instructions are not cycles or hardware time.",
+          "rawRecordBytes": {},
+          "observedStackBytes": 76
+        }
+      },
+      {
+        "target": "STM32H743VI",
+        "profile": "debug",
+        "binSha256": "54ff12c5d2e08ed40221565233611a00db5c037426befc2608debab03e0a9115",
+        "disasmSha256": "ece3ea290065a50ce9ece6d303e575037d0b97be840f3212d2f9daa4347df381",
+        "values": [
+          43794,
+          13330,
+          2712847156,
+          2712801844,
+          2704544308,
+          305402420
+        ],
+        "byteWrites": [
+          [
+            "shortvalue",
+            0,
+            18
+          ],
+          [
+            "shortvalue",
+            1,
+            52
+          ],
+          [
+            "wide",
+            0,
+            52
+          ],
+          [
+            "wide",
+            1,
+            18
+          ],
+          [
+            "wide",
+            2,
+            52
+          ],
+          [
+            "wide",
+            3,
+            18
+          ]
+        ],
+        "execution": {
+          "executedInstructions": 1279,
+          "unalignedRamAccesses": [],
+          "ramAccessWidths": {
+            "write1": 169,
+            "write4": 55,
+            "read4": 54,
+            "write2": 3,
+            "read2": 9,
+            "read1": 12
+          },
+          "note": "Includes startup; instructions are not cycles or hardware time.",
+          "rawRecordBytes": {},
+          "observedStackBytes": 188
+        }
+      }
+    ],
+    "native": {
+      "compilerSha256": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+      "command": [
+        "C:\\Project\\2026-STM\\ArmPascal\\build\\f401-direct-word-bytes\\probe\\native\\compiler\\mPARM.exe",
+        "-RA",
+        "-MSF",
+        "-DBG",
+        "-LHF",
+        "-BIN",
+        "-pSTM32F401RC",
+        "-fo16",
+        "-NC:\\Project\\2026-STM\\ArmPascal\\build\\f401-direct-word-bytes\\probe\\native\\STM32F401RC\\mikroPascal\\ByteDestinationProbe.mppar",
+        "-SPC:\\Project\\2026-STM\\ArmPascal\\build\\f401-direct-word-bytes\\probe\\native\\compiler\\Defs\\",
+        "-SPC:\\Project\\2026-STM\\ArmPascal\\build\\f401-direct-word-bytes\\probe\\native\\compiler\\Uses\\ST M4\\",
+        "-SPC:\\Project\\2026-STM\\ArmPascal\\build\\f401-direct-word-bytes\\probe\\native\\STM32F401RC\\mikroPascal\\",
+        "__Lib_Math.emcl",
+        "__Lib_MathDouble.emcl",
+        "__Lib_Delays.emcl",
+        "__Lib_System_4XX.emcl",
+        "__Lib_GPIO_32F401x_Defs.emcl",
+        "__Lib_GPIO_32F4x1.emcl",
+        "__Lib_Conversions.emcl",
+        "ByteDestinationProbe.mpas"
+      ],
+      "disassembler": [
+        "C:\\ST\\STM32CubeIDE_2.1.0\\STM32CubeIDE\\plugins\\com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.win32_1.0.100.202602081740\\tools\\bin\\arm-none-eabi-objdump.exe",
+        "-D",
+        "-b",
+        "binary",
+        "-marm",
+        "-Mforce-thumb",
+        "C:\\Project\\2026-STM\\ArmPascal\\build\\f401-direct-word-bytes\\probe\\native\\STM32F401RC\\mikroPascal\\ByteDestinationProbe.bin"
+      ],
+      "binSha256": "86b906f63900a6f84e456c4a92c50a05e8d18ce755b23d01d596ab299a0194db",
+      "listingSha256": "6287429bf2298785e23b50f0f913aa369cf9a38ab0557b91eedb9da3a293acf7",
+      "disasmSha256": "7a783f5464cd78a0c8cd53d9a4169f0bc0e7d571026e059938955e15b719d01b",
+      "values": [
+        43794,
+        13330,
+        2712847156,
+        2712801844,
+        2704544308,
+        305402420
+      ]
+    },
+    "expressionRejected": true,
+    "outOfWidthHalted": [
+      "debug",
+      "release"
+    ]
+  },
+  "status": "passed",
+  "pythonTestsPassed": 435
+}
