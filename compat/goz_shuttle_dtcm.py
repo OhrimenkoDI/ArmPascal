@@ -78,32 +78,43 @@ def verify_project(profile, target, modules):
     return owner.path
 
 
-def verified_outprog_clears(consumer, bindings, owners):
-    """Recognize the two original uTranslate stores outside its checked WITH scopes."""
+OUTPROG_SEQUENCES = (
+    (('dcdriveright', 'xp15_o1', 24, '0'), ('dcdriveleft', 'xp15_o2', 25, '0')),
+    (('oxk1_start', 'xp21_o2', 17, '0'), ('oxk2_stop', 'xp21_o1', 16, '1'), ('oxk1_akb', 'xp21_o3', 18, '0')),
+)
+
+
+def verified_outprog_stores(consumer, bindings, owners):
+    """Recognize original uTranslate stores outside its checked WITH scopes."""
     if consumer.name != 'utranslate' or not consumer.is_unit:
         return frozenset()
-    right, left = 'dcdriveright', 'dcdriveleft'
-    expected = ((right, 'xp15_o1', 24), (left, 'xp15_o2', 25))
-    at = [i for i, key in enumerate(consumer.keys) if key in (right, left)]
-    block = [right, ':=', '0', ';', left, ':=', '0', ';']
-    if (len(at) != 2 or at[1] != at[0] + 4 or at[0] == 0
-            or consumer.keys[at[0] - 1] not in ('begin', ';')
-            or consumer.keys[at[0]:at[0] + len(block)] != block):
-        return frozenset()
-    for name, chain_name, bit in expected:
+    return frozenset(name for sequence in OUTPROG_SEQUENCES
+                     if _matches_outprog_stores(consumer, bindings, owners, sequence)
+                     for name, _, _, _ in sequence)
+
+
+def _matches_outprog_stores(consumer, bindings, owners, sequence):
+    names = {name for name, _, _, _ in sequence}
+    uses = [i for i, key in enumerate(consumer.keys) if key in names]
+    if len(uses) != len(sequence) or uses[0] == 0 or consumer.keys[uses[0] - 1] not in ('begin', ';'):
+        return False
+    block = [token for name, _, _, value in sequence for token in (name, ':=', value, ';')]
+    if consumer.keys[uses[0]:uses[0] + len(block)] != block:
+        return False
+    for name, chain_name, bit, _ in sequence:
         owner = owners.get(name)
         binding = bindings.get(name)
         if owner is None or owner.name != 'uperf' or binding is None:
-            return frozenset()
+            return False
         if (binding.register, binding.address, binding.ram_width, binding.bit, binding.ram_symbol) != (
                 'OUTPROG', WINDOW_START + OVERLAYS['outprog'][0], 32, bit, None):
-            return frozenset()
+            return False
         start, end = binding.declaration_start, binding.declaration_end
         if owner.keys[start:end + 1] != [name, ':', 'sbit', 'at', chain_name, ';']:
-            return frozenset()
+            return False
         direct = [index for index in declared_names(owner) if owner.keys[index] == chain_name]
         if (len(direct) != 1 or not owner.public(direct[0]) or direct[0] >= start
                 or owner.keys[direct[0]:direct[0] + 8] !=
                    [chain_name, ':', 'sbit', 'at', 'outprog', '.', str(bit), ';']):
-            return frozenset()
-    return frozenset((right, left))
+            return False
+    return True

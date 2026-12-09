@@ -79,14 +79,15 @@ def archived_cases():
     return results
 
 
-def fixtures():
-    folder = WORK / 'inputs'
+def fixtures(*, work=WORK, program='ShuttleOutProgProbe', aliases_input=ALIASES, body=PAIR,
+             consumer=CONSUMER, statement='ClearOutProg()', seeds=CASES, final_value=None):
+    folder = work / 'inputs'
     folder.mkdir(parents=True, exist_ok=True)
-    source = folder / 'ShuttleOutProgProbe.mpas'
+    source = folder / (program + '.mpas')
     paths = [folder / f'{name}.mpas' for name in ('uMainVar', 'uPerf', 'uTranslate')]
     owner, aliases = declarations()
-    aliases = aliases.replace('implementation', ALIASES + 'implementation')
-    for path, body in zip(paths, (owner, aliases, CONSUMER.format(body=PAIR+' '+WITH)), strict=True):
+    aliases = aliases.replace('implementation', aliases_input + 'implementation')
+    for path, body in zip(paths, (owner, aliases, consumer.format(body=body + ' ' + WITH)), strict=True):
         write_fixture(path, body)
     expected, statements = [], []
     starts, ends = {}, {}
@@ -96,18 +97,18 @@ def fixtures():
         expected.append(value)
 
     statements.extend((f'  OutPhys := ${GUARDS[0]:08X};', f'  OutMask := ${GUARDS[1]:08X};'))
-    for index, seed in enumerate(CASES):
+    for index, seed in enumerate(seeds):
         statements.append(f'  MainVar.OutProg := ${seed:08X};')
         starts[len(expected)*4] = PHASE_START + index
         result(f'${PHASE_START + index:08X}', PHASE_START + index)
-        statements.append('  ClearOutProg();')
+        statements.append(f'  {statement};')
         ends[len(expected)*4] = PHASE_END + index
         result(f'${PHASE_END + index:08X}', PHASE_END + index)
-        result('MainVar.OutProg', seed & ~0x03000000)
+        result('MainVar.OutProg', final_value(seed) if final_value is not None else (seed & ~0x03000000))
     result('OutPhys', GUARDS[0])
     result('OutMask', GUARDS[1])
     result('ScopeProbe.Count', 73)
-    write_fixture(source, '\n'.join(['program ShuttleOutProgProbe;', 'uses uMainVar, uPerf, uTranslate;',
+    write_fixture(source, '\n'.join([f'program {program};', 'uses uMainVar, uPerf, uTranslate;',
                   f'var Results: array[0..{len(expected)}] of DWord;', 'begin', *statements,
                   f'  Results[{len(expected)}] := ${MARKER:08X};', '  while true do;', 'end.', '']))
     return source, paths, expected, starts, ends

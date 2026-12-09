@@ -13,6 +13,14 @@ ALIASES = '''    XP15_O1:sbit at OutProg.24;
 '''
 OWNER = 'unit uPerf; var OutProg:DWord; absolute 0x2000F018;\n' + ALIASES + 'implementation end.'
 PAIR = 'DCDriveRight:=0; DCDriveLeft:=0;'
+TRIPLE = 'oxK1_Start:=0; oxK2_Stop:=1; oxK1_AKB:=0;'
+TRIPLE_ALIASES = '''    XP21_O1:sbit at OutProg.16;
+    XP21_O2:sbit at OutProg.17;
+    XP21_O3:sbit at OutProg.18;
+    oxK1_Start:sbit at XP21_O2;
+    oxK2_Stop:sbit at XP21_O1;
+    oxK1_AKB:sbit at XP21_O3;
+'''
 WITH = 'with ScopeProbe do begin Count:=73; end;'
 CONSUMER = '''unit uTranslate;
 uses uPerf;
@@ -46,6 +54,34 @@ class ShuttleOutProgTests(unittest.TestCase):
         self.assertLess(code.index(first), code.index(second))
         self.assertTrue(result['requiresRAMBits'])
         self.assertFalse(result['requiresGPIO'])
+
+    def test_triple_and_pair_lower_as_independent_ordered_sequences(self):
+        owner = OWNER.replace('implementation', TRIPLE_ALIASES + 'implementation')
+        code, result = convert(body=TRIPLE + ' ' + WITH + ' ' + PAIR, owner=owner)
+        operations = [f'APCWriteRAMBit($2000F018, 32, {bit}, ${value})'
+                      for bit, value in ((17, 0), (16, 1), (18, 0), (24, 0), (25, 0))]
+        offsets = [code.index(operation) for operation in operations]
+        self.assertEqual(offsets, sorted(offsets))
+        self.assertTrue(result['requiresRAMBits'])
+        self.assertFalse(result['requiresGPIO'])
+
+    def test_triple_rejects_bad_order_values_binding_and_scope(self):
+        owner = OWNER.replace('implementation', TRIPLE_ALIASES + 'implementation')
+        bodies = [TRIPLE.replace('oxK2_Stop:=1', 'oxK2_Stop:=0') + ' ' + WITH,
+                  'oxK1_AKB:=0; oxK2_Stop:=1; oxK1_Start:=0; ' + WITH,
+                  'with ScopeProbe do begin ' + TRIPLE + ' end;']
+        for body in bodies:
+            with self.subTest(body=body), self.assertRaisesRegex(CompatibilityError, 'MP022'):
+                convert(body=body, owner=owner)
+        for changed in (owner.replace('XP21_O2:sbit at OutProg.17', 'XP21_O2:sbit at OutProg.19'),
+                        owner.replace('oxK1_Start:sbit at XP21_O2', 'oxK1_Start:sbit at OutProg.17')):
+            with self.subTest(owner=changed), self.assertRaisesRegex(CompatibilityError, 'MP022'):
+                convert(body=TRIPLE + ' ' + WITH, owner=changed)
+        with self.assertRaisesRegex(CompatibilityError, 'MP022'):
+            convert(body=TRIPLE + ' ' + WITH, owner=owner, enabled=False)
+        with self.assertRaisesRegex(CompatibilityError, 'MP022'):
+            convert(body=TRIPLE + ' ' + WITH, owner=owner,
+                    consumer=CONSUMER.replace('unit uTranslate;', 'unit uMainCycle;'))
 
     def test_option_and_original_consumer_are_required(self):
         with self.assertRaisesRegex(CompatibilityError, 'MP022.*ordinary F767 RAM'):
