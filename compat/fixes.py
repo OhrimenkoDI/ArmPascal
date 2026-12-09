@@ -34,6 +34,7 @@ GOZ_WINDOW_HAL_SHA256 = '73e9c2a117cfaf74a231ecead46694e882e5f136546b45c03eea8a4
 GOZ_WINDOW_MOVE_HEADER = 'Procedure Move(Src,Tgt : ^Byte; Size : DWord );'
 GOZ_WINDOW_FILLCHAR_HEADER = 'Procedure FillChar (Src : ^Byte; Size : DWord; Value : Byte);'
 GOZ_WINDOW_SET_HEADER = 'Procedure __Set(Addr , Value : DWord );'
+GOZ_WINDOW_MOVEEX_HEADER = 'Procedure MoveEx ( Src,TgtBase : ^Byte; TgtOfs , Size : DWord);'
 ETH_ADDRESS_SOURCES = (
     GOZ_WINDOW_ETH_SHA256,
     'f37cd0620c5116b9c074e2ac5cdefab4b89cc34d750b395d2c9c7df2091a7ab5',  # Aero15t
@@ -47,7 +48,7 @@ FIX_NAMES = ('crc32-bounds','crc16-word-count','goz-systick-reload','goz-adxl-ha
              'goz-share-timer-mode-setup','goz-share-pwm-scales','goz-window-ether-addresses',
              'ether-address-copies','goz-window-move','goz-window-hal-byte-access','goz-window-fillchar',
              'goz-window-ether-mmio','goz-window-hal-set','goz-window-dwt','goz-window-scb-cache-sfr',
-             'goz-window-gpio-mmio',
+             'goz-window-gpio-mmio','goz-window-moveex',
              'servo-flash-addresses')
 
 
@@ -497,6 +498,25 @@ def goz_window_move_edits(source):
     return [fit_fixed_width_edit(source,start,stop,lines)]
 
 
+def goz_window_moveex_edits(source):
+    header = source.index(GOZ_WINDOW_MOVEEX_HEADER)
+    start = source.index(' begin',header)
+    asm_end = source.index('  end;',start)+len('  end;')
+    stop = source.index(' end;',asm_end)+len(' end;')
+    lines = (
+        'begin',
+        'if Size=0 then Exit; Inc(TgtBase,TgtOfs);',
+        'repeat',
+        'TgtBase^:=Src^;',
+        'Inc(TgtBase);',
+        'Inc(Src); Dec(',
+        'Size); until',
+        'Size=0',
+        ';end;',
+    )
+    return [fit_fixed_width_edit(source,start,stop,lines)]
+
+
 def goz_window_fillchar_edits(source):
     routine = source.index(GOZ_WINDOW_FILLCHAR_HEADER)
     start = source.index(' begin',routine)
@@ -805,6 +825,8 @@ def plan_fixes(inputs, source_texts, requested):
     hal_fixes = (
         ('goz-window-move',goz_window_move_edits,
          'Return at zero length and preserve forward word and byte copies for positive lengths'),
+        ('goz-window-moveex',goz_window_moveex_edits,
+         'Use the legacy offset and forward byte copies, returning before access at zero length'),
         ('goz-window-hal-byte-access',goz_window_hal_byte_access_edits,
          'Keep the native byte, halfword and word accesses and explicit big-endian conversions'),
         ('goz-window-fillchar',goz_window_fillchar_edits,

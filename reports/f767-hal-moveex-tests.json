@@ -1,0 +1,103 @@
+{
+  "target": "STM32F767ZI",
+  "sourceFix": {
+    "id": "goz-window-moveex",
+    "version": 1,
+    "source": "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GOZ-Window\\Ethernet\\HAL_STM32F7xx.mpas",
+    "sha256": "73e9c2a117cfaf74a231ecead46694e882e5f136546b45c03eea8a463d013588",
+    "stage": "before-preprocess",
+    "behavior": "Use the legacy offset and forward byte copies, returning before access at zero length"
+  },
+  "hardwareTested": false,
+  "emulator": {
+    "upstreamRevision": "2bf1098e0defd95dd28553e78f853412e0507958",
+    "dllSha256": "b3e874ddf323d5d2caa4945f24909810fdcb881a4399685f2437455e2c222fee",
+    "architectures": [
+      "arm"
+    ],
+    "reason": "Unicorn #2309: memory hooks corrupt Thumb IT state in released 2.1.4",
+    "upstreamArmTests": "passed",
+    "upstreamArmTestCount": 33
+  },
+  "mPARM": {
+    "binSha256": "4f8dbf1a308845f8887c4a966a7deab0f07670d62a182bb37f94e7bfe5cb1445",
+    "compilerSha256": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+    "listingSha256": "363c20bb69b6a4ea20c02ea544257f31bc3e218aa47ea851d11578278ff41ecd",
+    "entry": "0x080001F8",
+    "callerValues": [
+      165,
+      165,
+      17,
+      17,
+      17,
+      17,
+      17,
+      165
+    ],
+    "zero": {
+      "returned": false,
+      "budget": 64,
+      "reads": 16,
+      "writes": 16,
+      "r3": "0xFFFFFFF0"
+    }
+  },
+  "matrix": {
+    "sizes": [
+      1,
+      64
+    ],
+    "overlapDeltas": [
+      514,
+      0,
+      -1,
+      -3,
+      -9,
+      1,
+      3,
+      7
+    ],
+    "offsets": [
+      0,
+      291,
+      4063516263
+    ],
+    "count": 1536
+  },
+  "profiles": {
+    "debug": {
+      "entry": "0x0800048C",
+      "binSha256": "5da73fe843460014235f0d7e7acef031c8e8eb7c99821ee126d63242ae0d2b9b",
+      "callerValues": [
+        165,
+        165,
+        17,
+        17,
+        17,
+        17,
+        17,
+        165
+      ],
+      "disassemblySha256": "ce840a909225177156ebd8df3f24f37d4dcf48ce35359a1b388a504228a8cfca",
+      "positiveObservations": 1536,
+      "zeroObservations": 3
+    },
+    "release": {
+      "entry": "0x08000384",
+      "binSha256": "5f28ea310419b32fdbc799a10f457a24485bcf5602d477c2a0668317cdf67d86",
+      "callerValues": [
+        165,
+        165,
+        17,
+        17,
+        17,
+        17,
+        17,
+        165
+      ],
+      "disassemblySha256": "9091979948fb2cc20f12d87ebe099b5240b97ea42edf42b94f8a7c834f49d9be",
+      "positiveObservations": 1536,
+      "zeroObservations": 3
+    }
+  }
+}

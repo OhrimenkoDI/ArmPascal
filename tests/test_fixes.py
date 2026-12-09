@@ -137,3 +137,23 @@ class SourceFixTests(unittest.TestCase):
             changed.write_bytes(WINDOW_HAL.read_bytes()+b' ')
             with self.assertRaisesRegex(ValueError,'FIX001.*goz-window-hal-set'):
                 plan_fixes([changed],[read_source(changed)[0]],['goz-window-hal-set'])
+
+    @unittest.skipUnless(WINDOW_HAL.is_file(),'GOZ-Window snapshot is not installed')
+    def test_moveex_fix_composes_with_move_and_preserves_delay(self):
+        source=read_source(WINDOW_HAL)[0]
+        earlier,_,_=prepare_fixed_sources([WINDOW_HAL],[source],['goz-window-move'])
+        repaired,remaining,applied=prepare_fixed_sources([WINDOW_HAL],[source],['goz-window-move','goz-window-moveex'])
+        self.assertFalse(remaining)
+        self.assertEqual(len(repaired[0]),len(source))
+        self.assertEqual(applied[-1]['id'],'goz-window-moveex')
+        header=source.index('Procedure MoveEx ( Src')
+        begin=source.index(' begin',header)
+        delay=source.index('Procedure Delay_Cycle(Cycle: DWord );',begin)
+        self.assertEqual(repaired[0][:begin],earlier[0][:begin])
+        self.assertEqual(repaired[0][delay:],source[delay:])
+        self.assertIn('if Size=0 then Exit; Inc(TgtBase,TgtOfs);',repaired[0][begin:delay])
+        with tempfile.TemporaryDirectory() as temp:
+            changed=Path(temp)/WINDOW_HAL.name
+            changed.write_bytes(WINDOW_HAL.read_bytes()+b' ')
+            with self.assertRaisesRegex(ValueError,'FIX001.*goz-window-moveex'):
+                plan_fixes([changed],[read_source(changed)[0]],['goz-window-moveex'])
