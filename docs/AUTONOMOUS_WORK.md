@@ -68,8 +68,12 @@ HAL Ethernet и драйвер прошли компиляцию в Debug и Rel
 настройку четырёх каналов TIM3 и 16 сценариев IRQ на профиль.
 Полный Debug и Release прошли `uTranslate`, `uTimers` и `uCANDriveDCPC`.
 Период CAN, 11 слотов, пересчёт Real и чтение младшего слова
-совпали с архивным ARM-кодом. Следующая точка — `UART/uUART5DMA.mpas:24:6`,
-непривязанный бит `TC_UART5_ISR_bit` и остальные имена UART5/DMA.
+совпали с архивным ARM-кодом. Полный `uUART5DMA` прошёл
+компиляцию. Машинная проба подтвердила четыре состояния флагов UART5,
+обновление индекса приёма и очистку флага DMA1 Stream 7.
+Следующая точка — `Model/uMasterModel.mpas:208:48`,
+присваивание `Single` в `LongInt`.
+[Проверка прерываний UART5](../reports/F767_AERO15T_UART5_SFR_2026-12-09.md).
 [Цикл CAN Aero15t](../reports/F767_AERO15T_CAN_CYCLE_2026-12-09.md).
 [Проверка таймеров Aero15t](../reports/F767_AERO15T_TIM3_CHANNELS_2026-12-09.md).
 [Округление Real в LongInt](../reports/F767_AERO15T_REAL_TO_INT_2026-12-09.md).

@@ -32,7 +32,7 @@ HAL_FIXES = (
     'goz-window-hal-word-pointers', 'goz-window-hal-dac-scb', 'goz-window-usart-division',
     'goz-window-ether-constants', 'goz-f767-ether-casts',
 )
-PERIPHERAL_FIXES = (*FIXES, 'aero15t-uart5-rx', 'aero15t-ether-mmio', 'aero15t-crc-sfr',
+PERIPHERAL_FIXES = (*FIXES, 'aero15t-uart5-rx', 'aero15t-uart5-sfr', 'aero15t-ether-mmio', 'aero15t-crc-sfr',
                     'aero15t-spi-dma', 'goz-f767-eeprom-registers', 'goz-f767-prefix-literals', 'legacy-f767-powergraph', 'aero15t-strtofloat', 'aero15t-vector-real',
                     'aero15t-atan2', 'aero15t-position-char', 'aero15t-real-declarations',
                     'aero15t-real-to-int', 'aero15t-timers-init', 'aero15t-can-cycle',

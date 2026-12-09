@@ -5,11 +5,14 @@ from pathlib import Path
 
 from .eth_mmio_f767 import TARGET,pin_sources
 from .f767_spi_dma import FIX as AERO_SPI_DMA_FIX, REGISTERS as SPI_DMA_REGISTERS
+from .goz_window_uart5_rx import AERO_SOURCE_SHA as AERO_UART5_SHA
 
 
 FIX='goz-window-device-sfr'
 SHUTTLE_FIX='goz-shuttle-uart2-sfr'
 G2T_FIX='goz-g2t-serial-sfr'
+AERO_UART5_FIX = 'aero15t-uart5-sfr'
+AERO_UART5_ROLE = 'aero-uuart5dma'
 AERO_CRC_FIX = 'aero15t-crc-sfr'
 AERO_CRC_ROLE = 'aero-ether-crc'
 AERO_CRC_SHA = '5458b8ed5ca0ac02b065c571d211f35127a017cdd336b0435c5d51aa13bbced8'
@@ -50,6 +53,18 @@ def plan_g2t(inputs,texts):
             'behavior':'Bind the verified G2T UART5 and USART2 register words and DMA channels'}
 
 
+def plan_aero_uart5(inputs, texts):
+    module = 'uuart5dma'
+
+    def diagnostic(message):
+        raise ValueError(f'FIX001: {AERO_UART5_FIX} {message}')
+
+    selected = pin_sources(inputs, texts, {module:AERO_UART5_SHA}, diagnostic)
+    return {'id':AERO_UART5_FIX,'stage':'frontend','version':1,'source':selected[module],
+            'sha256':AERO_UART5_SHA,'modules':{selected[module]:AERO_UART5_ROLE},
+            'behavior':'Retain UART5 status, DMA1 words and write-one command registers'}
+
+
 def plan_aero_crc(inputs, texts):
     module = 'uetherfun'
 
@@ -65,7 +80,7 @@ def plan_aero_crc(inputs, texts):
 def roles_for_target(applied,target):
     roles={}
     for selected in applied:
-        if selected['id'] not in (FIX,SHUTTLE_FIX,G2T_FIX,AERO_CRC_FIX,AERO_SPI_DMA_FIX):
+        if selected['id'] not in (FIX,SHUTTLE_FIX,G2T_FIX,AERO_CRC_FIX,AERO_UART5_FIX,AERO_SPI_DMA_FIX):
             continue
         if target!=TARGET:
             fail(f'requires {TARGET}')
@@ -124,7 +139,7 @@ def lower_aero_crc(tokens, path, target):
 
 
 def lower(tokens,role,previous_edits):
-    module='uusart2dma' if role==SHUTTLE_ROLE else role.removeprefix('g2t-')
+    module='uusart2dma' if role==SHUTTLE_ROLE else role.removeprefix('g2t-').removeprefix('aero-')
     spec=DATA['modules'][module]
     keys=[t.text.lower() for t in tokens]
     if keys[1]!=module or keys[0] not in ('unit','program'):
@@ -165,7 +180,7 @@ def lower(tokens,role,previous_edits):
             if assigned not in ('0','1'):
                 fail(f'expected literal bit value on line {token.line}')
             mask=f'\u0024{1<<bit:08X}'
-            if (role==SHUTTLE_ROLE or role.startswith('g2t-')) and register in ('usart2_isr','uart5_isr'):
+            if (role in (SHUTTLE_ROLE,AERO_UART5_ROLE) or role.startswith('g2t-')) and register in ('usart2_isr','uart5_isr'):
                 peripheral=register.removesuffix('_isr')
                 if name not in (f'tc_{peripheral}_isr_bit',f'idle_{peripheral}_isr_bit') or assigned!='0':
                     fail('requires a verified UART flag clear')
