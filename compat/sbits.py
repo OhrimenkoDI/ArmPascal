@@ -522,7 +522,9 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
         if owner is None:
             return None
         members=tuple(tokens[index].text for index in range(first+2,last,2))
-        return public_record_field(owner,keys[first],members,kind,project,fixed_dtcm=fixed_dtcm,array_index=array_index)
+        layout = fixed_bit_record[1] if fixed_dtcm and fixed_bit_record and owner.path==fixed_bit_record[0] else None
+        return public_record_field(owner,keys[first],members,kind,project,fixed_dtcm=fixed_dtcm,
+                                   array_index=array_index,dtcm_layout=layout)
 
     def predicate_indexed_word(first,last):
         if (first+6>last or keys[first+3:first+5]!=[']','.'] or tokens[first+5].kind!='id'
@@ -596,21 +598,19 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
             return None
         return named_dtcm_bit(address,last-1,32)
 
-    def fixed_named_dword_group(first,last):
+    def contains_named_dword_bit(first,last):
         if not fixed_bit_record:
             return False
-        separators = [i for i in range(first,last) if keys[i] in ('and','or','xor')]
-        if not separators:
-            return False
-        starts = [first, *(i+1 for i in separators)]
-        for begin,end in zip(starts,[*separators,last],strict=True):
-            while begin < end and keys[begin] in ('(', 'not'):
-                begin += 1
-            while begin < end and keys[end-1] == ')':
-                end -= 1
-            if begin == end or fixed_named_dword_operand(begin,end) is None:
-                return False
-        return True
+        start = first
+        while start < last:
+            end = start+1
+            if (tokens[start].kind=='id' and keys[start-1] not in ('.','@','^')):
+                while end+1 < last and keys[end]=='.' and tokens[end+1].kind=='id':
+                    end += 2
+                if end-start >= 5 and fixed_named_dword_operand(start,end) is not None:
+                    return True
+            start = end
+        return False
 
     def fixed_named_dword_bit(first,last,connection):
         if connection is None or connection.ram_width!=32 or connection.address is None:
@@ -1089,14 +1089,20 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
         value=parse(first,last)
         edits.append((tokens[first].start,tokens[last-1].end,value.code))
         covered.update(range(first,last))
+    needs_named_ram = False
     if target=='STM32F767ZI':
-        for first,last in integer_arguments(module,project,bindings):
+        for first,last in integer_arguments(module,project,bindings,allow_named=fixed_bit_record is not None):
             if scoped_reference(range(first,last)):
                 continue
-            value=parse(first,last)
+            if last==first+1:
+                value=parse(first,last)
+            else:
+                value=fixed_named_dword_operand(first,last)
+                if value is None:
+                    continue
+                needs_named_ram = True
             edits.append((tokens[first].start,tokens[last-1].end,f'System.SmallInt({value.code})'))
             covered.update(range(first,last))
-    named_condition_lowered = False
     for i,key in enumerate(keys):
         if i in removed:continue
         if key==':=':
@@ -1154,7 +1160,7 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
             if (first,last)==stop_bounds:continue
             conditional = key=='if' and keys[last:last+1]==['then']
             named = fixed_named_dword_operand(first,last) if conditional else None
-            named_group = conditional and named is None and fixed_named_dword_group(first,last)
+            named_group = conditional and named is None and contains_named_dword_bit(first,last)
             threshold = aero_real_threshold_condition(first,last) if conditional else None
             if named is None and not named_group and threshold is None and not has_bits(first,last):continue
             checked = (conditional and (checked_scope or named is not None or named_group
@@ -1168,14 +1174,14 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
                 value = threshold
             elif named is not None:
                 value = named
-                named_condition_lowered = True
+                needs_named_ram = True
             elif binding is not None and binding.ram_width:
                 relation = '= 0' if negated else '<> 0'
                 value = Expr(f'({binding.read_expression()} {relation})','bool',True,canonical=True)
             else:
                 field_operand=field_condition(first,last) if conditional else None
                 value=parse(first,last,field_operand,checked_predicate=checked)
-                named_condition_lowered |= named_group
+                needs_named_ram |= named_group
             if ((checked and value.kind in ('bit','bitwise')) or
                     (value.kind=='bit' and value.origin in bindings and bindings[value.origin].serial)):
                 value=Expr('('+value.code+' <> 0)','bool',True,canonical=True)
@@ -1193,5 +1199,5 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
         if next_i is not None and keys[next_i] in ('var','type','const','procedure','function','operator','implementation','begin','end'):
             edits.append((tokens[i].start,tokens[i].end,''))
     needs_gpio = any(not b.serial and not b.ram_width for b in bindings.values())
-    needs_ram = bool(ram) or named_condition_lowered or any(b.ram_width for b in bindings.values())
+    needs_ram = bool(ram) or needs_named_ram or any(b.ram_width for b in bindings.values())
     return edits,allowed,needs_gpio,needs_ram,any(b.serial for b in bindings.values())

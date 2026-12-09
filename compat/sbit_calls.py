@@ -71,8 +71,8 @@ def boolean_arguments(module, project, bindings):
     return public_argument_calls(module,project,calls,{'byte','boolean','string'},CRC_SIGNATURE)
 
 
-def integer_arguments(module, project, bindings):
-    if not bindings or project is None:
+def integer_arguments(module, project, bindings, *, allow_named=False):
+    if project is None or (not bindings and not allow_named):
         return []
     keys, tokens = module.keys, module.tokens
     calls = []
@@ -80,7 +80,7 @@ def integer_arguments(module, project, bindings):
         if tokens[i].kind!='id' or keys[i+1]!='(' or keys[i-1] not in ('begin',';','then','else','do',':'):
             continue
         spans = argument_spans(keys,i+1)
-        if len(spans)!=2 or any(end!=start+1 for start,end in spans):
+        if len(spans)!=2 or spans[0][1]!=spans[0][0]+1:
             continue
         (number,_), (start,end) = spans
         token = tokens[number]
@@ -90,8 +90,9 @@ def integer_arguments(module, project, bindings):
             byte = int(keys[number].removeprefix('$'),16 if token.kind=='hex' else 10)
         except ValueError:
             continue
-        binding = bindings.get(keys[start])
-        if 0<=byte<=255 and binding is not None and binding.ram_width==32:
+        binding = bindings.get(keys[start]) if end==start+1 else None
+        named = allow_named and end-start>=5 and keys[start+1]=='.'
+        if 0<=byte<=255 and (named or (binding is not None and binding.ram_width==32)):
             calls.append((i,key,start,end))
     return public_argument_calls(module,project,calls,{'byte','integer'},INTEGER_SIGNATURE)
 

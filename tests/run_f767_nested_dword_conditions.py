@@ -18,10 +18,10 @@ NAME = 'NestedDwordConditionProbe'
 REGULATION, FLAGS, LOCK, INPUTS = 0x2000F06C, 0x2000F304, 0x2000F02C, 0x2000F000
 START = 0x08005700
 BRANCHES = {0x0800576E: 1, 0x0800577E: 2, 0x0800578C: 3, 0x08006C0C:1, 0x08006C4C:0,
-            0x0800538C:1, 0x08005450:0, 0x08003D74:1, 0x08003DCA:0}
+            0x0800538C:1, 0x08005450:0, 0x08003D74:1, 0x08003DCA:0, 0x0800D85C:1, 0x0800D87C:0}
 READS = [(REGULATION,4)] + [(FLAGS,4)]*4 + [(LOCK,4),(INPUTS,4),(INPUTS,4)]
 PROGRAM = '''program NestedDwordConditionProbe;
-uses uMainVar,uModelData,uPerf;
+uses uMainVar,uModelData,uPerf,uGraphCapture;
 var Outcome:DWord;
 procedure EvaluateGate;
 begin
@@ -55,7 +55,17 @@ begin
      and (MainVar.SRL2Pack.CONTROL_PULT.cpb_Hidro7)
   then Outcome := 1 else Outcome := 0;
 end;
-begin EvaluateGate; CheckNegated; NamedThree; NamedFour; while true do; end.
+procedure Mixed;
+begin
+  if (MainVar.SRL1Pack.CONTROL_PULT<>0) and (MainVar.SRL1Pack.CONTROL_PULT.cpb_RegMove=1)
+  then Outcome := 1 else Outcome := 0;
+end;
+procedure NamedArgument;
+begin
+  PGAddDATA(3, MainVar.SRL1Pack.CONTROL_PULT.cpb_RegMove);
+  Outcome := Capture;
+end;
+begin EvaluateGate; CheckNegated; NamedThree; NamedFour; Mixed; NamedArgument; while true do; end.
 '''
 
 
@@ -76,7 +86,16 @@ def prepare():
             derived = WORK/'inputs'/path.name
             write_fixture(derived,path.read_text(encoding='ascii').replace('implementation',extra+'implementation'))
             inputs.append(derived)
-    return source,inputs
+    capture = WORK/'inputs/uGraphCapture.mpas'
+    write_fixture(capture, """unit uGraphCapture;
+var Capture: DWord;
+procedure PGAddDATA(Channel: Byte; Value: Integer);
+implementation
+procedure PGAddDATA(Channel: Byte; Value: Integer);
+begin Capture := Channel * 2 + Value; end;
+end.
+""")
+    return source,[*inputs,capture]
 
 
 def observe(image, entry, words, output=None, *, changing=()):
@@ -114,7 +133,8 @@ def main():
     archived = native({'condition':(START,0x0800576E,(0x08005858,0x0800585C,0x08005870,0x0800588C,0x08005890)),
                        'negated':(0x08006BFC,0x08006C0C,(0x08006DC4,)),
                        'three':(0x08005362,0x0800538C,(0x08005558,)),
-                       'four':(0x08003D40,0x08003D74,(0x08003F08,))},
+                       'four':(0x08003D40,0x08003D74,(0x08003F08,)),
+                       'mixed':(0x0800D830,0x0800D85C,(0x0800D8D4,))},
                       listing=LISTING,checksum=LISTING_SHA)
     cases = []
     for reg,flags,lock,ready,switch in itertools.product((0,1),range(16),(0,1),(0,1),(0,1)):
@@ -150,7 +170,20 @@ def main():
             reads = [(REGULATION,4)]*len(bits)
             assert observe(archived,start,{REGULATION:0},changing=changes) == (0,reads)
             assert observe(image,named,{REGULATION:0},output,changing=changes) == (1,reads)
-        report[profile] = {'namedGroupCases':24, 'changingWordCases':2, 'flashBytes':result['flashBytes'], 'sha256':result['sha256'],
+        mixed, = (value for name,value in symbols.items() if name.endswith('_$$_MIXED'))
+        named_argument, = (value for name,value in symbols.items() if name.endswith('_$$_NAMEDARGUMENT'))
+        for word in (0, 1, 4, 0x80000000, 0x80000004, 0xFFFFFFFF):
+            words = {LOCK: word}
+            ordinal = (word >> 2) & 1
+            expected = (ordinal, [(LOCK,4)]*2)
+            assert observe(archived,0x0800D830,words) == expected
+            assert observe(image,mixed,words,output) == expected
+            assert observe(image,named_argument,words,output) == (6 + ordinal, [(LOCK,4)])
+        changes = (1, 4)
+        expected = (1, [(LOCK,4)]*2)
+        assert observe(archived,0x0800D830,{LOCK:0},changing=changes) == expected
+        assert observe(image,mixed,{LOCK:0},output,changing=changes) == expected
+        report[profile] = {'mixedCases':7, 'namedArgumentCases':6, 'namedGroupCases':24, 'changingWordCases':2, 'flashBytes':result['flashBytes'], 'sha256':result['sha256'],
                            'cases':len(cases), 'negatedCases':2}
         print(profile,len(cases),'matching branch results and ordered RAM read addresses')
     (WORK/'results.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')

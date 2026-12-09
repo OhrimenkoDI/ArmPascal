@@ -449,11 +449,11 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     # Match the legacy tokenizer even before PROGRAM/UNIT. The mode directive
     # above resets this switch, so it is also set immediately after MODE.
     edits.append((0, 0, '{$modeswitch nestedcomments-} '))
-    edits.extend(string_edits)
-    edits.extend(extra_edits)
+    source_edits = [*string_edits, *extra_edits]
+    edits.extend(source_edits)
     for t in sig:
         if t.kind == 'hex' and t.text[:2].lower() == '0x':
-            if not any(start <= t.start and t.end <= end for start,end,_ in string_edits if start < end):
+            if not any(start <= t.start and t.end <= end for start,end,_ in source_edits if start < end):
                 edits.append((t.start, t.end, '$' + t.text[2:]))
         elif (t.kind == 'id' and t.text.lower() in DIRECT_FUNCTIONS
               and t.start not in byte_destinations and t.start not in buffer_starts):
