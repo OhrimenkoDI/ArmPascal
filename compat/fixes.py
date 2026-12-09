@@ -47,6 +47,7 @@ FIX_NAMES = ('crc32-bounds','crc16-word-count','goz-systick-reload','goz-adxl-ha
              'goz-share-timer-mode-setup','goz-share-pwm-scales','goz-window-ether-addresses',
              'ether-address-copies','goz-window-move','goz-window-hal-byte-access','goz-window-fillchar',
              'goz-window-ether-mmio','goz-window-hal-set','goz-window-dwt','goz-window-scb-cache-sfr',
+             'goz-window-gpio-mmio',
              'servo-flash-addresses')
 
 
@@ -575,6 +576,9 @@ def plan_fixes(inputs, source_texts, requested):
     from .eth_mmio_f767 import FIX as eth_mmio_fix, plan as plan_eth_mmio
     if eth_mmio_fix in requested:
         applied.append(plan_eth_mmio(inputs, source_texts))
+    from .gpio_mmio_f767 import FIX as gpio_mmio_fix, plan as plan_gpio_mmio
+    if gpio_mmio_fix in requested:
+        applied.append(plan_gpio_mmio(inputs, source_texts))
     if 'crc32-bounds' in requested:
         matches = [(path,text) for path,text in zip(inputs,source_texts)
                    if hashlib.sha256(path.read_bytes()).hexdigest() == CRC_SHA256]

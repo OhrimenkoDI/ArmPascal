@@ -1,0 +1,119 @@
+{
+  "target": "STM32F767ZI",
+  "hardwareTested": false,
+  "nativeImageSha256": "8c86c51621dd6968481dc88dccd0e72e3882e563095d056e3862dded187e7570",
+  "emulator": {
+    "upstreamRevision": "2bf1098e0defd95dd28553e78f853412e0507958",
+    "dllSha256": "b3e874ddf323d5d2caa4945f24909810fdcb881a4399685f2437455e2c222fee",
+    "architectures": [
+      "arm"
+    ],
+    "reason": "Unicorn #2309: memory hooks corrupt Thumb IT state in released 2.1.4",
+    "upstreamArmTests": "passed",
+    "upstreamArmTestCount": 33
+  },
+  "nativeCallAddresses": {
+    "mmgpioa": {
+      "flash": "0x08004B50",
+      "address": "0x40020000"
+    },
+    "mmgpiob": {
+      "flash": "0x08004B54",
+      "address": "0x40020400"
+    },
+    "mmgpioc": {
+      "flash": "0x08004B58",
+      "address": "0x40020800"
+    },
+    "gpiog": {
+      "flash": "0x08004B5C",
+      "address": "0x40021800"
+    },
+    "mmmco1_gpio_port": {
+      "flash": "0x08001CAC",
+      "address": "0x40020000"
+    },
+    "mmmco2_gpio_port": {
+      "flash": "0x08001CB4",
+      "address": "0x40020800"
+    }
+  },
+  "nativeCases": {
+    "mmgpioa": {
+      "events": 30,
+      "traceSha256": "b1446dfb071426ffc0137b5586256a1bff86aaef0ac31ba1c2d8859b7e4f7069"
+    },
+    "mmgpiob": {
+      "events": 10,
+      "traceSha256": "3b0f2ad957816d1938dd5ec9b8ea1041923733b19a45de53f4d7ac8888e0c5bc"
+    },
+    "mmgpioc": {
+      "events": 30,
+      "traceSha256": "9fb4fabcb0fb9ceaeefb05fb62c8f5200ee4265c493e490afbb5c45d006387ec"
+    },
+    "gpiog": {
+      "events": 20,
+      "traceSha256": "5a8321e63ef089dc93ff7bd81ecfc389fa3c13aa251157ab49effb33dcd73a27"
+    },
+    "mmmco1_gpio_port": {
+      "events": 10,
+      "traceSha256": "781e11a886e23fdfd573b68ae4490804d38e3766b3abb8e886c55a4d1e316450"
+    },
+    "mmmco2_gpio_port": {
+      "events": 10,
+      "traceSha256": "3758e1e32d5212f08dcc835720cbdc59b023fbe0030308316e8758576e3aa5c5"
+    },
+    "inputPin0": {
+      "events": 4,
+      "traceSha256": "111da2ce39a508e90f39ecb39beee530d502fcc739761c34c68c9bcbe5426ed8"
+    },
+    "outOdPin7": {
+      "events": 8,
+      "traceSha256": "4b305df29fa7daf1625ee261e53b5b4b2cb66104befb81175d7c2e413fc4e606"
+    },
+    "afOdPins7and8": {
+      "events": 20,
+      "traceSha256": "48935056bfe4d2f997043e4f567acf3e6b3ba8db3edf8553d6a9e4f96d6e91a3"
+    },
+    "analogPin15": {
+      "events": 4,
+      "traceSha256": "99bb06d0484e48bd2742071e7a8720ec2f07ea235112891c9bb0e38324320ed1"
+    },
+    "afAllPins": {
+      "events": 160,
+      "traceSha256": "80f20d977d2380df6132f8e41a2db800dbebe0661362190a51a6bb89006b23d7"
+    }
+  },
+  "profiles": {
+    "debug": {
+      "binSha256": "d81845d1bf3c2c352afca141973ecd5c7fb7a5b5db87abed5cfb79c2fbff4ebb",
+      "wrappers": {
+        "HAL_ETHERNET_$$_EXERCISEETHERNET": {
+          "events": 90,
+          "traceSha256": "2e24e6ac58ee6928a2aab48bf21443b84da3a58f7341e7fd02c9acac9f7a1b22"
+        },
+        "HAL_STM32F7XX_$$_EXERCISEMCO": {
+          "events": 20,
+          "traceSha256": "87e396931b9b5c2d039c892adaf56f65b8a2945b63f6a80989701a4f86d7a877"
+        }
+      },
+      "matchingNativeCases": 11,
+      "disassemblySha256": "705e74b7bf6b74a3ce9cd4188bbe942869b1f84e9d116720c2ec5f41fc584465"
+    },
+    "release": {
+      "binSha256": "5c501723ff93dff96b976a94c09af2b5cb9f39ae6384539e5a82edab324128d4",
+      "wrappers": {
+        "HAL_ETHERNET_$$_EXERCISEETHERNET": {
+          "events": 90,
+          "traceSha256": "2e24e6ac58ee6928a2aab48bf21443b84da3a58f7341e7fd02c9acac9f7a1b22"
+        },
+        "HAL_STM32F7XX_$$_EXERCISEMCO": {
+          "events": 20,
+          "traceSha256": "87e396931b9b5c2d039c892adaf56f65b8a2945b63f6a80989701a4f86d7a877"
+        }
+      },
+      "matchingNativeCases": 11,
+      "disassemblySha256": "a3d2c3ef75c5ad24e8acea1d66a6a36d3043350d3bb1bdaac2a7140ec34f8d75"
+    }
+  }
+}

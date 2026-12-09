@@ -20,8 +20,8 @@ def fail(message):
     raise ValueError(f'FIX001: {FIX} {message}')
 
 
-def pin_sources(inputs, source_texts):
-    expected = {digest:module for module,digest in MODULES.items()}
+def pin_sources(inputs, source_texts, modules=MODULES, diagnostic=fail):
+    expected = {digest:module for module,digest in modules.items()}
     matched = {}
     for path, text in zip(inputs, source_texts):
         raw = path.read_bytes()
@@ -29,11 +29,11 @@ def pin_sources(inputs, source_texts):
         if module is None:
             continue
         if module in matched or raw.decode('cp1251') != text:
-            fail(f'requires one unchanged source for {module}')
+            diagnostic(f'requires one unchanged source for {module}')
         matched[module] = str(path)
-    if set(matched) != set(MODULES):
-        missing = ', '.join(f'{name} (SHA-256 {digest})' for name,digest in MODULES.items() if name not in matched)
-        fail(f'requires unchanged sources: {missing}')
+    if set(matched) != set(modules):
+        missing = ', '.join(f'{name} (SHA-256 {digest})' for name,digest in modules.items() if name not in matched)
+        diagnostic(f'requires unchanged sources: {missing}')
     return matched
 
 
@@ -106,9 +106,7 @@ def lower(tokens, role, target):
     name = 'hal_ethernet' if role == 'registers' else 'drv_ethernet'
     if keys[:3] != ['unit',name,';'] or 'implementation' not in keys:
         fail(f'requires the interface and implementation of {name}')
-    implementation = tokens[keys.index('implementation')]
-    edits = [(implementation.start,implementation.start,'{$OPTIMIZATION NOCSE} ')]
-    allowed = set()
+    edits, allowed = [], set()
     if role == 'registers':
         start,end = register_declaration(keys)
         first,stop = tokens[start+3],tokens[end-1]

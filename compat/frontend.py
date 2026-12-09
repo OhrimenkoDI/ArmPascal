@@ -150,7 +150,7 @@ def findings(tokens, allowed_literals=(), allowed_identifiers=(), allowed_member
     return result
 
 
-def translate(source, path='<source>', *, project_routines=(), project_strings=(), project_string_types=(), project_records=(), project_char_types=(), project_callbacks=None, project_string_storage=None, project_interrupts=None, extra_edits=(), target=None, libraries=(), ethernet_mmio_role=None, legacy_dwt_sfr=False, legacy_scb_cache_sfr=False):
+def translate(source, path='<source>', *, project_routines=(), project_strings=(), project_string_types=(), project_records=(), project_char_types=(), project_callbacks=None, project_string_storage=None, project_interrupts=None, extra_edits=(), target=None, libraries=(), ethernet_mmio_role=None, legacy_dwt_sfr=False, legacy_scb_cache_sfr=False, gpio_mmio_role=None):
     tokens = tokenize(source, path)
     sig = [t for t in tokens if t.kind not in ('space', 'comment')]
     from .interrupts import InterruptProject
@@ -220,8 +220,11 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     scb_edits, scb_starts, scb_members = lower_scb_sfr(sig, legacy_scb_cache_sfr, target)
     string_edits.extend(scb_edits)
     member_starts.update(scb_members)
-    fixed_sfr_starts = eth_starts | dwt_starts | scb_starts
-    if dwt_starts or scb_starts:
+    from .gpio_mmio_f767 import lower as lower_gpio_mmio
+    gpio_mmio_edits, gpio_mmio_starts = lower_gpio_mmio(sig, gpio_mmio_role, target)
+    string_edits.extend(gpio_mmio_edits)
+    fixed_sfr_starts = eth_starts | dwt_starts | scb_starts | gpio_mmio_starts
+    if ethernet_mmio_role or gpio_mmio_role or dwt_starts or scb_starts:
         implementation = next(t.start for t in sig if t.text.lower() == 'implementation')
         string_edits.append((implementation,implementation,'{$OPTIMIZATION NOCSE} '))
     from .absolute_sfr import lower_absolute_sfr
