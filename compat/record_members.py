@@ -151,6 +151,37 @@ def public_plain_record(owner, name, scalar_kind, project, *, fixed_dtcm=False):
     return root.declaration, record
 
 
+def public_fixed_field(owner, name, members, scalar_kind, project):
+    """Resolve a named scalar through plain local records in a public DTCM root."""
+    from .const_pointers import enum_declarations
+
+    binding = public_plain_record(owner, name, scalar_kind, project, fixed_dtcm=True)
+    if binding is None:
+        return None
+    root, record = binding
+    if len(members) > 1:
+        records = definitions(owner)
+        declarations = declared_names(owner) | enum_declarations(owner)
+        for member in members[:-1]:
+            field = record['fields'].get(member.casefold())
+            if field is None or field[0] != 'named':
+                return None
+            type_name = field[1]
+            candidates = [child for child in records if child['name'] == type_name]
+            if len(candidates) != 1:
+                return None
+            child, = candidates
+            type_index = child['nameIndex']
+            if (not child['moduleScope'] or not owner.public(type_index)
+                    or child['packed'] or not child['fields'] or child['end'] >= record['start']
+                    or {j for j in declarations if owner.keys[j] == type_name} != {type_index}):
+                return None
+            record = child
+    if record['fields'].get(members[-1].casefold()) != ('named', scalar_kind):
+        return None
+    return '.'.join((owner.tokens[1].text, owner.tokens[root].text, *members))
+
+
 def public_dword_member(owner, name, field, project):
     binding = public_plain_record(owner,name,'dword',project)
     if binding is None:

@@ -245,6 +245,23 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
                     break
         return imported_predicates[cache_key]
 
+    def fixed_predicate_field(first,last,kind):
+        from .record_members import public_fixed_field
+
+        name=keys[first]
+        visible=[owner for owner,start,names in imports.values() if start<=first and name in names]
+        if len(visible)!=1:
+            return None
+        owner,=visible
+        reserved={'system',kind}
+        protected=reserved | {name,owner.name}
+        if (module.name in protected or declared.intersection(protected)
+                or any(reserved.intersection(names) or (other is not owner and owner.name in names)
+                       for other,start,names in imports.values() if start<=first)):
+            return None
+        members=tuple(tokens[index].text for index in range(first+2,last,2))
+        return public_fixed_field(owner,name,members,kind,project)
+
     def parse(first,last,field_operand=None,*,checked_predicate=False):
         cursor=first
         def atom():
@@ -287,6 +304,17 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
                 constant=None if value.constant is None else value.constant & mask
                 return Expr('System.'+cast+'('+value.code+')',types[key],value.bits,constant)
             if tokens[i].kind=='id':
+                if checked_predicate and keys[cursor:cursor+1]==['.']:
+                    end=cursor
+                    while end+1<last and keys[end]=='.' and tokens[end+1].kind=='id':
+                        end+=2
+                    if end>cursor:
+                        for declared_kind,expression_kind in (('word','u16'),('real','single')):
+                            member=fixed_predicate_field(i,end,declared_kind)
+                            if member is not None:
+                                cursor=end
+                                return Expr(member,expression_kind)
+                    fail(i,'sbit field predicate needs a verified direct Word or Real field in DTCM')
                 imported_value=predicate_scalar(i) if checked_predicate else None
                 return imported_value or Expr(tokens[i].text,scalar(i),origin=key)
             fail(i,'Unsupported sbit expression operand')
@@ -319,6 +347,13 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
                     # probes verify left-to-right MMIO reads in both profiles.
                     left=Expr('((System.LongWord('+left.code+') '+op+' System.LongWord('+right.code+')) <> 0)',
                               'bool',left.bits or right.bits,canonical=True)
+                    continue
+                if 'single' in (left.kind,right.kind):
+                    if (left.kind!='single' or right.kind!='literal' or right.constant>0x1000000
+                            or op not in ('=','<>','<','>','<=','>=')):
+                        fail(i,'Real field in sbit predicate requires a comparison with an exact nonnegative integer')
+                    left=Expr(f'({left.code} {op} System.Single({right.constant}))','bool',
+                              canonical=True)
                     continue
                 if op in ('=','<>','<','>','<=','>='):kind='bool'
                 elif op=='+':
@@ -431,30 +466,13 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
         if (target!='STM32F767ZI' or connection is None or connection.ram_width!=32
                 or last-first!=5 or scoped_reference(range(first,last))):
             return None
-        name, dot, field, operation, limit = keys[first:last]
+        _, dot, _, operation, limit = keys[first:last]
         if (dot!='.' or operation not in ('=','>') or limit!='0'
                 or tokens[first].kind!='id' or tokens[first+2].kind!='id'):
             return None
-        from .const_pointers import enum_declarations
-        from .record_members import public_plain_record
-        visible=[owner for owner,start,names in imports.values() if start<=first and name in names]
-        if len(visible)!=1:
+        value=fixed_predicate_field(first,first+3,'word')
+        if value is None:
             return None
-        owner,=visible
-        reserved={'system','word'}
-        protected=reserved | {name,owner.name}
-        if (module.name in protected
-                or any(keys[i] in protected for i in declarations | enum_declarations(module))
-                or any(reserved.intersection(names) or (other is not owner and owner.name in names)
-                       for other,start,names in imports.values() if start<=first)):
-            return None
-        storage=public_plain_record(owner,name,'word',project,fixed_dtcm=True)
-        if storage is None:
-            return None
-        root, record = storage
-        if record['fields'].get(field)!=('named','word'):
-            return None
-        value = f'{owner.tokens[1].text}.{owner.tokens[root].text}.{tokens[first+2].text}'
         return Expr(f'System.Ord({value} {operation} 0)','bit',True)
 
     def boolean_bit_literal(first,last):
