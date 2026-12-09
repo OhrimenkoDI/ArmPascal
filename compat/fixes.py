@@ -587,6 +587,11 @@ def goz_window_hal_byte_access_edits(source):
             start=source.index(' begin',routine.start())
             stop=source.index(' end;',stop)+len(' end;')
         edits.append(fit_fixed_width_edit(source,start,stop,lines))
+    decimal = 'Output[Len] :=  Char( (val mod 10) + 48);'
+    if source.count(decimal,implementation) != 1:
+        raise ValueError('FIX001: expected the verified DWordToStr digit assignment')
+    start = source.index(decimal,implementation)+decimal.index('Char')
+    edits.append((start,start+4,'Byte'))
     return edits
 
 
