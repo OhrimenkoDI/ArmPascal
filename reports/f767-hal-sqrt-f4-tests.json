@@ -1,0 +1,37 @@
+{
+  "target": "STM32F767ZI",
+  "halSourceSha256": "73e9c2a117cfaf74a231ecead46694e882e5f136546b45c03eea8a463d013588",
+  "fixtureSha256": "b2a9b9727815309b9d9471ab58aaa3f417de4862d72b1d8222fa23ced6b57b57",
+  "hardwareTested": false,
+  "emulator": {
+    "upstreamRevision": "2bf1098e0defd95dd28553e78f853412e0507958",
+    "dllSha256": "b3e874ddf323d5d2caa4945f24909810fdcb881a4399685f2437455e2c222fee",
+    "architectures": [
+      "arm"
+    ],
+    "reason": "Unicorn #2309: memory hooks corrupt Thumb IT state in released 2.1.4",
+    "upstreamArmTests": "passed",
+    "upstreamArmTestCount": 33
+  },
+  "native": {
+    "binSha256": "e6f4879dc36f3d9029f386c5522d4cf538d78a82faa655a2faf7fc076f284801",
+    "compilerSha256": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+    "listingSha256": "ada8d23433d6e86322e4bc1ca1fa0c83af6807ec6a84113f89d2bcb8373b85f7",
+    "thumbBytes": "82b08ded010a01a810ed000ab1eec00a00a800ed000a1ded000a02b07047"
+  },
+  "expectedCasesSha256": "aa00f090f547a13a12a09258b209e0acb074bbc276aff07cbb7847e704fb86f8",
+  "caseCount": 1792,
+  "profiles": {
+    "debug": {
+      "binSha256": "2e4d12845077b7705a4e92b2631a497d139712626ecd22a5fe9fa648180f4b4d",
+      "thumbBytes": "ec462de90048acf1040b8db04bf8300c1bed0c0ab1eec00a0bed0d0a5bf8340c0db0bde80088",
+      "disassemblySha256": "96535faca07477c3cab93ed0ba83fa6912dcf7804a1f111eeb6ea2758a435d10"
+    },
+    "release": {
+      "binSha256": "c320cca77fee4bf67a363f35c6c6172f13797391634834be31ee8ef2fb691ae5",
+      "thumbBytes": "00ee100ab1eec00a10ee100a7047",
+      "disassemblySha256": "f075a2afaa971bafae1c019888382328b9dd2216fb023ef633c179780b95bf33"
+    }
+  },
+  "explicitSoftDiagnostic": "FIX001: goz-window-sqrt-f4 requires the hardware FPU to preserve SQRT_F4 binary32 and FPSCR behavior"
+}
