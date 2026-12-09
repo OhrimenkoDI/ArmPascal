@@ -9,6 +9,7 @@ from .adxl_gpio_f401 import FIX as ADXL_GPIO_FIX, SOURCE_SHA256 as GOZ_ADXL_SOFT
 from .adxl_gpio_f401 import plan as plan_adxl_direct_gpio
 from .frontend import tokenize
 from .goz_shuttle_loadpg import FIX as SHUTTLE_LOADPG_FIX, plan as plan_shuttle_loadpg
+from .goz_window_startup_fp import FIX as WINDOW_STARTUP_FP_FIX, plan as plan_window_startup_fp
 from .goz_window_usart_division import FIX as WINDOW_USART_DIV_FIX, plan as plan_window_usart_division
 
 CRC_SHA256 = '4d219c1d02822d1e5ffef06512ebca3191cfd521e621c1119c58a729cee558df'
@@ -54,7 +55,7 @@ FIX_NAMES = ('crc32-bounds','crc16-word-count','goz-systick-reload','goz-adxl-ha
              'goz-window-ether-mmio','goz-window-ether-constants','goz-window-ether-casts','goz-window-device-sfr','goz-window-modbus-counts','goz-window-hal-set','goz-window-dwt','goz-window-scb-cache-sfr',
              'goz-window-gpio-mmio','goz-window-hal-scalar-constants','goz-window-hal-rcc','goz-window-hal-word-pointers','goz-window-hal-dac-scb','goz-window-moveex','goz-window-delay-cycle','goz-window-sqrt-f4',
              'goz-window-compile-with','goz-window-strtofloat','goz-window-vector-real','goz-window-uart5-rx',
-             'goz-window-atan2','goz-window-position-char', SHUTTLE_LOADPG_FIX, WINDOW_USART_DIV_FIX, 'servo-flash-addresses')
+             'goz-window-atan2','goz-window-position-char', SHUTTLE_LOADPG_FIX, WINDOW_USART_DIV_FIX, WINDOW_STARTUP_FP_FIX, 'servo-flash-addresses')
 
 
 def fixed_width_edit(source, start, end, lines=()):
@@ -630,6 +631,8 @@ def plan_fixes(inputs, source_texts, requested):
     edits, applied = {}, []
     if SHUTTLE_LOADPG_FIX in requested:
         plan_shuttle_loadpg(inputs, source_texts, edits, applied)
+    if WINDOW_STARTUP_FP_FIX in requested:
+        plan_window_startup_fp(inputs, source_texts, edits, applied)
     if WINDOW_USART_DIV_FIX in requested:
         plan_window_usart_division(inputs, source_texts, edits, applied)
     from .eth_mmio_f767 import FIX as eth_mmio_fix, plan as plan_eth_mmio

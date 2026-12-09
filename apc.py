@@ -224,6 +224,11 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
         (generated/(lib.unit+'.pas')).write_bytes(lib.source.read_bytes())
     from compat.rtl import ensure_compact_rtl
     rtl = ensure_compact_rtl(module, selected.arch, fpu) if rtl_profile == 'compact' else ROOT/'fpc-arm/source/rtl/units/arm-embedded'
+    from compat.goz_window_startup_fp import FIX as goz_startup_fp_fix, LIBRARY as goz_startup_fp_library, verify_build as verify_goz_startup_fp
+    if goz_startup_fp_fix in fixes or goz_startup_fp_library in libraries:
+        fingerprint = json.loads((rtl/'rtl-result.json').read_text())['fingerprint'] if rtl_profile == 'compact' else None
+        verify_goz_startup_fp(ROOT, applied=applied_fixes, libraries=libraries, target=selected.name, fpu=fpu,
+                              flags=flags-automatic_flags, project=project, rtl_fingerprint=fingerprint)
     cfg = {'root': ROOT, 'name': translated[0][2]['unit'], 'source': translated[0][0],
            'output': output, 'compiler': ROOT/'fpc-arm/source/compiler/ppcrossarm.exe',
            'rtl': rtl, 'board': ROOT/'fpc-arm/board',
