@@ -24,6 +24,7 @@ class Expr:
 def imported_scalar(owner, name, project, scalar_type):
     from .const_pointers import enum_declarations
     from .ram_scopes import ScalarScopes
+    from .record_members import public_ordinary_storage
 
     def unsupported(_index, _message):
         raise ValueError
@@ -37,9 +38,7 @@ def imported_scalar(owner, name, project, scalar_type):
         return None
     binding, = candidates
     index = binding.declaration
-    if binding.scope or binding.kind!=scalar_type or binding.storage!='module' or not owner.public(index):
-        return None
-    if owner.keys[index+4:index+5] in (['absolute'],['volatile'],['sfr'],['external']):
+    if binding.kind!=scalar_type or not public_ordinary_storage(owner,binding):
         return None
     protected = {name, scalar_type, 'system'}
     if {scalar_type, 'system'} & scopes.names.keys() or protected & {owner.keys[j] for j in enum_declarations(owner)}:
@@ -220,7 +219,33 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
         if value is None:
             fail(index,'Eager field condition requires an ordinary public DWord record field')
         return index,value
-    def parse(first,last,field_operand=None):
+    from .const_pointers import enum_declarations
+    declared = {keys[j] for j in declarations | enum_declarations(module)}
+    imported_predicates={}
+
+    def predicate_scalar(i):
+        name=keys[i]
+        if name in declared:
+            return None
+        visible=[owner for owner,start,names in imports.values() if start<=i and name in names]
+        if len(visible)!=1:
+            return None
+        owner,=visible
+        if (owner.name in declared or owner.name==module.name
+                or any(owner is not other and owner.name in names
+                       for other,start,names in imports.values() if start<=i)):
+            return None
+        cache_key=owner.path,name
+        if cache_key not in imported_predicates:
+            imported_predicates[cache_key]=None
+            for kind in ('word','dword','byte'):
+                operand=imported_scalar(owner,name,project,kind)
+                if operand is not None:
+                    imported_predicates[cache_key]=Expr(operand,types[kind])
+                    break
+        return imported_predicates[cache_key]
+
+    def parse(first,last,field_operand=None,*,checked_predicate=False):
         cursor=first
         def atom():
             nonlocal cursor
@@ -261,7 +286,9 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
                 mask={'byte':255,'word':65535,'dword':0xffffffff,'longword':0xffffffff}[key]
                 constant=None if value.constant is None else value.constant & mask
                 return Expr('System.'+cast+'('+value.code+')',types[key],value.bits,constant)
-            if tokens[i].kind=='id':return Expr(tokens[i].text,scalar(i),origin=key)
+            if tokens[i].kind=='id':
+                imported_value=predicate_scalar(i) if checked_predicate else None
+                return imported_value or Expr(tokens[i].text,scalar(i),origin=key)
             fail(i,'Unsupported sbit expression operand')
         def expression(minimum):
             nonlocal cursor
@@ -283,7 +310,9 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
                 if left.kind=='bool' or right.kind=='bool':
                     # Restrict to predicates built by this parser. Raw legacy
                     # Boolean storage may contain noncanonical bit patterns.
-                    if op not in ('and','or','xor') or not (left.canonical and right.canonical):
+                    left_known=left.canonical or (checked_predicate and left.kind in ('bit','bitwise'))
+                    right_known=right.canonical or (checked_predicate and right.kind in ('bit','bitwise'))
+                    if op not in ('and','or','xor') or not (left_known and right_known):
                         fail(i,'Boolean bit conditions require AND/OR/XOR of explicit comparisons; raw Boolean storage is not verified')
                     # Integer operands force eager evaluation without changing
                     # the surrounding FPC Boolean evaluation directive. ARM
@@ -378,7 +407,7 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
             first+=1
             last-=1
         if (last-first!=3 or tokens[first].kind!='id' or keys[first+1] not in ('=','>')
-                or keys[first+2]!='0' or any(key in ('with','class','object','label') for key in keys)):
+                or keys[first+2]!='0' or scoped_reference(range(first,last))):
             return None
         name=keys[first]
         visible=[owner for owner,start,names in imports.values() if start<=first and name in names]
@@ -397,6 +426,36 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
         if value is None:
             return None
         return Expr(f'System.Ord({value} {keys[first+1]} 0)','bit',True)
+
+    def fixed_record_word_comparison(first,last,connection):
+        if (target!='STM32F767ZI' or connection is None or connection.ram_width!=32
+                or last-first!=5 or scoped_reference(range(first,last))):
+            return None
+        name, dot, field, operation, limit = keys[first:last]
+        if (dot!='.' or operation not in ('=','>') or limit!='0'
+                or tokens[first].kind!='id' or tokens[first+2].kind!='id'):
+            return None
+        from .const_pointers import enum_declarations
+        from .record_members import public_plain_record
+        visible=[owner for owner,start,names in imports.values() if start<=first and name in names]
+        if len(visible)!=1:
+            return None
+        owner,=visible
+        reserved={'system','word'}
+        protected=reserved | {name,owner.name}
+        if (module.name in protected
+                or any(keys[i] in protected for i in declarations | enum_declarations(module))
+                or any(reserved.intersection(names) or (other is not owner and owner.name in names)
+                       for other,start,names in imports.values() if start<=first)):
+            return None
+        storage=public_plain_record(owner,name,'word',project,fixed_dtcm=True)
+        if storage is None:
+            return None
+        root, record = storage
+        if record['fields'].get(field)!=('named','word'):
+            return None
+        value = f'{owner.tokens[1].text}.{owner.tokens[root].text}.{tokens[first+2].text}'
+        return Expr(f'System.Ord({value} {operation} 0)','bit',True)
 
     def boolean_bit_literal(first,last):
         name=keys[first]
@@ -432,6 +491,7 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
             literal=boolean_bit_literal(first,last) if write else None
             value=(literal or gpio_comparison(first,last,connection)
                    or fixed_ram_word_comparison(first,last,connection)
+                   or fixed_record_word_comparison(first,last,connection)
                    or parse(first,last))
             if value.kind in ('bool','i16','i32','shift16','shift32'):
                 fail(first,'Boolean/signed sbit assignments require a verified storage form')
@@ -449,6 +509,9 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
         elif key in ('if','while','until'):
             first=i+1;last=end_expression(first)
             if not has_bits(first,last):continue
+            conditional = key=='if' and keys[last:last+1]==['then']
+            checked = (conditional and target=='STM32F767ZI' and approved_with is not None
+                       and not scoped_reference(range(first,last)))
             negated = last == first+2 and keys[first] == 'not'
             bare = last == first+1 or negated
             binding = (bindings.get(keys[last-1])
@@ -457,9 +520,9 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
                 relation = '= 0' if negated else '<> 0'
                 value = Expr(f'({binding.read_expression()} {relation})','bool',True,canonical=True)
             else:
-                field_operand=field_condition(first,last) if key=='if' and keys[last]=='then' else None
-                value=parse(first,last,field_operand)
-            if value.kind=='bit' and value.origin in bindings and bindings[value.origin].serial:
+                field_operand=field_condition(first,last) if conditional else None
+                value=parse(first,last,field_operand,checked_predicate=checked)
+            if value.kind=='bit' and (checked or (value.origin in bindings and bindings[value.origin].serial)):
                 value=Expr('('+value.code+' <> 0)','bool',True,canonical=True)
             if value.kind!='bool':fail(first,'sbit condition requires an explicit comparison')
             edits.append((tokens[first].start,tokens[last-1].end,value.code));covered.update(range(first,last))
