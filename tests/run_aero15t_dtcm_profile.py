@@ -22,6 +22,7 @@ from compat.targets import get_target
 WORK = apc.ROOT/'build/aero15t-dtcm-profile'
 TARGET = get_target('STM32F767ZI')
 MARKER = 0x600D00B5
+STATUS_WORDS = tuple(0x2000F324+16*index for index in range(9))
 
 
 def write_fixture(path,text):
@@ -55,6 +56,8 @@ def fixtures():
                           '  HeadMainVar: array[0..1500-1] of Byte; absolute 0x2000F000-4;',
                           '  HeadMainVar32: array[0..375-1] of DWord; absolute 0x2000F000-4;',
                           '  MainVar: tMainVar; absolute 0x2000F000;'))
+        if owner=='udrivedcpc':
+            lines.extend(('const','  swb_Fault = 3;'))
         write_fixture(unit,'\n'.join([*lines,'implementation','end.','']))
         units.append(unit)
     aliases = WORK/'probe/uperf.mpas'
@@ -107,10 +110,20 @@ def fixtures():
     statements.extend(('  ProbeTimers[1].Tick := 5;', f'  {nested}.2 := ProbeTimers[1].Tick = 0;'))
     writes.append((RECORD_START+768,4,0x91223340))
     read(f'uMainVar.HeadMainVar32[{(4+768)//4}]',0x91223340)
+    status = 0x91223340
+    for index,address in enumerate(STATUS_WORDS,1):
+        bit = 22+index
+        word = f'MainVar.arDriveWord[{index}].STATUS_WORD'
+        for sample in (0xFFF7,0x8008):
+            store(f'uMainVar.{word}',address,2,sample)
+            statements.append(f'  {nested}.{bit} := ({word}.swb_Fault);')
+            status = (status & ~(1 << bit)) | (((sample >> 3) & 1) << bit)
+            writes.append((RECORD_START+768,4,status))
+            read(f'uMainVar.HeadMainVar32[{(4+768)//4}]',status)
     store('uMainVar.HeadMainVar[1499]',STORAGE_END-1,1,0x7B)
     read('uMainVar.HeadMainVar32[374]',0x7B000000)
     entry = WORK/'probe/AeroDTCMProfileProbe.mpas'
-    write_fixture(entry,'\n'.join(['program AeroDTCMProfileProbe;', 'uses uMainVar,uPerf;',
+    write_fixture(entry,'\n'.join(['program AeroDTCMProfileProbe;', 'uses uMainVar,uPerf,uDriveDCPC;',
                   f'var Results: array[0..{len(expected)}] of DWord;', 'begin', *statements,
                   f'  Results[{len(expected)}] := ${MARKER:X};', '  while true do;', 'end.', '']))
     return entry, units, expected, writes, sha(control)
@@ -122,9 +135,9 @@ def full_import_diagnostic():
             apc.build(PROJECT,UNITS,WORK/'full-import','release',include_dirs=(INCLUDES,),
                       fixes=('ether-address-copies',),dtcm_layout=PROFILE)
         except CompatibilityError as error:
-            assert (error.code,error.line,error.column)==('MP022',174,38),error
+            assert (error.code,error.line,error.column)==('MP022',211,22),error
             return str(error).replace(str(SNAPSHOT),'$SNAPSHOT')
-    raise AssertionError('Expected the next still-unsupported Aero15t nested named bit predicate')
+    raise AssertionError('Expected the next still-unsupported Aero15t imported DTCM bit')
 
 
 def guard_cases(entry,units):
@@ -156,6 +169,38 @@ def guard_cases(entry,units):
     return 5
 
 
+def named_bit_guard_cases(entry, units):
+    source = entry.read_text(encoding='ascii')
+    constants = next(unit for unit in units if unit.stem=='udrivedcpc')
+    for label,old,new,expected in (
+        ('array-bound','arDriveWord[1].STATUS_WORD.swb_Fault','arDriveWord[10].STATUS_WORD.swb_Fault',
+         'sbit predicate needs a verified'),
+        ('shadowing','var Results','const swb_Fault = 2; var Results',
+         'one unshadowed public integer literal'),
+        ('bit-width','swb_Fault = 3;','swb_Fault = 16;',
+         'Named Word bit must be a public integer literal in 0..15'),
+    ):
+        folder = WORK/'guard-inputs'/label
+        if label == 'bit-width':
+            replacement = folder/constants.name
+            write_fixture(replacement,constants.read_text(encoding='ascii').replace(old,new,1))
+            source_path = entry
+            unit_paths = [replacement if unit==constants else unit for unit in units]
+        else:
+            assert old in source
+            source_path = folder/entry.name
+            write_fixture(source_path,source.replace(old,new,1))
+            unit_paths = units
+        try:
+            apc.build(source_path,unit_paths,WORK/'guard-builds'/label,'release',
+                      target=TARGET.name,dtcm_layout=PROFILE)
+        except CompatibilityError as error:
+            assert error.code=='MP022' and expected in str(error), error
+        else:
+            raise AssertionError(f'Named Word bit accepted {label}')
+    return 3
+
+
 def observe_bit_assignments(out, name, count):
     from arm_emulator import Uc
 
@@ -167,7 +212,7 @@ def observe_bit_assignments(out, name, count):
     events = []
 
     def memory(_, operation, address, width, value, __):
-        if address in (timer, array+2, flags):
+        if address in (timer, array+2, flags) or address in STATUS_WORDS:
             events.append((address,width,None if operation==UC_MEM_READ else value))
 
     def instrumented(arch, mode):
@@ -186,6 +231,11 @@ def observe_bit_assignments(out, name, count):
     for address, expected in ((timer,0x91223344),(array+2,0x91223340)):
         position = events.index((flags,4,expected))
         assert events[position-2:position] == [(address,2,None),(flags,4,None)], events
+    reads = [(i,event) for i,event in enumerate(events) if event[0] in STATUS_WORDS and event[2] is None]
+    assert [event for _,event in reads] == [(address,2,None) for address in STATUS_WORDS for _ in range(2)]
+    for position,_ in reads:
+        assert events[position+1] == (flags,4,None)
+        assert events[position+2][:2] == (flags,4) and events[position+2][2] is not None
     trace['nestedBitAccesses'] = events
     return values, trace
 
@@ -199,7 +249,9 @@ def main():
     entry,units,expected,writes,normalized = fixtures()
     hashes = {path.name:sha(path) for path in (entry,*units)}
     result = {'sourceSha256':hashes,'derivedOwnerSha256':normalized,
-              'negativeCases':guard_cases(entry,units),'projectDiagnostic':full_import_diagnostic(),'profiles':{}}
+              'negativeCases':guard_cases(entry,units),
+              'namedBitNegativeCases':named_bit_guard_cases(entry,units),
+              'projectDiagnostic':full_import_diagnostic(),'profiles':{}}
     stores = [(address,4,0) for address in range(STORAGE_START,STORAGE_END,4)]
     memory = bytearray(b'\xa5'*4+bytes(STORAGE_END-STORAGE_START)+b'\xa5'*4)
     for address,width,value in writes:

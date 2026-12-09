@@ -156,7 +156,16 @@ def named_array_element(owner, record, field, index):
     from .capacities import CapacityConstants
     from .const_pointers import enum_declarations
 
-    alias = field[1] if field and field[0]=='named' else None
+    if field is None:
+        return None
+    if field[0]=='other':
+        keys = field[1]
+        if (len(keys)==8 and keys[:2]==('array','[') and keys[3]=='..' and keys[5:7]==(']','of')
+                and all(re.fullmatch(r'[0-9]{1,10}', bound) for bound in (keys[2],keys[4]))
+                and re.fullmatch(r'[a-z_][a-z0-9_]*',keys[7]) and int(keys[2])<=index<=int(keys[4])):
+            return keys[7]
+        return None
+    alias = field[1] if field[0]=='named' else None
     if alias is None:
         return None
     matches = [i for i in declared_names(owner) | enum_declarations(owner) if owner.keys[i]==alias]
@@ -206,13 +215,12 @@ def public_record_field(owner, name, members, scalar_kind, project, *, fixed_dtc
     if len(members) > 1:
         for position, member in enumerate(members[:-1]):
             field = record['fields'].get(member.casefold())
-            if field is None or field[0] != 'named':
-                return None
-            type_name = field[1]
             if indexed_member is not None and position == indexed_member[0]:
                 type_name = named_array_element(record_owner, record, field, indexed_member[1])
-                if type_name is None:
-                    return None
+            else:
+                type_name = field[1] if field and field[0]=='named' else None
+            if type_name is None:
+                return None
             type_owner = record_owner
             local_names = declared_names(record_owner) | enum_declarations(record_owner)
             if dtcm_layout is not None and not any(record_owner.keys[i] == type_name for i in local_names):
