@@ -30,6 +30,7 @@ from .goz_window_io import FIX as WINDOW_COMPACT_IO_FIX, plan as plan_window_io
 from .goz_window_startup_fp import FIX as WINDOW_STARTUP_FP_FIX, plan as plan_window_startup_fp
 from .goz_window_tcp_control import FIX as WINDOW_TCP_CONTROL_FIX, plan as plan_window_tcp_control
 from .goz_window_usart_division import FIX as WINDOW_USART_DIV_FIX, plan as plan_window_usart_division
+from .modbus_counts import AERO as AERO_MODBUS_FIX, WINDOW as WINDOW_MODBUS_FIX, plan as plan_modbus_counts
 
 CRC_SHA256 = '4d219c1d02822d1e5ffef06512ebca3191cfd521e621c1119c58a729cee558df'
 CRC16_AERO_SHA256 = '1a3757677a9c8922f48902a772402be20bb2000e3ecc5d213b5384a6da77c072'
@@ -72,7 +73,7 @@ FIX_NAMES = ('crc32-bounds','crc16-word-count','goz-systick-reload','goz-adxl-ha
              'goz-share-greeting','goz-codex-greeting','goz-clear-tim3-buffers','goz-direct-command-bytes',
              'goz-share-timer-mode-setup','goz-share-pwm-scales','goz-compact-dshot','goz-window-ether-addresses',
              'ether-address-copies','goz-window-move','goz-window-hal-byte-access','goz-window-fillchar',
-             'goz-window-ether-mmio','goz-shuttle-ether-mmio','goz-g2t-ether-mmio','aero15t-ether-mmio','goz-window-ether-constants','goz-window-ether-casts',F767_ETHER_CAST_FIX,F767_WINDOWS_IP_FIX,'goz-window-device-sfr','aero15t-crc-sfr','aero15t-spi-dma','goz-shuttle-uart2-sfr','goz-g2t-serial-sfr','aero15t-uart5-sfr','aero15t-usart2-sfr','goz-g2t-indexed-word-bytes','goz-g2t-drive-odometry','goz-g2t-monitor-display','goz-g2t-geometry-real','goz-g2t-hash-track','goz-window-modbus-counts',WINDOW_COMPACT_IO_FIX,'goz-window-hal-set','goz-window-dwt','goz-window-scb-cache-sfr',
+             'goz-window-ether-mmio','goz-shuttle-ether-mmio','goz-g2t-ether-mmio','aero15t-ether-mmio','goz-window-ether-constants','goz-window-ether-casts',F767_ETHER_CAST_FIX,F767_WINDOWS_IP_FIX,'goz-window-device-sfr','aero15t-crc-sfr','aero15t-spi-dma','goz-shuttle-uart2-sfr','goz-g2t-serial-sfr','aero15t-uart5-sfr','aero15t-usart2-sfr','goz-g2t-indexed-word-bytes','goz-g2t-drive-odometry','goz-g2t-monitor-display','goz-g2t-geometry-real','goz-g2t-hash-track',WINDOW_MODBUS_FIX,AERO_MODBUS_FIX,WINDOW_COMPACT_IO_FIX,'goz-window-hal-set','goz-window-dwt','goz-window-scb-cache-sfr',
              'goz-window-gpio-mmio','goz-window-hal-scalar-constants','goz-window-hal-rcc','goz-window-hal-word-pointers','goz-window-hal-dac-scb','goz-window-moveex','goz-window-delay-cycle','goz-window-sqrt-f4',
              'goz-window-compile-with','goz-shuttle-compile-with','goz-g2t-compile-with','aero15t-compile-with','goz-window-strtofloat','goz-shuttle-strtofloat','goz-g2t-strtofloat','aero15t-strtofloat','goz-window-vector-real','goz-shuttle-vector-real','goz-g2t-vector-real','aero15t-vector-real','aero15t-real-declarations','aero15t-real-to-int','aero15t-coordinate-table','aero15t-timers-init','aero15t-can-cycle','goz-window-uart5-rx','goz-g2t-uart5-rx','aero15t-uart5-rx',
              'goz-window-atan2','goz-window-position-char','goz-shuttle-atan2','goz-shuttle-position-char','goz-g2t-atan2','goz-g2t-position-char','aero15t-atan2','aero15t-position-char', SHUTTLE_LOADPG_FIX, G2T_LOADPG_FIX, SHUTTLE_WITH_FIX, G2T_WITH_FIX, SHUTTLE_RAMP_FIX, SHUTTLE_DISPLAY_FIX, SHUTTLE_CAM_FIX, G2T_CAM_FIX, F767_PREFIX_FIX, F767_POWERGRAPH_FIX, F767_EEPROM_FIX, SHUTTLE_DRIVE_REAL_FIX, SHUTTLE_PWM_FIX, SHUTTLE_SUPERCYCLE_FIX, G2T_SUPERCYCLE_FIX, 'goz-g2t-main-level', 'goz-g2t-lidar-startup', SHUTTLE_TRACK_STOP_FIX, SHUTTLE_TRIG_FIX, G2T_TRIG_FIX, WINDOW_USART_DIV_FIX, WINDOW_STARTUP_FP_FIX, WINDOW_COMMAND_FIX, WINDOW_TCP_CONTROL_FIX, WINDOW_ENVELOPE_CRC_FIX, 'goz-window-input-crc-inline', WINDOW_INTERNET_CHECKSUM_FIX, 'servo-flash-addresses')
@@ -1030,32 +1031,9 @@ def plan_fixes(inputs, source_texts, requested):
                 edits.setdefault(path,[]).extend(edit(source))
             applied.append({'id':name,'version':1,'source':str(path),'sha256':GOZ_WINDOW_HAL_SHA256,
                             'stage':'frontend' if edit is None else 'before-preprocess','behavior':behavior})
-    if 'goz-window-modbus-counts' in requested:
-        from .eth_mmio_f767 import pin_sources
-
-        name = 'goz-window-modbus-counts'
-        sha = '2d6ab0ccf450fbf2a2baa015b55be9022e7f6ae004699e76bd408b6fa6d8e4f0'
-
-        def fail(message):
-            raise ValueError(f'FIX001: {name} {message}')
-
-        matches = pin_sources(inputs, source_texts, {'umodbus':sha}, fail)
-        path, = (p for p in inputs if str(p) == matches['umodbus'])
-        raw = path.read_bytes().decode('cp1251')
-        changes = {
-            'cModBusCycleCount : word = cModBusCycle/cSyperCycle':
-                'cModBusCycleCount = cModBusCycle div cSyperCycle',
-            'crc16(tmpData,6)':'crc161(@tmpData[0],6)',
-            'crc16(tmpData,c)':'crc161(@tmpData[0],c)',
-        }
-        changes.update({f'cModBusCycleCount*{i}/4':f'(cModBusCycleCount*{i}) div 4' for i in range(1,5)})
-        for original, replacement in changes.items():
-            if raw.count(original) != 1:
-                fail(f'expects one {original} expression')
-            start = raw.index(original)
-            edits.setdefault(path,[]).append((start,start + len(original),replacement))
-        applied.append({'id':name,'version':1,'source':str(path),'sha256':sha,
-                        'behavior':'Preserve Modbus timer counts and call the existing byte-pointer CRC16 on tmpData'})
+    for modbus_fix in (WINDOW_MODBUS_FIX,AERO_MODBUS_FIX):
+        if modbus_fix in requested:
+            plan_modbus_counts(modbus_fix,inputs,source_texts,edits,applied)
     if 'goz-shuttle-uart2-sfr' in requested:
         from .goz_window_device_sfr import plan_shuttle
         applied.append(plan_shuttle(inputs, source_texts))
