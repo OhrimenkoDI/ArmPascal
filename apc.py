@@ -130,6 +130,8 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
     indexed_with = verify_indexed_with(string_storage.modules, applied_fixes, selected.name)
     from compat.goz_window_strtofloat import source_for_target as strtofloat_source_for_target
     strtofloat_source = strtofloat_source_for_target(applied_fixes,selected.name,fpu)
+    from compat.goz_window_vector_real import source_for_target as vector_real_source_for_target
+    vector_real_source = vector_real_source_for_target(applied_fixes,selected.name,fpu)
     for index, (source, text) in enumerate(zip(inputs, source_texts)):
         try:
             code, mapping = translate(text, str(source), project_routines=routines, project_strings=strings,
@@ -146,7 +148,8 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
                                       legacy_delay_cycle=str(source)==delay_cycle_source,
                                       legacy_sqrt_f4=fpu if str(source)==sqrt_f4_source else None,
                                       approved_with=indexed_with.get(str(source)),
-                                      goz_window_strtofloat=str(source)==strtofloat_source)
+                                      goz_window_strtofloat=str(source)==strtofloat_source,
+                                      goz_window_vector_real=str(source)==vector_real_source)
         except CompatibilityError as exc:
             raise_source_error(exc)
         mapping['preprocessor']=prepared[index][1]

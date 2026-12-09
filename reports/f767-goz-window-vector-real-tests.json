@@ -1,0 +1,119 @@
+{
+  "target": "STM32F767ZI",
+  "hardwareTested": false,
+  "emulator": {
+    "upstreamRevision": "2bf1098e0defd95dd28553e78f853412e0507958",
+    "dllSha256": "b3e874ddf323d5d2caa4945f24909810fdcb881a4399685f2437455e2c222fee",
+    "architectures": [
+      "arm"
+    ],
+    "reason": "Unicorn #2309: memory hooks corrupt Thumb IT state in released 2.1.4",
+    "upstreamArmTests": "passed",
+    "upstreamArmTestCount": 33
+  },
+  "runtimeSha256": "5fac17260b30b27409f71c6e8a88421be236d148e47446105aa22eb3dc834f80",
+  "ownerSha256": "12e3efdb4fcb2dc3538d3da018d65c486f51962e56acf8bc79d31020ab927169",
+  "fixtureSha256": "bd947af1c65a49a783761dfb93db28d3b1be944a46297d5a1ebdececf54d2bae",
+  "probeSha256": "5796301c081c022a2fa8d5a52472920c6532bf6bab533f575ad7e454d067f267",
+  "nativeBinSha256": "84effc6a22307660261d81eff63272a32a3ab3b71c4d62f81f9e56b2aa2a692d",
+  "nativeListingSha256": "a311f5071c98a4a21932a9cc0c2063fc7c5987755bd0c18bf87f55511d59913a",
+  "sqrtCases": 3136,
+  "vectorCases": 1856,
+  "traceSha256": "3db5f170ba715c07625c8fcb2297f87394609325b731cb12786a8c6284209efd",
+  "vectorTraceExamples": {
+    "unordered": [
+      0,
+      [
+        4286578688,
+        0,
+        1065353216,
+        0
+      ],
+      false,
+      [
+        2143289344,
+        2147483648
+      ],
+      805306385,
+      [
+        [
+          "write",
+          0,
+          2143289344
+        ],
+        [
+          "read",
+          0,
+          2143289344
+        ],
+        [
+          "write",
+          4,
+          0
+        ],
+        [
+          "read",
+          4,
+          0
+        ],
+        [
+          "write",
+          4,
+          2147483648
+        ]
+      ]
+    ],
+    "alias": [
+      0,
+      [
+        1065353216,
+        0,
+        0,
+        3212836864
+      ],
+      true,
+      [
+        3212836864,
+        1515870810
+      ],
+      2147483664,
+      [
+        [
+          "write",
+          0,
+          0
+        ],
+        [
+          "read",
+          0,
+          0
+        ],
+        [
+          "write",
+          0,
+          1065353216
+        ],
+        [
+          "read",
+          0,
+          1065353216
+        ],
+        [
+          "write",
+          0,
+          3212836864
+        ]
+      ]
+    ]
+  },
+  "profiles": {
+    "debug": {
+      "binSha256": "9360b1f2e54a5e62fb948aede54eb88dce9c2374d863956f38b3c2142862efd1",
+      "disassemblySha256": "ba07cdfd0f399a3ebc9feaf32a99f53fbe884ad52f1977087c56a601e136deed"
+    },
+    "release": {
+      "binSha256": "f42df2b5572bea0d53094813a6b58deb679d4ca087e902d4a12a242f8097742a",
+      "disassemblySha256": "551c3dc417c5cf6f3dec158afab5b05e3342991b5dc062f02cbded59f1aea7fa"
+    }
+  }
+}

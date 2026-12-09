@@ -51,7 +51,7 @@ FIX_NAMES = ('crc32-bounds','crc16-word-count','goz-systick-reload','goz-adxl-ha
              'ether-address-copies','goz-window-move','goz-window-hal-byte-access','goz-window-fillchar',
              'goz-window-ether-mmio','goz-window-hal-set','goz-window-dwt','goz-window-scb-cache-sfr',
              'goz-window-gpio-mmio','goz-window-moveex','goz-window-delay-cycle','goz-window-sqrt-f4',
-             'goz-window-compile-with','goz-window-strtofloat',
+             'goz-window-compile-with','goz-window-strtofloat','goz-window-vector-real',
              'servo-flash-addresses')
 
 
@@ -868,6 +868,9 @@ def plan_fixes(inputs, source_texts, requested):
         applied.append(plan(inputs,source_texts))
     if 'goz-window-strtofloat' in requested:
         from .goz_window_strtofloat import plan
+        applied.append(plan(inputs,source_texts))
+    if 'goz-window-vector-real' in requested:
+        from .goz_window_vector_real import plan
         applied.append(plan(inputs,source_texts))
     if 'servo-flash-addresses' in requested:
         matches = [(path, source) for path, source in zip(inputs, source_texts)
