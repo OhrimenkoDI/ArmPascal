@@ -23,6 +23,18 @@ procedure APCBindDMA2USART1Peripheral(Stream: LongWord);
 
 implementation
 
+const
+  WritableConfigBits = $0E030450; { TCIE, DIR0, MINC, PL and CHSEL. }
+  ClearOnlyConfigBits = $01E07AA0; { PFCTRL, DIR1, PINC, PSIZE/MSIZE and burst mode. }
+  CircularModeBit = $100;
+{$push}
+{$J-}
+  AllowedConfigBits: array[0..3] of LongWord = (
+    WritableConfigBits or ClearOnlyConfigBits or CircularModeBit, WritableConfigBits or CircularModeBit,
+    WritableConfigBits or ClearOnlyConfigBits, WritableConfigBits
+  );
+{$pop}
+
 var
   DMA2ClockEnable: LongWord absolute $42470658;
 
@@ -75,16 +87,14 @@ begin
 end;
 
 procedure APCWriteDMA2StreamConfigBit(Stream, BitIndex, Value: LongWord);
+var Address: LongWord;
 begin
-  if Value > 1 then Halt(208);
-  case BitIndex of
-    4, 6, 10, 16, 17, 25..27: ;
-    8: if Stream <> 5 then Halt(208);
-    5, 7, 9, 11..14, 21..24: if Value <> 0 then Halt(208);
-  else
-    Halt(208);
-  end;
-  WriteBit(DisabledControlAddress(Stream), BitIndex, Value);
+  if (BitIndex > 31) or (Value > 1) then Halt(208);
+  { Bit 1 of a validated stream number distinguishes Stream 7 from Stream 5. }
+  if AllowedConfigBits[(Stream and 2) or Value] and (LongWord(1) shl BitIndex) = 0 then Halt(208);
+  Address := ControlAddress(Stream);
+  if PLongWord(Address)^ and 1 <> 0 then Halt(208);
+  PLongWord($42000000 + (Address shl 5) + BitIndex * 4)^ := Value;
 end;
 
 procedure APCWriteDMA2StreamConfigBits(Steps, More: LongWord);

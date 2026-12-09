@@ -1,6 +1,7 @@
 """Verify DMA2 initialization ordering and GozStend wire payloads on ARM."""
 
 import argparse
+from itertools import product
 import json
 import re
 import struct
@@ -15,7 +16,8 @@ import run_goz_f401_pwm_cases as pwm
 import run_goz_f401_tim3 as tim3
 from run_systick_legacy import sha
 from unicorn import UC_HOOK_CODE, UC_HOOK_MEM_READ, UC_HOOK_MEM_WRITE, UC_MEM_READ
-from unicorn.arm_const import UC_ARM_REG_LR, UC_ARM_REG_PC, UC_ARM_REG_SP
+from unicorn.arm_const import (UC_ARM_REG_LR, UC_ARM_REG_PC, UC_ARM_REG_R0, UC_ARM_REG_R1,
+                               UC_ARM_REG_R2, UC_ARM_REG_SP, UC_ARM_REG_XPSR)
 
 
 ROOT, TARGET = tim3.ROOT, tim3.TARGET
@@ -107,6 +109,71 @@ def statistics(image):
             'packedSites': sum(name.startswith(CONFIG_BIT+'S$') for name in calls)}
 
 
+def check_single_config_policy(image):
+    symbols = tim3.full.symbols_at(image.with_suffix('.symbols.txt'))
+    stop = symbols['PASCALMAIN']
+    entry = next(address for name, address in symbols.items() if name.startswith(CONFIG_BIT + '$'))
+    cpu, _ = tim3.full.adxl.prepare_image(
+        image.read_bytes(), TARGET, flash_base=TARGET.flash_base, stop_before=stop)
+    stack = cpu.reg_read(UC_ARM_REG_SP)
+    controls = {5: config.CR5, 7: config.CR7}
+    common_bits = {4, 6, 10, 16, 17, 25, 26, 27}
+    clear_only_bits = {5, 7, 9, 11, 12, 13, 14, 21, 22, 23, 24}
+    events, halted = [], []
+
+    def access(uc, kind, address, width, value, _):
+        if kind == UC_MEM_READ:
+            events.append(('read', address, width, int.from_bytes(uc.mem_read(address, width), 'little')))
+        else:
+            events.append(('write', address, width, value))
+
+    def stop_at_halt(uc, _pc, _width, _):
+        halted.append(True)
+        uc.emu_stop()
+
+    cpu.hook_add(UC_HOOK_MEM_READ | UC_HOOK_MEM_WRITE, access, begin=0x40000000, end=0x43FFFFFF)
+    halt = symbols['_haltproc']
+    cpu.hook_add(UC_HOOK_CODE, stop_at_halt, begin=halt, end=halt)
+
+    def verify(stream, bit, value, enabled, writable):
+        events.clear()
+        halted.clear()
+        before = 0x400 | enabled
+        for address in controls.values():
+            cpu.mem_write(address, before.to_bytes(4, 'little'))
+        cpu.reg_write(UC_ARM_REG_SP, stack)
+        cpu.reg_write(UC_ARM_REG_XPSR, 1 << 24)
+        cpu.reg_write(UC_ARM_REG_R0, stream)
+        cpu.reg_write(UC_ARM_REG_R1, bit)
+        cpu.reg_write(UC_ARM_REG_R2, value)
+        cpu.reg_write(UC_ARM_REG_LR, stop | 1)
+        cpu.emu_start(entry | 1, stop, count=250)
+
+        expected = []
+        if writable:
+            address = controls[stream]
+            expected.append(('read', address, 4, before))
+            if not enabled:
+                expected.append(('write', config.alias(address, bit), 4, value))
+        assert events == expected, (stream, bit, value, enabled, events, expected)
+        if writable and not enabled:
+            assert not halted and cpu.reg_read(UC_ARM_REG_PC) == stop
+            assert cpu.reg_read(UC_ARM_REG_SP) == stack
+        else:
+            assert halted == [True]
+
+    cases = 0
+    for stream, bit, value in product((0, 5, 6, 7, 8), (*range(34), 0xFFFFFFFF), (0, 1, 2, 0xFFFFFFFF)):
+        writable = stream in controls and value <= 1 and (
+            bit in common_bits or (stream == 5 and bit == 8) or (value == 0 and bit in clear_only_bits))
+        verify(stream, bit, value, False, writable)
+        cases += 1
+        if writable:
+            verify(stream, bit, value, True, writable)
+            cases += 1
+    return cases
+
+
 def checks_for_guards():
     source = config.write(WORK / 'inputs' / 'DMA2BatchProbe.mpas', """program DMA2BatchProbe;
 var Results: array[0..1] of DWord;
@@ -131,6 +198,7 @@ end.
         assert values == [72]
         interrupted = [*events[:4], ('read', a5, 4, (1 << 27) | 1)]
         assert config.observe(folder, TARGET, interrupted, image_name=source.stem, halt=True) is None
+        assert check_single_config_policy(folder / (source.stem + '.bin')) == 756
 
 
 def main():
