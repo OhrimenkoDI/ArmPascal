@@ -13,6 +13,9 @@ SHUTTLE_FIX='goz-shuttle-uart2-sfr'
 G2T_FIX='goz-g2t-serial-sfr'
 AERO_UART5_FIX = 'aero15t-uart5-sfr'
 AERO_UART5_ROLE = 'aero-uuart5dma'
+AERO_USART2_FIX = 'aero15t-usart2-sfr'
+AERO_USART2_ROLE = 'aero-uusart2dma'
+AERO_USART2_SHA = '68a6cae79081ae8b66d0a9ba863dc91e3a75655b825c9bd08850461b6ff15f53'
 AERO_CRC_FIX = 'aero15t-crc-sfr'
 AERO_CRC_ROLE = 'aero-ether-crc'
 AERO_CRC_SHA = '5458b8ed5ca0ac02b065c571d211f35127a017cdd336b0435c5d51aa13bbced8'
@@ -65,6 +68,18 @@ def plan_aero_uart5(inputs, texts):
             'behavior':'Retain UART5 status, DMA1 words and write-one command registers'}
 
 
+def plan_aero_usart2(inputs, texts):
+    module = 'uusart2dma'
+
+    def diagnostic(message):
+        raise ValueError(f'FIX001: {AERO_USART2_FIX} {message}')
+
+    selected = pin_sources(inputs, texts, {module:AERO_USART2_SHA}, diagnostic)
+    return {'id':AERO_USART2_FIX,'stage':'frontend','version':1,'source':selected[module],
+            'sha256':AERO_USART2_SHA,'modules':{selected[module]:AERO_USART2_ROLE},
+            'behavior':'Bind USART2 and DMA1 registers around the linker-managed Aero15t RX buffer'}
+
+
 def plan_aero_crc(inputs, texts):
     module = 'uetherfun'
 
@@ -80,7 +95,7 @@ def plan_aero_crc(inputs, texts):
 def roles_for_target(applied,target):
     roles={}
     for selected in applied:
-        if selected['id'] not in (FIX,SHUTTLE_FIX,G2T_FIX,AERO_CRC_FIX,AERO_UART5_FIX,AERO_SPI_DMA_FIX):
+        if selected['id'] not in (FIX,SHUTTLE_FIX,G2T_FIX,AERO_CRC_FIX,AERO_UART5_FIX,AERO_USART2_FIX,AERO_SPI_DMA_FIX):
             continue
         if target!=TARGET:
             fail(f'requires {TARGET}')
@@ -180,7 +195,7 @@ def lower(tokens,role,previous_edits):
             if assigned not in ('0','1'):
                 fail(f'expected literal bit value on line {token.line}')
             mask=f'\u0024{1<<bit:08X}'
-            if (role in (SHUTTLE_ROLE,AERO_UART5_ROLE) or role.startswith('g2t-')) and register in ('usart2_isr','uart5_isr'):
+            if (role in (SHUTTLE_ROLE,AERO_UART5_ROLE,AERO_USART2_ROLE) or role.startswith('g2t-')) and register in ('usart2_isr','uart5_isr'):
                 peripheral=register.removesuffix('_isr')
                 if name not in (f'tc_{peripheral}_isr_bit',f'idle_{peripheral}_isr_bit') or assigned!='0':
                     fail('requires a verified UART flag clear')
