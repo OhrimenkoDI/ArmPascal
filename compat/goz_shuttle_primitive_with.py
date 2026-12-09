@@ -1,4 +1,4 @@
-"""Verify the two constant-index primitive scopes in GOZ-Shuttle."""
+"""Verify the primitive record scopes in GOZ-Shuttle."""
 from .eth_mmio_f767 import pin_sources
 from .with_scopes import ApprovedWith
 
@@ -13,6 +13,10 @@ MODULES = {
     'ulibproc':'7199923a421148d3e69a37b930047065856cbaed2d8e3e0994f3b4cc75b81f63',
 }
 HEADER = 'with arpr [ 0 ] do begin'.split()
+TRACK_HEADER = 'with arpr [ trst . primcount ] do begin'.split()
+TRACK_BODY = ('if trst . primcount = 0 then begin disttofinish := 0.0 ; end else begin '
+              'disttofinish := arpr [ trst . primcount - 1 ] . disttofinish + '
+              'arpr [ trst . primcount - 1 ] . len ; end ;').split()
 ARRAY = 'arpr : array [ 0 .. cprimitivemaxcount - 1 ] of tprimitive ;'.split()
 COORDINATES = ('fieldwintargetx','fieldwintargety','fieldwinx','fieldwiny')
 COORDINATE_ORDERS = (('x1','y1','x2','y2'),('x2','y2','x1','y1'))
@@ -27,9 +31,9 @@ def fail(message):
 
 def plan(inputs,texts):
     modules = pin_sources(inputs,texts,MODULES,fail)
-    return {'id':FIX,'version':1,'stage':'frontend','source':modules[SOURCE],'sha256':MODULES[SOURCE],
+    return {'id':FIX,'version':2,'stage':'frontend','source':modules[SOURCE],'sha256':MODULES[SOURCE],
             'modules':modules,
-            'behavior':'Preserve the two arPr[0] scopes with the verified coordinate assignments and Dist2 call'}
+            'behavior':'Preserve the verified arPr[0] coordinate writes and indexed track distance updates'}
 
 
 def verify_project(modules,applied,target):
@@ -57,10 +61,15 @@ def verify_project(modules,applied,target):
     for visible in (m for m in modules if m.is_unit and m.name in direct):
         if public_names(visible) & sensitive != EXPORTS.get(visible.name,set()):
             fail(f'but {visible.name} conflicts with the verified declarations')
-    arrays=[i for i in declared_names(track) if track.keys[i]=='arpr' and track.public(i)]
-    if len(arrays)!=1 or track.keys[arrays[0]:arrays[0]+len(ARRAY)]!=ARRAY:
+    track_declarations=declared_names(track)
+    arrays=[i for i in track_declarations if track.keys[i]=='arpr']
+    if len(arrays)!=1 or not track.public(arrays[0]) or track.keys[arrays[0]:arrays[0]+len(ARRAY)]!=ARRAY:
         fail('requires the verified public arPr array')
-    return {cycle.path:verified_scopes(cycle)}
+    states=[i for i in track_declarations if track.keys[i]=='trst']
+    if (len(states)!=1 or not track.public(states[0])
+            or track.keys[states[0]:states[0]+4]!=['trst',':','ttrackstate',';']):
+        fail('requires a single unshadowed public track state')
+    return {cycle.path:verified_scopes(cycle), track.path:track_verified_scopes(track)}
 
 
 def verified_scopes(cycle):
@@ -78,5 +87,21 @@ def verified_scopes(cycle):
         if cycle.keys[start:end+2]!=HEADER+body+['end',';']:
             fail('requires the measured field assignments and order')
         fields=frozenset(cycle.tokens[i].start for i in range(body_start,end) if cycle.keys[i] in MEMBERS)
+        scopes[start]=ApprovedWith(start,end,fields)
+    return scopes
+
+
+def track_verified_scopes(track):
+    locations=[i for i,key in enumerate(track.keys) if key=='with' and track.keys[i+1]=='arpr']
+    if len(locations)!=2:
+        fail('requires exactly two indexed track distance scopes')
+    scopes={}
+    for start in locations:
+        body_start=start+len(TRACK_HEADER)
+        end=body_start+len(TRACK_BODY)
+        if track.keys[start:end+2]!=TRACK_HEADER+TRACK_BODY+['end',';']:
+            fail('requires the verified track index and distance assignments')
+        fields=frozenset(track.tokens[i].start for i in range(body_start,end)
+                         if track.keys[i:i+2]==['disttofinish',':='])
         scopes[start]=ApprovedWith(start,end,fields)
     return scopes

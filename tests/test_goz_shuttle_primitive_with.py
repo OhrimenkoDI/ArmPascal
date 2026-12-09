@@ -2,7 +2,7 @@
 import unittest
 
 from audit_goz_shuttle_arpr import FILES, module
-from compat.goz_shuttle_primitive_with import plan, verify_project, verified_scopes
+from compat.goz_shuttle_primitive_with import plan, track_verified_scopes, verify_project, verified_scopes
 from compat.project import read_source
 from compat.with_scopes import structured_with_end
 
@@ -19,6 +19,13 @@ class ShuttlePrimitiveWithTests(unittest.TestCase):
             self.assertEqual(structured_with_end(cycle.tokens,cycle.keys,start,scopes),scope.end)
             self.assertIsNone(structured_with_end(cycle.tokens,cycle.keys,start))
             self.assertEqual(len(scope.field_positions),11)
+        track=sources[1]
+        scopes=verify_project(sources,[staged],'STM32F767ZI')[track.path]
+        self.assertEqual([track.tokens[i].line for i in scopes],[176,222])
+        for start,scope in scopes.items():
+            self.assertEqual(structured_with_end(track.tokens,track.keys,start,scopes),scope.end)
+            self.assertIsNone(structured_with_end(track.tokens,track.keys,start))
+            self.assertEqual(len(scope.field_positions),2)
         with self.assertRaisesRegex(ValueError,'FIX001'):
             verify_project(sources,[staged],'STM32F401RC')
         with self.assertRaisesRegex(ValueError,'FIX001'):
@@ -34,6 +41,15 @@ class ShuttlePrimitiveWithTests(unittest.TestCase):
         cycle.keys[start+3]='1'
         with self.assertRaisesRegex(ValueError,'FIX001'):
             verified_scopes(cycle)
+
+    def test_rejects_rebinding_track_index_or_distance_operand(self):
+        for old,new in (('primcount','other'),('len','kspeed')):
+            with self.subTest(old=old):
+                track=module(FILES[1])
+                start,scope=next(iter(track_verified_scopes(track).items()))
+                track.keys[track.keys.index(old,start,scope.end)]=new
+                with self.assertRaisesRegex(ValueError,'FIX001'):
+                    track_verified_scopes(track)
 
 
 if __name__=='__main__':
