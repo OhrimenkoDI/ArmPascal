@@ -1,0 +1,861 @@
+{
+  "buildDirectory": "build/f767-window-word-conditions",
+  "fixtureHashes": {
+    "WordConditionProbe.mpas": "585b1a6cc4d3f88f7ba3517c91cd5dd788aaca9a0090d9571309d2200ad0b4cb",
+    "uPerf.mpas": "a31bb0cc07198732a0f2ac8d4d2916166a0f9de14a264406d6dd1b55837b00a9"
+  },
+  "fullImport": {
+    "after": {
+      "code": "MP022",
+      "column": 40,
+      "line": 61,
+      "message": "MP022: Only bitwise operations between bits are verified",
+      "path": "uMainCycle.mpas"
+    },
+    "before": {
+      "code": "MP022",
+      "column": 23,
+      "line": 39,
+      "message": "MP022: sbit expression requires an unambiguous directly declared scalar with a supported explicit storage type",
+      "path": "uMainCycle.mpas"
+    },
+    "fixes": [
+      "goz-window-ether-addresses",
+      "goz-window-move",
+      "goz-window-hal-byte-access",
+      "goz-window-fillchar",
+      "goz-window-ether-mmio",
+      "goz-window-hal-set",
+      "goz-window-dwt",
+      "goz-window-scb-cache-sfr",
+      "goz-window-gpio-mmio",
+      "goz-window-moveex",
+      "goz-window-delay-cycle",
+      "goz-window-sqrt-f4",
+      "goz-window-compile-with",
+      "goz-window-strtofloat",
+      "goz-window-vector-real"
+    ],
+    "libraries": [
+      "systick-f767",
+      "uart2-rx-dma-f767"
+    ],
+    "sourceHashes": {
+      "legacy-snapshots/autonomy-20261206/GOZ-Window/Compile/uCompile (2).emcl": "785a49ad66a81d182c4e16c6d1d5bd5912fbc0c1c833df5c8f15c7cbb07bef25",
+      "legacy-snapshots/autonomy-20261206/GOZ-Window/Compile/uCompile.emcl": "2afc021522ffd25c2d4f068727fbf1f59785ff37657135b869815e44cc145adb",
+      "legacy-snapshots/autonomy-20261206/GOZ-Window/Compile/uCompile.mpas": "97cac3b9abf396eee9df8d51f259dfc2e6470ea883f49a62ec7f7a9a5789c98e",
+      "legacy-snapshots/autonomy-20261206/GOZ-Window/Compile/uMessage (2).emcl": "4f695c2f7f728feab0945383c3e3e44609751cb90bd3b21e5517c8b2182a534a",
+      "legacy-snapshots/autonomy-20261206/GOZ-Window/Compile/uMessage.emcl": "99c2e3a66279470b1f13b735c6d6478c3128dd4dce799c55f7d7e114194beb2d",
+      "legacy-snapshots/autonomy-20261206/GOZ-Window/Compile/uMessage.mpas": "f2d06ea7bc3a4da3739a733ced1800a7071a6cf1e92f9d21af0f166e2ce5131f",
+      "legacy-snapshots/autonomy-20261206/GOZ-Window/Ethernet/Drv_Ethernet (2).emcl": "6eafdce69e54b19f4bcbda045175f1c2db7865819366602a95b1b1e826d230cf",
+      "legacy-snapshots/autonomy-20261206/GOZ-Window/Ethernet/Drv_Ethernet.emcl": "d985f7ff02183abbf94c10d6582d5836c2459c81826283e84d063e6cb0e26fea",
+      "legacy-snapshots/autonomy-20261206/GOZ-Window/Ethernet/Drv_Ethernet.mpas": "b970e9371e4f1deddb83876e46bde060b4b0d2a5f7d24b90792e5426cd456047",
+      "legacy-snapshots/autonomy-20261206/GOZ-Window/Ethernet/HAL_Ethernet (2).emcl": "5343e497120bb3facd4328c8c6af057ddad93a10fe0bfd9a2806a276eab1ce03",
+      "legacy-snapshots/autonomy-20261206/GOZ-Window/Ethernet/HAL_Ethernet.emcl": "d7316d4b23d8a8734e0e956d1f16588f8839dbfc623a4b5f678ae1bf0a91d925",
+      "legacy-snapshots/autonomy-20261206/GOZ-Window/Ethernet/HAL_Ethernet.mpas": "fc1a98ded40db18096742ededd1b5c40ccb285c610e89b577ec0740edbd04319",
+      "legacy-snapshots/autonomy-20261206/GOZ-Window/Ethernet/HAL_STM32F7xx (2).emcl": "7ae5482c8caba19d7f44ca8c78d95d2604f04b3b4e6c1853b04d8b28f3071ec2",
+      "legacy-snapshots/autonomy-20261206/GOZ-Window/Ethernet/HAL_STM32F7xx.emcl": "b8b612fc36aa0d2cc486208595943d08d11c12b3215c19ee94137de2a2616166",
+      "legacy-snapshots/autonomy-20261206/GOZ-Window/Ethernet/HAL_STM32F7xx.mpas": "73e9c2a117cfaf74a231ecead46694e882e5f136546b45c03eea8a463d013588",
+      "legacy-snapshots/autonomy-20261206/GOZ-Window/Ethernet/uEtherFun (2).emcl": "a860b48bb30ccf00405306a17bf667294ae52f4dc8d6f57d858b572a1e81731d",
+      "legacy-snapshots/autonomy-20261206/GOZ-Window/Ethernet/uEtherFun.emcl": "b4ff399c47fc5f3de7bc8cef22183817ce5137206a5416fe6cccf3e968b109dc",
+      "legacy-snapshots/autonomy-20261206/GOZ-Window/Ethernet/uEtherFun.mpas": "e19d47ba5a2c3bea9c22d24da91a32a2d377ab619447ca678ec33c731a0fbed7",
+      "legacy-snapshots/autonomy-20261206/GOZ-Window/Ethernet/uEtherLidarDATA.mpas": "4a995cc5b7f0d11068a45a5fe97106232adc50c72a02b1c9db5836fcf10df767",
+      "legacy-snapshots/autonomy-20261206/GOZ-Window/Ethernet/uEtherLidarData (2).emcl": "c5c786ca558462000fbd394cbcaf71e5c218c5bf8c283208de18a0031fe84b0e",
+      "legacy-snapshots/autonomy-20261206/GOZ-Window/Ethernet/uEtherLidarData.emcl": "1127c3644c58f2c7de799ab3a47e999d73b8565e3be00272621d0e134fa32133",
+      "legacy-snapshots/autonomy-20261206/GOZ-Window/Ethernet/uEthetConstTypeVar.emcl": "1801a4fd7fca4676860482f73e5a35870c3c300a75e92d5e3b50701064e2e270",
+      "legacy-snapshots/autonomy-20261206/GOZ-Window/Ethernet/uEthetConstTypeVar.mpas": "1e7e35804ae1a6ecb869051372d6c961715bc80780a64b8f538c0e147eaf5280",
+      "legacy-snapshots/autonomy-20261206/GOZ-Window/GOZWindow.cfg": "5801b926c028a6e19236f4433fcefdf3e61b01b5f2db50a33cea720abcda16e5",
+      "legacy-snapshots/autonomy-20261206/GOZ-Window/GOZWindow.mpas": "1f8dc4779f1d271a6b0c614afa417fb8723ed046c1849b545b4982ade14d9464",
+      "legacy-snapshots/autonomy-20261206/GOZ-Window/GOZWindow.mppar": "717ae32615f5531f25092550c188b46db402981edb43ef2f273a9b59510ada26",
+      "legacy-snapshots/autonomy-20261206/GOZ-Window/GozWindow (2).emcl": "4e7f986431dc1c50cd2338ae5583d75f92812bbc03f221ec8680a92df7376121",
+      "legacy-snapshots/autonomy-20261206/GOZ-Window/GozWindow.emcl": "89e8961d9b1d2ed45b1d45c20dbc099bb3f96d184ad7e006e03c6fe673c6dcf1",
+      "legacy-snapshots/autonomy-20261206/GOZ-Window/Libs/uCRC16.mpas": "e2e9b9c0ce8f8e298db8adf6c09900fb7c620974434971dd7745301b3865c0a8",
+      "legacy-snapshots/autonomy-20261206/GOZ-Window/Libs/uCRC32 (2).emcl": "b4c81540cad3ac2e9e7e291117110cf2f23596058d913b170e67899b52c3cdea",
+      "legacy-snapshots/autonomy-20261206/GOZ-Window/Libs/uCRC32.emcl": "bf0f6002917bd231c2370400a40bba5483f6002aaf1f2aa67df5bdefc93ce5e8",
+      "legacy-snapshots/autonomy-20261206/GOZ-Window/Libs/uCRC32.mpas": "20de24770c9354cc3edd92c396b60ca86485c88b85fa55c771f5929c593597d6",
+      "legacy-snapshots/autonomy-20261206/GOZ-Window/Libs/uLibProc (2).emcl": "2553e9f5a4df6c95448ce858ec66fc7dee4805dc89a701da974d19b9e184bd3c",
+      "legacy-snapshots/autonomy-20261206/GOZ-Window/Libs/uLibProc.emcl": "38e5661bbaae22e3e469229f3069e84bd6b14b0b13f3d36b110976426d390d16",
+      "legacy-snapshots/autonomy-20261206/GOZ-Window/Libs/uLibProc.mpas": "12e3efdb4fcb2dc3538d3da018d65c486f51962e56acf8bc79d31020ab927169",
+      "legacy-snapshots/autonomy-20261206/GOZ-Window/Libs/uPowerGraphUDP (2).emcl": "fb3551cb27b7fa4769deacf6e5ef28d369187dbc7d9ca825e3c8d89d683b72d2",
+      "legacy-snapshots/autonomy-20261206/GOZ-Window/Libs/uPowerGraphUDP.emcl": "402c35d212c45e1f345e78e200106640877eb7ad77463c3ec68ca6ad43ba503f",
+      "legacy-snapshots/autonomy-20261206/GOZ-Window/Libs/uPowerGraphUDP.mpas": "8a08a29c01e66f7535ea4b81d80271c19ae22427cf5dc45499f2a4d81f4beb1a",
+      "legacy-snapshots/autonomy-20261206/GOZ-Window/Libs/ucrc16.emcl": "dc026846ce8a8f9dcc3b0a7992c9cd8ca613460928085f6c7f7c1935b6cc3ec8",
+      "legacy-snapshots/autonomy-20261206/GOZ-Window/MyProject.cfg": "de97d00ade0ec90f649111d9571c62dad6ade50c4badafb3c5adea4f2401fb32",
+      "legacy-snapshots/autonomy-20261206/GOZ-Window/MyProject.mppar": "039fd8b1109e0dbbc8e6d568df2bcf858a71a86eb31707c7e84b45b4d54c97c9",
+      "legacy-snapshots/autonomy-20261206/GOZ-Window/Timer/uTimers (2).emcl": "64a3435d7801dba0f01f1b98d77b05109b245948b1500ea0f7185c7ee6f40612",
+      "legacy-snapshots/autonomy-20261206/GOZ-Window/Timer/uTimers.emcl": "ab2d0c19b240fb66892238c54b2f4ce156aeec8e99c7814cad8fd7c91145dccd",
+      "legacy-snapshots/autonomy-20261206/GOZ-Window/Timer/uTimers.mpas": "2bac757fb13fc219eb3c7d8d09ce0e2b8c8b2ed5b59efa2c7191815c3e84b045",
+      "legacy-snapshots/autonomy-20261206/GOZ-Window/Timer/uTiming (2).emcl": "f75cd5624a9685b523c27d54d3d199cbcec692a8c2363218ebdfb09c5f5ea83d",
+      "legacy-snapshots/autonomy-20261206/GOZ-Window/Timer/uTiming.emcl": "6a1e9c5949b405d6b37e17d2723ed3a26f470bc38c7e5d0b0d855beb2bb496db",
+      "legacy-snapshots/autonomy-20261206/GOZ-Window/Timer/uTiming.mpas": "60c007dd10abe6875056b1da9a85b9cc7a2352b86ad3496f00095310c1010f7f",
+      "legacy-snapshots/autonomy-20261206/GOZ-Window/UART/uModBUS (2).emcl": "4fdef2be27b8747cc27a89100801daf919932cfb2900601c51decc35f201cd54",
+      "legacy-snapshots/autonomy-20261206/GOZ-Window/UART/uModBUS.emcl": "6eb0042d1787c0218ffc271aa6870bd086dac91014cef6977a01adea51e9c48c",
+      "legacy-snapshots/autonomy-20261206/GOZ-Window/UART/uModBUS.mpas": "2d6ab0ccf450fbf2a2baa015b55be9022e7f6ae004699e76bd408b6fa6d8e4f0",
+      "legacy-snapshots/autonomy-20261206/GOZ-Window/UART/uUART5DMA (2).emcl": "f06e7316a65cfcffb3b7219c37b701cdd8fc1107057a7b22b4f5be9133e3c665",
+      "legacy-snapshots/autonomy-20261206/GOZ-Window/UART/uUART5DMA.emcl": "18e66f5f3230efe90c8764495da5265817a43a5ce96b5488c8fdb690a8bc2fac",
+      "legacy-snapshots/autonomy-20261206/GOZ-Window/UART/uUART5DMA.mpas": "b3e3ab708e88b944e08cbc0a3d4b4a53b9ca0ffeafcebdb3b34478e6a154eede",
+      "legacy-snapshots/autonomy-20261206/GOZ-Window/UART/uUSART2DMA (2).emcl": "94de7299f3eca9cd7438c180c57b2886c84a182f54393e47249286be34a2fd7e",
+      "legacy-snapshots/autonomy-20261206/GOZ-Window/UART/uUSART2DMA.emcl": "10b073e15b1a0b49b78ef3f452dc7bab14461329c808a0794cd46d5e8ac552d4",
+      "legacy-snapshots/autonomy-20261206/GOZ-Window/UART/uUSART2DMA.mpas": "23ed6cfe180fae0dc1f2dafd8642f8bb003e7cba1b61ac5ae56131d29e8fa382",
+      "legacy-snapshots/autonomy-20261206/GOZ-Window/VarConst/uMainConst.emcl": "6dfc5bcaf186f844e1cb260c28cb4b2778a5cd70635b8f3d6417e3ccfc5399a8",
+      "legacy-snapshots/autonomy-20261206/GOZ-Window/VarConst/uMainConst.mpas": "ec5e40964b9aeaf8150b91f76c36f548db14c35f5adb53c9a1414d48f4b3e33d",
+      "legacy-snapshots/autonomy-20261206/GOZ-Window/VarConst/uMainType.emcl": "47bc33fe7dd12b0506f5db8f7c93d41c26363858375db77141ce939de478b968",
+      "legacy-snapshots/autonomy-20261206/GOZ-Window/VarConst/uMainType.mpas": "36f375c9c9167a7cee575dd3f08befb7158112613e512f9151ca1adee320facd",
+      "legacy-snapshots/autonomy-20261206/GOZ-Window/VarConst/uMainVar (2).emcl": "d244595f406f19c92ab31355008111516727be8d9fe9d68c2d0bf5f26988827f",
+      "legacy-snapshots/autonomy-20261206/GOZ-Window/VarConst/uMainVar.emcl": "e4d85c94038334cf19050c839a7a6ccd036507b24b9f7be438f62e842e73112e",
+      "legacy-snapshots/autonomy-20261206/GOZ-Window/VarConst/uMainVar.mpas": "e2401d25bce6c9384d43a0aff0c8e7969a627d73bce1ac206f0d019a2d6c0b67",
+      "legacy-snapshots/autonomy-20261206/GOZ-Window/corpus-manifest.json": "1fae2f4dd0f40d66d914928d4164ed33d7ec8ee46c47ac664a27bec4964fb2c3",
+      "legacy-snapshots/autonomy-20261206/GOZ-Window/directive.pld": "4958fad06924aa0d8791ea24bf9fd43071e7dd7e51a391c57b1740e42103c942",
+      "legacy-snapshots/autonomy-20261206/GOZ-Window/uMainCycle (2).emcl": "81d703bb6e9a464c060e23d019fab9f8748c4b23ab08db30ee8b754771fe9ccc",
+      "legacy-snapshots/autonomy-20261206/GOZ-Window/uMainCycle.emcl": "b482f74a05ebbcd37ebbd9c05fc5a1bdd6d0cb5f4bf6288f1b7aa2bc7e5060da",
+      "legacy-snapshots/autonomy-20261206/GOZ-Window/uMainCycle.mpas": "2925fa224ffd1a7aa64ee6152d6f04f119e0bcae82c260d90d656bbf820827c6",
+      "legacy-snapshots/autonomy-20261206/GOZ-Window/uPerf (2).emcl": "9eb575c73cc2355d214cbb6c9b065bbe782ffa05f58e8086cdea5e40e91ef6cd",
+      "legacy-snapshots/autonomy-20261206/GOZ-Window/uPerf.emcl": "4c19f53c596ac9950e8a42f047a5e132a724601cacff86699066811ef4ac2050",
+      "legacy-snapshots/autonomy-20261206/GOZ-Window/uPerf.mpas": "7a09e19ffa6380a4c4c4b44528cbf3f8a40d3a377694244d4f8e482d4f4e7c7b",
+      "legacy-snapshots/autonomy-20261206/GOZ-Window/uTranslate (2).emcl": "3cca3f6717320f4e6b835ef5adcd92c66244100e5f600f87aefb13ad1105ea36",
+      "legacy-snapshots/autonomy-20261206/GOZ-Window/uTranslate.emcl": "94dd1f8d62698b73c5fea0dc40cd41a40d08410dcbf82f9d066eeb44ed819326",
+      "legacy-snapshots/autonomy-20261206/GOZ-Window/uTranslate.mpas": "00963e306777541f1e7bf304e8ab16abc5a9115347606684f54ae7fe7892e4cc",
+      "legacy-snapshots/autonomy-20261206/GOZ-Window/uUDPPLC.emcl": "63db3b08de128beeee544dcfc4e6e65d852ee9433870014c0fb33b8632a61c1f",
+      "legacy-snapshots/autonomy-20261206/GOZ-Window/uUDPPLC.mpas": "083e88bff2968c84e0ef0a511287ea24380ba2feb862608c286929f2070f4ae0",
+      "legacy-snapshots/include-dependencies/2a0aa9370b00a96b/corpus-manifest.json": "b89af112968b9706ac0b9d6d97a85448423e8d0c7d17c2f0276fe3490e12e8e1",
+      "legacy-snapshots/include-dependencies/2a0aa9370b00a96b/iCompile.inc": "02d5b3e18748233b79f90c3f752d8a3c8df97ae597ec40b92cee3e82f59899ef",
+      "legacy-snapshots/include-dependencies/2a0aa9370b00a96b/iMessage.inc": "560611813804ddc291f06fd7e299e3e7811ee44381ab4cccc8e1070aa4be261f"
+    }
+  },
+  "hardwareTested": false,
+  "localVerificationScripts": {
+    "build/f767-window-word-conditions/verify_import.py": "1d4097b10ad5f0eee7dd4abd91cf4b0317a059e108f9b80b17ff3b410ded0028",
+    "build/f767-window-word-conditions/verify_native.py": "e08f4abbbade0ce2456fb25c9ea0b22502968bc30d8255db86f8a92e49b1fd8d",
+    "build/f767-window-word-conditions/verify_word.py": "c60bd574f3c497d7795358839f57ee3f25fd6d66c9b5c91f8ccacea0337e3c77"
+  },
+  "native": {
+    "cases": [
+      {
+        "inputs": [
+          0,
+          0,
+          0
+        ],
+        "trace": [
+          [
+            "read",
+            536920846,
+            2,
+            0
+          ],
+          [
+            "read",
+            536932352,
+            4,
+            2779054140
+          ],
+          [
+            "write",
+            536932352,
+            4,
+            2779054396
+          ],
+          [
+            "read",
+            536920842,
+            2,
+            0
+          ],
+          [
+            "read",
+            536932376,
+            4,
+            2505380400
+          ],
+          [
+            "write",
+            536932376,
+            4,
+            2505380400
+          ],
+          [
+            "read",
+            536920844,
+            2,
+            0
+          ],
+          [
+            "read",
+            536932376,
+            4,
+            2505380400
+          ],
+          [
+            "write",
+            536932376,
+            4,
+            357896752
+          ]
+        ]
+      },
+      {
+        "inputs": [
+          1,
+          1,
+          1
+        ],
+        "trace": [
+          [
+            "read",
+            536920846,
+            2,
+            1
+          ],
+          [
+            "read",
+            536932352,
+            4,
+            2779054140
+          ],
+          [
+            "write",
+            536932352,
+            4,
+            2779054140
+          ],
+          [
+            "read",
+            536920842,
+            2,
+            1
+          ],
+          [
+            "read",
+            536932376,
+            4,
+            2505380400
+          ],
+          [
+            "write",
+            536932376,
+            4,
+            3579122224
+          ],
+          [
+            "read",
+            536920844,
+            2,
+            1
+          ],
+          [
+            "read",
+            536932376,
+            4,
+            3579122224
+          ],
+          [
+            "write",
+            536932376,
+            4,
+            3579122224
+          ]
+        ]
+      },
+      {
+        "inputs": [
+          65535,
+          32768,
+          0
+        ],
+        "trace": [
+          [
+            "read",
+            536920846,
+            2,
+            65535
+          ],
+          [
+            "read",
+            536932352,
+            4,
+            2779054140
+          ],
+          [
+            "write",
+            536932352,
+            4,
+            2779054140
+          ],
+          [
+            "read",
+            536920842,
+            2,
+            32768
+          ],
+          [
+            "read",
+            536932376,
+            4,
+            2505380400
+          ],
+          [
+            "write",
+            536932376,
+            4,
+            3579122224
+          ],
+          [
+            "read",
+            536920844,
+            2,
+            0
+          ],
+          [
+            "read",
+            536932376,
+            4,
+            3579122224
+          ],
+          [
+            "write",
+            536932376,
+            4,
+            1431638576
+          ]
+        ]
+      },
+      {
+        "inputs": [
+          0,
+          1,
+          65535
+        ],
+        "trace": [
+          [
+            "read",
+            536920846,
+            2,
+            0
+          ],
+          [
+            "read",
+            536932352,
+            4,
+            2779054140
+          ],
+          [
+            "write",
+            536932352,
+            4,
+            2779054396
+          ],
+          [
+            "read",
+            536920842,
+            2,
+            1
+          ],
+          [
+            "read",
+            536932376,
+            4,
+            2505380400
+          ],
+          [
+            "write",
+            536932376,
+            4,
+            3579122224
+          ],
+          [
+            "read",
+            536920844,
+            2,
+            65535
+          ],
+          [
+            "read",
+            536932376,
+            4,
+            3579122224
+          ],
+          [
+            "write",
+            536932376,
+            4,
+            3579122224
+          ]
+        ]
+      }
+    ],
+    "codeRange": [
+      134246926,
+      134247004
+    ],
+    "listingSha256": "5dbca3e6ff69acd4b8ed18e2c5bfd4c482c58c653faef5692b8716721921d2a7",
+    "sources": {
+      "legacy-snapshots\\autonomy-20261206\\GOZ-Window\\uMainCycle.mpas": "2925fa224ffd1a7aa64ee6152d6f04f119e0bcae82c260d90d656bbf820827c6",
+      "legacy-snapshots\\autonomy-20261206\\GOZ-Window\\uPerf.mpas": "7a09e19ffa6380a4c4c4b44528cbf3f8a40d3a377694244d4f8e482d4f4e7c7b"
+    }
+  },
+  "nativeListingSha256": "5dbca3e6ff69acd4b8ed18e2c5bfd4c482c58c653faef5692b8716721921d2a7",
+  "profiles": {
+    "debug": {
+      "binSha256": "d51dcafca6733208c8c0fdc5a22399451fffa0707bdde274b2f0343a55a8bdd9",
+      "disasmSha256": "9191c4802d971ab01d99ffc139bcefc4bdfb1f507a1214da4275727302703f41",
+      "trace": [
+        [
+          [
+            "read",
+            536920846,
+            2,
+            0
+          ],
+          [
+            "read",
+            536932352,
+            4,
+            2779054140
+          ],
+          [
+            "write",
+            536932352,
+            4,
+            2779054396
+          ],
+          [
+            "read",
+            536920842,
+            2,
+            0
+          ],
+          [
+            "read",
+            536932376,
+            4,
+            2505380400
+          ],
+          [
+            "write",
+            536932376,
+            4,
+            2505380400
+          ],
+          [
+            "read",
+            536920844,
+            2,
+            0
+          ],
+          [
+            "read",
+            536932376,
+            4,
+            2505380400
+          ],
+          [
+            "write",
+            536932376,
+            4,
+            357896752
+          ]
+        ],
+        [
+          [
+            "read",
+            536920846,
+            2,
+            1
+          ],
+          [
+            "read",
+            536932352,
+            4,
+            2779054140
+          ],
+          [
+            "write",
+            536932352,
+            4,
+            2779054140
+          ],
+          [
+            "read",
+            536920842,
+            2,
+            1
+          ],
+          [
+            "read",
+            536932376,
+            4,
+            2505380400
+          ],
+          [
+            "write",
+            536932376,
+            4,
+            3579122224
+          ],
+          [
+            "read",
+            536920844,
+            2,
+            1
+          ],
+          [
+            "read",
+            536932376,
+            4,
+            3579122224
+          ],
+          [
+            "write",
+            536932376,
+            4,
+            3579122224
+          ]
+        ],
+        [
+          [
+            "read",
+            536920846,
+            2,
+            65535
+          ],
+          [
+            "read",
+            536932352,
+            4,
+            2779054140
+          ],
+          [
+            "write",
+            536932352,
+            4,
+            2779054140
+          ],
+          [
+            "read",
+            536920842,
+            2,
+            32768
+          ],
+          [
+            "read",
+            536932376,
+            4,
+            2505380400
+          ],
+          [
+            "write",
+            536932376,
+            4,
+            3579122224
+          ],
+          [
+            "read",
+            536920844,
+            2,
+            0
+          ],
+          [
+            "read",
+            536932376,
+            4,
+            3579122224
+          ],
+          [
+            "write",
+            536932376,
+            4,
+            1431638576
+          ]
+        ],
+        [
+          [
+            "read",
+            536920846,
+            2,
+            0
+          ],
+          [
+            "read",
+            536932352,
+            4,
+            2779054140
+          ],
+          [
+            "write",
+            536932352,
+            4,
+            2779054396
+          ],
+          [
+            "read",
+            536920842,
+            2,
+            1
+          ],
+          [
+            "read",
+            536932376,
+            4,
+            2505380400
+          ],
+          [
+            "write",
+            536932376,
+            4,
+            3579122224
+          ],
+          [
+            "read",
+            536920844,
+            2,
+            65535
+          ],
+          [
+            "read",
+            536932376,
+            4,
+            3579122224
+          ],
+          [
+            "write",
+            536932376,
+            4,
+            3579122224
+          ]
+        ]
+      ]
+    },
+    "release": {
+      "binSha256": "69b0d8ebf0a15a826273b073e54791778962a761b318b1e207be44a708fd9e93",
+      "disasmSha256": "4d5a7c343e6dd22ec4906f225dba795e02c5909d20784e7919127e48fe836f09",
+      "trace": [
+        [
+          [
+            "read",
+            536920846,
+            2,
+            0
+          ],
+          [
+            "read",
+            536932352,
+            4,
+            2779054140
+          ],
+          [
+            "write",
+            536932352,
+            4,
+            2779054396
+          ],
+          [
+            "read",
+            536920842,
+            2,
+            0
+          ],
+          [
+            "read",
+            536932376,
+            4,
+            2505380400
+          ],
+          [
+            "write",
+            536932376,
+            4,
+            2505380400
+          ],
+          [
+            "read",
+            536920844,
+            2,
+            0
+          ],
+          [
+            "read",
+            536932376,
+            4,
+            2505380400
+          ],
+          [
+            "write",
+            536932376,
+            4,
+            357896752
+          ]
+        ],
+        [
+          [
+            "read",
+            536920846,
+            2,
+            1
+          ],
+          [
+            "read",
+            536932352,
+            4,
+            2779054140
+          ],
+          [
+            "write",
+            536932352,
+            4,
+            2779054140
+          ],
+          [
+            "read",
+            536920842,
+            2,
+            1
+          ],
+          [
+            "read",
+            536932376,
+            4,
+            2505380400
+          ],
+          [
+            "write",
+            536932376,
+            4,
+            3579122224
+          ],
+          [
+            "read",
+            536920844,
+            2,
+            1
+          ],
+          [
+            "read",
+            536932376,
+            4,
+            3579122224
+          ],
+          [
+            "write",
+            536932376,
+            4,
+            3579122224
+          ]
+        ],
+        [
+          [
+            "read",
+            536920846,
+            2,
+            65535
+          ],
+          [
+            "read",
+            536932352,
+            4,
+            2779054140
+          ],
+          [
+            "write",
+            536932352,
+            4,
+            2779054140
+          ],
+          [
+            "read",
+            536920842,
+            2,
+            32768
+          ],
+          [
+            "read",
+            536932376,
+            4,
+            2505380400
+          ],
+          [
+            "write",
+            536932376,
+            4,
+            3579122224
+          ],
+          [
+            "read",
+            536920844,
+            2,
+            0
+          ],
+          [
+            "read",
+            536932376,
+            4,
+            3579122224
+          ],
+          [
+            "write",
+            536932376,
+            4,
+            1431638576
+          ]
+        ],
+        [
+          [
+            "read",
+            536920846,
+            2,
+            0
+          ],
+          [
+            "read",
+            536932352,
+            4,
+            2779054140
+          ],
+          [
+            "write",
+            536932352,
+            4,
+            2779054396
+          ],
+          [
+            "read",
+            536920842,
+            2,
+            1
+          ],
+          [
+            "read",
+            536932376,
+            4,
+            2505380400
+          ],
+          [
+            "write",
+            536932376,
+            4,
+            3579122224
+          ],
+          [
+            "read",
+            536920844,
+            2,
+            65535
+          ],
+          [
+            "read",
+            536932376,
+            4,
+            3579122224
+          ],
+          [
+            "write",
+            536932376,
+            4,
+            3579122224
+          ]
+        ]
+      ]
+    }
+  },
+  "pythonTestsPassed": 459,
+  "status": "passed"
+}

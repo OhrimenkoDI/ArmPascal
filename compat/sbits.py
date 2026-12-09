@@ -21,7 +21,7 @@ class Expr:
     canonical: bool = False
 
 
-def imported_byte(owner, name, project):
+def imported_scalar(owner, name, project, scalar_type):
     from .const_pointers import enum_declarations
     from .ram_scopes import ScalarScopes
 
@@ -29,7 +29,7 @@ def imported_byte(owner, name, project):
         raise ValueError
 
     try:
-        scopes = ScalarScopes(owner, {'byte':'u8'}, unsupported)
+        scopes = ScalarScopes(owner, {scalar_type:scalar_type}, unsupported)
     except ValueError:
         return None
     candidates = scopes.names.get(name, ())
@@ -37,16 +37,16 @@ def imported_byte(owner, name, project):
         return None
     binding, = candidates
     index = binding.declaration
-    if binding.scope or binding.kind!='u8' or binding.storage!='module' or not owner.public(index):
+    if binding.scope or binding.kind!=scalar_type or binding.storage!='module' or not owner.public(index):
         return None
     if owner.keys[index+4:index+5] in (['absolute'],['volatile'],['sfr'],['external']):
         return None
-    protected = {name, 'byte', 'system'}
-    if {'byte', 'system'} & scopes.names.keys() or protected & {owner.keys[j] for j in enum_declarations(owner)}:
+    protected = {name, scalar_type, 'system'}
+    if {scalar_type, 'system'} & scopes.names.keys() or protected & {owner.keys[j] for j in enum_declarations(owner)}:
         return None
     for dependency, _ in owner.imports:
         sources = [unit for unit in project.modules if unit.is_unit and unit.name==dependency]
-        if len(sources)!=1 or {'byte', 'system'} & public_names(sources[0]):
+        if len(sources)!=1 or {scalar_type, 'system'} & public_names(sources[0]):
             return None
     return f'{owner.tokens[1].text}.{owner.tokens[index].text}'
 
@@ -163,7 +163,7 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
                            for other,start,names in imports.values() if start<=i)):
                 fail(i,'Imported RAM bit owner or generated support name is shadowed by a declaration')
             if name not in qualified:
-                qualified[name]=imported_byte(owner,name,project)
+                qualified[name]=imported_scalar(owner,name,project,'byte')
             storage=qualified[name]
             if storage is None:
                 fail(i,'Imported RAM bit storage requires a public ordinary Byte')
@@ -355,6 +355,34 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
             return None
         return Expr(f'System.Ord({tokens[first].text}.{tokens[first+2].text} = {tokens[first+4].text})','bit',True)
 
+    def fixed_ram_word_comparison(first,last,connection):
+        if (target!='STM32F767ZI' or connection is None or connection.ram_width!=32
+                or connection.address is None):
+            return None
+        if last-first==5 and keys[first]=='(' and keys[last-1]==')':
+            first+=1
+            last-=1
+        if (last-first!=3 or tokens[first].kind!='id' or keys[first+1] not in ('=','>')
+                or keys[first+2]!='0' or any(key in ('with','class','object','label') for key in keys)):
+            return None
+        name=keys[first]
+        visible=[owner for owner,start,names in imports.values() if start<=first and name in names]
+        if len(visible)!=1:
+            return None
+        owner,=visible
+        from .const_pointers import enum_declarations
+        reserved={'system','word'}
+        protected=reserved | {name,owner.name}
+        if (module.name in protected
+                or any(keys[i] in protected for i in declarations | enum_declarations(module))
+                or any(reserved.intersection(names) or (other is not owner and owner.name in names)
+                       for other,start,names in imports.values() if start<=first)):
+            return None
+        value=imported_scalar(owner,name,project,'word')
+        if value is None:
+            return None
+        return Expr(f'System.Ord({value} {keys[first+1]} 0)','bit',True)
+
     from .sbit_calls import boolean_arguments
     for first,last in boolean_arguments(module,project,bindings):
         value=parse(first,last)
@@ -374,7 +402,9 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
             else:lhs=validate_lhs(i)
             if last<len(keys) and keys[last] in ('to','downto'):fail(i,'sbit cannot be used in a FOR control assignment')
             connection=bindings.get(keys[name]) if write and ram_lhs is None else None
-            value=gpio_comparison(first,last,connection) or parse(first,last)
+            value=(gpio_comparison(first,last,connection)
+                   or fixed_ram_word_comparison(first,last,connection)
+                   or parse(first,last))
             if value.kind in ('bool','i16','i32','shift16','shift32'):
                 fail(first,'Boolean/signed sbit assignments require a verified storage form')
             if value.kind in ('acc16','acc32'):
