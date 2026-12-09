@@ -33,6 +33,7 @@ GOZ_WINDOW_ETH_SHA256 = 'b970e9371e4f1deddb83876e46bde060b4b0d2a5f7d24b90792e542
 GOZ_WINDOW_HAL_SHA256 = '73e9c2a117cfaf74a231ecead46694e882e5f136546b45c03eea8a463d013588'
 GOZ_WINDOW_MOVE_HEADER = 'Procedure Move(Src,Tgt : ^Byte; Size : DWord );'
 GOZ_WINDOW_FILLCHAR_HEADER = 'Procedure FillChar (Src : ^Byte; Size : DWord; Value : Byte);'
+GOZ_WINDOW_SET_HEADER = 'Procedure __Set(Addr , Value : DWord );'
 ETH_ADDRESS_SOURCES = (
     GOZ_WINDOW_ETH_SHA256,
     'f37cd0620c5116b9c074e2ac5cdefab4b89cc34d750b395d2c9c7df2091a7ab5',  # Aero15t
@@ -44,7 +45,8 @@ FIX_NAMES = ('crc32-bounds','crc16-word-count','goz-systick-reload','goz-adxl-ha
              'goz-uart-startup','goz-real32','goz-share-pwm-cases','goz-pack-telemetry','goz-share-mode-reply',
              'goz-share-greeting','goz-clear-tim3-buffers','goz-direct-command-bytes',
              'goz-share-timer-mode-setup','goz-share-pwm-scales','goz-window-ether-addresses',
-             'ether-address-copies','goz-window-move','goz-window-hal-byte-access','goz-window-fillchar','goz-window-ether-mmio',
+             'ether-address-copies','goz-window-move','goz-window-hal-byte-access','goz-window-fillchar',
+             'goz-window-ether-mmio','goz-window-hal-set',
              'servo-flash-addresses')
 
 
@@ -522,6 +524,15 @@ def goz_window_fillchar_edits(source):
     return [fit_fixed_width_edit(source,start,stop,lines)]
 
 
+def goz_window_hal_set_edits(source):
+    header = source.rindex(GOZ_WINDOW_SET_HEADER)
+    start = source.index('  begin',header)
+    stop = source.index('Procedure __schedule_barrier();',start)
+    expected = ('begin','asm','STR  R1,[R0];','end;','end;')
+    assert tuple(line.strip() for line in source[start:stop].splitlines() if line.strip()) == expected
+    return [fit_fixed_width_edit(source,start,stop,('begin','PLongWord(Addr)^',':=Value',';end;'))]
+
+
 def goz_window_hal_byte_access_edits(source):
     """Preserve the native access widths and explicit network byte order."""
     # The inlined System.SwapEndian can evaluate its argument twice. Stage
@@ -794,6 +805,8 @@ def plan_fixes(inputs, source_texts, requested):
          'Keep the native byte, halfword and word accesses and explicit big-endian conversions'),
         ('goz-window-fillchar',goz_window_fillchar_edits,
          'Return at zero length and preserve forward word and byte fills for positive lengths'),
+        ('goz-window-hal-set',goz_window_hal_set_edits,
+         'Use one 32-bit store to the address passed in the original HAL signature'),
     )
     selected_hal_fixes=[item for item in hal_fixes if item[0] in requested]
     if selected_hal_fixes:

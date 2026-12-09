@@ -118,3 +118,22 @@ class SourceFixTests(unittest.TestCase):
             changed.write_bytes(WINDOW_HAL.read_bytes()+b' ')
             with self.assertRaisesRegex(ValueError,'FIX001.*goz-window-fillchar'):
                 plan_fixes([changed],[read_source(changed)[0]],['goz-window-fillchar'])
+
+    @unittest.skipUnless(WINDOW_HAL.is_file(),'GOZ-Window snapshot is not installed')
+    def test_hal_set_fix_keeps_the_signature_and_adjacent_barriers(self):
+        source=read_source(WINDOW_HAL)[0]
+        repaired,remaining,applied=prepare_fixed_sources([WINDOW_HAL],[source],['goz-window-hal-set'])
+        self.assertFalse(remaining)
+        self.assertEqual(len(repaired[0]),len(source))
+        self.assertEqual(applied[0]['id'],'goz-window-hal-set')
+        header=source.rindex('Procedure __Set(Addr , Value : DWord );')
+        begin=source.index('  begin',header)
+        stop=source.index('Procedure __schedule_barrier();',begin)
+        self.assertEqual(repaired[0][:begin],source[:begin])
+        self.assertEqual(repaired[0][stop:],source[stop:])
+        self.assertEqual(''.join(repaired[0][begin:stop].split()),'beginPLongWord(Addr)^:=Value;end;')
+        with tempfile.TemporaryDirectory() as temp:
+            changed=Path(temp)/WINDOW_HAL.name
+            changed.write_bytes(WINDOW_HAL.read_bytes()+b' ')
+            with self.assertRaisesRegex(ValueError,'FIX001.*goz-window-hal-set'):
+                plan_fixes([changed],[read_source(changed)[0]],['goz-window-hal-set'])

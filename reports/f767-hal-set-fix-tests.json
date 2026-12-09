@@ -1,0 +1,204 @@
+{
+  "target": "STM32F767ZI",
+  "hardwareTested": false,
+  "sourceFix": {
+    "id": "goz-window-hal-set",
+    "version": 1,
+    "source": "C:\\Project\\2026-STM\\ArmPascal\\legacy-snapshots\\autonomy-20261206\\GOZ-Window\\Ethernet\\HAL_STM32F7xx.mpas",
+    "sha256": "73e9c2a117cfaf74a231ecead46694e882e5f136546b45c03eea8a463d013588",
+    "stage": "before-preprocess",
+    "behavior": "Use one 32-bit store to the address passed in the original HAL signature"
+  },
+  "emulator": {
+    "upstreamRevision": "2bf1098e0defd95dd28553e78f853412e0507958",
+    "dllSha256": "b3e874ddf323d5d2caa4945f24909810fdcb881a4399685f2437455e2c222fee",
+    "architectures": [
+      "arm"
+    ],
+    "reason": "Unicorn #2309: memory hooks corrupt Thumb IT state in released 2.1.4",
+    "upstreamArmTests": "passed",
+    "upstreamArmTestCount": 33
+  },
+  "mPARM": {
+    "binSha256": "5ca3dec36ad6cd7e459f08a31a43f4980e7b18cc7ab6a45041d31974f3546b68",
+    "compilerSha256": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+    "listingSha256": "55a234dd3d9e34fb5d171c7691631adcaf4b43c7b6eff0986b12436d211b90d3",
+    "entry": "0x080001F8",
+    "opcodes": "6001 4770",
+    "values": [
+      287454020,
+      4063516280,
+      1348497536,
+      2443951309,
+      2864434397
+    ],
+    "trace": [
+      [
+        [
+          "write",
+          536871168,
+          4,
+          0
+        ]
+      ],
+      [
+        [
+          "write",
+          536871168,
+          4,
+          2309737967
+        ]
+      ],
+      [
+        [
+          "write",
+          536871168,
+          4,
+          4294967295
+        ]
+      ],
+      [
+        [
+          "write",
+          536871169,
+          4,
+          0
+        ]
+      ],
+      [
+        [
+          "write",
+          536871169,
+          4,
+          2309737967
+        ]
+      ],
+      [
+        [
+          "write",
+          536871169,
+          4,
+          4294967295
+        ]
+      ],
+      [
+        [
+          "write",
+          536871170,
+          4,
+          0
+        ]
+      ],
+      [
+        [
+          "write",
+          536871170,
+          4,
+          2309737967
+        ]
+      ],
+      [
+        [
+          "write",
+          536871170,
+          4,
+          4294967295
+        ]
+      ],
+      [
+        [
+          "write",
+          536871171,
+          4,
+          0
+        ]
+      ],
+      [
+        [
+          "write",
+          536871171,
+          4,
+          2309737967
+        ]
+      ],
+      [
+        [
+          "write",
+          536871171,
+          4,
+          4294967295
+        ]
+      ],
+      [
+        [
+          "write",
+          1073905680,
+          4,
+          0
+        ]
+      ],
+      [
+        [
+          "write",
+          1073905680,
+          4,
+          2309737967
+        ]
+      ],
+      [
+        [
+          "write",
+          1073905680,
+          4,
+          4294967295
+        ]
+      ]
+    ],
+    "options": [
+      "-SSA",
+      "-O11111114"
+    ],
+    "defaultCall": {
+      "binSha256": "05a8603f2a5e315461660ce5b67fbece9d0eaf2173f88cf14a134a16f442ef76",
+      "listingSha256": "761e3546596b3392d88b3a7601042974c2335e220672c54c9246c203eccc86a0",
+      "entry": "0x080001F8",
+      "registersAtEntry": {
+        "r0": 4063516280,
+        "r1": 536870916,
+        "stack": [
+          536870916,
+          4063516280
+        ]
+      },
+      "result": "UC_ERR_WRITE_UNMAPPED"
+    }
+  },
+  "profiles": {
+    "debug": {
+      "entry": "0x08000454",
+      "binSha256": "f774892b2f408d152e05145dc3c9032e1666888d3b263ed8e01f2c7c9dd0aae1",
+      "values": [
+        287454020,
+        4063516280,
+        1348497536,
+        2443951309,
+        2864434397
+      ],
+      "disassemblySha256": "4290c2be3c26b98bb2624290cdc1d181e76cc7d5ebcf6de4fe564fa5c44fec7d",
+      "observations": 15
+    },
+    "release": {
+      "entry": "0x0800039C",
+      "binSha256": "28f5e1ef56d9356d3bd20b7917ba4b8c22b2099dde37cc62e6d8c3de4447189f",
+      "values": [
+        287454020,
+        4063516280,
+        1348497536,
+        2443951309,
+        2864434397
+      ],
+      "disassemblySha256": "a5241d5c27718eb943db79a3befbc15da8acf3481760fda6c76c0ad7a109596d",
+      "observations": 15
+    }
+  }
+}
