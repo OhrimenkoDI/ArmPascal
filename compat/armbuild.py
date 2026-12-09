@@ -33,10 +33,10 @@ def board_sources(target, *, fixed_dtcm_record=False, fixed_uart2_rx=False, fixe
         raise ValueError('DTCM001: A fixed DTCM layout requires a verified record')
     dtcm_startup = ''
     if fixed_dtcm_record:
-        from .absolute_ram import TARGET, record_window
+        from .absolute_ram import TARGET, storage_window
         if target.name != TARGET:
             raise ValueError('MP006: Fixed DTCM record requires STM32F767ZI')
-        start_address, end_address = record_window(dtcm_layout)
+        start_address, end_address = storage_window(dtcm_layout)
         dtcm_startup = f"""  ldr r1, ={start_address:#010x}
   ldr r2, ={end_address:#010x}
 6:
@@ -50,6 +50,8 @@ def board_sources(target, *, fixed_dtcm_record=False, fixed_uart2_rx=False, fixe
             raise ValueError('MP044: Fixed UART2 RX DMA requires STM32F767ZI')
         uart2_start, uart2_bytes, _ = buffer_layout(dtcm_layout)
         uart2_end = uart2_start + uart2_bytes
+        if fixed_dtcm_record and max(start_address,uart2_start)<min(end_address,uart2_end):
+            raise ValueError('MP044: Fixed UART2 RX and DTCM storage windows overlap')
         dtcm_startup += f"""  ldr r1, ={uart2_start:#010x}
   ldr r2, ={uart2_end:#010x}
 7:
@@ -61,6 +63,8 @@ def board_sources(target, *, fixed_dtcm_record=False, fixed_uart2_rx=False, fixe
         from .goz_window_uart5_rx import TARGET, WINDOW_START, WINDOW_END
         if target.name != TARGET:
             raise ValueError('MP045: Fixed UART5 RX DMA requires STM32F767ZI')
+        if fixed_dtcm_record and max(start_address,WINDOW_START)<min(end_address,WINDOW_END):
+            raise ValueError('MP045: Fixed UART5 RX and DTCM storage windows overlap')
         if fixed_uart2_rx and max(uart2_start, WINDOW_START) < min(uart2_end, WINDOW_END):
             raise ValueError('MP045: Fixed UART2 and UART5 RX buffers overlap')
         dtcm_startup += f"""  ldr r1, ={WINDOW_START:#010x}
@@ -276,9 +280,12 @@ def build(cfg, profile, backend):
               'abi':'soft-float; no FPU initialization' if target.fpu=='SOFT' else 'core-register float arguments; hardware FPU initialized',
               'interruptBindings':bindings}
     if fixed_dtcm_record:
-        from .absolute_ram import record_window
+        from .absolute_ram import record_window, storage_window
         start_address, end_address = record_window(dtcm_layout)
         result['fixedDTCMRecord'] = {'address': start_address, 'bytes': end_address - start_address}
+        first_store, end_store = storage_window(dtcm_layout)
+        if (first_store,end_store)!=(start_address,end_address):
+            result['fixedDTCMStorage'] = {'address':first_store,'bytes':end_store-first_store}
         if dtcm_layout is not None:
             result['dtcmLayout'] = dtcm_layout
     if fixed_uart2_rx:

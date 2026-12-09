@@ -76,6 +76,16 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
     source_texts = [read_source(source)[0] for source in inputs]
     from compat.fixes import prepare_fixed_sources
     source_texts, fix_edits, applied_fixes = prepare_fixed_sources(inputs, source_texts, fixes)
+    from compat.aero15t_dtcm import (PROFILE as AERO_DTCM_PROFILE, MAINVAR_SHA256,
+                                    normalize_separator as normalize_aero_separator, verify_project as verify_aero_dtcm)
+    if dtcm_layout==AERO_DTCM_PROFILE:
+        from compat.corpus import sha as source_sha
+        for index,path in enumerate(inputs):
+            if path.name.casefold()=='umainvar.mpas' and source_sha(path)==MAINVAR_SHA256:
+                source_texts[index] = normalize_aero_separator(source_texts[index])
+                applied_fixes.append({'id':'aero15t-type-delimiter','version':1,'stage':'before-preprocess',
+                                      'source':str(path),'sha256':MAINVAR_SHA256,
+                                      'behavior':'Terminate the archived tArBlockDATA declaration'})
     from compat.goz_window_hal_scalar_constants import source_for_target as hal_scalar_source_for_target
     hal_scalar_source = hal_scalar_source_for_target(applied_fixes,selected.name)
     from compat.goz_window_hal_rcc import source_for_target as hal_rcc_source_for_target
@@ -153,8 +163,11 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
     indexed_with.update(verify_shuttle_with(string_storage.modules, applied_fixes, selected.name))
     from compat.goz_window_strtofloat import source_for_target as strtofloat_source_for_target
     strtofloat_source = strtofloat_source_for_target(applied_fixes,selected.name,fpu)
-    from compat.goz_shuttle_dtcm import verify_project as verify_shuttle_dtcm
-    dtcm_owner = verify_shuttle_dtcm(dtcm_layout, selected.name, string_storage.modules)
+    from compat.goz_shuttle_dtcm import PROFILE as SHUTTLE_DTCM_PROFILE, verify_project as verify_shuttle_dtcm
+    if dtcm_layout==AERO_DTCM_PROFILE:
+        dtcm_owner = verify_aero_dtcm(selected.name,string_storage.modules)
+    else:
+        dtcm_owner = verify_shuttle_dtcm(dtcm_layout,selected.name,string_storage.modules)
     from compat.goz_window_vector_real import source_for_target as vector_real_source_for_target
     vector_real_source = vector_real_source_for_target(applied_fixes,selected.name,fpu)
     from compat.goz_window_uart5_rx import source_for_target as uart5_rx_source_for_target
@@ -189,7 +202,7 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
                                       goz_window_device_sfr=goz_sfr_roles.get(str(source)),
                                       goz_window_uart5_rx=str(source)==uart5_rx_source,
                                       dtcm_layout=dtcm_layout if str(source) == dtcm_owner else None,
-                                      shuttle_fixed_sbits=dtcm_owner is not None,
+                                      shuttle_fixed_sbits=dtcm_layout==SHUTTLE_DTCM_PROFILE,
                                       uart2_rx_dtcm_layout=dtcm_layout)
         except CompatibilityError as exc:
             raise_source_error(exc)
@@ -329,8 +342,10 @@ def main(argv=None):
     compile_cmd.add_argument('--include-dir', type=Path, action='append', default=[], help='Copied include search directory (repeatable)')
     compile_cmd.add_argument('--rtl-profile', choices=['compact', 'full'], default='compact',
                              help='compact: core RTL without resources; full: installed embedded RTL')
+    from compat.aero15t_dtcm import PROFILE as AERO_DTCM_PROFILE
     from compat.goz_shuttle_dtcm import PROFILE as SHUTTLE_DTCM_PROFILE
-    compile_cmd.add_argument('--dtcm-layout', choices=(SHUTTLE_DTCM_PROFILE,),
+    dtcm_layouts = (SHUTTLE_DTCM_PROFILE,AERO_DTCM_PROFILE)
+    compile_cmd.add_argument('--dtcm-layout', choices=dtcm_layouts,
                              help='Select a verified project DTCM layout')
     from compat.fixes import FIX_NAMES
     compile_cmd.add_argument('--fix', choices=FIX_NAMES, action='append', default=[],
@@ -342,7 +357,7 @@ def main(argv=None):
                            help='Choose verified size optimization flags for the selected Release target')
     mparm_cmd.add_argument('--fpu', choices=('auto','soft','hardware'), default='auto',
                            help='Floating-point mode for the project (default: target hardware when available)')
-    mparm_cmd.add_argument('--dtcm-layout', choices=(SHUTTLE_DTCM_PROFILE,),
+    mparm_cmd.add_argument('--dtcm-layout', choices=dtcm_layouts,
                            help='Select a verified project DTCM layout')
     mparm_cmd.add_argument('--library', choices=LIBRARY_IDS, action='append', default=[])
     mparm_cmd.add_argument('--exclude-unit', action='append', default=[])

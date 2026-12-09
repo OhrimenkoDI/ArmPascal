@@ -21,10 +21,21 @@ SCALARS = {
 def record_window(layout=None):
     if layout is None:
         return WINDOW_START, WINDOW_END
+    from .aero15t_dtcm import PROFILE as AERO_PROFILE, RECORD_START, RECORD_END
+    if layout==AERO_PROFILE:
+        return RECORD_START, RECORD_END
     from .goz_shuttle_dtcm import PROFILE, WINDOW_END as SHUTTLE_END
     if layout != PROFILE:
         raise ValueError(f'DTCM001: Unknown fixed DTCM layout {layout}')
     return WINDOW_START, SHUTTLE_END
+
+
+def storage_window(layout=None):
+    if layout is not None:
+        from .aero15t_dtcm import PROFILE, STORAGE_START, STORAGE_END
+        if layout==PROFILE:
+            return STORAGE_START, STORAGE_END
+    return record_window(layout)
 
 
 def bind_absolute_ram(tokens, path, target, *, dtcm_layout=None):
@@ -36,6 +47,10 @@ def bind_absolute_ram(tokens, path, target, *, dtcm_layout=None):
     keys = module.keys
     bindings, edits, covered = {}, [], set()
     clear_record = False
+    if dtcm_layout is not None:
+        from .aero15t_dtcm import PROFILE, view_edits
+        if dtcm_layout==PROFILE:
+            edits, covered = view_edits(module)
 
     def fail(i, message):
         raise CompatibilityError(path, tokens[i], 'MP006', message)

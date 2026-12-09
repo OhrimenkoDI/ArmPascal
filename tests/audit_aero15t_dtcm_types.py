@@ -9,14 +9,13 @@ import apc
 from arm_emulator import execute_target
 import compare_targets as native
 from compat.callback_project import Module
-from compat.capacities import CapacityConstants
 from compat.corpus import sha, verify_snapshot
 from compat.device_flags import KNOWN_PREDEFINED, predefined_flags
 from compat.frontend import tokenize
 from compat.includes import IncludeResolver
 from compat.preprocessor import flags_from_pld, preprocess
 from compat.project import build_inputs, read_source
-from compat.records import field_spans, record_definitions
+from compat.aero15t_dtcm import type_graph
 from compat.targets import get_target
 from run_record_strings import native_values
 
@@ -28,7 +27,6 @@ WORK = ROOT / 'build/aero15t-dtcm-types'
 TARGET = get_target('STM32F767ZI')
 DECLARATION_INPUTS = ('VarConst/uMainVar.mpas', 'VarConst/uMainType.mpas',
                       'Model/uModelData.mpas', 'Driver/uDriveDCPC.mpas')
-PRIMITIVES = {'byte', 'char', 'word', 'integer', 'real', 'longint', 'dword', 'boolean'}
 MARKER = 0x600D00A2
 EXPECTED = [1288, 564, 232, 536, 768, 0x44, 0x11223344, 0xAA55CCDD, 0x7B, 0x5E, 0xC2]
 DTCM_WRITES = [(0x2000EFFB, 1, 0x5E), (0x2000F5D8, 1, 0xC2),
@@ -53,64 +51,6 @@ def project_modules():
     return modules
 
 
-def type_graph(modules):
-    declarations = {}
-    for module in modules.values():
-        for record in record_definitions(module.tokens, {}):
-            key = (module.name, record['name'])
-            assert key not in declarations
-            declarations[key] = ('record', record)
-        keys = module.keys
-        for index in range(1, len(keys) - 4):
-            if keys[index - 1] not in ('type', ';') or keys[index + 1:index + 4] != ['=', 'array', '[']:
-                continue
-            end = keys.index(']', index + 4) + 3
-            assert keys[end - 2] == 'of' and module.tokens[end - 1].kind == 'id'
-            key = (module.name, keys[index])
-            assert key not in declarations
-            declarations[key] = ('array', (index + 2, end))
-    emitted = {}
-
-    def emit(owner, name):
-        if name in PRIMITIVES:
-            return name
-        if (owner, name) not in declarations:
-            candidates = {dep for dep, _ in modules[owner].imports if (dep, name) in declarations}
-            assert len(candidates) == 1, (owner, name, candidates)
-            owner, = candidates
-        identifier = 'Probe_' + name
-        if identifier in emitted:
-            assert emitted[identifier][0] == owner
-            return identifier
-        module = modules[owner]
-        key = (owner, name)
-        kind, data = declarations[key]
-        if kind == 'array':
-            body = shape(module, *data)
-        else:
-            assert data['fields'] is not None, key
-            lines = ['packed record' if data['packed'] else 'record']
-            for names, start, stop in field_spans(module.tokens, data['start'], data['end']):
-                field = ', '.join(module.keys[index] for index in names)
-                lines.append(f'  {field}: {shape(module, start, stop)};')
-            body = '\n'.join([*lines, 'end'])
-        emitted[identifier] = (owner, f'{identifier} = {body};')
-        return identifier
-
-    def shape(module, first, last):
-        keys = module.keys
-        if last == first + 1:
-            return emit(module.name, keys[first])
-        assert keys[first:first + 2] == ['array', '['], keys[first:last]
-        dots = keys.index('..', first + 2, last)
-        close = keys.index(']', dots + 1, last)
-        assert keys[close + 1] == 'of'
-        bounds = CapacityConstants(module.tokens)
-        lower, upper = bounds.expression(first + 2, dots), bounds.expression(dots + 1, close)
-        return f'array[{lower}..{upper}] of {shape(module, close + 2, last)}'
-
-    assert emit('umainvar', 'tmainvar') == 'Probe_tmainvar'
-    return '\n'.join(text for _, text in emitted.values()), list(emitted)
 
 
 def fixture(declarations):
