@@ -24,37 +24,26 @@ implementation
 
 uses MikroClockF401;
 
-const
-  GpioBClock = $42470604; { RCC_AHB1ENR bit 1. }
-  Uart1Clock = $42470890; { RCC_APB2ENR bit 4. }
-  UartBrr = $40011008;
-  UartCr1 = $4001100C;
-  UartCr2 = $40011010;
-  UartCr3 = $40011014;
-
-function LoadRegister(Address: LongWord): LongWord; assembler; nostackframe;
-asm
-  ldr r0, [r0]
-end;
-
-procedure StoreRegister(Address, Value: LongWord); assembler; nostackframe;
-asm
-  str r1, [r0]
-end;
+var
+  GpioBClock: LongWord absolute $42470604; { RCC_AHB1ENR bit 1. }
+  Uart1Clock: LongWord absolute $42470890; { RCC_APB2ENR bit 4. }
+  GpioBMode: LongWord absolute $40020400;
+  GpioBOutputType: LongWord absolute $40020404;
+  GpioBOutputSpeed: LongWord absolute $40020408;
+  GpioBPull: LongWord absolute $4002040C;
+  GpioBAlternateLow: LongWord absolute $40020420;
+  UartBrr: LongWord absolute $40011008;
+  UartCr1: LongWord absolute $4001100C;
+  UartCr2: LongWord absolute $40011010;
+  UartCr3: LongWord absolute $40011014;
 
 procedure CompleteClockEnable; assembler; nostackframe;
 asm
   dsb
 end;
 
-procedure UpdateField(Address, Mask, Value: LongWord);
-begin
-  StoreRegister(Address, (LoadRegister(Address) and not Mask) or Value);
-end;
-
 procedure UART1_Init_Advanced(BaudRate: LongWord; DataBits, Parity, StopBits: Word; Module: Pointer);
 var AhbClock, BusClock, Divider: LongWord;
-    Pins: TArmMikroUART1Pins;
 begin
   if (DataBits <> _UART_8_BIT_DATA) or (Parity <> _UART_NOPARITY) or (StopBits <> _UART_ONE_STOPBIT)
      or (Module <> @_GPIO_MODULE_UART1_PB67) or (BaudRate = 0) then Halt(210);
@@ -63,23 +52,23 @@ begin
   Divider := (BusClock + BaudRate div 2) div BaudRate;
   if Divider > $FFFF then Halt(210);
 
-  StoreRegister(GpioBClock, 1);
-  StoreRegister(Uart1Clock, 1);
+  GpioBClock := 1;
+  Uart1Clock := 1;
   CompleteClockEnable;
-  if LoadRegister(UartCr1) and $2000 <> 0 then Halt(210); { Requires an inactive UART. }
+  if UartCr1 and $2000 <> 0 then Halt(210); { Requires an inactive UART. }
 
-  Pins := _GPIO_MODULE_UART1_PB67;
-  UpdateField(Pins.Port+$04, Pins.Pins, 0); { Push-pull. }
-  UpdateField(Pins.Port+$08, Pins.PairMask, $A000); { High speed on both pins. }
-  UpdateField(Pins.Port+$0C, Pins.PairMask, 0); { Floating inputs. }
-  UpdateField(Pins.Port+$20, Pins.AlternateMask, Pins.AlternateValue);
-  UpdateField(Pins.Port, Pins.PairMask, $A000); { Alternate-function mode. }
+  GpioBOutputType := GpioBOutputType and not _GPIO_MODULE_UART1_PB67.Pins;
+  GpioBOutputSpeed := (GpioBOutputSpeed and not _GPIO_MODULE_UART1_PB67.PairMask) or $A000;
+  GpioBPull := GpioBPull and not _GPIO_MODULE_UART1_PB67.PairMask;
+  GpioBAlternateLow := (GpioBAlternateLow and not _GPIO_MODULE_UART1_PB67.AlternateMask)
+                       or _GPIO_MODULE_UART1_PB67.AlternateValue;
+  GpioBMode := (GpioBMode and not _GPIO_MODULE_UART1_PB67.PairMask) or $A000;
 
-  StoreRegister(UartCr1, 0);
-  StoreRegister(UartCr2, 0);
-  StoreRegister(UartCr3, 0);
-  StoreRegister(UartBrr, Divider);
-  StoreRegister(UartCr1, $200C); { UE | TE | RE, oversample by 16. }
+  UartCr1 := 0;
+  UartCr2 := 0;
+  UartCr3 := 0;
+  UartBrr := Divider;
+  UartCr1 := $200C; { UE | TE | RE, oversample by 16. }
 end;
 
 end.
