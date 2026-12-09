@@ -242,12 +242,16 @@ def plan_windows_ip(cast_fix,inputs,texts,edits):
     path,= (path for path in inputs if str(path)==driver)
     source=next(text for item,text in zip(inputs,texts) if item==path)
     tokens=[token for token in tokenize(source,driver) if token.kind not in ('comment','space')]
-    pattern='ceth_config_ip : tip_addr = ( 192 , 168 , 99 , 20 ) ;'.split()
+    third_octet, expected = {
+        SHUTTLE_MODULES[DRIVER]: (99, 1),
+        G2T_MODULES[DRIVER]: (99, 2),
+        AERO_MODULES[DRIVER]: (0, 1),
+    }[sha]
+    pattern=f'ceth_config_ip : tip_addr = ( 192 , 168 , {third_octet} , 20 ) ;'.split()
     keys=[token.text.lower() for token in tokens]
     sites=[i for i in range(len(keys)) if keys[i:i+len(pattern)]==pattern]
-    expected=1 if sha==SHUTTLE_MODULES[DRIVER] else 2
     if len(sites)!=expected:
-        fail('requires the expected archived 192.168.99.20 declarations')
+        fail(f'requires the expected archived 192.168.{third_octet}.20 declarations')
     additions=[]
     for i in sites:
         for index,octet in enumerate(WINDOWS_IP):

@@ -62,3 +62,5 @@ python tests/run_f767_aero15t_reset.py build/aero15t-modbus-full/debug build/aer
 
 Отчёты и машинные трассы находятся в подкаталогах `build/`,
 указанных в командах.
+
+Последующая [проверка Nucleo и Ethernet](F767_AERO15T_NUCLEO_2026-12-10.md) выполнена с отдельным вариантом для 10.17.3.15.
