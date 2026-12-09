@@ -86,6 +86,8 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
         flag_files.append({'path':str(file),'sha256':sha(file)})
     resolver=IncludeResolver({p.parent for p in inputs},include_dirs)
     prepared=[preprocess(text,str(source),flags,include_loader=resolver,known_flags=KNOWN_PREDEFINED) for source,text in zip(inputs,source_texts)]
+    from compat.adxl_gpio_f401 import source_for_target as adxl_gpio_source_for_target
+    adxl_gpio_source = adxl_gpio_source_for_target(applied_fixes, selected.name)
     fpu = select_fpu(selected, fpu, (directive for _, info in prepared for directive in info.get('fpuDirectives', ())))
     source_texts=[text for text,info in prepared]
     source_indices = {str(source): index for index, source in enumerate(inputs)}
@@ -135,6 +137,7 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
                                       project_string_storage=string_storage, project_interrupts=interrupt_plan,
                                       extra_edits=fix_edits.get(source,()), target=selected.name, libraries=libraries,
                                       ethernet_mmio_role=eth_mmio_roles.get(str(source)),
+                                      direct_adxl_gpio=str(source)==adxl_gpio_source,
                                       legacy_dwt_sfr=str(source)==dwt_sfr_source,
                                       legacy_scb_cache_sfr=str(source)==scb_sfr_source,
                                       gpio_mmio_role=gpio_mmio_roles.get(str(source)),

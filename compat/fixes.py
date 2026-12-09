@@ -5,6 +5,8 @@ includes these in its normal source map. An exact raw-byte SHA is mandatory.
 """
 import hashlib
 import re
+from .adxl_gpio_f401 import FIX as ADXL_GPIO_FIX, SOURCE_SHA256 as GOZ_ADXL_SOFT_SHA256
+from .adxl_gpio_f401 import plan as plan_adxl_direct_gpio
 from .frontend import tokenize
 
 CRC_SHA256 = '4d219c1d02822d1e5ffef06512ebca3191cfd521e621c1119c58a729cee558df'
@@ -13,7 +15,7 @@ GOZ_TIMING_SHA256 = '36c49ad9f5ef4394c0c96d9346b078353d27e8e9f9c6c8da1078ab6e8d0
 GOZ_ADXL_SHA256 = '7166edf2d829c73deb238bb94ae5fc0f1295b9d2901b2e0af2df7b3160b3fe85'
 GOZ_MAIN_SHA256 = '992f5f29c8eba802b4eb1a320b168d8b980401cb63c76b92559e83b8e6a06f58'
 GOZ_REAL32 = {
-    'ed2d6f475e0e6924c232f9aa69d3befca19818722ffc5dbbf83dfb471b3e5291': (
+    GOZ_ADXL_SOFT_SHA256: (
         'uADXL345Soft',
         tuple((f'real(Acc{axis}Sum/cCountFilter)', f'(real(Acc{axis}Sum)/real(cCountFilter))',
                2 if axis == 'X' else 1) for axis in 'XYZ'),
@@ -42,7 +44,7 @@ ETH_ADDRESS_SOURCES = (
     '1891759acbbed3728dfc75fea7090d45021fe0b1fd520486665d4fda3397de47',  # GOZ-G2T
 )
 SERVO_FLASH_SHA256 = '6f77554c7dc4201b0e89bcbba9fa52b88d011ef07389c6bdb38bf034010363f2'
-FIX_NAMES = ('crc32-bounds','crc16-word-count','goz-systick-reload','goz-adxl-hardware-i2c',
+FIX_NAMES = ('crc32-bounds','crc16-word-count','goz-systick-reload','goz-adxl-hardware-i2c', ADXL_GPIO_FIX,
              'goz-uart-startup','goz-real32','goz-share-pwm-cases','goz-pack-telemetry','goz-share-mode-reply',
              'goz-share-greeting','goz-clear-tim3-buffers','goz-direct-command-bytes',
              'goz-share-timer-mode-setup','goz-share-pwm-scales','goz-window-ether-addresses',
@@ -673,6 +675,8 @@ def plan_fixes(inputs, source_texts, requested):
         applied.append({'id': 'goz-adxl-hardware-i2c', 'version': 1, 'source': str(path), 'sha256': GOZ_ADXL_SHA256,
                         'stage': 'before-preprocess',
                         'behavior': 'Write the ADXL345 configuration through the F401 I2C1 polling driver; Halt(211) on error'})
+    if ADXL_GPIO_FIX in requested:
+        plan_adxl_direct_gpio(inputs, source_texts, applied)
     if 'goz-uart-startup' in requested:
         matches = [(path, text) for path, text in zip(inputs, source_texts)
                    if hashlib.sha256(path.read_bytes()).hexdigest() == GOZ_MAIN_SHA256]

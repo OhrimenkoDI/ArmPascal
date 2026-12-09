@@ -21,6 +21,7 @@ class SBitBinding:
     ram_width: int = 0
     ram_symbol: str | None = None
     imported_gpio_alias: bool = False
+    gpio_alias: int | None = None
 
     def ram_address(self):
         if self.ram_symbol is not None:
@@ -35,6 +36,8 @@ class SBitBinding:
             return f'APCReadSerialBit(${self.address:08X}, {self.bit})'
         if self.ram_width:
             return f'APCReadRAMBit({self.ram_address()}, {self.ram_width}, {self.bit})'
+        if self.gpio_alias is not None:
+            return f'System.PLongWord(${self.gpio_alias:08X})^'
         return f'APCReadGPIOBit(${self.address:08X}, {self.bit})'
 
     def inverted_expression(self):
@@ -54,6 +57,8 @@ class SBitBinding:
             return f'APCWriteRAMBit({self.ram_address()}, {self.ram_width}, {self.bit}, {value})'
         if not self.register.endswith('_ODR'):
             raise ValueError('GPIO003: Input register is read-only')
+        if self.gpio_alias is not None:
+            return f'System.PLongWord(${self.gpio_alias:08X})^ := {value}'
         return f'APCWriteGPIOBit(${self.address:08X}, {self.bit}, {value})'
 
 
