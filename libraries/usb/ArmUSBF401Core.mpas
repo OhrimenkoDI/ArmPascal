@@ -8,7 +8,15 @@ const
   USB_FS_EP_COMPLETE = 1;
   USB_FS_EP_SETUP = 8;
 
+  USB_FS_BULK_STOP_WAITING = 0;
+  USB_FS_BULK_STOP_DONE = 1;
+  USB_FS_BULK_STOP_FAILED = 2;
+
 type TUSBF401Payload = array[0..63] of byte;
+     TUSBF401BulkStop = record
+       InStage, OutStage : byte;
+       FlushIN : boolean;
+     end;
 
 function USBF401Start : boolean;
 procedure USBF401Disconnect;
@@ -17,6 +25,10 @@ function USBF401BusReset : boolean;
 procedure USBF401Enumerated;
 procedure USBF401SetAddress(Value : byte);
 procedure USBF401ConfigureBulk(Enabled : boolean);
+function USBF401BeginBulkStop(var Stop : TUSBF401BulkStop) : boolean;
+function USBF401PollBulkStop(var Stop : TUSBF401BulkStop) : byte;
+procedure USBF401CancelBulkStop(var Stop : TUSBF401BulkStop);
+procedure USBF401FinishBulkChange(Enabled : boolean);
 procedure USBF401SetupReady;
 procedure USBF401ArmOUT(Endpoint : byte);
 procedure USBF401StallControl;
@@ -39,6 +51,13 @@ const
   EP_SETUP_COUNT = $60000000;
   EP_OUT_EVENTS = USB_FS_EP_COMPLETE or USB_FS_EP_SETUP;
   SOFT_DISCONNECT = 2;
+  EP_DISABLED = 2;
+  EP_IN_NAK_EFFECTIVE = $40;
+  SET_GLOBAL_OUT_NAK = $200;
+  CLEAR_GLOBAL_OUT_NAK = $400;
+  GLOBAL_OUT_NAK_EFFECTIVE = $80;
+  WAIT_NAK = 1;
+  WAIT_DISABLE = 2;
 
 var
   PortMode : dword; absolute $40020000; volatile; sfr;
@@ -187,6 +206,85 @@ begin
     FS_Out1 := EP_ACTIVE or EP_DATA0 or $00080040;
     FS_In2 := EP_ACTIVE or EP_DATA0 or $008C0008;
     FS_AllMask := $00030007;
+  end;
+end;
+
+function USBF401BeginBulkStop(var Stop : TUSBF401BulkStop) : boolean;
+begin
+  Stop.InStage := 0;
+  Stop.OutStage := 0;
+  Stop.FlushIN := false;
+  if (FS_In1 and EP_ENABLE) <> 0 then begin
+    FS_InEvents1 := EP_DISABLED;
+    FS_In1 := FS_In1 or EP_SET_NAK;
+    Stop.InStage := WAIT_NAK;
+    Stop.FlushIN := true;
+  end;
+  if (FS_Out1 and EP_ENABLE) <> 0 then begin
+    FS_OutEvents1 := EP_DISABLED;
+    FS_Control := FS_Control or SET_GLOBAL_OUT_NAK;
+    Stop.OutStage := WAIT_NAK;
+  end;
+  result := (Stop.InStage <> 0) or (Stop.OutStage <> 0);
+  if result then FS_AllMask := $00010001;
+end;
+
+procedure USBF401CancelBulkStop(var Stop : TUSBF401BulkStop);
+begin
+  if Stop.OutStage <> 0 then FS_Control := FS_Control or CLEAR_GLOBAL_OUT_NAK;
+  Stop.OutStage := 0;
+  Stop.InStage := 0;
+  Stop.FlushIN := false;
+end;
+
+function USBF401PollBulkStop(var Stop : TUSBF401BulkStop) : byte;
+var Events, Control : dword;
+begin
+  { RM0368: INEPNE/GONAKEFF precede each EPDIS. The polling owner
+    drains the RX FIFO, including the Global OUT NAK status entry. }
+  if Stop.InStage = WAIT_NAK then begin
+    Events := FS_InEvents1;
+    Control := FS_In1;
+    if (Control and EP_ENABLE) = 0 then Stop.InStage := 0
+    else if (Events and EP_IN_NAK_EFFECTIVE) <> 0 then begin
+      FS_In1 := Control or EP_DISABLE or EP_SET_NAK;
+      Stop.InStage := WAIT_DISABLE;
+    end;
+  end;
+  if (Stop.InStage = WAIT_DISABLE) and ((FS_InEvents1 and EP_DISABLED) <> 0) then
+    Stop.InStage := 0;
+
+  if (Stop.OutStage = WAIT_NAK) and ((FS_Events and GLOBAL_OUT_NAK_EFFECTIVE) <> 0) then begin
+    if (FS_Out1 and EP_ENABLE) = 0 then begin
+      FS_Control := FS_Control or CLEAR_GLOBAL_OUT_NAK;
+      Stop.OutStage := 0;
+    end else begin
+      FS_Out1 := FS_Out1 or EP_DISABLE or EP_SET_NAK;
+      Stop.OutStage := WAIT_DISABLE;
+    end;
+  end;
+  if (Stop.OutStage = WAIT_DISABLE) and ((FS_OutEvents1 and EP_DISABLED) <> 0) then begin
+    FS_Control := FS_Control or CLEAR_GLOBAL_OUT_NAK;
+    Stop.OutStage := 0;
+  end;
+
+  result := USB_FS_BULK_STOP_WAITING;
+  if (Stop.InStage <> 0) or (Stop.OutStage <> 0) then exit;
+  if Stop.FlushIN and not Flush($60) then begin
+    result := USB_FS_BULK_STOP_FAILED;
+    exit;
+  end;
+  Stop.FlushIN := false;
+  result := USB_FS_BULK_STOP_DONE;
+end;
+
+procedure USBF401FinishBulkChange(Enabled : boolean);
+begin
+  USBF401ConfigureBulk(Enabled);
+  if not Enabled then begin
+    FS_In1 := 0;
+    FS_Out1 := 0;
+    FS_In2 := 0;
   end;
 end;
 

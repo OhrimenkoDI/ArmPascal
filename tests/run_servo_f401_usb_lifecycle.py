@@ -27,7 +27,7 @@ ENABLE, DISABLE, STALL = 0x80000000, 0x40000000, 0x00200000
 COMPLETE, SETUP = 1, 8
 RESET, ENUM_DONE = 0x1000, 0x2000
 DWT_COUNT = 0xE0001004
-RX_ENTRY = {'setup': 6, 'out': 2, 'setup_done': 4, 'out_done': 3}
+RX_ENTRY = {'global_nak': 1, 'setup': 6, 'out': 2, 'setup_done': 4, 'out_done': 3}
 PREFIX = 'UUSBOTGCDC401_$$_'
 HELP = b'servo 1000..2000 | servo get | servo off\r\n'
 LINE = bytes.fromhex('00c20100000008')
@@ -41,6 +41,7 @@ class PolledOTG:
         self.cpu, _ = prepare_image(self.binary, TARGET, flash_base=TARGET.flash_base,
                                     stop_before=self.stop)
         self.events = 0
+        self.reset_disables = set()
         self.status = deque()
         self.rx = deque()
         self.in_bytes = [bytearray(), bytearray()]
@@ -69,9 +70,17 @@ class PolledOTG:
             if address == GINTSTS:
                 self.store(address, self.events | (0x10 if self.status else 0))
             elif address == GRXSTSP:
-                self.store(address, self.status.popleft())
+                entry = self.status.popleft()
+                if entry >> 17 == RX_ENTRY['global_nak']:
+                    self.events |= 0x80
+                self.store(address, entry)
             elif address == FIFO[0]:
                 self.store(address, self.rx.popleft())
+            elif address in self.reset_disables:
+                self.store(address, self.load(address) & ~(ENABLE | DISABLE))
+                self.reset_disables.remove(address)
+            elif address == DCTL:
+                self.store(address, self.load(address) & ~0x600)
             elif address == GRSTCTL:
                 self.store(address, 0x80000000)  # AHB idle, reset/flush command completed
             elif address in self.registers:
@@ -82,6 +91,10 @@ class PolledOTG:
         self.writes.append((address, value))
         if address == GINTSTS:
             self.events &= ~value
+        elif address in (IN[1], OUT[1]) and value & DISABLE and self.events & RESET:
+            self.reset_disables.add(address)
+        elif address == DCTL and value & 0x400:
+            self.events &= ~0x80
         elif address == GRSTCTL and value & 0x20:
             fifo_number = (value >> 6) & 0x1F
             for endpoint in range(len(self.in_bytes)):
@@ -236,7 +249,33 @@ def audit(binary):
                 configurationDescriptor=descriptor.hex(), verifiedReadOnlyCommands=['help', 'servo get'])
 
 
-def audit_active_deconfiguration(binary):
+def acknowledge_bulk_stop(controller, *, reverse_order=False):
+    # Release the modeled peripheral handshakes only after earlier conditions.
+    assert not controller.load(IN[0]) & ENABLE
+    if reverse_order:
+        nak = ('out', 'in')
+    else:
+        nak = ('in', 'out')
+    for direction in nak:
+        if direction == 'in':
+            controller.registers[IN[1] + 8] |= 0x40
+            base = IN[1]
+        else:
+            controller.rx_entry('global_nak', 0)
+            base = OUT[1]
+        controller.poll()
+        assert controller.load(base) & DISABLE
+        assert not controller.load(IN[0]) & ENABLE
+    for base in (IN[1], OUT[1]) if reverse_order else (OUT[1], IN[1]):
+        controller.store(base, controller.load(base) & ~(ENABLE | DISABLE))
+        controller.registers[base + 8] |= 2
+        controller.poll()
+        if base == (IN[1] if reverse_order else OUT[1]):
+            assert not controller.load(IN[0]) & ENABLE
+    assert controller.events == 0
+
+
+def begin_shutdown(binary):
     controller = PolledOTG(binary)
     controller.init()
     controller.event(RESET)
@@ -247,8 +286,21 @@ def audit_active_deconfiguration(binary):
     controller.call('UCLI6_$$_CLI6PROCESS')
     controller.poll()
     assert controller.load(IN[1]) & ENABLE and controller.load(OUT[1]) & ENABLE
+    return controller
+
+
+def audit_active_deconfiguration(binary):
+    controller = begin_shutdown(binary)
     start = len(controller.writes)
-    controller.configure(0)
+    controller.setup(0, 9, 0)
+    if not controller.load(IN[0]) & ENABLE:
+        # The initial poll must not disable EP1 without seeing the NAK flags.
+        assert not controller.load(IN[1]) & DISABLE
+        assert not controller.load(OUT[1]) & DISABLE
+        acknowledge_bulk_stop(controller)
+    assert controller.complete_in(0) == b''
+    assert not controller.configured()
+    assert controller.load(DAINTMSK) == 0x10001
     writes = controller.writes[start:]
     status = next(i for i, (address, value) in enumerate(writes) if address == IN[0] and value & ENABLE)
     disable = {address: next((i for i, (a, v) in enumerate(writes) if a == address and v & DISABLE), None)
@@ -266,12 +318,75 @@ def audit_active_deconfiguration(binary):
                 bufferedReplyBytes=len(controller.in_bytes[1]))
 
 
+def verify_orderly_deconfiguration(binary):
+    writes = audit_active_deconfiguration(binary)
+    assert writes == dict(inNAKBeforeDisable=True, outNAKBeforeDisable=True,
+                          flushTx1AfterDisable=True, bufferedReplyBytes=0), writes
+    controller = begin_shutdown(binary)
+    controller.setup(0, 9, 1)
+    acknowledge_bulk_stop(controller, reverse_order=True)
+    assert controller.complete_in(0) == b''
+    assert controller.configured()
+    assert controller.load(DAINTMSK) == 0x30007
+    assert controller.cli(b'help\r') == HELP
+
+    controller = begin_shutdown(binary)
+    controller.setup(0, 9, 0)
+    controller.setup(0x80, 8, 0, 1)
+    acknowledge_bulk_stop(controller, reverse_order=True)
+    assert controller.complete_in(0) == b'\x01'
+    controller.complete_out(0, b'')
+    assert controller.configured()
+    assert controller.cli(b'help\r') == HELP
+
+    controller = begin_shutdown(binary)
+    controller.setup(0, 9, 0)
+    controller.event(RESET)
+    assert not controller.configured()
+    assert not controller.in_bytes[1]
+    controller.event(ENUM_DONE)
+    controller.set_address(9)
+    controller.configure(1)
+    assert controller.cli(b'help\r') == HELP
+
+    controller = begin_shutdown(binary)
+    controller.setup(0, 9, 0)
+    # The host can finish the original IN before the peripheral implements SNAK.
+    assert controller.complete_in(1) == HELP
+    controller.rx_entry('global_nak', 0)
+    controller.poll()
+    assert controller.load(OUT[1]) & DISABLE
+    assert not controller.load(IN[0]) & ENABLE
+    controller.store(OUT[1], controller.load(OUT[1]) & ~(ENABLE | DISABLE))
+    controller.registers[OUT[1] + 8] |= 2
+    controller.poll()
+    assert controller.complete_in(0) == b''
+    assert not controller.configured()
+
+    controller = begin_shutdown(binary)
+    controller.setup(0, 9, 0)
+    for _ in range(98):
+        controller.poll()
+        assert not controller.load(IN[0]) & ENABLE
+    controller.call(PREFIX + 'USBOTGCDCPROCESS')
+    assert controller.load(DCTL) & 2
+    assert not controller.load(IN[0]) & ENABLE
+    assert not controller.configured()
+    return dict(**writes, repeatedConfiguration=True, supersedingSetup=True,
+                resetDuringShutdown=True, concurrentInCompletion=True, missingHandshakeTimesOut=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--build-root', type=Path, default=WORK)
     parser.add_argument('--audit-active-deconfiguration', action='store_true')
+    parser.add_argument('--verify-orderly-deconfiguration', action='store_true')
     args = parser.parse_args()
-    scenario = audit_active_deconfiguration if args.audit_active_deconfiguration else audit
+    scenario = audit
+    if args.audit_active_deconfiguration:
+        scenario = audit_active_deconfiguration
+    if args.verify_orderly_deconfiguration:
+        scenario = verify_orderly_deconfiguration
     evidence = {profile: scenario(args.build_root / profile / 'ServoEEPROM.bin')
                 for profile in ('debug', 'release')}
     print(json.dumps(evidence, indent=2))

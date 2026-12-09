@@ -31,9 +31,13 @@ var
   BulkOutArmed : boolean;
   USBFSResets, USBFSEnumerations, USBFSSetups, USBFSRxFaults, USBFSDroppedTx : dword;
   USBFSLastRequest : dword;
+  BulkStop : TUSBF401BulkStop;
+  BulkStopTries : byte;
 
 function USBOTGCDCConfigured : boolean;
-begin result := CoreReady and (Device.Standard.State.Configuration = 1); end;
+begin
+  result := CoreReady and (BulkStopTries = 0) and (Device.Standard.State.Configuration = 1);
+end;
 
 procedure ClearQueues;
 begin
@@ -47,6 +51,7 @@ end;
 procedure USBOTGCDCInit;
 begin
   USBACMInit(Device);
+  BulkStopTries := 0;
   Catalog.Device.Address := dword(@device_dsc);
   Catalog.Device.Capacity := SizeOf(device_dsc);
   Catalog.Configuration.Address := dword(@configDescriptor1);
@@ -69,6 +74,8 @@ end;
 
 procedure ResetDevice;
 begin
+  if BulkStopTries <> 0 then USBF401CancelBulkStop(BulkStop);
+  BulkStopTries := 0;
   USBACMReset(Device);
   SetupWaiting := false;
   ControlQueued := false;
@@ -78,8 +85,40 @@ begin
   if not CoreReady then USBF401Disconnect();
 end;
 
+procedure CompleteConfiguration;
+var Enabled : boolean;
+begin
+  if Device.Standard.ConfigurationPending <> 0 then
+    Enabled := Device.Standard.PendingConfiguration = 1
+  else
+    Enabled := Device.Standard.State.Configuration = 1;
+  USBF401FinishBulkChange(Enabled);
+  ClearQueues();
+  if Device.Standard.ConfigurationPending <> 0 then
+    if not USBACMCompleteConfiguration(Device, Device.Standard.Transfer.Flow.Generation, true) then
+      USBF401StallControl();
+end;
+
+procedure PollConfiguration;
+var Status : byte;
+begin
+  if BulkStopTries = 0 then exit;
+  Status := USBF401PollBulkStop(BulkStop);
+  if Status = USB_FS_BULK_STOP_DONE then begin
+    BulkStopTries := 0;
+    CompleteConfiguration();
+  end else begin
+    dec(BulkStopTries);
+    if (Status = USB_FS_BULK_STOP_FAILED) or (BulkStopTries = 0) then begin
+      USBF401CancelBulkStop(BulkStop);
+      BulkStopTries := 0;
+      CoreReady := false;
+      USBF401Disconnect();
+    end;
+  end;
+end;
+
 procedure BeginSetup;
-var Changed : boolean;
 begin
   SetupWaiting := false;
   if ControlOnWire and not USBF401CancelControlIN() then begin
@@ -99,14 +138,11 @@ begin
     USB state machine confirms the address when IN completes. }
   if Device.Standard.AddressPending <> 0 then
     USBF401SetAddress(byte(Device.Standard.DeferredAddress));
-  if Device.Standard.ConfigurationPending <> 0 then begin
-    Changed := Device.Standard.PendingConfiguration = 1;
-    USBF401ConfigureBulk(Changed);
-    ClearQueues();
-    if not USBACMCompleteConfiguration(Device, Device.Standard.Transfer.Flow.Generation, true) then begin
-      USBF401StallControl();
-      exit;
-    end;
+  if (Device.Standard.ConfigurationPending <> 0) and (BulkStopTries = 0) then begin
+    if USBF401BeginBulkStop(BulkStop) then
+      BulkStopTries := 100
+    else
+      CompleteConfiguration();
   end;
   if Device.Standard.Transfer.Flow.Phase = USB_EP0_DATA_OUT then USBF401ArmOUT(0);
 end;
@@ -234,12 +270,13 @@ begin
     end;
   end;
   if USBF401TakeOUT(1) <> 0 then BulkOutArmed := false;
+  PollConfiguration();
   if CoreReady and USBOTGCDCConfigured() and not BulkOutArmed and
      (RxUsed <= USBCDC_RX_SIZE - USBCDC_PACKET_SIZE) then begin
     USBF401ArmOUT(1);
     BulkOutArmed := true;
   end;
-  if CoreReady then begin SendControl(); SendBulk(); end;
+  if CoreReady and (BulkStopTries = 0) then begin SendControl(); SendBulk(); end;
 end;
 
 function USBOTGCDCAvailable : boolean;
