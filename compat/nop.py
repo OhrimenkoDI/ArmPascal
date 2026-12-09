@@ -25,7 +25,7 @@ def numeric_case_statements(tokens, keys, positions):
             blocks.pop()
     return numeric,verified
 
-def lower_nop(tokens,path,project=None,approved_assembly=()):
+def lower_nop(tokens,path,project=None,approved_assembly=(),*,approved_with=None):
     from .frontend import CompatibilityError
     keys=[t.text.lower() for t in tokens]
     positions=[i for i,t in enumerate(tokens) if t.kind=='id' and keys[i]=='nop']
@@ -46,7 +46,7 @@ def lower_nop(tokens,path,project=None,approved_assembly=()):
         if key=='label' and named_label_positions(tokens,keys,i) is None:
             fail(i,'NOP requires a verified named LABEL list')
         if key=='with':
-            end=structured_with_end(tokens,keys,i)
+            end=structured_with_end(tokens,keys,i,approved_with)
             if end is None or any(i<position<end for position in candidates):
                 fail(i,'NOP cannot be resolved in this WITH scope')
     local=Module(tokens,path)

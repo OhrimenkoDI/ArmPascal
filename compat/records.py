@@ -245,7 +245,7 @@ def imported_real_with_fields(module, first, end, declarations, project):
     return field_positions if assignment in (end,end+1) else None
 
 
-def plain_with_fields(tokens, keys, path, definitions, records, positions, project=None):
+def plain_with_fields(tokens, keys, path, definitions, records, positions, project=None, approved_with=None):
     """Prove field ownership and bounded assignments to direct records."""
     from .callback_project import Module
     from .const_pointers import enum_declarations
@@ -304,6 +304,9 @@ def plain_with_fields(tokens, keys, path, definitions, records, positions, proje
         return False
 
     for i in positions:
+        if approved_with is not None and approved_with.start == i:
+            field_positions.update(approved_with.field_positions)
+            continue
         end = structured_with_end(tokens, keys, i)
         if end is None:
             fail(i, 'expected WITH Name DO BEGIN ... END')
@@ -369,7 +372,7 @@ def split_record_formals(tokens, keys, path, bindings, names, fail):
     return scopes.owners, record_owners
 
 
-def prepare_records(tokens,path,aliases,external_records=(),char_aliases=(),*,constant_names=(),project=None):
+def prepare_records(tokens,path,aliases,external_records=(),char_aliases=(),*,constant_names=(),project=None,approved_with=None):
     from .frontend import CompatibilityError,Token
     from .strings import declaration_names
     def fail(i,message): raise CompatibilityError(path,tokens[i],'MP016',message)
@@ -381,7 +384,7 @@ def prepare_records(tokens,path,aliases,external_records=(),char_aliases=(),*,co
     positions=[i for i,k in enumerate(keys) if k=='with']
     # Verified plain field assignments cannot refer to string record members
     # or a same-named string variable outside the WITH scope.
-    ignored=plain_with_fields(tokens,keys,path,definitions,records,positions,project) if positions else set()
+    ignored=plain_with_fields(tokens,keys,path,definitions,records,positions,project,approved_with) if positions else set()
     edits=[]
     for d in definitions:
         if d['name'] not in records: continue

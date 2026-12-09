@@ -1,5 +1,14 @@
 """Bounded checks for Pascal WITH statements and named LABEL lists."""
 
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class ApprovedWith:
+    start: int
+    end: int
+    field_positions: frozenset[int]
+
 
 def named_label_positions(tokens,keys,index):
     end=next((i for i in range(index+1,len(keys)) if keys[i]==';'),len(keys))
@@ -11,8 +20,10 @@ def named_label_positions(tokens,keys,index):
     return names
 
 
-def structured_with_end(tokens, keys, index):
-    """Find the lexical end of a WITH Name DO BEGIN ... END statement."""
+def structured_with_end(tokens, keys, index, approved=None):
+    """Find the lexical end of a direct or separately verified WITH statement."""
+    if approved is not None and approved.start == index:
+        return approved.end
     if keys[index+2:index+4]!=['do','begin'] or tokens[index+1].kind!='id':
         return None
     depth = 1

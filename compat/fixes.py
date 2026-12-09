@@ -49,6 +49,7 @@ FIX_NAMES = ('crc32-bounds','crc16-word-count','goz-systick-reload','goz-adxl-ha
              'ether-address-copies','goz-window-move','goz-window-hal-byte-access','goz-window-fillchar',
              'goz-window-ether-mmio','goz-window-hal-set','goz-window-dwt','goz-window-scb-cache-sfr',
              'goz-window-gpio-mmio','goz-window-moveex','goz-window-delay-cycle','goz-window-sqrt-f4',
+             'goz-window-compile-with',
              'servo-flash-addresses')
 
 
@@ -858,6 +859,9 @@ def plan_fixes(inputs, source_texts, requested):
                 edits.setdefault(path,[]).extend(edit(source))
             applied.append({'id':name,'version':1,'source':str(path),'sha256':GOZ_WINDOW_HAL_SHA256,
                             'stage':'frontend' if edit is None else 'before-preprocess','behavior':behavior})
+    if 'goz-window-compile-with' in requested:
+        from .goz_window_compile_with import plan
+        applied.append(plan(inputs,source_texts))
     if 'servo-flash-addresses' in requested:
         matches = [(path, source) for path, source in zip(inputs, source_texts)
                    if hashlib.sha256(path.read_bytes()).hexdigest() == SERVO_FLASH_SHA256]

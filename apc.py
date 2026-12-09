@@ -124,6 +124,8 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
     delay_cycle_source = verify_delay_cycle(inputs, source_texts, applied_fixes, selected.name)
     from compat.sqrt_f4_f767 import verify_project as verify_sqrt_f4
     sqrt_f4_source = verify_sqrt_f4(inputs, source_texts, applied_fixes, selected.name, fpu)
+    from compat.goz_window_compile_with import verify_project as verify_indexed_with
+    indexed_with = verify_indexed_with(string_storage.modules, applied_fixes, selected.name)
     for index, (source, text) in enumerate(zip(inputs, source_texts)):
         try:
             code, mapping = translate(text, str(source), project_routines=routines, project_strings=strings,
@@ -137,7 +139,8 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
                                       legacy_scb_cache_sfr=str(source)==scb_sfr_source,
                                       gpio_mmio_role=gpio_mmio_roles.get(str(source)),
                                       legacy_delay_cycle=str(source)==delay_cycle_source,
-                                      legacy_sqrt_f4=fpu if str(source)==sqrt_f4_source else None)
+                                      legacy_sqrt_f4=fpu if str(source)==sqrt_f4_source else None,
+                                      approved_with=indexed_with.get(str(source)))
         except CompatibilityError as exc:
             raise_source_error(exc)
         mapping['preprocessor']=prepared[index][1]

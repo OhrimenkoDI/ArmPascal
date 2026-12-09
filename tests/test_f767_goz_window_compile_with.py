@@ -1,0 +1,74 @@
+from pathlib import Path
+import tempfile
+import unittest
+
+from compat.callback_project import Module
+from compat.fixes import prepare_fixed_sources
+from compat.frontend import CompatibilityError, tokenize
+from compat.goz_window_compile_with import FIX, TARGET, verify_project
+from compat.includes import IncludeResolver
+from compat.preprocessor import preprocess
+from compat.project import read_source
+from compat.records import plain_with_fields
+from compat.with_scopes import structured_with_end
+
+
+ROOT = Path(__file__).resolve().parents[1]
+LEGACY = ROOT/'legacy-snapshots/autonomy-20261206/GOZ-Window'
+INCLUDE = ROOT/'legacy-snapshots/include-dependencies/2a0aa9370b00a96b'
+PATHS = tuple(LEGACY/path for path in ('Compile/uCompile.mpas','VarConst/uMainVar.mpas',
+                                      'Libs/uLibProc.mpas','Compile/uMessage.mpas'))
+
+
+def module(text,path):
+    return Module([token for token in tokenize(text,path) if token.kind not in ('comment','space')],path)
+
+
+@unittest.skipUnless(all(path.is_file() for path in PATHS),'GOZ-Window snapshot is not installed')
+class IndexedCompileWithTests(unittest.TestCase):
+    def setUp(self):
+        self.texts = [read_source(path)[0] for path in PATHS]
+        prepared, _, self.applied = prepare_fixed_sources(PATHS,self.texts,(FIX,))
+        self.assertEqual(prepared,self.texts)
+        compiler_source,_ = preprocess(prepared[0],str(PATHS[0]),(),
+                                       include_loader=IncludeResolver({PATHS[0].parent},(INCLUDE,)))
+        self.compiled_source = compiler_source
+        self.modules = [module(text,str(path)) for path,text in zip(PATHS,[compiler_source,*prepared[1:]])]
+
+    def test_exact_program_array_and_field_positions(self):
+        unit = self.modules[0]
+        approved = verify_project(self.modules,self.applied,TARGET)[unit.path]
+        self.assertEqual(unit.keys[approved.start:approved.start+3],['with','arprograms','['])
+        self.assertEqual(unit.keys[approved.end],'end')
+        fields = [token.text.lower() for token in unit.tokens if token.start in approved.field_positions]
+        self.assertEqual(fields,['commanddw','commanddw','arlongint','commanddw','arreal'])
+        self.assertEqual(structured_with_end(unit.tokens,unit.keys,approved.start,approved),approved.end)
+        self.assertIsNone(structured_with_end(unit.tokens,unit.keys,approved.start))
+        with self.assertRaisesRegex(CompatibilityError,'MP016'):
+            plain_with_fields(unit.tokens,unit.keys,unit.path,(),{},(approved.start,))
+        self.assertEqual(plain_with_fields(unit.tokens,unit.keys,unit.path,(),{},(approved.start,),
+                                          approved_with=approved),approved.field_positions)
+
+    def test_changed_files_and_target_are_rejected(self):
+        with self.assertRaisesRegex(ValueError,'FIX001.*requires STM32F767ZI'):
+            verify_project(self.modules,self.applied,'STM32H743VI')
+        for index in (0,1):
+            with tempfile.TemporaryDirectory() as temp:
+                candidate = Path(temp)/PATHS[index].name
+                candidate.write_bytes(PATHS[index].read_bytes()+b' ')
+                paths = list(PATHS)
+                texts = list(self.texts)
+                paths[index] = candidate
+                texts[index] = read_source(candidate)[0]
+                with self.subTest(path=PATHS[index].name), self.assertRaisesRegex(ValueError,'FIX001.*unchanged'):
+                    prepare_fixed_sources(paths,texts,(FIX,))
+
+    def test_changed_active_body_and_competing_owner_remain_diagnostic(self):
+        changed = self.compiled_source.replace('with arPrograms[mainvar.CompileState.ProgCount]',
+                                               'with arPrograms[mainvar.CompileState.ProgPointer]',1)
+        self.assertNotEqual(changed,self.compiled_source)
+        with self.assertRaisesRegex(ValueError,'FIX001.*proven indexed WITH'):
+            verify_project([module(changed,str(PATHS[0])),*self.modules[1:]],self.applied,TARGET)
+        sibling = module('unit uMessage; var MainVar:DWord; implementation end.',str(PATHS[-1]))
+        with self.assertRaisesRegex(ValueError,'FIX001.*umessage conflicts'):
+            verify_project([*self.modules[:-1],sibling],self.applied,TARGET)

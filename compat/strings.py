@@ -101,10 +101,10 @@ def project_symbols(sources, paths=None, *, with_types=False, with_records=False
     return (routines, strings, aliases) if with_types else (routines, strings)
 
 
-def lower_strings(tokens, path, routines=(), external_strings=(), external_types=(), external_records=(), external_char_types=(), project_storage=None, *, record_constants=(), checked_char_addresses=(), checked_string_pointer_types=()):
+def lower_strings(tokens, path, routines=(), external_strings=(), external_types=(), external_records=(), external_char_types=(), project_storage=None, *, record_constants=(), checked_char_addresses=(), checked_string_pointer_types=(), approved_with=None):
     from .frontend import CompatibilityError
     from .records import prepare_records, parameter_regions
-    imported_storage=project_storage.context(tokens,path) if project_storage is not None else {}
+    imported_storage=project_storage.context(tokens,path,approved_with=approved_with) if project_storage is not None else {}
     aliases = resolve_aliases([tokens], external_types)
     from .chararrays import resolve_char_aliases,char_alias_candidates
     char_aliases=resolve_char_aliases([tokens],external_char_types)
@@ -116,7 +116,7 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
         raise CompatibilityError(path,token,'MP016','Named type is ambiguous between string and Char array')
     from .record_members import allowed_members,length_field_tokens
     length_members=length_field_tokens(tokens,path,project_storage)
-    tokens, edits, record_members, field_accesses, field_names = prepare_records(tokens,path,aliases,external_records,char_aliases,constant_names=record_constants,project=project_storage)
+    tokens, edits, record_members, field_accesses, field_names = prepare_records(tokens,path,aliases,external_records,char_aliases,constant_names=record_constants,project=project_storage,approved_with=approved_with)
     raw_members=allowed_members(tokens,path,project_storage,raw_byte_names=field_names) if field_names else set()
     external_strings = set(external_strings) | field_names
     handled_literals, fixed_types = set(), set()

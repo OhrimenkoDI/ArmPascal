@@ -150,7 +150,7 @@ def findings(tokens, allowed_literals=(), allowed_identifiers=(), allowed_member
     return result
 
 
-def translate(source, path='<source>', *, project_routines=(), project_strings=(), project_string_types=(), project_records=(), project_char_types=(), project_callbacks=None, project_string_storage=None, project_interrupts=None, extra_edits=(), target=None, libraries=(), ethernet_mmio_role=None, legacy_dwt_sfr=False, legacy_scb_cache_sfr=False, gpio_mmio_role=None, legacy_delay_cycle=False, legacy_sqrt_f4=None):
+def translate(source, path='<source>', *, project_routines=(), project_strings=(), project_string_types=(), project_records=(), project_char_types=(), project_callbacks=None, project_string_storage=None, project_interrupts=None, extra_edits=(), target=None, libraries=(), ethernet_mmio_role=None, legacy_dwt_sfr=False, legacy_scb_cache_sfr=False, gpio_mmio_role=None, legacy_delay_cycle=False, legacy_sqrt_f4=None, approved_with=None):
     tokens = tokenize(source, path)
     sig = [t for t in tokens if t.kind not in ('space', 'comment')]
     from .interrupts import InterruptProject
@@ -174,7 +174,7 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     rx_dma_edits,rx_address_starts,dtcm_uart2_rx=lower_uart2_rx_dma(sig,path,libraries)
     from .byte_string_pointer_aliases import lower_byte_string_pointer_aliases
     pointer_alias_edits,checked_pointer_types=lower_byte_string_pointer_aliases(sig,path,project_string_storage)
-    string_edits, literal_starts, fixed_types = lower_strings(sig, path, project_routines, project_strings, project_string_types, project_records, project_char_types,project_string_storage,record_constants=const_names,checked_char_addresses=rx_address_starts,checked_string_pointer_types=checked_pointer_types)
+    string_edits, literal_starts, fixed_types = lower_strings(sig, path, project_routines, project_strings, project_string_types, project_records, project_char_types,project_string_storage,record_constants=const_names,checked_char_addresses=rx_address_starts,checked_string_pointer_types=checked_pointer_types,approved_with=approved_with)
     string_edits.extend(rx_dma_edits)
     string_edits.extend(pointer_alias_edits)
     string_edits.extend(const_edits);literal_starts.update(const_literals)
@@ -279,7 +279,7 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     string_edits.extend(sqrt_edits)
     literal_starts.update(sqrt_immediates)
     from .nop import lower_nop
-    string_edits.extend(lower_nop(sig,path,project_string_storage,barrier_starts))
+    string_edits.extend(lower_nop(sig,path,project_string_storage,barrier_starts,approved_with=approved_with))
     issues = findings(tokens, literal_starts, alias_starts | gpio_starts | irq_allowed | sfr_starts | fixed_sfr_starts | absolute_ram_starts | barrier_starts | delay_asm | sqrt_asm,
                       member_starts | gpio_starts)
     if issues:

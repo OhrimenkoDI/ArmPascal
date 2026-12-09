@@ -111,7 +111,7 @@ class StringProject:
         return [(index,end,value) for index,end,value in named_literals(module,local_arguments | imported_arguments)
                 if module.keys[index] in local_arguments or module.public(index)]
 
-    def context(self,tokens,path):
+    def context(self,tokens,path,*,approved_with=None):
         from .frontend import CompatibilityError
         from .strings import declaration_names
         from .with_scopes import structured_with_end
@@ -163,7 +163,7 @@ class StringProject:
                     fail(i,'Imported string storage in object/class scopes is not supported')
                 if key!='with':
                     continue
-                end=structured_with_end(tokens,keys,i)
+                end=structured_with_end(tokens,keys,i,approved_with)
                 if end is None:
                     fail(i,'Imported string storage requires a structured WITH Name DO BEGIN ... END scope')
                 for pos in range(i+1,end):
