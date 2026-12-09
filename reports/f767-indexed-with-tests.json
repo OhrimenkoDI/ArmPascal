@@ -1,0 +1,228 @@
+{
+  "target": "STM32F767ZI",
+  "ownerSha256": "e2401d25bce6c9384d43a0aff0c8e7969a627d73bce1ac206f0d019a2d6c0b67",
+  "probeSha256": "d1ca7362acbec7c337ed605d0ada112a5f6d5bc7757e13a7d2904d30e7760724",
+  "hardwareTested": false,
+  "emulator": {
+    "upstreamRevision": "2bf1098e0defd95dd28553e78f853412e0507958",
+    "dllSha256": "b3e874ddf323d5d2caa4945f24909810fdcb881a4399685f2437455e2c222fee",
+    "architectures": [
+      "arm"
+    ],
+    "reason": "Unicorn #2309: memory hooks corrupt Thumb IT state in released 2.1.4",
+    "upstreamArmTests": "passed",
+    "upstreamArmTestCount": 33
+  },
+  "traces": [
+    {
+      "initialIndex": 0,
+      "changedIndex": 1,
+      "earlyExit": false,
+      "trace": [
+        [
+          "index",
+          "read",
+          0,
+          4,
+          0
+        ],
+        [
+          "array",
+          "write",
+          0,
+          4,
+          4045620583
+        ],
+        [
+          "index",
+          "write",
+          0,
+          4,
+          1
+        ],
+        [
+          "array",
+          "write",
+          4,
+          4,
+          305419896
+        ],
+        [
+          "array",
+          "write",
+          32,
+          4,
+          4294967295
+        ],
+        [
+          "array",
+          "write",
+          36,
+          4,
+          1069547520
+        ],
+        [
+          "array",
+          "write",
+          64,
+          4,
+          3222274048
+        ]
+      ]
+    },
+    {
+      "initialIndex": 513,
+      "changedIndex": 7,
+      "earlyExit": false,
+      "trace": [
+        [
+          "index",
+          "read",
+          0,
+          4,
+          513
+        ],
+        [
+          "array",
+          "write",
+          34884,
+          4,
+          4045620583
+        ],
+        [
+          "index",
+          "write",
+          0,
+          4,
+          7
+        ],
+        [
+          "array",
+          "write",
+          34888,
+          4,
+          305419896
+        ],
+        [
+          "array",
+          "write",
+          34916,
+          4,
+          4294967295
+        ],
+        [
+          "array",
+          "write",
+          34920,
+          4,
+          1069547520
+        ],
+        [
+          "array",
+          "write",
+          34948,
+          4,
+          3222274048
+        ]
+      ]
+    },
+    {
+      "initialIndex": 1023,
+      "changedIndex": 1022,
+      "earlyExit": false,
+      "trace": [
+        [
+          "index",
+          "read",
+          0,
+          4,
+          1023
+        ],
+        [
+          "array",
+          "write",
+          69564,
+          4,
+          4045620583
+        ],
+        [
+          "index",
+          "write",
+          0,
+          4,
+          1022
+        ],
+        [
+          "array",
+          "write",
+          69568,
+          4,
+          305419896
+        ],
+        [
+          "array",
+          "write",
+          69596,
+          4,
+          4294967295
+        ],
+        [
+          "array",
+          "write",
+          69600,
+          4,
+          1069547520
+        ],
+        [
+          "array",
+          "write",
+          69628,
+          4,
+          3222274048
+        ]
+      ]
+    },
+    {
+      "initialIndex": 3,
+      "changedIndex": 4,
+      "earlyExit": true,
+      "trace": [
+        [
+          "index",
+          "read",
+          0,
+          4,
+          3
+        ],
+        [
+          "array",
+          "write",
+          204,
+          4,
+          4045620583
+        ],
+        [
+          "index",
+          "write",
+          0,
+          4,
+          4
+        ]
+      ]
+    }
+  ],
+  "native": {
+    "binSha256": "42becbe71bced6933c1ced67285bb1c95cfe1374597ad3f828cb3b4d739eeaca",
+    "listingSha256": "cec51bb79f9aa89dd83f074c296cc6946207ff7973ef12a65dd8e95790e1bb52"
+  },
+  "profiles": {
+    "debug": {
+      "binSha256": "ce62c0b9432ddb9e7d76e020e3049567bc5c2a368e045a25606dbf671b10befd",
+      "disassemblySha256": "026b2da7e5b41f2b25a9eace181c346e933f88e269b7573eb1987e69cf21cb2a"
+    },
+    "release": {
+      "binSha256": "50f80f47d78f4ae4ac2a2834f24f9064da525e4c8fd356db03cbba05424c41c4",
+      "disassemblySha256": "cb706ad2673675082da3fc470fcc2da1fed695b0f3136f996e7faec5f7e56932"
+    }
+  }
+}
