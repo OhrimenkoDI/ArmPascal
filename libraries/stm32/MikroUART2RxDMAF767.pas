@@ -13,10 +13,14 @@ function APCF767ReadUART2RxCount: LongWord;
 implementation
 
 const
-{$ifdef APCGoZShuttleUART2RxDMALayout}
+{$if defined(APCGoZShuttleUART2RxDMALayout)}
   BufferAddress = $2000EBC8;
   BufferBytes = 252;
   TransferBytes = 250;
+{$elseif defined(APCGoZG2TUART2RxDMALayout)}
+  BufferAddress = $2000D5BF;
+  BufferBytes = 130;
+  TransferBytes = 128;
 {$else}
   BufferAddress = $2000EC82;
   BufferBytes = 130;

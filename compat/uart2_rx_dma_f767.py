@@ -11,6 +11,8 @@ TARGET = 'STM32F767ZI'
 WINDOW_START, WINDOW_END = 0x2000EC82, 0x2000ED04
 BYTES, TRANSFERS = WINDOW_END-WINDOW_START, 128
 SHUTTLE_WINDOW_START, SHUTTLE_BYTES, SHUTTLE_TRANSFERS = 0x2000EBC8, 252, 250
+G2T_WINDOW_START = 0x2000D5BF
+LAYOUT_DEFINES = {'goz-shuttle':'APCGoZShuttleUART2RxDMALayout','goz-g2t':'APCGoZG2TUART2RxDMALayout'}
 ADDRESS, REMAINING = 'dma1_s5m0ar', 'dma1_s5ndtr'
 HELPERS = {'apcf767programuart2rx','apcf767startuart2rx','apcf767readuart2rxcount'}
 OWNED = {ADDRESS,REMAINING} | HELPERS
@@ -23,6 +25,8 @@ def buffer_layout(dtcm_layout):
         return WINDOW_START, BYTES, TRANSFERS
     if dtcm_layout == 'goz-shuttle':
         return SHUTTLE_WINDOW_START, SHUTTLE_BYTES, SHUTTLE_TRANSFERS
+    if dtcm_layout == 'goz-g2t':
+        return G2T_WINDOW_START, BYTES, TRANSFERS
     raise ValueError(f'MP044: No UART2 RX configuration for {dtcm_layout}')
 
 

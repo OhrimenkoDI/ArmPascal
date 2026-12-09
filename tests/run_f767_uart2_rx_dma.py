@@ -10,13 +10,16 @@ from audit_goz_f767_uart2_rx_dma import CLOCK, CR5, FCR5, FLASH, M0AR5, NDTR5, P
 import apc
 from audit_shuttle_mainvar import LISTING as SHUTTLE_LISTING
 from compat.absolute_ram import record_window
-from compat import goz_shuttle_dtcm
+from compat import goz_g2t_dtcm, goz_shuttle_dtcm
 from compat.uart2_rx_dma_f767 import LIBRARY, TARGET, buffer_layout
 from run_f767_goz_uart import build_machine, store as seed_word
+from run_goz_g2t_irq_org import LISTING as G2T_LISTING, LISTING_SHA as G2T_LISTING_SHA
 from run_goz_shuttle_timer_predicates import native
 from test_f767_uart2_rx_dma import UNIT
-from unicorn import (Uc, UC_ARCH_ARM, UC_HOOK_CODE, UC_HOOK_MEM_WRITE, UC_MODE_MCLASS, UC_MODE_THUMB)
-from unicorn.arm_const import UC_ARM_REG_SP, UC_ARM_REG_XPSR, UC_CPU_ARM_CORTEX_M7
+from unicorn import (Uc, UC_ARCH_ARM, UC_HOOK_CODE, UC_HOOK_MEM_READ, UC_HOOK_MEM_WRITE,
+                     UC_MODE_MCLASS, UC_MODE_THUMB)
+from unicorn.arm_const import (UC_ARM_REG_PC, UC_ARM_REG_R0, UC_ARM_REG_R1, UC_ARM_REG_R2, UC_ARM_REG_R3,
+                               UC_ARM_REG_SP, UC_ARM_REG_XPSR, UC_CPU_ARM_CORTEX_M7)
 
 
 WORK = apc.ROOT / 'build/f767-uart2-rx-dma'
@@ -154,22 +157,86 @@ def native_shuttle():
     return trace
 
 
+def native_g2t():
+    """Execute the archived UART2 setup and inspect the setup call arguments."""
+    start, stop = 0x08012430,0x0801271C
+    blocks = {'init':(start,stop,(0x08012724,0x08012728,0x0801272C))}
+
+    image = native(blocks,listing=G2T_LISTING,checksum=G2T_LISTING_SHA)
+    listing = G2T_LISTING.read_text(encoding='cp1251')
+    buffer, byte_size, count = buffer_layout('goz-g2t')
+    (address,size), = re.findall(r'^(0x[0-9A-Fa-f]+)\s+\[(\d+)\]\s+_UART2ResiveBuf\s*$',
+                                 listing,re.M)
+    assert (int(address,16),int(size))==(buffer,byte_size)
+    assert struct.unpack_from('<III',image,0x080126FC-FLASH)==(buffer,M0AR5,NDTR5)
+    pins = re.findall(r'^0x8019C(?:F8|FC)\s+(0x[0-9A-Fa-f]+)',listing,re.M)
+    assert tuple(int(pin,16) for pin in pins)==(0x735,0x736)
+    cpu = build_machine(image)
+    callsites = {0x0801243A:2,0x08012452:4,0x0801246E:1,0x0801266A:1}
+    for callsite in callsites:
+        assert cpu.mem_read(callsite,2)[1] & 0xF8 == 0xF0
+        cpu.mem_write(callsite,bytes.fromhex('00bf00bf'))
+    for addr,value in ((CLOCK,1<<20),(CR5,1),(0x400260A0,1),(FCR5,4),(0x400260B4,4)):
+        seed_word(cpu,addr,value)
+    trace, calls = [], []
+    indices = (0x2000D5BD,0x2000D5BE)
+    high_clear = 0x4002600C
+    arg_regs = (UC_ARM_REG_R0,UC_ARM_REG_R1,UC_ARM_REG_R2,UC_ARM_REG_R3)
+
+    def call(machine,address,_width,_user):
+        if address in callsites:
+            args = tuple(machine.reg_read(reg) for reg in arg_regs[:callsites[address]])
+            if address==0x08012452:
+                stack = machine.reg_read(UC_ARM_REG_SP)
+                args += (struct.unpack('<I',machine.mem_read(stack,4))[0],)
+            calls.append(args)
+
+    def read(machine,_access,address,width,_value,_user):
+        machine.mem_write(address,bytes(width))
+
+    def store(_cpu,_access,address,width,value,_user):
+        trace.append((address,width,value))
+
+    cpu.hook_add(UC_HOOK_CODE,call)
+    cpu.hook_add(UC_HOOK_MEM_READ,read,begin=high_clear,end=high_clear)
+    cpu.hook_add(UC_HOOK_MEM_WRITE,store,begin=0x40000000,end=0x4002FFFF)
+    for index in indices:
+        cpu.hook_add(UC_HOOK_MEM_WRITE,store,begin=index,end=index)
+    cpu.emu_start(start|1,stop,count=2000)
+    assert cpu.reg_read(UC_ARM_REG_PC)==stop
+    assert calls==[(0x40020C00,128),(115200,4096,1024,0,0x08019CF8),(33,),(54,)],calls
+    assert (CLOCK,4,0x00300000) in trace and (PAR5,4,USART_RDR) in trace
+    assert (FCR5,4,0) in trace and (CR5,4,0x08030510) in trace
+    assert trace[-5:]==[(M0AR5,4,buffer),(NDTR5,4,count),
+                        (indices[0],1,0),(indices[1],1,0),(CR5,4,0x08030511)],trace[-5:]
+    return trace
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--shuttle',action='store_true')
+    profile = parser.add_mutually_exclusive_group()
+    profile.add_argument('--shuttle',action='store_const',const='goz-shuttle',dest='layout')
+    profile.add_argument('--g2t',action='store_const',const='goz-g2t',dest='layout')
+    parser.add_argument('--archive-only',action='store_true')
     args=parser.parse_args()
-    dtcm_layout = 'goz-shuttle' if args.shuttle else None
-    work = WORK.with_name(WORK.name+'-shuttle') if args.shuttle else WORK
+    dtcm_layout = args.layout
+    work = WORK.with_name(WORK.name+'-'+dtcm_layout.removeprefix('goz-')) if dtcm_layout else WORK
     start, byte_size, count = buffer_layout(dtcm_layout)
     record_start, record_end = record_window(dtcm_layout)
-    entry,unit = fixtures(work,dtcm_layout)
     report = {'target':TARGET,'hardwareTested':False,'profiles':{}}
-    if args.shuttle:
-        report['nativeWrites'] = native_shuttle()
+    archive = {'goz-shuttle':native_shuttle,'goz-g2t':native_g2t}.get(dtcm_layout)
+    if archive:
+        report['nativeWrites'] = archive()
+        print(f'{dtcm_layout}: {len(report["nativeWrites"])} verified archived write events')
+    if args.archive_only:
+        assert archive is not None, '--archive-only requires --g2t or --shuttle'
+        return
+    entry,unit = fixtures(work,dtcm_layout)
+    verifier = {'goz-shuttle':goz_shuttle_dtcm,'goz-g2t':goz_g2t_dtcm}.get(dtcm_layout)
     for profile in ('debug','release'):
         out = work / profile
-        if args.shuttle:
-            with patch.object(goz_shuttle_dtcm,'verify_project',return_value=str(entry)):
+        if verifier:
+            with patch.object(verifier,'verify_project',return_value=str(entry)):
                 built = apc.build(entry,[unit],out,profile,target=TARGET,libraries=(LIBRARY,),dtcm_layout=dtcm_layout)
         else:
             built = apc.build(entry,[unit],out,profile,target=TARGET,libraries=(LIBRARY,))
@@ -180,8 +247,12 @@ def main():
                     for label,overrides in REJECTIONS.items()}
         rejected['destination-readback'] = execute(out,entry.stem,{},corrupt_destination=True,dtcm_layout=dtcm_layout)
         report['profiles'][profile] = {**positive,'binSha256':built['sha256'],'rejected':rejected}
-    name = 'f767-shuttle-uart2-rx-dma-probe.json' if args.shuttle else 'f767-uart2-rx-dma-probe.json'
-    (apc.ROOT/'reports'/name).write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
+    if dtcm_layout=='goz-g2t':
+        report_path = work/'trace.json'
+    else:
+        name = 'f767-shuttle-uart2-rx-dma-probe.json' if dtcm_layout else 'f767-uart2-rx-dma-probe.json'
+        report_path = apc.ROOT/'reports'/name
+    report_path.write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
 
 
 if __name__=='__main__':

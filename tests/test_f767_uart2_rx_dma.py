@@ -64,6 +64,18 @@ class F767UART2RxDMATests(unittest.TestCase):
             board_sources(get_target(TARGET),fixed_dtcm_record=True,fixed_uart2_rx=True,
                           fixed_uart5_rx=True,dtcm_layout='goz-shuttle')
 
+    def test_g2t_uses_different_odd_byte_address_and_rejects_mismatched_declarations(self):
+        code, metadata = translate(UNIT,target=TARGET,libraries=(LIBRARY,),uart2_rx_dtcm_layout='goz-g2t')
+        self.assertTrue(metadata['fixedUART2RxDMABuffer'])
+        self.assertIn('array[0..129] of System.Byte absolute $2000D5BF',code)
+        self.assertIn('APCF767ProgramUART2Rx(@UART2ResiveBuf[0], System.SizeOf(UART2ResiveBuf), 128)',code)
+        wrong_length = UNIT.replace('UART2LengthResiveBuf=128;', 'UART2LengthResiveBuf=250;')
+        with self.assertRaisesRegex(CompatibilityError,'MP044.*130-byte'):
+            translate(wrong_length,target=TARGET,libraries=(LIBRARY,),uart2_rx_dtcm_layout='goz-g2t')
+        wrong_count = UNIT.replace('DMA1_S5NDTR:=UART2LengthResiveBuf', 'DMA1_S5NDTR:=127')
+        with self.assertRaisesRegex(CompatibilityError,'MP044.*128 byte transfers'):
+            translate(wrong_count,target=TARGET,libraries=(LIBRARY,),uart2_rx_dtcm_layout='goz-g2t')
+
     def test_requires_explicit_f767_library(self):
         with self.assertRaisesRegex(CompatibilityError,'MP016'):
             translate(UNIT,target=TARGET)

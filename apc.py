@@ -259,10 +259,12 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
     if goz_sfr_roles:
         from compat.goz_window_device_sfr import UNIT as GOZ_SFR_UNIT, render as render_goz_sfr
         (generated/(GOZ_SFR_UNIT+'.pas')).write_bytes(render_goz_sfr())
+    from compat.uart2_rx_dma_f767 import LIBRARY as UART2_RX_LIBRARY, LAYOUT_DEFINES as UART2_LAYOUT_DEFINES
     for lib in library_plan:
         content = lib.source.read_bytes()
-        if lib.id == 'uart2-rx-dma-f767' and dtcm_layout == 'goz-shuttle':
-            content = b'{$define APCGoZShuttleUART2RxDMALayout}\r\n' + content
+        if lib.id == UART2_RX_LIBRARY and dtcm_layout in UART2_LAYOUT_DEFINES:
+            directive = '{$define '+UART2_LAYOUT_DEFINES[dtcm_layout]+'}\r\n'
+            content = directive.encode('ascii') + content
         (generated/(lib.unit+'.pas')).write_bytes(content)
     from compat.rtl import ensure_compact_rtl
     rtl = ensure_compact_rtl(module, selected.arch, fpu) if rtl_profile == 'compact' else ROOT/'fpc-arm/source/rtl/units/arm-embedded'
