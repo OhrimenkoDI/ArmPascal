@@ -14,6 +14,17 @@ class SBitLoweringTests(unittest.TestCase):
         self.assertNotIn('sbit',code);self.assertIn('xor 1',code);self.assertIn('and 255',code)
         self.assertIn('APCWriteGPIOBit($40020014, 2,',code)
 
+    def test_chained_bitwise_operators_preserve_operand_order(self):
+        declarations = ('var Led:sbit at GPIOA_ODR.2;Key:sbit at GPIOA_IDR.1;'
+                        'Other:sbit at GPIOA_IDR.3;Third:sbit at GPIOA_IDR.4;')
+        source = 'Led:=Key or Other xor Third and Key;'
+        code,_ = convert(source,declarations)
+        expected = ('((APCReadGPIOBit($40020010, 1) or APCReadGPIOBit($40020010, 3)) xor '
+                    '(APCReadGPIOBit($40020010, 4) and APCReadGPIOBit($40020010, 1)))')
+        self.assertIn(expected,code)
+        with self.assertRaisesRegex(CompatibilityError,'MP022.*Only bitwise'):
+            convert('Led:=Key or Other or Byte(Third);',declarations)
+
     def test_empty_var_sections_and_comments(self):
         code,_=convert('Led:=1;','var Led: {keep comment} sbit at GPIOA_ODR.2;')
         self.assertNotIn('var ',code.lower());self.assertIn('{keep comment}',code)

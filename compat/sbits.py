@@ -288,8 +288,10 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
                     if left.kind!='bit' or right.kind!='bit':fail(i,'Only bit + bit is verified in sbit expressions')
                     kind='u32'
                 else:
-                    if left.kind!='bit' or right.kind!='bit':fail(i,'Only bitwise operations between bits are verified')
-                    kind='u32'
+                    bitwise_kinds = ('bit', 'bitwise')
+                    if left.kind not in bitwise_kinds or right.kind not in bitwise_kinds:
+                        fail(i,'Only bitwise operations between bits are verified')
+                    kind='bitwise'
                 left=Expr('('+left.code+' '+op+' '+right.code+')',kind,left.bits or right.bits,canonical=kind=='bool')
             return left
         value=expression(1)
