@@ -21,7 +21,7 @@ class Expr:
     canonical: bool = False
 
 
-def imported_scalar(owner, name, project, scalar_type):
+def imported_scalar(owner, name, project, scalar_type, *, fixed_target=None):
     from .const_pointers import enum_declarations
     from .ram_scopes import ScalarScopes
     from .record_members import public_ordinary_storage
@@ -38,8 +38,22 @@ def imported_scalar(owner, name, project, scalar_type):
         return None
     binding, = candidates
     index = binding.declaration
-    if binding.kind!=scalar_type or not public_ordinary_storage(owner,binding):
+    if binding.kind!=scalar_type:
         return None
+    if not public_ordinary_storage(owner,binding):
+        if fixed_target!='STM32F767ZI' or scalar_type!='integer' or binding.scope or not owner.public(index):
+            return None
+        from .absolute_ram import bind_absolute_ram
+        from .frontend import CompatibilityError
+
+        try:
+            fixed,_,covered,_=bind_absolute_ram(owner.tokens,owner.path,fixed_target)
+        except CompatibilityError:
+            return None
+        if (owner.keys[index+1:index+5]!=[':','integer',';','absolute']
+                or owner.tokens[index+4].start not in covered
+                or fixed.get(name.upper(),(None,None))[1]!=16):
+            return None
     protected = {name, scalar_type, 'system'}
     if {scalar_type, 'system'} & scopes.names.keys() or protected & {owner.keys[j] for j in enum_declarations(owner)}:
         return None
@@ -377,12 +391,28 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
                    for index in declaration_names(tokens,colon)}
     declared = {keys[j] for j in (declarations - branch_labels) | enum_declarations(module)}
     imported_predicates={}
+    predicate_exports={}
+
+    def predicate_names(owner,names):
+        if owner.path not in predicate_exports:
+            from .record_members import definitions
+
+            records=definitions(owner)
+            fields=set()
+            exports={owner.name} | {owner.keys[j] for j in enum_declarations(owner) if owner.public(j)}
+            for declaration in owner.declarations:
+                if owner.public(declaration):
+                    destination=fields if any(r['start']<declaration<r['end'] for r in records) else exports
+                    destination.add(owner.keys[declaration])
+            predicate_exports[owner.path]=names-(fields-exports)
+        return predicate_exports[owner.path]
 
     def predicate_scalar(i):
         name=keys[i]
         if name in declared:
             return None
-        visible=[owner for owner,start,names in imports.values() if start<=i and name in names]
+        visible=[owner for owner,start,names in imports.values()
+                 if start<=i and name in names and name in predicate_names(owner,names)]
         if len(visible)!=1:
             return None
         owner,=visible
@@ -397,8 +427,8 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
                 imported_predicates[cache_key]=Expr('$'+format(constant,'X'),'literal',constant=constant)
             else:
                 imported_predicates[cache_key]=None
-                for kind in ('word','dword','byte','longint'):
-                    operand=imported_scalar(owner,name,project,kind)
+                for kind in ('word','dword','byte','longint','integer'):
+                    operand=imported_scalar(owner,name,project,kind,fixed_target=target if kind=='integer' else None)
                     if operand is not None:
                         imported_predicates[cache_key]=Expr(operand,types[kind])
                         break
@@ -524,6 +554,10 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
                 if op=='or' and left.kind in ('shift16','shift32') and right.kind=='bit':
                     cast='SmallInt' if left.kind=='shift16' else 'LongInt'
                     left=Expr('System.'+cast+'('+left.code+' or '+right.code+')','acc'+left.kind[5:],True,origin=left.origin)
+                    continue
+                if (checked_predicate and left.kind=='i16' and right.kind=='literal'
+                        and right.constant==0 and op=='<'):
+                    left=Expr(f'({left.code} < 0)','bool',left.bits,canonical=True)
                     continue
                 if (checked_predicate and left.kind=='i32' and right.kind=='literal'
                         and right.constant<=0x7fffffff and op in ('=','<>')):

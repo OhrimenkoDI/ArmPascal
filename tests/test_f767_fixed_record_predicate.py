@@ -64,5 +64,47 @@ class FixedRecordPredicateTests(unittest.TestCase):
                 convert(expr)
 
 
+SIGNED = """unit SignedInput;
+interface
+var ControlIndex: Integer; absolute $2000F03A;
+implementation end."""
+MIRROR = """unit Mirror;
+interface
+type TWindow = record ControlIndex: Integer; end;
+var Window: TWindow;
+implementation end."""
+SIGNED_SOURCE = """program Probe; uses SignedInput, Mirror, Flags;
+begin if Ready and (ControlIndex < 0) then Halt; end."""
+
+
+def convert_signed(source=SIGNED_SOURCE, owner=SIGNED, mirror=MIRROR):
+    paths = ['Probe.mpas', 'SignedInput.mpas', 'Mirror.mpas', 'Flags.mpas']
+    return translate(source, paths[0], target='STM32F767ZI', approved_with={},
+                     project_string_storage=StringProject([source,owner,mirror,BITS],paths))[0]
+
+
+class SignedFixedPredicateTests(unittest.TestCase):
+    def test_public_integer_and_record_member_with_same_name(self):
+        code = convert_signed()
+        self.assertIn('SignedInput.ControlIndex < 0',code)
+        self.assertIn('System.LongWord',code)
+
+    def test_rejects_conflicting_module_exports(self):
+        for declaration in ('var ControlIndex: Integer;', 'const ControlIndex = 0;',
+                            'type TControl = (First, ControlIndex);'):
+            mirror = MIRROR.replace('implementation',declaration+' implementation')
+            with self.subTest(declaration=declaration), self.assertRaisesRegex(CompatibilityError,'MP022'):
+                convert_signed(mirror=mirror)
+
+    def test_rejects_unverified_fixed_storage_or_signed_operation(self):
+        for owner in (SIGNED.replace('$2000F03A','$2000F03B'),
+                      SIGNED.replace('$2000F03A','$40000000'),
+                      SIGNED.replace('F03A;','F03A; volatile;')):
+            with self.subTest(owner=owner), self.assertRaisesRegex(CompatibilityError,'MP022'):
+                convert_signed(owner=owner)
+        with self.assertRaisesRegex(CompatibilityError,'MP022'):
+            convert_signed(source=SIGNED_SOURCE.replace('< 0','< 1'))
+
+
 if __name__ == '__main__':
     unittest.main()
