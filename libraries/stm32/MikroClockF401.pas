@@ -26,17 +26,12 @@ begin
   ExternalHz := Hz;
 end;
 
-function LoadRegister(Address: LongWord): LongWord; assembler; nostackframe;
-asm
-  ldr r0, [r0]
-end;
-
 function ReadAhbClock(out Config: LongWord): LongWord;
 var Pll, M, N, P, PllInput, SysClock: LongWord;
     InputWhole, ProductRemainder, VcoPart, VcoHz, VcoLimit: LongWord;
 begin
   Result := 0;
-  Config := LoadRegister(RccCfg);
+  Config := PLongWord(RccCfg)^;
   case (Config shr 2) and 3 of { SWS: active source. }
     0: SysClock := HsiHz;
     1: begin
@@ -44,7 +39,7 @@ begin
       if (SysClock < 1000000) or (SysClock > 50000000) then Exit;
     end;
     2: begin
-      Pll := LoadRegister(RccPll);
+      Pll := PLongWord(RccPll)^;
       M := Pll and $3F;
       N := (Pll shr 6) and $1FF;
       P := 2 * (((Pll shr 16) and 3) + 1);

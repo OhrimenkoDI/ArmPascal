@@ -1,0 +1,704 @@
+{
+  "status": "passed",
+  "target": "STM32F401RC",
+  "hardwareAccessed": false,
+  "nativeFlashBytes": 19616,
+  "buildDirectory": "build/f401-startup-direct",
+  "baseline": {
+    "binSha256": "5e0e4b0df7fc2b0847073ca660c51f9839407faa86dc607f10cab415fcc0da1e",
+    "flashBytes": 18329,
+    "instructionCounts": {
+      "initTIM3": 5326,
+      "initUSART1DMA2": 3218,
+      "dshotInterrupt": 813,
+      "dshotInstructions": [
+        102,
+        186
+      ],
+      "commandBounds": {
+        "mode": [
+          1117,
+          1227
+        ],
+        "pwm": [
+          2034,
+          2034
+        ]
+      },
+      "greeting": {
+        "idle": 45,
+        "first_hello": 159,
+        "last_hello": 159,
+        "online_delay": 37,
+        "hello_delay": 41,
+        "dtr_suppresses_hello": 43,
+        "input_preempts_dtr": 29,
+        "input_wraps": 32
+      },
+      "pwm": {
+        "00320109": 48,
+        "00000108": 43,
+        "00000106": 42,
+        "00000107": 44,
+        "00000102": 19,
+        "FFFFFFFF": 34
+      }
+    }
+  },
+  "profiles": [
+    {
+      "profile": "release",
+      "binSha256": "4a2574d6f40d4570c4c2ce68321526d2665c088b17d4866bef5f3ee3b8a80382",
+      "flashBytes": 18209,
+      "tests": [
+        "HX711",
+        "adxl",
+        "clock",
+        "commands",
+        "dma1Irq",
+        "dma2",
+        "greeting",
+        "mode",
+        "telemetry",
+        "tim3"
+      ],
+      "instructionCounts": {
+        "initTIM3": 5282,
+        "initUSART1DMA2": 3191,
+        "dshotInterrupt": 813,
+        "dshotInstructions": [
+          102,
+          186
+        ],
+        "commandBounds": {
+          "mode": [
+            1117,
+            1227
+          ],
+          "pwm": [
+            2034,
+            2034
+          ]
+        },
+        "greeting": {
+          "idle": 45,
+          "first_hello": 159,
+          "last_hello": 159,
+          "online_delay": 37,
+          "hello_delay": 41,
+          "dtr_suppresses_hello": 43,
+          "input_preempts_dtr": 29,
+          "input_wraps": 32
+        },
+        "pwm": {
+          "00320109": 48,
+          "00000108": 43,
+          "00000106": 42,
+          "00000107": 44,
+          "00000102": 19,
+          "FFFFFFFF": 34
+        }
+      },
+      "clockCases": [
+        "already-active",
+        "flash",
+        "hse",
+        "pll",
+        "pll-write",
+        "prescalers",
+        "pwr-gate",
+        "success",
+        "sysclk",
+        "voltage-ready",
+        "voltage-write"
+      ]
+    },
+    {
+      "profile": "debug",
+      "binSha256": "5063de8ee06cc05d908f4308cdb023134e3219dbd0edeca6095aeeacd1d9e672",
+      "flashBytes": 26877,
+      "tests": [
+        "HX711",
+        "adxl",
+        "clock",
+        "commands",
+        "dma1Irq",
+        "dma2",
+        "greeting",
+        "mode",
+        "telemetry",
+        "tim3"
+      ],
+      "instructionCounts": {
+        "initTIM3": 9500,
+        "initUSART1DMA2": 5385,
+        "dshotInterrupt": 1511,
+        "dshotInstructions": [
+          205,
+          354
+        ],
+        "commandBounds": {
+          "mode": [
+            1997,
+            2173
+          ],
+          "pwm": [
+            3274,
+            3274
+          ]
+        },
+        "greeting": {
+          "idle": 69,
+          "first_hello": 207,
+          "last_hello": 207,
+          "online_delay": 61,
+          "hello_delay": 65,
+          "dtr_suppresses_hello": 65,
+          "input_preempts_dtr": 35,
+          "input_wraps": 37
+        },
+        "pwm": {
+          "00320109": 88,
+          "00000108": 80,
+          "00000106": 83,
+          "00000107": 85,
+          "00000102": 32,
+          "FFFFFFFF": 45
+        }
+      },
+      "clockCases": [
+        "already-active",
+        "flash",
+        "hse",
+        "pll",
+        "pll-write",
+        "prescalers",
+        "pwr-gate",
+        "success",
+        "sysclk",
+        "voltage-ready",
+        "voltage-write"
+      ]
+    }
+  ],
+  "peripheralTests": [
+    {
+      "target": "STM32F401CC",
+      "profile": "release",
+      "gpioConfigEvents": 60,
+      "gpioDigital": {
+        "execution": {
+          "instructions": 215209,
+          "observedStackBytes": 192
+        },
+        "caseCount": 324,
+        "observationCount": 3262,
+        "gpioEvents": 11412,
+        "gpioTraceSha256": "e69d0008904f084105b34110fc1ac9c53427625a9be6c29d43d0c89690d5c45c",
+        "knownNativeDeviations": [],
+        "haltedBeforeMMIO": false
+      },
+      "gpioDigitalBeforeInstructions": 231355,
+      "gpioConfigSha256": "d96e3419737b5715735269f241d7dab468f2130ea88b96c9e32bfb535c8a623d",
+      "gpioDigitalSha256": "cae01db3440f4ff7533300631199922af94967f6db38a2fd12c6666674ab1236",
+      "delay1ms": [
+        {
+          "case": "hsi",
+          "halted": false,
+          "executedInstructions": 1306
+        },
+        {
+          "case": "ahb-divided-wrap-and-ppre2-ignored",
+          "halted": false,
+          "executedInstructions": 1295
+        },
+        {
+          "case": "pll-84-mhz",
+          "halted": false,
+          "executedInstructions": 1345
+        },
+        {
+          "case": "hse",
+          "halted": true,
+          "executedInstructions": null
+        },
+        {
+          "case": "pll-hse",
+          "halted": true,
+          "executedInstructions": null
+        },
+        {
+          "case": "no-cycle-counter",
+          "halted": true,
+          "executedInstructions": null
+        },
+        {
+          "case": "stalled-after-progress",
+          "halted": true,
+          "executedInstructions": null
+        }
+      ]
+    },
+    {
+      "target": "STM32F401CC",
+      "profile": "debug",
+      "gpioConfigEvents": 60,
+      "gpioDigital": {
+        "execution": {
+          "instructions": 375134,
+          "observedStackBytes": 296
+        },
+        "caseCount": 324,
+        "observationCount": 3262,
+        "gpioEvents": 11412,
+        "gpioTraceSha256": "e69d0008904f084105b34110fc1ac9c53427625a9be6c29d43d0c89690d5c45c",
+        "knownNativeDeviations": [],
+        "haltedBeforeMMIO": false
+      },
+      "gpioDigitalBeforeInstructions": 370694,
+      "gpioConfigSha256": "c0bc77512100af8402d08ddab81d0141bad8678664cd2e489298385093f5c6b2",
+      "gpioDigitalSha256": "932830e1fa54c8623a6a88b61f55dc1fd6dee87657dc15f78a112d63b8e7cf94",
+      "delay1ms": [
+        {
+          "case": "hsi",
+          "halted": false,
+          "executedInstructions": 1401
+        },
+        {
+          "case": "ahb-divided-wrap-and-ppre2-ignored",
+          "halted": false,
+          "executedInstructions": 1392
+        },
+        {
+          "case": "pll-84-mhz",
+          "halted": false,
+          "executedInstructions": 1497
+        },
+        {
+          "case": "hse",
+          "halted": true,
+          "executedInstructions": null
+        },
+        {
+          "case": "pll-hse",
+          "halted": true,
+          "executedInstructions": null
+        },
+        {
+          "case": "no-cycle-counter",
+          "halted": true,
+          "executedInstructions": null
+        },
+        {
+          "case": "stalled-after-progress",
+          "halted": true,
+          "executedInstructions": null
+        }
+      ]
+    },
+    {
+      "target": "STM32F401RC",
+      "profile": "release",
+      "gpioConfigEvents": 60,
+      "gpioDigital": {
+        "execution": {
+          "instructions": 215209,
+          "observedStackBytes": 192
+        },
+        "caseCount": 324,
+        "observationCount": 3262,
+        "gpioEvents": 11412,
+        "gpioTraceSha256": "e69d0008904f084105b34110fc1ac9c53427625a9be6c29d43d0c89690d5c45c",
+        "knownNativeDeviations": [],
+        "haltedBeforeMMIO": false
+      },
+      "gpioDigitalBeforeInstructions": 231355,
+      "gpioConfigSha256": "d96e3419737b5715735269f241d7dab468f2130ea88b96c9e32bfb535c8a623d",
+      "gpioDigitalSha256": "cae01db3440f4ff7533300631199922af94967f6db38a2fd12c6666674ab1236",
+      "delay1ms": [
+        {
+          "case": "hsi",
+          "halted": false,
+          "executedInstructions": 1306
+        },
+        {
+          "case": "ahb-divided-wrap-and-ppre2-ignored",
+          "halted": false,
+          "executedInstructions": 1295
+        },
+        {
+          "case": "pll-84-mhz",
+          "halted": false,
+          "executedInstructions": 1345
+        },
+        {
+          "case": "hse",
+          "halted": true,
+          "executedInstructions": null
+        },
+        {
+          "case": "pll-hse",
+          "halted": true,
+          "executedInstructions": null
+        },
+        {
+          "case": "no-cycle-counter",
+          "halted": true,
+          "executedInstructions": null
+        },
+        {
+          "case": "stalled-after-progress",
+          "halted": true,
+          "executedInstructions": null
+        }
+      ]
+    },
+    {
+      "target": "STM32F401RC",
+      "profile": "debug",
+      "gpioConfigEvents": 60,
+      "gpioDigital": {
+        "execution": {
+          "instructions": 375134,
+          "observedStackBytes": 296
+        },
+        "caseCount": 324,
+        "observationCount": 3262,
+        "gpioEvents": 11412,
+        "gpioTraceSha256": "e69d0008904f084105b34110fc1ac9c53427625a9be6c29d43d0c89690d5c45c",
+        "knownNativeDeviations": [],
+        "haltedBeforeMMIO": false
+      },
+      "gpioDigitalBeforeInstructions": 370694,
+      "gpioConfigSha256": "c0bc77512100af8402d08ddab81d0141bad8678664cd2e489298385093f5c6b2",
+      "gpioDigitalSha256": "932830e1fa54c8623a6a88b61f55dc1fd6dee87657dc15f78a112d63b8e7cf94",
+      "delay1ms": [
+        {
+          "case": "hsi",
+          "halted": false,
+          "executedInstructions": 1401
+        },
+        {
+          "case": "ahb-divided-wrap-and-ppre2-ignored",
+          "halted": false,
+          "executedInstructions": 1392
+        },
+        {
+          "case": "pll-84-mhz",
+          "halted": false,
+          "executedInstructions": 1497
+        },
+        {
+          "case": "hse",
+          "halted": true,
+          "executedInstructions": null
+        },
+        {
+          "case": "pll-hse",
+          "halted": true,
+          "executedInstructions": null
+        },
+        {
+          "case": "no-cycle-counter",
+          "halted": true,
+          "executedInstructions": null
+        },
+        {
+          "case": "stalled-after-progress",
+          "halted": true,
+          "executedInstructions": null
+        }
+      ]
+    },
+    {
+      "target": "STM32F401RE",
+      "profile": "release",
+      "gpioConfigEvents": 60,
+      "gpioDigital": {
+        "execution": {
+          "instructions": 215209,
+          "observedStackBytes": 192
+        },
+        "caseCount": 324,
+        "observationCount": 3262,
+        "gpioEvents": 11412,
+        "gpioTraceSha256": "e69d0008904f084105b34110fc1ac9c53427625a9be6c29d43d0c89690d5c45c",
+        "knownNativeDeviations": [],
+        "haltedBeforeMMIO": false
+      },
+      "gpioDigitalBeforeInstructions": 231355,
+      "gpioConfigSha256": "6d83d4e0bac167191156a0c66f536d83cef55fe807297eef3ee50f74a19eb60c",
+      "gpioDigitalSha256": "abfdafb53abefa2e8fbffa5a54e65eb990c5611f2c96d3f4c9f521d0e2e53cc2",
+      "delay1ms": [
+        {
+          "case": "hsi",
+          "halted": false,
+          "executedInstructions": 1306
+        },
+        {
+          "case": "ahb-divided-wrap-and-ppre2-ignored",
+          "halted": false,
+          "executedInstructions": 1295
+        },
+        {
+          "case": "pll-84-mhz",
+          "halted": false,
+          "executedInstructions": 1345
+        },
+        {
+          "case": "hse",
+          "halted": true,
+          "executedInstructions": null
+        },
+        {
+          "case": "pll-hse",
+          "halted": true,
+          "executedInstructions": null
+        },
+        {
+          "case": "no-cycle-counter",
+          "halted": true,
+          "executedInstructions": null
+        },
+        {
+          "case": "stalled-after-progress",
+          "halted": true,
+          "executedInstructions": null
+        }
+      ]
+    },
+    {
+      "target": "STM32F401RE",
+      "profile": "debug",
+      "gpioConfigEvents": 60,
+      "gpioDigital": {
+        "execution": {
+          "instructions": 375134,
+          "observedStackBytes": 296
+        },
+        "caseCount": 324,
+        "observationCount": 3262,
+        "gpioEvents": 11412,
+        "gpioTraceSha256": "e69d0008904f084105b34110fc1ac9c53427625a9be6c29d43d0c89690d5c45c",
+        "knownNativeDeviations": [],
+        "haltedBeforeMMIO": false
+      },
+      "gpioDigitalBeforeInstructions": 370694,
+      "gpioConfigSha256": "6981d0e57a60ba82efcea5c0eb703e552010af46f048760503dc16ae9fbad073",
+      "gpioDigitalSha256": "232410be36ca9d796818c357834524173d9f025da120bad2219405fbf01a8944",
+      "delay1ms": [
+        {
+          "case": "hsi",
+          "halted": false,
+          "executedInstructions": 1401
+        },
+        {
+          "case": "ahb-divided-wrap-and-ppre2-ignored",
+          "halted": false,
+          "executedInstructions": 1392
+        },
+        {
+          "case": "pll-84-mhz",
+          "halted": false,
+          "executedInstructions": 1497
+        },
+        {
+          "case": "hse",
+          "halted": true,
+          "executedInstructions": null
+        },
+        {
+          "case": "pll-hse",
+          "halted": true,
+          "executedInstructions": null
+        },
+        {
+          "case": "no-cycle-counter",
+          "halted": true,
+          "executedInstructions": null
+        },
+        {
+          "case": "stalled-after-progress",
+          "halted": true,
+          "executedInstructions": null
+        }
+      ]
+    }
+  ],
+  "probes": {
+    "decoder": [
+      [
+        "STM32F401CC",
+        "debug",
+        "c6bf96d7e5b56e0470480ba5e32636138487faac906eaf154afbfc8804863495",
+        9
+      ],
+      [
+        "STM32F401CC",
+        "release",
+        "4db43f32edda86068bf05bedbd8af12dd3f22ad90240cbb330043cd734178b90",
+        9
+      ],
+      [
+        "STM32F401RC",
+        "debug",
+        "c6bf96d7e5b56e0470480ba5e32636138487faac906eaf154afbfc8804863495",
+        9
+      ],
+      [
+        "STM32F401RC",
+        "release",
+        "4db43f32edda86068bf05bedbd8af12dd3f22ad90240cbb330043cd734178b90",
+        9
+      ],
+      [
+        "STM32F401RE",
+        "debug",
+        "838b19dd6c7405cfc2b78292ea399bc745c1d30d3b244373f0e4cc9a1d34a198",
+        9
+      ],
+      [
+        "STM32F401RE",
+        "release",
+        "91776f520d3e763f3958721ce14df3ebb0465a418d8fa109366b761d7e13bb41",
+        9
+      ]
+    ],
+    "longDelay": [
+      [
+        "STM32F401CC",
+        "debug",
+        "a43ae08be65d3e85f2ab4f59fc0ddc10a7c118cda6cf34aff8ecb1c9f3ccbeeb",
+        2
+      ],
+      [
+        "STM32F401CC",
+        "release",
+        "148421d7351c797838c715f59d5992f2993e65d5c5a3bce048b7fe20adb950c7",
+        2
+      ],
+      [
+        "STM32F401RC",
+        "debug",
+        "a43ae08be65d3e85f2ab4f59fc0ddc10a7c118cda6cf34aff8ecb1c9f3ccbeeb",
+        2
+      ],
+      [
+        "STM32F401RC",
+        "release",
+        "148421d7351c797838c715f59d5992f2993e65d5c5a3bce048b7fe20adb950c7",
+        2
+      ],
+      [
+        "STM32F401RE",
+        "debug",
+        "d6766c30df6e99d1a07119acc60dc7361a7e55486e5f84a0fd2a474d22e46559",
+        2
+      ],
+      [
+        "STM32F401RE",
+        "release",
+        "61e381b807102d25357156f4695e4fe7f41eb2fc0922eb901de0be9eaec64673",
+        2
+      ]
+    ],
+    "longDelayRejected": [
+      {
+        "value": "-1",
+        "imageSha256": "fb8c3934a3cbaa858792a2b93b0c5bb2f4dfce3f8be0c659e538a8aa388b28a4"
+      },
+      {
+        "value": "4294967296",
+        "imageSha256": "383cf92e846867cc0f360613376ffe1fc4376f6cea64baca27d31cbff74e6a36"
+      }
+    ],
+    "uart": [
+      [
+        "STM32F401CC",
+        "debug",
+        "59f626981bf4abde6df9d466987bfd909429a5b4a1fb1bd76e271334fdd51abc",
+        11
+      ],
+      [
+        "STM32F401CC",
+        "release",
+        "45ca6c0d01862d8e3531150d00be6fa3468391b7ee6c957db6aa7c7964c05cc3",
+        11
+      ],
+      [
+        "STM32F401RC",
+        "debug",
+        "59f626981bf4abde6df9d466987bfd909429a5b4a1fb1bd76e271334fdd51abc",
+        11
+      ],
+      [
+        "STM32F401RC",
+        "release",
+        "45ca6c0d01862d8e3531150d00be6fa3468391b7ee6c957db6aa7c7964c05cc3",
+        11
+      ],
+      [
+        "STM32F401RE",
+        "debug",
+        "7babe937b1a3d819871533c92344038809118961c38feaf326bae2e0efc2e965",
+        11
+      ],
+      [
+        "STM32F401RE",
+        "release",
+        "047d80ad71be84ed111a29ede4ac1ce242d724e956ffba31a0a2af6c5fda1bba",
+        11
+      ]
+    ],
+    "uartRounding": [
+      [
+        "debug",
+        64,
+        "4c6044156654703252b539e515e7117c55134ec147f6d1a4abab77bafe7a0299"
+      ],
+      [
+        "release",
+        64,
+        "2ba4f339a9de5878338d27d30a0cf75d2d72a324dfea4aacfc53ee8e5d4201c6"
+      ]
+    ]
+  },
+  "libraryReleaseStatistics": {
+    "before": {
+      "MIKROCLOCKF401": {
+        "calls": 3,
+        "instructionBytes": 288
+      },
+      "MIKROCLOCKHSE25F401": {
+        "calls": 29,
+        "instructionBytes": 368
+      },
+      "MIKRODELAYF401": {
+        "calls": 16,
+        "instructionBytes": 306
+      },
+      "MIKROGPIOF401": {
+        "calls": 21,
+        "instructionBytes": 672
+      }
+    },
+    "after": {
+      "MIKROCLOCKF401": {
+        "calls": 1,
+        "instructionBytes": 276
+      },
+      "MIKROCLOCKHSE25F401": {
+        "calls": 14,
+        "instructionBytes": 312
+      },
+      "MIKRODELAYF401": {
+        "calls": 10,
+        "instructionBytes": 278
+      },
+      "MIKROGPIOF401": {
+        "calls": 17,
+        "instructionBytes": 644
+      }
+    }
+  }
+}

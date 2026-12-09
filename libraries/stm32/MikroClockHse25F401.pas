@@ -44,23 +44,20 @@ const
   HseFrequency = 25000000;
   PollLimit = 262144;
 
-function LoadRegister(Address: LongWord): LongWord; assembler; nostackframe;
-asm
-  ldr r0, [r0]
-end;
-
-procedure StoreRegister(Address, Value: LongWord); assembler; nostackframe;
-asm
-  str r1, [r0]
-end;
-
+{ Clock-ready bits can change independently of the processor. }
+{$push}
+{$optimization nocse}
 procedure WaitFor(Address, Mask, Expected: LongWord);
-var Retries: LongWord;
+var Remaining: LongWord;
 begin
-  for Retries := 1 to PollLimit do
-    if LoadRegister(Address) and Mask = Expected then Exit;
+  Remaining := PollLimit;
+  repeat
+    if PLongWord(Address)^ and Mask = Expected then Exit;
+    Dec(Remaining);
+  until Remaining = 0;
   Halt(219);
 end;
+{$pop}
 
 procedure CompleteSwitch; assembler; nostackframe;
 asm
@@ -71,36 +68,36 @@ end;
 procedure StartSystemClock;
 var Control, Config, Latency, Pll, Gate, Voltage: LongWord;
 begin
-  Control := LoadRegister(RccCr);
-  Config := LoadRegister(RccCfg);
+  Control := PLongWord(RccCr)^;
+  Config := PLongWord(RccCfg)^;
   if (Control and (HsiOnReady or ExternalAndPllControl) <> HsiOnReady) or
      (Config and (SystemSwitch or SystemStatus) <> 0) then Halt(219);
 
-  Gate := LoadRegister(RccApb1En);
-  StoreRegister(RccApb1En, Gate or PwrEnable);
+  Gate := PLongWord(RccApb1En)^;
+  PLongWord(RccApb1En)^ := Gate or PwrEnable;
   WaitFor(RccApb1En, PwrEnable, PwrEnable);
-  Voltage := LoadRegister(PwrCr);
-  StoreRegister(PwrCr, (Voltage and not VoltageScaleMask) or VoltageScale2);
+  Voltage := PLongWord(PwrCr)^;
+  PLongWord(PwrCr)^ := (Voltage and not VoltageScaleMask) or VoltageScale2;
   WaitFor(PwrCr, VoltageScaleMask, VoltageScale2);
 
-  Latency := LoadRegister(FlashAcr);
-  StoreRegister(FlashAcr, (Latency and not (FlashLatencyMask or FlashPrefetch)) or FlashWaitStates);
+  Latency := PLongWord(FlashAcr)^;
+  PLongWord(FlashAcr)^ := (Latency and not (FlashLatencyMask or FlashPrefetch)) or FlashWaitStates;
   WaitFor(FlashAcr, FlashLatencyMask or FlashPrefetch, FlashWaitStates);
 
   Config := (Config and not BusPrescalers) or Apb1DivideBy2;
-  StoreRegister(RccCfg, Config);
+  PLongWord(RccCfg)^ := Config;
   WaitFor(RccCfg, BusPrescalers, Apb1DivideBy2);
-  Pll := LoadRegister(RccPll);
-  StoreRegister(RccPll, (Pll and not PllFields) or PllAt84MHz);
+  Pll := PLongWord(RccPll)^;
+  PLongWord(RccPll)^ := (Pll and not PllFields) or PllAt84MHz;
   WaitFor(RccPll, PllFields, PllAt84MHz);
 
-  StoreRegister(RccCr, Control or HseOn);
+  PLongWord(RccCr)^ := Control or HseOn;
   WaitFor(RccCr, HseReady, HseReady);
-  StoreRegister(RccCr, Control or HseOn or PllOn);
+  PLongWord(RccCr)^ := Control or HseOn or PllOn;
   WaitFor(RccCr, PllReady, PllReady);
   WaitFor(PwrCsr, VoltageScaleReady, VoltageScaleReady);
 
-  StoreRegister(RccCfg, Config or SelectPll);
+  PLongWord(RccCfg)^ := Config or SelectPll;
   WaitFor(RccCfg, SystemStatus or BusPrescalers, ActivePll or Apb1DivideBy2);
   CompleteSwitch;
   APCSetF401HseFrequency(HseFrequency);

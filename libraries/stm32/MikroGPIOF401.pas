@@ -46,25 +46,27 @@ procedure GPIO_Config(Port: Pointer; PinMask, Options: LongWord);
 
 implementation
 
-function LoadRegister(Address: LongWord): LongWord; assembler; nostackframe;
+var
+  ClockEnable: LongWord absolute $40023830;
+
+function ReadClockEnable: LongWord; assembler; nostackframe;
 asm
+  ldr r0, =0x40023830
   ldr r0, [r0]
 end;
 
-procedure StoreRegister(Address, Value: LongWord); assembler; nostackframe;
-asm
-  str r1, [r0]
-end;
-
+{$push}
+{$optimization nocse}
 procedure SetField(Address, ClearMask, SetMask: LongWord);
-var Prior: LongWord;
+var RegisterWord: PLongWord;
 begin
-  Prior := LoadRegister(Address);
-  StoreRegister(Address, (Prior and not ClearMask) or SetMask);
+  RegisterWord := PLongWord(Address);
+  RegisterWord^ := (RegisterWord^ and not ClearMask) or SetMask;
 end;
+{$pop}
 
 procedure Configure(Port: Pointer; PinMask, Mode, Drive, Speed, Pull: LongWord; ModeLast: Boolean);
-var Address, EnableMask, ClockState, Index, SingleMask, PairMask, Shift: LongWord;
+var Address, EnableMask, Index, SingleMask, PairMask, Shift: LongWord;
 begin
   Address := LongWord(Port);
   case Address of
@@ -75,10 +77,9 @@ begin
     Halt(205);
   end;
   if PinMask > $FFFF then Halt(205);
-  ClockState := LoadRegister($40023830);
-  StoreRegister($40023830, ClockState or EnableMask);
+  ClockEnable := ClockEnable or EnableMask;
   { Readback after enabling AHB1 clock, as in the ST RCC enable sequence. }
-  ClockState := LoadRegister($40023830);
+  ReadClockEnable;
   for Index := 0 to 15 do begin
     SingleMask := LongWord(1) shl Index;
     if (PinMask and SingleMask) <> 0 then begin
