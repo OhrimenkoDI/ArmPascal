@@ -8,6 +8,7 @@ import re
 from .adxl_gpio_f401 import FIX as ADXL_GPIO_FIX, SOURCE_SHA256 as GOZ_ADXL_SOFT_SHA256
 from .adxl_gpio_f401 import plan as plan_adxl_direct_gpio
 from .frontend import tokenize
+from .goz_hx711_sign import FIX as HX711_SIGN_FIX, apply as apply_hx711_sign, plan as plan_hx711_sign
 from .goz_shuttle_loadpg import FIX as SHUTTLE_LOADPG_FIX, plan as plan_shuttle_loadpg
 from .goz_shuttle_primitive_with import FIX as SHUTTLE_WITH_FIX, plan as plan_shuttle_with
 from .goz_window_commands import FIX as WINDOW_COMMAND_FIX, plan as plan_window_commands
@@ -54,7 +55,7 @@ ETH_ADDRESS_SOURCES = (
 )
 SERVO_FLASH_SHA256 = '6f77554c7dc4201b0e89bcbba9fa52b88d011ef07389c6bdb38bf034010363f2'
 FIX_NAMES = ('crc32-bounds','crc16-word-count','goz-systick-reload','goz-adxl-hardware-i2c', ADXL_GPIO_FIX,
-             'goz-uart-startup','goz-real32','goz-share-pwm-cases','goz-pack-telemetry','goz-share-mode-reply',
+             'goz-uart-startup','goz-real32',HX711_SIGN_FIX,'goz-share-pwm-cases','goz-pack-telemetry','goz-share-mode-reply',
              'goz-share-greeting','goz-codex-greeting','goz-clear-tim3-buffers','goz-direct-command-bytes',
              'goz-share-timer-mode-setup','goz-share-pwm-scales','goz-compact-dshot','goz-window-ether-addresses',
              'ether-address-copies','goz-window-move','goz-window-hal-byte-access','goz-window-fillchar',
@@ -781,6 +782,8 @@ def plan_fixes(inputs, source_texts, requested):
         applied.append({'id': 'goz-share-pwm-cases', 'version': 1, 'source': str(path),
                         'sha256': GOZ_TIM3_PWM_SHA256, 'stage': 'before-preprocess',
                         'behavior': 'Use one shared SetPWMTimer body for the six identical PWM CASE arms'})
+    if HX711_SIGN_FIX in requested:
+        plan_hx711_sign(inputs, source_texts, applied)
     if 'goz-clear-tim3-buffers' in requested:
         matches = [(path, source) for path, source in zip(inputs, source_texts)
                    if hashlib.sha256(path.read_bytes()).hexdigest() == GOZ_TIM3_PWM_SHA256]
@@ -1060,7 +1063,9 @@ def plan_fixes(inputs, source_texts, requested):
 
 def prepare_fixed_sources(inputs, source_texts, requested):
     edits, applied = plan_fixes(inputs, source_texts, requested)
-    early = {row['source'] for row in applied if row.get('stage') == 'before-preprocess'}
+    early = {row['source'] for row in applied
+             if row.get('stage') == 'before-preprocess' and row['id'] != HX711_SIGN_FIX}
+    hx711_source = next((row['source'] for row in applied if row['id'] == HX711_SIGN_FIX), None)
     prepared = []
     for path, text in zip(inputs, source_texts):
         if str(path) in early:
@@ -1068,5 +1073,8 @@ def prepare_fixed_sources(inputs, source_texts, requested):
                 # Early replacements must preserve diagnostic positions.
                 assert end - start == len(replacement)
                 text = text[:start] + replacement + text[end:]
+        if str(path) == hx711_source:
+            # Keep non-length-preserving goz-real32 edits for the frontend.
+            text = apply_hx711_sign(text)
         prepared.append(text)
     return prepared, edits, applied
