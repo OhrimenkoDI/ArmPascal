@@ -20,7 +20,6 @@ const
   SramStart = $20000000;
   FlashStart = $08000000;
   DMA2Stream0 = $40026410;
-  DMA2StreamStride = $18;
   USART1Data = $40011004;
 {$ifdef FPC_MCU_STM32F401RE}
   SramEnd = $20018000;
@@ -34,6 +33,7 @@ type
   TDMA2StreamRegisters = record
     CR, NDTR, PAR, M0AR, M1AR, FCR: LongWord;
   end;
+  PDMA2StreamRegisters = ^TDMA2StreamRegisters;
 
 var
   { Absolute numeric registers retain volatile accesses in the pinned compiler. }
@@ -42,11 +42,6 @@ var
   DMA2HighClear: LongWord absolute $4002640C;
   USART1Control1: LongWord absolute $4001100C;
   USART1Control3: LongWord absolute $40011014;
-
-procedure StoreRegister(Address, Value: LongWord); assembler; nostackframe;
-asm
-  str r1, [r0]
-end;
 
 procedure CompleteStreamSetup; assembler; nostackframe;
 asm
@@ -65,11 +60,13 @@ begin
 end;
 
 procedure APCProgramDMA2Buffer(Stream: LongWord; Buffer: Pointer; Capacity, Count: LongWord);
+var Registers: PDMA2StreamRegisters;
 begin
   CheckBuffer(PtrUInt(Buffer), Capacity, Count);
   if APCReadDMA2StreamEnable(Stream) <> 0 then Halt(209);
-  DMA2Streams[Stream].M0AR := PtrUInt(Buffer);
-  DMA2Streams[Stream].NDTR := Count;
+  Registers := @DMA2Streams[Stream];
+  Registers^.M0AR := PtrUInt(Buffer);
+  Registers^.NDTR := Count;
 end;
 
 function APCCheckDMA2CopyCount(Destination, Source: Pointer; Capacity, Count: LongWord): Word; inline;
@@ -95,7 +92,8 @@ begin
 end;
 
 procedure APCStartDMA2Buffer(Stream: LongWord; Buffer: Pointer; Capacity, Count: LongWord);
-var Required, UartEnable, UartDma, FlagShift, FlagBits: LongWord;
+var Registers: PDMA2StreamRegisters;
+    Required, UartEnable, UartDma, FlagShift, FlagBits: LongWord;
 begin
   CheckBuffer(PtrUInt(Buffer), Capacity, Count);
   case Stream of
@@ -116,19 +114,20 @@ begin
   end;
   { PL and TCIE may vary. Everything else, including EN, DBM and widths,
     must match the one verified byte-transfer policy. }
-  if (DMA2Streams[Stream].CR and not LongWord($00030010)) <> Required then Halt(209);
-  if (DMA2Streams[Stream].FCR and $84) <> 0 then Halt(209); { DMDIS and FEIE. }
-  if DMA2Streams[Stream].PAR <> USART1Data then Halt(209);
-  if DMA2Streams[Stream].M0AR <> PtrUInt(Buffer) then Halt(209);
-  if DMA2Streams[Stream].NDTR <> Count then Halt(209);
+  Registers := @DMA2Streams[Stream];
+  if ((Registers^.CR and not LongWord($00030010)) <> Required) or
+     ((Registers^.FCR and $84) <> 0) or  { DMDIS and FEIE. }
+     (Registers^.PAR <> USART1Data) or (Registers^.M0AR <> PtrUInt(Buffer)) or
+     (Registers^.NDTR <> Count) then Halt(209);
   { A DMA byte must match an enabled UART 8-bit, no-parity data path. }
-  if (USART1Control1 and ($1400 or UartEnable)) <> UartEnable then Halt(209);
-  if (USART1Control3 and UartDma) = 0 then Halt(209);
+  if ((USART1Control1 and ($1400 or UartEnable)) <> UartEnable) or
+     ((USART1Control3 and UartDma) = 0) then Halt(209);
   FlagBits := DMA2HighStatus shr FlagShift;
   if (FlagBits and $0D) <> 0 then Halt(209); { FEIF, DMEIF, TEIF. }
   DMA2HighClear := LongWord($3D) shl FlagShift; { W1C for this stream only. }
   CompleteStreamSetup;
-  StoreRegister($42000000 + (DMA2Stream0 - $40000000 + Stream*DMA2StreamStride)*32, 1);
+  { The shift drops the peripheral base from the bit-band offset. }
+  PLongWord($42000000 + (PtrUInt(Registers) shl 5))^ := 1;
 end;
 
 end.
