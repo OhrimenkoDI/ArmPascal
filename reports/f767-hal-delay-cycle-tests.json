@@ -1,0 +1,349 @@
+{
+  "target": "STM32F767ZI",
+  "halSourceSha256": "73e9c2a117cfaf74a231ecead46694e882e5f136546b45c03eea8a463d013588",
+  "fixtureSha256": "305abc4e941b475b31b16029e8a33b08126583281aeb921dbce295f54d2bdc61",
+  "hardwareTested": false,
+  "emulator": {
+    "upstreamRevision": "2bf1098e0defd95dd28553e78f853412e0507958",
+    "dllSha256": "b3e874ddf323d5d2caa4945f24909810fdcb881a4399685f2437455e2c222fee",
+    "architectures": [
+      "arm"
+    ],
+    "reason": "Unicorn #2309: memory hooks corrupt Thumb IT state in released 2.1.4",
+    "upstreamArmTests": "passed",
+    "upstreamArmTestCount": 33
+  },
+  "native": {
+    "binSha256": "fb2c6f34ffd2c025ac21cbcdfc4e7f77324394e630aa380e5a3738ad1ec888a5",
+    "compilerSha256": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+    "listingSha256": "1c2cafcc9142f702dda97fb7958101ac7da991f56bdd323eb3f264a3b3f31f4e",
+    "entry": "0x080001F8",
+    "thumbBytes": "4fea9000002802d0401e00bffcd17047",
+    "cases": {
+      "0": {
+        "returned": true,
+        "instructions": 4,
+        "nops": 0,
+        "remaining": 0,
+        "pathSha256": "1c1ff0308f022797fda93ace4f7e53b4c81de8a519304cadd00f1ca2fce3a9d9"
+      },
+      "1": {
+        "returned": true,
+        "instructions": 4,
+        "nops": 0,
+        "remaining": 0,
+        "pathSha256": "96c565fadc15a46edea6c0b526e9bae2d9fa9b0b6f21554705f3b248242e678f"
+      },
+      "2": {
+        "returned": true,
+        "instructions": 4,
+        "nops": 0,
+        "remaining": 0,
+        "pathSha256": "9d4096299dcb0023b35375518947a0d23d7fc612759ce470611fe2f895594a61"
+      },
+      "3": {
+        "returned": true,
+        "instructions": 4,
+        "nops": 0,
+        "remaining": 0,
+        "pathSha256": "294f44b8a808f0d23ba10df24a5bea228196f2ac28a33bfc310cd87d5105fb4a"
+      },
+      "4": {
+        "returned": true,
+        "instructions": 7,
+        "nops": 1,
+        "remaining": 0,
+        "pathSha256": "be965d93563b06a6c403e6ccf7f332f5f4a489928452977f6849b7ce80ebace7"
+      },
+      "5": {
+        "returned": true,
+        "instructions": 7,
+        "nops": 1,
+        "remaining": 0,
+        "pathSha256": "a4bfc740557778cf790434d32d95a7dcb4b62b58dcb11acf182be86a1c01b7da"
+      },
+      "6": {
+        "returned": true,
+        "instructions": 7,
+        "nops": 1,
+        "remaining": 0,
+        "pathSha256": "469f2e3e3f5bfb61fb38a72ee0856d2d338f811a39ce57531ba607b7bdee5de7"
+      },
+      "7": {
+        "returned": true,
+        "instructions": 7,
+        "nops": 1,
+        "remaining": 0,
+        "pathSha256": "ec70ef21ff107168463d04470ee9fffca9da238dc094f64c4c77d5abe71fa0e7"
+      },
+      "8": {
+        "returned": true,
+        "instructions": 10,
+        "nops": 2,
+        "remaining": 0,
+        "pathSha256": "c639f6408f57075eee4262c73df9d94eaab4019a4069868c6efc729abb34f1f9"
+      },
+      "9": {
+        "returned": true,
+        "instructions": 10,
+        "nops": 2,
+        "remaining": 0,
+        "pathSha256": "b7605dbab296a662b6f33268eb1bdd1f196d8fe5d21514d1329a604809e03809"
+      },
+      "10": {
+        "returned": true,
+        "instructions": 10,
+        "nops": 2,
+        "remaining": 0,
+        "pathSha256": "c4ba315870782b84823421602853c7211ce0f3645a1a6dc84ac404c8a3ab2969"
+      },
+      "11": {
+        "returned": true,
+        "instructions": 10,
+        "nops": 2,
+        "remaining": 0,
+        "pathSha256": "ff568a864a2d68e4236de3facb450d94e6c1c2a3e43743133b871013a101bcb3"
+      },
+      "12": {
+        "returned": true,
+        "instructions": 13,
+        "nops": 3,
+        "remaining": 0,
+        "pathSha256": "4bef7ef1fdcebc5786bb4ae74d943d49d260e0f531657bbebc08d59b5aeb879a"
+      },
+      "13": {
+        "returned": true,
+        "instructions": 13,
+        "nops": 3,
+        "remaining": 0,
+        "pathSha256": "041984145b0e4739afb55995e31ac218d1cbd6d037559197aea451eafbe72c41"
+      },
+      "14": {
+        "returned": true,
+        "instructions": 13,
+        "nops": 3,
+        "remaining": 0,
+        "pathSha256": "8f297aa8049026db7f8bf396293713d2ed6a74a56ec1fc261c95adae7e24c2e2"
+      },
+      "15": {
+        "returned": true,
+        "instructions": 13,
+        "nops": 3,
+        "remaining": 0,
+        "pathSha256": "55f956163cf04cc9a5322a5fef2dc0c29dfff2053a01314ae7d03fec75f4fac0"
+      },
+      "16": {
+        "returned": true,
+        "instructions": 16,
+        "nops": 4,
+        "remaining": 0,
+        "pathSha256": "d62146fe917ff13f2e24c5f94abe2ba19f2d4cce997d1a0d78f1872ba57ec57f"
+      },
+      "17": {
+        "returned": true,
+        "instructions": 16,
+        "nops": 4,
+        "remaining": 0,
+        "pathSha256": "6435a67cf554324cc5c2f47f80c6bae0112db1846bd7d891b5481db09b17931f"
+      },
+      "18": {
+        "returned": true,
+        "instructions": 16,
+        "nops": 4,
+        "remaining": 0,
+        "pathSha256": "1d2657cb27c61595253456cfac768de6b85130cb7de4452adb3194f87e5a5288"
+      },
+      "19": {
+        "returned": true,
+        "instructions": 16,
+        "nops": 4,
+        "remaining": 0,
+        "pathSha256": "95edced7ec72e2b89d059422bf3256fd0ac6920c99268548e5515d78c75af9b6"
+      },
+      "20": {
+        "returned": true,
+        "instructions": 19,
+        "nops": 5,
+        "remaining": 0,
+        "pathSha256": "7aa06f4c6a2b11a42e0a2505342c015b00c41ef88f43f9bb96a872e4f4f329fe"
+      },
+      "21": {
+        "returned": true,
+        "instructions": 19,
+        "nops": 5,
+        "remaining": 0,
+        "pathSha256": "d48cfd7bbda14ac08ac85afb1fc44b44ef1ebe9b0c1ea083107858bcc7c1e998"
+      },
+      "22": {
+        "returned": true,
+        "instructions": 19,
+        "nops": 5,
+        "remaining": 0,
+        "pathSha256": "bd5993736b4a460bb24feece0a5491daf2851b060ad8b7aec0b612b3356ca7c3"
+      },
+      "23": {
+        "returned": true,
+        "instructions": 19,
+        "nops": 5,
+        "remaining": 0,
+        "pathSha256": "cf6dd1afd279c14c2e431d8ec278cbfb3013cf68a905bbc0b83a8e69a8b320c3"
+      },
+      "24": {
+        "returned": true,
+        "instructions": 22,
+        "nops": 6,
+        "remaining": 0,
+        "pathSha256": "dbd680e2c298ee1b6a06ff1d93193424081ef7239ca5d7f82660d9efb6d3f5c0"
+      },
+      "25": {
+        "returned": true,
+        "instructions": 22,
+        "nops": 6,
+        "remaining": 0,
+        "pathSha256": "6c2f00f34cd6869f3e14aa26c89becb6d6fe73dcb9aa0f105828f1733b16a995"
+      },
+      "26": {
+        "returned": true,
+        "instructions": 22,
+        "nops": 6,
+        "remaining": 0,
+        "pathSha256": "17cd81c1043e6c96857de1cd69b68f7dd223da154ded3fb83e73d7c39082ac62"
+      },
+      "27": {
+        "returned": true,
+        "instructions": 22,
+        "nops": 6,
+        "remaining": 0,
+        "pathSha256": "68a5e28044b19e407337ab50c8368e256572b03af955fda580a7246681cf52b3"
+      },
+      "28": {
+        "returned": true,
+        "instructions": 25,
+        "nops": 7,
+        "remaining": 0,
+        "pathSha256": "99a498506b5fa505e71b297227065c8cf46363fd80f25a399b8c72b9283fd742"
+      },
+      "29": {
+        "returned": true,
+        "instructions": 25,
+        "nops": 7,
+        "remaining": 0,
+        "pathSha256": "dacef320f17cfbfcdfd5e1548a285c9474d23f13f580af4cc1d80ee2803ffbaa"
+      },
+      "30": {
+        "returned": true,
+        "instructions": 25,
+        "nops": 7,
+        "remaining": 0,
+        "pathSha256": "b104ebf872ebd5a3b8294cf2d5b45c15291becbefa7d6a1697940439a55327fe"
+      },
+      "31": {
+        "returned": true,
+        "instructions": 25,
+        "nops": 7,
+        "remaining": 0,
+        "pathSha256": "579d0e75555756094329b15b87ee54033e556400e00fb63234fa7186c84805d1"
+      },
+      "32": {
+        "returned": true,
+        "instructions": 28,
+        "nops": 8,
+        "remaining": 0,
+        "pathSha256": "f87697ef1db5e5b2effba5eefdc31874b9f7a5c0a504a76f08a7faf5532f1085"
+      },
+      "33": {
+        "returned": true,
+        "instructions": 28,
+        "nops": 8,
+        "remaining": 0,
+        "pathSha256": "193f27fbf272a8ceaa27e3cbe961fafb06014a9e239fedc90e962c5e14b8186c"
+      },
+      "34": {
+        "returned": true,
+        "instructions": 28,
+        "nops": 8,
+        "remaining": 0,
+        "pathSha256": "c6e5ae3dd062868079984c23a3a53fda4a43c41503e566bbce2bbb504759ae43"
+      },
+      "35": {
+        "returned": true,
+        "instructions": 28,
+        "nops": 8,
+        "remaining": 0,
+        "pathSha256": "c58db5a72c69e595f740894787c1a93236d6826d3873e524d5c0c3da19836632"
+      },
+      "63": {
+        "returned": true,
+        "instructions": 49,
+        "nops": 15,
+        "remaining": 0,
+        "pathSha256": "c2b8e35aa619199384cf49379cd6c6e10786b5f146ec56aa65ffeea60590564e"
+      },
+      "64": {
+        "returned": true,
+        "instructions": 52,
+        "nops": 16,
+        "remaining": 0,
+        "pathSha256": "870be481710da689fc420fbc8f127df2d62c649de844336cadc63a96abbac43d"
+      },
+      "65": {
+        "returned": true,
+        "instructions": 52,
+        "nops": 16,
+        "remaining": 0,
+        "pathSha256": "790792bbe1642e73444acfc4641a49ba908d2525351a28ee095bf38bdf6c5113"
+      },
+      "256": {
+        "returned": true,
+        "instructions": 196,
+        "nops": 64,
+        "remaining": 0,
+        "pathSha256": "d6f4147b7f0520336b7dc35da412c445961118504ac09fdc8a2d25cfbee7d96d"
+      },
+      "1025": {
+        "returned": true,
+        "instructions": 772,
+        "nops": 256,
+        "remaining": 0,
+        "pathSha256": "bfdff94936a5e806aaf29ab780471963e812ddc675377ba71d72cdb6f47cb78f"
+      },
+      "2147483648": {
+        "returned": false,
+        "instructions": 63,
+        "nops": 20,
+        "remaining": 536870892,
+        "pathSha256": "b6c2c7c3ff3a2e833e0f1edca2f6a47941248d813dd91d675733f224b686f74e"
+      },
+      "4294967294": {
+        "returned": false,
+        "instructions": 63,
+        "nops": 20,
+        "remaining": 1073741803,
+        "pathSha256": "6c38a10b18c8a981c436d57acc26dc601c84a0a87f297767857389d96488ff09"
+      },
+      "4294967295": {
+        "returned": false,
+        "instructions": 63,
+        "nops": 20,
+        "remaining": 1073741803,
+        "pathSha256": "3ac1a1ba3689c9d81d96e4402821c1614ab3130ae824095ffd839fdcb8dca22b"
+      }
+    }
+  },
+  "profiles": {
+    "debug": {
+      "entry": "0x080003D8",
+      "binSha256": "6314930fd5c1f8cc6a9bf33a97dac44d3bb94b633023fc8b1922b7579308ac57",
+      "caseCount": 44,
+      "thumbBytes": "4fea9000002802d0013800bffcd17047",
+      "disassemblySha256": "dfbeda9a9dc0554e478080a1371fbdc68122c44c4f3cf77f75f118d2913a381a"
+    },
+    "release": {
+      "entry": "0x08000324",
+      "binSha256": "b57f70ab67149c0bf55b3a8fffcbc035aa4583ec1d56c53a852bd7761a23fa47",
+      "caseCount": 44,
+      "thumbBytes": "4fea9000002802d0013800bffcd17047",
+      "disassemblySha256": "13cf44a52c63d17016f7d8dd0c5babbfcc0e982b51c1503c7d1376c9102ddec4"
+    }
+  }
+}

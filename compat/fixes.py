@@ -48,7 +48,7 @@ FIX_NAMES = ('crc32-bounds','crc16-word-count','goz-systick-reload','goz-adxl-ha
              'goz-share-timer-mode-setup','goz-share-pwm-scales','goz-window-ether-addresses',
              'ether-address-copies','goz-window-move','goz-window-hal-byte-access','goz-window-fillchar',
              'goz-window-ether-mmio','goz-window-hal-set','goz-window-dwt','goz-window-scb-cache-sfr',
-             'goz-window-gpio-mmio','goz-window-moveex',
+             'goz-window-gpio-mmio','goz-window-moveex','goz-window-delay-cycle',
              'servo-flash-addresses')
 
 
@@ -837,6 +837,8 @@ def plan_fixes(inputs, source_texts, requested):
          'Use three verified 32-bit F767ZI core register references with CSE disabled in this HAL'),
         ('goz-window-scb-cache-sfr',None,
          'Use direction-checked F767ZI cache registers and preserve the selector bit update'),
+        ('goz-window-delay-cycle',None,
+         'Use the verified unsigned Thumb counter and one NOP per legacy delay iteration'),
     )
     selected_hal_fixes=[item for item in hal_fixes if item[0] in requested]
     if selected_hal_fixes:

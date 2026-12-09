@@ -150,7 +150,7 @@ def findings(tokens, allowed_literals=(), allowed_identifiers=(), allowed_member
     return result
 
 
-def translate(source, path='<source>', *, project_routines=(), project_strings=(), project_string_types=(), project_records=(), project_char_types=(), project_callbacks=None, project_string_storage=None, project_interrupts=None, extra_edits=(), target=None, libraries=(), ethernet_mmio_role=None, legacy_dwt_sfr=False, legacy_scb_cache_sfr=False, gpio_mmio_role=None):
+def translate(source, path='<source>', *, project_routines=(), project_strings=(), project_string_types=(), project_records=(), project_char_types=(), project_callbacks=None, project_string_storage=None, project_interrupts=None, extra_edits=(), target=None, libraries=(), ethernet_mmio_role=None, legacy_dwt_sfr=False, legacy_scb_cache_sfr=False, gpio_mmio_role=None, legacy_delay_cycle=False):
     tokens = tokenize(source, path)
     sig = [t for t in tokens if t.kind not in ('space', 'comment')]
     from .interrupts import InterruptProject
@@ -270,9 +270,13 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     string_edits.extend(irq_edits)
     from .barriers import barrier_blocks
     barrier_starts = barrier_blocks(sig, target)
+    from .delay_cycle_f767 import lower as lower_delay_cycle
+    delay_edits, delay_asm, delay_immediates = lower_delay_cycle(sig, legacy_delay_cycle, target)
+    string_edits.extend(delay_edits)
+    literal_starts.update(delay_immediates)
     from .nop import lower_nop
     string_edits.extend(lower_nop(sig,path,project_string_storage,barrier_starts))
-    issues = findings(tokens, literal_starts, alias_starts | gpio_starts | irq_allowed | sfr_starts | fixed_sfr_starts | absolute_ram_starts | barrier_starts,
+    issues = findings(tokens, literal_starts, alias_starts | gpio_starts | irq_allowed | sfr_starts | fixed_sfr_starts | absolute_ram_starts | barrier_starts | delay_asm,
                       member_starts | gpio_starts)
     if issues:
         t, code, message = issues[0]
