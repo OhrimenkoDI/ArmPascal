@@ -29,8 +29,11 @@ Ethernet прошла проверку ширины и порядка 32-бит�
 в каждом профиле. Два старых объявления с `Double` оставлены в
 пределах подтверждённой 32-битной арифметики mPARM.
 Байтовые записи в поля `VAR` проверены в Debug и Release.
-Преобразовано 18 модулей. Следующая точка — `Compile/uCompile.mpas:73:5`
-(`MP016`, `WITH`). [Байтовые селекторы](../reports/F767_VAR_RECORD_BYTE_SELECTORS_2026-12-09.md).
+Индексированный `WITH` прошёл 72 сравнения с mPARM в каждом профиле.
+Преобразовано 19 модулей. Следующая точка — `UART/uModBUS.mpas:71:3`
+(`MP040`, поле `Press_RAW`).
+[Байтовые селекторы](../reports/F767_VAR_RECORD_BYTE_SELECTORS_2026-12-09.md) ·
+[Индексированный WITH](../reports/F767_AERO15T_INDEXED_WITH_2026-12-09.md).
 [Разрядность старых объявлений](../reports/F767_AERO15T_VECTOR_REAL_2026-12-09.md).
 [Запись в Byte-массив](../reports/F767_AERO15T_BYTE_VIEW_LITERALS_2026-12-09.md) ·
 [Разбор Real](../reports/F767_AERO15T_NUMSTRF_2026-12-09.md).

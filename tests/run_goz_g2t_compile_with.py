@@ -9,7 +9,7 @@ from unittest.mock import patch
 
 from unicorn import UC_HOOK_MEM_WRITE
 from unicorn.arm_const import (UC_ARM_REG_C1_C0_2,UC_ARM_REG_FPEXC,UC_ARM_REG_PC,
-                               UC_ARM_REG_R0,UC_ARM_REG_SP)
+                               UC_ARM_REG_R0,UC_ARM_REG_R1,UC_ARM_REG_SP)
 
 import apc
 from compat import goz_window_compile_with as compile_with
@@ -98,21 +98,23 @@ begin AddCodeLine(Command); while true do; end.
                       fixes=(compile_with.G2T_FIX,))
 
 
-def run(image,entry,stop,array,index,command,*,symbols=None):
+def run(image,entry,stop,array,index,command,*,symbols=None,count_address=COUNT):
     cpu = build_machine(image,symbols)
     cpu.reg_write(UC_ARM_REG_C1_C0_2,0xF00000)
     cpu.reg_write(UC_ARM_REG_FPEXC,1<<30)
-    store(cpu,COUNT,index)
+    store(cpu,count_address,index)
     cpu.mem_write(INPUT,command+b'\x00')
     address = array+index*STRIDE
     cpu.mem_write(address-4,b'\xA5'*(STRIDE+8))
     cpu.reg_write(UC_ARM_REG_R0,INPUT)
+    if symbols is not None:
+        cpu.reg_write(UC_ARM_REG_R1,len(command))
     trace = []
 
     def store_result(_cpu,_access,at,size,value,name):
         trace.append((name,at-address if name=='record' else 0,size,value))
 
-    for first,last,name in ((address-4,address+STRIDE+3,'record'),(COUNT,COUNT+3,'count')):
+    for first,last,name in ((address-4,address+STRIDE+3,'record'),(count_address,count_address+3,'count')):
         cpu.hook_add(UC_HOOK_MEM_WRITE,store_result,name,begin=first,end=last)
     cpu.emu_start(entry|1,stop,count=30000)
     assert cpu.reg_read(UC_ARM_REG_PC)==stop
