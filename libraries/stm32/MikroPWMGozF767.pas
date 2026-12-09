@@ -40,6 +40,7 @@ procedure PWM_TIM4_Start(Channel: Byte; Module: Pointer);
 procedure PWM_TIM5_Start(Channel: Byte; Module: Pointer);
 procedure PWM_TIM9_Start(Channel: Byte; Module: Pointer);
 procedure GPIO_Alternate_Function_Enable(Module: Pointer);
+procedure ConfigureSPI3Pins;
 
 implementation
 
@@ -105,6 +106,13 @@ begin
   AFMask := LongWord(15) shl Shift;
   ClearThenSet(AFR, AFMask, 0);
   ClearThenSet(AFR, AFMask, Alternate shl Shift);
+end;
+
+procedure ConfigureSPI3Pins;
+begin
+  ConfigureAlternatePin(GpioC,4,10,6);
+  ConfigureAlternatePin(GpioB,2,4,6);
+  ConfigureAlternatePin(GpioB,2,2,7);
 end;
 
 procedure GPIO_Alternate_Function_Enable(Module: Pointer);

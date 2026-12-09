@@ -1,4 +1,4 @@
-"""Checked byte receive into a linker-managed F767 DTCM buffer."""
+"""Checked F767 SPI3 and EXTI setup with DMA into a linker-managed DTCM buffer."""
 
 from .callback_project import Module
 from .capacities import CapacityConstants
@@ -18,9 +18,15 @@ PAR, M0AR, NDTR = 'dma1_s2par', 'dma1_s2m0ar', 'dma1_s2ndtr'
 CR, FCR = 'dma1_s2cr', 'dma1_s2fcr'
 LISR, LIFCR = 'dma1_lisr', 'dma1_lifcr'
 RCC = 'rcc_ahb1enr'
+EXTI_PR = 'exti_pr'
+SPI_CR1, SPI_CR2 = 'spi3_cr1', 'spi3_cr2'
+PIN_CALL = 'gpio_alternate_function_enable ( @ _gpio_module_spi3_pc10_pb4_pb2 )'.split()
 REGISTERS = {
     LISR: 0x40026000, LIFCR: 0x40026008, CR: 0x40026040,
     NDTR: 0x40026044, PAR: 0x40026048, M0AR: 0x4002604C, FCR: 0x40026054,
+    EXTI_PR: 0x40013C14, 'exti_imr': 0x40013C00, 'exti_rtsr': 0x40013C08, 'exti_ftsr': 0x40013C0C,
+    SPI_CR1: 0x40003C00, SPI_CR2: 0x40003C04, 'gpioa_moder': 0x40020000, 'gpioa_afrh': 0x40020024,
+    'rcc_apb1enr': 0x40023840, 'rcc_apb2enr': 0x40023844,
 }
 FIELDS = {
     CR: {'en':0, 'tcie':4, 'pfctrl':5, 'dir0':6, 'dir1':7, 'circ':8, 'pinc':9,
@@ -34,6 +40,15 @@ FLAGS = {'feif':16, 'dmeif':18, 'teif':19, 'htif':20, 'tcif':21}
 ALIASES = {f'{flag}2_{LISR}_bit': (LISR, bit) for flag,bit in FLAGS.items()}
 ALIASES.update({f'c{flag}2_{LIFCR}_bit': (LIFCR, bit) for flag,bit in FLAGS.items()})
 ALIASES['en_dma1_s2cr_bit'] = (CR, 0)
+ALIASES.update({
+    'pr15_bit': (EXTI_PR, 15), 'spi3en_bit': ('rcc_apb1enr', 15), 'syscfgen_bit': ('rcc_apb2enr', 14),
+    'spe_spi3_cr1_bit': (SPI_CR1, 6), 'cpol_spi3_cr1_bit': (SPI_CR1, 1),
+    'cpha_spi3_cr1_bit': (SPI_CR1, 0), 'ssm_spi3_cr1_bit': (SPI_CR1, 9),
+    'rxdmaen_spi3_cr2_bit': (SPI_CR2, 0), 'frxth_spi3_cr2_bit': (SPI_CR2, 12),
+    **{f'ds{i}_spi3_cr2_bit': (SPI_CR2, 8+i) for i in range(4)},
+})
+DIRECT = {SPI_CR1, SPI_CR2, 'exti_imr', 'exti_rtsr', 'exti_ftsr', 'gpioa_moder', 'gpioa_afrh'}
+WRITE_ONE = {LIFCR, EXTI_PR}
 OWNED = (REGISTERS.keys() - {LISR,LIFCR}) | ALIASES.keys()
 WRITE_ZERO = {'dir0','dir1','psize0','psize1','msize0','msize1','chsel0','chsel1','chsel2'}
 START, END = {';','begin','then','else','do'}, {';','end','else'}
@@ -71,7 +86,7 @@ def lower(tokens, path, target, project, sfr_unit):
             or keys[start+11:start+12] != [';']):
         fail(start, 'Expected consecutive SPI3 peripheral, memory and byte count assignments')
     buffer_index = start+3
-    protected = set(OWNED) | {LISR,LIFCR,'spi3_dr',RCC,'byte','char','system',sfr_unit.lower()}
+    protected = set(OWNED) | {LISR,LIFCR,'spi3_dr',RCC,'byte','char','system',sfr_unit.lower(),'mikropwmgozf767',PIN_CALL[3]}
     if (module.name in protected or any(key in ('with','class','object','label') for key in keys)
             or any(keys[i] in protected for i in declared_names(module) | enum_declarations(module))):
         fail(start, 'SPI3 DMA requires an unshadowed module scope')
@@ -122,6 +137,9 @@ def lower(tokens, path, target, project, sfr_unit):
     replace(start, start+6, f'{register(M0AR)} := System.PtrUInt(@{buffer}[0])')
 
     for i, key in enumerate(keys):
+        if key == PIN_CALL[0] and keys[i:i+len(PIN_CALL)] == PIN_CALL:
+            replace(i,i+len(PIN_CALL)-1,'MikroPWMGozF767.ConfigureSPI3Pins')
+            continue
         if start-5 <= i <= start+7:
             continue
         selector = keys[i+2:i+3] if keys[i+1:i+2] == ['.'] else []
@@ -142,6 +160,9 @@ def lower(tokens, path, target, project, sfr_unit):
                 fail(i, 'Whole DMA stream control writes require literal zero')
             replace(i,i,register(CR))
             continue
+        if key in DIRECT and not selector:
+            replace(i,i,register(key))
+            continue
         last = i+2 if selector else i
         binding = ALIASES.get(key)
         if selector:
@@ -160,16 +181,16 @@ def lower(tokens, path, target, project, sfr_unit):
                 fail(i, 'DMA bit stores require a direct literal zero or one')
             if selector and selector[0] in WRITE_ZERO and assigned != ['0']:
                 fail(i, 'SPI3 receive requires channel zero and byte peripheral-to-memory transfers')
-            if name == LIFCR:
+            if name in WRITE_ONE:
                 if assigned != ['1']:
-                    fail(i, 'DMA interrupt flags clear only by writing one')
+                    fail(i, 'SPI3 and DMA interrupt flags clear only by writing one')
                 rhs = mask
             elif assigned == ['1']:
                 rhs = f'{value} or {mask}'
             else:
                 rhs = f'{value} and not System.LongWord({mask})'
             replace(i,last+2,f'{value} := {rhs}')
-        elif name == LISR and previous == 'if' and keys[last+1:last+2] == ['then']:
+        elif name in (LISR, EXTI_PR) and previous == 'if' and keys[last+1:last+2] == ['then']:
             replace(i,last,f'(({value} and {mask}) <> 0)')
         elif name == CR and bit == 0 and keys[i-2:i] == ['while','('] and keys[last+1:last+6] == ['=','1',')','do','nop']:
             replace(i,last,f'({value} and 1)')
