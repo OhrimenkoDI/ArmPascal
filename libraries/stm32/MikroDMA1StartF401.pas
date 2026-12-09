@@ -39,32 +39,33 @@ end;
 
 procedure APCStartTimer3DMA1(Buffer1, Buffer2, Buffer3, Buffer4: Pointer; Count: LongWord);
 var Buffers: array[0..3] of LongWord;
-    Index, Stream, Required, Requests: LongWord;
+    Registers: ^TDMA1StreamRegisters;
+    Index, ByteSize, Required, Requests: LongWord;
 begin
   if (Count = 0) or (Count > $FFFF) then Halt(217);
   Buffers[0] := PtrUInt(Buffer1);
   Buffers[1] := PtrUInt(Buffer2);
   Buffers[2] := PtrUInt(Buffer3);
   Buffers[3] := PtrUInt(Buffer4);
+  ByteSize := 2*Count;
   for Index := 0 to 3 do
-    if not APCValidDMA1WordRange(Buffers[Index], 2*Count) then Halt(217);
+    if not APCValidDMA1WordRange(Buffers[Index], ByteSize) then Halt(217);
 
   { Keep the counter stopped and validate every stream before any mutation. }
-  if APCTIM3Registers[TIM3CR1] and $07 <> $04 then Halt(217); { CEN/UDIS clear, URS set. }
-  if APCTIM3Registers[TIM3CR2] and $08 = 0 then Halt(217);    { CCDS set. }
+  { CEN and UDIS clear, URS and CCDS set. }
+  if (APCTIM3Registers[TIM3CR1] and $07 <> $04) or
+     (APCTIM3Registers[TIM3CR2] and $08 = 0) then Halt(217);
   Requests := APCTIM3Registers[TIM3DIER];
   if Requests and CCMask <> CCMask then Halt(217);
   for Index := 0 to 3 do begin
-    Stream := StreamOrder[Index];
+    Registers := @APCDMA1Streams[StreamOrder[Index]];
     Required := StreamConfig;
     if Index = 0 then Required := Required or Stream4HalfTransfer;
-    if APCDMA1Streams[Stream].CR <> Required then Halt(217);
-    if APCDMA1Streams[Stream].FCR and $84 <> 0 then Halt(217); { Direct mode and no FIFO error IRQ. }
-    if APCDMA1Streams[Stream].PAR <> CCR1+4*Index then Halt(217);
-    if APCDMA1Streams[Stream].M0AR <> Buffers[Index] then Halt(217);
+    { FCR must select direct mode with the FIFO error IRQ disabled. }
+    if (Registers^.CR <> Required) or (Registers^.FCR and $84 <> 0) or
+       (Registers^.PAR <> CCR1+4*Index) or (Registers^.M0AR <> Buffers[Index]) then Halt(217);
   end;
-  if DMA1StatusLow and LowErrors <> 0 then Halt(217);
-  if DMA1StatusHigh and HighErrors <> 0 then Halt(217);
+  if (DMA1StatusLow and LowErrors <> 0) or (DMA1StatusHigh and HighErrors <> 0) then Halt(217);
 
   APCTIM3Registers[TIM3DIER] := Requests and not CCMask;
   for Index := 0 to 3 do
