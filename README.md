@@ -7,11 +7,16 @@
 дополнительно выполнялись на физическом F401. Ниже сохранена история этапов;
 старые числа тестов и слова «следующий этап» относятся к моменту их записи.
 
-- Полный GozStend для STM32F401RC собирается в Debug и Release. Release
-  с набором проверенных преобразований занимает 18 545 байтов, на 1 071 байтов
-  (5,5%) меньше mPARM. Прямые обращения к флагам DMA1/DMA2 убрали 36 мест
-  вызова из шести обработчиков. Прошли проверки TIM3/DMA и телеметрии.
-  Настройка и запуск DMA2 убрали 14 мест вызова за три этапа. На стенде проверен предыдущий образ.
+- Полный GozStend для STM32F401RC собирается в Debug и Release. На плате
+  установлен Release **18 329 байтов**, на 1 287 байтов (6,6%) меньше mPARM.
+  COM8 передал новую подпись ARM Pascal и три штатных ответа. Все четыре CCR TIM3
+  оставались нулевыми. [Стенд и приветствие](reports/GOZ_F401_CODEX_GREETING_2026-12-09.md) · [DShot](reports/GOZ_F401_DSHOT_DIRECT_2026-12-09.md)
+- Полный GOZ-Window W7 для NUCLEO-F767ZI собирается из всех 25 модулей.
+  Release **46 321 байт**, Debug 65 089 байтов. Release после записи и
+  обычного сброса подтвердил ARP, ICMP и UDP-эхо на 10.17.3.15.
+  [Стенд и воспроизведение](reports/GOZ_WINDOW_F767_ARM_RELEASE_2026-12-09.md)
+- Предшествующие оптимизации GozStend устранили повторяющиеся вызовы MMIO и
+  сохранили трассы TIM3/DMA и телеметрию в эмуляторе.
   [Прямые записи USART1](reports/GOZ_F401_UART1_DIRECT_2026-12-09.md) · [Прямой bit-band RAM](reports/GOZ_F401_RAM_BIT_DIRECT_2026-12-09.md) · [Прямой bit-band GPIO](reports/GOZ_F401_BIT_BAND_DIRECT_2026-12-09.md) · [Байтовые записи Lo и Hi](reports/GOZ_F401_DIRECT_WORD_BYTES_2026-12-09.md) · [Запуск DMA2](reports/GOZ_F401_DMA2_START_FIELDS_2026-12-09.md) · [Границы буферов DMA2](reports/GOZ_F401_DMA2_BUFFER_WORDS_2026-12-09.md) · [Допустимые биты DMA2](reports/GOZ_F401_DMA2_CONFIG_MASK_2026-12-09.md) · [Настройка DMA2](reports/GOZ_F401_DMA2_CONFIG_DIRECT_2026-12-09.md) · [Границы буферов DMA1](reports/GOZ_F401_DMA1_RANGE_2026-12-09.md) · [Проверки запуска DMA1](reports/GOZ_F401_DMA1_START_GUARDS_2026-12-09.md) · [Поля DMA1](reports/GOZ_F401_DMA1_CONFIG_FIELDS_2026-12-09.md) · [Остановка DMA1](reports/GOZ_F401_DMA1_STOP_POLL_2026-12-09.md) · [Настройка TIM3/DMA1](reports/GOZ_F401_DMA1_PACKED_WORDS_2026-12-09.md) · [Отправка USART1](reports/GOZ_F401_DIRECT_DMA2_ENABLE_2026-12-09.md) · [Замеры DMA2](reports/GOZ_F401_DIRECT_DMA2_FLAGS_2026-12-09.md) · [Замеры DMA1](reports/GOZ_F401_DIRECT_DMA1_FLAGS_2026-12-09.md)
 - Полный ServoEEPROM для STM32F401CC собирается с собственным USB OTG FS.
   Release занимает 24 569 байтов. На плате Windows зарегистрировала COM20,

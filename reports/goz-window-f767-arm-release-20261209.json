@@ -148,5 +148,42 @@
   },
   "mparmFlashBytes": 38896,
   "pythonTests": 533,
-  "hardwareLogs": "build/bench-two-boards/f767-w7-release-46321"
+  "hardwareLogs": "build/bench-two-boards/f767-w7-release-46321",
+  "applicationUdp": {
+    "source": "10.17.3.10",
+    "target": [
+      "10.17.3.15",
+      4010
+    ],
+    "requests": [
+      {
+        "id": "41524d01",
+        "peer": [
+          "10.17.3.15",
+          4010
+        ],
+        "responseBytes": 10,
+        "matched": true
+      },
+      {
+        "id": "41524d02",
+        "peer": [
+          "10.17.3.15",
+          4010
+        ],
+        "responseBytes": 10,
+        "matched": true
+      },
+      {
+        "id": "41524d03",
+        "peer": [
+          "10.17.3.15",
+          4010
+        ],
+        "responseBytes": 10,
+        "matched": true
+      }
+    ],
+    "status": "passed"
+  }
 }
