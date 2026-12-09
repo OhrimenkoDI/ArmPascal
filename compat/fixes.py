@@ -11,6 +11,7 @@ from .frontend import tokenize
 from .goz_hx711_sign import FIX as HX711_SIGN_FIX, apply as apply_hx711_sign, plan as plan_hx711_sign
 from .goz_shuttle_loadpg import FIX as SHUTTLE_LOADPG_FIX, G2T_FIX as G2T_LOADPG_FIX, plan as plan_loadpg
 from .goz_shuttle_primitive_with import FIX as SHUTTLE_WITH_FIX, plan as plan_shuttle_with
+from .goz_g2t_primitive_with import FIX as G2T_WITH_FIX, plan as plan_g2t_with
 from .goz_window_commands import FIX as WINDOW_COMMAND_FIX, plan as plan_window_commands
 from .goz_window_envelopes import FIX as WINDOW_ENVELOPE_CRC_FIX, plan as plan_window_envelope_crc
 from .goz_window_ether_casts import CHECKSUM_FIX as WINDOW_INTERNET_CHECKSUM_FIX
@@ -63,7 +64,7 @@ FIX_NAMES = ('crc32-bounds','crc16-word-count','goz-systick-reload','goz-adxl-ha
              'goz-window-ether-mmio','goz-shuttle-ether-mmio','goz-window-ether-constants','goz-window-ether-casts','goz-window-device-sfr','goz-window-modbus-counts',WINDOW_COMPACT_IO_FIX,'goz-window-hal-set','goz-window-dwt','goz-window-scb-cache-sfr',
              'goz-window-gpio-mmio','goz-window-hal-scalar-constants','goz-window-hal-rcc','goz-window-hal-word-pointers','goz-window-hal-dac-scb','goz-window-moveex','goz-window-delay-cycle','goz-window-sqrt-f4',
              'goz-window-compile-with','goz-window-strtofloat','goz-window-vector-real','goz-window-uart5-rx',
-             'goz-window-atan2','goz-window-position-char', SHUTTLE_LOADPG_FIX, G2T_LOADPG_FIX, SHUTTLE_WITH_FIX, WINDOW_USART_DIV_FIX, WINDOW_STARTUP_FP_FIX, WINDOW_COMMAND_FIX, WINDOW_TCP_CONTROL_FIX, WINDOW_ENVELOPE_CRC_FIX, 'goz-window-input-crc-inline', WINDOW_INTERNET_CHECKSUM_FIX, 'servo-flash-addresses')
+             'goz-window-atan2','goz-window-position-char', SHUTTLE_LOADPG_FIX, G2T_LOADPG_FIX, SHUTTLE_WITH_FIX, G2T_WITH_FIX, WINDOW_USART_DIV_FIX, WINDOW_STARTUP_FP_FIX, WINDOW_COMMAND_FIX, WINDOW_TCP_CONTROL_FIX, WINDOW_ENVELOPE_CRC_FIX, 'goz-window-input-crc-inline', WINDOW_INTERNET_CHECKSUM_FIX, 'servo-flash-addresses')
 
 
 def fixed_width_edit(source, start, end, lines=()):
@@ -639,6 +640,8 @@ def plan_fixes(inputs, source_texts, requested):
     edits, applied = {}, []
     if SHUTTLE_WITH_FIX in requested:
         applied.append(plan_shuttle_with(inputs,source_texts))
+    if G2T_WITH_FIX in requested:
+        applied.append(plan_g2t_with(inputs,source_texts))
     for fix in (SHUTTLE_LOADPG_FIX, G2T_LOADPG_FIX):
         if fix in requested:
             plan_loadpg(inputs, source_texts, edits, applied, fix=fix)
