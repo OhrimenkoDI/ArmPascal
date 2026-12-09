@@ -194,7 +194,15 @@ def lower_var_string_literals(module, project, strings):
         spans = argument_spans(keys,i+1)
         if len(spans) in (1,3) and any(end==start+1 and tokens[start].kind=='literal' for start,end in spans[:2]):
             candidates.append((i,spans))
-    if not candidates or any(key in ('with','class','object','label','overload') for key in keys):
+    if not candidates or any(key in ('class','object','label','overload') for key in keys):
+        return [],set()
+    from .sbit_bindings import named_with_scopes, public_names
+    with_scopes = named_with_scopes(module)
+    if with_scopes is None:
+        return [],set()
+    candidates = [(i,spans) for i,spans in candidates
+                  if not any(first<=i<=last for first,last in with_scopes)]
+    if not candidates:
         return [],set()
     try:
         scopes = ScalarScopes(module,{'byte':'byte','word':'word','integer':'integer'},unsupported)
@@ -202,7 +210,6 @@ def lower_var_string_literals(module, project, strings):
         return [],set()
 
     from .frontend import CompatibilityError
-    from .sbit_bindings import public_names
 
     units = {}
     for owner in getattr(project,'modules',()):
