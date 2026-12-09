@@ -60,7 +60,7 @@ FIX_NAMES = ('crc32-bounds','crc16-word-count','goz-systick-reload','goz-adxl-ha
              'goz-share-greeting','goz-codex-greeting','goz-clear-tim3-buffers','goz-direct-command-bytes',
              'goz-share-timer-mode-setup','goz-share-pwm-scales','goz-compact-dshot','goz-window-ether-addresses',
              'ether-address-copies','goz-window-move','goz-window-hal-byte-access','goz-window-fillchar',
-             'goz-window-ether-mmio','goz-window-ether-constants','goz-window-ether-casts','goz-window-device-sfr','goz-window-modbus-counts',WINDOW_COMPACT_IO_FIX,'goz-window-hal-set','goz-window-dwt','goz-window-scb-cache-sfr',
+             'goz-window-ether-mmio','goz-shuttle-ether-mmio','goz-window-ether-constants','goz-window-ether-casts','goz-window-device-sfr','goz-window-modbus-counts',WINDOW_COMPACT_IO_FIX,'goz-window-hal-set','goz-window-dwt','goz-window-scb-cache-sfr',
              'goz-window-gpio-mmio','goz-window-hal-scalar-constants','goz-window-hal-rcc','goz-window-hal-word-pointers','goz-window-hal-dac-scb','goz-window-moveex','goz-window-delay-cycle','goz-window-sqrt-f4',
              'goz-window-compile-with','goz-window-strtofloat','goz-window-vector-real','goz-window-uart5-rx',
              'goz-window-atan2','goz-window-position-char', SHUTTLE_LOADPG_FIX, SHUTTLE_WITH_FIX, WINDOW_USART_DIV_FIX, WINDOW_STARTUP_FP_FIX, WINDOW_COMMAND_FIX, WINDOW_TCP_CONTROL_FIX, WINDOW_ENVELOPE_CRC_FIX, 'goz-window-input-crc-inline', WINDOW_INTERNET_CHECKSUM_FIX, 'servo-flash-addresses')
@@ -674,9 +674,10 @@ def plan_fixes(inputs, source_texts, requested):
         plan_window_startup_fp(inputs, source_texts, edits, applied)
     if WINDOW_USART_DIV_FIX in requested:
         plan_window_usart_division(inputs, source_texts, edits, applied)
-    from .eth_mmio_f767 import FIX as eth_mmio_fix, plan as plan_eth_mmio
-    if eth_mmio_fix in requested:
-        applied.append(plan_eth_mmio(inputs, source_texts))
+    from .eth_mmio_f767 import FIX_MODULES as ethernet_profiles, plan as plan_eth_mmio
+    for eth_mmio_fix in ethernet_profiles:
+        if eth_mmio_fix in requested:
+            applied.append(plan_eth_mmio(inputs, source_texts, fix=eth_mmio_fix))
     from .gpio_mmio_f767 import FIX as gpio_mmio_fix, plan as plan_gpio_mmio
     if gpio_mmio_fix in requested:
         applied.append(plan_gpio_mmio(inputs, source_texts))

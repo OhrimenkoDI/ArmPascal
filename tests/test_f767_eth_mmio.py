@@ -2,7 +2,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from compat.eth_mmio_f767 import FIX, TARGET, verify_project
+from compat.eth_mmio_f767 import FIX, SHUTTLE_FIX, TARGET, verify_project
 from compat.fixes import prepare_fixed_sources
 from compat.frontend import CompatibilityError, translate
 from compat.project import read_source
@@ -28,6 +28,24 @@ class EthernetMMIOTests(unittest.TestCase):
         self.assertEqual(roles,{str(SOURCES[0]):'registers',str(SOURCES[1]):'driver'})
         self.assertEqual([len(text) for text in fixed],[len(text) for text in self.texts])
         self.assertEqual(fixed[0],self.texts[0])
+
+    def test_shuttle_driver_has_its_own_exact_profile(self):
+        ethernet = ROOT/'legacy-snapshots/autonomy-20261206/GOZ-Shuttle/Ethernet'
+        paths = [ethernet/path.name for path in SOURCES]
+        if not all(path.is_file() for path in paths):
+            self.skipTest('GOZ-Shuttle snapshot is not installed')
+        texts = [read_source(path)[0] for path in paths]
+        fixed, remaining, applied = prepare_fixed_sources(paths,texts,(SHUTTLE_FIX,'ether-address-copies'))
+        self.assertFalse(remaining)
+        self.assertEqual(verify_project(paths,fixed,applied,TARGET),
+                         {str(paths[0]):'registers',str(paths[1]):'driver'})
+        self.assertEqual(paths[0].read_bytes(),SOURCES[0].read_bytes())
+        self.assertEqual(paths[2].read_bytes(),SOURCES[2].read_bytes())
+        with self.assertRaisesRegex(ValueError,'FIX001.*goz-shuttle-ether-mmio'):
+            prepare_fixed_sources([paths[0],SOURCES[1],paths[2]],
+                                  [texts[0],self.texts[1],texts[2]],(SHUTTLE_FIX,))
+        with self.assertRaisesRegex(ValueError,'FIX001.*goz-window-ether-mmio'):
+            prepare_fixed_sources(paths,texts,(FIX,))
 
     def test_wrong_digest_missing_or_duplicate_source_is_rejected(self):
         with tempfile.TemporaryDirectory() as temp:

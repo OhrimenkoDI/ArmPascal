@@ -1,13 +1,17 @@
 """Verify the address binding and actual Ethernet MMIO lowering on ARM."""
+import argparse
 import hashlib
 import json
 from pathlib import Path
 from unittest.mock import patch
 
 import apc
-from compat.eth_mmio_f767 import BASE, FIX, TARGET
+from compat.eth_mmio_f767 import BASE, FIX, SHUTTLE_FIX, TARGET
 from compat.frontend import translate
 from run_f767_eth_mmio_strategy import BODY, ROOT, expected, observe, register_block
+from run_f767_goz_uart import build_machine, load, store
+from run_goz_shuttle_timer_predicates import native
+from unicorn.arm_const import UC_ARM_REG_PC
 
 
 WORK = ROOT/'build/f767-eth-mmio'
@@ -86,11 +90,28 @@ def fixture_translate(source, path, **kwargs):
     return generated,mapping
 
 
+def native_shuttle_binding():
+    start, stop, handle = 0x0801807A, 0x08018080, 0x20000034
+    image = native({'instance':(start,stop,(0x0801813C,0x08018140))})
+    cpu=build_machine(image)
+    store(cpu,handle,0xdeadbeef)
+    store(cpu,handle+4,0x76543210)
+    cpu.emu_start(start|1,stop,count=20)
+    assert cpu.reg_read(UC_ARM_REG_PC)==stop
+    assert (load(cpu,handle),load(cpu,handle+4))==(BASE,0x76543210)
+    return {'handle':handle,'instance':BASE,'adjacent':0x76543210}
+
+
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--shuttle',action='store_true')
+    args=parser.parse_args()
+    work = WORK.with_name(WORK.name+'-shuttle') if args.shuttle else WORK
+    fix = SHUTTLE_FIX if args.shuttle else FIX
     block, offsets, _ = register_block()
     paths = {}
     for stem,value in sources(block).items():
-        path = WORK/'inputs'/f'{stem}.mpas'
+        path = work/'inputs'/f'{stem}.mpas'
         path.parent.mkdir(parents=True,exist_ok=True)
         path.write_bytes(value.replace('\r\n','\n').replace('\n','\r\n').encode('ascii'))
         paths[stem] = path
@@ -100,11 +121,13 @@ def main():
     pinned_fixture = {name.lower():str(path) for name,path in paths.items()}
     report = {'target':TARGET,'hardwareTested':False,'fixture':'verbatim TETH_TypeDef with focused callers',
               'profiles':{}}
+    if args.shuttle:
+        report['nativeBinding']=native_shuttle_binding()
     for profile in ('debug','release'):
-        out = WORK/profile
+        out = work/profile
         with (patch('compat.eth_mmio_f767.pin_sources',return_value=pinned_fixture),
               patch('apc.translate',side_effect=fixture_translate)):
-            build = apc.build(main,list(paths.values()),out,profile,target=TARGET,fixes=(FIX,))
+            build = apc.build(main,list(paths.values()),out,profile,target=TARGET,fixes=(fix,))
         name = main.stem
         image = (out/(name+'.bin')).read_bytes()
         symbols = []
@@ -134,7 +157,8 @@ def main():
         hash_asm = hashlib.sha256((out/(name+'.disasm.txt')).read_bytes()).hexdigest()
         report['profiles'][profile] = {'binSha256':build['sha256'],'disassemblySha256':hash_asm,
                                        'binding':binding,'operations':observations}
-    (ROOT/'reports/f767-eth-mmio-import-tests.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
+    report_name = 'f767-shuttle-eth-mmio-import-tests.json' if args.shuttle else 'f767-eth-mmio-import-tests.json'
+    (ROOT/'reports'/report_name).write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
     print('Ethernet record binding and 13 exact MMIO operations in both units passed per profile')
 
 

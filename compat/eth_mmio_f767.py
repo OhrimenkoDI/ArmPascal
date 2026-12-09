@@ -1,8 +1,9 @@
-"""Version-pinned address binding for the GOZ-Window Ethernet register record."""
+"""Version-pinned address binding for F767 Ethernet register records."""
 import hashlib
 
 
 FIX = 'goz-window-ether-mmio'
+SHUTTLE_FIX = 'goz-shuttle-ether-mmio'
 TARGET = 'STM32F767ZI'
 BASE = 0x40028000
 SIZE = 0x1058
@@ -14,6 +15,9 @@ MODULES = {
     'drv_ethernet': 'b970e9371e4f1deddb83876e46bde060b4b0d2a5f7d24b90792e5426cd456047',
     'hal_stm32f7xx': '73e9c2a117cfaf74a231ecead46694e882e5f136546b45c03eea8a463d013588',
 }
+SHUTTLE_MODULES = {**MODULES,
+                   'drv_ethernet':'131af4982b50cb1d75fe7467e4b59c97e312eb0cf4a84e423068102c3b7584bb'}
+FIX_MODULES = {FIX:MODULES, SHUTTLE_FIX:SHUTTLE_MODULES}
 
 
 def fail(message):
@@ -37,10 +41,15 @@ def pin_sources(inputs, source_texts, modules=MODULES, diagnostic=fail):
     return matched
 
 
-def plan(inputs, source_texts):
-    modules = pin_sources(inputs, source_texts)
-    return {'id':FIX,'version':1,'source':modules['hal_ethernet'],'sha256':MODULES['hal_ethernet'],
-            'requirements':{modules[name]:digest for name,digest in MODULES.items() if name != 'hal_ethernet'},
+def plan(inputs, source_texts, *, fix=FIX):
+    expected = FIX_MODULES[fix]
+
+    def diagnostic(message):
+        raise ValueError(f'FIX001: {fix} {message}')
+
+    modules = pin_sources(inputs, source_texts, expected, diagnostic)
+    return {'id':fix,'version':1,'source':modules['hal_ethernet'],'sha256':expected['hal_ethernet'],
+            'requirements':{modules[name]:digest for name,digest in expected.items() if name != 'hal_ethernet'},
             'behavior':'Preserve the Ethernet record address and disable CSE in the two Ethernet modules'}
 
 
@@ -61,15 +70,19 @@ def register_declaration(keys):
 
 
 def verify_project(inputs, source_texts, applied, target):
-    selected = next((row for row in applied if row['id'] == FIX),None)
-    if selected is None:
+    choices = [row for row in applied if row['id'] in FIX_MODULES]
+    if not choices:
         return {}
-    if target != TARGET:
+    if target!=TARGET:
         fail(f'requires {TARGET}')
+    if len(choices)!=1:
+        fail('requires a single matching Ethernet source profile')
+    selected, = choices
+    expected = FIX_MODULES[selected['id']]
 
     from .frontend import tokenize
     roles = {selected['source']:'registers'}
-    roles.update({path:'driver' if digest == MODULES['drv_ethernet'] else 'device'
+    roles.update({path:'driver' if digest == expected['drv_ethernet'] else 'device'
                   for path,digest in selected['requirements'].items()})
     for path,text in zip(inputs,source_texts):
         role = roles.get(str(path))
