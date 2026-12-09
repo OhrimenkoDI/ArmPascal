@@ -1,0 +1,117 @@
+{
+  "deadlineUtc": "2026-12-09T04:00:00Z",
+  "deadlineLocal": "2026-12-09T06:00:00+02:00",
+  "lastVerifiedCodeCommit": "e604c959417fe3c04e0e3d095b426b161d64704e",
+  "generalTestsPassed": 510,
+  "GozStend": {
+    "profiles": {
+      "release": {
+        "bytes": 18545,
+        "sha256": "f99b0a978ce8bc8d170fcf51254f806e08819eed0b860529f02c2b4d99099bae",
+        "ramStatic": 6328,
+        "functions": 163,
+        "callSites": {
+          "direct": 523,
+          "indirect": 3
+        },
+        "statisticsPath": "build/f767-window-hal-decimal/goz-f401/release/build-statistics.md"
+      },
+      "debug": {
+        "bytes": 27177,
+        "sha256": "ba2a0eaed87af6d15e69c381248b36e1bc6bffded9627208f3e7112faf7d3a57",
+        "ramStatic": 6328,
+        "functions": 163,
+        "callSites": {
+          "direct": 524,
+          "indirect": 3
+        },
+        "statisticsPath": "build/f767-window-hal-decimal/goz-f401/debug/build-statistics.md"
+      }
+    },
+    "nativeReleaseBytes": 19616,
+    "releaseSavingsBytes": 1071,
+    "currentBoardTest": "pending COM8 and telemetry, PWM, ADXL345"
+  },
+  "ServoEEPROM": {
+    "flashBytes": 24569,
+    "binSha256": "e6f582f7ccf02e83ab9f7925e89c0201c2e0b6be3ed6e67413ac3fcbe9f3e6e0",
+    "probeSerial": "37FF71064E573436A69C1B43",
+    "port": "COM20",
+    "boardTest": "USB CLI and EEPROM confirmed"
+  },
+  "GOZ-Window": {
+    "translatedModules": 25,
+    "fullRelease": {
+      "status": "stopped in FPC",
+      "diagnostics": [
+        "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3239,30) Error: Incompatible types: got \"LongWord\" expected \"PLongWord\"",
+        "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3241,30) Error: Incompatible types: got \"LongWord\" expected \"PLongWord\"",
+        "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3346,21) Error: Incompatible types: got \"LongWord\" expected \"PLongWord\"",
+        "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3358,10) Error: Incompatible types: got \"LongWord\" expected \"PLongWord\"",
+        "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3370,21) Error: Incompatible types: got \"LongWord\" expected \"PLongWord\"",
+        "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3382,21) Error: Incompatible types: got \"LongWord\" expected \"PLongWord\"",
+        "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3394,20) Error: Incompatible types: got \"LongWord\" expected \"PLongWord\"",
+        "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3403,11) Error: Incompatible types: got \"LongWord\" expected \"PLongWord\"",
+        "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3415,12) Error: Incompatible types: got \"LongWord\" expected \"PLongWord\"",
+        "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3432,23) Error: Incompatible types: got \"LongWord\" expected \"PLongWord\"",
+        "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3433,23) Error: Incompatible types: got \"LongWord\" expected \"PLongWord\"",
+        "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3434,23) Error: Incompatible types: got \"LongWord\" expected \"PLongWord\"",
+        "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3435,23) Error: Incompatible types: got \"LongWord\" expected \"PLongWord\"",
+        "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3486,23) Error: Incompatible types: got \"LongWord\" expected \"PLongWord\"",
+        "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3487,23) Error: Incompatible types: got \"LongWord\" expected \"PLongWord\"",
+        "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3488,23) Error: Incompatible types: got \"LongWord\" expected \"PLongWord\"",
+        "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3489,23) Error: Incompatible types: got \"LongWord\" expected \"PLongWord\"",
+        "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3537,23) Error: Incompatible types: got \"LongWord\" expected \"PLongWord\"",
+        "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3538,23) Error: Incompatible types: got \"LongWord\" expected \"PLongWord\"",
+        "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3539,23) Error: Incompatible types: got \"LongWord\" expected \"PLongWord\"",
+        "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3540,23) Error: Incompatible types: got \"LongWord\" expected \"PLongWord\"",
+        "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3588,23) Error: Incompatible types: got \"LongWord\" expected \"PLongWord\"",
+        "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3589,23) Error: Incompatible types: got \"LongWord\" expected \"PLongWord\"",
+        "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3590,23) Error: Incompatible types: got \"LongWord\" expected \"PLongWord\"",
+        "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3591,23) Error: Incompatible types: got \"LongWord\" expected \"PLongWord\"",
+        "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3627,22) Error: Incompatible types: got \"LongWord\" expected \"PLongWord\"",
+        "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3642,22) Error: Incompatible types: got \"LongWord\" expected \"PLongWord\"",
+        "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3656,22) Error: Incompatible types: got \"LongWord\" expected \"PLongWord\"",
+        "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3670,22) Error: Incompatible types: got \"LongWord\" expected \"PLongWord\"",
+        "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3688,11) Error: Incompatible types: got \"LongWord\" expected \"PLongWord\"",
+        "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3706,21) Error: Incompatible types: got \"LongWord\" expected \"PLongWord\"",
+        "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3710,21) Error: Incompatible types: got \"LongWord\" expected \"PLongWord\"",
+        "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3714,20) Error: Incompatible types: got \"LongWord\" expected \"PLongWord\"",
+        "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3720,21) Error: Incompatible types: got \"LongWord\" expected \"PLongWord\"",
+        "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3729,20) Error: Incompatible types: got \"LongWord\" expected \"PLongWord\"",
+        "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3749,11) Error: Incompatible types: got \"LongWord\" expected \"PLongWord\"",
+        "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3768,27) Error: Incompatible types: got \"LongWord\" expected \"PLongWord\"",
+        "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3784,28) Error: Incompatible types: got \"LongWord\" expected \"PLongWord\"",
+        "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3789,28) Error: Incompatible types: got \"LongWord\" expected \"PLongWord\"",
+        "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3794,28) Error: Incompatible types: got \"LongWord\" expected \"PLongWord\"",
+        "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3806,29) Error: Incompatible types: got \"LongWord\" expected \"PLongWord\"",
+        "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3816,13) Error: Incompatible types: got \"LongWord\" expected \"PLongWord\"",
+        "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3830,10) Error: Incompatible types: got \"LongWord\" expected \"PLongWord\"",
+        "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3865,23) Error: Incompatible types: got \"LongWord\" expected \"PLongWord\"",
+        "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3871,23) Error: Incompatible types: got \"LongWord\" expected \"PLongWord\"",
+        "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3879,23) Error: Incompatible types: got \"LongWord\" expected \"PLongWord\"",
+        "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3889,22) Error: Incompatible types: got \"LongWord\" expected \"PLongWord\"",
+        "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3892,30) Error: Incompatible types: got \"Double\" expected \"LongWord\"",
+        "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3893,30) Error: Incompatible types: got \"Double\" expected \"LongWord\"",
+        "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3895,28) Error: Operator is not overloaded: \"Double\" shl \"ShortInt\"",
+        "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3895,28) Fatal: There were 50 errors compiling module, stopping",
+        "Fatal: Compilation aborted"
+      ]
+    },
+    "boardTest": "stock image check only"
+  },
+  "GOZ-Shuttle": {
+    "frontEndBlocker": "uMainCycle.mpas:1509:13 MP016 WITH arPr[0]",
+    "audit": "F767_GOZ_SHUTTLE_ARPR_AUDIT_2026-12-09.md"
+  },
+  "lastObservedSerialPorts": [
+    "COM20",
+    "COM39"
+  ],
+  "buildReference": "build/f767-window-hal-decimal/build-goz-window-f767.py",
+  "closedAtUtc": "2026-12-09T04:00:25Z",
+  "automation": {
+    "id": "arm-pascal",
+    "status": "deleted"
+  }
+}
