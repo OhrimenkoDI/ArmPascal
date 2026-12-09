@@ -515,6 +515,21 @@ def prepare_records(tokens,path,aliases,external_records=(),char_aliases=(),*,co
                 j+=3
                 string_descriptor=('string',capacity)
                 break
+            if descriptor[0]=='other':
+                shape=descriptor[1]
+                if (len(shape)!=8 or shape[:2]!=('array','[') or shape[3]!='..'
+                        or shape[5:7]!=(']','of') or records.get(shape[7]) is None
+                        or not all(bound.isascii() and bound.isdecimal() for bound in (shape[2],shape[4]))
+                        or j+3>=len(keys) or keys[j+1]!='[' or keys[j+3]!=']'
+                        or tokens[j+2].kind not in ('number','hex')):
+                    break
+                index=CapacityConstants(tokens).expression(j+2,j+3)
+                if not int(shape[2])<=index<=int(shape[4]):
+                    break
+                path_names[-1]+=f'[{tokens[j+2].text}]'
+                j+=3
+                kind=shape[7]
+                continue
             if descriptor[0]!='named' or descriptor[1] not in records: break
             kind=descriptor[1]
         if string_descriptor is None:

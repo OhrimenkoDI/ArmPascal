@@ -16,11 +16,11 @@ LocLog исключён из ночных проверок. Последнее �
 и восемь условий LongInt. Девять именованных битов Word проверены по
 двум состояниям в Debug и Release. Проверено условие двух DWord и маски
 с сохранением порядка обращений к RAM. Четыре именованных бита вложенных
-DWord прошли Debug и Release. Полный `uMainCycle` принят. Следующая точка
-базовой сборки — `Timer/uTimers.mpas:49:3`, проверка библиотек таймеров.
-[Проверка Word](../reports/F767_AERO15T_NAMED_WORD_BIT_2026-12-09.md) ·
-[Проверка маски](../reports/F767_AERO15T_MASKED_DWORD_PAIR_2026-12-09.md) ·
-[Чтение DWord](../reports/F767_AERO15T_NESTED_DWORD_READ_2026-12-09.md).
+DWord прошли Debug и Release. С существующими библиотеками полная
+проверка проходит `uTimers`, `uTiming` и `uMainVar`. Следующая точка —
+`UART/uUART5DMA.mpas:189:20`, получение адреса буфера Char для DMA.
+[Чтение DWord](../reports/F767_AERO15T_NESTED_DWORD_READ_2026-12-09.md) ·
+[Поля Char и воспроизведение](../reports/F767_AERO15T_NESTED_CHAR_ARRAY_2026-12-09.md).
 [Проверка вложенного DWord](../reports/F767_AERO15T_NESTED_DWORD_BIT_2026-12-09.md) ·
 [Проверка Real](../reports/F767_AERO15T_REAL_RANGE_2026-12-09.md) ·
 [Проверка LongInt](../reports/F767_AERO15T_SIGNED_RANGE_2026-12-09.md).

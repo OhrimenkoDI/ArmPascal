@@ -35,6 +35,18 @@ class RecordStringTests(unittest.TestCase):
         generated=translate(sources[0],project_string_types=aliases,project_records=records)[0]
         self.assertIn('head:Text',generated)
 
+    def test_literal_index_into_record_array_resolves_nested_char_field(self):
+        declarations = ('program P; type THeader=array[1..7] of Char;'
+                        ' TPacket=record Head:THeader; end;'
+                        ' TBank=record Items:array[1..4] of TPacket; end;'
+                        ' var Bank:TBank; Index:Word;')
+        source = declarations + "begin Bank.Items[4].Head:='AB'; end."
+        code,_ = translate(source)
+        self.assertIn("MikroStringAssignLiteral(Bank.Items[4].Head,'AB')",code)
+        for index in ('0','5','Index'):
+            with self.subTest(index=index),self.assertRaisesRegex(CompatibilityError,'MP016'):
+                translate(source.replace('[4]',f'[{index}]'))
+
     def test_unresolved_access_and_ambiguous_types_fail(self):
         prefix='program P; type T=record head:string[8]; end; '
         for suffix in [

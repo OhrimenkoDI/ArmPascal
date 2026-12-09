@@ -1,5 +1,6 @@
 """Report the first compiler stop for the full pinned Aero15t source list."""
 
+import argparse
 import json
 from pathlib import Path
 from unittest.mock import patch
@@ -22,13 +23,15 @@ WORK = ROOT/'build/aero15t-frontend-current'
 PROJECT = SNAPSHOT/'Aero15t.mppar'
 UNITS = (SNAPSHOT/'Model/uModelData.mpas', SNAPSHOT/'Libs/uGeometry.mpas')
 FIXES = ('ether-address-copies',)
+PERIPHERALS = ('timer-registers-f767','systick-f767','gpio-f767','nvic-f767','pwm-goz-f767',
+               'uart-f767','bit-ops-f767','i2c2-f767','can1-f767','eeprom-registers-f767')
 
 
 class FinishedFrontend(Exception):
     """Stop before invoking the RTL builder or ARM compiler."""
 
 
-def diagnostic(profile):
+def diagnostic(profile, *, peripherals=False):
     translated = []
     original = apc.translate
 
@@ -39,7 +42,9 @@ def diagnostic(profile):
 
     with patch.object(rtl,'ensure_compact_rtl',side_effect=FinishedFrontend), patch.object(apc,'translate',record):
         try:
-            apc.build(PROJECT,UNITS,WORK/profile,profile,include_dirs=(INCLUDES,),fixes=FIXES)
+            apc.build(PROJECT,UNITS,WORK/profile,profile,include_dirs=(INCLUDES,),fixes=FIXES,
+                      libraries=PERIPHERALS if peripherals else (),
+                      dtcm_layout='aero15t' if peripherals else None)
         except CompatibilityError as error:
             return {'translated':translated,'status':'stopped',
                     'source':Path(error.path).relative_to(SNAPSHOT).as_posix(),
@@ -83,6 +88,10 @@ def storage_checkpoint(units, flags_files, include_dirs, target):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--peripherals',action='store_true',
+                        help='Use the verified DTCM layout and existing F767 peripheral libraries')
+    args = parser.parse_args()
     manifests = verify_snapshot(SNAPSHOT), verify_snapshot(INCLUDES)
     listed, flags_files, include_dirs, metadata = build_inputs(PROJECT,(),(INCLUDES,))
     assert len(listed)==31 and metadata['device']=='STM32F767ZI'
@@ -90,12 +99,12 @@ def main():
               'additionalSources':{path.relative_to(SNAPSHOT).as_posix():sha(path) for path in UNITS},
               'flagsFiles':{path.relative_to(SNAPSHOT).as_posix():sha(path) for path in flags_files},
               'snapshotFiles':len(manifests[0]['files']),'includeFiles':len(manifests[1]['files']),
-              'sourceFixes':list(FIXES),
+              'sourceFixes':list(FIXES),'runtimeLibraries':list(PERIPHERALS) if args.peripherals else [],
               'storage':storage_checkpoint([*listed,*UNITS], flags_files, include_dirs, metadata['device']),
-              'profiles':{profile:diagnostic(profile) for profile in ('release','debug')}}
+              'profiles':{profile:diagnostic(profile,peripherals=args.peripherals) for profile in ('release','debug')}}
     assert manifests==(verify_snapshot(SNAPSHOT),verify_snapshot(INCLUDES))
     WORK.mkdir(parents=True,exist_ok=True)
-    (WORK/'checkpoint.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8')
+    (WORK/('peripheral-checkpoint.json' if args.peripherals else 'checkpoint.json')).write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8')
     print(json.dumps(result,indent=2))
 
 
