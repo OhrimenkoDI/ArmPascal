@@ -54,11 +54,70 @@ def direct_word_destinations(tokens, path, assignments, target, project):
     return verified
 
 
+def dtcm_real_destinations(tokens, path, fields, target, project):
+    from .absolute_ram import TARGET
+    if target!=TARGET or not fields or project is None:
+        return {}
+
+    from .callback_project import Module
+    from .const_pointers import enum_declarations
+    from .record_members import public_plain_record
+    from .sbit_bindings import public_names
+    from .scoped_aliases import declared_names
+    from .with_scopes import structured_with_end
+
+    module = Module(tokens,path)
+    keys = module.keys
+    reserved = {'real','system'}
+    declared = {keys[i] for i in declared_names(module) | enum_declarations(module)}
+    if declared & reserved or {'class','object','label'}.intersection(keys):
+        return {}
+    with_spans = [(i,structured_with_end(tokens,keys,i)) for i,key in enumerate(keys) if key=='with']
+    if any(end is None for _,end in with_spans):
+        return {}
+    owners = {}
+    for name,i in module.imports:
+        matches = [owner for owner in project.modules if owner.is_unit and owner.name==name]
+        if len(matches)!=1:
+            return {}
+        owner, = matches
+        names = public_names(owner)
+        if names & reserved:
+            return {}
+        available = module.boundary if module.is_unit and not module.public(i) else 0
+        owners[name] = owner,names,min(available,owners.get(name,(None,None,available))[2])
+
+    verified, layouts = {}, {}
+    for start in fields:
+        name, field = keys[start+2], keys[start+4]
+        if name in declared or any(first<=start<=end for first,end in with_spans):
+            continue
+        visible = [owner for owner,names,available in owners.values() if available<=start and name in names]
+        if len(visible)!=1:
+            continue
+        owner, = visible
+        if owner.name in declared or module.name==owner.name:
+            continue
+        if any(other is not owner and owner.name in names for other,names,available in owners.values()
+               if available<=start):
+            continue
+        identity = owner.name,name
+        if identity not in layouts:
+            layouts[identity] = public_plain_record(owner,name,'real',project,fixed_dtcm=True)
+        layout = layouts[identity]
+        if layout is None:
+            continue
+        index, record = layout
+        if record['fields'].get(field)==('named','real') and 'case' not in owner.keys[record['start']:record['end']]:
+            verified[start] = f'{owner.tokens[1].text}.{owner.tokens[index].text}.{tokens[start+4].text}'
+    return verified
+
+
 def lower_byte_destinations(tokens, path, *, target=None, project=None):
     from .frontend import CompatibilityError
 
     keys = [token.text.lower() for token in tokens]
-    assignments, word_fields = [], {}
+    assignments, fields = [], {}
     for i, key in enumerate(keys):
         if key not in INDEX or keys[i+1:i+2] != ['(']:
             continue
@@ -73,10 +132,11 @@ def lower_byte_destinations(tokens, path, *, target=None, project=None):
         if keys[close+1:close+2] != [':=']:
             continue
         assignments.append((i,close))
-        if (key in ('lo', 'hi') and close == i+5 and keys[i+3] == '.'
-                and tokens[i+2].kind == tokens[i+4].kind == 'id'):
-            word_fields[i] = tokens[i+4].start
+        if (close == i+5 and keys[i+3] == '.' and tokens[i+2].kind == tokens[i+4].kind == 'id'):
+            fields[i] = tokens[i+4].start
 
+    word_fields = {i:offset for i,offset in fields.items() if keys[i] in ('lo','hi')}
+    real_fields = dtcm_real_destinations(tokens,path,fields,target,project)
     verified_fields = set()
     if word_fields:
         from .record_members import allowed_members
@@ -85,12 +145,12 @@ def lower_byte_destinations(tokens, path, *, target=None, project=None):
     edits, destinations = [], set()
     for i,close in assignments:
         direct = close == i+3 and tokens[i+2].kind == 'id'
-        if ((not direct and word_fields.get(i) not in verified_fields) or
+        if ((not direct and i not in real_fields and word_fields.get(i) not in verified_fields) or
                 (i and keys[i-1] in ('.', '@', '^'))):
             raise CompatibilityError(path, tokens[i], 'MP040',
-                                     'Writable byte selectors require a named integer variable or Lo/Hi of an ordinary Word field')
-        if i in direct_words:
-            name = tokens[i + 2].text
+                                     'Writable byte selectors require named integer storage, Lo/Hi of an ordinary Word field or a verified F767 DTCM Real field')
+        if i in direct_words or i in real_fields:
+            name = real_fields[i] if i in real_fields else tokens[i+2].text
             edits.append((tokens[i].start, tokens[close].end, f'System.PByte(@{name})[{INDEX[keys[i]]}]'))
         else:
             edits.append((tokens[i].start, tokens[i].end, 'MikroByteSlot'))

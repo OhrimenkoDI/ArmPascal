@@ -91,8 +91,8 @@ def ordinary_record_byte_field(module, root, field):
             and not any(module.keys[i] in protected for i in enum_declarations(module)))
 
 
-def public_plain_record(owner, name, scalar_kind, project):
-    """Resolve one ordinary root and its locally declared public record type."""
+def public_plain_record(owner, name, scalar_kind, project, *, fixed_dtcm=False):
+    """Resolve one public root and its locally declared record type."""
     from .const_pointers import enum_declarations
     from .ram_scopes import ScalarScopes
     from .sbit_bindings import public_names
@@ -111,7 +111,18 @@ def public_plain_record(owner, name, scalar_kind, project):
     if len(candidates)!=1:
         return None
     root, = candidates
-    if root.kind is None or not public_ordinary_storage(owner,root):
+    if root.kind is None or root.scope or root.storage!='module' or not owner.public(root.declaration):
+        return None
+    if fixed_dtcm:
+        from .absolute_ram import TARGET, bind_absolute_ram
+
+        modifier = root.declaration+4
+        if owner.keys[modifier:modifier+1]!=['absolute']:
+            return None
+        _, _, covered, clears_record = bind_absolute_ram(owner.tokens, owner.path, TARGET)
+        if not clears_record or owner.tokens[modifier].start not in covered:
+            return None
+    elif not public_ordinary_storage(owner,root):
         return None
     candidates = [record for record in records if record['name']==root.kind]
     if len(candidates)!=1:
