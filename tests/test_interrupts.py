@@ -78,7 +78,7 @@ class InterruptTests(unittest.TestCase):
                               'unit U;const IVT_INT_TIM2=45;implementation end.'],['P','U'],'STM32F401CC')
 
     def test_wrong_target_and_no_binding(self):
-        for target in (None,'STM32G030F6','STM32H743VI'):
+        for target in (None,'STM32G030F6','STM32H723ZG'):
             with self.subTest(target=target),self.assertRaises(CompatibilityError):self.plan('program P;'+handler()+'begin end.',target)
         text="program P;{ iv IVT_INT_TIM2; }begin end."
         self.assertEqual(self.plan(text,None).report(),[])
@@ -116,6 +116,24 @@ class InterruptTests(unittest.TestCase):
             with self.subTest(vector=vector), self.assertRaisesRegex(CompatibilityError, 'Reserved vector'):
                 self.plan('program P;' + handler(vector=vector) + 'begin end.', target.name)
 
+    def test_h743_vectors_follow_device_slots_and_aliases(self):
+        target = get_target('STM32H743VI')
+        rows = vector_table(target.name)
+        self.assertEqual([row['vectorIndex'] for row in rows], list(range(2, 166)))
+        self.assertEqual(tuple(row['vectorIndex']-16 for row in rows
+                               if row['vectorIndex']>=16 and row['stHandler']=='0'),
+                         target.reserved_irqs)
+        for vector, index in [('IVT_INT_TIM17', 134), ('IVT_INT_MDIOS_WKUP', 135),
+                              ('IVT_INT_BDMA_CH0', 145), ('IVT_INT_OTG_FS', 117),
+                              ('IVT_INT_ECC', 161)]:
+            with self.subTest(vector=vector):
+                plan = self.plan('program P;'+handler(vector=vector)+'begin end.', target.name)
+                self.assertEqual(plan.report()[0]['vectorIndex'], index)
+                self.assertEqual(plan.report()[0]['vectorName'], vector)
+        for vector in ('IVT_INT_CRYP', 'IVT_INT_RAMECC3', 'IVT_INT_RESERVED_SLOT_95'):
+            with self.subTest(vector=vector), self.assertRaises(CompatibilityError):
+                self.plan('program P;'+handler(vector=vector)+'begin end.', target.name)
+
     def test_f767_irq_org_preserves_validated_layout_metadata(self):
         def source(value):
             return ('unit U;implementation '+handler(vector='IVT_INT_TIM1_UP_TIM10',
@@ -140,7 +158,7 @@ class InterruptTests(unittest.TestCase):
 
     def test_backend_does_not_ignore_unsupported_target(self):
         from compat.armbuild import build
-        for target in ('STM32G030F6','STM32H743VI'):
+        for target in ('STM32G030F6','STM32F407VG'):
             with self.subTest(target=target),self.assertRaises(ValueError):
                 build({'target':target,'interruptBindings':[{'vectorIndex':44}]},'release',None)
 

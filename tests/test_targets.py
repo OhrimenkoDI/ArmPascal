@@ -18,7 +18,12 @@ class TargetTests(unittest.TestCase):
         target=get_target('STM32H743VI')
         startup,unit=board_sources(target)
         self.assertIn('.cpu cortex-m7',startup)
-        self.assertIn('.rept 150',startup)
+        vectors=startup.split('g_vectors:',1)[1].split('.section .text.startup',1)[0]
+        words=[word.strip() for line in vectors.splitlines() if '.word ' in line
+               for word in line.split('.word ',1)[1].split(',')]
+        self.assertEqual(len(words),166)
+        self.assertEqual(tuple(i-16 for i,word in enumerate(words) if i>=16 and word=='0'),
+                         target.reserved_irqs)
         self.assertIn('unit STM32H743;',unit)
         self.assertIn('ldr r0, [r0]',unit)
         self.assertNotIn('BoardInit',unit)

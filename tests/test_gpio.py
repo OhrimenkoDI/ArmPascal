@@ -24,8 +24,8 @@ class GPIOTests(unittest.TestCase):
                 self.assertEqual(p.resolve('GPIOC_ODR',bit,write=True),0x42410280+4*bit)
                 self.assertEqual(p.resolve('GPIOC_IDR',bit),0x42410200+4*bit)
             with self.assertRaisesRegex(ValueError,'GPIO003'):p.resolve('GPIOC_IDR',1,write=True)
-        for target in ('STM32G030F6','STM32H743VI'):
-            with self.assertRaisesRegex(ValueError,'GPIO001'):gpio_profile(target).resolve('GPIOC_ODR',13)
+        with self.assertRaisesRegex(ValueError,'GPIO001'):
+            gpio_profile('STM32G030F6').resolve('GPIOC_ODR',13)
 
     def test_f767_ports_c_through_g(self):
         profile = gpio_profile('STM32F767ZI')
@@ -38,6 +38,19 @@ class GPIOTests(unittest.TestCase):
                 profile.resolve(f'GPIO{port}_IDR', 0, write=True)
         with self.assertRaisesRegex(ValueError, 'GPIO001'):
             profile.resolve('GPIOH_ODR', 13)
+
+    def test_h743_full_gpio_range_and_register_permissions(self):
+        profile = gpio_profile('STM32H743VI')
+        for port, address in zip('ABCDEFGHIJK', range(0x58020000,0x58022C00,0x400)):
+            self.assertEqual(profile.resolve(f'GPIO{port}_IDR', 0), address + 0x10)
+            self.assertEqual(profile.resolve(f'GPIO{port}_ODR', 15, write=True), address + 0x14)
+            with self.assertRaisesRegex(ValueError, 'GPIO003'):
+                profile.resolve(f'GPIO{port}_IDR', 0, write=True)
+        with self.assertRaisesRegex(ValueError, 'GPIO001'):
+            profile.resolve('GPIOL_ODR', 0)
+        source = 'program P;var Led:sbit at GPIOK_ODR.15;begin Led:=1;end.'
+        code, _ = translate(source, target='STM32H743VI')
+        self.assertIn('APCWriteGPIOBit($58022814, 15, $1)', code)
 
     def test_f767_digital_runtime_is_explicit_and_target_bound(self):
         name = 'gpio-f767'

@@ -19,6 +19,8 @@ class GPIOProfile:
         ports = 'ABC' if self.bit_band else 'AB'
         if self.target == 'STM32F767ZI':
             ports = 'ABCDEFG'
+        elif self.target == 'STM32H743VI':
+            ports = 'ABCDEFGHIJK'
         return {f'GPIO{port}_{kind}':self.port_a+index*0x400+delta
                 for index,port in enumerate(ports)
                 for kind,delta in [('IDR',0x10),('ODR',0x14)]}

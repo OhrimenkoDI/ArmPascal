@@ -1,0 +1,284 @@
+{
+  "description": "STM32H743VI IRQ table from ST CMSIS. Legacy aliases resolve by peripheral identity.",
+  "sources": {
+    "startup_stm32h743xx.s": {
+      "sha256": "e12e1466be79e9f368b5759575510ff90de067540ca1d975b20ac717d4fec8e5",
+      "origin": "STM32CubeH7 1.13.0",
+      "url": "https://github.com/STMicroelectronics/cmsis-device-h7/blob/v1.10.7/Source/Templates/gcc/startup_stm32h743xx.s"
+    },
+    "stm32h743xx.h": {
+      "sha256": "9a4ea0860707868a1cc562140ba214d535fb5a64fde91b451b2767276eef7e03",
+      "origin": "STM32CubeH7 1.13.0",
+      "url": "https://github.com/STMicroelectronics/cmsis-device-h7/blob/v1.10.7/Include/stm32h743xx.h"
+    },
+    "STM32H743VI.mpas": {
+      "sha256": "ba3870216f25984b40dec1d11ca23ced46fa7a4596ae22405599f30025f7377d",
+      "origin": "mikroPascal PRO for ARM Defs",
+      "url": null
+    }
+  },
+  "correctedLegacyVectorIndices": {
+    "IVT_INT_MDIOS_WKUP": {
+      "legacyVectorIndex": 134,
+      "vectorIndex": 135
+    },
+    "IVT_INT_MDIOS": {
+      "legacyVectorIndex": 135,
+      "vectorIndex": 136
+    },
+    "IVT_INT_JPEG": {
+      "legacyVectorIndex": 136,
+      "vectorIndex": 137
+    },
+    "IVT_INT_MDMA": {
+      "legacyVectorIndex": 137,
+      "vectorIndex": 138
+    },
+    "IVT_INT_SDMMC2": {
+      "legacyVectorIndex": 138,
+      "vectorIndex": 140
+    },
+    "IVT_INT_ADC3": {
+      "legacyVectorIndex": 141,
+      "vectorIndex": 143
+    },
+    "IVT_INT_DMAMUX2_OVR": {
+      "legacyVectorIndex": 142,
+      "vectorIndex": 144
+    },
+    "IVT_INT_BDMA_CH0": {
+      "legacyVectorIndex": 143,
+      "vectorIndex": 145
+    },
+    "IVT_INT_BDMA_CH1": {
+      "legacyVectorIndex": 144,
+      "vectorIndex": 146
+    },
+    "IVT_INT_BDMA_CH2": {
+      "legacyVectorIndex": 145,
+      "vectorIndex": 147
+    },
+    "IVT_INT_BDMA_CH3": {
+      "legacyVectorIndex": 146,
+      "vectorIndex": 148
+    },
+    "IVT_INT_BDMA_CH4": {
+      "legacyVectorIndex": 147,
+      "vectorIndex": 149
+    },
+    "IVT_INT_BDMA_CH5": {
+      "legacyVectorIndex": 148,
+      "vectorIndex": 150
+    },
+    "IVT_INT_BDMA_CH6": {
+      "legacyVectorIndex": 149,
+      "vectorIndex": 151
+    },
+    "IVT_INT_BDMA_CH7": {
+      "legacyVectorIndex": 150,
+      "vectorIndex": 152
+    },
+    "IVT_INT_COMP": {
+      "legacyVectorIndex": 151,
+      "vectorIndex": 153
+    },
+    "IVT_INT_LPTIM2": {
+      "legacyVectorIndex": 152,
+      "vectorIndex": 154
+    },
+    "IVT_INT_LPTIM3": {
+      "legacyVectorIndex": 153,
+      "vectorIndex": 155
+    },
+    "IVT_INT_LPTIM4": {
+      "legacyVectorIndex": 154,
+      "vectorIndex": 156
+    },
+    "IVT_INT_LPTIM5": {
+      "legacyVectorIndex": 155,
+      "vectorIndex": 157
+    },
+    "IVT_INT_LPUART": {
+      "legacyVectorIndex": 156,
+      "vectorIndex": 158
+    },
+    "IVT_INT_CRS": {
+      "legacyVectorIndex": 158,
+      "vectorIndex": 160
+    }
+  },
+  "unmappedLegacyNames": {
+    "CRYP": 95,
+    "HSEM0": 139,
+    "WWDG1_RST": 157,
+    "RAMECC1": 159,
+    "RAMECC2": 160,
+    "RAMECC3": 161
+  },
+  "vectors": [
+    {"legacyName": "IVT_INT_NMI", "vectorIndex": 2, "stHandler": "NMI_Handler"},
+    {"legacyName": "IVT_INT_HardFault", "vectorIndex": 3, "stHandler": "HardFault_Handler"},
+    {"legacyName": "IVT_INT_MemManage", "vectorIndex": 4, "stHandler": "MemManage_Handler"},
+    {"legacyName": "IVT_INT_BusFault", "vectorIndex": 5, "stHandler": "BusFault_Handler"},
+    {"legacyName": "IVT_INT_UsageFault", "vectorIndex": 6, "stHandler": "UsageFault_Handler"},
+    {"legacyName": "IVT_INT_RESERVED1", "vectorIndex": 7, "stHandler": "0"},
+    {"legacyName": "IVT_INT_RESERVED2", "vectorIndex": 8, "stHandler": "0"},
+    {"legacyName": "IVT_INT_RESERVED3", "vectorIndex": 9, "stHandler": "0"},
+    {"legacyName": "IVT_INT_RESERVED4", "vectorIndex": 10, "stHandler": "0"},
+    {"legacyName": "IVT_INT_SVCall", "vectorIndex": 11, "stHandler": "SVC_Handler"},
+    {"legacyName": "IVT_INT_DebugMon", "vectorIndex": 12, "stHandler": "DebugMon_Handler"},
+    {"legacyName": "IVT_INT_RESERVED5", "vectorIndex": 13, "stHandler": "0"},
+    {"legacyName": "IVT_INT_PendSV", "vectorIndex": 14, "stHandler": "PendSV_Handler"},
+    {"legacyName": "IVT_INT_SysTick", "vectorIndex": 15, "stHandler": "SysTick_Handler"},
+    {"legacyName": "IVT_INT_WWDG", "vectorIndex": 16, "stHandler": "WWDG_IRQHandler", "aliases": ["IVT_INT_WWDG1"]},
+    {"legacyName": "IVT_INT_PVD_AVD", "vectorIndex": 17, "stHandler": "PVD_AVD_IRQHandler", "aliases": ["IVT_INT_PVD_PVM"]},
+    {"legacyName": "IVT_INT_TAMP_STAMP", "vectorIndex": 18, "stHandler": "TAMP_STAMP_IRQHandler", "aliases": ["IVT_INT_RTC_TAMP_STAMP_CSS_LSE"]},
+    {"legacyName": "IVT_INT_RTC_WKUP", "vectorIndex": 19, "stHandler": "RTC_WKUP_IRQHandler"},
+    {"legacyName": "IVT_INT_FLASH", "vectorIndex": 20, "stHandler": "FLASH_IRQHandler"},
+    {"legacyName": "IVT_INT_RCC", "vectorIndex": 21, "stHandler": "RCC_IRQHandler"},
+    {"legacyName": "IVT_INT_EXTI0", "vectorIndex": 22, "stHandler": "EXTI0_IRQHandler"},
+    {"legacyName": "IVT_INT_EXTI1", "vectorIndex": 23, "stHandler": "EXTI1_IRQHandler"},
+    {"legacyName": "IVT_INT_EXTI2", "vectorIndex": 24, "stHandler": "EXTI2_IRQHandler"},
+    {"legacyName": "IVT_INT_EXTI3", "vectorIndex": 25, "stHandler": "EXTI3_IRQHandler"},
+    {"legacyName": "IVT_INT_EXTI4", "vectorIndex": 26, "stHandler": "EXTI4_IRQHandler"},
+    {"legacyName": "IVT_INT_DMA1_Stream0", "vectorIndex": 27, "stHandler": "DMA1_Stream0_IRQHandler", "aliases": ["IVT_INT_DMA_STR0"]},
+    {"legacyName": "IVT_INT_DMA1_Stream1", "vectorIndex": 28, "stHandler": "DMA1_Stream1_IRQHandler", "aliases": ["IVT_INT_DMA_STR1"]},
+    {"legacyName": "IVT_INT_DMA1_Stream2", "vectorIndex": 29, "stHandler": "DMA1_Stream2_IRQHandler", "aliases": ["IVT_INT_DMA_STR2"]},
+    {"legacyName": "IVT_INT_DMA1_Stream3", "vectorIndex": 30, "stHandler": "DMA1_Stream3_IRQHandler", "aliases": ["IVT_INT_DMA_STR3"]},
+    {"legacyName": "IVT_INT_DMA1_Stream4", "vectorIndex": 31, "stHandler": "DMA1_Stream4_IRQHandler", "aliases": ["IVT_INT_DMA_STR4"]},
+    {"legacyName": "IVT_INT_DMA1_Stream5", "vectorIndex": 32, "stHandler": "DMA1_Stream5_IRQHandler", "aliases": ["IVT_INT_DMA_STR5"]},
+    {"legacyName": "IVT_INT_DMA1_Stream6", "vectorIndex": 33, "stHandler": "DMA1_Stream6_IRQHandler", "aliases": ["IVT_INT_DMA_STR6"]},
+    {"legacyName": "IVT_INT_ADC", "vectorIndex": 34, "stHandler": "ADC_IRQHandler", "aliases": ["IVT_INT_ADC1_2"]},
+    {"legacyName": "IVT_INT_FDCAN1_IT0", "vectorIndex": 35, "stHandler": "FDCAN1_IT0_IRQHandler"},
+    {"legacyName": "IVT_INT_FDCAN2_IT0", "vectorIndex": 36, "stHandler": "FDCAN2_IT0_IRQHandler"},
+    {"legacyName": "IVT_INT_FDCAN1_IT1", "vectorIndex": 37, "stHandler": "FDCAN1_IT1_IRQHandler"},
+    {"legacyName": "IVT_INT_FDCAN2_IT1", "vectorIndex": 38, "stHandler": "FDCAN2_IT1_IRQHandler"},
+    {"legacyName": "IVT_INT_EXTI9_5", "vectorIndex": 39, "stHandler": "EXTI9_5_IRQHandler"},
+    {"legacyName": "IVT_INT_TIM1_BRK", "vectorIndex": 40, "stHandler": "TIM1_BRK_IRQHandler"},
+    {"legacyName": "IVT_INT_TIM1_UP", "vectorIndex": 41, "stHandler": "TIM1_UP_IRQHandler"},
+    {"legacyName": "IVT_INT_TIM1_TRG_COM", "vectorIndex": 42, "stHandler": "TIM1_TRG_COM_IRQHandler"},
+    {"legacyName": "IVT_INT_TIM1_CC", "vectorIndex": 43, "stHandler": "TIM1_CC_IRQHandler", "aliases": ["IVT_INT_TIM_CC"]},
+    {"legacyName": "IVT_INT_TIM2", "vectorIndex": 44, "stHandler": "TIM2_IRQHandler"},
+    {"legacyName": "IVT_INT_TIM3", "vectorIndex": 45, "stHandler": "TIM3_IRQHandler"},
+    {"legacyName": "IVT_INT_TIM4", "vectorIndex": 46, "stHandler": "TIM4_IRQHandler"},
+    {"legacyName": "IVT_INT_I2C1_EV", "vectorIndex": 47, "stHandler": "I2C1_EV_IRQHandler"},
+    {"legacyName": "IVT_INT_I2C1_ER", "vectorIndex": 48, "stHandler": "I2C1_ER_IRQHandler"},
+    {"legacyName": "IVT_INT_I2C2_EV", "vectorIndex": 49, "stHandler": "I2C2_EV_IRQHandler"},
+    {"legacyName": "IVT_INT_I2C2_ER", "vectorIndex": 50, "stHandler": "I2C2_ER_IRQHandler"},
+    {"legacyName": "IVT_INT_SPI1", "vectorIndex": 51, "stHandler": "SPI1_IRQHandler"},
+    {"legacyName": "IVT_INT_SPI2", "vectorIndex": 52, "stHandler": "SPI2_IRQHandler"},
+    {"legacyName": "IVT_INT_USART1", "vectorIndex": 53, "stHandler": "USART1_IRQHandler"},
+    {"legacyName": "IVT_INT_USART2", "vectorIndex": 54, "stHandler": "USART2_IRQHandler"},
+    {"legacyName": "IVT_INT_USART3", "vectorIndex": 55, "stHandler": "USART3_IRQHandler"},
+    {"legacyName": "IVT_INT_EXTI15_10", "vectorIndex": 56, "stHandler": "EXTI15_10_IRQHandler"},
+    {"legacyName": "IVT_INT_RTC_Alarm", "vectorIndex": 57, "stHandler": "RTC_Alarm_IRQHandler"},
+    {"legacyName": "IVT_INT_RESERVED_SLOT_58", "vectorIndex": 58, "stHandler": "0"},
+    {"legacyName": "IVT_INT_TIM8_BRK_TIM12", "vectorIndex": 59, "stHandler": "TIM8_BRK_TIM12_IRQHandler"},
+    {"legacyName": "IVT_INT_TIM8_UP_TIM13", "vectorIndex": 60, "stHandler": "TIM8_UP_TIM13_IRQHandler"},
+    {"legacyName": "IVT_INT_TIM8_TRG_COM_TIM14", "vectorIndex": 61, "stHandler": "TIM8_TRG_COM_TIM14_IRQHandler"},
+    {"legacyName": "IVT_INT_TIM8_CC", "vectorIndex": 62, "stHandler": "TIM8_CC_IRQHandler"},
+    {"legacyName": "IVT_INT_DMA1_Stream7", "vectorIndex": 63, "stHandler": "DMA1_Stream7_IRQHandler", "aliases": ["IVT_INT_DMA1_STR7"]},
+    {"legacyName": "IVT_INT_FMC", "vectorIndex": 64, "stHandler": "FMC_IRQHandler"},
+    {"legacyName": "IVT_INT_SDMMC1", "vectorIndex": 65, "stHandler": "SDMMC1_IRQHandler"},
+    {"legacyName": "IVT_INT_TIM5", "vectorIndex": 66, "stHandler": "TIM5_IRQHandler"},
+    {"legacyName": "IVT_INT_SPI3", "vectorIndex": 67, "stHandler": "SPI3_IRQHandler"},
+    {"legacyName": "IVT_INT_UART4", "vectorIndex": 68, "stHandler": "UART4_IRQHandler"},
+    {"legacyName": "IVT_INT_UART5", "vectorIndex": 69, "stHandler": "UART5_IRQHandler"},
+    {"legacyName": "IVT_INT_TIM6_DAC", "vectorIndex": 70, "stHandler": "TIM6_DAC_IRQHandler"},
+    {"legacyName": "IVT_INT_TIM7", "vectorIndex": 71, "stHandler": "TIM7_IRQHandler"},
+    {"legacyName": "IVT_INT_DMA2_Stream0", "vectorIndex": 72, "stHandler": "DMA2_Stream0_IRQHandler", "aliases": ["IVT_INT_DMA2_STR0"]},
+    {"legacyName": "IVT_INT_DMA2_Stream1", "vectorIndex": 73, "stHandler": "DMA2_Stream1_IRQHandler", "aliases": ["IVT_INT_DMA2_STR1"]},
+    {"legacyName": "IVT_INT_DMA2_Stream2", "vectorIndex": 74, "stHandler": "DMA2_Stream2_IRQHandler", "aliases": ["IVT_INT_DMA2_STR2"]},
+    {"legacyName": "IVT_INT_DMA2_Stream3", "vectorIndex": 75, "stHandler": "DMA2_Stream3_IRQHandler", "aliases": ["IVT_INT_DMA2_STR3"]},
+    {"legacyName": "IVT_INT_DMA2_Stream4", "vectorIndex": 76, "stHandler": "DMA2_Stream4_IRQHandler", "aliases": ["IVT_INT_DMA2_STR4"]},
+    {"legacyName": "IVT_INT_ETH", "vectorIndex": 77, "stHandler": "ETH_IRQHandler"},
+    {"legacyName": "IVT_INT_ETH_WKUP", "vectorIndex": 78, "stHandler": "ETH_WKUP_IRQHandler"},
+    {"legacyName": "IVT_INT_FDCAN_CAL", "vectorIndex": 79, "stHandler": "FDCAN_CAL_IRQHandler"},
+    {"legacyName": "IVT_INT_RESERVED_SLOT_80", "vectorIndex": 80, "stHandler": "0"},
+    {"legacyName": "IVT_INT_RESERVED_SLOT_81", "vectorIndex": 81, "stHandler": "0"},
+    {"legacyName": "IVT_INT_RESERVED_SLOT_82", "vectorIndex": 82, "stHandler": "0"},
+    {"legacyName": "IVT_INT_RESERVED_SLOT_83", "vectorIndex": 83, "stHandler": "0"},
+    {"legacyName": "IVT_INT_DMA2_Stream5", "vectorIndex": 84, "stHandler": "DMA2_Stream5_IRQHandler", "aliases": ["IVT_INT_DMA2_STR5"]},
+    {"legacyName": "IVT_INT_DMA2_Stream6", "vectorIndex": 85, "stHandler": "DMA2_Stream6_IRQHandler", "aliases": ["IVT_INT_DMA2_STR6"]},
+    {"legacyName": "IVT_INT_DMA2_Stream7", "vectorIndex": 86, "stHandler": "DMA2_Stream7_IRQHandler", "aliases": ["IVT_INT_DMA2_STR7"]},
+    {"legacyName": "IVT_INT_USART6", "vectorIndex": 87, "stHandler": "USART6_IRQHandler"},
+    {"legacyName": "IVT_INT_I2C3_EV", "vectorIndex": 88, "stHandler": "I2C3_EV_IRQHandler"},
+    {"legacyName": "IVT_INT_I2C3_ER", "vectorIndex": 89, "stHandler": "I2C3_ER_IRQHandler"},
+    {"legacyName": "IVT_INT_OTG_HS_EP1_OUT", "vectorIndex": 90, "stHandler": "OTG_HS_EP1_OUT_IRQHandler", "aliases": ["IVT_INT_OTG_HP_EP1_OUT"]},
+    {"legacyName": "IVT_INT_OTG_HS_EP1_IN", "vectorIndex": 91, "stHandler": "OTG_HS_EP1_IN_IRQHandler"},
+    {"legacyName": "IVT_INT_OTG_HS_WKUP", "vectorIndex": 92, "stHandler": "OTG_HS_WKUP_IRQHandler"},
+    {"legacyName": "IVT_INT_OTG_HS", "vectorIndex": 93, "stHandler": "OTG_HS_IRQHandler", "aliases": ["IVT_INT_OTH_HS"]},
+    {"legacyName": "IVT_INT_DCMI", "vectorIndex": 94, "stHandler": "DCMI_IRQHandler"},
+    {"legacyName": "IVT_INT_RESERVED_SLOT_95", "vectorIndex": 95, "stHandler": "0"},
+    {"legacyName": "IVT_INT_RNG", "vectorIndex": 96, "stHandler": "RNG_IRQHandler", "aliases": ["IVT_INT_HASH_RNG"]},
+    {"legacyName": "IVT_INT_FPU", "vectorIndex": 97, "stHandler": "FPU_IRQHandler"},
+    {"legacyName": "IVT_INT_UART7", "vectorIndex": 98, "stHandler": "UART7_IRQHandler"},
+    {"legacyName": "IVT_INT_UART8", "vectorIndex": 99, "stHandler": "UART8_IRQHandler"},
+    {"legacyName": "IVT_INT_SPI4", "vectorIndex": 100, "stHandler": "SPI4_IRQHandler"},
+    {"legacyName": "IVT_INT_SPI5", "vectorIndex": 101, "stHandler": "SPI5_IRQHandler"},
+    {"legacyName": "IVT_INT_SPI6", "vectorIndex": 102, "stHandler": "SPI6_IRQHandler"},
+    {"legacyName": "IVT_INT_SAI1", "vectorIndex": 103, "stHandler": "SAI1_IRQHandler"},
+    {"legacyName": "IVT_INT_LTDC", "vectorIndex": 104, "stHandler": "LTDC_IRQHandler"},
+    {"legacyName": "IVT_INT_LTDC_ER", "vectorIndex": 105, "stHandler": "LTDC_ER_IRQHandler"},
+    {"legacyName": "IVT_INT_DMA2D", "vectorIndex": 106, "stHandler": "DMA2D_IRQHandler"},
+    {"legacyName": "IVT_INT_SAI2", "vectorIndex": 107, "stHandler": "SAI2_IRQHandler"},
+    {"legacyName": "IVT_INT_QUADSPI", "vectorIndex": 108, "stHandler": "QUADSPI_IRQHandler"},
+    {"legacyName": "IVT_INT_LPTIM1", "vectorIndex": 109, "stHandler": "LPTIM1_IRQHandler"},
+    {"legacyName": "IVT_INT_CEC", "vectorIndex": 110, "stHandler": "CEC_IRQHandler"},
+    {"legacyName": "IVT_INT_I2C4_EV", "vectorIndex": 111, "stHandler": "I2C4_EV_IRQHandler"},
+    {"legacyName": "IVT_INT_I2C4_ER", "vectorIndex": 112, "stHandler": "I2C4_ER_IRQHandler"},
+    {"legacyName": "IVT_INT_SPDIF_RX", "vectorIndex": 113, "stHandler": "SPDIF_RX_IRQHandler", "aliases": ["IVT_INT_SPDIF"]},
+    {"legacyName": "IVT_INT_OTG_FS_EP1_OUT", "vectorIndex": 114, "stHandler": "OTG_FS_EP1_OUT_IRQHandler"},
+    {"legacyName": "IVT_INT_OTG_FS_EP1_IN", "vectorIndex": 115, "stHandler": "OTG_FS_EP1_IN_IRQHandler"},
+    {"legacyName": "IVT_INT_OTG_FS_WKUP", "vectorIndex": 116, "stHandler": "OTG_FS_WKUP_IRQHandler"},
+    {"legacyName": "IVT_INT_OTG_FS", "vectorIndex": 117, "stHandler": "OTG_FS_IRQHandler"},
+    {"legacyName": "IVT_INT_DMAMUX1_OVR", "vectorIndex": 118, "stHandler": "DMAMUX1_OVR_IRQHandler", "aliases": ["IVT_INT_DMAMUX1_OV"]},
+    {"legacyName": "IVT_INT_HRTIM1_Master", "vectorIndex": 119, "stHandler": "HRTIM1_Master_IRQHandler", "aliases": ["IVT_INT_HRTIM1_MST"]},
+    {"legacyName": "IVT_INT_HRTIM1_TIMA", "vectorIndex": 120, "stHandler": "HRTIM1_TIMA_IRQHandler"},
+    {"legacyName": "IVT_INT_HRTIM1_TIMB", "vectorIndex": 121, "stHandler": "HRTIM1_TIMB_IRQHandler", "aliases": ["IVT_INT_HRTIM_TIMB"]},
+    {"legacyName": "IVT_INT_HRTIM1_TIMC", "vectorIndex": 122, "stHandler": "HRTIM1_TIMC_IRQHandler"},
+    {"legacyName": "IVT_INT_HRTIM1_TIMD", "vectorIndex": 123, "stHandler": "HRTIM1_TIMD_IRQHandler"},
+    {"legacyName": "IVT_INT_HRTIM1_TIME", "vectorIndex": 124, "stHandler": "HRTIM1_TIME_IRQHandler", "aliases": ["IVT_INT_HRTIM_TIME"]},
+    {"legacyName": "IVT_INT_HRTIM1_FLT", "vectorIndex": 125, "stHandler": "HRTIM1_FLT_IRQHandler"},
+    {"legacyName": "IVT_INT_DFSDM1_FLT0", "vectorIndex": 126, "stHandler": "DFSDM1_FLT0_IRQHandler"},
+    {"legacyName": "IVT_INT_DFSDM1_FLT1", "vectorIndex": 127, "stHandler": "DFSDM1_FLT1_IRQHandler"},
+    {"legacyName": "IVT_INT_DFSDM1_FLT2", "vectorIndex": 128, "stHandler": "DFSDM1_FLT2_IRQHandler"},
+    {"legacyName": "IVT_INT_DFSDM1_FLT3", "vectorIndex": 129, "stHandler": "DFSDM1_FLT3_IRQHandler"},
+    {"legacyName": "IVT_INT_SAI3", "vectorIndex": 130, "stHandler": "SAI3_IRQHandler"},
+    {"legacyName": "IVT_INT_SWPMI1", "vectorIndex": 131, "stHandler": "SWPMI1_IRQHandler"},
+    {"legacyName": "IVT_INT_TIM15", "vectorIndex": 132, "stHandler": "TIM15_IRQHandler"},
+    {"legacyName": "IVT_INT_TIM16", "vectorIndex": 133, "stHandler": "TIM16_IRQHandler"},
+    {"legacyName": "IVT_INT_TIM17", "vectorIndex": 134, "stHandler": "TIM17_IRQHandler"},
+    {"legacyName": "IVT_INT_MDIOS_WKUP", "vectorIndex": 135, "stHandler": "MDIOS_WKUP_IRQHandler"},
+    {"legacyName": "IVT_INT_MDIOS", "vectorIndex": 136, "stHandler": "MDIOS_IRQHandler"},
+    {"legacyName": "IVT_INT_JPEG", "vectorIndex": 137, "stHandler": "JPEG_IRQHandler"},
+    {"legacyName": "IVT_INT_MDMA", "vectorIndex": 138, "stHandler": "MDMA_IRQHandler"},
+    {"legacyName": "IVT_INT_RESERVED_SLOT_139", "vectorIndex": 139, "stHandler": "0"},
+    {"legacyName": "IVT_INT_SDMMC2", "vectorIndex": 140, "stHandler": "SDMMC2_IRQHandler"},
+    {"legacyName": "IVT_INT_HSEM1", "vectorIndex": 141, "stHandler": "HSEM1_IRQHandler"},
+    {"legacyName": "IVT_INT_RESERVED_SLOT_142", "vectorIndex": 142, "stHandler": "0"},
+    {"legacyName": "IVT_INT_ADC3", "vectorIndex": 143, "stHandler": "ADC3_IRQHandler"},
+    {"legacyName": "IVT_INT_DMAMUX2_OVR", "vectorIndex": 144, "stHandler": "DMAMUX2_OVR_IRQHandler"},
+    {"legacyName": "IVT_INT_BDMA_Channel0", "vectorIndex": 145, "stHandler": "BDMA_Channel0_IRQHandler", "aliases": ["IVT_INT_BDMA_CH0"]},
+    {"legacyName": "IVT_INT_BDMA_Channel1", "vectorIndex": 146, "stHandler": "BDMA_Channel1_IRQHandler", "aliases": ["IVT_INT_BDMA_CH1"]},
+    {"legacyName": "IVT_INT_BDMA_Channel2", "vectorIndex": 147, "stHandler": "BDMA_Channel2_IRQHandler", "aliases": ["IVT_INT_BDMA_CH2"]},
+    {"legacyName": "IVT_INT_BDMA_Channel3", "vectorIndex": 148, "stHandler": "BDMA_Channel3_IRQHandler", "aliases": ["IVT_INT_BDMA_CH3"]},
+    {"legacyName": "IVT_INT_BDMA_Channel4", "vectorIndex": 149, "stHandler": "BDMA_Channel4_IRQHandler", "aliases": ["IVT_INT_BDMA_CH4"]},
+    {"legacyName": "IVT_INT_BDMA_Channel5", "vectorIndex": 150, "stHandler": "BDMA_Channel5_IRQHandler", "aliases": ["IVT_INT_BDMA_CH5"]},
+    {"legacyName": "IVT_INT_BDMA_Channel6", "vectorIndex": 151, "stHandler": "BDMA_Channel6_IRQHandler", "aliases": ["IVT_INT_BDMA_CH6"]},
+    {"legacyName": "IVT_INT_BDMA_Channel7", "vectorIndex": 152, "stHandler": "BDMA_Channel7_IRQHandler", "aliases": ["IVT_INT_BDMA_CH7"]},
+    {"legacyName": "IVT_INT_COMP", "vectorIndex": 153, "stHandler": "COMP1_IRQHandler"},
+    {"legacyName": "IVT_INT_LPTIM2", "vectorIndex": 154, "stHandler": "LPTIM2_IRQHandler"},
+    {"legacyName": "IVT_INT_LPTIM3", "vectorIndex": 155, "stHandler": "LPTIM3_IRQHandler"},
+    {"legacyName": "IVT_INT_LPTIM4", "vectorIndex": 156, "stHandler": "LPTIM4_IRQHandler"},
+    {"legacyName": "IVT_INT_LPTIM5", "vectorIndex": 157, "stHandler": "LPTIM5_IRQHandler"},
+    {"legacyName": "IVT_INT_LPUART1", "vectorIndex": 158, "stHandler": "LPUART1_IRQHandler", "aliases": ["IVT_INT_LPUART"]},
+    {"legacyName": "IVT_INT_RESERVED_SLOT_159", "vectorIndex": 159, "stHandler": "0"},
+    {"legacyName": "IVT_INT_CRS", "vectorIndex": 160, "stHandler": "CRS_IRQHandler"},
+    {"legacyName": "IVT_INT_ECC", "vectorIndex": 161, "stHandler": "ECC_IRQHandler"},
+    {"legacyName": "IVT_INT_SAI4", "vectorIndex": 162, "stHandler": "SAI4_IRQHandler"},
+    {"legacyName": "IVT_INT_RESERVED_SLOT_163", "vectorIndex": 163, "stHandler": "0"},
+    {"legacyName": "IVT_INT_RESERVED_SLOT_164", "vectorIndex": 164, "stHandler": "0"},
+    {"legacyName": "IVT_INT_WAKEUP_PIN", "vectorIndex": 165, "stHandler": "WAKEUP_PIN_IRQHandler", "aliases": ["IVT_INT_WKUP"]}
+  ]
+}

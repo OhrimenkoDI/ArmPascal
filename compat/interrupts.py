@@ -7,7 +7,7 @@ import re
 from .targets import get_target
 
 VECTOR_FILES = {name: 'f401-vectors.json' for name in ('STM32F401CC', 'STM32F401RC', 'STM32F401RE')}
-VECTOR_FILES['STM32F767ZI'] = 'f767-vectors.json'
+VECTOR_FILES.update({'STM32F767ZI':'f767-vectors.json', 'STM32H743VI':'h743-vectors.json'})
 TARGETS = frozenset(VECTOR_FILES)
 PREFIXES=('apc_isr_','apc_entry_')
 
@@ -17,6 +17,11 @@ def vector_table(target):
         raise ValueError('IRQ001: Interrupt bindings are not supported for this target')
     path = Path(__file__).parent / 'data' / VECTOR_FILES[target]
     return json.loads(path.read_text(encoding='utf-8'))['vectors']
+
+
+def vector_names(target):
+    return {name.lower(): row for row in vector_table(target)
+            for name in (row['legacyName'], *row.get('aliases', ()))}
 
 
 @dataclass(frozen=True)
@@ -52,8 +57,9 @@ class InterruptProject:
             active=[i for i,k in enumerate(keys) if tokens[i].kind=='id' and k in ('iv','ics')]
             if not active:
                 self.modules[str(path)]=(source,[],set(),[]);continue
-            if target not in TARGETS:fail(active[0],'Interrupt binding requires STM32F401CC/RC/RE or STM32F767ZI')
-            table={r['legacyName'].lower():r for r in vector_table(target)}
+            if target not in TARGETS:
+                fail(active[0],'Interrupt binding requires '+', '.join(sorted(TARGETS)))
+            table=vector_names(target)
             if len(keys)<3 or keys[0] not in ('program','unit') or tokens[1].kind!='id' or keys[2]!=';':
                 fail(active[0],'Interrupt binding requires a named program or unit')
             module=keys[1];is_unit=keys[0]=='unit'
@@ -102,6 +108,8 @@ class InterruptProject:
                     if keys[after+4]!='ics_auto':fail(after+4,'Only ICS_AUTO integer exception context is verified')
                     row=table.get(keys[after+1])
                     if row is None:fail(after+1,f'Unknown {target} interrupt vector name')
+                    vector_name = next(name for name in (row['legacyName'], *row.get('aliases', ()))
+                                       if name.lower()==keys[after+1])
                     vector=row['vectorIndex']
                     if row['stHandler']=='0':fail(after+1,'Reserved vector cannot be bound')
                     if vector<16 and vector!=15:fail(after+1,'Only SysTick and external IRQ contexts are verified')
@@ -127,7 +135,7 @@ class InterruptProject:
                         org_claimed[org]=f'{path}:{tokens[start].line}'
                         allowed.add(tokens[after].start)
                         after+=3
-                    binding=Binding(module,tokens[start+1].text,vector,row['legacyName'],str(path),
+                    binding=Binding(module,tokens[start+1].text,vector,vector_name,str(path),
                                     tokens[start].line,tokens[start].column,orgAddress=org)
                     local.append(binding);self.bindings.append(binding)
                     edits.append((iv_start,tokens[after-1].end,f"public name 'APC_ISR_{vector}';"))
@@ -163,7 +171,7 @@ class InterruptProject:
         if self.bindings:
             from .callback_project import Module
             from .scoped_aliases import declared_names
-            reserved={r['legacyName'].lower() for r in vector_table(target)}|{'ics_auto'}
+            reserved=vector_names(target).keys() | {'ics_auto'}
             for path,(source,_,_,_) in self.modules.items():
                 tokens=[t for t in tokenize(source,path) if t.kind not in ('space','comment')]
                 module=Module(tokens,path);keys=module.keys
