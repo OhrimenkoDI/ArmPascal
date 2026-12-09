@@ -7,7 +7,24 @@ MMIO_START = 0x40000000
 MMIO_END = 0x40030000
 
 
-ARRAY_WINDOWS = {'STM32F767ZI': ((0x40013808,0x40013818),)}  # SYSCFG_EXTICR1..4
+H7_DMA_TARGETS = {'STM32H743VI', 'STM32H723ZG'}
+H7_DMA_WINDOWS = (
+    (0x40020010, 0x400200D0),  # DMA1 streams 0..7
+    (0x40020410, 0x400204D0),  # DMA2 streams 0..7
+    (0x40020800, 0x40020840),  # DMAMUX1 channels 0..15
+    (0x40020900, 0x40020920),  # DMAMUX1 request generators 0..7
+    (0x58025408, 0x580254A8),  # BDMA channels 0..7
+    (0x58025800, 0x58025820),  # DMAMUX2 channels 0..7
+    (0x58025900, 0x58025920),  # DMAMUX2 request generators 0..7
+)
+ARRAY_WINDOWS = {
+    'STM32F767ZI': ((0x40013808, 0x40013818),),  # SYSCFG_EXTICR1..4
+    **dict.fromkeys(H7_DMA_TARGETS, H7_DMA_WINDOWS),
+}
+
+
+def in_register_window(value, size, windows):
+    return any(first <= value and value + size <= end for first, end in windows)
 
 
 def address_value(token):
@@ -44,9 +61,7 @@ def array_declaration(tokens, keys, index, module, target, project, fail):
     except ValueError:
         fail(index, 'Register arrays require static bounds and a literal MMIO address')
     size = 4*(upper-lower+1)
-    if (size <= 0 or value % 4 or not any(
-        start <= value and value+size <= end for start,end in ARRAY_WINDOWS.get(target, ())
-    )):
+    if size <= 0 or value % 4 or not in_register_window(value, size, ARRAY_WINDOWS.get(target, ())):
         fail(index+1, 'Register array exceeds the supported contiguous DWord MMIO window')
     return first-1, f'array[{lower}..{upper}] of System.LongWord absolute ${value:08X};'
 
@@ -74,8 +89,9 @@ def lower_absolute_sfr(tokens, path, target, handled=(), *, project=None):
         if (name.kind != 'id' or keys[index-3] != ':' or keys[index-1] != ';'
                 or keys[index-5:index-4] not in (['var'], [';'])):
             raise CompatibilityError(path, name, 'MP005', 'Expected a single VAR register with a scalar type')
-        if target is None or target.upper() not in TARGETS:
-            raise CompatibilityError(path, address, 'MP005', 'Declared SFR placement requires an STM32F401 target')
+        selected = (target or '').upper()
+        if selected not in TARGETS | H7_DMA_TARGETS:
+            fail(index+1, 'Declared scalar SFR placement requires an STM32F401 or supported STM32H7 DMA target')
         if tp.text.lower() not in WIDTHS:
             raise CompatibilityError(path, tp, 'MP005', 'Declared SFRs require Byte, Word or DWord')
         width, pascal_type = WIDTHS[tp.text.lower()]
@@ -83,12 +99,16 @@ def lower_absolute_sfr(tokens, path, target, handled=(), *, project=None):
             value = address_value(address)
         except ValueError:
             raise CompatibilityError(path, address, 'MP005', 'Declared SFRs require a literal MMIO address') from None
-        ahb1_apb = MMIO_START <= value <= MMIO_END - width
-        otg_fs = 0x50000000 <= value <= 0x50040000 - width
-        if value % width or not (ahb1_apb or otg_fs):
-            raise CompatibilityError(path, address, 'MP005', 'SFR address is misaligned or outside the supported F401 peripheral range')
-        if otg_fs and width != 4:
-            raise CompatibilityError(path, address, 'MP005', 'OTG FS registers require DWord accesses')
+        if selected in H7_DMA_TARGETS:
+            if width != 4 or value % 4 or not in_register_window(value, width, H7_DMA_WINDOWS):
+                fail(index+1, 'STM32H7 DMA configuration and address registers require a mapped DWord address')
+        else:
+            ahb1_apb = MMIO_START <= value <= MMIO_END - width
+            otg_fs = 0x50000000 <= value <= 0x50040000 - width
+            if value % width or not (ahb1_apb or otg_fs):
+                fail(index+1, 'SFR address is misaligned or outside the supported F401 peripheral range')
+            if otg_fs and width != 4:
+                fail(index+1, 'OTG FS registers require DWord accesses')
         # FPC 3.2.2 uses [vol_read, vol_write] when lowering a numeric absolute address.
         end = tokens[index+6]
         edits.append((tp.start, end.end, f'System.{pascal_type} absolute ${value:08X};'))
