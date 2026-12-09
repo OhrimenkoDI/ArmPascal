@@ -1,0 +1,480 @@
+{
+  "status": "passed",
+  "hardwareAccessed": false,
+  "target": "STM32F401RC",
+  "nativeFlashBytes": 19616,
+  "buildDirectory": "build/f401-format-direct",
+  "profiles": [
+    {
+      "profile": "release",
+      "before": {
+        "flashBytes": 18493,
+        "staticRamBytes": 6328,
+        "binSha256": "6b785b4013dc62f7ca8f496dbc4163f30cb84d7ea6aabbae2a294efa1b5f3957",
+        "routines": {
+          "fpc_shr_qword": {
+            "instructionBytes": 64,
+            "callSites": 0
+          },
+          "MIKROSTRINGS_$$_MIKROLONGWORDTOHEX$LONGWORD$array_of_BYTE": {
+            "instructionBytes": 132,
+            "callSites": 1
+          },
+          "MIKROSTRINGS_$$_MIKROFLOATTOSTR$SINGLE$array_of_BYTE": {
+            "instructionBytes": 328,
+            "callSites": 3
+          }
+        }
+      },
+      "after": {
+        "flashBytes": 18445,
+        "staticRamBytes": 6328,
+        "binSha256": "4b433f7325bcea08a4d2eabd81b740ef8c8c5bb3932be84f9bf0724ce8e482c1",
+        "routines": {
+          "MIKROSTRINGS_$$_MIKROLONGWORDTOHEX$LONGWORD$array_of_BYTE": {
+            "instructionBytes": 116,
+            "callSites": 1
+          },
+          "MIKROSTRINGS_$$_MIKROFLOATTOSTR$SINGLE$array_of_BYTE": {
+            "instructionBytes": 360,
+            "callSites": 2
+          }
+        }
+      },
+      "regression": {
+        "hardwareAccessed": false,
+        "baseline": "6b785b4013dc62f7ca8f496dbc4163f30cb84d7ea6aabbae2a294efa1b5f3957",
+        "candidate": "4b433f7325bcea08a4d2eabd81b740ef8c8c5bb3932be84f9bf0724ce8e482c1",
+        "verifiedCases": {
+          "modeCommands": 30,
+          "commands": 78,
+          "telemetry": 120,
+          "HX711": 120,
+          "TIM3": 196
+        }
+      }
+    },
+    {
+      "profile": "debug",
+      "before": {
+        "flashBytes": 27077,
+        "staticRamBytes": 6328,
+        "binSha256": "4bf4e64c5116bc667eee9a340cd190a7b1b2b70669b47228563cd18cddb60fbc",
+        "routines": {
+          "fpc_shr_qword": {
+            "instructionBytes": 64,
+            "callSites": 0
+          },
+          "MIKROSTRINGS_$$_MIKROLONGWORDTOHEX$LONGWORD$array_of_BYTE": {
+            "instructionBytes": 232,
+            "callSites": 1
+          },
+          "MIKROSTRINGS_$$_MIKROFLOATTOSTR$SINGLE$array_of_BYTE": {
+            "instructionBytes": 740,
+            "callSites": 3
+          }
+        }
+      },
+      "after": {
+        "flashBytes": 27085,
+        "staticRamBytes": 6328,
+        "binSha256": "5a2605974e20ee61bf4f25b468d6ed5b6ad87b9dafe5deb13e290473bcc96036",
+        "routines": {
+          "MIKROSTRINGS_$$_MIKROLONGWORDTOHEX$LONGWORD$array_of_BYTE": {
+            "instructionBytes": 252,
+            "callSites": 1
+          },
+          "MIKROSTRINGS_$$_MIKROFLOATTOSTR$SINGLE$array_of_BYTE": {
+            "instructionBytes": 792,
+            "callSites": 2
+          }
+        }
+      },
+      "regression": {
+        "hardwareAccessed": false,
+        "baseline": "4bf4e64c5116bc667eee9a340cd190a7b1b2b70669b47228563cd18cddb60fbc",
+        "candidate": "5a2605974e20ee61bf4f25b468d6ed5b6ad87b9dafe5deb13e290473bcc96036",
+        "verifiedCases": {
+          "modeCommands": 30,
+          "commands": 78,
+          "telemetry": 120,
+          "HX711": 120,
+          "TIM3": 196
+        }
+      }
+    }
+  ],
+  "floatFormatExperiments": {
+    "prior": {
+      "sha256": "6b785b4013dc62f7ca8f496dbc4163f30cb84d7ea6aabbae2a294efa1b5f3957",
+      "flashBytes": 18493,
+      "positive": 3104,
+      "negative": 8,
+      "worstInstructions": 323,
+      "dynamicShiftSymbolLinked": true
+    },
+    "words": {
+      "sha256": "f3f7ff1b14194ccc2aa4299d1aa14d19ba5b28522b481e1be44e742e82c320be",
+      "flashBytes": 18461,
+      "positive": 3104,
+      "negative": 8,
+      "worstInstructions": 322,
+      "dynamicShiftSymbolLinked": false,
+      "instructionDeltaHistogram": {
+        "-9": 380,
+        "-5": 1656,
+        "-1": 140,
+        "0": 928
+      }
+    },
+    "both": {
+      "sha256": "4b433f7325bcea08a4d2eabd81b740ef8c8c5bb3932be84f9bf0724ce8e482c1",
+      "flashBytes": 18445,
+      "positive": 3104,
+      "negative": 8,
+      "worstInstructions": 322,
+      "dynamicShiftSymbolLinked": false,
+      "instructionDeltaHistogram": {
+        "-9": 380,
+        "-5": 1656,
+        "-1": 140,
+        "0": 928
+      }
+    }
+  },
+  "hexFormatExperiments": {
+    "prior": {
+      "sha256": "6b785b4013dc62f7ca8f496dbc4163f30cb84d7ea6aabbae2a294efa1b5f3957",
+      "flashBytes": 18493,
+      "instructions": {
+        "MIKROSTRINGS_$$_MIKROLONGWORDTOHEX$LONGWORD$array_of_BYTE": [
+          51
+        ],
+        "MIKROSTRINGS_$$_MIKROLONGINTTOHEX$LONGINT$array_of_BYTE": [
+          58
+        ]
+      },
+      "verifiedOutcomes": 8272
+    },
+    "unrolled": {
+      "sha256": "ab6f334b7d006d753c65f51354e4ba495568e5d7e197b4c310ec4831e1668328",
+      "flashBytes": 18477,
+      "instructions": {
+        "MIKROSTRINGS_$$_MIKROLONGWORDTOHEX$LONGWORD$array_of_BYTE": [
+          44
+        ],
+        "MIKROSTRINGS_$$_MIKROLONGINTTOHEX$LONGINT$array_of_BYTE": [
+          51
+        ]
+      },
+      "verifiedOutcomes": 8272
+    },
+    "loop": {
+      "sha256": "08fab44c336bd149149ef9e4f6acf049852a014b2e4b7c4ceab25b540809ddb7",
+      "flashBytes": 18425,
+      "instructions": {
+        "MIKROSTRINGS_$$_MIKROLONGWORDTOHEX$LONGWORD$array_of_BYTE": [
+          71
+        ],
+        "MIKROSTRINGS_$$_MIKROLONGINTTOHEX$LONGINT$array_of_BYTE": [
+          78
+        ]
+      },
+      "verifiedOutcomes": 8272
+    }
+  },
+  "probes": {
+    "floatProbes": [
+      {
+        "target": "STM32G030F6",
+        "profile": "release",
+        "sha256": "c2edd8f6f759a6411c03aad4a6429000f560966ab51addf1bc2270aca084cf4d",
+        "sampleCount": 776
+      },
+      {
+        "target": "STM32G030F6",
+        "profile": "debug",
+        "sha256": "65d2f7f9c046d7fa37fabfc54574aece33bcccc6dba1c26f11b8bea19c00e67f",
+        "sampleCount": 776
+      },
+      {
+        "target": "STM32F401CC",
+        "profile": "release",
+        "sha256": "50500bd230f7026b11bff03c54a140bf5d9757a288fda7f3c26713d7d29a9d8e",
+        "sampleCount": 776
+      },
+      {
+        "target": "STM32F401CC",
+        "profile": "debug",
+        "sha256": "05dcacf355f70d7667c0924eea3fbefaefb45d771b38421fce0f67c9047b9ca4",
+        "sampleCount": 776
+      },
+      {
+        "target": "STM32F401RC",
+        "profile": "release",
+        "sha256": "50500bd230f7026b11bff03c54a140bf5d9757a288fda7f3c26713d7d29a9d8e",
+        "sampleCount": 776
+      },
+      {
+        "target": "STM32F401RC",
+        "profile": "debug",
+        "sha256": "05dcacf355f70d7667c0924eea3fbefaefb45d771b38421fce0f67c9047b9ca4",
+        "sampleCount": 776
+      },
+      {
+        "target": "STM32F401RE",
+        "profile": "release",
+        "sha256": "62b2cd75bec08fb35773e28e5c0a974501919d2d23b31969fdce9d46bcf8abe2",
+        "sampleCount": 776
+      },
+      {
+        "target": "STM32F401RE",
+        "profile": "debug",
+        "sha256": "1f1ce693105d7fcde86272ff0c425a076ed4954eaf49e8edc5b0b38bae2da363",
+        "sampleCount": 776
+      },
+      {
+        "target": "STM32F767ZI",
+        "profile": "release",
+        "sha256": "c89ba09e976f96e02d4f7530198ced4d38e2ef50d5ccd3d3f61c71ab29eb61f3",
+        "sampleCount": 776
+      },
+      {
+        "target": "STM32F767ZI",
+        "profile": "debug",
+        "sha256": "12f880dcda5a5fb7b496ffcf3c9eba3b294577848dfb4e02487c5cd9789630fd",
+        "sampleCount": 776
+      },
+      {
+        "target": "STM32H743VI",
+        "profile": "release",
+        "sha256": "eb67bc398ec9630ced77e713203588004d3a43e943ffdd66c4ed57b760e17c0e",
+        "sampleCount": 776
+      },
+      {
+        "target": "STM32H743VI",
+        "profile": "debug",
+        "sha256": "88c67fc937f04bc673cec4b029f0e2ca9002fa9b48eaaaf43d190261a85ce620",
+        "sampleCount": 776
+      }
+    ],
+    "signedHexProbes": [
+      {
+        "target": "STM32G030F6",
+        "profile": "release",
+        "sha256": "7245fc17217223bbceb1f50c364442b1c19f0192c4b6c22e2c5f56c969aa26ec",
+        "sampleCount": 38,
+        "verifiedBytes": 1178
+      },
+      {
+        "target": "STM32G030F6",
+        "profile": "debug",
+        "sha256": "a9bf48e71671084e52e6a704b139f172e68a83fa0dff7c5d027123e9e03836f4",
+        "sampleCount": 38,
+        "verifiedBytes": 1178
+      },
+      {
+        "target": "STM32F103RB",
+        "profile": "release",
+        "sha256": "2dbb33f97c1f94fd47fd54cc408892fdd4f058f7fc0c5c725b7e85b979611e54",
+        "sampleCount": 38,
+        "verifiedBytes": 1178
+      },
+      {
+        "target": "STM32F103RB",
+        "profile": "debug",
+        "sha256": "0ba475fc01e89ff5ca88485b6dd248df050ebbdbe0e309b779f994f3962ca01a",
+        "sampleCount": 38,
+        "verifiedBytes": 1178
+      },
+      {
+        "target": "STM32F401CC",
+        "profile": "release",
+        "sha256": "c2328787c1c619e6c00b8878189d45a9a50a04ac4f950d1c54ad0fac70032159",
+        "sampleCount": 38,
+        "verifiedBytes": 1178
+      },
+      {
+        "target": "STM32F401CC",
+        "profile": "debug",
+        "sha256": "8e0b9b739cca108360d8d8020d8df711ee39f0cf75bd0187b0afea550c3ebe63",
+        "sampleCount": 38,
+        "verifiedBytes": 1178
+      },
+      {
+        "target": "STM32F401RC",
+        "profile": "release",
+        "sha256": "c2328787c1c619e6c00b8878189d45a9a50a04ac4f950d1c54ad0fac70032159",
+        "sampleCount": 38,
+        "verifiedBytes": 1178
+      },
+      {
+        "target": "STM32F401RC",
+        "profile": "debug",
+        "sha256": "8e0b9b739cca108360d8d8020d8df711ee39f0cf75bd0187b0afea550c3ebe63",
+        "sampleCount": 38,
+        "verifiedBytes": 1178
+      },
+      {
+        "target": "STM32F401RE",
+        "profile": "release",
+        "sha256": "d9cc74f419ae173db7ad8087618b98a9247aadafe7cc159f1c6d404f13385aa0",
+        "sampleCount": 38,
+        "verifiedBytes": 1178
+      },
+      {
+        "target": "STM32F401RE",
+        "profile": "debug",
+        "sha256": "cb9ec70217ecf196c3209356f495da7f947ff82011b564cc2ccaa07f592ffe97",
+        "sampleCount": 38,
+        "verifiedBytes": 1178
+      },
+      {
+        "target": "STM32F405RG",
+        "profile": "release",
+        "sha256": "04e9451f77922042ea6ba97eb9161e98385995082dd019aede32417e6c29d380",
+        "sampleCount": 38,
+        "verifiedBytes": 1178
+      },
+      {
+        "target": "STM32F405RG",
+        "profile": "debug",
+        "sha256": "79d8dbfb388d50448b95bf2f785197736ff30d56232a4e539d055f4b5706e67b",
+        "sampleCount": 38,
+        "verifiedBytes": 1178
+      },
+      {
+        "target": "STM32F407VG",
+        "profile": "release",
+        "sha256": "e7df005d7bf42b11ec7cff308a1cb93e8ea76b12c2cd0f3c467cd44e60e4ca56",
+        "sampleCount": 38,
+        "verifiedBytes": 1178
+      },
+      {
+        "target": "STM32F407VG",
+        "profile": "debug",
+        "sha256": "47fbe50a579a561065bdba1fbc866c985f3b4c6bc6844228266996ce6bf6baa5",
+        "sampleCount": 38,
+        "verifiedBytes": 1178
+      },
+      {
+        "target": "STM32F767ZI",
+        "profile": "release",
+        "sha256": "12376453eeade5b48c8e08cc3dfbe9fae1baa0c546e2175d5cb05defb1292ed3",
+        "sampleCount": 38,
+        "verifiedBytes": 1178
+      },
+      {
+        "target": "STM32F767ZI",
+        "profile": "debug",
+        "sha256": "68866665dbc5884b370618c26b717233bd9c7e9464ac6aad9d8c2b06dcedadc4",
+        "sampleCount": 38,
+        "verifiedBytes": 1178
+      },
+      {
+        "target": "STM32H743VI",
+        "profile": "release",
+        "sha256": "d850a2e0c3f506c0426025360ab1071841352102994b9cf1d8ae4a0dba311614",
+        "sampleCount": 38,
+        "verifiedBytes": 1178
+      },
+      {
+        "target": "STM32H743VI",
+        "profile": "debug",
+        "sha256": "661944202e3fdb37c3b42558aecf8ef4322048278067b208fa00a1359e50c73d",
+        "sampleCount": 38,
+        "verifiedBytes": 1178
+      }
+    ],
+    "negative": [
+      {
+        "bits": "0x4f000000",
+        "profile": "debug",
+        "haltedBeforeAnyStore": true
+      },
+      {
+        "bits": "0x4f000000",
+        "profile": "release",
+        "haltedBeforeAnyStore": true
+      },
+      {
+        "bits": "0xcf000000",
+        "profile": "debug",
+        "haltedBeforeAnyStore": true
+      },
+      {
+        "bits": "0xcf000000",
+        "profile": "release",
+        "haltedBeforeAnyStore": true
+      },
+      {
+        "bits": "0x7f7fffff",
+        "profile": "debug",
+        "haltedBeforeAnyStore": true
+      },
+      {
+        "bits": "0x7f7fffff",
+        "profile": "release",
+        "haltedBeforeAnyStore": true
+      },
+      {
+        "bits": "0x7f800000",
+        "profile": "debug",
+        "haltedBeforeAnyStore": true
+      },
+      {
+        "bits": "0x7f800000",
+        "profile": "release",
+        "haltedBeforeAnyStore": true
+      },
+      {
+        "bits": "0xff800000",
+        "profile": "debug",
+        "haltedBeforeAnyStore": true
+      },
+      {
+        "bits": "0xff800000",
+        "profile": "release",
+        "haltedBeforeAnyStore": true
+      },
+      {
+        "bits": "0x7fc00000",
+        "profile": "debug",
+        "haltedBeforeAnyStore": true
+      },
+      {
+        "bits": "0x7fc00000",
+        "profile": "release",
+        "haltedBeforeAnyStore": true
+      },
+      {
+        "bits": "0x7fa00001",
+        "profile": "debug",
+        "haltedBeforeAnyStore": true
+      },
+      {
+        "bits": "0x7fa00001",
+        "profile": "release",
+        "haltedBeforeAnyStore": true
+      },
+      {
+        "case": "short open string",
+        "profile": "debug",
+        "haltedBeforeAnyStore": true
+      },
+      {
+        "case": "short open string",
+        "profile": "release",
+        "haltedBeforeAnyStore": true
+      },
+      {
+        "case": "short fixed string",
+        "code": "MP016",
+        "line": 2,
+        "staleMarkerRemoved": true
+      }
+    ],
+    "floatOracleSha256": "62264d09588ece39d03db8ce1e34d4b1bad73843508536c0b95c247f18c5d52a"
+  },
+  "focusedPythonTests": 13
+}

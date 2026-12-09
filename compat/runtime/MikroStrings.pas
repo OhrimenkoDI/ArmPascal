@@ -301,17 +301,19 @@ begin
 end;
 
 procedure MikroLongWordToHex(Value: LongWord; var Dest: array of Byte);
+var Digits: PByte;
 begin
   { Check before any store, including the terminating zero. }
   if Length(Dest) < 9 then Halt(201);
-  Dest[0] := HexDigits[Value shr 28];
-  Dest[1] := HexDigits[(Value shr 24) and $F];
-  Dest[2] := HexDigits[(Value shr 20) and $F];
-  Dest[3] := HexDigits[(Value shr 16) and $F];
-  Dest[4] := HexDigits[(Value shr 12) and $F];
-  Dest[5] := HexDigits[(Value shr 8) and $F];
-  Dest[6] := HexDigits[(Value shr 4) and $F];
-  Dest[7] := HexDigits[Value and $F];
+  Digits := @HexDigits[0];
+  Dest[0] := Digits[Value shr 28];
+  Dest[1] := Digits[(Value shr 24) and $F];
+  Dest[2] := Digits[(Value shr 20) and $F];
+  Dest[3] := Digits[(Value shr 16) and $F];
+  Dest[4] := Digits[(Value shr 12) and $F];
+  Dest[5] := Digits[(Value shr 8) and $F];
+  Dest[6] := Digits[(Value shr 4) and $F];
+  Dest[7] := Digits[Value and $F];
   Dest[8] := 0;
 end;
 
@@ -326,7 +328,8 @@ procedure MikroFloatToStr(Value: System.Single; var Dest: array of Byte);
 var
   Bits: record case Byte of 0: (Float: System.Single); 1: (Raw: LongWord); end;
   Magnitude, Mantissa, Whole, Remainder, Fraction, Divisor, Quotient: LongWord;
-  Wide, Top, Mask, Half, Tail: QWord;
+  Wide: record case Byte of 0: (Value: QWord); 1: (LowWord, HighWord: LongWord); end;
+  Top, Mask, Half, Tail: QWord;
   Shift, Discard, Count, Cursor, i: LongInt;
   Negative: Boolean;
   Digits: array[0..9] of Byte;
@@ -350,23 +353,31 @@ begin
   end else begin Whole := 0; Remainder := Mantissa; end;
   Fraction := 0;
   if (Shift > 0) and (Shift < 64) then begin
-    Wide := QWord(Remainder) * 100000;
+    Wide.Value := QWord(Remainder) * 100000;
     {$ifdef CPUARMV6M}
     { Native M0 software multiplication rounds the scaled fraction to binary32.
       Recreate nearest-even using integers; do not change global SOFT rounding. }
-    Top := Wide; Discard := 0;
+    Top := Wide.Value; Discard := 0;
     while Top > $FFFFFF do begin Top := Top shr 1; Inc(Discard); end;
     if Discard > 0 then begin
       Mask := (QWord(1) shl Discard) - 1;
       Half := QWord(1) shl (Discard - 1);
-      Tail := Wide and Mask;
+      Tail := Wide.Value and Mask;
       if (Tail > Half) or ((Tail = Half) and ((Top and 1) <> 0)) then Inc(Top);
-      Wide := Top shl Discard;
+      Wide.Value := Top shl Discard;
     end;
     {$endif}
     { Native M4/M7 startup selects toward-zero. Integer truncation of the exact
       scaled fraction gives the same integer, without relying on an FPU. }
-    Fraction := LongWord(Wide shr Shift);
+    {$ifdef CPUARMV6M}
+    Fraction := LongWord(Wide.Value shr Shift);
+    {$else}
+    { Split at the 32-bit boundary so the ARM backend emits native shifts. }
+    if Shift < 32 then
+      Fraction := (Wide.LowWord shr Shift) or (Wide.HighWord shl (32 - Shift))
+    else
+      Fraction := Wide.HighWord shr (Shift - 32);
+    {$endif}
   end;
   Count := 0;
   repeat
