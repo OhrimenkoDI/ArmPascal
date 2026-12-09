@@ -101,7 +101,7 @@ def project_symbols(sources, paths=None, *, with_types=False, with_records=False
     return (routines, strings, aliases) if with_types else (routines, strings)
 
 
-def lower_strings(tokens, path, routines=(), external_strings=(), external_types=(), external_records=(), external_char_types=(), project_storage=None, *, record_constants=(), checked_char_addresses=(), checked_string_pointer_types=(), approved_with=None, goz_window_strtofloat=False, string_arrays=None, decimal_append=None, fixed_record=None):
+def lower_strings(tokens, path, routines=(), external_strings=(), external_types=(), external_records=(), external_char_types=(), project_storage=None, *, record_constants=(), checked_char_addresses=(), checked_string_pointer_types=(), approved_with=None, goz_window_strtofloat=False, string_arrays=None, decimal_append=None, fixed_record=None, checked_char_pointers=()):
     from .frontend import CompatibilityError
     from .records import prepare_records, parameter_regions
     imported_storage=project_storage.context(tokens,path,approved_with=approved_with) if project_storage is not None else {}
@@ -130,7 +130,8 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
     literals = (project_storage.literals(local_module) if project_storage is not None
                 else named_literals(local_module,length_arguments(local_module)))
     from .chararrays import char_arrays,validate_index
-    char_positions=char_arrays(tokens)
+    char_positions={i:spec for i,spec in char_arrays(tokens).items()
+                    if tokens[i].start not in checked_char_pointers}
     constants = CapacityConstants(tokens)
     def fixed_capacity(j):
         try: return constants.string_capacity(j)

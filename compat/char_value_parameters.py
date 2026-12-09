@@ -1,10 +1,10 @@
-"""Local Byte-result functions with one directly declared Char value parameter."""
+"""Resolve single Char value parameters in local and directly imported functions."""
 
 from .ascii import ordinal
 from .ram_scopes import ScalarScopes
 
 
-def char_signatures(module, scopes, imports):
+def char_headers(module):
     keys, tokens = module.keys, module.tokens
     signatures = {}
     for i in range(len(keys)-9):
@@ -13,7 +13,11 @@ def char_signatures(module, scopes, imports):
             continue
         name = keys[i+1]
         signatures.setdefault(name,[]).append((i+1,i+3,i+9))
+    return signatures
 
+
+def char_signatures(module, scopes, imports, signatures):
+    keys = module.keys
     verified = {}
     for name, headers in signatures.items():
         if name in imports or {bind.declaration for bind in scopes.names.get(name,())}!={scope for scope,_,_ in headers}:
@@ -34,7 +38,8 @@ def char_signatures(module, scopes, imports):
 def local_char_values(module, project, strings):
     keys,tokens = module.keys,module.tokens
     empty = (set(),set(),[],set(),set())
-    if not any(keys[i:i+5]==[':','char',')',':','byte'] for i in range(len(keys)-4)):
+    headers = char_headers(module)
+    if not headers and (not module.imports or 'char' not in keys):
         return empty
     if any(key in ('class','object','overload','operator','label') for key in keys):
         return empty
@@ -45,11 +50,32 @@ def local_char_values(module, project, strings):
         return empty
     inside_with = {i for first,last in with_scopes for i in range(first,last+1)}
     imported = set()
-    for dependency,_ in module.imports:
+    imported_sources = {}
+    imported_calls = {}
+    seen = set(keys)
+    for dependency, position in module.imports:
         owners = [owner for owner in getattr(project,'modules',()) if owner.is_unit and owner.name==dependency]
         if len(owners)!=1:
             return empty
-        imported.update(public_names(owners[0]))
+        owner, = owners
+        names = public_names(owner)
+        imported.update(names)
+        for name in names & seen:
+            imported_sources.setdefault(name, set()).add(owner.path)
+        if {'overload','char','byte','system'}.intersection(names) or 'overload' in owner.keys:
+            continue
+        available = 0 if module.public(position) else module.boundary
+        for name, candidates in char_headers(owner).items():
+            if name not in seen:
+                continue
+            public_headers = {index for index,_,_ in candidates if owner.public(index)}
+            if len(public_headers) == 1 and public_headers == {
+                index for index in owner.declarations if owner.public(index) and owner.keys[index] == name
+            }:
+                latest = imported_calls.get(name, available)
+                imported_calls[name] = min(available, latest)
+    if not headers and not imported_calls:
+        return empty
 
     def unsupported(_index,_reason):
         raise ValueError
@@ -60,9 +86,10 @@ def local_char_values(module, project, strings):
         return empty
     if {'char','byte','system'} & (imported | scopes.names.keys()):
         return empty
-    functions = char_signatures(module,scopes,imported)
+    functions = char_signatures(module,scopes,imported,headers)
     formal_uses, scalar_arguments, edits, literals, elements = empty
-    visible_calls = {}
+    visible_calls = {name: position for name, position in imported_calls.items()
+                     if len(imported_sources[name]) == 1 and name not in scopes.names}
     for name,(header,parameter,(first,last)) in functions.items():
         references = {i for i in range(first+1,last) if keys[i]==keys[parameter]}
         if references & inside_with:
@@ -77,7 +104,7 @@ def local_char_values(module, project, strings):
         scope = scopes.owners[i]
         if scope:
             first,last = scopes.bodies.get(scope,(0,0))
-            if not first<i<last or any(bind.scope==scope for bind in scopes.names[key]):
+            if not first<i<last or any(bind.scope==scope for bind in scopes.names.get(key, ())):
                 continue
         start = i+2
         parsed = ordinal(tokens,start)

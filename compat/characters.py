@@ -1,7 +1,7 @@
 """Preserve AnsiChar storage; explicitly encode literals and string byte stores.
 
-Direct variables only. Arithmetic, pointers, compound fields and ambiguous names
-are rejected instead of replacing all Char types with Byte.
+Arithmetic, compound fields and ambiguous names are rejected. Direct indexed
+pointer reads retain the element type checked by the ARM backend.
 """
 from .ascii import ordinal
 
@@ -85,6 +85,12 @@ def lower_characters(tokens,strings,path,module,project):
                 edits.extend([(tokens[i+2].start,tokens[i+2].start,'System.AnsiChar('),
                               (tokens[stop-1].end,tokens[stop-1].end,')')])
                 allowed_elements.add(i+2);continue
+            if len(rhs) in (5,6) and tokens[i+2].kind=='id' and rhs[1:3]==['^','['] and rhs[-1]==']':
+                index = tokens[i+5:stop-1]
+                if (len(index)==1 and index[0].kind in ('id','number','hex')
+                        or len(index)==2 and index[0].text in ('+','-') and index[1].kind in ('number','hex')):
+                    # Keep the original value and let the backend check the pointer's element type.
+                    continue
             from .chararrays import simple_char_cast
             if simple_char_cast(tokens,i+2,stop):
                 if is_char(i+4):used.add(i+4)
