@@ -532,7 +532,8 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
                                     cursor=end
                                     return Expr(member,expression_kind)
                             if end==i+3:
-                                member=predicate_record_field(i,end,'byte',fixed_dtcm=False)
+                                member=(predicate_record_field(i,end,'byte')
+                                        or predicate_record_field(i,end,'byte',fixed_dtcm=False))
                                 if member is not None:
                                     cursor=end
                                     return Expr(member,'u8')
