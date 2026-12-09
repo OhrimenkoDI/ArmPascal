@@ -3,7 +3,7 @@
 Scalar assignments, IF/WHILE/UNTIL comparisons, simple RAM-alias IF predicates
 and verified Boolean procedure arguments are lowered. Other uses fail closed, including VAR/addressing/loop counters.
 """
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import re
 from .sbit_bindings import bind_imported_sbits, bind_local_sbits, named_with_scopes, public_names
 from .callback_project import Module
@@ -19,6 +19,7 @@ class Expr:
     constant: int | None = None
     origin: str | None = None
     canonical: bool = False
+    ordinary_i16: bool = False
 
 
 def imported_scalar(owner, name, project, scalar_type, *, fixed_target=None):
@@ -428,10 +429,14 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
             else:
                 imported_predicates[cache_key]=None
                 for kind in ('word','dword','byte','longint','integer'):
-                    operand=imported_scalar(owner,name,project,kind,fixed_target=target if kind=='integer' else None)
+                    operand=imported_scalar(owner,name,project,kind)
                     if operand is not None:
-                        imported_predicates[cache_key]=Expr(operand,types[kind])
+                        imported_predicates[cache_key]=Expr(operand,types[kind],ordinary_i16=kind=='integer')
                         break
+                else:
+                    operand=imported_scalar(owner,name,project,'integer',fixed_target=target)
+                    if operand is not None:
+                        imported_predicates[cache_key]=Expr(operand,'i16')
         return imported_predicates[cache_key]
 
     def predicate_record_field(first,last,kind,*,fixed_dtcm=True,array_index=None):
@@ -473,7 +478,7 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
             if key=='(':
                 value=expression(1)
                 if cursor>=last or keys[cursor]!=')':fail(i,'Unbalanced sbit expression')
-                cursor+=1;return Expr('('+value.code+')',value.kind,value.bits,value.constant,value.origin,value.canonical)
+                cursor+=1;return replace(value,code='('+value.code+')')
             if key=='not':
                 value=atom()
                 if value.kind=='bit':return Expr('('+value.code+' xor 1)','bit',True,origin=value.origin)
@@ -557,8 +562,9 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
                     left=Expr('System.'+cast+'('+left.code+' or '+right.code+')','acc'+left.kind[5:],True,origin=left.origin)
                     continue
                 if (checked_predicate and left.kind=='i16' and right.kind=='literal'
-                        and right.constant==0 and op=='<'):
-                    left=Expr(f'({left.code} < 0)','bool',left.bits,canonical=True)
+                        and ((op=='<' and right.constant==0)
+                             or (left.ordinary_i16 and op in ('<','>') and 0<=right.constant<=0x7fff))):
+                    left=Expr(f'({left.code} {op} {right.constant})','bool',left.bits,canonical=True)
                     continue
                 if (checked_predicate and left.kind=='i32' and right.kind=='literal'
                         and right.constant<=0x7fffffff and op in ('=','<>')):
