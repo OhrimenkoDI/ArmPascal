@@ -154,7 +154,32 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
         return f'APCWriteRAMBit(System.LongWord(@{name}), {width}, {bit}, {value})'
     precedence={'=':1,'<>':1,'<':1,'>':1,'<=':1,'>=':1,
                 '+':2,'or':2,'xor':2,'and':3,'shl':3}
-    def parse(first,last):
+    def field_condition(first,last):
+        if target!='STM32F767ZI' or last-first!=13:
+            return None
+        root,field,alias=keys[first+1],keys[first+3],keys[first+9]
+        expected=['(',root,'.',field,'>','0',')','and','(',alias,'=','1',')']
+        if keys[first:last]!=expected or alias not in bindings or not bindings[alias].ram_width:
+            return None
+        index=first+1
+        if tokens[index].kind!='id' or tokens[first+3].kind!='id':
+            return None
+        from .const_pointers import enum_declarations
+        from .record_members import public_dword_member
+        visible=[owner for owner,start,names in imports.values() if start<=index and root in names]
+        if len(visible)!=1:
+            fail(index,'Eager DWord field condition requires one visible record owner')
+        owner,=visible
+        protected={root,owner.name,'system','apcrambits','apcreadrambit'}
+        if (module.name in protected or any(keys[i] in protected for i in declarations | enum_declarations(module))
+                or any((protected-{root,owner.name}).intersection(names) or (other is not owner and owner.name in names)
+                       for other,start,names in imports.values() if start<=index)):
+            fail(index,'Eager DWord field condition conflicts with a visible declaration')
+        value=public_dword_member(owner,root,field,project)
+        if value is None:
+            fail(index,'Eager field condition requires an ordinary public DWord record field')
+        return index,value
+    def parse(first,last,field_operand=None):
         cursor=first
         def atom():
             nonlocal cursor
@@ -171,6 +196,8 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
                     return Expr('((not System.LongWord('+value.code+')) and 255)','u8',True)
                 if value.kind=='bool' and value.bits:return Expr('(not '+value.code+')','bool',True,canonical=value.canonical)
                 fail(i,'NOT supports a sbit, a Byte-cast sbit or a Boolean comparison only')
+            if field_operand is not None and i==field_operand[0]:
+                cursor+=2;return Expr(field_operand[1],'u32')
             if i in ram:
                 cursor+=2;return Expr(ram_read(i),'bit',True)
             if key in bindings:
@@ -309,7 +336,8 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
                 relation = '= 0' if negated else '<> 0'
                 value = Expr(f'({binding.read_expression()} {relation})','bool',True,canonical=True)
             else:
-                value=parse(first,last)
+                field_operand=field_condition(first,last) if key=='if' and keys[last]=='then' else None
+                value=parse(first,last,field_operand)
             if value.kind=='bit' and value.origin in bindings and bindings[value.origin].serial:
                 value=Expr('('+value.code+' <> 0)','bool',True,canonical=True)
             if value.kind!='bool':fail(first,'sbit condition requires an explicit comparison')

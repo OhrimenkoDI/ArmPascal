@@ -49,6 +49,52 @@ def definitions(module):
     return result
 
 
+def public_dword_member(owner, name, field, project):
+    """Resolve one ordinary root and one field of a public record it owns."""
+    from .const_pointers import enum_declarations
+    from .ram_scopes import ScalarScopes
+    from .sbit_bindings import public_names
+
+    records = definitions(owner)
+    types = {record['name']:record['name'] for record in records}
+
+    def unsupported(_index, _message):
+        raise ValueError
+
+    try:
+        scopes = ScalarScopes(owner,types,unsupported)
+    except ValueError:
+        return None
+    candidates = scopes.names.get(name, ())
+    if len(candidates)!=1:
+        return None
+    root, = candidates
+    if root.scope or root.storage!='module' or root.kind is None or not owner.public(root.declaration):
+        return None
+    placement = root.declaration+4
+    if owner.keys[placement:placement+1] in (['absolute'],['volatile'],['sfr'],['external'],['far']):
+        return None
+    candidates = [record for record in records if record['name']==root.kind]
+    if len(candidates)!=1:
+        return None
+    record, = candidates
+    type_index = record['nameIndex']
+    if (not record['moduleScope'] or not owner.public(type_index) or record['packed']
+            or record['end']>=root.declaration or not record['fields']
+            or record['fields'].get(field)!=('named','dword')):
+        return None
+    if {binding.declaration for binding in scopes.names.get(root.kind,())}!={type_index}:
+        return None
+    protected = {name, root.kind, 'dword', 'system'}
+    if {'dword','system'}.intersection(scopes.names) or any(owner.keys[i] in protected for i in enum_declarations(owner)):
+        return None
+    for dependency, _ in owner.imports:
+        sources = [unit for unit in project.modules if unit.is_unit and unit.name==dependency]
+        if len(sources)!=1 or {'dword','system'}.intersection(public_names(sources[0])):
+            return None
+    return f'{owner.tokens[1].text}.{owner.tokens[root.declaration].text}.{field}'
+
+
 def allowed_members(tokens,path,project=None,*,include_length=False,raw_byte_names=(),ordinary_word_fields=()):
     ordinary_word_fields = set(ordinary_word_fields)
     candidates=[i for i,t in enumerate(tokens) if i>=2 and t.kind=='id'
