@@ -357,7 +357,9 @@ def bind_imported_sbits(module, target, project, local_bindings, *, shuttle_fixe
                 resolved[name] = replace(resolved[name], gpio_byte_comparison=comparison)
         if target == 'STM32F767ZI':
             from .goz_g2t_manual_stop import verified_manual_stop
+            from .goz_g2t_translate_flags import verified_translate_flags
             approved |= verified_manual_stop(module, resolved, defining_units, with_scopes)
+            approved |= verified_translate_flags(module, resolved, defining_units, with_scopes, owners)
         all_verified = all(approved_with_at(approved_with,start) for start,_ in with_scopes)
         outside = [uses[name] for name, binding in resolved.items() if not all_verified and name not in approved and
                    (target != 'STM32F767ZI' or binding.ram_width != 32 or binding.ram_symbol is None)]

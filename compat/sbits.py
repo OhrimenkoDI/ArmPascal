@@ -713,13 +713,14 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
             else:lhs=validate_lhs(i)
             if last<len(keys) and keys[last] in ('to','downto'):fail(i,'sbit cannot be used in a FOR control assignment')
             connection=bindings.get(keys[name]) if write and ram_lhs is None else None
-            direct_ram = (target=='STM32F767ZI' and connection is not None and connection.ram_width==32
-                          and not scoped_reference(range(name,last)))
+            ram_destination = target=='STM32F767ZI' and connection is not None and connection.ram_width==32
+            direct_ram = ram_destination and not scoped_reference(range(name,last))
             checked = (checked_scope and direct_ram
                        and all(bindings[keys[j]].ram_width==32 for j in range(first,last)
                                if keys[j] in bindings))
             literal=boolean_bit_literal(first,last) if write else None
-            if direct_ram and last==first+4:
+            # Imported bindings already prove that every use is outside resolved WITH blocks.
+            if ram_destination and last==first+4 and (direct_ram or keys[name] in imported):
                 literal=literal or boolean_cast_literal(first,last)
             value=(literal or gpio_comparison(first,last,connection)
                    or fixed_ram_word_comparison(first,last,connection)
