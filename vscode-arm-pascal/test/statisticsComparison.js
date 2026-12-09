@@ -50,7 +50,16 @@ function elements(root, tag) {
         : [...(child.tag === tag ? [child] : []), ...elements(child,tag)]);
 }
 
-function testView(script, before, after, comparison) {
+function testView(script, hostScript, before, after, comparison) {
+    const buildLabel = vm.runInNewContext(hostScript + '\nbuildLabel;', {
+        module: {},
+        require(name) {
+            if (name === 'vscode') return {workspace: {asRelativePath: uri => uri}};
+            if (name === './statisticsComparison') return {compareReports};
+            return require(name);
+        },
+    });
+    const label = data => buildLabel({uri:'build-statistics.json', data});
     const ids = Object.fromEntries(['project','build','actions','content','sections'].map(id => [id, new Element('div')]));
     const actions = [];
     let message;
@@ -65,10 +74,13 @@ function testView(script, before, after, comparison) {
         assert(button, text);
         button.action('click');
     }
-    const names = {name:before.name, target:before.target, fpu:before.fpu, location:'build-statistics.json'};
-    const build = {kind:'comparison', before:{...names, profile:'debug'}, after:{...names, profile:'release'}, comparison};
+    const baseline = {...before, optimizationFlags:['-O2']};
+    const optimized = {...after, optimizationFlags:['-O3','-Os']};
+    const build = {kind:'comparison', before:label(baseline), after:label(optimized), comparison};
+    const displayedFlags = () => elements(ids.content,'code').map(item => item.textContent);
     update(build);
     assert.equal(ids.project.textContent,'Compare Build Statistics');
+    assert.deepEqual(displayedFlags(),['-O2','-O3 -Os']);
     assert.match(ids.content.textContent,/-9[,.\s]?108/);
     click(ids.sections,'Sections');
     assert.match(ids.content.textContent,/\.text.*-9[,.\s]?108/);
@@ -106,9 +118,22 @@ function testView(script, before, after, comparison) {
     update({...build,before:build.after,after:build.before,comparison:compareReports(after,before)});
     click(ids.sections,'Summary');
     assert.equal(ids.build.textContent,'release → debug');
+    assert.deepEqual(displayedFlags(),['-O3 -Os','-O2']);
     assert.match(ids.content.textContent,/\+9[,.\s]?108/);
 
-    update({kind:'statistics',report:before});
+    const legacy = {...before};
+    delete legacy.optimizationFlags;
+    update({...build,before:label(legacy)});
+    assert.match(elements(ids.content,'section')[0].textContent,/Optimization flags · Not recorded/);
+    assert.deepEqual(displayedFlags(),['-O3 -Os']);
+
+    update({kind:'statistics',report:optimized});
+    assert.deepEqual(displayedFlags(),['-O3 -Os']);
+    for (const historical of [legacy,{...legacy,optimizationFlags:[]}]) {
+        update({kind:'statistics',report:historical});
+        assert.match(ids.content.textContent,/Optimization flags · Not recorded/);
+        assert.deepEqual(displayedFlags(),[]);
+    }
     assert.equal(ids.project.textContent,before.name);
     click(ids.sections,'Functions');
     assert.match(ids.content.textContent,/SETPWMTIMER/i);
@@ -168,7 +193,9 @@ exports.run = async function () {
         done('added_removed_and_ambiguous_names');
 
         const script = await fs.readFile(path.join(ext.extensionPath,'resources','statistics.js'),'utf8');
-        testView(script,before,after,comparison);
+        const hostScript = await fs.readFile(path.join(ext.extensionPath,'src','statistics.js'),'utf8');
+        testView(script,hostScript,before,after,comparison);
+        done('actual_optimization_flags_in_single_and_swapped_comparison_views');
         done('search_sort_show_unchanged_swap_and_source_messages');
 
         await waitRendered(await api.showStatistics(uris[0]));

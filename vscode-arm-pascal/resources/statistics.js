@@ -39,6 +39,13 @@ function tableHeader(table, names) {
     table.append(header);
 }
 
+function optimizationFlags(flags) {
+    const line = node('p');
+    const recorded = Array.isArray(flags) && flags.length && flags.every(flag => typeof flag === 'string' && flag.length);
+    line.append('Optimization flags · ', recorded ? node('code',flags.join(' ')) : 'Not recorded');
+    return line;
+}
+
 function summary() {
     const data = report.memory;
     const layout = node('div');
@@ -56,7 +63,7 @@ function summary() {
         card.append(node('h2',title),node('p',metric),meter,node('p',note));
         layout.append(card);
     }
-    main.append(layout);
+    main.append(optimizationFlags(report.optimizationFlags),layout);
     if (data.fixedDTCMRecord) {
         const {address, bytes} = data.fixedDTCMRecord;
         main.append(node('p','Fixed DTCM record В· '+number.format(bytes)+' bytes at '+hex(address)));
@@ -224,7 +231,7 @@ function comparisonSummary() {
     for (const [title, build] of [['Baseline',comparison.before],['Comparison',comparison.after]]) {
         const card = node('section');
         card.append(node('h2',title),node('p',build.name+' · '+[build.target,build.profile,build.fpu].join(' · ')),
-            node('p',build.location));
+            optimizationFlags(build.optimizationFlags),node('p',build.location));
         builds.append(card);
     }
     const table = node('table');

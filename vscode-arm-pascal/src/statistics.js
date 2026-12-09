@@ -51,7 +51,7 @@ async function readStatistics(uri) {
 
 function buildLabel({uri, data}) {
     return {name:data.name, target:data.target, profile:data.profile, fpu:data.fpu,
-        location:vscode.workspace.asRelativePath(uri)};
+        optimizationFlags:data.optimizationFlags, location:vscode.workspace.asRelativePath(uri)};
 }
 
 async function openSource(data, address) {
