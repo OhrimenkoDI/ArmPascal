@@ -11,10 +11,12 @@ procedure MikroByteToHex(Value: Byte; var Dest: array of Byte);
 procedure MikroLongIntToHex(Value: System.LongInt; var Dest: array of Byte);
 procedure MikroLongWordToHex(Value: LongWord; var Dest: array of Byte);
 procedure MikroWordToStr(Value: Word; var Dest: array of Byte);
+procedure MikroWordToStrWithZeros(Value: Word; var Dest: array of Byte);
 procedure MikroLtrim(var Dest: array of Byte);
 procedure MikroRtrim(var Dest: array of Byte);
 function MikroStrToWord(const Source: array of Byte): Word;
 function MikroStrToInt(const Source: array of Byte): System.SmallInt;
+function MikroHexToByte(const Source: array of Byte): Byte;
 function MikroHexToLong(const Source: array of Byte): LongWord;
 function MikroStrStr(const Source, Pattern: array of Byte): LongWord; overload;
 function MikroStrCmp(const Left, Right: array of Byte): System.SmallInt;
@@ -52,6 +54,23 @@ begin
     Dec(i);
   until Value = 0;
   Dest[5] := 0;
+end;
+
+procedure MikroWordToStrWithZeros(Value: Word; var Dest: array of Byte);
+var Index: SizeInt;
+    Quotient: LongWord;
+begin
+  if Length(Dest) < 6 then Halt(201);
+  for Index := 0 to 4 do Dest[Index] := 48;
+  Dest[5] := 0;
+  Index := 4;
+  while Value <> 0 do begin
+    { The 32-bit reciprocal is exact for every Word. }
+    Quotient := (LongWord(Value) * 52429) shr 19;
+    Dest[Index] := 48 + Value - Quotient * 10;
+    Value := Quotient;
+    Dec(Index);
+  end;
 end;
 
 procedure MikroLtrim(var Dest: array of Byte);
@@ -135,6 +154,16 @@ begin
   else
     Result := -1;
   end;
+end;
+
+function MikroHexToByte(const Source: array of Byte): Byte;
+var UpperDigit, LowerDigit: LongInt;
+begin
+  if Length(Source) < 2 then Halt(201);
+  UpperDigit := HexDigit(Source[0]);
+  LowerDigit := HexDigit(Source[1]);
+  if (UpperDigit < 0) or (LowerDigit < 0) then Exit(0);
+  Result := (UpperDigit shl 4) + LowerDigit;
 end;
 
 function MikroHexToLong(const Source: array of Byte): LongWord;
