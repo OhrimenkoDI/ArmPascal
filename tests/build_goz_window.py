@@ -5,6 +5,7 @@ from pathlib import Path
 import apc
 from compat.corpus import verify_snapshot
 from compat.goz_window_envelopes import FIX as ENVELOPE_CRC_FIX
+from compat.goz_window_ether_casts import CHECKSUM_FIX
 from compat.goz_window_tcp_control import FIX as TCP_CONTROL_FIX
 
 
@@ -29,7 +30,7 @@ LIBRARIES = (
 
 
 FEATURES = {'tcp-control': TCP_CONTROL_FIX, 'envelope-crc': ENVELOPE_CRC_FIX,
-            'input-crc': 'goz-window-input-crc-inline'}
+            'input-crc': 'goz-window-input-crc-inline', 'internet-checksum': CHECKSUM_FIX}
 
 
 def build(output, profile, *, compact=False, optimize_size=False, features=()):

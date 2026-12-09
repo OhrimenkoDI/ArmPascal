@@ -27,6 +27,15 @@
 
 Результаты `build/f767-window-internet-checksum/comparison.json`. Release `build/f767-window-internet-checksum/release/candidate/GOZWindow.bin`, SHA-256 `bfd9849a8d047ffa896bce9d580750fea156062190720f5b55232867f29bccad`. Debug SHA-256 `64626bc8bde7259bb02f66e0901bdec17badb246d62cae38fbbe24a97d63b5cd`.
 
+Обычная команда воспроизводит тот же Release побайтно. Стандартный каталог с четырьмя опциями `build/goz-window-arm-compact-size-tcp-control-envelope-crc-input-crc-internet-checksum/release`.
+
+```powershell
+$env:PYTHONPATH='.;tests;tmp/testdeps'
+python tests/build_goz_window.py --profile release --compact --optimize-size --feature tcp-control --feature envelope-crc --feature input-crc --feature internet-checksum
+```
+
+Проверочные сборки и машинные трассы воспроизводятся следующими командами.
+
 ```powershell
 $env:PYTHONDONTWRITEBYTECODE='1'
 $env:PYTHONPATH='.;tests;tmp/testdeps'
