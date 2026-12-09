@@ -5,7 +5,7 @@ and verified Boolean procedure arguments are lowered. Other uses fail closed, in
 """
 from dataclasses import dataclass
 import re
-from .sbit_bindings import bind_imported_sbits, bind_local_sbits
+from .sbit_bindings import bind_imported_sbits, bind_local_sbits, public_names
 from .callback_project import Module
 from .scoped_aliases import declared_names
 from .strings import declaration_names
@@ -19,6 +19,36 @@ class Expr:
     constant: int | None = None
     origin: str | None = None
     canonical: bool = False
+
+
+def imported_byte(owner, name, project):
+    from .const_pointers import enum_declarations
+    from .ram_scopes import ScalarScopes
+
+    def unsupported(_index, _message):
+        raise ValueError
+
+    try:
+        scopes = ScalarScopes(owner, {'byte':'u8'}, unsupported)
+    except ValueError:
+        return None
+    candidates = scopes.names.get(name, ())
+    if len(candidates)!=1:
+        return None
+    binding, = candidates
+    index = binding.declaration
+    if binding.scope or binding.kind!='u8' or binding.storage!='module' or not owner.public(index):
+        return None
+    if owner.keys[index+4:index+5] in (['absolute'],['volatile'],['sfr'],['external']):
+        return None
+    protected = {name, 'byte', 'system'}
+    if {'byte', 'system'} & scopes.names.keys() or protected & {owner.keys[j] for j in enum_declarations(owner)}:
+        return None
+    for dependency, _ in owner.imports:
+        sources = [unit for unit in project.modules if unit.is_unit and unit.name==dependency]
+        if len(sources)!=1 or {'byte', 'system'} & public_names(sources[0]):
+            return None
+    return f'{owner.tokens[1].text}.{owner.tokens[index].text}'
 
 
 def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram_starts=()):
@@ -47,12 +77,15 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
         names=declaration_names(tokens,i)
         kind=types.get(keys[i+1]) if keys[i+2] in (';',')') else None
         for n in names:variables.setdefault(keys[n],[]).append((n,kind))
+    imports={}
     for dep,pos in module.imports:
         owners=[m for m in getattr(project,'modules',[]) if m.is_unit and m.name==dep]
         if len(owners)!=1:fail(pos,'Bit expressions require a unique source for each direct USES unit')
         owner=owners[0]
         if any(owner.public(i) and owner.keys[i] in types for i in declared_names(owner)):
             fail(pos,'Imported scalar type shadows a sbit expression base type')
+        available=module.boundary if module.is_unit and not module.public(pos) else 0
+        imports[dep]=(owner,min(available,imports.get(dep,(None,available,None))[1]),public_names(owner))
     from .ram_scopes import ScalarScopes
     scopes=ScalarScopes(module,types,fail) if candidates else None
     def scalar(i):
@@ -65,29 +98,53 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
             fail(i,'sbit expression requires an unambiguous directly declared scalar with a supported explicit storage type')
         return items[0][1]
     ram={}
+    qualified={}
     for i in candidates:
         if tokens[i].kind!='id':fail(i,'RAM bit storage must be a directly named stored variable')
-        binding=scopes.resolve(i)
-        placement = binding.declaration + 4
-        if keys[placement:placement+1] == ['absolute'] and tokens[placement].start not in absolute_ram_starts:
-            fail(i,'A fixed-address SFR bit requires a peripheral register access rule')
-        kind=binding.kind
-        if kind not in ('u8','u16','u32','i16','i32'):
-            fail(i,'RAM bits require Byte, Word, DWord/LongWord, Integer or LongInt storage')
+        name=keys[i]
         if i and keys[i-1] in ('.','@','^'):
             fail(i,'Qualified/addressed RAM bit access is not supported')
+        visible=[owner for owner,start,names in imports.values() if start<=i and name in names]
+        protected={name, 'system'} | set(types)
+        if name in scopes.names or not visible:
+            binding=scopes.resolve(i)
+            if visible:
+                fail(i,'Imported declaration may shadow RAM bit storage')
+            placement = binding.declaration + 4
+            if keys[placement:placement+1] == ['absolute'] and tokens[placement].start not in absolute_ram_starts:
+                fail(i,'A fixed-address SFR bit requires a peripheral register access rule')
+            kind=binding.kind
+            if kind not in ('u8','u16','u32','i16','i32'):
+                fail(i,'RAM bits require Byte, Word, DWord/LongWord, Integer or LongInt storage')
+            storage=tokens[i].text
+        else:
+            if len(visible)!=1:
+                fail(i,'Imported RAM bit storage requires exactly one visible owner')
+            if (target!='STM32F767ZI' or module.public(i) or not keys[i+2].isascii()
+                    or not keys[i+2].isdecimal() or keys[i+3:i+4]!=[':=']):
+                fail(i,'Imported RAM bit storage requires a direct numeric bit assignment on STM32F767ZI')
+            owner,=visible
+            support={'system','apcrambits','apcreadrambit','apcwriterambit'}
+            generated=support | {owner.name}
+            protected.update(generated)
+            if (module.name in generated or generated.intersection(scopes.names)
+                    or any(support.intersection(names) or (owner is not other and owner.name in names)
+                           for other,start,names in imports.values() if start<=i)):
+                fail(i,'Imported RAM bit owner or generated support name is shadowed by a declaration')
+            if name not in qualified:
+                qualified[name]=imported_byte(owner,name,project)
+            storage=qualified[name]
+            if storage is None:
+                fail(i,'Imported RAM bit storage requires a public ordinary Byte')
+            kind='u8'
         for j in range(len(keys)-1):
             if keys[j:j+2]==['=','(']:
                 end=next((k for k in range(j+2,len(keys)) if keys[k]==')'),len(keys))
-                if keys[i] in keys[j+2:end] or set(keys[j+2:end]) & (set(types)|{'system'}):
+                if protected.intersection(keys[j+2:end]):
                     fail(i,'Enum/aggregate names may shadow RAM bit storage or base types')
-        for dep,pos in module.imports:
-            owner=next(m for m in project.modules if m.is_unit and m.name==dep)
-            if any(owner.public(n) and owner.keys[n]==keys[i] for n in declared_names(owner)):
-                fail(i,'Imported declaration may shadow RAM bit storage')
         width=int(kind[1:]);bit=int(keys[i+2].lstrip('b'))
         if bit>=width:fail(i+2,'RAM bit index exceeds the declared storage width')
-        ram[i]=(tokens[i].text,width,bit)
+        ram[i]=(storage,width,bit)
         allowed.add(tokens[i+2].start)
     def ram_read(i):
         name,width,bit=ram[i]
