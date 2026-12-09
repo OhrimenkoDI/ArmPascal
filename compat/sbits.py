@@ -781,6 +781,12 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
         edits.extend(stop_edits(module,first,last,flag.read_expression(),timer.code,fail))
         covered.update(range(first,last))
         stop_bounds = first,last
+    if checked_scope:
+        from .goz_g2t_step6_arguments import lower_calls as lower_g2t_step6_calls
+        step6_edits, step6_covered = lower_g2t_step6_calls(module,imports,bindings,predicate_record_field,
+                                                            predicate_scalar,scoped_reference)
+        edits.extend(step6_edits)
+        covered.update(step6_covered)
     from .sbit_calls import boolean_arguments, integer_arguments
     for first,last in boolean_arguments(module,project,bindings):
         value=parse(first,last)
