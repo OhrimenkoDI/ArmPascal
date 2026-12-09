@@ -8,10 +8,12 @@ procedure MikroStringAssignLiteral(var Dest: array of Byte; const Value: ShortSt
 procedure MikroStringCopy(var Dest: array of Byte; const Source: array of Byte);
 procedure MikroFloatToStr(Value: System.Single; var Dest: array of Byte);
 procedure MikroByteToHex(Value: Byte; var Dest: array of Byte);
+procedure MikroWordToHex(Value: Word; var Dest: array of Byte);
 procedure MikroLongIntToHex(Value: System.LongInt; var Dest: array of Byte);
 procedure MikroLongWordToHex(Value: LongWord; var Dest: array of Byte);
 procedure MikroWordToStr(Value: Word; var Dest: array of Byte);
 procedure MikroWordToStrWithZeros(Value: Word; var Dest: array of Byte);
+procedure MikroLongWordToStr(Value: LongWord; var Dest: array of Byte);
 procedure MikroLtrim(var Dest: array of Byte);
 procedure MikroRtrim(var Dest: array of Byte);
 function MikroStrToWord(const Source: array of Byte): Word;
@@ -67,6 +69,23 @@ begin
   while Value <> 0 do begin
     { The 32-bit reciprocal is exact for every Word. }
     Quotient := (LongWord(Value) * 52429) shr 19;
+    Dest[Index] := 48 + Value - Quotient * 10;
+    Value := Quotient;
+    Dec(Index);
+  end;
+end;
+
+procedure MikroLongWordToStr(Value: LongWord; var Dest: array of Byte);
+var Index: SizeInt;
+    Quotient: LongWord;
+begin
+  if Length(Dest) < 11 then Halt(201);
+  for Index := 0 to 8 do Dest[Index] := 32;
+  Dest[9] := 48;
+  Dest[10] := 0;
+  Index := 9;
+  while Value <> 0 do begin
+    Quotient := Value div 10;
     Dest[Index] := 48 + Value - Quotient * 10;
     Value := Quotient;
     Dec(Index);
@@ -327,6 +346,16 @@ begin
   Dest[0] := HexDigits[Value shr 4];
   Dest[1] := HexDigits[Value and $F];
   Dest[2] := 0;
+end;
+
+procedure MikroWordToHex(Value: Word; var Dest: array of Byte);
+begin
+  if Length(Dest) < 5 then Halt(201);
+  Dest[0] := HexDigits[Value shr 12];
+  Dest[1] := HexDigits[(Value shr 8) and $F];
+  Dest[2] := HexDigits[(Value shr 4) and $F];
+  Dest[3] := HexDigits[Value and $F];
+  Dest[4] := 0;
 end;
 
 procedure MikroLongWordToHex(Value: LongWord; var Dest: array of Byte);

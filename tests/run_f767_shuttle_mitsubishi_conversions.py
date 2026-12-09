@@ -42,11 +42,11 @@ end.
     return path
 
 
-def invoke(cpu, entry, first, second, third=0, stop=EXIT):
+def invoke(cpu, entry, first, second, third=0, stop=EXIT, *, instruction_limit=250):
     for register, value in ((UC_ARM_REG_LR, EXIT | 1), (UC_ARM_REG_R0, first),
                             (UC_ARM_REG_R1, second), (UC_ARM_REG_R2, third)):
         cpu.reg_write(register, value)
-    cpu.emu_start(entry | 1, stop, count=250)
+    cpu.emu_start(entry | 1, stop, count=instruction_limit)
     assert cpu.reg_read(UC_ARM_REG_PC) == stop
     if stop == EXIT:
         assert cpu.reg_read(UC_ARM_REG_SP) == SP

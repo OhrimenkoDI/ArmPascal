@@ -17,6 +17,16 @@ class MitsubishiConversionTests(unittest.TestCase):
             self.assertIn(f'MikroStrings.MikroWordToStrWithZeros(N,{buffer})', output)
             self.assertIn(f'MikroStrings.MikroHexToByte({buffer})', output)
 
+    def test_longword_and_hex_word_use_the_measured_widths(self):
+        output, _ = translate('program Probe; var D:String[10]; H:array[4] of Char; '
+                              'begin LongWordToStr(4294967295,D); WordToHex(65535,H); end.', target=TARGET)
+        self.assertIn('MikroStrings.MikroLongWordToStr(4294967295,D)', output)
+        self.assertIn('MikroStrings.MikroWordToHex(65535,H)', output)
+        for formatter, width in [('LongWordToStr',10), ('WordToHex',4)]:
+            source = f'program Probe; var B:String[{width-1}]; begin {formatter}(0,B); end.'
+            with self.subTest(format=formatter), self.assertRaisesRegex(CompatibilityError,f'requires room for {width}'):
+                translate(source, target=TARGET)
+
     def test_rejects_short_output_and_unsupported_buffer_arguments(self):
         cases = (
             ('WordToStrWithZeros(1,Short);', 'requires room for 5 digits'),

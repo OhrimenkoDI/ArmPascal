@@ -143,6 +143,7 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
     declared_routines = set(routines) | local_routines
     owned_calls = {'rtrim': 'MikroRtrim', 'strtoword': 'MikroStrToWord',
                    'wordtostrwithzeros': 'MikroWordToStrWithZeros', 'hextobyte': 'MikroHexToByte',
+                   'longwordtostr': 'MikroLongWordToStr', 'wordtohex': 'MikroWordToHex',
                    'strtoint': 'MikroStrToInt', 'hextolong': 'MikroHexToLong',
                    'strstr': 'MikroStrStr', 'strcmp': 'MikroStrCmp'}
     owned_calls = {name: 'MikroStrings.'+helper for name, helper in owned_calls.items() if name not in declared_routines}
@@ -391,13 +392,15 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
             elif keys[i+4] not in variables:
                 fail(i+4, 'Strstr pattern requires a directly declared string or one ASCII literal')
             valid = True
-        elif keys[i] == 'wordtostrwithzeros':
+        elif keys[i] in ('wordtostrwithzeros', 'longwordtostr', 'wordtohex'):
             valid=(closing is not None and len(commas)==1 and commas[0]>i+2 and
                    closing==commas[0]+2 and keys[closing-1] in variables)
             if valid:
                 dest=variables[keys[closing-1]]
-                if dest.capacity is not None and dest.capacity<5:
-                    fail(i,'WordToStrWithZeros requires room for 5 digits and a zero terminator')
+                width={'wordtostrwithzeros':5, 'longwordtostr':10, 'wordtohex':4}[keys[i]]
+                if dest.capacity is not None and dest.capacity<width:
+                    unit='characters' if keys[i]=='longwordtostr' else 'digits'
+                    fail(i,f'{tokens[i].text} requires room for {width} {unit} and a zero terminator')
         elif keys[i] == 'hextobyte':
             valid=closing==i+3 and not commas and keys[i+2] in variables
             if valid:
