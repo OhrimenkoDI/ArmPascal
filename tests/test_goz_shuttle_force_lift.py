@@ -32,6 +32,21 @@ class ShuttleForceLiftTests(unittest.TestCase):
         self.assertTrue(result['requiresRAMBits'])
         self.assertFalse(result['requiresGPIO'])
 
+    def test_movement_flag_uses_the_same_forms_at_bit_22(self):
+        owner = OWNER.replace('ForceLIFTBit', 'ForceMoveBit').replace('.23', '.22')
+        body = BODY.replace('ForceLIFTBit', 'ForceMoveBit')
+        code, result = convert(body=body, owner=owner)
+        self.assertIn('if (APCReadRAMBit($2000F000, 32, 22) = $0) then exit', code)
+        self.assertIn('APCWriteRAMBit($2000F000, 32, 22, $1)', code)
+        self.assertIn('APCWriteRAMBit($2000F000, 32, 22, $0)', code)
+        self.assertTrue(result['requiresRAMBits'])
+        with self.assertRaisesRegex(CompatibilityError, 'MP022'):
+            convert(body=body, owner=owner.replace('.22', '.23'))
+        with self.assertRaisesRegex(CompatibilityError, 'MP022'):
+            convert(body=body.replace('ForceMoveBit=0', 'ForceMoveBit=1'), owner=owner)
+        with self.assertRaisesRegex(CompatibilityError, 'MP022'):
+            convert(body=body, owner=owner, enabled=False)
+
     def test_layout_owner_and_width_required(self):
         with self.assertRaisesRegex(CompatibilityError, 'MP022'):
             convert(enabled=False)
