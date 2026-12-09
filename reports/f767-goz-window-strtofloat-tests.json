@@ -1,0 +1,26 @@
+{
+  "target": "STM32F767ZI",
+  "hardwareTested": false,
+  "probeSha256": "59b0a1db1fba7f2b12e007db9cecc46f068a051503c4cc05c3f3b577182d2b83",
+  "runtimeSha256": "e562db6d7962bc51eb3c2d579ae0ddcc06fcb44421beee2f7a44cb845d2e44d3",
+  "nativeBinSha256": "e32a75a7262c702c2eaeb4ff2f73807273bfe44cb78def69a89e82c8ae6a9847",
+  "nativeListingSha256": "0a422c4b4430fcefce3ee54c77d927dd7f9e669977d3455cece731fea355ea58",
+  "profiles": {
+    "debug": {
+      "nativeMatches": 76,
+      "invalidControlledZero": 96,
+      "unterminatedOrEmptyCapacity": 5,
+      "repeatedWithLegacyString500Capacity": 172,
+      "binSha256": "8c2da61b6b46b85f7aedce3105eac7872306d82e066dd9d3f3c0886147afe3f7",
+      "disassemblySha256": "d6bb66090ff5989a79b14285fe8abf9a89db6448b55f2cc2fb8d8b0d60e58401"
+    },
+    "release": {
+      "nativeMatches": 76,
+      "invalidControlledZero": 96,
+      "unterminatedOrEmptyCapacity": 5,
+      "repeatedWithLegacyString500Capacity": 172,
+      "binSha256": "c4abd8f0176d5010e56f187830e9a0fb5cd91e57a15e3fe88179ab208b589fd6",
+      "disassemblySha256": "06f6aa5e8c30277ae69820fbc1f993faa1071588ad257b0fc66d781f67aa5095"
+    }
+  }
+}

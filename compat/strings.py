@@ -101,7 +101,7 @@ def project_symbols(sources, paths=None, *, with_types=False, with_records=False
     return (routines, strings, aliases) if with_types else (routines, strings)
 
 
-def lower_strings(tokens, path, routines=(), external_strings=(), external_types=(), external_records=(), external_char_types=(), project_storage=None, *, record_constants=(), checked_char_addresses=(), checked_string_pointer_types=(), approved_with=None):
+def lower_strings(tokens, path, routines=(), external_strings=(), external_types=(), external_records=(), external_char_types=(), project_storage=None, *, record_constants=(), checked_char_addresses=(), checked_string_pointer_types=(), approved_with=None, goz_window_strtofloat=False):
     from .frontend import CompatibilityError
     from .records import prepare_records, parameter_regions
     imported_storage=project_storage.context(tokens,path,approved_with=approved_with) if project_storage is not None else {}
@@ -144,7 +144,10 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
     owned_calls = {'rtrim': 'MikroRtrim', 'strtoword': 'MikroStrToWord',
                    'strtoint': 'MikroStrToInt', 'hextolong': 'MikroHexToLong',
                    'strstr': 'MikroStrStr', 'strcmp': 'MikroStrCmp'}
-    owned_calls = {name: helper for name, helper in owned_calls.items() if name not in declared_routines}
+    owned_calls = {name: 'MikroStrings.'+helper for name, helper in owned_calls.items() if name not in declared_routines}
+    if goz_window_strtofloat and 'strtofloat' not in declared_routines:
+        from .goz_window_strtofloat import UNIT
+        owned_calls['strtofloat'] = UNIT+'.ParseDecimal'
     conversions = {'bytetohex', 'wordtostr', 'ltrim', 'longinttohex', 'floattostr'}
     conversion_positions = [i for i,key in enumerate(keys) if key in conversions or
                             (key in owned_calls and i and keys[i-1] != '.'
@@ -394,7 +397,7 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
         if not valid:fail(i,'String conversion requires a directly declared string or supported field/buffer destination')
 
         if keys[i] in owned_calls:
-            edits.append((tokens[i].start, tokens[i].end, 'MikroStrings.'+owned_calls[keys[i]]))
+            edits.append((tokens[i].start, tokens[i].end, owned_calls[keys[i]]))
             owned_openings.add(i+1)
 
     callable_names = declared_routines | conversions | {'longwordtohex', 'sizeof', 'length'}

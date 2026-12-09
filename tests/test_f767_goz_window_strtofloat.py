@@ -1,0 +1,66 @@
+from pathlib import Path
+import tempfile
+import unittest
+
+from compat.fixes import prepare_fixed_sources
+from compat.frontend import CompatibilityError, tokenize, translate
+from compat.goz_window_strtofloat import FIX, TARGET, source_for_target, verify_call
+from compat.project import read_source
+
+
+ROOT = Path(__file__).resolve().parents[1]
+SOURCE = ROOT/'legacy-snapshots/autonomy-20261206/GOZ-Window/Libs/uLibProc.mpas'
+
+
+def significant(source):
+    return [token for token in tokenize(source) if token.kind not in ('comment','space')]
+
+
+@unittest.skipUnless(SOURCE.is_file(),'GOZ-Window snapshot is not installed')
+class GozWindowStrToFloatTests(unittest.TestCase):
+    def setUp(self):
+        self.source = read_source(SOURCE)[0]
+        _, _, self.applied = prepare_fixed_sources([SOURCE],[self.source],(FIX,))
+
+    def test_exact_module_target_and_call(self):
+        self.assertEqual(source_for_target(self.applied,TARGET,'VFPV3_D16'),str(SOURCE))
+        self.assertIsNone(source_for_target([],TARGET,'SOFT'))
+        verify_call(significant(self.source))
+
+    def test_different_sha_or_fpu_mode_is_rejected(self):
+        with self.assertRaisesRegex(ValueError,'FIX001.*requires STM32F767ZI'):
+            source_for_target(self.applied,'STM32H743VI','VFPV3_D16')
+        with self.assertRaisesRegex(ValueError,'FIX001.*requires the hardware FPU'):
+            source_for_target(self.applied,TARGET,'SOFT')
+        with tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary)/SOURCE.name
+            path.write_bytes(SOURCE.read_bytes()+b' ')
+            with self.assertRaisesRegex(ValueError,'FIX001.*unchanged uLibProc'):
+                prepare_fixed_sources([path],[read_source(path)[0]],(FIX,))
+
+    def test_scope_retains_signature_and_preprocessing_order(self):
+        for before,after,reason in (
+            ('str50:string[500]','str50:string[50]','verified str50'),
+            ('StrToFloat(str50)','StrToFloat(source)','proven NumStrF'),
+            ('rtrim(str50);\r\n  result:=StrToFloat','result:=StrToFloat','proven NumStrF'),
+        ):
+            changed = self.source.replace(before,after,1)
+            self.assertNotEqual(changed,self.source)
+            with self.subTest(change=after), self.assertRaisesRegex(ValueError,reason):
+                verify_call(significant(changed))
+
+    def test_only_the_scoped_call_imports_the_converter(self):
+        probe = ('unit uLibProc; function NumStrF(var source:string;n:word):real; '
+                 'implementation var str50:string[500]; '
+                 'procedure NumStrS(var source,dest:string;n:word); begin end; '
+                 'function NumStrF(var source:string;n:word):real; begin '
+                 'NumStrS(source,str50,n); ltrim(str50); rtrim(str50); '
+                 'result:=StrToFloat(str50); end; end.')
+        with self.assertRaisesRegex(CompatibilityError,'MP016.*String argument'):
+            translate(probe,target=TARGET)
+        generated,_ = translate(probe,target=TARGET,goz_window_strtofloat=True)
+        self.assertIn('APCGozWindowReal.ParseDecimal(str50)',generated)
+        self.assertIn('MikroStrings.MikroRtrim(str50)',generated)
+        unrelated = 'program Test; var S:string[50]; Number:Real; begin Number:=StrToFloat(S); end.'
+        with self.assertRaisesRegex(CompatibilityError,'MP016.*String argument'):
+            translate(unrelated,target=TARGET)

@@ -150,9 +150,12 @@ def findings(tokens, allowed_literals=(), allowed_identifiers=(), allowed_member
     return result
 
 
-def translate(source, path='<source>', *, project_routines=(), project_strings=(), project_string_types=(), project_records=(), project_char_types=(), project_callbacks=None, project_string_storage=None, project_interrupts=None, extra_edits=(), target=None, libraries=(), ethernet_mmio_role=None, legacy_dwt_sfr=False, legacy_scb_cache_sfr=False, gpio_mmio_role=None, legacy_delay_cycle=False, legacy_sqrt_f4=None, approved_with=None, direct_adxl_gpio=False):
+def translate(source, path='<source>', *, project_routines=(), project_strings=(), project_string_types=(), project_records=(), project_char_types=(), project_callbacks=None, project_string_storage=None, project_interrupts=None, extra_edits=(), target=None, libraries=(), ethernet_mmio_role=None, legacy_dwt_sfr=False, legacy_scb_cache_sfr=False, gpio_mmio_role=None, legacy_delay_cycle=False, legacy_sqrt_f4=None, approved_with=None, direct_adxl_gpio=False, goz_window_strtofloat=False):
     tokens = tokenize(source, path)
     sig = [t for t in tokens if t.kind not in ('space', 'comment')]
+    from .goz_window_strtofloat import UNIT as GOZ_REAL_UNIT, verify_call as verify_strtofloat
+    if goz_window_strtofloat:
+        verify_strtofloat(sig)
     from .interrupts import InterruptProject
     interrupts=project_interrupts or InterruptProject([source],[path],target)
     irq_edits,irq_allowed,irq_bindings=interrupts.context(source,path,target)
@@ -174,7 +177,7 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     rx_dma_edits,rx_address_starts,dtcm_uart2_rx=lower_uart2_rx_dma(sig,path,libraries)
     from .byte_string_pointer_aliases import lower_byte_string_pointer_aliases
     pointer_alias_edits,checked_pointer_types=lower_byte_string_pointer_aliases(sig,path,project_string_storage)
-    string_edits, literal_starts, fixed_types = lower_strings(sig, path, project_routines, project_strings, project_string_types, project_records, project_char_types,project_string_storage,record_constants=const_names,checked_char_addresses=rx_address_starts,checked_string_pointer_types=checked_pointer_types,approved_with=approved_with)
+    string_edits, literal_starts, fixed_types = lower_strings(sig, path, project_routines, project_strings, project_string_types, project_records, project_char_types,project_string_storage,record_constants=const_names,checked_char_addresses=rx_address_starts,checked_string_pointer_types=checked_pointer_types,approved_with=approved_with,goz_window_strtofloat=goz_window_strtofloat)
     string_edits.extend(rx_dma_edits)
     string_edits.extend(pointer_alias_edits)
     string_edits.extend(const_edits);literal_starts.update(const_literals)
@@ -316,6 +319,7 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     runtime_uses = 'MikroTypes, MikroCompat, MikroStrings' + (', APCGPIO' if needs_gpio else '') + (', APCRAMBits' if needs_ram_bits else '')
     if needs_serial_bits:runtime_uses += ', APCSerialBits'
     if needs_const_pointers:runtime_uses += ', APCConstPointers'
+    if goz_window_strtofloat:runtime_uses += ', '+GOZ_REAL_UNIT
     from .device_memory import uses_device_memory
     needs_device_memory = uses_device_memory(sig, target)
     if needs_device_memory:
