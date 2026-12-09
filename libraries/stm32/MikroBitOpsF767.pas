@@ -8,6 +8,8 @@ interface
 procedure SetBit(var Value: LongWord; BitIndex: LongWord);
 procedure ClearBit(var Value: LongWord; BitIndex: LongWord);
 
+function TestBit(Value, BitIndex: LongWord): Boolean;
+
 implementation
 
 procedure SetBit(var Value: LongWord; BitIndex: LongWord); assembler; nostackframe;
@@ -32,6 +34,18 @@ asm
   bics r3, r3, r2
   str r3, [r0]
 .LClearBitDone:
+end;
+
+function TestBit(Value, BitIndex: LongWord): Boolean; assembler; nostackframe;
+asm
+  cmp r1, #31
+  bhi .LTestBitFalse
+  lsrs r0, r0, r1
+  ands r0, r0, #1
+  b .LTestBitDone
+.LTestBitFalse:
+  movs r0, #0
+.LTestBitDone:
 end;
 
 end.

@@ -133,8 +133,9 @@ def lower_driver(tokens):
     replace('getbyte ( @ pkt ^ . buf [ 54 + i ] , opts ^ . windowscale ) ;',
             13,4,'System.PByte(@Opts^.WindowScale)^')
     replace('move ( myip , @ pkts . snd . buf [ 282 + 23 ] , 4 ) ;',2,1,'System.PByte(MyIP)')
-    replace('issame_ip ( pkts . warp . senderipaddress , ceth_config_gateway )',8,1,
-            'pIP_Addr(@cEth_Config_GateWay)^')
+    replace('procedure send_arp_for ( var ip_addr : tip_addr ) ;',3,1,'constref',2)
+    replace('function issame_ip ( var a , b : tip_addr ) : boolean ;',3,1,'constref')
+    replace('function issame_mac ( var a , b : tmac_addr ) : boolean ;',3,1,'constref',2)
     replace('isbootstrap : boolean ; state : boolean ; yourip : tip_addr ;',6,1,'DWord')
     replace('ether_udp ( @ pkts . wipv4 . srcip , @ pkts . wudp . srcport , @ pkts . rcv . len , pkts , payload )',
             9,13,'Pkts.wUDP.SrcPort, System.Word(Pkts.Rcv.Len)')

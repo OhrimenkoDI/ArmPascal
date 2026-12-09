@@ -51,7 +51,7 @@ FIX_NAMES = ('crc32-bounds','crc16-word-count','goz-systick-reload','goz-adxl-ha
              'goz-share-greeting','goz-codex-greeting','goz-clear-tim3-buffers','goz-direct-command-bytes',
              'goz-share-timer-mode-setup','goz-share-pwm-scales','goz-compact-dshot','goz-window-ether-addresses',
              'ether-address-copies','goz-window-move','goz-window-hal-byte-access','goz-window-fillchar',
-             'goz-window-ether-mmio','goz-window-ether-constants','goz-window-ether-casts','goz-window-hal-set','goz-window-dwt','goz-window-scb-cache-sfr',
+             'goz-window-ether-mmio','goz-window-ether-constants','goz-window-ether-casts','goz-window-device-sfr','goz-window-modbus-counts','goz-window-hal-set','goz-window-dwt','goz-window-scb-cache-sfr',
              'goz-window-gpio-mmio','goz-window-hal-scalar-constants','goz-window-hal-rcc','goz-window-hal-word-pointers','goz-window-hal-dac-scb','goz-window-moveex','goz-window-delay-cycle','goz-window-sqrt-f4',
              'goz-window-compile-with','goz-window-strtofloat','goz-window-vector-real','goz-window-uart5-rx',
              'goz-window-atan2','goz-window-position-char', SHUTTLE_LOADPG_FIX, WINDOW_USART_DIV_FIX, 'servo-flash-addresses')
@@ -927,6 +927,35 @@ def plan_fixes(inputs, source_texts, requested):
                 edits.setdefault(path,[]).extend(edit(source))
             applied.append({'id':name,'version':1,'source':str(path),'sha256':GOZ_WINDOW_HAL_SHA256,
                             'stage':'frontend' if edit is None else 'before-preprocess','behavior':behavior})
+    if 'goz-window-modbus-counts' in requested:
+        from .eth_mmio_f767 import pin_sources
+
+        name = 'goz-window-modbus-counts'
+        sha = '2d6ab0ccf450fbf2a2baa015b55be9022e7f6ae004699e76bd408b6fa6d8e4f0'
+
+        def fail(message):
+            raise ValueError(f'FIX001: {name} {message}')
+
+        matches = pin_sources(inputs, source_texts, {'umodbus':sha}, fail)
+        path, = (p for p in inputs if str(p) == matches['umodbus'])
+        raw = path.read_bytes().decode('cp1251')
+        changes = {
+            'cModBusCycleCount : word = cModBusCycle/cSyperCycle':
+                'cModBusCycleCount = cModBusCycle div cSyperCycle',
+            'crc16(tmpData,6)':'crc161(@tmpData[0],6)',
+            'crc16(tmpData,c)':'crc161(@tmpData[0],c)',
+        }
+        changes.update({f'cModBusCycleCount*{i}/4':f'(cModBusCycleCount*{i}) div 4' for i in range(1,5)})
+        for original, replacement in changes.items():
+            if raw.count(original) != 1:
+                fail(f'expects one {original} expression')
+            start = raw.index(original)
+            edits.setdefault(path,[]).append((start,start + len(original),replacement))
+        applied.append({'id':name,'version':1,'source':str(path),'sha256':sha,
+                        'behavior':'Preserve Modbus timer counts and call the existing byte-pointer CRC16 on tmpData'})
+    if 'goz-window-device-sfr' in requested:
+        from .goz_window_device_sfr import plan
+        applied.append(plan(inputs, source_texts))
     if 'goz-window-ether-casts' in requested:
         from .goz_window_ether_casts import plan, plan_driver_checksum
         cast_fix = plan(inputs, source_texts)

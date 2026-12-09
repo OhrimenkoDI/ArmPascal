@@ -1,0 +1,152 @@
+{
+  "status": "passed",
+  "target": "STM32F767ZI",
+  "probeSerial": "0669FF555071494867074953",
+  "backupSha256": "b5eb7d24375580e6d275614a6e372a6b6ae5459d61e3c4fdcf667be2b2609e13",
+  "verifiedReadback": [
+    {
+      "bytes": 46321,
+      "sha256": "7fb9779a059a8c7f990aa9ae70432f6fbc184d28722e61488f71cb4045fe9b34",
+      "file": "program-candidate-readback-1.bin"
+    },
+    {
+      "bytes": 46321,
+      "sha256": "7fb9779a059a8c7f990aa9ae70432f6fbc184d28722e61488f71cb4045fe9b34",
+      "file": "program-candidate-readback-2.bin"
+    }
+  ],
+  "interface": {
+    "IPAddress": "10.17.3.10",
+    "PrefixLength": 24,
+    "InterfaceIndex": 8,
+    "InterfaceAlias": "Ethernet 2"
+  },
+  "runtimeNetwork": {
+    "neighborsInitial": [
+      {
+        "IPAddress": "10.17.3.15",
+        "LinkLayerAddress": "00-00-00-00-00-00",
+        "State": 0
+      }
+    ],
+    "targetIPv4": "10.17.3.15",
+    "expectedMac": "0e-ad-0a-11-03-0f",
+    "pings": [
+      {
+        "sentUtc": "2026-12-09T07:19:42.665+00:00",
+        "receivedUtc": "2026-12-09T07:19:42.668+00:00",
+        "localIPv4": "10.17.3.10",
+        "replyCount": 1,
+        "win32Error": null,
+        "replyIPv4": "10.17.3.15",
+        "icmpStatus": 0,
+        "rttMs": 2
+      },
+      {
+        "sentUtc": "2026-12-09T07:19:42.934+00:00",
+        "receivedUtc": "2026-12-09T07:19:42.935+00:00",
+        "localIPv4": "10.17.3.10",
+        "replyCount": 1,
+        "win32Error": null,
+        "replyIPv4": "10.17.3.15",
+        "icmpStatus": 0,
+        "rttMs": 1
+      },
+      {
+        "sentUtc": "2026-12-09T07:19:43.199+00:00",
+        "receivedUtc": "2026-12-09T07:19:43.201+00:00",
+        "localIPv4": "10.17.3.10",
+        "replyCount": 1,
+        "win32Error": null,
+        "replyIPv4": "10.17.3.15",
+        "icmpStatus": 0,
+        "rttMs": 1
+      }
+    ],
+    "arpDeleteExit": 0,
+    "neighborsBeforePing": [
+      {
+        "IPAddress": "10.17.3.15",
+        "LinkLayerAddress": "00-00-00-00-00-00",
+        "State": 0
+      }
+    ],
+    "arpCheckedUtc": "2026-12-09T07:19:42.665+00:00",
+    "arpRecreatedObserved": false,
+    "arpUnresolvedBeforePing": true,
+    "neighborsAfterPing": [
+      {
+        "IPAddress": "10.17.3.15",
+        "LinkLayerAddress": "0E-AD-0A-11-03-0F",
+        "State": 5
+      }
+    ],
+    "matchingIcmpReplies": 3,
+    "status": "passed"
+  },
+  "resetUtc": "2026-12-09T07:19:27.764+00:00",
+  "release": {
+    "flashBytes": 46321,
+    "sha256": "7fb9779a059a8c7f990aa9ae70432f6fbc184d28722e61488f71cb4045fe9b34",
+    "buildMetadataSha256": "c3326294070152cfb5506c4e1cbbe3f081f647c8c6e81eed4c7a12db1f8cfdf3",
+    "symbolsSha256": "edfdb2f6d0f254442b6bf87620d68292c124c94c1570075439d8dfb5ca0f0396",
+    "sourceSha256": {
+      "GOZWindow.mppar": "717ae32615f5531f25092550c188b46db402981edb43ef2f273a9b59510ada26",
+      "GOZWindow.mpas": "1f8dc4779f1d271a6b0c614afa417fb8723ed046c1849b545b4982ade14d9464",
+      "uPerf.mpas": "7a09e19ffa6380a4c4c4b44528cbf3f8a40d3a377694244d4f8e482d4f4e7c7b",
+      "uTranslate.mpas": "00963e306777541f1e7bf304e8ab16abc5a9115347606684f54ae7fe7892e4cc",
+      "VarConst/uMainVar.mpas": "e2401d25bce6c9384d43a0aff0c8e7969a627d73bce1ac206f0d019a2d6c0b67",
+      "VarConst/uMainConst.mpas": "ec5e40964b9aeaf8150b91f76c36f548db14c35f5adb53c9a1414d48f4b3e33d",
+      "VarConst/uMainType.mpas": "36f375c9c9167a7cee575dd3f08befb7158112613e512f9151ca1adee320facd",
+      "Timer/uTiming.mpas": "60c007dd10abe6875056b1da9a85b9cc7a2352b86ad3496f00095310c1010f7f",
+      "UART/uUSART2DMA.mpas": "23ed6cfe180fae0dc1f2dafd8642f8bb003e7cba1b61ac5ae56131d29e8fa382",
+      "Libs/uCRC32.mpas": "20de24770c9354cc3edd92c396b60ca86485c88b85fa55c771f5929c593597d6",
+      "Ethernet/uEtherFun.mpas": "e19d47ba5a2c3bea9c22d24da91a32a2d377ab619447ca678ec33c731a0fbed7",
+      "Ethernet/Drv_Ethernet.mpas": "b970e9371e4f1deddb83876e46bde060b4b0d2a5f7d24b90792e5426cd456047",
+      "Ethernet/uEtherLidarDATA.mpas": "4a995cc5b7f0d11068a45a5fe97106232adc50c72a02b1c9db5836fcf10df767",
+      "Ethernet/uEthetConstTypeVar.mpas": "1e7e35804ae1a6ecb869051372d6c961715bc80780a64b8f538c0e147eaf5280",
+      "Ethernet/HAL_Ethernet.mpas": "fc1a98ded40db18096742ededd1b5c40ccb285c610e89b577ec0740edbd04319",
+      "Ethernet/HAL_STM32F7xx.mpas": "73e9c2a117cfaf74a231ecead46694e882e5f136546b45c03eea8a463d013588",
+      "Compile/uMessage.mpas": "f2d06ea7bc3a4da3739a733ced1800a7071a6cf1e92f9d21af0f166e2ce5131f",
+      "Compile/uCompile.mpas": "97cac3b9abf396eee9df8d51f259dfc2e6470ea883f49a62ec7f7a9a5789c98e",
+      "Libs/uLibProc.mpas": "12e3efdb4fcb2dc3538d3da018d65c486f51962e56acf8bc79d31020ab927169",
+      "Timer/uTimers.mpas": "2bac757fb13fc219eb3c7d8d09ce0e2b8c8b2ed5b59efa2c7191815c3e84b045",
+      "uMainCycle.mpas": "2925fa224ffd1a7aa64ee6152d6f04f119e0bcae82c260d90d656bbf820827c6",
+      "UART/uModBUS.mpas": "2d6ab0ccf450fbf2a2baa015b55be9022e7f6ae004699e76bd408b6fa6d8e4f0",
+      "Libs/uCRC16.mpas": "e2e9b9c0ce8f8e298db8adf6c09900fb7c620974434971dd7745301b3865c0a8",
+      "UART/uUART5DMA.mpas": "b3e3ab708e88b944e08cbc0a3d4b4a53b9ca0ffeafcebdb3b34478e6a154eede",
+      "Libs/uPowerGraphUDP.mpas": "8a08a29c01e66f7535ea4b81d80271c19ae22427cf5dc45499f2a4d81f4beb1a",
+      "uUDPPLC.mpas": "083e88bff2968c84e0ef0a511287ea24380ba2feb862608c286929f2070f4ae0",
+      "directive.pld": "4958fad06924aa0d8791ea24bf9fd43071e7dd7e51a391c57b1740e42103c942"
+    },
+    "initialSp": 537395200,
+    "reset": 134226777,
+    "interruptCount": 8
+  },
+  "debug": {
+    "bytes": 65089,
+    "sha256": "2da9c3372f8430bbe4717e9e221d5bc20e57b03078e1beb03c8d5724b3a9541d"
+  },
+  "runtimeSwd": {
+    "vtor": 134217728,
+    "cfsr": 0,
+    "hfsr": 0,
+    "dfsr": 0,
+    "mmfar": 0,
+    "bfar": 0,
+    "rccCr": 50825347,
+    "rccPllCfgr": 692073988,
+    "rccCfgr": 106992650,
+    "rccAhb1Enr": 238026879,
+    "ethMacCr": 52748,
+    "ethMacMiiAr": 2000,
+    "ethMacA0hr": 2147487491,
+    "ethMacA0lr": 285912334,
+    "ethDmaSr": 6685700,
+    "rxDescriptorBase": 537019112,
+    "txDescriptorBase": 537019240
+  },
+  "mparmFlashBytes": 38896,
+  "pythonTests": 533,
+  "hardwareLogs": "build/bench-two-boards/f767-w7-release-46321"
+}

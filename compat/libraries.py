@@ -5,7 +5,7 @@ from .callback_project import Module
 from .scoped_aliases import declared_names
 
 ROOT=Path(__file__).resolve().parents[1]
-LIBRARY_IDS=('gpio-f401','gpio-f767','bit-ops-f767','nvic-f401','nvic-f767','systick-f401','systick-f767','serial-reads-f401','dma-config-f401','dma-buffers-f401','uart1-f401','uart2-rx-dma-f767','i2c1-f401','timer-input-f401','dma1-flags-f401','tim3-pins-f401','tim3-registers-f401','dma1-config-f401','dma1-buffers-f401','dma1-start-f401','timer-tick-f401','delay-f401','clock-f401','clock-hse25-f401','integer-sqrt-f401','delay-f767','clock-hse8-f767')
+LIBRARY_IDS=('gpio-f401','gpio-f767','bit-ops-f767','nvic-f401','nvic-f767','systick-f401','systick-f767','serial-reads-f401','dma-config-f401','dma-buffers-f401','uart1-f401','uart2-rx-dma-f767','uart-f767','pwm-goz-f767','pow-goz-f767','i2c1-f401','timer-input-f401','dma1-flags-f401','tim3-pins-f401','tim3-registers-f401','dma1-config-f401','dma1-buffers-f401','dma1-start-f401','timer-tick-f401','delay-f401','clock-f401','clock-hse25-f401','integer-sqrt-f401','delay-f767','clock-hse8-f767')
 
 
 @dataclass(frozen=True)
@@ -21,6 +21,8 @@ def resolve_libraries(ids=(),target=None):
     ids=tuple(ids)
     if {'uart1-f401','i2c1-f401','delay-f401','clock-hse25-f401'}.intersection(ids) and 'clock-f401' not in ids:
         ids=('clock-f401', *ids)
+    if {'uart-f767', 'pwm-goz-f767'}.intersection(ids) and 'delay-f767' not in ids:
+        ids=('delay-f767', *ids)
     result=[];seen=set()
     for name in ids:
         if name not in LIBRARY_IDS:raise ValueError('LIB001: Unknown owned runtime library: '+str(name))
@@ -30,7 +32,7 @@ def resolve_libraries(ids=(),target=None):
             if target!='STM32F767ZI':
                 raise ValueError('LIB001: bit-ops-f767 requires STM32F767ZI')
             result.append(RuntimeLibrary(name,'MikroBitOpsF767',ROOT/'libraries/stm32/MikroBitOpsF767.pas',
-                                         frozenset({'setbit','clearbit'}),
+                                         frozenset({'setbit','clearbit','testbit'}),
                                          'One checked DWord read and write for bit indices 0 through 31'))
             continue
         if name=='gpio-f767':
@@ -52,9 +54,34 @@ def resolve_libraries(ids=(),target=None):
         if name=='delay-f767':
             if target!='STM32F767ZI':
                 raise ValueError('LIB001: delay-f767 requires STM32F767ZI')
-            names = frozenset({'clock_mhz','apcreadf767clock','delay_ms'})
+            names = frozenset({'clock_mhz','apcreadf767clock','delay_ms','delay_1sec'})
             result.append(RuntimeLibrary(name,'MikroDelayF767',ROOT/'libraries/stm32/MikroDelayF767.pas',names,
                 'Nominal STM32F767 HCLK and APB rates for Nucleo HSE8; DWT millisecond delays without resetting CYCCNT'))
+            continue
+        if name=='uart-f767':
+            if target!='STM32F767ZI':
+                raise ValueError('LIB001: uart-f767 requires STM32F767ZI')
+            names = frozenset({'uart2_init_advanced', 'uart5_init_advanced', '_uart_8_bit_data',
+                               '_uart_9_bit_data', '_uart_noparity', '_uart_one_stopbit',
+                               '_gpio_module_uart2_pd56', '_gpio_module_uart5_pc12_pd2'})
+            result.append(RuntimeLibrary(name,'MikroUARTF767',ROOT/'libraries/stm32/MikroUARTF767.pas',
+                                         names, 'USART2 PD5/PD6 and UART5 PC12/PD2, APB1 kernel clock'))
+            continue
+        if name=='pow-goz-f767':
+            if target!='STM32F767ZI':
+                raise ValueError('LIB001: pow-goz-f767 requires STM32F767ZI')
+            result.append(RuntimeLibrary(name,'MikroPowGozF767',ROOT/'libraries/stm32/MikroPowGozF767.pas',
+                                         frozenset({'pow'}), 'Binary32 power with the GOZ-Window legacy zero and negative-base rules'))
+            continue
+        if name=='pwm-goz-f767':
+            if target!='STM32F767ZI':
+                raise ValueError('LIB001: pwm-goz-f767 requires STM32F767ZI')
+            names = frozenset({'pwm_tim1_init', 'pwm_tim1_start', 'pwm_tim1_set_duty', 'pwm_tim4_start',
+                               'gpio_alternate_function_enable', '_pwm_channel1', '_pwm_channel2',
+                               '_pwm_non_inverted', '_pwm_inverted', '_gpio_module_tim1_pa9',
+                               '_gpio_module_tim1_pb14', '_gpio_module_tim4_pb6'})
+            result.append(RuntimeLibrary(name,'MikroPWMGozF767',ROOT/'libraries/stm32/MikroPWMGozF767.pas',
+                                         names, 'Checked TIM1/TIM4 PWM and GPIO AF for GOZ-Window'))
             continue
         if name=='uart2-rx-dma-f767':
             from .uart2_rx_dma_f767 import OWNED,TARGET

@@ -9,6 +9,7 @@ interface
 function Clock_Mhz: LongWord;
 procedure APCReadF767Clock(out AhbHz, Apb1Hz, Apb2Hz: LongWord);
 procedure Delay_ms(Milliseconds: LongWord);
+procedure Delay_1sec;
 
 implementation
 
@@ -141,6 +142,12 @@ begin
   WholeCycles := AhbHz div 1000;
   PartialCycles := (AhbHz - WholeCycles * 1000) * Remaining + 999;
   WaitCycles(WholeCycles * Remaining + PartialCycles div 1000);
+end;
+
+
+procedure Delay_1sec;
+begin
+  Delay_ms(1000);
 end;
 
 end.

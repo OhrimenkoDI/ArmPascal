@@ -86,6 +86,8 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
     ether_constants_source = ether_constants_source_for_target(applied_fixes,selected.name)
     from compat.goz_window_ether_casts import source_for_target as ether_casts_source_for_target
     ether_casts_sources = ether_casts_source_for_target(applied_fixes,selected.name)
+    from compat.goz_window_device_sfr import roles_for_target as goz_sfr_roles_for_target
+    goz_sfr_roles = goz_sfr_roles_for_target(applied_fixes,selected.name)
     from compat.preprocessor import normalize_flags, flags_from_pld, preprocess, public_info, source_location, remap_error
     from compat.includes import IncludeResolver
     from compat.device_flags import predefined_flags,KNOWN_PREDEFINED
@@ -176,6 +178,7 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
                                       goz_window_hal_dac_scb=str(source)==hal_dac_scb_source,
                                       goz_window_ether_constants=str(source)==ether_constants_source,
                                       goz_window_ether_casts=ether_casts_sources.get(str(source)),
+                                      goz_window_device_sfr=goz_sfr_roles.get(str(source)),
                                       goz_window_uart5_rx=str(source)==uart5_rx_source,
                                       dtcm_layout=dtcm_layout if str(source) == dtcm_owner else None,
                                       shuttle_fixed_sbits=dtcm_owner is not None)
@@ -214,6 +217,9 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
     sfr_entries = f401_sfr(selected.name) if selected.name.startswith('STM32F401') else {}
     if any(mapping['requiresDeviceMemory'] for _, _, mapping in translated):
         (generated/'APCDeviceMemory.pas').write_bytes(render_device_memory(selected, sfr_entries))
+    if goz_sfr_roles:
+        from compat.goz_window_device_sfr import UNIT as GOZ_SFR_UNIT, render as render_goz_sfr
+        (generated/(GOZ_SFR_UNIT+'.pas')).write_bytes(render_goz_sfr())
     for lib in library_plan:
         (generated/(lib.unit+'.pas')).write_bytes(lib.source.read_bytes())
     from compat.rtl import ensure_compact_rtl

@@ -1,0 +1,622 @@
+{
+  "target": "STM32F767ZI",
+  "vendorDefinitionSha256": "4f2f9a5a7d6e621a5f1066dc5c16a8fdd4dd1bd1552fe94949d43523347e04ad",
+  "registers": {
+    "dma1_hifcr": 1073897484,
+    "dma1_lifcr": 1073897480,
+    "dma1_s0cr": 1073897488,
+    "dma1_s0fcr": 1073897508,
+    "dma1_s0ndtr": 1073897492,
+    "dma1_s0par": 1073897496,
+    "dma1_s5cr": 1073897608,
+    "dma1_s5fcr": 1073897628,
+    "dma1_s5par": 1073897616,
+    "dma1_s6cr": 1073897632,
+    "dma1_s6fcr": 1073897652,
+    "dma1_s6m0ar": 1073897644,
+    "dma1_s6ndtr": 1073897636,
+    "dma1_s6par": 1073897640,
+    "dma1_s7cr": 1073897656,
+    "dma1_s7fcr": 1073897676,
+    "dma1_s7m0ar": 1073897668,
+    "dma1_s7ndtr": 1073897660,
+    "dma1_s7par": 1073897664,
+    "rcc_ahb1enr": 1073887280,
+    "rcc_apb1enr": 1073887296,
+    "tim1_bdtr": 1073807428,
+    "tim1_ccer": 1073807392,
+    "tim1_sr": 1073807376,
+    "tim4_arr": 1073743916,
+    "tim4_ccer": 1073743904,
+    "tim4_ccr1": 1073743924,
+    "tim4_cnt": 1073743908,
+    "tim4_cr1": 1073743872,
+    "tim4_dier": 1073743884,
+    "tim4_psc": 1073743912,
+    "tim4_sr": 1073743888,
+    "uart5_cr1": 1073762304,
+    "uart5_cr2": 1073762308,
+    "uart5_cr3": 1073762312,
+    "uart5_icr": 1073762336,
+    "uart5_isr": 1073762332,
+    "uart5_rdr": 1073762340,
+    "uart5_rqr": 1073762328,
+    "uart5_tdr": 1073762344,
+    "usart2_cr1": 1073759232,
+    "usart2_cr2": 1073759236,
+    "usart2_cr3": 1073759240,
+    "usart2_icr": 1073759264,
+    "usart2_isr": 1073759260,
+    "usart2_rdr": 1073759268,
+    "usart2_rqr": 1073759256,
+    "usart2_tdr": 1073759272
+  },
+  "modules": {
+    "gozwindow": {
+      "sha256": "1f8dc4779f1d271a6b0c614afa417fb8723ed046c1849b545b4982ade14d9464",
+      "registers": [],
+      "fields": {},
+      "aliases": {
+        "uif_tim4_sr_bit": [
+          "tim4_sr",
+          0
+        ]
+      }
+    },
+    "utimers": {
+      "sha256": "2bac757fb13fc219eb3c7d8d09ce0e2b8c8b2ed5b59efa2c7191815c3e84b045",
+      "registers": [
+        "tim1_bdtr",
+        "tim1_ccer",
+        "tim1_sr",
+        "tim4_arr",
+        "tim4_ccr1",
+        "tim4_cnt",
+        "tim4_cr1",
+        "tim4_dier",
+        "tim4_psc"
+      ],
+      "fields": {
+        "tim1_bdtr.moe": [
+          "tim1_bdtr",
+          15
+        ],
+        "tim1_ccer.cc2ne": [
+          "tim1_ccer",
+          6
+        ],
+        "tim1_sr.uif": [
+          "tim1_sr",
+          0
+        ],
+        "tim4_cr1.cen": [
+          "tim4_cr1",
+          0
+        ],
+        "tim4_dier.uie": [
+          "tim4_dier",
+          0
+        ]
+      },
+      "aliases": {
+        "arpe_tim4_cr1_bit": [
+          "tim4_cr1",
+          7
+        ],
+        "cc1p_tim4_ccer_bit": [
+          "tim4_ccer",
+          1
+        ],
+        "cen_tim4_cr1_bit": [
+          "tim4_cr1",
+          0
+        ],
+        "dir_tim4_cr1_bit": [
+          "tim4_cr1",
+          4
+        ],
+        "tim4en_bit": [
+          "rcc_apb1enr",
+          2
+        ]
+      }
+    },
+    "uuart5dma": {
+      "sha256": "b3e3ab708e88b944e08cbc0a3d4b4a53b9ca0ffeafcebdb3b34478e6a154eede",
+      "registers": [
+        "dma1_hifcr",
+        "dma1_s0cr",
+        "dma1_s0fcr",
+        "dma1_s0ndtr",
+        "dma1_s0par",
+        "dma1_s7cr",
+        "dma1_s7fcr",
+        "dma1_s7m0ar",
+        "dma1_s7ndtr",
+        "dma1_s7par",
+        "rcc_ahb1enr",
+        "uart5_cr3",
+        "uart5_rdr",
+        "uart5_tdr"
+      ],
+      "fields": {
+        "dma1_hifcr.ctcif0": [
+          "dma1_lifcr",
+          5
+        ],
+        "dma1_hifcr.ctcif7": [
+          "dma1_hifcr",
+          27
+        ],
+        "dma1_s0cr.chsel0": [
+          "dma1_s0cr",
+          25
+        ],
+        "dma1_s0cr.chsel1": [
+          "dma1_s0cr",
+          26
+        ],
+        "dma1_s0cr.chsel2": [
+          "dma1_s0cr",
+          27
+        ],
+        "dma1_s0cr.dir0": [
+          "dma1_s0cr",
+          6
+        ],
+        "dma1_s0cr.dir1": [
+          "dma1_s0cr",
+          7
+        ],
+        "dma1_s0cr.en": [
+          "dma1_s0cr",
+          0
+        ],
+        "dma1_s0cr.mburst0": [
+          "dma1_s0cr",
+          23
+        ],
+        "dma1_s0cr.mburst1": [
+          "dma1_s0cr",
+          24
+        ],
+        "dma1_s0cr.minc": [
+          "dma1_s0cr",
+          10
+        ],
+        "dma1_s0cr.msize0": [
+          "dma1_s0cr",
+          13
+        ],
+        "dma1_s0cr.msize1": [
+          "dma1_s0cr",
+          14
+        ],
+        "dma1_s0cr.pburst0": [
+          "dma1_s0cr",
+          21
+        ],
+        "dma1_s0cr.pburst1": [
+          "dma1_s0cr",
+          22
+        ],
+        "dma1_s0cr.pfctrl": [
+          "dma1_s0cr",
+          5
+        ],
+        "dma1_s0cr.pinc": [
+          "dma1_s0cr",
+          9
+        ],
+        "dma1_s0cr.pl0": [
+          "dma1_s0cr",
+          16
+        ],
+        "dma1_s0cr.pl1": [
+          "dma1_s0cr",
+          17
+        ],
+        "dma1_s0cr.psize0": [
+          "dma1_s0cr",
+          11
+        ],
+        "dma1_s0cr.psize1": [
+          "dma1_s0cr",
+          12
+        ],
+        "dma1_s0cr.tcie": [
+          "dma1_s0cr",
+          4
+        ],
+        "dma1_s0fcr.dmdis": [
+          "dma1_s0fcr",
+          2
+        ],
+        "dma1_s7cr.chsel0": [
+          "dma1_s7cr",
+          25
+        ],
+        "dma1_s7cr.chsel1": [
+          "dma1_s7cr",
+          26
+        ],
+        "dma1_s7cr.chsel2": [
+          "dma1_s7cr",
+          27
+        ],
+        "dma1_s7cr.dir0": [
+          "dma1_s7cr",
+          6
+        ],
+        "dma1_s7cr.dir1": [
+          "dma1_s7cr",
+          7
+        ],
+        "dma1_s7cr.en": [
+          "dma1_s7cr",
+          0
+        ],
+        "dma1_s7cr.mburst0": [
+          "dma1_s7cr",
+          23
+        ],
+        "dma1_s7cr.mburst1": [
+          "dma1_s7cr",
+          24
+        ],
+        "dma1_s7cr.minc": [
+          "dma1_s7cr",
+          10
+        ],
+        "dma1_s7cr.msize0": [
+          "dma1_s7cr",
+          13
+        ],
+        "dma1_s7cr.msize1": [
+          "dma1_s7cr",
+          14
+        ],
+        "dma1_s7cr.pburst0": [
+          "dma1_s7cr",
+          21
+        ],
+        "dma1_s7cr.pburst1": [
+          "dma1_s7cr",
+          22
+        ],
+        "dma1_s7cr.pfctrl": [
+          "dma1_s7cr",
+          5
+        ],
+        "dma1_s7cr.pinc": [
+          "dma1_s7cr",
+          9
+        ],
+        "dma1_s7cr.pl0": [
+          "dma1_s7cr",
+          16
+        ],
+        "dma1_s7cr.pl1": [
+          "dma1_s7cr",
+          17
+        ],
+        "dma1_s7cr.psize0": [
+          "dma1_s7cr",
+          11
+        ],
+        "dma1_s7cr.psize1": [
+          "dma1_s7cr",
+          12
+        ],
+        "dma1_s7cr.tcie": [
+          "dma1_s7cr",
+          4
+        ],
+        "dma1_s7fcr.dmdis": [
+          "dma1_s7fcr",
+          2
+        ],
+        "rcc_ahb1enr.dma1en": [
+          "rcc_ahb1enr",
+          21
+        ],
+        "uart5_cr3.dmar": [
+          "uart5_cr3",
+          6
+        ],
+        "uart5_cr3.dmat": [
+          "uart5_cr3",
+          7
+        ]
+      },
+      "aliases": {
+        "clken_uart5_cr2_bit": [
+          "uart5_cr2",
+          11
+        ],
+        "ddre_uart5_cr3_bit": [
+          "uart5_cr3",
+          13
+        ],
+        "idle_uart5_isr_bit": [
+          "uart5_isr",
+          4
+        ],
+        "idlecf_uart5_icr_bit": [
+          "uart5_icr",
+          4
+        ],
+        "idleie_uart5_cr1_bit": [
+          "uart5_cr1",
+          4
+        ],
+        "rxfrq_uart5_rqr_bit": [
+          "uart5_rqr",
+          3
+        ],
+        "tc_uart5_isr_bit": [
+          "uart5_isr",
+          6
+        ],
+        "tccf_uart5_icr_bit": [
+          "uart5_icr",
+          6
+        ],
+        "tcie_uart5_cr1_bit": [
+          "uart5_cr1",
+          6
+        ]
+      }
+    },
+    "uusart2dma": {
+      "sha256": "23ed6cfe180fae0dc1f2dafd8642f8bb003e7cba1b61ac5ae56131d29e8fa382",
+      "registers": [
+        "dma1_hifcr",
+        "dma1_s5cr",
+        "dma1_s5fcr",
+        "dma1_s5par",
+        "dma1_s6cr",
+        "dma1_s6fcr",
+        "dma1_s6m0ar",
+        "dma1_s6ndtr",
+        "dma1_s6par",
+        "rcc_ahb1enr",
+        "usart2_cr3",
+        "usart2_rdr",
+        "usart2_tdr"
+      ],
+      "fields": {
+        "dma1_hifcr.ctcif5": [
+          "dma1_hifcr",
+          11
+        ],
+        "dma1_hifcr.ctcif6": [
+          "dma1_hifcr",
+          21
+        ],
+        "dma1_s5cr.chsel0": [
+          "dma1_s5cr",
+          25
+        ],
+        "dma1_s5cr.chsel1": [
+          "dma1_s5cr",
+          26
+        ],
+        "dma1_s5cr.chsel2": [
+          "dma1_s5cr",
+          27
+        ],
+        "dma1_s5cr.circ": [
+          "dma1_s5cr",
+          8
+        ],
+        "dma1_s5cr.dir0": [
+          "dma1_s5cr",
+          6
+        ],
+        "dma1_s5cr.dir1": [
+          "dma1_s5cr",
+          7
+        ],
+        "dma1_s5cr.en": [
+          "dma1_s5cr",
+          0
+        ],
+        "dma1_s5cr.mburst0": [
+          "dma1_s5cr",
+          23
+        ],
+        "dma1_s5cr.mburst1": [
+          "dma1_s5cr",
+          24
+        ],
+        "dma1_s5cr.minc": [
+          "dma1_s5cr",
+          10
+        ],
+        "dma1_s5cr.msize0": [
+          "dma1_s5cr",
+          13
+        ],
+        "dma1_s5cr.msize1": [
+          "dma1_s5cr",
+          14
+        ],
+        "dma1_s5cr.pburst0": [
+          "dma1_s5cr",
+          21
+        ],
+        "dma1_s5cr.pburst1": [
+          "dma1_s5cr",
+          22
+        ],
+        "dma1_s5cr.pfctrl": [
+          "dma1_s5cr",
+          5
+        ],
+        "dma1_s5cr.pinc": [
+          "dma1_s5cr",
+          9
+        ],
+        "dma1_s5cr.pl0": [
+          "dma1_s5cr",
+          16
+        ],
+        "dma1_s5cr.pl1": [
+          "dma1_s5cr",
+          17
+        ],
+        "dma1_s5cr.psize0": [
+          "dma1_s5cr",
+          11
+        ],
+        "dma1_s5cr.psize1": [
+          "dma1_s5cr",
+          12
+        ],
+        "dma1_s5cr.tcie": [
+          "dma1_s5cr",
+          4
+        ],
+        "dma1_s5fcr.dmdis": [
+          "dma1_s5fcr",
+          2
+        ],
+        "dma1_s6cr.chsel0": [
+          "dma1_s6cr",
+          25
+        ],
+        "dma1_s6cr.chsel1": [
+          "dma1_s6cr",
+          26
+        ],
+        "dma1_s6cr.chsel2": [
+          "dma1_s6cr",
+          27
+        ],
+        "dma1_s6cr.dir0": [
+          "dma1_s6cr",
+          6
+        ],
+        "dma1_s6cr.dir1": [
+          "dma1_s6cr",
+          7
+        ],
+        "dma1_s6cr.en": [
+          "dma1_s6cr",
+          0
+        ],
+        "dma1_s6cr.mburst0": [
+          "dma1_s6cr",
+          23
+        ],
+        "dma1_s6cr.mburst1": [
+          "dma1_s6cr",
+          24
+        ],
+        "dma1_s6cr.minc": [
+          "dma1_s6cr",
+          10
+        ],
+        "dma1_s6cr.msize0": [
+          "dma1_s6cr",
+          13
+        ],
+        "dma1_s6cr.msize1": [
+          "dma1_s6cr",
+          14
+        ],
+        "dma1_s6cr.pburst0": [
+          "dma1_s6cr",
+          21
+        ],
+        "dma1_s6cr.pburst1": [
+          "dma1_s6cr",
+          22
+        ],
+        "dma1_s6cr.pfctrl": [
+          "dma1_s6cr",
+          5
+        ],
+        "dma1_s6cr.pinc": [
+          "dma1_s6cr",
+          9
+        ],
+        "dma1_s6cr.pl0": [
+          "dma1_s6cr",
+          16
+        ],
+        "dma1_s6cr.pl1": [
+          "dma1_s6cr",
+          17
+        ],
+        "dma1_s6cr.psize0": [
+          "dma1_s6cr",
+          11
+        ],
+        "dma1_s6cr.psize1": [
+          "dma1_s6cr",
+          12
+        ],
+        "dma1_s6cr.tcie": [
+          "dma1_s6cr",
+          4
+        ],
+        "dma1_s6fcr.dmdis": [
+          "dma1_s6fcr",
+          2
+        ],
+        "rcc_ahb1enr.dma1en": [
+          "rcc_ahb1enr",
+          21
+        ],
+        "usart2_cr3.dmar": [
+          "usart2_cr3",
+          6
+        ],
+        "usart2_cr3.dmat": [
+          "usart2_cr3",
+          7
+        ]
+      },
+      "aliases": {
+        "clken_usart2_cr2_bit": [
+          "usart2_cr2",
+          11
+        ],
+        "ddre_usart2_cr3_bit": [
+          "usart2_cr3",
+          13
+        ],
+        "idle_usart2_isr_bit": [
+          "usart2_isr",
+          4
+        ],
+        "idlecf_usart2_icr_bit": [
+          "usart2_icr",
+          4
+        ],
+        "idleie_usart2_cr1_bit": [
+          "usart2_cr1",
+          4
+        ],
+        "rxfrq_usart2_rqr_bit": [
+          "usart2_rqr",
+          3
+        ],
+        "tc_usart2_isr_bit": [
+          "usart2_isr",
+          6
+        ],
+        "tccf_usart2_icr_bit": [
+          "usart2_icr",
+          6
+        ],
+        "tcie_usart2_cr1_bit": [
+          "usart2_cr1",
+          6
+        ]
+      }
+    }
+  }
+}
