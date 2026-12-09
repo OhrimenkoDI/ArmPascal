@@ -368,6 +368,8 @@ def main(argv=None):
     dtcm_layouts = (SHUTTLE_DTCM_PROFILE,AERO_DTCM_PROFILE,G2T_DTCM_PROFILE)
     compile_cmd.add_argument('--dtcm-layout', choices=dtcm_layouts,
                              help='Select a verified project DTCM layout')
+    compile_cmd.add_argument('--legacy-fpscr', action='store_true',
+                             help='Use measured mPARM rounding for the selected project DTCM layout')
     compile_cmd.add_argument('--goz-g2t-legacy-fpscr', action='store_true',
                              help='Use GOZ-G2T mPARM rounding at hardware FPU startup')
     from compat.fixes import FIX_NAMES
@@ -378,12 +380,12 @@ def main(argv=None):
     mparm_cmd.add_argument('--profile', choices=('debug', 'release'))
     mparm_cmd.add_argument('--optimize-size', action='store_true',
                            help='Choose verified size optimization flags for the selected Release target')
-    compile_cmd.add_argument('--legacy-fpscr', action='store_true',
-                             help='Use measured mPARM rounding for the selected project DTCM layout')
     mparm_cmd.add_argument('--fpu', choices=('auto','soft','hardware'), default='auto',
                            help='Floating-point mode for the project (default: target hardware when available)')
     mparm_cmd.add_argument('--dtcm-layout', choices=dtcm_layouts,
                            help='Select a verified project DTCM layout')
+    mparm_cmd.add_argument('--legacy-fpscr', action='store_true',
+                             help='Use measured mPARM rounding for the selected project DTCM layout')
     mparm_cmd.add_argument('--goz-g2t-legacy-fpscr', action='store_true',
                            help='Use GOZ-G2T mPARM rounding at hardware FPU startup')
     mparm_cmd.add_argument('--library', choices=LIBRARY_IDS, action='append', default=[])
@@ -394,8 +396,6 @@ def main(argv=None):
     mparm_cmd.add_argument('legacy', nargs=argparse.REMAINDER)
     args = parser.parse_args(argv)
     try:
-    mparm_cmd.add_argument('--legacy-fpscr', action='store_true',
-                           help='Use measured mPARM rounding for the selected project DTCM layout')
         if args.command == 'inspect':
             snap = args.snapshot.resolve()
             report_file = args.report.resolve()
