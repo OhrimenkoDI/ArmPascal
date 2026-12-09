@@ -17,7 +17,7 @@ WORK = apc.ROOT / 'build/f767-nested-dword-conditions'
 NAME = 'NestedDwordConditionProbe'
 REGULATION, FLAGS, LOCK, INPUTS = 0x2000F06C, 0x2000F304, 0x2000F02C, 0x2000F000
 START = 0x08005700
-BRANCHES = {0x0800576E: 1, 0x0800577E: 2, 0x0800578C: 3}
+BRANCHES = {0x0800576E: 1, 0x0800577E: 2, 0x0800578C: 3, 0x08006C0C:1, 0x08006C4C:0}
 READS = [(REGULATION,4)] + [(FLAGS,4)]*4 + [(LOCK,4),(INPUTS,4),(INPUTS,4)]
 PROGRAM = '''program NestedDwordConditionProbe;
 uses uMainVar,uModelData,uPerf;
@@ -35,7 +35,11 @@ begin
     then Outcome := 1 else Outcome := 2;
   end else Outcome := 3;
 end;
-begin EvaluateGate; while true do; end.
+procedure CheckNegated;
+begin
+  if (not FlagReady) then Outcome := 1 else Outcome := 0;
+end;
+begin EvaluateGate; CheckNegated; while true do; end.
 '''
 
 
@@ -89,7 +93,8 @@ def observe(image, entry, words, output=None):
 
 def main():
     source,units = prepare()
-    archived = native({'condition':(START,min(BRANCHES),(0x08005858,0x0800585C,0x08005870,0x0800588C,0x08005890))},
+    archived = native({'condition':(START,0x0800576E,(0x08005858,0x0800585C,0x08005870,0x0800588C,0x08005890)),
+                       'negated':(0x08006BFC,0x08006C0C,(0x08006DC4,))},
                       listing=LISTING,checksum=LISTING_SHA)
     cases = []
     for reg,flags,lock,ready,switch in itertools.product((0,1),range(16),(0,1),(0,1),(0,1)):
@@ -108,7 +113,14 @@ def main():
         entry, = (value for name,value in symbols.items() if name.endswith('_$$_EVALUATEGATE'))
         for words,expected,reads in cases:
             assert observe(image,entry,words,output) == (expected,reads), (profile,words,expected,reads)
-        report[profile] = {'flashBytes':result['flashBytes'], 'sha256':result['sha256'], 'cases':len(cases)}
+        negated, = (value for name,value in symbols.items() if name.endswith('_$$_CHECKNEGATED'))
+        for ready in (0,1):
+            words = {INPUTS:ready<<7}
+            expected = (1-ready,[(INPUTS,4)])
+            assert observe(archived,0x08006BFC,words) == expected
+            assert observe(image,negated,words,output) == expected
+        report[profile] = {'flashBytes':result['flashBytes'], 'sha256':result['sha256'],
+                           'cases':len(cases), 'negatedCases':2}
         print(profile,len(cases),'matching branch results and ordered RAM read addresses')
     (WORK/'results.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
 

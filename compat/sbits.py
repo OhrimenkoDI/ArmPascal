@@ -1142,10 +1142,10 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
             if named is None and threshold is None and not has_bits(first,last):continue
             checked = (conditional and (checked_scope or named is not None or any(j in nested_reads for j in range(first,last)))
                        and not scoped_reference(range(first,last)))
-            negated = last == first+2 and keys[first] == 'not'
+            wrapped_not = last == first+4 and keys[first:first+2] == ['(','not'] and keys[last-1] == ')'
+            negated = (last == first+2 and keys[first] == 'not') or wrapped_not
             bare = last == first+1 or negated
-            binding = (bindings.get(keys[last-1])
-                       if key == 'if' and bare and keys[last:last+1] == ['then'] else None)
+            binding = bindings.get(keys[last-2 if wrapped_not else last-1]) if conditional and bare else None
             if threshold is not None:
                 value = threshold
             elif named is not None:

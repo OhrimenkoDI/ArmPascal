@@ -49,9 +49,11 @@ M0AR, NDTR и команды очистки флагов. Абсолютный �
 `5.0 < absr(...)` прошли по 1 352 сравнения на профиль с проверкой
 битов, порядка чтения и FPSCR. Порог `MaxSpeed>0.01` и бит
 готовности прошли 28 машинных сравнений на профиль.
-Трансляция проходит 28 модулей, включая `uMasterModel` и
-`uBlockModel`. Следующая точка — отрицание sbit в скобках
-по `Model/uServiceMove.mpas:70:6`.
+Добавлено отрицание RAM-бита в скобках. Трансляция проходит 30
+модулей, включая `uMasterModel`, `uBlockModel`, `uServiceMove` и
+`uRadioMove`. Следующая точка — `Libs/uPowerGraphUDP.mpas:49:25`,
+адрес байтового поля заголовка.
+[Отрицание RAM-бита](../reports/F767_PARENTHESIZED_SBIT_2026-12-09.md).
 [Порог абсолютной разницы](../reports/F767_AERO15T_REAL_DIFFERENCE_2026-12-09.md) ·
 [Смешанное условие Real и sbit](../reports/F767_AERO15T_REAL_GATE_2026-12-09.md).
 [Байтовый префикс](../reports/F767_AERO15T_BYTE_PREFIX_2026-12-09.md) ·
