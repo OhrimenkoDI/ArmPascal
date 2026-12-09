@@ -46,7 +46,7 @@ FIX_NAMES = ('crc32-bounds','crc16-word-count','goz-systick-reload','goz-adxl-ha
              'goz-share-greeting','goz-clear-tim3-buffers','goz-direct-command-bytes',
              'goz-share-timer-mode-setup','goz-share-pwm-scales','goz-window-ether-addresses',
              'ether-address-copies','goz-window-move','goz-window-hal-byte-access','goz-window-fillchar',
-             'goz-window-ether-mmio','goz-window-hal-set',
+             'goz-window-ether-mmio','goz-window-hal-set','goz-window-dwt',
              'servo-flash-addresses')
 
 
@@ -807,6 +807,8 @@ def plan_fixes(inputs, source_texts, requested):
          'Return at zero length and preserve forward word and byte fills for positive lengths'),
         ('goz-window-hal-set',goz_window_hal_set_edits,
          'Use one 32-bit store to the address passed in the original HAL signature'),
+        ('goz-window-dwt',None,
+         'Use three verified 32-bit F767ZI core register references with CSE disabled in this HAL'),
     )
     selected_hal_fixes=[item for item in hal_fixes if item[0] in requested]
     if selected_hal_fixes:
@@ -820,9 +822,10 @@ def plan_fixes(inputs, source_texts, requested):
         if path.read_bytes().decode('cp1251')!=source:
             raise ValueError(f'FIX001: Source changed while planning {selected_names}')
         for name,edit,behavior in selected_hal_fixes:
-            edits.setdefault(path,[]).extend(edit(source))
+            if edit is not None:
+                edits.setdefault(path,[]).extend(edit(source))
             applied.append({'id':name,'version':1,'source':str(path),'sha256':GOZ_WINDOW_HAL_SHA256,
-                            'stage':'before-preprocess','behavior':behavior})
+                            'stage':'frontend' if edit is None else 'before-preprocess','behavior':behavior})
     if 'servo-flash-addresses' in requested:
         matches = [(path, source) for path, source in zip(inputs, source_texts)
                    if hashlib.sha256(path.read_bytes()).hexdigest() == SERVO_FLASH_SHA256]

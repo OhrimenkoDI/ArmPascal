@@ -1,0 +1,202 @@
+{
+  "target": "STM32F767ZI",
+  "halSourceSha256": "73e9c2a117cfaf74a231ecead46694e882e5f136546b45c03eea8a463d013588",
+  "fixtureSha256": "fd467be6e9a479a97af403fe4d1ec12490591782b259c6ac65a9e18640bf1530",
+  "hardwareTested": false,
+  "emulator": {
+    "upstreamRevision": "2bf1098e0defd95dd28553e78f853412e0507958",
+    "dllSha256": "b3e874ddf323d5d2caa4945f24909810fdcb881a4399685f2437455e2c222fee",
+    "architectures": [
+      "arm"
+    ],
+    "reason": "Unicorn #2309: memory hooks corrupt Thumb IT state in released 2.1.4",
+    "upstreamArmTests": "passed",
+    "upstreamArmTestCount": 33
+  },
+  "native": {
+    "binSha256": "48b0925f25a64b90c9bc177cce7716f13b1a7e3cf8e085cbd167c366efb2520f",
+    "compilerSha256": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+    "listingSha256": "986db4a216cf2427a3cd74274b6a7cbc871ddb0c3bb43531c831ecf17de9d45e",
+    "linkMap": {
+      "unmodifiedDiagnostic": "Bad absolute address 'DEMCR'",
+      "originalSha256": "777d575d5949179ee2b79d155b56942cd1f5e75b2b79b4fba453fd426adffa82",
+      "oracleSha256": "556411a042fd4cd009188b8a7b48aeb3dff052d11fb40a2fdd8ca93e38bf50b9",
+      "addedRanges": [
+        [
+          "0xE0001000",
+          "0xE0001007"
+        ],
+        [
+          "0xE000EDFC",
+          "0xE000EDFF"
+        ]
+      ]
+    },
+    "cases": {
+      "cold": [
+        4294967294,
+        2
+      ],
+      "enabled": [
+        66051,
+        2610928535
+      ]
+    }
+  },
+  "events": {
+    "cold": [
+      [
+        "read",
+        3758157308,
+        4,
+        256
+      ],
+      [
+        "write",
+        3758157308,
+        4,
+        16777472
+      ],
+      [
+        "write",
+        3758100484,
+        4,
+        0
+      ],
+      [
+        "read",
+        3758100480,
+        4,
+        4660
+      ],
+      [
+        "write",
+        3758100480,
+        4,
+        4661
+      ],
+      [
+        "read",
+        3758100484,
+        4,
+        4294967294
+      ],
+      [
+        "read",
+        3758100480,
+        4,
+        4661
+      ],
+      [
+        "write",
+        3758100480,
+        4,
+        4660
+      ],
+      [
+        "read",
+        3758100484,
+        4,
+        1
+      ],
+      [
+        "read",
+        3758100484,
+        4,
+        3
+      ]
+    ],
+    "enabled": [
+      [
+        "read",
+        3758157308,
+        4,
+        16777479
+      ],
+      [
+        "write",
+        3758157308,
+        4,
+        16777479
+      ],
+      [
+        "write",
+        3758100484,
+        4,
+        0
+      ],
+      [
+        "read",
+        3758100480,
+        4,
+        4060090673
+      ],
+      [
+        "write",
+        3758100480,
+        4,
+        4060090673
+      ],
+      [
+        "read",
+        3758100484,
+        4,
+        66051
+      ],
+      [
+        "read",
+        3758100480,
+        4,
+        4060090673
+      ],
+      [
+        "write",
+        3758100480,
+        4,
+        4060090672
+      ],
+      [
+        "read",
+        3758100484,
+        4,
+        305419896
+      ],
+      [
+        "read",
+        3758100484,
+        4,
+        2309737967
+      ]
+    ]
+  },
+  "profiles": {
+    "debug": {
+      "binSha256": "a1bc0873cad7e9ad5bd527a72d4480594911d3da0a8be8dfba36f446d77c5743",
+      "cases": {
+        "cold": [
+          4294967294,
+          2
+        ],
+        "enabled": [
+          66051,
+          2610928535
+        ]
+      },
+      "disassemblySha256": "e4c08c545daf6faa1cebfff347042fb24df9706309c84e3fdaf793873f9b44b7"
+    },
+    "release": {
+      "binSha256": "eec7f73945c4ef827456237a1698225a26650cf4b75f14a7f9b69cf56270c905",
+      "cases": {
+        "cold": [
+          4294967294,
+          2
+        ],
+        "enabled": [
+          66051,
+          2610928535
+        ]
+      },
+      "disassemblySha256": "7a4ed324df3995d1c1d11229aeaa98483d6d307b45600cc5ddc6438e47e3e0ab"
+    }
+  }
+}
