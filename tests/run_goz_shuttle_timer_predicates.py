@@ -86,7 +86,7 @@ def native(blocks=NATIVE_CODE):
     text=LISTING.read_text(encoding='cp1251')
     decoded=re.findall(r'^0x([0-9A-Fa-f]+)\s+0x([0-9A-Fa-f]+)[ \t]+(\S[^\r\n]*)', text,re.M)
     rows={int(address,16):(opcode,operand) for address,opcode,operand in decoded}
-    data=bytearray(0x10000)
+    data=bytearray(0x20000)
     for begin,end,literals in blocks.values():
         data[begin-FLASH:end-FLASH]=machine_bytes(rows,begin,end)
         for address in literals:

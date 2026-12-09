@@ -100,10 +100,13 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
         if (i not in removed and keys[i+1]=='.' and re.fullmatch(r'b?[0-9]+',keys[i+2])
                 and tokens[i+2].start not in record_members):
             candidates.append(i)
-    from .device_memory import F767_TIMER_COUNTER_ENABLE, F767_TIMER_TARGET, timer_counter_enable_read
+    from .device_memory import (F767_TIMER_COUNTER_ENABLE, F767_TIMER_TARGET,
+                                timer_counter_enable_read, timer_counter_enable_write, timer_counter_selectors)
     timer_reads={i:timer_counter_enable_read(key) for i,key in enumerate(keys)
                  if target==F767_TIMER_TARGET and key in F767_TIMER_COUNTER_ENABLE}
-    if not bindings and not candidates and not timer_reads:return [],set(),False,False,False
+    timer_selectors=timer_counter_selectors(tokens) if target==F767_TIMER_TARGET else {}
+    if not bindings and not candidates and not timer_reads and not timer_selectors:
+        return [],set(),False,False,False
     def scoped_reference(positions):
         if any(k in ('class','object','label') for k in keys):
             return True
@@ -135,6 +138,28 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
             fail(pos,'Imported scalar type shadows a sbit expression base type')
         available=module.boundary if module.is_unit and not module.public(pos) else 0
         imports[dep]=(owner,min(available,imports.get(dep,(None,available,None))[1]),public_names(owner))
+    if timer_selectors:
+        from .const_pointers import enum_declarations
+        protected={keys[i] for i in timer_selectors} | {'apcdevicememory'}
+        first=next(iter(timer_selectors))
+        if (module.name in protected or any(keys[i] in protected for i in declarations | enum_declarations(module))
+                or any(protected.intersection(names) for _,_,names in imports.values())):
+            fail(first,'F767 TIMx_CR1.CEN or its device-memory unit conflicts with a declaration')
+        if any(i and keys[i-1] in ('.','@','^') for i in timer_selectors):
+            fail(first,'F767 TIMx_CR1.CEN requires a direct unqualified register')
+        with_scopes=named_with_scopes(module,approved_with)
+        if (with_scopes is None or any(k in ('class','object','label') for k in keys)
+                or any(start<=i<=end for i in timer_selectors for start,end in with_scopes)):
+            fail(first,'F767 TIMx_CR1.CEN requires a direct scope outside WITH/class/object/label')
+        for i,name in timer_selectors.items():
+            if keys[i+3:i+4]!=[':=']:
+                continue
+            if (not i or keys[i-1] not in (';','begin','then','else','do','repeat',':')
+                    or keys[i+4:i+5] not in (['0'],['1']) or keys[i+5:i+6] not in ([';'],['end'],['else'])):
+                fail(i,'F767 TIMx_CR1.CEN writes require a direct statement with literal 0 or 1')
+            code=timer_counter_enable_write(name,keys[i+4])
+            edits.append((tokens[i].start,tokens[i+4].end,code))
+            covered.update(range(i,i+5))
     if timer_reads:
         from .const_pointers import enum_declarations
         protected=set(F767_TIMER_COUNTER_ENABLE) | {'apcdevicememory'}
@@ -327,6 +352,9 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
                 cursor+=2;return Expr(field_operand[1],'u32')
             if i in ram:
                 cursor+=2;return Expr(ram_read(i),'bit',True)
+            if i in timer_selectors:
+                cursor+=2
+                return Expr(timer_counter_enable_read(timer_selectors[i]),'bit',True)
             if i in timer_reads:
                 return Expr(timer_reads[i],'bit',True)
             if key in bindings:
@@ -428,7 +456,9 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
             elif key in (')',']'):
                 if not stack or stack.pop()!=('(' if key==')' else '['):fail(i,'Unbalanced expression delimiters')
         fail(first,'Unterminated sbit expression')
-    def has_bits(first,last):return any(j in ram or (keys[j] in bindings and j not in removed) for j in range(first,last))
+    def has_bits(first,last):
+        return any(j in ram or j in timer_selectors or (keys[j] in bindings and j not in removed)
+                   for j in range(first,last))
     def validate_lhs(assign):
         # Side-effect-free stored variable or a directly indexed array only.
         j=assign-1
@@ -599,6 +629,8 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
             if value.kind!='bool':fail(first,'sbit condition requires an explicit comparison')
             edits.append((tokens[first].start,tokens[last-1].end,value.code));covered.update(range(first,last))
     for i,key in enumerate(keys):
+        if i in timer_selectors and i not in covered:
+            fail(i,'F767 TIMx_CR1.CEN requires a verified read or literal assignment')
         if (key in bindings or i in ram) and i not in covered:fail(i,'sbit occurrence is outside verified assignments, conditions and Boolean procedure arguments')
     for i in sorted(removed):edits.append((tokens[i].start,tokens[i].end,''))
     # Drop VAR only when all declarations in that section disappeared.

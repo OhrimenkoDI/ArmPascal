@@ -20,6 +20,21 @@ def timer_counter_enable_read(name):
     return f'APCDeviceMemory.APCF767Timer{timer}CounterEnabled()'
 
 
+def timer_counter_enable_write(name, value):
+    timer, _ = F767_TIMER_COUNTER_ENABLE[name]
+    return f'APCDeviceMemory.APCF767SetTimer{timer}CounterEnabled({value})'
+
+
+F767_TIMER_CONTROL = {f'tim{timer}_cr1': name
+                      for name, (timer, _) in F767_TIMER_COUNTER_ENABLE.items()}
+
+
+def timer_counter_selectors(tokens):
+    keys = [token.text.casefold() for token in tokens]
+    return {i: F767_TIMER_CONTROL[key] for i,key in enumerate(keys[:-2])
+            if key in F767_TIMER_CONTROL and keys[i+1:i+3]==['.', 'cen']}
+
+
 def uses_device_memory(tokens, target):
     names = {t.text.upper() for t in tokens if t.kind == 'id'}
     return '__FLASH_SIZE' in names or (
@@ -27,7 +42,7 @@ def uses_device_memory(tokens, target):
         not names.isdisjoint(F401_FLASH_REGISTERS)
     ) or (
         target is not None and target.upper()==F767_TIMER_TARGET and
-        any(name.upper() in names for name in F767_TIMER_COUNTER_ENABLE)
+        (any(name.upper() in names for name in F767_TIMER_COUNTER_ENABLE) or bool(timer_counter_selectors(tokens)))
     )
 
 
@@ -54,13 +69,16 @@ def render_device_memory(target, sfr):
         timers = F767_TIMER_COUNTER_ENABLE.values()
         for timer, _ in timers:
             lines.append(f'function APCF767Timer{timer}CounterEnabled: System.LongWord;')
+            lines.append(f'procedure APCF767SetTimer{timer}CounterEnabled(Enabled: System.LongWord);')
         lines.extend(('implementation', 'var'))
         for timer, address in timers:
             lines.append(f'  Timer{timer}Control: System.LongWord absolute ${address:08X};')
         # The pinned ARM backend treats numeric absolute register accesses as volatile.
         for timer, _ in timers:
             lines.extend((f'function APCF767Timer{timer}CounterEnabled: System.LongWord;',
-                          f'begin Result := Timer{timer}Control and 1; end;'))
+                          f'begin Result := Timer{timer}Control and 1; end;',
+                          f'procedure APCF767SetTimer{timer}CounterEnabled(Enabled: System.LongWord);',
+                          f'begin Timer{timer}Control := (Timer{timer}Control and not System.LongWord(1)) or (Enabled and 1); end;'))
     else:
         lines.append('implementation')
     lines.extend(('end.', ''))
