@@ -50,6 +50,29 @@ def imported_scalar(owner, name, project, scalar_type):
     return f'{owner.tokens[1].text}.{owner.tokens[index].text}'
 
 
+def public_bit_constant(owner, name):
+    from .capacities import CapacityConstants
+    from .const_pointers import enum_declarations
+
+    declarations = [i for i in declared_names(owner) | enum_declarations(owner)
+                    if owner.keys[i] == name]
+    if len(declarations) != 1 or not owner.public(declarations[0]):
+        return None
+    index, = declarations
+    constants = CapacityConstants(owner.tokens)
+    if constants.definitions.get(name) != [(index, (index+2,index+3))]:
+        return None
+    token = owner.tokens[index+2]
+    if token.kind in ('number','hex'):
+        try:
+            value = constants.name_value(name, (), len(owner.tokens))
+        except ValueError:
+            return None
+        if value in (0,1):
+            return value
+    return None
+
+
 def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram_starts=(),direct_adxl_gpio=False,
                 shuttle_fixed_sbits=False, approved_with=None):
     from .frontend import CompatibilityError
@@ -237,12 +260,16 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
             return None
         cache_key=owner.path,name
         if cache_key not in imported_predicates:
-            imported_predicates[cache_key]=None
-            for kind in ('word','dword','byte'):
-                operand=imported_scalar(owner,name,project,kind)
-                if operand is not None:
-                    imported_predicates[cache_key]=Expr(operand,types[kind])
-                    break
+            constant=public_bit_constant(owner,name)
+            if constant is not None:
+                imported_predicates[cache_key]=Expr(f'${constant}','literal',constant=constant)
+            else:
+                imported_predicates[cache_key]=None
+                for kind in ('word','dword','byte','longint'):
+                    operand=imported_scalar(owner,name,project,kind)
+                    if operand is not None:
+                        imported_predicates[cache_key]=Expr(operand,types[kind])
+                        break
         return imported_predicates[cache_key]
 
     def fixed_predicate_field(first,last,kind):
@@ -262,12 +289,25 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
         members=tuple(tokens[index].text for index in range(first+2,last,2))
         return public_fixed_field(owner,name,members,kind,project)
 
+    def boolean_cast_literal(first,last):
+        if (first+4>last or keys[first:first+2]!=['boolean','('] or keys[first+3]!=')'
+                or keys[first+2] not in ('0','1') or 'boolean' in declared or module.name=='boolean'
+                or any('boolean' in names for _,start,names in imports.values() if start<=first)):
+            return None
+        value=int(keys[first+2])
+        return Expr(f'${value}','literal',constant=value)
+
     def parse(first,last,field_operand=None,*,checked_predicate=False):
         cursor=first
         def atom():
             nonlocal cursor
             if cursor>=last:fail(first,'Incomplete sbit expression')
             i=cursor;key=keys[i];cursor+=1
+            if checked_predicate and key=='boolean':
+                literal=boolean_cast_literal(i,last)
+                if literal is not None:
+                    cursor=i+4
+                    return literal
             if key=='(':
                 value=expression(1)
                 if cursor>=last or keys[cursor]!=')':fail(i,'Unbalanced sbit expression')
@@ -332,6 +372,10 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
                 if op=='or' and left.kind in ('shift16','shift32') and right.kind=='bit':
                     cast='SmallInt' if left.kind=='shift16' else 'LongInt'
                     left=Expr('System.'+cast+'('+left.code+' or '+right.code+')','acc'+left.kind[5:],True,origin=left.origin)
+                    continue
+                if (checked_predicate and left.kind=='i32' and right.kind=='literal'
+                        and right.constant==0 and op in ('=','<>')):
+                    left=Expr(f'({left.code} {op} 0)','bool',left.bits,canonical=True)
                     continue
                 if left.kind in ('i16','i32','shift16','shift32','acc16','acc32') or right.kind in ('i16','i32','shift16','shift32','acc16','acc32'):
                     fail(i,'Signed sbit operations require self := (self shl 1) or bit')
