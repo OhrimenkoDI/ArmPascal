@@ -6,17 +6,22 @@ from .absolute_ram import TARGET, WINDOW_START, WINDOW_END
 def render_ram_bits_unit(target):
     t=get_target(target)
     band=t.cpu=='cortex-m4'
-    read=('Result := Read32($22000000 + (Address - $20000000) * 32 + BitIndex * 4);'
-          if band else 'Result := (ReadStorage(Address, Width) shr BitIndex) and 1;')
-    write=('Write32($22000000 + (Address - $20000000) * 32 + BitIndex * 4, Value);'
-           if band else '''Prior := ReadStorage(Address, Width);
+    if band:
+        # Validate admits aligned storage in SRAM before converting the address.
+        # The LongWord shift discards the SRAM base from the alias calculation.
+        alias = '$22000000 + (Address shl 5) + (BitIndex shl 2)'
+        read = f'Result := PLongWord({alias})^;'
+        write = f'PLongWord({alias})^ := Value;'
+    else:
+        read = 'Result := (ReadStorage(Address, Width) shr BitIndex) and 1;'
+        write = '''Prior := ReadStorage(Address, Width);
   Mask := LongWord(1) shl BitIndex;
   Prior := (Prior and not Mask) or ((Value and 1) shl BitIndex);
   case Width of
     8: Store8(Address, Prior);
     16: Store16(Address, Prior);
     32: Write32(Address, Prior);
-  end;''')
+  end;'''
     address_check = f'(Address < ${t.ram_base:08X}) or (Address > ${t.stack_top:08X} - (Width shr 3))'
     if t.name == TARGET:
         dtcm_check = f'(Address < ${WINDOW_START:08X}) or (Address > ${WINDOW_END:08X} - (Width shr 3))'

@@ -1,0 +1,1383 @@
+{
+  "buildDirectory": "build/f401-ram-bit-direct",
+  "hardwareAccessed": false,
+  "localVerificationScripts": {
+    "build/f401-ram-bit-direct/verify_goz.py": "cca901ac8abb8dcc9ca080f99423b6fb8c6f3838e55699f96af68dfc4d110bd9",
+    "build/f401-ram-bit-direct/verify_ram.py": "a664e0dd65602e301e4ab3660bfdb04b8e6d8686dbfe509c035dce951e9b9736"
+  },
+  "profiles": [
+    {
+      "after": {
+        "binSha256": "c2d0662474e298bacfcdde4ffba259b99d3e5b4004a70214dce00507efd76e08",
+        "disasmSha256": "3c7c89b62f30bb25c7d0254a409b72d919fcc6da5f7b9938f2060d77bea7ed28",
+        "flashBytes": 18597,
+        "initInstructions": 5326,
+        "ramBits": {
+          "APCRAMBITS_$$_APCREADRAMBIT$LONGWORD$LONGWORD$LONGWORD$$LONGWORD": {
+            "callees": [
+              "APCRAMBITS_$$_VALIDATE$LONGWORD$LONGWORD$LONGWORD"
+            ],
+            "instructionBytes": 32
+          },
+          "APCRAMBITS_$$_VALIDATE$LONGWORD$LONGWORD$LONGWORD": {
+            "callees": [
+              "SYSTEM_$$_HALT$LONGINT",
+              "SYSTEM_$$_HALT$LONGINT",
+              "SYSTEM_$$_HALT$LONGINT",
+              "SYSTEM_$$_HALT$LONGINT"
+            ],
+            "instructionBytes": 120
+          }
+        },
+        "staticRamBytes": 6328
+      },
+      "before": {
+        "binSha256": "439b1078e540da81a8a6c3fd6c2bfd72014105250ea092a710917abf02c71217",
+        "disasmSha256": "473f5394f99e58e755005c3c410768d0665723f01ce5a34b626923ac99c49cd4",
+        "flashBytes": 18609,
+        "initInstructions": 5326,
+        "ramBits": {
+          "APCRAMBITS_$$_APCREADRAMBIT$LONGWORD$LONGWORD$LONGWORD$$LONGWORD": {
+            "callees": [
+              "APCRAMBITS_$$_VALIDATE$LONGWORD$LONGWORD$LONGWORD",
+              "STM32F401XX_$$_READ32$LONGWORD$$LONGWORD"
+            ],
+            "instructionBytes": 40
+          },
+          "APCRAMBITS_$$_VALIDATE$LONGWORD$LONGWORD$LONGWORD": {
+            "callees": [
+              "SYSTEM_$$_HALT$LONGINT",
+              "SYSTEM_$$_HALT$LONGINT",
+              "SYSTEM_$$_HALT$LONGINT",
+              "SYSTEM_$$_HALT$LONGINT"
+            ],
+            "instructionBytes": 120
+          }
+        },
+        "staticRamBytes": 6328
+      },
+      "hx711Scenarios": {
+        "simultaneous": {
+          "aliasAddresses": [
+            570463104,
+            570463136,
+            570463964,
+            570464092,
+            570464220,
+            570464352,
+            570464480
+          ],
+          "aliasReadCount": 205,
+          "profiles": [
+            {
+              "intervals": {
+                "PA11": {
+                  "high": {
+                    "279": 1,
+                    "464": 24,
+                    "516": 1
+                  },
+                  "low": {
+                    "331": 24,
+                    "386": 1
+                  },
+                  "rising": 26
+                },
+                "PA2": {
+                  "high": {
+                    "225": 1,
+                    "412": 24
+                  },
+                  "low": {
+                    "383": 24
+                  },
+                  "rising": 25
+                }
+              },
+              "totalInstructions": 21008
+            },
+            {
+              "intervals": {
+                "PA11": {
+                  "high": {
+                    "279": 1,
+                    "448": 24,
+                    "496": 1
+                  },
+                  "low": {
+                    "315": 24,
+                    "378": 1
+                  },
+                  "rising": 26
+                },
+                "PA2": {
+                  "high": {
+                    "217": 1,
+                    "396": 24
+                  },
+                  "low": {
+                    "367": 24
+                  },
+                  "rising": 25
+                }
+              },
+              "totalInstructions": 20188
+            }
+          ]
+        },
+        "simultaneous_with_serial": {
+          "aliasAddresses": [
+            570463104,
+            570463136,
+            570463964,
+            570464092,
+            570464220,
+            570464352,
+            570464480
+          ],
+          "aliasReadCount": 205,
+          "profiles": [
+            {
+              "intervals": {
+                "PA11": {
+                  "high": {
+                    "279": 1,
+                    "464": 24,
+                    "6554": 1
+                  },
+                  "low": {
+                    "331": 24,
+                    "386": 1
+                  },
+                  "rising": 26
+                },
+                "PA2": {
+                  "high": {
+                    "225": 1,
+                    "412": 24
+                  },
+                  "low": {
+                    "383": 24
+                  },
+                  "rising": 25
+                }
+              },
+              "totalInstructions": 27046
+            },
+            {
+              "intervals": {
+                "PA11": {
+                  "high": {
+                    "279": 1,
+                    "448": 24,
+                    "6534": 1
+                  },
+                  "low": {
+                    "315": 24,
+                    "378": 1
+                  },
+                  "rising": 26
+                },
+                "PA2": {
+                  "high": {
+                    "217": 1,
+                    "396": 24
+                  },
+                  "low": {
+                    "367": 24
+                  },
+                  "rising": 25
+                }
+              },
+              "totalInstructions": 26226
+            }
+          ]
+        },
+        "staggered": {
+          "aliasAddresses": [
+            570463104,
+            570463136,
+            570463964,
+            570464092,
+            570464220,
+            570464352,
+            570464480
+          ],
+          "aliasReadCount": 205,
+          "profiles": [
+            {
+              "intervals": {
+                "PA11": {
+                  "high": {
+                    "279": 1,
+                    "383": 21,
+                    "437": 3,
+                    "438": 1
+                  },
+                  "low": {
+                    "385": 4,
+                    "412": 20,
+                    "464": 1
+                  },
+                  "rising": 26
+                },
+                "PA2": {
+                  "high": {
+                    "277": 1,
+                    "354": 1,
+                    "401": 3,
+                    "464": 20
+                  },
+                  "low": {
+                    "320": 3,
+                    "331": 21
+                  },
+                  "rising": 25
+                }
+              },
+              "totalInstructions": 23626
+            },
+            {
+              "intervals": {
+                "PA11": {
+                  "high": {
+                    "279": 1,
+                    "367": 21,
+                    "429": 3,
+                    "430": 1
+                  },
+                  "low": {
+                    "377": 4,
+                    "396": 20,
+                    "444": 1
+                  },
+                  "rising": 26
+                },
+                "PA2": {
+                  "high": {
+                    "269": 1,
+                    "346": 1,
+                    "393": 3,
+                    "448": 20
+                  },
+                  "low": {
+                    "312": 3,
+                    "315": 21
+                  },
+                  "rising": 25
+                }
+              },
+              "totalInstructions": 22806
+            }
+          ]
+        },
+        "staggered_with_serial": {
+          "aliasAddresses": [
+            570463104,
+            570463136,
+            570463964,
+            570464092,
+            570464220,
+            570464352,
+            570464480
+          ],
+          "aliasReadCount": 205,
+          "profiles": [
+            {
+              "intervals": {
+                "PA11": {
+                  "high": {
+                    "279": 1,
+                    "364": 1,
+                    "382": 1,
+                    "383": 16,
+                    "407": 1,
+                    "434": 2,
+                    "437": 3,
+                    "438": 1
+                  },
+                  "low": {
+                    "385": 4,
+                    "409": 1,
+                    "412": 15,
+                    "422": 1,
+                    "436": 1,
+                    "453": 1,
+                    "463": 1,
+                    "6502": 1
+                  },
+                  "rising": 26
+                },
+                "PA2": {
+                  "high": {
+                    "277": 1,
+                    "354": 1,
+                    "401": 2,
+                    "425": 1,
+                    "461": 1,
+                    "464": 15,
+                    "474": 1,
+                    "488": 1,
+                    "505": 1,
+                    "515": 1
+                  },
+                  "low": {
+                    "312": 1,
+                    "320": 2,
+                    "330": 1,
+                    "331": 16,
+                    "344": 1,
+                    "355": 1,
+                    "382": 2
+                  },
+                  "rising": 25
+                }
+              },
+              "totalInstructions": 29965
+            },
+            {
+              "intervals": {
+                "PA11": {
+                  "high": {
+                    "279": 1,
+                    "348": 1,
+                    "366": 1,
+                    "367": 16,
+                    "391": 1,
+                    "418": 2,
+                    "429": 3,
+                    "430": 1
+                  },
+                  "low": {
+                    "377": 4,
+                    "393": 1,
+                    "396": 15,
+                    "406": 1,
+                    "420": 1,
+                    "437": 1,
+                    "447": 1,
+                    "6482": 1
+                  },
+                  "rising": 26
+                },
+                "PA2": {
+                  "high": {
+                    "269": 1,
+                    "346": 1,
+                    "393": 2,
+                    "417": 1,
+                    "445": 1,
+                    "448": 15,
+                    "458": 1,
+                    "472": 1,
+                    "489": 1,
+                    "499": 1
+                  },
+                  "low": {
+                    "296": 1,
+                    "312": 2,
+                    "314": 1,
+                    "315": 16,
+                    "336": 1,
+                    "339": 1,
+                    "366": 2
+                  },
+                  "rising": 25
+                }
+              },
+              "totalInstructions": 29145
+            }
+          ]
+        }
+      },
+      "profile": "release",
+      "traceSha256": "589b2d3a81e156365428478da991945d52c1f5fff80a1905ae0c1b462549d950"
+    },
+    {
+      "after": {
+        "binSha256": "a1443be30396e0913d79e612d2dafaf8c8b5d380b7a08d634e759185fea4e432",
+        "disasmSha256": "f528c2bfe2f89ba23bd4f2dc385130a1b98df4f2e7213b82b5d55c7f647804ad",
+        "flashBytes": 27237,
+        "initInstructions": 9522,
+        "ramBits": {
+          "APCRAMBITS_$$_APCREADRAMBIT$LONGWORD$LONGWORD$LONGWORD$$LONGWORD": {
+            "callees": [
+              "APCRAMBITS_$$_VALIDATE$LONGWORD$LONGWORD$LONGWORD"
+            ],
+            "instructionBytes": 82
+          },
+          "APCRAMBITS_$$_VALIDATE$LONGWORD$LONGWORD$LONGWORD": {
+            "callees": [
+              "SYSTEM_$$_HALT$LONGINT",
+              "SYSTEM_$$_HALT$LONGINT",
+              "SYSTEM_$$_HALT$LONGINT",
+              "SYSTEM_$$_HALT$LONGINT"
+            ],
+            "instructionBytes": 208
+          }
+        },
+        "staticRamBytes": 6328
+      },
+      "before": {
+        "binSha256": "c29b45b38d2c05e44941922220918dd729278cee63b0cb0b3968175249e2b1dd",
+        "disasmSha256": "15836ea298cd4adb7f7b2ebca77ee64e01fcdf9afe6ccf9fe6a344bc5f014382",
+        "flashBytes": 27249,
+        "initInstructions": 9522,
+        "ramBits": {
+          "APCRAMBITS_$$_APCREADRAMBIT$LONGWORD$LONGWORD$LONGWORD$$LONGWORD": {
+            "callees": [
+              "APCRAMBITS_$$_VALIDATE$LONGWORD$LONGWORD$LONGWORD",
+              "STM32F401XX_$$_READ32$LONGWORD$$LONGWORD"
+            ],
+            "instructionBytes": 90
+          },
+          "APCRAMBITS_$$_VALIDATE$LONGWORD$LONGWORD$LONGWORD": {
+            "callees": [
+              "SYSTEM_$$_HALT$LONGINT",
+              "SYSTEM_$$_HALT$LONGINT",
+              "SYSTEM_$$_HALT$LONGINT",
+              "SYSTEM_$$_HALT$LONGINT"
+            ],
+            "instructionBytes": 208
+          }
+        },
+        "staticRamBytes": 6328
+      },
+      "hx711Scenarios": {
+        "simultaneous": {
+          "aliasAddresses": [
+            570463104,
+            570463136,
+            570463964,
+            570464092,
+            570464220,
+            570464352,
+            570464480
+          ],
+          "aliasReadCount": 205,
+          "profiles": [
+            {
+              "intervals": {
+                "PA11": {
+                  "high": {
+                    "429": 1,
+                    "701": 1,
+                    "711": 3,
+                    "713": 5,
+                    "715": 7,
+                    "717": 8,
+                    "756": 1
+                  },
+                  "low": {
+                    "495": 1,
+                    "503": 5,
+                    "505": 3,
+                    "507": 8,
+                    "509": 7,
+                    "597": 1
+                  },
+                  "rising": 26
+                },
+                "PA2": {
+                  "high": {
+                    "347": 1,
+                    "620": 1,
+                    "630": 3,
+                    "632": 5,
+                    "634": 7,
+                    "636": 8
+                  },
+                  "low": {
+                    "576": 1,
+                    "584": 5,
+                    "586": 3,
+                    "588": 8,
+                    "590": 7
+                  },
+                  "rising": 25
+                }
+              },
+              "totalInstructions": 32154
+            },
+            {
+              "intervals": {
+                "PA11": {
+                  "high": {
+                    "429": 1,
+                    "685": 1,
+                    "695": 3,
+                    "697": 5,
+                    "699": 7,
+                    "701": 8,
+                    "736": 1
+                  },
+                  "low": {
+                    "479": 1,
+                    "487": 5,
+                    "489": 3,
+                    "491": 8,
+                    "493": 7,
+                    "589": 1
+                  },
+                  "rising": 26
+                },
+                "PA2": {
+                  "high": {
+                    "339": 1,
+                    "604": 1,
+                    "614": 3,
+                    "616": 5,
+                    "618": 7,
+                    "620": 8
+                  },
+                  "low": {
+                    "560": 1,
+                    "568": 5,
+                    "570": 3,
+                    "572": 8,
+                    "574": 7
+                  },
+                  "rising": 25
+                }
+              },
+              "totalInstructions": 31334
+            }
+          ]
+        },
+        "simultaneous_with_serial": {
+          "aliasAddresses": [
+            570463104,
+            570463136,
+            570463964,
+            570464092,
+            570464220,
+            570464352,
+            570464480
+          ],
+          "aliasReadCount": 205,
+          "profiles": [
+            {
+              "intervals": {
+                "PA11": {
+                  "high": {
+                    "12671": 1,
+                    "429": 1,
+                    "701": 1,
+                    "711": 3,
+                    "713": 5,
+                    "715": 7,
+                    "717": 8
+                  },
+                  "low": {
+                    "495": 1,
+                    "503": 5,
+                    "505": 3,
+                    "507": 8,
+                    "509": 7,
+                    "597": 1
+                  },
+                  "rising": 26
+                },
+                "PA2": {
+                  "high": {
+                    "347": 1,
+                    "620": 1,
+                    "630": 3,
+                    "632": 5,
+                    "634": 7,
+                    "636": 8
+                  },
+                  "low": {
+                    "576": 1,
+                    "584": 5,
+                    "586": 3,
+                    "588": 8,
+                    "590": 7
+                  },
+                  "rising": 25
+                }
+              },
+              "totalInstructions": 44069
+            },
+            {
+              "intervals": {
+                "PA11": {
+                  "high": {
+                    "12651": 1,
+                    "429": 1,
+                    "685": 1,
+                    "695": 3,
+                    "697": 5,
+                    "699": 7,
+                    "701": 8
+                  },
+                  "low": {
+                    "479": 1,
+                    "487": 5,
+                    "489": 3,
+                    "491": 8,
+                    "493": 7,
+                    "589": 1
+                  },
+                  "rising": 26
+                },
+                "PA2": {
+                  "high": {
+                    "339": 1,
+                    "604": 1,
+                    "614": 3,
+                    "616": 5,
+                    "618": 7,
+                    "620": 8
+                  },
+                  "low": {
+                    "560": 1,
+                    "568": 5,
+                    "570": 3,
+                    "572": 8,
+                    "574": 7
+                  },
+                  "rising": 25
+                }
+              },
+              "totalInstructions": 43249
+            }
+          ]
+        },
+        "staggered": {
+          "aliasAddresses": [
+            570463104,
+            570463136,
+            570463964,
+            570464092,
+            570464220,
+            570464352,
+            570464480
+          ],
+          "aliasReadCount": 205,
+          "profiles": [
+            {
+              "intervals": {
+                "PA11": {
+                  "high": {
+                    "419": 1,
+                    "584": 4,
+                    "586": 3,
+                    "588": 7,
+                    "590": 7,
+                    "672": 1,
+                    "674": 1,
+                    "676": 1,
+                    "678": 1
+                  },
+                  "low": {
+                    "577": 1,
+                    "589": 1,
+                    "593": 1,
+                    "595": 1,
+                    "630": 3,
+                    "632": 4,
+                    "634": 6,
+                    "636": 7,
+                    "675": 1
+                  },
+                  "rising": 26
+                },
+                "PA2": {
+                  "high": {
+                    "428": 1,
+                    "541": 1,
+                    "607": 1,
+                    "619": 1,
+                    "623": 1,
+                    "711": 3,
+                    "713": 4,
+                    "715": 6,
+                    "717": 7
+                  },
+                  "low": {
+                    "482": 1,
+                    "490": 1,
+                    "494": 1,
+                    "503": 4,
+                    "505": 3,
+                    "507": 7,
+                    "509": 7
+                  },
+                  "rising": 25
+                }
+              },
+              "totalInstructions": 36174
+            },
+            {
+              "intervals": {
+                "PA11": {
+                  "high": {
+                    "419": 1,
+                    "568": 4,
+                    "570": 3,
+                    "572": 7,
+                    "574": 7,
+                    "664": 1,
+                    "666": 1,
+                    "668": 1,
+                    "670": 1
+                  },
+                  "low": {
+                    "569": 1,
+                    "581": 1,
+                    "585": 1,
+                    "587": 1,
+                    "614": 3,
+                    "616": 4,
+                    "618": 6,
+                    "620": 7,
+                    "655": 1
+                  },
+                  "rising": 26
+                },
+                "PA2": {
+                  "high": {
+                    "420": 1,
+                    "533": 1,
+                    "599": 1,
+                    "611": 1,
+                    "615": 1,
+                    "695": 3,
+                    "697": 4,
+                    "699": 6,
+                    "701": 7
+                  },
+                  "low": {
+                    "474": 1,
+                    "482": 1,
+                    "486": 1,
+                    "487": 4,
+                    "489": 3,
+                    "491": 7,
+                    "493": 7
+                  },
+                  "rising": 25
+                }
+              },
+              "totalInstructions": 35354
+            }
+          ]
+        },
+        "staggered_with_serial": {
+          "aliasAddresses": [
+            570463104,
+            570463136,
+            570463964,
+            570464092,
+            570464220,
+            570464352,
+            570464480
+          ],
+          "aliasReadCount": 205,
+          "profiles": [
+            {
+              "intervals": {
+                "PA11": {
+                  "high": {
+                    "433": 1,
+                    "552": 1,
+                    "576": 1,
+                    "578": 1,
+                    "582": 1,
+                    "584": 3,
+                    "586": 2,
+                    "588": 6,
+                    "590": 3,
+                    "614": 1,
+                    "619": 1,
+                    "629": 1,
+                    "670": 1,
+                    "674": 1,
+                    "676": 1,
+                    "678": 1
+                  },
+                  "low": {
+                    "12590": 1,
+                    "589": 1,
+                    "591": 1,
+                    "593": 1,
+                    "595": 1,
+                    "607": 1,
+                    "620": 1,
+                    "626": 1,
+                    "630": 1,
+                    "632": 4,
+                    "634": 4,
+                    "636": 4,
+                    "659": 1,
+                    "661": 1,
+                    "662": 1,
+                    "675": 1
+                  },
+                  "rising": 26
+                },
+                "PA2": {
+                  "high": {
+                    "428": 1,
+                    "539": 1,
+                    "619": 1,
+                    "621": 1,
+                    "662": 1,
+                    "688": 1,
+                    "701": 1,
+                    "707": 1,
+                    "711": 1,
+                    "713": 4,
+                    "715": 4,
+                    "717": 4,
+                    "740": 1,
+                    "742": 1,
+                    "743": 1,
+                    "756": 1
+                  },
+                  "low": {
+                    "471": 1,
+                    "492": 1,
+                    "494": 1,
+                    "495": 1,
+                    "497": 1,
+                    "501": 1,
+                    "503": 3,
+                    "505": 2,
+                    "507": 6,
+                    "509": 3,
+                    "533": 1,
+                    "535": 1,
+                    "538": 1,
+                    "548": 1
+                  },
+                  "rising": 25
+                }
+              },
+              "totalInstructions": 48398
+            },
+            {
+              "intervals": {
+                "PA11": {
+                  "high": {
+                    "433": 1,
+                    "536": 1,
+                    "560": 1,
+                    "562": 1,
+                    "566": 1,
+                    "568": 3,
+                    "570": 2,
+                    "572": 6,
+                    "574": 3,
+                    "598": 1,
+                    "603": 1,
+                    "613": 1,
+                    "662": 1,
+                    "666": 1,
+                    "668": 1,
+                    "670": 1
+                  },
+                  "low": {
+                    "12570": 1,
+                    "581": 1,
+                    "583": 1,
+                    "585": 1,
+                    "587": 1,
+                    "591": 1,
+                    "604": 1,
+                    "610": 1,
+                    "614": 1,
+                    "616": 4,
+                    "618": 4,
+                    "620": 4,
+                    "643": 1,
+                    "645": 1,
+                    "646": 1,
+                    "659": 1
+                  },
+                  "rising": 26
+                },
+                "PA2": {
+                  "high": {
+                    "420": 1,
+                    "531": 1,
+                    "611": 1,
+                    "613": 1,
+                    "654": 1,
+                    "672": 1,
+                    "685": 1,
+                    "691": 1,
+                    "695": 1,
+                    "697": 4,
+                    "699": 4,
+                    "701": 4,
+                    "724": 1,
+                    "726": 1,
+                    "727": 1,
+                    "740": 1
+                  },
+                  "low": {
+                    "455": 1,
+                    "479": 1,
+                    "481": 1,
+                    "484": 1,
+                    "485": 1,
+                    "486": 1,
+                    "487": 3,
+                    "489": 2,
+                    "491": 6,
+                    "493": 3,
+                    "517": 1,
+                    "522": 1,
+                    "527": 1,
+                    "532": 1
+                  },
+                  "rising": 25
+                }
+              },
+              "totalInstructions": 47578
+            }
+          ]
+        }
+      },
+      "profile": "debug",
+      "traceSha256": "589b2d3a81e156365428478da991945d52c1f5fff80a1905ae0c1b462549d950"
+    }
+  ],
+  "pythonTestsPassed": 447,
+  "ramBitProbes": {
+    "emulator": {
+      "architectures": [
+        "arm"
+      ],
+      "dllSha256": "b3e874ddf323d5d2caa4945f24909810fdcb881a4399685f2437455e2c222fee",
+      "reason": "Unicorn #2309: memory hooks corrupt Thumb IT state in released 2.1.4",
+      "upstreamArmTestCount": 33,
+      "upstreamArmTests": "passed",
+      "upstreamRevision": "2bf1098e0defd95dd28553e78f853412e0507958"
+    },
+    "fpcSha256": "c9eb701dbec207f0748c0e740020af88e4a364b49dffafea0d1aaf1e17ef7db0",
+    "fullReportSha256": "92e4536d8a27fa9d92a120da6f9f2624e03eef9ba600a0258713bd37eb8a7ccd",
+    "hardwareTested": false,
+    "sourceHashes": {
+      "apc.py": "e13524d6f6159c1a4a170da5872d2cde71c3e29a3c8f28d027252e5d20cc5631",
+      "compat/armbuild.py": "8085d0adb4256b85b7324a793f9d30a87a75ea818bfe328a4cfdba544a8712e6",
+      "compat/frontend.py": "f8c8c086cef4311eb8d53bff16ae45b44bd5f2eff2bbf0acaf1e4d586744ec80",
+      "compat/gpio.py": "4e924943ea351c553f98f6f29bd83700f1dee6d53b7692b751a5f646a0e7c868",
+      "compat/ram_bits.py": "6862c95e6bd21bd5ab70edfa8251b630f22f45e03a9e9ebe13e8147cd4c011fd",
+      "compat/ram_scopes.py": "c13b6aa1748d5f77e2b7b26419a60ab228983d5456f47cbfd6ec23bb8da86bb5",
+      "compat/sbit_bindings.py": "aaf9c80c983a139afa9e5254a097946d6138f33ca229502678774c3cca8625a3",
+      "compat/sbits.py": "e4bbf10d8814fb96403273e4f247531426054d1830ee8c8ae4442d6750149607",
+      "tests/arm_emulator.py": "db7fd2e6fa19deb300cb1d5f4ccc49d1d83bcedf2c79754302f564f53cc6100a",
+      "tests/fixtures/RAMBitProbe.mpas": "68d5e8b23ca46e5484a8e62bd71b900d5b70a1abb7d34cef6715ceb0f3b054ae",
+      "tests/investigate_bits.py": "32e92fb48ab15bac46c20f6f8b97f7522333a9d6d106ac3967faacfe0fd8a674",
+      "tests/run_ram_bits.py": "f1b3beeae81ce26a02c177876d09bc15c8c565d4a139daa818647739531179a9",
+      "tests/test_ram_bits.py": "cf1b1131dea3f3b20def582115295ee428877560266f8901fc21ff560414db29"
+    },
+    "status": "passed",
+    "targets": {
+      "STM32F401CC": {
+        "aliasTransactions": 294,
+        "checkedFailures": 32,
+        "debug": {
+          "binSha256": "bd8c63f6224aa9a49a0699bf0c0cae5a2d42b3c75dbd06f2ec84b1ca0ff106eb",
+          "execution": {
+            "instructions": 32636,
+            "observedStackBytes": 248
+          },
+          "flashBytes": 3629,
+          "staticRamBytes": 1168
+        },
+        "native": {
+          "binSha256": "0c856545c389bc99571344b433c8532ff6698e12a8c9b15efe57e97769219b52",
+          "execution": {
+            "instructions": 4379,
+            "observedStackBytes": 8
+          },
+          "flashBytes": 1872,
+          "staticRamBytes": 1030
+        },
+        "native-O5-SSA": {
+          "binSha256": "41a0c8d9e029dfe8efba9ae3b8293b019c3ced533354c6e4ecb002212167dcd0",
+          "execution": {
+            "instructions": 4253,
+            "observedStackBytes": 8
+          },
+          "flashBytes": 1840,
+          "staticRamBytes": 1030
+        },
+        "native-unit": {
+          "binSha256": "639edf75d2fad41ad5d735f0ef14367e5c31d8e6b71499cab65e97b3b17e005e",
+          "execution": {
+            "instructions": 4382,
+            "observedStackBytes": 8
+          },
+          "flashBytes": 1888,
+          "staticRamBytes": 1030
+        },
+        "native-unit-O5-SSA": {
+          "binSha256": "fafbdf5d3c42616af749ac6e50bd8e20d0d9c04bf96416735f911dc0e47ed6b2",
+          "execution": {
+            "instructions": 4256,
+            "observedStackBytes": 8
+          },
+          "flashBytes": 1856,
+          "staticRamBytes": 1030
+        },
+        "release": {
+          "binSha256": "7dcaeed36d88a443acea4adcb6604a1430dba64bb03b1dbf780b480594c4fe69",
+          "execution": {
+            "instructions": 23191,
+            "observedStackBytes": 84
+          },
+          "flashBytes": 2609,
+          "staticRamBytes": 1160
+        },
+        "targetMismatchFailures": 2,
+        "unit-debug": {
+          "binSha256": "13fb33a20909f1e18d697fd0b8c070e6ab05f093c0c19b83a882df279925ab31",
+          "execution": {
+            "instructions": 32697,
+            "observedStackBytes": 300
+          },
+          "flashBytes": 3657,
+          "staticRamBytes": 1176
+        },
+        "unit-release": {
+          "binSha256": "007a8a80991533fa415e44b4ea085134d4ffc2aded878d22c3b345fb5979cbaa",
+          "execution": {
+            "instructions": 23898,
+            "observedStackBytes": 72
+          },
+          "flashBytes": 2841,
+          "staticRamBytes": 1176
+        }
+      },
+      "STM32F401RC": {
+        "aliasTransactions": 294,
+        "checkedFailures": 32,
+        "debug": {
+          "binSha256": "bd8c63f6224aa9a49a0699bf0c0cae5a2d42b3c75dbd06f2ec84b1ca0ff106eb",
+          "execution": {
+            "instructions": 32636,
+            "observedStackBytes": 248
+          },
+          "flashBytes": 3629,
+          "staticRamBytes": 1168
+        },
+        "native": {
+          "binSha256": "0c856545c389bc99571344b433c8532ff6698e12a8c9b15efe57e97769219b52",
+          "execution": {
+            "instructions": 4379,
+            "observedStackBytes": 8
+          },
+          "flashBytes": 1872,
+          "staticRamBytes": 1030
+        },
+        "native-O5-SSA": {
+          "binSha256": "41a0c8d9e029dfe8efba9ae3b8293b019c3ced533354c6e4ecb002212167dcd0",
+          "execution": {
+            "instructions": 4253,
+            "observedStackBytes": 8
+          },
+          "flashBytes": 1840,
+          "staticRamBytes": 1030
+        },
+        "native-unit": {
+          "binSha256": "639edf75d2fad41ad5d735f0ef14367e5c31d8e6b71499cab65e97b3b17e005e",
+          "execution": {
+            "instructions": 4382,
+            "observedStackBytes": 8
+          },
+          "flashBytes": 1888,
+          "staticRamBytes": 1030
+        },
+        "native-unit-O5-SSA": {
+          "binSha256": "fafbdf5d3c42616af749ac6e50bd8e20d0d9c04bf96416735f911dc0e47ed6b2",
+          "execution": {
+            "instructions": 4256,
+            "observedStackBytes": 8
+          },
+          "flashBytes": 1856,
+          "staticRamBytes": 1030
+        },
+        "release": {
+          "binSha256": "7dcaeed36d88a443acea4adcb6604a1430dba64bb03b1dbf780b480594c4fe69",
+          "execution": {
+            "instructions": 23191,
+            "observedStackBytes": 84
+          },
+          "flashBytes": 2609,
+          "staticRamBytes": 1160
+        },
+        "targetMismatchFailures": 2,
+        "unit-debug": {
+          "binSha256": "13fb33a20909f1e18d697fd0b8c070e6ab05f093c0c19b83a882df279925ab31",
+          "execution": {
+            "instructions": 32697,
+            "observedStackBytes": 300
+          },
+          "flashBytes": 3657,
+          "staticRamBytes": 1176
+        },
+        "unit-release": {
+          "binSha256": "007a8a80991533fa415e44b4ea085134d4ffc2aded878d22c3b345fb5979cbaa",
+          "execution": {
+            "instructions": 23898,
+            "observedStackBytes": 72
+          },
+          "flashBytes": 2841,
+          "staticRamBytes": 1176
+        }
+      },
+      "STM32F401RE": {
+        "aliasTransactions": 294,
+        "checkedFailures": 32,
+        "debug": {
+          "binSha256": "bdd1c3631a10e279167f10fcc1643fba98a3a62beaad09f04842fa396744e484",
+          "execution": {
+            "instructions": 32636,
+            "observedStackBytes": 248
+          },
+          "flashBytes": 3629,
+          "staticRamBytes": 1168
+        },
+        "native": {
+          "binSha256": "16dd2d95d50575133bcc011d398b2dbafae3530fda389babd49ff3c1f9848b9b",
+          "execution": {
+            "instructions": 4379,
+            "observedStackBytes": 8
+          },
+          "flashBytes": 1872,
+          "staticRamBytes": 1030
+        },
+        "native-O5-SSA": {
+          "binSha256": "cfd48925baf352ebf43cf3eea938636170ee03c5d3bb8bbeb71e35639edf3318",
+          "execution": {
+            "instructions": 4253,
+            "observedStackBytes": 8
+          },
+          "flashBytes": 1840,
+          "staticRamBytes": 1030
+        },
+        "native-unit": {
+          "binSha256": "87b9362e898dba0551d5573fb204e6958cc9d38ceb3f003ff152b12e60053173",
+          "execution": {
+            "instructions": 4382,
+            "observedStackBytes": 8
+          },
+          "flashBytes": 1888,
+          "staticRamBytes": 1030
+        },
+        "native-unit-O5-SSA": {
+          "binSha256": "6f6154de0b8682597bbf10e5e77340f2b70636556535aa486b2f5981b691e91e",
+          "execution": {
+            "instructions": 4256,
+            "observedStackBytes": 8
+          },
+          "flashBytes": 1856,
+          "staticRamBytes": 1030
+        },
+        "release": {
+          "binSha256": "d0f35a33c24dbf19a4b48a0d6fbe7e0678b86109e479810276f46c078fbf6dcb",
+          "execution": {
+            "instructions": 23191,
+            "observedStackBytes": 84
+          },
+          "flashBytes": 2609,
+          "staticRamBytes": 1160
+        },
+        "targetMismatchFailures": 2,
+        "unit-debug": {
+          "binSha256": "8a5f97a4f46d289c7b551558bc5bb95017366572397c99ca1f164a4560c854eb",
+          "execution": {
+            "instructions": 32697,
+            "observedStackBytes": 300
+          },
+          "flashBytes": 3657,
+          "staticRamBytes": 1176
+        },
+        "unit-release": {
+          "binSha256": "f51255b4b57104c1210030d32bbcd0f9c3f92e1fa412f8c63af5c8b550791e45",
+          "execution": {
+            "instructions": 23898,
+            "observedStackBytes": 72
+          },
+          "flashBytes": 2841,
+          "staticRamBytes": 1176
+        }
+      },
+      "STM32F405RG": {
+        "aliasTransactions": 294,
+        "checkedFailures": 32,
+        "debug": {
+          "binSha256": "4b4318d492e67aa2aa91ea8fa8983e1263bd034a10e3efd1a5414d211db6b340",
+          "execution": {
+            "instructions": 32636,
+            "observedStackBytes": 248
+          },
+          "flashBytes": 3617,
+          "staticRamBytes": 1168
+        },
+        "native": {
+          "binSha256": "deaf289351a20b01abaf815ad85f612959fbba704542fda6e8cbfef669a50a17",
+          "execution": {
+            "instructions": 4379,
+            "observedStackBytes": 8
+          },
+          "flashBytes": 1856,
+          "staticRamBytes": 1030
+        },
+        "native-O5-SSA": {
+          "binSha256": "d03006ef0d72ccbef015f7fe7f3fa97bd4ae43a7ba50f3581d0cc467a06cebb3",
+          "execution": {
+            "instructions": 4253,
+            "observedStackBytes": 8
+          },
+          "flashBytes": 1824,
+          "staticRamBytes": 1030
+        },
+        "native-unit": {
+          "binSha256": "da741ca18aa9ef62747756b4a094edf5302ece20f84ba077ac5fbe6d9614ea42",
+          "execution": {
+            "instructions": 4382,
+            "observedStackBytes": 8
+          },
+          "flashBytes": 1872,
+          "staticRamBytes": 1030
+        },
+        "native-unit-O5-SSA": {
+          "binSha256": "5964e708023d2c89d14ac28cf98d7d330d2c2819070d3bbfb642756f1243514f",
+          "execution": {
+            "instructions": 4256,
+            "observedStackBytes": 8
+          },
+          "flashBytes": 1856,
+          "staticRamBytes": 1030
+        },
+        "release": {
+          "binSha256": "ef7e053efc7d7c531a5577301b2273a4de5d07481d09ca02b45504168ea1ae3b",
+          "execution": {
+            "instructions": 23191,
+            "observedStackBytes": 84
+          },
+          "flashBytes": 2597,
+          "staticRamBytes": 1160
+        },
+        "targetMismatchFailures": 2,
+        "unit-debug": {
+          "binSha256": "f81f91519e8455fb2e9f5812ba305ca7d99e2b0d5f779745efd6b8aeae56e4a7",
+          "execution": {
+            "instructions": 32697,
+            "observedStackBytes": 300
+          },
+          "flashBytes": 3645,
+          "staticRamBytes": 1176
+        },
+        "unit-release": {
+          "binSha256": "2a84a40ffcc522ecfa1924b942b2ae76f53884a2efa80ead05f64712bc3aa351",
+          "execution": {
+            "instructions": 23898,
+            "observedStackBytes": 72
+          },
+          "flashBytes": 2829,
+          "staticRamBytes": 1176
+        }
+      },
+      "STM32F407VG": {
+        "aliasTransactions": 294,
+        "checkedFailures": 32,
+        "debug": {
+          "binSha256": "7b8256996d37e7efa29a701f8e9c31150f6d262fb00b123738d11441f7ce70af",
+          "execution": {
+            "instructions": 32636,
+            "observedStackBytes": 248
+          },
+          "flashBytes": 3617,
+          "staticRamBytes": 1168
+        },
+        "native": {
+          "binSha256": "deaf289351a20b01abaf815ad85f612959fbba704542fda6e8cbfef669a50a17",
+          "execution": {
+            "instructions": 4379,
+            "observedStackBytes": 8
+          },
+          "flashBytes": 1856,
+          "staticRamBytes": 1030
+        },
+        "native-O5-SSA": {
+          "binSha256": "d03006ef0d72ccbef015f7fe7f3fa97bd4ae43a7ba50f3581d0cc467a06cebb3",
+          "execution": {
+            "instructions": 4253,
+            "observedStackBytes": 8
+          },
+          "flashBytes": 1824,
+          "staticRamBytes": 1030
+        },
+        "native-unit": {
+          "binSha256": "da741ca18aa9ef62747756b4a094edf5302ece20f84ba077ac5fbe6d9614ea42",
+          "execution": {
+            "instructions": 4382,
+            "observedStackBytes": 8
+          },
+          "flashBytes": 1872,
+          "staticRamBytes": 1030
+        },
+        "native-unit-O5-SSA": {
+          "binSha256": "5964e708023d2c89d14ac28cf98d7d330d2c2819070d3bbfb642756f1243514f",
+          "execution": {
+            "instructions": 4256,
+            "observedStackBytes": 8
+          },
+          "flashBytes": 1856,
+          "staticRamBytes": 1030
+        },
+        "release": {
+          "binSha256": "41ea8bcac950543a651e1ec9ce2eaf6efb5da4433e28bec9449e3910ff587e12",
+          "execution": {
+            "instructions": 23191,
+            "observedStackBytes": 84
+          },
+          "flashBytes": 2597,
+          "staticRamBytes": 1160
+        },
+        "targetMismatchFailures": 2,
+        "unit-debug": {
+          "binSha256": "282a561e8cea89c1563b271772c3371a75ea87b4937aed4a62dea9cf5fda8dd3",
+          "execution": {
+            "instructions": 32697,
+            "observedStackBytes": 300
+          },
+          "flashBytes": 3645,
+          "staticRamBytes": 1176
+        },
+        "unit-release": {
+          "binSha256": "493474cdf122a2bd6752277ebe08b2b99db535899d12e46452b05bc3555d8832",
+          "execution": {
+            "instructions": 23898,
+            "observedStackBytes": 72
+          },
+          "flashBytes": 2829,
+          "staticRamBytes": 1176
+        }
+      }
+    },
+    "valuesPerBuild": 251
+  },
+  "sourceHashes": {
+    "Dev1585.mpas": "2054b5bf4c05695bb17280bca721226f16cbc47ce39bdfb3df2864cad4e4e1e6",
+    "F401.cfg": "338062030978509f07316a9680cc786907dc39abe53f13f12a9c88c364c07e85",
+    "F401.mpas": "992f5f29c8eba802b4eb1a320b168d8b980401cb63c76b92559e83b8e6a06f58",
+    "F401.mppar": "e060ad3f6e12c8f0998fd9503bcf96cef8fb435ce4a5a402ffdea9b8a2304dca",
+    "uADXL345401.mpas": "7166edf2d829c73deb238bb94ae5fc0f1295b9d2901b2e0af2df7b3160b3fe85",
+    "uADXL345Soft.mpas": "ed2d6f475e0e6924c232f9aa69d3befca19818722ffc5dbbf83dfb471b3e5291",
+    "uHX711.mpas": "12effd88b3f664492613873558e20b8fe7139a1e395dfb58aa84aad9c8cadc1c",
+    "uTim1Ext.mpas": "d85f4c1fbd11ee360c68416ca8510355b79e76c2006c7bfe4017d28579e42f93",
+    "uTim3DMA401.mpas": "7ee60261665499ec895f0d067c43bdc1065f4edfd48b767d12770062e9d51380",
+    "uTimer401.mpas": "306572d1057860456103da381e9f5bb2f24888306c863d6e16518fde865d9433",
+    "uTiming.mpas": "36c49ad9f5ef4394c0c96d9346b078353d27e8e9f9c6c8da1078ab6e8d038e40",
+    "uUSART1DMA2p401.mpas": "b80e36fe675da1af550b0703bee967df3634028a0448fd1305d43a09bf34bf89"
+  },
+  "status": "passed"
+}
