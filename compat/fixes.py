@@ -65,7 +65,7 @@ FIX_NAMES = ('crc32-bounds','crc16-word-count','goz-systick-reload','goz-adxl-ha
              'ether-address-copies','goz-window-move','goz-window-hal-byte-access','goz-window-fillchar',
              'goz-window-ether-mmio','goz-shuttle-ether-mmio','goz-g2t-ether-mmio','goz-window-ether-constants','goz-window-ether-casts','goz-window-device-sfr','goz-window-modbus-counts',WINDOW_COMPACT_IO_FIX,'goz-window-hal-set','goz-window-dwt','goz-window-scb-cache-sfr',
              'goz-window-gpio-mmio','goz-window-hal-scalar-constants','goz-window-hal-rcc','goz-window-hal-word-pointers','goz-window-hal-dac-scb','goz-window-moveex','goz-window-delay-cycle','goz-window-sqrt-f4',
-             'goz-window-compile-with','goz-shuttle-compile-with','goz-window-strtofloat','goz-shuttle-strtofloat','goz-window-vector-real','goz-shuttle-vector-real','goz-window-uart5-rx',
+             'goz-window-compile-with','goz-shuttle-compile-with','goz-g2t-compile-with','goz-window-strtofloat','goz-shuttle-strtofloat','goz-window-vector-real','goz-shuttle-vector-real','goz-window-uart5-rx',
              'goz-window-atan2','goz-window-position-char','goz-shuttle-atan2','goz-shuttle-position-char', SHUTTLE_LOADPG_FIX, G2T_LOADPG_FIX, SHUTTLE_WITH_FIX, G2T_WITH_FIX, SHUTTLE_RAMP_FIX, SHUTTLE_TRACK_STOP_FIX, WINDOW_USART_DIV_FIX, WINDOW_STARTUP_FP_FIX, WINDOW_COMMAND_FIX, WINDOW_TCP_CONTROL_FIX, WINDOW_ENVELOPE_CRC_FIX, 'goz-window-input-crc-inline', WINDOW_INTERNET_CHECKSUM_FIX, 'servo-flash-addresses')
 
 
@@ -1035,7 +1035,7 @@ def plan_fixes(inputs, source_texts, requested):
     if 'goz-window-hal-scalar-constants' in requested:
         from .goz_window_hal_scalar_constants import plan
         applied.append(plan(inputs, source_texts))
-    for fix in ('goz-window-compile-with','goz-shuttle-compile-with'):
+    for fix in ('goz-window-compile-with','goz-shuttle-compile-with','goz-g2t-compile-with'):
         if fix in requested:
             from .goz_window_compile_with import plan
             applied.append(plan(inputs,source_texts,fix=fix))

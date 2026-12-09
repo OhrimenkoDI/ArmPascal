@@ -7,6 +7,7 @@ from .with_scopes import ApprovedWith
 
 FIX = 'goz-window-compile-with'
 SHUTTLE_FIX = 'goz-shuttle-compile-with'
+G2T_FIX = 'goz-g2t-compile-with'
 TARGET = 'STM32F767ZI'
 COMPILE_SHA = '97cac3b9abf396eee9df8d51f259dfc2e6470ea883f49a62ec7f7a9a5789c98e'
 OWNER_SHA = 'e2401d25bce6c9384d43a0aff0c8e7969a627d73bce1ac206f0d019a2d6c0b67'
@@ -14,6 +15,8 @@ PROFILES = {
     FIX:(COMPILE_SHA,OWNER_SHA),
     SHUTTLE_FIX:('e501228bf9c822af53d5970d58c371b4524816e8671910ddd9228258f1ddde45',
                  '7ccdc10b87f7cb2764e50c98941e0fbb1576147608c9ac5bbed924d9d7de9d8a'),
+    G2T_FIX:('c17c510abf6b5482740d83371b426611ef3032a282d0480f527d72b1aa10f5fd',
+             'b35e93a4a9ddc3e27a51c587a5db5deb0e267c4f6b5d8de79b0cdf19376241cc'),
 }
 HEADER = 'with arprograms [ mainvar . compilestate . progcount ] do begin'.split()
 ARRAY = 'arprograms : array [ 0 .. cmaxprogramlength - 1 ] of tprogramlines ;'.split()

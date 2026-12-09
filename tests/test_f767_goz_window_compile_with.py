@@ -5,7 +5,7 @@ import unittest
 from compat.callback_project import Module
 from compat.fixes import prepare_fixed_sources
 from compat.frontend import CompatibilityError, tokenize
-from compat.goz_window_compile_with import FIX, SHUTTLE_FIX, TARGET, verify_project
+from compat.goz_window_compile_with import FIX, G2T_FIX, SHUTTLE_FIX, TARGET, verify_project
 from compat.includes import IncludeResolver
 from compat.preprocessor import preprocess, source_location
 from compat.project import read_source
@@ -89,3 +89,23 @@ class ShuttleCompileWithTests(unittest.TestCase):
         self.assertEqual(source_location(mapping,token.line,token.column)[1],73)
         with self.assertRaisesRegex(ValueError,'FIX001.*unchanged'):
             prepare_fixed_sources(paths,texts,(FIX,))
+
+class G2TCompileWithTests(unittest.TestCase):
+    def test_exact_g2t_source_pair_and_scope(self):
+        root=ROOT/'legacy-snapshots/autonomy-20261206/GOZ-G2T'
+        paths=tuple(root/path for path in ('Compile/uCompile.mpas','VarConst/uMainVar.mpas',
+                                           'Libs/uLibProc.mpas','Compile/uMessage.mpas'))
+        if not all(path.is_file() for path in paths):
+            self.skipTest('GOZ-G2T snapshot is not installed')
+        texts=[read_source(path)[0] for path in paths]
+        prepared,remaining,applied=prepare_fixed_sources(paths,texts,(G2T_FIX,))
+        self.assertFalse(remaining)
+        compiler,mapping=preprocess(prepared[0],str(paths[0]),(),
+                                    include_loader=IncludeResolver({paths[0].parent},(INCLUDE,)))
+        modules=[module(text,str(path)) for path,text in zip(paths,[compiler,*prepared[1:]],strict=True)]
+        approval=verify_project(modules,applied,TARGET)[str(paths[0])]
+        self.assertEqual(len(approval.field_positions),5)
+        token=modules[0].tokens[approval.start]
+        self.assertEqual(source_location(mapping,token.line,token.column)[1],68)
+        with self.assertRaisesRegex(ValueError,'FIX001.*goz-shuttle-compile-with'):
+            prepare_fixed_sources(paths,texts,(SHUTTLE_FIX,))
