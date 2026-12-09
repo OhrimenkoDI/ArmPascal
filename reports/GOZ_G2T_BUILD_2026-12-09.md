@@ -81,3 +81,7 @@ python tests/run_f767_g2t_timers.py build/f767-legacy-bench-preflight/GOZ-G2T/G2
 python tests/run_f767_legacy_rounding.py build/f767-legacy-bench-preflight/GOZ-G2T/G2T.bin build/goz-g2t-arm/release-windows-compact
 python tests/run_f767_shuttle_legacy_trig.py build/goz-g2t-arm/release-windows-compact/build-result.json
 ~~~
+
+Прикладной UDP проверен запросами LocLog. Оригинальный Win32-обработчик
+в консольной модели принял шесть живых пакетов GOZ-G2T и подготовил
+обновлённые поля `DTime` и времени цикла. [Отчёт LocLog](F767_GOZ_G2T_LOCLOG_TELEMETRY_2026-12-09.md)
