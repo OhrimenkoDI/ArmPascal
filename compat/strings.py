@@ -101,7 +101,7 @@ def project_symbols(sources, paths=None, *, with_types=False, with_records=False
     return (routines, strings, aliases) if with_types else (routines, strings)
 
 
-def lower_strings(tokens, path, routines=(), external_strings=(), external_types=(), external_records=(), external_char_types=(), project_storage=None, *, record_constants=(), checked_char_addresses=(), checked_string_pointer_types=(), approved_with=None, goz_window_strtofloat=False):
+def lower_strings(tokens, path, routines=(), external_strings=(), external_types=(), external_records=(), external_char_types=(), project_storage=None, *, record_constants=(), checked_char_addresses=(), checked_string_pointer_types=(), approved_with=None, goz_window_strtofloat=False, string_arrays=None, decimal_append=None):
     from .frontend import CompatibilityError
     from .records import prepare_records, parameter_regions
     imported_storage=project_storage.context(tokens,path,approved_with=approved_with) if project_storage is not None else {}
@@ -116,7 +116,7 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
         raise CompatibilityError(path,token,'MP016','Named type is ambiguous between string and Char array')
     from .record_members import allowed_members,length_field_tokens
     length_members=length_field_tokens(tokens,path,project_storage)
-    tokens, edits, record_members, field_accesses, field_names = prepare_records(tokens,path,aliases,external_records,char_aliases,constant_names=record_constants,project=project_storage,approved_with=approved_with)
+    tokens, edits, record_members, field_accesses, field_names = prepare_records(tokens,path,aliases,external_records,char_aliases,constant_names=record_constants,project=project_storage,approved_with=approved_with,string_arrays=string_arrays)
     raw_members=allowed_members(tokens,path,project_storage,raw_byte_names=field_names) if field_names else set()
     external_strings = set(external_strings) | field_names
     handled_literals, fixed_types = set(), set()
@@ -532,6 +532,12 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
             rhs = tokens[i+2]
             rhs_end=tokens[stop-1].end
             expression=tokens[i+2:stop]
+            if tokens[i].start==decimal_append:
+                from .goz_window_strtofloat import G2T_SUFFIX_CODE
+                edits.append((tokens[i].start,rhs_end,G2T_SUFFIX_CODE))
+                handled_literals.add(tokens[stop-1].start)
+                used.add(i+2)
+                continue
             if any(t.text=='+' for t in expression) and any(t.kind=='id' and t.text.lower() in variables for t in expression):
                 from .concat import concat_parts
                 try:concat_edits,allowed,consumed=concat_parts(expression,variables,tokens[i],tokens[i+1])

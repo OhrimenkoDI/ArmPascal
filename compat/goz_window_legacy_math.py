@@ -2,13 +2,23 @@
 
 import hashlib
 
-from .goz_window_strtofloat import SHUTTLE_SOURCE_SHA, SOURCE_SHA, TARGET, UNIT
+from .goz_window_strtofloat import G2T_SOURCE_SHA, SHUTTLE_SOURCE_SHA, SOURCE_SHA, TARGET, UNIT
 
 
 ANGLE_FIX = 'goz-window-atan2'
 POSITION_FIX = 'goz-window-position-char'
 SHUTTLE_ANGLE_FIX = 'goz-shuttle-atan2'
 SHUTTLE_POSITION_FIX = 'goz-shuttle-position-char'
+G2T_ANGLE_FIX = 'goz-g2t-atan2'
+G2T_POSITION_FIX = 'goz-g2t-position-char'
+ANGLE_FIXES = (ANGLE_FIX, SHUTTLE_ANGLE_FIX, G2T_ANGLE_FIX)
+POSITION_FIXES = (POSITION_FIX, SHUTTLE_POSITION_FIX, G2T_POSITION_FIX)
+FIXES = ANGLE_FIXES + POSITION_FIXES
+SOURCE_PROFILES = {
+    ANGLE_FIX: SOURCE_SHA, POSITION_FIX: SOURCE_SHA,
+    SHUTTLE_ANGLE_FIX: SHUTTLE_SOURCE_SHA, SHUTTLE_POSITION_FIX: SHUTTLE_SOURCE_SHA,
+    G2T_ANGLE_FIX: G2T_SOURCE_SHA, G2T_POSITION_FIX: G2T_SOURCE_SHA,
+}
 ANGLE_HEADER = 'function arctan2 ( var dy , dx : real ) : real ;'.split()
 ANGLE_BODY = 'begin result := atan2 ( dx , dy ) ; end ;'.split()
 POSITION_HEADER = 'function position ( ch : char ; var st : string ; s , e : word ) : integer ;'.split()
@@ -29,14 +39,14 @@ def _body(tokens, header, body, fix):
 
 
 def plan(fix, inputs, texts, edits, applied):
-    digest=SHUTTLE_SOURCE_SHA if fix in (SHUTTLE_ANGLE_FIX,SHUTTLE_POSITION_FIX) else SOURCE_SHA
+    digest=SOURCE_PROFILES[fix]
     matches = [(path, text) for path,text in zip(inputs,texts)
                if hashlib.sha256(path.read_bytes()).hexdigest() == digest]
     if len(matches) != 1 or matches[0][0].read_bytes().decode('cp1251') != matches[0][1]:
         raise ValueError(f'FIX001: {fix} requires one unchanged uLibProc, SHA-256 {digest}')
     path, source = matches[0]
     behavior = 'Preserve the binary32 ArcTan2 result and argument order'
-    if fix in (POSITION_FIX,SHUTTLE_POSITION_FIX):
+    if fix in POSITION_FIXES:
         from .frontend import tokenize
         tokens = [t for t in tokenize(source) if t.kind not in ('comment','space')]
         body = _body(tokens, POSITION_HEADER, POSITION_BODY, fix)
@@ -48,7 +58,7 @@ def plan(fix, inputs, texts, edits, applied):
 
 
 def source_for_target(applied, target, fpu):
-    row = next((row for row in applied if row['id'] in (ANGLE_FIX,SHUTTLE_ANGLE_FIX)),None)
+    row = next((row for row in applied if row['id'] in ANGLE_FIXES),None)
     if row is None:
         return None
     if target != TARGET or fpu != 'VFPV3_D16':

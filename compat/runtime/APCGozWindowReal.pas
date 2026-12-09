@@ -7,8 +7,24 @@ function ParseDecimal(const Source: array of Byte): System.Single;
 procedure VectorCosSin(Lx, Ly, Sx, Sy: System.Single; var CosFi, SinFi: System.Single);
 
 function VectorAngle(var Dy, Dx: System.Single): System.Single;
+function LegacyF32ToUInt32(Value: System.Single): System.LongWord;
+function LegacyF32ToInt32(Value: System.Single): System.LongInt;
 
 implementation
+
+function LegacyF32ToUInt32(Value: System.Single): System.LongWord; assembler; nostackframe;
+asm
+  vmov s0, r0
+  vcvtr.u32.f32 s0, s0
+  vmov r0, s0
+end;
+
+function LegacyF32ToInt32(Value: System.Single): System.LongInt; assembler; nostackframe;
+asm
+  vmov s0, r0
+  vcvtr.s32.f32 s0, s0
+  vmov r0, s0
+end;
 
 const
   DecimalPower: array[0..9] of System.Single = (

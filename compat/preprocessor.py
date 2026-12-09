@@ -199,6 +199,43 @@ def insert_mapped_text(info, offset, addition):
     return text, {**info, 'text': text, 'segments': segments}
 
 
+def replace_mapped_text(info, edits):
+    """Apply bounded source edits while preserving line and column provenance."""
+    text=info['text']
+    for start,end,_ in edits:
+        if start!=end:
+            blank=''.join(character if character.isspace() else ' ' for character in text[start:end])
+            text=text[:start]+blank+text[end:]
+    mapping={**info,'text':text}
+    for start,_,replacement in sorted(edits,reverse=True):
+        if replacement:
+            text,mapping=insert_mapped_text(mapping,start,replacement)
+    return text,mapping
+
+
+def map_source_edits(info,path,edits):
+    """Locate original source edits after include expansion and mapped rewrites."""
+    usable=[(start,end,original,original_end) for start,end,owner,original,original_end in info['segments']
+            if owner==path and end-start==original_end-original and end>start]
+
+    def locate(offset):
+        for start,_,original,original_end in usable:
+            if original<=offset<original_end:
+                return start+offset-original
+        if usable and offset==usable[-1][3]:
+            return usable[-1][1]
+        raise ValueError(f'FIX001: no generated source location for {path} offset {offset}')
+
+    result=[]
+    for start,end,replacement in edits:
+        first=locate(start)
+        last=locate(end-1)+1 if end>start else first
+        if last-first!=end-start:
+            raise ValueError(f'FIX001: source fix overlaps an earlier rewrite in {path} at offset {start}')
+        result.append((first,last,replacement))
+    return result
+
+
 def remap_error(exc,info):
     path,line,column=source_location(info,exc.line,exc.column)
     return CompatibilityError(path,Token('','',0,0,line,column),exc.code,exc.message)

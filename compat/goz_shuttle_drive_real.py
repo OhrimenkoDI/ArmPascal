@@ -60,8 +60,65 @@ def lower(tokens,selected):
         fail('found a Double use outside the two verified headers')
     types = [tokens[i] for i in positions]
     edits = [(token.start,token.end,'Real') for token in types]
+    speed_limit='climspeed : dword = cmaxspeed * cmaxspeed / ( 2.0 * cstepmove * cmaxaccel ) ;'.split()
+    declarations=[i for i in range(boundary) if keys[i]=='climspeed']
+    for i in declarations:
+        if keys[i:i+len(speed_limit)]!=speed_limit:
+            fail('requires the measured compile-time speed limit formula')
+        edits.append((tokens[i+4].start,tokens[i+len(speed_limit)-2].end,'8821'))
     for i in range(body,body+len(BODY)):
         if keys[i] in ('ctelbasemove','2.0'):
             token = tokens[i]
             edits.append((token.start,token.end,f'Real({token.text})'))
+    if declarations:
+        edits.extend(native_ramp_edits(tokens,keys))
     return edits,{token.start for token in types}
+
+
+
+def native_ramp_edits(tokens,keys):
+    conversions={
+        'new_step_delay':('new_step_delay',1),
+        'srd . vmod':('srd.vmod',3),
+        'cimpmetrlift * vdist':('System.Single(cImpMetrLIFT)*vdist',1),
+        'cimpmetrmove * vdist':('System.Single(cImpMetrMOVE)*vdist',1),
+        'vspeed * vspeed / ( 2.0 * csteplift * vaccel )':
+            ('(vspeed*vspeed)/(System.Single(2.0*cStepLIFT)*vaccel)',1),
+        'vspeed * vspeed / ( 2.0 * cstepmove * vaccel )':
+            ('(vspeed*vspeed)/(System.Single(2.0*cStepMOVE)*vaccel)',1),
+        'srd . vstep * vdecel / ( vaccel + vdecel )':
+            ('System.Single(System.LongInt(srd.vstep))*vdecel/(vaccel+vdecel)',1),
+        'vaccel / vdecel * srd . max_s_lim':('(vaccel/vdecel)*System.Single(srd.max_s_lim)',1),
+    }
+    edits=[]
+    for expression,(code,count) in conversions.items():
+        pattern=f'dword ( {expression} )'.split()
+        sites=[i for i in range(len(keys)) if keys[i:i+len(pattern)]==pattern]
+        if len(sites)!=count:
+            fail('requires a verified binary32 to DWord conversion')
+        for i in sites:
+            edits.append((tokens[i].start,tokens[i+len(pattern)-1].end,
+                          f'APCGozWindowReal.LegacyF32ToUInt32({code})'))
+    for axis,index in (('x',0),('y',1)):
+        smoothing=f'rang{axis} := 0.95 * rang{axis} + 0.05 * adxl [ {index} ] ;'.split()
+        assignment=f'mainvar . ang{axis} := rang{axis} ;'.split()
+        smooth=[i for i in range(len(keys)) if keys[i:i+len(smoothing)]==smoothing]
+        publish=[i for i in range(len(keys)) if keys[i:i+len(assignment)]==assignment]
+        if len(smooth)!=1 or len(publish)!=1:
+            fail('requires the verified binary32 accelerometer filter')
+        i,=smooth
+        j,=publish
+        code=f'System.Single(0.95)*rAng{axis}+System.Single(0.05)*System.Single(ADXL[{index}])'
+        edits.append((tokens[i+2].start,tokens[i+len(smoothing)-2].end,code))
+        edits.append((tokens[j+4].start,tokens[j+4].end,
+                      f'System.SmallInt(APCGozWindowReal.LegacyF32ToInt32(rAng{axis}))'))
+    for tick in ('0000','1000'):
+        expression=f'( divr = {tick} ) and ( dma1_s3cr . en = 0 ) and ( dma1_s4cr . en = 0 )'.split()
+        sites=[i for i in range(len(keys)) if keys[i:i+len(expression)]==expression]
+        if len(sites)!=1:
+            fail('requires the exact DMA idle test before EEPROM or accelerometer access')
+        i,=sites
+        code=(f'(System.Ord(Divr = {tick}) and (1 xor (APCEEPROM_DMA1_S3CR and 1)) '
+              'and (1 xor (APCEEPROM_DMA1_S4CR and 1))) <> 0')
+        edits.append((tokens[i].start,tokens[i+len(expression)-1].end,code))
+    return edits

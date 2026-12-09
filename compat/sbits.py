@@ -101,7 +101,7 @@ def public_integer_literal(owner, name, *, field_selector=False, case_labels=())
 
 def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram_starts=(),direct_adxl_gpio=False,
                 shuttle_fixed_sbits=False, approved_with=None, goz_shuttle_track_stop=False, timer_starts=(),
-                g2t_ethernet_driver=False):
+                g2t_ethernet_driver=False, goz_g2t_manual=False):
     from .frontend import CompatibilityError
     if target is None:return [],set(),False,False,False
     local_bindings=bind_local_sbits(tokens,path,target,project,approved_with=approved_with)
@@ -431,6 +431,10 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
         cache_key=owner.path,name
         if cache_key not in imported_predicates:
             constant=public_integer_literal(owner,name)
+            if goz_g2t_manual and constant is None:
+                from .goz_g2t_can_drive import verified_manual_constant
+
+                constant=verified_manual_constant(owner,name)
             if constant is not None:
                 imported_predicates[cache_key]=Expr('$'+format(constant,'X'),'literal',constant=constant)
             else:
@@ -510,7 +514,8 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
                 if value.kind=='bit':return Expr('('+value.code+' xor 1)','bit',True,origin=value.origin)
                 if value.bits and value.kind=='u8':
                     return Expr('((not System.LongWord('+value.code+')) and 255)','u8',True)
-                if value.kind=='bool' and value.bits:return Expr('(not '+value.code+')','bool',True,canonical=value.canonical)
+                if value.kind=='bool' and (value.bits or (goz_g2t_manual and value.canonical)):
+                    return Expr('(not '+value.code+')','bool',value.bits,canonical=value.canonical)
                 fail(i,'NOT supports a sbit, a Byte-cast sbit or a Boolean comparison only')
             if field_operand is not None and i==field_operand[0]:
                 cursor+=2;return Expr(field_operand[1],'u32')
@@ -558,6 +563,11 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
                         if keys[end:end+1]==['[']:
                             array_index=keys[end+1] if end+2<last and keys[end+2]==']' else ''
                             if array_index.isascii() and array_index.isdecimal():
+                                if goz_g2t_manual:
+                                    member=predicate_record_field(i,end,'integer',fixed_dtcm=False,array_index=int(array_index))
+                                    if member is not None:
+                                        cursor=end+3
+                                        return Expr(member,'i16',ordinary_i16=True)
                                 member=predicate_record_field(i,end,'longint',array_index=int(array_index))
                                 if member is not None:
                                     cursor=end+3
@@ -599,7 +609,8 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
                     continue
                 if (checked_predicate and left.kind=='i16' and right.kind=='literal'
                         and ((op=='<' and right.constant==0)
-                             or (left.ordinary_i16 and op in ('<','>') and 0<=right.constant<=0x7fff))):
+                             or (left.ordinary_i16 and 0<=right.constant<=0x7fff
+                                 and (op in ('<','>') or (goz_g2t_manual and op in ('=','<>')))))):
                     left=Expr(f'({left.code} {op} {right.constant})','bool',left.bits,canonical=True)
                     continue
                 if (checked_predicate and left.kind=='i32' and right.kind=='literal'

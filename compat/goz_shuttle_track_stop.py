@@ -67,3 +67,33 @@ def stop_edits(module, first, last, flag, timer, fail_at):
     locals_at = tokens[start+len(HEADER)-1].start
     return [(helper_at, helper_at, REAL_COMPARE), (locals_at, locals_at, locals_code),
             (tokens[first-1].start, tokens[last-1].end, replacement)]
+
+
+
+
+def scalar_edits(tokens):
+    keys=[token.text.lower() for token in tokens]
+    calls=[i for i in range(len(keys)) if keys[i:i+8]==['mhextowordhl','(','str',',','s',',','er',')']]
+    if not calls:
+        return []
+    declaration='er : short ; s : dword ; index : word ; begin result := 0 ; s := 6 ;'.split()
+    declarations=[i for i in range(len(keys)) if keys[i:i+len(declaration)]==declaration]
+    if len(calls)!=2 or len(declarations)!=1 or declarations[0]>=calls[0]:
+        fail('requires a single parser position and both verified Word references')
+    cursor=tokens[declarations[0]+6]
+    edits=[(cursor.start,cursor.end,'Word')]
+    expressions=(
+        (6,'trst . distp0tofinish'),(7,'trst . distp0tostart'),(8,'kspeed'),
+        (9,'kszam'),(14,'pot'),(10,'lastk'),(11,'lastko'),(12,'lastk'),
+        (13,'speedvzad'),(18,'vsr'),
+    )
+    for channel,expression in expressions:
+        pattern=f'pgadddata ( {channel} , {expression} * 100 ) ;'.split()
+        sites=[i for i in range(len(keys)) if keys[i:i+len(pattern)]==pattern]
+        if len(sites)!=1:
+            fail('requires the exact PowerGraph binary32 conversion')
+        i,=sites
+        value=''.join(tokens[j].text for j in range(i+4,i+len(pattern)-4))
+        code=f'System.SmallInt(APCGozWindowReal.LegacyF32ToInt32(System.Single({value})*System.Single(100)))'
+        edits.append((tokens[i+4].start,tokens[i+len(pattern)-3].end,code))
+    return edits

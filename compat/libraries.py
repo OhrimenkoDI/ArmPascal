@@ -5,7 +5,7 @@ from .callback_project import Module
 from .scoped_aliases import declared_names
 
 ROOT=Path(__file__).resolve().parents[1]
-LIBRARY_IDS=('gpio-f401','gpio-f767','bit-ops-f767','nvic-f401','nvic-f767','systick-f401','systick-f767','serial-reads-f401','dma-config-f401','dma-buffers-f401','uart1-f401','uart2-rx-dma-f767','uart-f767','timer-registers-f767','pwm-goz-f767','pow-goz-f767','window-io-f767','goz-commands-f767','startup-fp-goz-f767','i2c1-f401','timer-input-f401','dma1-flags-f401','tim3-pins-f401','tim3-registers-f401','dma1-config-f401','dma1-buffers-f401','dma1-start-f401','timer-tick-f401','delay-f401','clock-f401','clock-hse25-f401','integer-sqrt-f401','delay-f767','clock-hse8-f767')
+LIBRARY_IDS=('gpio-f401','gpio-f767','bit-ops-f767','nvic-f401','nvic-f767','systick-f401','systick-f767','serial-reads-f401','dma-config-f401','dma-buffers-f401','uart1-f401','uart2-rx-dma-f767','uart-f767','timer-registers-f767','eeprom-registers-f767','i2c2-f767','can1-f767','pwm-goz-f767','pow-goz-f767','window-io-f767','goz-commands-f767','startup-fp-goz-f767','i2c1-f401','timer-input-f401','dma1-flags-f401','tim3-pins-f401','tim3-registers-f401','dma1-config-f401','dma1-buffers-f401','dma1-start-f401','timer-tick-f401','delay-f401','clock-f401','clock-hse25-f401','integer-sqrt-f401','delay-f767','clock-hse8-f767')
 
 
 @dataclass(frozen=True)
@@ -99,6 +99,36 @@ def resolve_libraries(ids=(),target=None):
             result.append(RuntimeLibrary(name,UNIT,ROOT/'libraries/stm32'/f'{UNIT}.pas',
                 frozenset({*ALIASES,*REGISTERS}), 'Word access for TIM2 through TIM5 and checked bit aliases'))
             continue
+        if name=='can1-f767':
+            if target!='STM32F767ZI':
+                raise ValueError(f'LIB001: {name} requires STM32F767ZI')
+            names=frozenset({'can1initializeadvanced','can1setoperationmode','cansetfilter','cansetmask',
+                'can1read','can1write','_gpio_module_can1_pd01','_can_operatingmode_initialization',
+                '_can_operatingmode_normal','_can_filter_enabled','_can_tx_std_frame','_can_tx_xtd_frame',
+                '_can_tx_no_rtr_frame','_can_config_automatic_retransmission',
+                '_can_config_rx_fifo_not_locked_on_overrun','_can_config_time_triggered_mode_disabled',
+                '_can_config_tx_fifo_priority_by_idintifier','_can_config_wake_up'})
+            result.append(RuntimeLibrary(name,'MikroCAN1F767',ROOT/'libraries/stm32/MikroCAN1F767.pas',names,
+                 'GOZ-G2T CAN1 on PD0/PD1 with bounded mode transitions and byte-exact frame fields'))
+            continue
+        if name=='i2c2-f767':
+            if target!='STM32F767ZI':
+                raise ValueError(f'LIB001: {name} requires STM32F767ZI')
+            names=frozenset({'i2c2_init_advanced','i2c2_start','i2c2_read','i2c2_write',
+                '_gpio_module_i2c2_pf10','end_mode_stop','end_mode_restart',
+                '_i2c_timeout_rd','_i2c_timeout_wr','_i2c_timeout_init'})
+            result.append(RuntimeLibrary(name,'MikroI2C2F767',ROOT/'libraries/stm32/MikroI2C2F767.pas',names,
+                'I2C2 PF1/PF0 at 100 kHz with bounded polling and DMA-compatible initialization'))
+            continue
+        if name=='eeprom-registers-f767':
+            from .goz_f767_eeprom_regs import REGISTER_ADDRESSES, TARGET, UNIT, pascal_register
+            if target!=TARGET:
+                raise ValueError(f'LIB001: {name} requires {TARGET}')
+            names=frozenset(pascal_register(reg).lower() for reg in REGISTER_ADDRESSES
+                            if not reg.endswith(('rxdr','txdr')))
+            result.append(RuntimeLibrary(name,UNIT,ROOT/'libraries/stm32'/f'{UNIT}.pas',names,
+                'I2C2 and DMA1 streams 3 and 4 register words for the pinned EEPROM units'))
+            continue
         if name=='pwm-goz-f767':
             if target!='STM32F767ZI':
                 raise ValueError('LIB001: pwm-goz-f767 requires STM32F767ZI')
@@ -107,7 +137,8 @@ def resolve_libraries(ids=(),target=None):
                                'gpio_alternate_function_enable', '_pwm_channel1', '_pwm_channel2',
                                '_pwm_non_inverted', '_pwm_inverted', '_gpio_module_tim1_pa9',
                                '_gpio_module_tim1_pb14', '_gpio_module_tim2_pa5', '_gpio_module_tim3_pa6',
-                               '_gpio_module_tim4_pb6', '_gpio_module_tim5_pa0', '_gpio_module_tim9_pe5', '_gpio_module_tim9_pe6'})
+                               '_gpio_module_tim4_pb6', '_gpio_module_tim5_pa0', '_gpio_module_tim9_pe5', '_gpio_module_tim9_pe6',
+                               '_gpio_module_tim1_pe9', '_gpio_module_tim1_pe11', '_gpio_module_tim8_pc6', '_gpio_module_tim8_pc7', '_gpio_module_tim3_pb4', '_gpio_module_tim3_pb5', '_gpio_module_tim4_pd12', '_gpio_module_tim4_pd13'})
             result.append(RuntimeLibrary(name,'MikroPWMGozF767',ROOT/'libraries/stm32/MikroPWMGozF767.pas',
                                          names, 'Checked PWM pin/channel combinations for GOZ-Window and GOZ-Shuttle'))
             continue

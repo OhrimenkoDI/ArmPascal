@@ -158,23 +158,13 @@ def apply_project(prepared, inputs, applied, target):
         return prepared
     from .callback_project import Module
     from .frontend import tokenize
-    from .preprocessor import insert_mapped_text
+    from .preprocessor import replace_mapped_text
 
     modules=[Module([token for token in tokenize(text,str(path)) if token.kind not in ('comment','space')],
                     str(path)) for path,(text,_) in zip(inputs,prepared)]
     drive,scopes=verify_project(modules,selected,target)
     index=next(i for i,path in enumerate(inputs) if str(path)==drive.path)
-    original,mapping=prepared[index]
-    text=original
-    edits=explicit_field_edits(drive,scopes)
-    for start,end,_ in edits:
-        if start!=end:
-            blank=''.join(character if character.isspace() else ' ' for character in text[start:end])
-            text=text[:start]+blank+text[end:]
-    mapping={**mapping,'text':text}
-    for start,end,addition in sorted(edits,reverse=True):
-        if start==end:
-            text,mapping=insert_mapped_text(mapping,start,addition)
+    _,mapping=prepared[index]
     result=prepared.copy()
-    result[index]=text,mapping
+    result[index]=replace_mapped_text(mapping,explicit_field_edits(drive,scopes))
     return result

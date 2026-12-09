@@ -190,7 +190,7 @@ def valid_org(target,address):
             and target.flash_base+target.vector_bytes<=address<target.flash_base+target.flash_bytes)
 
 
-def render_org_layout(target,bindings):
+def render_org_layout(target,bindings,*,boot_units=()):
     fixed=[b for b in bindings if 'orgAddress' in b]
     if not fixed:
         return ''
@@ -201,8 +201,12 @@ def render_org_layout(target,bindings):
                 or any(not re.fullmatch(r'[a-z_]\w*',binding[key],re.I|re.ASCII) for key in ('module','procedure'))):
             raise ValueError('IRQ003: Invalid or duplicate interrupt ORG placement')
         seen.add(address)
+    if any(not re.fullmatch(r'[a-z_]\w*',unit,re.ASCII) for unit in boot_units):
+        raise ValueError('IRQ003: Invalid unit name before interrupt ORG')
+    startup = ['KEEP(*(.init .init.*))', '*(.text.startup .text.apc_entry_*)']
+    startup.extend(f'*(.text.n_{unit}_$$_*)' for unit in boot_units)
     sections=[f'SECTIONS {{\n  .apc_boot {target.flash_base:#010x} : '
-              '{ KEEP(*(.init .init.*)) *(.text.startup .text.apc_entry_*) } >flash']
+              '{ ' + ' '.join(startup) + ' } >flash']
     checks=[]
     previous='.apc_boot'
     for binding in sorted(fixed,key=lambda b:b['orgAddress']):

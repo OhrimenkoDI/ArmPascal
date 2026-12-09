@@ -11,12 +11,21 @@ from .frontend import tokenize
 from .goz_hx711_sign import FIX as HX711_SIGN_FIX, apply as apply_hx711_sign, plan as plan_hx711_sign
 from .goz_shuttle_loadpg import FIX as SHUTTLE_LOADPG_FIX, G2T_FIX as G2T_LOADPG_FIX, plan as plan_loadpg
 from .goz_shuttle_primitive_with import FIX as SHUTTLE_WITH_FIX, plan as plan_shuttle_with
+from .goz_shuttle_display import FIX as SHUTTLE_DISPLAY_FIX, plan as plan_shuttle_display
+from .goz_shuttle_cam_with import FIX as SHUTTLE_CAM_FIX, G2T_FIX as G2T_CAM_FIX, plan as plan_shuttle_cam
+from .goz_f767_prefix import FIX as F767_PREFIX_FIX, plan as plan_f767_prefix
+from .legacy_f767_powergraph import FIX as F767_POWERGRAPH_FIX, plan as plan_f767_powergraph
+from .goz_f767_eeprom_regs import FIX as F767_EEPROM_FIX, plan as plan_f767_eeprom
+from .goz_shuttle_drive_real import FIX as SHUTTLE_DRIVE_REAL_FIX, plan as plan_shuttle_drive_real
+from .goz_shuttle_pwm_predicate import FIX as SHUTTLE_PWM_FIX, plan as plan_shuttle_pwm
+from .goz_shuttle_supercycle import FIX as SHUTTLE_SUPERCYCLE_FIX, G2T_FIX as G2T_SUPERCYCLE_FIX, plan as plan_shuttle_supercycle
 from .goz_shuttle_ramp_with import FIX as SHUTTLE_RAMP_FIX, plan as plan_shuttle_ramp
+from .goz_shuttle_legacy_trig import FIX as SHUTTLE_TRIG_FIX, G2T_FIX as G2T_TRIG_FIX, plan as plan_legacy_trig
 from .goz_shuttle_track_stop import FIX as SHUTTLE_TRACK_STOP_FIX, plan as plan_shuttle_stop
 from .goz_g2t_primitive_with import FIX as G2T_WITH_FIX, plan as plan_g2t_with
 from .goz_window_commands import FIX as WINDOW_COMMAND_FIX, plan as plan_window_commands
 from .goz_window_envelopes import FIX as WINDOW_ENVELOPE_CRC_FIX, plan as plan_window_envelope_crc
-from .goz_window_ether_casts import CHECKSUM_FIX as WINDOW_INTERNET_CHECKSUM_FIX
+from .goz_window_ether_casts import CHECKSUM_FIX as WINDOW_INTERNET_CHECKSUM_FIX, SHARED_FIX as F767_ETHER_CAST_FIX, WINDOWS_IP_FIX as F767_WINDOWS_IP_FIX
 from .goz_window_io import FIX as WINDOW_COMPACT_IO_FIX, plan as plan_window_io
 from .goz_window_startup_fp import FIX as WINDOW_STARTUP_FP_FIX, plan as plan_window_startup_fp
 from .goz_window_tcp_control import FIX as WINDOW_TCP_CONTROL_FIX, plan as plan_window_tcp_control
@@ -63,10 +72,10 @@ FIX_NAMES = ('crc32-bounds','crc16-word-count','goz-systick-reload','goz-adxl-ha
              'goz-share-greeting','goz-codex-greeting','goz-clear-tim3-buffers','goz-direct-command-bytes',
              'goz-share-timer-mode-setup','goz-share-pwm-scales','goz-compact-dshot','goz-window-ether-addresses',
              'ether-address-copies','goz-window-move','goz-window-hal-byte-access','goz-window-fillchar',
-             'goz-window-ether-mmio','goz-shuttle-ether-mmio','goz-g2t-ether-mmio','goz-window-ether-constants','goz-window-ether-casts','goz-window-device-sfr','goz-window-modbus-counts',WINDOW_COMPACT_IO_FIX,'goz-window-hal-set','goz-window-dwt','goz-window-scb-cache-sfr',
+             'goz-window-ether-mmio','goz-shuttle-ether-mmio','goz-g2t-ether-mmio','goz-window-ether-constants','goz-window-ether-casts',F767_ETHER_CAST_FIX,F767_WINDOWS_IP_FIX,'goz-window-device-sfr','goz-shuttle-uart2-sfr','goz-g2t-serial-sfr','goz-g2t-indexed-word-bytes','goz-g2t-drive-odometry','goz-g2t-monitor-display','goz-g2t-geometry-real','goz-g2t-hash-track','goz-window-modbus-counts',WINDOW_COMPACT_IO_FIX,'goz-window-hal-set','goz-window-dwt','goz-window-scb-cache-sfr',
              'goz-window-gpio-mmio','goz-window-hal-scalar-constants','goz-window-hal-rcc','goz-window-hal-word-pointers','goz-window-hal-dac-scb','goz-window-moveex','goz-window-delay-cycle','goz-window-sqrt-f4',
-             'goz-window-compile-with','goz-shuttle-compile-with','goz-g2t-compile-with','goz-window-strtofloat','goz-shuttle-strtofloat','goz-window-vector-real','goz-shuttle-vector-real','goz-window-uart5-rx',
-             'goz-window-atan2','goz-window-position-char','goz-shuttle-atan2','goz-shuttle-position-char', SHUTTLE_LOADPG_FIX, G2T_LOADPG_FIX, SHUTTLE_WITH_FIX, G2T_WITH_FIX, SHUTTLE_RAMP_FIX, SHUTTLE_TRACK_STOP_FIX, WINDOW_USART_DIV_FIX, WINDOW_STARTUP_FP_FIX, WINDOW_COMMAND_FIX, WINDOW_TCP_CONTROL_FIX, WINDOW_ENVELOPE_CRC_FIX, 'goz-window-input-crc-inline', WINDOW_INTERNET_CHECKSUM_FIX, 'servo-flash-addresses')
+             'goz-window-compile-with','goz-shuttle-compile-with','goz-g2t-compile-with','goz-window-strtofloat','goz-shuttle-strtofloat','goz-g2t-strtofloat','goz-window-vector-real','goz-shuttle-vector-real','goz-g2t-vector-real','goz-window-uart5-rx','goz-g2t-uart5-rx',
+             'goz-window-atan2','goz-window-position-char','goz-shuttle-atan2','goz-shuttle-position-char','goz-g2t-atan2','goz-g2t-position-char', SHUTTLE_LOADPG_FIX, G2T_LOADPG_FIX, SHUTTLE_WITH_FIX, G2T_WITH_FIX, SHUTTLE_RAMP_FIX, SHUTTLE_DISPLAY_FIX, SHUTTLE_CAM_FIX, G2T_CAM_FIX, F767_PREFIX_FIX, F767_POWERGRAPH_FIX, F767_EEPROM_FIX, SHUTTLE_DRIVE_REAL_FIX, SHUTTLE_PWM_FIX, SHUTTLE_SUPERCYCLE_FIX, G2T_SUPERCYCLE_FIX, 'goz-g2t-main-level', 'goz-g2t-lidar-startup', SHUTTLE_TRACK_STOP_FIX, SHUTTLE_TRIG_FIX, G2T_TRIG_FIX, WINDOW_USART_DIV_FIX, WINDOW_STARTUP_FP_FIX, WINDOW_COMMAND_FIX, WINDOW_TCP_CONTROL_FIX, WINDOW_ENVELOPE_CRC_FIX, 'goz-window-input-crc-inline', WINDOW_INTERNET_CHECKSUM_FIX, 'servo-flash-addresses')
 
 
 def fixed_width_edit(source, start, end, lines=()):
@@ -644,6 +653,30 @@ def plan_fixes(inputs, source_texts, requested):
         applied.append(plan_shuttle_with(inputs,source_texts))
     if SHUTTLE_RAMP_FIX in requested:
         applied.append(plan_shuttle_ramp(inputs,source_texts))
+    if SHUTTLE_DISPLAY_FIX in requested:
+        applied.append(plan_shuttle_display(inputs,source_texts))
+    for fix in (SHUTTLE_CAM_FIX,G2T_CAM_FIX):
+        if fix in requested:
+            applied.append(plan_shuttle_cam(inputs,source_texts,fix=fix))
+    if F767_PREFIX_FIX in requested:
+        applied.append(plan_f767_prefix(inputs,source_texts))
+    if F767_POWERGRAPH_FIX in requested:
+        applied.append(plan_f767_powergraph(inputs,source_texts))
+    if F767_EEPROM_FIX in requested:
+        applied.append(plan_f767_eeprom(inputs,source_texts))
+    if SHUTTLE_DRIVE_REAL_FIX in requested:
+        applied.append(plan_shuttle_drive_real(inputs,source_texts))
+    if SHUTTLE_PWM_FIX in requested:
+        applied.append(plan_shuttle_pwm(inputs,source_texts))
+    for fix in (SHUTTLE_SUPERCYCLE_FIX,G2T_SUPERCYCLE_FIX):
+        if fix in requested:
+            applied.append(plan_shuttle_supercycle(inputs,source_texts,edits,fix=fix))
+    if 'goz-g2t-main-level' in requested:
+        from .goz_g2t_levels import plan as plan_g2t_levels
+        applied.append(plan_g2t_levels(inputs,source_texts,edits))
+    if 'goz-g2t-lidar-startup' in requested:
+        from .goz_g2t_lidar_startup import plan as plan_g2t_lidar_startup
+        applied.append(plan_g2t_lidar_startup(inputs,source_texts,edits))
     if SHUTTLE_TRACK_STOP_FIX in requested:
         applied.append(plan_shuttle_stop(inputs,source_texts))
     if G2T_WITH_FIX in requested:
@@ -1008,12 +1041,46 @@ def plan_fixes(inputs, source_texts, requested):
             edits.setdefault(path,[]).append((start,start + len(original),replacement))
         applied.append({'id':name,'version':1,'source':str(path),'sha256':sha,
                         'behavior':'Preserve Modbus timer counts and call the existing byte-pointer CRC16 on tmpData'})
+    if 'goz-shuttle-uart2-sfr' in requested:
+        from .goz_window_device_sfr import plan_shuttle
+        applied.append(plan_shuttle(inputs, source_texts))
+    if 'goz-g2t-geometry-real' in requested:
+        from .goz_g2t_geometry import plan
+        plan(inputs,source_texts,edits,applied)
+    if 'goz-g2t-hash-track' in requested:
+        from .goz_g2t_hash_track import plan
+        applied.append(plan(inputs,source_texts,edits))
+    if 'goz-g2t-monitor-display' in requested:
+        from .goz_g2t_display import plan
+        applied.append(plan(inputs,source_texts))
+    if 'goz-g2t-drive-odometry' in requested:
+        from .goz_g2t_drive_odometry import plan
+        applied.append(plan(inputs,source_texts))
+    if 'goz-g2t-indexed-word-bytes' in requested:
+        from .goz_g2t_can_drive import plan
+        applied.append(plan(inputs,source_texts))
+    if 'goz-g2t-serial-sfr' in requested:
+        from .goz_window_device_sfr import plan_g2t
+        applied.append(plan_g2t(inputs, source_texts))
     if 'goz-window-device-sfr' in requested:
         from .goz_window_device_sfr import plan
         applied.append(plan(inputs, source_texts))
     streaming_checksum = WINDOW_INTERNET_CHECKSUM_FIX in requested
     if streaming_checksum and 'goz-window-ether-casts' not in requested:
         raise ValueError(f'FIX001: {WINDOW_INTERNET_CHECKSUM_FIX} requires goz-window-ether-casts')
+    if F767_WINDOWS_IP_FIX in requested and F767_ETHER_CAST_FIX not in requested:
+        raise ValueError(f'FIX001: {F767_WINDOWS_IP_FIX} requires {F767_ETHER_CAST_FIX}')
+    if F767_ETHER_CAST_FIX in requested:
+        if 'goz-window-ether-casts' in requested:
+            raise ValueError(f'FIX001: {F767_ETHER_CAST_FIX} duplicates the GOZ-Window Ethernet HAL option')
+        from .goz_window_ether_casts import plan_shared, plan_driver_checksum
+        cast_fix=plan_shared(inputs,source_texts)
+        applied.append(cast_fix)
+        driver, = (path for path in cast_fix['requirements'] if path.lower().endswith('drv_ethernet.mpas'))
+        plan_driver_checksum(inputs,source_texts,driver,edits,applied,fix=F767_ETHER_CAST_FIX)
+        if F767_WINDOWS_IP_FIX in requested:
+            from .goz_window_ether_casts import plan_windows_ip
+            applied.append(plan_windows_ip(cast_fix,inputs,source_texts,edits))
     if 'goz-window-ether-casts' in requested:
         from .goz_window_ether_casts import plan, plan_driver_checksum
         cast_fix = plan(inputs, source_texts)
@@ -1039,22 +1106,25 @@ def plan_fixes(inputs, source_texts, requested):
         if fix in requested:
             from .goz_window_compile_with import plan
             applied.append(plan(inputs,source_texts,fix=fix))
-    for fix in ('goz-window-strtofloat','goz-shuttle-strtofloat'):
+    for fix in ('goz-window-strtofloat','goz-shuttle-strtofloat','goz-g2t-strtofloat'):
         if fix in requested:
             from .goz_window_strtofloat import plan
             applied.append(plan(inputs,source_texts,fix=fix))
-    for fix in ('goz-window-vector-real','goz-shuttle-vector-real'):
+    for fix in ('goz-window-vector-real','goz-shuttle-vector-real','goz-g2t-vector-real'):
         if fix in requested:
             from .goz_window_vector_real import plan
             applied.append(plan(inputs,source_texts,fix=fix))
-    from .goz_window_legacy_math import (ANGLE_FIX, POSITION_FIX, SHUTTLE_ANGLE_FIX,
-                                         SHUTTLE_POSITION_FIX, plan as plan_legacy_math)
-    for fix in (ANGLE_FIX, POSITION_FIX, SHUTTLE_ANGLE_FIX, SHUTTLE_POSITION_FIX):
+    from .goz_window_legacy_math import FIXES as LEGACY_MATH_FIXES, plan as plan_legacy_math
+    for fix in LEGACY_MATH_FIXES:
         if fix in requested:
             plan_legacy_math(fix, inputs, source_texts, edits, applied)
-    if 'goz-window-uart5-rx' in requested:
-        from .goz_window_uart5_rx import plan
-        applied.append(plan(inputs,source_texts))
+    for fix in ('goz-window-uart5-rx','goz-g2t-uart5-rx'):
+        if fix in requested:
+            from .goz_window_uart5_rx import plan
+            applied.append(plan(inputs,source_texts,fix=fix))
+    for fix in (SHUTTLE_TRIG_FIX, G2T_TRIG_FIX):
+        if fix in requested:
+            plan_legacy_trig(inputs, source_texts, edits, applied, fix=fix)
     if 'servo-flash-addresses' in requested:
         matches = [(path, source) for path, source in zip(inputs, source_texts)
                    if hashlib.sha256(path.read_bytes()).hexdigest() == SERVO_FLASH_SHA256]

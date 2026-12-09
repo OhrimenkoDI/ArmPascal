@@ -1,14 +1,23 @@
 """Preserve checked address and flag conversions in GOZ-Window Ethernet HAL."""
 
-from .eth_mmio_f767 import MODULES,TARGET,pin_sources
+import hashlib
+
+from .eth_mmio_f767 import G2T_MODULES,MODULES,SHUTTLE_MODULES,TARGET,pin_sources
 
 
 FIX='goz-window-ether-casts'
+SHARED_FIX='goz-f767-ether-casts'
+WINDOWS_IP_FIX='goz-f767-windows-ip'
+WINDOWS_IP=(10,17,3,15)
 CHECKSUM_FIX = 'goz-window-internet-checksum'
 OWNER='hal_ethernet'
 DRIVER='drv_ethernet'
 FRAMES='uetherfun'
 FRAMES_SHA='e19d47ba5a2c3bea9c22d24da91a32a2d377ab619447ca678ec33c731a0fbed7'
+LEGACY_FRAMES_SHA={
+    SHUTTLE_MODULES[DRIVER]:'fc895ccdeefff245d78ae124fd6afc62222aa5188b8dc33699ce49458bcd43ee',
+    G2T_MODULES[DRIVER]:'f5d5dbf65c2d57b7680586ff563b59d0b30e26ac49779df714d71b09a40f66eb',
+}
 
 
 def fail(message):
@@ -68,7 +77,7 @@ def lower(tokens):
     return edits
 
 
-def lower_mac(tokens):
+def lower_mac(tokens, *, legacy=False):
     keys=[token.text.lower() for token in tokens]
     if keys[:3]!=['unit',DRIVER,';']:
         fail('requires the proven Drv_Ethernet unit')
@@ -88,7 +97,8 @@ def lower_mac(tokens):
         if not 0<=value<=255:
             fail('requires IPv4 octets in 0..255')
         values.append(value)
-    header='ceth_config_mac : tmac_addr = ( $0e , $ad ,'.split()
+    prefix='$de' if legacy else '$0e'
+    header=f'ceth_config_mac : tmac_addr = ( {prefix} , $ad ,'.split()
     matches=[i for i,k in enumerate(keys) if k==header[0] and keys[i:i+len(header)]==header]
     if len(matches)!=1:
         fail('requires the original derived cEth_Config_MAC')
@@ -99,8 +109,8 @@ def lower_mac(tokens):
     return [(tokens[start+5*i].start,tokens[start+5*i+3].end,str(value)) for i,value in enumerate(values)]
 
 
-def lower_driver(tokens):
-    edits=lower_mac(tokens)
+def lower_driver(tokens, *, legacy=False):
+    edits=lower_mac(tokens,legacy=legacy)
     keys=[token.text.lower() for token in tokens]
     boundary=keys.index('implementation')
     edits.append((tokens[boundary].start,tokens[boundary].start,'{$GOTO ON} '))
@@ -143,18 +153,19 @@ def lower_driver(tokens):
     return edits
 
 
-def lower_frames(tokens):
+def lower_frames(tokens, *, legacy=False):
     keys=[token.text.lower() for token in tokens]
-    needle='while head [ i ] do begin'.split()
+    destination='sendrec . head' if legacy else 'head'
+    needle=f'while {destination} [ i ] do begin'.split()
     if keys[:3]!=['unit',FRAMES,';']:
         fail('requires the proven uEtherFun unit')
     guards=[i for i,k in enumerate(keys) if k=='while' and keys[i:i+len(needle)]==needle]
     if len(guards)!=2:
         fail('requires the two NUL-terminated packet header loops')
-    return [(tokens[i+4].end,tokens[i+4].end,' <> 0') for i in guards]
+    return [(tokens[i+len(needle)-3].end,tokens[i+len(needle)-3].end,' <> 0') for i in guards]
 
 
-def plan_driver_checksum(inputs,texts,driver,edits,applied,*,streaming=False):
+def plan_driver_checksum(inputs,texts,driver,edits,applied,*,streaming=False,fix=FIX):
     source=next(text for path,text in zip(inputs,texts) if str(path)==driver)
     path=next(path for path in inputs if str(path)==driver)
     old='var buffer : array[0..1024] of byte'
@@ -162,7 +173,8 @@ def plan_driver_checksum(inputs,texts,driver,edits,applied,*,streaming=False):
         fail('requires the original checksum byte buffer')
     start=source.index(old)
     edits.setdefault(path,[]).append((start,start+len(old),'buffer : ^Byte'.ljust(len(old))))
-    applied.append({'id':FIX,'version':1,'stage':'before-preprocess','source':driver,'sha256':MODULES[DRIVER],
+    applied.append({'id':fix,'version':1,'stage':'before-preprocess','source':driver,
+                    'sha256':hashlib.sha256(path.read_bytes()).hexdigest(),
                     'behavior':'Retain the checksum address argument and its explicit byte count'})
     if streaming:
         from .fixes import fixed_width_edit
@@ -191,11 +203,56 @@ def plan(inputs,texts):
             'behavior':'Retain DMA address words, descriptor pointers, flag widths, RMII selection and the configured MAC'}
 
 
+def plan_shared(inputs,texts):
+    digests={hashlib.sha256(path.read_bytes()).hexdigest() for path in inputs if path.stem.casefold()==DRIVER}
+    variants=[modules for modules in (SHUTTLE_MODULES,G2T_MODULES) if modules[DRIVER] in digests]
+    if len(variants)!=1:
+        fail('requires a known GOZ-Shuttle or GOZ-G2T Ethernet driver')
+    modules,=variants
+    frames_sha=LEGACY_FRAMES_SHA[modules[DRIVER]]
+    found=pin_sources(inputs,texts,{OWNER:modules[OWNER],DRIVER:modules[DRIVER],FRAMES:frames_sha},fail)
+    from .frontend import tokenize
+    source=next(text for path,text in zip(inputs,texts) if str(path)==found[OWNER])
+    lower([token for token in tokenize(source) if token.kind not in ('comment','space')])
+    return {'id':SHARED_FIX,'version':1,'stage':'frontend','source':found[OWNER],'sha256':modules[OWNER],
+            'requirements':{found[DRIVER]:modules[DRIVER],found[FRAMES]:frames_sha},
+            'behavior':'Retain shared F767 Ethernet registers, descriptor pointers and configured MAC'}
+
+
 def source_for_target(applied,target):
-    selected=next((row for row in applied if row['id']==FIX),None)
+    selected=next((row for row in applied if row['id'] in (FIX,SHARED_FIX) and row['stage']=='frontend'),None)
     if selected is None:
         return {}
     if target!=TARGET:
         fail(f'requires {TARGET}')
-    roles={MODULES[DRIVER]:'driver',FRAMES_SHA:'frames'}
+    roles={MODULES[DRIVER]:'driver',FRAMES_SHA:'frames',
+           SHUTTLE_MODULES[DRIVER]:'legacy-driver',G2T_MODULES[DRIVER]:'legacy-driver',
+           **{sha:'legacy-frames' for sha in LEGACY_FRAMES_SHA.values()}}
     return {selected['source']:'hal',**{path:roles[digest] for path,digest in selected['requirements'].items()}}
+
+
+
+
+def plan_windows_ip(cast_fix,inputs,texts,edits):
+    from .frontend import tokenize
+
+    driver,=(path for path in cast_fix['requirements'] if path.lower().endswith('drv_ethernet.mpas'))
+    sha=cast_fix['requirements'][driver]
+    path,= (path for path in inputs if str(path)==driver)
+    source=next(text for item,text in zip(inputs,texts) if item==path)
+    tokens=[token for token in tokenize(source,driver) if token.kind not in ('comment','space')]
+    pattern='ceth_config_ip : tip_addr = ( 192 , 168 , 99 , 20 ) ;'.split()
+    keys=[token.text.lower() for token in tokens]
+    sites=[i for i in range(len(keys)) if keys[i:i+len(pattern)]==pattern]
+    expected=1 if sha==SHUTTLE_MODULES[DRIVER] else 2
+    if len(sites)!=expected:
+        fail('requires the expected archived 192.168.99.20 declarations')
+    additions=[]
+    for i in sites:
+        for index,octet in enumerate(WINDOWS_IP):
+            token=tokens[i+pattern.index('192')+2*index]
+            additions.append((token.start,token.end,str(octet).ljust(token.end-token.start)))
+    edits.setdefault(path,[]).extend(additions)
+    return {'id':WINDOWS_IP_FIX,'stage':'before-preprocess','version':1,'source':driver,'sha256':sha,
+            'ipv4':'.'.join(map(str,WINDOWS_IP)),'prefixLength':24,
+            'behavior':'Select the board IPv4 on the current Windows bench subnet'}

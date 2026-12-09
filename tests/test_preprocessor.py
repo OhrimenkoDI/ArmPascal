@@ -1,6 +1,6 @@
 import unittest
 from compat.frontend import CompatibilityError, original_location, translate
-from compat.preprocessor import flags_from_pld, preprocess
+from compat.preprocessor import flags_from_pld, map_source_edits, preprocess, replace_mapped_text
 
 
 class PreprocessorTests(unittest.TestCase):
@@ -18,6 +18,19 @@ class PreprocessorTests(unittest.TestCase):
         line=next(i+1 for i,l in enumerate(code.splitlines()) if 'Keep' in l)
         col=code.splitlines()[line-1].index('Keep')+1
         self.assertEqual(original_location(mapping,line,col),(5,source.splitlines()[4].index('Keep')+1))
+
+    def test_original_edits_follow_mapped_rewrites(self):
+        path='P.mpas'
+        source='program P; begin Before; Target end.'
+        _,info=preprocess(source,path)
+        old_position=source.index('Target')
+        edit=(old_position,old_position+6,'NewTarget')
+        insert_at=source.index('Before')
+        text,mapping=replace_mapped_text(info,[(insert_at,insert_at+6,'LongerBefore')])
+        [(start,end,replacement)]=map_source_edits(mapping,path,[edit])
+        self.assertEqual((text[start:end],replacement),('Target','NewTarget'))
+        with self.assertRaisesRegex(ValueError,'overlaps an earlier rewrite'):
+            map_source_edits(mapping,path,[(insert_at-1,old_position+6,'Conflict')])
 
     def test_comments_literals_and_inactive_includes(self):
         source="program P; // {$define BAD}\n{$ifdef OFF}{$include missing.inc}{$endif}\nS:='{$define NO}';"

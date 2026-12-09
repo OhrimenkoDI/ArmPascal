@@ -2,6 +2,32 @@ unit MikroTimerRegistersF767;
 {$mode objfpc}
 interface
 var
+  TIM1_SMCR: System.LongWord absolute $40010008;
+  TIM1_CCMR1_INPUT: System.LongWord absolute $40010018;
+  TIM1_CR1: System.LongWord absolute $40010000;
+  TIM1_DIER: System.LongWord absolute $4001000C;
+  TIM1_CCER: System.LongWord absolute $40010020;
+  TIM1_CNT: System.LongWord absolute $40010024;
+  TIM1_PSC: System.LongWord absolute $40010028;
+  TIM1_ARR: System.LongWord absolute $4001002C;
+  TIM1_CCR1: System.LongWord absolute $40010034;
+  TIM3_SMCR: System.LongWord absolute $40000408;
+  TIM3_CCMR1_INPUT: System.LongWord absolute $40000418;
+  TIM4_SMCR: System.LongWord absolute $40000808;
+  TIM4_CCMR1_INPUT: System.LongWord absolute $40000818;
+  TIM8_SMCR: System.LongWord absolute $40010408;
+  TIM8_CCMR1_INPUT: System.LongWord absolute $40010418;
+  TIM8_CR1: System.LongWord absolute $40010400;
+  TIM8_DIER: System.LongWord absolute $4001040C;
+  TIM8_SR: System.LongWord absolute $40010410;
+  TIM8_CCER: System.LongWord absolute $40010420;
+  TIM8_CNT: System.LongWord absolute $40010424;
+  TIM8_PSC: System.LongWord absolute $40010428;
+  TIM8_ARR: System.LongWord absolute $4001042C;
+  TIM8_CCR1: System.LongWord absolute $40010434;
+
+  TIM1_SR: System.LongWord absolute $40010010;
+
   TIM2_CR1: System.LongWord absolute $40000000;
   TIM2_DIER: System.LongWord absolute $4000000C;
   TIM2_SR: System.LongWord absolute $40000010;
@@ -38,6 +64,15 @@ var
   TIM5_ARR: System.LongWord absolute $40000C2C;
   TIM5_CCR1: System.LongWord absolute $40000C34;
 
+  TIM9_CR1: System.LongWord absolute $40014000;
+  TIM9_DIER: System.LongWord absolute $4001400C;
+  TIM9_CNT: System.LongWord absolute $40014024;
+  TIM9_PSC: System.LongWord absolute $40014028;
+  TIM9_ARR: System.LongWord absolute $4001402C;
+  TIM9_CCR1: System.LongWord absolute $40014034;
+  TIM9_CCR2: System.LongWord absolute $40014038;
+
   APCF767TIMERSAPB1ENR: System.LongWord absolute $40023840;
+  APCF767TIMERSAPB2ENR: System.LongWord absolute $40023844;
 implementation
 end.

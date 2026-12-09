@@ -17,7 +17,7 @@ MODULES = {
 }
 RUNTIME = {
     'libraries/stm32/MikroPowGozF767.pas':'eb424eee9f803e59b59687e3e35f22221ebc2fd14919840a9e06fdc0e225297d',
-    'compat/runtime/APCGozWindowReal.pas':'ba6a9846f4a505aa3730962895efbba59171142eb9e5135995352a6e97da7e60',
+    'compat/runtime/APCGozWindowReal.pas':'c5936f1768dbb2cb783f02a2aa4f04ff8f0bfc9163b58d4b16a46a3ff236ca5a',
 }
 RTL_FINGERPRINT = 'ce8ec89c0bad315f77f542b412db8e71559ef0e6cdb2cbd5c57dc5b57c337732'
 FLAGS = {'extplc','w3d','w7'}

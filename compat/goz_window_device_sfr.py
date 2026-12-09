@@ -7,6 +7,10 @@ from .eth_mmio_f767 import TARGET,pin_sources
 
 
 FIX='goz-window-device-sfr'
+SHUTTLE_FIX='goz-shuttle-uart2-sfr'
+G2T_FIX='goz-g2t-serial-sfr'
+SHUTTLE_ROLE='shuttle-uusart2dma'
+SHUTTLE_UART_SHA='5334a7f662a8c1a0ce549d6ac9ee389bce63a2a9eb5c48a73b91ec5e29f24c7e'
 UNIT='APCGozWindowSFR'
 DATA=json.loads((Path(__file__).with_name('data')/'f767-goz-sfr.json').read_bytes())
 WRITE_ONE={'dma1_hifcr','dma1_lifcr','usart2_icr','uart5_icr','usart2_rqr','uart5_rqr'}
@@ -24,13 +28,32 @@ def plan(inputs,texts):
             'behavior':'Bind the verified USART, DMA and timer words and use write-one commands for DMA/USART flags'}
 
 
+def plan_shuttle(inputs,texts):
+    module='uusart2dma'
+    selected=pin_sources(inputs,texts,{module:SHUTTLE_UART_SHA},fail)
+    return {'id':SHUTTLE_FIX,'version':1,'stage':'frontend','source':selected[module],
+            'sha256':SHUTTLE_UART_SHA,'modules':{selected[module]:SHUTTLE_ROLE},
+            'behavior':'Bind the verified Shuttle USART2 and its two DMA streams'}
+
+def plan_g2t(inputs,texts):
+    expected={name:DATA['modules'][name]['sha256'] for name in ('uuart5dma','uusart2dma')}
+    selected=pin_sources(inputs,texts,expected,fail)
+    return {'id':G2T_FIX,'version':1,'stage':'frontend','source':selected['uuart5dma'],
+            'sha256':expected['uuart5dma'],'modules':{path:f'g2t-{name}' for name,path in selected.items()},
+            'behavior':'Bind the verified G2T UART5 and USART2 register words and DMA channels'}
+
+
 def roles_for_target(applied,target):
-    selected=next((row for row in applied if row['id']==FIX),None)
-    if selected is None:
-        return {}
-    if target!=TARGET:
-        fail(f'requires {TARGET}')
-    return selected['modules']
+    roles={}
+    for selected in applied:
+        if selected['id'] not in (FIX,SHUTTLE_FIX,G2T_FIX):
+            continue
+        if target!=TARGET:
+            fail(f'requires {TARGET}')
+        if roles.keys() & selected['modules'].keys():
+            fail('multiple SFR mappings for the same source')
+        roles.update(selected['modules'])
+    return roles
 
 
 def render():
@@ -42,9 +65,10 @@ def render():
 
 
 def lower(tokens,role,previous_edits):
-    spec=DATA['modules'][role]
+    module='uusart2dma' if role==SHUTTLE_ROLE else role.removeprefix('g2t-')
+    spec=DATA['modules'][module]
     keys=[t.text.lower() for t in tokens]
-    if keys[1]!=role or keys[0] not in ('unit','program'):
+    if keys[1]!=module or keys[0] not in ('unit','program'):
         fail('source does not match the verified device module')
     overlaps=[(first,last) for first,last,_ in previous_edits if first<last]
     edits=[]
@@ -82,6 +106,13 @@ def lower(tokens,role,previous_edits):
             if assigned not in ('0','1'):
                 fail(f'expected literal bit value on line {token.line}')
             mask=f'\u0024{1<<bit:08X}'
+            if (role==SHUTTLE_ROLE or role.startswith('g2t-')) and register in ('usart2_isr','uart5_isr'):
+                peripheral=register.removesuffix('_isr')
+                if name not in (f'tc_{peripheral}_isr_bit',f'idle_{peripheral}_isr_bit') or assigned!='0':
+                    fail('requires a verified UART flag clear')
+                register=f'{peripheral}_icr'
+                value=f'{UNIT}.Reg_{register}'
+                assigned='1'
             if register in WRITE_ONE:
                 if assigned!='1':
                     fail(f'expected a write-one command on line {token.line}')

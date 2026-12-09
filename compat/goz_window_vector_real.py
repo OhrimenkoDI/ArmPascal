@@ -2,12 +2,16 @@
 
 import hashlib
 
-from .goz_window_strtofloat import SHUTTLE_SOURCE_SHA, SOURCE_SHA, TARGET, UNIT
+from .goz_window_strtofloat import G2T_SOURCE_SHA, SHUTTLE_SOURCE_SHA, SOURCE_SHA, TARGET, UNIT
 
 
 FIX = 'goz-window-vector-real'
 SHUTTLE_FIX = 'goz-shuttle-vector-real'
-PROFILES = (FIX,SHUTTLE_FIX)
+G2T_FIX = 'goz-g2t-vector-real'
+PROFILES = {FIX:SOURCE_SHA,SHUTTLE_FIX:SHUTTLE_SOURCE_SHA,G2T_FIX:G2T_SOURCE_SHA}
+STATE_POINT = 'function statepoint ( lpx0 , lpy0 , lpx1 , lpy1 , ppx , ppy : real ) : double ;'.split()
+STATE_POINT_BODY = ('begin result := ( ppx - lpx0 ) * ( lpy1 - lpy0 ) - '
+                    '( ppy - lpy0 ) * ( lpx1 - lpx0 ) ; end ;').split()
 HEADER = 'procedure cossinbetween2vectors ( lx , ly , sx , sy : double ; var cosfi , sinfi : double ) ;'.split()
 BODY = ('var z : real ; begin z := sqrt ( lx * lx + ly * ly ) * sqrt ( sx * sx + sy * sy ) ; '
         'if z = 0 then begin cosfi := 1 ; sinfi := 0 ; exit ; end ; '
@@ -21,7 +25,7 @@ def fail(message,fix=FIX):
 
 
 def plan(inputs,texts,*,fix=FIX):
-    digest = SOURCE_SHA if fix==FIX else SHUTTLE_SOURCE_SHA
+    digest = PROFILES[fix]
     paths = []
     for path,text in zip(inputs,texts):
         raw = path.read_bytes()
@@ -66,6 +70,14 @@ def lower(tokens,selected):
     if keys[body:end] != BODY:
         fail('requires the proven CosSinBetween2Vectors arithmetic and assignment order')
     types = [tokens[i] for start in declarations for i in range(start,start+len(HEADER)) if keys[i] == 'double']
+    state=[i for i in range(len(keys)) if keys[i:i+len(STATE_POINT)]==STATE_POINT]
+    if state:
+        if len(state)!=2 or not state[0]<boundary<state[1]:
+            fail('requires both binary32 StatePoint signatures',G2T_FIX)
+        first=state[1]+len(STATE_POINT)
+        if keys[first:first+len(STATE_POINT_BODY)]!=STATE_POINT_BODY:
+            fail('requires the seven verified StatePoint binary32 operations',G2T_FIX)
+        types.extend(tokens[i+STATE_POINT.index('double')] for i in state)
     edits = [(token.start,token.end,'Real') for token in types]
     edits.append((tokens[body].start,tokens[end-1].end,DELEGATE))
     return edits,{token.start for token in types}

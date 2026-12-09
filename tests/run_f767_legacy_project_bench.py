@@ -65,7 +65,8 @@ def validate_artifact(artifact, project):
     if windows and (len(windows)!=1 or windows[0]['ipv4']!=str(endpoint) or windows[0]['prefixLength']!=24):
         raise ValueError('Windows bench IPv4 metadata is invalid')
     expected_mac=b'\xde\xad'+endpoint.packed
-    for name,value in (('IP',endpoint.packed),('MAC',expected_mac)):
+    netmask=ipaddress.IPv4Network(f'{endpoint}/24',strict=False).netmask.packed
+    for name,value in (('IP',endpoint.packed),('MAC',expected_mac),('MASK',netmask)):
         position=symbols[f'TC_$DRV_ETHERNET_$$_CETH_CONFIG_{name}']-TARGET.flash_base
         if not 0<=position<=len(image)-len(value) or image[position:position+len(value)]!=value:
             raise ValueError(f'The linked Ethernet {name} differs from its firmware profile')
@@ -78,7 +79,7 @@ def validate_artifact(artifact, project):
                    'flashBytes':len(image),'sha256':sha(image),'byteChange':len(image)-reference_bytes,
                    'buildMetadataSha256':sha(raw),'symbolsSha256':sha(symbol_bytes),
                    'initialSp':vectors[0],'reset':vectors[1],'interruptCount':len(build['interruptBindings']),
-                   'ipv4':str(endpoint),'mac':expected_mac.hex('-'),'windowsAdapter':bool(windows)}
+                   'ipv4':str(endpoint),'prefixLength':24,'mac':expected_mac.hex('-'),'windowsAdapter':bool(windows)}
 
 
 def host_settings(folder,label):

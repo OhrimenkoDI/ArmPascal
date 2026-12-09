@@ -213,6 +213,12 @@ def public_record_field(owner, name, members, scalar_kind, project, *, fixed_dtc
     field = record['fields'].get(members[-1].casefold())
     code = '.'.join((owner.tokens[1].text, owner.tokens[root].text, *members))
     if array_index is not None:
+        if not fixed_dtcm and field and field[0]=='other':
+            keys = field[1]
+            if (len(keys)==8 and keys[:2]==('array','[') and keys[3]=='..'
+                    and keys[5:]==(']','of',scalar_kind)
+                    and all(re.fullmatch(r'[0-9]{1,10}', bound) for bound in (keys[2],keys[4]))):
+                return f'{code}[{array_index}]' if int(keys[2])<=array_index<=int(keys[4]) else None
         return f'{code}[{array_index}]' if fixed_array_index(owner,record,field,scalar_kind,array_index) else None
     return code if field==('named',scalar_kind) else None
 

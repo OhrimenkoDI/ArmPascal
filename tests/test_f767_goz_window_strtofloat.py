@@ -4,7 +4,7 @@ import unittest
 
 from compat.fixes import prepare_fixed_sources
 from compat.frontend import CompatibilityError, tokenize, translate
-from compat.goz_window_strtofloat import FIX, TARGET, source_for_target, verify_call
+from compat.goz_window_strtofloat import FIX, G2T_FIX, TARGET, source_for_target, verify_call
 from compat.project import read_source
 
 
@@ -64,3 +64,26 @@ class GozWindowStrToFloatTests(unittest.TestCase):
         unrelated = 'program Test; var S:string[50]; Number:Real; begin Number:=StrToFloat(S); end.'
         with self.assertRaisesRegex(CompatibilityError,'MP016.*String argument'):
             translate(unrelated,target=TARGET)
+
+class GozG2TStrToFloatTests(unittest.TestCase):
+    def test_exact_g2t_extractor_and_suffix(self):
+        path = SOURCE.parents[2]/'GOZ-G2T'/'Libs/uLibProc.mpas'
+        if not path.is_file():
+            self.skipTest('GOZ-G2T snapshot is not installed')
+        source = read_source(path)[0]
+        prepared,remaining,applied = prepare_fixed_sources([path],[source],(G2T_FIX,))
+        self.assertFalse(remaining)
+        self.assertEqual(prepared,[source])
+        self.assertEqual(source_for_target(applied,TARGET,'VFPV3_D16'),str(path))
+        guards,append = verify_call(significant(source))
+        self.assertEqual(len(guards),3)
+        self.assertIn('if c>=System.High(receiver)',guards[-1][2])
+        self.assertEqual(source[append:append+5],'str50')
+        with self.assertRaisesRegex(ValueError,'FIX001.*goz-g2t-strtofloat'):
+            prepare_fixed_sources([SOURCE],[read_source(SOURCE)[0]],(G2T_FIX,))
+        variants = (("str50:=str50+'.0'", "str50:=str50+'.1'",'proven NumStrF'),
+                    ('receiver[c]:=source[s]','receiver[c+1]:=source[s]','field extractor'))
+        for before,after,diagnostic in variants:
+            self.assertIn(before,source)
+            with self.subTest(after=after), self.assertRaisesRegex(ValueError,diagnostic):
+                verify_call(significant(source.replace(before,after,1)))

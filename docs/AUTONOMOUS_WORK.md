@@ -16,6 +16,14 @@
 [Проверка GozStend](../reports/GOZ_F401_HX711_SIGN_HARDWARE_2026-12-09.md) ·
 [USB и EEPROM](../reports/SERVO_F401_USB_EEPROM_REPEAT_2026-12-09.md)
 
+Позднее на этой Nucleo последовательно проверены полные Windows Release
+GOZ-Shuttle (29 модулей, 107 989 байт) и GOZ-G2T (35 модулей, 104 937 байт).
+Обе прошивки ответили на все три ICMP-запроса по 10.17.3.15/24 после сброса.
+На плате оставлен итоговый GOZ-G2T. Образы ARM Pascal меньше mPARM на
+2 523 и 1 255 байт соответственно.
+[GOZ-Shuttle](../reports/F767_GOZ_SHUTTLE_WINDOWS_BENCH_2026-12-09.md) ·
+[GOZ-G2T](../reports/GOZ_G2T_BUILD_2026-12-09.md)
+
 При проверке после паузы Windows и STM32CubeProgrammer 2.23.0 увидели три
 USB-интерфейса ST-Link. Опрос SWD в `HOTPLUG` подтвердил две доступные цели:
 `37FF71064E57343649991E43` → STM32F401 (`0x423`, 3,25 В) и

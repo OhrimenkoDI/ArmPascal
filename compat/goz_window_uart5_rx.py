@@ -1,4 +1,4 @@
-"""Preserve the verified GOZ-Window UART5 RX DMA buffer and setup order."""
+"""Preserve the verified F767 UART5 RX DMA buffers and setup order."""
 
 import hashlib
 
@@ -9,11 +9,13 @@ from .ram_scopes import ScalarScopes
 
 
 FIX = 'goz-window-uart5-rx'
+G2T_FIX = 'goz-g2t-uart5-rx'
 TARGET = 'STM32F767ZI'
 SOURCE_SHA = 'b3e3ab708e88b944e08cbc0a3d4b4a53b9ca0ffeafcebdb3b34478e6a154eede'
 WINDOW_START = 0x2000EB94
 BYTES, TRANSFERS = 130, 128
 WINDOW_END = WINDOW_START + BYTES
+G2T_WINDOW_START = 0x2000E4F6
 BUFFER = 'uart5resivebuf'
 SETUP = (
     'dma1_s0cr . circ := 1 ; dma1_s0m0ar := @ uart5resivebuf [ 0 ] ; '
@@ -22,28 +24,38 @@ SETUP = (
 ).split()
 
 
-def plan(inputs,texts):
+def buffer_layout(dtcm_layout):
+    address=G2T_WINDOW_START if dtcm_layout=='goz-g2t' else WINDOW_START
+    return address,BYTES,TRANSFERS
+
+
+def plan(inputs,texts,*,fix=FIX):
     owners = []
     for path,text in zip(inputs,texts):
         raw = path.read_bytes()
         if hashlib.sha256(raw).hexdigest()==SOURCE_SHA:
             if raw.decode('cp1251')!=text:
-                raise ValueError(f'FIX001: {FIX} input changed during verification')
+                raise ValueError(f'FIX001: {fix} input changed during verification')
             owners.append(str(path))
     if len(owners)!=1:
-        raise ValueError(f'FIX001: {FIX} requires the original uUART5DMA SHA-256 {SOURCE_SHA}')
-    return {'id':FIX,'version':1,'stage':'frontend','source':owners[0],'sha256':SOURCE_SHA,
+        raise ValueError(f'FIX001: {fix} requires the original uUART5DMA SHA-256 {SOURCE_SHA}')
+    return {'id':fix,'version':1,'stage':'frontend','source':owners[0],'sha256':SOURCE_SHA,
             'behavior':'Retain the archived UART5 RX DTCM buffer and ordered DMA1 Stream 0 setup'}
 
 
-def source_for_target(applied,target):
-    source = next((row['source'] for row in applied if row['id']==FIX),None)
-    if source is not None and target!=TARGET:
-        raise ValueError(f'FIX001: {FIX} requires {TARGET}')
-    return source
+def source_for_target(applied,target,dtcm_layout=None):
+    rows=[row for row in applied if row['id'] in (FIX,G2T_FIX)]
+    if not rows:
+        return None
+    if len(rows)!=1:
+        raise ValueError(f'FIX001: select only one of {FIX} and {G2T_FIX}')
+    row,=rows
+    if target!=TARGET or (row['id']==G2T_FIX)!=(dtcm_layout=='goz-g2t'):
+        raise ValueError(f"FIX001: {row['id']} requires {TARGET} and its matched project layout")
+    return row['source']
 
 
-def lower(tokens,path,enabled,target):
+def lower(tokens,path,enabled,target,dtcm_layout=None):
     if not enabled:
         return [],set(),False
     from .frontend import CompatibilityError
@@ -89,9 +101,10 @@ def lower(tokens,path,enabled,target):
     if count!=TRANSFERS:
         fail(start+16,'UART5 RX requires 128 transfers')
     buffer = tokens[declaration].text
+    address,_,_=buffer_layout(dtcm_layout)
     control = 'System.PLongWord($40026010)^'
     edits = [
-        (tokens[type_end].end,tokens[type_end].end,f' absolute ${WINDOW_START:08X}'),
+        (tokens[type_end].end,tokens[type_end].end,f' absolute ${address:08X}'),
         (tokens[start].start,tokens[start+4].end,f'{control} := {control} or $100'),
         (tokens[start+6].start,tokens[start+12].end,
          f'System.PLongWord($4002601C)^ := System.PtrUInt(@{buffer}[0])'),

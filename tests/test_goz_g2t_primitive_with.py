@@ -9,7 +9,7 @@ from compat.string_project import StringProject
 
 
 ROOT = Path(__file__).resolve().parents[1] / 'legacy-snapshots/autonomy-20261206/GOZ-G2T'
-PATHS = [ROOT / name for name in ('uMainCycle.mpas', 'Navi/uTrack.mpas', 'Navi/uLighthouse.mpas', 'Libs/uLibProc.mpas')]
+PATHS = [ROOT / name for name in ('uMainCycle.mpas', 'Navi/uTrack.mpas', 'Navi/uLighthouse.mpas', 'Libs/uLibProc.mpas', 'uTranslate.mpas')]
 
 
 @unittest.skipUnless(all(path.is_file() for path in PATHS), 'GOZ-G2T snapshot missing')

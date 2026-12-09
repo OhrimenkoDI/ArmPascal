@@ -81,11 +81,12 @@ def field_spans(tokens,start,end):
     return spans
 
 
-def record_definitions(tokens, aliases, char_aliases=()):
+def record_definitions(tokens, aliases, char_aliases=(), *, string_arrays=None):
     from .chararrays import char_arrays
     keys=[t.text.lower() for t in tokens]
     constants=CapacityConstants(tokens)
     char_positions=char_arrays(tokens)
+    string_arrays=string_arrays or {}
     result=[]
     for start,key in enumerate(keys):
         if key!='record' or start<2:continue
@@ -107,7 +108,16 @@ def record_definitions(tokens, aliases, char_aliases=()):
             type_keys=keys[first:stop]
             if not type_keys: valid=False;break
             descriptor=None
-            if type_keys[0]=='string':
+            array_spec=string_arrays.get((keys[equals-1],names[0])) if len(names)==1 else None
+            if array_spec is not None:
+                lower,upper,capacity=array_spec
+                expected=f'array [ {lower} .. {upper} ] of string [ {capacity} ]'.split()
+                if type_keys!=expected:
+                    valid=False;break
+                descriptor=('string_array',capacity,lower,upper)
+                edits.append((tokens[first].start,tokens[stop-1].end,
+                              f'array[{lower}..{upper}] of array[0..{capacity}] of System.Byte'))
+            elif type_keys[0]=='string':
                 try: capacity,close=constants.string_capacity(first)
                 except ValueError: valid=False;break
                 if close!=stop-1: valid=False;break
@@ -148,8 +158,8 @@ def record_definitions(tokens, aliases, char_aliases=()):
     return result
 
 
-def collect_records(token_sets, aliases, initial=(), char_aliases=()):
-    definitions=[d for tokens in token_sets for d in record_definitions(tokens,aliases,char_aliases)]
+def collect_records(token_sets, aliases, initial=(), char_aliases=(), *, string_arrays=None):
+    definitions=[d for tokens in token_sets for d in record_definitions(tokens,aliases,char_aliases,string_arrays=string_arrays)]
     active=set(dict(initial)) | {d['name'] for d in definitions if d['directString'] or d['packed']}
     while True:
         expanded=active | {d['name'] for d in definitions if d['references'] & active}
@@ -373,15 +383,18 @@ def split_record_formals(tokens, keys, path, bindings, names, fail):
     return scopes.owners, record_owners
 
 
-def prepare_records(tokens,path,aliases,external_records=(),char_aliases=(),*,constant_names=(),project=None,approved_with=None):
+def prepare_records(tokens,path,aliases,external_records=(),char_aliases=(),*,constant_names=(),project=None,approved_with=None,string_arrays=None):
     from .frontend import CompatibilityError,Token
     from .strings import declaration_names
     def fail(i,message): raise CompatibilityError(path,tokens[i],'MP016',message)
-    records=collect_records([tokens],aliases,external_records,char_aliases)
+    if string_arrays:
+        measured={kind for kind,_ in string_arrays}
+        external_records={kind:fields for kind,fields in dict(external_records).items() if kind not in measured}
+    records=collect_records([tokens],aliases,external_records,char_aliases,string_arrays=string_arrays)
     if not records: return tokens,[],set(),{},set()
-    field_names={name for table in records.values() if table for name,kind in table.items() if kind[0] in ('string','char_array')}
+    field_names={name for table in records.values() if table for name,kind in table.items() if kind[0] in ('string','char_array','string_array')}
     keys=[t.text.lower() for t in tokens]
-    definitions=record_definitions(tokens,aliases,char_aliases)
+    definitions=record_definitions(tokens,aliases,char_aliases,string_arrays=string_arrays)
     positions=[i for i,k in enumerate(keys) if k=='with']
     # Verified plain field assignments cannot refer to string record members
     # or a same-named string variable outside the WITH scope.
@@ -451,6 +464,7 @@ def prepare_records(tokens,path,aliases,external_records=(),char_aliases=(),*,co
             return None
         return kind
 
+    array_scopes=None
     merged,accesses=[],{}
     i=0
     while i<len(tokens):
@@ -481,6 +495,26 @@ def prepare_records(tokens,path,aliases,external_records=(),char_aliases=(),*,co
             if descriptor is None: break
             path_names.append(field);j+=2
             if descriptor[0] in ('string','char_array'): string_descriptor=descriptor;break
+            if descriptor[0]=='string_array':
+                if (keys[j+1:j+2]!=['['] or j+3>=len(keys) or keys[j+3]!=']'
+                        or tokens[j+2].kind not in ('id','number','hex')):
+                    fail(j,'Array of strings requires one direct, side-effect-free index')
+                capacity,lower,upper=descriptor[1:]
+                index=j+2
+                if tokens[index].kind=='id':
+                    from .callback_project import Module
+                    from .ram_scopes import ScalarScopes
+
+                    widths={name:name for name in ('byte','word','integer','longint','dword','longword')}
+                    if array_scopes is None:
+                        array_scopes=ScalarScopes(Module(tokens,path),widths,fail)
+                    array_scopes.resolve(index)
+                elif not lower<=CapacityConstants(tokens).expression(index,index+1)<=upper:
+                    fail(index,'Literal string array index is out of bounds')
+                path_names[-1]+=f'[{tokens[index].text}]'
+                j+=3
+                string_descriptor=('string',capacity)
+                break
             if descriptor[0]!='named' or descriptor[1] not in records: break
             kind=descriptor[1]
         if string_descriptor is None:

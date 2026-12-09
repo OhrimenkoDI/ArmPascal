@@ -15,6 +15,12 @@ SIZE_OPTIMIZATION_FLAGS = {
 }
 
 
+G2T_ORG_BOOT_UNITS = (
+    'mikrogpiof767', 'mikronvicf767', 'mikroclockhse8f767',
+    'mikrocan1f767', 'mikroi2c2f767', 'mikrouart2rxdmaf767',
+)
+
+
 def optimization_flags(target, profile, optimize_size=False):
     if profile not in ('debug', 'release'):
         raise ValueError('Unknown build profile')
@@ -64,15 +70,17 @@ def board_sources(target, *, fixed_dtcm_record=False, fixed_uart2_rx=False, fixe
   bne 7b
 """
     if fixed_uart5_rx:
-        from .goz_window_uart5_rx import TARGET, WINDOW_START, WINDOW_END
+        from .goz_window_uart5_rx import TARGET, buffer_layout
         if target.name != TARGET:
             raise ValueError('MP045: Fixed UART5 RX DMA requires STM32F767ZI')
-        if fixed_dtcm_record and max(start_address,WINDOW_START)<min(end_address,WINDOW_END):
+        uart5_start,uart5_bytes,_=buffer_layout(dtcm_layout)
+        uart5_end=uart5_start+uart5_bytes
+        if fixed_dtcm_record and max(start_address,uart5_start)<min(end_address,uart5_end):
             raise ValueError('MP045: Fixed UART5 RX and DTCM storage windows overlap')
-        if fixed_uart2_rx and max(uart2_start, WINDOW_START) < min(uart2_end, WINDOW_END):
+        if fixed_uart2_rx and max(uart2_start, uart5_start) < min(uart2_end, uart5_end):
             raise ValueError('MP045: Fixed UART2 and UART5 RX buffers overlap')
-        dtcm_startup += f"""  ldr r1, ={WINDOW_START:#010x}
-  ldr r2, ={WINDOW_END:#010x}
+        dtcm_startup += f"""  ldr r1, ={uart5_start:#010x}
+  ldr r2, ={uart5_end:#010x}
 8:
   strb r3, [r1], #1
   cmp r1, r2
@@ -241,13 +249,20 @@ def build(cfg, profile, backend):
                                    legacy_fpscr=legacy_fpscr)
     bindings=cfg.get('interruptBindings',[])
     org_flags=[]
+    boot_units=()
     if bindings:
         from .interrupts import render_startup,render_org_layout
         assembly=render_startup(target,assembly,bindings)
         org_layout=render_org_layout(target,bindings)
         if org_layout:
             script=out/'apc-irq-org.ld'
-            script.write_text(org_layout,encoding='ascii')
+            fixed = [binding for binding in bindings if 'orgAddress' in binding]
+            if (dtcm_layout=='goz-g2t' and cfg.get('optimizeSize') and len(fixed)==1
+                    and fixed[0]['module'].lower()=='udrivefunsew'
+                    and fixed[0]['orgAddress']==target.flash_base+0x1000):
+                boot_units=G2T_ORG_BOOT_UNITS
+            script.write_text(render_org_layout(target,bindings,boot_units=boot_units) if boot_units
+                              else org_layout,encoding='ascii')
             org_flags.append('-k-T'+script.name)
     (board/'startup.s').write_text(assembly,encoding='ascii')
     unit_file = board/(target.unit+'.pp')
@@ -263,7 +278,15 @@ def build(cfg, profile, backend):
              '-Fu'+str(out),'-Fo'+str(out),'-FU'+str(out),'-FE'+str(out)]
     flags += ['-Fu'+str(p) for p in [cfg['source'].parent,*cfg['unitPaths']]]
     run(flags+['-B','-Ur',unit_file])
-    run(flags+org_flags+['-B','-Wp'+target.linker_device,'-o'+name,cfg['source']])
+    link = flags+org_flags+['-B','-Wp'+target.linker_device,'-o'+name,cfg['source']]
+    try:
+        run(link)
+    except RuntimeError as error:
+        if not boot_units or 'IRQ003: overlapping interrupt ORG placement' not in str(error):
+            raise
+        script.write_text(org_layout,encoding='ascii')
+        boot_units=()
+        run(link)
     for fmt,suffix in [('binary','bin'),('ihex','hex')]:
         run([gnu/'arm-none-eabi-objcopy.exe','-O',fmt,name+'.elf',name+'.'+suffix])
     nm = run([gnu/'arm-none-eabi-nm.exe','-n',name+'.elf'])
@@ -292,6 +315,8 @@ def build(cfg, profile, backend):
               'hardwareTested':False,'optimizationFlags':list(optimizer),
               'abi':'soft-float; no FPU initialization' if target.fpu=='SOFT' else 'core-register float arguments; hardware FPU initialized',
               'interruptBindings':bindings}
+    if boot_units:
+        result['irqOrgBootUnits'] = list(boot_units)
     if fixed_dtcm_record:
         from .absolute_ram import record_window, storage_window
         start_address, end_address = record_window(dtcm_layout)
@@ -311,8 +336,9 @@ def build(cfg, profile, backend):
         address, byte_size, transfers = buffer_layout(dtcm_layout)
         result['fixedUART2RxDMABuffer'] = {'address': address, 'bytes': byte_size, 'transferBytes': transfers}
     if fixed_uart5_rx:
-        from .goz_window_uart5_rx import WINDOW_START, BYTES, TRANSFERS
-        result['fixedUART5RxDMABuffer'] = {'address': WINDOW_START, 'bytes': BYTES, 'transferBytes': TRANSFERS}
+        from .goz_window_uart5_rx import buffer_layout
+        address,byte_size,transfers=buffer_layout(dtcm_layout)
+        result['fixedUART5RxDMABuffer'] = {'address': address, 'bytes': byte_size, 'transferBytes': transfers}
     marker.write_text(json.dumps(result,indent=2)+'\n')
     print(f"BUILD OK: {name}; {target.name}; Flash {len(data)}/{target.flash_bytes}; RAM {result['staticRamBytes']}/{target.ram_bytes}; {profile}")
     return result

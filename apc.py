@@ -121,11 +121,29 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
     from compat.adxl_gpio_f401 import source_for_target as adxl_gpio_source_for_target
     adxl_gpio_source = adxl_gpio_source_for_target(applied_fixes, selected.name)
     fpu = select_fpu(selected, fpu, (directive for _, info in prepared for directive in info.get('fpuDirectives', ())))
+    from compat.goz_shuttle_legacy_trig import verify_target as verify_shuttle_trig
+    verify_shuttle_trig(applied_fixes, selected.name, fpu, dtcm_layout)
     from compat.startup_fpscr import startup_fpscr_bits
     startup_fpscr_bits(selected.name,fpu,dtcm_layout,legacy_fpscr=legacy_fpscr,
                        goz_g2t_legacy_fpscr=goz_g2t_legacy_fpscr)
     from compat.goz_shuttle_ramp_with import FIX as SHUTTLE_RAMP_FIX, apply_project as apply_shuttle_ramp
     prepared=apply_shuttle_ramp(prepared,inputs,applied_fixes,selected.name)
+    from compat.goz_shuttle_display import prepare_project as prepare_shuttle_display
+    prepared=prepare_shuttle_display(prepared,inputs,applied_fixes)
+    from compat.goz_shuttle_cam_with import apply_project as apply_shuttle_cam
+    prepared=apply_shuttle_cam(prepared,inputs,applied_fixes,selected.name)
+    from compat.goz_f767_prefix import apply_project as apply_f767_prefix
+    prepared=apply_f767_prefix(prepared,inputs,applied_fixes,selected.name,dtcm_layout)
+    from compat.legacy_f767_powergraph import prepare_project as prepare_f767_powergraph
+    prepared=prepare_f767_powergraph(prepared,inputs,applied_fixes,selected.name)
+    from compat.goz_f767_eeprom_regs import apply_project as apply_f767_eeprom_regs
+    prepared=apply_f767_eeprom_regs(prepared,inputs,applied_fixes,selected.name,libraries)
+    from compat.goz_g2t_can_drive import apply_project as apply_g2t_can_drive
+    prepared=apply_g2t_can_drive(prepared,inputs,applied_fixes,selected.name,dtcm_layout)
+    from compat.goz_g2t_drive_odometry import apply_project as apply_g2t_odometry
+    prepared=apply_g2t_odometry(prepared,inputs,applied_fixes,selected.name,dtcm_layout)
+    from compat.goz_g2t_display import apply_project as apply_g2t_display
+    prepared=apply_g2t_display(prepared,inputs,applied_fixes,selected.name,dtcm_layout)
     source_texts=[text for text,info in prepared]
     source_indices = {str(source): index for index, source in enumerate(inputs)}
 
@@ -171,6 +189,12 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
     indexed_with = verify_indexed_with(string_storage.modules, applied_fixes, selected.name)
     indexed_with.update(verify_shuttle_with(string_storage.modules, applied_fixes, selected.name))
     indexed_with.update(verify_g2t_with(string_storage.modules, applied_fixes, selected.name))
+    g2t_manual_source=next((row['modules']['umanuale'] for row in applied_fixes
+                            if row['id']=='goz-g2t-indexed-word-bytes'),None)
+    if g2t_manual_source is not None:
+        indexed_with[g2t_manual_source]={}
+    from compat.goz_shuttle_pwm_predicate import verify_project as verify_shuttle_pwm
+    indexed_with.update(verify_shuttle_pwm(string_storage.modules,applied_fixes,selected.name))
     for fix in applied_fixes:
         if fix['id']==SHUTTLE_RAMP_FIX:
             indexed_with[fix['source']]={}
@@ -186,10 +210,22 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
         dtcm_owner = verify_shuttle_dtcm(dtcm_layout,selected.name,string_storage.modules)
     from compat.goz_window_vector_real import source_for_target as vector_real_source_for_target
     vector_real_source = vector_real_source_for_target(applied_fixes,selected.name,fpu)
+    from compat.goz_shuttle_drive_real import source_for_target as shuttle_drive_real_source_for_target
+    shuttle_drive_real_source = shuttle_drive_real_source_for_target(applied_fixes,selected.name,fpu)
+    from compat.goz_shuttle_display import source_for_target as shuttle_display_source_for_target
+    shuttle_display_sources = shuttle_display_source_for_target(applied_fixes,selected.name,dtcm_layout) or {}
     from compat.goz_window_uart5_rx import source_for_target as uart5_rx_source_for_target
-    uart5_rx_source = uart5_rx_source_for_target(applied_fixes,selected.name)
+    uart5_rx_source = uart5_rx_source_for_target(applied_fixes,selected.name,dtcm_layout)
     from compat.goz_window_legacy_math import source_for_target as angle_source_for_target
     angle_source = angle_source_for_target(applied_fixes,selected.name,fpu)
+    from compat.preprocessor import map_source_edits
+    g2t_display_source=next((row['source'] for row in applied_fixes if row['id']=='goz-g2t-monitor-display'),None)
+    g2t_cam_source=next((row['source'] for row in applied_fixes if row['id']=='goz-g2t-cam-with'),None)
+    from compat.goz_g2t_drive_odometry import REAL_MODULES as G2T_ODOMETRY_REAL_MODULES
+    g2t_real_sources={row['modules'][name] for row in applied_fixes
+                      if row['id']=='goz-g2t-drive-odometry' for name in G2T_ODOMETRY_REAL_MODULES}
+    g2t_real_sources.update(row['modules']['uethernetpultru'] for row in applied_fixes
+                            if row['id']=='goz-g2t-indexed-word-bytes')
     for index, (source, text) in enumerate(zip(inputs, source_texts)):
         try:
             code, mapping = translate(text, str(source), project_routines=routines, project_strings=strings,
@@ -197,7 +233,8 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
                                       project_records=record_types,
                                       project_char_types=char_types, project_callbacks=callbacks,
                                       project_string_storage=string_storage, project_interrupts=interrupt_plan,
-                                      extra_edits=fix_edits.get(source,()), target=selected.name, libraries=libraries,
+                                      extra_edits=map_source_edits(prepared[index][1],str(source),fix_edits[source]) if source in fix_edits else (),
+                                      target=selected.name, libraries=libraries,
                                       ethernet_mmio_role=eth_mmio_roles.get(str(source)),
                                       direct_adxl_gpio=str(source)==adxl_gpio_source,
                                       legacy_dwt_sfr=str(source)==dwt_sfr_source,
@@ -209,6 +246,13 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
                                       goz_shuttle_track_stop=str(source)==stop_source,
                                       goz_window_strtofloat=str(source)==strtofloat_source,
                                       goz_window_vector_real=str(source)==vector_real_source,
+                                      goz_shuttle_drive_real=str(source)==shuttle_drive_real_source,
+                                      goz_shuttle_display=str(source) in (shuttle_display_sources.get('umitsubishi'),g2t_display_source),
+                                      goz_g2t_real=str(source) in g2t_real_sources,
+                                      goz_g2t_manual=str(source)==g2t_manual_source,
+                                      goz_g2t_cam=str(source)==g2t_cam_source,
+                                      goz_shuttle_jog_numeric=str(source) in (shuttle_display_sources.get('utranslate'),
+                                                                             shuttle_display_sources.get('umaincycle')),
                                       goz_window_atan2=str(source)==angle_source,
                                       goz_window_hal_scalars=str(source)==hal_scalar_source,
                                       goz_window_hal_rcc=str(source)==hal_rcc_source,
@@ -265,6 +309,8 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
         if lib.id == UART2_RX_LIBRARY and dtcm_layout in UART2_LAYOUT_DEFINES:
             directive = '{$define '+UART2_LAYOUT_DEFINES[dtcm_layout]+'}\r\n'
             content = directive.encode('ascii') + content
+        if lib.id=='pwm-goz-f767' and dtcm_layout=='goz-g2t':
+            content=b'{$define APC_G2T_ENCODER_PINS}\r\n'+content
         (generated/(lib.unit+'.pas')).write_bytes(content)
     from compat.rtl import ensure_compact_rtl
     rtl = ensure_compact_rtl(module, selected.arch, fpu) if rtl_profile == 'compact' else ROOT/'fpc-arm/source/rtl/units/arm-embedded'
@@ -385,7 +431,7 @@ def main(argv=None):
     mparm_cmd.add_argument('--dtcm-layout', choices=dtcm_layouts,
                            help='Select a verified project DTCM layout')
     mparm_cmd.add_argument('--legacy-fpscr', action='store_true',
-                             help='Use measured mPARM rounding for the selected project DTCM layout')
+                           help='Use measured mPARM rounding for the selected project DTCM layout')
     mparm_cmd.add_argument('--goz-g2t-legacy-fpscr', action='store_true',
                            help='Use GOZ-G2T mPARM rounding at hardware FPU startup')
     mparm_cmd.add_argument('--library', choices=LIBRARY_IDS, action='append', default=[])

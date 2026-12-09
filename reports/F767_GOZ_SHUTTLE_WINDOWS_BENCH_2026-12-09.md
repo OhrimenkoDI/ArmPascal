@@ -21,3 +21,28 @@
 Машинная проверка Mitsubishi охватила 496 байт таблицы, 1 269 вызовов дисплея, 372 контрольные суммы и 288 кадров. Ethernet на плате проверен отдельно. [Отчёт Mitsubishi](F767_GOZ_SHUTTLE_MITSUBISHI_2026-12-09.md)
 
 Проверенный образ находится в `build/goz-shuttle-arm/release-windows/G3D.bin`. SHA-256 `0481287b62427fd98613b08318e10219f6acb04c7601b78ee9067c1762309be9`. Результат аппаратной проверки находится в `build/f767-legacy-bench-preflight/live/20261209T122647Z/GOZ-Shuttle/result.json`.
+
+## Повторная проверка после оптимизации MainCycle
+
+С отключением только CSE в `MainCycle` Release занимает **113 881 байт**. Это
+на 3 152 байта меньше первой сборки ARM Pascal и на 3 369 байт (+3,05%)
+больше архива mPARM. [Проверка машинного кода](F767_GOZ_SHUTTLE_MAIN_CYCLE_OPTIMIZATION_2026-12-09.md)
+
+На той же Nucleo две копии записанной Flash побайтно совпали с новым BIN.
+После аппаратного сброса Windows снова получила три ответа из трёх по
+10.17.3.15. Ethernet получил MAC `de-ad-0a-11-03-0f`, CFSR и HFSR равны нулю.
+Образ с SHA-256 `31eadd2fa3edae0630a430a0d130f49b7349144d573b1d3b3f6d1e0d17a3de84`
+взят из `build/goz-shuttle-arm/release-windows-nocse/G3D.bin`.
+Данные проверки находятся в
+`build/f767-legacy-bench-preflight/live/20261209T124108Z/GOZ-Shuttle/result.json`.
+
+## Итоговый образ с компактными Sin и Cos
+
+**107 989 байт**, на **2 523 байта (2,28%)** меньше архива mPARM. SHA-256
+`1710fb70f24c49fcfb81c655b602dff91c0baacbe878b0509eb0af73669e179a`.
+Две прочитанные копии Flash совпали с `build/goz-shuttle-arm/release-windows-trig/G3D.bin`.
+После сброса с Nucleo пришли три ICMP-ответа по 10.17.3.15, CFSR и HFSR
+равны нулю. После прогона восстановлен проверенный GOZ-G2T, и его Ethernet
+тоже ответил на три запроса. Данные записаны в
+`build/f767-legacy-bench-preflight/live/20261209T125801Z/GOZ-Shuttle/result.json`.
+[Машинная сверка Sin/Cos](F767_GOZ_SHUTTLE_TRIGONOMETRY_2026-12-09.md)

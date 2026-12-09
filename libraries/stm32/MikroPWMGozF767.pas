@@ -18,6 +18,16 @@ const
   _GPIO_MODULE_TIM3_PA6: LongWord = $206;
   _GPIO_MODULE_TIM4_PB6: LongWord = $216;
   _GPIO_MODULE_TIM5_PA0: LongWord = $200;
+{$ifdef APC_G2T_ENCODER_PINS}
+  _GPIO_MODULE_TIM1_PE9: LongWord = $149;
+  _GPIO_MODULE_TIM1_PE11: LongWord = $14B;
+  _GPIO_MODULE_TIM8_PC6: LongWord = $326;
+  _GPIO_MODULE_TIM8_PC7: LongWord = $327;
+  _GPIO_MODULE_TIM3_PB4: LongWord = $214;
+  _GPIO_MODULE_TIM3_PB5: LongWord = $215;
+  _GPIO_MODULE_TIM4_PD12: LongWord = $23C;
+  _GPIO_MODULE_TIM4_PD13: LongWord = $23D;
+{$endif}
   _GPIO_MODULE_TIM9_PE5: LongWord = $345;
   _GPIO_MODULE_TIM9_PE6: LongWord = $346;
 
@@ -42,6 +52,8 @@ const
   TimerPrescalerMode = 1 shl 24;
   GpioA = $40020000;
   GpioB = $40020400;
+  GpioC = $40020800;
+  GpioD = $40020C00;
   GpioE = $40021000;
   Tim1 = $40010000;
   Tim2 = $40000000;
@@ -103,6 +115,16 @@ begin
   else if Module = @_GPIO_MODULE_TIM3_PA6 then ConfigureAlternatePin(GpioA,1,6,2)
   else if Module = @_GPIO_MODULE_TIM4_PB6 then ConfigureAlternatePin(GpioB,2,6,2)
   else if Module = @_GPIO_MODULE_TIM5_PA0 then ConfigureAlternatePin(GpioA,1,0,2)
+{$ifdef APC_G2T_ENCODER_PINS}
+  else if Module = @_GPIO_MODULE_TIM1_PE9 then ConfigureAlternatePin(GpioE,16,9,1)
+  else if Module = @_GPIO_MODULE_TIM1_PE11 then ConfigureAlternatePin(GpioE,16,11,1)
+  else if Module = @_GPIO_MODULE_TIM8_PC6 then ConfigureAlternatePin(GpioC,4,6,3)
+  else if Module = @_GPIO_MODULE_TIM8_PC7 then ConfigureAlternatePin(GpioC,4,7,3)
+  else if Module = @_GPIO_MODULE_TIM3_PB4 then ConfigureAlternatePin(GpioB,2,4,2)
+  else if Module = @_GPIO_MODULE_TIM3_PB5 then ConfigureAlternatePin(GpioB,2,5,2)
+  else if Module = @_GPIO_MODULE_TIM4_PD12 then ConfigureAlternatePin(GpioD,8,12,2)
+  else if Module = @_GPIO_MODULE_TIM4_PD13 then ConfigureAlternatePin(GpioD,8,13,2)
+{$endif}
   else Halt(205);
 end;
 

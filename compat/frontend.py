@@ -150,12 +150,11 @@ def findings(tokens, allowed_literals=(), allowed_identifiers=(), allowed_member
     return result
 
 
-def translate(source, path='<source>', *, project_routines=(), project_strings=(), project_string_types=(), project_records=(), project_char_types=(), project_callbacks=None, project_string_storage=None, project_interrupts=None, extra_edits=(), target=None, libraries=(), ethernet_mmio_role=None, legacy_dwt_sfr=False, legacy_scb_cache_sfr=False, gpio_mmio_role=None, legacy_delay_cycle=False, legacy_sqrt_f4=None, approved_with=None, direct_adxl_gpio=False, goz_window_strtofloat=False, goz_window_vector_real=False, goz_window_atan2=False, goz_window_hal_scalars=False, goz_window_hal_rcc=False, goz_window_hal_word_pointers=False, goz_window_hal_dac_scb=False, goz_window_ether_constants=False, goz_window_ether_casts=None, goz_window_device_sfr=None, goz_window_uart5_rx=False, dtcm_layout=None, shuttle_fixed_sbits=False, uart2_rx_dtcm_layout=None, goz_shuttle_track_stop=False):
+def translate(source, path='<source>', *, project_routines=(), project_strings=(), project_string_types=(), project_records=(), project_char_types=(), project_callbacks=None, project_string_storage=None, project_interrupts=None, extra_edits=(), target=None, libraries=(), ethernet_mmio_role=None, legacy_dwt_sfr=False, legacy_scb_cache_sfr=False, gpio_mmio_role=None, legacy_delay_cycle=False, legacy_sqrt_f4=None, approved_with=None, direct_adxl_gpio=False, goz_window_strtofloat=False, goz_window_vector_real=False, goz_window_atan2=False, goz_window_hal_scalars=False, goz_window_hal_rcc=False, goz_window_hal_word_pointers=False, goz_window_hal_dac_scb=False, goz_window_ether_constants=False, goz_window_ether_casts=None, goz_window_device_sfr=None, goz_window_uart5_rx=False, dtcm_layout=None, shuttle_fixed_sbits=False, uart2_rx_dtcm_layout=None, goz_shuttle_track_stop=False, goz_shuttle_drive_real=False, goz_shuttle_display=False, goz_shuttle_jog_numeric=False, goz_g2t_real=False, goz_g2t_manual=False, goz_g2t_cam=False):
     tokens = tokenize(source, path)
     sig = [t for t in tokens if t.kind not in ('space', 'comment')]
     from .goz_window_strtofloat import UNIT as GOZ_REAL_UNIT, verify_call as verify_strtofloat
-    if goz_window_strtofloat:
-        verify_strtofloat(sig)
+    decimal_edits, decimal_append = verify_strtofloat(sig) if goz_window_strtofloat else ([],None)
     from .interrupts import InterruptProject
     interrupts=project_interrupts or InterruptProject([source],[path],target)
     irq_edits,irq_allowed,irq_bindings=interrupts.context(source,path,target)
@@ -163,6 +162,8 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     library_plan=resolve_libraries(libraries,target)
     validate_library_names(sig,path,library_plan,approved_with=approved_with)
     from .strings import lower_strings
+    from .goz_shuttle_display import (STRING_ARRAYS as SHUTTLE_DISPLAY_STRINGS, lower_literals as lower_display_literals,
+                                     readonly_text_edits)
     for t in sig:
         if t.kind == 'id' and t.text.lower() in ('mikrobytetohex','mikrolonginttohex','mikrofloattostr','mikrobyteslot','apcgpio','apcreadgpiobit','apcwritegpiobit','apcrambits','apcreadrambit','apcwriterambit','apcserialbits','apcreadserialbit','apcwriteserialbit','armserialbitsf401'):
             raise CompatibilityError(path, t, 'MP013', 'Identifier is reserved for generated compatibility support')
@@ -176,12 +177,14 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     from .uart2_rx_dma_f767 import lower_uart2_rx_dma
     rx_dma_edits,rx_address_starts,dtcm_uart2_rx=lower_uart2_rx_dma(sig,path,libraries,dtcm_layout=uart2_rx_dtcm_layout)
     from .goz_window_uart5_rx import lower as lower_uart5_rx
-    uart5_edits, uart5_addresses, dtcm_uart5_rx = lower_uart5_rx(sig,path,goz_window_uart5_rx,target)
+    uart5_edits, uart5_addresses, dtcm_uart5_rx = lower_uart5_rx(sig,path,goz_window_uart5_rx,target,uart2_rx_dtcm_layout)
     rx_dma_edits.extend(uart5_edits)
     rx_address_starts.update(uart5_addresses)
     from .byte_string_pointer_aliases import lower_byte_string_pointer_aliases
     pointer_alias_edits,checked_pointer_types=lower_byte_string_pointer_aliases(sig,path,project_string_storage)
-    string_edits, literal_starts, fixed_types = lower_strings(sig, path, project_routines, project_strings, project_string_types, project_records, project_char_types,project_string_storage,record_constants=const_names,checked_char_addresses=rx_address_starts,checked_string_pointer_types=checked_pointer_types,approved_with=approved_with,goz_window_strtofloat=goz_window_strtofloat)
+    string_edits, literal_starts, fixed_types = lower_strings(sig, path, project_routines, project_strings, project_string_types, project_records, project_char_types,project_string_storage,record_constants=const_names,checked_char_addresses=rx_address_starts,checked_string_pointer_types=checked_pointer_types,approved_with=approved_with,goz_window_strtofloat=goz_window_strtofloat,
+        string_arrays=SHUTTLE_DISPLAY_STRINGS if goz_shuttle_display else None, decimal_append=decimal_append)
+    string_edits.extend(decimal_edits)
     string_edits.extend(rx_dma_edits)
     string_edits.extend(pointer_alias_edits)
     string_edits.extend(const_edits);literal_starts.update(const_literals)
@@ -189,6 +192,11 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     ascii_edits, ascii_literals = byte_cast_literals(sig)
     string_edits.extend(ascii_edits)
     literal_starts.update(ascii_literals)
+    if goz_shuttle_display:
+        display_edits,display_literals=lower_display_literals(sig)
+        string_edits.extend(display_edits)
+        string_edits.extend(readonly_text_edits(sig))
+        literal_starts.update(display_literals)
     from .fill_char import lower_fill_char
     fill_edits, fill_literals = lower_fill_char(sig, path, project_string_storage)
     string_edits.extend(fill_edits)
@@ -254,7 +262,7 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
         sig, path, target, project_string_storage, member_starts, absolute_ram_starts=absolute_ram_starts,
         direct_adxl_gpio=direct_adxl_gpio, shuttle_fixed_sbits=shuttle_fixed_sbits, approved_with=approved_with,
         goz_shuttle_track_stop=goz_shuttle_track_stop, timer_starts=timer_starts,
-        g2t_ethernet_driver=ethernet_mmio_role==G2T_DRIVER)
+        g2t_ethernet_driver=ethernet_mmio_role==G2T_DRIVER, goz_g2t_manual=goz_g2t_manual)
     string_edits.extend(gpio_edits)
     from .dma_buffers import lower_dma_buffers
     buffer_edits, buffer_starts = lower_dma_buffers(sig, path, libraries)
@@ -295,7 +303,21 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     literal_starts.update(sqrt_immediates)
     from .goz_window_vector_real import lower as lower_vector_real
     vector_edits, vector_types = lower_vector_real(sig,goz_window_vector_real)
+    from .goz_shuttle_drive_real import lower as lower_shuttle_drive_real
+    drive_edits,drive_types=lower_shuttle_drive_real(sig,goz_shuttle_drive_real)
+    vector_edits.extend(drive_edits)
+    vector_types.update(drive_types)
     string_edits.extend(vector_edits)
+    if goz_shuttle_jog_numeric:
+        from .goz_shuttle_display import jog_numeric_edits
+        string_edits.extend(jog_numeric_edits(sig))
+    if goz_shuttle_track_stop:
+        from .goz_shuttle_track_stop import scalar_edits
+        string_edits.extend(scalar_edits(sig))
+    if goz_g2t_cam:
+        from .goz_shuttle_cam_with import findcamhouse_optimization_edits
+
+        string_edits.extend(findcamhouse_optimization_edits(sig))
     from .goz_window_legacy_math import lower_angle
     string_edits.extend(lower_angle(sig,goz_window_atan2))
     if goz_window_hal_scalars:
@@ -316,12 +338,12 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
         string_edits.extend(lower_ether_casts(sig))
     from .goz_shuttle_primitive_with import direction_edit
     string_edits.extend(direction_edit(sig,approved_with))
-    if goz_window_ether_casts == 'driver':
+    if goz_window_ether_casts in ('driver','legacy-driver'):
         from .goz_window_ether_casts import lower_driver
-        string_edits.extend(lower_driver(sig))
-    if goz_window_ether_casts == 'frames':
+        string_edits.extend(lower_driver(sig,legacy=goz_window_ether_casts=='legacy-driver'))
+    if goz_window_ether_casts in ('frames','legacy-frames'):
         from .goz_window_ether_casts import lower_frames
-        string_edits.extend(lower_frames(sig))
+        string_edits.extend(lower_frames(sig,legacy=goz_window_ether_casts=='legacy-frames'))
     hal_delay_nops = set()
     if goz_window_hal_dac_scb:
         from .goz_window_hal_dac_scb import lower as lower_hal_dac_scb
@@ -376,7 +398,8 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     runtime_uses = 'MikroTypes, MikroCompat, MikroStrings' + (', APCGPIO' if needs_gpio else '') + (', APCRAMBits' if needs_ram_bits else '')
     if needs_serial_bits:runtime_uses += ', APCSerialBits'
     if needs_const_pointers:runtime_uses += ', APCConstPointers'
-    if goz_window_strtofloat or goz_window_vector_real or goz_window_atan2:
+    if (goz_window_strtofloat or goz_window_vector_real or goz_window_atan2 or goz_shuttle_drive_real
+            or goz_shuttle_track_stop or goz_shuttle_jog_numeric or goz_g2t_real):
         runtime_uses += ', '+GOZ_REAL_UNIT
     if goz_window_hal_rcc:
         runtime_uses += ', '+GOZ_RCC_UNIT
