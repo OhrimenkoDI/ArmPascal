@@ -58,7 +58,9 @@ def lower_characters(tokens,strings,path,module,project):
     def is_char(i):return i in formal_uses or keys[i] in chars or (keys[i]=='result' and any(a<i<b for a,b in result_bodies))
     if not chars and not result_bodies and not formal_uses:return edits,handled,allowed_elements
     if chars & other:fail(next(i for i,k in enumerate(keys) if k in chars & other),'Char name has another declaration; scope is ambiguous')
-    if any(k in ('with','class','object') for k in keys):fail(next((i for i,k in enumerate(keys) if is_char(i)),result_bodies[0][0] if result_bodies else 0),'Char variables in WITH/object/class modules need a full scope checker')
+    if any(k in ('class','object') for k in keys) or ((chars or result_bodies) and 'with' in keys):
+        fail(next((i for i in range(len(keys)) if is_char(i)),result_bodies[0][0] if result_bodies else 0),
+             'Char variables in WITH/object/class modules need a full scope checker')
     relations={'=','<>','<','>','<=','>='}
     ends={')','then','do','and','or',';','end','else'}
     starts={'(',':=','if','while','until','and','or'}

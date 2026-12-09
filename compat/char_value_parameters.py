@@ -36,10 +36,14 @@ def local_char_values(module, project, strings):
     empty = (set(),set(),[],set(),set())
     if not any(keys[i:i+5]==[':','char',')',':','byte'] for i in range(len(keys)-4)):
         return empty
-    if any(key in ('with','class','object','overload','operator','label') for key in keys):
+    if any(key in ('class','object','overload','operator','label') for key in keys):
         return empty
 
-    from .sbit_bindings import public_names
+    from .sbit_bindings import named_with_scopes, public_names
+    with_scopes = named_with_scopes(module)
+    if with_scopes is None:
+        return empty
+    inside_with = {i for first,last in with_scopes for i in range(first,last+1)}
     imported = set()
     for dependency,_ in module.imports:
         owners = [owner for owner in getattr(project,'modules',()) if owner.is_unit and owner.name==dependency]
@@ -54,15 +58,20 @@ def local_char_values(module, project, strings):
         scopes = ScalarScopes(module,{'char':'char'},unsupported)
     except ValueError:
         return empty
-    if {'char','byte'} & (imported | scopes.names.keys()):
+    if {'char','byte','system'} & (imported | scopes.names.keys()):
         return empty
     functions = char_signatures(module,scopes,imported)
     formal_uses, scalar_arguments, edits, literals, elements = empty
-    for _,parameter,(first,last) in functions.values():
-        formal_uses.update(i for i in range(first+1,last) if keys[i]==keys[parameter])
+    visible_calls = {}
+    for name,(header,parameter,(first,last)) in functions.items():
+        references = {i for i in range(first+1,last) if keys[i]==keys[parameter]}
+        if references & inside_with:
+            continue
+        formal_uses.update(references)
+        visible_calls[name] = header
 
     for i,key in enumerate(keys[1:-3],1):
-        if (key not in functions or keys[i+1]!='(' or i<=functions[key][0]
+        if (i in inside_with or key not in visible_calls or keys[i+1]!='(' or i<=visible_calls[key]
                 or keys[i-1] not in ('begin',';','then','else','do',':=')):
             continue
         scope = scopes.owners[i]

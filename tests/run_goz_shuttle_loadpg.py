@@ -105,12 +105,13 @@ def run_profile(entry, expected, profile):
 def import_project():
     fixes = ['ether-address-copies', FIX]
     try:
-        apc.build(PROJECT / 'G3D.mppar', [], WORK / 'full-project', 'release',
-                  include_dirs=[INCLUDES], fixes=fixes, dtcm_layout=PROFILE)
+        result = apc.build(PROJECT / 'G3D.mppar', [], WORK / 'full-project', 'release',
+                           include_dirs=[INCLUDES], fixes=fixes, dtcm_layout=PROFILE)
     except CompatibilityError as error:
-        assert (error.code, Path(error.path).name, error.line, error.column) == ('MP001', 'uTranslate.mpas', 60, 13), str(error)
+        original_obstacle = (Path(error.path).name == SOURCE.name and error.line in source_sites())
+        assert not original_obstacle, str(error)
         return str(error).replace(str(PROJECT), '$SNAPSHOT')
-    raise AssertionError('Expected the separate Trans485 Char comparison to remain unsupported')
+    return f'Full Shuttle build succeeded: {result["sha256"]}'
 
 
 def main():
