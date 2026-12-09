@@ -28,3 +28,7 @@ Release уменьшился на 588 Б. В итоговом образе от�
 | Release, с опцией | `1ad6bd00e3898206e77404db35e7fdb4be855dfd09a2adec9870b496cf0fd67a` |
 
 `python tests/audit_goz_window_trans485.py` с `PYTHONPATH=.;tests;tmp/testdeps` создаёт архивный набор `build/f767-window-trans485-prefix/oracle.json`. `python tests/run_goz_window_trans485.py` повторяет сборки и сохраняет измерения в `build/f767-window-trans485-prefix/comparison.json`.
+
+## Проверка на Nucleo
+
+Release 35 189 байтов записан и подтверждён двумя чтениями Flash. После обычного сброса плата 10.17.3.15 разрешила ARP, ответила на три ICMP и три UDP-запроса эха. Этот образ занимает на 3 707 байтов (9,5%) меньше mPARM. Распознавание команд UART проверено предыдущей машинной пробой. [Аппаратные данные](goz-window-f767-command-prefix-hardware-20261209.json)
