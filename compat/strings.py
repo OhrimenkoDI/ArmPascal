@@ -116,7 +116,7 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
         raise CompatibilityError(path,token,'MP016','Named type is ambiguous between string and Char array')
     from .record_members import allowed_members,length_field_tokens
     length_members=length_field_tokens(tokens,path,project_storage)
-    tokens, edits, record_members, field_accesses, field_names = prepare_records(tokens,path,aliases,external_records,char_aliases,constant_names=record_constants)
+    tokens, edits, record_members, field_accesses, field_names = prepare_records(tokens,path,aliases,external_records,char_aliases,constant_names=record_constants,project=project_storage)
     raw_members=allowed_members(tokens,path,project_storage,raw_byte_names=field_names) if field_names else set()
     external_strings = set(external_strings) | field_names
     handled_literals, fixed_types = set(), set()

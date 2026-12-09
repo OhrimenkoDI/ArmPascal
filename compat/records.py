@@ -164,8 +164,89 @@ def collect_records(token_sets, aliases, initial=(), char_aliases=()):
     return records
 
 
-def plain_with_fields(tokens, keys, path, definitions, records, positions):
-    """Prove field ownership for constant-only initialization of direct records."""
+def imported_real_with_fields(module, first, end, declarations, project):
+    """Resolve simple Real assignments on one directly imported record."""
+    from .const_pointers import enum_declarations
+    from .ram_scopes import ScalarScopes
+    from .record_members import public_ordinary_storage, public_plain_record
+    from .sbit_bindings import public_names
+
+    if project is None:
+        return None
+    tokens, keys = module.tokens,module.keys
+    units = {dependency for dependency,position in module.imports if position<first}
+    imports = []
+    for dependency in units:
+        owners = [owner for owner in project.modules if owner.is_unit and owner.name==dependency]
+        if len(owners)!=1:
+            return None
+        owner, = owners
+        imports.append((owner,public_names(owner)))
+
+    def declared_owner(name):
+        matches = [owner for owner,names in imports if name in names]
+        return matches[0] if len(matches)==1 and name not in declarations else None
+
+    root = keys[first]
+    owner = declared_owner(root)
+    binding = public_plain_record(owner,root,'real',project) if owner is not None else None
+    if binding is None:
+        return None
+    _, record = binding
+    fields = record['fields']
+    if record['directString'] or any({'real','system'}.intersection(names) for _,names in imports):
+        return None
+
+    def unsupported(_index, _message):
+        raise ValueError
+
+    scopes = {}
+
+    def read_real(name):
+        source = declared_owner(name)
+        if source is None or name in fields:
+            return False
+        if source.name not in scopes:
+            try:
+                scopes[source.name] = ScalarScopes(source,{'real':'real'},unsupported)
+            except ValueError:
+                return False
+        scope = scopes[source.name]
+        declared = scope.names.get(name, ())
+        if len(declared)!=1:
+            return False
+        value, = declared
+        if (value.kind!='real' or not public_ordinary_storage(source,value)
+                or {'real','system'}.intersection(scope.names)
+                or any(source.keys[j] in (name,'real','system') for j in enum_declarations(source))):
+            return False
+        for dependency, _ in source.imports:
+            owners = [unit for unit in project.modules if unit.is_unit and unit.name==dependency]
+            if len(owners)!=1 or {'real','system'}.intersection(public_names(owners[0])):
+                return False
+        return True
+
+    field_positions = set()
+    field_names = set()
+    assignment = first+3
+    for width in (3,3,1,1):
+        stop = assignment+2+width
+        name = keys[assignment]
+        if (stop>end or name in field_names or fields.get(name)!=('named','real')
+                or keys[assignment+1]!=':=' or not read_real(keys[assignment+2])):
+            return None
+        if width==3 and (keys[assignment+3]!='+' or not read_real(keys[assignment+4])):
+            return None
+        if stop<end and keys[stop]!=';':
+            return None
+        field_names.add(name)
+        field_positions.add(tokens[assignment].start)
+        assignment = stop+1
+    return field_positions if assignment in (end,end+1) else None
+
+
+def plain_with_fields(tokens, keys, path, definitions, records, positions, project=None):
+    """Prove field ownership and bounded assignments to direct records."""
     from .callback_project import Module
     from .const_pointers import enum_declarations
     from .frontend import CompatibilityError
@@ -227,8 +308,13 @@ def plain_with_fields(tokens, keys, path, definitions, records, positions):
         if end is None:
             fail(i, 'expected WITH Name DO BEGIN ... END')
         owners = declarations.get(keys[i+1], ())
+        if not owners:
+            imported = imported_real_with_fields(module,i+1,end,declarations,project)
+            if imported is not None:
+                field_positions.update(imported)
+                continue
         if len(owners)!=1:
-            fail(i+1, 'target must be one unshadowed module variable')
+            fail(i+1, 'target must be one unshadowed module variable with verified assignments')
         owner, = owners
         if (owner>=header_end or keys[owner+1:owner+2]!=[':']
                 or keys[owner+3:owner+4]!=[';'] or keys[owner-1] not in ('var',';')):
@@ -283,7 +369,7 @@ def split_record_formals(tokens, keys, path, bindings, names, fail):
     return scopes.owners, record_owners
 
 
-def prepare_records(tokens,path,aliases,external_records=(),char_aliases=(),*,constant_names=()):
+def prepare_records(tokens,path,aliases,external_records=(),char_aliases=(),*,constant_names=(),project=None):
     from .frontend import CompatibilityError,Token
     from .strings import declaration_names
     def fail(i,message): raise CompatibilityError(path,tokens[i],'MP016',message)
@@ -295,7 +381,7 @@ def prepare_records(tokens,path,aliases,external_records=(),char_aliases=(),*,co
     positions=[i for i,k in enumerate(keys) if k=='with']
     # Verified plain field assignments cannot refer to string record members
     # or a same-named string variable outside the WITH scope.
-    ignored=plain_with_fields(tokens,keys,path,definitions,records,positions) if positions else set()
+    ignored=plain_with_fields(tokens,keys,path,definitions,records,positions,project) if positions else set()
     edits=[]
     for d in definitions:
         if d['name'] not in records: continue

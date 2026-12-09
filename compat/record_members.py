@@ -49,8 +49,17 @@ def definitions(module):
     return result
 
 
-def public_dword_member(owner, name, field, project):
-    """Resolve one ordinary root and one field of a public record it owns."""
+def public_ordinary_storage(owner, binding):
+    if binding.scope or binding.storage!='module' or not owner.public(binding.declaration):
+        return False
+    colon = binding.declaration+1
+    while owner.keys[colon]==',':
+        colon += 2
+    return owner.keys[colon+3:colon+4] not in (['absolute'],['volatile'],['sfr'],['external'],['far'])
+
+
+def public_plain_record(owner, name, scalar_kind, project):
+    """Resolve one ordinary root and its locally declared public record type."""
     from .const_pointers import enum_declarations
     from .ram_scopes import ScalarScopes
     from .sbit_bindings import public_names
@@ -69,10 +78,7 @@ def public_dword_member(owner, name, field, project):
     if len(candidates)!=1:
         return None
     root, = candidates
-    if root.scope or root.storage!='module' or root.kind is None or not owner.public(root.declaration):
-        return None
-    placement = root.declaration+4
-    if owner.keys[placement:placement+1] in (['absolute'],['volatile'],['sfr'],['external'],['far']):
+    if root.kind is None or not public_ordinary_storage(owner,root):
         return None
     candidates = [record for record in records if record['name']==root.kind]
     if len(candidates)!=1:
@@ -80,19 +86,29 @@ def public_dword_member(owner, name, field, project):
     record, = candidates
     type_index = record['nameIndex']
     if (not record['moduleScope'] or not owner.public(type_index) or record['packed']
-            or record['end']>=root.declaration or not record['fields']
-            or record['fields'].get(field)!=('named','dword')):
+            or record['end']>=root.declaration or not record['fields']):
         return None
     if {binding.declaration for binding in scopes.names.get(root.kind,())}!={type_index}:
         return None
-    protected = {name, root.kind, 'dword', 'system'}
-    if {'dword','system'}.intersection(scopes.names) or any(owner.keys[i] in protected for i in enum_declarations(owner)):
+    reserved = {scalar_kind, 'system'}
+    protected = reserved | {name, root.kind}
+    if reserved.intersection(scopes.names) or any(owner.keys[i] in protected for i in enum_declarations(owner)):
         return None
     for dependency, _ in owner.imports:
         sources = [unit for unit in project.modules if unit.is_unit and unit.name==dependency]
-        if len(sources)!=1 or {'dword','system'}.intersection(public_names(sources[0])):
+        if len(sources)!=1 or reserved.intersection(public_names(sources[0])):
             return None
-    return f'{owner.tokens[1].text}.{owner.tokens[root.declaration].text}.{field}'
+    return root.declaration, record
+
+
+def public_dword_member(owner, name, field, project):
+    binding = public_plain_record(owner,name,'dword',project)
+    if binding is None:
+        return None
+    index, record = binding
+    if record['fields'].get(field)!=('named','dword'):
+        return None
+    return f'{owner.tokens[1].text}.{owner.tokens[index].text}.{field}'
 
 
 def allowed_members(tokens,path,project=None,*,include_length=False,raw_byte_names=(),ordinary_word_fields=()):
