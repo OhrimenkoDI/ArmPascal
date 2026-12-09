@@ -1,0 +1,374 @@
+{
+  "machine": {
+    "target": "STM32F767ZI",
+    "nativeImageSha256": "8c86c51621dd6968481dc88dccd0e72e3882e563095d056e3862dded187e7570",
+    "nativeEntries": {
+      "false": 134245268,
+      "true": 134245780
+    },
+    "emulator": {
+      "upstreamRevision": "2bf1098e0defd95dd28553e78f853412e0507958",
+      "dllSha256": "b3e874ddf323d5d2caa4945f24909810fdcb881a4399685f2437455e2c222fee",
+      "architectures": [
+        "arm"
+      ],
+      "reason": "Unicorn #2309: memory hooks corrupt Thumb IT state in released 2.1.4",
+      "upstreamArmTests": "passed",
+      "upstreamArmTestCount": 33
+    },
+    "hardwareTested": false,
+    "profiles": {
+      "debug": {
+        "flashBytes": 1729,
+        "binSha256": "72dcb76fa01cd977508314d6fe404bed022deb82d9266a798c1478b6847a7d23",
+        "disasmSha256": "3abfbdf62744661035b9ecfb7df55017a2d1780f3b01e6e216bed1f925961f70",
+        "positiveCases": 589,
+        "negativeCases": 8,
+        "mmioEvents": 10175,
+        "traceSha256": "c4332f6d3c356012376342f1fe9957f6fbb0b66496451d0cd3a300b54dc5021c"
+      },
+      "release": {
+        "flashBytes": 1433,
+        "binSha256": "ca0ec2c6d95a79103ea131c4393d18dccc71254adde79a8d8f6545b3f6a90871",
+        "disasmSha256": "5aa990a652c480bfe8cec4e90089017985612b08dbaafed26d4c44031ea3d795",
+        "positiveCases": 589,
+        "negativeCases": 8,
+        "mmioEvents": 10175,
+        "traceSha256": "c4332f6d3c356012376342f1fe9957f6fbb0b66496451d0cd3a300b54dc5021c"
+      }
+    },
+    "nativeCases": 589,
+    "nativeBulkPullDifferences": [
+      {
+        "port": 1073872896,
+        "mask": 255,
+        "output": false,
+        "seed": 1,
+        "address": 1073872908,
+        "native": 1431677610,
+        "armPascal": 1431633920
+      },
+      {
+        "port": 1073872896,
+        "mask": 255,
+        "output": true,
+        "seed": 1,
+        "address": 1073872908,
+        "native": 1431677610,
+        "armPascal": 1431633920
+      },
+      {
+        "port": 1073872896,
+        "mask": 65535,
+        "output": false,
+        "seed": 1,
+        "address": 1073872908,
+        "native": 1431677610,
+        "armPascal": 0
+      },
+      {
+        "port": 1073872896,
+        "mask": 65535,
+        "output": true,
+        "seed": 1,
+        "address": 1073872908,
+        "native": 1431677610,
+        "armPascal": 0
+      },
+      {
+        "port": 1073873920,
+        "mask": 255,
+        "output": false,
+        "seed": 1,
+        "address": 1073873932,
+        "native": 1431677610,
+        "armPascal": 1431633920
+      },
+      {
+        "port": 1073873920,
+        "mask": 255,
+        "output": true,
+        "seed": 1,
+        "address": 1073873932,
+        "native": 1431677610,
+        "armPascal": 1431633920
+      },
+      {
+        "port": 1073873920,
+        "mask": 65535,
+        "output": false,
+        "seed": 1,
+        "address": 1073873932,
+        "native": 1431677610,
+        "armPascal": 0
+      },
+      {
+        "port": 1073873920,
+        "mask": 65535,
+        "output": true,
+        "seed": 1,
+        "address": 1073873932,
+        "native": 1431677610,
+        "armPascal": 0
+      },
+      {
+        "port": 1073874944,
+        "mask": 255,
+        "output": false,
+        "seed": 1,
+        "address": 1073874956,
+        "native": 1431677610,
+        "armPascal": 1431633920
+      },
+      {
+        "port": 1073874944,
+        "mask": 255,
+        "output": true,
+        "seed": 1,
+        "address": 1073874956,
+        "native": 1431677610,
+        "armPascal": 1431633920
+      },
+      {
+        "port": 1073874944,
+        "mask": 65535,
+        "output": false,
+        "seed": 1,
+        "address": 1073874956,
+        "native": 1431677610,
+        "armPascal": 0
+      },
+      {
+        "port": 1073874944,
+        "mask": 65535,
+        "output": true,
+        "seed": 1,
+        "address": 1073874956,
+        "native": 1431677610,
+        "armPascal": 0
+      },
+      {
+        "port": 1073875968,
+        "mask": 255,
+        "output": false,
+        "seed": 1,
+        "address": 1073875980,
+        "native": 1431677610,
+        "armPascal": 1431633920
+      },
+      {
+        "port": 1073875968,
+        "mask": 255,
+        "output": true,
+        "seed": 1,
+        "address": 1073875980,
+        "native": 1431677610,
+        "armPascal": 1431633920
+      },
+      {
+        "port": 1073875968,
+        "mask": 65535,
+        "output": false,
+        "seed": 1,
+        "address": 1073875980,
+        "native": 1431677610,
+        "armPascal": 0
+      },
+      {
+        "port": 1073875968,
+        "mask": 65535,
+        "output": true,
+        "seed": 1,
+        "address": 1073875980,
+        "native": 1431677610,
+        "armPascal": 0
+      },
+      {
+        "port": 1073876992,
+        "mask": 255,
+        "output": false,
+        "seed": 1,
+        "address": 1073877004,
+        "native": 1431677610,
+        "armPascal": 1431633920
+      },
+      {
+        "port": 1073876992,
+        "mask": 255,
+        "output": true,
+        "seed": 1,
+        "address": 1073877004,
+        "native": 1431677610,
+        "armPascal": 1431633920
+      },
+      {
+        "port": 1073876992,
+        "mask": 65535,
+        "output": false,
+        "seed": 1,
+        "address": 1073877004,
+        "native": 1431677610,
+        "armPascal": 0
+      },
+      {
+        "port": 1073876992,
+        "mask": 65535,
+        "output": true,
+        "seed": 1,
+        "address": 1073877004,
+        "native": 1431677610,
+        "armPascal": 0
+      },
+      {
+        "port": 1073878016,
+        "mask": 255,
+        "output": false,
+        "seed": 1,
+        "address": 1073878028,
+        "native": 1431677610,
+        "armPascal": 1431633920
+      },
+      {
+        "port": 1073878016,
+        "mask": 255,
+        "output": true,
+        "seed": 1,
+        "address": 1073878028,
+        "native": 1431677610,
+        "armPascal": 1431633920
+      },
+      {
+        "port": 1073878016,
+        "mask": 65535,
+        "output": false,
+        "seed": 1,
+        "address": 1073878028,
+        "native": 1431677610,
+        "armPascal": 0
+      },
+      {
+        "port": 1073878016,
+        "mask": 65535,
+        "output": true,
+        "seed": 1,
+        "address": 1073878028,
+        "native": 1431677610,
+        "armPascal": 0
+      },
+      {
+        "port": 1073879040,
+        "mask": 255,
+        "output": false,
+        "seed": 1,
+        "address": 1073879052,
+        "native": 1431677610,
+        "armPascal": 1431633920
+      },
+      {
+        "port": 1073879040,
+        "mask": 255,
+        "output": true,
+        "seed": 1,
+        "address": 1073879052,
+        "native": 1431677610,
+        "armPascal": 1431633920
+      },
+      {
+        "port": 1073879040,
+        "mask": 65535,
+        "output": false,
+        "seed": 1,
+        "address": 1073879052,
+        "native": 1431677610,
+        "armPascal": 0
+      },
+      {
+        "port": 1073879040,
+        "mask": 65535,
+        "output": true,
+        "seed": 1,
+        "address": 1073879052,
+        "native": 1431677610,
+        "armPascal": 0
+      }
+    ],
+    "nativeTraceSha256": "61bec23cfe20f1a167271479b8ead2a73b33d6625d92b9efdcc35ecd5fb87414",
+    "sourceSha256": {
+      "libraries/stm32/MikroGPIOF767.pas": "4c4becf0562d07d441bcb025d5c8b411f090f8722851449b10046187f312ec4a",
+      "compat/libraries.py": "ef7e84502a770b071a928f325706c2702a52517e57631373fc6322c8771bb18a",
+      "tests/run_f767_gpio_library.py": "dbe8640b418ffd95b21fd72c13bd2159117094ea31441b1136b402121198f0bb"
+    }
+  },
+  "fullRelease": {
+    "status": "stopped in FPC",
+    "diagnostics": [
+      "$SNAPSHOT\\Libs\\uLibProc.mpas(114,13) Error: Identifier not found \"atan2\"",
+      "$SNAPSHOT\\Libs\\uLibProc.mpas(156,14) Error: Incompatible types: got \"Char\" expected \"LongWord\"",
+      "$SNAPSHOT\\Libs\\uLibProc.mpas(471,4) Fatal: There were 2 errors compiling module, stopping",
+      "Fatal: Compilation aborted"
+    ]
+  },
+  "f401BinaryRegression": [
+    {
+      "profile": "release",
+      "beforeFlashBytes": 27617,
+      "flashBytes": 18545,
+      "staticRamBytes": 6328,
+      "imageSha256": "f99b0a978ce8bc8d170fcf51254f806e08819eed0b860529f02c2b4d99099bae",
+      "traceSha256": "589b2d3a81e156365428478da991945d52c1f5fff80a1905ae0c1b462549d950",
+      "initEvents": 279,
+      "matchedTransitions": 196,
+      "pulseInputsPerTransition": 3,
+      "functions": {
+        "TIM3DMAINIT": 600,
+        "SETREGTIMER$LONGWORD": 412,
+        "SETPWMTIMER$WORD$WORD$WORD$WORD": 220
+      },
+      "clockCases": [
+        "success",
+        "already-active",
+        "pwr-gate",
+        "voltage-write",
+        "flash",
+        "prescalers",
+        "pll-write",
+        "hse",
+        "pll",
+        "voltage-ready",
+        "sysclk"
+      ],
+      "adxlFrames": 2
+    },
+    {
+      "profile": "debug",
+      "beforeFlashBytes": 39241,
+      "flashBytes": 27177,
+      "staticRamBytes": 6328,
+      "imageSha256": "ba2a0eaed87af6d15e69c381248b36e1bc6bffded9627208f3e7112faf7d3a57",
+      "traceSha256": "589b2d3a81e156365428478da991945d52c1f5fff80a1905ae0c1b462549d950",
+      "initEvents": 279,
+      "matchedTransitions": 196,
+      "pulseInputsPerTransition": 3,
+      "functions": {
+        "TIM3DMAINIT": 768,
+        "SETREGTIMER$LONGWORD": 576,
+        "SETPWMTIMER$WORD$WORD$WORD$WORD": 476
+      },
+      "clockCases": [
+        "success",
+        "already-active",
+        "pwr-gate",
+        "voltage-write",
+        "flash",
+        "prescalers",
+        "pll-write",
+        "hse",
+        "pll",
+        "voltage-ready",
+        "sysclk"
+      ],
+      "adxlFrames": 2
+    }
+  ],
+  "generalTestsPassed": 492
+}

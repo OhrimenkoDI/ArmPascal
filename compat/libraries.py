@@ -5,7 +5,7 @@ from .callback_project import Module
 from .scoped_aliases import declared_names
 
 ROOT=Path(__file__).resolve().parents[1]
-LIBRARY_IDS=('gpio-f401','nvic-f401','nvic-f767','systick-f401','systick-f767','serial-reads-f401','dma-config-f401','dma-buffers-f401','uart1-f401','uart2-rx-dma-f767','i2c1-f401','timer-input-f401','dma1-flags-f401','tim3-pins-f401','tim3-registers-f401','dma1-config-f401','dma1-buffers-f401','dma1-start-f401','timer-tick-f401','delay-f401','clock-f401','clock-hse25-f401','integer-sqrt-f401')
+LIBRARY_IDS=('gpio-f401','gpio-f767','nvic-f401','nvic-f767','systick-f401','systick-f767','serial-reads-f401','dma-config-f401','dma-buffers-f401','uart1-f401','uart2-rx-dma-f767','i2c1-f401','timer-input-f401','dma1-flags-f401','tim3-pins-f401','tim3-registers-f401','dma1-config-f401','dma1-buffers-f401','dma1-start-f401','timer-tick-f401','delay-f401','clock-f401','clock-hse25-f401','integer-sqrt-f401')
 
 
 @dataclass(frozen=True)
@@ -26,6 +26,16 @@ def resolve_libraries(ids=(),target=None):
         if name not in LIBRARY_IDS:raise ValueError('LIB001: Unknown owned runtime library: '+str(name))
         if name in seen:raise ValueError('LIB001: Duplicate runtime library selection: '+name)
         seen.add(name)
+        if name=='gpio-f767':
+            if target!='STM32F767ZI':
+                raise ValueError('LIB001: gpio-f767 requires STM32F767ZI')
+            names={'gpio_digital_input','gpio_digital_output','gpioc_odr'}
+            names.update(f'gpio{port}_base' for port in 'abcdefg')
+            names.update('_gpio_pinmask_'+str(i) for i in range(16))
+            names.update(('_gpio_pinmask_low','_gpio_pinmask_high','_gpio_pinmask_all'))
+            result.append(RuntimeLibrary(name,'MikroGPIOF767',ROOT/'libraries/stm32/MikroGPIOF767.pas',frozenset(names),
+                'GPIO A through G digital input and push-pull output; selected pulls cleared, explicit RCC readback'))
+            continue
         if name=='uart2-rx-dma-f767':
             from .uart2_rx_dma_f767 import OWNED,TARGET
             if target!=TARGET:

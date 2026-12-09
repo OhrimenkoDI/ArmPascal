@@ -1,6 +1,7 @@
 import unittest
 from compat.frontend import CompatibilityError, translate
 from compat.gpio import gpio_profile,render_gpio_unit
+from compat.libraries import resolve_libraries
 
 
 class GPIOTests(unittest.TestCase):
@@ -37,6 +38,21 @@ class GPIOTests(unittest.TestCase):
                 profile.resolve(f'GPIO{port}_IDR', 0, write=True)
         with self.assertRaisesRegex(ValueError, 'GPIO001'):
             profile.resolve('GPIOH_ODR', 13)
+
+    def test_f767_digital_runtime_is_explicit_and_target_bound(self):
+        name = 'gpio-f767'
+        target = 'STM32F767ZI'
+        library, = resolve_libraries([name], target)
+        source = 'program P;begin GPIO_Digital_Output(@GPIOC_ODR, _GPIO_PINMASK_11);end.'
+        selected, _ = translate(source, target=target, libraries=[name])
+        default, _ = translate(source, target=target)
+        self.assertIn(library.unit, selected)
+        self.assertNotIn(library.unit, default)
+        self.assertTrue({f'gpio{port}_base' for port in 'abcdefg'} <= library.names)
+        with self.assertRaisesRegex(ValueError, 'LIB001'):
+            resolve_libraries([name], 'STM32F401RC')
+        with self.assertRaisesRegex(CompatibilityError, 'MP023'):
+            translate('program P;var GPIOG_BASE:dword;begin end.', target=target, libraries=[name])
 
     def test_invalid_binding_rejected(self):
         p=gpio_profile('STM32F401RC')
