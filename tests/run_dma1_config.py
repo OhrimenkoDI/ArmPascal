@@ -158,14 +158,19 @@ def native_check(report, source, statements, registers, bits):
 def arm_check(report, source, statements, registers, bits):
     disabled = trace(statements, registers, bits)
     control = registers['DMA1_S4CR']
-    alias = config.alias(control, 27)
-    check = next(index-1 for index, event in enumerate(disabled) if event[:3] == ('write', alias, 4))
-    assert disabled[check][:3] == ('read', control, 4)
-    becomes_active = [*disabled[:check], ('read', control, 4, disabled[check][3] | 1)]
+    guarded_writes = {
+        'active-during-config': config.alias(control, 27),
+        'active-before-fcr': registers['DMA1_S4FCR'],
+        'active-before-par': registers['DMA1_S4PAR'],
+    }
     traces = {'disabled': disabled, 'draining': trace(statements, registers, bits, delay=3),
-              'timeout': trace(statements, registers, bits, timeout=True),
-              'active-during-config': becomes_active}
-    failures = {'timeout', 'active-during-config'}
+              'timeout': trace(statements, registers, bits, timeout=True)}
+    for case, address in guarded_writes.items():
+        check = next(index - 1 for index, event in enumerate(disabled)
+                     if event[:3] == ('write', address, 4))
+        assert disabled[check][:3] == ('read', control, 4)
+        traces[case] = [*disabled[:check], ('read', control, 4, disabled[check][3] | 1)]
+    failures = {'timeout', *guarded_writes}
     report['expectedTraces'] = traces
     for name in ('STM32F401CC', 'STM32F401RC', 'STM32F401RE'):
         for profile in ('debug', 'release'):

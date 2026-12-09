@@ -1,0 +1,817 @@
+{
+  "status": "passed",
+  "hardwareAccessed": false,
+  "profiles": [
+    {
+      "profile": "release",
+      "before": {
+        "binSha256": "e39d26ad2a5fc99828e7ee48b0926b514409b498feb375fe0b109d42ac857f2e",
+        "disasmSha256": "0d71538ab4303cf9ed0f2132ac3d80e4eb5fff9b77e8b26a9d611a2ad4add20f",
+        "flashBytes": 19041,
+        "staticRamBytes": 6328,
+        "initInstructions": 5505,
+        "runtime": {
+          "LOADREGISTER$LONGWORD$$LONGWORD": {
+            "instructionBytes": 4,
+            "calls": []
+          },
+          "STOREREGISTER$LONGWORD$LONGWORD": {
+            "instructionBytes": 4,
+            "calls": []
+          },
+          "COMPLETECLOCKENABLE": {
+            "instructionBytes": 6,
+            "calls": []
+          },
+          "WRITEBIT$LONGWORD$LONGWORD$LONGWORD": {
+            "instructionBytes": 32,
+            "calls": [
+              "MIKRODMA1CONFIGF401_$$_STOREREGISTER$LONGWORD$LONGWORD"
+            ]
+          },
+          "CONTROLADDRESS$LONGWORD$$LONGWORD": {
+            "instructionBytes": 52,
+            "calls": [
+              "SYSTEM_$$_HALT$LONGINT"
+            ]
+          },
+          "DISABLEDCONTROLADDRESS$LONGWORD$$LONGWORD": {
+            "instructionBytes": 30,
+            "calls": [
+              "MIKRODMA1CONFIGF401_$$_CONTROLADDRESS$LONGWORD$$LONGWORD",
+              "MIKRODMA1CONFIGF401_$$_LOADREGISTER$LONGWORD$$LONGWORD",
+              "SYSTEM_$$_HALT$LONGINT"
+            ]
+          },
+          "APCENABLEDMA1CLOCK": {
+            "instructionBytes": 20,
+            "calls": [
+              "MIKRODMA1CONFIGF401_$$_WRITEBIT$LONGWORD$LONGWORD$LONGWORD",
+              "MIKRODMA1CONFIGF401_$$_COMPLETECLOCKENABLE"
+            ]
+          },
+          "APCSTOPDMA1STREAMAT$LONGWORD": {
+            "instructionBytes": 44,
+            "calls": [
+              "SYSTEM_$$_HALT$LONGINT"
+            ]
+          },
+          "APCREADDMA1STREAMENABLE$LONGWORD$$LONGWORD": {
+            "instructionBytes": 16,
+            "calls": [
+              "MIKRODMA1CONFIGF401_$$_CONTROLADDRESS$LONGWORD$$LONGWORD",
+              "MIKRODMA1CONFIGF401_$$_LOADREGISTER$LONGWORD$$LONGWORD"
+            ]
+          },
+          "APCZERODMA1STREAM$LONGWORD": {
+            "instructionBytes": 24,
+            "calls": [
+              "MIKRODMA1CONFIGF401_$$_CONTROLADDRESS$LONGWORD$$LONGWORD",
+              "MIKRODMA1CONFIGF401_$$_APCSTOPDMA1STREAMAT$LONGWORD",
+              "MIKRODMA1CONFIGF401_$$_STOREREGISTER$LONGWORD$LONGWORD"
+            ]
+          },
+          "APCWRITEDMA1CONFIGWORDS$LONGWORD$LONGWORD$LONGWORD": {
+            "instructionBytes": 140,
+            "calls": [
+              "SYSTEM_$$_HALT$LONGINT",
+              "SYSTEM_$$_HALT$LONGINT",
+              "SYSTEM_$$_HALT$LONGINT"
+            ]
+          },
+          "APCDMA1SETDIRECTMODE$LONGWORD": {
+            "instructionBytes": 16,
+            "calls": [
+              "MIKRODMA1CONFIGF401_$$_DISABLEDCONTROLADDRESS$LONGWORD$$LONGWORD",
+              "MIKRODMA1CONFIGF401_$$_STOREREGISTER$LONGWORD$LONGWORD"
+            ]
+          },
+          "APCDMA1BINDTIMER3PERIPHERAL$LONGWORD$LONGWORD": {
+            "instructionBytes": 80,
+            "calls": [
+              "SYSTEM_$$_HALT$LONGINT",
+              "SYSTEM_$$_HALT$LONGINT",
+              "MIKRODMA1CONFIGF401_$$_DISABLEDCONTROLADDRESS$LONGWORD$$LONGWORD",
+              "MIKRODMA1CONFIGF401_$$_STOREREGISTER$LONGWORD$LONGWORD"
+            ]
+          }
+        },
+        "runtimeCallSites": 22,
+        "runtimeInstructionBytes": 468
+      },
+      "after": {
+        "binSha256": "640a344cef7ab731ee83b8631a7c8e0e8663abb94fa8418e4087ef9f984a71a3",
+        "disasmSha256": "00697bc38bd9c9489de51a68330aaf67451e8160b02b99fcdfe6fbcfdfb9e4ee",
+        "flashBytes": 18981,
+        "staticRamBytes": 6328,
+        "initInstructions": 5419,
+        "runtime": {
+          "COMPLETECLOCKENABLE": {
+            "instructionBytes": 6,
+            "calls": []
+          },
+          "CHECKEDSTREAM$LONGWORD$$PDMA1STREAMREGISTERS": {
+            "instructionBytes": 52,
+            "calls": [
+              "SYSTEM_$$_HALT$LONGINT"
+            ]
+          },
+          "DISABLEDSTREAM$LONGWORD$$PDMA1STREAMREGISTERS": {
+            "instructionBytes": 26,
+            "calls": [
+              "MIKRODMA1CONFIGF401_$$_CHECKEDSTREAM$LONGWORD$$PDMA1STREAMREGISTERS",
+              "SYSTEM_$$_HALT$LONGINT"
+            ]
+          },
+          "APCENABLEDMA1CLOCK": {
+            "instructionBytes": 16,
+            "calls": [
+              "MIKRODMA1CONFIGF401_$$_COMPLETECLOCKENABLE"
+            ]
+          },
+          "APCSTOPDMA1STREAMAT$LONGWORD": {
+            "instructionBytes": 44,
+            "calls": [
+              "SYSTEM_$$_HALT$LONGINT"
+            ]
+          },
+          "APCREADDMA1STREAMENABLE$LONGWORD$$LONGWORD": {
+            "instructionBytes": 14,
+            "calls": [
+              "MIKRODMA1CONFIGF401_$$_CHECKEDSTREAM$LONGWORD$$PDMA1STREAMREGISTERS"
+            ]
+          },
+          "APCZERODMA1STREAM$LONGWORD": {
+            "instructionBytes": 20,
+            "calls": [
+              "MIKRODMA1CONFIGF401_$$_CHECKEDSTREAM$LONGWORD$$PDMA1STREAMREGISTERS",
+              "MIKRODMA1CONFIGF401_$$_APCSTOPDMA1STREAMAT$LONGWORD"
+            ]
+          },
+          "APCWRITEDMA1CONFIGWORDS$LONGWORD$LONGWORD$LONGWORD": {
+            "instructionBytes": 140,
+            "calls": [
+              "SYSTEM_$$_HALT$LONGINT",
+              "SYSTEM_$$_HALT$LONGINT",
+              "SYSTEM_$$_HALT$LONGINT"
+            ]
+          },
+          "APCDMA1SETDIRECTMODE$LONGWORD": {
+            "instructionBytes": 12,
+            "calls": [
+              "MIKRODMA1CONFIGF401_$$_DISABLEDSTREAM$LONGWORD$$PDMA1STREAMREGISTERS"
+            ]
+          },
+          "APCDMA1BINDTIMER3PERIPHERAL$LONGWORD$LONGWORD": {
+            "instructionBytes": 76,
+            "calls": [
+              "SYSTEM_$$_HALT$LONGINT",
+              "SYSTEM_$$_HALT$LONGINT",
+              "MIKRODMA1CONFIGF401_$$_DISABLEDSTREAM$LONGWORD$$PDMA1STREAMREGISTERS"
+            ]
+          }
+        },
+        "runtimeCallSites": 15,
+        "runtimeInstructionBytes": 406
+      },
+      "traceSha256": "589b2d3a81e156365428478da991945d52c1f5fff80a1905ae0c1b462549d950",
+      "matchedTransitions": 196
+    },
+    {
+      "profile": "debug",
+      "before": {
+        "binSha256": "6b54b360af40db73229a46d65a362e3ba81e1db7a80aa81c2efad96ca11e81e8",
+        "disasmSha256": "bef117cc45c488c4084e23f11032bdd791d0a4ed9d5d86881e582f74a92423e6",
+        "flashBytes": 27805,
+        "staticRamBytes": 6328,
+        "initInstructions": 9697,
+        "runtime": {
+          "LOADREGISTER$LONGWORD$$LONGWORD": {
+            "instructionBytes": 4,
+            "calls": []
+          },
+          "STOREREGISTER$LONGWORD$LONGWORD": {
+            "instructionBytes": 4,
+            "calls": []
+          },
+          "COMPLETECLOCKENABLE": {
+            "instructionBytes": 6,
+            "calls": []
+          },
+          "WRITEBIT$LONGWORD$LONGWORD$LONGWORD": {
+            "instructionBytes": 70,
+            "calls": [
+              "MIKRODMA1CONFIGF401_$$_STOREREGISTER$LONGWORD$LONGWORD"
+            ]
+          },
+          "CONTROLADDRESS$LONGWORD$$LONGWORD": {
+            "instructionBytes": 84,
+            "calls": [
+              "SYSTEM_$$_HALT$LONGINT"
+            ]
+          },
+          "DISABLEDCONTROLADDRESS$LONGWORD$$LONGWORD": {
+            "instructionBytes": 64,
+            "calls": [
+              "MIKRODMA1CONFIGF401_$$_CONTROLADDRESS$LONGWORD$$LONGWORD",
+              "MIKRODMA1CONFIGF401_$$_LOADREGISTER$LONGWORD$$LONGWORD",
+              "SYSTEM_$$_HALT$LONGINT"
+            ]
+          },
+          "APCENABLEDMA1CLOCK": {
+            "instructionBytes": 36,
+            "calls": [
+              "MIKRODMA1CONFIGF401_$$_WRITEBIT$LONGWORD$LONGWORD$LONGWORD",
+              "MIKRODMA1CONFIGF401_$$_COMPLETECLOCKENABLE"
+            ]
+          },
+          "APCSTOPDMA1STREAMAT$LONGWORD": {
+            "instructionBytes": 114,
+            "calls": [
+              "SYSTEM_$$_HALT$LONGINT"
+            ]
+          },
+          "APCREADDMA1STREAMENABLE$LONGWORD$$LONGWORD": {
+            "instructionBytes": 46,
+            "calls": [
+              "MIKRODMA1CONFIGF401_$$_CONTROLADDRESS$LONGWORD$$LONGWORD",
+              "MIKRODMA1CONFIGF401_$$_LOADREGISTER$LONGWORD$$LONGWORD"
+            ]
+          },
+          "APCZERODMA1STREAM$LONGWORD": {
+            "instructionBytes": 54,
+            "calls": [
+              "MIKRODMA1CONFIGF401_$$_CONTROLADDRESS$LONGWORD$$LONGWORD",
+              "MIKRODMA1CONFIGF401_$$_APCSTOPDMA1STREAMAT$LONGWORD",
+              "MIKRODMA1CONFIGF401_$$_STOREREGISTER$LONGWORD$LONGWORD"
+            ]
+          },
+          "APCWRITEDMA1CONFIGWORDS$LONGWORD$LONGWORD$LONGWORD": {
+            "instructionBytes": 272,
+            "calls": [
+              "SYSTEM_$$_HALT$LONGINT",
+              "SYSTEM_$$_HALT$LONGINT",
+              "SYSTEM_$$_HALT$LONGINT"
+            ]
+          },
+          "APCDMA1SETDIRECTMODE$LONGWORD": {
+            "instructionBytes": 42,
+            "calls": [
+              "MIKRODMA1CONFIGF401_$$_DISABLEDCONTROLADDRESS$LONGWORD$$LONGWORD",
+              "MIKRODMA1CONFIGF401_$$_STOREREGISTER$LONGWORD$LONGWORD"
+            ]
+          },
+          "APCDMA1BINDTIMER3PERIPHERAL$LONGWORD$LONGWORD": {
+            "instructionBytes": 136,
+            "calls": [
+              "SYSTEM_$$_HALT$LONGINT",
+              "SYSTEM_$$_HALT$LONGINT",
+              "MIKRODMA1CONFIGF401_$$_DISABLEDCONTROLADDRESS$LONGWORD$$LONGWORD",
+              "MIKRODMA1CONFIGF401_$$_STOREREGISTER$LONGWORD$LONGWORD"
+            ]
+          }
+        },
+        "runtimeCallSites": 22,
+        "runtimeInstructionBytes": 932
+      },
+      "after": {
+        "binSha256": "13ed9cc5e59f070b0458bdf000b23cea4a1e40dd4b57a6ea671fdb6df3c8c16a",
+        "disasmSha256": "26b02bbc79949e0f18b83ce9fd03e2dfb290445a9853c1362abc79b744e77878",
+        "flashBytes": 27697,
+        "staticRamBytes": 6328,
+        "initInstructions": 9618,
+        "runtime": {
+          "COMPLETECLOCKENABLE": {
+            "instructionBytes": 6,
+            "calls": []
+          },
+          "CHECKEDSTREAM$LONGWORD$$PDMA1STREAMREGISTERS": {
+            "instructionBytes": 84,
+            "calls": [
+              "SYSTEM_$$_HALT$LONGINT"
+            ]
+          },
+          "DISABLEDSTREAM$LONGWORD$$PDMA1STREAMREGISTERS": {
+            "instructionBytes": 62,
+            "calls": [
+              "MIKRODMA1CONFIGF401_$$_CHECKEDSTREAM$LONGWORD$$PDMA1STREAMREGISTERS",
+              "SYSTEM_$$_HALT$LONGINT"
+            ]
+          },
+          "APCENABLEDMA1CLOCK": {
+            "instructionBytes": 32,
+            "calls": [
+              "MIKRODMA1CONFIGF401_$$_COMPLETECLOCKENABLE"
+            ]
+          },
+          "APCSTOPDMA1STREAMAT$LONGWORD": {
+            "instructionBytes": 114,
+            "calls": [
+              "SYSTEM_$$_HALT$LONGINT"
+            ]
+          },
+          "APCREADDMA1STREAMENABLE$LONGWORD$$LONGWORD": {
+            "instructionBytes": 44,
+            "calls": [
+              "MIKRODMA1CONFIGF401_$$_CHECKEDSTREAM$LONGWORD$$PDMA1STREAMREGISTERS"
+            ]
+          },
+          "APCZERODMA1STREAM$LONGWORD": {
+            "instructionBytes": 52,
+            "calls": [
+              "MIKRODMA1CONFIGF401_$$_CHECKEDSTREAM$LONGWORD$$PDMA1STREAMREGISTERS",
+              "MIKRODMA1CONFIGF401_$$_APCSTOPDMA1STREAMAT$LONGWORD"
+            ]
+          },
+          "APCWRITEDMA1CONFIGWORDS$LONGWORD$LONGWORD$LONGWORD": {
+            "instructionBytes": 272,
+            "calls": [
+              "SYSTEM_$$_HALT$LONGINT",
+              "SYSTEM_$$_HALT$LONGINT",
+              "SYSTEM_$$_HALT$LONGINT"
+            ]
+          },
+          "APCDMA1SETDIRECTMODE$LONGWORD": {
+            "instructionBytes": 36,
+            "calls": [
+              "MIKRODMA1CONFIGF401_$$_DISABLEDSTREAM$LONGWORD$$PDMA1STREAMREGISTERS"
+            ]
+          },
+          "APCDMA1BINDTIMER3PERIPHERAL$LONGWORD$LONGWORD": {
+            "instructionBytes": 128,
+            "calls": [
+              "SYSTEM_$$_HALT$LONGINT",
+              "SYSTEM_$$_HALT$LONGINT",
+              "MIKRODMA1CONFIGF401_$$_DISABLEDSTREAM$LONGWORD$$PDMA1STREAMREGISTERS"
+            ]
+          }
+        },
+        "runtimeCallSites": 15,
+        "runtimeInstructionBytes": 830
+      },
+      "traceSha256": "589b2d3a81e156365428478da991945d52c1f5fff80a1905ae0c1b462549d950",
+      "matchedTransitions": 196
+    }
+  ],
+  "runtimeSha256": "ca0bbce8e023d6100476145196b5e541da1932291ff63d9d5c0aa8801c270386",
+  "configProbes": {
+    "traceSummaries": {
+      "disabled": {
+        "events": 118,
+        "sha256": "0fb032715962ca96c944e799081ca80424f31389f998fc6eff5e9e3c83b42f08"
+      },
+      "draining": {
+        "events": 123,
+        "sha256": "2f3ca92ff34d577abc1ef046971e48b94f37e0cf6271ff5b5bc305b5ca5b7b78"
+      },
+      "timeout": {
+        "events": 260,
+        "sha256": "96d8d37b5ffbef9dde5e97640955584ada259163cebfbdda296430535c14f897"
+      },
+      "active-during-config": {
+        "events": 11,
+        "sha256": "ff3ced0d15f69565b714af7e8b053482b40d12e3dbe759b2bf56e1dcaf091f1b"
+      },
+      "active-before-fcr": {
+        "events": 107,
+        "sha256": "9613a3ba42f8ba293faf35bb34262e513f2d0d70e52ed2f3a58b9493235bd581"
+      },
+      "active-before-par": {
+        "events": 35,
+        "sha256": "acb9674b455aeec245f815e402de6045509afdde148c5a4d031e13ab83a6c14e"
+      }
+    },
+    "images": [
+      {
+        "target": "STM32F401CC",
+        "profile": "debug",
+        "imageSha256": "be985bfd03e06153926beafb3d8e6c9d3f6966c5e627dbced4dc4636ad7b11f9",
+        "disasmSha256": "5789b956fc84ca5ddf4fc5e4d62a501c3771fce670159c7de3c6b9a6ceeeb9a6",
+        "staticRamBytes": 140,
+        "flashBytes": 2177,
+        "checks": [
+          {
+            "case": "disabled",
+            "execution": {
+              "executedInstructions": 4119,
+              "unalignedRamAccesses": [],
+              "ramAccessWidths": {
+                "write1": 137,
+                "write4": 397,
+                "read4": 788
+              },
+              "note": "Includes startup; instructions are not cycles or hardware time.",
+              "rawRecordBytes": {},
+              "observedStackBytes": 236
+            }
+          },
+          {
+            "case": "draining",
+            "execution": {
+              "executedInstructions": 4171,
+              "unalignedRamAccesses": [],
+              "ramAccessWidths": {
+                "write1": 137,
+                "write4": 401,
+                "read4": 799
+              },
+              "note": "Includes startup; instructions are not cycles or hardware time.",
+              "rawRecordBytes": {},
+              "observedStackBytes": 236
+            }
+          },
+          {
+            "case": "timeout",
+            "halted": true
+          },
+          {
+            "case": "active-during-config",
+            "halted": true
+          },
+          {
+            "case": "active-before-fcr",
+            "halted": true
+          },
+          {
+            "case": "active-before-par",
+            "halted": true
+          }
+        ]
+      },
+      {
+        "target": "STM32F401CC",
+        "profile": "release",
+        "imageSha256": "b7be6559d9ed196d823fc1a55e9159a5aae4a7073f1f61904c6ec068f087d57b",
+        "disasmSha256": "801daac44e59f979bd5867c49a925e1a8bcaaa98bc1f688cb743d5f8359acac8",
+        "staticRamBytes": 140,
+        "flashBytes": 1669,
+        "checks": [
+          {
+            "case": "disabled",
+            "execution": {
+              "executedInstructions": 2680,
+              "unalignedRamAccesses": [],
+              "ramAccessWidths": {
+                "write1": 137,
+                "write4": 149,
+                "read4": 148
+              },
+              "note": "Includes startup; instructions are not cycles or hardware time.",
+              "rawRecordBytes": {},
+              "observedStackBytes": 72
+            }
+          },
+          {
+            "case": "draining",
+            "execution": {
+              "executedInstructions": 2703,
+              "unalignedRamAccesses": [],
+              "ramAccessWidths": {
+                "write1": 137,
+                "write4": 149,
+                "read4": 148
+              },
+              "note": "Includes startup; instructions are not cycles or hardware time.",
+              "rawRecordBytes": {},
+              "observedStackBytes": 72
+            }
+          },
+          {
+            "case": "timeout",
+            "halted": true
+          },
+          {
+            "case": "active-during-config",
+            "halted": true
+          },
+          {
+            "case": "active-before-fcr",
+            "halted": true
+          },
+          {
+            "case": "active-before-par",
+            "halted": true
+          }
+        ]
+      },
+      {
+        "target": "STM32F401RC",
+        "profile": "debug",
+        "imageSha256": "be985bfd03e06153926beafb3d8e6c9d3f6966c5e627dbced4dc4636ad7b11f9",
+        "disasmSha256": "5789b956fc84ca5ddf4fc5e4d62a501c3771fce670159c7de3c6b9a6ceeeb9a6",
+        "staticRamBytes": 140,
+        "flashBytes": 2177,
+        "checks": [
+          {
+            "case": "disabled",
+            "execution": {
+              "executedInstructions": 4119,
+              "unalignedRamAccesses": [],
+              "ramAccessWidths": {
+                "write1": 137,
+                "write4": 397,
+                "read4": 788
+              },
+              "note": "Includes startup; instructions are not cycles or hardware time.",
+              "rawRecordBytes": {},
+              "observedStackBytes": 236
+            }
+          },
+          {
+            "case": "draining",
+            "execution": {
+              "executedInstructions": 4171,
+              "unalignedRamAccesses": [],
+              "ramAccessWidths": {
+                "write1": 137,
+                "write4": 401,
+                "read4": 799
+              },
+              "note": "Includes startup; instructions are not cycles or hardware time.",
+              "rawRecordBytes": {},
+              "observedStackBytes": 236
+            }
+          },
+          {
+            "case": "timeout",
+            "halted": true
+          },
+          {
+            "case": "active-during-config",
+            "halted": true
+          },
+          {
+            "case": "active-before-fcr",
+            "halted": true
+          },
+          {
+            "case": "active-before-par",
+            "halted": true
+          }
+        ]
+      },
+      {
+        "target": "STM32F401RC",
+        "profile": "release",
+        "imageSha256": "b7be6559d9ed196d823fc1a55e9159a5aae4a7073f1f61904c6ec068f087d57b",
+        "disasmSha256": "801daac44e59f979bd5867c49a925e1a8bcaaa98bc1f688cb743d5f8359acac8",
+        "staticRamBytes": 140,
+        "flashBytes": 1669,
+        "checks": [
+          {
+            "case": "disabled",
+            "execution": {
+              "executedInstructions": 2680,
+              "unalignedRamAccesses": [],
+              "ramAccessWidths": {
+                "write1": 137,
+                "write4": 149,
+                "read4": 148
+              },
+              "note": "Includes startup; instructions are not cycles or hardware time.",
+              "rawRecordBytes": {},
+              "observedStackBytes": 72
+            }
+          },
+          {
+            "case": "draining",
+            "execution": {
+              "executedInstructions": 2703,
+              "unalignedRamAccesses": [],
+              "ramAccessWidths": {
+                "write1": 137,
+                "write4": 149,
+                "read4": 148
+              },
+              "note": "Includes startup; instructions are not cycles or hardware time.",
+              "rawRecordBytes": {},
+              "observedStackBytes": 72
+            }
+          },
+          {
+            "case": "timeout",
+            "halted": true
+          },
+          {
+            "case": "active-during-config",
+            "halted": true
+          },
+          {
+            "case": "active-before-fcr",
+            "halted": true
+          },
+          {
+            "case": "active-before-par",
+            "halted": true
+          }
+        ]
+      },
+      {
+        "target": "STM32F401RE",
+        "profile": "debug",
+        "imageSha256": "f0ad378df9423117b8ecad29180c9e11ff103167b1273628179f49adf7ee62c6",
+        "disasmSha256": "5c8f3364576ec61bf6abc1e0845d226c228489719f2bca81d05c119fa86bf220",
+        "staticRamBytes": 140,
+        "flashBytes": 2177,
+        "checks": [
+          {
+            "case": "disabled",
+            "execution": {
+              "executedInstructions": 4119,
+              "unalignedRamAccesses": [],
+              "ramAccessWidths": {
+                "write1": 137,
+                "write4": 397,
+                "read4": 788
+              },
+              "note": "Includes startup; instructions are not cycles or hardware time.",
+              "rawRecordBytes": {},
+              "observedStackBytes": 236
+            }
+          },
+          {
+            "case": "draining",
+            "execution": {
+              "executedInstructions": 4171,
+              "unalignedRamAccesses": [],
+              "ramAccessWidths": {
+                "write1": 137,
+                "write4": 401,
+                "read4": 799
+              },
+              "note": "Includes startup; instructions are not cycles or hardware time.",
+              "rawRecordBytes": {},
+              "observedStackBytes": 236
+            }
+          },
+          {
+            "case": "timeout",
+            "halted": true
+          },
+          {
+            "case": "active-during-config",
+            "halted": true
+          },
+          {
+            "case": "active-before-fcr",
+            "halted": true
+          },
+          {
+            "case": "active-before-par",
+            "halted": true
+          }
+        ]
+      },
+      {
+        "target": "STM32F401RE",
+        "profile": "release",
+        "imageSha256": "3f30c1737804532875b5b6e1a729943c042ba01e783d2be7fff843df395597d8",
+        "disasmSha256": "99de67f545bd9a9b8ecadc7fb79035ba18a852e9f3ed86b3801a39eaa3d7bd76",
+        "staticRamBytes": 140,
+        "flashBytes": 1669,
+        "checks": [
+          {
+            "case": "disabled",
+            "execution": {
+              "executedInstructions": 2680,
+              "unalignedRamAccesses": [],
+              "ramAccessWidths": {
+                "write1": 137,
+                "write4": 149,
+                "read4": 148
+              },
+              "note": "Includes startup; instructions are not cycles or hardware time.",
+              "rawRecordBytes": {},
+              "observedStackBytes": 72
+            }
+          },
+          {
+            "case": "draining",
+            "execution": {
+              "executedInstructions": 2703,
+              "unalignedRamAccesses": [],
+              "ramAccessWidths": {
+                "write1": 137,
+                "write4": 149,
+                "read4": 148
+              },
+              "note": "Includes startup; instructions are not cycles or hardware time.",
+              "rawRecordBytes": {},
+              "observedStackBytes": 72
+            }
+          },
+          {
+            "case": "timeout",
+            "halted": true
+          },
+          {
+            "case": "active-during-config",
+            "halted": true
+          },
+          {
+            "case": "active-before-fcr",
+            "halted": true
+          },
+          {
+            "case": "active-before-par",
+            "halted": true
+          }
+        ]
+      }
+    ],
+    "negative": [
+      {
+        "case": "clock-off",
+        "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\f401-dma1-config-fields-verified\\config\\negative\\clock-off.mpas(1,36) Error: MP036: Disabling a DMA1 clock requires a controller ownership policy"
+      },
+      {
+        "case": "full-cr",
+        "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\f401-dma1-config-fields-verified\\config\\negative\\full-cr.mpas(1,36) Error: MP036: Whole DMA1 configuration writes are supported only with zero"
+      },
+      {
+        "case": "fifo-config",
+        "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\f401-dma1-config-fields-verified\\config\\negative\\fifo-config.mpas(1,36) Error: MP036: Whole DMA1 configuration writes are supported only with zero"
+      },
+      {
+        "case": "wrong-peripheral",
+        "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\f401-dma1-config-fields-verified\\config\\negative\\wrong-peripheral.mpas(1,36) Error: MP036: DMA1 PAR requires the matching TIM3 CCR address and the TIM3 register library"
+      },
+      {
+        "case": "dynamic-bit",
+        "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\f401-dma1-config-fields-verified\\config\\negative\\dynamic-bit.mpas(1,36) Error: MP036: DMA1 configuration assignment requires the literal 0 or 1"
+      },
+      {
+        "case": "direct-stream-storage",
+        "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\f401-dma1-config-fields-verified\\config\\negative\\direct-stream-storage.mpas(1,36) Error: MP036: Expected a direct DMA1 configuration assignment"
+      },
+      {
+        "case": "direct-alias-storage",
+        "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\f401-dma1-config-fields-verified\\config\\negative\\direct-alias-storage.mpas(1,36) Error: MP036: Expected a direct DMA1 configuration assignment"
+      },
+      {
+        "case": "direct-configuration-words",
+        "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\f401-dma1-config-fields-verified\\config\\negative\\direct-configuration-words.mpas(1,36) Error: MP036: Expected a direct DMA1 configuration assignment"
+      }
+    ],
+    "native": {
+      "compilerSha256": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+      "binSha256": "b22f6a081f1fbfed9155772b60006aa78f6dbdae752b8f82dfebf13adec51780",
+      "listingSha256": "54bcb2b101b66278977ea5e0e33810cae5d6d39a647f543ae4b9259a790ef253",
+      "disasmSha256": "d330985e487b89f3dd292fa3a5ed2b8640cddd55bcb0dce066b6b8d95327f7c4"
+    }
+  },
+  "stopProbes": {
+    "status": "passed",
+    "hardwareAccessed": false,
+    "target": "STM32F401RC",
+    "sourceSha256": "2307eb6388cfe2c1fab8ece808bfb5f6e4ba3ef62e7da2335a0c1e0d6084c05e",
+    "scenarios": {
+      "disabled": {
+        "events": 2,
+        "halted": false
+      },
+      "draining": {
+        "events": 6,
+        "halted": false
+      },
+      "last-allowed-poll": {
+        "events": 259,
+        "halted": false
+      },
+      "timeout": {
+        "events": 258,
+        "halted": true
+      }
+    },
+    "profiles": [
+      {
+        "profile": "debug",
+        "binSha256": "d6bdc8332def800152fea00aea908ab2b7c67ea8dd6c7e89a427e9723bbf29fa",
+        "disasmSha256": "8c6cffde03540ca7b53d8abe02313d1ad06fcfbf49d9b3733bd13c7e97e41bd5",
+        "flashBytes": 1133
+      },
+      {
+        "profile": "release",
+        "binSha256": "5989b9bb5b718e1616d91a1f0981ce8b47b279c3e506c4fb5aa0f2f5f1f825d6",
+        "disasmSha256": "7d93b6de47f05082381f00dd4abd6dbb792fe984c63d7845256be80b577ed46a",
+        "flashBytes": 1041
+      }
+    ],
+    "directHelperRejected": true
+  },
+  "pythonTestsPassed": 375,
+  "sourceHashes": {
+    "F401.mppar": "e060ad3f6e12c8f0998fd9503bcf96cef8fb435ce4a5a402ffdea9b8a2304dca",
+    "F401.cfg": "338062030978509f07316a9680cc786907dc39abe53f13f12a9c88c364c07e85",
+    "F401.mpas": "992f5f29c8eba802b4eb1a320b168d8b980401cb63c76b92559e83b8e6a06f58",
+    "Dev1585.mpas": "2054b5bf4c05695bb17280bca721226f16cbc47ce39bdfb3df2864cad4e4e1e6",
+    "uTimer401.mpas": "306572d1057860456103da381e9f5bb2f24888306c863d6e16518fde865d9433",
+    "uHX711.mpas": "12effd88b3f664492613873558e20b8fe7139a1e395dfb58aa84aad9c8cadc1c",
+    "uADXL345401.mpas": "7166edf2d829c73deb238bb94ae5fc0f1295b9d2901b2e0af2df7b3160b3fe85",
+    "uADXL345Soft.mpas": "ed2d6f475e0e6924c232f9aa69d3befca19818722ffc5dbbf83dfb471b3e5291",
+    "uTim3DMA401.mpas": "7ee60261665499ec895f0d067c43bdc1065f4edfd48b767d12770062e9d51380",
+    "uTim1Ext.mpas": "d85f4c1fbd11ee360c68416ca8510355b79e76c2006c7bfe4017d28579e42f93",
+    "uTiming.mpas": "36c49ad9f5ef4394c0c96d9346b078353d27e8e9f9c6c8da1078ab6e8d038e40",
+    "uUSART1DMA2p401.mpas": "b80e36fe675da1af550b0703bee967df3634028a0448fd1305d43a09bf34bf89"
+  }
+}

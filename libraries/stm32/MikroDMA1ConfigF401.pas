@@ -32,14 +32,15 @@ procedure APCDMA1BindTimer3Peripheral(Stream, Address: LongWord);
 
 implementation
 
+type
+  PDMA1StreamRegisters = ^TDMA1StreamRegisters;
+
 const
   DisablePollLimit = 256;
   ConfigWritableBits = $0E007DC8; { HTIE, DIR, CIRC, MINC, PSIZE/MSIZE and CHSEL. }
 
-function LoadRegister(Address: LongWord): LongWord; assembler; nostackframe;
-asm
-  ldr r0, [r0]
-end;
+var
+  DMA1ClockEnable: LongWord absolute $42470654;
 
 procedure StoreRegister(Address, Value: LongWord); assembler; nostackframe;
 asm
@@ -65,21 +66,21 @@ begin
   end;
 end;
 
-function ControlAddress(Stream: LongWord): LongWord;
+function CheckedStream(Stream: LongWord): PDMA1StreamRegisters;
 begin
   CheckStreamIndex(Stream);
-  Result := PtrUInt(@APCDMA1Streams[Stream].CR);
+  Result := @APCDMA1Streams[Stream];
 end;
 
-function DisabledControlAddress(Stream: LongWord): LongWord;
+function DisabledStream(Stream: LongWord): PDMA1StreamRegisters;
 begin
-  Result := ControlAddress(Stream);
-  if LoadRegister(Result) and 1 <> 0 then Halt(215);
+  Result := CheckedStream(Stream);
+  if Result^.CR and 1 <> 0 then Halt(215);
 end;
 
 procedure APCEnableDMA1Clock;
 begin
-  WriteBit($40023830, 21, 1);
+  DMA1ClockEnable := 1;
   CompleteClockEnable;
 end;
 
@@ -102,20 +103,20 @@ end;
 
 procedure APCStopDMA1Stream(Stream: LongWord);
 begin
-  APCStopDMA1StreamAt(ControlAddress(Stream));
+  APCStopDMA1StreamAt(PtrUInt(CheckedStream(Stream)));
 end;
 
 function APCReadDMA1StreamEnable(Stream: LongWord): LongWord;
 begin
-  Result := LoadRegister(ControlAddress(Stream)) and 1;
+  Result := CheckedStream(Stream)^.CR and 1;
 end;
 
 procedure APCZeroDMA1Stream(Stream: LongWord);
-var Address: LongWord;
+var Registers: PDMA1StreamRegisters;
 begin
-  Address := ControlAddress(Stream);
-  APCStopDMA1StreamAt(Address);
-  StoreRegister(Address, 0);
+  Registers := CheckedStream(Stream);
+  APCStopDMA1StreamAt(PtrUInt(Registers));
+  Registers^.CR := 0;
 end;
 
 procedure CheckConfigBit(BitIndex: LongWord); inline;
@@ -127,7 +128,7 @@ procedure APCWriteDMA1ConfigBit(Stream, BitIndex, Value: LongWord);
 begin
   if Value > 1 then Halt(215);
   CheckConfigBit(BitIndex);
-  WriteBit(DisabledControlAddress(Stream), BitIndex, Value);
+  WriteBit(PtrUInt(DisabledStream(Stream)), BitIndex, Value);
 end;
 
 procedure APCWriteDMA1ConfigBits(Stream: LongWord; Steps: QWord);
@@ -155,7 +156,7 @@ end;
 
 procedure APCDMA1SetDirectMode(Stream: LongWord);
 begin
-  StoreRegister(DisabledControlAddress(Stream)+$14, 0);
+  DisabledStream(Stream)^.FCR := 0;
 end;
 
 procedure APCDMA1BindTimer3Peripheral(Stream, Address: LongWord);
@@ -170,7 +171,7 @@ begin
     Halt(215);
   end;
   if Address <> Expected then Halt(215);
-  StoreRegister(DisabledControlAddress(Stream)+$08, Address);
+  DisabledStream(Stream)^.PAR := Address;
 end;
 
 end.
