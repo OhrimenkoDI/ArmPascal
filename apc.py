@@ -123,6 +123,8 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
     fpu = select_fpu(selected, fpu, (directive for _, info in prepared for directive in info.get('fpuDirectives', ())))
     from compat.aero15t_real_to_int import verify_target as verify_aero_real_to_int
     verify_aero_real_to_int(applied_fixes, selected.name, fpu)
+    from compat.aero15t_can_cycle import verify_target as verify_aero_can_cycle
+    verify_aero_can_cycle(applied_fixes, selected.name, fpu)
     from compat.goz_shuttle_legacy_trig import verify_target as verify_shuttle_trig
     verify_shuttle_trig(applied_fixes, selected.name, fpu, dtcm_layout)
     from compat.startup_fpscr import startup_fpscr_bits

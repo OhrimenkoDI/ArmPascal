@@ -66,9 +66,11 @@ HAL Ethernet и драйвер прошли компиляцию в Debug и Rel
 `Real` в `LongInt` в `uTranslate` используют округление FPSCR.
 Подтверждено 9 216 сравнений на профиль. `uTimers` прошёл
 настройку четырёх каналов TIM3 и 16 сценариев IRQ на профиль.
-Полный Debug и Release прошли `uTranslate` и `uTimers`.
-Следующая точка — `Driver/uCANDriveDCPC.mpas:9:48`,
-вещественное выражение в константе Word.
+Полный Debug и Release прошли `uTranslate`, `uTimers` и `uCANDriveDCPC`.
+Период CAN, 11 слотов, пересчёт Real и чтение младшего слова
+совпали с архивным ARM-кодом. Следующая точка — `UART/uUART5DMA.mpas:24:6`,
+непривязанный бит `TC_UART5_ISR_bit` и остальные имена UART5/DMA.
+[Цикл CAN Aero15t](../reports/F767_AERO15T_CAN_CYCLE_2026-12-09.md).
 [Проверка таймеров Aero15t](../reports/F767_AERO15T_TIM3_CHANNELS_2026-12-09.md).
 [Округление Real в LongInt](../reports/F767_AERO15T_REAL_TO_INT_2026-12-09.md).
 [Проверка SPI3 и EXTI15](../reports/F767_AERO15T_SPI_EXTI_2026-12-09.md).
