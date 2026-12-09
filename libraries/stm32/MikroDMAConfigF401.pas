@@ -23,15 +23,8 @@ procedure APCBindDMA2USART1Peripheral(Stream: LongWord);
 
 implementation
 
-function LoadRegister(Address: LongWord): LongWord; assembler; nostackframe;
-asm
-  ldr r0, [r0]
-end;
-
-procedure StoreRegister(Address, Value: LongWord); assembler; nostackframe;
-asm
-  str r1, [r0]
-end;
+var
+  DMA2ClockEnable: LongWord absolute $42470658;
 
 procedure CompleteClockEnable; assembler; nostackframe;
 asm
@@ -50,29 +43,30 @@ end;
 
 procedure WriteBit(Address, BitIndex, Value: LongWord);
 begin
-  StoreRegister($42000000 + (Address - $40000000) * 32 + BitIndex * 4, Value);
+  { The shift drops the peripheral base from the bit-band offset. }
+  PLongWord($42000000 + (Address shl 5) + BitIndex * 4)^ := Value;
 end;
 
 function DisabledControlAddress(Stream: LongWord): LongWord;
 begin
   Result := ControlAddress(Stream);
-  if LoadRegister(Result) and 1 <> 0 then Halt(208);
+  if PLongWord(Result)^ and 1 <> 0 then Halt(208);
 end;
 
 procedure APCEnableDMA2Clock;
 begin
-  WriteBit($40023830, 22, 1);
+  DMA2ClockEnable := 1;
   CompleteClockEnable;
 end;
 
 procedure APCZeroDMA2DisabledStream(Stream: LongWord);
 begin
-  StoreRegister(DisabledControlAddress(Stream), 0);
+  PLongWord(DisabledControlAddress(Stream))^ := 0;
 end;
 
 function APCReadDMA2StreamEnable(Stream: LongWord): LongWord;
 begin
-  Result := LoadRegister(ControlAddress(Stream)) and 1;
+  Result := PLongWord(ControlAddress(Stream))^ and 1;
 end;
 
 procedure APCRequestDMA2StreamDisable(Stream: LongWord);
@@ -116,7 +110,7 @@ end;
 
 procedure APCBindDMA2USART1Peripheral(Stream: LongWord);
 begin
-  StoreRegister(DisabledControlAddress(Stream) + $08, $40011004);
+  PLongWord(DisabledControlAddress(Stream) + $08)^ := $40011004;
 end;
 
 end.
