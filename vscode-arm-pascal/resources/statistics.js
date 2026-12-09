@@ -64,9 +64,23 @@ function summary() {
         layout.append(card);
     }
     main.append(optimizationFlags(report.optimizationFlags),layout);
-    if (data.fixedDTCMRecord) {
+    const reservations = data.fixedRamReservations ?? [];
+    if (reservations.length) {
+        main.append(node('h2','Fixed RAM reservations'));
+        const table = node('table');
+        tableHeader(table,['Region','Address','Bytes']);
+        const body = node('tbody');
+        for (const {name, address, bytes} of reservations) {
+            const row = node('tr');
+            row.append(node('td',name),node('td',hex(address)),node('td',number.format(bytes)));
+            body.append(row);
+        }
+        table.append(body);
+        main.append(table,node('p',number.format(data.fixedRamReserved)+' bytes reserved'));
+    }
+    if (data.fixedDTCMRecord && (!reservations.length || data.fixedDTCMStorage)) {
         const {address, bytes} = data.fixedDTCMRecord;
-        main.append(node('p','Fixed DTCM record В· '+number.format(bytes)+' bytes at '+hex(address)));
+        main.append(node('p','Fixed DTCM record · '+number.format(bytes)+' bytes at '+hex(address)));
     }
     main.append(node('h2','Sections'));
     const table = node('table');
@@ -239,8 +253,8 @@ function comparisonSummary() {
     const body = node('tbody');
     for (const metric of comparison.comparison.memory) {
         const row = node('tr');
-        row.append(node('td',metric.label),node('td',number.format(metric.before)),
-            node('td',number.format(metric.after)),deltaCell(metric.delta));
+        row.append(node('td',metric.label),node('td',metric.before === undefined ? '—' : number.format(metric.before)),
+            node('td',metric.after === undefined ? '—' : number.format(metric.after)),deltaCell(metric.delta));
         body.append(row);
     }
     table.append(body);

@@ -146,6 +146,18 @@ def local_variables(debug_info, functions):
     return locals_
 
 
+def fixed_ram_reservations(report):
+    regions = []
+    if 'fixedDTCMStorage' in report:
+        regions.append(('fixedDTCMStorage', 'Fixed DTCM storage'))
+    else:
+        regions.append(('fixedDTCMRecord', 'Fixed DTCM record'))
+    regions.extend((('fixedUART2RxDMABuffer', 'UART2 RX DMA buffer'),
+                    ('fixedUART5RxDMABuffer', 'UART5 RX DMA buffer')))
+    return sorted(({'name':name, 'address':report[key]['address'], 'bytes':report[key]['bytes']}
+                   for key,name in regions if key in report), key=lambda region:region['address'])
+
+
 def extract(report, run, *, sfr=(), source_location=None):
     name = Path(report['elf']).stem
     layout = report.get('targetProfile',{})
@@ -153,8 +165,17 @@ def extract(report, run, *, sfr=(), source_location=None):
               'ramBase':layout.get('ram_base',0x20000000), 'ramCapacity':layout.get('ram_bytes',8192),
               'flashUsed':report['flashBytes'], 'ramStatic':report['staticRamBytes']}
     memory['ramAvailable'] = memory['ramCapacity']-memory['ramStatic']
-    if 'fixedDTCMRecord' in report:
-        memory['fixedDTCMRecord'] = report['fixedDTCMRecord']
+    for key in ('fixedDTCMRecord', 'fixedDTCMStorage'):
+        if key in report:
+            memory[key] = report[key]
+    reservations = fixed_ram_reservations(report)
+    reserved, end = 0, 0
+    for region in reservations:
+        start, stop = region['address'], region['address']+region['bytes']
+        reserved += max(0, stop-max(start,end))
+        end = max(end,stop)
+    memory['fixedRamReservations'] = reservations
+    memory['fixedRamReserved'] = reserved
     elf = name+'.elf'
     sections = linked_sections(run('objdump','-h',elf))
     if not sections or not any(section['loaded'] for section in sections):
@@ -190,8 +211,15 @@ def markdown(data):
     lines += ['', f"Thumb instructions occupy **{memory['instructions']:,} bytes**.",
               f"Data and padding in the BIN occupy **{memory['flashDataAndPadding']:,} bytes**.",
               f"RAM available for stack and heap is **{memory['ramAvailable']:,} bytes**.", '']
+    reservations = memory.get('fixedRamReservations', [])
+    if reservations:
+        lines.append(f"Fixed RAM reservations occupy **{memory['fixedRamReserved']:,} bytes**.")
+        lines.append('')
+        for region in reservations:
+            lines.append(f"- {region['name']} occupies **{region['bytes']:,} bytes at 0x{region['address']:08X}**.")
+        lines.append('')
     fixed = memory.get('fixedDTCMRecord')
-    if fixed:
+    if fixed and (not reservations or 'fixedDTCMStorage' in memory):
         lines += [f"Fixed DTCM record occupies **{fixed['bytes']:,} bytes at 0x{fixed['address']:08X}**.", '']
     lines += ['## Sections', '', '| Section | Address | Size | Load address |',
               '| --- | ---: | ---: | ---: |']

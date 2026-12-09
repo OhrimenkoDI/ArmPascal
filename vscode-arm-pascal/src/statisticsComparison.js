@@ -45,11 +45,19 @@ function compareReports(before, after) {
         ({name, address, bytes, loadAddress: loaded ? loadAddress : undefined}));
     const functions = report => report.functions.map(({name, address, bytes, instructionBytes, calls, source}) =>
         ({name, address, bytes, instructionBytes, callSites: calls.length, hasSource: Boolean(source)}));
+    const metrics = memory.map(([label, key]) => ({
+        label, before: before.memory[key], after: after.memory[key],
+        delta: after.memory[key] - before.memory[key],
+    }));
+    const baselineReserved = before.memory.fixedRamReserved;
+    const comparisonReserved = after.memory.fixedRamReserved;
+    if (baselineReserved !== undefined || comparisonReserved !== undefined) {
+        metrics.push({label:'Fixed RAM reservations', before:baselineReserved, after:comparisonReserved,
+            delta:baselineReserved === undefined || comparisonReserved === undefined
+                ? undefined : comparisonReserved - baselineReserved});
+    }
     return {
-        memory: memory.map(([label, key]) => ({
-            label, before: before.memory[key], after: after.memory[key],
-            delta: after.memory[key] - before.memory[key],
-        })),
+        memory: metrics,
         sections: compareRows(sections(before), sections(after), ['bytes']),
         functions: compareRows(functions(before), functions(after), ['bytes', 'instructionBytes', 'callSites']),
     };

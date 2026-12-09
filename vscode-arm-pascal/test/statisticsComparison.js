@@ -134,6 +134,27 @@ function testView(script, hostScript, before, after, comparison) {
         assert.match(ids.content.textContent,/Optimization flags · Not recorded/);
         assert.deepEqual(displayedFlags(),[]);
     }
+    const withReservations = {...optimized, memory:{...optimized.memory, fixedRamReserved:48,
+        fixedRamReservations:[
+            {name:'Fixed DTCM storage',address:0x20001000,bytes:32},
+            {name:'UART2 RX DMA buffer',address:0x20001100,bytes:16}],
+        fixedDTCMStorage:{address:0x20001000,bytes:32},
+        fixedDTCMRecord:{address:0x20001004,bytes:16},
+    }};
+    update({kind:'statistics',report:withReservations});
+    assert.match(ids.content.textContent,/Fixed RAM reservations.*Fixed DTCM storage0x2000100032/);
+    assert.match(ids.content.textContent,/UART2 RX DMA buffer0x2000110016.*48 bytes reserved/);
+    assert.match(ids.content.textContent,/Fixed DTCM record .*16 bytes at 0x20001004/);
+    const previous = {...baseline, memory:{...baseline.memory, fixedRamReserved:32}};
+    const withDelta = compareReports(previous,withReservations);
+    assert.deepEqual(withDelta.memory.at(-1),{label:'Fixed RAM reservations',before:32,after:48,delta:16});
+    const oldComparison = compareReports(legacy,withReservations);
+    assert.deepEqual(oldComparison.memory.at(-1),{label:'Fixed RAM reservations',before:undefined,after:48,delta:undefined});
+    update({...build,before:label(legacy),after:label(withReservations),comparison:oldComparison});
+    const reservedRow = elements(ids.content,'tr').find(row => row.textContent.startsWith('Fixed RAM reservations'));
+    assert.deepEqual(reservedRow.children.map(cell => cell.textContent),
+        ['Fixed RAM reservations','\u2014','48','\u2014']);
+    update({kind:'statistics',report:optimized});
     assert.equal(ids.project.textContent,before.name);
     click(ids.sections,'Functions');
     assert.match(ids.content.textContent,/SETPWMTIMER/i);
@@ -196,6 +217,7 @@ exports.run = async function () {
         const hostScript = await fs.readFile(path.join(ext.extensionPath,'src','statistics.js'),'utf8');
         testView(script,hostScript,before,after,comparison);
         done('actual_optimization_flags_in_single_and_swapped_comparison_views');
+        done('fixed_ram_reservations_in_single_and_comparison_views');
         done('search_sort_show_unchanged_swap_and_source_messages');
 
         await waitRendered(await api.showStatistics(uris[0]));
