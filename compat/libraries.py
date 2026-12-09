@@ -5,7 +5,7 @@ from .callback_project import Module
 from .scoped_aliases import declared_names
 
 ROOT=Path(__file__).resolve().parents[1]
-LIBRARY_IDS=('gpio-f401','gpio-f767','bit-ops-f767','nvic-f401','nvic-f767','systick-f401','systick-f767','serial-reads-f401','dma-config-f401','dma-buffers-f401','uart1-f401','uart2-rx-dma-f767','uart-f767','pwm-goz-f767','pow-goz-f767','window-io-f767','startup-fp-goz-f767','i2c1-f401','timer-input-f401','dma1-flags-f401','tim3-pins-f401','tim3-registers-f401','dma1-config-f401','dma1-buffers-f401','dma1-start-f401','timer-tick-f401','delay-f401','clock-f401','clock-hse25-f401','integer-sqrt-f401','delay-f767','clock-hse8-f767')
+LIBRARY_IDS=('gpio-f401','gpio-f767','bit-ops-f767','nvic-f401','nvic-f767','systick-f401','systick-f767','serial-reads-f401','dma-config-f401','dma-buffers-f401','uart1-f401','uart2-rx-dma-f767','uart-f767','pwm-goz-f767','pow-goz-f767','window-io-f767','goz-commands-f767','startup-fp-goz-f767','i2c1-f401','timer-input-f401','dma1-flags-f401','tim3-pins-f401','tim3-registers-f401','dma1-config-f401','dma1-buffers-f401','dma1-start-f401','timer-tick-f401','delay-f401','clock-f401','clock-hse25-f401','integer-sqrt-f401','delay-f767','clock-hse8-f767')
 
 
 @dataclass(frozen=True)
@@ -85,6 +85,12 @@ def resolve_libraries(ids=(),target=None):
             result.append(RuntimeLibrary(name,'MikroGozWindowIOF767',ROOT/'libraries/stm32/MikroGozWindowIOF767.pas',
                                          frozenset({'apcsamplewindowinputs','apcdrivewindowoutputs'}),
                                          'Ordered fixed W7 DTCM and 32-bit GPIO I/O'))
+            continue
+        if name=='goz-commands-f767':
+            if target!='STM32F767ZI':
+                raise ValueError('LIB001: goz-commands-f767 requires STM32F767ZI')
+            result.append(RuntimeLibrary(name,'MikroGozWindowCommands',ROOT/'libraries/stm32/MikroGozWindowCommands.pas',
+                                         frozenset({'gozwindowcommand'}), 'Pinned GOZ-Window W7 prefix selection'))
             continue
         if name=='pwm-goz-f767':
             if target!='STM32F767ZI':

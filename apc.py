@@ -101,6 +101,8 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
         flag_files.append({'path':str(file),'sha256':sha(file)})
     from compat.goz_window_io import verify as verify_goz_window_io
     verify_goz_window_io(applied_fixes,libraries,selected.name,flags)
+    from compat.goz_window_commands import verify_build as verify_goz_window_commands
+    verify_goz_window_commands(applied_fixes,libraries,selected.name,flags,project)
     resolver=IncludeResolver({p.parent for p in inputs},include_dirs)
     prepared=[preprocess(text,str(source),flags,include_loader=resolver,known_flags=KNOWN_PREDEFINED) for source,text in zip(inputs,source_texts)]
     from compat.adxl_gpio_f401 import source_for_target as adxl_gpio_source_for_target
