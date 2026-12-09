@@ -79,3 +79,46 @@ def apply_project(prepared, inputs, applied, target):
         tokens = [token for token in tokenize(source,path) if token.kind not in ('comment','space')]
         result[index] = replace_mapped_text(mapping,edits_for(tokens,module))
     return result
+
+
+COORDINATE_FIX = 'aero15t-coordinate-table'
+COORDINATE_SOURCE = 'ublockmodel'
+COORDINATE_SHA = '978935711c2c6a0e54537c8b79ec6c14fcdf7a812bba6b25a22909c639046145'
+COORDINATE_TABLE = (
+    'cxy : array [ 1 .. 4 ] of tcblockcoord = ( '
+    '( cbasex / 2.0 , - cbasey / 2.0 ) , ( cbasex / 2.0 , cbasey / 2.0 ) , '
+    '( - cbasex / 2.0 , cbasey / 2.0 ) , ( - cbasex / 2.0 , - cbasey / 2.0 ) ) ;'
+).split()
+
+
+def plan_coordinate_table(inputs, texts, edits, applied):
+    from .frontend import tokenize
+
+    def diagnostic(reason):
+        raise ValueError(f'FIX001: {COORDINATE_FIX} {reason}')
+
+    paths = pin_sources(inputs, texts, {COORDINATE_SOURCE:COORDINATE_SHA, 'umodeldata':SOURCES['umodeldata']},
+                        diagnostic)
+    path, source = next((path,text) for path,text in zip(inputs,texts) if str(path) == paths[COORDINATE_SOURCE])
+    tokens = [token for token in tokenize(source) if token.kind not in ('comment','space')]
+    keys = [token.text.casefold() for token in tokens]
+    shape = 'tcblockcoord = record x , y : real ; end ;'.split()
+    if sum(keys[i:i+len(shape)] == shape for i in range(len(keys))) != 1:
+        diagnostic('requires one original record with X and Y Real fields')
+    tables = [i for i in range(len(keys)) if keys[i:i+len(COORDINATE_TABLE)] == COORDINATE_TABLE]
+    if len(tables) != 1:
+        diagnostic('requires the original four coordinate pairs')
+
+    start, = tables
+    change = []
+    for offset,key in enumerate(COORDINATE_TABLE[:-1]):
+        if key == '(' and COORDINATE_TABLE[offset+1] != '(':
+            token = tokens[start+offset+1]
+            change.append((token.start,token.start,'X: '))
+        elif key == ',' and COORDINATE_TABLE[offset+1] != '(':
+            token = tokens[start+offset]
+            change.append((token.start,token.end,'; Y: '))
+    edits.setdefault(path,[]).extend(change)
+    applied.append({'id':COORDINATE_FIX,'stage':'frontend','version':1,'source':str(path),
+                    'sha256':COORDINATE_SHA,'requirements':{paths['umodeldata']:SOURCES['umodeldata']},
+                    'behavior':'Name the two Real fields in each coordinate array member'})

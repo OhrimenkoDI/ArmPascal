@@ -73,8 +73,11 @@ HAL Ethernet и драйвер прошли компиляцию в Debug и Rel
 обновление индекса приёма и очистку флага DMA1 Stream 7.
 `uMasterModel` прошёл преобразование поля `LiftServiceTarget`.
 Результат и FPSCR совпали в 512 сценариях на профиль.
-Следующая точка — `Model/uBlockModel.mpas:22:12`, позиционная
-инициализация массива записей `cXY`.
+`uBlockModel` прошёл компиляцию. Все 32 байта таблицы
+`cXY` совпали с архивным ROM в Debug и Release.
+Следующая точка — пять преобразований в `LongInt` в
+`Model/uServiceMove.mpas`, первое на строке 93.
+[Машинная проверка cXY](../reports/F767_AERO15T_COORDINATE_ARRAY_2026-12-09.md).
 [Проверка прерываний UART5](../reports/F767_AERO15T_UART5_SFR_2026-12-09.md).
 [Цикл CAN Aero15t](../reports/F767_AERO15T_CAN_CYCLE_2026-12-09.md).
 [Проверка таймеров Aero15t](../reports/F767_AERO15T_TIM3_CHANNELS_2026-12-09.md).
