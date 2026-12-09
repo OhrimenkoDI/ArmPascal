@@ -9,6 +9,12 @@ PROFILES={
         'ulibproc':'7199923a421148d3e69a37b930047065856cbaed2d8e3e0994f3b4cc75b81f63',
         'unavicam':'c6816784aaf82a09867f2a517a8fe2ce3b412ce4b9c51637699603c273485e42',
     },
+    'aero15t':{
+        'utranslate':'76654fe443409fbe45d5d0aa143775efe23d8984d4cb8cd3487da0901e250c62',
+        'ulibproc':'57b19e5247805c55fead80fa4733ab4c2d6fee622496b0fc8a59f393d30a7704',
+        'umastermodel':'7d87df47d7a91714996be4055b585fea9978c1e1b7c984e756af268dd495e41d',
+        'uethetconsttypevar':'5029027211fd9861352ca6293b39acaec1113490617a6cd7c1879b81cfc18159',
+    },
     'goz-g2t':{
         'utranslate':'cac7dd77871bad18451bb0ded13180812ccefa2d223b6b099b178425f0e4e4ac',
         'ulibproc':'e3e3e9be5bcb0d32f8e91682ef42a89ce74c5ce72a8f1955aff6efe588c12d49',
@@ -52,7 +58,15 @@ def apply_project(prepared,inputs,applied,target,layout):
         index=next(i for i,source in enumerate(inputs) if str(source)==path)
         source,mapping=prepared[index]
         tokens=[token for token in tokenize(source,path) if token.kind not in ('comment','space')]
-        edits=helper_edits(tokens) if module=='ulibproc' else literal_edits(tokens)
+        if module=='ulibproc':
+            edits=helper_edits(tokens)
+        elif module=='umastermodel':
+            edits=aero_packet_edits(tokens)
+        elif module=='uethetconsttypevar':
+            verify_packet_buffer(tokens)
+            continue
+        else:
+            edits=literal_edits(tokens)
         result[index]=replace_mapped_text(mapping,edits)
     return result
 
@@ -78,18 +92,67 @@ def helper_edits(tokens):
     return edits
 
 
-def literal_edits(tokens):
+def one_site(keys, shape, reason):
+    sites = [i for i in range(len(keys)) if keys[i:i+len(shape)] == shape]
+    if len(sites) != 1:
+        fail(reason)
+    return sites[0]
+
+
+def verify_packet_buffer(tokens):
+    keys = [token.text.lower() for token in tokens]
+    shape = 'pultrubuf : array [ 1400 ] of byte ; pultrucount : word ; pultrudatafull : boolean ;'.split()
+    one_site(keys, shape, 'requires the bounded byte buffer, length and ready flag')
+
+
+def aero_packet_edits(tokens):
+    keys = [token.text.lower() for token in tokens]
+    header = 'procedure masterrealtimepult ( ) ; var bufstring : ^ string [ 255 ] ; begin'.split()
+    start = one_site(keys, header, 'requires the original local packet string alias')
+    cleared = 'if not pultrudatafull then exit ; pultrudatafull := false ;'.split()
+    flag = start+len(header)
+    if keys[flag:flag+len(cleared)] != cleared or keys.count('bufstring') != 3:
+        fail('requires a ready flag reset and one non-escaping packet alias')
+    address = 'bufstring := @ pultrubuf [ 0 ] ;'.split()
+    pointer = one_site(keys, address, 'requires the byte buffer base as the only alias assignment')
+    if keys[pointer+len(address):pointer+len(address)+3] != ['if','testfirststr','(']:
+        fail('requires direct comparison after alias assignment')
+    copy = 'memcpy ( @ mainvar . srl1pack . head [ 1 ] , @ pultrubuf [ 0 ] , sizeof ( tsrl1pack ) ) ;'.split()
+    destination = one_site(keys, copy, 'requires the existing whole-record copy starting at Head[1]')
+    if not start < flag < pointer < destination:
+        fail('requires one straight-line packet consumer')
+
+    first_var = start+5
+    first_statement_end = tokens[flag+len(cleared)-1].end
+    guard = (' if (PultRUCount < System.SizeOf(TSRL1Pack)) or '
+             '(PultRUCount > System.SizeOf(PultRUbuf)) then Exit;')
+    return literal_edits(tokens, raw_alias=('bufstring','PultRUbuf')) + [
+        (tokens[first_var].start,tokens[flag-2].end,''),
+        (first_statement_end,first_statement_end,guard),
+        (tokens[pointer].start,tokens[pointer+len(address)-1].end,''),
+        (tokens[destination+3].start,tokens[destination+10].end,'MainVar.SRL1Pack'),
+    ]
+
+
+def literal_edits(tokens, *, raw_alias=None):
     keys=[token.text.lower() for token in tokens]
     sites=[i for i,key in enumerate(keys) if key=='testfirststr']
-    if not sites or 'const' not in keys:
+    if not sites or ('const' not in keys and raw_alias is None):
         fail('requires calls in a unit with a constant section')
     declarations={}
     edits=[]
     for i in sites:
         if (keys[i+1:i+2]!=['('] or not keys[i+2].isascii() or not keys[i+2].isdecimal()
                 or keys[i+3]!=',' or tokens[i+4].kind!='literal' or keys[i+5]!=','
-                or tokens[i+6].kind!='id' or keys[i+7]!=')'):
+                or tokens[i+6].kind!='id'):
             fail('requires literal-count calls with one ASCII prefix and one named buffer')
+        if raw_alias is None:
+            if keys[i+7:i+8] != [')']:
+                fail('requires one named buffer')
+        elif len(sites) != 1 or keys[i+6:i+9] != [raw_alias[0],'^',')']:
+            fail('requires one direct dereference of the verified packet alias')
+        else:
+            edits.append((tokens[i+6].start,tokens[i+7].end,raw_alias[1]))
         literal=tokens[i+4]
         from .literals import constant_string
         prefix=constant_string([literal]).encode('ascii')
@@ -99,8 +162,8 @@ def literal_edits(tokens):
         if name.lower() in keys:
             fail('generated prefix name already exists')
         edits.append((literal.start,literal.end,name))
-    insertion=tokens[keys.index('const')].end
+    insertion=tokens[keys.index('implementation' if raw_alias else 'const')].end
     declarations=' '.join(f'{name}: array[0..{len(value)}] of System.Byte = ({",".join(map(str,value))},0);'
                           for value,name in declarations.items())
-    edits.append((insertion,insertion,' '+declarations+' '))
+    edits.append((insertion,insertion,(' const ' if raw_alias else ' ')+declarations+' '))
     return edits
