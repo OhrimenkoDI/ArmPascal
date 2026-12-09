@@ -1,0 +1,120 @@
+{
+  "status": "passed",
+  "probe": "37FF71064E57343649991E43",
+  "port": "COM8",
+  "baud": 250000,
+  "flashBytes": 18065,
+  "mparmFlashBytes": 19616,
+  "ramStatic": 6328,
+  "sha256": "2c3290f4f9f70294f3e349afde4bdeac52d8bf2a6620bcd51e5da54b8a7fe7f5",
+  "beforeSha256": "9fab5cdb68e412a1d1fb2722774630743e8cc2288f93002007d88e5c23048714",
+  "motorCommandsSent": false,
+  "bin": "C:\\Project\\2026-STM\\ArmPascal\\build\\goz-f401-hx711-sign\\candidate\\release\\MyProject.bin",
+  "backups": [
+    "C:\\Project\\2026-STM\\ArmPascal\\build\\bench-two-boards\\f401-servo-usb-orderly\\20261209T083220Z\\signed-original-1.bin",
+    "C:\\Project\\2026-STM\\ArmPascal\\build\\bench-two-boards\\f401-servo-usb-orderly\\20261209T083220Z\\signed-original-2.bin"
+  ],
+  "baselineReply": "24 52 3e 0c 00 00 00 00 00 00 00 00 00 00 00 00 00 0c",
+  "identity": {
+    "deviceIdRegister": 91171,
+    "flashKiB": 256,
+    "package": "not determined"
+  },
+  "preTestReads": [
+    {
+      "file": "flash-live-before-1.bin",
+      "sha256": "c5afa9ab633096988d41f0ac20c15778c0b853f7bcc2c16e00840605bb90707c",
+      "bytes": 18065,
+      "matchesExpected": true
+    },
+    {
+      "file": "flash-live-before-2.bin",
+      "sha256": "c5afa9ab633096988d41f0ac20c15778c0b853f7bcc2c16e00840605bb90707c",
+      "bytes": 18065,
+      "matchesExpected": true
+    }
+  ],
+  "flashWriteAttempted": true,
+  "flashWritten": true,
+  "readback": [
+    {
+      "file": "program-release-verify-1.bin",
+      "sha256": "2c3290f4f9f70294f3e349afde4bdeac52d8bf2a6620bcd51e5da54b8a7fe7f5",
+      "bytes": 18065,
+      "matchesExpected": true
+    },
+    {
+      "file": "program-release-verify-2.bin",
+      "sha256": "2c3290f4f9f70294f3e349afde4bdeac52d8bf2a6620bcd51e5da54b8a7fe7f5",
+      "bytes": 18065,
+      "matchesExpected": true
+    }
+  ],
+  "greeting": "CB protocol: 1\r\nFirmware built with ARM Pascal by Codex\r\n",
+  "greetingReadbackSha256": "17e5c713d1103c114c366709492f7dd2baef9f4532cde8dfc01190e794a08521",
+  "samples": [
+    {
+      "cfsr": 0,
+      "hfsr": 0,
+      "vtor": 134217728,
+      "rccCfgr": 4106,
+      "usart1Brr": 336,
+      "tim3Ccr": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "axesXYZVibration": [
+        31,
+        0,
+        248,
+        3
+      ]
+    },
+    {
+      "cfsr": 0,
+      "hfsr": 0,
+      "vtor": 134217728,
+      "rccCfgr": 4106,
+      "usart1Brr": 336,
+      "tim3Ccr": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "axesXYZVibration": [
+        33,
+        -1,
+        252,
+        3
+      ]
+    },
+    {
+      "cfsr": 0,
+      "hfsr": 0,
+      "vtor": 134217728,
+      "rccCfgr": 4106,
+      "usart1Brr": 336,
+      "tim3Ccr": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "axesXYZVibration": [
+        37,
+        -1,
+        248,
+        3
+      ]
+    }
+  ],
+  "releaseReplies": [
+    "24 52 3e 0c 00 00 00 00 00 00 00 00 00 00 00 00 00 0c",
+    "24 52 3e 0c 00 00 00 00 00 00 00 00 00 00 00 00 00 0c",
+    "24 52 3e 0c 00 00 00 00 00 00 00 00 00 00 00 00 00 0c"
+  ],
+  "evidenceDirectory": "build/bench-two-boards/f401-goz-hx711-release-18065"
+}
