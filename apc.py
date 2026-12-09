@@ -295,7 +295,8 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
         (generated/'ArmSerialBitsF401.pas').write_bytes((ROOT/'libraries/stm32/ArmSerialBitsF401.pas').read_bytes())
     if any(mapping['requiresRAMBits'] for _, _, mapping in translated):
         from compat.ram_bits import render_ram_bits_unit
-        (generated/'APCRAMBits.pas').write_bytes(render_ram_bits_unit(selected.name).encode('ascii'))
+        content = render_ram_bits_unit(selected.name, dtcm_layout=dtcm_layout)
+        (generated/'APCRAMBits.pas').write_bytes(content.encode('ascii'))
     from compat.device_memory import f401_sfr, render_device_memory
     sfr_entries = f401_sfr(selected.name) if selected.name.startswith('STM32F401') else {}
     if any(mapping['requiresDeviceMemory'] for _, _, mapping in translated):

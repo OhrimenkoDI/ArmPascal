@@ -1,9 +1,9 @@
 """CPU-specific checked RAM bit access, separate from peripheral registers."""
 from .targets import get_target
-from .absolute_ram import TARGET, WINDOW_START, WINDOW_END
+from .absolute_ram import TARGET, storage_window
 
 
-def render_ram_bits_unit(target):
+def render_ram_bits_unit(target, *, dtcm_layout=None):
     t=get_target(target)
     band=t.cpu=='cortex-m4'
     if band:
@@ -24,7 +24,8 @@ def render_ram_bits_unit(target):
   end;'''
     address_check = f'(Address < ${t.ram_base:08X}) or (Address > ${t.stack_top:08X} - (Width shr 3))'
     if t.name == TARGET:
-        dtcm_check = f'(Address < ${WINDOW_START:08X}) or (Address > ${WINDOW_END:08X} - (Width shr 3))'
+        start, end = storage_window(dtcm_layout)
+        dtcm_check = f'(Address < ${start:08X}) or (Address > ${end:08X} - (Width shr 3))'
         address_check = f'({address_check}) and ({dtcm_check})'
     text=f'''unit APCRAMBits;
 {{$mode objfpc}}{{$H-}}{{$R-}}{{$Q-}}

@@ -38,6 +38,13 @@ class RAMBitTests(unittest.TestCase):
             with self.assertRaises(CompatibilityError):translate(f'program P;var {name}:byte;begin end.',target='STM32F401RC')
         with self.assertRaises(CompatibilityError):translate('program P;uses U;var V:byte;begin V.0:=1;end.',target='STM32F401RC')
 
+    def test_f767_ram_bit_guard_matches_the_selected_dtcm_layout(self):
+        default = render_ram_bits_unit('STM32F767ZI')
+        aero = render_ram_bits_unit('STM32F767ZI', dtcm_layout='aero15t')
+        self.assertIn('(Address < $2000F000) or (Address > $2000F0F0 - (Width shr 3))', default)
+        self.assertIn('(Address < $2000EFFC) or (Address > $2000F5D8 - (Width shr 3))', aero)
+        self.assertIn('(Address < $20020000) or (Address > $20080000 - (Width shr 3))', aero)
+
     def test_cpu_generator_keeps_atomic_bit_band(self):
         f4=render_ram_bits_unit('STM32F401RC');g0=render_ram_bits_unit('STM32G030F6')
         self.assertIn('$22000000',f4);self.assertNotIn('$22000000',g0)
