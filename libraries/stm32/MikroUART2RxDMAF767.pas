@@ -13,7 +13,14 @@ function APCF767ReadUART2RxCount: LongWord;
 implementation
 
 const
-{$if defined(APCGoZShuttleUART2RxDMALayout)}
+{$if defined(APCF767UART2RxLinkedSRAM)}
+  SramStart = $20020000;
+  SramEnd = $20080000;
+  BufferBytes = 130;
+  TransferBytes = 128;
+  CacheControl = $E000ED14;
+  DataCacheEnabled = 1 shl 16;
+{$elseif defined(APCGoZShuttleUART2RxDMALayout)}
   BufferAddress = $2000EBC8;
   BufferBytes = 252;
   TransferBytes = 250;
@@ -27,7 +34,11 @@ const
   TransferBytes = 128;
 {$endif}
   ClockRegister = $40023830;
+{$if defined(APCF767UART2RxLinkedSRAM)}
+  ClockMask = 1 shl 21; { DMA1 }
+{$else}
   ClockMask = (1 shl 21) or (1 shl 20); { DMA1 and DTCM RAM }
+{$endif}
   Control = $40026088;
   Remaining = $4002608C;
   Peripheral = $40026090;
@@ -50,8 +61,14 @@ end;
 
 function CheckStoppedConfig(Buffer: Pointer; ByteSize, Count: LongWord): LongWord;
 begin
+{$if defined(APCF767UART2RxLinkedSRAM)}
+  if (ByteSize <> BufferBytes) or (Count <> TransferBytes) then Halt(216);
+  if (PtrUInt(Buffer) < SramStart) or (PtrUInt(Buffer) > SramEnd - BufferBytes) then Halt(216);
+  if (LoadRegister(CacheControl) and DataCacheEnabled) <> 0 then Halt(216);
+{$else}
   if (PtrUInt(Buffer) <> BufferAddress) or (ByteSize <> BufferBytes) or
      (Count <> TransferBytes) then Halt(216);
+{$endif}
   if (LoadRegister(ClockRegister) and ClockMask) <> ClockMask then Halt(216);
   Result := LoadRegister(Control);
   if ((Result and ModeMask) <> ExpectedMode) or (LoadRegister(Peripheral) <> UART2Rdr) or

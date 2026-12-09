@@ -9,9 +9,9 @@ from unittest.mock import patch
 from audit_goz_f767_uart2_rx_dma import CLOCK, CR5, FCR5, FLASH, M0AR5, NDTR5, PAR5, USART_RDR
 import apc
 from audit_shuttle_mainvar import LISTING as SHUTTLE_LISTING
-from compat.absolute_ram import record_window
-from compat import goz_g2t_dtcm, goz_shuttle_dtcm
-from compat.uart2_rx_dma_f767 import LIBRARY, TARGET, buffer_layout
+from compat.absolute_ram import record_window, storage_window
+from compat import aero15t_dtcm, goz_g2t_dtcm, goz_shuttle_dtcm
+from compat.uart2_rx_dma_f767 import BYTES, LIBRARY, LINKED_LAYOUT, TARGET, TRANSFERS, buffer_layout
 from run_f767_goz_uart import build_machine, store as seed_word
 from run_goz_g2t_irq_org import LISTING as G2T_LISTING, LISTING_SHA as G2T_LISTING_SHA
 from run_goz_shuttle_timer_predicates import native
@@ -25,26 +25,31 @@ from unicorn.arm_const import (UC_ARM_REG_PC, UC_ARM_REG_R0, UC_ARM_REG_R1, UC_A
 WORK = apc.ROOT / 'build/f767-uart2-rx-dma'
 MARKER = 0x600D0077
 INITIAL_COUNT = 124
+CACHE_CONTROL = 0xE000ED14
 PREPARED = {CLOCK:0x00300000,CR5:0x08030510,PAR5:USART_RDR,FCR5:0,NDTR5:0xFFFF0000 | INITIAL_COUNT}
 REJECTIONS = {'enabled': {CR5:PREPARED[CR5] | 1}, 'clock': {CLOCK:0}, 'width': {CR5:PREPARED[CR5] | 0x800},
               'request': {CR5:PREPARED[CR5] ^ 0x08000000}, 'peripheral': {PAR5:0x40004428}, 'fifo': {FCR5:4}}
 
 
 def fixtures(work, dtcm_layout):
-    _, byte_size, count = buffer_layout(dtcm_layout)
+    linked = dtcm_layout == LINKED_LAYOUT
+    byte_size, count = (BYTES, TRANSFERS) if linked else buffer_layout(dtcm_layout)[1:]
     record_start, record_end = record_window(dtcm_layout)
     middle = ((record_end-record_start)//4)-3
     inputs = work / 'inputs'
     inputs.mkdir(parents=True,exist_ok=True)
-    program = f'''program Uart2RxDmaProbe;
-uses uUSART2DMA;
-type TMainBlock=record
+    memory = f'''type TMainBlock=record
   First:DWord;
   Middle:array[0..{middle}] of DWord;
   Last:DWord;
 end;
-var Results:array[0..8] of DWord;
-    MainBlock:TMainBlock; absolute $2000F000;
+var MainBlock:TMainBlock; absolute $2000F000;
+'''
+    uses = 'uUSART2DMA, uProbeStorage' if linked else 'uUSART2DMA'
+    inline_memory = '' if linked else memory
+    program = f'''program Uart2RxDmaProbe;
+uses {uses};
+{inline_memory}var Results:array[0..8] of DWord;
 begin
   Results[0]:=Byte(UART2ResiveBuf[0]);
   Results[1]:=Byte(UART2ResiveBuf[{byte_size-1}]);
@@ -62,23 +67,42 @@ begin
 end.
 '''
     entry, unit = inputs / 'Uart2RxDmaProbe.mpas', inputs / 'uUSART2DMA.mpas'
-    for path,body in ((entry,program),(unit,UNIT.replace('Buf=128;',f'Buf={count};'))):
+    sources = {entry:program, unit:UNIT.replace('Buf=128;',f'Buf={count};')}
+    owner = entry
+    if linked:
+        owner = inputs / 'uProbeStorage.mpas'
+        sources[owner] = ('unit uProbeStorage;\n'+memory+
+                          'var HeadMainVar: array[0..1500-1] of Byte; absolute 0x2000F000-4;\n'
+                          '    HeadMainVar32: array[0..375-1] of DWord; absolute 0x2000F000-4;\n'
+                          'implementation\nend.\n')
+    for path,body in sources.items():
+        if linked:
+            body = body.replace('UART2','USART2')
         path.write_bytes(body.replace('\n','\r\n').encode('ascii'))
-    return entry,unit
+    return entry, [path for path in sources if path != entry], owner
 
 
-def execute(out, name, overrides, *, corrupt_destination=False, dtcm_layout=None):
-    start, byte_size, count = buffer_layout(dtcm_layout)
-    end = start+byte_size
-    record_start, record_end = record_window(dtcm_layout)
-    expected = [0,0,INITIAL_COUNT,0,0,count,0,0]
+def execute(out, name, overrides, *, corrupt_destination=False, buffer_override=None, dtcm_layout=None):
+    linked = dtcm_layout == LINKED_LAYOUT
+    record_start, record_end = storage_window(dtcm_layout)
     image = (out/(name+'.bin')).read_bytes()
     symbols = {parts[2]:int(parts[0],16) for line in (out/(name+'.symbols.txt')).read_text().splitlines()
                if len(parts:=line.split())==3}
     def find(variable):
         address,= (value for label,value in symbols.items() if label.endswith('_$$_'+variable))
         return address
-    result,first,last = (find(name) for name in ('RESULTS','UART2STRBUF','UART2ENDBUF'))
+    prefix = 'USART2' if linked else 'UART2'
+    result,first,last = (find(name) for name in ('RESULTS',prefix+'STRBUF',prefix+'ENDBUF'))
+    if linked:
+        start, byte_size, count = find('USART2RESIVEBUF'), BYTES, TRANSFERS
+        assert 0x20020000 <= symbols['_bss_start'] <= start <= symbols['_bss_end'] - byte_size < 0x20080000
+    else:
+        start, byte_size, count = buffer_layout(dtcm_layout)
+    end = start + byte_size
+    expected = [0,0,INITIAL_COUNT,0,0,count,0,0]
+    program_rx = next((address for label,address in symbols.items()
+                       if '_$$_APCF767PROGRAMUART2RX$' in label),None)
+    assert buffer_override is None or program_rx is not None
 
     cpu = Uc(UC_ARCH_ARM,UC_MODE_THUMB | UC_MODE_MCLASS)
     cpu.ctl_set_cpu_model(UC_CPU_ARM_CORTEX_M7)
@@ -87,7 +111,8 @@ def execute(out, name, overrides, *, corrupt_destination=False, dtcm_layout=None
     cpu.mem_write(FLASH,image)
     cpu.mem_write(start-1,b'\xa5'*(byte_size+2))
     cpu.mem_write(record_start-1,b'\x5a'*(record_end-record_start+2))
-    for address,value in (PREPARED | overrides).items():
+    prepared = PREPARED | ({CLOCK:1 << 21} if linked else {})
+    for address,value in (prepared | overrides).items():
         cpu.mem_write(address,struct.pack('<I',value))
     sp,reset = struct.unpack_from('<II',image)
     cpu.reg_write(UC_ARM_REG_SP,sp)
@@ -95,6 +120,8 @@ def execute(out, name, overrides, *, corrupt_destination=False, dtcm_layout=None
     halted,completed,clears,record_clears,writes = [],[],[],[],[]
 
     def code(uc,address,_size,_user):
+        if buffer_override is not None and address==program_rx:
+            uc.reg_write(UC_ARM_REG_R0,buffer_override)
         if address==symbols['_haltproc']:
             halted.append(True)
             uc.emu_stop()
@@ -103,7 +130,7 @@ def execute(out, name, overrides, *, corrupt_destination=False, dtcm_layout=None
         if address==result+len(expected)*4 and value==MARKER:
             completed.append(True)
             uc.emu_stop()
-        if start-1<=address<=end:
+        if start<=address<end:
             clears.append((address,width,value))
         if record_start-1<=address<=record_end:
             record_clears.append((address,width,value))
@@ -117,9 +144,11 @@ def execute(out, name, overrides, *, corrupt_destination=False, dtcm_layout=None
     cpu.emu_start(reset,0,count=20000)
     assert clears==[(a,1,0) for a in range(start,end)],clears
     assert record_clears==[(a,4,0) for a in range(record_start,record_end,4)],record_clears
-    assert cpu.mem_read(start-1,byte_size+2)==b'\xa5'+bytes(byte_size)+b'\xa5'
+    assert cpu.mem_read(start,byte_size)==bytes(byte_size)
+    if not linked:
+        assert cpu.mem_read(start-1,byte_size+2)==b'\xa5'+bytes(byte_size)+b'\xa5'
     assert cpu.mem_read(record_start-1,record_end-record_start+2)==b'\x5a'+bytes(record_end-record_start)+b'\x5a'
-    if overrides or corrupt_destination:
+    if overrides or corrupt_destination or buffer_override is not None:
         assert halted and not completed,(overrides,writes)
         mmio = [write for write in writes if write[0] in (CR5,M0AR5,NDTR5)]
         assert mmio==([(M0AR5,4,start),(NDTR5,4,count)] if corrupt_destination else []),mmio
@@ -128,7 +157,10 @@ def execute(out, name, overrides, *, corrupt_destination=False, dtcm_layout=None
     assert writes[-5:]==[(M0AR5,4,start),(NDTR5,4,count),(first,1,0),(last,1,0),(CR5,4,0x08030511)],writes
     values = list(struct.unpack('<'+'I'*len(expected),cpu.mem_read(result,4*len(expected))))
     assert values==expected,values
-    return {'values':values,'zeroWrites':len(clears),'recordZeroWrites':len(record_clears),'orderedWrites':writes[-5:]}
+    result = {'values':values,'zeroWrites':len(clears),'recordZeroWrites':len(record_clears),'orderedWrites':writes[-5:]}
+    if linked:
+        result['bufferAddress'] = start
+    return result
 
 
 def native_shuttle():
@@ -217,11 +249,12 @@ def main():
     profile = parser.add_mutually_exclusive_group()
     profile.add_argument('--shuttle',action='store_const',const='goz-shuttle',dest='layout')
     profile.add_argument('--g2t',action='store_const',const='goz-g2t',dest='layout')
+    profile.add_argument('--aero',action='store_const',const=LINKED_LAYOUT,dest='layout')
     parser.add_argument('--archive-only',action='store_true')
     args=parser.parse_args()
     dtcm_layout = args.layout
     work = WORK.with_name(WORK.name+'-'+dtcm_layout.removeprefix('goz-')) if dtcm_layout else WORK
-    start, byte_size, count = buffer_layout(dtcm_layout)
+    linked = dtcm_layout == LINKED_LAYOUT
     record_start, record_end = record_window(dtcm_layout)
     report = {'target':TARGET,'hardwareTested':False,'profiles':{}}
     archive = {'goz-shuttle':native_shuttle,'goz-g2t':native_g2t}.get(dtcm_layout)
@@ -231,28 +264,37 @@ def main():
     if args.archive_only:
         assert archive is not None, '--archive-only requires --g2t or --shuttle'
         return
-    entry,unit = fixtures(work,dtcm_layout)
-    verifier = {'goz-shuttle':goz_shuttle_dtcm,'goz-g2t':goz_g2t_dtcm}.get(dtcm_layout)
+    entry,units,owner = fixtures(work,dtcm_layout)
+    verifier = {'goz-shuttle':goz_shuttle_dtcm,'goz-g2t':goz_g2t_dtcm,LINKED_LAYOUT:aero15t_dtcm}.get(dtcm_layout)
     for profile in ('debug','release'):
         out = work / profile
         if verifier:
-            with patch.object(verifier,'verify_project',return_value=str(entry)):
-                built = apc.build(entry,[unit],out,profile,target=TARGET,libraries=(LIBRARY,),dtcm_layout=dtcm_layout)
+            with patch.object(verifier,'verify_project',return_value=str(owner)):
+                built = apc.build(entry,units,out,profile,target=TARGET,libraries=(LIBRARY,),dtcm_layout=dtcm_layout)
         else:
-            built = apc.build(entry,[unit],out,profile,target=TARGET,libraries=(LIBRARY,))
-        assert built['fixedUART2RxDMABuffer']=={'address':start,'bytes':byte_size,'transferBytes':count}
+            built = apc.build(entry,units,out,profile,target=TARGET,libraries=(LIBRARY,))
+        if linked:
+            assert 'fixedUART2RxDMABuffer' not in built
+        else:
+            start, byte_size, count = buffer_layout(dtcm_layout)
+            assert built['fixedUART2RxDMABuffer']=={'address':start,'bytes':byte_size,'transferBytes':count}
         assert built['fixedDTCMRecord']=={'address':record_start,'bytes':record_end-record_start}
         positive = execute(out,entry.stem,{},dtcm_layout=dtcm_layout)
         rejected = {label:execute(out,entry.stem,overrides,dtcm_layout=dtcm_layout)
                     for label,overrides in REJECTIONS.items()}
         rejected['destination-readback'] = execute(out,entry.stem,{},corrupt_destination=True,dtcm_layout=dtcm_layout)
+        if linked:
+            rejected['cache-enabled'] = execute(out,entry.stem,{CACHE_CONTROL:1 << 16},dtcm_layout=dtcm_layout)
+            for label,address in {'below-sram':0x2001FFFF,'past-sram':0x20080000-BYTES+1}.items():
+                rejected[label] = execute(out,entry.stem,{},buffer_override=address,dtcm_layout=dtcm_layout)
         report['profiles'][profile] = {**positive,'binSha256':built['sha256'],'rejected':rejected}
-    if dtcm_layout=='goz-g2t':
+    if dtcm_layout=='goz-g2t' or linked:
         report_path = work/'trace.json'
     else:
         name = 'f767-shuttle-uart2-rx-dma-probe.json' if dtcm_layout else 'f767-uart2-rx-dma-probe.json'
         report_path = apc.ROOT/'reports'/name
     report_path.write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
+    print(f'PASS: {dtcm_layout or "default"} USART2 RX DMA in Debug and Release')
 
 
 if __name__=='__main__':

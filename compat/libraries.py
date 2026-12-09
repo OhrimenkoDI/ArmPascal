@@ -147,7 +147,7 @@ def resolve_libraries(ids=(),target=None):
             if target!=TARGET:
                 raise ValueError(f'LIB001: {name} requires {TARGET}')
             result.append(RuntimeLibrary(name,'MikroUART2RxDMAF767',ROOT/'libraries/stm32/MikroUART2RxDMAF767.pas',frozenset(OWNED),
-                'USART2 DMA1 Stream 5 circular RX only; reserved non-cacheable DTCM and checked hardware state before M0AR/NDTR and EN'))
+                'USART2 DMA1 Stream 5 circular RX; checked memory placement and hardware state before M0AR/NDTR and EN'))
             continue
         if name in ('systick-f401','systick-f767'):
             from .systick import OWNED

@@ -76,6 +76,20 @@ class F767UART2RxDMATests(unittest.TestCase):
         with self.assertRaisesRegex(CompatibilityError,'MP044.*128 byte transfers'):
             translate(wrong_count,target=TARGET,libraries=(LIBRARY,),uart2_rx_dtcm_layout='goz-g2t')
 
+    def test_linked_storage_has_no_absolute_address(self):
+        source = UNIT.replace('UART2', 'USART2')
+        code, metadata = translate(source, target=TARGET, libraries=(LIBRARY,), uart2_rx_dtcm_layout='aero15t')
+        self.assertFalse(metadata['fixedUART2RxDMABuffer'])
+        self.assertIn('USART2ResiveBuf:array[0..129] of System.Byte;', code)
+        self.assertIn('APCF767ProgramUART2Rx(@USART2ResiveBuf[0], System.SizeOf(USART2ResiveBuf), 128)', code)
+        for changed in (
+            source.replace('@USART2ResiveBuf[0]', '@USART2ResiveBuf[1]'),
+            source.replace('USART2EndBuf:=0;', 'USART2EndBuf:=1;'),
+            source.replace(' of Char;', ' of Char; absolute $20020000;'),
+        ):
+            with self.subTest(changed=changed), self.assertRaisesRegex(CompatibilityError, 'MP044'):
+                translate(changed, target=TARGET, libraries=(LIBRARY,), uart2_rx_dtcm_layout='aero15t')
+
     def test_requires_explicit_f767_library(self):
         with self.assertRaisesRegex(CompatibilityError,'MP016'):
             translate(UNIT,target=TARGET)
