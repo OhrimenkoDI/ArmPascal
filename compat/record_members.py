@@ -184,11 +184,11 @@ def fixed_array_index(owner, record, field, scalar_kind, index):
     return lower<=index<=upper
 
 
-def public_fixed_field(owner, name, members, scalar_kind, project, *, array_index=None):
-    """Resolve a named scalar through plain local records in a public DTCM root."""
+def public_record_field(owner, name, members, scalar_kind, project, *, fixed_dtcm, array_index=None):
+    """Resolve a named scalar through plain local records in a public root."""
     from .const_pointers import enum_declarations
 
-    binding = public_plain_record(owner, name, scalar_kind, project, fixed_dtcm=True)
+    binding = public_plain_record(owner, name, scalar_kind, project, fixed_dtcm=fixed_dtcm)
     if binding is None:
         return None
     root, record = binding

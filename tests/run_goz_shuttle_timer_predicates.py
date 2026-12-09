@@ -81,9 +81,9 @@ def fixtures():
     return paths
 
 
-def native(blocks=NATIVE_CODE):
-    assert sha(LISTING)==LISTING_SHA
-    text=LISTING.read_text(encoding='cp1251')
+def native(blocks=NATIVE_CODE, *, listing=LISTING, checksum=LISTING_SHA):
+    assert sha(listing)==checksum
+    text=listing.read_text(encoding='cp1251')
     decoded=re.findall(r'^0x([0-9A-Fa-f]+)\s+0x([0-9A-Fa-f]+)[ \t]+(\S[^\r\n]*)', text,re.M)
     rows={int(address,16):(opcode,operand) for address,opcode,operand in decoded}
     data=bytearray(0x20000)

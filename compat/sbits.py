@@ -301,8 +301,8 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
                         break
         return imported_predicates[cache_key]
 
-    def fixed_predicate_field(first,last,kind,*,array_index=None):
-        from .record_members import public_fixed_field
+    def predicate_record_field(first,last,kind,*,fixed_dtcm=True,array_index=None):
+        from .record_members import public_record_field
 
         name=keys[first]
         visible=[owner for owner,start,names in imports.values() if start<=first and name in names]
@@ -316,7 +316,7 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
                        for other,start,names in imports.values() if start<=first)):
             return None
         members=tuple(tokens[index].text for index in range(first+2,last,2))
-        return public_fixed_field(owner,name,members,kind,project,array_index=array_index)
+        return public_record_field(owner,name,members,kind,project,fixed_dtcm=fixed_dtcm,array_index=array_index)
 
     def boolean_cast_literal(first,last):
         if (first+4>last or keys[first:first+2]!=['boolean','('] or keys[first+3]!=')'
@@ -384,17 +384,22 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
                         if keys[end:end+1]==['[']:
                             array_index=keys[end+1] if end+2<last and keys[end+2]==']' else ''
                             if array_index.isascii() and array_index.isdecimal():
-                                member=fixed_predicate_field(i,end,'longint',array_index=int(array_index))
+                                member=predicate_record_field(i,end,'longint',array_index=int(array_index))
                                 if member is not None:
                                     cursor=end+3
                                     return Expr(member,'i32')
                         else:
                             for declared_kind,expression_kind in (('word','u16'),('dword','u32'),('real','single')):
-                                member=fixed_predicate_field(i,end,declared_kind)
+                                member=predicate_record_field(i,end,declared_kind)
                                 if member is not None:
                                     cursor=end
                                     return Expr(member,expression_kind)
-                    fail(i,'sbit predicate needs a verified DTCM scalar field or in-range LongInt array element')
+                            if end==i+3:
+                                member=predicate_record_field(i,end,'byte',fixed_dtcm=False)
+                                if member is not None:
+                                    cursor=end
+                                    return Expr(member,'u8')
+                    fail(i,'sbit predicate needs a verified scalar record field or in-range DTCM LongInt array element')
                 imported_value=predicate_scalar(i) if checked_predicate else None
                 return imported_value or Expr(tokens[i].text,scalar(i),origin=key)
             fail(i,'Unsupported sbit expression operand')
@@ -556,7 +561,7 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
         if (dot!='.' or operation not in ('=','>') or limit!='0'
                 or tokens[first].kind!='id' or tokens[first+2].kind!='id'):
             return None
-        value=fixed_predicate_field(first,first+3,'word')
+        value=predicate_record_field(first,first+3,'word')
         if value is None:
             return None
         return Expr(f'System.Ord({value} {operation} 0)','bit',True)
@@ -593,11 +598,14 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
             else:lhs=validate_lhs(i)
             if last<len(keys) and keys[last] in ('to','downto'):fail(i,'sbit cannot be used in a FOR control assignment')
             connection=bindings.get(keys[name]) if write and ram_lhs is None else None
-            checked = (checked_scope and connection is not None and connection.ram_width==32
-                       and not scoped_reference(range(name,last))
+            direct_ram = (target=='STM32F767ZI' and connection is not None and connection.ram_width==32
+                          and not scoped_reference(range(name,last)))
+            checked = (checked_scope and direct_ram
                        and all(bindings[keys[j]].ram_width==32 for j in range(first,last)
                                if keys[j] in bindings))
             literal=boolean_bit_literal(first,last) if write else None
+            if direct_ram and last==first+4:
+                literal=literal or boolean_cast_literal(first,last)
             value=(literal or gpio_comparison(first,last,connection)
                    or fixed_ram_word_comparison(first,last,connection)
                    or fixed_record_word_comparison(first,last,connection)
