@@ -1,8 +1,8 @@
-"""Pin two GOZ-Window call sites to the measured legacy operand types."""
+"""Pin archived uLibProc call sites to the measured legacy operand types."""
 
 import hashlib
 
-from .goz_window_strtofloat import G2T_SOURCE_SHA, SHUTTLE_SOURCE_SHA, SOURCE_SHA, TARGET, UNIT
+from .goz_window_strtofloat import AERO_SOURCE_SHA, G2T_SOURCE_SHA, SHUTTLE_SOURCE_SHA, SOURCE_SHA, TARGET, UNIT
 
 
 ANGLE_FIX = 'goz-window-atan2'
@@ -11,13 +11,16 @@ SHUTTLE_ANGLE_FIX = 'goz-shuttle-atan2'
 SHUTTLE_POSITION_FIX = 'goz-shuttle-position-char'
 G2T_ANGLE_FIX = 'goz-g2t-atan2'
 G2T_POSITION_FIX = 'goz-g2t-position-char'
-ANGLE_FIXES = (ANGLE_FIX, SHUTTLE_ANGLE_FIX, G2T_ANGLE_FIX)
-POSITION_FIXES = (POSITION_FIX, SHUTTLE_POSITION_FIX, G2T_POSITION_FIX)
+AERO_ANGLE_FIX = 'aero15t-atan2'
+AERO_POSITION_FIX = 'aero15t-position-char'
+ANGLE_FIXES = (ANGLE_FIX, SHUTTLE_ANGLE_FIX, G2T_ANGLE_FIX, AERO_ANGLE_FIX)
+POSITION_FIXES = (POSITION_FIX, SHUTTLE_POSITION_FIX, G2T_POSITION_FIX, AERO_POSITION_FIX)
 FIXES = ANGLE_FIXES + POSITION_FIXES
 SOURCE_PROFILES = {
     ANGLE_FIX: SOURCE_SHA, POSITION_FIX: SOURCE_SHA,
     SHUTTLE_ANGLE_FIX: SHUTTLE_SOURCE_SHA, SHUTTLE_POSITION_FIX: SHUTTLE_SOURCE_SHA,
     G2T_ANGLE_FIX: G2T_SOURCE_SHA, G2T_POSITION_FIX: G2T_SOURCE_SHA,
+    AERO_ANGLE_FIX: AERO_SOURCE_SHA, AERO_POSITION_FIX: AERO_SOURCE_SHA,
 }
 ANGLE_HEADER = 'function arctan2 ( var dy , dx : real ) : real ;'.split()
 ANGLE_BODY = 'begin result := atan2 ( dx , dy ) ; end ;'.split()
