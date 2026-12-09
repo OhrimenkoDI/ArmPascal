@@ -3,6 +3,7 @@ import re, struct, subprocess, time
 from pathlib import Path
 from f401_ram_runner import ROOT, SERIAL, sha
 
+SWD_KHZ = 100
 CUBE=Path(r'C:\Program Files\STMicroelectronics\STM32Cube\STM32CubeProgrammer\bin\STM32_Programmer_CLI.exe')
 
 
@@ -30,7 +31,7 @@ def validate(image,symbols,address,count):
 
 def call(folder,label,*args):
     folder=Path(folder);folder.mkdir(parents=True,exist_ok=True)
-    argv=[str(CUBE),'-c','port=SWD','sn='+SERIAL,'mode=HOTPLUG','freq=100',*map(str,args)]
+    argv=[str(CUBE),'-c','port=SWD','sn='+SERIAL,'mode=HOTPLUG',f'freq={SWD_KHZ}',*map(str,args)]
     proc=subprocess.run(argv,capture_output=True,timeout=60)
     text=(proc.stdout+proc.stderr).decode('utf-8',errors='replace')
     (folder/(label+'.log')).write_text(text,encoding='utf-8')

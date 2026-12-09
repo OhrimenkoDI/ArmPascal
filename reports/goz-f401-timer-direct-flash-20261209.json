@@ -1,0 +1,95 @@
+{
+  "status": "passed",
+  "probe": "37FF71064E57343649991E43",
+  "port": "COM8",
+  "baud": 250000,
+  "flashBytes": 18493,
+  "mparmFlashBytes": 19616,
+  "ramStatic": 6328,
+  "sha256": "6b785b4013dc62f7ca8f496dbc4163f30cb84d7ea6aabbae2a294efa1b5f3957",
+  "beforeSha256": "b86cb1e34a6814d1ce9ec105d2a618cc8a37f9148d087bf9eecaa75671c712ff",
+  "motorCommandsSent": false,
+  "samples": [
+    {
+      "cfsr": 0,
+      "hfsr": 0,
+      "vtor": 134217728,
+      "rccCfgr": 4106,
+      "usart1Brr": 336,
+      "tim3Ccr": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "axesXYZVibration": [
+        37,
+        1,
+        248,
+        98
+      ]
+    },
+    {
+      "cfsr": 0,
+      "hfsr": 0,
+      "vtor": 134217728,
+      "rccCfgr": 4106,
+      "usart1Brr": 336,
+      "tim3Ccr": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "axesXYZVibration": [
+        36,
+        -1,
+        253,
+        4
+      ]
+    },
+    {
+      "cfsr": 0,
+      "hfsr": 0,
+      "vtor": 134217728,
+      "rccCfgr": 4106,
+      "usart1Brr": 336,
+      "tim3Ccr": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "axesXYZVibration": [
+        37,
+        2,
+        251,
+        3
+      ]
+    }
+  ],
+  "baselineReply": "24 52 3e 0c 00 00 00 00 00 00 00 00 00 00 00 00 00 0c",
+  "releaseReplies": [
+    "24 52 3e 0c 00 00 00 00 00 00 00 00 00 00 00 00 00 0c",
+    "24 52 3e 0c 00 00 00 00 00 00 00 00 00 00 00 00 00 0c",
+    "24 52 3e 0c 00 00 00 00 00 00 00 00 00 00 00 00 00 0c"
+  ],
+  "readback": [
+    {
+      "file": "program-release-verify-1.bin",
+      "sha256": "6b785b4013dc62f7ca8f496dbc4163f30cb84d7ea6aabbae2a294efa1b5f3957",
+      "bytes": 18493,
+      "matchesExpected": true
+    },
+    {
+      "file": "program-release-verify-2.bin",
+      "sha256": "6b785b4013dc62f7ca8f496dbc4163f30cb84d7ea6aabbae2a294efa1b5f3957",
+      "bytes": 18493,
+      "matchesExpected": true
+    }
+  ],
+  "logs": "build/bench-two-boards/20261209T064944Z/f401-release-18493-final",
+  "cubeInitialEraseFailed": true,
+  "initialImageRecovered": true,
+  "programmer": "OpenOCD; byte-for-byte Flash reads via STM32CubeProgrammer"
+}
