@@ -87,6 +87,19 @@ asm
   movge r0, #0
 end;
 '''
+            greater_signature = 'function APCReal32Greater(Address, LimitBits: LongWord): LongWord;\n'
+            range_signature += greater_signature
+            range_implementation += greater_signature+'''assembler; nostackframe;
+asm
+  vldr s1, [r0]
+  vmov s0, r1
+  vcmpe.f32 s1, s0
+  vmrs APSR_nzcv, FPSCR
+  ite gt
+  movgt r0, #1
+  movle r0, #0
+end;
+'''
     text=f'''unit APCRAMBits;
 {{$mode objfpc}}{{$H-}}{{$R-}}{{$Q-}}
 interface

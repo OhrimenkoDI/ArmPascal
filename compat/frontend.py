@@ -165,7 +165,7 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     from .goz_shuttle_display import (STRING_ARRAYS as SHUTTLE_DISPLAY_STRINGS, lower_literals as lower_display_literals,
                                      readonly_text_edits)
     for t in sig:
-        if t.kind == 'id' and t.text.lower() in ('mikrobytetohex','mikrolonginttohex','mikrofloattostr','mikrobyteslot','apcgpio','apcreadgpiobit','apcwritegpiobit','apcrambits','apcreadrambit','apcwriterambit','apcreal32outside','apcreal32absdifferenceabove','apcint32outside','apctwomaskedwordszero','apcserialbits','apcreadserialbit','apcwriteserialbit','armserialbitsf401'):
+        if t.kind == 'id' and t.text.lower() in ('mikrobytetohex','mikrolonginttohex','mikrofloattostr','mikrobyteslot','apcgpio','apcreadgpiobit','apcwritegpiobit','apcrambits','apcreadrambit','apcwriterambit','apcreal32outside','apcreal32absdifferenceabove','apcreal32greater','apcint32outside','apctwomaskedwordszero','apcserialbits','apcreadserialbit','apcwriteserialbit','armserialbitsf401'):
             raise CompatibilityError(path, t, 'MP013', 'Identifier is reserved for generated compatibility support')
         if t.kind == 'id' and t.text.lower().startswith(('__apcstring','__apcconcat','__apcarray')):
             raise CompatibilityError(path, t, 'MP015', 'Identifier prefix is reserved for generated string support')

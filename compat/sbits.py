@@ -999,6 +999,27 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
         return Expr(f'APCReal32AbsDifferenceAbove(System.LongWord(@{actual}), '
                     f'System.LongWord(@{expected}), $40A00000)','bit',True)
 
+    def aero_real_threshold_condition(first,last):
+        if not fixed_bit_record or last-first != 9:
+            return None
+        alias, name = keys[first+1], keys[first+5]
+        if keys[first:last] != ['(',alias,')','and','(',name,'>','0.01',')']:
+            return None
+        binding = bindings.get(alias)
+        if binding is None or binding.ram_width != 32 or scoped_reference(range(first,last)):
+            return None
+        owner = predicate_record_owner(first+5,'real')
+        owner_path, _, fpu = fixed_bit_record
+        if owner is None or owner.path != owner_path:
+            return None
+        speed = imported_scalar(owner,name,project,'real')
+        if speed is None:
+            return None
+        if fpu != 'VFPV3_D16':
+            fail(first,'The verified Real threshold condition requires hardware Real32 comparisons')
+        comparison = f'APCReal32Greater(System.LongWord(@{speed}), $3C23D70A)'
+        return Expr(f'(({comparison} and {binding.read_expression()}) <> 0)','bool',True,canonical=True)
+
     def boolean_bit_literal(first,last):
         name=keys[first]
         if last!=first+1 or name not in ('true','false'):
@@ -1117,14 +1138,17 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
             if (first,last)==stop_bounds:continue
             conditional = key=='if' and keys[last:last+1]==['then']
             named = fixed_named_dword_operand(first,last) if conditional else None
-            if named is None and not has_bits(first,last):continue
+            threshold = aero_real_threshold_condition(first,last) if conditional else None
+            if named is None and threshold is None and not has_bits(first,last):continue
             checked = (conditional and (checked_scope or named is not None or any(j in nested_reads for j in range(first,last)))
                        and not scoped_reference(range(first,last)))
             negated = last == first+2 and keys[first] == 'not'
             bare = last == first+1 or negated
             binding = (bindings.get(keys[last-1])
                        if key == 'if' and bare and keys[last:last+1] == ['then'] else None)
-            if named is not None:
+            if threshold is not None:
+                value = threshold
+            elif named is not None:
                 value = named
                 named_condition_lowered = True
             elif binding is not None and binding.ram_width:
