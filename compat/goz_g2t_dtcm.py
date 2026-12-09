@@ -3,12 +3,12 @@
 import hashlib
 
 from .aero15t_dtcm import dctm_declarations, type_graph
+from .startup_fpscr import LEGACY_FPSCR_SET_BITS, startup_fpscr_bits
 
 
 PROFILE = 'goz-g2t'
 TARGET = 'STM32F767ZI'
 RECORD_START, RECORD_END = 0x2000F000, 0x2000F4B8
-LEGACY_FPSCR_SET_BITS = 0x00C00000
 GRAPH_SHA256 = '3b6f33ea8f635ce36f7200e1df21699d70787066ed0b2fd81ed06ad247cf61c0'
 PERF = {name:(i*4,'dword') for i,name in enumerate(
     ('mainstatus','inpphys','inpprog','inpmask','inpuser','outphys','outprog','outmask','outuser'))}
@@ -22,8 +22,7 @@ def fail(reason):
 
 
 def validate_legacy_fpscr(target, fpu, layout):
-    if target!=TARGET or fpu=='SOFT' or layout!=PROFILE:
-        raise ValueError(f'FP001: --goz-g2t-legacy-fpscr requires {TARGET} hardware FPU and --dtcm-layout {PROFILE}')
+    startup_fpscr_bits(target,fpu,layout,goz_g2t_legacy_fpscr=True)
 
 
 def checked_overlays(module, overlays):

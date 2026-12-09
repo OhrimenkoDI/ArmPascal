@@ -29,7 +29,10 @@ def optimization_flags(target, profile, optimize_size=False):
 
 
 def board_sources(target, *, fixed_dtcm_record=False, fixed_uart2_rx=False, fixed_uart5_rx=False, dtcm_layout=None,
-                  goz_g2t_legacy_fpscr=False):
+                  goz_g2t_legacy_fpscr=False, legacy_fpscr=False):
+    from .startup_fpscr import startup_fpscr_bits
+    fpscr_bits = startup_fpscr_bits(target.name,target.fpu,dtcm_layout,legacy_fpscr=legacy_fpscr,
+                                   goz_g2t_legacy_fpscr=goz_g2t_legacy_fpscr)
     if dtcm_layout is not None and not fixed_dtcm_record:
         raise ValueError('DTCM001: A fixed DTCM layout requires a verified record')
     dtcm_startup = ''
@@ -91,12 +94,10 @@ def board_sources(target, *, fixed_dtcm_record=False, fixed_uart2_rx=False, fixe
   dsb
   isb
 '''
-    if goz_g2t_legacy_fpscr:
-        from .goz_g2t_dtcm import LEGACY_FPSCR_SET_BITS, validate_legacy_fpscr
-        validate_legacy_fpscr(target.name,target.fpu,dtcm_layout)
+    if fpscr_bits:
         fpu_start += f'''.fpu vfpv3-d16
   vmrs r1, fpscr
-  orr r1, r1, #{LEGACY_FPSCR_SET_BITS:#010x}
+  orr r1, r1, #{fpscr_bits:#010x}
   vmsr fpscr, r1
 '''
     irq_table = f'  .rept {target.irqs}\n  .word Default_Handler\n  .endr\n'
@@ -233,9 +234,11 @@ def build(cfg, profile, backend):
     fixed_uart5_rx = cfg.get('fixedUART5RxDMABuffer',False)
     dtcm_layout = cfg.get('dtcmLayout')
     goz_g2t_legacy_fpscr = cfg.get('gozG2TLegacyFPSCR',False)
+    legacy_fpscr = cfg.get('legacyFPSCR',False)
     assembly, unit = board_sources(target, fixed_dtcm_record=fixed_dtcm_record,
                                    fixed_uart2_rx=fixed_uart2_rx, fixed_uart5_rx=fixed_uart5_rx,
-                                   dtcm_layout=dtcm_layout, goz_g2t_legacy_fpscr=goz_g2t_legacy_fpscr)
+                                   dtcm_layout=dtcm_layout, goz_g2t_legacy_fpscr=goz_g2t_legacy_fpscr,
+                                   legacy_fpscr=legacy_fpscr)
     bindings=cfg.get('interruptBindings',[])
     org_flags=[]
     if bindings:
@@ -298,9 +301,11 @@ def build(cfg, profile, backend):
             result['fixedDTCMStorage'] = {'address':first_store,'bytes':end_store-first_store}
         if dtcm_layout is not None:
             result['dtcmLayout'] = dtcm_layout
-    if goz_g2t_legacy_fpscr:
-        from .goz_g2t_dtcm import LEGACY_FPSCR_SET_BITS
-        result['startupFPSCRSetBits'] = LEGACY_FPSCR_SET_BITS
+    from .startup_fpscr import startup_fpscr_bits
+    fpscr_bits = startup_fpscr_bits(target.name,target.fpu,dtcm_layout,legacy_fpscr=legacy_fpscr,
+                                   goz_g2t_legacy_fpscr=goz_g2t_legacy_fpscr)
+    if fpscr_bits:
+        result['startupFPSCRSetBits'] = fpscr_bits
     if fixed_uart2_rx:
         from .uart2_rx_dma_f767 import buffer_layout
         address, byte_size, transfers = buffer_layout(dtcm_layout)
