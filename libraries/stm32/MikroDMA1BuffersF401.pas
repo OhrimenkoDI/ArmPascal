@@ -24,7 +24,7 @@ const
 function APCValidDMA1WordRange(Address, ByteSize: LongWord): Boolean;
 begin
   Result := (Address and 1 = 0) and (Address >= SramStart) and (Address < SramEnd) and
-            (ByteSize <= SramEnd-Address);
+            (ByteSize <= LongWord(SramEnd-Address));
 end;
 
 procedure APCProgramDMA1Words(Stream: LongWord; Buffer: Pointer; ByteSize, Capacity, Count: LongWord);

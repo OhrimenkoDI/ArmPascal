@@ -1,0 +1,334 @@
+{
+  "status": "passed",
+  "hardwareAccessed": false,
+  "profiles": [
+    {
+      "profile": "release",
+      "before": {
+        "binSha256": "2922b50f54eecd171cd01f5b0a6414027eaab4764c837a849b848e0e0a45e3eb",
+        "disasmSha256": "beb31db0efb17c9484320315fde676322c3ebe286ff6bd8f7b0b7bf68342ecbb",
+        "flashBytes": 18913,
+        "staticRamBytes": 6328,
+        "initInstructions": 5390,
+        "rangeInstructionBytes": 56
+      },
+      "after": {
+        "binSha256": "463a93648b0b2910e961d3719c995a3ef0d3a3c5fe26bcd9d427997a3e7948bf",
+        "disasmSha256": "a64b4b32e1baded112b6d951db5a3b846668d47a0b7874db20371bdb90038e29",
+        "flashBytes": 18893,
+        "staticRamBytes": 6328,
+        "initInstructions": 5326,
+        "rangeInstructionBytes": 36
+      },
+      "traceSha256": "589b2d3a81e156365428478da991945d52c1f5fff80a1905ae0c1b462549d950",
+      "matchedTransitions": 196
+    },
+    {
+      "profile": "debug",
+      "before": {
+        "binSha256": "7d3fda0fde0860de2daf156ed478cf3a53961210d76a5acf5a7adc13abbdd717",
+        "disasmSha256": "e56a07945c99b8f1f91908429b342a203491c8e2d8fd368a76f6b11db4bd5952",
+        "flashBytes": 27625,
+        "staticRamBytes": 6328,
+        "initInstructions": 9586,
+        "rangeInstructionBytes": 132
+      },
+      "after": {
+        "binSha256": "c92bdffaa8036499744f1ca8d7ffeaaf9785053833c33758a122fd3c8e3ffadc",
+        "disasmSha256": "2cc4b33a33882115f00bab67bbf7f0e4126282950de198e324a6160464b5702a",
+        "flashBytes": 27601,
+        "staticRamBytes": 6328,
+        "initInstructions": 9522,
+        "rangeInstructionBytes": 108
+      },
+      "traceSha256": "589b2d3a81e156365428478da991945d52c1f5fff80a1905ae0c1b462549d950",
+      "matchedTransitions": 196
+    }
+  ],
+  "runtimeSha256": "d195050135275ed10ca8424601e9183e2e18e7f23927980fffb7e8bf43298d01",
+  "sourceHashes": {
+    "F401.mppar": "e060ad3f6e12c8f0998fd9503bcf96cef8fb435ce4a5a402ffdea9b8a2304dca",
+    "F401.cfg": "338062030978509f07316a9680cc786907dc39abe53f13f12a9c88c364c07e85",
+    "F401.mpas": "992f5f29c8eba802b4eb1a320b168d8b980401cb63c76b92559e83b8e6a06f58",
+    "Dev1585.mpas": "2054b5bf4c05695bb17280bca721226f16cbc47ce39bdfb3df2864cad4e4e1e6",
+    "uTimer401.mpas": "306572d1057860456103da381e9f5bb2f24888306c863d6e16518fde865d9433",
+    "uHX711.mpas": "12effd88b3f664492613873558e20b8fe7139a1e395dfb58aa84aad9c8cadc1c",
+    "uADXL345401.mpas": "7166edf2d829c73deb238bb94ae5fc0f1295b9d2901b2e0af2df7b3160b3fe85",
+    "uADXL345Soft.mpas": "ed2d6f475e0e6924c232f9aa69d3befca19818722ffc5dbbf83dfb471b3e5291",
+    "uTim3DMA401.mpas": "7ee60261665499ec895f0d067c43bdc1065f4edfd48b767d12770062e9d51380",
+    "uTim1Ext.mpas": "d85f4c1fbd11ee360c68416ca8510355b79e76c2006c7bfe4017d28579e42f93",
+    "uTiming.mpas": "36c49ad9f5ef4394c0c96d9346b078353d27e8e9f9c6c8da1078ab6e8d038e40",
+    "uUSART1DMA2p401.mpas": "b80e36fe675da1af550b0703bee967df3634028a0448fd1305d43a09bf34bf89"
+  },
+  "probes": {
+    "images": [
+      {
+        "target": "STM32F401CC",
+        "profile": "debug",
+        "imageSha256": "a8c900b48caba93eb2d2a34fd1cabc2a9ed5c4b3c734eaa7f3940b8f5129fbbb",
+        "disasmSha256": "a226132b5fad79e851f97de3f642d8b44a16a8ea0ad0860396229a54227b4244",
+        "staticRamBytes": 768,
+        "flashBytes": 1689,
+        "wordRangeCases": 208,
+        "checks": [
+          "disabled",
+          "active-stream-4",
+          "active-stream-5",
+          "active-stream-7",
+          "active-stream-2"
+        ]
+      },
+      {
+        "target": "STM32F401CC",
+        "profile": "release",
+        "imageSha256": "0671c24f2055971af547905aa3b69f25a65c31fc07fdc28064804149c69cbaf2",
+        "disasmSha256": "2bc00f699f412570a6555b89f8efea31b00682a0fcab416fceb631d8f0c87df5",
+        "staticRamBytes": 768,
+        "flashBytes": 1401,
+        "wordRangeCases": 208,
+        "checks": [
+          "disabled",
+          "active-stream-4",
+          "active-stream-5",
+          "active-stream-7",
+          "active-stream-2"
+        ]
+      },
+      {
+        "target": "STM32F401RC",
+        "profile": "debug",
+        "imageSha256": "a8c900b48caba93eb2d2a34fd1cabc2a9ed5c4b3c734eaa7f3940b8f5129fbbb",
+        "disasmSha256": "a226132b5fad79e851f97de3f642d8b44a16a8ea0ad0860396229a54227b4244",
+        "staticRamBytes": 768,
+        "flashBytes": 1689,
+        "wordRangeCases": 208,
+        "checks": [
+          "disabled",
+          "active-stream-4",
+          "active-stream-5",
+          "active-stream-7",
+          "active-stream-2"
+        ]
+      },
+      {
+        "target": "STM32F401RC",
+        "profile": "release",
+        "imageSha256": "0671c24f2055971af547905aa3b69f25a65c31fc07fdc28064804149c69cbaf2",
+        "disasmSha256": "2bc00f699f412570a6555b89f8efea31b00682a0fcab416fceb631d8f0c87df5",
+        "staticRamBytes": 768,
+        "flashBytes": 1401,
+        "wordRangeCases": 208,
+        "checks": [
+          "disabled",
+          "active-stream-4",
+          "active-stream-5",
+          "active-stream-7",
+          "active-stream-2"
+        ]
+      },
+      {
+        "target": "STM32F401RE",
+        "profile": "debug",
+        "imageSha256": "bd0e6b64108437809a41bd6e9ab312ff65832fe764c9331f2a58025096dcd7da",
+        "disasmSha256": "cf7f599c76d095d8bcd21294cbb0f0c9435a8e7e2ee0a1af252fbd7fae3973cf",
+        "staticRamBytes": 768,
+        "flashBytes": 1689,
+        "wordRangeCases": 208,
+        "checks": [
+          "disabled",
+          "active-stream-4",
+          "active-stream-5",
+          "active-stream-7",
+          "active-stream-2"
+        ]
+      },
+      {
+        "target": "STM32F401RE",
+        "profile": "release",
+        "imageSha256": "ec7bc6f81c62e83b7947d6c550e81a88fa1f3e2d88885db983cfc522ee023796",
+        "disasmSha256": "e437803f7f69506c9ab58d12ca5654a456d0c660d2ae41807516f4cffcefc1bf",
+        "staticRamBytes": 768,
+        "flashBytes": 1401,
+        "wordRangeCases": 208,
+        "checks": [
+          "disabled",
+          "active-stream-4",
+          "active-stream-5",
+          "active-stream-7",
+          "active-stream-2"
+        ]
+      }
+    ],
+    "negative": [
+      {
+        "case": "missing-address",
+        "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\f401-dma1-range-verified\\probe\\negative\\missing-address.mpas(1,26) Error: MP037: DMA1 M0AR and NDTR must form one consecutive binding"
+      },
+      {
+        "case": "wrong-stream",
+        "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\f401-dma1-range-verified\\probe\\negative\\wrong-stream.mpas(1,52) Error: MP037: Expected consecutive @Array[0] and same-stream transfer-count assignments"
+      },
+      {
+        "case": "wrong-index",
+        "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\f401-dma1-range-verified\\probe\\negative\\wrong-index.mpas(1,52) Error: MP037: Expected consecutive @Array[0] and same-stream transfer-count assignments"
+      },
+      {
+        "case": "nonzero-lower-bound",
+        "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\f401-dma1-range-verified\\probe\\negative\\nonzero-lower-bound.mpas(1,66) Error: MP037: DMA1 buffer must have a verified zero-based array of Word type"
+      },
+      {
+        "case": "wrong-type",
+        "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\f401-dma1-range-verified\\probe\\negative\\wrong-type.mpas(1,66) Error: MP037: DMA1 buffer must have a verified zero-based array of Word type"
+      },
+      {
+        "case": "oversize",
+        "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\f401-dma1-range-verified\\probe\\negative\\oversize.mpas(1,85) Error: MP037: DMA1 halfword transfer count exceeds the static array capacity or is zero"
+      },
+      {
+        "case": "dynamic",
+        "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\f401-dma1-range-verified\\probe\\negative\\dynamic.mpas(1,93) Error: MP037: DMA1 transfer count requires a static integer: capacity name is shadowed or ambiguous"
+      },
+      {
+        "case": "zero",
+        "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\f401-dma1-range-verified\\probe\\negative\\zero.mpas(1,85) Error: MP037: DMA1 halfword transfer count exceeds the static array capacity or is zero"
+      },
+      {
+        "case": "local",
+        "diagnostic": "C:\\Project\\2026-STM\\ArmPascal\\build\\f401-dma1-range-verified\\probe\\negative\\local.mpas(1,77) Error: MP037: DMA1 buffer must be a directly declared module-level Word array"
+      }
+    ],
+    "native": {
+      "compilerSha256": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+      "binSha256": "59c96798a4bad080d3e9010094a858198f23950fa729a63a8f0a3fd9f68e6e3b",
+      "listingSha256": "318ce83b79758ad7d800d56aae1e1d1e6a5b700075a215893d2d2174a7dac357",
+      "disasmSha256": "207923dbaed7e1de8bef083a883b7922648e7bc89ae6efd26fb4a15e7a4aa1b4"
+    },
+    "rangeCases": 1248
+  },
+  "comparedRangeVariants": {
+    "saved": {
+      "sourceSha256": "8bc99f850c6003a5c7a77e621466c2507f2da854ef589ffb7345d0193966e59c",
+      "images": [
+        {
+          "target": "STM32F401RC",
+          "profile": "release",
+          "cases": 208,
+          "flashBytes": 1421,
+          "rangeInstructionsBytes": 56,
+          "binSha256": "8deb8744f5e82006ce60de9c3aa44cce043e1ddfc9ef19b53fe8a033ee476bc3",
+          "disasmSha256": "d9e55a6db4ad911e46450475eb8de971161e42da57307521a1c12ffa11eaea00"
+        },
+        {
+          "target": "STM32F401RC",
+          "profile": "debug",
+          "cases": 208,
+          "flashBytes": 1713,
+          "rangeInstructionsBytes": 132,
+          "binSha256": "52a1204ec377028fa9b7693aa968609a995f9ac27b6bbde12e4180f90cd58ae5",
+          "disasmSha256": "afbc4142b2f47504bdd864662fea6742079a5f065e89bbb3be10d03dac484141"
+        },
+        {
+          "target": "STM32F401RE",
+          "profile": "release",
+          "cases": 208,
+          "flashBytes": 1421,
+          "rangeInstructionsBytes": 56,
+          "binSha256": "1ebb0c602c6864872d6530f865b9a5b7c920c619f678a047464982c40334afaa",
+          "disasmSha256": "eda56af3afd42cbbb3fb4e6b160b4a40194d584eb547409c8f6cea9a22fd1249"
+        },
+        {
+          "target": "STM32F401RE",
+          "profile": "debug",
+          "cases": 208,
+          "flashBytes": 1713,
+          "rangeInstructionsBytes": 132,
+          "binSha256": "15a78586b71d012fc0df17e6f843b015bb9ecf613e4f7cf2e7ce9333e0f832d8",
+          "disasmSha256": "6e349e9e53d364bce8a847bbc6ddcbab03d22b2d424bce4f5227960f356f571e"
+        }
+      ]
+    },
+    "cast": {
+      "sourceSha256": "d195050135275ed10ca8424601e9183e2e18e7f23927980fffb7e8bf43298d01",
+      "images": [
+        {
+          "target": "STM32F401RC",
+          "profile": "release",
+          "cases": 208,
+          "flashBytes": 1401,
+          "rangeInstructionsBytes": 36,
+          "binSha256": "0671c24f2055971af547905aa3b69f25a65c31fc07fdc28064804149c69cbaf2",
+          "disasmSha256": "2bc00f699f412570a6555b89f8efea31b00682a0fcab416fceb631d8f0c87df5"
+        },
+        {
+          "target": "STM32F401RC",
+          "profile": "debug",
+          "cases": 208,
+          "flashBytes": 1689,
+          "rangeInstructionsBytes": 108,
+          "binSha256": "a8c900b48caba93eb2d2a34fd1cabc2a9ed5c4b3c734eaa7f3940b8f5129fbbb",
+          "disasmSha256": "a226132b5fad79e851f97de3f642d8b44a16a8ea0ad0860396229a54227b4244"
+        },
+        {
+          "target": "STM32F401RE",
+          "profile": "release",
+          "cases": 208,
+          "flashBytes": 1401,
+          "rangeInstructionsBytes": 36,
+          "binSha256": "ec7bc6f81c62e83b7947d6c550e81a88fa1f3e2d88885db983cfc522ee023796",
+          "disasmSha256": "e437803f7f69506c9ab58d12ca5654a456d0c660d2ae41807516f4cffcefc1bf"
+        },
+        {
+          "target": "STM32F401RE",
+          "profile": "debug",
+          "cases": 208,
+          "flashBytes": 1689,
+          "rangeInstructionsBytes": 108,
+          "binSha256": "bd0e6b64108437809a41bd6e9ab312ff65832fe764c9331f2a58025096dcd7da",
+          "disasmSha256": "cf7f599c76d095d8bcd21294cbb0f0c9435a8e7e2ee0a1af252fbd7fae3973cf"
+        }
+      ]
+    },
+    "offset": {
+      "sourceSha256": "67c821ce2dd72f355e40a87f485d98244c59b33e1660185c906c35dd4831795d",
+      "images": [
+        {
+          "target": "STM32F401RC",
+          "profile": "release",
+          "cases": 208,
+          "flashBytes": 1401,
+          "rangeInstructionsBytes": 38,
+          "binSha256": "9c3474e2d2e73f4a641eff3feea54ea1c56e6860f56a8a22cb216086f08b4282",
+          "disasmSha256": "e37aef3f395dbd8ad06f0c54db0f1072bf83d6a274ff4496b3b8bd47e00aefae"
+        },
+        {
+          "target": "STM32F401RC",
+          "profile": "debug",
+          "cases": 208,
+          "flashBytes": 1689,
+          "rangeInstructionsBytes": 110,
+          "binSha256": "f6483a2176ff9c4e2c784ffe7ab7a021b5239b4505bbb6e2d0537541f6bc6a56",
+          "disasmSha256": "728e0690f04f05bd0ff21a4447b7ce6a4c08cdb4c7441a0b3a46f0c7bcb810c8"
+        },
+        {
+          "target": "STM32F401RE",
+          "profile": "release",
+          "cases": 208,
+          "flashBytes": 1401,
+          "rangeInstructionsBytes": 38,
+          "binSha256": "bad58ab39e6de790190c8fb6a354378849c382f3bbb39ad0f2dac2438637f63d",
+          "disasmSha256": "9ddc2415c388e2e76fc6f50958ddcccdd107fbd6187c9632fb208f18b67b63db"
+        },
+        {
+          "target": "STM32F401RE",
+          "profile": "debug",
+          "cases": 208,
+          "flashBytes": 1689,
+          "rangeInstructionsBytes": 110,
+          "binSha256": "f6e33281d818eb801792c50597398fcaa45e7988866aed253dc8e77c18f02904",
+          "disasmSha256": "ad0f2108fb3a39abe8331a1e3a8d35103c4071ce955a809c0ec5d17428371853"
+        }
+      ]
+    }
+  },
+  "pythonTestsPassed": 379
+}

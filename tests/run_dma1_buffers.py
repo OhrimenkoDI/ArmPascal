@@ -1,9 +1,11 @@
 """Verify four static TIM3 Word buffers and the generated DMA1 M0AR/NDTR writes."""
 import argparse
 from datetime import datetime, timezone
+from itertools import product
 import json
 from pathlib import Path
 import re
+import struct
 import subprocess
 from unittest.mock import patch
 
@@ -18,6 +20,9 @@ import run_dma_config as config
 import run_record_strings as native_execution
 import run_serial_reads as serial
 from run_systick_legacy import sha
+from unicorn import Uc, UC_ARCH_ARM, UC_MODE_MCLASS, UC_MODE_THUMB
+from unicorn.arm_const import (UC_ARM_REG_LR, UC_ARM_REG_PC, UC_ARM_REG_R0, UC_ARM_REG_R1,
+                               UC_ARM_REG_SP, UC_ARM_REG_XPSR, UC_CPU_ARM_CORTEX_M4)
 
 
 ROOT = apc.ROOT
@@ -104,6 +109,38 @@ def native_check(report, source):
                         'trace': actual, 'values': values}
 
 
+def validate_word_range(path, target):
+    image = path / (NAME + '.bin')
+    payload = image.read_bytes()
+    listing = image.with_suffix('.symbols.txt').read_text().splitlines()
+    symbols = {parts[2]: int(parts[0], 16) for line in listing if len(parts := line.split()) == 3}
+    entry = next(address for name, address in symbols.items() if 'APCVALIDDMA1WORDRANGE$' in name)
+    stop = symbols['PASCALMAIN']
+    base = target.ram_base
+    end = base + target.ram_bytes
+    stack = struct.unpack_from('<I', payload)[0]
+    cpu = Uc(UC_ARCH_ARM, UC_MODE_THUMB | UC_MODE_MCLASS)
+    cpu.ctl_set_cpu_model(UC_CPU_ARM_CORTEX_M4)
+    cpu.mem_map(target.flash_base, target.flash_bytes)
+    cpu.mem_write(target.flash_base, payload)
+    cpu.mem_map(base, target.ram_bytes)
+    cpu.reg_write(UC_ARM_REG_SP, stack)
+    cpu.reg_write(UC_ARM_REG_XPSR, 1 << 24)
+    addresses = (0, base-2, base-1, base, base+1, base+2, end-152, end-150,
+                 end-149, end-2, end-1, end, end+1, end+2, 0xFFFFFFFE, 0xFFFFFFFF)
+    lengths = (0, 1, 2, 3, 149, 150, 151, 0xFFFF, 0x10000, 0x18000, 0x20000, 0x80000000, 0xFFFFFFFF)
+    for address, length in product(addresses, lengths):
+        cpu.reg_write(UC_ARM_REG_R0, address)
+        cpu.reg_write(UC_ARM_REG_R1, length)
+        cpu.reg_write(UC_ARM_REG_LR, stop | 1)
+        cpu.emu_start(entry | 1, stop, count=150)
+        assert cpu.reg_read(UC_ARM_REG_PC) == stop and cpu.reg_read(UC_ARM_REG_SP) == stack
+        expected = address % 2 == 0 and base <= address < end and length <= end - address
+        actual = cpu.reg_read(UC_ARM_REG_R0)
+        assert actual == expected, (hex(address), length, actual, expected)
+    return len(addresses) * len(lengths)
+
+
 def arm_check(report, source):
     for name in ('STM32F401CC', 'STM32F401RC', 'STM32F401RE'):
         for profile in ('debug', 'release'):
@@ -125,7 +162,7 @@ def arm_check(report, source):
                 checks.append({'case': f'active-stream-{stream}', 'trace': expected, 'halted': True})
             report['images'].append({'target': name, 'profile': profile, 'imageSha256': built['sha256'],
                                      'disasmSha256': sha(out/(NAME+'.disasm.txt')), 'staticRamBytes': built['staticRamBytes'],
-                                     'flashBytes': built['flashBytes'], 'checks': checks})
+                                     'flashBytes': built['flashBytes'], 'wordRangeCases': validate_word_range(out, target), 'checks': checks})
 
 
 def negative(report):
