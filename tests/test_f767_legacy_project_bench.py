@@ -14,7 +14,7 @@ CANDIDATE={**BASELINE,'IPAddress':'192.168.99.10'}
 
 
 class F767LegacyBenchTests(unittest.TestCase):
-    def run_mocked(self, network_status, *, fail_write=False):
+    def run_mocked(self, network_status, *, fail_write=False, keep=False):
         with tempfile.TemporaryDirectory() as temp:
             folder=Path(temp)
             saved=folder/'live-before-1.bin'
@@ -45,11 +45,15 @@ class F767LegacyBenchTests(unittest.TestCase):
                 cls.return_value.identify.return_value={'rawId':0x451,'flashKiB':2048}
                 cls.return_value.diagnostics.return_value={'cfsr':0,'hfsr':0}
                 cls.return_value.reset.return_value='reset complete'
-                passed=bench.run(folder,bench.DEFAULT_SERIAL,candidate,{})
+                passed=bench.run(folder,bench.DEFAULT_SERIAL,candidate,{},keep=keep)
                 remove.assert_called_once_with(folder,8)
-            self.assertEqual(writes,[('program-candidate',candidate),('restore-live',backup)])
+            stayed=keep and network_status=='passed' and not fail_write
+            expected=[('program-candidate',candidate)]
+            if not stayed:
+                expected.append(('restore-live',backup))
+            self.assertEqual(writes,expected)
             record=json.loads((folder/'result.json').read_bytes())
-            self.assertEqual(record['restoreStatus'],'passed')
+            self.assertEqual(record['restoreStatus'],'kept' if stayed else 'passed')
             self.assertEqual(record['cleanup'],'passed')
             self.assertEqual(record['rollback']['sha256'],bench.sha(backup))
             return passed,record
@@ -69,6 +73,12 @@ class F767LegacyBenchTests(unittest.TestCase):
         passed,report=self.run_mocked('passed',fail_write=True)
         self.assertFalse(passed)
         self.assertIn('OpenOCD write error',report['error'])
+
+    def test_keeps_only_a_verified_candidate(self):
+        for status in ('passed','failed'):
+            with self.subTest(status=status):
+                passed,_=self.run_mocked(status,keep=True)
+                self.assertEqual(passed,status=='passed')
 
     def test_refuses_legacy_subnet_on_unrelated_interface(self):
         competing={'IPAddress':'192.168.99.12','PrefixLength':24,'InterfaceIndex':4,'AddressState':'Preferred'}
