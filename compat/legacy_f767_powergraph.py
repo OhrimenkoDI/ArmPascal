@@ -1,4 +1,4 @@
-"""Bind the pinned GOZ-Shuttle and GOZ-G2T PowerGraph packet layout."""
+"""Bind the pinned STM32F767 PowerGraph packet layouts."""
 from hashlib import sha256
 
 from .eth_mmio_f767 import pin_sources
@@ -8,6 +8,7 @@ FIX = 'legacy-f767-powergraph'
 TARGET = 'STM32F767ZI'
 MODULE = 'upowergraphudp'
 DIGESTS = {
+    'Aero15t': '6b48f2354f38efb78fc1db3e210027134e3784ed59683bc01087a5bc8693852c',
     'GOZ-Shuttle': '8d88a57e39bdeb3bb06087d6741c02432c6d46f3fbd9a9d1cbf5c77d7159176a',
     'GOZ-G2T': 'c149d290ca2ae19ff12d853878b45fc336ff09290d35c364283984186714fa57',
 }
@@ -36,13 +37,13 @@ def plan(inputs, texts):
     digest = sha256(candidates[0].read_bytes()).hexdigest()
     project = next((name for name, known in DIGESTS.items() if known == digest), None)
     if project is None:
-        fail('requires the unchanged GOZ-Shuttle or GOZ-G2T uPowerGraphUDP source')
+        fail('requires an unchanged uPowerGraphUDP source from a verified project')
     pinned = pin_sources(inputs, texts, {MODULE: digest}, fail)
     return {'id':FIX,'stage':'frontend','version':1,'project':project,'source':pinned[MODULE],
             'sha256':digest,'behavior':'Preserve the measured PowerGraph header, data and CRC addresses'}
 
 
-def edits_for(tokens):
+def edits_for(tokens, *, project=None):
     keys = [token.text.casefold() for token in tokens]
     if keys[:3] != ['unit',MODULE,';'] or 'pgheaderbytes' in keys:
         fail('requires the pinned unit and an unshadowed header field name')
@@ -68,6 +69,10 @@ def edits_for(tokens):
 
     def replace(first, past_last, value):
         edits.append((tokens[first].start,tokens[past_last-1].end,value))
+
+    if project == 'Aero15t':
+        cycle = locate('cpgcyclecount = cpgcycle / csypercycle ;'.split())
+        replace(cycle+3,cycle+4,' div ')
 
     replace(declaration+3,declaration+4,'PGHeaderBytes')
     replace(head_copy+3,head_copy+4,'PGbuf[-8]')
@@ -99,5 +104,5 @@ def prepare_project(prepared, inputs, applied, target):
     source, mapping = prepared[index]
     tokens = [token for token in tokenize(source,selected['source']) if token.kind not in ('comment','space')]
     result = prepared.copy()
-    result[index] = replace_mapped_text({**mapping,'text':source},edits_for(tokens))
+    result[index] = replace_mapped_text({**mapping,'text':source},edits_for(tokens,project=selected['project']))
     return result
