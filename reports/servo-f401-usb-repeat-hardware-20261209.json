@@ -1,0 +1,186 @@
+{
+  "status": "passed",
+  "probeSerial": "37FF71064E57343649991E43",
+  "imageSha256": "61131e9ff510586b66e53c296adc8f989f99cb6300517156b092a01807f6d3d9",
+  "imageBytes": 25137,
+  "baselineImageSha256": "2c3290f4f9f70294f3e349afde4bdeac52d8bf2a6620bcd51e5da54b8a7fe7f5",
+  "phases": {
+    "coldEnumeration": {
+      "usb": {
+        "port": "COM20",
+        "hwid": "USB VID:PID=2DBC:0402 SER= LOCATION=1-8",
+        "replies": {
+          "help": "servo 1000..2000 | servo get | servo off",
+          "servo get": "SERVO CH1=1850 us"
+        }
+      },
+      "slot": {
+        "index": 0,
+        "sequence": 1,
+        "pulseUsec": 1850
+      },
+      "reads": [
+        {
+          "file": "first-boot-1.bin",
+          "sha256": "df898ac2d0b5b5c45b746ff5fbb228e3f124cce5ec23fa48823d76be3237280b",
+          "bytes": 131072,
+          "matchesExpected": true
+        },
+        {
+          "file": "first-boot-2.bin",
+          "sha256": "df898ac2d0b5b5c45b746ff5fbb228e3f124cce5ec23fa48823d76be3237280b",
+          "bytes": 131072,
+          "matchesExpected": true
+        }
+      ]
+    },
+    "setPulse": {
+      "reply": "SERVO CH1=1200 us",
+      "slot": {
+        "index": 1,
+        "sequence": 2,
+        "pulseUsec": 1200
+      },
+      "reads": [
+        {
+          "file": "set-1200-1.bin",
+          "sha256": "2b79fbb686c2fdcc06f594a3bf695e62bc30852879bd76c81fd54eb62180d08a",
+          "bytes": 131072,
+          "matchesExpected": true
+        },
+        {
+          "file": "set-1200-2.bin",
+          "sha256": "2b79fbb686c2fdcc06f594a3bf695e62bc30852879bd76c81fd54eb62180d08a",
+          "bytes": 131072,
+          "matchesExpected": true
+        }
+      ]
+    },
+    "secondEnumeration": {
+      "usb": {
+        "port": "COM20",
+        "hwid": "USB VID:PID=2DBC:0402 SER= LOCATION=1-8",
+        "replies": {
+          "help": "servo 1000..2000 | servo get | servo off",
+          "servo get": "SERVO CH1=1850 us"
+        }
+      },
+      "slot": {
+        "index": 2,
+        "sequence": 3,
+        "pulseUsec": 1850
+      },
+      "reads": [
+        {
+          "file": "second-boot-1.bin",
+          "sha256": "90f5a162700e17502372b4e6fdd4b1b90f7d79f4e543c72cd073e2dd455d8dc3",
+          "bytes": 131072,
+          "matchesExpected": true
+        },
+        {
+          "file": "second-boot-2.bin",
+          "sha256": "90f5a162700e17502372b4e6fdd4b1b90f7d79f4e543c72cd073e2dd455d8dc3",
+          "bytes": 131072,
+          "matchesExpected": true
+        }
+      ]
+    },
+    "disableOutput": {
+      "reply": "SERVO CH1=OFF",
+      "get": "SERVO CH1=0 us",
+      "slot": {
+        "index": 3,
+        "sequence": 4,
+        "pulseUsec": 0
+      },
+      "reads": [
+        {
+          "file": "output-off-1.bin",
+          "sha256": "af4b4805c9f83ca3fb1ab3ada17d0700b7dc248daaf0e3105a9741da9274aed2",
+          "bytes": 131072,
+          "matchesExpected": true
+        },
+        {
+          "file": "output-off-2.bin",
+          "sha256": "af4b4805c9f83ca3fb1ab3ada17d0700b7dc248daaf0e3105a9741da9274aed2",
+          "bytes": 131072,
+          "matchesExpected": true
+        }
+      ]
+    }
+  },
+  "maximumCommandPulseUsec": 1200,
+  "standDisconnectedByUser": true,
+  "identity": {
+    "deviceIdRegister": 91171,
+    "flashKiB": 256,
+    "package": "not determined"
+  },
+  "beforeReads": [
+    {
+      "file": "signed-original-1.bin",
+      "sha256": "1be88bd76e98348a9c04dcee1b25507783a1ed6da77d79f42c865552ab3ffa0a",
+      "bytes": 262144,
+      "matchesExpected": null
+    },
+    {
+      "file": "signed-original-2.bin",
+      "sha256": "1be88bd76e98348a9c04dcee1b25507783a1ed6da77d79f42c865552ab3ffa0a",
+      "bytes": 262144,
+      "matchesExpected": null
+    }
+  ],
+  "originalSha256": "1be88bd76e98348a9c04dcee1b25507783a1ed6da77d79f42c865552ab3ffa0a",
+  "programReads": [
+    {
+      "file": "program-servo-orderly-verify-1.bin",
+      "sha256": "61131e9ff510586b66e53c296adc8f989f99cb6300517156b092a01807f6d3d9",
+      "bytes": 25137,
+      "matchesExpected": true
+    },
+    {
+      "file": "program-servo-orderly-verify-2.bin",
+      "sha256": "61131e9ff510586b66e53c296adc8f989f99cb6300517156b092a01807f6d3d9",
+      "bytes": 25137,
+      "matchesExpected": true
+    }
+  ],
+  "registers": {
+    "RCC_CR": 50560387,
+    "RCC_PLLCFGR": 658592793,
+    "RCC_CFGR": 4106,
+    "GINTSTS": 75533352,
+    "GINTMSK": 798736,
+    "DCFG": 83,
+    "DCTL": 0,
+    "DSTS": 384262,
+    "DAINT": 0,
+    "DIEPCTL0": 32768,
+    "DIEPINT0": 8400,
+    "DIEPTSIZ0": 0,
+    "DOEPCTL0": 163840,
+    "DOEPINT0": 8208,
+    "DOEPTSIZ0": 1611137048,
+    "CFSR": 0,
+    "HFSR": 0,
+    "COREREADY": 4294967295,
+    "SETUPWAITING": 0,
+    "CONTROLONWIRE": 0,
+    "USBFSRESETS": 2,
+    "USBFSENUMERATIONS": 2,
+    "USBFSSETUPS": 55,
+    "USBFSRXFAULTS": 0,
+    "USBFSLASTREQUEST": 8737
+  },
+  "leftInFlash": "ServoEEPROM",
+  "tim3AfterDisable": {
+    "ccer": 4369,
+    "ccr": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "evidenceDirectory": "build/bench-two-boards/f401-servo-usb-repeat-25137"
+}
