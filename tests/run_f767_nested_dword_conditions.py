@@ -17,7 +17,8 @@ WORK = apc.ROOT / 'build/f767-nested-dword-conditions'
 NAME = 'NestedDwordConditionProbe'
 REGULATION, FLAGS, LOCK, INPUTS = 0x2000F06C, 0x2000F304, 0x2000F02C, 0x2000F000
 START = 0x08005700
-BRANCHES = {0x0800576E: 1, 0x0800577E: 2, 0x0800578C: 3, 0x08006C0C:1, 0x08006C4C:0}
+BRANCHES = {0x0800576E: 1, 0x0800577E: 2, 0x0800578C: 3, 0x08006C0C:1, 0x08006C4C:0,
+            0x0800538C:1, 0x08005450:0, 0x08003D74:1, 0x08003DCA:0}
 READS = [(REGULATION,4)] + [(FLAGS,4)]*4 + [(LOCK,4),(INPUTS,4),(INPUTS,4)]
 PROGRAM = '''program NestedDwordConditionProbe;
 uses uMainVar,uModelData,uPerf;
@@ -39,7 +40,22 @@ procedure CheckNegated;
 begin
   if (not FlagReady) then Outcome := 1 else Outcome := 0;
 end;
-begin EvaluateGate; CheckNegated; while true do; end.
+procedure NamedThree;
+begin
+  if MainVar.SRL2Pack.CONTROL_PULT.cpb_EmergeReady
+     and MainVar.SRL2Pack.CONTROL_PULT.cpb_SwitchOn
+     and MainVar.SRL2Pack.CONTROL_PULT.cpb_RegMove
+  then Outcome := 1 else Outcome := 0;
+end;
+procedure NamedFour;
+begin
+  if (MainVar.SRL2Pack.CONTROL_PULT.cpb_Hidro1)
+     and (MainVar.SRL2Pack.CONTROL_PULT.cpb_Hidro3)
+     and (MainVar.SRL2Pack.CONTROL_PULT.cpb_Hidro5)
+     and (MainVar.SRL2Pack.CONTROL_PULT.cpb_Hidro7)
+  then Outcome := 1 else Outcome := 0;
+end;
+begin EvaluateGate; CheckNegated; NamedThree; NamedFour; while true do; end.
 '''
 
 
@@ -48,7 +64,7 @@ def prepare():
     source = WORK/'inputs'/(NAME+'.mpas')
     write_fixture(source,PROGRAM)
     additions = {
-        'umodeldata': '  cpb_RegMove = 2;\n  cpb_MoveLock = 19;\n',
+        'umodeldata': '  cpb_RegMove = 2;\n  cpb_MoveLock = 19;\n  cpb_Hidro1 = 8;\n  cpb_Hidro3 = 10;\n  cpb_Hidro5 = 12;\n  cpb_Hidro7 = 14;\n',
         'uperf': '  FlagReady:sbit at MainStatus.7;\n  FlagSwitch:sbit at MainStatus.9;\n',
     }
     inputs = []
@@ -63,7 +79,7 @@ def prepare():
     return source,inputs
 
 
-def observe(image, entry, words, output=None):
+def observe(image, entry, words, output=None, *, changing=()):
     cpu = build_machine(image)
     for address,value in words.items():
         store(cpu,address,value)
@@ -72,6 +88,8 @@ def observe(image, entry, words, output=None):
 
     def memory(_cpu,_op,address,width,_value,_context):
         if address in words:
+            if changing:
+                store(_cpu,address,changing[len(events)])
             events.append((address,width))
 
     def stop(machine,pc,_size,_context):
@@ -94,7 +112,9 @@ def observe(image, entry, words, output=None):
 def main():
     source,units = prepare()
     archived = native({'condition':(START,0x0800576E,(0x08005858,0x0800585C,0x08005870,0x0800588C,0x08005890)),
-                       'negated':(0x08006BFC,0x08006C0C,(0x08006DC4,))},
+                       'negated':(0x08006BFC,0x08006C0C,(0x08006DC4,)),
+                       'three':(0x08005362,0x0800538C,(0x08005558,)),
+                       'four':(0x08003D40,0x08003D74,(0x08003F08,))},
                       listing=LISTING,checksum=LISTING_SHA)
     cases = []
     for reg,flags,lock,ready,switch in itertools.product((0,1),range(16),(0,1),(0,1),(0,1)):
@@ -119,7 +139,18 @@ def main():
             expected = (1-ready,[(INPUTS,4)])
             assert observe(archived,0x08006BFC,words) == expected
             assert observe(image,negated,words,output) == expected
-        report[profile] = {'flashBytes':result['flashBytes'], 'sha256':result['sha256'],
+        for label,start,bits in (('NAMEDTHREE',0x08005362,(0,1,2)),('NAMEDFOUR',0x08003D40,(8,10,12,14))):
+            named = next(value for name,value in symbols.items() if name.endswith('_$$_'+label))
+            for values in itertools.product((0,1),repeat=len(bits)):
+                words = {REGULATION:sum(value<<bit for value,bit in zip(values,bits,strict=True))}
+                expected = (int(all(values)), [(REGULATION,4)]*len(bits))
+                assert observe(archived,start,words) == expected
+                assert observe(image,named,words,output) == expected
+            changes = tuple(1<<bit for bit in bits)
+            reads = [(REGULATION,4)]*len(bits)
+            assert observe(archived,start,{REGULATION:0},changing=changes) == (0,reads)
+            assert observe(image,named,{REGULATION:0},output,changing=changes) == (1,reads)
+        report[profile] = {'namedGroupCases':24, 'changingWordCases':2, 'flashBytes':result['flashBytes'], 'sha256':result['sha256'],
                            'cases':len(cases), 'negatedCases':2}
         print(profile,len(cases),'matching branch results and ordered RAM read addresses')
     (WORK/'results.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')

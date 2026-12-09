@@ -596,6 +596,22 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
             return None
         return named_dtcm_bit(address,last-1,32)
 
+    def fixed_named_dword_group(first,last):
+        if not fixed_bit_record:
+            return False
+        separators = [i for i in range(first,last) if keys[i] in ('and','or','xor')]
+        if not separators:
+            return False
+        starts = [first, *(i+1 for i in separators)]
+        for begin,end in zip(starts,[*separators,last],strict=True):
+            while begin < end and keys[begin] in ('(', 'not'):
+                begin += 1
+            while begin < end and keys[end-1] == ')':
+                end -= 1
+            if begin == end or fixed_named_dword_operand(begin,end) is None:
+                return False
+        return True
+
     def fixed_named_dword_bit(first,last,connection):
         if connection is None or connection.ram_width!=32 or connection.address is None:
             return None
@@ -1138,9 +1154,11 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
             if (first,last)==stop_bounds:continue
             conditional = key=='if' and keys[last:last+1]==['then']
             named = fixed_named_dword_operand(first,last) if conditional else None
+            named_group = conditional and named is None and fixed_named_dword_group(first,last)
             threshold = aero_real_threshold_condition(first,last) if conditional else None
-            if named is None and threshold is None and not has_bits(first,last):continue
-            checked = (conditional and (checked_scope or named is not None or any(j in nested_reads for j in range(first,last)))
+            if named is None and not named_group and threshold is None and not has_bits(first,last):continue
+            checked = (conditional and (checked_scope or named is not None or named_group
+                                        or any(j in nested_reads for j in range(first,last)))
                        and not scoped_reference(range(first,last)))
             wrapped_not = last == first+4 and keys[first:first+2] == ['(','not'] and keys[last-1] == ')'
             negated = (last == first+2 and keys[first] == 'not') or wrapped_not
@@ -1157,6 +1175,7 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
             else:
                 field_operand=field_condition(first,last) if conditional else None
                 value=parse(first,last,field_operand,checked_predicate=checked)
+                named_condition_lowered |= named_group
             if ((checked and value.kind in ('bit','bitwise')) or
                     (value.kind=='bit' and value.origin in bindings and bindings[value.origin].serial)):
                 value=Expr('('+value.code+' <> 0)','bool',True,canonical=True)
