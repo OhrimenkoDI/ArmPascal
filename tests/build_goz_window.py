@@ -28,7 +28,8 @@ LIBRARIES = (
 )
 
 
-FEATURES = {'tcp-control': TCP_CONTROL_FIX, 'envelope-crc': ENVELOPE_CRC_FIX}
+FEATURES = {'tcp-control': TCP_CONTROL_FIX, 'envelope-crc': ENVELOPE_CRC_FIX,
+            'input-crc': 'goz-window-input-crc-inline'}
 
 
 def build(output, profile, *, compact=False, optimize_size=False, features=()):

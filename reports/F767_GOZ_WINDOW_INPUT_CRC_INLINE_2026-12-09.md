@@ -31,6 +31,15 @@
 
 Результаты `build/f767-window-input-crc/comparison.json`. Release `build/f767-window-input-crc/release/direct/GOZWindow.bin`, SHA-256 `e11774e6ca3859d56a508392710a8908a2898b67068488bbaeb60ea30e400ad3`. Debug SHA-256 `7a6f022b05c5e164628c78df8bd18d66aa86d21f10db9336fd99cba3ef743f55`.
 
+Обычная команда воспроизводит тот же Release побайтно. Стандартный каталог с тремя опциями `build/goz-window-arm-compact-size-tcp-control-envelope-crc-input-crc/release`.
+
+```powershell
+$env:PYTHONPATH='.;tests;tmp/testdeps'
+python tests/build_goz_window.py --profile release --compact --optimize-size --feature tcp-control --feature envelope-crc --feature input-crc
+```
+
+Проверочные сборки и машинные трассы воспроизводятся следующими командами.
+
 ```powershell
 $env:PYTHONDONTWRITEBYTECODE='1'
 $env:PYTHONPATH='.;tests;tmp/testdeps'
