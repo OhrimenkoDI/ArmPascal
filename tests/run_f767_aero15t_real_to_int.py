@@ -1,0 +1,104 @@
+"""Compare a binary32 adjustment and signed conversion against archived Thumb."""
+
+import itertools
+import json
+
+from unicorn.arm_const import (UC_ARM_REG_C1_C0_2, UC_ARM_REG_FPEXC, UC_ARM_REG_FPSCR,
+                               UC_ARM_REG_LR, UC_ARM_REG_PC, UC_ARM_REG_R0, UC_ARM_REG_S2)
+
+import apc
+from audit_aero15t_dtcm_startup import LISTING, LISTING_SHA
+from compat import armbuild
+from compat.aero15t_real_to_int import adjustment
+from compat.rtl import ensure_compact_rtl
+from compat.targets import get_target
+from run_f767_goz_uart import EXIT, build_machine, load, read_symbols, store
+from run_f767_goz_window_legacy_math import write
+from run_f767_goz_window_vector_real import SETTINGS, binary32
+from run_goz_shuttle_timer_predicates import native
+
+
+WORK = apc.ROOT / 'build/f767-aero15t-real-to-int'
+NAME = 'Aero15tRealToIntProbe'
+BRANCHES = {
+    'Subtract': (0x08004AA4, 0x08004AC8, (0x08004BC4,0x08004BC8,0x08004BCC), 0x2000F3F8, 0x2000F430),
+    'Add': (0x08004B4C, 0x08004B70, (0x08004BE8,0x08004BEC,0x08004BF0), 0x2000F3FC, 0x2000F434),
+}
+DELTAS = tuple(binary32(value) for value in (0.0,-0.0,0.011,-0.011,0.024,-0.024,0.57,-0.57,60000000.0)) + (
+    1, 0x80000001, 0x7F7FFFFF, 0x7F800000, 0xFF800000, 0x7FC12345, 0x7F800001,
+)
+BASES = (0, 1, -1, 300, -300, 16777217, -16777217, 2147483647, -2147483648)
+
+
+def program():
+    expressions = (
+        ('Subtract', adjustment('Delta', '0.024', 'Previous', 'True')),
+        ('Add', adjustment('Delta', '360.0/4096.0*24.0/95.0', 'Previous', 'False')),
+    )
+    text = [f'program {NAME};', '{$mode objfpc}{$H-}', 'uses APCGozWindowReal;',
+            'var Previous, Converted: LongInt;']
+    for label,expression in expressions:
+        text.extend((f'procedure Probe{label}(Delta: Single);', f'begin Converted := {expression}; end;'))
+    text.extend(('begin ProbeSubtract(0.0); ProbeAdd(0.0); while true do; end.', ''))
+    return '\n'.join(text)
+
+
+def prepared(image, symbols=None):
+    cpu = build_machine(image, symbols)
+    cpu.reg_write(UC_ARM_REG_C1_C0_2,0xF00000)
+    cpu.reg_write(UC_ARM_REG_FPEXC,1<<30)
+    return cpu
+
+
+def run(cpu, config, register, base, delta, mode):
+    start, stop, source, dest = config
+    store(cpu,source,base & 0xFFFFFFFF)
+    store(cpu,dest,0xA5A5A5A5)
+    cpu.reg_write(register,delta)
+    cpu.reg_write(UC_ARM_REG_FPSCR,mode)
+    cpu.reg_write(UC_ARM_REG_LR,EXIT|1)
+    cpu.emu_start(start|1,stop,count=200)
+    assert cpu.reg_read(UC_ARM_REG_PC) == stop
+    return load(cpu,dest), cpu.reg_read(UC_ARM_REG_FPSCR)
+
+
+def main():
+    source = write(WORK/(NAME+'.pp'),program())
+    segments = {name:row[:3] for name,row in BRANCHES.items()}
+    oracle = prepared(native(segments, listing=LISTING, checksum=LISTING_SHA))
+    assert [load(oracle,row[2][0]) for row in BRANCHES.values()] == [0x3CC49BA6,0x3CB5E50D]
+    samples = list(itertools.product(BRANCHES,BASES,DELTAS,SETTINGS))
+    reference = {}
+    for branch, base, delta, mode in samples:
+        start, stop, _, src, dst = BRANCHES[branch]
+        reference[branch,base,delta,mode] = run(oracle,(start,stop,src,dst),UC_ARM_REG_S2,base,delta,mode)
+    report = {}
+    target = get_target('STM32F767ZI')
+    backend = apc.backend()
+    fpu = target.hardware_fpu
+    rtl = ensure_compact_rtl(backend,target.arch,fpu)
+    for profile in ('debug', 'release'):
+        out = WORK/profile
+        cfg = {'root':apc.ROOT,'name':NAME,'source':source,'output':out,
+               'compiler':apc.ROOT/'fpc-arm/source/compiler/ppcrossarm.exe','rtl':rtl,
+               'board':apc.ROOT/'fpc-arm/board','unitPaths':[apc.ROOT/'compat/runtime'],
+               'target':target.name,'fpu':fpu}
+        result = armbuild.build(cfg,profile,backend)
+        symbols = read_symbols(out/(NAME+'.symbols.txt'))
+        cpu = prepared((out/(NAME+'.bin')).read_bytes(), symbols)
+        prev, = (value for name,value in symbols.items() if name.endswith('_$$_PREVIOUS'))
+        dest, = (value for name,value in symbols.items() if name.endswith('_$$_CONVERTED'))
+        blocks = {branch:(next(value for name,value in symbols.items()
+                               if name.endswith(f'_$$_PROBE{branch.upper()}$SINGLE')),EXIT,prev,dest)
+                  for branch in BRANCHES}
+        for key in samples:
+            branch,base,delta,mode = key
+            actual = run(cpu,blocks[branch],UC_ARM_REG_R0,base,delta,mode)
+            assert actual == reference[key], (profile,key,actual,reference[key])
+        report[profile] = {'observations':len(samples), 'sha256':result['sha256']}
+        print(profile,len(samples),'observations of result and FPSCR match',flush=True)
+    (WORK/'machine.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
+
+
+if __name__ == '__main__':
+    main()

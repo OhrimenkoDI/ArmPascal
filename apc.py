@@ -121,6 +121,8 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
     from compat.adxl_gpio_f401 import source_for_target as adxl_gpio_source_for_target
     adxl_gpio_source = adxl_gpio_source_for_target(applied_fixes, selected.name)
     fpu = select_fpu(selected, fpu, (directive for _, info in prepared for directive in info.get('fpuDirectives', ())))
+    from compat.aero15t_real_to_int import verify_target as verify_aero_real_to_int
+    verify_aero_real_to_int(applied_fixes, selected.name, fpu)
     from compat.goz_shuttle_legacy_trig import verify_target as verify_shuttle_trig
     verify_shuttle_trig(applied_fixes, selected.name, fpu, dtcm_layout)
     from compat.startup_fpscr import startup_fpscr_bits
