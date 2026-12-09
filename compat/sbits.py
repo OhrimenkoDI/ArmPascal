@@ -98,7 +98,7 @@ def public_integer_literal(owner, name, *, field_selector=False):
 
 
 def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram_starts=(),direct_adxl_gpio=False,
-                shuttle_fixed_sbits=False, approved_with=None, goz_shuttle_track_stop=False):
+                shuttle_fixed_sbits=False, approved_with=None, goz_shuttle_track_stop=False, timer_starts=()):
     from .frontend import CompatibilityError
     if target is None:return [],set(),False,False,False
     local_bindings=bind_local_sbits(tokens,path,target,project,approved_with=approved_with)
@@ -158,7 +158,7 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
     from .device_memory import (F767_TIMER_COUNTER_ENABLE, F767_TIMER_TARGET,
                                 timer_counter_enable_read, timer_counter_enable_write, timer_counter_selectors)
     timer_reads={i:timer_counter_enable_read(key) for i,key in enumerate(keys)
-                 if target==F767_TIMER_TARGET and key in F767_TIMER_COUNTER_ENABLE}
+                 if target==F767_TIMER_TARGET and key in F767_TIMER_COUNTER_ENABLE and tokens[i].start not in timer_starts}
     timer_selectors=timer_counter_selectors(tokens) if target==F767_TIMER_TARGET else {}
     if not bindings and not candidates and not timer_reads and not timer_selectors and not goz_shuttle_track_stop:
         return [],set(),False,False,False

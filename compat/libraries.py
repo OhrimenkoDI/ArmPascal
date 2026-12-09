@@ -5,7 +5,7 @@ from .callback_project import Module
 from .scoped_aliases import declared_names
 
 ROOT=Path(__file__).resolve().parents[1]
-LIBRARY_IDS=('gpio-f401','gpio-f767','bit-ops-f767','nvic-f401','nvic-f767','systick-f401','systick-f767','serial-reads-f401','dma-config-f401','dma-buffers-f401','uart1-f401','uart2-rx-dma-f767','uart-f767','pwm-goz-f767','pow-goz-f767','window-io-f767','goz-commands-f767','startup-fp-goz-f767','i2c1-f401','timer-input-f401','dma1-flags-f401','tim3-pins-f401','tim3-registers-f401','dma1-config-f401','dma1-buffers-f401','dma1-start-f401','timer-tick-f401','delay-f401','clock-f401','clock-hse25-f401','integer-sqrt-f401','delay-f767','clock-hse8-f767')
+LIBRARY_IDS=('gpio-f401','gpio-f767','bit-ops-f767','nvic-f401','nvic-f767','systick-f401','systick-f767','serial-reads-f401','dma-config-f401','dma-buffers-f401','uart1-f401','uart2-rx-dma-f767','uart-f767','timer-registers-f767','pwm-goz-f767','pow-goz-f767','window-io-f767','goz-commands-f767','startup-fp-goz-f767','i2c1-f401','timer-input-f401','dma1-flags-f401','tim3-pins-f401','tim3-registers-f401','dma1-config-f401','dma1-buffers-f401','dma1-start-f401','timer-tick-f401','delay-f401','clock-f401','clock-hse25-f401','integer-sqrt-f401','delay-f767','clock-hse8-f767')
 
 
 @dataclass(frozen=True)
@@ -92,15 +92,24 @@ def resolve_libraries(ids=(),target=None):
             result.append(RuntimeLibrary(name,'MikroGozWindowCommands',ROOT/'libraries/stm32/MikroGozWindowCommands.pas',
                                          frozenset({'gozwindowcommand'}), 'Pinned GOZ-Window W7 prefix selection'))
             continue
+        if name=='timer-registers-f767':
+            from .f767_timer_registers import ALIASES, REGISTERS, TARGET, UNIT
+            if target!=TARGET:
+                raise ValueError(f'LIB001: {name} requires {TARGET}')
+            result.append(RuntimeLibrary(name,UNIT,ROOT/'libraries/stm32'/f'{UNIT}.pas',
+                frozenset({*ALIASES,*REGISTERS}), 'Word access for TIM2 through TIM5 and checked bit aliases'))
+            continue
         if name=='pwm-goz-f767':
             if target!='STM32F767ZI':
                 raise ValueError('LIB001: pwm-goz-f767 requires STM32F767ZI')
-            names = frozenset({'pwm_tim1_init', 'pwm_tim1_start', 'pwm_tim1_set_duty', 'pwm_tim4_start',
+            names = frozenset({'pwm_tim1_init', 'pwm_tim1_start', 'pwm_tim1_set_duty',
+                               'pwm_tim2_start', 'pwm_tim3_start', 'pwm_tim4_start', 'pwm_tim5_start',
                                'gpio_alternate_function_enable', '_pwm_channel1', '_pwm_channel2',
                                '_pwm_non_inverted', '_pwm_inverted', '_gpio_module_tim1_pa9',
-                               '_gpio_module_tim1_pb14', '_gpio_module_tim4_pb6'})
+                               '_gpio_module_tim1_pb14', '_gpio_module_tim2_pa5', '_gpio_module_tim3_pa6',
+                               '_gpio_module_tim4_pb6', '_gpio_module_tim5_pa0'})
             result.append(RuntimeLibrary(name,'MikroPWMGozF767',ROOT/'libraries/stm32/MikroPWMGozF767.pas',
-                                         names, 'Checked TIM1/TIM4 PWM and GPIO AF for GOZ-Window'))
+                                         names, 'Checked PWM pin/channel combinations for GOZ-Window and GOZ-Shuttle'))
             continue
         if name=='uart2-rx-dma-f767':
             from .uart2_rx_dma_f767 import OWNED,TARGET
@@ -237,15 +246,24 @@ def resolve_libraries(ids=(),target=None):
     return tuple(result)
 
 
-def validate_library_names(tokens,path,libraries):
+def validate_library_names(tokens,path,libraries,*,approved_with=None):
     if not libraries:return
     from .frontend import CompatibilityError
     module=Module(tokens,path);keys=module.keys
     owned=set().union(*(lib.names|{lib.unit.lower()} for lib in libraries))
     def fail(i,message):raise CompatibilityError(path,tokens[i],'MP023',message)
     if module.name in owned:fail(1,'Module name conflicts with the selected owned runtime library')
-    for index in sorted(declared_names(module)):
-        if keys[index] in owned:fail(index,'Declaration shadows a selected runtime library identifier: '+tokens[index].text)
+    from .f767_timer_registers import LIBRARY as F767_TIMER_LIBRARY, SNAPSHOT_FIELDS
+    timer_fields = SNAPSHOT_FIELDS if any(lib.id==F767_TIMER_LIBRARY for lib in libraries) else set()
+    conflicts = [index for index in sorted(declared_names(module)) if keys[index] in owned]
+    if timer_fields and any(keys[index] in timer_fields for index in conflicts):
+        from .record_members import definitions
+        records = definitions(module)
+        conflicts = [index for index in conflicts if not (keys[index] in timer_fields and any(
+            record['start']<index<record['end'] and record['fields'] is not None
+            and record['fields'].get(keys[index])==('named','dword') for record in records))]
+    for index in conflicts:
+        fail(index,'Declaration shadows a selected runtime library identifier: '+tokens[index].text)
     for dep,index in module.imports:
         if dep in {lib.unit.lower() for lib in libraries}:
             fail(index,'The selected runtime unit is injected automatically; explicit runtime USES is not supported in legacy sources')
@@ -270,7 +288,7 @@ def validate_library_names(tokens,path,libraries):
                 if keys[j] in owned:
                     fail(j,'Label shadows a selected runtime library identifier: '+tokens[j].text)
         if key=='with':
-            end = structured_with_end(tokens,keys,i)
+            end = structured_with_end(tokens,keys,i,approved_with)
             if end is None:
                 fail(i,'Runtime libraries require a structured WITH Name DO BEGIN ... END scope')
             for j in range(i+1,end):

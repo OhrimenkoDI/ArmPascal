@@ -161,7 +161,7 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     irq_edits,irq_allowed,irq_bindings=interrupts.context(source,path,target)
     from .libraries import resolve_libraries,validate_library_names
     library_plan=resolve_libraries(libraries,target)
-    validate_library_names(sig,path,library_plan)
+    validate_library_names(sig,path,library_plan,approved_with=approved_with)
     from .strings import lower_strings
     for t in sig:
         if t.kind == 'id' and t.text.lower() in ('mikrobytetohex','mikrolonginttohex','mikrofloattostr','mikrobyteslot','apcgpio','apcreadgpiobit','apcwritegpiobit','apcrambits','apcreadrambit','apcwriterambit','apcserialbits','apcreadserialbit','apcwriteserialbit','armserialbitsf401'):
@@ -244,11 +244,16 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     core_edits,core_starts=lower_systick(sig,path,libraries)
     string_edits.extend(core_edits)
     member_starts.update(core_starts)
+    from .f767_timer_registers import LIBRARY as F767_TIMER_LIBRARY, lower_timer_bits
+    timer_starts=set()
+    if F767_TIMER_LIBRARY in libraries:
+        timer_edits,timer_starts=lower_timer_bits(sig,path,target,project_string_storage,approved_with)
+        string_edits.extend(timer_edits)
     from .sbits import lower_sbits
     gpio_edits, gpio_starts, needs_gpio, needs_ram_bits, needs_serial_bits = lower_sbits(
         sig, path, target, project_string_storage, member_starts, absolute_ram_starts=absolute_ram_starts,
         direct_adxl_gpio=direct_adxl_gpio, shuttle_fixed_sbits=shuttle_fixed_sbits, approved_with=approved_with,
-        goz_shuttle_track_stop=goz_shuttle_track_stop)
+        goz_shuttle_track_stop=goz_shuttle_track_stop, timer_starts=timer_starts)
     string_edits.extend(gpio_edits)
     from .dma_buffers import lower_dma_buffers
     buffer_edits, buffer_starts = lower_dma_buffers(sig, path, libraries)

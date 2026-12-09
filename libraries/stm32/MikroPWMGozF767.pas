@@ -14,12 +14,18 @@ const
 
   _GPIO_MODULE_TIM1_PA9: LongWord = $109;
   _GPIO_MODULE_TIM1_PB14: LongWord = $11E;
+  _GPIO_MODULE_TIM2_PA5: LongWord = $105;
+  _GPIO_MODULE_TIM3_PA6: LongWord = $206;
   _GPIO_MODULE_TIM4_PB6: LongWord = $216;
+  _GPIO_MODULE_TIM5_PA0: LongWord = $200;
 
 function PWM_TIM1_Init(Frequency: LongWord): Word;
 procedure PWM_TIM1_Start(Channel: Byte; Module: Pointer);
 procedure PWM_TIM1_Set_Duty(Duty: Word; Inverted, Channel: Byte);
+procedure PWM_TIM2_Start(Channel: Byte; Module: Pointer);
+procedure PWM_TIM3_Start(Channel: Byte; Module: Pointer);
 procedure PWM_TIM4_Start(Channel: Byte; Module: Pointer);
+procedure PWM_TIM5_Start(Channel: Byte; Module: Pointer);
 procedure GPIO_Alternate_Function_Enable(Module: Pointer);
 
 implementation
@@ -34,7 +40,10 @@ const
   GpioA = $40020000;
   GpioB = $40020400;
   Tim1 = $40010000;
+  Tim2 = $40000000;
+  Tim3 = $40000400;
   Tim4 = $40000800;
+  Tim5 = $40000C00;
   TimMode1 = $18;
   TimCaptureEnable = $20;
   TimPrescaler = $28;
@@ -85,7 +94,10 @@ procedure GPIO_Alternate_Function_Enable(Module: Pointer);
 begin
   if Module = @_GPIO_MODULE_TIM1_PA9 then ConfigureAlternatePin(GpioA,1,9,1)
   else if Module = @_GPIO_MODULE_TIM1_PB14 then ConfigureAlternatePin(GpioB,2,14,1)
+  else if Module = @_GPIO_MODULE_TIM2_PA5 then ConfigureAlternatePin(GpioA,1,5,1)
+  else if Module = @_GPIO_MODULE_TIM3_PA6 then ConfigureAlternatePin(GpioA,1,6,2)
   else if Module = @_GPIO_MODULE_TIM4_PB6 then ConfigureAlternatePin(GpioB,2,6,2)
+  else if Module = @_GPIO_MODULE_TIM5_PA0 then ConfigureAlternatePin(GpioA,1,0,2)
   else Halt(205);
 end;
 
@@ -133,10 +145,28 @@ begin
   StoreRegister(Tim1 + TimCompare2, Duty);
 end;
 
+procedure PWM_TIM2_Start(Channel: Byte; Module: Pointer);
+begin
+  if (Channel <> _PWM_CHANNEL1) or (Module <> @_GPIO_MODULE_TIM2_PA5) then Halt(205);
+  StartChannel1(Tim2, Module);
+end;
+
+procedure PWM_TIM3_Start(Channel: Byte; Module: Pointer);
+begin
+  if (Channel <> _PWM_CHANNEL1) or (Module <> @_GPIO_MODULE_TIM3_PA6) then Halt(205);
+  StartChannel1(Tim3, Module);
+end;
+
 procedure PWM_TIM4_Start(Channel: Byte; Module: Pointer);
 begin
   if (Channel <> _PWM_CHANNEL1) or (Module <> @_GPIO_MODULE_TIM4_PB6) then Halt(205);
   StartChannel1(Tim4, Module);
+end;
+
+procedure PWM_TIM5_Start(Channel: Byte; Module: Pointer);
+begin
+  if (Channel <> _PWM_CHANNEL1) or (Module <> @_GPIO_MODULE_TIM5_PA0) then Halt(205);
+  StartChannel1(Tim5, Module);
 end;
 
 end.

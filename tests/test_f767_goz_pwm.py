@@ -24,6 +24,20 @@ class F767GozPwmTests(unittest.TestCase):
         self.assertIn('MikroDelayF767',generated)
         self.assertNotIn('MikroClockHse8F767',generated)
 
+    def test_shuttle_start_pairs_use_the_same_explicit_library(self):
+        support = resolve_libraries([OPTION],TARGET)[-1]
+        for timer,pin in ((2,'PA5'),(3,'PA6'),(5,'PA0')):
+            call = f'PWM_TIM{timer}_Start'
+            descriptor = f'_GPIO_MODULE_TIM{timer}_{pin}'
+            with self.subTest(timer=timer,pin=pin):
+                self.assertIn(call.casefold(),support.names)
+                self.assertIn(descriptor.casefold(),support.names)
+                source = f'program Probe; begin {call}(_PWM_CHANNEL1,@{descriptor}); end.'
+                generated,_ = translate(source,target=TARGET,libraries=[OPTION])
+                self.assertIn('MikroPWMGozF767',generated)
+                generated,_ = translate(source,target=TARGET)
+                self.assertNotIn('MikroPWMGozF767',generated)
+
     def test_requires_f767_and_does_not_inject_by_default(self):
         for target in ('STM32F401RC','STM32H743VI'):
             with self.subTest(target=target), self.assertRaisesRegex(ValueError,'LIB001.*STM32F767ZI'):
