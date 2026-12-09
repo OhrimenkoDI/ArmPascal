@@ -187,11 +187,49 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
         return items[0][1]
     ram={}
     qualified={}
+    indexed_assignments = {}
+
+    def indexed_word_target(field_index):
+        root = field_index - 5
+        if (target != 'STM32F767ZI' or root < 1 or module.public(root)
+                or tokens[root].kind != 'id' or keys[root + 1] != '['
+                or keys[root + 3:field_index] != [']', '.']
+                or not re.fullmatch(r'[0-9]{1,10}', keys[root + 2])
+                or not re.fullmatch(r'[0-9]{1,10}', keys[field_index + 2])
+                or keys[field_index + 3:field_index + 4] != [':=']):
+            return None
+        name = keys[root]
+        visible = [owner for owner, start, names in imports.values() if start <= root and name in names]
+        if len(visible) != 1:
+            return None
+        owner, = visible
+        from .const_pointers import enum_declarations
+        from .record_members import public_indexed_word_field
+        support = {'system', 'word', 'apcrambits', 'apcreadrambit', 'apcwriterambit'}
+        protected = support | {name, owner.name}
+        if (module.name in protected or protected.intersection(scopes.names)
+                or any(keys[i] in protected for i in enum_declarations(module))
+                or any(support.intersection(names) or (other is not owner and owner.name in names)
+                       for other, start, names in imports.values() if start <= root)):
+            return None
+        value = public_indexed_word_field(owner, name, int(keys[root + 2]), tokens[field_index].text, project)
+        if value is None:
+            return None
+        bit = int(keys[field_index + 2])
+        if bit >= 16:
+            fail(field_index + 2, 'RAM bit index exceeds the declared Word field width')
+        return root, (value, 16, bit)
+
     for i in candidates:
         if tokens[i].kind!='id':fail(i,'RAM bit storage must be a directly named stored variable')
         name=keys[i]
         if i and keys[i-1] in ('.','@','^'):
-            fail(i,'Qualified/addressed RAM bit access is not supported')
+            indexed = indexed_word_target(i)
+            if indexed is None:
+                fail(i,'Qualified/addressed RAM bit access is not supported')
+            indexed_assignments[i], ram[i] = indexed
+            allowed.add(tokens[i+2].start)
+            continue
         visible=[owner for owner,start,names in imports.values() if start<=i and name in names]
         protected={name, 'system'} | set(types)
         if name in scopes.names or not visible:
@@ -600,7 +638,8 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
             if not write and not has_bits(first,last):continue
             if write:
                 name=ram_lhs if ram_lhs is not None else i-1
-                if name==0 or keys[name-1] not in (';','begin','then','else','do','repeat',':'):
+                lhs_start=indexed_assignments.get(name,name)
+                if lhs_start==0 or keys[lhs_start-1] not in (';','begin','then','else','do','repeat',':'):
                     fail(name,'sbit cannot be a loop counter or complex assignment target')
             else:lhs=validate_lhs(i)
             if last<len(keys) and keys[last] in ('to','downto'):fail(i,'sbit cannot be used in a FOR control assignment')
@@ -629,7 +668,7 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
                     fail(first,'Constant sbit assignments must be 0 or 1; runtime integer assignments use their low bit')
                 try:code=ram_write(name,value.code) if ram_lhs is not None else bindings[keys[name]].write_statement(value.code)
                 except ValueError as exc:fail(name,str(exc))
-                edits.append((tokens[name].start,tokens[last-1].end,code));covered.update(range(name,last))
+                edits.append((tokens[lhs_start].start,tokens[last-1].end,code));covered.update(range(lhs_start,last))
             else:
                 edits.append((tokens[first].start,tokens[last-1].end,value.code));covered.update(range(first,last))
         elif key in ('if','while','until'):

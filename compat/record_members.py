@@ -217,6 +217,67 @@ def public_record_field(owner, name, members, scalar_kind, project, *, fixed_dtc
     return code if field==('named',scalar_kind) else None
 
 
+def public_indexed_word_field(owner, name, index, field, project):
+    """Prove an indexed Word field in public ordinary array storage."""
+    from .const_pointers import enum_declarations
+    from .ram_scopes import ScalarScopes
+    from .sbit_bindings import public_names
+
+    def unsupported(_index, _message):
+        raise ValueError
+
+    records = definitions(owner)
+    try:
+        scopes = ScalarScopes(owner, {record['name']: record['name'] for record in records}, unsupported)
+    except ValueError:
+        return None
+    roots = scopes.names.get(name, ())
+    if len(roots) != 1 or not public_ordinary_storage(owner, roots[0]):
+        return None
+    declaration = roots[0].declaration
+    keys = owner.keys
+    if (keys[declaration + 1:declaration + 4] != [':', 'array', '[']
+            or keys[declaration + 5:declaration + 6] != ['..']
+            or keys[declaration + 7:declaration + 9] != [']', 'of']
+            or keys[declaration + 10:declaration + 11] != [';']):
+        return None
+    section = next((key for key in reversed(keys[:declaration])
+                    if key in ('var', 'threadvar', 'const', 'type')), None)
+    following = declaration + 11
+    next_declaration = (following + 1 < len(keys) and owner.tokens[following].kind == 'id'
+                        and keys[following + 1] in (':', ','))
+    if (section != 'var' or following >= len(keys)
+            or not (next_declaration or keys[following] in ('var', 'type', 'const', 'procedure',
+                                                           'function', 'implementation', 'end'))):
+        return None
+    bounds = (keys[declaration + 4], keys[declaration + 6])
+    if not all(re.fullmatch(r'[0-9]{1,10}', bound) for bound in bounds):
+        return None
+    lower, upper = map(int, bounds)
+    if not lower <= index <= upper <= 0x7FFFFFFF:
+        return None
+    type_name = keys[declaration + 9]
+    candidates = [record for record in records if record['name'] == type_name]
+    if len(candidates) != 1:
+        return None
+    record, = candidates
+    type_index = record['nameIndex']
+    if (not record['moduleScope'] or not owner.public(type_index) or record['packed']
+            or record['end'] >= declaration or record['fields'] is None
+            or {binding.declaration for binding in scopes.names.get(type_name, ())} != {type_index}
+            or record['fields'].get(field.casefold()) != ('named', 'word')):
+        return None
+    reserved = {'word', 'system'}
+    protected = reserved | {name, type_name}
+    if reserved.intersection(scopes.names) or any(keys[i] in protected for i in enum_declarations(owner)):
+        return None
+    for dependency, _ in owner.imports:
+        sources = [unit for unit in project.modules if unit.is_unit and unit.name == dependency]
+        if len(sources) != 1 or reserved.intersection(public_names(sources[0])):
+            return None
+    return f'{owner.tokens[1].text}.{owner.tokens[declaration].text}[{index}].{field}'
+
+
 def public_dword_member(owner, name, field, project):
     binding = public_plain_record(owner,name,'dword',project)
     if binding is None:
