@@ -35,6 +35,30 @@ class ShuttleForceUARTTests(unittest.TestCase):
         self.assertTrue(result['requiresRAMBits'])
         self.assertFalse(result['requiresGPIO'])
 
+    def test_output_branch_copies_outprog_and_preserves_order(self):
+        owner = ('unit uPerf; var MainStatus:DWord; absolute 0x2000F000; '
+                 'OutProg:DWord; absolute 0x2000F018; OutMask:DWord; absolute 0x2000F01C; '
+                 'OutUser:DWord; absolute 0x2000F020; OutPhys:DWord; absolute 0x2000F014; '
+                 'ForceOutBit:sbit at MainStatus.20; implementation end.')
+        body = (BODY.replace('ForceUARTBit', 'ForceOutBit').replace('InpUARTMask', 'OutMask')
+                .replace('InpUARTPhys', 'OutProg').replace('InpUARTUser', 'OutUser'))
+        code, result = convert(body=body, owner=owner)
+        operations = ['APCWriteRAMBit($2000F000, 32, 20, $1)', 'OutMask:=0;',
+                      'OutUser:=OutProg;', 'APCWriteRAMBit($2000F000, 32, 20, $0)']
+        offsets = [code.index(operation) for operation in operations]
+        self.assertEqual(offsets, sorted(offsets))
+        self.assertTrue(result['requiresRAMBits'])
+        self.assertFalse(result['requiresGPIO'])
+        for changed in (body.replace('OutUser:=OutProg', 'OutUser:=OutPhys'),
+                        body.replace('OutMask:=0; OutUser:=OutProg;', 'OutUser:=OutProg; OutMask:=0;')):
+            with self.subTest(body=changed), self.assertRaisesRegex(CompatibilityError, 'MP022'):
+                convert(body=changed, owner=owner)
+        with self.assertRaisesRegex(CompatibilityError, 'MP022'):
+            convert(body=body, owner=owner, enabled=False)
+        with self.assertRaisesRegex(CompatibilityError, 'MP022'):
+            convert(body=body, owner=owner, consumer=CONSUMER.replace('uses uPerf;', 'uses uPerf, Other;'),
+                    extra='unit Other; var OutProg:DWord; implementation end.')
+
     def test_an_imported_record_field_does_not_shadow_the_bare_alias(self):
         code, result = convert(consumer=CONSUMER.replace('uses uPerf;', 'uses uPerf, Other;'),
                                extra='unit Other; type T=record InpUARTPhys:DWord; end; implementation end.')

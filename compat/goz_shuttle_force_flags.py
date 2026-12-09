@@ -6,9 +6,11 @@ from .records import record_definitions
 from .scoped_aliases import declared_names
 
 
-FORCE_BITS = {'forceliftbit': 23, 'forcemovebit': 22, 'forceuartbit': 21}
-UART_INITIALIZATION = ['inpuartmask', ':=', '0', ';', 'inpuartuser', ':=', 'inpuartphys', ';']
-UART_FIELDS = {'inpuartmask', 'inpuartuser', 'inpuartphys'}
+FORCE_BITS = {'forceliftbit': 23, 'forcemovebit': 22, 'forceuartbit': 21, 'forceoutbit': 20}
+FORCE_INITIALIZATION = {
+    'forceuartbit': ('inpuartmask', 'inpuartuser', 'inpuartphys'),
+    'forceoutbit': ('outmask', 'outuser', 'outprog'),
+}
 
 
 def verified_force_flag_accesses(consumer, bindings, owners, visible_units):
@@ -27,17 +29,18 @@ def matches_forms(consumer, binding, owner, visible_units, name, bit):
     start, end = binding.declaration_start, binding.declaration_end
     if owner.keys[start:end + 1] != [name, ':', 'sbit', 'at', 'mainstatus', '.', str(bit), ';']:
         return False
-    uart = name == 'forceuartbit'
-    if uart and not _uart_fields_are_visible(consumer, owner, visible_units):
+    initialization = FORCE_INITIALIZATION.get(name)
+    if initialization and not _fields_are_visible(consumer, owner, visible_units, set(initialization)):
         return False
     guard = ['if', name, '=', '0', 'then', 'exit', ';']
     pair = ['if', 'bval', '=', '1', 'then', 'begin', name, ':=', '1', ';']
-    if uart:
-        pair.extend(UART_INITIALIZATION)
+    if initialization:
+        mask, user, source = initialization
+        pair.extend((mask, ':=', '0', ';', user, ':=', source, ';'))
     pair.extend(('end', 'else', 'begin', name, ':=', '0', ';', 'end', ';', 'exit', ';'))
     references = [i for i, key in enumerate(consumer.keys) if key == name]
     stores = [i for i in references if consumer.keys[i - 1:i + len(guard) - 1] != guard]
-    expects_guards = not uart
+    expects_guards = initialization is None
     has_guards = len(references) != len(stores)
     if len(stores) != 2 or has_guards != expects_guards:
         return False
@@ -45,15 +48,15 @@ def matches_forms(consumer, binding, owner, visible_units, name, bit):
     return first >= 0 and consumer.keys[first:first + len(pair)] == pair
 
 
-def _uart_fields_are_visible(consumer, owner, visible_units):
-    return (UART_FIELDS <= _uart_names(owner, public_only=True)
-            and not _uart_names(consumer)
-            and not any(_uart_names(unit, public_only=True) for unit in visible_units if unit is not owner))
+def _fields_are_visible(consumer, owner, visible_units, fields):
+    return (fields <= _bare_field_names(owner, fields, public_only=True)
+            and not _bare_field_names(consumer, fields)
+            and not any(_bare_field_names(unit, fields, public_only=True) for unit in visible_units if unit is not owner))
 
 
-def _uart_names(module, *, public_only=False):
+def _bare_field_names(module, fields, *, public_only=False):
     names = [index for index in declared_names(module) | enum_declarations(module)
-             if module.keys[index] in UART_FIELDS and (not public_only or module.public(index))]
+             if module.keys[index] in fields and (not public_only or module.public(index))]
     if not names:
         return set()
     records = record_definitions(module.tokens, {})
