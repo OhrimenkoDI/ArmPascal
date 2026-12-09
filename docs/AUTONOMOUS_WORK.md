@@ -20,10 +20,13 @@ DWord прошли Debug и Release. С существующими библио�
 проверка проходит `uTimers`, `uTiming`, `uMainVar` и `uUART5DMA`.
 Адрес, побайтное обнуление буфера UART5 и порядок настройки DMA проверены
 в двух машинных образах. Буфер USART2 помещается в SRAM по решению
-компоновщика. Машинная проба прошла Debug и Release. Проверка Aero15t
-преобразовала 11 модулей. Следующая точка — `Ethernet/HAL_Ethernet.mpas:825:41`
-(`MP005`). [Проба UART5](../reports/F767_AERO15T_UART5_RX_DMA_2026-12-09.md) ·
-[Проба USART2](../reports/F767_AERO15T_USART2_RX_DMA_2026-12-09.md).
+компоновщика. Машинная проба прошла Debug и Release. Привязка регистров
+Ethernet прошла проверку ширины и порядка 32-битных обращений в обоих
+профилях. Проверка Aero15t преобразовала 12 модулей. Следующая точка —
+`Ethernet/HAL_STM32F7xx.mpas:2750:4` (`MP016`, инструкция STR).
+[Проба UART5](../reports/F767_AERO15T_UART5_RX_DMA_2026-12-09.md) ·
+[Проба USART2](../reports/F767_AERO15T_USART2_RX_DMA_2026-12-09.md) ·
+[Регистры Ethernet](../reports/F767_AERO15T_ETH_MMIO_2026-12-09.md).
 [Чтение DWord](../reports/F767_AERO15T_NESTED_DWORD_READ_2026-12-09.md) ·
 [Поля Char и воспроизведение](../reports/F767_AERO15T_NESTED_CHAR_ARRAY_2026-12-09.md).
 [Проверка вложенного DWord](../reports/F767_AERO15T_NESTED_DWORD_BIT_2026-12-09.md) ·

@@ -2,7 +2,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from compat.eth_mmio_f767 import FIX, SHUTTLE_FIX, TARGET, verify_project
+from compat.eth_mmio_f767 import AERO_FIX, FIX, SHUTTLE_FIX, TARGET, verify_project
 from compat.fixes import prepare_fixed_sources
 from compat.frontend import CompatibilityError, translate
 from compat.project import read_source
@@ -46,6 +46,21 @@ class EthernetMMIOTests(unittest.TestCase):
                                   [texts[0],self.texts[1],texts[2]],(SHUTTLE_FIX,))
         with self.assertRaisesRegex(ValueError,'FIX001.*goz-window-ether-mmio'):
             prepare_fixed_sources(paths,texts,(FIX,))
+
+    def test_aero_uses_the_same_register_layout_with_its_own_driver(self):
+        ethernet = ROOT/'legacy-snapshots/autonomy-20261206/Aero15t/Ethernet'
+        paths = [ethernet/path.name for path in SOURCES]
+        if not all(path.is_file() for path in paths):
+            self.skipTest('Aero15t snapshot is not installed')
+        texts = [read_source(path)[0] for path in paths]
+        fixed, remaining, applied = prepare_fixed_sources(paths,texts,(AERO_FIX,'ether-address-copies'))
+        self.assertFalse(remaining)
+        self.assertEqual(verify_project(paths,fixed,applied,TARGET),
+                         {str(paths[0]):'registers',str(paths[1]):'driver'})
+        self.assertEqual(paths[0].read_bytes(),SOURCES[0].read_bytes())
+        self.assertEqual(paths[2].read_bytes(),SOURCES[2].read_bytes())
+        with self.assertRaisesRegex(ValueError,'FIX001.*aero15t-ether-mmio'):
+            prepare_fixed_sources(SOURCES,self.texts,(AERO_FIX,))
 
     def test_wrong_digest_missing_or_duplicate_source_is_rejected(self):
         with tempfile.TemporaryDirectory() as temp:

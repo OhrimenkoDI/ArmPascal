@@ -5,6 +5,7 @@ import hashlib
 FIX = 'goz-window-ether-mmio'
 SHUTTLE_FIX = 'goz-shuttle-ether-mmio'
 G2T_FIX = 'goz-g2t-ether-mmio'
+AERO_FIX = 'aero15t-ether-mmio'
 G2T_DRIVER = 'g2t-driver'
 TARGET = 'STM32F767ZI'
 BASE = 0x40028000
@@ -21,7 +22,9 @@ SHUTTLE_MODULES = {**MODULES,
                    'drv_ethernet':'131af4982b50cb1d75fe7467e4b59c97e312eb0cf4a84e423068102c3b7584bb'}
 G2T_MODULES = {**MODULES,
                'drv_ethernet':'1891759acbbed3728dfc75fea7090d45021fe0b1fd520486665d4fda3397de47'}
-FIX_MODULES = {FIX:MODULES, SHUTTLE_FIX:SHUTTLE_MODULES, G2T_FIX:G2T_MODULES}
+AERO_MODULES = {**MODULES,
+                'drv_ethernet':'f37cd0620c5116b9c074e2ac5cdefab4b89cc34d750b395d2c9c7df2091a7ab5'}
+FIX_MODULES = {FIX:MODULES, SHUTTLE_FIX:SHUTTLE_MODULES, G2T_FIX:G2T_MODULES, AERO_FIX:AERO_MODULES}
 
 
 def fail(message):
@@ -129,7 +132,7 @@ def lower(tokens, role, target):
         start,end = register_declaration(keys)
         first,stop = tokens[start+3],tokens[end-1]
         guard = (f'{{$if SizeOf(TETH_TypeDef) <> {SIZE}}}'
-                 '{$error FIX001: Unexpected GOZ-Window Ethernet register layout}{$endif} ')
+                 '{$error FIX001: Unexpected F767 Ethernet register layout}{$endif} ')
         edits.append((tokens[start].start,tokens[start].start,guard))
         edits.append((first.start,stop.end,f' absolute ${BASE:08X};'))
         allowed.update(token.start for token in tokens[start+3:end])

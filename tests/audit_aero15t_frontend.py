@@ -23,7 +23,7 @@ WORK = ROOT/'build/aero15t-frontend-current'
 PROJECT = SNAPSHOT/'Aero15t.mppar'
 UNITS = (SNAPSHOT/'Model/uModelData.mpas', SNAPSHOT/'Libs/uGeometry.mpas')
 FIXES = ('ether-address-copies',)
-PERIPHERAL_FIXES = (*FIXES, 'aero15t-uart5-rx')
+PERIPHERAL_FIXES = (*FIXES, 'aero15t-uart5-rx', 'aero15t-ether-mmio')
 PERIPHERALS = ('timer-registers-f767','systick-f767','gpio-f767','nvic-f767','pwm-goz-f767',
                'uart-f767','uart2-rx-dma-f767','bit-ops-f767','i2c2-f767','can1-f767','eeprom-registers-f767')
 

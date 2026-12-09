@@ -6,7 +6,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 import apc
-from compat.eth_mmio_f767 import BASE, FIX, SHUTTLE_FIX, TARGET
+from compat.eth_mmio_f767 import AERO_FIX, BASE, FIX, SHUTTLE_FIX, TARGET
 from compat.frontend import translate
 from run_f767_eth_mmio_strategy import BODY, ROOT, expected, observe, register_block
 from run_f767_goz_uart import build_machine, load, store
@@ -104,10 +104,12 @@ def native_shuttle_binding():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--shuttle',action='store_true')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--shuttle',action='store_true')
+    mode.add_argument('--aero',action='store_true')
     args=parser.parse_args()
-    work = WORK.with_name(WORK.name+'-shuttle') if args.shuttle else WORK
-    fix = SHUTTLE_FIX if args.shuttle else FIX
+    fix, suffix = (AERO_FIX, '-aero') if args.aero else (SHUTTLE_FIX, '-shuttle') if args.shuttle else (FIX, '')
+    work = WORK.with_name(WORK.name+suffix)
     block, offsets, _ = register_block()
     paths = {}
     for stem,value in sources(block).items():
@@ -157,8 +159,12 @@ def main():
         hash_asm = hashlib.sha256((out/(name+'.disasm.txt')).read_bytes()).hexdigest()
         report['profiles'][profile] = {'binSha256':build['sha256'],'disassemblySha256':hash_asm,
                                        'binding':binding,'operations':observations}
-    report_name = 'f767-shuttle-eth-mmio-import-tests.json' if args.shuttle else 'f767-eth-mmio-import-tests.json'
-    (ROOT/'reports'/report_name).write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
+    if args.aero:
+        report_path = work/'trace.json'
+    else:
+        report_name = 'f767-shuttle-eth-mmio-import-tests.json' if args.shuttle else 'f767-eth-mmio-import-tests.json'
+        report_path = ROOT/'reports'/report_name
+    report_path.write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
     print('Ethernet record binding and 13 exact MMIO operations in both units passed per profile')
 
 
