@@ -327,6 +327,7 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
            'fixedDTCMRecord': any(mapping['fixedDTCMRecord'] for mapping in maps.values()),
            'fixedUART2RxDMABuffer': bool(fixed_uart2_rx),
            'fixedUART5RxDMABuffer': any(mapping['fixedUART5RxDMABuffer'] for mapping in maps.values()),
+           'sramSections': sorted({region for mapping in maps.values() for region in mapping['sramSections']}),
            'dtcmLayout': dtcm_layout, 'optimizeSize':optimize_size, 'gozG2TLegacyFPSCR':goz_g2t_legacy_fpscr,
            'legacyFPSCR':legacy_fpscr}
     def remap(message):

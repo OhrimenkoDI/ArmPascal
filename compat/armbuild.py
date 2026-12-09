@@ -35,7 +35,7 @@ def optimization_flags(target, profile, optimize_size=False):
 
 
 def board_sources(target, *, fixed_dtcm_record=False, fixed_uart2_rx=False, fixed_uart5_rx=False, dtcm_layout=None,
-                  goz_g2t_legacy_fpscr=False, legacy_fpscr=False):
+                  goz_g2t_legacy_fpscr=False, legacy_fpscr=False, sram_sections=()):
     from .startup_fpscr import startup_fpscr_bits
     fpscr_bits = startup_fpscr_bits(target.name,target.fpu,dtcm_layout,legacy_fpscr=legacy_fpscr,
                                    goz_g2t_legacy_fpscr=goz_g2t_legacy_fpscr)
@@ -138,6 +138,12 @@ def board_sources(target, *, fixed_dtcm_record=False, fixed_uart2_rx=False, fixe
   dsb
 '''
         bss_init = ''
+    extended_ram_init = ''
+    if sram_sections:
+        from .h743_sram import TARGET, startup as sram_startup
+        if target.name != TARGET:
+            raise ValueError('RAM001: D2/D3 SRAM sections require STM32H743VI')
+        extended_ram_init = sram_startup(sram_sections)
     startup = f'''.syntax unified
 .cpu {target.cpu}
 .thumb
@@ -155,7 +161,7 @@ g_vectors:
 .thumb_func
 _START:
   cpsid i
-{axi_init}  ldr r0, =_etext
+{axi_init}{extended_ram_init}  ldr r0, =_etext
   ldr r1, =_data
   ldr r2, =_edata
 1:
@@ -259,10 +265,11 @@ def build(cfg, profile, backend):
     dtcm_layout = cfg.get('dtcmLayout')
     goz_g2t_legacy_fpscr = cfg.get('gozG2TLegacyFPSCR',False)
     legacy_fpscr = cfg.get('legacyFPSCR',False)
+    sram_sections = cfg.get('sramSections', ())
     assembly, unit = board_sources(target, fixed_dtcm_record=fixed_dtcm_record,
                                    fixed_uart2_rx=fixed_uart2_rx, fixed_uart5_rx=fixed_uart5_rx,
                                    dtcm_layout=dtcm_layout, goz_g2t_legacy_fpscr=goz_g2t_legacy_fpscr,
-                                   legacy_fpscr=legacy_fpscr)
+                                   legacy_fpscr=legacy_fpscr, sram_sections=sram_sections)
     bindings=cfg.get('interruptBindings',[])
     org_flags=[]
     boot_units=()
@@ -294,7 +301,13 @@ def build(cfg, profile, backend):
              '-Fu'+str(out),'-Fo'+str(out),'-FU'+str(out),'-FE'+str(out)]
     flags += ['-Fu'+str(p) for p in [cfg['source'].parent,*cfg['unitPaths']]]
     run(flags+['-B','-Ur',unit_file])
-    link = flags+org_flags+['-B','-Wp'+target.linker_device,'-o'+name,cfg['source']]
+    placement_flags = []
+    if sram_sections:
+        from .h743_sram import linker_script
+        sram_script = out/'apc-sram.ld'
+        sram_script.write_text(linker_script(sram_sections), encoding='ascii')
+        placement_flags.append('-k-T'+sram_script.name)
+    link = flags+placement_flags+org_flags+['-B','-Wp'+target.linker_device,'-o'+name,cfg['source']]
     try:
         run(link)
     except RuntimeError as error:
@@ -331,6 +344,9 @@ def build(cfg, profile, backend):
               'hardwareTested':False,'optimizationFlags':list(optimizer),
               'abi':'soft-float; no FPU initialization' if target.fpu=='SOFT' else 'core-register float arguments; hardware FPU initialized',
               'interruptBindings':bindings}
+    if sram_sections:
+        from .h743_sram import placements
+        result['additionalRam'] = placements(sram_sections, symbols)
     if boot_units:
         result['irqOrgBootUnits'] = list(boot_units)
     if fixed_dtcm_record:

@@ -25,6 +25,8 @@ def linked_sections(text):
 
 def linked_symbols(text, sections, layout):
     functions, variables, constants = {}, [], []
+    ram_ranges = [(layout['ramBase'], layout['ramCapacity'])]
+    ram_ranges.extend((region['address'], region['bytes']) for region in layout.get('additionalRam', ()))
     for value, size, kind, section_index, name in SYMBOL.findall(text):
         address, size = int(value,16), int(size)
         section = int(section_index)-1
@@ -39,7 +41,7 @@ def linked_symbols(text, sections, layout):
             else:
                 current['aliases'].append(name)
                 current['bytes'] = max(current['bytes'],size)
-        elif layout['ramBase'] <= address < layout['ramBase']+layout['ramCapacity']:
+        elif any(start <= address < start + length for start, length in ram_ranges):
             variables.append(entry)
         elif sections[section]['loaded'] and name.startswith(('TC_$','_$','RESSTR')):
             constants.append(entry)
@@ -168,6 +170,8 @@ def extract(report, run, *, sfr=(), source_location=None):
     for key in ('fixedDTCMRecord', 'fixedDTCMStorage'):
         if key in report:
             memory[key] = report[key]
+    if 'additionalRam' in report:
+        memory['additionalRam'] = report['additionalRam']
     reservations = fixed_ram_reservations(report)
     reserved, end = 0, 0
     for region in reservations:
@@ -206,7 +210,9 @@ def markdown(data):
               '| --- | ---: | ---: | ---: |']
     for label, used, capacity in (
             ('Flash image',memory['flashUsed'],memory['flashCapacity']),
-            ('Static RAM',memory['ramStatic'],memory['ramCapacity'])):
+            ('Static RAM',memory['ramStatic'],memory['ramCapacity']),
+            *((region['name'], region['bytes'], region['capacityBytes'])
+              for region in memory.get('additionalRam', ()))):
         lines.append(f'| {label} | {used:,} | {capacity:,} | {used/capacity:.1%} |')
     lines += ['', f"Thumb instructions occupy **{memory['instructions']:,} bytes**.",
               f"Data and padding in the BIN occupy **{memory['flashDataAndPadding']:,} bytes**.",

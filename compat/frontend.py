@@ -245,6 +245,9 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     from .absolute_sfr import lower_absolute_sfr
     sfr_edits, sfr_starts = lower_absolute_sfr(sig, path, target, fixed_sfr_starts)
     string_edits.extend(sfr_edits)
+    from .h743_sram import section_literals
+    sram_literals = section_literals(sig, path, target)
+    literal_starts.update(sram_literals)
     from .absolute_ram import bind_absolute_ram
     _, ram_edits, absolute_ram_starts, dtcm_record = bind_absolute_ram(sig, path, target, dtcm_layout=dtcm_layout)
     string_edits.extend(ram_edits)
@@ -451,7 +454,7 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     return generated, {'source': str(path), 'unit': sig[1].text, 'kind': sig[0].text.lower(),
                        'spans': spans, 'original': source, 'generated': generated, 'requiresGPIO': needs_gpio, 'requiresRAMBits': needs_ram_bits, 'requiresSerialBits': needs_serial_bits,
                        'requiresDeviceMemory': needs_device_memory, 'interrupts': irq_bindings, 'fixedDTCMRecord': dtcm_record,
-                       'fixedUART2RxDMABuffer': dtcm_uart2_rx, 'fixedUART5RxDMABuffer': dtcm_uart5_rx}
+                       'fixedUART2RxDMABuffer': dtcm_uart2_rx, 'fixedUART5RxDMABuffer': dtcm_uart5_rx, 'sramSections': sorted(set(sram_literals.values()))}
 
 
 def original_location(mapping, line, column):

@@ -48,7 +48,7 @@ TARGETS = {t.name:t for t in [
            'SRAM1 + SRAM2; CCM excluded',hardware_fpu='FPV4_S16',reserved_irqs=(79,)),
     Target('STM32F767ZI','cortex-m7','ARMV7EM','STM32F767',0x200000,0x20020000,0x60000,110,'SRAM1 + SRAM2; DTCM excluded',hardware_fpu='VFPV3_D16'),
     Target('STM32H743VI','cortex-m7','ARMV7EM','STM32H743',0x200000,0x24000000,0x80000,150,
-           'AXI SRAM; DTCM and D2/D3 excluded',hardware_fpu='VFPV3_D16',
+           'AXI SRAM; optional D2/D3 sections',hardware_fpu='VFPV3_D16',
            reserved_irqs=(42,64,65,66,67,79,123,126,143,147,148)),
 ]}
 
