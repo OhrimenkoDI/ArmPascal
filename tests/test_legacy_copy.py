@@ -1,7 +1,8 @@
 import unittest
 
 from compat.frontend import CompatibilityError, translate
-from compat.string_project import StringProject
+from compat.string_copy import visible_copy_calls
+from compat.string_project import Storage, StringProject
 
 
 SIGNATURE = 'procedure Copy(var Source, Receiver:string; S,C:word);'
@@ -37,6 +38,33 @@ class LegacyCopyTests(unittest.TestCase):
         ):
             with self.subTest(kwargs=kwargs), self.assertRaisesRegex(CompatibilityError,'MP016'):
                 self.translate_caller(**kwargs)
+
+    def test_call_before_and_after_a_verified_with(self):
+        declarations = ('type TState=record Num:word; end; TTag=record Text:string[4]; end; '
+                        'var State:TState; Tag:TTag; ')
+        with_block = 'with State do begin Num:=3; end;'
+        self.assertIn(CALL+with_block+CALL,
+                      self.translate_caller(call=CALL+with_block+CALL,declarations=declarations))
+
+    def test_only_calls_outside_the_lexical_with_scope_are_resolved(self):
+        header = 'program Probe; uses LegacyCopySource; var FromText,ToText:string[20]; StartAt:byte; begin '
+        source = (header+CALL+'with State do begin if Enabled then begin '+CALL+
+                  ' end; end;'+CALL+' end.')
+        project = StringProject([source,OWNER],['Probe.mpas','LegacyCopySource.mpas'])
+        caller = project.modules[0]
+        locations = [i+1 for i,key in enumerate(caller.keys) if key=='copy']
+        self.assertEqual(len(locations),3)
+        buffers = {name:Storage(20) for name in ('fromtext','totext')}
+        self.assertEqual(visible_copy_calls(caller,project,buffers),{locations[0],locations[2]})
+
+    def test_uncertain_with_scope_and_multiple_copy_owners_stay_guarded(self):
+        declarations = 'type TState=record Num:word; end; var State:TState; '
+        with self.assertRaisesRegex(CompatibilityError,'MP016'):
+            self.translate_caller(call='with State do Num:=3;'+CALL,declarations=declarations)
+        with self.assertRaisesRegex(CompatibilityError,'MP016'):
+            self.translate_caller(call='with State do begin Num:=3; end;'+CALL,
+                                  uses='LegacyCopySource, Other',declarations=declarations,
+                                  extra=[('Other.mpas',OWNER.replace('LegacyCopySource','Other'))])
 
     def test_only_observed_index_stores_are_admitted(self):
         for owner in (OWNER.replace('I:integer','I:word'), OWNER.replace('I-S+1','I+S-1'),

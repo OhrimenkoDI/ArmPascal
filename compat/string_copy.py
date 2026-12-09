@@ -34,11 +34,24 @@ def visible_copy_calls(module, project, variables):
                   if keys[i:i+2] == ['copy','('] and keys[i-1] in ('begin',';','then','else','do',':')
                   and keys[i+3] == keys[i+5] == ',' and keys[i+2] in variables and keys[i+4] in variables
                   and all(not (variables[key].readonly or variables[key].character_array) for key in (keys[i+2],keys[i+4]))]
-    if not candidates or project is None or any(key in ('with','object','class') for key in keys):
+    if not candidates or project is None or any(key in ('object','class') for key in keys):
         return set()
 
     from .const_pointers import enum_declarations
     from .scoped_aliases import declared_names
+    from .with_scopes import structured_with_end
+
+    with_scopes = []
+    for i, key in enumerate(keys):
+        if key!='with':
+            continue
+        end = structured_with_end(module.tokens,keys,i)
+        if end is None:
+            return set()
+        with_scopes.append((i,end))
+    candidates = [i for i in candidates if not any(start<=i<=end for start,end in with_scopes)]
+    if not candidates:
+        return set()
 
     if any(keys[i] == 'copy' for i in declared_names(module) | enum_declarations(module)):
         return set()
