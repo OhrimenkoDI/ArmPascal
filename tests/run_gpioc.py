@@ -62,10 +62,9 @@ def main():
                         assert oracle.normalize(data['trace'])==trace,(target_name,bit,form,profile)
                         group[profile]={'binSha256':built['sha256'],'flashBytes':built['flashBytes'],'staticRamBytes':built['staticRamBytes'],**data}
             print(target_name,'GPIOC program/unit four output bits default/O4-SSA/Debug/Release passed',flush=True)
-        for target_name in ('STM32G030F6','STM32H743VI'):
-            try:translate('program P;var Led:sbit at GPIOC_ODR.13;begin Led:=1;end.',target=target_name)
-            except CompatibilityError as e:assert e.code=='MP022' and 'GPIO001' in str(e)
-            else:raise AssertionError('Unverified C target accepted')
+        try:translate('program P;var Led:sbit at GPIOC_ODR.13;begin Led:=1;end.',target='STM32G030F6')
+        except CompatibilityError as e:assert e.code=='MP022' and 'GPIO001' in str(e)
+        else:raise AssertionError('Unverified C target accepted')
         report['status']='passed'
     except Exception as exc:report['status']='failed';report['error']=str(exc);raise
     finally:

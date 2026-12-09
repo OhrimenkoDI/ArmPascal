@@ -1,4 +1,4 @@
-"""Core-only F401/F767/H743 builds. No flash, PLL, DMA, cache or IRQ driver setup."""
+"""Core-only F401/F767/H743 builds and target-specific startup."""
 from dataclasses import replace
 import hashlib
 import json
@@ -112,6 +112,32 @@ def board_sources(target, *, fixed_dtcm_record=False, fixed_uart2_rx=False, fixe
     if target.reserved_irqs:
         irq_table = ''.join('  .word 0\n' if i in target.reserved_irqs else '  .word Default_Handler\n'
                             for i in range(target.irqs))
+    axi_init = ''
+    bss_init = '''  ldr r1, =_bss_start
+  ldr r2, =_bss_end
+  movs r3, #0
+3:
+  cmp r1, r2
+  bcs 4f
+  strb r3, [r1]
+  adds r1, #1
+  b 3b
+4:
+'''
+    if target.name == 'STM32H743VI':
+        # AXI SRAM has a 64-bit ECC granule. Touch whole doublewords before
+        # copying any bytes or using the stack. The image executes from Flash.
+        axi_init = f'''  ldr r0, ={target.ram_base:#010x}
+  ldr r1, =_stack_top
+  movs r2, #0
+  movs r3, #0
+.Lclear_axi_sram:
+  strd r2, r3, [r0], #8
+  cmp r0, r1
+  bcc .Lclear_axi_sram
+  dsb
+'''
+        bss_init = ''
     startup = f'''.syntax unified
 .cpu {target.cpu}
 .thumb
@@ -129,7 +155,7 @@ g_vectors:
 .thumb_func
 _START:
   cpsid i
-  ldr r0, =_etext
+{axi_init}  ldr r0, =_etext
   ldr r1, =_data
   ldr r2, =_edata
 1:
@@ -141,17 +167,7 @@ _START:
   adds r1, #1
   b 1b
 2:
-  ldr r1, =_bss_start
-  ldr r2, =_bss_end
-  movs r3, #0
-3:
-  cmp r1, r2
-  bcs 4f
-  strb r3, [r1]
-  adds r1, #1
-  b 3b
-4:
-{dtcm_startup}  ldr r0, =0xe000ed08
+{bss_init}{dtcm_startup}  ldr r0, =0xe000ed08
   ldr r1, =g_vectors
   str r1, [r0]
   dsb

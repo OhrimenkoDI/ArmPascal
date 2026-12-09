@@ -24,6 +24,8 @@ class TargetTests(unittest.TestCase):
         self.assertEqual(len(words),166)
         self.assertEqual(tuple(i-16 for i,word in enumerate(words) if i>=16 and word=='0'),
                          target.reserved_irqs)
+        self.assertLess(startup.index('strd r2, r3, [r0], #8'), startup.index('ldr r0, =_etext'))
+        self.assertNotIn('.Lclear_axi_sram',board_sources(get_target('STM32F767ZI'))[0])
         self.assertIn('unit STM32H743;',unit)
         self.assertIn('ldr r0, [r0]',unit)
         self.assertNotIn('BoardInit',unit)

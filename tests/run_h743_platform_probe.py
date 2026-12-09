@@ -70,8 +70,14 @@ def trace(artifact, input_value):
     cpu.reg_write(UC_ARM_REG_XPSR, 1 << 24)
     events = []
     observed_completion = []
+    zero_cursor = TARGET.ram_base
 
     def observe(machine, operation, address, width, value, _):
+        nonlocal zero_cursor
+        if zero_cursor < TARGET.stack_top and TARGET.ram_base <= address < TARGET.stack_top:
+            assert (operation != UC_MEM_READ and address == zero_cursor
+                    and width in (4, 8) and value == 0), (operation, hex(address), width, value)
+            zero_cursor += width
         if address == state and operation != UC_MEM_READ and value == COMPLETE + input_value:
             observed_completion.append(value)
             machine.emu_stop()
@@ -83,6 +89,7 @@ def trace(artifact, input_value):
     assert events == [(IDR_C, 4, None), (ODR_K, 4, None),
                       (ODR_K, 4, SEED | (input_value << 15)), (ODR_K, 4, None)], events
     assert observed_completion == [COMPLETE + input_value]
+    assert zero_cursor == TARGET.stack_top
 
     def alignment(machine, address, width, _):
         assert machine.reg_read(UC_ARM_REG_SP) % 8 == 0
@@ -103,7 +110,8 @@ def trace(artifact, input_value):
             assert cpu.reg_read(UC_ARM_REG_SP) == stack + alignment_offset
             value |= contribution
             assert struct.unpack('<I', cpu.mem_read(state, 4))[0] == value
-    return {'gpioEvents': events, 'wrapperInvocations': 2 * len(VECTORS)}
+    return {'startupZeroBytes': zero_cursor - TARGET.ram_base,
+            'gpioEvents': events, 'wrapperInvocations': 2 * len(VECTORS)}
 
 
 def main():
@@ -118,11 +126,14 @@ def main():
         output = WORK / profile
         meta = (json.loads((output / 'build-result.json').read_bytes()) if args.reuse else
                 apc.build(source, [], output, profile, target=TARGET.name))
+        listing = (output / (NAME + '.disasm.txt')).read_text(encoding='ascii')
+        startup = listing.split('<_START>:', 1)[1].split('<_haltproc>:', 1)[0]
+        assert 'strd' in startup and 'dsb' in startup
         assert {item['vectorIndex'] for item in meta['interruptBindings']} == VECTORS.keys()
         report[profile] = {'flashBytes': meta['flashBytes'], 'sha256': meta['sha256'],
                            'checks': [trace(output, bit) for bit in (0, 1)]}
     (WORK / 'results.json').write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
-    print('H743VI Debug and Release: 4 GPIO traces and 40 wrapper calls passed')
+    print('H743VI Debug and Release: 4 AXI SRAM initializations, 4 GPIO traces and 40 wrapper calls passed')
 
 
 if __name__ == '__main__':
