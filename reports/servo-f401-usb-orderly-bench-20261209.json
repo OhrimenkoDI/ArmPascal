@@ -1,0 +1,109 @@
+{
+  "status": "passed",
+  "probeSerial": "37FF71064E57343649991E43",
+  "imageSha256": "61131e9ff510586b66e53c296adc8f989f99cb6300517156b092a01807f6d3d9",
+  "imageBytes": 25137,
+  "image": "C:\\Project\\2026-STM\\ArmPascal\\build\\servo-f401-usb-orderly-final\\release\\ServoEEPROM.bin",
+  "standDisconnectedByUser": true,
+  "motorCommandsSent": false,
+  "portsBefore": [
+    {
+      "port": "COM40",
+      "hwid": "USB VID:PID=0483:374B SER=0669FF555071494867074953 LOCATION=1-13.4:x.2"
+    }
+  ],
+  "identity": {
+    "deviceIdRegister": 91171,
+    "flashKiB": 256,
+    "package": "not determined"
+  },
+  "beforeReads": [
+    {
+      "file": "signed-original-1.bin",
+      "sha256": "9fab5cdb68e412a1d1fb2722774630743e8cc2288f93002007d88e5c23048714",
+      "bytes": 262144,
+      "matchesExpected": null
+    },
+    {
+      "file": "signed-original-2.bin",
+      "sha256": "9fab5cdb68e412a1d1fb2722774630743e8cc2288f93002007d88e5c23048714",
+      "bytes": 262144,
+      "matchesExpected": null
+    }
+  ],
+  "originalSha256": "9fab5cdb68e412a1d1fb2722774630743e8cc2288f93002007d88e5c23048714",
+  "programAttempted": true,
+  "programReads": [
+    {
+      "file": "program-servo-orderly-verify-1.bin",
+      "sha256": "61131e9ff510586b66e53c296adc8f989f99cb6300517156b092a01807f6d3d9",
+      "bytes": 25137,
+      "matchesExpected": true
+    },
+    {
+      "file": "program-servo-orderly-verify-2.bin",
+      "sha256": "61131e9ff510586b66e53c296adc8f989f99cb6300517156b092a01807f6d3d9",
+      "bytes": 25137,
+      "matchesExpected": true
+    }
+  ],
+  "usb": {
+    "port": "COM20",
+    "hwid": "USB VID:PID=2DBC:0402 SER= LOCATION=1-8",
+    "replies": {
+      "help": "servo 1000..2000 | servo get | servo off",
+      "servo get": "SERVO CH1=1850 us"
+    }
+  },
+  "registers": {
+    "RCC_CR": 50560387,
+    "RCC_PLLCFGR": 658592793,
+    "RCC_CFGR": 4106,
+    "GINTSTS": 75533352,
+    "GINTMSK": 798736,
+    "DCFG": 99,
+    "DCTL": 0,
+    "DSTS": 81414,
+    "DAINT": 0,
+    "DIEPCTL0": 32768,
+    "DIEPINT0": 8400,
+    "DIEPTSIZ0": 0,
+    "DOEPCTL0": 163840,
+    "DOEPINT0": 8208,
+    "DOEPTSIZ0": 1611137048,
+    "CFSR": 0,
+    "HFSR": 0,
+    "COREREADY": 4294967295,
+    "SETUPWAITING": 0,
+    "CONTROLONWIRE": 0,
+    "USBFSRESETS": 2,
+    "USBFSENUMERATIONS": 2,
+    "USBFSSETUPS": 35,
+    "USBFSRXFAULTS": 0,
+    "USBFSLASTREQUEST": 8737
+  },
+  "usbAfterDiagnostics": {
+    "port": "COM20",
+    "hwid": "USB VID:PID=2DBC:0402 SER= LOCATION=1-8",
+    "replies": {
+      "help": "servo 1000..2000 | servo get | servo off",
+      "servo get": "SERVO CH1=1850 us"
+    }
+  },
+  "restoredReads": [
+    {
+      "file": "restore-signed-goz-verify-1.bin",
+      "sha256": "9fab5cdb68e412a1d1fb2722774630743e8cc2288f93002007d88e5c23048714",
+      "bytes": 262144,
+      "matchesExpected": true
+    },
+    {
+      "file": "restore-signed-goz-verify-2.bin",
+      "sha256": "9fab5cdb68e412a1d1fb2722774630743e8cc2288f93002007d88e5c23048714",
+      "bytes": 262144,
+      "matchesExpected": true
+    }
+  ],
+  "restoredSha256": "9fab5cdb68e412a1d1fb2722774630743e8cc2288f93002007d88e5c23048714",
+  "evidenceDirectory": "build/bench-two-boards/f401-servo-usb-orderly/20261209T083220Z"
+}
