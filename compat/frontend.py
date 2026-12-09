@@ -205,7 +205,10 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     byte_dest_edits, byte_destinations = lower_byte_destinations(sig, path, target=target, project=project_string_storage)
     string_edits.extend(byte_dest_edits)
     from .byte_constants import lower_byte_constants
-    byte_edits,byte_literals=lower_byte_constants(sig,path,project_string_storage,char_constants=char_constants)
+    from .aero15t_dtcm import PROFILE as AERO_DTCM_PROFILE
+    fixed_byte_owner = fixed_bit_record[0] if fixed_bit_record and fixed_bit_record[1]==AERO_DTCM_PROFILE else None
+    byte_edits,byte_literals=lower_byte_constants(sig,path,project_string_storage,char_constants=char_constants,
+                                                  fixed_byte_owner=fixed_byte_owner)
     string_edits.extend(byte_edits);literal_starts.update(byte_literals)
     from .const_pointers import lower_const_pointers
     readonly_edits,needs_const_pointers=lower_const_pointers(sig,path,project_string_storage)

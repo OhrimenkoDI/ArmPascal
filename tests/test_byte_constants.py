@@ -72,6 +72,38 @@ class ByteConstantTests(unittest.TestCase):
                 convert(changed,provider)
 
 
+    def test_literal_store_in_a_verified_dtcm_byte_view(self):
+        from compat.string_project import StringProject
+
+        owner = ('unit uMainVar; var HeadMainVar: array[0..1500-1] of Byte; absolute 0x2000F000-4; '
+                 'HeadMainVar32: array[0..375-1] of DWord; absolute 0x2000F000-4; implementation end.')
+        source = ("program P; uses uMainVar; var Index: Word; begin "
+                  "HeadMainVar[Index+8] := #13; HeadMainVar[1499] := 'Z'; end.")
+
+        def compile_source(text, *, profile=True, extra=None):
+            sources, paths = [text, owner], ['main', 'owner']
+            if extra:
+                sources.append(extra)
+                paths.append('other')
+            project = StringProject(sources, paths)
+            fixed = ('owner','aero15t','auto') if profile else None
+            return translate(text, paths[0], target='STM32F767ZI', project_string_storage=project,
+                             fixed_bit_record=fixed)[0]
+
+        code = compile_source(source)
+        self.assertIn('HeadMainVar[System.Word(Index+8)] := System.Byte(13)', code)
+        self.assertIn('HeadMainVar[1499] := System.Byte(90)', code)
+        for text,options in (
+            (source,{}),
+            (source.replace('Index: Word', 'Index: Integer'),{'profile':True}),
+            (source.replace('Index+8', 'Index+65536'),{'profile':True}),
+            (source.replace('1499', '1500'),{'profile':True}),
+            (source.replace('uses uMainVar;', 'uses uMainVar, Other;'),
+             {'profile':True,'extra':'unit Other; var HeadMainVar: array[0..1499] of Byte; implementation end.'}),
+        ):
+            with self.subTest(text=text,options=options), self.assertRaisesRegex(CompatibilityError,'MP001'):
+                compile_source(text,profile=options.get('profile',False),extra=options.get('extra'))
+
     def test_literal_comparison_reads_a_public_byte_array(self):
         owner = 'unit Frame; var Payload:array[0..12-1] of Byte; implementation end.'
         src = "program P; uses Frame; var Match:Boolean; begin Match:=False; if (Payload[0]='P') then Match:=True; end."

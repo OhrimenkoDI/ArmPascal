@@ -143,9 +143,21 @@ def fixtures():
             read('uMainVar.MainVar.MainStatus',main_status)
     store('uMainVar.HeadMainVar[1499]',STORAGE_END-1,1,0x7B)
     read('uMainVar.HeadMainVar32[374]',0x7B000000)
+    for index,value in ((0,13),(1491,13),(65529,13),(65535,13)):
+        statements.extend((f'  ProbeIndex := {index};', '  StoreProbeByte;'))
+        wrapped = (index+8) & 0xFFFF
+        writes.append((STORAGE_START+wrapped,1,value))
+        read(f'HeadMainVar[{wrapped}]',value)
+    statements.append("  HeadMainVar[1499] := 'Z';")
+    writes.append((STORAGE_END-1,1,90))
+    read('HeadMainVar[1499]',90)
     entry = WORK/'probe/AeroDTCMProfileProbe.mpas'
     write_fixture(entry,'\n'.join(['program AeroDTCMProfileProbe;', 'uses uMainVar,uPerf,uDriveDCPC,uModelData;',
-                  f'var Results: array[0..{len(expected)}] of DWord;', 'begin', *statements,
+                  f'var Results: array[0..{len(expected)}] of DWord;',
+                  '    ProbeIndex: Word;',
+                  'procedure StoreProbeByte;',
+                  'begin HeadMainVar[ProbeIndex+8] := #13; end;',
+                  'begin', *statements,
                   f'  Results[{len(expected)}] := ${MARKER:X};', '  while true do;', 'end.', '']))
     return entry, units, expected, writes, sha(control)
 

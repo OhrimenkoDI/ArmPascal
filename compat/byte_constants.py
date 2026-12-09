@@ -55,26 +55,35 @@ def lower_record_byte_literals(module, project):
     return edits,handled
 
 
-def lower_array_byte_literals(module, project):
+def lower_array_byte_literals(module, project, fixed_byte_owner=None):
     """Store or compare literal bytes in explicitly ranged module Byte arrays."""
     keys, tokens = module.keys, module.tokens
     candidates = []
     for i in range(1,len(keys)-5):
-        if (tokens[i].kind!='id' or keys[i+1]!='[' or keys[i+3]!=']'
-                or tokens[i+2].kind not in ('number','hex')):
+        if tokens[i].kind!='id' or keys[i+1]!='[':
             continue
-        op = keys[i+4]
+        close = i+3
+        word_sum = (fixed_byte_owner is not None and keys[i]=='headmainvar' and i+7<len(keys)
+                    and tokens[i+2].kind=='id' and keys[i+3]=='+'
+                    and tokens[i+4].kind in ('number','hex') and keys[i+5]==']')
+        if word_sum:
+            close = i+5
+        elif keys[close]!=']' or tokens[i+2].kind not in ('number','hex'):
+            continue
+        op = keys[close+1]
         store = op==':=' and keys[i-1] in ('begin',';','then','else','do')
-        compare = op in ('=','<>') and keys[i-1] in ('(','if','while','until','and','or')
+        compare = not word_sum and op in ('=','<>') and keys[i-1] in ('(','if','while','until','and','or')
         if not (store or compare):
             continue
-        parsed = ordinal(tokens,i+5)
+        rhs = close+2
+        parsed = ordinal(tokens,rhs)
         ends = (';', 'end', 'else') if store else (')','then','do','and','or',';','end','else')
         if parsed is not None and parsed[1]<len(keys) and keys[parsed[1]] in ends:
-            candidates.append((i,parsed,store))
+            candidates.append((i,rhs,parsed,store,word_sum))
     if not candidates or {'with','object','class'}.intersection(keys):
         return [],set()
 
+    from .aero15t_dtcm import array_views
     from .const_pointers import enum_declarations
     from .ram_scopes import ScalarScopes
     from .scoped_aliases import declared_names
@@ -97,21 +106,23 @@ def lower_array_byte_literals(module, project):
         raise ValueError
 
     try:
-        scopes = ScalarScopes(module,{},unsupported)
+        scopes = ScalarScopes(module,{'word':'word'},unsupported)
     except ValueError:
         return [],set()
     edits,handled = [],set()
     constants_by_owner, imported_scopes = {},{}
     local_constants = CapacityConstants(tokens)
-    for i,(value,stop),store in candidates:
+    for i,rhs,(value,stop),store,word_sum in candidates:
         name = keys[i]
         source = module
         bindings = scopes.names.get(name,())
-        if not bindings and not store and name not in declared:
+        if not bindings and name not in declared:
             owners = [owner for owner,names,available in imports.values() if available<=i and name in names]
             if len(owners)!=1:
                 continue
             source, = owners
+            if store and (source.path!=fixed_byte_owner or name!='headmainvar'):
+                continue
             if source.name not in imported_scopes:
                 source_names = declared_names(source) | enum_declarations(source)
                 dependencies = [[owner for owner in project.modules if owner.is_unit and owner.name==dep]
@@ -134,7 +145,11 @@ def lower_array_byte_literals(module, project):
             continue
         first = declaration+4
         close = next((j for j in range(first,len(shape)) if shape[j] in (']',';')),len(shape))
-        if shape[close:close+4]!=[']','of','byte',';'] or shape[close+4:close+5] in (['absolute'],['volatile'],['sfr'],['far'],['external']):
+        if shape[close:close+4]!=[']','of','byte',';']:
+            continue
+        fixed_view = (source.path==fixed_byte_owner and source.name=='umainvar' and name=='headmainvar'
+                      and any(semicolon==close+3 for semicolon,_ in array_views(source)))
+        if not fixed_view and (word_sum or shape[close+4:close+5] in (['absolute'],['volatile'],['sfr'],['far'],['external'])):
             continue
         separators = [j for j in range(first,close) if shape[j]=='..']
         if len(separators)!=1:
@@ -165,16 +180,27 @@ def lower_array_byte_literals(module, project):
         separator,=separators
         try:
             lo,hi = constants.expression(first,separator),constants.expression(separator+1,close)
-            offset = local_constants.expression(i+2,i+3)
+            if word_sum:
+                index = scopes.resolve(i+2)
+                offset = local_constants.expression(i+4,i+5)
+            else:
+                offset = local_constants.expression(i+2,i+3)
         except ValueError:
             continue
-        if lo<=offset<=hi:
-            edits.extend(replacement(tokens,i+5,value,stop))
-            handled.add(tokens[i+5].start)
+        if word_sum:
+            if (index.kind!='word' or not 0<=offset<=65535 or 'word' in declared
+                    or any(available<=i and 'word' in names for _,names,available in imports.values())):
+                continue
+            edits.extend(((tokens[i+2].start,tokens[i+2].start,'System.Word('),
+                          (tokens[i+4].end,tokens[i+4].end,')')))
+        elif not lo<=offset<=hi:
+            continue
+        edits.extend(replacement(tokens,rhs,value,stop))
+        handled.add(tokens[rhs].start)
     return edits,handled
 
 
-def lower_byte_constants(tokens,path,project=None,*,char_constants=None):
+def lower_byte_constants(tokens,path,project=None,*,char_constants=None,fixed_byte_owner=None):
     from .frontend import CompatibilityError
     from .strings import declaration_names
     # Only values already checked in the module's declaration scope may cross
@@ -241,5 +267,5 @@ def lower_byte_constants(tokens,path,project=None,*,char_constants=None):
         if len(values)!=count:fail(i,'Byte initializer count must exactly match its declared range')
         edits.extend(local_edits);handled.update(local_handled)
     record_edits, record_literals = lower_record_byte_literals(module,project)
-    array_edits, array_literals = lower_array_byte_literals(module,project)
+    array_edits, array_literals = lower_array_byte_literals(module,project,fixed_byte_owner)
     return edits+record_edits+array_edits,handled | record_literals | array_literals
