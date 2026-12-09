@@ -66,6 +66,14 @@ class LegacyCopyTests(unittest.TestCase):
                                   uses='LegacyCopySource, Other',declarations=declarations,
                                   extra=[('Other.mpas',OWNER.replace('LegacyCopySource','Other'))])
 
+    def test_copy_index_uses_the_declarations_of_its_own_routine(self):
+        owner = OWNER.replace('implementation ', 'implementation '
+                              'procedure Unrelated(S:Byte); var I:Byte; begin I:=S; end; ')
+        self.assertIn('Receiver[System.SmallInt(I-S+1)]:=System.Byte(0)', translate(owner)[0])
+        wrong_local = owner.replace('var I:integer', 'var I:word')
+        with self.assertRaisesRegex(CompatibilityError, 'MP001'):
+            translate(wrong_local)
+
     def test_only_observed_index_stores_are_admitted(self):
         for owner in (OWNER.replace('I:integer','I:word'), OWNER.replace('I-S+1','I+S-1'),
                       OWNER.replace(']:=#0',"]:='A'")):

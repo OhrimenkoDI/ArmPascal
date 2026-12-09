@@ -51,13 +51,31 @@ def index_operand_types(module):
     return types
 
 
+def copy_terminator_types(module, destination):
+    from .ram_scopes import ScalarScopes
+
+    def unresolved(_index, reason):
+        raise ValueError(reason)
+
+    try:
+        scopes = ScalarScopes(module, {'string': 'string', 'integer': 'integer', 'word': 'word'}, unresolved)
+        receiver = scopes.resolve(destination)
+        counter = scopes.resolve(destination+2)
+        start = scopes.resolve(destination+4)
+    except ValueError:
+        return False
+
+    return (receiver.kind == 'string' and receiver.storage == 'var-parameter'
+            and counter.kind == 'integer' and start.kind == 'word'
+            and not scopes.names.keys() & {'integer', 'word', 'string'})
+
+
 def string_index_literals(tokens,variables,module):
     edits,handled=[],set()
     keys=[t.text.lower() for t in tokens]
     relations={'=','<>','<','>','<=','>='}
     starts={'(',':=','if','while','until','and','or'}
     ends={')','then','do','and','or',';','end','else'}
-    operand_types = None
     for i,key in enumerate(keys):
         if key not in variables or variables[key].character_array or i+4>=len(tokens) or keys[i+1]!='[':
             continue
@@ -66,14 +84,12 @@ def string_index_literals(tokens,variables,module):
             # the observed Integer-Word+1 form on an open string is handled.
             if (variables[key].parameter and i+11<len(tokens) and i and keys[i-1] in ('begin',';','then','else','do')
                     and keys[i+3]=='-' and keys[i+5:i+10]==['+','1',']',':=','#']
-                    and keys[i+10]=='0' and keys[i+11] in (';','end','else') and ordinal(tokens,i+9)==(0,i+11)):
-                if operand_types is None:
-                    operand_types = index_operand_types(module)
-                if operand_types.get(keys[i+2])=={'integer'} and operand_types.get(keys[i+4])=={'word'}:
-                    edits.append((tokens[i+2].start,tokens[i+2].start,'System.SmallInt('))
-                    edits.append((tokens[i+6].end,tokens[i+6].end,')'))
-                    edits.extend(replacement(tokens,i+9,0,i+11))
-                    handled.add(tokens[i+9].start)
+                    and keys[i+10]=='0' and keys[i+11] in (';','end','else') and ordinal(tokens,i+9)==(0,i+11)
+                    and copy_terminator_types(module,i)):
+                edits.append((tokens[i+2].start,tokens[i+2].start,'System.SmallInt('))
+                edits.append((tokens[i+6].end,tokens[i+6].end,')'))
+                edits.extend(replacement(tokens,i+9,0,i+11))
+                handled.add(tokens[i+9].start)
             continue
         op=keys[i+4]
         if op in relations|{':='} and i+5<len(tokens):
