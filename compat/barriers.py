@@ -21,6 +21,10 @@ def barrier_blocks(tokens, target):
             if end > index+1 and tokens[end].line == tokens[end-1].line:
                 break
             end += 1
-        if end > index+1 and keys[end:end+1] == ['end'] and END.intersection(keys[end+1:end+2]):
+        if end == index+1:
+            continue
+        if keys[end:end+2] == [';','end'] and tokens[end].line == tokens[end-1].line:
+            end += 1
+        if keys[end:end+1] == ['end'] and END.intersection(keys[end+1:end+2]):
             allowed.add(tokens[index].start)
     return allowed

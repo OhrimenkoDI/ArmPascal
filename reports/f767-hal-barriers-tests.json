@@ -1,0 +1,75 @@
+{
+  "target": "STM32F767ZI",
+  "halSourceSha256": "73e9c2a117cfaf74a231ecead46694e882e5f136546b45c03eea8a463d013588",
+  "probeSha256": "7bea0e74d13ad8e6edfa1d0d9d653465b563b6c8fd441660ab7a85a111838326",
+  "hardwareTested": false,
+  "emulator": {
+    "upstreamRevision": "2bf1098e0defd95dd28553e78f853412e0507958",
+    "dllSha256": "b3e874ddf323d5d2caa4945f24909810fdcb881a4399685f2437455e2c222fee",
+    "architectures": [
+      "arm"
+    ],
+    "reason": "Unicorn #2309: memory hooks corrupt Thumb IT state in released 2.1.4",
+    "upstreamArmTests": "passed",
+    "upstreamArmTestCount": 33
+  },
+  "native": {
+    "events": [
+      "DSB",
+      "ISB",
+      "marker"
+    ],
+    "opcodes": {
+      "DSB": {
+        "address": "0x080001F8",
+        "bytes": "bff34f8f"
+      },
+      "ISB": {
+        "address": "0x08000200",
+        "bytes": "bff36f8f"
+      }
+    },
+    "binSha256": "0c8d88b7e2bd6163d09e05f2c92c31dcd6b3e480ba62fa0f187d974fc6a58c4a",
+    "listingSha256": "c07a3ce7589adcd7846371b218b0c0b29848a8b249456d88816de6f2a2b015e4"
+  },
+  "profiles": {
+    "debug": {
+      "events": [
+        "DSB",
+        "ISB",
+        "marker"
+      ],
+      "opcodes": {
+        "DSB": {
+          "address": "0x08000204",
+          "bytes": "bff34f8f"
+        },
+        "ISB": {
+          "address": "0x0800021C",
+          "bytes": "bff36f8f"
+        }
+      },
+      "binSha256": "6b523d33ba7006879a47c53586da7c9dec66c587c28571c46f0a397cf7742b9d",
+      "disassemblySha256": "49ae0761378dd7e48bb9772dbd9362263d7171d820afeffe44a1c4488763eedf"
+    },
+    "release": {
+      "events": [
+        "DSB",
+        "ISB",
+        "marker"
+      ],
+      "opcodes": {
+        "DSB": {
+          "address": "0x08000204",
+          "bytes": "bff34f8f"
+        },
+        "ISB": {
+          "address": "0x0800021C",
+          "bytes": "bff36f8f"
+        }
+      },
+      "binSha256": "9c3ecc391b877fac6cc8ee5e0d1a91e5646e98110b29173ba3ef846e64d7a4c1",
+      "disassemblySha256": "0eb986f4f89d0cd759cd6f4611c4444e3506db59e064168ed2c6e9f7193a15ba"
+    }
+  }
+}
