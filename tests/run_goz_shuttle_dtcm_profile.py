@@ -80,14 +80,14 @@ def fixtures():
     return source, (owner, aliases), expected, writes
 
 
-def import_project():
+def import_project(minimum_line=227):
     snapshots = [verify_snapshot(path) for path in (PROJECT, INCLUDES)]
     try:
         apc.build(PROJECT / 'G3D.mppar', [], WORK / 'full-project', 'release',
                   include_dirs=[INCLUDES], fixes=['ether-address-copies'], dtcm_layout=PROFILE)
     except CompatibilityError as error:
         diagnostic = str(error).replace(str(PROJECT), '$SNAPSHOT')
-        assert error.code == 'MP022' and Path(error.path).name == 'uTranslate.mpas' and error.line >= 227, diagnostic
+        assert error.code == 'MP022' and Path(error.path).name == 'uTranslate.mpas' and error.line >= minimum_line, diagnostic
     else:
         raise AssertionError('Expected the next still-unsupported imported fixed bit in uTranslate')
     assert snapshots == [verify_snapshot(path) for path in (PROJECT, INCLUDES)]

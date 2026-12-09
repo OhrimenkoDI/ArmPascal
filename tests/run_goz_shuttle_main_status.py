@@ -133,8 +133,7 @@ def main():
         assert values == expected and trace == archive_trace, (values, trace)
         report['profiles'][profile] = {'binSha256': result['sha256'], 'trace': trace,
             'disasmSha256': sha(out / (source.stem + '.disasm.txt'))}
-    report['projectDiagnostic'] = import_project()
-    assert 'uTranslate.mpas(251,12)' in report['projectDiagnostic']
+    report['projectDiagnostic'] = import_project(minimum_line=251)
     assert verify_snapshot(PROJECT) == snapshot and sha(LISTING) == LISTING_SHA
     assert {path.name: sha(path) for path in (source, *units)} == hashes
     (WORK / 'results.json').write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')

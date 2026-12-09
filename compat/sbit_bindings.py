@@ -324,9 +324,11 @@ def bind_imported_sbits(module, target, project, local_bindings, *, shuttle_fixe
         approved = frozenset()
         if shuttle_fixed_sbits and target == 'STM32F767ZI':
             from .goz_shuttle_dtcm import verified_outprog_clears
+            from .goz_shuttle_force_lift import verified_force_lift_accesses
             from .goz_shuttle_main_status import verified_manual_stop_stores
             approved = verified_outprog_clears(module, resolved, defining_units)
             approved |= verified_manual_stop_stores(module, resolved, defining_units)
+            approved |= verified_force_lift_accesses(module, resolved, defining_units)
         outside = [uses[name] for name, binding in resolved.items() if name not in approved and
                    (target != 'STM32F767ZI' or binding.ram_width != 32 or binding.ram_symbol is None)]
         if outside:
