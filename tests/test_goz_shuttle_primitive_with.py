@@ -2,7 +2,7 @@
 import unittest
 
 from audit_goz_shuttle_arpr import FILES, module
-from compat.goz_shuttle_primitive_with import plan, track_init_scope, track_verified_scopes, verify_project, verified_scopes
+from compat.goz_shuttle_primitive_with import constellation_scope, plan, track_init_scope, track_verified_scopes, verify_project, verified_scopes
 from compat.project import read_source
 from compat.with_scopes import structured_with_end
 
@@ -29,6 +29,11 @@ class ShuttlePrimitiveWithTests(unittest.TestCase):
             else:
                 self.assertIsNone(structured_with_end(track.tokens,track.keys,start))
                 self.assertEqual(len(scope.field_positions),2)
+        lighthouse=sources[2]
+        scopes=verify_project(sources,[staged],'STM32F767ZI')[lighthouse.path]
+        start,=scopes
+        self.assertEqual(lighthouse.tokens[start].line,171)
+        self.assertEqual(len(scopes[start].field_positions),5)
         with self.assertRaisesRegex(ValueError,'FIX001'):
             verify_project(sources,[staged],'STM32F401RC')
         with self.assertRaisesRegex(ValueError,'FIX001'):
@@ -60,6 +65,15 @@ class ShuttlePrimitiveWithTests(unittest.TestCase):
         track.keys[track.keys.index('pt_cosfi',scope.start,scope.end)]='pt_sinfi'
         with self.assertRaisesRegex(ValueError,'FIX001'):
             track_init_scope(track)
+
+    def test_rejects_rebinding_constellation_parser_or_error_check(self):
+        for old,new in (('mhextorealhl','mhextobyte'),('er','s')):
+            with self.subTest(old=old):
+                lighthouse=module(FILES[2])
+                scope=constellation_scope(lighthouse)
+                lighthouse.keys[lighthouse.keys.index(old,scope.start,scope.end)]=new
+                with self.assertRaisesRegex(ValueError,'FIX001'):
+                    constellation_scope(lighthouse)
 
 
 if __name__=='__main__':

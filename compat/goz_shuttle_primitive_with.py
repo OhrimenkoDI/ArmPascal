@@ -20,6 +20,10 @@ TRACK_BODY = ('if trst . primcount = 0 then begin disttofinish := 0.0 ; end else
 INIT_HEADER = 'with trst do begin'.split()
 INIT_BODY = ('primcount := 0 ; trst . pt_x := 0.0 ; trst . pt_y := 0.0 ; '
              'pt_cosfi := 1.0 ; pt_sinfi := 0.0 ;').split()
+CONSTELLATION_HEADER = 'with arconstellations [ mainvar . lighthousestate . constellationscount ] do begin'.split()
+CONSTELLATION_ARRAY = 'arconstellations : array [ 0 .. cconstellationsmaxcount - 1 ] of tconstellations ;'.split()
+CONSTELLATION_FIELDS = ('distltol','lx0','ly0','lx1','ly1')
+READ_REAL = ':= mhextorealhl ( str , s , er ) ; if er = - 1 then exit ;'.split()
 ARRAY = 'arpr : array [ 0 .. cprimitivemaxcount - 1 ] of tprimitive ;'.split()
 COORDINATES = ('fieldwintargetx','fieldwintargety','fieldwinx','fieldwiny')
 COORDINATE_ORDERS = (('x1','y1','x2','y2'),('x2','y2','x1','y1'))
@@ -34,9 +38,9 @@ def fail(message):
 
 def plan(inputs,texts):
     modules = pin_sources(inputs,texts,MODULES,fail)
-    return {'id':FIX,'version':3,'stage':'frontend','source':modules[SOURCE],'sha256':MODULES[SOURCE],
+    return {'id':FIX,'version':4,'stage':'frontend','source':modules[SOURCE],'sha256':MODULES[SOURCE],
             'modules':modules,
-            'behavior':'Preserve the verified primitive writes, distance updates and track state initialization'}
+            'behavior':'Preserve verified primitive, track state and constellation record scopes'}
 
 
 def verify_project(modules,applied,target):
@@ -55,6 +59,7 @@ def verify_project(modules,applied,target):
         fail('requires all four verified units')
     cycle=active[SOURCE]
     track=active['utrack']
+    lighthouse=active['ulighthouse']
     sensitive=set().union(*EXPORTS.values())
     if any(cycle.keys[i] in sensitive for i in declared_names(cycle)):
         fail('found a local declaration conflicting with a verified array, constant or parser')
@@ -74,7 +79,9 @@ def verify_project(modules,applied,target):
         fail('requires a single unshadowed public track state')
     track_scopes=track_verified_scopes(track)
     init=track_init_scope(track)
-    return {cycle.path:verified_scopes(cycle), track.path:{**track_scopes, init.start:init}}
+    constellation=constellation_scope(lighthouse)
+    return {cycle.path:verified_scopes(cycle), track.path:{**track_scopes, init.start:init},
+            lighthouse.path:{constellation.start:constellation}}
 
 
 def verified_scopes(cycle):
@@ -124,4 +131,26 @@ def track_init_scope(track):
         fail('requires the verified TrackInit assignments and record ownership')
     implicit={'primcount','pt_cosfi','pt_sinfi'}
     fields=frozenset(track.tokens[i].start for i in range(body_start,end) if track.keys[i] in implicit)
+    return ApprovedWith(start,end,fields)
+
+
+def constellation_scope(lighthouse):
+    from .scoped_aliases import declared_names
+
+    keys=lighthouse.keys
+    declarations=declared_names(lighthouse)
+    arrays=[i for i in declarations if keys[i]=='arconstellations']
+    if (len(arrays)!=1 or (lighthouse.is_unit and not lighthouse.public(arrays[0]))
+            or keys[arrays[0]:arrays[0]+len(CONSTELLATION_ARRAY)]!=CONSTELLATION_ARRAY):
+        fail('requires a single unshadowed constellation array of the measured type')
+    starts=[i for i,key in enumerate(keys) if key=='with' and keys[i+1]=='arconstellations']
+    if len(starts)!=1:
+        fail('requires exactly one indexed constellation scope')
+    start,=starts
+    body_start=start+len(CONSTELLATION_HEADER)
+    body=[token for field in CONSTELLATION_FIELDS for token in (field,*READ_REAL)]
+    end=body_start+len(body)
+    if keys[start:end+2]!=CONSTELLATION_HEADER+body+['end',';']:
+        fail('requires the five constellation values and their immediate error checks')
+    fields=frozenset(lighthouse.tokens[i].start for i in range(body_start,end,len(READ_REAL)+1))
     return ApprovedWith(start,end,fields)
