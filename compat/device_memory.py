@@ -1,4 +1,4 @@
-"""Selected device constants and verified 32-bit Flash controller SFRs."""
+"""Selected device constants and verified 32-bit register access."""
 
 import json
 from pathlib import Path
@@ -7,6 +7,17 @@ from .absolute_sfr import TARGETS as F401_TARGETS
 
 
 F401_FLASH_REGISTERS = ('FLASH_KEYR', 'FLASH_SR', 'FLASH_CR')
+F767_TIMER_TARGET = 'STM32F767ZI'
+F767_TIMER_COUNTER_ENABLE = {
+    'cen_tim2_cr1_bit': (2, 0x40000000),
+    'cen_tim3_cr1_bit': (3, 0x40000400),
+    'cen_tim5_cr1_bit': (5, 0x40000C00),
+}
+
+
+def timer_counter_enable_read(name):
+    timer, _ = F767_TIMER_COUNTER_ENABLE[name]
+    return f'APCDeviceMemory.APCF767Timer{timer}CounterEnabled()'
 
 
 def uses_device_memory(tokens, target):
@@ -14,6 +25,9 @@ def uses_device_memory(tokens, target):
     return '__FLASH_SIZE' in names or (
         target is not None and target.upper() in F401_TARGETS and
         not names.isdisjoint(F401_FLASH_REGISTERS)
+    ) or (
+        target is not None and target.upper()==F767_TIMER_TARGET and
+        any(name.upper() in names for name in F767_TIMER_COUNTER_ENABLE)
     )
 
 
@@ -36,5 +50,18 @@ def render_device_memory(target, sfr):
             if width != 4:
                 raise ValueError(f'Expected a 32-bit F401 register: {name}')
             lines.append(f'  {name}: System.LongWord absolute ${address:08X};')
-    lines.extend(('implementation', 'end.', ''))
+    if target.name == F767_TIMER_TARGET:
+        timers = F767_TIMER_COUNTER_ENABLE.values()
+        for timer, _ in timers:
+            lines.append(f'function APCF767Timer{timer}CounterEnabled: System.LongWord;')
+        lines.extend(('implementation', 'var'))
+        for timer, address in timers:
+            lines.append(f'  Timer{timer}Control: System.LongWord absolute ${address:08X};')
+        # The pinned ARM backend treats numeric absolute register accesses as volatile.
+        for timer, _ in timers:
+            lines.extend((f'function APCF767Timer{timer}CounterEnabled: System.LongWord;',
+                          f'begin Result := Timer{timer}Control and 1; end;'))
+    else:
+        lines.append('implementation')
+    lines.extend(('end.', ''))
     return '\r\n'.join(lines).encode('ascii')

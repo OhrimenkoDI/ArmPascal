@@ -64,7 +64,10 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
         and keys[i+1]=='.'
         and re.fullmatch(r'b?[0-9]+',keys[i+2])
         and tokens[i+2].start not in record_members]
-    if not bindings and not candidates:return [],set(),False,False,False
+    from .device_memory import F767_TIMER_COUNTER_ENABLE, F767_TIMER_TARGET, timer_counter_enable_read
+    timer_reads={i:timer_counter_enable_read(key) for i,key in enumerate(keys)
+                 if target==F767_TIMER_TARGET and key in F767_TIMER_COUNTER_ENABLE}
+    if not bindings and not candidates and not timer_reads:return [],set(),False,False,False
     if candidates and any(k in ('with','class','object','label') for k in keys):
         fail(candidates[0],'RAM bits in WITH/object/class/label scopes require a full scope checker')
     types={'byte':'u8','word':'u16','dword':'u32','longword':'u32','boolean':'bool','integer':'i16','longint':'i32'}
@@ -86,6 +89,20 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
             fail(pos,'Imported scalar type shadows a sbit expression base type')
         available=module.boundary if module.is_unit and not module.public(pos) else 0
         imports[dep]=(owner,min(available,imports.get(dep,(None,available,None))[1]),public_names(owner))
+    if timer_reads:
+        from .const_pointers import enum_declarations
+        protected=set(F767_TIMER_COUNTER_ENABLE) | {'apcdevicememory'}
+        first=next(iter(timer_reads))
+        if (module.name in protected or any(keys[i] in protected for i in declarations | enum_declarations(module))
+                or any(protected.intersection(names) for _,_,names in imports.values())):
+            fail(first,'F767 counter-enable source or device-memory unit conflicts with a declaration')
+        if any(key in ('with','class','object','label') for key in keys):
+            fail(first,'F767 counter-enable reads require a direct sbit assignment scope')
+        for i in timer_reads:
+            destination=bindings.get(keys[i-2]) if i>=2 else None
+            if (destination is None or destination.ram_width!=32 or keys[i-1]!=':='
+                    or keys[i+1:i+2] not in ([';'], ['end'], ['else'])):
+                fail(i,'F767 counter-enable bits are read-only sources for direct 32-bit RAM sbit assignments')
     from .ram_scopes import ScalarScopes
     scopes=ScalarScopes(module,types,fail) if candidates else None
     def scalar(i):
@@ -200,6 +217,8 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
                 cursor+=2;return Expr(field_operand[1],'u32')
             if i in ram:
                 cursor+=2;return Expr(ram_read(i),'bit',True)
+            if i in timer_reads:
+                return Expr(timer_reads[i],'bit',True)
             if key in bindings:
                 try:code=bindings[key].read_expression()
                 except ValueError as exc:fail(i,str(exc))
