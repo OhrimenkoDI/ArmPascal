@@ -138,17 +138,20 @@ def lower_byte_destinations(tokens, path, *, target=None, project=None):
     word_fields = {i:offset for i,offset in fields.items() if keys[i] in ('lo','hi')}
     real_fields = dtcm_real_destinations(tokens,path,fields,target,project)
     verified_fields = set()
-    if word_fields:
+    from .absolute_ram import TARGET as F767_TARGET
+    var_fields = {offset:INDEX[keys[i]] for i,offset in fields.items()} if target==F767_TARGET else {}
+    if word_fields or var_fields:
         from .record_members import allowed_members
-        verified_fields = allowed_members(tokens, path, ordinary_word_fields=word_fields.values())
+        verified_fields = allowed_members(tokens, path, project, ordinary_word_fields=word_fields.values(),
+                                          var_integer_byte_fields=var_fields)
     direct_words = direct_word_destinations(tokens, path, assignments, target, project) if assignments else set()
     edits, destinations = [], set()
     for i,close in assignments:
         direct = close == i+3 and tokens[i+2].kind == 'id'
-        if ((not direct and i not in real_fields and word_fields.get(i) not in verified_fields) or
+        if ((not direct and i not in real_fields and fields.get(i) not in verified_fields) or
                 (i and keys[i-1] in ('.', '@', '^'))):
             raise CompatibilityError(path, tokens[i], 'MP040',
-                                     'Writable byte selectors require named integer storage, Lo/Hi of an ordinary Word field or a verified F767 DTCM Real field')
+                                     'Writable byte selectors require named integer storage, a verified record field or a verified F767 DTCM Real field')
         if i in direct_words or i in real_fields:
             name = real_fields[i] if i in real_fields else tokens[i+2].text
             edits.append((tokens[i].start, tokens[close].end, f'System.PByte(@{name})[{INDEX[keys[i]]}]'))

@@ -339,11 +339,13 @@ def public_dword_member(owner, name, field, project):
     return f'{owner.tokens[1].text}.{owner.tokens[index].text}.{field}'
 
 
-def allowed_members(tokens,path,project=None,*,include_length=False,raw_byte_names=(),ordinary_word_fields=()):
+def allowed_members(tokens,path,project=None,*,include_length=False,raw_byte_names=(),ordinary_word_fields=(),
+                    var_integer_byte_fields=None):
     ordinary_word_fields = set(ordinary_word_fields)
+    var_integer_byte_fields = var_integer_byte_fields or {}
     candidates=[i for i,t in enumerate(tokens) if i>=2 and t.kind=='id'
                 and tokens[i-1].text=='.' and
-                (t.start in ordinary_word_fields or
+                (t.start in ordinary_word_fields or t.start in var_integer_byte_fields or
                  (t.text.lower() in raw_byte_names if raw_byte_names else
                   re.fullmatch(r'b\d+',t.text.lower()) or (include_length and t.text.lower()=='length')))]
     if not candidates:return set()
@@ -480,12 +482,32 @@ def allowed_members(tokens,path,project=None,*,include_length=False,raw_byte_nam
         if (ordinary_word_fields and direct and region is None
                 and keys[i+3:i+4] not in (['absolute'],['volatile'],['sfr'],['far'])):
             word_storage.update(declared)
+    integer_widths = {'word':2, 'integer':2, 'dword':4, 'longint':4}
+    var_scopes = None
+    if var_integer_byte_fields and imports_known:
+        from .const_pointers import enum_declarations
+        from .ram_scopes import ScalarScopes
+        from .sbit_bindings import public_names
+
+        protected = set(integer_widths)
+        if (not protected.intersection(keys[n] for n in names | enum_declarations(module))
+                and all(not protected.intersection(public_names(owner)) for owner,_ in imported)):
+            def unsupported(_index, reason):
+                raise ValueError(reason)
+            types = {kind:kind for rows in bindings.values() for _,kind in rows if kind}
+            try:
+                var_scopes = ScalarScopes(module,types,unsupported)
+            except ValueError:
+                pass
+
     result=set()
     for i in candidates:
         is_length=include_length and keys[i]=='length'
         raw=keys[i] in raw_byte_names
         word_field=tokens[i].start in ordinary_word_fields
-        if with_spans and (not (is_length or raw or word_field) or any(start<i<end for start,end in with_spans)):continue
+        byte_index=var_integer_byte_fields.get(tokens[i].start)
+        if with_spans and (not (is_length or raw or word_field or byte_index is not None)
+                           or any(start<i<end for start,end in with_spans)):continue
         root=i-2
         if is_length or raw:
             first=i
@@ -510,13 +532,36 @@ def allowed_members(tokens,path,project=None,*,include_length=False,raw_byte_nam
         if not resolved:continue
         record,owner,available=resolved
         if root<available:continue
-        if word_field:
+        checked_var = False
+        if byte_index is not None and var_scopes is not None:
+            descriptor = record['fields'].get(keys[i])
+            width = integer_widths.get(descriptor[1],0) if descriptor and descriptor[0]=='named' else 0
+            owner_names = module_layout(owner)[1]
+            scalar_is_local = width and not any(owner.keys[n] == descriptor[1] for n in owner_names)
+            if scalar_is_local and owner is not module:
+                for dependency, position in owner.imports:
+                    if position >= record['nameIndex']:
+                        continue
+                    providers = [unit for unit in project.modules if unit.is_unit and unit.name == dependency]
+                    if len(providers) != 1 or descriptor[1] in public_names(providers[0]):
+                        scalar_is_local = False
+                        break
+            if (byte_index < width and scalar_is_local and not record['packed']
+                    and 'case' not in owner.keys[record['start']+1:record['end']]):
+                try:
+                    binding = var_scopes.resolve(root)
+                    checked_var = binding.storage=='var-parameter' and binding.declaration>=available
+                except ValueError:
+                    pass
+        if word_field and not checked_var:
             if (owner is not module or i != root+2 or record['packed']
                     or 'case' in keys[record['start']+1:record['end']]
                     or record['fields'].get(keys[i]) != ('named','word')
                     or word_shadowed
                     or any(n not in word_storage for n,_ in declared)):
                 continue
+        elif byte_index is not None and not checked_var:
+            continue
         elif i==root+2 and not raw:
             if keys[i] not in record['fields']:continue
         elif keys[i+1:i+2]==['('] or not verified_member(record,owner,keys[root+2:i+1:2],raw):continue
