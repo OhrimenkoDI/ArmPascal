@@ -151,7 +151,40 @@ def public_plain_record(owner, name, scalar_kind, project, *, fixed_dtcm=False):
     return root.declaration, record
 
 
-def public_fixed_field(owner, name, members, scalar_kind, project):
+def fixed_array_index(owner, record, field, scalar_kind, index):
+    """Prove a local named array's declared element type and literal index."""
+    from .capacities import CapacityConstants
+    from .const_pointers import enum_declarations
+
+    alias = field[1] if field and field[0]=='named' else None
+    if alias is None:
+        return False
+    matches = [i for i in declared_names(owner) | enum_declarations(owner) if owner.keys[i]==alias]
+    if len(matches)!=1:
+        return False
+    declaration, = matches
+    keys = owner.keys
+    if (not owner.public(declaration) or declaration>=record['start']
+            or keys[declaration+1:declaration+4]!=['=','array','[']):
+        return False
+    first = declaration+4
+    end = next((i for i in range(first,len(keys)) if keys[i] in (']',';')),None)
+    if end is None or keys[end:end+4]!=[']','of',scalar_kind,';']:
+        return False
+    ranges = [i for i in range(first,end) if keys[i]=='..']
+    if len(ranges)!=1:
+        return False
+    split, = ranges
+    constants = CapacityConstants(owner.tokens)
+    try:
+        lower = constants.expression(first,split)
+        upper = constants.expression(split+1,end)
+    except ValueError:
+        return False
+    return lower<=index<=upper
+
+
+def public_fixed_field(owner, name, members, scalar_kind, project, *, array_index=None):
     """Resolve a named scalar through plain local records in a public DTCM root."""
     from .const_pointers import enum_declarations
 
@@ -177,9 +210,11 @@ def public_fixed_field(owner, name, members, scalar_kind, project):
                     or {j for j in declarations if owner.keys[j] == type_name} != {type_index}):
                 return None
             record = child
-    if record['fields'].get(members[-1].casefold()) != ('named', scalar_kind):
-        return None
-    return '.'.join((owner.tokens[1].text, owner.tokens[root].text, *members))
+    field = record['fields'].get(members[-1].casefold())
+    code = '.'.join((owner.tokens[1].text, owner.tokens[root].text, *members))
+    if array_index is not None:
+        return f'{code}[{array_index}]' if fixed_array_index(owner,record,field,scalar_kind,array_index) else None
+    return code if field==('named',scalar_kind) else None
 
 
 def public_dword_member(owner, name, field, project):

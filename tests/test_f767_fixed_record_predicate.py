@@ -46,6 +46,17 @@ class FixedRecordPredicateTests(unittest.TestCase):
         with self.assertRaisesRegex(CompatibilityError, 'MP022'):
             convert(SOURCE.replace('Flags; begin', 'Flags; var Battery:DWord; begin'))
 
+    def test_named_longint_array_accepts_only_literal_in_range(self):
+        bank = BANK.replace('  TCell = record Energy:Word; Voltage:Real; end;',
+                            '  Values = array[0..3] of LongInt;\n  TCell = record Energy:Values; end;')
+        source = SOURCE.replace('(Battery.Cell.Energy<25) and (Battery.Cell.Voltage<275)',
+                                '(Battery.Cell.Energy[2]=5)')
+        code = convert(source,bank)
+        self.assertIn('BatteryData.Battery.Cell.Energy[2] = 5',code)
+        for index in ('4','-1','Item'):
+            with self.subTest(index=index), self.assertRaisesRegex(CompatibilityError,'MP022'):
+                convert(source.replace('[2]',f'[{index}]'),bank)
+
     def test_reject_inexact_literal_and_float_bitwise_operation(self):
         for expr in (SOURCE.replace('Voltage<275', 'Voltage<16777217'),
                      SOURCE.replace('Voltage<275', 'Voltage and Ready')):

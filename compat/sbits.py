@@ -301,7 +301,7 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
                         break
         return imported_predicates[cache_key]
 
-    def fixed_predicate_field(first,last,kind):
+    def fixed_predicate_field(first,last,kind,*,array_index=None):
         from .record_members import public_fixed_field
 
         name=keys[first]
@@ -316,7 +316,7 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
                        for other,start,names in imports.values() if start<=first)):
             return None
         members=tuple(tokens[index].text for index in range(first+2,last,2))
-        return public_fixed_field(owner,name,members,kind,project)
+        return public_fixed_field(owner,name,members,kind,project,array_index=array_index)
 
     def boolean_cast_literal(first,last):
         if (first+4>last or keys[first:first+2]!=['boolean','('] or keys[first+3]!=')'
@@ -381,12 +381,20 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
                     while end+1<last and keys[end]=='.' and tokens[end+1].kind=='id':
                         end+=2
                     if end>cursor:
-                        for declared_kind,expression_kind in (('word','u16'),('dword','u32'),('real','single')):
-                            member=fixed_predicate_field(i,end,declared_kind)
-                            if member is not None:
-                                cursor=end
-                                return Expr(member,expression_kind)
-                    fail(i,'sbit field predicate needs a verified direct Word, DWord or Real field in DTCM')
+                        if keys[end:end+1]==['[']:
+                            array_index=keys[end+1] if end+2<last and keys[end+2]==']' else ''
+                            if array_index.isascii() and array_index.isdecimal():
+                                member=fixed_predicate_field(i,end,'longint',array_index=int(array_index))
+                                if member is not None:
+                                    cursor=end+3
+                                    return Expr(member,'i32')
+                        else:
+                            for declared_kind,expression_kind in (('word','u16'),('dword','u32'),('real','single')):
+                                member=fixed_predicate_field(i,end,declared_kind)
+                                if member is not None:
+                                    cursor=end
+                                    return Expr(member,expression_kind)
+                    fail(i,'sbit predicate needs a verified DTCM scalar field or in-range LongInt array element')
                 imported_value=predicate_scalar(i) if checked_predicate else None
                 return imported_value or Expr(tokens[i].text,scalar(i),origin=key)
             fail(i,'Unsupported sbit expression operand')
@@ -406,8 +414,8 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
                     left=Expr('System.'+cast+'('+left.code+' or '+right.code+')','acc'+left.kind[5:],True,origin=left.origin)
                     continue
                 if (checked_predicate and left.kind=='i32' and right.kind=='literal'
-                        and right.constant==0 and op in ('=','<>')):
-                    left=Expr(f'({left.code} {op} 0)','bool',left.bits,canonical=True)
+                        and right.constant<=0x7fffffff and op in ('=','<>')):
+                    left=Expr(f'({left.code} {op} {right.constant})','bool',left.bits,canonical=True)
                     continue
                 if left.kind in ('i16','i32','shift16','shift32','acc16','acc32') or right.kind in ('i16','i32','shift16','shift32','acc16','acc32'):
                     fail(i,'Signed sbit operations require self := (self shl 1) or bit')
@@ -624,7 +632,8 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
             else:
                 field_operand=field_condition(first,last) if conditional else None
                 value=parse(first,last,field_operand,checked_predicate=checked)
-            if value.kind=='bit' and (checked or (value.origin in bindings and bindings[value.origin].serial)):
+            if ((checked and value.kind in ('bit','bitwise')) or
+                    (value.kind=='bit' and value.origin in bindings and bindings[value.origin].serial)):
                 value=Expr('('+value.code+' <> 0)','bool',True,canonical=True)
             if value.kind!='bool':fail(first,'sbit condition requires an explicit comparison')
             edits.append((tokens[first].start,tokens[last-1].end,value.code));covered.update(range(first,last))
