@@ -42,4 +42,20 @@ class ByteConstantTests(unittest.TestCase):
             convert("program P;uses Store;const B:array[0..0]of byte=('A');begin end.",'unit Store;type Byte=word;implementation end.')
 
 
+    def test_literal_assignment_to_an_inline_byte_array_field(self):
+        src = ("program P; type THeader=record Bytes:array[2..5] of Byte; end; "
+               "var Header:THeader; begin Header.Bytes[2]:='A'; Header.Bytes[5]:=#255; end.")
+        code = translate(src)[0]
+        self.assertIn('Header.Bytes[2]:=System.Byte(65)',code)
+        self.assertIn('Header.Bytes[5]:=System.Byte(255)',code)
+        for changed in (
+            src.replace('Header.Bytes[2]', 'Header.Bytes[1]'),
+            src.replace('array[2..5] of Byte', 'array[2..5] of Word'),
+            src.replace("Bytes[2]:='A'", "Bytes[2]:='A'+1"),
+            src.replace('THeader=record','THeader=packed record'),
+        ):
+            with self.subTest(changed=changed), self.assertRaisesRegex(CompatibilityError,'MP001'):
+                translate(changed)
+
+
 if __name__=='__main__':unittest.main()

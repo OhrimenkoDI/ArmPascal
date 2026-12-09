@@ -61,8 +61,8 @@ def public_ordinary_storage(owner, binding):
             and not has_storage_modifier(owner,binding.declaration))
 
 
-def ordinary_record_byte_field(module, root, field):
-    """Prove a direct Byte field on a module variable or a named VAR record parameter."""
+def ordinary_record_field(module, root, field, scalar_kind):
+    """Resolve a direct field of a plain module record or VAR parameter."""
     from .const_pointers import enum_declarations
     from .ram_scopes import ScalarScopes
 
@@ -76,19 +76,25 @@ def ordinary_record_byte_field(module, root, field):
         scopes = ScalarScopes(module,types,unsupported)
         variable = scopes.resolve(root)
     except ValueError:
-        return False
+        return None
     if variable.storage not in ('module','var-parameter') or has_storage_modifier(module,variable.declaration):
-        return False
+        return None
     candidates = [record for record in records if record['name']==variable.kind]
     if len(candidates)!=1:
-        return False
+        return None
     record, = candidates
     type_index = record['nameIndex']
-    protected = {module.keys[root],variable.kind,'byte','system'}
-    return (record['moduleScope'] and not record['packed'] and record['end']<variable.declaration
-            and record['fields'] is not None and record['fields'].get(field)==('named','byte')
-            and {binding.declaration for binding in scopes.names.get(variable.kind,())}=={type_index}
-            and not any(module.keys[i] in protected for i in enum_declarations(module)))
+    protected = {module.keys[root],variable.kind,scalar_kind,'system'}
+    if (not record['moduleScope'] or record['packed'] or record['end']>=variable.declaration
+            or record['fields'] is None
+            or {binding.declaration for binding in scopes.names.get(variable.kind,())}!={type_index}
+            or any(module.keys[i] in protected for i in enum_declarations(module))):
+        return None
+    return record['fields'].get(field)
+
+
+def ordinary_record_byte_field(module, root, field):
+    return ordinary_record_field(module,root,field,'byte')==('named','byte')
 
 
 def public_plain_record(owner, name, scalar_kind, project, *, fixed_dtcm=False):

@@ -8,6 +8,53 @@ from .capacities import CapacityConstants
 from .callback_project import Module
 
 
+def lower_record_byte_literals(module, project):
+    """Store literal bytes in a directly declared plain record's inline Byte array."""
+    keys, tokens = module.keys, module.tokens
+    candidates = []
+    for i in range(1,len(keys)-8):
+        if (keys[i-1] in ('begin',';','then','else','do') and tokens[i].kind=='id'
+                and keys[i+1]=='.' and tokens[i+2].kind=='id'
+                and keys[i+3]=='[' and keys[i+5:i+7]==[']',':=']
+                and tokens[i+4].kind=='number'):
+            parsed = ordinal(tokens,i+7)
+            if parsed is not None and keys[parsed[1]:parsed[1]+1] in ([';'],['end'],['else']):
+                candidates.append((i,parsed))
+    if not candidates or {'with','object','class'}.intersection(keys):
+        return [],set()
+
+    from .const_pointers import enum_declarations
+    from .record_members import ordinary_record_field
+    from .scoped_aliases import declared_names
+    from .sbit_bindings import public_names
+
+    protected = {'byte','system'}
+    if module.name in protected or any(keys[i] in protected for i in declared_names(module) | enum_declarations(module)):
+        return [],set()
+    for dependency,_ in module.imports:
+        owners = [owner for owner in getattr(project,'modules',()) if owner.is_unit and owner.name==dependency]
+        if len(owners)!=1 or protected.intersection(public_names(owners[0])):
+            return [],set()
+
+    def decimal(key):
+        return key.isascii() and len(key)<=5 and key.isdecimal()
+
+    edits, handled = [],set()
+    for i,(value,stop) in candidates:
+        field = ordinary_record_field(module,i,keys[i+2],'byte')
+        if field is None or field[0]!='other':
+            continue
+        shape = field[1]
+        if len(shape)!=8 or shape[:2]!=('array','[') or shape[3]!='..' or shape[5:]!=(']','of','byte'):
+            continue
+        lower,upper,offset = shape[2],shape[4],keys[i+4]
+        if not all(map(decimal,(lower,upper,offset))) or not int(lower)<=int(offset)<=int(upper)<=65534:
+            continue
+        edits.extend(replacement(tokens,i+7,value,stop))
+        handled.add(tokens[i+7].start)
+    return edits,handled
+
+
 def lower_byte_constants(tokens,path,project=None,*,char_constants=None):
     from .frontend import CompatibilityError
     from .strings import declaration_names
@@ -74,4 +121,5 @@ def lower_byte_constants(tokens,path,project=None,*,char_constants=None):
             if pos==end-1:fail(stop,'Trailing comma in Byte initializer is not supported')
         if len(values)!=count:fail(i,'Byte initializer count must exactly match its declared range')
         edits.extend(local_edits);handled.update(local_handled)
-    return edits,handled
+    record_edits, record_literals = lower_record_byte_literals(module,project)
+    return edits+record_edits,handled | record_literals
