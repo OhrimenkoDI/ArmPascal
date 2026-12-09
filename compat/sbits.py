@@ -50,7 +50,7 @@ def imported_scalar(owner, name, project, scalar_type):
     return f'{owner.tokens[1].text}.{owner.tokens[index].text}'
 
 
-def public_bit_constant(owner, name):
+def public_integer_literal(owner, name):
     from .capacities import CapacityConstants
     from .const_pointers import enum_declarations
 
@@ -60,17 +60,17 @@ def public_bit_constant(owner, name):
         return None
     index, = declarations
     constants = CapacityConstants(owner.tokens)
-    if constants.definitions.get(name) != [(index, (index+2,index+3))]:
+    if name in constants.shadowed or constants.definitions.get(name) != [(index, (index+2,index+3))]:
         return None
     token = owner.tokens[index+2]
-    if token.kind in ('number','hex'):
-        try:
-            value = constants.name_value(name, (), len(owner.tokens))
-        except ValueError:
-            return None
-        if value in (0,1):
-            return value
-    return None
+    if token.kind not in ('number','hex'):
+        return None
+    text = token.text.casefold()
+    try:
+        number = int(text.removeprefix('$'),16 if token.kind=='hex' else 10)
+    except ValueError:
+        return None
+    return number if 0<=number<=0xffffffff else None
 
 
 def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram_starts=(),direct_adxl_gpio=False,
@@ -243,7 +243,11 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
             fail(index,'Eager field condition requires an ordinary public DWord record field')
         return index,value
     from .const_pointers import enum_declarations
-    declared = {keys[j] for j in declarations | enum_declarations(module)}
+    # The conservative declaration scan also includes identifier lists in
+    # CASE branches. A colon followed by BEGIN cannot introduce a type.
+    branch_labels={index for colon in range(len(keys)-1) if keys[colon:colon+2]==[':', 'begin']
+                   for index in declaration_names(tokens,colon)}
+    declared = {keys[j] for j in (declarations - branch_labels) | enum_declarations(module)}
     imported_predicates={}
 
     def predicate_scalar(i):
@@ -260,9 +264,9 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
             return None
         cache_key=owner.path,name
         if cache_key not in imported_predicates:
-            constant=public_bit_constant(owner,name)
+            constant=public_integer_literal(owner,name)
             if constant is not None:
-                imported_predicates[cache_key]=Expr(f'${constant}','literal',constant=constant)
+                imported_predicates[cache_key]=Expr('$'+format(constant,'X'),'literal',constant=constant)
             else:
                 imported_predicates[cache_key]=None
                 for kind in ('word','dword','byte','longint'):
@@ -349,12 +353,12 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
                     while end+1<last and keys[end]=='.' and tokens[end+1].kind=='id':
                         end+=2
                     if end>cursor:
-                        for declared_kind,expression_kind in (('word','u16'),('real','single')):
+                        for declared_kind,expression_kind in (('word','u16'),('dword','u32'),('real','single')):
                             member=fixed_predicate_field(i,end,declared_kind)
                             if member is not None:
                                 cursor=end
                                 return Expr(member,expression_kind)
-                    fail(i,'sbit field predicate needs a verified direct Word or Real field in DTCM')
+                    fail(i,'sbit field predicate needs a verified direct Word, DWord or Real field in DTCM')
                 imported_value=predicate_scalar(i) if checked_predicate else None
                 return imported_value or Expr(tokens[i].text,scalar(i),origin=key)
             fail(i,'Unsupported sbit expression operand')
@@ -560,7 +564,7 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
                    or fixed_ram_word_comparison(first,last,connection)
                    or fixed_record_word_comparison(first,last,connection)
                    or parse(first,last,checked_predicate=checked))
-            if checked and value.kind=='bool' and value.canonical and value.bits:
+            if checked and value.kind=='bool' and value.canonical:
                 value=Expr(f'System.Ord({value.code})','bit',True)
             if value.kind in ('bool','i16','i32','shift16','shift32'):
                 fail(first,'Boolean/signed sbit assignments require a verified storage form')

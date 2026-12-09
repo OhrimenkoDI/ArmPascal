@@ -19,11 +19,14 @@ REFERENCE = {
     'FAULT': (0x0800EB6A, 0x0800EBA8, (0x0800EDC4, 0x0800EDC8)),
     'CLEAR': (0x0800EFD6, 0x0800EFEA, (0x0800F0B0, 0x0800F0B4)),
     'TIMER': (0x0800F5A2, 0x0800F624, tuple(range(0x0800F868, 0x0800F880, 4))),
+    'STATE': (0x0800F934, 0x0800F96C, (0x0800FB8C, 0x0800FB94)),
 }
 SOURCES = {
     'ShuttleConstantProbe': """program ShuttleConstantProbe;
-uses uShuttleFlags, uShuttleCompile;
-var StateLo:DWord;
+uses uShuttleFlags, uShuttleCompile, uShuttleData;
+var StateLo, AllFlags:DWord;
+    boLeft:sbit at AllFlags.2;
+    boRight:sbit at AllFlags.3;
 function ProbeFault:Byte;
 begin
   Result:=0;
@@ -46,10 +49,19 @@ begin
     inc(StateLo);
   end;
 end;
+procedure ProbeState;
 begin
-  StateLo:=ProbeFault;
+  boRight := (MainVar.StateHi=cmdExtractorRigth);
+  boLeft := (MainVar.StateHi=cmdExtractorLeft);
+end;
+begin
+  case MainVar.StateHi of
+    cmdExtractorLeft, cmdExtractorRigth: begin StateLo:=ProbeFault; end;
+  else StateLo:=ProbeFault;
+  end;
   ProbeClear;
   ProbeTimer;
+  ProbeState;
   while true do;
 end.
 """,
@@ -72,8 +84,19 @@ end.
 """,
     'uShuttleCompile': """unit uShuttleCompile;
 interface
-const cOk=0; cFault=1;
+const cOk=0; cFault=1; cmdExtractorLeft=$CA000000; cmdExtractorRigth=$CC000000;
 var TimerComp, TimerSleep0:LongInt;
+implementation
+end.
+""",
+    'uShuttleData': """unit uShuttleData;
+interface
+type tMainVar=record
+  Reserved:array[0..187] of Byte;
+  StateHi:DWord;
+  Tail:array[0..47] of Byte;
+end;
+var MainVar:tMainVar; absolute 0x2000F000;
 implementation
 end.
 """,
@@ -104,6 +127,9 @@ def run(image, symbols, kind, seed):
                             ('state','U_$P$SHUTTLECONSTANTPROBE_$$_STATELO'),
                             ('timer','U_$USHUTTLECOMPILE_$$_TIMERCOMP')):
             fields[field] = symbols[name]
+    if kind == 'STATE':
+        fields['state'] = 0x2000F0BC
+        fields['flags'] = (0x2000E9EC if symbols is None else symbols['U_$P$SHUTTLECONSTANTPROBE_$$_ALLFLAGS'])
     addresses = {address: field for field, address in fields.items()}
     for field, address in fields.items():
         store(cpu, address, seed[field])
@@ -150,6 +176,11 @@ def cases():
         before = dict(seed, timer=timer, uart=uart)
         after = dict(before, timer=5, state=14) if not timer and raw==15 else before
         yield 'TIMER', before, after, None
+    for code, old in itertools.product((0,0xCA000000,0xCB000000,0xCC000000,0xffffffff), (0,4,8,12)):
+        flags = (seed['flags'] & ~12) | old
+        new = (4 if code==0xCA000000 else 8 if code==0xCC000000 else 0)
+        before = dict(seed, flags=flags, state=code)
+        yield 'STATE', before, dict(before, flags=(flags & ~12)|new), None
 
 
 def main():
