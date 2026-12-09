@@ -31,9 +31,8 @@ class ShuttlePrimitiveWithTests(unittest.TestCase):
                 self.assertEqual(len(scope.field_positions),2)
         lighthouse=sources[2]
         scopes=verify_project(sources,[staged],'STM32F767ZI')[lighthouse.path]
-        start,=scopes
-        self.assertEqual(lighthouse.tokens[start].line,171)
-        self.assertEqual(len(scopes[start].field_positions),5)
+        self.assertEqual([lighthouse.tokens[i].line for i in scopes],[171,199,268])
+        self.assertEqual([len(s.field_positions) for s in scopes.values()],[5,44,17])
         with self.assertRaisesRegex(ValueError,'FIX001'):
             verify_project(sources,[staged],'STM32F401RC')
         with self.assertRaisesRegex(ValueError,'FIX001'):

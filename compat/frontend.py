@@ -308,6 +308,8 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     if goz_window_ether_casts == 'hal':
         from .goz_window_ether_casts import lower as lower_ether_casts
         string_edits.extend(lower_ether_casts(sig))
+    from .goz_shuttle_primitive_with import direction_edit
+    string_edits.extend(direction_edit(sig,approved_with))
     if goz_window_ether_casts == 'driver':
         from .goz_window_ether_casts import lower_driver
         string_edits.extend(lower_driver(sig))

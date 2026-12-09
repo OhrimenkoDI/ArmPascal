@@ -20,10 +20,13 @@ TRACK_BODY = ('if trst . primcount = 0 then begin disttofinish := 0.0 ; end else
 INIT_HEADER = 'with trst do begin'.split()
 INIT_BODY = ('primcount := 0 ; trst . pt_x := 0.0 ; trst . pt_y := 0.0 ; '
              'pt_cosfi := 1.0 ; pt_sinfi := 0.0 ;').split()
-CONSTELLATION_HEADER = 'with arconstellations [ mainvar . lighthousestate . constellationscount ] do begin'.split()
-CONSTELLATION_ARRAY = 'arconstellations : array [ 0 .. cconstellationsmaxcount - 1 ] of tconstellations ;'.split()
 CONSTELLATION_FIELDS = ('distltol','lx0','ly0','lx1','ly1')
-READ_REAL = ':= mhextorealhl ( str , s , er ) ; if er = - 1 then exit ;'.split()
+FIELD_WINDOW_REALS = ('fieldwinx','fieldwiny','fieldwincosfi','fieldwinsinfi','fieldwintargetx',
+                      'fieldwintargety','fieldlevelfull','fieldlevelempty','fieldglinlx','fieldglinly',
+                      'fieldglinlficosang','fieldglinlfisinang','fieldglinbx','fieldglinby',
+                      'fieldglinbficosang','fieldglinbfisinang')
+PRIMITIVE_FIELDS = {'kspeed','stylepr','x1','y1','x2','y2','xc','yc','rad','ang1','ang2','dir','len'}
+READ_HEX = ':= {reader} ( str , s , er ) ; if er = - 1 then exit ;'
 ARRAY = 'arpr : array [ 0 .. cprimitivemaxcount - 1 ] of tprimitive ;'.split()
 COORDINATES = ('fieldwintargetx','fieldwintargety','fieldwinx','fieldwiny')
 COORDINATE_ORDERS = (('x1','y1','x2','y2'),('x2','y2','x1','y1'))
@@ -38,9 +41,9 @@ def fail(message):
 
 def plan(inputs,texts):
     modules = pin_sources(inputs,texts,MODULES,fail)
-    return {'id':FIX,'version':4,'stage':'frontend','source':modules[SOURCE],'sha256':MODULES[SOURCE],
+    return {'id':FIX,'version':5,'stage':'frontend','source':modules[SOURCE],'sha256':MODULES[SOURCE],
             'modules':modules,
-            'behavior':'Preserve verified primitive, track state and constellation record scopes'}
+            'behavior':'Preserve verified primitive, track state and lighthouse record scopes'}
 
 
 def verify_project(modules,applied,target):
@@ -79,9 +82,10 @@ def verify_project(modules,applied,target):
         fail('requires a single unshadowed public track state')
     track_scopes=track_verified_scopes(track)
     init=track_init_scope(track)
-    constellation=constellation_scope(lighthouse)
+    lighthouse_scopes=(constellation_scope(lighthouse), primitive_load_scope(lighthouse),
+                       field_window_scope(lighthouse))
     return {cycle.path:verified_scopes(cycle), track.path:{**track_scopes, init.start:init},
-            lighthouse.path:{constellation.start:constellation}}
+            lighthouse.path:{scope.start:scope for scope in lighthouse_scopes}}
 
 
 def verified_scopes(cycle):
@@ -134,23 +138,74 @@ def track_init_scope(track):
     return ApprovedWith(start,end,fields)
 
 
+def hex_assignments(fields, reader='mhextorealhl'):
+    reading=READ_HEX.format(reader=reader).split()
+    return [token for field in fields for token in (field,*reading)]
+
+
 def constellation_scope(lighthouse):
+    return lighthouse_scope(lighthouse,'arconstellations','constellationscount',
+                            'cconstellationsmaxcount - 1','tconstellations',
+                            hex_assignments(CONSTELLATION_FIELDS),set(CONSTELLATION_FIELDS))
+
+
+def primitive_load_scope(lighthouse):
+    body=hex_assignments(('kspeed',))
+    body+=hex_assignments(('stylepr',),'mhextobyte')
+    body+='if ( stylepr and 0x0f ) = sprline then begin'.split()
+    body+=hex_assignments(('x1','y1','x2','y2'))
+    body+=('xc := 0.0 ; yc := 0.0 ; rad := 0.0 ; ang1 := 0.0 ; ang2 := 0.0 ; dir := 0.0 ; '
+           'len := dist2 ( x1 , y1 , x2 , y2 ) ; end ; if ( stylepr and 0x0f ) = sprarc then begin').split()
+    body+=hex_assignments(('xc','yc','rad','ang1','ang2'))
+    body+=hex_assignments(('dir',),'mhextobyte')
+    body+=('ang := ang1 * deg ; x1 := xc + rad * cos ( ang ) ; y1 := yc + rad * sin ( ang ) ; '
+           'ang := ang2 * deg ; x2 := xc + rad * cos ( ang ) ; y2 := yc + rad * sin ( ang ) ; '
+           'ang := dir * ( ang2 - ang1 ) ; while ang < 0 do ang := ang + 360 ; '
+           'len := ang * deg * rad ; end ;').split()
+    return lighthouse_scope(lighthouse,'arprimload','primloadcount','cprimitivemaxcount','tprimitive',
+                            body,PRIMITIVE_FIELDS)
+
+
+def field_window_scope(lighthouse):
+    body=hex_assignments(('fieldwintype',),'mhextobyte')+hex_assignments(FIELD_WINDOW_REALS)
+    return lighthouse_scope(lighthouse,'arfieldwindows','fieldwindowloadcount','cfieldwindowsmaxcount',
+                            'tfieldwindow',body,{'fieldwintype',*FIELD_WINDOW_REALS})
+
+
+def lighthouse_scope(lighthouse,array,counter,bound,element,body,members):
     from .scoped_aliases import declared_names
 
     keys=lighthouse.keys
     declarations=declared_names(lighthouse)
-    arrays=[i for i in declarations if keys[i]=='arconstellations']
+    arrays=[i for i in declarations if keys[i]==array]
+    declaration=f'{array} : array [ 0 .. {bound} ] of {element} ;'.split()
     if (len(arrays)!=1 or (lighthouse.is_unit and not lighthouse.public(arrays[0]))
-            or keys[arrays[0]:arrays[0]+len(CONSTELLATION_ARRAY)]!=CONSTELLATION_ARRAY):
-        fail('requires a single unshadowed constellation array of the measured type')
-    starts=[i for i,key in enumerate(keys) if key=='with' and keys[i+1]=='arconstellations']
+            or keys[arrays[0]:arrays[0]+len(declaration)]!=declaration):
+        fail(f'requires a single unshadowed {array} array of the measured type')
+    starts=[i for i,key in enumerate(keys) if key=='with' and keys[i+1]==array]
     if len(starts)!=1:
-        fail('requires exactly one indexed constellation scope')
+        fail(f'requires exactly one indexed {array} scope')
     start,=starts
-    body_start=start+len(CONSTELLATION_HEADER)
-    body=[token for field in CONSTELLATION_FIELDS for token in (field,*READ_REAL)]
+    header=f'with {array} [ mainvar . lighthousestate . {counter} ] do begin'.split()
+    body_start=start+len(header)
     end=body_start+len(body)
-    if keys[start:end+2]!=CONSTELLATION_HEADER+body+['end',';']:
-        fail('requires the five constellation values and their immediate error checks')
-    fields=frozenset(lighthouse.tokens[i].start for i in range(body_start,end,len(READ_REAL)+1))
+    if keys[start:end+2]!=header+body+['end',';']:
+        fail(f'requires the measured {array} field writes, reads and error checks')
+    fields=frozenset(lighthouse.tokens[i].start for i in range(body_start,end) if keys[i] in members)
     return ApprovedWith(start,end,fields)
+
+
+def direction_edit(tokens, scopes):
+    """Use the integer spelling for the measured ShortInt zero store."""
+    if not isinstance(scopes,dict):
+        return []
+    keys=[token.text.lower() for token in tokens]
+    for scope in scopes.values():
+        if keys[scope.start:scope.start+2]!=['with','arprimload']:
+            continue
+        matches=[i+2 for i in range(scope.start,scope.end) if keys[i:i+4]==['dir',':=','0.0',';']]
+        if len(matches)!=1:
+            fail('requires a single exact zero for the primitive direction')
+        zero=tokens[matches[0]]
+        return [(zero.start,zero.end,'0')]
+    return []
