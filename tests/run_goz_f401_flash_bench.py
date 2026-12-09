@@ -16,6 +16,7 @@ from f401_ram_runner import tcl_path
 
 FLASH = 0x08000000
 SIZE = 0x40000
+CODEX_GREETING = b'CB protocol: 1\r\nFirmware built with ARM Pascal by Codex\r\n'
 
 
 def hash_bytes(data):
@@ -43,6 +44,21 @@ def measure(folder, probe, symbols, sample_index):
             'usart1Brr':brr, 'tim3Ccr':pwm, 'axesXYZVibration':xyzv}
 
 
+def read_codex_greeting(port):
+    port.reset_input_buffer()
+    port.dtr = True
+    payload = bytearray()
+    try:
+        until = time.monotonic() + 7
+        while time.monotonic() < until:
+            payload.extend(port.read(256))
+            if CODEX_GREETING in payload and b'Developed by' not in payload:
+                return bytes(payload)
+    finally:
+        port.dtr = False
+    raise RuntimeError(f'The requested greeting was not received on {port.port}')
+
+
 def program(folder, image, data, label):
     path = tcl_path(image)
     openocd(folder, label, cube.SERIAL, [
@@ -62,6 +78,7 @@ def main():
     parser.add_argument('--artifact', type=Path, required=True)
     parser.add_argument('--snapshots', nargs=2, type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--expect-codex-greeting', action='store_true')
     args = parser.parse_args()
     base = cube.ROOT / 'build'
     artifact = args.artifact.resolve()
@@ -86,6 +103,8 @@ def main():
         raise ValueError('Expected a GozStend STM32F401RC Release artifact')
     if build['sha256'] != hash_bytes(data) or build['flashBytes'] != len(data):
         raise ValueError('The BIN must match the build information')
+    if args.expect_codex_greeting and (CODEX_GREETING not in data or b'Developed by' in data):
+        raise ValueError('The selected artifact does not contain the requested greeting')
     project = build['legacyProject']
     if Path(project['sources'][0]).name.lower() != 'f401.mpas' or len(project['sources']) != 10 or project['excludedUnits']:
         raise ValueError('A complete F401.mppar application build is required')
@@ -119,6 +138,11 @@ def main():
                     report['flashWritten'] = True
                 else:
                     cube.call(folder, 'start-existing-release', '-rst', '-run')
+                if args.expect_codex_greeting:
+                    greeting = read_codex_greeting(port)
+                    (folder/'greeting-com8.bin').write_bytes(greeting)
+                    report['greeting'] = CODEX_GREETING.decode('ascii')
+                    report['greetingReadbackSha256'] = hash_bytes(greeting)
                 report['samples'] = []
                 for i in range(3):
                     time.sleep(0.25)

@@ -48,7 +48,7 @@ ETH_ADDRESS_SOURCES = (
 SERVO_FLASH_SHA256 = '6f77554c7dc4201b0e89bcbba9fa52b88d011ef07389c6bdb38bf034010363f2'
 FIX_NAMES = ('crc32-bounds','crc16-word-count','goz-systick-reload','goz-adxl-hardware-i2c', ADXL_GPIO_FIX,
              'goz-uart-startup','goz-real32','goz-share-pwm-cases','goz-pack-telemetry','goz-share-mode-reply',
-             'goz-share-greeting','goz-clear-tim3-buffers','goz-direct-command-bytes',
+             'goz-share-greeting','goz-codex-greeting','goz-clear-tim3-buffers','goz-direct-command-bytes',
              'goz-share-timer-mode-setup','goz-share-pwm-scales','goz-compact-dshot','goz-window-ether-addresses',
              'ether-address-copies','goz-window-move','goz-window-hal-byte-access','goz-window-fillchar',
              'goz-window-ether-mmio','goz-window-ether-constants','goz-window-ether-casts','goz-window-hal-set','goz-window-dwt','goz-window-scb-cache-sfr',
@@ -820,19 +820,34 @@ def plan_fixes(inputs, source_texts, requested):
         applied.append({'id': 'goz-share-mode-reply', 'version': 1, 'source': str(path),
                         'sha256': GOZ_TELEMETRY_SHA256, 'stage': 'before-preprocess',
                         'behavior': 'Use one shared send for supported modes; keep the text and timer update'})
-    if 'goz-share-greeting' in requested:
+    greeting_fixes = {'goz-share-greeting', 'goz-codex-greeting'}.intersection(requested)
+    if greeting_fixes:
         matches = [(path, source) for path, source in zip(inputs, source_texts)
                    if hashlib.sha256(path.read_bytes()).hexdigest() == GOZ_TELEMETRY_SHA256]
         if len(matches) != 1:
-            raise ValueError('FIX001: goz-share-greeting requires the unchanged GozStend Dev1585 source, SHA-256 '
-                             + GOZ_TELEMETRY_SHA256)
+            raise ValueError(f'FIX001: {", ".join(sorted(greeting_fixes))} requires the unchanged '
+                             f'GozStend Dev1585 source, SHA-256 {GOZ_TELEMETRY_SHA256}')
         path, source = matches[0]
         if path.read_bytes().decode('cp1251') != source:
-            raise ValueError('FIX001: Source changed while planning goz-share-greeting')
-        edits.setdefault(path, []).extend(goz_share_greeting_edits(source))
-        applied.append({'id': 'goz-share-greeting', 'version': 1, 'source': str(path),
-                        'sha256': GOZ_TELEMETRY_SHA256, 'stage': 'before-preprocess',
-                        'behavior': 'Use one send site with exact Flash string lengths and retain six delays'})
+            raise ValueError('FIX001: Source changed while planning the GozStend greeting')
+        metadata = {'version': 1, 'source': str(path), 'sha256': GOZ_TELEMETRY_SHA256,
+                    'stage': 'before-preprocess'}
+        if 'goz-codex-greeting' in greeting_fixes:
+            marker = "  cInit4 : string[73] = 'CB protocol: 1'+#$0D+#$0A"
+            lines = [line for line in source.splitlines() if line.startswith(marker)]
+            if len(lines) != 1:
+                raise ValueError('FIX001: goz-codex-greeting requires the verified cInit4 initializer')
+            start = source.index(lines[0])
+            updated = marker + "+'Firmware built with ARM Pascal by Codex'+#$0D+#$0A;"
+            edit = fixed_width_edit(source, start, start + len(lines[0]), (updated,))
+            edits.setdefault(path, []).append(edit)
+            source = source[:edit[0]] + edit[2] + source[edit[1]:]
+            applied.append(dict(metadata, id='goz-codex-greeting',
+                                behavior='Replace the cInit4 attribution and remove the phone line'))
+        if 'goz-share-greeting' in greeting_fixes:
+            edits.setdefault(path, []).extend(goz_share_greeting_edits(source))
+            applied.append(dict(metadata, id='goz-share-greeting',
+                                behavior='Use one send site with exact Flash string lengths and retain six delays'))
     if 'goz-direct-command-bytes' in requested:
         expected = (GOZ_TELEMETRY_SHA256, GOZ_TIM3_PWM_SHA256)
         originals = {}

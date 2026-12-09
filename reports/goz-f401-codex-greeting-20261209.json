@@ -1,0 +1,92 @@
+{
+  "status": "passed",
+  "probe": "37FF71064E57343649991E43",
+  "port": "COM8",
+  "baud": 250000,
+  "flashBytes": 18329,
+  "mparmFlashBytes": 19616,
+  "ramStatic": 6328,
+  "sha256": "5e0e4b0df7fc2b0847073ca660c51f9839407faa86dc607f10cab415fcc0da1e",
+  "greeting": "CB protocol: 1\r\nFirmware built with ARM Pascal by Codex\r\n",
+  "greetingReadbackSha256": "17e5c713d1103c114c366709492f7dd2baef9f4532cde8dfc01190e794a08521",
+  "motorCommandsSent": false,
+  "samples": [
+    {
+      "cfsr": 0,
+      "hfsr": 0,
+      "vtor": 134217728,
+      "rccCfgr": 4106,
+      "usart1Brr": 336,
+      "tim3Ccr": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "axesXYZVibration": [
+        34,
+        1,
+        249,
+        3
+      ]
+    },
+    {
+      "cfsr": 0,
+      "hfsr": 0,
+      "vtor": 134217728,
+      "rccCfgr": 4106,
+      "usart1Brr": 336,
+      "tim3Ccr": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "axesXYZVibration": [
+        34,
+        0,
+        247,
+        2
+      ]
+    },
+    {
+      "cfsr": 0,
+      "hfsr": 0,
+      "vtor": 134217728,
+      "rccCfgr": 4106,
+      "usart1Brr": 336,
+      "tim3Ccr": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "axesXYZVibration": [
+        38,
+        0,
+        248,
+        3
+      ]
+    }
+  ],
+  "releaseReplies": [
+    "24 52 3e 0c 00 00 00 00 00 00 00 00 00 00 00 00 00 0c",
+    "24 52 3e 0c 00 00 00 00 00 00 00 00 00 00 00 00 00 0c",
+    "24 52 3e 0c 00 00 00 00 00 00 00 00 00 00 00 00 00 0c"
+  ],
+  "readback": [
+    {
+      "file": "program-release-verify-1.bin",
+      "sha256": "5e0e4b0df7fc2b0847073ca660c51f9839407faa86dc607f10cab415fcc0da1e",
+      "bytes": 18329,
+      "matchesExpected": true
+    },
+    {
+      "file": "program-release-verify-2.bin",
+      "sha256": "5e0e4b0df7fc2b0847073ca660c51f9839407faa86dc607f10cab415fcc0da1e",
+      "bytes": 18329,
+      "matchesExpected": true
+    }
+  ],
+  "hardwareLogs": "build/bench-two-boards/20261209T064944Z/f401-release-codex-greeting"
+}
