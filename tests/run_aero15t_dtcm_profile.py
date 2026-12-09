@@ -151,15 +151,61 @@ def fixtures():
     statements.append("  HeadMainVar[1499] := 'Z';")
     writes.append((STORAGE_END-1,1,90))
     read('HeadMainVar[1499]',90)
+    pressure = RECORD_START+0x400
+    for channel in (1,2,3,4,0,5):
+        values = (0x80+channel,0x7E,0x11,channel)
+        statements.extend(f'  ProbeBytes[{i}] := {value};' for i,value in enumerate(values))
+        statements.extend((f'  ProbeChannel := {channel};','  StorePressure;'))
+        if not 1<=channel<=4:
+            continue
+        address = pressure+12*(channel-1)
+        writes.extend((address+3-i,1,value) for i,value in enumerate(values))
+        read(f'HeadMainVar32[{(address-STORAGE_START)//4}]',int.from_bytes(bytes(values),'big'))
     entry = WORK/'probe/AeroDTCMProfileProbe.mpas'
     write_fixture(entry,'\n'.join(['program AeroDTCMProfileProbe;', 'uses uMainVar,uPerf,uDriveDCPC,uModelData;',
                   f'var Results: array[0..{len(expected)}] of DWord;',
                   '    ProbeIndex: Word;',
+                  '    ProbeChannel: Byte;',
+                  '    ProbeBytes: array[0..3] of Byte;',
+                  'procedure StorePressure;',
+                  'begin case ProbeChannel of 1,2,3,4: begin',
+                  '  Highest(MainVar.ArBlockDATA[ProbeChannel].Press_RAW) := ProbeBytes[0];',
+                  '  Higher(MainVar.ArBlockDATA[ProbeChannel].Press_RAW) := ProbeBytes[1];',
+                  '  Hi(MainVar.ArBlockDATA[ProbeChannel].Press_RAW) := ProbeBytes[2];',
+                  '  Lo(MainVar.ArBlockDATA[ProbeChannel].Press_RAW) := ProbeBytes[3];',
+                  'end; end; end;',
                   'procedure StoreProbeByte;',
                   'begin HeadMainVar[ProbeIndex+8] := #13; end;',
                   'begin', *statements,
                   f'  Results[{len(expected)}] := ${MARKER:X};', '  while true do;', 'end.', '']))
     return entry, units, expected, writes, sha(control)
+
+
+def archived_pressure_writes():
+    from audit_aero15t_dtcm_startup import LISTING, LISTING_SHA
+    from run_f767_goz_uart import build_machine
+    from run_goz_shuttle_timer_predicates import native
+
+    first, last = 0x0800852E, 0x08008596
+    literals = tuple(range(0x08008654, 0x0800866C, 4))
+    image = native({'pressure':(first,last,literals)},listing=LISTING,checksum=LISTING_SHA)
+    all_writes = []
+    for channel in (1,2,3,4):
+        cpu = build_machine(image)
+        payload = bytes((0x80+channel,0x7E,0x11,channel))
+        cpu.mem_write(0x200084DF,bytes([channel]))
+        cpu.mem_write(0x2000AD63,payload)
+        trace = []
+
+        def observe(_cpu,_access,address,width,value,_data):
+            trace.append((address,width,value))
+
+        cpu.hook_add(UC_HOOK_MEM_WRITE,observe)
+        cpu.emu_start(first|1,last,count=200)
+        address = RECORD_START+0x400+12*(channel-1)
+        assert trace == [(address+3-i,1,value) for i,value in enumerate(payload)]
+        all_writes.extend(trace)
+    return all_writes
 
 
 def full_import_diagnostic():
@@ -296,6 +342,7 @@ def main():
     result = {'sourceSha256':hashes,'derivedOwnerSha256':normalized,
               'negativeCases':guard_cases(entry,units),
               'namedBitNegativeCases':named_bit_guard_cases(entry,units),
+              'archivedPressureWrites':archived_pressure_writes(),
               'projectDiagnostic':full_import_diagnostic(),'profiles':{}}
     stores = [(address,4,0) for address in range(STORAGE_START,STORAGE_END,4)]
     memory = bytearray(b'\xa5'*4+bytes(STORAGE_END-STORAGE_START)+b'\xa5'*4)
@@ -316,6 +363,8 @@ def main():
             with patch('compat.absolute_ram.WINDOW_START',STORAGE_START),patch('compat.absolute_ram.WINDOW_END',STORAGE_END):
                 values,trace = observe_bit_assignments(out,entry.stem,len(expected))
             assert values==expected and trace['dtcmWrites']==stores+writes
+            native_pressure = result['archivedPressureWrites']
+            assert trace['dtcmWrites'][-len(native_pressure):]==native_pressure
             assert bytes.fromhex(trace['dtcmWithGuards'])==memory
             result['profiles'][profile] = {'sha256':metadata['sha256'],'values':values,
                                            'startupWordStores':len(stores),'programWrites':writes,

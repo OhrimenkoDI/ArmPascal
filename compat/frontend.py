@@ -202,7 +202,8 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     string_edits.extend(fill_edits)
     literal_starts.update(fill_literals)
     from .byte_extractors import lower_byte_destinations
-    byte_dest_edits, byte_destinations = lower_byte_destinations(sig, path, target=target, project=project_string_storage)
+    byte_dest_edits, byte_destinations = lower_byte_destinations(sig, path, target=target,
+                                                               project=project_string_storage, dtcm_record=fixed_bit_record)
     string_edits.extend(byte_dest_edits)
     from .byte_constants import lower_byte_constants
     from .aero15t_dtcm import PROFILE as AERO_DTCM_PROFILE

@@ -21,7 +21,8 @@ SNAPSHOT = ROOT/'legacy-snapshots/autonomy-20261206/Aero15t'
 INCLUDES = ROOT/'legacy-snapshots/include-dependencies/3ce0184da6850537'
 WORK = ROOT/'build/aero15t-frontend-current'
 PROJECT = SNAPSHOT/'Aero15t.mppar'
-UNITS = (SNAPSHOT/'Model/uModelData.mpas', SNAPSHOT/'Libs/uGeometry.mpas')
+UNITS = (SNAPSHOT/'Model/uModelData.mpas', SNAPSHOT/'Libs/uGeometry.mpas',
+         SNAPSHOT/'Libs/uCRC16.mpas')
 FIXES = ('ether-address-copies',)
 HAL_FIXES = (
     'goz-window-hal-byte-access', 'goz-window-fillchar', 'goz-window-move',

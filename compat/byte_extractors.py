@@ -54,14 +54,65 @@ def direct_word_destinations(tokens, path, assignments, target, project):
     return verified
 
 
-def dtcm_real_destinations(tokens, path, fields, target, project):
+def indexed_case_labels(module, fields):
+    """Prove the index of consecutive, side-effect-free stores in a CASE arm."""
+    from .ram_scopes import ScalarScopes
+    from .record_members import has_storage_modifier
+
+    if not fields:
+        return {}
+
+    def unsupported(_index, reason):
+        raise ValueError(reason)
+
+    try:
+        scopes = ScalarScopes(module, {'byte':'byte'}, unsupported)
+    except ValueError:
+        return {}
+    keys = module.keys
+    result = {}
+    for start, key in enumerate(keys[:-5]):
+        if key != 'case' or keys[start+2] != 'of':
+            continue
+        index = keys[start+1]
+        try:
+            binding = scopes.resolve(start+1)
+        except ValueError:
+            continue
+        if binding.storage not in ('module','local') or has_storage_modifier(module,binding.declaration):
+            continue
+        first = start+3
+        labels = []
+        while first < len(keys) and module.tokens[first].kind == 'number' and len(labels) < 16:
+            literal = keys[first]
+            if not literal.isascii() or not literal.isdecimal() or len(literal) > 3 or int(literal) > 255:
+                break
+            labels.append(int(literal))
+            first += 1
+            if keys[first:first+1] != [',']:
+                break
+            first += 1
+        if not labels or keys[first:first+2] != [':','begin']:
+            continue
+        first += 2
+        while first in fields and keys[first+6] == index:
+            rhs = first+12
+            if (rhs+4>=len(keys) or module.tokens[rhs].kind!='id' or keys[rhs+1]!='['
+                    or module.tokens[rhs+2].kind not in ('number','hex') or keys[rhs+3:rhs+5]!=[']',';']):
+                break
+            result[first] = tuple(labels)
+            first = rhs+5
+    return result
+
+
+def dtcm_real_destinations(tokens, path, fields, indexed_fields, target, project, dtcm_record=None):
     from .absolute_ram import TARGET
-    if target!=TARGET or not fields or project is None:
+    if target!=TARGET or not (fields or indexed_fields) or project is None:
         return {}
 
     from .callback_project import Module
     from .const_pointers import enum_declarations
-    from .record_members import public_plain_record
+    from .record_members import public_plain_record, public_record_field
     from .sbit_bindings import public_names
     from .scoped_aliases import declared_names
     from .with_scopes import structured_with_end
@@ -87,8 +138,12 @@ def dtcm_real_destinations(tokens, path, fields, target, project):
         available = module.boundary if module.is_unit and not module.public(i) else 0
         owners[name] = owner,names,min(available,owners.get(name,(None,None,available))[2])
 
+    from .aero15t_dtcm import PROFILE
+    bounded = indexed_case_labels(module,indexed_fields) if dtcm_record and dtcm_record[1]==PROFILE else {}
+    if 'byte' in declared or any('byte' in names for _,names,_ in owners.values()):
+        bounded = {}
     verified, layouts = {}, {}
-    for start in fields:
+    for start in set(fields) | bounded.keys():
         name, field = keys[start+2], keys[start+4]
         if name in declared or any(first<=start<=end for first,end in with_spans):
             continue
@@ -101,9 +156,21 @@ def dtcm_real_destinations(tokens, path, fields, target, project):
         if any(other is not owner and owner.name in names for other,names,available in owners.values()
                if available<=start):
             continue
+        dtcm_layout = dtcm_record[1] if dtcm_record and owner.path==dtcm_record[0] else None
+        if start in bounded:
+            if dtcm_layout != PROFILE:
+                continue
+            members = (tokens[start+4].text,tokens[start+9].text)
+            indices = bounded[start]
+            paths = [public_record_field(owner,name,members,'real',project,fixed_dtcm=True,
+                                         dtcm_layout=dtcm_layout,indexed_member=(0,index))
+                     for index in indices]
+            if all(paths):
+                verified[start] = paths[0].replace(f'[{indices[0]}]', f'[{tokens[start+6].text}]', 1)
+            continue
         identity = owner.name,name
         if identity not in layouts:
-            layouts[identity] = public_plain_record(owner,name,'real',project,fixed_dtcm=True)
+            layouts[identity] = public_plain_record(owner,name,'real',project,fixed_dtcm=True,dtcm_layout=dtcm_layout)
         layout = layouts[identity]
         if layout is None:
             continue
@@ -113,11 +180,11 @@ def dtcm_real_destinations(tokens, path, fields, target, project):
     return verified
 
 
-def lower_byte_destinations(tokens, path, *, target=None, project=None):
+def lower_byte_destinations(tokens, path, *, target=None, project=None, dtcm_record=None):
     from .frontend import CompatibilityError
 
     keys = [token.text.lower() for token in tokens]
-    assignments, fields = [], {}
+    assignments, fields, indexed_fields = [], {}, {}
     for i, key in enumerate(keys):
         if key not in INDEX or keys[i+1:i+2] != ['(']:
             continue
@@ -134,9 +201,12 @@ def lower_byte_destinations(tokens, path, *, target=None, project=None):
         assignments.append((i,close))
         if (close == i+5 and keys[i+3] == '.' and tokens[i+2].kind == tokens[i+4].kind == 'id'):
             fields[i] = tokens[i+4].start
+        elif (close==i+10 and keys[i+3]=='.' and keys[i+5]=='[' and keys[i+7:i+9]==[']','.']
+              and all(tokens[i+offset].kind=='id' for offset in (2,4,6,9))):
+            indexed_fields[i] = tokens[i+9].start
 
     word_fields = {i:offset for i,offset in fields.items() if keys[i] in ('lo','hi')}
-    real_fields = dtcm_real_destinations(tokens,path,fields,target,project)
+    real_fields = dtcm_real_destinations(tokens,path,fields,indexed_fields,target,project,dtcm_record)
     verified_fields = set()
     from .absolute_ram import TARGET as F767_TARGET
     var_fields = {offset:INDEX[keys[i]] for i,offset in fields.items()} if target==F767_TARGET else {}
