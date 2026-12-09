@@ -6,6 +6,8 @@ interface
 function ParseDecimal(const Source: array of Byte): System.Single;
 procedure VectorCosSin(Lx, Ly, Sx, Sy: System.Single; var CosFi, SinFi: System.Single);
 
+function VectorAngle(var Dy, Dx: System.Single): System.Single;
+
 implementation
 
 const
@@ -188,6 +190,98 @@ asm
 .LVectorDone:
   vpop {s16-s19}
   ldmia sp!, {r4, r5, r6, lr}
+end;
+
+
+const
+  { Binary32 coefficients and the two angle constants measured in the archive. }
+  AngleNumerator: array[0..5] of LongWord =
+    ($42043C06, $426A9F7D, $4201905C, $40BB4D60, $3E47EC51, $BB1F8DDE);
+  AngleDenominator: array[0..4] of LongWord =
+    ($42043C06, $428B59C0, $42440474, $414F9BF9, $3F800000);
+  AnglePi = $40490FDB;
+  AngleHalfPi = $3FC90FDB;
+  CompareGreater = 2;
+  CompareUnordered = 3;
+  CompareEqual = 6;
+  CompareLess = 8;
+
+function BitsToSingle(Bits: LongWord): System.Single; inline;
+begin
+  Result := System.PSingle(@Bits)^;
+end;
+
+function CompareAngles(Left, Right: System.Single): LongWord; assembler; nostackframe;
+asm
+  vmov s0, r0
+  vmov s1, r1
+  vcmpe.f32 s0, s1
+  vmrs r0, FPSCR
+  lsrs r0, r0, #28
+end;
+
+function AngleNegative(Value: System.Single): Boolean; inline;
+begin
+  Result := CompareAngles(Value, 0.0) in [CompareUnordered, CompareLess];
+end;
+
+function AngleMagnitude(Value: System.Single): System.Single; inline;
+begin
+  if AngleNegative(Value) then Result := -Value
+  else Result := Value;
+end;
+
+function AnglePolynomial(Value: System.Single; const Coefficients: array of LongWord): System.Single;
+var Index: SizeInt;
+begin
+  Result := BitsToSingle(Coefficients[High(Coefficients)]);
+  for Index := High(Coefficients)-1 downto 0 do begin
+    Result := Value*Result;
+    Result := Result+BitsToSingle(Coefficients[Index]);
+  end;
+end;
+
+function AngleAtan(Value: System.Single): System.Single;
+var Magnitude, Square, Numerator, Denominator: System.Single;
+    Reciprocal: Boolean;
+begin
+  Magnitude := AngleMagnitude(Value);
+  if CompareAngles(Magnitude, 0.0) = CompareEqual then Exit(0.0);
+  Reciprocal := CompareAngles(Magnitude, 1.0) = CompareGreater;
+  if Reciprocal then Magnitude := 1.0/Magnitude;
+  Square := Magnitude*Magnitude;
+  Numerator := Magnitude*AnglePolynomial(Square, AngleNumerator);
+  Denominator := AnglePolynomial(Square, AngleDenominator);
+  Result := Numerator/Denominator;
+  if Reciprocal then Result := BitsToSingle(AngleHalfPi)-Result;
+  if AngleNegative(Value) then Result := -Result;
+end;
+
+function AngleFromComponents(Dy, Dx: System.Single): System.Single;
+var AbsDx, AbsDy: System.Single;
+begin
+  AbsDx := AngleMagnitude(Dx);
+  AbsDy := AngleMagnitude(Dy);
+  if CompareAngles(AbsDx, AbsDy) in [CompareUnordered, CompareLess] then begin
+    Result := -AngleAtan(Dx/Dy);
+    if AngleNegative(Dy) then Result := Result-BitsToSingle(AngleHalfPi)
+    else Result := Result+BitsToSingle(AngleHalfPi);
+  end else begin
+    Result := AngleAtan(Dy/Dx);
+    if AngleNegative(Dx) then begin
+      if AngleNegative(Dy) then Result := Result-BitsToSingle(AnglePi)
+      else Result := Result+BitsToSingle(AnglePi);
+    end;
+  end;
+end;
+
+function VectorAngle(var Dy, Dx: System.Single): System.Single; assembler; nostackframe;
+asm
+  // The legacy wrapper reads Dx before Dy and uses two word loads,
+  // including when the two VAR addresses refer to one value.
+  ldr r1, [r1]
+  ldr r0, [r0]
+  b AngleFromComponents
 end;
 
 end.

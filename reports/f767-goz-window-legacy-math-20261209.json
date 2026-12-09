@@ -1,0 +1,235 @@
+{
+  "machine": {
+    "target": "STM32F767ZI",
+    "hardwareTested": false,
+    "nativeSha256": "8c86c51621dd6968481dc88dccd0e72e3882e563095d056e3862dded187e7570",
+    "observations": 7552,
+    "inputPairs": 236,
+    "fpscrSettings": 32,
+    "worstErrorRadiansInOrdinaryCases": 1.9815421081759155e-07,
+    "zeroVectorCases": [
+      [
+        0,
+        0,
+        0,
+        2143289344,
+        1610612737,
+        [
+          4,
+          0
+        ]
+      ],
+      [
+        0,
+        0,
+        2147483648,
+        2143289344,
+        1610612737,
+        [
+          4,
+          0
+        ]
+      ],
+      [
+        0,
+        2147483648,
+        0,
+        2143289344,
+        1610612737,
+        [
+          4,
+          0
+        ]
+      ],
+      [
+        0,
+        2147483648,
+        2147483648,
+        2143289344,
+        1610612737,
+        [
+          4,
+          0
+        ]
+      ]
+    ],
+    "position": {
+      "values": [
+        1,
+        2,
+        4294967295,
+        3,
+        4,
+        0,
+        4294967295,
+        7
+      ],
+      "binSha256": "e91a38d1ef820443e516c88fe336a8142b3a1e8a7b85f0e6887c24ef2a1e6742",
+      "listingSha256": "74156130ece7801e738e3d9567a5a3278cfe0d9733a3a3bb155272b71f3e4caa"
+    },
+    "nativeTraceSha256": "48fdf8d6b4345a7d36ec002450ed7dc24ee553fbde7b84fb9ff662818328264e",
+    "profiles": {
+      "debug": {
+        "angleCases": 7552,
+        "angleTraceSha256": "48fdf8d6b4345a7d36ec002450ed7dc24ee553fbde7b84fb9ff662818328264e",
+        "positionValues": [
+          1,
+          2,
+          4294967295,
+          3,
+          4,
+          0,
+          4294967295,
+          7
+        ],
+        "binSha256": "f42fadab5fa87f44cbf426524a22a1172ac8cd7f86058323d4258ce72aa92829",
+        "disasmSha256": "b94a281fbd83445f57b18ea53bf20e404814fee32c50fbd877da69e1fc950bff"
+      },
+      "release": {
+        "angleCases": 7552,
+        "angleTraceSha256": "48fdf8d6b4345a7d36ec002450ed7dc24ee553fbde7b84fb9ff662818328264e",
+        "positionValues": [
+          1,
+          2,
+          4294967295,
+          3,
+          4,
+          0,
+          4294967295,
+          7
+        ],
+        "binSha256": "08b0e5aa66813ba3aae0f78d9523d755f85c4f4a3c67a1ab0bc52a8b9209d8e8",
+        "disasmSha256": "34646989eb7f5c457ce881385150b4db4e003108f0cc34b89a7832e2a1215a98"
+      }
+    }
+  },
+  "fullRelease": {
+    "status": "stopped in FPC",
+    "diagnostics": [
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(61,57) Error: Illegal expression",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(62,70) Error: Illegal expression",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(63,70) Error: Illegal expression",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(64,70) Error: Illegal expression",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(65,70) Error: Illegal expression",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(66,70) Error: Illegal expression",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(67,70) Error: Illegal expression",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(68,54) Error: Illegal expression",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(69,70) Error: Illegal expression",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(70,70) Error: Illegal expression",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(71,70) Error: Illegal expression",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(72,70) Error: Illegal expression",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(76,70) Error: Illegal expression",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(77,70) Error: Illegal expression",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(78,70) Error: Illegal expression",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(79,70) Error: Illegal expression",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(80,70) Error: Illegal expression",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(81,70) Error: Illegal expression",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(82,70) Error: Illegal expression",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(83,70) Error: Illegal expression",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(84,70) Error: Illegal expression",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(85,70) Error: Illegal expression",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(86,70) Error: Illegal expression",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(87,70) Error: Illegal expression",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(88,70) Error: Illegal expression",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(89,70) Error: Illegal expression",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(90,70) Error: Illegal expression",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(91,70) Error: Illegal expression",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(92,70) Error: Illegal expression",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(93,70) Error: Illegal expression",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(94,70) Error: Illegal expression",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(95,70) Error: Illegal expression",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(96,70) Error: Illegal expression",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(97,70) Error: Illegal expression",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(98,70) Error: Illegal expression",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(99,70) Error: Illegal expression",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(100,70) Error: Illegal expression",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(101,70) Error: Illegal expression",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(102,70) Error: Illegal expression",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(105,70) Error: Illegal expression",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(106,70) Error: Illegal expression",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(107,70) Error: Illegal expression",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(108,70) Error: Illegal expression",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(109,70) Error: Illegal expression",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(110,70) Error: Illegal expression",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(111,70) Error: Illegal expression",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(112,70) Error: Illegal expression",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(113,70) Error: Illegal expression",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(114,70) Error: Illegal expression",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(115,70) Error: Illegal expression",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(115,70) Fatal: There were 50 errors compiling module, stopping",
+      "Fatal: Compilation aborted"
+    ]
+  },
+  "f401BinaryRegression": [
+    {
+      "profile": "release",
+      "beforeFlashBytes": 27617,
+      "flashBytes": 18545,
+      "staticRamBytes": 6328,
+      "imageSha256": "f99b0a978ce8bc8d170fcf51254f806e08819eed0b860529f02c2b4d99099bae",
+      "traceSha256": "589b2d3a81e156365428478da991945d52c1f5fff80a1905ae0c1b462549d950",
+      "initEvents": 279,
+      "matchedTransitions": 196,
+      "pulseInputsPerTransition": 3,
+      "functions": {
+        "TIM3DMAINIT": 600,
+        "SETREGTIMER$LONGWORD": 412,
+        "SETPWMTIMER$WORD$WORD$WORD$WORD": 220
+      },
+      "clockCases": [
+        "success",
+        "already-active",
+        "pwr-gate",
+        "voltage-write",
+        "flash",
+        "prescalers",
+        "pll-write",
+        "hse",
+        "pll",
+        "voltage-ready",
+        "sysclk"
+      ],
+      "adxlFrames": 2
+    },
+    {
+      "profile": "debug",
+      "beforeFlashBytes": 39241,
+      "flashBytes": 27177,
+      "staticRamBytes": 6328,
+      "imageSha256": "ba2a0eaed87af6d15e69c381248b36e1bc6bffded9627208f3e7112faf7d3a57",
+      "traceSha256": "589b2d3a81e156365428478da991945d52c1f5fff80a1905ae0c1b462549d950",
+      "initEvents": 279,
+      "matchedTransitions": 196,
+      "pulseInputsPerTransition": 3,
+      "functions": {
+        "TIM3DMAINIT": 768,
+        "SETREGTIMER$LONGWORD": 576,
+        "SETPWMTIMER$WORD$WORD$WORD$WORD": 476
+      },
+      "clockCases": [
+        "success",
+        "already-active",
+        "pwr-gate",
+        "voltage-write",
+        "flash",
+        "prescalers",
+        "pll-write",
+        "hse",
+        "pll",
+        "voltage-ready",
+        "sysclk"
+      ],
+      "adxlFrames": 2
+    }
+  ],
+  "generalTestsPassed": 502,
+  "sourceSha256": {
+    "apc.py": "c21b73a67c371819f7cd5020494dd4b647002cd556e1343de3e36595b505753c",
+    "compat/fixes.py": "7d643959edaeef2a8761931b6aa35253c25207b6163c1c0f8c740b1c1335c050",
+    "compat/frontend.py": "1dfcc7320f8382cc2afacf997eb60a264a77dbd42cd57daa92e92876dcf382d2",
+    "compat/goz_window_legacy_math.py": "6ee4edf1275e95659d4ed907a26e589fd470d28294c2b11128c6b143c222db4c",
+    "compat/runtime/APCGozWindowReal.pas": "ba6a9846f4a505aa3730962895efbba59171142eb9e5135995352a6e97da7e60",
+    "tests/run_f767_goz_window_legacy_math.py": "401f5d4a3d10348a5adcb8901c732433248b6e9cf7a059f78367fcdb368773ea",
+    "tests/test_f767_goz_window_legacy_math.py": "ef0c9829a214e64cb5949e33e766b04a74b82d32d1f5595331ef37118a331cc4"
+  }
+}

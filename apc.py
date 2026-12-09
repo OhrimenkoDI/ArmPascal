@@ -137,6 +137,8 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
     vector_real_source = vector_real_source_for_target(applied_fixes,selected.name,fpu)
     from compat.goz_window_uart5_rx import source_for_target as uart5_rx_source_for_target
     uart5_rx_source = uart5_rx_source_for_target(applied_fixes,selected.name)
+    from compat.goz_window_legacy_math import source_for_target as angle_source_for_target
+    angle_source = angle_source_for_target(applied_fixes,selected.name,fpu)
     for index, (source, text) in enumerate(zip(inputs, source_texts)):
         try:
             code, mapping = translate(text, str(source), project_routines=routines, project_strings=strings,
@@ -155,6 +157,7 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
                                       approved_with=indexed_with.get(str(source)),
                                       goz_window_strtofloat=str(source)==strtofloat_source,
                                       goz_window_vector_real=str(source)==vector_real_source,
+                                      goz_window_atan2=str(source)==angle_source,
                                       goz_window_uart5_rx=str(source)==uart5_rx_source,
                                       dtcm_layout=dtcm_layout if str(source) == dtcm_owner else None,
                                       shuttle_fixed_sbits=dtcm_owner is not None)

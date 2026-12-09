@@ -53,7 +53,7 @@ FIX_NAMES = ('crc32-bounds','crc16-word-count','goz-systick-reload','goz-adxl-ha
              'goz-window-ether-mmio','goz-window-hal-set','goz-window-dwt','goz-window-scb-cache-sfr',
              'goz-window-gpio-mmio','goz-window-moveex','goz-window-delay-cycle','goz-window-sqrt-f4',
              'goz-window-compile-with','goz-window-strtofloat','goz-window-vector-real','goz-window-uart5-rx',
-             SHUTTLE_LOADPG_FIX, 'servo-flash-addresses')
+             'goz-window-atan2','goz-window-position-char', SHUTTLE_LOADPG_FIX, 'servo-flash-addresses')
 
 
 def fixed_width_edit(source, start, end, lines=()):
@@ -875,6 +875,10 @@ def plan_fixes(inputs, source_texts, requested):
     if 'goz-window-vector-real' in requested:
         from .goz_window_vector_real import plan
         applied.append(plan(inputs,source_texts))
+    from .goz_window_legacy_math import ANGLE_FIX, POSITION_FIX, plan as plan_legacy_math
+    for fix in (ANGLE_FIX, POSITION_FIX):
+        if fix in requested:
+            plan_legacy_math(fix, inputs, source_texts, edits, applied)
     if 'goz-window-uart5-rx' in requested:
         from .goz_window_uart5_rx import plan
         applied.append(plan(inputs,source_texts))
