@@ -1,11 +1,14 @@
-"""Pin the decimal conversion in GOZ-Window's NumStrF."""
+"""Pin the shared decimal conversion in the verified NumStrF sources."""
 
 import hashlib
 
 
 FIX = 'goz-window-strtofloat'
+SHUTTLE_FIX = 'goz-shuttle-strtofloat'
 TARGET = 'STM32F767ZI'
 SOURCE_SHA = '12e3efdb4fcb2dc3538d3da018d65c486f51962e56acf8bc79d31020ab927169'
+SHUTTLE_SOURCE_SHA = '7199923a421148d3e69a37b930047065856cbaed2d8e3e0994f3b4cc75b81f63'
+PROFILES = (FIX,SHUTTLE_FIX)
 UNIT = 'APCGozWindowReal'
 HEADER = 'function numstrf ( var source : string ; n : word ) : real ;'.split()
 BODY = ('begin numstrs ( source , str50 , n ) ; ltrim ( str50 ) ; '
@@ -13,32 +16,37 @@ BODY = ('begin numstrs ( source , str50 , n ) ; ltrim ( str50 ) ; '
 STATIC_BUFFER = 'var str50 : string [ 500 ] ;'.split()
 
 
-def fail(message):
-    raise ValueError(f'FIX001: {FIX} {message}')
+def fail(message,fix=FIX):
+    raise ValueError(f'FIX001: {fix} {message}')
 
 
-def plan(inputs,texts):
+def plan(inputs,texts,*,fix=FIX):
+    digest = SOURCE_SHA if fix==FIX else SHUTTLE_SOURCE_SHA
     paths = []
     for path,text in zip(inputs,texts):
         raw = path.read_bytes()
-        if hashlib.sha256(raw).hexdigest() == SOURCE_SHA:
+        if hashlib.sha256(raw).hexdigest() == digest:
             if raw.decode('cp1251') != text:
-                fail('source changed while planning verified uLibProc')
+                fail('source changed while planning verified uLibProc',fix)
             paths.append(str(path))
     if len(paths) != 1:
-        fail(f'requires exactly one unchanged uLibProc, SHA-256 {SOURCE_SHA}')
-    return {'id':FIX,'version':1,'stage':'frontend','source':paths[0],'sha256':SOURCE_SHA,
+        fail(f'requires exactly one unchanged uLibProc, SHA-256 {digest}',fix)
+    return {'id':fix,'version':1,'stage':'frontend','source':paths[0],'sha256':digest,
             'behavior':'Preserve legacy binary32 decimal order and return positive zero for invalid input'}
 
 
 def source_for_target(applied,target,fpu):
-    source = next((row['source'] for row in applied if row['id'] == FIX),None)
-    if source is not None:
-        if target != TARGET:
-            fail(f'requires {TARGET}')
-        if fpu != 'VFPV3_D16':
-            fail('requires the hardware FPU to preserve the measured binary32 evaluation order')
-    return source
+    rows = [row for row in applied if row['id'] in PROFILES]
+    if not rows:
+        return None
+    if len(rows)!=1:
+        fail('requires a single NumStrF source profile')
+    row,=rows
+    if target != TARGET:
+        fail(f'requires {TARGET}',row['id'])
+    if fpu != 'VFPV3_D16':
+        fail('requires the hardware FPU to preserve the measured binary32 evaluation order',row['id'])
+    return row['source']
 
 
 def verify_call(tokens):

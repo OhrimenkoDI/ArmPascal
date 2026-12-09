@@ -2,11 +2,13 @@
 
 import hashlib
 
-from .goz_window_strtofloat import SOURCE_SHA, TARGET, UNIT
+from .goz_window_strtofloat import SHUTTLE_SOURCE_SHA, SOURCE_SHA, TARGET, UNIT
 
 
 ANGLE_FIX = 'goz-window-atan2'
 POSITION_FIX = 'goz-window-position-char'
+SHUTTLE_ANGLE_FIX = 'goz-shuttle-atan2'
+SHUTTLE_POSITION_FIX = 'goz-shuttle-position-char'
 ANGLE_HEADER = 'function arctan2 ( var dy , dx : real ) : real ;'.split()
 ANGLE_BODY = 'begin result := atan2 ( dx , dy ) ; end ;'.split()
 POSITION_HEADER = 'function position ( ch : char ; var st : string ; s , e : word ) : integer ;'.split()
@@ -27,13 +29,14 @@ def _body(tokens, header, body, fix):
 
 
 def plan(fix, inputs, texts, edits, applied):
+    digest=SHUTTLE_SOURCE_SHA if fix in (SHUTTLE_ANGLE_FIX,SHUTTLE_POSITION_FIX) else SOURCE_SHA
     matches = [(path, text) for path,text in zip(inputs,texts)
-               if hashlib.sha256(path.read_bytes()).hexdigest() == SOURCE_SHA]
+               if hashlib.sha256(path.read_bytes()).hexdigest() == digest]
     if len(matches) != 1 or matches[0][0].read_bytes().decode('cp1251') != matches[0][1]:
-        raise ValueError(f'FIX001: {fix} requires one unchanged uLibProc, SHA-256 {SOURCE_SHA}')
+        raise ValueError(f'FIX001: {fix} requires one unchanged uLibProc, SHA-256 {digest}')
     path, source = matches[0]
     behavior = 'Preserve the binary32 ArcTan2 result and argument order'
-    if fix == POSITION_FIX:
+    if fix in (POSITION_FIX,SHUTTLE_POSITION_FIX):
         from .frontend import tokenize
         tokens = [t for t in tokenize(source) if t.kind not in ('comment','space')]
         body = _body(tokens, POSITION_HEADER, POSITION_BODY, fix)
@@ -41,14 +44,16 @@ def plan(fix, inputs, texts, edits, applied):
         edits.setdefault(path, []).append((character.start, character.end, 'System.Ord(ch)'))
         behavior = 'Compare the string byte to the code of the Char argument'
     applied.append({'id':fix,'version':1,'stage':'frontend','source':str(path),
-                    'sha256':SOURCE_SHA,'behavior':behavior})
+                    'sha256':digest,'behavior':behavior})
 
 
 def source_for_target(applied, target, fpu):
-    source = next((row['source'] for row in applied if row['id'] == ANGLE_FIX),None)
-    if source is not None and (target != TARGET or fpu != 'VFPV3_D16'):
-        raise ValueError(f'FIX001: {ANGLE_FIX} requires {TARGET} with its hardware FPU')
-    return source
+    row = next((row for row in applied if row['id'] in (ANGLE_FIX,SHUTTLE_ANGLE_FIX)),None)
+    if row is None:
+        return None
+    if target != TARGET or fpu != 'VFPV3_D16':
+        raise ValueError(f"FIX001: {row['id']} requires {TARGET} with its hardware FPU")
+    return row['source']
 
 
 def lower_angle(tokens, enabled):

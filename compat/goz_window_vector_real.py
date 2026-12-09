@@ -1,11 +1,13 @@
-"""Preserve the measured binary32 CosSinBetween2Vectors in GOZ-Window."""
+"""Preserve the measured binary32 CosSinBetween2Vectors in pinned projects."""
 
 import hashlib
 
-from .goz_window_strtofloat import SOURCE_SHA, TARGET, UNIT
+from .goz_window_strtofloat import SHUTTLE_SOURCE_SHA, SOURCE_SHA, TARGET, UNIT
 
 
 FIX = 'goz-window-vector-real'
+SHUTTLE_FIX = 'goz-shuttle-vector-real'
+PROFILES = (FIX,SHUTTLE_FIX)
 HEADER = 'procedure cossinbetween2vectors ( lx , ly , sx , sy : double ; var cosfi , sinfi : double ) ;'.split()
 BODY = ('var z : real ; begin z := sqrt ( lx * lx + ly * ly ) * sqrt ( sx * sx + sy * sy ) ; '
         'if z = 0 then begin cosfi := 1 ; sinfi := 0 ; exit ; end ; '
@@ -14,32 +16,37 @@ BODY = ('var z : real ; begin z := sqrt ( lx * lx + ly * ly ) * sqrt ( sx * sx +
 DELEGATE = f'begin\n  {UNIT}.VectorCosSin(Lx, Ly, Sx, Sy, CosFi, SinFi);\nend;'
 
 
-def fail(message):
-    raise ValueError(f'FIX001: {FIX} {message}')
+def fail(message,fix=FIX):
+    raise ValueError(f'FIX001: {fix} {message}')
 
 
-def plan(inputs,texts):
+def plan(inputs,texts,*,fix=FIX):
+    digest = SOURCE_SHA if fix==FIX else SHUTTLE_SOURCE_SHA
     paths = []
     for path,text in zip(inputs,texts):
         raw = path.read_bytes()
-        if hashlib.sha256(raw).hexdigest() == SOURCE_SHA:
+        if hashlib.sha256(raw).hexdigest() == digest:
             if raw.decode('cp1251') != text:
-                fail('source changed while planning verified uLibProc')
+                fail('source changed while planning verified uLibProc',fix)
             paths.append(str(path))
     if len(paths) != 1:
-        fail(f'requires exactly one unchanged uLibProc, SHA-256 {SOURCE_SHA}')
-    return {'id':FIX,'version':1,'stage':'frontend','source':paths[0],'sha256':SOURCE_SHA,
+        fail(f'requires exactly one unchanged uLibProc, SHA-256 {digest}',fix)
+    return {'id':fix,'version':1,'stage':'frontend','source':paths[0],'sha256':digest,
             'behavior':'Preserve the binary32 vector ABI and measured native trigonometric square root'}
 
 
 def source_for_target(applied,target,fpu):
-    source = next((row['source'] for row in applied if row['id'] == FIX),None)
-    if source is not None:
-        if target != TARGET:
-            fail(f'requires {TARGET}')
-        if fpu != 'VFPV3_D16':
-            fail('requires the hardware FPU for the measured vector evaluation')
-    return source
+    rows = [row for row in applied if row['id'] in PROFILES]
+    if not rows:
+        return None
+    if len(rows)!=1:
+        fail('requires a single vector source profile')
+    row,=rows
+    if target != TARGET:
+        fail(f'requires {TARGET}',row['id'])
+    if fpu != 'VFPV3_D16':
+        fail('requires the hardware FPU for the measured vector evaluation',row['id'])
+    return row['source']
 
 
 def lower(tokens,selected):

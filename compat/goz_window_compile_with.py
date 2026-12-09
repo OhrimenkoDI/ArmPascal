@@ -1,4 +1,4 @@
-"""Verify the one indexed WITH in GOZ-Window's AddCodeLine."""
+"""Verify the indexed WITH shared by the pinned AddCodeLine sources."""
 
 import hashlib
 
@@ -6,9 +6,15 @@ from .with_scopes import ApprovedWith
 
 
 FIX = 'goz-window-compile-with'
+SHUTTLE_FIX = 'goz-shuttle-compile-with'
 TARGET = 'STM32F767ZI'
 COMPILE_SHA = '97cac3b9abf396eee9df8d51f259dfc2e6470ea883f49a62ec7f7a9a5789c98e'
 OWNER_SHA = 'e2401d25bce6c9384d43a0aff0c8e7969a627d73bce1ac206f0d019a2d6c0b67'
+PROFILES = {
+    FIX:(COMPILE_SHA,OWNER_SHA),
+    SHUTTLE_FIX:('e501228bf9c822af53d5970d58c371b4524816e8671910ddd9228258f1ddde45',
+                 '7ccdc10b87f7cb2764e50c98941e0fbb1576147608c9ac5bbed924d9d7de9d8a'),
+}
 HEADER = 'with arprograms [ mainvar . compilestate . progcount ] do begin'.split()
 ARRAY = 'arprograms : array [ 0 .. cmaxprogramlength - 1 ] of tprogramlines ;'.split()
 BODY = ('commanddw := mhextodwordhl ( str , s , er ) ; if er = - 1 then exit ; '
@@ -21,30 +27,38 @@ INDEX_AND_TYPES = {'mainvar','tprogramlines','cmaxprogramlength'}
 PARSE_FUNCTIONS = {'mhextowordhl','mhextodwordhl','mhextorealhl'}
 
 
-def fail(message):
-    raise ValueError(f'FIX001: {FIX} {message}')
+def reject(fix,message):
+    raise ValueError(f'FIX001: {fix} {message}')
 
 
-def plan(inputs, texts):
-    paths = {COMPILE_SHA:[],OWNER_SHA:[]}
+def plan(inputs, texts, *, fix=FIX):
+    compile_sha, owner_sha = PROFILES[fix]
+    paths = {compile_sha:[],owner_sha:[]}
     for path,text in zip(inputs,texts):
         raw = path.read_bytes()
         digest = hashlib.sha256(raw).hexdigest()
         if digest in paths:
             if raw.decode('cp1251') != text:
-                fail('source changed while planning verified modules')
+                reject(fix,'source changed while planning verified modules')
             paths[digest].append(str(path))
     if any(len(matches) != 1 for matches in paths.values()):
-        fail(f'requires unchanged uCompile ({COMPILE_SHA}) and uMainVar ({OWNER_SHA})')
-    return {'id':FIX,'version':1,'stage':'frontend','source':paths[COMPILE_SHA][0],
-            'sha256':COMPILE_SHA,'recordSource':paths[OWNER_SHA][0],'recordSha256':OWNER_SHA,
+        reject(fix,f'requires unchanged uCompile ({compile_sha}) and uMainVar ({owner_sha})')
+    return {'id':fix,'version':1,'stage':'frontend','source':paths[compile_sha][0],
+            'sha256':compile_sha,'recordSource':paths[owner_sha][0],'recordSha256':owner_sha,
             'behavior':'Preserve the indexed WITH, one selected record, and original field stores'}
 
 
 def verify_project(modules, applied, target):
-    selected = next((row for row in applied if row['id'] == FIX),None)
-    if selected is None:
+    rows = [row for row in applied if row['id'] in PROFILES]
+    if not rows:
         return {}
+    if len(rows)!=1:
+        reject(FIX,'requires one AddCodeLine source profile')
+    selected,=rows
+
+    def fail(message):
+        reject(selected['id'],message)
+
     if target != TARGET:
         fail(f'requires {TARGET}')
 

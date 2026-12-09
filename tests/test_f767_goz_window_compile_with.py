@@ -5,9 +5,9 @@ import unittest
 from compat.callback_project import Module
 from compat.fixes import prepare_fixed_sources
 from compat.frontend import CompatibilityError, tokenize
-from compat.goz_window_compile_with import FIX, TARGET, verify_project
+from compat.goz_window_compile_with import FIX, SHUTTLE_FIX, TARGET, verify_project
 from compat.includes import IncludeResolver
-from compat.preprocessor import preprocess
+from compat.preprocessor import preprocess, source_location
 from compat.project import read_source
 from compat.records import plain_with_fields
 from compat.with_scopes import structured_with_end
@@ -72,3 +72,20 @@ class IndexedCompileWithTests(unittest.TestCase):
         sibling = module('unit uMessage; var MainVar:DWord; implementation end.',str(PATHS[-1]))
         with self.assertRaisesRegex(ValueError,'FIX001.*umessage conflicts'):
             verify_project([*self.modules[:-1],sibling],self.applied,TARGET)
+
+
+class ShuttleCompileWithTests(unittest.TestCase):
+    def test_exact_source_pair_and_common_body(self):
+        root=ROOT/'legacy-snapshots/autonomy-20261206/GOZ-Shuttle'
+        paths=tuple(root/path for path in ('Compile/uCompile.mpas','VarConst/uMainVar.mpas',
+                                              'Libs/uLibProc.mpas','Compile/uMessage.mpas'))
+        texts=[read_source(path)[0] for path in paths]
+        prepared,_,applied=prepare_fixed_sources(paths,texts,(SHUTTLE_FIX,))
+        compiler,mapping=preprocess(prepared[0],str(paths[0]),(),include_loader=IncludeResolver({paths[0].parent},(INCLUDE,)))
+        modules=[module(text,str(path)) for path,text in zip(paths,[compiler,*prepared[1:]])]
+        approval=verify_project(modules,applied,TARGET)[str(paths[0])]
+        self.assertEqual(len(approval.field_positions),5)
+        token=modules[0].tokens[approval.start]
+        self.assertEqual(source_location(mapping,token.line,token.column)[1],73)
+        with self.assertRaisesRegex(ValueError,'FIX001.*unchanged'):
+            prepare_fixed_sources(paths,texts,(FIX,))
