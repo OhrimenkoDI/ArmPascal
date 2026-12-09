@@ -114,14 +114,22 @@ const
   IVT_INT_CAN3_SCE = 123;
   IVT_INT_JPEG = 124;
   IVT_INT_MDIOS = 125;
+  _NVIC_INT_PRIORITY_LVL7 = 7;
+
 procedure NVIC_IntEnable(const IVT: LongWord);
 procedure NVIC_IntDisable(const IVT: LongWord);
+procedure NVIC_SetIntPriority(const IVT, Priority: LongWord);
 implementation
 
 { Explicit word stores: ISER/ICER are write-one registers, not RAM. }
 procedure StoreRegister(Address, Value: LongWord); assembler; nostackframe;
 asm
   str r1, [r0]
+end;
+
+function LoadRegister(Address: LongWord): LongWord; assembler; nostackframe;
+asm
+  ldr r0, [r0]
 end;
 
 procedure CompleteDisable; assembler; nostackframe;
@@ -153,4 +161,16 @@ begin
   StoreRegister($E000E180 + (IRQ shr 5) * 4, LongWord(1) shl (IRQ and 31));
   CompleteDisable;
 end;
+
+procedure NVIC_SetIntPriority(const IVT, Priority: LongWord);
+var IRQ, Address, Shift, Previous: LongWord;
+begin
+  if Priority > 15 then Halt(206);
+  IRQ := ExternalNumber(IVT);
+  Address := $E000E400 + (IRQ and not LongWord(3));
+  Shift := (IRQ and 3) * 8 + 4;
+  Previous := LoadRegister(Address);
+  StoreRegister(Address, (Previous and not (LongWord(15) shl Shift)) or (Priority shl Shift));
+end;
+
 end.

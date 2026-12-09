@@ -150,7 +150,7 @@ def findings(tokens, allowed_literals=(), allowed_identifiers=(), allowed_member
     return result
 
 
-def translate(source, path='<source>', *, project_routines=(), project_strings=(), project_string_types=(), project_records=(), project_char_types=(), project_callbacks=None, project_string_storage=None, project_interrupts=None, extra_edits=(), target=None, libraries=(), ethernet_mmio_role=None, legacy_dwt_sfr=False, legacy_scb_cache_sfr=False, gpio_mmio_role=None, legacy_delay_cycle=False, legacy_sqrt_f4=None, approved_with=None, direct_adxl_gpio=False, goz_window_strtofloat=False, goz_window_vector_real=False, goz_window_atan2=False, goz_window_hal_scalars=False, goz_window_hal_rcc=False, goz_window_hal_word_pointers=False, goz_window_uart5_rx=False, dtcm_layout=None, shuttle_fixed_sbits=False):
+def translate(source, path='<source>', *, project_routines=(), project_strings=(), project_string_types=(), project_records=(), project_char_types=(), project_callbacks=None, project_string_storage=None, project_interrupts=None, extra_edits=(), target=None, libraries=(), ethernet_mmio_role=None, legacy_dwt_sfr=False, legacy_scb_cache_sfr=False, gpio_mmio_role=None, legacy_delay_cycle=False, legacy_sqrt_f4=None, approved_with=None, direct_adxl_gpio=False, goz_window_strtofloat=False, goz_window_vector_real=False, goz_window_atan2=False, goz_window_hal_scalars=False, goz_window_hal_rcc=False, goz_window_hal_word_pointers=False, goz_window_hal_dac_scb=False, goz_window_ether_constants=False, goz_window_ether_casts=None, goz_window_uart5_rx=False, dtcm_layout=None, shuttle_fixed_sbits=False):
     tokens = tokenize(source, path)
     sig = [t for t in tokens if t.kind not in ('space', 'comment')]
     from .goz_window_strtofloat import UNIT as GOZ_REAL_UNIT, verify_call as verify_strtofloat
@@ -231,7 +231,7 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     gpio_mmio_edits, gpio_mmio_starts = lower_gpio_mmio(sig, gpio_mmio_role, target)
     string_edits.extend(gpio_mmio_edits)
     fixed_sfr_starts = eth_starts | dwt_starts | scb_starts | gpio_mmio_starts
-    if ethernet_mmio_role or gpio_mmio_role or dwt_starts or scb_starts:
+    if ethernet_mmio_role or gpio_mmio_role or dwt_starts or scb_starts or goz_window_hal_dac_scb:
         implementation = next(t.start for t in sig if t.text.lower() == 'implementation')
         string_edits.append((implementation,implementation,'{$OPTIMIZATION NOCSE} '))
     from .absolute_sfr import lower_absolute_sfr
@@ -301,8 +301,26 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     if goz_window_hal_word_pointers:
         from .goz_window_hal_word_pointers import lower as lower_hal_word_pointers
         string_edits.extend(lower_hal_word_pointers(sig))
+    if goz_window_ether_constants:
+        from .goz_window_ether_constants import lower as lower_ether_constants
+        string_edits.extend(lower_ether_constants(sig))
+    if goz_window_ether_casts == 'hal':
+        from .goz_window_ether_casts import lower as lower_ether_casts
+        string_edits.extend(lower_ether_casts(sig))
+    if goz_window_ether_casts == 'driver':
+        from .goz_window_ether_casts import lower_driver
+        string_edits.extend(lower_driver(sig))
+    if goz_window_ether_casts == 'frames':
+        from .goz_window_ether_casts import lower_frames
+        string_edits.extend(lower_frames(sig))
+    hal_delay_nops = set()
+    if goz_window_hal_dac_scb:
+        from .goz_window_hal_dac_scb import lower as lower_hal_dac_scb
+        hal_register_edits,hal_delay_nops = lower_hal_dac_scb(sig)
+        string_edits.extend(hal_register_edits)
     from .nop import lower_nop
-    string_edits.extend(lower_nop(sig,path,project_string_storage,barrier_starts,approved_with=approved_with))
+    string_edits.extend(edit for edit in lower_nop(sig,path,project_string_storage,barrier_starts,approved_with=approved_with)
+                        if edit[0] not in hal_delay_nops)
     issues = findings(tokens, literal_starts, alias_starts | gpio_starts | irq_allowed | sfr_starts | fixed_sfr_starts | absolute_ram_starts | barrier_starts | delay_asm | sqrt_asm | vector_types,
                       member_starts | gpio_starts)
     if issues:

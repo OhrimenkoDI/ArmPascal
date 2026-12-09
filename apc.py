@@ -80,6 +80,12 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
     hal_rcc_source = hal_rcc_source_for_target(applied_fixes,selected.name)
     from compat.goz_window_hal_word_pointers import source_for_target as hal_words_source_for_target
     hal_words_source = hal_words_source_for_target(applied_fixes,selected.name)
+    from compat.goz_window_hal_dac_scb import source_for_target as hal_dac_scb_source_for_target
+    hal_dac_scb_source = hal_dac_scb_source_for_target(applied_fixes,selected.name)
+    from compat.goz_window_ether_constants import source_for_target as ether_constants_source_for_target
+    ether_constants_source = ether_constants_source_for_target(applied_fixes,selected.name)
+    from compat.goz_window_ether_casts import source_for_target as ether_casts_source_for_target
+    ether_casts_sources = ether_casts_source_for_target(applied_fixes,selected.name)
     from compat.preprocessor import normalize_flags, flags_from_pld, preprocess, public_info, source_location, remap_error
     from compat.includes import IncludeResolver
     from compat.device_flags import predefined_flags,KNOWN_PREDEFINED
@@ -167,6 +173,9 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
                                       goz_window_hal_scalars=str(source)==hal_scalar_source,
                                       goz_window_hal_rcc=str(source)==hal_rcc_source,
                                       goz_window_hal_word_pointers=str(source)==hal_words_source,
+                                      goz_window_hal_dac_scb=str(source)==hal_dac_scb_source,
+                                      goz_window_ether_constants=str(source)==ether_constants_source,
+                                      goz_window_ether_casts=ether_casts_sources.get(str(source)),
                                       goz_window_uart5_rx=str(source)==uart5_rx_source,
                                       dtcm_layout=dtcm_layout if str(source) == dtcm_owner else None,
                                       shuttle_fixed_sbits=dtcm_owner is not None)

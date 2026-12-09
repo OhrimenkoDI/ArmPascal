@@ -51,8 +51,8 @@ FIX_NAMES = ('crc32-bounds','crc16-word-count','goz-systick-reload','goz-adxl-ha
              'goz-share-greeting','goz-clear-tim3-buffers','goz-direct-command-bytes',
              'goz-share-timer-mode-setup','goz-share-pwm-scales','goz-window-ether-addresses',
              'ether-address-copies','goz-window-move','goz-window-hal-byte-access','goz-window-fillchar',
-             'goz-window-ether-mmio','goz-window-hal-set','goz-window-dwt','goz-window-scb-cache-sfr',
-             'goz-window-gpio-mmio','goz-window-hal-scalar-constants','goz-window-hal-rcc','goz-window-hal-word-pointers','goz-window-moveex','goz-window-delay-cycle','goz-window-sqrt-f4',
+             'goz-window-ether-mmio','goz-window-ether-constants','goz-window-ether-casts','goz-window-hal-set','goz-window-dwt','goz-window-scb-cache-sfr',
+             'goz-window-gpio-mmio','goz-window-hal-scalar-constants','goz-window-hal-rcc','goz-window-hal-word-pointers','goz-window-hal-dac-scb','goz-window-moveex','goz-window-delay-cycle','goz-window-sqrt-f4',
              'goz-window-compile-with','goz-window-strtofloat','goz-window-vector-real','goz-window-uart5-rx',
              'goz-window-atan2','goz-window-position-char', SHUTTLE_LOADPG_FIX, WINDOW_USART_DIV_FIX, 'servo-flash-addresses')
 
@@ -874,6 +874,18 @@ def plan_fixes(inputs, source_texts, requested):
                 edits.setdefault(path,[]).extend(edit(source))
             applied.append({'id':name,'version':1,'source':str(path),'sha256':GOZ_WINDOW_HAL_SHA256,
                             'stage':'frontend' if edit is None else 'before-preprocess','behavior':behavior})
+    if 'goz-window-ether-casts' in requested:
+        from .goz_window_ether_casts import plan, plan_driver_checksum
+        cast_fix = plan(inputs, source_texts)
+        applied.append(cast_fix)
+        driver, = (path for path in cast_fix['requirements'] if path.lower().endswith('drv_ethernet.mpas'))
+        plan_driver_checksum(inputs, source_texts, driver, edits, applied)
+    if 'goz-window-ether-constants' in requested:
+        from .goz_window_ether_constants import plan
+        applied.append(plan(inputs, source_texts))
+    if 'goz-window-hal-dac-scb' in requested:
+        from .goz_window_hal_dac_scb import plan
+        applied.append(plan(inputs, source_texts))
     if 'goz-window-hal-word-pointers' in requested:
         from .goz_window_hal_word_pointers import plan
         applied.append(plan(inputs, source_texts))
