@@ -20,6 +20,7 @@ class SBitBinding:
     serial: bool = False
     ram_width: int = 0
     ram_symbol: str | None = None
+    imported_gpio_alias: bool = False
 
     def ram_address(self):
         if self.ram_symbol is not None:
@@ -182,12 +183,13 @@ def bind_local_sbits(tokens, path, target, project=None, *, import_gpio_aliases=
         if name in result:fail(start,'Duplicate sbit alias')
         if chained:
             original = result.get(keys[i+2])
-            if original is None and import_gpio_aliases:
+            from_import = original is None
+            if from_import and import_gpio_aliases:
                 original = imported_gpio_alias(module,declarations,keys[i+2],start,profile.target,project,imported_sources)
             if original is None:
                 fail(i+2,'Expected a previously declared sbit alias in the same module or a verified F767 GPIO output import')
             result[name] = replace(original, name=name, declaration_start=start, declaration_end=end,
-                                   public=module.public(start))
+                                   public=module.public(start), imported_gpio_alias=from_import)
             continue
         bit_text=keys[i+4]
         if tokens[i+4].kind=='number' and re.fullmatch(r'[0-9]+',bit_text):bit=int(bit_text)

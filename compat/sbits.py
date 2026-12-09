@@ -320,6 +320,35 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
         if keys[j] not in {keys[n] for n in declarations}:
             fail(j,'sbit result storage must be declared in this module')
         return j
+    def gpio_comparison(first,last,connection):
+        if connection is None or not connection.imported_gpio_alias:
+            return None
+        if last-first==7 and keys[first]=='(' and keys[last-1]==')':
+            first+=1
+            last-=1
+        if (last-first!=5 or keys[first+1]!='.' or keys[first+3]!='='
+                or tokens[first].kind!='id' or tokens[first+2].kind!='id'):
+            return None
+        constant = keys[first+4]
+        if constant not in ('0','1'):
+            from .capacities import CapacityConstants
+            constants = CapacityConstants(tokens)
+            if (tokens[first+4].kind!='id' or any(constant in names for _,_,names in imports.values())):
+                return None
+            try:
+                expected = constants.name_value(constant,(),first+4)
+            except ValueError:
+                return None
+            if expected not in (0,1):
+                return None
+        root, field = keys[first],keys[first+2]
+        if any({root,'system'}.intersection(names) for _,_,names in imports.values()):
+            return None
+        from .record_members import ordinary_record_byte_field
+        if not ordinary_record_byte_field(module,first,field):
+            return None
+        return Expr(f'System.Ord({tokens[first].text}.{tokens[first+2].text} = {tokens[first+4].text})','bit',True)
+
     from .sbit_calls import boolean_arguments
     for first,last in boolean_arguments(module,project,bindings):
         value=parse(first,last)
@@ -338,7 +367,8 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
                     fail(name,'sbit cannot be a loop counter or complex assignment target')
             else:lhs=validate_lhs(i)
             if last<len(keys) and keys[last] in ('to','downto'):fail(i,'sbit cannot be used in a FOR control assignment')
-            value=parse(first,last)
+            connection=bindings.get(keys[name]) if write and ram_lhs is None else None
+            value=gpio_comparison(first,last,connection) or parse(first,last)
             if value.kind in ('bool','i16','i32','shift16','shift32'):
                 fail(first,'Boolean/signed sbit assignments require a verified storage form')
             if value.kind in ('acc16','acc32'):

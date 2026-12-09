@@ -49,13 +49,46 @@ def definitions(module):
     return result
 
 
-def public_ordinary_storage(owner, binding):
-    if binding.scope or binding.storage!='module' or not owner.public(binding.declaration):
-        return False
-    colon = binding.declaration+1
+def has_storage_modifier(owner, declaration):
+    colon = declaration+1
     while owner.keys[colon]==',':
         colon += 2
-    return owner.keys[colon+3:colon+4] not in (['absolute'],['volatile'],['sfr'],['external'],['far'])
+    return owner.keys[colon+3:colon+4] in (['absolute'],['volatile'],['sfr'],['external'],['far'])
+
+
+def public_ordinary_storage(owner, binding):
+    return (not binding.scope and binding.storage=='module' and owner.public(binding.declaration)
+            and not has_storage_modifier(owner,binding.declaration))
+
+
+def ordinary_record_byte_field(module, root, field):
+    """Prove a direct Byte field on a module variable or a named VAR record parameter."""
+    from .const_pointers import enum_declarations
+    from .ram_scopes import ScalarScopes
+
+    records = definitions(module)
+    types = {record['name']:record['name'] for record in records}
+
+    def unsupported(_index, _message):
+        raise ValueError
+
+    try:
+        scopes = ScalarScopes(module,types,unsupported)
+        variable = scopes.resolve(root)
+    except ValueError:
+        return False
+    if variable.storage not in ('module','var-parameter') or has_storage_modifier(module,variable.declaration):
+        return False
+    candidates = [record for record in records if record['name']==variable.kind]
+    if len(candidates)!=1:
+        return False
+    record, = candidates
+    type_index = record['nameIndex']
+    protected = {module.keys[root],variable.kind,'byte','system'}
+    return (record['moduleScope'] and not record['packed'] and record['end']<variable.declaration
+            and record['fields'] is not None and record['fields'].get(field)==('named','byte')
+            and {binding.declaration for binding in scopes.names.get(variable.kind,())}=={type_index}
+            and not any(module.keys[i] in protected for i in enum_declarations(module)))
 
 
 def public_plain_record(owner, name, scalar_kind, project):
