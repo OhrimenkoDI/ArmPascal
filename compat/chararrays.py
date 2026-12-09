@@ -134,6 +134,35 @@ def direct_byte_pointer(module, scopes, index):
     return keys[colon:colon+3]==[':','^','byte'] and keys[colon+3:colon+4] in ([')'],[';'])
 
 
+def direct_char_buffer_loads(tokens, variables, module):
+    """Admit a Char element copied directly into an explicit Byte pointer."""
+    from .ram_scopes import ScalarScopes
+
+    keys = module.keys
+    if any(key in ('with','class','object') for key in keys):
+        return set()
+
+    candidates = []
+    for i in range(4,len(keys)-4):
+        storage = variables.get(keys[i])
+        if (storage is not None and storage.character_array
+                and tokens[i-3].kind=='id' and keys[i-4] in ('begin',';','then','else','do')
+                and keys[i-2:i]==['^',':='] and keys[i+1]=='[' and keys[i+3]==']'
+                and keys[i+4] in (';','end','else') and index_in_bounds(tokens[i+2],storage)):
+            candidates.append(i)
+    if not candidates:
+        return set()
+
+    def unsupported(_index,_reason):
+        raise ValueError
+
+    try:
+        scopes = ScalarScopes(module,{},unsupported)
+    except ValueError:
+        return set()
+    return {i for i in candidates if direct_byte_pointer(module,scopes,i-3)}
+
+
 def direct_char_buffer_stores(tokens, variables, module):
     """Store a literal ordinal, string element or direct Byte pointer dereference."""
     from .ascii import index_operand_types, ordinal, replacement

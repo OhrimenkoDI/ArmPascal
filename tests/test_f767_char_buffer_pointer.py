@@ -26,5 +26,18 @@ class CharBufferPointerStoreTests(unittest.TestCase):
                 self.convert(body,parameter)
 
 
+    def test_direct_load_into_byte_pointer(self):
+        code = self.convert('Payload^:=Buffer[Offset];')
+        self.assertIn('Payload^:=Buffer[Offset]',code)
+        for body,parameter in (
+            ('Payload^:=Buffer[Offset];', 'Payload:^Word'),
+            ('Payload^:=Buffer[13];', 'Payload:^Byte'),
+            ('Payload^:=Buffer[Offset]+1;', 'Payload:^Byte'),
+            ('Payload^:=Buffer[Offset+1];', 'Payload:^Byte'),
+        ):
+            with self.subTest(body=body,parameter=parameter),self.assertRaisesRegex(CompatibilityError,'MP016'):
+                self.convert(body,parameter)
+
+
 if __name__ == '__main__':
     unittest.main()
