@@ -217,7 +217,7 @@ def public_record_field(owner, name, members, scalar_kind, project, *, fixed_dtc
     return code if field==('named',scalar_kind) else None
 
 
-def public_indexed_word_field(owner, name, index, field, project):
+def public_word_array_field(owner, name, field, project):
     """Prove an indexed Word field in public ordinary array storage."""
     from .const_pointers import enum_declarations
     from .ram_scopes import ScalarScopes
@@ -254,7 +254,7 @@ def public_indexed_word_field(owner, name, index, field, project):
     if not all(re.fullmatch(r'[0-9]{1,10}', bound) for bound in bounds):
         return None
     lower, upper = map(int, bounds)
-    if not lower <= index <= upper <= 0x7FFFFFFF:
+    if not lower <= upper <= 0x7FFFFFFF:
         return None
     type_name = keys[declaration + 9]
     candidates = [record for record in records if record['name'] == type_name]
@@ -275,7 +275,7 @@ def public_indexed_word_field(owner, name, index, field, project):
         sources = [unit for unit in project.modules if unit.is_unit and unit.name == dependency]
         if len(sources) != 1 or reserved.intersection(public_names(sources[0])):
             return None
-    return f'{owner.tokens[1].text}.{owner.tokens[declaration].text}[{index}].{field}'
+    return owner.tokens[declaration].text, lower, upper
 
 
 def public_dword_member(owner, name, field, project):

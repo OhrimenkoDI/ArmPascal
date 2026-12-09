@@ -50,7 +50,7 @@ def imported_scalar(owner, name, project, scalar_type):
     return f'{owner.tokens[1].text}.{owner.tokens[index].text}'
 
 
-def public_integer_literal(owner, name):
+def public_integer_literal(owner, name, *, field_selector=False):
     from .capacities import CapacityConstants
     from .const_pointers import enum_declarations
 
@@ -60,8 +60,17 @@ def public_integer_literal(owner, name):
         return None
     index, = declarations
     constants = CapacityConstants(owner.tokens)
-    if name in constants.shadowed or constants.definitions.get(name) != [(index, (index+2,index+3))]:
+    if constants.definitions.get(name) != [(index, (index+2,index+3))]:
         return None
+    if name in constants.shadowed:
+        # CapacityConstants treats any other use before "=" as a potential declaration.
+        # An indexed Word selector comparison in the owner cannot declare that name.
+        if not field_selector or any(
+            owner.keys[j:j+2] == [name, '='] and j != index
+            and (j < 4 or owner.keys[j-4:j-2] != [']', '.'] or owner.keys[j-1] != '.')
+            for j in range(len(owner.keys)-1)
+        ):
+            return None
     token = owner.tokens[index+2]
     if token.kind not in ('number','hex'):
         return None
@@ -89,6 +98,17 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
     allowed={tokens[i].start for i in removed};covered=set(removed);edits=[]
     def fail(i,message):raise CompatibilityError(path,tokens[i],'MP022',message)
     candidates = []
+    from .record_members import public_word_array_field
+    array_fields = {}
+    named_fields = set()
+    named_shapes = []
+
+    def array_layout(owner, root_name, field_name):
+        key = owner.path, root_name, field_name
+        if key not in array_fields:
+            array_fields[key] = public_word_array_field(owner, root_name, field_name, project)
+        return array_fields[key]
+
     assembly_end = 0
     for i in range(len(keys)-2):
         if i < assembly_end:
@@ -100,6 +120,26 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
         if (i not in removed and keys[i+1]=='.' and re.fullmatch(r'b?[0-9]+',keys[i+2])
                 and tokens[i+2].start not in record_members):
             candidates.append(i)
+        if (target == 'STM32F767ZI' and i >= 5 and keys[i-4] == '['
+                and tokens[i-5].kind == tokens[i].kind == tokens[i+2].kind == 'id'
+                and keys[i-2:i] == [']', '.'] and keys[i+1] == '.'):
+            named_shapes.append(i)
+    if named_shapes:
+        owners = [(module, 0, public_names(module))]
+        for dependency, position in module.imports:
+            visible = [unit for unit in project.modules if unit.is_unit and unit.name == dependency] if project else []
+            if len(visible) != 1:
+                continue
+            owner, = visible
+            available = module.boundary if module.is_unit and not module.public(position) else 0
+            owners.append((owner, available, public_names(owner)))
+        # A normal nested record field remains outside bit lowering.
+        for i in named_shapes:
+            root = i - 5
+            if any(start <= root and keys[root] in names and array_layout(owner, keys[root], keys[i])
+                   for owner, start, names in owners):
+                named_fields.add(i)
+        candidates = sorted(set(candidates) | named_fields)
     from .device_memory import (F767_TIMER_COUNTER_ENABLE, F767_TIMER_TARGET,
                                 timer_counter_enable_read, timer_counter_enable_write, timer_counter_selectors)
     timer_reads={i:timer_counter_enable_read(key) for i,key in enumerate(keys)
@@ -188,36 +228,57 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
     ram={}
     qualified={}
     indexed_assignments = {}
+    indexed_reads = {}
+    bit_constants = {}
 
     def indexed_word_target(field_index):
         root = field_index - 5
+        named = field_index in named_fields
         if (target != 'STM32F767ZI' or root < 1 or module.public(root)
                 or tokens[root].kind != 'id' or keys[root + 1] != '['
+                or keys[root - 1] in ('.', '@', '^')
                 or keys[root + 3:field_index] != [']', '.']
                 or not re.fullmatch(r'[0-9]{1,10}', keys[root + 2])
-                or not re.fullmatch(r'[0-9]{1,10}', keys[field_index + 2])
-                or keys[field_index + 3:field_index + 4] != [':=']):
+                or (not named and (not re.fullmatch(r'[0-9]{1,10}', keys[field_index + 2])
+                                   or keys[field_index + 3:field_index + 4] != [':=']))):
             return None
-        name = keys[root]
+        name, selector = keys[root], keys[field_index + 2]
         visible = [owner for owner, start, names in imports.values() if start <= root and name in names]
+        if named and name in public_names(module):
+            visible.append(module)
         if len(visible) != 1:
             return None
         owner, = visible
         from .const_pointers import enum_declarations
-        from .record_members import public_indexed_word_field
         support = {'system', 'word', 'apcrambits', 'apcreadrambit', 'apcwriterambit'}
         protected = support | {name, owner.name}
-        if (module.name in protected or protected.intersection(scopes.names)
+        if named:
+            protected.add(selector)
+        local_conflicts = support if owner is module else protected
+        imported_conflicts = {owner.name} | ({selector} if named else set())
+        if (module.name in local_conflicts or local_conflicts.intersection(scopes.names)
                 or any(keys[i] in protected for i in enum_declarations(module))
-                or any(support.intersection(names) or (other is not owner and owner.name in names)
+                or any(support.intersection(names) or (other is not owner
+                       and imported_conflicts.intersection(names))
                        for other, start, names in imports.values() if start <= root)):
             return None
-        value = public_indexed_word_field(owner, name, int(keys[root + 2]), tokens[field_index].text, project)
-        if value is None:
+        layout = array_layout(owner, name, keys[field_index])
+        index = int(keys[root + 2])
+        if layout is None or not layout[1] <= index <= layout[2]:
             return None
-        bit = int(keys[field_index + 2])
+        if named:
+            const_key = owner.path, selector
+            if const_key not in bit_constants:
+                bit_constants[const_key] = public_integer_literal(owner, selector, field_selector=True)
+            bit = bit_constants[const_key]
+            if bit is None:
+                fail(field_index + 2, 'Named Word bit requires one public integer literal in the array owner')
+        else:
+            bit = int(selector)
         if bit >= 16:
             fail(field_index + 2, 'RAM bit index exceeds the declared Word field width')
+        prefix = '' if owner is module else owner.tokens[1].text + '.'
+        value = f'{prefix}{layout[0]}[{index}].{tokens[field_index].text}'
         return root, (value, 16, bit)
 
     for i in candidates:
@@ -227,7 +288,11 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
             indexed = indexed_word_target(i)
             if indexed is None:
                 fail(i,'Qualified/addressed RAM bit access is not supported')
-            indexed_assignments[i], ram[i] = indexed
+            root, ram[i] = indexed
+            if keys[i+3:i+4] == [':=']:
+                indexed_assignments[i] = root
+            else:
+                indexed_reads[root] = i
             allowed.add(tokens[i+2].start)
             continue
         visible=[owner for owner,start,names in imports.values() if start<=i and name in names]
@@ -388,6 +453,10 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
                 fail(i,'NOT supports a sbit, a Byte-cast sbit or a Boolean comparison only')
             if field_operand is not None and i==field_operand[0]:
                 cursor+=2;return Expr(field_operand[1],'u32')
+            if i in indexed_reads:
+                field = indexed_reads[i]
+                cursor = field + 3
+                return Expr(ram_read(field), 'bit', True)
             if i in ram:
                 cursor+=2;return Expr(ram_read(i),'bit',True)
             if i in timer_selectors:
