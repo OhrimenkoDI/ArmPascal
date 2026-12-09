@@ -26,6 +26,19 @@ class NVICTests(unittest.TestCase):
         cases=re.search(r'case IVT of\s+([0-9,]+):',source)[1]
         self.assertEqual({int(v) for v in cases.split(',')},set(expected.values()))
 
+    def test_f767_selection_and_constants_match_the_audited_table(self):
+        target = 'STM32F767ZI'
+        library, = resolve_libraries(['nvic-f767'],target)
+        self.assertEqual(library.unit, 'MikroNVICF767')
+        expected = {row['legacyName']:row['vectorIndex'] for row in vector_table(target)
+                    if row['vectorIndex']>=16 and row['stHandler']!='0'}
+        source = library.source.read_text(encoding='ascii')
+        constants = {name:int(value) for name,value in re.findall(r'(IVT_INT_\w+) = (\d+);',source)}
+        self.assertEqual(constants,expected)
+        self.assertEqual(len(constants),108)
+        with self.assertRaisesRegex(ValueError,'LIB001'):
+            resolve_libraries(['nvic-f767'],'STM32F401RC')
+
     def test_conflicts(self):
         for declaration in ('var IVT_INT_TIM2:dword;','procedure NVIC_IntEnable;begin end;',
                             'const IVT_INT_OTG_FS=0;','uses MikroNVICF401;',

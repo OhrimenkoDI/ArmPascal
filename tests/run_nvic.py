@@ -6,7 +6,7 @@ from compat.targets import get_target
 from compat.interrupts import vector_table
 from emulator_version import engine_info
 from unicorn import Uc,UC_ARCH_ARM,UC_MODE_THUMB,UC_MODE_MCLASS,UC_HOOK_CODE,UC_HOOK_MEM_READ,UC_HOOK_MEM_WRITE,UC_MEM_READ,UC_PROT_READ,UC_PROT_EXEC
-from unicorn.arm_const import UC_CPU_ARM_CORTEX_M4,UC_ARM_REG_SP,UC_ARM_REG_XPSR,UC_ARM_REG_PC
+from unicorn.arm_const import UC_CPU_ARM_CORTEX_M4,UC_CPU_ARM_CORTEX_M7,UC_ARM_REG_SP,UC_ARM_REG_XPSR,UC_ARM_REG_PC
 
 ROOT=apc.ROOT;WORK=ROOT/'build/nvic-tests';MARKER=0x600D0086
 VALID={r['vectorIndex'] for r in vector_table('STM32F401CC') if r['vectorIndex']>=16 and r['stHandler']!='0'}
@@ -24,7 +24,7 @@ def prepare(form):
     unit=write(WORK/'input/unit/NVICBody.mpas','unit NVICBody;'+declarations+'procedure RunProbe;implementation\n'+body+'end.')
     return write(WORK/'input/unit/NVICProbe.mpas','program NVICProbe;uses NVICBody;begin RunProbe;while true do;end.'),[unit]
 
-def observe(out,target,vector,enable,mutation=None):
+def observe(out,target,vector,enable,mutation=None,*,valid=VALID):
     data=bytearray((out/'NVICProbe.bin').read_bytes())
     symbols={p[2]:int(p[0],16) for line in (out/'NVICProbe.symbols.txt').read_text().splitlines() if len(p:=line.split())==3}
     def symbol(part):
@@ -34,7 +34,8 @@ def observe(out,target,vector,enable,mutation=None):
         address=symbol('MIKRONVICF401_$$_STOREREGISTER')-target.flash_base
         assert data[address:address+2]==b'\x01\x60'
         data[address:address+2]={'width':b'\x01\x80','address':b'\x41\x60','read':b'\x01\x68'}[mutation]
-    cpu=Uc(UC_ARCH_ARM,UC_MODE_THUMB|UC_MODE_MCLASS);cpu.ctl_set_cpu_model(UC_CPU_ARM_CORTEX_M4)
+    cpu=Uc(UC_ARCH_ARM,UC_MODE_THUMB|UC_MODE_MCLASS)
+    cpu.ctl_set_cpu_model(UC_CPU_ARM_CORTEX_M7 if target.cpu=='cortex-m7' else UC_CPU_ARM_CORTEX_M4)
     cpu.mem_map(target.flash_base,target.flash_bytes);cpu.mem_write(target.flash_base,bytes(data))
     cpu.mem_protect(target.flash_base,target.flash_bytes,UC_PROT_READ|UC_PROT_EXEC)
     cpu.mem_map(target.ram_base,target.ram_bytes);cpu.mem_map(0xE000E000,0x2000)
@@ -53,7 +54,7 @@ def observe(out,target,vector,enable,mutation=None):
     cpu.hook_add(UC_HOOK_CODE,code);cpu.hook_add(UC_HOOK_MEM_READ|UC_HOOK_MEM_WRITE,memory)
     cpu.emu_start(entry,0,count=100000)
     assert len(started)==1
-    if vector in VALID:
+    if vector in valid:
         irq=vector-16;expected=[{'read':False,'address':(0xE000E100 if enable else 0xE000E180)+(irq//32)*4,'bytes':4,'value':1<<(irq%32)}]
         assert traces==expected,(vector,enable,traces,expected)
         assert done and not stopped
@@ -61,7 +62,7 @@ def observe(out,target,vector,enable,mutation=None):
             assert 'bff34f8f' in instructions and 'bff36f8f' in instructions,'Missing DSB/ISB'
             assert memory_positions[0]<instructions.index('bff34f8f')<instructions.index('bff36f8f')
     else:assert stopped and not done and not traces,('Invalid vector touched MMIO or returned',vector,traces)
-    return {'vector':vector,'enable':bool(enable),'outcome':'write-one' if vector in VALID else 'halt-before-MMIO','mmio':traces}
+    return {'vector':vector,'enable':bool(enable),'outcome':'write-one' if vector in valid else 'halt-before-MMIO','mmio':traces}
 
 def main():
     tracked=['tests/run_nvic.py','tests/test_nvic.py','libraries/stm32/MikroNVICF401.pas','compat/libraries.py','compat/interrupts.py','compat/data/f401-vectors.json','compat/frontend.py','compat/armbuild.py','apc.py']
