@@ -55,7 +55,7 @@ end;
 
 function InRange(Address, Count, StartAddress, EndAddress: LongWord): Boolean;
 begin
-  Result := (Address >= StartAddress) and (Address < EndAddress) and (Count <= EndAddress-Address);
+  Result := (Address >= StartAddress) and (Address < EndAddress) and (Count <= LongWord(EndAddress-Address));
 end;
 
 procedure CheckBuffer(Buffer: LongWord; Capacity, Count: LongWord);
@@ -80,7 +80,8 @@ begin
   CheckBuffer(DestAddress, Capacity, Count);
   if not (InRange(SourceAddress, Count, SramStart, SramEnd) or
           InRange(SourceAddress, Count, FlashStart, FlashEnd)) then Halt(209);
-  if (SourceAddress < DestAddress+Count) and (DestAddress < SourceAddress+Count) then Halt(209);
+  if (SourceAddress < LongWord(DestAddress+Count)) and
+     (DestAddress < LongWord(SourceAddress+Count)) then Halt(209);
   if (APCDMA2S7Control and 1) <> 0 then Halt(209);
   Result := Word(Count);
 end;

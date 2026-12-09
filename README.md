@@ -8,11 +8,11 @@
 старые числа тестов и слова «следующий этап» относятся к моменту их записи.
 
 - Полный GozStend для STM32F401RC собирается в Debug и Release. Release
-  с набором проверенных преобразований занимает 18 837 байтов, на 779 байтов
-  (4,0%) меньше mPARM. Прямые обращения к флагам DMA1/DMA2 убрали 36 мест
+  с набором проверенных преобразований занимает 18 817 байтов, на 799 байтов
+  (4,1%) меньше mPARM. Прямые обращения к флагам DMA1/DMA2 убрали 36 мест
   вызова из шести обработчиков. Прошли проверки TIM3/DMA и телеметрии.
   Настройка DMA2 убрала восемь мест вызова за два этапа. На стенде проверен предыдущий образ.
-  [Допустимые биты DMA2](reports/GOZ_F401_DMA2_CONFIG_MASK_2026-12-09.md) · [Настройка DMA2](reports/GOZ_F401_DMA2_CONFIG_DIRECT_2026-12-09.md) · [Границы буферов DMA1](reports/GOZ_F401_DMA1_RANGE_2026-12-09.md) · [Проверки запуска DMA1](reports/GOZ_F401_DMA1_START_GUARDS_2026-12-09.md) · [Поля DMA1](reports/GOZ_F401_DMA1_CONFIG_FIELDS_2026-12-09.md) · [Остановка DMA1](reports/GOZ_F401_DMA1_STOP_POLL_2026-12-09.md) · [Настройка TIM3/DMA1](reports/GOZ_F401_DMA1_PACKED_WORDS_2026-12-09.md) · [Отправка USART1](reports/GOZ_F401_DIRECT_DMA2_ENABLE_2026-12-09.md) · [Замеры DMA2](reports/GOZ_F401_DIRECT_DMA2_FLAGS_2026-12-09.md) · [Замеры DMA1](reports/GOZ_F401_DIRECT_DMA1_FLAGS_2026-12-09.md)
+  [Границы буферов DMA2](reports/GOZ_F401_DMA2_BUFFER_WORDS_2026-12-09.md) · [Допустимые биты DMA2](reports/GOZ_F401_DMA2_CONFIG_MASK_2026-12-09.md) · [Настройка DMA2](reports/GOZ_F401_DMA2_CONFIG_DIRECT_2026-12-09.md) · [Границы буферов DMA1](reports/GOZ_F401_DMA1_RANGE_2026-12-09.md) · [Проверки запуска DMA1](reports/GOZ_F401_DMA1_START_GUARDS_2026-12-09.md) · [Поля DMA1](reports/GOZ_F401_DMA1_CONFIG_FIELDS_2026-12-09.md) · [Остановка DMA1](reports/GOZ_F401_DMA1_STOP_POLL_2026-12-09.md) · [Настройка TIM3/DMA1](reports/GOZ_F401_DMA1_PACKED_WORDS_2026-12-09.md) · [Отправка USART1](reports/GOZ_F401_DIRECT_DMA2_ENABLE_2026-12-09.md) · [Замеры DMA2](reports/GOZ_F401_DIRECT_DMA2_FLAGS_2026-12-09.md) · [Замеры DMA1](reports/GOZ_F401_DIRECT_DMA1_FLAGS_2026-12-09.md)
 - Полный ServoEEPROM для STM32F401CC собирается с собственным USB OTG FS.
   Release занимает 25 229 байт. На плате Windows зарегистрировала COM20,
   команды `help` и `servo get` прошли. Чтение, запись и стирание EEPROM

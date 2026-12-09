@@ -242,6 +242,42 @@ def goz_send_trace(image, count, medium, offset, *, aligned_copy=False):
     return events, steps, max(width for _, width in writes)
 
 
+def check_unsigned_ranges(image, target):
+    from itertools import product
+    from run_goz_f401_tim3 import full
+    from unicorn.arm_const import (UC_ARM_REG_LR, UC_ARM_REG_PC, UC_ARM_REG_R0,
+                                   UC_ARM_REG_R1, UC_ARM_REG_R2, UC_ARM_REG_R3, UC_ARM_REG_SP)
+
+    symbols = full.symbols_at(image.with_suffix('.symbols.txt'))
+    stop = symbols['PASCALMAIN']
+    entry = next(address for name, address in symbols.items()
+                 if name.startswith('MIKRODMABUFFERSF401_$$_INRANGE$'))
+    cpu, _ = full.adxl.prepare_image(
+        image.read_bytes(), target, flash_base=target.flash_base, stop_before=stop)
+    stack = cpu.reg_read(UC_ARM_REG_SP)
+    ranges = ((target.ram_base, target.ram_base + target.ram_bytes),
+              (target.flash_base, target.flash_base + target.flash_bytes),
+              (0, 0xFFFFFFFF), (0xFFFFFFFF, 0))
+    counts = (0, 1, 2, 4, 130, 0xFFFF, 0x10000, 0x80000000, 0xFFFFFFFF)
+    cases = 0
+    for start, end in ranges:
+        addresses = {value for value in (0, start - 1, start, start + 1, end - 2,
+                    end - 1, end, end + 1, 0xFFFFFFFE, 0xFFFFFFFF) if 0 <= value <= 0xFFFFFFFF}
+        for address, count in product(sorted(addresses), counts):
+            cpu.reg_write(UC_ARM_REG_R0, address)
+            cpu.reg_write(UC_ARM_REG_R1, count)
+            cpu.reg_write(UC_ARM_REG_R2, start)
+            cpu.reg_write(UC_ARM_REG_R3, end)
+            cpu.reg_write(UC_ARM_REG_LR, stop | 1)
+            cpu.emu_start(entry | 1, stop, count=200)
+            assert cpu.reg_read(UC_ARM_REG_PC) == stop and cpu.reg_read(UC_ARM_REG_SP) == stack
+            expected = start <= address < end and count <= end - address
+            actual = cpu.reg_read(UC_ARM_REG_R0)
+            assert actual == expected, (hex(address), count, start, end, actual, expected)
+            cases += 1
+    return cases
+
+
 def compare_goz_sends(baseline, candidate, report, *, check_aligned_copy=False):
     profiles = []
     for profile in ('release', 'debug'):
@@ -308,9 +344,11 @@ def main():
                 assert sha(out/(NAME+'.bin')) == build['sha256']
                 assert 'COMPLETESTREAMSETUP' in disassembly.read_text()
                 cases = observe_cases(out, TARGETS[target])
+                range_cases = check_unsigned_ranges(out/(NAME+'.bin'), TARGETS[target])
                 report['images'].append({'target': target, 'profile': profile, 'imageSha256': build['sha256'],
                                          'disasmSha256': sha(disassembly), 'flashBytes': build['flashBytes'],
-                                         'staticRamBytes': build['staticRamBytes'], 'scenarios': cases})
+                                         'staticRamBytes': build['staticRamBytes'], 'scenarios': cases,
+                                     'unsignedRangeCases': range_cases})
         negative(report)
         regressions(report, include_project_attempt=not args.probes_only)
         assert all(sha(ROOT/p) == h for p, h in report['inputHashes'].items())
