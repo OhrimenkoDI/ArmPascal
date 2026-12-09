@@ -26,14 +26,14 @@ LIBRARIES = (
 )
 
 
-def build(output, profile, *, compact=False):
+def build(output, profile, *, compact=False, optimize_size=False):
     files = (verify_snapshot(SNAPSHOT), verify_snapshot(INCLUDES))
     fixes, libraries = FIXES, LIBRARIES
     if compact:
         fixes += ('goz-window-startup-fp', 'goz-window-compact-io', 'goz-window-command-prefixes')
         libraries += ('startup-fp-goz-f767', 'window-io-f767', 'goz-commands-f767')
     result = apc.build(SNAPSHOT / 'GOZWindow.mppar', [], output, profile,
-                       include_dirs=(INCLUDES,), fixes=fixes, libraries=libraries)
+                       include_dirs=(INCLUDES,), fixes=fixes, libraries=libraries, optimize_size=optimize_size)
     if files != (verify_snapshot(SNAPSHOT), verify_snapshot(INCLUDES)):
         raise RuntimeError('The project snapshot changed during compilation')
     project = result['legacyProject']
@@ -49,10 +49,13 @@ def main():
     parser.add_argument('--output', type=Path)
     parser.add_argument('--compact', action='store_true',
                         help='Use the verified compact startup, fixed I/O and command prefixes')
+    parser.add_argument('--optimize-size', action='store_true', help='Use size optimization for Release')
     args = parser.parse_args()
     directory = 'goz-window-arm-compact' if args.compact else 'goz-window-arm'
+    if args.optimize_size:
+        directory += '-size'
     output = args.output or apc.ROOT/'build'/directory/args.profile
-    build(output,args.profile,compact=args.compact)
+    build(output,args.profile,compact=args.compact,optimize_size=args.optimize_size)
 
 
 if __name__ == '__main__':

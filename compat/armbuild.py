@@ -9,6 +9,25 @@ import struct
 from .targets import get_target
 
 
+SIZE_OPTIMIZATION_FLAGS = {
+    'STM32F401RC': ('-O3', '-Os'),
+    'STM32F767ZI': ('-O2', '-Os'),
+}
+
+
+def optimization_flags(target, profile, optimize_size=False):
+    if profile not in ('debug', 'release'):
+        raise ValueError('Unknown build profile')
+    if not optimize_size:
+        return ('-O-',) if profile == 'debug' else ('-O2',)
+    if profile != 'release':
+        raise ValueError('OPT001: --optimize-size requires --profile release')
+    if target not in SIZE_OPTIMIZATION_FLAGS:
+        supported = ', '.join(SIZE_OPTIMIZATION_FLAGS)
+        raise ValueError(f'OPT001: --optimize-size is unavailable for {target}; supported targets: {supported}')
+    return SIZE_OPTIMIZATION_FLAGS[target]
+
+
 def board_sources(target, *, fixed_dtcm_record=False, fixed_uart2_rx=False, fixed_uart5_rx=False, dtcm_layout=None):
     if dtcm_layout is not None and not fixed_dtcm_record:
         raise ValueError('DTCM001: A fixed DTCM layout requires a verified record')
@@ -168,6 +187,7 @@ def validate_image(target, data, symbols):
 def build(cfg, profile, backend):
     target = get_target(cfg['target'])
     target = replace(target,fpu=cfg.get('fpu',target.fpu))
+    optimizer = optimization_flags(target.name, profile, cfg.get('optimizeSize', False))
     if cfg.get('interruptBindings'):
         from .interrupts import TARGETS as IRQ_TARGETS
         if target.name not in IRQ_TARGETS:
@@ -182,8 +202,6 @@ def build(cfg, profile, backend):
         # apc's generated source directory is the only intentional exception.
         if not Path(cfg['source']).resolve().is_relative_to(out/'generated'):
             raise ValueError('Target input must be separate from output')
-    if profile not in ('debug','release'):
-        raise ValueError('Unknown build profile')
     name = cfg['name']
     if not re.fullmatch('[A-Za-z][A-Za-z0-9_]*', name):
         raise ValueError('Invalid Pascal program name')
@@ -213,7 +231,7 @@ def build(cfg, profile, backend):
         return result
     run([gnu/'arm-none-eabi-as.exe','-mcpu='+target.cpu,'-mthumb','-o',out/'startup.o',board/'startup.s'])
     flags = [cfg['compiler'],'-n','-Tembedded','-Cp'+target.arch,'-Cf'+target.fpu,
-             '-O-' if profile=='debug' else '-O2','-CX','-XX','-g','-gw2',
+             *optimizer,'-CX','-XX','-g','-gw2',
              '-FD'+str(gnu),'-XParm-none-eabi-', '-Fu'+str(cfg['rtl']),
              '-Fu'+str(out),'-Fo'+str(out),'-FU'+str(out),'-FE'+str(out)]
     flags += ['-Fu'+str(p) for p in [cfg['source'].parent,*cfg['unitPaths']]]
@@ -242,7 +260,7 @@ def build(cfg, profile, backend):
               'elf':str(out/(name+'.elf')),'flashBytes':len(data),
               'staticRamBytes':symbols['_bss_end']-target.ram_base,
               'sha256':hashlib.sha256(data).hexdigest(),'scope':'core-only build; not peripheral validation',
-              'hardwareTested':False,
+              'hardwareTested':False,'optimizationFlags':list(optimizer),
               'abi':'soft-float; no FPU initialization' if target.fpu=='SOFT' else 'core-register float arguments; hardware FPU initialized',
               'interruptBindings':bindings}
     if fixed_dtcm_record:

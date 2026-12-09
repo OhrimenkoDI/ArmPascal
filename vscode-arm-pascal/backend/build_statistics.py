@@ -166,7 +166,8 @@ def extract(report, run, *, sfr=(), source_location=None):
     if memory['flashDataAndPadding'] < 0:
         raise ValueError('Disassembly exceeds the linked image size')
     return {'version':1, 'name':name, 'profile':report['profile'], 'target':report.get('target','STM32G030F6'),
-            'fpu':report.get('fpu','SOFT'), 'sha256':report['sha256'], 'memory':memory,
+            'fpu':report.get('fpu','SOFT'), 'optimizationFlags':report.get('optimizationFlags',[]),
+            'sha256':report['sha256'], 'memory':memory,
             'sections':[row for row in sections if row['allocated']],
             'functions':sorted(functions.values(),key=lambda row:row['address']),
             'variables':variables, 'locals':local_variables(run('readelf','--debug-dump=info','-W',elf),functions),
@@ -176,9 +177,12 @@ def extract(report, run, *, sfr=(), source_location=None):
 def markdown(data):
     memory = data['memory']
     lines = [f"# {data['name']} — build statistics", '',
-             f"{data['target']} · {data['profile']} · {data['fpu']}", '',
-             '| Memory | Used | Capacity | Used % |',
-             '| --- | ---: | ---: | ---: |']
+             f"{data['target']} · {data['profile']} · {data['fpu']}", '']
+    if data.get('optimizationFlags'):
+        optimizer = ' '.join(data['optimizationFlags'])
+        lines += [f"FPC optimization flags `{optimizer}`", '']
+    lines += ['| Memory | Used | Capacity | Used % |',
+              '| --- | ---: | ---: | ---: |']
     for label, used, capacity in (
             ('Flash image',memory['flashUsed'],memory['flashCapacity']),
             ('Static RAM',memory['ramStatic'],memory['ramCapacity'])):

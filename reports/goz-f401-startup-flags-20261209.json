@@ -1,0 +1,455 @@
+{
+  "baselineCounts": {
+    "initTIM3": 5282,
+    "initUSART1DMA2": 3191,
+    "dshotInterrupt": 813,
+    "dshotInstructions": [
+      102,
+      186
+    ],
+    "commandBounds": {
+      "mode": [
+        1117,
+        1227
+      ],
+      "pwm": [
+        2034,
+        2034
+      ]
+    },
+    "greeting": {
+      "idle": 45,
+      "first_hello": 159,
+      "last_hello": 159,
+      "online_delay": 37,
+      "hello_delay": 41,
+      "dtr_suppresses_hello": 43,
+      "input_preempts_dtr": 29,
+      "input_wraps": 32
+    },
+    "pwm": {
+      "00320109": 48,
+      "00000108": 43,
+      "00000106": 42,
+      "00000107": 44,
+      "00000102": 19,
+      "FFFFFFFF": 34
+    }
+  },
+  "verified": [
+    {
+      "id": "O2-Os",
+      "different": [],
+      "counters": {
+        "initTIM3": 5258,
+        "initUSART1DMA2": 3192,
+        "dshotInterrupt": 810,
+        "dshotInstructions": [
+          102,
+          185
+        ],
+        "commandBounds": {
+          "mode": [
+            1111,
+            1221
+          ],
+          "pwm": [
+            2027,
+            2027
+          ]
+        },
+        "greeting": {
+          "idle": 45,
+          "first_hello": 159,
+          "last_hello": 159,
+          "online_delay": 37,
+          "hello_delay": 41,
+          "dtr_suppresses_hello": 43,
+          "input_preempts_dtr": 29,
+          "input_wraps": 32
+        },
+        "pwm": {
+          "00320109": 48,
+          "00000108": 43,
+          "00000106": 42,
+          "00000107": 44,
+          "00000102": 19,
+          "FFFFFFFF": 34
+        }
+      },
+      "matched": [
+        "HX711",
+        "adxl",
+        "clock",
+        "commands",
+        "dma1Irq",
+        "dma2",
+        "greeting",
+        "mode",
+        "telemetry",
+        "tim3"
+      ]
+    },
+    {
+      "id": "O3-Os",
+      "different": [],
+      "counters": {
+        "initTIM3": 4918,
+        "initUSART1DMA2": 3140,
+        "dshotInterrupt": 764,
+        "dshotInstructions": [
+          86,
+          171
+        ],
+        "commandBounds": {
+          "mode": [
+            1081,
+            1180
+          ],
+          "pwm": [
+            2027,
+            2027
+          ]
+        },
+        "greeting": {
+          "idle": 44,
+          "first_hello": 152,
+          "last_hello": 152,
+          "online_delay": 36,
+          "hello_delay": 40,
+          "dtr_suppresses_hello": 42,
+          "input_preempts_dtr": 29,
+          "input_wraps": 32
+        },
+        "pwm": {
+          "00320109": 48,
+          "00000108": 43,
+          "00000106": 42,
+          "00000107": 44,
+          "00000102": 19,
+          "FFFFFFFF": 34
+        }
+      },
+      "matched": [
+        "HX711",
+        "adxl",
+        "clock",
+        "commands",
+        "dma1Irq",
+        "dma2",
+        "greeting",
+        "mode",
+        "telemetry",
+        "tim3"
+      ]
+    },
+    {
+      "id": "O4-Os",
+      "different": [
+        "telemetry"
+      ],
+      "counters": {
+        "initTIM3": 4918,
+        "initUSART1DMA2": 3140,
+        "dshotInterrupt": 764,
+        "dshotInstructions": [
+          86,
+          171
+        ],
+        "commandBounds": {
+          "mode": [
+            1081,
+            1180
+          ],
+          "pwm": [
+            2029,
+            2029
+          ]
+        },
+        "greeting": {
+          "idle": 44,
+          "first_hello": 152,
+          "last_hello": 152,
+          "online_delay": 36,
+          "hello_delay": 40,
+          "dtr_suppresses_hello": 42,
+          "input_preempts_dtr": 29,
+          "input_wraps": 32
+        },
+        "pwm": {
+          "00320109": 48,
+          "00000108": 43,
+          "00000106": 42,
+          "00000107": 44,
+          "00000102": 19,
+          "FFFFFFFF": 34
+        }
+      },
+      "matched": [
+        "HX711",
+        "adxl",
+        "clock",
+        "commands",
+        "dma1Irq",
+        "dma2",
+        "greeting",
+        "mode",
+        "tim3"
+      ],
+      "telemetryMismatches": 9,
+      "firstTelemetryMismatch": {
+        "case": 36,
+        "recordOffset": 0,
+        "packetOffset": 128,
+        "beforeRpmBinary32": "4fb26575",
+        "afterRpmBinary32": "4fb26574",
+        "beforeCrc": 247,
+        "afterCrc": 246
+      }
+    }
+  ],
+  "images": [
+    {
+      "id": "O1",
+      "flags": [
+        "-O1"
+      ],
+      "flashBytes": 23829,
+      "staticRamBytes": 6328,
+      "sha256": "e01810ac9a33bf5b1ac648ad15db921b17f292970e80a1dbc6f4db5de26cfc2a"
+    },
+    {
+      "id": "O1-Os",
+      "flags": [
+        "-O1",
+        "-Os"
+      ],
+      "flashBytes": 23801,
+      "staticRamBytes": 6328,
+      "sha256": "f52e8c86523845022b61fbb7f860eff8103088dd354415b53d00b3185523b56e"
+    },
+    {
+      "id": "O2",
+      "flags": [
+        "-O2"
+      ],
+      "flashBytes": 18209,
+      "staticRamBytes": 6328,
+      "sha256": "4a2574d6f40d4570c4c2ce68321526d2665c088b17d4866bef5f3ee3b8a80382"
+    },
+    {
+      "id": "O2-Os",
+      "flags": [
+        "-O2",
+        "-Os"
+      ],
+      "flashBytes": 18189,
+      "staticRamBytes": 6328,
+      "sha256": "4db49eb403d0a08b82efee2face9617d6e158385342ff9ddb53cd49fe899ac69"
+    },
+    {
+      "id": "O3",
+      "flags": [
+        "-O3"
+      ],
+      "flashBytes": 18429,
+      "staticRamBytes": 6328,
+      "sha256": "28e93b6799bb0fb46b9019ebb62cc7774768818aae9a8cafeebf3b87360655cf"
+    },
+    {
+      "id": "O3-Os",
+      "flags": [
+        "-O3",
+        "-Os"
+      ],
+      "flashBytes": 18149,
+      "staticRamBytes": 6328,
+      "sha256": "9251c48bdcf8cca1d0e4bef4a6d91e5c1e6ee4a832fd848bc24bdd7624efdc08"
+    },
+    {
+      "id": "O4",
+      "flags": [
+        "-O4"
+      ],
+      "flashBytes": 18477,
+      "staticRamBytes": 6328,
+      "sha256": "0ed40e7a47dd36729ad05ed96e615a249639dc6dcfea6625bf5d21e5de75e54d"
+    },
+    {
+      "id": "O4-Os",
+      "flags": [
+        "-O4",
+        "-Os"
+      ],
+      "flashBytes": 18197,
+      "staticRamBytes": 6328,
+      "sha256": "5d6bb167e9b23137fd9d42e00d5d0e30414b7f8002c44914020a916dfba793f5"
+    }
+  ],
+  "hardwareAccessed": false,
+  "testedChecks": {
+    "dshotInputsPerImage": 6240,
+    "dma1Irq": 34,
+    "tim3Transitions": 196,
+    "modeCommands": 30,
+    "commands": 78,
+    "greeting": 8,
+    "HX711": 120,
+    "telemetry": 120
+  },
+  "validatedStartup": {
+    "O2": {
+      "sha256": "4a2574d6f40d4570c4c2ce68321526d2665c088b17d4866bef5f3ee3b8a80382",
+      "hsePllCases": [
+        "already-active",
+        "flash",
+        "hse",
+        "pll",
+        "pll-write",
+        "prescalers",
+        "pwr-gate",
+        "success",
+        "sysclk",
+        "voltage-ready",
+        "voltage-write"
+      ],
+      "vdivF32": 2
+    },
+    "O3-Os": {
+      "sha256": "9251c48bdcf8cca1d0e4bef4a6d91e5c1e6ee4a832fd848bc24bdd7624efdc08",
+      "hsePllCases": [
+        "already-active",
+        "flash",
+        "hse",
+        "pll",
+        "pll-write",
+        "prescalers",
+        "pwr-gate",
+        "success",
+        "sysclk",
+        "voltage-ready",
+        "voltage-write"
+      ],
+      "vdivF32": 2,
+      "probeCases": {
+        "gpioConfig": {
+          "matchedTraceEvents": 60,
+          "cases": 4
+        },
+        "gpioDigital": {
+          "caseCount": 324,
+          "gpioEvents": 11412,
+          "gpioTraceSha256": "e69d0008904f084105b34110fc1ac9c53427625a9be6c29d43d0c89690d5c45c",
+          "execution": {
+            "instructions": 211631,
+            "observedStackBytes": 192
+          },
+          "baselineInstructions": 215209
+        },
+        "delay1ms": {
+          "cases": 7
+        },
+        "delayExtended": {
+          "cases": 2
+        },
+        "clockDecoder": {
+          "cases": 9
+        }
+      }
+    }
+  },
+  "probeImages": [
+    {
+      "name": "DelayF401Probe",
+      "sha256": "5544c122b97a579f736b7a1f65814bcdd028c7872e7399cbdd04050c7d8e911a",
+      "baseline": "build\\f401-startup-direct\\peripheral\\delay\\STM32F401RC\\release"
+    },
+    {
+      "name": "GPIOConfigF401Probe",
+      "sha256": "20025c60ca05d165a49854ca58179154ec8656633fd0b34e8992acc56e948cda",
+      "baseline": "build\\f401-startup-direct\\peripheral\\gpio-config\\STM32F401RC\\release"
+    },
+    {
+      "name": "DelayMsF401Probe",
+      "sha256": "d8ef75ebe7d2e292b1ffa5132f03f651b0022f914680a5d8f5e855ac9ede1f86",
+      "baseline": "build\\f401-startup-direct\\long-delay-probes\\probe-out\\STM32F401RC\\release"
+    },
+    {
+      "name": "ClockRatesProbe",
+      "sha256": "680eb8cb9b825187874b443ae95dd7e602c007fe93c791f23826759c7cf4b2ae",
+      "baseline": "build\\f401-startup-direct\\clock-rate-probes\\probe-out\\STM32F401RC\\release"
+    },
+    {
+      "name": "OwnGPIOProbe",
+      "sha256": "5afc30e14cd1acc124c5962871d166a96d2015fcc4660ac62090e531e27abb50",
+      "baseline": "build\\f401-startup-direct\\peripheral\\digital\\STM32F401RC\\positive\\release"
+    }
+  ],
+  "target": "STM32F401RC",
+  "nativeFlashBytes": 19616,
+  "hardwareVerifiedPriorFlashBytes": 18329,
+  "status": "passed",
+  "cliVerification": {
+    "builds": {
+      "f401-release": {
+        "sha256": "4a2574d6f40d4570c4c2ce68321526d2665c088b17d4866bef5f3ee3b8a80382",
+        "flashBytes": 18209,
+        "optimizationFlags": [
+          "-O2"
+        ],
+        "artifact": "build/optimize-size-cli/f401-release/MyProject.bin"
+      },
+      "f401-debug": {
+        "sha256": "5063de8ee06cc05d908f4308cdb023134e3219dbd0edeca6095aeeacd1d9e672",
+        "flashBytes": 26877,
+        "optimizationFlags": [
+          "-O-"
+        ],
+        "artifact": "build/optimize-size-cli/f401-debug/MyProject.bin"
+      },
+      "f401-size": {
+        "sha256": "9251c48bdcf8cca1d0e4bef4a6d91e5c1e6ee4a832fd848bc24bdd7624efdc08",
+        "flashBytes": 18149,
+        "optimizationFlags": [
+          "-O3",
+          "-Os"
+        ],
+        "artifact": "build/optimize-size-cli/f401-size/MyProject.bin"
+      },
+      "f401-mparm-size": {
+        "sha256": "9251c48bdcf8cca1d0e4bef4a6d91e5c1e6ee4a832fd848bc24bdd7624efdc08",
+        "flashBytes": 18149,
+        "optimizationFlags": [
+          "-O3",
+          "-Os"
+        ],
+        "artifact": "build/optimize-size-cli/f401-mparm-size/MyProject.bin"
+      },
+      "f767-size": {
+        "sha256": "d3b22f8f8d66f3ff9b9371150892254c45da6e97b50b5402ae62b898090ea5f5",
+        "flashBytes": 35013,
+        "optimizationFlags": [
+          "-O2",
+          "-Os"
+        ],
+        "artifact": "build/goz-window-cli-size/release/GozWindow.bin"
+      }
+    },
+    "rejections": [
+      {
+        "case": "unsupported-target",
+        "diagnostic": "OPT001: --optimize-size is unavailable for STM32F401CC; supported targets: STM32F401RC, STM32F767ZI"
+      },
+      {
+        "case": "debug",
+        "diagnostic": "OPT001: --optimize-size requires --profile release"
+      },
+      {
+        "case": "mparm-debug",
+        "diagnostic": "OPT001: --optimize-size requires --profile release"
+      }
+    ],
+    "hardwareAccessed": false
+  },
+  "cliAndTargetPythonTests": 10
+}

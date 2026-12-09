@@ -21,7 +21,7 @@ def backend():
 
 def build(main, units, output, profile, *, rtl_profile='compact', fixes=(), target=None, defines=(),
           defines_files=(), include_dirs=(), libraries=(), legacy_cli_scope=False, exclude_units=(), mparm=None,
-          fpu='auto', dtcm_layout=None):
+          fpu='auto', dtcm_layout=None, optimize_size=False):
     if rtl_profile not in ('compact', 'full'):
         raise ValueError('RTL profile must be compact or full')
     libraries=tuple(libraries)
@@ -53,16 +53,18 @@ def build(main, units, output, profile, *, rtl_profile='compact', fixes=(), targ
             legacy_cli_scope = True
         target = 'STM32G030F6' if target is None else target
         return build_locked(inputs, output, profile, module, rtl_profile, fixes, target, defines, defines_files,
-                            include_dirs, libraries, legacy_cli_scope, project, mparm, fpu, dtcm_layout)
+                            include_dirs, libraries, legacy_cli_scope, project, mparm, fpu, dtcm_layout, optimize_size)
 
 
 def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, defines, defines_files,
                  include_dirs, libraries=(), legacy_cli_scope=False, project=None, mparm=None, fpu='auto',
-                 dtcm_layout=None):
+                 dtcm_layout=None, optimize_size=False):
     marker = output/'build-result.json'
     marker.unlink(missing_ok=True)
     from compat.targets import get_target, select_fpu
     selected = get_target(target)
+    from compat.armbuild import build as target_build, optimization_flags
+    optimizer = optimization_flags(selected.name, profile, optimize_size)
     from compat.libraries import resolve_libraries
     library_plan=resolve_libraries(libraries,selected.name)
     if rtl_profile == 'full' and selected.name != 'STM32G030F6':
@@ -243,7 +245,7 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
            'fixedDTCMRecord': any(mapping['fixedDTCMRecord'] for mapping in maps.values()),
            'fixedUART2RxDMABuffer': bool(fixed_uart2_rx),
            'fixedUART5RxDMABuffer': any(mapping['fixedUART5RxDMABuffer'] for mapping in maps.values()),
-           'dtcmLayout': dtcm_layout}
+           'dtcmLayout': dtcm_layout, 'optimizeSize':optimize_size}
     def remap(message):
         def replace(match):
             key = Path(match[1]).stem.lower()
@@ -255,11 +257,11 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
             return f"{source}({location})"
         return re.sub(r'^([^\r\n(]+)\((\d+)(?:,(\d+))?\)', replace, message, flags=re.M)
     try:
-        from compat.armbuild import build as target_build
         result = target_build(cfg, profile, module)
     except RuntimeError as exc:
         raise RuntimeError(remap(str(exc))) from exc
     result['runtimeLibraries']=[{'id':lib.id,'unit':lib.unit,'source':str(lib.source),'sha256':sha(generated/(lib.unit+'.pas')),'contract':lib.contract} for lib in library_plan]
+    result.setdefault('optimizationFlags', list(optimizer))
     result['rtlProfile'] = rtl_profile
     result['fpu'] = fpu
     result['target'] = selected.name
@@ -309,6 +311,8 @@ def main(argv=None):
                              help='Expose the public interfaces of listed --unit sources in the main program')
     compile_cmd.add_argument('--output', type=Path, default=ROOT/'build/compat')
     compile_cmd.add_argument('--profile', choices=['debug', 'release'], default='debug')
+    compile_cmd.add_argument('--optimize-size', action='store_true',
+                             help='Choose verified size optimization flags for the selected Release target')
     compile_cmd.add_argument('--fpu', choices=('auto','soft','hardware'), default='auto',
                              help='Floating-point mode for the project (default: target hardware when available)')
     from compat.targets import TARGETS
@@ -330,6 +334,8 @@ def main(argv=None):
     mparm_cmd = commands.add_parser('mparm', help='Build using legacy mPARM arguments after --')
     mparm_cmd.add_argument('--output', type=Path, default=ROOT/'build/compat')
     mparm_cmd.add_argument('--profile', choices=('debug', 'release'))
+    mparm_cmd.add_argument('--optimize-size', action='store_true',
+                           help='Choose verified size optimization flags for the selected Release target')
     mparm_cmd.add_argument('--fpu', choices=('auto','soft','hardware'), default='auto',
                            help='Floating-point mode for the project (default: target hardware when available)')
     mparm_cmd.add_argument('--dtcm-layout', choices=(SHUTTLE_DTCM_PROFILE,),
@@ -364,7 +370,7 @@ def main(argv=None):
             profile = args.profile or ('debug' if '-DBG' in info['translatedFlags'] else 'release')
             result = build(project, [], args.output, profile, fixes=args.fix, include_dirs=include_dirs,
                            defines_files=plds, libraries=args.library, exclude_units=args.exclude_unit, mparm=info,
-                           fpu=args.fpu, dtcm_layout=args.dtcm_layout)
+                           fpu=args.fpu, dtcm_layout=args.dtcm_layout, optimize_size=args.optimize_size)
             if '-MSF' not in info['translatedFlags']:
                 print(json.dumps(result, indent=2))
         else:
@@ -372,7 +378,7 @@ def main(argv=None):
                            rtl_profile=args.rtl_profile, fixes=args.fix, target=args.target,
                            defines=args.define, defines_files=args.defines_file, include_dirs=args.include_dir,
                            libraries=args.library, legacy_cli_scope=args.legacy_cli_scope, exclude_units=args.exclude_unit,
-                           fpu=args.fpu, dtcm_layout=args.dtcm_layout)
+                           fpu=args.fpu, dtcm_layout=args.dtcm_layout, optimize_size=args.optimize_size)
             print(json.dumps(result, indent=2))
     except (ValueError, RuntimeError, OSError) as exc:
         print(str(exc), file=sys.stderr)
