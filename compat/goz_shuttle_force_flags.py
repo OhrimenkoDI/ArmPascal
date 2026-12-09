@@ -6,10 +6,11 @@ from .records import record_definitions
 from .scoped_aliases import declared_names
 
 
-FORCE_BITS = {'forceliftbit': 23, 'forcemovebit': 22, 'forceuartbit': 21, 'forceoutbit': 20}
+FORCE_BITS = {'forceliftbit': 23, 'forcemovebit': 22, 'forceuartbit': 21, 'forceoutbit': 20, 'forceinpbit': 19}
 FORCE_INITIALIZATION = {
     'forceuartbit': ('inpuartmask', 'inpuartuser', 'inpuartphys'),
     'forceoutbit': ('outmask', 'outuser', 'outprog'),
+    'forceinpbit': ('inpmask', 'inpuser', 'inpphys'),
 }
 
 

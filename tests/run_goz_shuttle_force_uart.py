@@ -206,8 +206,6 @@ def main():
     parser.add_argument('--archive-only', action='store_true')
     parser.add_argument('--flag', choices=PROBES, default='uart')
     args = parser.parse_args()
-    if args.flag == 'inp' and not args.archive_only:
-        parser.error('ForceInpBit currently has an archived comparison only')
     probe = PROBES[args.flag]
     snapshot = verify_snapshot(PROJECT)
     results = archive_oracles(probe)

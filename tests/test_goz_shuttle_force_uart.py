@@ -59,6 +59,30 @@ class ShuttleForceUARTTests(unittest.TestCase):
             convert(body=body, owner=owner, consumer=CONSUMER.replace('uses uPerf;', 'uses uPerf, Other;'),
                     extra='unit Other; var OutProg:DWord; implementation end.')
 
+    def test_input_branch_copies_inpphys_and_preserves_order(self):
+        owner = ('unit uPerf; var MainStatus:DWord; absolute 0x2000F000; '
+                 'InpPhys:DWord; absolute 0x2000F004; InpProg:DWord; absolute 0x2000F008; '
+                 'InpMask:DWord; absolute 0x2000F00C; InpUser:DWord; absolute 0x2000F010; '
+                 'ForceInpBit:sbit at MainStatus.19; implementation end.')
+        body = (BODY.replace('ForceUARTBit', 'ForceInpBit').replace('InpUARTMask', 'InpMask')
+                .replace('InpUARTPhys', 'InpPhys').replace('InpUARTUser', 'InpUser'))
+        code, result = convert(body=body, owner=owner)
+        operations = ['APCWriteRAMBit($2000F000, 32, 19, $1)', 'InpMask:=0;',
+                      'InpUser:=InpPhys;', 'APCWriteRAMBit($2000F000, 32, 19, $0)']
+        offsets = [code.index(operation) for operation in operations]
+        self.assertEqual(offsets, sorted(offsets))
+        self.assertTrue(result['requiresRAMBits'])
+        self.assertFalse(result['requiresGPIO'])
+        for changed in (body.replace('InpUser:=InpPhys', 'InpUser:=InpProg'),
+                        body.replace('InpMask:=0; InpUser:=InpPhys;', 'InpUser:=InpPhys; InpMask:=0;')):
+            with self.subTest(body=changed), self.assertRaisesRegex(CompatibilityError, 'MP022'):
+                convert(body=changed, owner=owner)
+        with self.assertRaisesRegex(CompatibilityError, 'MP022'):
+            convert(body=body, owner=owner, enabled=False)
+        with self.assertRaisesRegex(CompatibilityError, 'MP022'):
+            convert(body=body, owner=owner, consumer=CONSUMER.replace('uses uPerf;', 'uses uPerf, Other;'),
+                    extra='unit Other; var InpPhys:DWord; implementation end.')
+
     def test_an_imported_record_field_does_not_shadow_the_bare_alias(self):
         code, result = convert(consumer=CONSUMER.replace('uses uPerf;', 'uses uPerf, Other;'),
                                extra='unit Other; type T=record InpUARTPhys:DWord; end; implementation end.')
