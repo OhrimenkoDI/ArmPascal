@@ -55,9 +55,7 @@ def lower(tokens, selected, target):
         fail(f'requires {TARGET}')
     keys = [token.text.lower() for token in tokens]
     placements = declarations(keys)
-    implementation = tokens[keys.index('implementation')]
-    edits = [(implementation.start,implementation.start,'{$OPTIMIZATION NOCSE} ')]
-    allowed = set()
+    edits, allowed = [], set()
     for first,last,address in placements:
         start,stop = tokens[first+2],tokens[last-1]
         edits.append((start.start,stop.end,f'System.LongWord absolute ${address:08X};'))

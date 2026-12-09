@@ -1,0 +1,259 @@
+{
+  "target": "STM32F767ZI",
+  "halSourceSha256": "73e9c2a117cfaf74a231ecead46694e882e5f136546b45c03eea8a463d013588",
+  "fixtureSha256": "61f67f69d1cdb58d703df3159773df083d98f1d3e13c2a0b34b9a0c2a95eda0b",
+  "hardwareTested": false,
+  "emulator": {
+    "upstreamRevision": "2bf1098e0defd95dd28553e78f853412e0507958",
+    "dllSha256": "b3e874ddf323d5d2caa4945f24909810fdcb881a4399685f2437455e2c222fee",
+    "architectures": [
+      "arm"
+    ],
+    "reason": "Unicorn #2309: memory hooks corrupt Thumb IT state in released 2.1.4",
+    "upstreamArmTests": "passed",
+    "upstreamArmTestCount": 33
+  },
+  "baseAddress": "0xE000E000",
+  "profiles": {
+    "debug": {
+      "binSha256": "b9ede51bedaea6e55a80c0b95b14053635e733c5a3ab7c697d2647a94c5d36ff",
+      "cases": {
+        "preserveOtherBits": {
+          "returned": true,
+          "trace": [
+            [
+              "read",
+              3456,
+              4,
+              4027572249
+            ],
+            [
+              "read",
+              3460,
+              4,
+              11
+            ],
+            [
+              "write",
+              3460,
+              4,
+              9
+            ],
+            [
+              "read",
+              3460,
+              4,
+              9
+            ],
+            [
+              "write",
+              3460,
+              4,
+              0
+            ],
+            [
+              "write",
+              3920,
+              4,
+              0
+            ],
+            [
+              "write",
+              3936,
+              4,
+              1073741856
+            ],
+            [
+              "write",
+              3956,
+              4,
+              2147483712
+            ]
+          ],
+          "values": [
+            4027572249,
+            9
+          ]
+        },
+        "unchangedWhenClear": {
+          "returned": true,
+          "trace": [
+            [
+              "read",
+              3456,
+              4,
+              1881137162
+            ],
+            [
+              "read",
+              3460,
+              4,
+              4
+            ],
+            [
+              "write",
+              3460,
+              4,
+              4
+            ],
+            [
+              "read",
+              3460,
+              4,
+              4
+            ],
+            [
+              "write",
+              3460,
+              4,
+              0
+            ],
+            [
+              "write",
+              3920,
+              4,
+              0
+            ],
+            [
+              "write",
+              3936,
+              4,
+              1073741856
+            ],
+            [
+              "write",
+              3956,
+              4,
+              2147483712
+            ]
+          ],
+          "values": [
+            1881137162,
+            4
+          ]
+        }
+      },
+      "disassemblySha256": "ea9918db9f8ae5845fed1ff1bc2e7316a9a827a171382c57943a1415525c3fa5"
+    },
+    "release": {
+      "binSha256": "ebb6de160a1749978f788161c4a61538f1b82c8b030b3ccc92b7dd3ae8e0f0df",
+      "cases": {
+        "preserveOtherBits": {
+          "returned": true,
+          "trace": [
+            [
+              "read",
+              3456,
+              4,
+              4027572249
+            ],
+            [
+              "read",
+              3460,
+              4,
+              11
+            ],
+            [
+              "write",
+              3460,
+              4,
+              9
+            ],
+            [
+              "read",
+              3460,
+              4,
+              9
+            ],
+            [
+              "write",
+              3460,
+              4,
+              0
+            ],
+            [
+              "write",
+              3920,
+              4,
+              0
+            ],
+            [
+              "write",
+              3936,
+              4,
+              1073741856
+            ],
+            [
+              "write",
+              3956,
+              4,
+              2147483712
+            ]
+          ],
+          "values": [
+            4027572249,
+            9
+          ]
+        },
+        "unchangedWhenClear": {
+          "returned": true,
+          "trace": [
+            [
+              "read",
+              3456,
+              4,
+              1881137162
+            ],
+            [
+              "read",
+              3460,
+              4,
+              4
+            ],
+            [
+              "write",
+              3460,
+              4,
+              4
+            ],
+            [
+              "read",
+              3460,
+              4,
+              4
+            ],
+            [
+              "write",
+              3460,
+              4,
+              0
+            ],
+            [
+              "write",
+              3920,
+              4,
+              0
+            ],
+            [
+              "write",
+              3936,
+              4,
+              1073741856
+            ],
+            [
+              "write",
+              3956,
+              4,
+              2147483712
+            ]
+          ],
+          "values": [
+            1881137162,
+            4
+          ]
+        }
+      },
+      "disassemblySha256": "e0ee104acf07288493c7039b787b4c4b452051d34a84e6df5cf21e400bdfd49a"
+    }
+  }
+}
