@@ -151,41 +151,42 @@ def public_plain_record(owner, name, scalar_kind, project, *, fixed_dtcm=False, 
     return root.declaration, record
 
 
-def fixed_array_index(owner, record, field, scalar_kind, index):
-    """Prove a local named array's declared element type and literal index."""
+def named_array_element(owner, record, field, index):
+    """Resolve the element type of a local named array at a bounded literal index."""
     from .capacities import CapacityConstants
     from .const_pointers import enum_declarations
 
     alias = field[1] if field and field[0]=='named' else None
     if alias is None:
-        return False
+        return None
     matches = [i for i in declared_names(owner) | enum_declarations(owner) if owner.keys[i]==alias]
     if len(matches)!=1:
-        return False
+        return None
     declaration, = matches
     keys = owner.keys
     if (not owner.public(declaration) or declaration>=record['start']
             or keys[declaration+1:declaration+4]!=['=','array','[']):
-        return False
+        return None
     first = declaration+4
     end = next((i for i in range(first,len(keys)) if keys[i] in (']',';')),None)
-    if end is None or keys[end:end+4]!=[']','of',scalar_kind,';']:
-        return False
+    if (end is None or keys[end:end+2]!=[']','of'] or keys[end+3:end+4]!=[';']
+            or owner.tokens[end+2].kind!='id'):
+        return None
     ranges = [i for i in range(first,end) if keys[i]=='..']
     if len(ranges)!=1:
-        return False
+        return None
     split, = ranges
     constants = CapacityConstants(owner.tokens)
     try:
         lower = constants.expression(first,split)
         upper = constants.expression(split+1,end)
     except ValueError:
-        return False
-    return lower<=index<=upper
+        return None
+    return keys[end+2] if lower<=index<=upper else None
 
 
 def public_record_field(owner, name, members, scalar_kind, project, *, fixed_dtcm, array_index=None,
-                        dtcm_layout=None):
+                        dtcm_layout=None, indexed_member=None):
     """Resolve a named scalar through plain records in a public root."""
     from .const_pointers import enum_declarations
     from .sbit_bindings import public_names
@@ -196,12 +197,22 @@ def public_record_field(owner, name, members, scalar_kind, project, *, fixed_dtc
         return None
     root, record = binding
     record_owner = owner
+    selectors = list(members)
+    if indexed_member is not None:
+        position, element = indexed_member
+        if not 0 <= position < len(members)-1 or array_index is not None:
+            return None
+        selectors[position] = f'{members[position]}[{element}]'
     if len(members) > 1:
-        for member in members[:-1]:
+        for position, member in enumerate(members[:-1]):
             field = record['fields'].get(member.casefold())
             if field is None or field[0] != 'named':
                 return None
             type_name = field[1]
+            if indexed_member is not None and position == indexed_member[0]:
+                type_name = named_array_element(record_owner, record, field, indexed_member[1])
+                if type_name is None:
+                    return None
             type_owner = record_owner
             local_names = declared_names(record_owner) | enum_declarations(record_owner)
             if dtcm_layout is not None and not any(record_owner.keys[i] == type_name for i in local_names):
@@ -237,7 +248,7 @@ def public_record_field(owner, name, members, scalar_kind, project, *, fixed_dtc
                 return None
             record_owner, record = type_owner, child
     field = record['fields'].get(members[-1].casefold())
-    code = '.'.join((owner.tokens[1].text, owner.tokens[root].text, *members))
+    code = '.'.join((owner.tokens[1].text, owner.tokens[root].text, *selectors))
     if array_index is not None:
         if not fixed_dtcm and field and field[0]=='other':
             keys = field[1]
@@ -245,7 +256,7 @@ def public_record_field(owner, name, members, scalar_kind, project, *, fixed_dtc
                     and keys[5:]==(']','of',scalar_kind)
                     and all(re.fullmatch(r'[0-9]{1,10}', bound) for bound in (keys[2],keys[4]))):
                 return f'{code}[{array_index}]' if int(keys[2])<=array_index<=int(keys[4]) else None
-        return f'{code}[{array_index}]' if fixed_array_index(record_owner,record,field,scalar_kind,array_index) else None
+        return f'{code}[{array_index}]' if named_array_element(record_owner,record,field,array_index)==scalar_kind else None
     return code if field==('named',scalar_kind) else None
 
 

@@ -3,7 +3,7 @@ from .targets import get_target
 from .absolute_ram import TARGET, storage_window
 
 
-def render_ram_bits_unit(target, *, dtcm_layout=None):
+def render_ram_bits_unit(target, *, dtcm_layout=None, fpu=None):
     t=get_target(target)
     band=t.cpu=='cortex-m4'
     if band:
@@ -27,13 +27,36 @@ def render_ram_bits_unit(target, *, dtcm_layout=None):
         start, end = storage_window(dtcm_layout)
         dtcm_check = f'(Address < ${start:08X}) or (Address > ${end:08X} - (Width shr 3))'
         address_check = f'({address_check}) and ({dtcm_check})'
+    range_signature = ''
+    range_implementation = ''
+    if t.name == TARGET and dtcm_layout == 'aero15t' and fpu == 'VFPV3_D16':
+        range_signature = 'function APCReal32Outside(Address, LowerBits, UpperBits: LongWord): LongWord;\n'
+        range_implementation = range_signature+'''assembler; nostackframe;
+asm
+  vmov s0, r1
+  vldr s1, [r0]
+  vcmpe.f32 s1, s0
+  vmrs APSR_nzcv, FPSCR
+  ite lt
+  movlt r3, #1
+  movge r3, #0
+  vmov s0, r2
+  vldr s1, [r0]
+  vcmpe.f32 s1, s0
+  vmrs APSR_nzcv, FPSCR
+  ite gt
+  movgt r0, #1
+  movle r0, #0
+  orrs r0, r3
+end;
+'''
     text=f'''unit APCRAMBits;
 {{$mode objfpc}}{{$H-}}{{$R-}}{{$Q-}}
 interface
 {{$ifndef FPC_MCU_{t.name}}}{{$fatal APCRAMBits target mismatch}}{{$endif}}
 function APCReadRAMBit(Address, Width, BitIndex: LongWord): LongWord;
 procedure APCWriteRAMBit(Address, Width, BitIndex, Value: LongWord);
-implementation
+{range_signature}implementation
 function Load8(Address: LongWord): LongWord; assembler; nostackframe;
 asm ldrb r0, [r0] end;
 function Load16(Address: LongWord): LongWord; assembler; nostackframe;
@@ -69,6 +92,6 @@ begin
   Validate(Address, Width, BitIndex);
   {write}
 end;
-end.
+{range_implementation}end.
 '''
     return text.replace('\n','\r\n')

@@ -800,6 +800,33 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
             return None
         return Expr(f'System.Ord({value} {operation} 0)','bit',True)
 
+    def aero_real32_comparison(first,last,destination):
+        if not fixed_bit_record or destination not in nested_assignments or first+6>=last:
+            return None
+        index = keys[first+5]
+        if index not in ('1','2','3','4'):
+            return None
+        source = ['(', 'mainvar', '.', 'arblockdata', '[', index, ']', '.', 'press_raw']
+        if keys[first:last] != source+['<','-','1.1',')','or']+source+['>','50.0',')']:
+            return None
+        name, width, bit = ram[destination]
+        if width != 32 or bit != 10+int(index) or name.casefold().split('.')[-3:] != [
+                'mainvar','srl4pack','safstatus1']:
+            return None
+        owner = predicate_record_owner(first+1,'real')
+        owner_path, layout, fpu = fixed_bit_record
+        if owner is None or owner.path != owner_path or scoped_reference(range(first,last)):
+            return None
+        if fpu != 'VFPV3_D16':
+            fail(first,'The verified Real range predicate requires hardware Real32 comparisons')
+        from .record_members import public_record_field
+
+        value = public_record_field(owner, 'mainvar', ('ArBlockDATA','Press_RAW'), 'real', project,
+                                    fixed_dtcm=True, dtcm_layout=layout, indexed_member=(0,int(index)))
+        if value is None:
+            return None
+        return Expr(f'APCReal32Outside(System.LongWord(@{value}), $BF8CCCCD, $42480000)','bit',True)
+
     def boolean_bit_literal(first,last):
         name=keys[first]
         if last!=first+1 or name not in ('true','false'):
@@ -889,7 +916,8 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
             if threshold is not None and threshold[0]==keys[name]:
                 _, operation, bound=threshold
                 literal=Expr(f'System.Ord({tokens[first].text} {operation} System.Single({bound}))','bit',True)
-            value=(literal or gpio_comparison(first,last,connection)
+            value=(literal or aero_real32_comparison(first,last,ram_lhs)
+                   or gpio_comparison(first,last,connection)
                    or fixed_ram_word_comparison(first,last,connection)
                    or fixed_record_word_comparison(first,last,connection)
                    or parse(first,last,checked_predicate=checked))

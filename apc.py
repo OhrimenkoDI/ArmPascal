@@ -263,7 +263,7 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
                                       goz_window_device_sfr=goz_sfr_roles.get(str(source)),
                                       goz_window_uart5_rx=str(source)==uart5_rx_source,
                                       dtcm_layout=dtcm_layout if str(source) == dtcm_owner else None,
-                                      fixed_bit_record=(dtcm_owner,dtcm_layout) if dtcm_layout==AERO_DTCM_PROFILE else None,
+                                      fixed_bit_record=(dtcm_owner,dtcm_layout,fpu) if dtcm_layout==AERO_DTCM_PROFILE else None,
                                       shuttle_fixed_sbits=dtcm_layout==SHUTTLE_DTCM_PROFILE,
                                       uart2_rx_dtcm_layout=dtcm_layout)
         except CompatibilityError as exc:
@@ -296,7 +296,7 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
         (generated/'ArmSerialBitsF401.pas').write_bytes((ROOT/'libraries/stm32/ArmSerialBitsF401.pas').read_bytes())
     if any(mapping['requiresRAMBits'] for _, _, mapping in translated):
         from compat.ram_bits import render_ram_bits_unit
-        content = render_ram_bits_unit(selected.name, dtcm_layout=dtcm_layout)
+        content = render_ram_bits_unit(selected.name, dtcm_layout=dtcm_layout, fpu=fpu)
         (generated/'APCRAMBits.pas').write_bytes(content.encode('ascii'))
     from compat.device_memory import f401_sfr, render_device_memory
     sfr_entries = f401_sfr(selected.name) if selected.name.startswith('STM32F401') else {}
