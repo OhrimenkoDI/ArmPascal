@@ -59,6 +59,23 @@ class ImportedGPIOAliasTests(unittest.TestCase):
             with self.subTest(source=source,units=units), self.assertRaisesRegex(CompatibilityError,'MP022.*verified F767'):
                 convert(source, units)
 
+    def test_verified_local_aliases_can_be_used_outside_bounded_with(self):
+        source = SOURCE.replace('var Five:', 'type TState=record Num:Word; end; var State:TState; Five:')
+        source = source.replace('Two:=0;', 'with State do begin Num:=3; end; Two:=0;')
+        code, _ = convert(source)
+        self.assertIn('APCWriteGPIOBit($40020C14, 15, $1); with State do begin Num:=3; end;',code)
+        self.assertIn('APCWriteGPIOBit($40020414, 9, $0)',code)
+
+    def test_unverified_scope_or_alias_stays_guarded(self):
+        source = SOURCE.replace('var Five:', 'type TState=record Num:Word; end; var State:TState; Five:')
+        with self.assertRaisesRegex(CompatibilityError,'MP022.*bounded named WITH'):
+            convert(source.replace('Two:=0;', 'with State do Num:=3; Two:=0;'))
+        with self.assertRaisesRegex(CompatibilityError,'MP022.*verified imported F767'):
+            convert(source.replace('at SourceFive','at GPIOD_ODR.15')
+                    .replace('Two:=0;', 'with State do begin Num:=3; end; Two:=0;'))
+        with self.assertRaisesRegex(CompatibilityError,'MP022.*Imported sbit in WITH'):
+            convert(source.replace('Two:=0;', 'with State do begin SourceTwo:=0; end; Two:=0;'))
+
     def test_with_keeps_its_existing_guard(self):
         source = SOURCE.replace('begin Five:=1;', 'begin with State do begin Five:=1; end;')
         with self.assertRaisesRegex(CompatibilityError,'MP022.*WITH'):

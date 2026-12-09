@@ -125,6 +125,20 @@ def imported_gpio_alias(module, declarations, name, position, target, project, c
     return binding
 
 
+def named_with_scopes(module):
+    from .with_scopes import structured_with_end
+
+    scopes = []
+    for i, key in enumerate(module.keys):
+        if key!='with':
+            continue
+        end = structured_with_end(module.tokens,module.keys,i)
+        if end is None:
+            return None
+        scopes.append((i,end))
+    return scopes
+
+
 def bind_local_sbits(tokens, path, target, project=None, *, import_gpio_aliases=True):
     """Return checked local declarations; never infer aliases from flat names.
 
@@ -141,8 +155,11 @@ def bind_local_sbits(tokens, path, target, project=None, *, import_gpio_aliases=
     def fail(i,message):raise CompatibilityError(path,tokens[i],'MP022',message)
     try:profile=gpio_profile(target)
     except ValueError as exc:fail(candidates[0],str(exc))
-    if any(k in ('with','class','object','label') for k in keys):
-        fail(candidates[0],'sbit binding in WITH/object/class/label scopes requires a full scope checker')
+    if any(k in ('class','object','label') for k in keys):
+        fail(candidates[0],'sbit binding in object/class/label scopes requires a full scope checker')
+    with_scopes = named_with_scopes(module) if 'with' in keys else ()
+    if with_scopes is None:
+        fail(candidates[0],'sbit binding requires bounded named WITH scopes')
     parameters=parameter_regions(tokens)
     record_depth=0;record_indices=set()
     for i,key in enumerate(keys):
@@ -212,6 +229,13 @@ def bind_local_sbits(tokens, path, target, project=None, *, import_gpio_aliases=
         if (register in scalar_ram or ram_symbol is not None) and not 0 <= bit < ram_width:
             fail(i+4, 'sbit bit exceeds the integer RAM storage width')
         result[name]=SBitBinding(name,register,bit,address,start,end,module.public(start),serial,ram_width,ram_symbol)
+    if with_scopes:
+        if any(not binding.imported_gpio_alias for binding in result.values()):
+            fail(candidates[0],'sbit in a module with WITH requires a verified imported F767 GPIO alias')
+        for start,end in with_scopes:
+            use = next((i for i in range(start,end+1) if keys[i] in result),None)
+            if use is not None:
+                fail(use,'Imported F767 GPIO alias must be outside the WITH scope')
     protected=set(result)|register_names|support_names
     if any(binding.ram_symbol is not None for binding in result.values()):
         protected.add('system')
@@ -250,18 +274,25 @@ def bind_imported_sbits(module, target, project, local_bindings):
         return {}
     dependencies = {name for name, _ in module.imports}
     owners = [unit for unit in project.modules if unit.is_unit and unit.name in dependencies]
-    used = set(module.keys)
+    # A directly verified GPIO import can be used solely to define a local
+    # alias. Its source name does not also introduce an executable reference.
+    alias_declarations = {i for binding in local_bindings.values() if binding.imported_gpio_alias
+                          for i in range(binding.declaration_start,binding.declaration_end+1)}
+    uses = {}
+    for i,key in enumerate(module.keys):
+        if i not in alias_declarations:
+            uses.setdefault(key,i)
     resolved = {}
     qualifiers = set()
     for owner in owners:
-        candidate = any(owner.public(i) and owner.keys[i] == 'sbit' and owner.keys[i-2] in used
+        candidate = any(owner.public(i) and owner.keys[i] == 'sbit' and owner.keys[i-2] in uses
                         for i in range(2, owner.boundary))
         if not candidate:
             continue
         for name, binding in bind_local_sbits(owner.tokens, owner.path, target, project).items():
-            if not binding.public or name not in used:
+            if not binding.public or name not in uses:
                 continue
-            at = module.keys.index(name)
+            at = uses[name]
             if sum(unit.name == owner.name for unit in owners) != 1 or name in local_bindings or name in resolved:
                 fail(at, 'Imported sbit must have exactly one visible owner')
             if any(other is not owner and name in public_names(other) for other in owners):
@@ -274,8 +305,11 @@ def bind_imported_sbits(module, target, project, local_bindings):
     if not resolved:
         return resolved
     if any(key in ('with','class','object','label') for key in module.keys):
-        fail(next(i for i, key in enumerate(module.keys) if key in resolved),
-             'Imported sbit in WITH/object/class/label scope requires a full scope checker')
+        with_scopes = named_with_scopes(module) or ()
+        inside = next((i for start,end in with_scopes for i in range(start,end+1)
+                       if module.keys[i] in resolved),None)
+        at = inside if inside is not None else min(uses[name] for name in resolved)
+        fail(at, 'Imported sbit in WITH/object/class/label scope requires a full scope checker')
     for i in declared_names(module):
         if module.keys[i] in resolved:
             fail(i, 'Imported sbit is shadowed by a local declaration')
