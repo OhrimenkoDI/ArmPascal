@@ -248,11 +248,11 @@ def find_interface(folder, requested_index):
     return candidates[0]
 
 
-def neighbors(folder, label, interface):
+def neighbors(folder, label, interface, endpoint=ENDPOINT):
     index = int(interface['InterfaceIndex'])
     return powershell_json(folder,label,
         f"ConvertTo-Json -InputObject @(Get-NetNeighbor -AddressFamily IPv4 -InterfaceIndex {index} | "
-        f"Where-Object IPAddress -eq '{ENDPOINT}' | Select-Object IPAddress,LinkLayerAddress,State) -Compress")
+        f"Where-Object IPAddress -eq '{endpoint}' | Select-Object IPAddress,LinkLayerAddress,State) -Compress")
 
 
 def normalize_mac(mac):
@@ -260,7 +260,9 @@ def normalize_mac(mac):
 
 
 class IPv4Ping:
-    def __init__(self):
+    def __init__(self, endpoint=ENDPOINT, payload=b'ARM Pascal GOZ-Window bench'):
+        self.endpoint=ipaddress.IPv4Address(endpoint)
+        self.payload=payload
         dll = ctypes.WinDLL('iphlpapi.dll',use_last_error=True)
         pointer, u32, u16 = ctypes.c_void_p,ctypes.c_uint32,ctypes.c_uint16
         self.create = dll.IcmpCreateFile
@@ -278,10 +280,10 @@ class IPv4Ping:
         if handle in (None,ctypes.c_void_p(-1).value):
             raise ctypes.WinError(ctypes.get_last_error())
         try:
-            payload = ctypes.create_string_buffer(b'ARM Pascal GOZ-Window bench')
+            payload = ctypes.create_string_buffer(self.payload)
             reply = ctypes.create_string_buffer(512)
             src = int.from_bytes(ipaddress.IPv4Address(local).packed,'little')
-            dst = int.from_bytes(ENDPOINT.packed,'little')
+            dst = int.from_bytes(self.endpoint.packed,'little')
             sent = utc()
             replies = self.send(handle,None,None,None,src,dst,payload,len(payload)-1,None,reply,len(reply),timeout_ms)
             error = ctypes.get_last_error() if not replies else None
@@ -294,45 +296,46 @@ class IPv4Ping:
             self.close(handle)
 
 
-def matching_dynamic_neighbor(rows):
+def matching_dynamic_neighbor(rows, expected_mac=EXPECTED_MAC):
     if len(rows) != 1:
         return False
     state = rows[0]['State']
     dynamic = state in (2,3,4,5) or str(state).casefold() in ('probe','delay','stale','reachable')
-    return dynamic and normalize_mac(rows[0]['LinkLayerAddress'] or '') == normalize_mac(EXPECTED_MAC)
+    return dynamic and normalize_mac(rows[0]['LinkLayerAddress'] or '') == normalize_mac(expected_mac)
 
 
-def observe_network(folder, label, interface, ping, samples, verify_mac=None):
-    before = neighbors(folder,label+'-neighbors-initial',interface)
+def observe_network(folder, label, interface, ping, samples, verify_mac=None, *,
+                    endpoint=ENDPOINT, expected_mac=EXPECTED_MAC):
+    before = neighbors(folder,label+'-neighbors-initial',interface,endpoint)
     local = interface['IPAddress']
-    result = {'neighborsInitial':before,'targetIPv4':str(ENDPOINT),'expectedMac':EXPECTED_MAC,'pings':[]}
+    result = {'neighborsInitial':before,'targetIPv4':str(endpoint),'expectedMac':expected_mac,'pings':[]}
     if before and any(str(row['State']).casefold()=='permanent' or row['State']==6 for row in before):
         result.update(status='failed',error='The endpoint has a permanent ARP entry; cache left untouched')
         return result
     if before:
-        status,_ = invoke(folder,label+'-arp-delete',['arp.exe','-d',str(ENDPOINT),local],check=False)
+        status,_ = invoke(folder,label+'-arp-delete',['arp.exe','-d',str(endpoint),local],check=False)
         result['arpDeleteExit'] = status
-    result['neighborsBeforePing'] = neighbors(folder,label+'-neighbors-after-delete',interface)
+    result['neighborsBeforePing'] = neighbors(folder,label+'-neighbors-after-delete',interface,endpoint)
     result['arpCheckedUtc'] = utc()
     pending = result['neighborsBeforePing']
     result['arpRecreatedObserved'] = False
     result['arpUnresolvedBeforePing'] = (len(pending) == 1 and pending[0]['State'] in (0,1,'Unreachable','Incomplete')
                                          and normalize_mac(pending[0]['LinkLayerAddress'] or '') in ('','00:00:00:00:00:00'))
     if pending and not result['arpUnresolvedBeforePing']:
-        if result.get('arpDeleteExit') != 0 or not matching_dynamic_neighbor(pending) or verify_mac is None:
+        if result.get('arpDeleteExit') != 0 or not matching_dynamic_neighbor(pending,expected_mac) or verify_mac is None:
             result.update(status='failed',error='Could not establish scoped ARP evidence on the selected interface')
             return result
         result['hardwareMac'] = verify_mac(label+'-hardware-mac')
-        if normalize_mac(result['hardwareMac']) != normalize_mac(EXPECTED_MAC):
+        if normalize_mac(result['hardwareMac']) != normalize_mac(expected_mac):
             result.update(status='failed',error='The live MAC register does not match the dynamic ARP entry')
             return result
     for _ in range(samples):
         result['pings'].append(ping(local))
         time.sleep(0.25)
-    result['neighborsAfterPing'] = neighbors(folder,label+'-neighbors-final',interface)
-    fresh_match = matching_dynamic_neighbor(result['neighborsAfterPing'])
+    result['neighborsAfterPing'] = neighbors(folder,label+'-neighbors-final',interface,endpoint)
+    fresh_match = matching_dynamic_neighbor(result['neighborsAfterPing'],expected_mac)
     result['arpRecreatedObserved'] = not pending and fresh_match
-    successes = sum(row.get('replyIPv4')==str(ENDPOINT) and row.get('icmpStatus')==0 for row in result['pings'])
+    successes = sum(row.get('replyIPv4')==str(endpoint) and row.get('icmpStatus')==0 for row in result['pings'])
     result['matchingIcmpReplies'] = successes
     result['status'] = 'passed' if fresh_match and successes==samples else 'failed'
     return result
