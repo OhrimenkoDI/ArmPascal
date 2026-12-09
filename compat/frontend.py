@@ -150,7 +150,7 @@ def findings(tokens, allowed_literals=(), allowed_identifiers=(), allowed_member
     return result
 
 
-def translate(source, path='<source>', *, project_routines=(), project_strings=(), project_string_types=(), project_records=(), project_char_types=(), project_callbacks=None, project_string_storage=None, project_interrupts=None, extra_edits=(), target=None, libraries=(), ethernet_mmio_role=None, legacy_dwt_sfr=False, legacy_scb_cache_sfr=False, gpio_mmio_role=None, legacy_delay_cycle=False, legacy_sqrt_f4=None, approved_with=None, direct_adxl_gpio=False, goz_window_strtofloat=False, goz_window_vector_real=False, dtcm_layout=None):
+def translate(source, path='<source>', *, project_routines=(), project_strings=(), project_string_types=(), project_records=(), project_char_types=(), project_callbacks=None, project_string_storage=None, project_interrupts=None, extra_edits=(), target=None, libraries=(), ethernet_mmio_role=None, legacy_dwt_sfr=False, legacy_scb_cache_sfr=False, gpio_mmio_role=None, legacy_delay_cycle=False, legacy_sqrt_f4=None, approved_with=None, direct_adxl_gpio=False, goz_window_strtofloat=False, goz_window_vector_real=False, dtcm_layout=None, shuttle_fixed_outprog=False):
     tokens = tokenize(source, path)
     sig = [t for t in tokens if t.kind not in ('space', 'comment')]
     from .goz_window_strtofloat import UNIT as GOZ_REAL_UNIT, verify_call as verify_strtofloat
@@ -243,7 +243,7 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     from .sbits import lower_sbits
     gpio_edits, gpio_starts, needs_gpio, needs_ram_bits, needs_serial_bits = lower_sbits(
         sig, path, target, project_string_storage, member_starts, absolute_ram_starts=absolute_ram_starts,
-        direct_adxl_gpio=direct_adxl_gpio)
+        direct_adxl_gpio=direct_adxl_gpio, shuttle_fixed_outprog=shuttle_fixed_outprog)
     string_edits.extend(gpio_edits)
     from .dma_buffers import lower_dma_buffers
     buffer_edits, buffer_starts = lower_dma_buffers(sig, path, libraries)

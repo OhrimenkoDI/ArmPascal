@@ -51,7 +51,8 @@ def imported_byte(owner, name, project):
     return f'{owner.tokens[1].text}.{owner.tokens[index].text}'
 
 
-def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram_starts=(),direct_adxl_gpio=False):
+def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram_starts=(),direct_adxl_gpio=False,
+                shuttle_fixed_outprog=False):
     from .frontend import CompatibilityError
     if target is None:return [],set(),False,False,False
     local_bindings=bind_local_sbits(tokens,path,target,project)
@@ -59,7 +60,9 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
         from .adxl_gpio_f401 import bind_direct
         local_bindings = bind_direct(local_bindings, target)
     keys=[t.text.lower() for t in tokens];module=Module(tokens,path)
-    bindings={**local_bindings, **bind_imported_sbits(module,target,project,local_bindings)}
+    imported = bind_imported_sbits(module, target, project, local_bindings,
+                                  shuttle_fixed_outprog=shuttle_fixed_outprog)
+    bindings = {**local_bindings, **imported}
     removed={i for b in local_bindings.values() for i in range(b.declaration_start,b.declaration_end+1)}
     allowed={tokens[i].start for i in removed};covered=set(removed);edits=[]
     def fail(i,message):raise CompatibilityError(path,tokens[i],'MP022',message)
