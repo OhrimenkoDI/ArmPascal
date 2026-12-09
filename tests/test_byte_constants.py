@@ -58,4 +58,18 @@ class ByteConstantTests(unittest.TestCase):
                 translate(changed)
 
 
+    def test_literal_assignment_with_a_public_constant_bound(self):
+        owner = 'unit Bounds; procedure Dummy; const Count=6; implementation procedure Dummy; begin end; end.'
+        src = "program P; uses Bounds; var Packet:array[0..Count-1] of Byte; begin Packet[0]:='W'; end."
+        self.assertIn('Packet[0]:=System.Byte(87)',convert(src,owner)[0])
+        for changed, provider in (
+            (src.replace('Packet[0]', 'Packet[6]'),owner),
+            (src.replace('Packet[0]', 'Packet[1+1]'),owner),
+            (src.replace("Packet[0]:='W'", "Packet[0]:='W'+1"),owner),
+            (src,owner.replace('const Count=6; implementation','implementation const Count=6;')),
+        ):
+            with self.subTest(changed=changed,provider=provider),self.assertRaisesRegex(CompatibilityError,'MP001'):
+                convert(changed,provider)
+
+
 if __name__=='__main__':unittest.main()

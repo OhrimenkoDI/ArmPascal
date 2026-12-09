@@ -1,4 +1,4 @@
-"""ASCII/code literals in directly declared module Byte-array constants.
+"""Ordinal literals in checked Byte arrays and record fields.
 
 Each initializer must contain exactly the declared number of simple values.
 No implicit encoding, type-alias resolution, local-scope inference or padding.
@@ -52,6 +52,95 @@ def lower_record_byte_literals(module, project):
             continue
         edits.extend(replacement(tokens,i+7,value,stop))
         handled.add(tokens[i+7].start)
+    return edits,handled
+
+
+def lower_array_byte_literals(module, project):
+    """Store literal bytes in an ordinary explicitly ranged module Byte array."""
+    keys, tokens = module.keys, module.tokens
+    candidates = []
+    for i in range(1,len(keys)-5):
+        if (keys[i-1] in ('begin',';','then','else','do') and tokens[i].kind=='id'
+                and keys[i+1]=='[' and keys[i+3:i+5]==[']',':=']
+                and tokens[i+2].kind in ('number','hex')):
+            parsed = ordinal(tokens,i+5)
+            if parsed is not None and keys[parsed[1]:parsed[1]+1] in ([';'],['end'],['else']):
+                candidates.append((i,parsed))
+    if not candidates or {'with','object','class'}.intersection(keys):
+        return [],set()
+
+    from .const_pointers import enum_declarations
+    from .ram_scopes import ScalarScopes
+    from .scoped_aliases import declared_names
+    from .sbit_bindings import public_names
+
+    protected = {'byte','system'}
+    declared = {keys[i] for i in declared_names(module) | enum_declarations(module)}
+    if module.name in protected or declared & protected:
+        return [],set()
+    imports = {}
+    for dependency, position in module.imports:
+        owners = [owner for owner in getattr(project,'modules',()) if owner.is_unit and owner.name==dependency]
+        if len(owners)!=1 or protected.intersection(public_names(owners[0])):
+            return [],set()
+        owner, = owners
+        available = module.boundary if module.is_unit and not module.public(position) else 0
+        imports[dependency] = owner,public_names(owner),min(available,imports.get(dependency,(None,None,available))[2])
+
+    def unsupported(_index,_reason):
+        raise ValueError
+
+    try:
+        scopes = ScalarScopes(module,{},unsupported)
+    except ValueError:
+        return [],set()
+    edits,handled = [],set()
+    constants_by_owner = {}
+    for i,(value,stop) in candidates:
+        bindings = scopes.names.get(keys[i],())
+        if len(bindings)!=1:
+            continue
+        binding, = bindings
+        declaration = binding.declaration
+        if binding.storage!='module' or declaration>=i or keys[declaration+1:declaration+4]!=[':','array','[']:
+            continue
+        first = declaration+4
+        close = next((j for j in range(first,len(keys)) if keys[j] in (']',';')),len(keys))
+        if keys[close:close+4]!=[']','of','byte',';'] or keys[close+4:close+5] in (['absolute'],['volatile'],['sfr'],['far'],['external']):
+            continue
+        separators = [j for j in range(first,close) if keys[j]=='..']
+        if len(separators)!=1:
+            continue
+        imported = {}
+        for name in {keys[j] for j in range(first,close) if tokens[j].kind=='id'}-declared:
+            owners = [owner for owner,names,available in imports.values() if available<=declaration and name in names]
+            if len(owners)!=1:
+                continue
+            owner, = owners
+            if owner.name not in constants_by_owner:
+                constants_by_owner[owner.name] = CapacityConstants(owner.tokens)
+            constants = constants_by_owner[owner.name]
+            entries = constants.definitions.get(name,())
+            if len(entries)!=1 or name in constants.shadowed:
+                continue
+            position = entries[0][0]
+            if (not owner.public(position) or owner.keys[position+1]!='=' or owner.keys[position+3]!=';'
+                    or owner.tokens[position+2].kind not in ('number','hex')):
+                continue
+            try:
+                imported[name] = constants.expression(position+2,position+3)
+            except ValueError:
+                continue
+        constants = CapacityConstants(tokens,imported=imported)
+        separator,=separators
+        try:
+            lo,hi = constants.expression(first,separator),constants.expression(separator+1,close)
+            offset = constants.expression(i+2,i+3)
+        except ValueError:
+            continue
+        if lo<=offset<=hi:
+            edits.extend(replacement(tokens,i+5,value,stop))
+            handled.add(tokens[i+5].start)
     return edits,handled
 
 
@@ -122,4 +211,5 @@ def lower_byte_constants(tokens,path,project=None,*,char_constants=None):
         if len(values)!=count:fail(i,'Byte initializer count must exactly match its declared range')
         edits.extend(local_edits);handled.update(local_handled)
     record_edits, record_literals = lower_record_byte_literals(module,project)
-    return edits+record_edits,handled | record_literals
+    array_edits, array_literals = lower_array_byte_literals(module,project)
+    return edits+record_edits+array_edits,handled | record_literals | array_literals

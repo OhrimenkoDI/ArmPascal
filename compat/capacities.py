@@ -7,8 +7,9 @@ Names that also declare another kind of symbol fail closed across all scopes.
 
 
 class CapacityConstants:
-    def __init__(self, tokens):
+    def __init__(self, tokens, *, imported=()):
         self.tokens = tokens
+        self.imported = dict(imported)
         self.keys = [t.text.lower() for t in tokens]
         self.definitions = {}
         self.constant_names = set()
@@ -42,7 +43,10 @@ class CapacityConstants:
 
     def name_value(self, name, chain, use_position):
         if name in self.shadowed: raise ValueError('capacity name is shadowed or ambiguous')
-        if name not in self.definitions: raise ValueError('capacity constant is not declared locally')
+        if name not in self.definitions:
+            if name in self.imported:
+                return self.imported[name]
+            raise ValueError('capacity constant is not declared locally')
         if name in chain: raise ValueError('cyclic capacity constants')
         if len(chain) >= 32: raise ValueError('capacity constant chain exceeds 32 names')
         if any(index >= use_position for index,expression in self.definitions[name]):
@@ -77,7 +81,7 @@ class CapacityConstants:
                 return value
             if token.kind == 'number': return bounded(int(key))
             if token.kind == 'hex': return bounded(int(key[1:] if key.startswith('$') else key[2:],16))
-            if token.kind == 'id': return self.name_value(key, chain, position-1)
+            if token.kind == 'id': return bounded(self.name_value(key, chain, position-1))
             raise ValueError('capacity expressions support only integer constants, +, - and parentheses')
         def addition(depth):
             nonlocal position
