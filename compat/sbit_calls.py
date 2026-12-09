@@ -1,9 +1,13 @@
-"""Direct Boolean sbit arguments in the legacy CRC procedure signature."""
+"""Direct sbit arguments for checked value parameter signatures."""
 
 
-def crc_procedure_header(module, index):
+CRC_SIGNATURE = ('(', 'var', None, ',', None, ':', 'string', ';', None, ':', 'byte',
+                 ';', None, ':', 'boolean', ')', ';')
+INTEGER_SIGNATURE = ('(', None, ':', 'byte', ';', None, ':', 'integer', ')', ';')
+
+
+def procedure_header(module, index, signature):
     keys, tokens = module.keys, module.tokens
-    signature = ('(', 'var', None, ',', None, ':', 'string', ';', None, ':', 'byte', ';', None, ':', 'boolean', ')', ';')
     if keys[index-1] != 'procedure' or index+len(signature) >= len(keys):
         return False
     return all(tokens[j].kind=='id' if key is None else keys[j]==key
@@ -64,12 +68,42 @@ def boolean_arguments(module, project, bindings):
         if end==start+3 and keys[start] in bindings and keys[start+1]=='=' and keys[start+2] in ('0','1'):
             if safe_count(module,*spans[2]):
                 calls.append((i,key,start,end))
+    return public_argument_calls(module,project,calls,{'byte','boolean','string'},CRC_SIGNATURE)
+
+
+def integer_arguments(module, project, bindings):
+    if not bindings or project is None:
+        return []
+    keys, tokens = module.keys, module.tokens
+    calls = []
+    for i, key in enumerate(keys[1:-1],1):
+        if tokens[i].kind!='id' or keys[i+1]!='(' or keys[i-1] not in ('begin',';','then','else','do',':'):
+            continue
+        spans = argument_spans(keys,i+1)
+        if len(spans)!=2 or any(end!=start+1 for start,end in spans):
+            continue
+        (number,_), (start,end) = spans
+        token = tokens[number]
+        if token.kind not in ('number','hex'):
+            continue
+        try:
+            byte = int(keys[number].removeprefix('$'),16 if token.kind=='hex' else 10)
+        except ValueError:
+            continue
+        binding = bindings.get(keys[start])
+        if 0<=byte<=255 and binding is not None and binding.ram_width==32:
+            calls.append((i,key,start,end))
+    return public_argument_calls(module,project,calls,{'byte','integer'},INTEGER_SIGNATURE)
+
+
+def public_argument_calls(module, project, calls, builtins, signature):
     if not calls:
         return []
 
     from .const_pointers import enum_declarations
     from .sbit_bindings import public_names
     from .scoped_aliases import declared_names
+    keys = module.keys
     local_names = {keys[i] for i in declared_names(module) | enum_declarations(module)}
     units = {}
     for owner in project.modules:
@@ -85,7 +119,6 @@ def boolean_arguments(module, project, bindings):
 
     result = []
     exports = [(owner,start,public_names(owner)) for owner,start in owners.values()]
-    builtins = {'byte','boolean','string'}
     for i,name,start,end in calls:
         if name in local_names:
             continue
@@ -94,7 +127,7 @@ def boolean_arguments(module, project, bindings):
             continue
         owner = visible[0]
         headers = {n for n in owner.declarations if owner.public(n) and owner.keys[n]==name}
-        if len(headers)!=1 or not crc_procedure_header(owner,next(iter(headers))):
+        if len(headers)!=1 or not procedure_header(owner,next(iter(headers)),signature):
             continue
         if builtins & {owner.keys[n] for n in owner.declarations if owner.public(n)}:
             continue

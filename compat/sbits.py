@@ -579,11 +579,18 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
         return Expr(f'${value}', 'literal', False, value)
 
     checked_scope = target=='STM32F767ZI' and approved_with is not None
-    from .sbit_calls import boolean_arguments
+    from .sbit_calls import boolean_arguments, integer_arguments
     for first,last in boolean_arguments(module,project,bindings):
         value=parse(first,last)
         edits.append((tokens[first].start,tokens[last-1].end,value.code))
         covered.update(range(first,last))
+    if target=='STM32F767ZI':
+        for first,last in integer_arguments(module,project,bindings):
+            if scoped_reference(range(first,last)):
+                continue
+            value=parse(first,last)
+            edits.append((tokens[first].start,tokens[last-1].end,f'System.SmallInt({value.code})'))
+            covered.update(range(first,last))
     for i,key in enumerate(keys):
         if i in removed:continue
         if key==':=':

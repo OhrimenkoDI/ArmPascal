@@ -17,6 +17,17 @@ class SBitBooleanArgumentTests(unittest.TestCase):
         project = StringProject([source,OWNER,peer],paths)
         return translate(source,paths[0],target='STM32F767ZI',project_string_storage=project,project_routines=['calc'])[0]
 
+    def test_integer_value_formals_accept_only_a_byte_literal_and_a_bare_ram_bit(self):
+        signature = 'procedure Add(Channel:Byte; Sample:Integer);'
+        unit = 'unit CRCProbe; '+signature+'implementation '+signature+'begin end; end.'
+        args = {'peer':unit}
+        self.assertIn('Add(23,System.SmallInt(APCReadRAMBit($2000F000, 32, 7)))',
+                      self.convert(call='Add(23,Flag);',**args))
+        for call, owner in (('Add(256,Flag);',unit), ('Add(N,Flag);',unit),
+                            ('Add(23,not Flag);',unit), ('Add(23,Flag);',unit.replace('Sample:', 'var Sample:'))):
+            with self.subTest(call=call,owner=owner), self.assertRaisesRegex(CompatibilityError,'MP022'):
+                self.convert(call=call,peer=owner)
+
     def test_exact_imported_procedure_comparisons(self):
         self.assertIn('Calc(A,B,N-8,(APCReadRAMBit($2000F000, 32, 7) = $1))',self.convert())
         self.assertIn('Calc(A,B,MikroStringLength(A),(APCReadRAMBit($2000F000, 32, 7) = $0))',
