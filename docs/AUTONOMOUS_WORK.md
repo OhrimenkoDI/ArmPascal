@@ -71,8 +71,10 @@ HAL Ethernet и драйвер прошли компиляцию в Debug и Rel
 совпали с архивным ARM-кодом. Полный `uUART5DMA` прошёл
 компиляцию. Машинная проба подтвердила четыре состояния флагов UART5,
 обновление индекса приёма и очистку флага DMA1 Stream 7.
-Следующая точка — `Model/uMasterModel.mpas:208:48`,
-присваивание `Single` в `LongInt`.
+`uMasterModel` прошёл преобразование поля `LiftServiceTarget`.
+Результат и FPSCR совпали в 512 сценариях на профиль.
+Следующая точка — `Model/uBlockModel.mpas:22:12`, позиционная
+инициализация массива записей `cXY`.
 [Проверка прерываний UART5](../reports/F767_AERO15T_UART5_SFR_2026-12-09.md).
 [Цикл CAN Aero15t](../reports/F767_AERO15T_CAN_CYCLE_2026-12-09.md).
 [Проверка таймеров Aero15t](../reports/F767_AERO15T_TIM3_CHANNELS_2026-12-09.md).

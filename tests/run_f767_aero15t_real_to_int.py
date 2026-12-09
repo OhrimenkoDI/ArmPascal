@@ -9,7 +9,7 @@ from unicorn.arm_const import (UC_ARM_REG_C1_C0_2, UC_ARM_REG_FPEXC, UC_ARM_REG_
 import apc
 from audit_aero15t_dtcm_startup import LISTING, LISTING_SHA
 from compat import armbuild
-from compat.aero15t_real_to_int import UNIT, adjustment
+from compat.aero15t_real_to_int import REAL_UNIT, UNIT, adjustment, rounded_value
 from compat.rtl import ensure_compact_rtl
 from compat.targets import get_target
 from run_f767_goz_uart import EXIT, build_machine, load, read_symbols, store
@@ -24,6 +24,7 @@ BRANCHES = {
     'Subtract': (0x08004AA4, 0x08004AC8, (0x08004BC4,0x08004BC8,0x08004BCC), 0x2000F3F8, 0x2000F430),
     'Add': (0x08004B4C, 0x08004B70, (0x08004BE8,0x08004BEC,0x08004BF0), 0x2000F3FC, 0x2000F434),
 }
+MODEL_COPY = (0x080059B4,0x080059C6,(0x08005A1C,0x08005A20),0x2000F050,0x2000F08C)
 DELTAS = tuple(binary32(value) for value in (0.0,-0.0,0.011,-0.011,0.024,-0.024,0.57,-0.57,60000000.0)) + (
     1, 0x80000001, 0x7F7FFFFF, 0x7F800000, 0xFF800000, 0x7FC12345, 0x7F800001,
 )
@@ -35,11 +36,13 @@ def program():
         ('Subtract', adjustment('Delta', '0.024', 'Previous', 'True')),
         ('Add', adjustment('Delta', '360.0/4096.0*24.0/95.0', 'Previous', 'False')),
     )
-    text = [f'program {NAME};', '{$mode objfpc}{$H-}', f'uses {UNIT};',
-            'var Previous, Converted: LongInt;']
+    text = [f'program {NAME};', '{$mode objfpc}{$H-}', f'uses {UNIT}, {REAL_UNIT};',
+            'var Previous, Converted: LongInt; ModelReal: Single;']
     for label,expression in expressions:
         text.extend((f'procedure Probe{label}(Delta: Single);', f'begin Converted := {expression}; end;'))
-    text.extend(('begin ProbeSubtract(0.0); ProbeAdd(0.0); while true do; end.', ''))
+    text.extend(('procedure ProbeModelCopy;',
+                 f'begin Converted := {rounded_value("ModelReal")}; end;',
+                 'begin ProbeSubtract(0.0); ProbeAdd(0.0); ProbeModelCopy; while true do; end.', ''))
     return '\n'.join(text)
 
 
@@ -66,6 +69,11 @@ def main():
     source = write(WORK/(NAME+'.pp'),program())
     segments = {name:row[:3] for name,row in BRANCHES.items()}
     oracle = prepared(native(segments, listing=LISTING, checksum=LISTING_SHA))
+    model = prepared(native({'model':MODEL_COPY[:3]}, listing=LISTING, checksum=LISTING_SHA))
+    model_cases = list(itertools.product(DELTAS,SETTINGS))
+    start, stop, _, src, dst = MODEL_COPY
+    model_reference = {(value,mode):run(model,(start,stop,src,dst),UC_ARM_REG_R0,value,0,mode)
+                       for value,mode in model_cases}
     assert [load(oracle,row[2][0]) for row in BRANCHES.values()] == [0x3CC49BA6,0x3CB5E50D]
     samples = list(itertools.product(BRANCHES,BASES,DELTAS,SETTINGS))
     reference = {}
@@ -95,8 +103,13 @@ def main():
             branch,base,delta,mode = key
             actual = run(cpu,blocks[branch],UC_ARM_REG_R0,base,delta,mode)
             assert actual == reference[key], (profile,key,actual,reference[key])
-        report[profile] = {'observations':len(samples), 'sha256':result['sha256']}
-        print(profile,len(samples),'observations of result and FPSCR match',flush=True)
+        model_source, = (value for name,value in symbols.items() if name.endswith('_$$_MODELREAL'))
+        model_entry, = (value for name,value in symbols.items() if name.endswith('_$$_PROBEMODELCOPY'))
+        for value,mode in model_cases:
+            actual = run(cpu,(model_entry,EXIT,model_source,dest),UC_ARM_REG_R0,value,0,mode)
+            assert actual == model_reference[value,mode], (profile,hex(value),hex(mode),actual)
+        report[profile] = {'observations':len(samples), 'modelCopyCases':len(model_cases), 'sha256':result['sha256']}
+        print(profile,len(samples),'adjustments and',len(model_cases),'model copies match result and FPSCR',flush=True)
     (WORK/'machine.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
 
 
