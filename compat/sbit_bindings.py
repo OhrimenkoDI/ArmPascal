@@ -22,6 +22,7 @@ class SBitBinding:
     ram_symbol: str | None = None
     imported_gpio_alias: bool = False
     gpio_alias: int | None = None
+    gpio_byte_comparison: tuple[str, int] | None = None
 
     def ram_address(self):
         if self.ram_symbol is not None:
@@ -324,6 +325,7 @@ def bind_imported_sbits(module, target, project, local_bindings, *, shuttle_fixe
         approved = frozenset()
         if shuttle_fixed_sbits and target == 'STM32F767ZI':
             from .goz_shuttle_cycle_toggle import verified_cycle_toggle
+            from .goz_shuttle_directions import verified_direction_sources
             from .goz_shuttle_dtcm import verified_outprog_stores
             from .goz_shuttle_force_flags import verified_force_flag_accesses
             from .goz_shuttle_jog_flag import verified_jog_stores
@@ -333,6 +335,10 @@ def bind_imported_sbits(module, target, project, local_bindings, *, shuttle_fixe
             approved |= verified_cycle_toggle(module, resolved, defining_units)
             approved |= verified_force_flag_accesses(module, resolved, defining_units, owners)
             approved |= verified_jog_stores(module, resolved, defining_units)
+            directions = verified_direction_sources(module, resolved, defining_units, owners, project)
+            approved |= directions.keys()
+            for name, comparison in directions.items():
+                resolved[name] = replace(resolved[name], gpio_byte_comparison=comparison)
         outside = [uses[name] for name, binding in resolved.items() if name not in approved and
                    (target != 'STM32F767ZI' or binding.ram_width != 32 or binding.ram_symbol is None)]
         if outside:

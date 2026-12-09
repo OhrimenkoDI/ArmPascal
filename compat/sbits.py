@@ -337,6 +337,9 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
         if (last-first!=5 or keys[first+1]!='.' or keys[first+3]!='='
                 or tokens[first].kind!='id' or tokens[first+2].kind!='id'):
             return None
+        if connection.gpio_byte_comparison is not None:
+            operand, expected = connection.gpio_byte_comparison
+            return Expr(f'System.Ord({operand}.{tokens[first+2].text} = {expected})','bit',True)
         constant = keys[first+4]
         if constant not in ('0','1'):
             from .capacities import CapacityConstants
