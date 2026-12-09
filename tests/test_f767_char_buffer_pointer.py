@@ -26,6 +26,21 @@ class CharBufferPointerStoreTests(unittest.TestCase):
                 self.convert(body,parameter)
 
 
+    def test_record_field_byte_pointer_and_rejections(self):
+        def convert(field='Addr:^Byte', expression='Value.Addr^', extra=''):
+            source = (f'program Probe; {extra} type TSample=record {field}; end; '
+                      f'var Buffer:array[12] of Char; procedure CopyOne(var Value:TSample); '
+                      f'begin Buffer[1]:={expression}; end; begin end.')
+            return translate(source,target='STM32F767ZI')[0]
+
+        code = convert()
+        self.assertIn('Addr:System.PByte',code)
+        self.assertIn('Buffer[1]:=Value.Addr^',code)
+        for kwargs in ({'field':'Addr:^Word'}, {'field':'Addr:Byte'}, {'expression':'Value.Addr^+1'},
+                       {'field':'Addr:^Byte','extra':'type Byte = Word;'}):
+            with self.subTest(kwargs=kwargs), self.assertRaisesRegex(CompatibilityError,'MP016'):
+                convert(**kwargs)
+
     def test_direct_load_into_byte_pointer(self):
         code = self.convert('Payload^:=Buffer[Offset];')
         self.assertIn('Payload^:=Buffer[Offset]',code)

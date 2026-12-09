@@ -163,8 +163,24 @@ def direct_char_buffer_loads(tokens, variables, module):
     return {i for i in candidates if direct_byte_pointer(module,scopes,i-3)}
 
 
-def direct_char_buffer_stores(tokens, variables, module):
-    """Store a literal ordinal, string element or direct Byte pointer dereference."""
+def direct_record_byte_pointer_scope(module, project):
+    from .const_pointers import enum_declarations
+    from .scoped_aliases import declared_names
+    from .sbit_bindings import public_names
+
+    protected = {'byte','system'}
+    if (module.name in protected or any(key in ('with','class','object','label') for key in module.keys)
+            or any(module.keys[i] in protected for i in declared_names(module) | enum_declarations(module))):
+        return False
+    for dependency, _ in module.imports:
+        owners = [unit for unit in getattr(project,'modules',()) if unit.is_unit and unit.name==dependency]
+        if len(owners)!=1 or public_names(owners[0]) & protected:
+            return False
+    return True
+
+
+def direct_char_buffer_stores(tokens, variables, module, project=None):
+    """Store an ordinal, string element or verified Byte pointer dereference."""
     from .ascii import index_operand_types, ordinal, replacement
     from .ram_scopes import ScalarScopes
 
@@ -172,6 +188,7 @@ def direct_char_buffer_stores(tokens, variables, module):
     edits, literals, allowed = [], set(), set()
     index_types = None
     pointer_scopes = None
+    record_pointer_scope = None
     end_statement = (';','end','else')
     verified_offsets = set('012345678')
 
@@ -214,6 +231,16 @@ def direct_char_buffer_stores(tokens, variables, module):
                 try: pointer_scopes = ScalarScopes(module,{},unsupported)
                 except ValueError: pointer_scopes = False
             if not pointer_scopes or not direct_byte_pointer(module,pointer_scopes,start):
+                continue
+        elif (not wrapped and start+4<len(keys) and tokens[start].kind=='id'
+              and keys[start+1]=='.' and tokens[start+2].kind=='id'
+              and keys[start+3]=='^' and keys[start+4] in end_statement):
+            from .record_members import ordinary_record_field
+
+            if record_pointer_scope is None:
+                record_pointer_scope = direct_record_byte_pointer_scope(module,project)
+            if (not record_pointer_scope
+                    or ordinary_record_field(module,start,keys[start+2],'byte')!=('other',('^','byte'))):
                 continue
         else:
             source = variables.get(keys[start])

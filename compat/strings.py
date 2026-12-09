@@ -353,7 +353,7 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
     from .chararrays import casted_element_stores,direct_char_buffer_stores,direct_char_buffer_loads
     cast_edits,cast_elements=casted_element_stores(tokens,variables)
     edits.extend(cast_edits);char_elements.update(cast_elements)
-    store_edits,store_literals,store_elements=direct_char_buffer_stores(tokens,variables,local_module)
+    store_edits,store_literals,store_elements=direct_char_buffer_stores(tokens,variables,local_module,project_storage)
     edits.extend(store_edits);handled_literals.update(store_literals);char_elements.update(store_elements)
     char_elements.update(direct_char_buffer_loads(tokens,variables,local_module))
     from .char_calls import byte_call_elements
