@@ -487,6 +487,7 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
         value=int(name=='true')
         return Expr(f'${value}', 'literal', False, value)
 
+    checked_scope = target=='STM32F767ZI' and approved_with is not None
     from .sbit_calls import boolean_arguments
     for first,last in boolean_arguments(module,project,bindings):
         value=parse(first,last)
@@ -506,11 +507,17 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
             else:lhs=validate_lhs(i)
             if last<len(keys) and keys[last] in ('to','downto'):fail(i,'sbit cannot be used in a FOR control assignment')
             connection=bindings.get(keys[name]) if write and ram_lhs is None else None
+            checked = (checked_scope and connection is not None and connection.ram_width==32
+                       and not scoped_reference(range(name,last))
+                       and all(bindings[keys[j]].ram_width==32 for j in range(first,last)
+                               if keys[j] in bindings))
             literal=boolean_bit_literal(first,last) if write else None
             value=(literal or gpio_comparison(first,last,connection)
                    or fixed_ram_word_comparison(first,last,connection)
                    or fixed_record_word_comparison(first,last,connection)
-                   or parse(first,last))
+                   or parse(first,last,checked_predicate=checked))
+            if checked and value.kind=='bool' and value.canonical and value.bits:
+                value=Expr(f'System.Ord({value.code})','bit',True)
             if value.kind in ('bool','i16','i32','shift16','shift32'):
                 fail(first,'Boolean/signed sbit assignments require a verified storage form')
             if value.kind in ('acc16','acc32'):
@@ -528,8 +535,7 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
             first=i+1;last=end_expression(first)
             if not has_bits(first,last):continue
             conditional = key=='if' and keys[last:last+1]==['then']
-            checked = (conditional and target=='STM32F767ZI' and approved_with is not None
-                       and not scoped_reference(range(first,last)))
+            checked = conditional and checked_scope and not scoped_reference(range(first,last))
             negated = last == first+2 and keys[first] == 'not'
             bare = last == first+1 or negated
             binding = (bindings.get(keys[last-1])
