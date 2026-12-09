@@ -217,8 +217,8 @@ def public_record_field(owner, name, members, scalar_kind, project, *, fixed_dtc
     return code if field==('named',scalar_kind) else None
 
 
-def public_word_array_field(owner, name, field, project):
-    """Prove an indexed Word field in public ordinary array storage."""
+def public_scalar_array_field(owner, name, field, kind, project):
+    """Prove a named scalar field in public ordinary array storage."""
     from .const_pointers import enum_declarations
     from .ram_scopes import ScalarScopes
     from .sbit_bindings import public_names
@@ -265,9 +265,9 @@ def public_word_array_field(owner, name, field, project):
     if (not record['moduleScope'] or not owner.public(type_index) or record['packed']
             or record['end'] >= declaration or record['fields'] is None
             or {binding.declaration for binding in scopes.names.get(type_name, ())} != {type_index}
-            or record['fields'].get(field.casefold()) != ('named', 'word')):
+            or record['fields'].get(field.casefold()) != ('named', kind)):
         return None
-    reserved = {'word', 'system'}
+    reserved = {kind, 'system'}
     protected = reserved | {name, type_name}
     if reserved.intersection(scopes.names) or any(keys[i] in protected for i in enum_declarations(owner)):
         return None

@@ -113,7 +113,7 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
     allowed={tokens[i].start for i in removed};covered=set(removed);edits=[]
     def fail(i,message):raise CompatibilityError(path,tokens[i],'MP022',message)
     candidates = []
-    from .record_members import public_word_array_field
+    from .record_members import public_scalar_array_field
     array_fields = {}
     named_fields = set()
     named_shapes = []
@@ -121,7 +121,7 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
     def array_layout(owner, root_name, field_name):
         key = owner.path, root_name, field_name
         if key not in array_fields:
-            array_fields[key] = public_word_array_field(owner, root_name, field_name, project)
+            array_fields[key] = public_scalar_array_field(owner, root_name, field_name, 'word', project)
         return array_fields[key]
 
     assembly_end = 0
@@ -752,6 +752,13 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
         return Expr(f'${value}', 'literal', False, value)
 
     checked_scope = target=='STM32F767ZI' and approved_with is not None
+    if checked_scope:
+        from .goz_g2t_finite_threshold import verified_thresholds
+        finite_thresholds, speed_cast = verified_thresholds(module,imports,predicate_record_field,project)
+        if speed_cast is not None:
+            edits.append(speed_cast)
+    else:
+        finite_thresholds = {}
     stop_bounds = None
     if goz_shuttle_track_stop:
         from .goz_shuttle_track_stop import GENERATED_NAMES, PREDICATE, stop_edits
@@ -810,6 +817,10 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
             # Imported bindings already prove that every use is outside resolved WITH blocks.
             if ram_destination and last==first+4 and (direct_ram or keys[name] in imported):
                 literal=literal or boolean_cast_literal(first,last)
+            threshold=finite_thresholds.get(first) if checked else None
+            if threshold is not None and threshold[0]==keys[name]:
+                _, operation, bound=threshold
+                literal=Expr(f'System.Ord({tokens[first].text} {operation} System.Single({bound}))','bit',True)
             value=(literal or gpio_comparison(first,last,connection)
                    or fixed_ram_word_comparison(first,last,connection)
                    or fixed_record_word_comparison(first,last,connection)

@@ -5,6 +5,9 @@ interface
 { Legacy memcpy is a procedure with a 16-bit count and forward byte copying. }
 procedure MikroMemcpy(Destination, Source: Pointer; Count: Word);
 
+{ Truncation for a proven nonnegative binary32 value in the Word range. }
+function MikroTruncPositiveSingleToWord(Value: Single): Word;
+
 { VAR overloads require integer storage of the exact width. }
 function MikroByteSlot(var Value: Byte; Index: Byte): PByte; overload; inline;
 function MikroByteSlot(var Value: ShortInt; Index: Byte): PByte; overload; inline;
@@ -42,6 +45,16 @@ function MikroHighest32(Value: Single): Byte; overload; inline;
 function MikroHighest32(Value: Double): Byte; overload; inline;
 
 implementation
+
+function MikroTruncPositiveSingleToWord(Value: Single): Word;
+var Bits, Exponent, Significand: LongWord;
+begin
+  Move(Value, Bits, SizeOf(Bits));
+  Exponent := (Bits shr 23) and $FF;
+  if Exponent < 127 then Exit(0);
+  Significand := (Bits and $7FFFFF) or $800000;
+  Result := Word(Significand shr (150 - Exponent));
+end;
 
 function CheckedByteSlot(Address: Pointer; Index, Width: Byte): PByte; inline;
 begin
