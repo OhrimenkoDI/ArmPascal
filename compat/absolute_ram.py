@@ -24,6 +24,9 @@ def record_window(layout=None):
     from .aero15t_dtcm import PROFILE as AERO_PROFILE, RECORD_START, RECORD_END
     if layout==AERO_PROFILE:
         return RECORD_START, RECORD_END
+    from .goz_g2t_dtcm import PROFILE as G2T_PROFILE, RECORD_END as G2T_END
+    if layout==G2T_PROFILE:
+        return WINDOW_START, G2T_END
     from .goz_shuttle_dtcm import PROFILE, WINDOW_END as SHUTTLE_END
     if layout != PROFILE:
         raise ValueError(f'DTCM001: Unknown fixed DTCM layout {layout}')

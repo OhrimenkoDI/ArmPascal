@@ -168,8 +168,11 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
     from compat.goz_window_strtofloat import source_for_target as strtofloat_source_for_target
     strtofloat_source = strtofloat_source_for_target(applied_fixes,selected.name,fpu)
     from compat.goz_shuttle_dtcm import PROFILE as SHUTTLE_DTCM_PROFILE, verify_project as verify_shuttle_dtcm
+    from compat.goz_g2t_dtcm import PROFILE as G2T_DTCM_PROFILE, verify_project as verify_g2t_dtcm
     if dtcm_layout==AERO_DTCM_PROFILE:
         dtcm_owner = verify_aero_dtcm(selected.name,string_storage.modules)
+    elif dtcm_layout==G2T_DTCM_PROFILE:
+        dtcm_owner = verify_g2t_dtcm(selected.name,string_storage.modules)
     else:
         dtcm_owner = verify_shuttle_dtcm(dtcm_layout,selected.name,string_storage.modules)
     from compat.goz_window_vector_real import source_for_target as vector_real_source_for_target
@@ -349,7 +352,8 @@ def main(argv=None):
                              help='compact: core RTL without resources; full: installed embedded RTL')
     from compat.aero15t_dtcm import PROFILE as AERO_DTCM_PROFILE
     from compat.goz_shuttle_dtcm import PROFILE as SHUTTLE_DTCM_PROFILE
-    dtcm_layouts = (SHUTTLE_DTCM_PROFILE,AERO_DTCM_PROFILE)
+    from compat.goz_g2t_dtcm import PROFILE as G2T_DTCM_PROFILE
+    dtcm_layouts = (SHUTTLE_DTCM_PROFILE,AERO_DTCM_PROFILE,G2T_DTCM_PROFILE)
     compile_cmd.add_argument('--dtcm-layout', choices=dtcm_layouts,
                              help='Select a verified project DTCM layout')
     from compat.fixes import FIX_NAMES

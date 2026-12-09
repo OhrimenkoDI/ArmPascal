@@ -85,7 +85,7 @@ def compile_probes():
             raise AssertionError((case, 'wrongly accepted'))
 
 
-def snapshot_cutoff(fixes=()):
+def snapshot_cutoff(fixes=(), *, dtcm_layout=None):
     project = SNAPSHOTS/'GOZ-G2T/G2T.mppar'
     bindings = json.loads((ROOT/'reports/include-dependencies.json').read_bytes())['bindings']
     includes = [ROOT / value for value in bindings['GOZ-G2T/G2T.mppar']]
@@ -99,7 +99,7 @@ def snapshot_cutoff(fixes=()):
     with patch('compat.rtl.ensure_compact_rtl', side_effect=FrontendComplete):
         try:
             apc.build(project, [], WORK/'frontend', 'release', include_dirs=includes,
-                      fixes=('ether-address-copies', *fixes))
+                      fixes=('ether-address-copies', *fixes), dtcm_layout=dtcm_layout)
         except CompatibilityError as error:
             assert not (error.line == 51 and error.path.endswith('uDriveFunSEW.mpas')), error
             diagnostic = str(error).replace(str(project.parent), '$SNAPSHOT')
