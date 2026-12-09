@@ -1,0 +1,139 @@
+{
+  "machine": {
+    "target": "STM32F767ZI",
+    "hardwareAccessed": false,
+    "nativeBinSha256": "d8427e9b388131157f7c28dc6400e4d068ddfdc377abd5a6bab436d744f23b75",
+    "nativeListingSha256": "764f74f82c44be344a2e81cb63d0b06c574e3fda43c309cccc1d1225ea383fdd",
+    "generatedHalSha256": "0c2d89fefb2e004314b58710be4f62da9665a128d1878d97a10e733bd1beeb74",
+    "cases": 52,
+    "wordMaskDifferences": [
+      {
+        "routine": "TIM_Cmd",
+        "seed": 4063494399,
+        "written": 254,
+        "writeWith32BitMask": 4063494398
+      },
+      {
+        "routine": "TIM_Cmd",
+        "seed": 2271560481,
+        "written": 17184,
+        "writeWith32BitMask": 2271560480
+      },
+      {
+        "routine": "TIM_Cmd",
+        "seed": 4294967295,
+        "written": 65534,
+        "writeWith32BitMask": 4294967294
+      },
+      {
+        "routine": "SPI_Cmd",
+        "seed": 4063494399,
+        "written": 191,
+        "writeWith32BitMask": 4063494335
+      },
+      {
+        "routine": "SPI_Cmd",
+        "seed": 2271560481,
+        "written": 17185,
+        "writeWith32BitMask": 2271560481
+      },
+      {
+        "routine": "SPI_Cmd",
+        "seed": 4294967295,
+        "written": 65471,
+        "writeWith32BitMask": 4294967231
+      },
+      {
+        "routine": "USART_DMACmd",
+        "seed": 4063494399,
+        "written": 191,
+        "writeWith32BitMask": 4063494335
+      },
+      {
+        "routine": "USART_DMACmd",
+        "seed": 2271560481,
+        "written": 17185,
+        "writeWith32BitMask": 2271560481
+      },
+      {
+        "routine": "USART_DMACmd",
+        "seed": 4294967295,
+        "written": 65471,
+        "writeWith32BitMask": 4294967231
+      },
+      {
+        "routine": "TIM_ClearITPendingBit",
+        "seed": 0,
+        "written": 65532,
+        "writeWith32BitMask": 4294967292
+      },
+      {
+        "routine": "TIM_ClearITPendingBit",
+        "seed": 4063494399,
+        "written": 65532,
+        "writeWith32BitMask": 4294967292
+      },
+      {
+        "routine": "TIM_ClearITPendingBit",
+        "seed": 2271560481,
+        "written": 65532,
+        "writeWith32BitMask": 4294967292
+      },
+      {
+        "routine": "TIM_ClearITPendingBit",
+        "seed": 4294967295,
+        "written": 65532,
+        "writeWith32BitMask": 4294967292
+      }
+    ],
+    "profiles": {
+      "debug": {
+        "cases": 52,
+        "binSha256": "5d03ca13ac0d9fc7a3242af56a7784cb94919a5e651a3cd55d752c500bcdcdf6",
+        "disasmSha256": "3d4be1d7902fd9acef884497a0b5620d6be1dadb1324c2f68d0a8768405682e4"
+      },
+      "release": {
+        "cases": 52,
+        "binSha256": "06fedcfefccd9d449fc159f465aa987b85ebeef4f0916184ef9685e8a65c8ed8",
+        "disasmSha256": "9053c46b7023449a189df69c931259c26e309e8e4476c8a2a6ab4e7f476e2fb6"
+      }
+    }
+  },
+  "fullRelease": {
+    "status": "stopped in FPC",
+    "diagnostics": [
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3892,30) Error: Incompatible types: got \"Double\" expected \"LongWord\"",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3893,30) Error: Incompatible types: got \"Double\" expected \"LongWord\"",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3895,28) Error: Operator is not overloaded: \"Double\" shl \"ShortInt\"",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3898,70) Error: Operator is not overloaded: \"Double\" and \"ShortInt\"",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(3899,70) Error: Operator is not overloaded: \"Double\" and \"ShortInt\"",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(4034,14) Error: Identifier not found \"DAC_CR\"",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(4044,3) Error: Identifier not found \"DAC_CR\"",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(4052,12) Error: Identifier not found \"DAC_CR\"",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(4052,22) Error: Identifier not found \"DAC_CR\"",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(4053,12) Error: Identifier not found \"DAC_CR\"",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(4053,22) Error: Identifier not found \"DAC_CR\"",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(4060,12) Error: Identifier not found \"DAC_CR\"",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(4060,22) Error: Identifier not found \"DAC_CR\"",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(4061,12) Error: Identifier not found \"DAC_CR\"",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(4061,22) Error: Identifier not found \"DAC_CR\"",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(4119,3) Error: Identifier not found \"NOP\"",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(4119,9) Error: Identifier not found \"NOP\"",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(4120,3) Error: Identifier not found \"NOP\"",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(4120,9) Error: Identifier not found \"NOP\"",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(4121,3) Error: Identifier not found \"NOP\"",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(4121,9) Error: Identifier not found \"NOP\"",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(4143,3) Error: Identifier not found \"SCB_CCR\"",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(4143,18) Error: Identifier not found \"SCB_CCR\"",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(4153,3) Error: Identifier not found \"SCB_CCR\"",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(4153,18) Error: Identifier not found \"SCB_CCR\"",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(4198,4) Error: Identifier not found \"SCB_CCR\"",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(4198,15) Error: Identifier not found \"SCB_CCR\"",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(4216,4) Error: Identifier not found \"SCB_CCR\"",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(4216,15) Error: Identifier not found \"SCB_CCR\"",
+      "$SNAPSHOT\\Ethernet\\HAL_STM32F7xx.mpas(4235,4) Fatal: There were 29 errors compiling module, stopping",
+      "Fatal: Compilation aborted"
+    ]
+  },
+  "generalTestsPassed": 512
+}
