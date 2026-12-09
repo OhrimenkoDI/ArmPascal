@@ -4,12 +4,12 @@ import itertools
 import json
 
 from unicorn.arm_const import (UC_ARM_REG_C1_C0_2, UC_ARM_REG_FPEXC, UC_ARM_REG_FPSCR,
-                               UC_ARM_REG_LR, UC_ARM_REG_PC, UC_ARM_REG_R0, UC_ARM_REG_S2)
+                               UC_ARM_REG_LR, UC_ARM_REG_PC, UC_ARM_REG_R0, UC_ARM_REG_S0, UC_ARM_REG_S2, UC_ARM_REG_S5)
 
 import apc
 from audit_aero15t_dtcm_startup import LISTING, LISTING_SHA
 from compat import armbuild
-from compat.aero15t_real_to_int import REAL_UNIT, SERVICE_SPEEDS, UNIT, adjustment, rounded_value
+from compat.aero15t_real_to_int import REAL_UNIT, SERVICE_SPEEDS, UNIT, adjustment, radio_speed, radio_word, rounded_value
 from compat.rtl import ensure_compact_rtl
 from compat.targets import get_target
 from run_f767_goz_uart import EXIT, build_machine, load, read_symbols, store
@@ -30,6 +30,10 @@ SERVICE = {
     500: (0x08007036,0x0800703C,(0x08007154,0x0800717C)),
 }
 SERVICE_DESTINATION = 0x2000F3A0
+RADIO = {
+    'Signed': (0x08003AA0,0x08003AC0,(0x08003BE8,0x08003C00,0x08003C04),0x2000F3A0,UC_ARM_REG_S0),
+    'Unsigned': (0x080043E6,0x080043F4,(0x0800445C,),0x2000F3D0,UC_ARM_REG_S5),
+}
 DELTAS = tuple(binary32(value) for value in (0.0,-0.0,0.011,-0.011,0.024,-0.024,0.57,-0.57,60000000.0)) + (
     1, 0x80000001, 0x7F7FFFFF, 0x7F800000, 0xFF800000, 0x7FC12345, 0x7F800001,
 )
@@ -42,14 +46,19 @@ def program():
         ('Add', adjustment('Delta', '360.0/4096.0*24.0/95.0', 'Previous', 'False')),
     )
     text = [f'program {NAME};', '{$mode objfpc}{$H-}', f'uses {UNIT}, {REAL_UNIT};',
-            'var Previous, Converted: LongInt; ModelReal: Single;']
+            'var Previous, Converted: LongInt; ModelReal: Single; RadioResult: Word;']
     for label,expression in expressions:
         text.extend((f'procedure Probe{label}(Delta: Single);', f'begin Converted := {expression}; end;'))
     text.extend(('procedure ProbeModelCopy;',
                  f'begin Converted := {rounded_value("ModelReal")}; end;',
                  'procedure ProbeService(Scale: Word);',
                  f'begin if Scale=1000 then Converted:={SERVICE_SPEEDS[1000]} else Converted:={SERVICE_SPEEDS[500]}; end;',
-                 'begin ProbeSubtract(0.0); ProbeAdd(0.0); ProbeModelCopy; ProbeService(1000); while true do; end.', ''))
+                 'procedure ProbeRadioSigned(Value: Single);',
+                 f'begin Converted := {radio_speed("Value", "100000.0/60.0")}; end;',
+                 'procedure ProbeRadioUnsigned(Value: Single);',
+                 f'begin RadioResult := {radio_word("Value")}; end;',
+                 'begin ProbeSubtract(0.0); ProbeAdd(0.0); ProbeModelCopy; ProbeService(1000);',
+                 '  ProbeRadioSigned(0.0); ProbeRadioUnsigned(0.0); while true do; end.', ''))
     return '\n'.join(text)
 
 
@@ -91,6 +100,12 @@ def main():
     service_reference = {scale:run(service,(start,stop,SERVICE_DESTINATION,SERVICE_DESTINATION),
                                    UC_ARM_REG_R0,0,0,0)[0] for scale,(start,stop,_) in SERVICE.items()}
     assert service_reference == SERVICE_SPEEDS
+    radio = prepared(native({name:row[:3] for name,row in RADIO.items()}, listing=LISTING, checksum=LISTING_SHA))
+    radio_cases = list(itertools.product(RADIO,DELTAS,SETTINGS))
+    radio_reference = {}
+    for branch,value,mode in radio_cases:
+        start,stop,_,dest,register = RADIO[branch]
+        radio_reference[branch,value,mode] = run(radio,(start,stop,dest,dest),register,0,value,mode)
     report = {}
     target = get_target('STM32F767ZI')
     backend = apc.backend()
@@ -123,9 +138,18 @@ def main():
         for scale, expected in service_reference.items():
             value, _ = run(cpu,(service_entry,EXIT,model_source,dest),UC_ARM_REG_R0,0,scale,0)
             assert value==expected, (profile,scale,value)
+        radio_word_result, = (value for name,value in symbols.items() if name.endswith('_$$_RADIORESULT'))
+        radio_blocks = {branch:(next(value for name,value in symbols.items()
+                                     if name.endswith(f'_$$_PROBERADIO{branch.upper()}$SINGLE')),
+                               EXIT,model_source,dest if branch=='Signed' else radio_word_result)
+                        for branch in RADIO}
+        for branch,value,mode in radio_cases:
+            actual = run(cpu,radio_blocks[branch],UC_ARM_REG_R0,0,value,mode)
+            assert actual == radio_reference[branch,value,mode], (profile,branch,hex(value),hex(mode),actual)
         report[profile] = {'observations':len(samples), 'modelCopyCases':len(model_cases),
-                           'serviceValues':service_reference, 'sha256':result['sha256']}
-        print(profile,len(samples),'adjustments,',len(model_cases),'model copies and both service constants match',flush=True)
+                           'serviceValues':service_reference, 'radioCases':len(radio_cases), 'sha256':result['sha256']}
+        print(profile,len(samples),'adjustments,',len(model_cases),'model copies, both service constants and',
+              len(radio_cases),'signed and Word conversions match',flush=True)
     (WORK/'machine.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
 
 
