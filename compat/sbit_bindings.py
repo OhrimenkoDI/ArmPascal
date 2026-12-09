@@ -288,6 +288,7 @@ def bind_imported_sbits(module, target, project, local_bindings):
         if i not in alias_declarations:
             uses.setdefault(key,i)
     resolved = {}
+    defining_units = {}
     qualifiers = set()
     for owner in owners:
         candidate = any(owner.public(i) and owner.keys[i] == 'sbit' and owner.keys[i-2] in uses
@@ -307,14 +308,29 @@ def bind_imported_sbits(module, target, project, local_bindings):
                 binding = replace(binding, ram_symbol=f'{unit_name}.{binding.ram_symbol}')
                 qualifiers.update((owner.name, 'system'))
             resolved[name] = binding
+            defining_units[name] = owner
     if not resolved:
         return resolved
-    if any(key in ('with','class','object','label') for key in module.keys):
-        with_scopes = named_with_scopes(module) or ()
+    if any(key in ('class','object','label') for key in module.keys):
+        fail(min(uses[name] for name in resolved), 'Imported sbit in WITH/object/class/label scope requires a full scope checker')
+    if 'with' in module.keys:
+        with_scopes = named_with_scopes(module)
+        if with_scopes is None:
+            fail(min(uses[name] for name in resolved), 'Imported sbit requires bounded named WITH scopes')
         inside = next((i for start,end in with_scopes for i in range(start,end+1)
                        if module.keys[i] in resolved),None)
-        at = inside if inside is not None else min(uses[name] for name in resolved)
-        fail(at, 'Imported sbit in WITH/object/class/label scope requires a full scope checker')
+        if inside is not None:
+            fail(inside, 'Imported sbit in WITH/object/class/label scope requires a full scope checker')
+        outside = [uses[name] for name,binding in resolved.items()
+                   if target!='STM32F767ZI' or binding.ram_width!=32 or binding.ram_symbol is None]
+        if outside:
+            fail(min(outside), 'Only directly imported ordinary F767 RAM sbit is verified outside bounded WITH scopes')
+        for name, owner in defining_units.items():
+            at = uses[name]
+            if not any(dependency==owner.name and start<at for dependency,start in module.imports):
+                fail(at, 'Imported RAM sbit must be visible at its use')
+            if owner.name==module.name or any(other is not owner and owner.name in public_names(other) for other in owners):
+                fail(at, 'Imported RAM sbit owner is shadowed by a visible declaration')
     for i in declared_names(module):
         if module.keys[i] in resolved:
             fail(i, 'Imported sbit is shadowed by a local declaration')
