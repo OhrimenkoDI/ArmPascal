@@ -14,6 +14,18 @@ class CharStorageTests(unittest.TestCase):
             with self.subTest(expression=expression),self.assertRaises(CompatibilityError):
                 translate('program P;const N=8;var a:array['+expression+']of char;begin end.')
 
+    def test_interface_capacity_can_follow_a_procedure_prototype(self):
+        layout = ('unit BufferUnit; Procedure Init; const Count=136; implementation '
+                  'var Storage:array[Count+10] of Char; Procedure Init; begin end; end.')
+        self.assertIn('Storage:array[0..146] of System.Byte', translate(layout)[0])
+        for changed in (
+            layout.replace('Procedure Init;', 'Procedure Init(const Count: Word);'),
+            layout.replace('const Count=136;', 'const Count:Word=136;'),
+            layout.replace('const Count=136; implementation', 'implementation'),
+        ):
+            with self.subTest(changed=changed), self.assertRaisesRegex(CompatibilityError,'MP016'):
+                translate(changed)
+
     def test_imported_record_type_and_element_guards(self):
         sources=['unit U;type R=record s:array[0..6]of char;end;implementation end.',
                  "program P;uses U;var a:R;begin a.s:='AB';n:=byte(a.s[0]);end."]

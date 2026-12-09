@@ -16,10 +16,20 @@ class CapacityConstants:
         self.shadowed = set()
         self.cache = {}
         module_declarations = True
+        interface_end = (self.keys.index('implementation')
+                         if self.keys[:1] == ['unit'] and 'implementation' in self.keys else 0)
+        parentheses = 0
         for i, key in enumerate(self.keys):
-            if key == 'implementation': module_declarations = True
-            if key in ('procedure','function','begin'): module_declarations = False
-            if key != 'const': continue
+            if key == 'implementation':
+                module_declarations = True
+            elif key in ('procedure', 'function', 'begin') and i >= interface_end:
+                module_declarations = False
+            elif key == '(':
+                parentheses += 1
+            elif key == ')':
+                parentheses = max(0, parentheses-1)
+            if key != 'const' or parentheses:
+                continue
             j = i+1
             while j+1 < len(tokens) and tokens[j].kind == 'id' and self.keys[j+1] in ('=', ':'):
                 end = next((k for k in range(j+2,len(tokens)) if self.keys[k] == ';'), len(tokens))
