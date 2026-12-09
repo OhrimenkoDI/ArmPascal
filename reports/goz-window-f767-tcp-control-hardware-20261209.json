@@ -1,0 +1,121 @@
+{
+  "status": "passed",
+  "target": "STM32F767ZI",
+  "probeSerial": "0669FF555071494867074953",
+  "verifiedReadback": [
+    {
+      "bytes": 34229,
+      "sha256": "f46f51f7c43baf5247d981f10c2209fb417b11a91a5d2193d2625b9094b91cd1",
+      "file": "program-candidate-readback-1.bin"
+    },
+    {
+      "bytes": 34229,
+      "sha256": "f46f51f7c43baf5247d981f10c2209fb417b11a91a5d2193d2625b9094b91cd1",
+      "file": "program-candidate-readback-2.bin"
+    }
+  ],
+  "runtimeNetwork": {
+    "neighborsInitial": [
+      {
+        "IPAddress": "10.17.3.15",
+        "LinkLayerAddress": "00-00-00-00-00-00",
+        "State": 0
+      }
+    ],
+    "targetIPv4": "10.17.3.15",
+    "expectedMac": "0e-ad-0a-11-03-0f",
+    "pings": [
+      {
+        "sentUtc": "2026-12-09T08:14:31.478+00:00",
+        "receivedUtc": "2026-12-09T08:14:31.481+00:00",
+        "localIPv4": "10.17.3.10",
+        "replyCount": 1,
+        "win32Error": null,
+        "replyIPv4": "10.17.3.15",
+        "icmpStatus": 0,
+        "rttMs": 2
+      },
+      {
+        "sentUtc": "2026-12-09T08:14:31.747+00:00",
+        "receivedUtc": "2026-12-09T08:14:31.749+00:00",
+        "localIPv4": "10.17.3.10",
+        "replyCount": 1,
+        "win32Error": null,
+        "replyIPv4": "10.17.3.15",
+        "icmpStatus": 0,
+        "rttMs": 1
+      },
+      {
+        "sentUtc": "2026-12-09T08:14:32.012+00:00",
+        "receivedUtc": "2026-12-09T08:14:32.014+00:00",
+        "localIPv4": "10.17.3.10",
+        "replyCount": 1,
+        "win32Error": null,
+        "replyIPv4": "10.17.3.15",
+        "icmpStatus": 0,
+        "rttMs": 1
+      }
+    ],
+    "arpDeleteExit": 0,
+    "neighborsBeforePing": [
+      {
+        "IPAddress": "10.17.3.15",
+        "LinkLayerAddress": "00-00-00-00-00-00",
+        "State": 0
+      }
+    ],
+    "arpCheckedUtc": "2026-12-09T08:14:31.478+00:00",
+    "arpRecreatedObserved": false,
+    "arpUnresolvedBeforePing": true,
+    "neighborsAfterPing": [
+      {
+        "IPAddress": "10.17.3.15",
+        "LinkLayerAddress": "0E-AD-0A-11-03-0F",
+        "State": 5
+      }
+    ],
+    "matchingIcmpReplies": 3,
+    "status": "passed"
+  },
+  "resetUtc": "2026-12-09T08:14:20.594+00:00",
+  "expectedLiveImageSha256": "d3b22f8f8d66f3ff9b9371150892254c45da6e97b50b5402ae62b898090ea5f5",
+  "imagePath": "build/f767-window-tcp-control/release/candidate/GOZWindow.bin",
+  "udpEcho": {
+    "source": "10.17.3.10",
+    "target": [
+      "10.17.3.15",
+      4010
+    ],
+    "requests": [
+      {
+        "id": "41524d01",
+        "peer": [
+          "10.17.3.15",
+          4010
+        ],
+        "responseBytes": 10,
+        "matched": true
+      },
+      {
+        "id": "41524d02",
+        "peer": [
+          "10.17.3.15",
+          4010
+        ],
+        "responseBytes": 10,
+        "matched": true
+      },
+      {
+        "id": "41524d03",
+        "peer": [
+          "10.17.3.15",
+          4010
+        ],
+        "responseBytes": 10,
+        "matched": true
+      }
+    ],
+    "status": "passed"
+  },
+  "archiveFlashBytes": 38896
+}
