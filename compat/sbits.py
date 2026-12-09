@@ -960,6 +960,45 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
             return Expr(f'APCReal32Outside({address}, $BF8CCCCD, $42480000)','bit',True)
         return Expr(f'APCInt32Outside({address}, {"".join(lower)}, {upper})','bit',True)
 
+    def aero_abs_difference_comparison(first,last,destination):
+        if not fixed_bit_record or destination not in nested_assignments or first+11>=last:
+            return None
+        index = keys[first+11]
+        if index not in ('1','2','3','4'):
+            return None
+        source = ['mainvar','.','srl4pack','.','telpackage','[',index,']','.']
+        expected = ['(','5.0','<','absr','(']+source+['rotangtarget','-']+source+['rotangactual',')',')']
+        if keys[first:last] != expected:
+            return None
+        name, width, bit = ram[destination]
+        if width != 32 or bit != 15+int(index) or name.casefold().split('.')[-3:] != [
+                'mainvar','srl4pack','safstatus2']:
+            return None
+        owner = predicate_record_owner(first+5,'real')
+        owner_path, layout, fpu = fixed_bit_record
+        if owner is None or owner.path != owner_path or scoped_reference(range(first,last)):
+            return None
+        abs_units = [unit for unit,start,names in imports.values() if start <= first and 'absr' in names]
+        if 'absr' in declared or len(abs_units) != 1 or abs_units[0].name != 'ulibproc':
+            return None
+        from .goz_g2t_finite_threshold import ABS_BODY
+        library, = abs_units
+        if sum(library.keys[i:i+len(ABS_BODY)] == ABS_BODY
+               for i,key in enumerate(library.keys) if key == 'function') != 1:
+            return None
+        if fpu != 'VFPV3_D16':
+            fail(first,'The verified Real difference predicate requires hardware Real32 comparisons')
+        from .record_members import public_record_field
+
+        def address(field):
+            return public_record_field(owner,'mainvar',('SRL4Pack','TelPackage',field),'real',project,
+                                       fixed_dtcm=True,dtcm_layout=layout,indexed_member=(1,int(index)))
+        actual, expected = address('RotAngActual'), address('RotAngTarget')
+        if actual is None or expected is None:
+            return None
+        return Expr(f'APCReal32AbsDifferenceAbove(System.LongWord(@{actual}), '
+                    f'System.LongWord(@{expected}), $40A00000)','bit',True)
+
     def boolean_bit_literal(first,last):
         name=keys[first]
         if last!=first+1 or name not in ('true','false'):
@@ -1051,6 +1090,7 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
                 _, operation, bound=threshold
                 literal=Expr(f'System.Ord({tokens[first].text} {operation} System.Single({bound}))','bit',True)
             value=(literal or aero_range_comparison(first,last,ram_lhs)
+                   or aero_abs_difference_comparison(first,last,ram_lhs)
                    or gpio_comparison(first,last,connection)
                    or fixed_ram_word_comparison(first,last,connection)
                    or fixed_record_word_comparison(first,last,connection)

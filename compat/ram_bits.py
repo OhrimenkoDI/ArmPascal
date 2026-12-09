@@ -66,6 +66,27 @@ asm
   orrs r0, r3
 end;
 '''
+            difference_signature = 'function APCReal32AbsDifferenceAbove(Actual, Expected, LimitBits: LongWord): LongWord;\n'
+            range_signature += difference_signature
+            range_implementation += difference_signature+'''assembler; nostackframe;
+asm
+  vldr s1, [r0]
+  vldr s0, [r1]
+  vsub.f32 s0, s0, s1
+  movs r3, #0
+  vmov s1, r3
+  vcmpe.f32 s0, s1
+  vmrs APSR_nzcv, FPSCR
+  it lt
+  vneglt.f32 s0, s0
+  vmov s1, r2
+  vcmpe.f32 s1, s0
+  vmrs APSR_nzcv, FPSCR
+  ite lt
+  movlt r0, #1
+  movge r0, #0
+end;
+'''
     text=f'''unit APCRAMBits;
 {{$mode objfpc}}{{$H-}}{{$R-}}{{$Q-}}
 interface
