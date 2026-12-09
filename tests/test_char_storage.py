@@ -26,6 +26,22 @@ class CharStorageTests(unittest.TestCase):
             with self.subTest(changed=changed), self.assertRaisesRegex(CompatibilityError,'MP016'):
                 translate(changed)
 
+    def test_bounded_memcpy_from_char_array(self):
+        layout = ('program P; var Destination:array[1..9] of DWord; '
+                  'Source:array[0..145] of Char; begin '
+                  'memcpy(@Destination[1],@Source[0],4*9); end.')
+        self.assertIn('MikroMemcpy(@Destination[1],@Source[0],4*9)', translate(layout)[0])
+        for changed in (
+            layout.replace('4*9', '37'),
+            layout.replace('Destination[1]', 'Destination[2]'),
+            layout.replace('Source[0]', 'Source[111]'),
+            layout.replace('Source[0]', 'Source[Index]'),
+            layout.replace('of DWord;', 'of Word;'),
+            layout.replace('begin memcpy', 'procedure memcpy(D,S:Pointer;N:Word); begin end; begin memcpy'),
+        ):
+            with self.subTest(changed=changed), self.assertRaisesRegex(CompatibilityError, 'MP016'):
+                translate(changed)
+
     def test_imported_record_type_and_element_guards(self):
         sources=['unit U;type R=record s:array[0..6]of char;end;implementation end.',
                  "program P;uses U;var a:R;begin a.s:='AB';n:=byte(a.s[0]);end."]

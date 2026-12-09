@@ -163,6 +163,94 @@ def direct_char_buffer_loads(tokens, variables, module):
     return {i for i in candidates if direct_byte_pointer(module,scopes,i-3)}
 
 
+def checked_memcpy_char_sources(module, variables, project):
+    """Allow a bounded memcpy from an ordinary Char array into a DWord array."""
+    from .const_pointers import enum_declarations
+    from .ram_scopes import ScalarScopes
+    from .sbit_bindings import public_names
+    from .scoped_aliases import declared_names
+
+    keys = module.keys
+    tokens = module.tokens
+    candidates = []
+    for i in range(1, len(keys)-16):
+        if (keys[i] != 'memcpy' or keys[i-1] not in ('begin',';','then','else','do')
+                or keys[i+1:i+3] != ['(','@'] or keys[i+4] != '['
+                or keys[i+6:i+9] != [']',',','@'] or keys[i+10] != '['
+                or keys[i+12:i+14] != [']',',']):
+            continue
+        source = variables.get(keys[i+9])
+        if (source is None or not source.character_array or source.capacity is None
+                or any(tokens[i+offset].kind not in ('number','hex') for offset in (5,11,14))):
+            continue
+        stop = i+15
+        if keys[stop] == '*' and tokens[stop+1].kind in ('number','hex'):
+            stop += 2
+        if keys[stop:stop+1] == [')'] and keys[stop+1:stop+2] in ([';'],['end'],['else']):
+            candidates.append((i, stop, source))
+    if not candidates or any(key in ('with','class','object') for key in keys):
+        return set()
+
+    protected = {'memcpy','char','dword','system'}
+    if module.name in protected or any(
+        keys[i] in protected for i in declared_names(module) | enum_declarations(module)
+    ):
+        return set()
+    for dependency, _ in module.imports:
+        owners = [unit for unit in getattr(project,'modules',()) if unit.is_unit and unit.name == dependency]
+        if len(owners) != 1 or public_names(owners[0]) & protected:
+            return set()
+
+    def unsupported(_index, _reason):
+        raise ValueError
+
+    try:
+        scopes = ScalarScopes(module, {}, unsupported)
+    except ValueError:
+        return set()
+    constants = CapacityConstants(tokens)
+    char_types = char_arrays(tokens)
+
+    def array_type(index):
+        bindings = scopes.names.get(keys[index], ())
+        if len(bindings) != 1 or bindings[0].storage != 'module' or bindings[0].declaration >= index:
+            return None
+        start = bindings[0].declaration + 1
+        if keys[start:start+3] == [':','array','[']:
+            return start+1
+        return None
+
+    allowed = set()
+    for i, stop, source in candidates:
+        dest_type, src_type = array_type(i+3), array_type(i+9)
+        if dest_type is None or src_type not in char_types:
+            continue
+        capacity, type_end, lower = char_types[src_type]
+        if (capacity, lower) != (source.capacity, source.lower_bound) or keys[type_end+1:type_end+2] != [';']:
+            continue
+        end = next((j for j in range(dest_type+2, len(keys)) if keys[j] in (']',';')), len(keys))
+        if keys[end:end+4] != [']','of','dword',';']:
+            continue
+        dots = next((j for j in range(dest_type+2,end) if keys[j] == '..'), None)
+        if dots is None:
+            continue
+        try:
+            dest_lower = constants.expression(dest_type+2, dots)
+            dest_upper = constants.expression(dots+1, end)
+            dest_index = constants.expression(i+5, i+6)
+            src_index = constants.expression(i+11, i+12)
+            count = constants.expression(i+14, i+15)
+            if stop == i+17:
+                count *= constants.expression(i+16, i+17)
+        except ValueError:
+            continue
+        src_upper = lower + capacity - 1
+        if (dest_lower <= dest_index <= dest_upper and lower <= src_index <= src_upper
+                and count <= min(65535, 4*(dest_upper-dest_index+1), src_upper-src_index+1)):
+            allowed.add(tokens[i+9].start)
+    return allowed
+
+
 def direct_record_byte_pointer_scope(module, project):
     from .const_pointers import enum_declarations
     from .scoped_aliases import declared_names

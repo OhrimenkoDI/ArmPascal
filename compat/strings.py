@@ -358,6 +358,10 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
     store_edits,store_literals,store_elements=direct_char_buffer_stores(tokens,variables,local_module,project_storage)
     edits.extend(store_edits);handled_literals.update(store_literals);char_elements.update(store_elements)
     char_elements.update(direct_char_buffer_loads(tokens,variables,local_module))
+    from .chararrays import checked_memcpy_char_sources
+    checked_char_addresses = set(checked_char_addresses) | checked_memcpy_char_sources(
+        local_module, variables, project_storage
+    )
     from .char_calls import byte_call_elements
     char_elements.update(byte_call_elements(tokens,variables,path,project_storage))
     var_literal_edits,var_literals = lower_var_string_literals(local_module,project_storage,variables)
