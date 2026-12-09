@@ -40,6 +40,7 @@ GOZ_REAL32 = {
 GOZ_TIM3_PWM_SHA256 = '7ee60261665499ec895f0d067c43bdc1065f4edfd48b767d12770062e9d51380'
 GOZ_TELEMETRY_SHA256 = '2054b5bf4c05695bb17280bca721226f16cbc47ce39bdfb3df2864cad4e4e1e6'
 GOZ_WINDOW_ETH_SHA256 = 'b970e9371e4f1deddb83876e46bde060b4b0d2a5f7d24b90792e5426cd456047'
+GOZ_WINDOW_INPUT_CRC_SHA256 = '20de24770c9354cc3edd92c396b60ca86485c88b85fa55c771f5929c593597d6'
 GOZ_WINDOW_HAL_SHA256 = '73e9c2a117cfaf74a231ecead46694e882e5f136546b45c03eea8a463d013588'
 GOZ_WINDOW_MOVE_HEADER = 'Procedure Move(Src,Tgt : ^Byte; Size : DWord );'
 GOZ_WINDOW_FILLCHAR_HEADER = 'Procedure FillChar (Src : ^Byte; Size : DWord; Value : Byte);'
@@ -60,7 +61,7 @@ FIX_NAMES = ('crc32-bounds','crc16-word-count','goz-systick-reload','goz-adxl-ha
              'goz-window-ether-mmio','goz-window-ether-constants','goz-window-ether-casts','goz-window-device-sfr','goz-window-modbus-counts',WINDOW_COMPACT_IO_FIX,'goz-window-hal-set','goz-window-dwt','goz-window-scb-cache-sfr',
              'goz-window-gpio-mmio','goz-window-hal-scalar-constants','goz-window-hal-rcc','goz-window-hal-word-pointers','goz-window-hal-dac-scb','goz-window-moveex','goz-window-delay-cycle','goz-window-sqrt-f4',
              'goz-window-compile-with','goz-window-strtofloat','goz-window-vector-real','goz-window-uart5-rx',
-             'goz-window-atan2','goz-window-position-char', SHUTTLE_LOADPG_FIX, SHUTTLE_WITH_FIX, WINDOW_USART_DIV_FIX, WINDOW_STARTUP_FP_FIX, WINDOW_COMMAND_FIX, WINDOW_TCP_CONTROL_FIX, WINDOW_ENVELOPE_CRC_FIX, 'servo-flash-addresses')
+             'goz-window-atan2','goz-window-position-char', SHUTTLE_LOADPG_FIX, SHUTTLE_WITH_FIX, WINDOW_USART_DIV_FIX, WINDOW_STARTUP_FP_FIX, WINDOW_COMMAND_FIX, WINDOW_TCP_CONTROL_FIX, WINDOW_ENVELOPE_CRC_FIX, 'goz-window-input-crc-inline', 'servo-flash-addresses')
 
 
 def fixed_width_edit(source, start, end, lines=()):
@@ -644,6 +645,27 @@ def plan_fixes(inputs, source_texts, requested):
         plan_window_tcp_control(inputs, source_texts, edits, applied)
     if WINDOW_ENVELOPE_CRC_FIX in requested:
         plan_window_envelope_crc(inputs, source_texts, edits, applied)
+    if 'goz-window-input-crc-inline' in requested:
+        pinned = []
+        for path, source in zip(inputs, source_texts):
+            if path.name.casefold()=='ucrc32.mpas':
+                raw = path.read_bytes()
+                if hashlib.sha256(raw).hexdigest()==GOZ_WINDOW_INPUT_CRC_SHA256 and raw.decode('cp1251')==source:
+                    pinned.append((path, source))
+        if len(pinned)!=1:
+            raise ValueError('FIX001: goz-window-input-crc-inline requires the exact archived GOZ-Window uCRC32 unit')
+        path,source = pinned[0]
+        call = 'CalcCRC32(stin[i],lCRC32);'
+        if source.count(call)!=1:
+            raise ValueError('FIX001: goz-window-input-crc-inline expects one local CRC32 byte update')
+        start = source.index(call)
+        # The pinned callee reads and updates this ordinary DWord. In the generated
+        # unit stin is an array of Byte and System.Byte selects the low CRC byte.
+        inline = 'lCRC32 := (lCRC32 shr 8) xor Table[stin[i] xor System.Byte(lCRC32)];'
+        edits.setdefault(path,[]).append((start,start+len(call),inline))
+        applied.append({'id':'goz-window-input-crc-inline','version':1,'stage':'frontend','source':str(path),
+                        'sha256':GOZ_WINDOW_INPUT_CRC_SHA256,
+                        'behavior':'Inline the unchanged DWord CRC32 byte update without taking its address'})
     if WINDOW_COMMAND_FIX in requested:
         plan_window_commands(inputs, source_texts, edits, applied)
     if WINDOW_STARTUP_FP_FIX in requested:
