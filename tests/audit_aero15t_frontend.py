@@ -23,6 +23,7 @@ WORK = ROOT/'build/aero15t-frontend-current'
 PROJECT = SNAPSHOT/'Aero15t.mppar'
 UNITS = (SNAPSHOT/'Model/uModelData.mpas', SNAPSHOT/'Libs/uGeometry.mpas')
 FIXES = ('ether-address-copies',)
+PERIPHERAL_FIXES = (*FIXES, 'aero15t-uart5-rx')
 PERIPHERALS = ('timer-registers-f767','systick-f767','gpio-f767','nvic-f767','pwm-goz-f767',
                'uart-f767','bit-ops-f767','i2c2-f767','can1-f767','eeprom-registers-f767')
 
@@ -42,7 +43,8 @@ def diagnostic(profile, *, peripherals=False):
 
     with patch.object(rtl,'ensure_compact_rtl',side_effect=FinishedFrontend), patch.object(apc,'translate',record):
         try:
-            apc.build(PROJECT,UNITS,WORK/profile,profile,include_dirs=(INCLUDES,),fixes=FIXES,
+            apc.build(PROJECT,UNITS,WORK/profile,profile,include_dirs=(INCLUDES,),
+                      fixes=PERIPHERAL_FIXES if peripherals else FIXES,
                       libraries=PERIPHERALS if peripherals else (),
                       dtcm_layout='aero15t' if peripherals else None)
         except CompatibilityError as error:
@@ -99,7 +101,7 @@ def main():
               'additionalSources':{path.relative_to(SNAPSHOT).as_posix():sha(path) for path in UNITS},
               'flagsFiles':{path.relative_to(SNAPSHOT).as_posix():sha(path) for path in flags_files},
               'snapshotFiles':len(manifests[0]['files']),'includeFiles':len(manifests[1]['files']),
-              'sourceFixes':list(FIXES),'runtimeLibraries':list(PERIPHERALS) if args.peripherals else [],
+              'sourceFixes':list(PERIPHERAL_FIXES if args.peripherals else FIXES),'runtimeLibraries':list(PERIPHERALS) if args.peripherals else [],
               'storage':storage_checkpoint([*listed,*UNITS], flags_files, include_dirs, metadata['device']),
               'profiles':{profile:diagnostic(profile,peripherals=args.peripherals) for profile in ('release','debug')}}
     assert manifests==(verify_snapshot(SNAPSHOT),verify_snapshot(INCLUDES))

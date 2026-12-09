@@ -17,8 +17,10 @@ LocLog исключён из ночных проверок. Последнее �
 двум состояниям в Debug и Release. Проверено условие двух DWord и маски
 с сохранением порядка обращений к RAM. Четыре именованных бита вложенных
 DWord прошли Debug и Release. С существующими библиотеками полная
-проверка проходит `uTimers`, `uTiming` и `uMainVar`. Следующая точка —
-`UART/uUART5DMA.mpas:189:20`, получение адреса буфера Char для DMA.
+проверка проходит `uTimers`, `uTiming`, `uMainVar` и `uUART5DMA`.
+Адрес, побайтное обнуление буфера UART5 и порядок настройки DMA проверены
+в двух машинных образах. Следующая точка — `UART/uUSART2DMA.mpas:177:20`
+(`MP016`). [Проба UART5](../reports/F767_AERO15T_UART5_RX_DMA_2026-12-09.md).
 [Чтение DWord](../reports/F767_AERO15T_NESTED_DWORD_READ_2026-12-09.md) ·
 [Поля Char и воспроизведение](../reports/F767_AERO15T_NESTED_CHAR_ARRAY_2026-12-09.md).
 [Проверка вложенного DWord](../reports/F767_AERO15T_NESTED_DWORD_BIT_2026-12-09.md) ·
