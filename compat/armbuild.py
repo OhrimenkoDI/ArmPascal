@@ -219,9 +219,15 @@ def build(cfg, profile, backend):
                                    fixed_uart2_rx=fixed_uart2_rx, fixed_uart5_rx=fixed_uart5_rx,
                                    dtcm_layout=dtcm_layout)
     bindings=cfg.get('interruptBindings',[])
+    org_flags=[]
     if bindings:
-        from .interrupts import render_startup
+        from .interrupts import render_startup,render_org_layout
         assembly=render_startup(target,assembly,bindings)
+        org_layout=render_org_layout(target,bindings)
+        if org_layout:
+            script=out/'apc-irq-org.ld'
+            script.write_text(org_layout,encoding='ascii')
+            org_flags.append('-k-T'+script.name)
     (board/'startup.s').write_text(assembly,encoding='ascii')
     unit_file = board/(target.unit+'.pp')
     unit_file.write_bytes(unit.replace('\n','\r\n').encode('ascii'))
@@ -236,7 +242,7 @@ def build(cfg, profile, backend):
              '-Fu'+str(out),'-Fo'+str(out),'-FU'+str(out),'-FE'+str(out)]
     flags += ['-Fu'+str(p) for p in [cfg['source'].parent,*cfg['unitPaths']]]
     run(flags+['-B','-Ur',unit_file])
-    run(flags+['-B','-Wp'+target.linker_device,'-o'+name,cfg['source']])
+    run(flags+org_flags+['-B','-Wp'+target.linker_device,'-o'+name,cfg['source']])
     for fmt,suffix in [('binary','bin'),('ihex','hex')]:
         run([gnu/'arm-none-eabi-objcopy.exe','-O',fmt,name+'.elf',name+'.'+suffix])
     nm = run([gnu/'arm-none-eabi-nm.exe','-n',name+'.elf'])
@@ -250,6 +256,8 @@ def build(cfg, profile, backend):
     for binding in bindings:
         vector=binding['vectorIndex']
         entry=symbols['APC_ENTRY_'+str(vector)]
+        if 'orgAddress' in binding and symbols[binding['symbol']]!=binding['orgAddress']:
+            raise ValueError('IRQ003: Linked interrupt body does not match ORG')
         if struct.unpack_from('<I',data,vector*4)[0]!=(entry|1):
             raise ValueError('IRQ002: ISR symbol/vector mismatch')
         offset=(entry&~1)-target.flash_base

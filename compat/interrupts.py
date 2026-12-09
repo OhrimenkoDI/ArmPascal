@@ -2,6 +2,9 @@
 from dataclasses import dataclass,asdict
 import json
 from pathlib import Path
+import re
+
+from .targets import get_target
 
 VECTOR_FILES = {name: 'f401-vectors.json' for name in ('STM32F401CC', 'STM32F401RC', 'STM32F401RE')}
 VECTOR_FILES['STM32F767ZI'] = 'f767-vectors.json'
@@ -26,15 +29,20 @@ class Binding:
     line:int
     column:int
     policy:str='ICS_AUTO'
+    orgAddress:int|None=None
 
-    def report(self):return dict(asdict(self),symbol='APC_ISR_'+str(self.vectorIndex))
+    def report(self):
+        data=dict(asdict(self),symbol='APC_ISR_'+str(self.vectorIndex))
+        if self.orgAddress is None:
+            data.pop('orgAddress')
+        return data
 
 
 class InterruptProject:
     def __init__(self,sources,paths,target):
         from .frontend import tokenize,CompatibilityError
         if len(sources)!=len(paths):raise ValueError('IRQ source/path count mismatch')
-        self.target=target;self.modules={};self.bindings=[];claimed={}
+        self.target=target;self.modules={};self.bindings=[];claimed={};org_claimed={}
         for source,path in zip(sources,paths):
             tokens=[t for t in tokenize(source,str(path)) if t.kind not in ('space','comment')]
             keys=[t.text.lower() for t in tokens]
@@ -99,11 +107,30 @@ class InterruptProject:
                     if vector<16 and vector!=15:fail(after+1,'Only SysTick and external IRQ contexts are verified')
                     if vector in claimed:fail(after+1,'Duplicate vector binding; first at '+claimed[vector])
                     claimed[vector]=f'{path}:{tokens[start].line}'
-                    binding=Binding(module,tokens[start+1].text,vector,row['legacyName'],str(path),tokens[start].line,tokens[start].column)
-                    local.append(binding);self.bindings.append(binding)
                     allowed.update((tokens[after].start,tokens[after+3].start))
-                    edits.append((tokens[after].start,tokens[after+5].end,f"public name 'APC_ISR_{vector}';"))
+                    iv_start=tokens[after].start
                     after+=6
+                    org=None
+                    if keys[after:after+1]==['org']:
+                        if target!='STM32F767ZI' or not is_unit:
+                            fail(after,'Interrupt ORG requires an STM32F767ZI unit implementation')
+                        if (len(keys)<after+3 or tokens[after+1].kind not in ('hex','number')
+                                or keys[after+2]!=';'):
+                            fail(after,'Interrupt ORG requires a single literal address')
+                        literal=tokens[after+1]
+                        org=(int(literal.text.removeprefix('$'),16) if literal.kind=='hex'
+                             else int(literal.text,10))
+                        if not valid_org(get_target(target),org):
+                            fail(after+1,'Interrupt ORG must be word-aligned inside Flash after the vector table')
+                        if org in org_claimed:
+                            fail(after+1,'Duplicate interrupt ORG address; first at '+org_claimed[org])
+                        org_claimed[org]=f'{path}:{tokens[start].line}'
+                        allowed.add(tokens[after].start)
+                        after+=3
+                    binding=Binding(module,tokens[start+1].text,vector,row['legacyName'],str(path),
+                                    tokens[start].line,tokens[start].column,orgAddress=org)
+                    local.append(binding);self.bindings.append(binding)
+                    edits.append((iv_start,tokens[after-1].end,f"public name 'APC_ISR_{vector}';"))
                 # Only simple Pascal declarations may occur before the body.
                 if keys[after:after+1] not in (['begin'],['var'],['const'],['type']):
                     fail(min(after,len(keys)-1),'Only Pascal local declarations or a body may follow the routine header/context')
@@ -156,6 +183,40 @@ class InterruptProject:
         return edits,allowed,[b.report() for b in bindings]
 
     def report(self):return [b.report() for b in self.bindings]
+
+
+def valid_org(target,address):
+    return (target.name=='STM32F767ZI' and type(address) is int and address%4==0
+            and target.flash_base+target.vector_bytes<=address<target.flash_base+target.flash_bytes)
+
+
+def render_org_layout(target,bindings):
+    fixed=[b for b in bindings if 'orgAddress' in b]
+    if not fixed:
+        return ''
+    seen=set()
+    for binding in fixed:
+        address=binding['orgAddress']
+        if (not valid_org(target,address) or address in seen
+                or any(not re.fullmatch(r'[a-z_]\w*',binding[key],re.I|re.ASCII) for key in ('module','procedure'))):
+            raise ValueError('IRQ003: Invalid or duplicate interrupt ORG placement')
+        seen.add(address)
+    sections=[f'SECTIONS {{\n  .apc_boot {target.flash_base:#010x} : '
+              '{ KEEP(*(.init .init.*)) *(.text.startup .text.apc_entry_*) } >flash']
+    checks=[]
+    previous='.apc_boot'
+    for binding in sorted(fixed,key=lambda b:b['orgAddress']):
+        address=binding['orgAddress']
+        section=f".apc_irq_org_{binding['vectorIndex']}"
+        source=f".text.n_{binding['module']}_$$_{binding['procedure']}".lower()
+        symbol=binding['symbol']
+        sections.append(f'  {section} {address:#010x} : {{ KEEP(*({source})) }} >flash')
+        checks.extend([
+            f'ASSERT(ADDR({previous}) + SIZEOF({previous}) <= {address:#010x}, "IRQ003: overlapping interrupt ORG placement");',
+            f'ASSERT(SIZEOF({section}) > 0 && ({symbol} & ~1) == {address:#010x}, "IRQ003: incorrect interrupt ORG entry");',
+        ])
+        previous=section
+    return '\n'.join([*sections,'}',*checks,'INSERT BEFORE .text;',''])
 
 
 def render_startup(target,startup,bindings):

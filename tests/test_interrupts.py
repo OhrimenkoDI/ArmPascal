@@ -116,6 +116,28 @@ class InterruptTests(unittest.TestCase):
             with self.subTest(vector=vector), self.assertRaisesRegex(CompatibilityError, 'Reserved vector'):
                 self.plan('program P;' + handler(vector=vector) + 'begin end.', target.name)
 
+    def test_f767_irq_org_preserves_validated_layout_metadata(self):
+        def source(value):
+            return ('unit U;implementation '+handler(vector='IVT_INT_TIM1_UP_TIM10',
+                    body=f'org {value}; begin end;')+'end.')
+        for value in ('0x08001000','$08001000','134221824'):
+            with self.subTest(value=value):
+                plan=self.plan(source(value),'STM32F767ZI')
+                edits,allowed,bindings=plan.context(source(value),'P.mpas','STM32F767ZI')
+                self.assertEqual(len(edits),1)
+                self.assertEqual(len(allowed),3)
+                self.assertEqual(bindings[0]['orgAddress'],0x08001000)
+        for value in ('0x08001002','0x080001F4','0x08200000','StartAddr','$08001000+4','1.0','-4'):
+            with self.subTest(value=value),self.assertRaisesRegex(CompatibilityError,'Interrupt ORG'):
+                self.plan(source(value),'STM32F767ZI')
+        with self.assertRaisesRegex(CompatibilityError,'Interrupt ORG'):
+            self.plan(source('0x08001000'),'STM32F401RC')
+        with self.assertRaisesRegex(CompatibilityError,'Interrupt ORG'):
+            self.plan('program P;'+handler(body='org $08001000; begin end;')+'begin end.','STM32F767ZI')
+        second=source('0x08001000').replace('unit U;','unit V;').replace('IVT_INT_TIM1_UP_TIM10','IVT_INT_TIM4')
+        with self.assertRaisesRegex(CompatibilityError,'Duplicate interrupt ORG'):
+            InterruptProject([source('0x08001000'),second],['U.mpas','V.mpas'],'STM32F767ZI')
+
     def test_backend_does_not_ignore_unsupported_target(self):
         from compat.armbuild import build
         for target in ('STM32G030F6','STM32H743VI'):
