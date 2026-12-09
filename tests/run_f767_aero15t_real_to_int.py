@@ -9,7 +9,7 @@ from unicorn.arm_const import (UC_ARM_REG_C1_C0_2, UC_ARM_REG_FPEXC, UC_ARM_REG_
 import apc
 from audit_aero15t_dtcm_startup import LISTING, LISTING_SHA
 from compat import armbuild
-from compat.aero15t_real_to_int import REAL_UNIT, UNIT, adjustment, rounded_value
+from compat.aero15t_real_to_int import REAL_UNIT, SERVICE_SPEEDS, UNIT, adjustment, rounded_value
 from compat.rtl import ensure_compact_rtl
 from compat.targets import get_target
 from run_f767_goz_uart import EXIT, build_machine, load, read_symbols, store
@@ -25,6 +25,11 @@ BRANCHES = {
     'Add': (0x08004B4C, 0x08004B70, (0x08004BE8,0x08004BEC,0x08004BF0), 0x2000F3FC, 0x2000F434),
 }
 MODEL_COPY = (0x080059B4,0x080059C6,(0x08005A1C,0x08005A20),0x2000F050,0x2000F08C)
+SERVICE = {
+    1000: (0x08006CF4,0x08006CFA,(0x08006DE0,0x08006DE8)),
+    500: (0x08007036,0x0800703C,(0x08007154,0x0800717C)),
+}
+SERVICE_DESTINATION = 0x2000F3A0
 DELTAS = tuple(binary32(value) for value in (0.0,-0.0,0.011,-0.011,0.024,-0.024,0.57,-0.57,60000000.0)) + (
     1, 0x80000001, 0x7F7FFFFF, 0x7F800000, 0xFF800000, 0x7FC12345, 0x7F800001,
 )
@@ -42,7 +47,9 @@ def program():
         text.extend((f'procedure Probe{label}(Delta: Single);', f'begin Converted := {expression}; end;'))
     text.extend(('procedure ProbeModelCopy;',
                  f'begin Converted := {rounded_value("ModelReal")}; end;',
-                 'begin ProbeSubtract(0.0); ProbeAdd(0.0); ProbeModelCopy; while true do; end.', ''))
+                 'procedure ProbeService(Scale: Word);',
+                 f'begin if Scale=1000 then Converted:={SERVICE_SPEEDS[1000]} else Converted:={SERVICE_SPEEDS[500]}; end;',
+                 'begin ProbeSubtract(0.0); ProbeAdd(0.0); ProbeModelCopy; ProbeService(1000); while true do; end.', ''))
     return '\n'.join(text)
 
 
@@ -80,6 +87,10 @@ def main():
     for branch, base, delta, mode in samples:
         start, stop, _, src, dst = BRANCHES[branch]
         reference[branch,base,delta,mode] = run(oracle,(start,stop,src,dst),UC_ARM_REG_S2,base,delta,mode)
+    service = prepared(native(SERVICE, listing=LISTING, checksum=LISTING_SHA))
+    service_reference = {scale:run(service,(start,stop,SERVICE_DESTINATION,SERVICE_DESTINATION),
+                                   UC_ARM_REG_R0,0,0,0)[0] for scale,(start,stop,_) in SERVICE.items()}
+    assert service_reference == SERVICE_SPEEDS
     report = {}
     target = get_target('STM32F767ZI')
     backend = apc.backend()
@@ -108,8 +119,13 @@ def main():
         for value,mode in model_cases:
             actual = run(cpu,(model_entry,EXIT,model_source,dest),UC_ARM_REG_R0,value,0,mode)
             assert actual == model_reference[value,mode], (profile,hex(value),hex(mode),actual)
-        report[profile] = {'observations':len(samples), 'modelCopyCases':len(model_cases), 'sha256':result['sha256']}
-        print(profile,len(samples),'adjustments and',len(model_cases),'model copies match result and FPSCR',flush=True)
+        service_entry, = (value for name,value in symbols.items() if name.endswith('_$$_PROBESERVICE$WORD'))
+        for scale, expected in service_reference.items():
+            value, _ = run(cpu,(service_entry,EXIT,model_source,dest),UC_ARM_REG_R0,0,scale,0)
+            assert value==expected, (profile,scale,value)
+        report[profile] = {'observations':len(samples), 'modelCopyCases':len(model_cases),
+                           'serviceValues':service_reference, 'sha256':result['sha256']}
+        print(profile,len(samples),'adjustments,',len(model_cases),'model copies and both service constants match',flush=True)
     (WORK/'machine.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
 
 

@@ -1,4 +1,4 @@
-"""Retain the measured F32 to LongInt assignments in two archived units."""
+"""Retain the measured F32 to LongInt assignments in archived units."""
 
 from .eth_mmio_f767 import pin_sources
 from .goz_window_strtofloat import TARGET, UNIT as REAL_UNIT
@@ -10,6 +10,11 @@ SOURCE = 'utranslate'
 SHA = '76654fe443409fbe45d5d0aa143775efe23d8984d4cb8cd3487da0901e250c62'
 MODEL = 'umastermodel'
 MODEL_SHA = '7d87df47d7a91714996be4055b585fea9978c1e1b7c984e756af268dd495e41d'
+SERVICE = 'uservicemove'
+SERVICE_SHA = '3c1c21f086093368e271aab5f4f136bb9c42d4e5265b89fd7e9620d7a3550f6c'
+DRIVER = 'udrivedcpc'
+DRIVER_SHA = '2d3e50d03c3299a06d02b4c5b97e04ace676ac976dbe5ccf1c679af0b198a4a2'
+SERVICE_SPEEDS = {1000:1666666, 500:833333}
 
 
 def fail(message):
@@ -37,10 +42,24 @@ def edit_model(tokens):
             (tokens[first].start,tokens[last].end,rounded_value('MainVar.SRL1Pack.LiftServiceTarget'))]
 
 
+def edit_service(tokens):
+    keys = [token.text.casefold() for token in tokens]
+    change = []
+    for scale, count in ((1000,1),(500,4)):
+        pattern = f'mainvar . ardriveword [ 9 ] . target_velocity := {scale} * crpm ;'.split()
+        matches = [i for i in range(len(keys)) if keys[i:i+len(pattern)] == pattern]
+        if len(matches) != count:
+            fail('requires the original folded service speeds')
+        for start in matches:
+            first, last = start + pattern.index(':=') + 1, start + len(pattern) - 2
+            change.append((tokens[first].start,tokens[last].end,str(SERVICE_SPEEDS[scale])))
+    return change
+
+
 def plan(inputs, texts, edits, applied):
     from .frontend import tokenize
 
-    modules = pin_sources(inputs, texts, {SOURCE:SHA,MODEL:MODEL_SHA}, fail)
+    modules = pin_sources(inputs, texts, {SOURCE:SHA,MODEL:MODEL_SHA,SERVICE:SERVICE_SHA,DRIVER:DRIVER_SHA}, fail)
     path, source = next((path, text) for path,text in zip(inputs,texts) if str(path) == modules[SOURCE])
     tokens = [token for token in tokenize(source) if token.kind not in ('comment','space')]
     keys = [token.text.casefold() for token in tokens]
@@ -62,11 +81,12 @@ def plan(inputs, texts, edits, applied):
             last = start + len(pattern) - 2
             change.append((tokens[rhs].start,tokens[last].end,adjustment('vdistR',divisor,base,subtract)))
     edits.setdefault(path,[]).extend(change)
-    model, text = next((path,text) for path,text in zip(inputs,texts) if str(path) == modules[MODEL])
-    model_tokens = [token for token in tokenize(text) if token.kind not in ('comment','space')]
-    edits.setdefault(model,[]).extend(edit_model(model_tokens))
-    applied.append({'id':FIX,'stage':'frontend','version':2,'source':str(path),'sha256':SHA,
-                    'requirements':{str(model):MODEL_SHA},
+    for module, transform in ((MODEL,edit_model),(SERVICE,edit_service)):
+        owner, text = next((owner,text) for owner,text in zip(inputs,texts) if str(owner) == modules[module])
+        module_tokens = [token for token in tokenize(text) if token.kind not in ('comment','space')]
+        edits.setdefault(owner,[]).extend(transform(module_tokens))
+    applied.append({'id':FIX,'stage':'frontend','version':3,'source':str(path),'sha256':SHA,
+                    'requirements':{modules[MODEL]:MODEL_SHA,modules[SERVICE]:SERVICE_SHA,modules[DRIVER]:DRIVER_SHA},
                     'behavior':'Retain ordered binary32 arithmetic and FPSCR rounding to LongInt'})
 
 

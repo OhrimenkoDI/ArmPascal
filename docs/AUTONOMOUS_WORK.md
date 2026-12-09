@@ -75,8 +75,12 @@ HAL Ethernet и драйвер прошли компиляцию в Debug и Rel
 Результат и FPSCR совпали в 512 сценариях на профиль.
 `uBlockModel` прошёл компиляцию. Все 32 байта таблицы
 `cXY` совпали с архивным ROM в Debug и Release.
-Следующая точка — пять преобразований в `LongInt` в
-`Model/uServiceMove.mpas`, первое на строке 93.
+`uServiceMove` прошёл компиляцию с двумя проверенными
+целочисленными константами. Полные Debug и Release
+остановились в `Model/uRadioMove.mpas` на вложенных битах и
+присваиваниях вещественных выражений в `LongInt` и `Word`.
+В текущей ревизии повторно прошли нейтральные пробы H743 GPIO,
+IRQ и SRAM D2/D3, а также H723 Real/Extended с обоими режимами FPU.
 [Машинная проверка cXY](../reports/F767_AERO15T_COORDINATE_ARRAY_2026-12-09.md).
 [Проверка прерываний UART5](../reports/F767_AERO15T_UART5_SFR_2026-12-09.md).
 [Цикл CAN Aero15t](../reports/F767_AERO15T_CAN_CYCLE_2026-12-09.md).
