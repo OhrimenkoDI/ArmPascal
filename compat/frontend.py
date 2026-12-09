@@ -262,7 +262,7 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
         string_edits.append((implementation,implementation,'{$OPTIMIZATION NOCSE} '))
     member_starts.update(spi_members)
     from .absolute_sfr import lower_absolute_sfr
-    sfr_edits, sfr_starts = lower_absolute_sfr(sig, path, target, fixed_sfr_starts)
+    sfr_edits, sfr_starts = lower_absolute_sfr(sig, path, target, fixed_sfr_starts, project=project_string_storage)
     string_edits.extend(sfr_edits)
     from .ram_sections import section_literals
     sram_literals = section_literals(sig, path, target)
