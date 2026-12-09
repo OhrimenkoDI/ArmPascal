@@ -4,6 +4,7 @@ from .eth_mmio_f767 import MODULES,TARGET,pin_sources
 
 
 FIX='goz-window-ether-casts'
+CHECKSUM_FIX = 'goz-window-internet-checksum'
 OWNER='hal_ethernet'
 DRIVER='drv_ethernet'
 FRAMES='uetherfun'
@@ -153,7 +154,7 @@ def lower_frames(tokens):
     return [(tokens[i+4].end,tokens[i+4].end,' <> 0') for i in guards]
 
 
-def plan_driver_checksum(inputs,texts,driver,edits,applied):
+def plan_driver_checksum(inputs,texts,driver,edits,applied,*,streaming=False):
     source=next(text for path,text in zip(inputs,texts) if str(path)==driver)
     path=next(path for path in inputs if str(path)==driver)
     old='var buffer : array[0..1024] of byte'
@@ -163,6 +164,21 @@ def plan_driver_checksum(inputs,texts,driver,edits,applied):
     edits.setdefault(path,[]).append((start,start+len(old),'buffer : ^Byte'.ljust(len(old))))
     applied.append({'id':FIX,'version':1,'stage':'before-preprocess','source':driver,'sha256':MODULES[DRIVER],
                     'behavior':'Retain the checksum address argument and its explicit byte count'})
+    if streaming:
+        from .fixes import fixed_width_edit
+
+        body = source.index('\n var',start+len(old))+1
+        fold = source.index('      while crc shr 16 <> 0 do',body)
+        lines = (
+            ' var', 'crc,pairs:dword;', '    p:^byte;', 'begin', 'crc:=sum;', 'p:=buffer;',
+            'pairs:=sz shr 1;', 'if pairs<>0', 'then repeat crc:=crc+(p^ shl 8);',
+            'crc:=crc+p[1];', 'inc(p,2); dec(pairs);', 'until', 'pairs=0;',
+            'if Odd(sz)', 'then crc:=crc+(p^ shl 8);',
+        )
+        edits[path].append(fixed_width_edit(source,body,fold,lines))
+        applied.append({'id':CHECKSUM_FIX,'version':1,'stage':'before-preprocess','source':driver,
+                        'sha256':MODULES[DRIVER],
+                        'behavior':'Use a byte cursor and a full-width pair counter, preserving the Internet checksum reads'})
 
 
 def plan(inputs,texts):

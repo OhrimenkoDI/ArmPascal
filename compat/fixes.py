@@ -13,6 +13,7 @@ from .goz_shuttle_loadpg import FIX as SHUTTLE_LOADPG_FIX, plan as plan_shuttle_
 from .goz_shuttle_primitive_with import FIX as SHUTTLE_WITH_FIX, plan as plan_shuttle_with
 from .goz_window_commands import FIX as WINDOW_COMMAND_FIX, plan as plan_window_commands
 from .goz_window_envelopes import FIX as WINDOW_ENVELOPE_CRC_FIX, plan as plan_window_envelope_crc
+from .goz_window_ether_casts import CHECKSUM_FIX as WINDOW_INTERNET_CHECKSUM_FIX
 from .goz_window_io import FIX as WINDOW_COMPACT_IO_FIX, plan as plan_window_io
 from .goz_window_startup_fp import FIX as WINDOW_STARTUP_FP_FIX, plan as plan_window_startup_fp
 from .goz_window_tcp_control import FIX as WINDOW_TCP_CONTROL_FIX, plan as plan_window_tcp_control
@@ -62,7 +63,7 @@ FIX_NAMES = ('crc32-bounds','crc16-word-count','goz-systick-reload','goz-adxl-ha
              'goz-window-ether-mmio','goz-window-ether-constants','goz-window-ether-casts','goz-window-device-sfr','goz-window-modbus-counts',WINDOW_COMPACT_IO_FIX,'goz-window-hal-set','goz-window-dwt','goz-window-scb-cache-sfr',
              'goz-window-gpio-mmio','goz-window-hal-scalar-constants','goz-window-hal-rcc','goz-window-hal-word-pointers','goz-window-hal-dac-scb','goz-window-moveex','goz-window-delay-cycle','goz-window-sqrt-f4',
              'goz-window-compile-with','goz-window-strtofloat','goz-window-vector-real','goz-window-uart5-rx',
-             'goz-window-atan2','goz-window-position-char', SHUTTLE_LOADPG_FIX, SHUTTLE_WITH_FIX, WINDOW_USART_DIV_FIX, WINDOW_STARTUP_FP_FIX, WINDOW_COMMAND_FIX, WINDOW_TCP_CONTROL_FIX, WINDOW_ENVELOPE_CRC_FIX, 'goz-window-input-crc-inline', 'servo-flash-addresses')
+             'goz-window-atan2','goz-window-position-char', SHUTTLE_LOADPG_FIX, SHUTTLE_WITH_FIX, WINDOW_USART_DIV_FIX, WINDOW_STARTUP_FP_FIX, WINDOW_COMMAND_FIX, WINDOW_TCP_CONTROL_FIX, WINDOW_ENVELOPE_CRC_FIX, 'goz-window-input-crc-inline', WINDOW_INTERNET_CHECKSUM_FIX, 'servo-flash-addresses')
 
 
 def fixed_width_edit(source, start, end, lines=()):
@@ -999,12 +1000,15 @@ def plan_fixes(inputs, source_texts, requested):
     if 'goz-window-device-sfr' in requested:
         from .goz_window_device_sfr import plan
         applied.append(plan(inputs, source_texts))
+    streaming_checksum = WINDOW_INTERNET_CHECKSUM_FIX in requested
+    if streaming_checksum and 'goz-window-ether-casts' not in requested:
+        raise ValueError(f'FIX001: {WINDOW_INTERNET_CHECKSUM_FIX} requires goz-window-ether-casts')
     if 'goz-window-ether-casts' in requested:
         from .goz_window_ether_casts import plan, plan_driver_checksum
         cast_fix = plan(inputs, source_texts)
         applied.append(cast_fix)
         driver, = (path for path in cast_fix['requirements'] if path.lower().endswith('drv_ethernet.mpas'))
-        plan_driver_checksum(inputs, source_texts, driver, edits, applied)
+        plan_driver_checksum(inputs, source_texts, driver, edits, applied, streaming=streaming_checksum)
     if 'goz-window-ether-constants' in requested:
         from .goz_window_ether_constants import plan
         applied.append(plan(inputs, source_texts))
