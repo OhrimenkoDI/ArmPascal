@@ -180,6 +180,14 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     uart5_edits, uart5_addresses, dtcm_uart5_rx = lower_uart5_rx(sig,path,goz_window_uart5_rx,target,uart2_rx_dtcm_layout)
     rx_dma_edits.extend(uart5_edits)
     rx_address_starts.update(uart5_addresses)
+    from .f767_spi_dma import ROLE as AERO_SPI_DMA_ROLE, lower as lower_spi_dma
+    from .goz_window_device_sfr import UNIT as GOZ_SFR_UNIT
+    aero_spi_dma = goz_window_device_sfr == AERO_SPI_DMA_ROLE
+    spi_members = set()
+    if aero_spi_dma:
+        spi_edits, spi_members, spi_addresses = lower_spi_dma(sig,path,target,project_string_storage,GOZ_SFR_UNIT)
+        rx_dma_edits.extend(spi_edits)
+        rx_address_starts.update(spi_addresses)
     from .byte_string_pointer_aliases import lower_byte_string_pointer_aliases
     pointer_alias_edits,checked_pointer_types=lower_byte_string_pointer_aliases(sig,path,project_string_storage)
     string_edits, literal_starts, fixed_types = lower_strings(sig, path, project_routines, project_strings, project_string_types, project_records, project_char_types,project_string_storage,record_constants=const_names,checked_char_addresses=rx_address_starts,checked_string_pointer_types=checked_pointer_types,approved_with=approved_with,goz_window_strtofloat=goz_window_strtofloat,
@@ -249,9 +257,10 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
         crc_edits, crc_members = lower_aero_crc(sig, path, target)
         string_edits.extend(crc_edits)
         member_starts.update(crc_members)
-    if ethernet_mmio_role or gpio_mmio_role or dwt_starts or scb_starts or goz_window_hal_dac_scb or aero_crc:
+    if ethernet_mmio_role or gpio_mmio_role or dwt_starts or scb_starts or goz_window_hal_dac_scb or aero_crc or aero_spi_dma:
         implementation = next(t.start for t in sig if t.text.lower() == 'implementation')
         string_edits.append((implementation,implementation,'{$OPTIMIZATION NOCSE} '))
+    member_starts.update(spi_members)
     from .absolute_sfr import lower_absolute_sfr
     sfr_edits, sfr_starts = lower_absolute_sfr(sig, path, target, fixed_sfr_starts)
     string_edits.extend(sfr_edits)
@@ -366,12 +375,11 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     from .nop import lower_nop
     string_edits.extend(edit for edit in lower_nop(sig,path,project_string_storage,barrier_starts,approved_with=approved_with)
                         if edit[0] not in hal_delay_nops)
-    if goz_window_device_sfr:
-        from .goz_window_device_sfr import UNIT as GOZ_SFR_UNIT, lower as lower_goz_sfr
-        if not aero_crc:
-            goz_sfr_edits,goz_sfr_members = lower_goz_sfr(sig,goz_window_device_sfr,string_edits)
-            string_edits.extend(goz_sfr_edits)
-            member_starts.update(goz_sfr_members)
+    if goz_window_device_sfr and not (aero_crc or aero_spi_dma):
+        from .goz_window_device_sfr import lower as lower_goz_sfr
+        goz_sfr_edits,goz_sfr_members = lower_goz_sfr(sig,goz_window_device_sfr,string_edits)
+        string_edits.extend(goz_sfr_edits)
+        member_starts.update(goz_sfr_members)
     issues = findings(tokens, literal_starts, alias_starts | gpio_starts | irq_allowed | sfr_starts | fixed_sfr_starts | absolute_ram_starts | barrier_starts | delay_asm | sqrt_asm | vector_types,
                       member_starts | gpio_starts)
     if issues:
@@ -468,7 +476,7 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
                        'requiresDeviceMemory': needs_device_memory, 'interrupts': irq_bindings, 'fixedDTCMRecord': dtcm_record,
                        'fixedUART2RxDMABuffer': dtcm_uart2_rx, 'fixedUART5RxDMABuffer': dtcm_uart5_rx,
                        'firstAbsoluteDTCM': min((address for address, _ in fixed_ram.values()), default=None),
-                       'sramSections': sorted(set(sram_literals.values()))}
+                       'sramSections': sorted(set(sram_literals.values()) | ({'dtcm'} if aero_spi_dma else set()))}
 
 
 def original_location(mapping, line, column):

@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 from .eth_mmio_f767 import TARGET,pin_sources
+from .f767_spi_dma import FIX as AERO_SPI_DMA_FIX, REGISTERS as SPI_DMA_REGISTERS
 
 
 FIX='goz-window-device-sfr'
@@ -64,7 +65,7 @@ def plan_aero_crc(inputs, texts):
 def roles_for_target(applied,target):
     roles={}
     for selected in applied:
-        if selected['id'] not in (FIX,SHUTTLE_FIX,G2T_FIX,AERO_CRC_FIX):
+        if selected['id'] not in (FIX,SHUTTLE_FIX,G2T_FIX,AERO_CRC_FIX,AERO_SPI_DMA_FIX):
             continue
         if target!=TARGET:
             fail(f'requires {TARGET}')
@@ -77,7 +78,7 @@ def roles_for_target(applied,target):
 def render():
     lines=[f'unit {UNIT};','{$mode objfpc}','interface','var']
     lines.extend(f'  Reg_{name}: System.LongWord absolute \u0024{address:08X};'
-                 for name,address in (DATA['registers'] | CRC_REGISTERS).items())
+                 for name,address in (DATA['registers'] | CRC_REGISTERS | SPI_DMA_REGISTERS).items())
     lines.extend(('implementation','end.',''))
     return '\r\n'.join(lines).encode('ascii')
 
