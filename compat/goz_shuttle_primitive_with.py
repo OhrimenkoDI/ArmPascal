@@ -1,0 +1,82 @@
+"""Verify the two constant-index primitive scopes in GOZ-Shuttle."""
+from .eth_mmio_f767 import pin_sources
+from .with_scopes import ApprovedWith
+
+
+FIX = 'goz-shuttle-primitive-with'
+TARGET = 'STM32F767ZI'
+SOURCE = 'umaincycle'
+MODULES = {
+    SOURCE:'8be242abeccd0d183ab3015bf1ad9fc2a3358059c56f794a7c4f2cf03299b82e',
+    'utrack':'838a601b402b72302240f9a90309f1bfa4fa7b3e489af567102f1c7b14d34318',
+    'ulighthouse':'e0ba3bab3d8939ac519b1ccb3e9f5bdc9f5a6a45029320fd917bedefae2e70cb',
+    'ulibproc':'7199923a421148d3e69a37b930047065856cbaed2d8e3e0994f3b4cc75b81f63',
+}
+HEADER = 'with arpr [ 0 ] do begin'.split()
+ARRAY = 'arpr : array [ 0 .. cprimitivemaxcount - 1 ] of tprimitive ;'.split()
+COORDINATES = ('fieldwintargetx','fieldwintargety','fieldwinx','fieldwiny')
+COORDINATE_ORDERS = (('x1','y1','x2','y2'),('x2','y2','x1','y1'))
+MEMBERS = {'stylepr','x1','y1','x2','y2','kspeed','len'}
+EXPORTS = {'utrack':{'arpr'},'ulighthouse':{'fieldwindow','sprline','tprimitive','cprimitivemaxcount'},
+           'ulibproc':{'dist2'}}
+
+
+def fail(message):
+    raise ValueError(f'FIX001: {FIX} {message}')
+
+
+def plan(inputs,texts):
+    modules = pin_sources(inputs,texts,MODULES,fail)
+    return {'id':FIX,'version':1,'stage':'frontend','source':modules[SOURCE],'sha256':MODULES[SOURCE],
+            'modules':modules,
+            'behavior':'Preserve the two arPr[0] scopes with the verified coordinate assignments and Dist2 call'}
+
+
+def verify_project(modules,applied,target):
+    selected = next((row for row in applied if row['id']==FIX),None)
+    if selected is None:
+        return {}
+    if target!=TARGET:
+        fail(f'requires {TARGET}')
+
+    from .scoped_aliases import declared_names
+    from .sbit_bindings import public_names
+
+    expected_paths=selected['modules']
+    active={m.name:m for m in modules if m.is_unit and expected_paths.get(m.name)==m.path}
+    if active.keys()!=expected_paths.keys():
+        fail('requires all four verified units')
+    cycle=active[SOURCE]
+    track=active['utrack']
+    sensitive=set().union(*EXPORTS.values())
+    if any(cycle.keys[i] in sensitive for i in declared_names(cycle)):
+        fail('found a local declaration conflicting with a verified array, constant or parser')
+    direct={name for name,position in cycle.imports if cycle.public(position)}
+    if not EXPORTS.keys()<=direct:
+        fail('requires the direct imports of the verified array, record and Dist2')
+    for visible in (m for m in modules if m.is_unit and m.name in direct):
+        if public_names(visible) & sensitive != EXPORTS.get(visible.name,set()):
+            fail(f'but {visible.name} conflicts with the verified declarations')
+    arrays=[i for i in declared_names(track) if track.keys[i]=='arpr' and track.public(i)]
+    if len(arrays)!=1 or track.keys[arrays[0]:arrays[0]+len(ARRAY)]!=ARRAY:
+        fail('requires the verified public arPr array')
+    return {cycle.path:verified_scopes(cycle)}
+
+
+def verified_scopes(cycle):
+    locations=[i for i,key in enumerate(cycle.keys) if key=='with']
+    if len(locations)!=len(COORDINATE_ORDERS):
+        fail('requires exactly two verified WITH statements')
+    scopes={}
+    for start,order in zip(locations,COORDINATE_ORDERS):
+        body='stylepr := sprline ;'.split()
+        for field,coord in zip(order,COORDINATES):
+            body.extend(f'{field} := fieldwindow . {coord} ;'.split())
+        body.extend('kspeed := 0.2 ; len := dist2 ( x1 , y1 , x2 , y2 ) ;'.split())
+        body_start=start+len(HEADER)
+        end=body_start+len(body)
+        if cycle.keys[start:end+2]!=HEADER+body+['end',';']:
+            fail('requires the measured field assignments and order')
+        fields=frozenset(cycle.tokens[i].start for i in range(body_start,end) if cycle.keys[i] in MEMBERS)
+        scopes[start]=ApprovedWith(start,end,fields)
+    return scopes

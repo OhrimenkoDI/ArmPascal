@@ -5,7 +5,7 @@ and verified Boolean procedure arguments are lowered. Other uses fail closed, in
 """
 from dataclasses import dataclass
 import re
-from .sbit_bindings import bind_imported_sbits, bind_local_sbits, public_names
+from .sbit_bindings import bind_imported_sbits, bind_local_sbits, named_with_scopes, public_names
 from .callback_project import Module
 from .scoped_aliases import declared_names
 from .strings import declaration_names
@@ -52,16 +52,16 @@ def imported_scalar(owner, name, project, scalar_type):
 
 
 def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram_starts=(),direct_adxl_gpio=False,
-                shuttle_fixed_sbits=False):
+                shuttle_fixed_sbits=False, approved_with=None):
     from .frontend import CompatibilityError
     if target is None:return [],set(),False,False,False
-    local_bindings=bind_local_sbits(tokens,path,target,project)
+    local_bindings=bind_local_sbits(tokens,path,target,project,approved_with=approved_with)
     if direct_adxl_gpio:
         from .adxl_gpio_f401 import bind_direct
         local_bindings = bind_direct(local_bindings, target)
     keys=[t.text.lower() for t in tokens];module=Module(tokens,path)
     imported = bind_imported_sbits(module, target, project, local_bindings,
-                                  shuttle_fixed_sbits=shuttle_fixed_sbits)
+                                  shuttle_fixed_sbits=shuttle_fixed_sbits,approved_with=approved_with)
     bindings = {**local_bindings, **imported}
     removed={i for b in local_bindings.values() for i in range(b.declaration_start,b.declaration_end+1)}
     allowed={tokens[i].start for i in removed};covered=set(removed);edits=[]
@@ -82,7 +82,17 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
     timer_reads={i:timer_counter_enable_read(key) for i,key in enumerate(keys)
                  if target==F767_TIMER_TARGET and key in F767_TIMER_COUNTER_ENABLE}
     if not bindings and not candidates and not timer_reads:return [],set(),False,False,False
-    if candidates and any(k in ('with','class','object','label') for k in keys):
+    def scoped_reference(positions):
+        if any(k in ('class','object','label') for k in keys):
+            return True
+        if 'with' not in keys:
+            return False
+        if approved_with is None:
+            return True
+        scopes = named_with_scopes(module,approved_with)
+        return scopes is None or any(start<=i<=end for i in positions for start,end in scopes)
+
+    if candidates and scoped_reference(candidates):
         fail(candidates[0],'RAM bits in WITH/object/class/label scopes require a full scope checker')
     types={'byte':'u8','word':'u16','dword':'u32','longword':'u32','boolean':'bool','integer':'i16','longint':'i32'}
     declarations=declared_names(module);variables={}
@@ -110,7 +120,7 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
         if (module.name in protected or any(keys[i] in protected for i in declarations | enum_declarations(module))
                 or any(protected.intersection(names) for _,_,names in imports.values())):
             fail(first,'F767 counter-enable source or device-memory unit conflicts with a declaration')
-        if any(key in ('with','class','object','label') for key in keys):
+        if scoped_reference(timer_reads):
             fail(first,'F767 counter-enable reads require a direct sbit assignment scope')
         for i in timer_reads:
             destination=bindings.get(keys[i-2]) if i>=2 else None

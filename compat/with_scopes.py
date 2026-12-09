@@ -20,10 +20,19 @@ def named_label_positions(tokens,keys,index):
     return names
 
 
+def approved_with_at(approved, index):
+    if approved is None:
+        return None
+    if isinstance(approved, ApprovedWith):
+        return approved if approved.start == index else None
+    return approved.get(index)
+
+
 def structured_with_end(tokens, keys, index, approved=None):
     """Find the lexical end of a direct or separately verified WITH statement."""
-    if approved is not None and approved.start == index:
-        return approved.end
+    scope = approved_with_at(approved,index)
+    if scope is not None:
+        return scope.end
     if keys[index+2:index+4]!=['do','begin'] or tokens[index+1].kind!='id':
         return None
     depth = 1

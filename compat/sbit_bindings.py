@@ -131,21 +131,21 @@ def imported_gpio_alias(module, declarations, name, position, target, project, c
     return binding
 
 
-def named_with_scopes(module):
+def named_with_scopes(module, approved_with=None):
     from .with_scopes import structured_with_end
 
     scopes = []
     for i, key in enumerate(module.keys):
         if key!='with':
             continue
-        end = structured_with_end(module.tokens,module.keys,i)
+        end = structured_with_end(module.tokens,module.keys,i,approved_with)
         if end is None:
             return None
         scopes.append((i,end))
     return scopes
 
 
-def bind_local_sbits(tokens, path, target, project=None, *, import_gpio_aliases=True):
+def bind_local_sbits(tokens, path, target, project=None, *, import_gpio_aliases=True, approved_with=None):
     """Return checked local declarations; never infer aliases from flat names.
 
     Unit interface prototypes may precede declarations. Implementation/program
@@ -163,7 +163,7 @@ def bind_local_sbits(tokens, path, target, project=None, *, import_gpio_aliases=
     except ValueError as exc:fail(candidates[0],str(exc))
     if any(k in ('class','object','label') for k in keys):
         fail(candidates[0],'sbit binding in object/class/label scopes requires a full scope checker')
-    with_scopes = named_with_scopes(module) if 'with' in keys else ()
+    with_scopes = named_with_scopes(module,approved_with) if 'with' in keys else ()
     if with_scopes is None:
         fail(candidates[0],'sbit binding requires bounded named WITH scopes')
     parameters=parameter_regions(tokens)
@@ -236,12 +236,17 @@ def bind_local_sbits(tokens, path, target, project=None, *, import_gpio_aliases=
             fail(i+4, 'sbit bit exceeds the integer RAM storage width')
         result[name]=SBitBinding(name,register,bit,address,start,end,module.public(start),serial,ram_width,ram_symbol)
     if with_scopes:
-        if any(not binding.imported_gpio_alias for binding in result.values()):
-            fail(candidates[0],'sbit in a module with WITH requires a verified imported F767 GPIO alias')
+        from .with_scopes import approved_with_at
+        if not all(approved_with_at(approved_with,start) for start,_ in with_scopes):
+            if any(not binding.imported_gpio_alias for binding in result.values()):
+                fail(candidates[0],'sbit in a module with WITH requires a verified imported F767 GPIO alias')
+        elif any(not (binding.imported_gpio_alias or
+                      (not binding.public and binding.ram_symbol is not None)) for binding in result.values()):
+            fail(candidates[0],'Local sbit beside verified WITH requires private ordinary RAM or a verified GPIO alias')
         for start,end in with_scopes:
             use = next((i for i in range(start,end+1) if keys[i] in result),None)
             if use is not None:
-                fail(use,'Imported F767 GPIO alias must be outside the WITH scope')
+                fail(use,'The sbit alias must be outside the WITH scope')
     protected=set(result)|register_names|support_names
     if any(binding.ram_symbol is not None for binding in result.values()):
         protected.add('system')
@@ -270,7 +275,7 @@ def bind_local_sbits(tokens, path, target, project=None, *, import_gpio_aliases=
     return result
 
 
-def bind_imported_sbits(module, target, project, local_bindings, *, shuttle_fixed_sbits=False):
+def bind_imported_sbits(module, target, project, local_bindings, *, shuttle_fixed_sbits=False, approved_with=None):
     from .frontend import CompatibilityError
 
     def fail(i, message):
@@ -315,7 +320,8 @@ def bind_imported_sbits(module, target, project, local_bindings, *, shuttle_fixe
     if any(key in ('class','object','label') for key in module.keys):
         fail(min(uses[name] for name in resolved), 'Imported sbit in WITH/object/class/label scope requires a full scope checker')
     if 'with' in module.keys:
-        with_scopes = named_with_scopes(module)
+        from .with_scopes import approved_with_at
+        with_scopes = named_with_scopes(module,approved_with)
         if with_scopes is None:
             fail(min(uses[name] for name in resolved), 'Imported sbit requires bounded named WITH scopes')
         inside = next((i for start,end in with_scopes for i in range(start,end+1)
@@ -339,7 +345,8 @@ def bind_imported_sbits(module, target, project, local_bindings, *, shuttle_fixe
             approved |= directions.keys()
             for name, comparison in directions.items():
                 resolved[name] = replace(resolved[name], gpio_byte_comparison=comparison)
-        outside = [uses[name] for name, binding in resolved.items() if name not in approved and
+        all_verified = all(approved_with_at(approved_with,start) for start,_ in with_scopes)
+        outside = [uses[name] for name, binding in resolved.items() if not all_verified and name not in approved and
                    (target != 'STM32F767ZI' or binding.ram_width != 32 or binding.ram_symbol is None)]
         if outside:
             fail(min(outside), 'Only directly imported ordinary F767 RAM sbit is verified outside bounded WITH scopes')
