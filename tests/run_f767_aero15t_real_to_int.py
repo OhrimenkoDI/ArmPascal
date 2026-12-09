@@ -9,7 +9,7 @@ from unicorn.arm_const import (UC_ARM_REG_C1_C0_2, UC_ARM_REG_FPEXC, UC_ARM_REG_
 import apc
 from audit_aero15t_dtcm_startup import LISTING, LISTING_SHA
 from compat import armbuild
-from compat.aero15t_real_to_int import adjustment
+from compat.aero15t_real_to_int import UNIT, adjustment
 from compat.rtl import ensure_compact_rtl
 from compat.targets import get_target
 from run_f767_goz_uart import EXIT, build_machine, load, read_symbols, store
@@ -35,7 +35,7 @@ def program():
         ('Subtract', adjustment('Delta', '0.024', 'Previous', 'True')),
         ('Add', adjustment('Delta', '360.0/4096.0*24.0/95.0', 'Previous', 'False')),
     )
-    text = [f'program {NAME};', '{$mode objfpc}{$H-}', 'uses APCGozWindowReal;',
+    text = [f'program {NAME};', '{$mode objfpc}{$H-}', f'uses {UNIT};',
             'var Previous, Converted: LongInt;']
     for label,expression in expressions:
         text.extend((f'procedure Probe{label}(Delta: Single);', f'begin Converted := {expression}; end;'))

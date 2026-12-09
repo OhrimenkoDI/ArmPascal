@@ -1,10 +1,11 @@
 """Retain the measured F32 to LongInt assignments in the archived unit."""
 
 from .eth_mmio_f767 import pin_sources
-from .goz_window_strtofloat import TARGET, UNIT
+from .goz_window_strtofloat import TARGET
 
 
 FIX = 'aero15t-real-to-int'
+UNIT = 'APCRealAdjustF767'
 SOURCE = 'utranslate'
 SHA = '76654fe443409fbe45d5d0aa143775efe23d8984d4cb8cd3487da0901e250c62'
 
