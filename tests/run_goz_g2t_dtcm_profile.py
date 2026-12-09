@@ -2,10 +2,11 @@
 
 import argparse
 import hashlib
+import json
 import struct
 
 from unicorn import UC_HOOK_MEM_WRITE
-from unicorn.arm_const import UC_ARM_REG_LR, UC_ARM_REG_PC, UC_ARM_REG_SP
+from unicorn.arm_const import UC_ARM_REG_FPSCR, UC_ARM_REG_LR, UC_ARM_REG_PC, UC_ARM_REG_SP
 
 import apc
 from compat import goz_g2t_dtcm as layout
@@ -95,20 +96,25 @@ def negative_cases(sources):
     return len(variants)
 
 
-def compile_probes(main,units):
+def compile_probes(main,units,work,legacy_fpscr):
     for profile in ('debug','release'):
-        apc.build(main,units,WORK/profile,profile,target=layout.TARGET,dtcm_layout=layout.PROFILE)
+        apc.build(main,units,work/profile,profile,target=layout.TARGET,dtcm_layout=layout.PROFILE,
+                  goz_g2t_legacy_fpscr=legacy_fpscr)
 
 
-def verify(expected):
+def verify(expected,work,legacy_fpscr):
     first,last = layout.RECORD_START,layout.RECORD_END
     for profile in ('debug','release'):
-        folder = WORK/profile
+        folder = work/profile
         image = (folder/(NAME+'.bin')).read_bytes()
         symbols = read_symbols(folder/(NAME+'.symbols.txt'))
+        goal_fpscr = layout.LEGACY_FPSCR_SET_BITS if legacy_fpscr else 0
+        metadata = json.loads((folder/'build-result.json').read_text(encoding='utf-8'))
+        assert metadata.get('startupFPSCRSetBits',0)==goal_fpscr
         stack, reset = struct.unpack_from('<II',image)
         cpu = build_machine(image)
         cpu.reg_write(UC_ARM_REG_SP,stack)
+        cpu.reg_write(UC_ARM_REG_FPSCR,0)
         cpu.mem_write(first-4,b'\xa7'*(last-first+8))
         writes = []
 
@@ -119,6 +125,7 @@ def verify(expected):
         cpu.emu_start(reset,symbols['PASCALMAIN'],count=30000)
         assert cpu.reg_read(UC_ARM_REG_PC)==symbols['PASCALMAIN']
         assert cpu.reg_read(UC_ARM_REG_SP)==stack
+        assert cpu.reg_read(UC_ARM_REG_FPSCR)==goal_fpscr
         assert writes == [(address,4,0) for address in range(first,last,4)]
         cpu.hook_del(hook)
         cpu.reg_write(UC_ARM_REG_LR,EXIT|1)
@@ -127,7 +134,7 @@ def verify(expected):
         results = symbols[f'U_$P${NAME.upper()}_$$_RESULTS']
         assert list(struct.unpack('<'+'I'*len(expected),cpu.mem_read(results,4*len(expected))))==expected
         assert bytes(cpu.mem_read(first-4,4))==bytes(cpu.mem_read(last,4))==b'\xa7'*4
-        print(profile,len(writes),'startup stores and',len(expected),'measurements. SHA-256',
+        print(profile,len(writes),'startup stores, FPSCR',hex(goal_fpscr),'and',len(expected),'measurements. SHA-256',
               hashlib.sha256(image).hexdigest(),flush=True)
 
 
@@ -137,14 +144,16 @@ def main():
     options.add_argument('--compile',action='store_true')
     options.add_argument('--compile-only',action='store_true')
     options.add_argument('--prepare-only',action='store_true')
+    parser.add_argument('--legacy-fpscr',action='store_true')
     args = parser.parse_args()
+    work = WORK/'legacy-fpscr' if args.legacy_fpscr else WORK
     verify_snapshot(ROOT)
     main,units,expected,sources = fixtures()
     print(negative_cases(sources),'negative layout cases passed',flush=True)
     if args.compile or args.compile_only:
-        compile_probes(main,units)
+        compile_probes(main,units,work,args.legacy_fpscr)
     if not (args.prepare_only or args.compile_only):
-        verify(expected)
+        verify(expected,work,args.legacy_fpscr)
     verify_snapshot(ROOT)
 
 

@@ -21,7 +21,7 @@ def backend():
 
 def build(main, units, output, profile, *, rtl_profile='compact', fixes=(), target=None, defines=(),
           defines_files=(), include_dirs=(), libraries=(), legacy_cli_scope=False, exclude_units=(), mparm=None,
-          fpu='auto', dtcm_layout=None, optimize_size=False):
+          fpu='auto', dtcm_layout=None, optimize_size=False, goz_g2t_legacy_fpscr=False):
     if rtl_profile not in ('compact', 'full'):
         raise ValueError('RTL profile must be compact or full')
     libraries=tuple(libraries)
@@ -53,12 +53,13 @@ def build(main, units, output, profile, *, rtl_profile='compact', fixes=(), targ
             legacy_cli_scope = True
         target = 'STM32G030F6' if target is None else target
         return build_locked(inputs, output, profile, module, rtl_profile, fixes, target, defines, defines_files,
-                            include_dirs, libraries, legacy_cli_scope, project, mparm, fpu, dtcm_layout, optimize_size)
+                            include_dirs, libraries, legacy_cli_scope, project, mparm, fpu, dtcm_layout, optimize_size,
+                            goz_g2t_legacy_fpscr)
 
 
 def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, defines, defines_files,
                  include_dirs, libraries=(), legacy_cli_scope=False, project=None, mparm=None, fpu='auto',
-                 dtcm_layout=None, optimize_size=False):
+                 dtcm_layout=None, optimize_size=False, goz_g2t_legacy_fpscr=False):
     marker = output/'build-result.json'
     marker.unlink(missing_ok=True)
     from compat.targets import get_target, select_fpu
@@ -120,6 +121,9 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
     from compat.adxl_gpio_f401 import source_for_target as adxl_gpio_source_for_target
     adxl_gpio_source = adxl_gpio_source_for_target(applied_fixes, selected.name)
     fpu = select_fpu(selected, fpu, (directive for _, info in prepared for directive in info.get('fpuDirectives', ())))
+    if goz_g2t_legacy_fpscr:
+        from compat.goz_g2t_dtcm import validate_legacy_fpscr
+        validate_legacy_fpscr(selected.name, fpu, dtcm_layout)
     source_texts=[text for text,info in prepared]
     source_indices = {str(source): index for index, source in enumerate(inputs)}
 
@@ -270,7 +274,7 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
            'fixedDTCMRecord': any(mapping['fixedDTCMRecord'] for mapping in maps.values()),
            'fixedUART2RxDMABuffer': bool(fixed_uart2_rx),
            'fixedUART5RxDMABuffer': any(mapping['fixedUART5RxDMABuffer'] for mapping in maps.values()),
-           'dtcmLayout': dtcm_layout, 'optimizeSize':optimize_size}
+           'dtcmLayout': dtcm_layout, 'optimizeSize':optimize_size, 'gozG2TLegacyFPSCR':goz_g2t_legacy_fpscr}
     def remap(message):
         def replace(match):
             key = Path(match[1]).stem.lower()
@@ -356,6 +360,8 @@ def main(argv=None):
     dtcm_layouts = (SHUTTLE_DTCM_PROFILE,AERO_DTCM_PROFILE,G2T_DTCM_PROFILE)
     compile_cmd.add_argument('--dtcm-layout', choices=dtcm_layouts,
                              help='Select a verified project DTCM layout')
+    compile_cmd.add_argument('--goz-g2t-legacy-fpscr', action='store_true',
+                             help='Use GOZ-G2T mPARM rounding at hardware FPU startup')
     from compat.fixes import FIX_NAMES
     compile_cmd.add_argument('--fix', choices=FIX_NAMES, action='append', default=[],
                              help='Apply an explicit fix to the exact known source version')
@@ -368,6 +374,8 @@ def main(argv=None):
                            help='Floating-point mode for the project (default: target hardware when available)')
     mparm_cmd.add_argument('--dtcm-layout', choices=dtcm_layouts,
                            help='Select a verified project DTCM layout')
+    mparm_cmd.add_argument('--goz-g2t-legacy-fpscr', action='store_true',
+                           help='Use GOZ-G2T mPARM rounding at hardware FPU startup')
     mparm_cmd.add_argument('--library', choices=LIBRARY_IDS, action='append', default=[])
     mparm_cmd.add_argument('--exclude-unit', action='append', default=[])
     mparm_cmd.add_argument('--fix', choices=FIX_NAMES, action='append', default=[])
@@ -398,7 +406,8 @@ def main(argv=None):
             profile = args.profile or ('debug' if '-DBG' in info['translatedFlags'] else 'release')
             result = build(project, [], args.output, profile, fixes=args.fix, include_dirs=include_dirs,
                            defines_files=plds, libraries=args.library, exclude_units=args.exclude_unit, mparm=info,
-                           fpu=args.fpu, dtcm_layout=args.dtcm_layout, optimize_size=args.optimize_size)
+                           fpu=args.fpu, dtcm_layout=args.dtcm_layout, optimize_size=args.optimize_size,
+                           goz_g2t_legacy_fpscr=args.goz_g2t_legacy_fpscr)
             if '-MSF' not in info['translatedFlags']:
                 print(json.dumps(result, indent=2))
         else:
@@ -406,7 +415,8 @@ def main(argv=None):
                            rtl_profile=args.rtl_profile, fixes=args.fix, target=args.target,
                            defines=args.define, defines_files=args.defines_file, include_dirs=args.include_dir,
                            libraries=args.library, legacy_cli_scope=args.legacy_cli_scope, exclude_units=args.exclude_unit,
-                           fpu=args.fpu, dtcm_layout=args.dtcm_layout, optimize_size=args.optimize_size)
+                           fpu=args.fpu, dtcm_layout=args.dtcm_layout, optimize_size=args.optimize_size,
+                           goz_g2t_legacy_fpscr=args.goz_g2t_legacy_fpscr)
             print(json.dumps(result, indent=2))
     except (ValueError, RuntimeError, OSError) as exc:
         print(str(exc), file=sys.stderr)
