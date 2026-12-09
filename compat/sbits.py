@@ -385,6 +385,18 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
             return None
         return Expr(f'System.Ord({value} {keys[first+1]} 0)','bit',True)
 
+    def boolean_bit_literal(first,last):
+        name=keys[first]
+        if last!=first+1 or name not in ('true','false'):
+            return None
+        from .const_pointers import enum_declarations
+        if (module.name==name or any(key in ('with','class','object') for key in keys)
+                or any(keys[i]==name for i in declarations | enum_declarations(module))
+                or any(name in names for _,start,names in imports.values() if start<=first)):
+            return None
+        value=int(name=='true')
+        return Expr(f'${value}', 'literal', False, value)
+
     from .sbit_calls import boolean_arguments
     for first,last in boolean_arguments(module,project,bindings):
         value=parse(first,last)
@@ -404,7 +416,8 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
             else:lhs=validate_lhs(i)
             if last<len(keys) and keys[last] in ('to','downto'):fail(i,'sbit cannot be used in a FOR control assignment')
             connection=bindings.get(keys[name]) if write and ram_lhs is None else None
-            value=(gpio_comparison(first,last,connection)
+            literal=boolean_bit_literal(first,last) if write else None
+            value=(literal or gpio_comparison(first,last,connection)
                    or fixed_ram_word_comparison(first,last,connection)
                    or parse(first,last))
             if value.kind in ('bool','i16','i32','shift16','shift32'):

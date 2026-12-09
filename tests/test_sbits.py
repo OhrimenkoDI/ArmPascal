@@ -25,6 +25,13 @@ class SBitLoweringTests(unittest.TestCase):
         with self.assertRaisesRegex(CompatibilityError,'MP022.*Only bitwise'):
             convert('Led:=Key or Other or Byte(Third);',declarations)
 
+    def test_direct_boolean_literals_use_one_bit(self):
+        code,_ = convert('Led:=True; Led:=False;')
+        self.assertIn('APCWriteGPIOBit($40020014, 2, $1)',code)
+        self.assertIn('APCWriteGPIOBit($40020014, 2, $0)',code)
+        with self.assertRaisesRegex(CompatibilityError,'MP022'):
+            convert('Led:=True;', 'const True=3; var Led:sbit at GPIOA_ODR.2;')
+
     def test_empty_var_sections_and_comments(self):
         code,_=convert('Led:=1;','var Led: {keep comment} sbit at GPIOA_ODR.2;')
         self.assertNotIn('var ',code.lower());self.assertIn('{keep comment}',code)
