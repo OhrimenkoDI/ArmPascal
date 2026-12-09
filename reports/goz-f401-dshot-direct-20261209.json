@@ -1,0 +1,119 @@
+{
+  "casesPerImage": 6240,
+  "numberOfInputs": 2080,
+  "pulsePairs": [
+    [
+      32,
+      65
+    ],
+    [
+      0,
+      65535
+    ],
+    [
+      17,
+      17
+    ]
+  ],
+  "nativeSha256": "c80d76df399540cfd13d547ffd5181aa495ac7ade41f29cdd432a1a39cf931c2",
+  "hardwareAccessed": false,
+  "profiles": [
+    {
+      "profile": "release",
+      "beforeSha256": "4b433f7325bcea08a4d2eabd81b740ef8c8c5bb3932be84f9bf0724ce8e482c1",
+      "afterSha256": "1f35b5eea2b2260d79907c3872bb8794aecd51cbce71d1330c0771d9d79191a6",
+      "beforeValidInstructions": [
+        1014,
+        1028
+      ],
+      "afterValidInstructions": [
+        172,
+        186
+      ],
+      "deltaHistogram": {
+        "-842": 6144,
+        "-38": 96
+      },
+      "dmaIrqScenarios": 34,
+      "activeDShotIrqInstructions": {
+        "before": 3377,
+        "after": 813
+      },
+      "before": {
+        "flashBytes": 18445,
+        "staticRamBytes": 6328,
+        "saveChannelInstructionBytes": 204,
+        "saveChannelCallSites": 2
+      },
+      "after": {
+        "flashBytes": 18329,
+        "staticRamBytes": 6328,
+        "saveChannelInstructionBytes": 88,
+        "saveChannelCallSites": 0
+      },
+      "regression": {
+        "hardwareAccessed": false,
+        "baseline": "4b433f7325bcea08a4d2eabd81b740ef8c8c5bb3932be84f9bf0724ce8e482c1",
+        "candidate": "1f35b5eea2b2260d79907c3872bb8794aecd51cbce71d1330c0771d9d79191a6",
+        "verifiedCases": {
+          "modeCommands": 30,
+          "commands": 78,
+          "telemetry": 120,
+          "HX711": 120,
+          "TIM3": 196
+        }
+      }
+    },
+    {
+      "profile": "debug",
+      "beforeSha256": "5a2605974e20ee61bf4f25b468d6ed5b6ad87b9dafe5deb13e290473bcc96036",
+      "afterSha256": "02ecb6ad2caad25e98d1d287e23290b9935b9b9037f354748f8064090f8d8268",
+      "beforeValidInstructions": [
+        1551,
+        1551
+      ],
+      "afterValidInstructions": [
+        354,
+        354
+      ],
+      "deltaHistogram": {
+        "-1197": 6144,
+        "-16": 96
+      },
+      "dmaIrqScenarios": 34,
+      "activeDShotIrqInstructions": {
+        "before": 5118,
+        "after": 1511
+      },
+      "before": {
+        "flashBytes": 27085,
+        "staticRamBytes": 6328,
+        "saveChannelInstructionBytes": 384,
+        "saveChannelCallSites": 2
+      },
+      "after": {
+        "flashBytes": 26961,
+        "staticRamBytes": 6328,
+        "saveChannelInstructionBytes": 260,
+        "saveChannelCallSites": 0
+      },
+      "regression": {
+        "hardwareAccessed": false,
+        "baseline": "5a2605974e20ee61bf4f25b468d6ed5b6ad87b9dafe5deb13e290473bcc96036",
+        "candidate": "02ecb6ad2caad25e98d1d287e23290b9935b9b9037f354748f8064090f8d8268",
+        "verifiedCases": {
+          "modeCommands": 30,
+          "commands": 78,
+          "telemetry": 120,
+          "HX711": 120,
+          "TIM3": 196
+        }
+      }
+    }
+  ],
+  "status": "passed",
+  "nativeFlashBytes": 19616,
+  "target": "STM32F401RC",
+  "buildDirectory": "build/f401-dshot-direct",
+  "fix": "goz-compact-dshot"
+}

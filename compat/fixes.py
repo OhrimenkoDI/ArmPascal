@@ -49,7 +49,7 @@ SERVO_FLASH_SHA256 = '6f77554c7dc4201b0e89bcbba9fa52b88d011ef07389c6bdb38bf03401
 FIX_NAMES = ('crc32-bounds','crc16-word-count','goz-systick-reload','goz-adxl-hardware-i2c', ADXL_GPIO_FIX,
              'goz-uart-startup','goz-real32','goz-share-pwm-cases','goz-pack-telemetry','goz-share-mode-reply',
              'goz-share-greeting','goz-clear-tim3-buffers','goz-direct-command-bytes',
-             'goz-share-timer-mode-setup','goz-share-pwm-scales','goz-window-ether-addresses',
+             'goz-share-timer-mode-setup','goz-share-pwm-scales','goz-compact-dshot','goz-window-ether-addresses',
              'ether-address-copies','goz-window-move','goz-window-hal-byte-access','goz-window-fillchar',
              'goz-window-ether-mmio','goz-window-ether-constants','goz-window-ether-casts','goz-window-hal-set','goz-window-dwt','goz-window-scb-cache-sfr',
              'goz-window-gpio-mmio','goz-window-hal-scalar-constants','goz-window-hal-rcc','goz-window-hal-word-pointers','goz-window-hal-dac-scb','goz-window-moveex','goz-window-delay-cycle','goz-window-sqrt-f4',
@@ -110,6 +110,31 @@ def goz_adxl_edits(source):
     start = source.index(call)
     edits.append(fixed_width_edit(source, start, start+len('I2C1_Write_DMA'), ('WriteADXLPage ',)))
     return edits
+
+
+def goz_compact_dshot_edits(source):
+    entry = source.rindex('Procedure SaveChanel(var arTIM3Ch:tarTIM;varW:word);')
+    declarations = '  csum_data,crc:word;'
+    first = source.index(declarations, entry)
+    last = source.index('  i:byte;', first)+len('  i:byte;')
+    locals_edit = fixed_width_edit(source, first, last, ('  Frame,crc:dword;', ' i:dword;'))
+    first = source.index('  csum_data:= (varW shl 1)or 0;', last)
+    last = source.index('\nend;', first)+1
+    body_edit = fixed_width_edit(source, first, last, (
+        '  Frame:=(varW shl 1);',
+        '  crc:=(Frame shr 4) xor Frame;',
+        '  crc:=(crc xor (crc shr 8)) and $0F;',
+        '  Frame:=(Frame shl 20)',
+        '       or (crc shl 16);',
+        '  for i:=0 to 15 do',
+        ' begin',
+        '    if LongInt(Frame)<0',
+        '  then arTIM3Ch[i]:=VarCW1',
+        '    else arTIM3Ch[i]:=VarCW0;',
+        '   Frame:=Frame shl 1;',
+        '  end;',
+    ))
+    return [locals_edit, body_edit]
 
 
 def goz_uart_startup_edits(source):
@@ -756,6 +781,19 @@ def plan_fixes(inputs, source_texts, requested):
                         'sha256': GOZ_TIM3_PWM_SHA256, 'stage': 'before-preprocess',
                         'supersedes': 'goz-share-pwm-cases',
                         'behavior': 'Use one compare update with bounded integer scales and preserve DShot commands'})
+    if 'goz-compact-dshot' in requested:
+        matches = [(path, source) for path, source in zip(inputs, source_texts)
+                   if hashlib.sha256(path.read_bytes()).hexdigest() == GOZ_TIM3_PWM_SHA256]
+        if len(matches) != 1:
+            raise ValueError('FIX001: goz-compact-dshot requires the unchanged GozStend uTim3DMA401 source, '
+                             'SHA-256 ' + GOZ_TIM3_PWM_SHA256)
+        path, source = matches[0]
+        if path.read_bytes().decode('cp1251') != source:
+            raise ValueError('FIX001: Source changed while planning goz-compact-dshot')
+        edits.setdefault(path, []).extend(goz_compact_dshot_edits(source))
+        applied.append({'id': 'goz-compact-dshot', 'version': 1, 'source': str(path),
+                        'sha256': GOZ_TIM3_PWM_SHA256, 'stage': 'before-preprocess',
+                        'behavior': 'Pack all 16 DShot bits into one local word and preserve 16 ordered pulse stores'})
     if 'goz-pack-telemetry' in requested:
         matches = [(path, source) for path, source in zip(inputs, source_texts)
                    if hashlib.sha256(path.read_bytes()).hexdigest() == GOZ_TELEMETRY_SHA256]
