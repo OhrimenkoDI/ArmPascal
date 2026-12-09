@@ -1,0 +1,163 @@
+{
+  "status": "passed",
+  "hardwareLogs": "build/bench-two-boards/f767-w7-release-35777",
+  "target": "STM32F767ZI",
+  "mparmFlashBytes": 38896,
+  "profiles": {
+    "release": {
+      "before": {
+        "flashBytes": 46321,
+        "staticRamBytes": 137304,
+        "sha256": "7fb9779a059a8c7f990aa9ae70432f6fbc184d28722e61488f71cb4045fe9b34"
+      },
+      "after": {
+        "flashBytes": 35777,
+        "staticRamBytes": 136612,
+        "sha256": "db5042d0bf082ac403a7c1505b2652ef3aeed0f326df32dfd1bb6f1b5f45df01"
+      },
+      "machineTraceCases": 256,
+      "eventsPerCase": 212,
+      "instructions": [
+        9777,
+        2541
+      ],
+      "startupFpCases": 16
+    },
+    "debug": {
+      "before": {
+        "flashBytes": 65089,
+        "staticRamBytes": 137304,
+        "sha256": "2da9c3372f8430bbe4717e9e221d5bc20e57b03078e1beb03c8d5724b3a9541d"
+      },
+      "after": {
+        "flashBytes": 54249,
+        "staticRamBytes": 136612,
+        "sha256": "5eaa13d018b82c6c685682116122312f65f156e898f4db1e5c464341ceed9e68"
+      },
+      "machineTraceCases": 256,
+      "eventsPerCase": 216,
+      "instructions": [
+        14097,
+        3784
+      ],
+      "startupFpCases": 16
+    }
+  },
+  "hardware": {
+    "probeSerial": "0669FF555071494867074953",
+    "backupSha256": "b5eb7d24375580e6d275614a6e372a6b6ae5459d61e3c4fdcf667be2b2609e13",
+    "resetUtc": "2026-12-09T07:38:20.958+00:00",
+    "verifiedReadback": [
+      {
+        "bytes": 35777,
+        "sha256": "db5042d0bf082ac403a7c1505b2652ef3aeed0f326df32dfd1bb6f1b5f45df01",
+        "file": "program-candidate-readback-1.bin"
+      },
+      {
+        "bytes": 35777,
+        "sha256": "db5042d0bf082ac403a7c1505b2652ef3aeed0f326df32dfd1bb6f1b5f45df01",
+        "file": "program-candidate-readback-2.bin"
+      }
+    ],
+    "runtimeNetwork": {
+      "neighborsInitial": [
+        {
+          "IPAddress": "10.17.3.15",
+          "LinkLayerAddress": "00-00-00-00-00-00",
+          "State": 0
+        }
+      ],
+      "targetIPv4": "10.17.3.15",
+      "expectedMac": "0e-ad-0a-11-03-0f",
+      "pings": [
+        {
+          "sentUtc": "2026-12-09T07:38:31.854+00:00",
+          "receivedUtc": "2026-12-09T07:38:31.857+00:00",
+          "localIPv4": "10.17.3.10",
+          "replyCount": 1,
+          "win32Error": null,
+          "replyIPv4": "10.17.3.15",
+          "icmpStatus": 0,
+          "rttMs": 2
+        },
+        {
+          "sentUtc": "2026-12-09T07:38:32.117+00:00",
+          "receivedUtc": "2026-12-09T07:38:32.118+00:00",
+          "localIPv4": "10.17.3.10",
+          "replyCount": 1,
+          "win32Error": null,
+          "replyIPv4": "10.17.3.15",
+          "icmpStatus": 0,
+          "rttMs": 1
+        },
+        {
+          "sentUtc": "2026-12-09T07:38:32.385+00:00",
+          "receivedUtc": "2026-12-09T07:38:32.387+00:00",
+          "localIPv4": "10.17.3.10",
+          "replyCount": 1,
+          "win32Error": null,
+          "replyIPv4": "10.17.3.15",
+          "icmpStatus": 0,
+          "rttMs": 1
+        }
+      ],
+      "arpDeleteExit": 0,
+      "neighborsBeforePing": [
+        {
+          "IPAddress": "10.17.3.15",
+          "LinkLayerAddress": "00-00-00-00-00-00",
+          "State": 0
+        }
+      ],
+      "arpCheckedUtc": "2026-12-09T07:38:31.854+00:00",
+      "arpRecreatedObserved": false,
+      "arpUnresolvedBeforePing": true,
+      "neighborsAfterPing": [
+        {
+          "IPAddress": "10.17.3.15",
+          "LinkLayerAddress": "0E-AD-0A-11-03-0F",
+          "State": 5
+        }
+      ],
+      "matchingIcmpReplies": 3,
+      "status": "passed"
+    }
+  },
+  "applicationUdp": {
+    "source": "10.17.3.10",
+    "target": [
+      "10.17.3.15",
+      4010
+    ],
+    "requests": [
+      {
+        "id": "41524d01",
+        "peer": [
+          "10.17.3.15",
+          4010
+        ],
+        "responseBytes": 10,
+        "matched": true
+      },
+      {
+        "id": "41524d02",
+        "peer": [
+          "10.17.3.15",
+          4010
+        ],
+        "responseBytes": 10,
+        "matched": true
+      },
+      {
+        "id": "41524d03",
+        "peer": [
+          "10.17.3.15",
+          4010
+        ],
+        "responseBytes": 10,
+        "matched": true
+      }
+    ],
+    "status": "passed"
+  }
+}

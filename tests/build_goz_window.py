@@ -26,10 +26,14 @@ LIBRARIES = (
 )
 
 
-def build(output, profile):
+def build(output, profile, *, compact=False):
     files = (verify_snapshot(SNAPSHOT), verify_snapshot(INCLUDES))
+    fixes, libraries = FIXES, LIBRARIES
+    if compact:
+        fixes += ('goz-window-startup-fp', 'goz-window-compact-io')
+        libraries += ('startup-fp-goz-f767', 'window-io-f767')
     result = apc.build(SNAPSHOT / 'GOZWindow.mppar', [], output, profile,
-                       include_dirs=(INCLUDES,), fixes=FIXES, libraries=LIBRARIES)
+                       include_dirs=(INCLUDES,), fixes=fixes, libraries=libraries)
     if files != (verify_snapshot(SNAPSHOT), verify_snapshot(INCLUDES)):
         raise RuntimeError('The project snapshot changed during compilation')
     project = result['legacyProject']
@@ -43,9 +47,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--profile', default='release', choices=('release', 'debug'))
     parser.add_argument('--output', type=Path)
+    parser.add_argument('--compact', action='store_true',
+                        help='Use the verified compact startup and fixed I/O cycles')
     args = parser.parse_args()
-    output = args.output or apc.ROOT/'build'/'goz-window-arm'/args.profile
-    build(output,args.profile)
+    directory = 'goz-window-arm-compact' if args.compact else 'goz-window-arm'
+    output = args.output or apc.ROOT/'build'/directory/args.profile
+    build(output,args.profile,compact=args.compact)
 
 
 if __name__ == '__main__':
