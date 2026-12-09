@@ -33,7 +33,7 @@ def convert(*, body=PAIR+' '+WITH, owner=OWNER, consumer=CONSUMER, enabled=True)
     path, owner_path = 'uTranslate.mpas', 'uPerf.mpas'
     project = StringProject([source,owner], [path,owner_path])
     return translate(source, path, target='STM32F767ZI', project_string_storage=project,
-                     shuttle_fixed_outprog=enabled)
+                     shuttle_fixed_sbits=enabled)
 
 
 class ShuttleOutProgTests(unittest.TestCase):

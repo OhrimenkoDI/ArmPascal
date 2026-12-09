@@ -154,7 +154,7 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
                                       goz_window_strtofloat=str(source)==strtofloat_source,
                                       goz_window_vector_real=str(source)==vector_real_source,
                                       dtcm_layout=dtcm_layout if str(source) == dtcm_owner else None,
-                                      shuttle_fixed_outprog=dtcm_owner is not None)
+                                      shuttle_fixed_sbits=dtcm_owner is not None)
         except CompatibilityError as exc:
             raise_source_error(exc)
         mapping['preprocessor']=prepared[index][1]

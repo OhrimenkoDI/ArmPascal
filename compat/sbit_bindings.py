@@ -269,7 +269,7 @@ def bind_local_sbits(tokens, path, target, project=None, *, import_gpio_aliases=
     return result
 
 
-def bind_imported_sbits(module, target, project, local_bindings, *, shuttle_fixed_outprog=False):
+def bind_imported_sbits(module, target, project, local_bindings, *, shuttle_fixed_sbits=False):
     from .frontend import CompatibilityError
 
     def fail(i, message):
@@ -322,9 +322,11 @@ def bind_imported_sbits(module, target, project, local_bindings, *, shuttle_fixe
         if inside is not None:
             fail(inside, 'Imported sbit in WITH/object/class/label scope requires a full scope checker')
         approved = frozenset()
-        if shuttle_fixed_outprog and target == 'STM32F767ZI':
+        if shuttle_fixed_sbits and target == 'STM32F767ZI':
             from .goz_shuttle_dtcm import verified_outprog_clears
+            from .goz_shuttle_main_status import verified_manual_stop_stores
             approved = verified_outprog_clears(module, resolved, defining_units)
+            approved |= verified_manual_stop_stores(module, resolved, defining_units)
         outside = [uses[name] for name, binding in resolved.items() if name not in approved and
                    (target != 'STM32F767ZI' or binding.ram_width != 32 or binding.ram_symbol is None)]
         if outside:

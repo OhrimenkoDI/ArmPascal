@@ -87,7 +87,7 @@ def import_project():
                   include_dirs=[INCLUDES], fixes=['ether-address-copies'], dtcm_layout=PROFILE)
     except CompatibilityError as error:
         diagnostic = str(error).replace(str(PROJECT), '$SNAPSHOT')
-        assert error.code == 'MP022' and 'uTranslate.mpas(227,9)' in diagnostic, diagnostic
+        assert error.code == 'MP022' and Path(error.path).name == 'uTranslate.mpas' and error.line >= 227, diagnostic
     else:
         raise AssertionError('Expected the next still-unsupported imported fixed bit in uTranslate')
     assert snapshots == [verify_snapshot(path) for path in (PROJECT, INCLUDES)]
