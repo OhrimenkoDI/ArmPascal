@@ -9,14 +9,17 @@ import struct
 from .targets import get_target
 
 
-def board_sources(target, *, fixed_dtcm_record=False, fixed_uart2_rx=False):
+def board_sources(target, *, fixed_dtcm_record=False, fixed_uart2_rx=False, dtcm_layout=None):
+    if dtcm_layout is not None and not fixed_dtcm_record:
+        raise ValueError('DTCM001: A fixed DTCM layout requires a verified record')
     dtcm_startup = ''
     if fixed_dtcm_record:
-        from .absolute_ram import TARGET, WINDOW_START, WINDOW_END
+        from .absolute_ram import TARGET, record_window
         if target.name != TARGET:
             raise ValueError('MP006: Fixed DTCM record requires STM32F767ZI')
-        dtcm_startup = f"""  ldr r1, ={WINDOW_START:#010x}
-  ldr r2, ={WINDOW_END:#010x}
+        start_address, end_address = record_window(dtcm_layout)
+        dtcm_startup = f"""  ldr r1, ={start_address:#010x}
+  ldr r2, ={end_address:#010x}
 6:
   str r3, [r1], #4
   cmp r1, r2
@@ -181,7 +184,9 @@ def build(cfg, profile, backend):
     board = out/'core-board'; board.mkdir(exist_ok=True)
     fixed_dtcm_record = cfg.get('fixedDTCMRecord', False)
     fixed_uart2_rx = cfg.get('fixedUART2RxDMABuffer',False)
-    assembly, unit = board_sources(target, fixed_dtcm_record=fixed_dtcm_record, fixed_uart2_rx=fixed_uart2_rx)
+    dtcm_layout = cfg.get('dtcmLayout')
+    assembly, unit = board_sources(target, fixed_dtcm_record=fixed_dtcm_record,
+                                   fixed_uart2_rx=fixed_uart2_rx, dtcm_layout=dtcm_layout)
     bindings=cfg.get('interruptBindings',[])
     if bindings:
         from .interrupts import render_startup
@@ -228,8 +233,11 @@ def build(cfg, profile, backend):
               'abi':'soft-float; no FPU initialization' if target.fpu=='SOFT' else 'core-register float arguments; hardware FPU initialized',
               'interruptBindings':bindings}
     if fixed_dtcm_record:
-        from .absolute_ram import WINDOW_START, WINDOW_END
-        result['fixedDTCMRecord'] = {'address': WINDOW_START, 'bytes': WINDOW_END - WINDOW_START}
+        from .absolute_ram import record_window
+        start_address, end_address = record_window(dtcm_layout)
+        result['fixedDTCMRecord'] = {'address': start_address, 'bytes': end_address - start_address}
+        if dtcm_layout is not None:
+            result['dtcmLayout'] = dtcm_layout
     if fixed_uart2_rx:
         from .uart2_rx_dma_f767 import WINDOW_START, BYTES, TRANSFERS
         result['fixedUART2RxDMABuffer'] = {'address': WINDOW_START, 'bytes': BYTES, 'transferBytes': TRANSFERS}

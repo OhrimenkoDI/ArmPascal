@@ -21,7 +21,7 @@ def backend():
 
 def build(main, units, output, profile, *, rtl_profile='compact', fixes=(), target=None, defines=(),
           defines_files=(), include_dirs=(), libraries=(), legacy_cli_scope=False, exclude_units=(), mparm=None,
-          fpu='auto'):
+          fpu='auto', dtcm_layout=None):
     if rtl_profile not in ('compact', 'full'):
         raise ValueError('RTL profile must be compact or full')
     libraries=tuple(libraries)
@@ -53,11 +53,12 @@ def build(main, units, output, profile, *, rtl_profile='compact', fixes=(), targ
             legacy_cli_scope = True
         target = 'STM32G030F6' if target is None else target
         return build_locked(inputs, output, profile, module, rtl_profile, fixes, target, defines, defines_files,
-                            include_dirs, libraries, legacy_cli_scope, project, mparm, fpu)
+                            include_dirs, libraries, legacy_cli_scope, project, mparm, fpu, dtcm_layout)
 
 
 def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, defines, defines_files,
-                 include_dirs, libraries=(), legacy_cli_scope=False, project=None, mparm=None, fpu='auto'):
+                 include_dirs, libraries=(), legacy_cli_scope=False, project=None, mparm=None, fpu='auto',
+                 dtcm_layout=None):
     marker = output/'build-result.json'
     marker.unlink(missing_ok=True)
     from compat.targets import get_target, select_fpu
@@ -130,6 +131,8 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
     indexed_with = verify_indexed_with(string_storage.modules, applied_fixes, selected.name)
     from compat.goz_window_strtofloat import source_for_target as strtofloat_source_for_target
     strtofloat_source = strtofloat_source_for_target(applied_fixes,selected.name,fpu)
+    from compat.goz_shuttle_dtcm import verify_project as verify_shuttle_dtcm
+    dtcm_owner = verify_shuttle_dtcm(dtcm_layout, selected.name, string_storage.modules)
     from compat.goz_window_vector_real import source_for_target as vector_real_source_for_target
     vector_real_source = vector_real_source_for_target(applied_fixes,selected.name,fpu)
     for index, (source, text) in enumerate(zip(inputs, source_texts)):
@@ -149,7 +152,8 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
                                       legacy_sqrt_f4=fpu if str(source)==sqrt_f4_source else None,
                                       approved_with=indexed_with.get(str(source)),
                                       goz_window_strtofloat=str(source)==strtofloat_source,
-                                      goz_window_vector_real=str(source)==vector_real_source)
+                                      goz_window_vector_real=str(source)==vector_real_source,
+                                      dtcm_layout=dtcm_layout if str(source) == dtcm_owner else None)
         except CompatibilityError as exc:
             raise_source_error(exc)
         mapping['preprocessor']=prepared[index][1]
@@ -195,7 +199,7 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
            'unitPaths': [generated, ROOT/'compat/runtime'], 'target':selected.name, 'fpu':fpu,
            'interruptBindings':interrupt_plan.report(), 'deferStatistics':True,
            'fixedDTCMRecord': any(mapping['fixedDTCMRecord'] for mapping in maps.values()),
-           'fixedUART2RxDMABuffer': bool(fixed_uart2_rx)}
+           'fixedUART2RxDMABuffer': bool(fixed_uart2_rx), 'dtcmLayout': dtcm_layout}
     def remap(message):
         def replace(match):
             key = Path(match[1]).stem.lower()
@@ -273,6 +277,9 @@ def main(argv=None):
     compile_cmd.add_argument('--include-dir', type=Path, action='append', default=[], help='Copied include search directory (repeatable)')
     compile_cmd.add_argument('--rtl-profile', choices=['compact', 'full'], default='compact',
                              help='compact: core RTL without resources; full: installed embedded RTL')
+    from compat.goz_shuttle_dtcm import PROFILE as SHUTTLE_DTCM_PROFILE
+    compile_cmd.add_argument('--dtcm-layout', choices=(SHUTTLE_DTCM_PROFILE,),
+                             help='Select a verified project DTCM layout')
     from compat.fixes import FIX_NAMES
     compile_cmd.add_argument('--fix', choices=FIX_NAMES, action='append', default=[],
                              help='Apply an explicit fix to the exact known source version')
@@ -281,6 +288,8 @@ def main(argv=None):
     mparm_cmd.add_argument('--profile', choices=('debug', 'release'))
     mparm_cmd.add_argument('--fpu', choices=('auto','soft','hardware'), default='auto',
                            help='Floating-point mode for the project (default: target hardware when available)')
+    mparm_cmd.add_argument('--dtcm-layout', choices=(SHUTTLE_DTCM_PROFILE,),
+                           help='Select a verified project DTCM layout')
     mparm_cmd.add_argument('--library', choices=LIBRARY_IDS, action='append', default=[])
     mparm_cmd.add_argument('--exclude-unit', action='append', default=[])
     mparm_cmd.add_argument('--fix', choices=FIX_NAMES, action='append', default=[])
@@ -311,7 +320,7 @@ def main(argv=None):
             profile = args.profile or ('debug' if '-DBG' in info['translatedFlags'] else 'release')
             result = build(project, [], args.output, profile, fixes=args.fix, include_dirs=include_dirs,
                            defines_files=plds, libraries=args.library, exclude_units=args.exclude_unit, mparm=info,
-                           fpu=args.fpu)
+                           fpu=args.fpu, dtcm_layout=args.dtcm_layout)
             if '-MSF' not in info['translatedFlags']:
                 print(json.dumps(result, indent=2))
         else:
@@ -319,7 +328,7 @@ def main(argv=None):
                            rtl_profile=args.rtl_profile, fixes=args.fix, target=args.target,
                            defines=args.define, defines_files=args.defines_file, include_dirs=args.include_dir,
                            libraries=args.library, legacy_cli_scope=args.legacy_cli_scope, exclude_units=args.exclude_unit,
-                           fpu=args.fpu)
+                           fpu=args.fpu, dtcm_layout=args.dtcm_layout)
             print(json.dumps(result, indent=2))
     except (ValueError, RuntimeError, OSError) as exc:
         print(str(exc), file=sys.stderr)

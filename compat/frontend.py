@@ -150,7 +150,7 @@ def findings(tokens, allowed_literals=(), allowed_identifiers=(), allowed_member
     return result
 
 
-def translate(source, path='<source>', *, project_routines=(), project_strings=(), project_string_types=(), project_records=(), project_char_types=(), project_callbacks=None, project_string_storage=None, project_interrupts=None, extra_edits=(), target=None, libraries=(), ethernet_mmio_role=None, legacy_dwt_sfr=False, legacy_scb_cache_sfr=False, gpio_mmio_role=None, legacy_delay_cycle=False, legacy_sqrt_f4=None, approved_with=None, direct_adxl_gpio=False, goz_window_strtofloat=False, goz_window_vector_real=False):
+def translate(source, path='<source>', *, project_routines=(), project_strings=(), project_string_types=(), project_records=(), project_char_types=(), project_callbacks=None, project_string_storage=None, project_interrupts=None, extra_edits=(), target=None, libraries=(), ethernet_mmio_role=None, legacy_dwt_sfr=False, legacy_scb_cache_sfr=False, gpio_mmio_role=None, legacy_delay_cycle=False, legacy_sqrt_f4=None, approved_with=None, direct_adxl_gpio=False, goz_window_strtofloat=False, goz_window_vector_real=False, dtcm_layout=None):
     tokens = tokenize(source, path)
     sig = [t for t in tokens if t.kind not in ('space', 'comment')]
     from .goz_window_strtofloat import UNIT as GOZ_REAL_UNIT, verify_call as verify_strtofloat
@@ -234,7 +234,7 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     sfr_edits, sfr_starts = lower_absolute_sfr(sig, path, target, fixed_sfr_starts)
     string_edits.extend(sfr_edits)
     from .absolute_ram import bind_absolute_ram
-    _, ram_edits, absolute_ram_starts, dtcm_record = bind_absolute_ram(sig, path, target)
+    _, ram_edits, absolute_ram_starts, dtcm_record = bind_absolute_ram(sig, path, target, dtcm_layout=dtcm_layout)
     string_edits.extend(ram_edits)
     from .systick import lower_systick
     core_edits,core_starts=lower_systick(sig,path,libraries)

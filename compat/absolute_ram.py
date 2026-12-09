@@ -18,7 +18,16 @@ SCALARS = {
 }
 
 
-def bind_absolute_ram(tokens, path, target):
+def record_window(layout=None):
+    if layout is None:
+        return WINDOW_START, WINDOW_END
+    from .goz_shuttle_dtcm import PROFILE, WINDOW_END as SHUTTLE_END
+    if layout != PROFILE:
+        raise ValueError(f'DTCM001: Unknown fixed DTCM layout {layout}')
+    return WINDOW_START, SHUTTLE_END
+
+
+def bind_absolute_ram(tokens, path, target, *, dtcm_layout=None):
     from .frontend import CompatibilityError
 
     if target is None or target.upper() != TARGET:
@@ -75,8 +84,10 @@ def bind_absolute_ram(tokens, path, target):
                     or keys[type_declarations[0]+1:type_declarations[0]+3] != ['=', 'record']):
                 fail(i, 'Fixed DTCM aggregate storage requires a local named record type')
             record_name = tokens[i-2].text
-            guard = (f'{{$if SizeOf({record_name}) <> {WINDOW_END - WINDOW_START}}}'
-                     '{$error MP006: Fixed DTCM record must fill the 240-byte application window}'
+            start_address, end_address = record_window(dtcm_layout)
+            record_bytes = end_address - start_address
+            guard = (f'{{$if SizeOf({record_name}) <> {record_bytes}}}'
+                     f'{{$error MP006: Fixed DTCM record must fill the {record_bytes}-byte application window}}'
                      '{$endif} ')
             edits.append((tokens[start].start, tokens[start].start, guard))
             edits.append((tokens[i-1].start, tokens[end].end, f' absolute ${address:08X};'))
