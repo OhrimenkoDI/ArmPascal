@@ -2,7 +2,7 @@
 
 import hashlib
 
-from .eth_mmio_f767 import G2T_MODULES,MODULES,SHUTTLE_MODULES,TARGET,pin_sources
+from .eth_mmio_f767 import AERO_MODULES,G2T_MODULES,MODULES,SHUTTLE_MODULES,TARGET,pin_sources
 
 
 FIX='goz-window-ether-casts'
@@ -17,6 +17,7 @@ FRAMES_SHA='e19d47ba5a2c3bea9c22d24da91a32a2d377ab619447ca678ec33c731a0fbed7'
 LEGACY_FRAMES_SHA={
     SHUTTLE_MODULES[DRIVER]:'fc895ccdeefff245d78ae124fd6afc62222aa5188b8dc33699ce49458bcd43ee',
     G2T_MODULES[DRIVER]:'f5d5dbf65c2d57b7680586ff563b59d0b30e26ac49779df714d71b09a40f66eb',
+    AERO_MODULES[DRIVER]:'5458b8ed5ca0ac02b065c571d211f35127a017cdd336b0435c5d51aa13bbced8',
 }
 
 
@@ -205,9 +206,9 @@ def plan(inputs,texts):
 
 def plan_shared(inputs,texts):
     digests={hashlib.sha256(path.read_bytes()).hexdigest() for path in inputs if path.stem.casefold()==DRIVER}
-    variants=[modules for modules in (SHUTTLE_MODULES,G2T_MODULES) if modules[DRIVER] in digests]
+    variants=[modules for modules in (SHUTTLE_MODULES,G2T_MODULES,AERO_MODULES) if modules[DRIVER] in digests]
     if len(variants)!=1:
-        fail('requires a known GOZ-Shuttle or GOZ-G2T Ethernet driver')
+        fail('requires a known F767 Ethernet driver')
     modules,=variants
     frames_sha=LEGACY_FRAMES_SHA[modules[DRIVER]]
     found=pin_sources(inputs,texts,{OWNER:modules[OWNER],DRIVER:modules[DRIVER],FRAMES:frames_sha},fail)
@@ -226,7 +227,7 @@ def source_for_target(applied,target):
     if target!=TARGET:
         fail(f'requires {TARGET}')
     roles={MODULES[DRIVER]:'driver',FRAMES_SHA:'frames',
-           SHUTTLE_MODULES[DRIVER]:'legacy-driver',G2T_MODULES[DRIVER]:'legacy-driver',
+           **{sha:'legacy-driver' for sha in LEGACY_FRAMES_SHA},
            **{sha:'legacy-frames' for sha in LEGACY_FRAMES_SHA.values()}}
     return {selected['source']:'hal',**{path:roles[digest] for path,digest in selected['requirements'].items()}}
 
