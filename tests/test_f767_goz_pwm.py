@@ -26,13 +26,13 @@ class F767GozPwmTests(unittest.TestCase):
 
     def test_shuttle_start_pairs_use_the_same_explicit_library(self):
         support = resolve_libraries([OPTION],TARGET)[-1]
-        for timer,pin in ((2,'PA5'),(3,'PA6'),(5,'PA0')):
+        for timer,channel,pin in ((2,1,'PA5'),(3,1,'PA6'),(5,1,'PA0'),(9,1,'PE5'),(9,2,'PE6')):
             call = f'PWM_TIM{timer}_Start'
             descriptor = f'_GPIO_MODULE_TIM{timer}_{pin}'
-            with self.subTest(timer=timer,pin=pin):
+            with self.subTest(timer=timer,channel=channel,pin=pin):
                 self.assertIn(call.casefold(),support.names)
                 self.assertIn(descriptor.casefold(),support.names)
-                source = f'program Probe; begin {call}(_PWM_CHANNEL1,@{descriptor}); end.'
+                source = f'program Probe; begin {call}(_PWM_CHANNEL{channel},@{descriptor}); end.'
                 generated,_ = translate(source,target=TARGET,libraries=[OPTION])
                 self.assertIn('MikroPWMGozF767',generated)
                 generated,_ = translate(source,target=TARGET)

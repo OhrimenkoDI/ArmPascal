@@ -18,6 +18,8 @@ const
   _GPIO_MODULE_TIM3_PA6: LongWord = $206;
   _GPIO_MODULE_TIM4_PB6: LongWord = $216;
   _GPIO_MODULE_TIM5_PA0: LongWord = $200;
+  _GPIO_MODULE_TIM9_PE5: LongWord = $345;
+  _GPIO_MODULE_TIM9_PE6: LongWord = $346;
 
 function PWM_TIM1_Init(Frequency: LongWord): Word;
 procedure PWM_TIM1_Start(Channel: Byte; Module: Pointer);
@@ -26,6 +28,7 @@ procedure PWM_TIM2_Start(Channel: Byte; Module: Pointer);
 procedure PWM_TIM3_Start(Channel: Byte; Module: Pointer);
 procedure PWM_TIM4_Start(Channel: Byte; Module: Pointer);
 procedure PWM_TIM5_Start(Channel: Byte; Module: Pointer);
+procedure PWM_TIM9_Start(Channel: Byte; Module: Pointer);
 procedure GPIO_Alternate_Function_Enable(Module: Pointer);
 
 implementation
@@ -39,11 +42,13 @@ const
   TimerPrescalerMode = 1 shl 24;
   GpioA = $40020000;
   GpioB = $40020400;
+  GpioE = $40021000;
   Tim1 = $40010000;
   Tim2 = $40000000;
   Tim3 = $40000400;
   Tim4 = $40000800;
   Tim5 = $40000C00;
+  Tim9 = $40014000;
   TimMode1 = $18;
   TimCaptureEnable = $20;
   TimPrescaler = $28;
@@ -167,6 +172,31 @@ procedure PWM_TIM5_Start(Channel: Byte; Module: Pointer);
 begin
   if (Channel <> _PWM_CHANNEL1) or (Module <> @_GPIO_MODULE_TIM5_PA0) then Halt(205);
   StartChannel1(Tim5, Module);
+end;
+
+procedure PWM_TIM9_Start(Channel: Byte; Module: Pointer);
+var Pin, CaptureMask, ModeMask, ModeBits: LongWord;
+begin
+  if (Channel = _PWM_CHANNEL1) and (Module = @_GPIO_MODULE_TIM9_PE5) then
+  begin
+    Pin := 5;
+    CaptureMask := $01;
+    ModeMask := $E4;
+    ModeBits := $60;
+  end
+  else if (Channel = _PWM_CHANNEL2) and (Module = @_GPIO_MODULE_TIM9_PE6) then
+  begin
+    Pin := 6;
+    CaptureMask := $10;
+    ModeMask := $E4FF;
+    ModeBits := $6000;
+  end
+  else
+    Halt(205);
+  ConfigureAlternatePin(GpioE, 1 shl 4, Pin, 3);
+  SetField(Tim9 + TimCaptureEnable, 0, CaptureMask);
+  ClearThenSet(Tim9 + TimMode1, not ModeMask, ModeBits);
+  SetField(Tim9, 0, 1);
 end;
 
 end.

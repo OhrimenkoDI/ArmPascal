@@ -103,11 +103,11 @@ def resolve_libraries(ids=(),target=None):
             if target!='STM32F767ZI':
                 raise ValueError('LIB001: pwm-goz-f767 requires STM32F767ZI')
             names = frozenset({'pwm_tim1_init', 'pwm_tim1_start', 'pwm_tim1_set_duty',
-                               'pwm_tim2_start', 'pwm_tim3_start', 'pwm_tim4_start', 'pwm_tim5_start',
+                               'pwm_tim2_start', 'pwm_tim3_start', 'pwm_tim4_start', 'pwm_tim5_start', 'pwm_tim9_start',
                                'gpio_alternate_function_enable', '_pwm_channel1', '_pwm_channel2',
                                '_pwm_non_inverted', '_pwm_inverted', '_gpio_module_tim1_pa9',
                                '_gpio_module_tim1_pb14', '_gpio_module_tim2_pa5', '_gpio_module_tim3_pa6',
-                               '_gpio_module_tim4_pb6', '_gpio_module_tim5_pa0'})
+                               '_gpio_module_tim4_pb6', '_gpio_module_tim5_pa0', '_gpio_module_tim9_pe5', '_gpio_module_tim9_pe6'})
             result.append(RuntimeLibrary(name,'MikroPWMGozF767',ROOT/'libraries/stm32/MikroPWMGozF767.pas',
                                          names, 'Checked PWM pin/channel combinations for GOZ-Window and GOZ-Shuttle'))
             continue
