@@ -56,16 +56,22 @@ def lower_record_byte_literals(module, project):
 
 
 def lower_array_byte_literals(module, project):
-    """Store literal bytes in an ordinary explicitly ranged module Byte array."""
+    """Store or compare literal bytes in explicitly ranged module Byte arrays."""
     keys, tokens = module.keys, module.tokens
     candidates = []
     for i in range(1,len(keys)-5):
-        if (keys[i-1] in ('begin',';','then','else','do') and tokens[i].kind=='id'
-                and keys[i+1]=='[' and keys[i+3:i+5]==[']',':=']
-                and tokens[i+2].kind in ('number','hex')):
-            parsed = ordinal(tokens,i+5)
-            if parsed is not None and keys[parsed[1]:parsed[1]+1] in ([';'],['end'],['else']):
-                candidates.append((i,parsed))
+        if (tokens[i].kind!='id' or keys[i+1]!='[' or keys[i+3]!=']'
+                or tokens[i+2].kind not in ('number','hex')):
+            continue
+        op = keys[i+4]
+        store = op==':=' and keys[i-1] in ('begin',';','then','else','do')
+        compare = op in ('=','<>') and keys[i-1] in ('(','if','while','until','and','or')
+        if not (store or compare):
+            continue
+        parsed = ordinal(tokens,i+5)
+        ends = (';', 'end', 'else') if store else (')','then','do','and','or',';','end','else')
+        if parsed is not None and parsed[1]<len(keys) and keys[parsed[1]] in ends:
+            candidates.append((i,parsed,store))
     if not candidates or {'with','object','class'}.intersection(keys):
         return [],set()
 
@@ -95,24 +101,48 @@ def lower_array_byte_literals(module, project):
     except ValueError:
         return [],set()
     edits,handled = [],set()
-    constants_by_owner = {}
-    for i,(value,stop) in candidates:
-        bindings = scopes.names.get(keys[i],())
+    constants_by_owner, imported_scopes = {},{}
+    local_constants = CapacityConstants(tokens)
+    for i,(value,stop),store in candidates:
+        name = keys[i]
+        source = module
+        bindings = scopes.names.get(name,())
+        if not bindings and not store and name not in declared:
+            owners = [owner for owner,names,available in imports.values() if available<=i and name in names]
+            if len(owners)!=1:
+                continue
+            source, = owners
+            if source.name not in imported_scopes:
+                source_names = declared_names(source) | enum_declarations(source)
+                dependencies = [[owner for owner in project.modules if owner.is_unit and owner.name==dep]
+                                for dep,_ in source.imports]
+                if (source.name in protected or any(source.keys[j] in protected for j in source_names)
+                        or any(len(owners)!=1 or public_names(owners[0]) & protected for owners in dependencies)):
+                    continue
+                try:
+                    imported_scopes[source.name] = ScalarScopes(source,{},unsupported)
+                except ValueError:
+                    continue
+            bindings = imported_scopes[source.name].names.get(name,())
         if len(bindings)!=1:
             continue
         binding, = bindings
         declaration = binding.declaration
-        if binding.storage!='module' or declaration>=i or keys[declaration+1:declaration+4]!=[':','array','[']:
+        visible = declaration<i if source is module else source.public(declaration)
+        shape = source.keys
+        if binding.storage!='module' or not visible or shape[declaration+1:declaration+4]!=[':','array','[']:
             continue
         first = declaration+4
-        close = next((j for j in range(first,len(keys)) if keys[j] in (']',';')),len(keys))
-        if keys[close:close+4]!=[']','of','byte',';'] or keys[close+4:close+5] in (['absolute'],['volatile'],['sfr'],['far'],['external']):
+        close = next((j for j in range(first,len(shape)) if shape[j] in (']',';')),len(shape))
+        if shape[close:close+4]!=[']','of','byte',';'] or shape[close+4:close+5] in (['absolute'],['volatile'],['sfr'],['far'],['external']):
             continue
-        separators = [j for j in range(first,close) if keys[j]=='..']
+        separators = [j for j in range(first,close) if shape[j]=='..']
         if len(separators)!=1:
             continue
         imported = {}
-        for name in {keys[j] for j in range(first,close) if tokens[j].kind=='id'}-declared:
+        bound_names = ({keys[j] for j in range(first,close) if tokens[j].kind=='id'}-declared
+                       if source is module else set())
+        for name in bound_names:
             owners = [owner for owner,names,available in imports.values() if available<=declaration and name in names]
             if len(owners)!=1:
                 continue
@@ -131,11 +161,11 @@ def lower_array_byte_literals(module, project):
                 imported[name] = constants.expression(position+2,position+3)
             except ValueError:
                 continue
-        constants = CapacityConstants(tokens,imported=imported)
+        constants = CapacityConstants(source.tokens,imported=imported)
         separator,=separators
         try:
             lo,hi = constants.expression(first,separator),constants.expression(separator+1,close)
-            offset = constants.expression(i+2,i+3)
+            offset = local_constants.expression(i+2,i+3)
         except ValueError:
             continue
         if lo<=offset<=hi:

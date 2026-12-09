@@ -72,4 +72,18 @@ class ByteConstantTests(unittest.TestCase):
                 convert(changed,provider)
 
 
+    def test_literal_comparison_reads_a_public_byte_array(self):
+        owner = 'unit Frame; var Payload:array[0..12-1] of Byte; implementation end.'
+        src = "program P; uses Frame; var Match:Boolean; begin Match:=False; if (Payload[0]='P') then Match:=True; end."
+        self.assertIn('Payload[0]=System.Byte(80)',convert(src,owner)[0])
+        for changed, provider in (
+            (src.replace('Payload[0]', 'Payload[12]'),owner),
+            (src.replace('Payload[0]', 'Payload[1+1]'),owner),
+            (src,owner.replace(' of Byte',' of Word')),
+            (src,owner.replace('var Payload','implementation var Payload').replace('; implementation end.','; end.')),
+        ):
+            with self.subTest(changed=changed,provider=provider),self.assertRaisesRegex(CompatibilityError,'MP001'):
+                convert(changed,provider)
+
+
 if __name__=='__main__':unittest.main()
