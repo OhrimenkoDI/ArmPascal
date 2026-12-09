@@ -45,6 +45,9 @@ var
   TIM3_PSC: System.LongWord absolute $40000428;
   TIM3_ARR: System.LongWord absolute $4000042C;
   TIM3_CCR1: System.LongWord absolute $40000434;
+  TIM3_CCR2: System.LongWord absolute $40000438;
+  TIM3_CCR3: System.LongWord absolute $4000043C;
+  TIM3_CCR4: System.LongWord absolute $40000440;
 
   TIM4_CR1: System.LongWord absolute $40000800;
   TIM4_DIER: System.LongWord absolute $4000080C;

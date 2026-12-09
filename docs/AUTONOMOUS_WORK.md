@@ -64,9 +64,12 @@ HAL Ethernet и драйвер прошли компиляцию в Debug и Rel
 настройку GPIO и SPI3, обработку EXTI15 и копирование 36 байт
 из DMA-буфера в обоих машинных образах. Восемь присваиваний
 `Real` в `LongInt` в `uTranslate` используют округление FPSCR.
-Подтверждено 9 216 сравнений на профиль. Полная сборка прошла
-`uTranslate` и дошла до `Timer/uTimers.mpas:25:6`, первый
-непривязанный бит флага захвата/сравнения TIM3.
+Подтверждено 9 216 сравнений на профиль. `uTimers` прошёл
+настройку четырёх каналов TIM3 и 16 сценариев IRQ на профиль.
+Полный Debug и Release прошли `uTranslate` и `uTimers`.
+Следующая точка — `Driver/uCANDriveDCPC.mpas:9:48`,
+вещественное выражение в константе Word.
+[Проверка таймеров Aero15t](../reports/F767_AERO15T_TIM3_CHANNELS_2026-12-09.md).
 [Округление Real в LongInt](../reports/F767_AERO15T_REAL_TO_INT_2026-12-09.md).
 [Проверка SPI3 и EXTI15](../reports/F767_AERO15T_SPI_EXTI_2026-12-09.md).
 [Константы и дескрипторы Ethernet](../reports/F767_AERO15T_ETHERNET_TYPES_2026-12-09.md).

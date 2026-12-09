@@ -35,7 +35,7 @@ HAL_FIXES = (
 PERIPHERAL_FIXES = (*FIXES, 'aero15t-uart5-rx', 'aero15t-ether-mmio', 'aero15t-crc-sfr',
                     'aero15t-spi-dma', 'goz-f767-eeprom-registers', 'goz-f767-prefix-literals', 'legacy-f767-powergraph', 'aero15t-strtofloat', 'aero15t-vector-real',
                     'aero15t-atan2', 'aero15t-position-char', 'aero15t-real-declarations',
-                    'aero15t-real-to-int', 'aero15t-compile-with', *HAL_FIXES)
+                    'aero15t-real-to-int', 'aero15t-timers-init', 'aero15t-compile-with', *HAL_FIXES)
 PERIPHERALS = ('timer-registers-f767','systick-f767','gpio-f767','nvic-f767','pwm-goz-f767',
                'uart-f767','uart2-rx-dma-f767','bit-ops-f767','i2c2-f767','can1-f767','eeprom-registers-f767')
 

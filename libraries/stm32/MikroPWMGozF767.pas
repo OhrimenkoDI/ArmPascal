@@ -9,6 +9,8 @@ interface
 const
   _PWM_CHANNEL1 = 0;
   _PWM_CHANNEL2 = 1;
+  _PWM_CHANNEL3 = 2;
+  _PWM_CHANNEL4 = 3;
   _PWM_NON_INVERTED = 0;
   _PWM_INVERTED = 1;
 
@@ -16,6 +18,10 @@ const
   _GPIO_MODULE_TIM1_PB14: LongWord = $11E;
   _GPIO_MODULE_TIM2_PA5: LongWord = $105;
   _GPIO_MODULE_TIM3_PA6: LongWord = $206;
+  _GPIO_MODULE_TIM3_PC6: LongWord = $226;
+  _GPIO_MODULE_TIM3_PC7: LongWord = $227;
+  _GPIO_MODULE_TIM3_PB0: LongWord = $210;
+  _GPIO_MODULE_TIM3_PC9: LongWord = $229;
   _GPIO_MODULE_TIM4_PB6: LongWord = $216;
   _GPIO_MODULE_TIM5_PA0: LongWord = $200;
 {$ifdef APC_G2T_ENCODER_PINS}
@@ -121,6 +127,10 @@ begin
   else if Module = @_GPIO_MODULE_TIM1_PB14 then ConfigureAlternatePin(GpioB,2,14,1)
   else if Module = @_GPIO_MODULE_TIM2_PA5 then ConfigureAlternatePin(GpioA,1,5,1)
   else if Module = @_GPIO_MODULE_TIM3_PA6 then ConfigureAlternatePin(GpioA,1,6,2)
+  else if Module = @_GPIO_MODULE_TIM3_PC6 then ConfigureAlternatePin(GpioC,4,6,2)
+  else if Module = @_GPIO_MODULE_TIM3_PC7 then ConfigureAlternatePin(GpioC,4,7,2)
+  else if Module = @_GPIO_MODULE_TIM3_PB0 then ConfigureAlternatePin(GpioB,2,0,2)
+  else if Module = @_GPIO_MODULE_TIM3_PC9 then ConfigureAlternatePin(GpioC,4,9,2)
   else if Module = @_GPIO_MODULE_TIM4_PB6 then ConfigureAlternatePin(GpioB,2,6,2)
   else if Module = @_GPIO_MODULE_TIM5_PA0 then ConfigureAlternatePin(GpioA,1,0,2)
 {$ifdef APC_G2T_ENCODER_PINS}
@@ -187,9 +197,26 @@ begin
 end;
 
 procedure PWM_TIM3_Start(Channel: Byte; Module: Pointer);
+var ModeAddress, Shift: LongWord;
 begin
-  if (Channel <> _PWM_CHANNEL1) or (Module <> @_GPIO_MODULE_TIM3_PA6) then Halt(205);
-  StartChannel1(Tim3, Module);
+  if (Channel = _PWM_CHANNEL1) and (Module = @_GPIO_MODULE_TIM3_PA6) then
+  begin
+    StartChannel1(Tim3, Module);
+    Exit;
+  end;
+  case Channel of
+    _PWM_CHANNEL1: if Module <> @_GPIO_MODULE_TIM3_PC6 then Halt(205);
+    _PWM_CHANNEL2: if Module <> @_GPIO_MODULE_TIM3_PC7 then Halt(205);
+    _PWM_CHANNEL3: if Module <> @_GPIO_MODULE_TIM3_PB0 then Halt(205);
+    _PWM_CHANNEL4: if Module <> @_GPIO_MODULE_TIM3_PC9 then Halt(205);
+    else Halt(205);
+  end;
+  GPIO_Alternate_Function_Enable(Module);
+  SetField(Tim3 + TimCaptureEnable, 0, LongWord(1) shl (4 * Channel));
+  ModeAddress := Tim3 + TimMode1 + (Channel shr 1) * 4;
+  Shift := (Channel and 1) * 8;
+  SetField(ModeAddress, LongWord($73) shl Shift, LongWord($60) shl Shift);
+  SetField(Tim3, 0, 1);
 end;
 
 procedure PWM_TIM4_Start(Channel: Byte; Module: Pointer);

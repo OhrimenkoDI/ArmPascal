@@ -20,6 +20,7 @@ TIM9_BASE = 0x40014000
 REGISTERS.update({f'tim9_{name}':TIM9_BASE+offset for name,offset in OFFSETS.items()
                   if name in ('cr1','dier','cnt','psc','arr','ccr1')})
 REGISTERS['tim9_ccr2'] = TIM9_BASE+0x38
+REGISTERS.update({f'tim3_ccr{channel}':TIMERS[3]+0x30+4*channel for channel in (2,3,4)})
 ENCODER_TIMERS = {1:0x40010000, 3:TIMERS[3], 4:TIMERS[4], 8:0x40010400}
 ENCODER_OFFSETS = {'smcr':0x08, 'ccmr1_input':0x18}
 ENCODER_FIELDS = {
@@ -43,6 +44,7 @@ ALIASES = {f'{field}_tim{timer}_{register}_bit':(f'tim{timer}_{register}',bit)
            for timer in TIMERS for field,(register,bit) in FIELDS.items()}
 CLOCK_BITS = {f'tim{timer}en_bit':(CLOCK_ENABLE,timer-2) for timer in TIMERS}
 ALIASES.update(CLOCK_BITS)
+ALIASES.update({f'cc{channel}if_tim3_sr_bit':('tim3_sr',channel) for channel in range(1,5)})
 ALIASES['uif_bit']=('tim1_sr',0)
 ALIASES.update({'tim1en_bit':(TIM9_CLOCK_ENABLE,0),'tim8en_bit':(TIM9_CLOCK_ENABLE,1),
                 'uif_tim8_sr_bit':('tim8_sr',0),'uif_tim1_sr_bit':('tim1_sr',0)})
@@ -66,6 +68,8 @@ def lower_timer_bits(tokens,path,target,project,approved_with):
             if key.startswith('cen_') and keys[i+1:i+2]!=[':=']:
                 continue
             selected.append((i,i,register,bit))
+        elif key == 'rcc_apb1enr' and keys[i+1:i+3] == ['.', 'tim3en']:
+            selected.append((i,i+2,CLOCK_ENABLE,1))
         elif key in REGISTERS and keys[i+1:i+2]==['.'] and i+2<len(keys):
             field_name=keys[i+2]
             field=FIELDS.get(field_name)
@@ -109,8 +113,9 @@ def lower_timer_bits(tokens,path,target,project,approved_with):
             value=value_tokens[1]
             if register.endswith('_sr'):
                 if value!='0':
-                    fail(first,'UIF is a write-zero-to-clear flag')
-                code=f'{use} := ${(TIM1_STATUS_PRESERVE if register in ("tim1_sr","tim8_sr") else STATUS_PRESERVE):04X}'
+                    fail(first,'is a write-zero-to-clear status flag')
+                preserve=TIM1_STATUS_PRESERVE if register in ('tim1_sr','tim8_sr') else STATUS_PRESERVE
+                code=f'{use} := ${((preserve | 1) & ~mask):04X}'
             else:
                 rhs=f'{use} or ${mask:X}' if value=='1' else f'{use} and not System.LongWord(${mask:X})'
                 code=f'{use} := {rhs}'
@@ -118,8 +123,31 @@ def lower_timer_bits(tokens,path,target,project,approved_with):
         else:
             if not register.endswith('_sr') or previous!='if' or keys[last+1:last+2]!=['then']:
                 fail(first,'reads require an explicit supported flag condition')
-            code=f'(({use} and 1) <> 0)'
+            code=f'(({use} and ${mask:X}) <> 0)'
             end=last
         edits.append((tokens[first].start,tokens[end].end,code))
         covered.add(tokens[first].start)
     return edits,covered
+
+
+def plan_aero_timers_init(inputs, texts, edits, applied):
+    from .eth_mmio_f767 import pin_sources
+
+    fix = 'aero15t-timers-init'
+    sha = '1511fb30a49504c5e5b8b505619dfc9a0b406c8f840a0190f73045869912556a'
+
+    def fail(reason):
+        raise ValueError(f'FIX001: {fix} {reason}')
+
+    paths = pin_sources(inputs, texts, {'utimers':sha}, fail)
+    path, source = next((path,text) for path,text in zip(inputs,texts) if str(path) == paths['utimers'])
+    after_implementation = 'implementation'
+    assignment = 'Timer5msSet:=0;'
+    if source.count(after_implementation) != 1 or source.count(assignment) != 1:
+        fail('requires the original timer Boolean initialization')
+    change = source.index(assignment) + len(assignment)-2
+    implementation = source.index(after_implementation)
+    edits.setdefault(path,[]).extend(((change,change+1,'False'),
+                                     (implementation,implementation,'{$OPTIMIZATION NOCSE} ')))
+    applied.append({'id':fix,'stage':'frontend','version':1,'source':str(path),'sha256':sha,
+                    'behavior':'Initialize the Boolean explicitly and keep timer flag reads separate'})
