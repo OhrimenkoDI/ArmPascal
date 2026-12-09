@@ -8,11 +8,11 @@
 старые числа тестов и слова «следующий этап» относятся к моменту их записи.
 
 - Полный GozStend для STM32F401RC собирается в Debug и Release. Release
-  с набором проверенных преобразований занимает 19 053 байта, на 563 байта
+  с набором проверенных преобразований занимает 19 041 байт, на 575 байтов
   (2,9%) меньше mPARM. Прямые обращения к флагам DMA1/DMA2 убрали 36 мест
   вызова из шести обработчиков. Прошли проверки TIM3/DMA и телеметрии.
-  На стенде проверен предыдущий образ.
-  [Настройка TIM3/DMA1](reports/GOZ_F401_DMA1_PACKED_WORDS_2026-12-09.md) · [Отправка USART1](reports/GOZ_F401_DIRECT_DMA2_ENABLE_2026-12-09.md) · [Замеры DMA2](reports/GOZ_F401_DIRECT_DMA2_FLAGS_2026-12-09.md) · [Замеры DMA1](reports/GOZ_F401_DIRECT_DMA1_FLAGS_2026-12-09.md)
+  При остановке DMA1 устранены три места вызова. На стенде проверен предыдущий образ.
+  [Остановка DMA1](reports/GOZ_F401_DMA1_STOP_POLL_2026-12-09.md) · [Настройка TIM3/DMA1](reports/GOZ_F401_DMA1_PACKED_WORDS_2026-12-09.md) · [Отправка USART1](reports/GOZ_F401_DIRECT_DMA2_ENABLE_2026-12-09.md) · [Замеры DMA2](reports/GOZ_F401_DIRECT_DMA2_FLAGS_2026-12-09.md) · [Замеры DMA1](reports/GOZ_F401_DIRECT_DMA1_FLAGS_2026-12-09.md)
 - Полный ServoEEPROM для STM32F401CC собирается с собственным USB OTG FS.
   Release занимает 25 229 байт. На плате Windows зарегистрировала COM20,
   команды `help` и `servo get` прошли. Чтение, запись и стирание EEPROM

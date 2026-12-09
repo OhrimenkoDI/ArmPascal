@@ -1,4 +1,5 @@
 """Verify direct-address DMA1 stop lowering, width, ordering and timeout."""
+import argparse
 import json
 from pathlib import Path
 import re
@@ -28,12 +29,18 @@ def scenarios():
     return {
         'disabled':(disabled,False),
         'draining':(clearing+active*2+disabled,False),
+        'last-allowed-poll':(clearing+active*255+disabled,False),
         'timeout':(clearing+active*256,True),
     }
 
 
 def main():
-    source=write(WORK/'inputs'/(NAME+'.mpas'),f'''program {NAME};
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output',type=Path,default=WORK)
+    parser.add_argument('--report',type=Path,default=ROOT/'reports/f401-direct-dma1-stop-tests.json')
+    args=parser.parse_args()
+    work=args.output.resolve()
+    source=write(work/'inputs'/(NAME+'.mpas'),f'''program {NAME};
 var Results: array[0..1] of DWord;
 begin
   EN_DMA1_S4CR_bit:=0;
@@ -47,7 +54,7 @@ end.
             'scenarios':{name:{'events':len(events),'halted':halt} for name,(events,halt) in scenarios().items()},
             'profiles':[]}
     for profile in ('debug','release'):
-        out=WORK/profile
+        out=work/profile
         result=apc.build(source,[],out,profile,target=TARGET.name,libraries=[LIBRARY])
         path=out/(NAME+'.disasm.txt')
         asm=path.read_text(encoding='ascii')
@@ -55,6 +62,9 @@ end.
         assert len(re.findall(r'\bblx?\s+\w+\s+<[^>]+APCSTOPDMA1STREAMAT[^>]*>',root,re.I))==2
         assert not re.search(r'\bblx?\s+\w+\s+<[^>]+CONTROLADDRESS',asm,re.I)
         assert not re.search(r'\bblx?\s+\w+\s+<[^>]+APCSTOPDMA1STREAM\$LONGWORD>',root,re.I)
+        routine=asm.split('<MIKRODMA1CONFIGF401_$$_APCSTOPDMA1STREAMAT$LONGWORD>:',1)[1].split('\n\n',1)[0]
+        calls=re.findall(r'\bblx?\s+\w+\s+<([^>]+)>',routine,re.I)
+        assert calls==['SYSTEM_$$_HALT$LONGINT'],calls
         for name,(events,halt) in scenarios().items():
             outcome=observe(out,TARGET,events,halt=halt,image_name=NAME)
             assert outcome is None if halt else outcome[0]==[72],name
@@ -62,16 +72,16 @@ end.
         assert result['sha256']==sha(image)
         report['profiles'].append({'profile':profile,'binSha256':result['sha256'],
                                    'disasmSha256':sha(path),'flashBytes':result['flashBytes']})
-        print(profile,'3 exact DMA1 stop traces',flush=True)
-    bad=write(WORK/'inputs/Negative.mpas','program Negative; begin APCStopDMA1StreamAt($40026070); end.')
+        print(profile,len(scenarios()),'exact DMA1 stop traces',flush=True)
+    bad=write(work/'inputs/Negative.mpas','program Negative; begin APCStopDMA1StreamAt($40026070); end.')
     try:
-        apc.build(bad,[],WORK/'negative','release',target=TARGET.name,libraries=[LIBRARY])
+        apc.build(bad,[],work/'negative','release',target=TARGET.name,libraries=[LIBRARY])
     except CompatibilityError as error:
         assert error.code=='MP036',error
         report['directHelperRejected']=True
     else:
         raise AssertionError('The generated DMA1 helper must not be callable from legacy source')
-    (ROOT/'reports/f401-direct-dma1-stop-tests.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
+    args.report.write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
 
 
 if __name__=='__main__':

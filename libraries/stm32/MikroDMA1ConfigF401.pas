@@ -83,15 +83,22 @@ begin
   CompleteClockEnable;
 end;
 
+{$push}
+{$optimization nocse}
 procedure APCStopDMA1StreamAt(Address: LongWord);
 var Attempt: LongWord;
 begin
-  if LoadRegister(Address) and 1 = 0 then Exit;
-  WriteBit(Address, 0, 0);
-  for Attempt := 1 to DisablePollLimit do
-    if LoadRegister(Address) and 1 = 0 then Exit;
+  if PLongWord(Address)^ and 1 = 0 then Exit;
+  { The shift drops the peripheral base from the bit-band offset. }
+  PLongWord($42000000 + (Address shl 5))^ := 0;
+  Attempt := DisablePollLimit;
+  repeat
+    if PLongWord(Address)^ and 1 = 0 then Exit;
+    Dec(Attempt);
+  until Attempt = 0;
   Halt(215);
 end;
+{$pop}
 
 procedure APCStopDMA1Stream(Stream: LongWord);
 begin
