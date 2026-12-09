@@ -1,4 +1,4 @@
-"""Resolve the two pinned STM32F767 I2C2 DMA EEPROM units."""
+"""Resolve pinned STM32F767 I2C2 DMA EEPROM units."""
 
 from .eth_mmio_f767 import pin_sources
 
@@ -9,6 +9,7 @@ TARGET='STM32F767ZI'
 DIGESTS={
     'fe515b12e2bf4da915a224764a8b7639a318006dfe59138c8f2986b372d1bf84',
     '8501b3ea47eae803fc595c9891ff9592ecc26cc6b4bff0e10c1ed29c1d7fbe0c',
+    'd65b4c0b4a8f01cf1371aba0d71a7d6e76764afdb43db5c07e4ad9c352097287',
 }
 REGISTER_ADDRESSES={'rcc_ahb1enr':0x40023830,'i2c2_cr1':0x40005800,
     'i2c2_cr2':0x40005804,'i2c2_rxdr':0x40005824,'i2c2_txdr':0x40005828,
