@@ -1,0 +1,709 @@
+{
+  "status": "passed",
+  "hardwareAccessed": false,
+  "profiles": [
+    {
+      "profile": "release",
+      "before": {
+        "binSha256": "f99b0a978ce8bc8d170fcf51254f806e08819eed0b860529f02c2b4d99099bae",
+        "disasmSha256": "5bc84dd267862185f209075b4f87b3fe5d85a15f1c4737ce9e36796605ae6926",
+        "flashBytes": 18545,
+        "staticRamBytes": 6328,
+        "initInstructions": 5326,
+        "timerStatistics": {
+          "instructionBytes": 658,
+          "calls": 61,
+          "routineTotals": {
+            "MIKROTIMERINPUTSF401_$$_LOADREGISTER$LONGWORD$$LONGWORD": {
+              "instructionsBytes": 4,
+              "callTargets": []
+            },
+            "MIKROTIMERINPUTSF401_$$_STOREREGISTER$LONGWORD$LONGWORD": {
+              "instructionsBytes": 4,
+              "callTargets": []
+            },
+            "MIKROTIMERINPUTSF401_$$_COMPLETECLOCKENABLE": {
+              "instructionsBytes": 6,
+              "callTargets": []
+            },
+            "MIKROTIMERINPUTSF401_$$_UPDATEFIELD$LONGWORD$LONGWORD$LONGWORD": {
+              "instructionsBytes": 30,
+              "callTargets": [
+                "MIKROTIMERINPUTSF401_$$_LOADREGISTER$LONGWORD$$LONGWORD",
+                "MIKROTIMERINPUTSF401_$$_STOREREGISTER$LONGWORD$LONGWORD"
+              ]
+            },
+            "MIKROTIMERINPUTSF401_$$_CHECKDEDICATEDTIMER$LONGWORD": {
+              "instructionsBytes": 36,
+              "callTargets": [
+                "MIKROTIMERINPUTSF401_$$_LOADREGISTER$LONGWORD$$LONGWORD",
+                "MIKROTIMERINPUTSF401_$$_LOADREGISTER$LONGWORD$$LONGWORD",
+                "SYSTEM_$$_HALT$LONGINT"
+              ]
+            },
+            "MIKROTIMERINPUTSF401_$$_CONFIGURESTOPPEDTIMER$LONGWORD": {
+              "instructionsBytes": 148,
+              "callTargets": [
+                "MIKROTIMERINPUTSF401_$$_STOREREGISTER$LONGWORD$LONGWORD",
+                "MIKROTIMERINPUTSF401_$$_STOREREGISTER$LONGWORD$LONGWORD",
+                "MIKROTIMERINPUTSF401_$$_STOREREGISTER$LONGWORD$LONGWORD",
+                "MIKROTIMERINPUTSF401_$$_STOREREGISTER$LONGWORD$LONGWORD",
+                "MIKROTIMERINPUTSF401_$$_STOREREGISTER$LONGWORD$LONGWORD",
+                "MIKROTIMERINPUTSF401_$$_STOREREGISTER$LONGWORD$LONGWORD",
+                "MIKROTIMERINPUTSF401_$$_STOREREGISTER$LONGWORD$LONGWORD",
+                "MIKROTIMERINPUTSF401_$$_STOREREGISTER$LONGWORD$LONGWORD",
+                "MIKROTIMERINPUTSF401_$$_STOREREGISTER$LONGWORD$LONGWORD",
+                "MIKROTIMERINPUTSF401_$$_LOADREGISTER$LONGWORD$$LONGWORD",
+                "MIKROTIMERINPUTSF401_$$_STOREREGISTER$LONGWORD$LONGWORD",
+                "SYSTEM_$$_HALT$LONGINT"
+              ]
+            },
+            "MIKROTIMERINPUTSF401_$$_APCINITEXTERNALPULSEINPUTS": {
+              "instructionsBytes": 180,
+              "callTargets": [
+                "MIKROTIMERINPUTSF401_$$_STOREREGISTER$LONGWORD$LONGWORD",
+                "MIKROTIMERINPUTSF401_$$_STOREREGISTER$LONGWORD$LONGWORD",
+                "MIKROTIMERINPUTSF401_$$_STOREREGISTER$LONGWORD$LONGWORD",
+                "MIKROTIMERINPUTSF401_$$_COMPLETECLOCKENABLE",
+                "MIKROTIMERINPUTSF401_$$_CHECKDEDICATEDTIMER$LONGWORD",
+                "MIKROTIMERINPUTSF401_$$_CHECKDEDICATEDTIMER$LONGWORD",
+                "MIKROTIMERINPUTSF401_$$_LOADREGISTER$LONGWORD$$LONGWORD",
+                "SYSTEM_$$_HALT$LONGINT",
+                "MIKROTIMERINPUTSF401_$$_STOREREGISTER$LONGWORD$LONGWORD",
+                "MIKROTIMERINPUTSF401_$$_STOREREGISTER$LONGWORD$LONGWORD",
+                "MIKROTIMERINPUTSF401_$$_CONFIGURESTOPPEDTIMER$LONGWORD",
+                "MIKROTIMERINPUTSF401_$$_CONFIGURESTOPPEDTIMER$LONGWORD",
+                "MIKROTIMERINPUTSF401_$$_UPDATEFIELD$LONGWORD$LONGWORD$LONGWORD",
+                "MIKROTIMERINPUTSF401_$$_UPDATEFIELD$LONGWORD$LONGWORD$LONGWORD",
+                "MIKROTIMERINPUTSF401_$$_UPDATEFIELD$LONGWORD$LONGWORD$LONGWORD",
+                "MIKROTIMERINPUTSF401_$$_UPDATEFIELD$LONGWORD$LONGWORD$LONGWORD",
+                "MIKROTIMERINPUTSF401_$$_UPDATEFIELD$LONGWORD$LONGWORD$LONGWORD",
+                "MIKROTIMERINPUTSF401_$$_UPDATEFIELD$LONGWORD$LONGWORD$LONGWORD",
+                "MIKROTIMERINPUTSF401_$$_STOREREGISTER$LONGWORD$LONGWORD",
+                "MIKROTIMERINPUTSF401_$$_STOREREGISTER$LONGWORD$LONGWORD"
+              ]
+            },
+            "MIKROTIMERINPUTSF401_$$_APCREADTIMER1COUNT$$WORD": {
+              "instructionsBytes": 12,
+              "callTargets": [
+                "MIKROTIMERINPUTSF401_$$_LOADREGISTER$LONGWORD$$LONGWORD"
+              ]
+            },
+            "MIKROTIMERINPUTSF401_$$_APCREADTIMER5COUNT$$LONGWORD": {
+              "instructionsBytes": 12,
+              "callTargets": [
+                "MIKROTIMERINPUTSF401_$$_LOADREGISTER$LONGWORD$$LONGWORD"
+              ]
+            },
+            "MIKROTIMERTICKF401_$$_LOADREGISTER$LONGWORD$$LONGWORD": {
+              "instructionsBytes": 4,
+              "callTargets": []
+            },
+            "MIKROTIMERTICKF401_$$_STOREREGISTER$LONGWORD$LONGWORD": {
+              "instructionsBytes": 4,
+              "callTargets": []
+            },
+            "MIKROTIMERTICKF401_$$_COMPLETECLOCKENABLE": {
+              "instructionsBytes": 6,
+              "callTargets": []
+            },
+            "MIKROTIMERTICKF401_$$_APCF401TIMER2HASUPDATE$$BOOLEAN": {
+              "instructionsBytes": 24,
+              "callTargets": [
+                "MIKROTIMERTICKF401_$$_LOADREGISTER$LONGWORD$$LONGWORD"
+              ]
+            },
+            "MIKROTIMERTICKF401_$$_APCCLEARF401TIMER2UPDATE": {
+              "instructionsBytes": 16,
+              "callTargets": [
+                "MIKROTIMERTICKF401_$$_STOREREGISTER$LONGWORD$LONGWORD"
+              ]
+            },
+            "MIKROTIMERTICKF401_$$_APCINITF401TIMER2TICK": {
+              "instructionsBytes": 172,
+              "callTargets": [
+                "MIKROTIMERTICKF401_$$_STOREREGISTER$LONGWORD$LONGWORD",
+                "MIKROTIMERTICKF401_$$_COMPLETECLOCKENABLE",
+                "MIKROTIMERTICKF401_$$_LOADREGISTER$LONGWORD$$LONGWORD",
+                "MIKROTIMERTICKF401_$$_LOADREGISTER$LONGWORD$$LONGWORD",
+                "MIKROTIMERTICKF401_$$_LOADREGISTER$LONGWORD$$LONGWORD",
+                "SYSTEM_$$_HALT$LONGINT",
+                "MIKROTIMERTICKF401_$$_STOREREGISTER$LONGWORD$LONGWORD",
+                "MIKROTIMERTICKF401_$$_STOREREGISTER$LONGWORD$LONGWORD",
+                "MIKROTIMERTICKF401_$$_STOREREGISTER$LONGWORD$LONGWORD",
+                "MIKROTIMERTICKF401_$$_STOREREGISTER$LONGWORD$LONGWORD",
+                "MIKROTIMERTICKF401_$$_STOREREGISTER$LONGWORD$LONGWORD",
+                "MIKROTIMERTICKF401_$$_STOREREGISTER$LONGWORD$LONGWORD",
+                "MIKROTIMERTICKF401_$$_APCCLEARF401TIMER2UPDATE",
+                "MIKROTIMERTICKF401_$$_STOREREGISTER$LONGWORD$LONGWORD",
+                "MIKROTIMERTICKF401_$$_APCF401TIMER2HASUPDATE$$BOOLEAN",
+                "MIKROTIMERTICKF401_$$_APCCLEARF401TIMER2UPDATE",
+                "MIKRONVICF401_$$_NVIC_INTENABLE$LONGWORD",
+                "MIKROTIMERTICKF401_$$_STOREREGISTER$LONGWORD$LONGWORD",
+                "MIKROTIMERTICKF401_$$_STOREREGISTER$LONGWORD$LONGWORD",
+                "SYSTEM_$$_HALT$LONGINT"
+              ]
+            }
+          }
+        }
+      },
+      "after": {
+        "binSha256": "6b785b4013dc62f7ca8f496dbc4163f30cb84d7ea6aabbae2a294efa1b5f3957",
+        "disasmSha256": "a83da6ea133d359960066d8a5e115ca6be149584e06f39f07ddc29f2fb7e1922",
+        "flashBytes": 18493,
+        "staticRamBytes": 6328,
+        "initInstructions": 5326,
+        "timerStatistics": {
+          "instructionBytes": 584,
+          "calls": 25,
+          "routineTotals": {
+            "MIKROTIMERINPUTSF401_$$_LOADREGISTER$LONGWORD$$LONGWORD": {
+              "instructionsBytes": 4,
+              "callTargets": []
+            },
+            "MIKROTIMERINPUTSF401_$$_STOREREGISTER$LONGWORD$LONGWORD": {
+              "instructionsBytes": 4,
+              "callTargets": []
+            },
+            "MIKROTIMERINPUTSF401_$$_COMPLETECLOCKENABLE": {
+              "instructionsBytes": 6,
+              "callTargets": []
+            },
+            "MIKROTIMERINPUTSF401_$$_CONFIGURESTOPPEDTIMER$LONGWORD": {
+              "instructionsBytes": 148,
+              "callTargets": [
+                "MIKROTIMERINPUTSF401_$$_STOREREGISTER$LONGWORD$LONGWORD",
+                "MIKROTIMERINPUTSF401_$$_STOREREGISTER$LONGWORD$LONGWORD",
+                "MIKROTIMERINPUTSF401_$$_STOREREGISTER$LONGWORD$LONGWORD",
+                "MIKROTIMERINPUTSF401_$$_STOREREGISTER$LONGWORD$LONGWORD",
+                "MIKROTIMERINPUTSF401_$$_STOREREGISTER$LONGWORD$LONGWORD",
+                "MIKROTIMERINPUTSF401_$$_STOREREGISTER$LONGWORD$LONGWORD",
+                "MIKROTIMERINPUTSF401_$$_STOREREGISTER$LONGWORD$LONGWORD",
+                "MIKROTIMERINPUTSF401_$$_STOREREGISTER$LONGWORD$LONGWORD",
+                "MIKROTIMERINPUTSF401_$$_STOREREGISTER$LONGWORD$LONGWORD",
+                "MIKROTIMERINPUTSF401_$$_LOADREGISTER$LONGWORD$$LONGWORD",
+                "MIKROTIMERINPUTSF401_$$_STOREREGISTER$LONGWORD$LONGWORD",
+                "SYSTEM_$$_HALT$LONGINT"
+              ]
+            },
+            "MIKROTIMERINPUTSF401_$$_APCINITEXTERNALPULSEINPUTS": {
+              "instructionsBytes": 216,
+              "callTargets": [
+                "MIKROTIMERINPUTSF401_$$_COMPLETECLOCKENABLE",
+                "SYSTEM_$$_HALT$LONGINT",
+                "SYSTEM_$$_HALT$LONGINT",
+                "SYSTEM_$$_HALT$LONGINT",
+                "MIKROTIMERINPUTSF401_$$_CONFIGURESTOPPEDTIMER$LONGWORD",
+                "MIKROTIMERINPUTSF401_$$_CONFIGURESTOPPEDTIMER$LONGWORD"
+              ]
+            },
+            "MIKROTIMERINPUTSF401_$$_APCREADTIMER1COUNT$$WORD": {
+              "instructionsBytes": 12,
+              "callTargets": [
+                "MIKROTIMERINPUTSF401_$$_LOADREGISTER$LONGWORD$$LONGWORD"
+              ]
+            },
+            "MIKROTIMERINPUTSF401_$$_APCREADTIMER5COUNT$$LONGWORD": {
+              "instructionsBytes": 8,
+              "callTargets": []
+            },
+            "MIKROTIMERTICKF401_$$_COMPLETECLOCKENABLE": {
+              "instructionsBytes": 6,
+              "callTargets": []
+            },
+            "MIKROTIMERTICKF401_$$_APCF401TIMER2HASUPDATE$$BOOLEAN": {
+              "instructionsBytes": 20,
+              "callTargets": []
+            },
+            "MIKROTIMERTICKF401_$$_APCCLEARF401TIMER2UPDATE": {
+              "instructionsBytes": 12,
+              "callTargets": []
+            },
+            "MIKROTIMERTICKF401_$$_APCINITF401TIMER2TICK": {
+              "instructionsBytes": 148,
+              "callTargets": [
+                "MIKROTIMERTICKF401_$$_COMPLETECLOCKENABLE",
+                "SYSTEM_$$_HALT$LONGINT",
+                "MIKROTIMERTICKF401_$$_APCCLEARF401TIMER2UPDATE",
+                "MIKROTIMERTICKF401_$$_APCCLEARF401TIMER2UPDATE",
+                "MIKRONVICF401_$$_NVIC_INTENABLE$LONGWORD",
+                "SYSTEM_$$_HALT$LONGINT"
+              ]
+            }
+          }
+        }
+      },
+      "traceSha256": "589b2d3a81e156365428478da991945d52c1f5fff80a1905ae0c1b462549d950",
+      "regressions": [
+        "ADXL345",
+        "HX711Capture",
+        "IRQSerial",
+        "telemetry",
+        "commands",
+        "clock"
+      ],
+      "matchedTIM3Transitions": 196
+    },
+    {
+      "profile": "debug",
+      "before": {
+        "binSha256": "ba2a0eaed87af6d15e69c381248b36e1bc6bffded9627208f3e7112faf7d3a57",
+        "disasmSha256": "54daa24dea48a00282aa9bd7144d53e16287bbf06fb8cf4e90be3756bf42f16e",
+        "flashBytes": 27177,
+        "staticRamBytes": 6328,
+        "initInstructions": 9522,
+        "timerStatistics": {
+          "instructionBytes": 1024,
+          "calls": 61,
+          "routineTotals": {
+            "MIKROTIMERINPUTSF401_$$_LOADREGISTER$LONGWORD$$LONGWORD": {
+              "instructionsBytes": 4,
+              "callTargets": []
+            },
+            "MIKROTIMERINPUTSF401_$$_STOREREGISTER$LONGWORD$LONGWORD": {
+              "instructionsBytes": 4,
+              "callTargets": []
+            },
+            "MIKROTIMERINPUTSF401_$$_COMPLETECLOCKENABLE": {
+              "instructionsBytes": 6,
+              "callTargets": []
+            },
+            "MIKROTIMERINPUTSF401_$$_UPDATEFIELD$LONGWORD$LONGWORD$LONGWORD": {
+              "instructionsBytes": 66,
+              "callTargets": [
+                "MIKROTIMERINPUTSF401_$$_LOADREGISTER$LONGWORD$$LONGWORD",
+                "MIKROTIMERINPUTSF401_$$_STOREREGISTER$LONGWORD$LONGWORD"
+              ]
+            },
+            "MIKROTIMERINPUTSF401_$$_CHECKDEDICATEDTIMER$LONGWORD": {
+              "instructionsBytes": 66,
+              "callTargets": [
+                "MIKROTIMERINPUTSF401_$$_LOADREGISTER$LONGWORD$$LONGWORD",
+                "MIKROTIMERINPUTSF401_$$_LOADREGISTER$LONGWORD$$LONGWORD",
+                "SYSTEM_$$_HALT$LONGINT"
+              ]
+            },
+            "MIKROTIMERINPUTSF401_$$_CONFIGURESTOPPEDTIMER$LONGWORD": {
+              "instructionsBytes": 256,
+              "callTargets": [
+                "MIKROTIMERINPUTSF401_$$_STOREREGISTER$LONGWORD$LONGWORD",
+                "MIKROTIMERINPUTSF401_$$_STOREREGISTER$LONGWORD$LONGWORD",
+                "MIKROTIMERINPUTSF401_$$_STOREREGISTER$LONGWORD$LONGWORD",
+                "MIKROTIMERINPUTSF401_$$_STOREREGISTER$LONGWORD$LONGWORD",
+                "MIKROTIMERINPUTSF401_$$_STOREREGISTER$LONGWORD$LONGWORD",
+                "MIKROTIMERINPUTSF401_$$_STOREREGISTER$LONGWORD$LONGWORD",
+                "MIKROTIMERINPUTSF401_$$_STOREREGISTER$LONGWORD$LONGWORD",
+                "MIKROTIMERINPUTSF401_$$_STOREREGISTER$LONGWORD$LONGWORD",
+                "MIKROTIMERINPUTSF401_$$_STOREREGISTER$LONGWORD$LONGWORD",
+                "MIKROTIMERINPUTSF401_$$_LOADREGISTER$LONGWORD$$LONGWORD",
+                "MIKROTIMERINPUTSF401_$$_STOREREGISTER$LONGWORD$LONGWORD",
+                "SYSTEM_$$_HALT$LONGINT"
+              ]
+            },
+            "MIKROTIMERINPUTSF401_$$_APCINITEXTERNALPULSEINPUTS": {
+              "instructionsBytes": 224,
+              "callTargets": [
+                "MIKROTIMERINPUTSF401_$$_STOREREGISTER$LONGWORD$LONGWORD",
+                "MIKROTIMERINPUTSF401_$$_STOREREGISTER$LONGWORD$LONGWORD",
+                "MIKROTIMERINPUTSF401_$$_STOREREGISTER$LONGWORD$LONGWORD",
+                "MIKROTIMERINPUTSF401_$$_COMPLETECLOCKENABLE",
+                "MIKROTIMERINPUTSF401_$$_CHECKDEDICATEDTIMER$LONGWORD",
+                "MIKROTIMERINPUTSF401_$$_CHECKDEDICATEDTIMER$LONGWORD",
+                "MIKROTIMERINPUTSF401_$$_LOADREGISTER$LONGWORD$$LONGWORD",
+                "SYSTEM_$$_HALT$LONGINT",
+                "MIKROTIMERINPUTSF401_$$_STOREREGISTER$LONGWORD$LONGWORD",
+                "MIKROTIMERINPUTSF401_$$_STOREREGISTER$LONGWORD$LONGWORD",
+                "MIKROTIMERINPUTSF401_$$_CONFIGURESTOPPEDTIMER$LONGWORD",
+                "MIKROTIMERINPUTSF401_$$_CONFIGURESTOPPEDTIMER$LONGWORD",
+                "MIKROTIMERINPUTSF401_$$_UPDATEFIELD$LONGWORD$LONGWORD$LONGWORD",
+                "MIKROTIMERINPUTSF401_$$_UPDATEFIELD$LONGWORD$LONGWORD$LONGWORD",
+                "MIKROTIMERINPUTSF401_$$_UPDATEFIELD$LONGWORD$LONGWORD$LONGWORD",
+                "MIKROTIMERINPUTSF401_$$_UPDATEFIELD$LONGWORD$LONGWORD$LONGWORD",
+                "MIKROTIMERINPUTSF401_$$_UPDATEFIELD$LONGWORD$LONGWORD$LONGWORD",
+                "MIKROTIMERINPUTSF401_$$_UPDATEFIELD$LONGWORD$LONGWORD$LONGWORD",
+                "MIKROTIMERINPUTSF401_$$_STOREREGISTER$LONGWORD$LONGWORD",
+                "MIKROTIMERINPUTSF401_$$_STOREREGISTER$LONGWORD$LONGWORD"
+              ]
+            },
+            "MIKROTIMERINPUTSF401_$$_APCREADTIMER1COUNT$$WORD": {
+              "instructionsBytes": 36,
+              "callTargets": [
+                "MIKROTIMERINPUTSF401_$$_LOADREGISTER$LONGWORD$$LONGWORD"
+              ]
+            },
+            "MIKROTIMERINPUTSF401_$$_APCREADTIMER5COUNT$$LONGWORD": {
+              "instructionsBytes": 32,
+              "callTargets": [
+                "MIKROTIMERINPUTSF401_$$_LOADREGISTER$LONGWORD$$LONGWORD"
+              ]
+            },
+            "MIKROTIMERTICKF401_$$_LOADREGISTER$LONGWORD$$LONGWORD": {
+              "instructionsBytes": 4,
+              "callTargets": []
+            },
+            "MIKROTIMERTICKF401_$$_STOREREGISTER$LONGWORD$LONGWORD": {
+              "instructionsBytes": 4,
+              "callTargets": []
+            },
+            "MIKROTIMERTICKF401_$$_COMPLETECLOCKENABLE": {
+              "instructionsBytes": 6,
+              "callTargets": []
+            },
+            "MIKROTIMERTICKF401_$$_APCF401TIMER2HASUPDATE$$BOOLEAN": {
+              "instructionsBytes": 44,
+              "callTargets": [
+                "MIKROTIMERTICKF401_$$_LOADREGISTER$LONGWORD$$LONGWORD"
+              ]
+            },
+            "MIKROTIMERTICKF401_$$_APCCLEARF401TIMER2UPDATE": {
+              "instructionsBytes": 28,
+              "callTargets": [
+                "MIKROTIMERTICKF401_$$_STOREREGISTER$LONGWORD$LONGWORD"
+              ]
+            },
+            "MIKROTIMERTICKF401_$$_APCINITF401TIMER2TICK": {
+              "instructionsBytes": 244,
+              "callTargets": [
+                "MIKROTIMERTICKF401_$$_STOREREGISTER$LONGWORD$LONGWORD",
+                "MIKROTIMERTICKF401_$$_COMPLETECLOCKENABLE",
+                "MIKROTIMERTICKF401_$$_LOADREGISTER$LONGWORD$$LONGWORD",
+                "MIKROTIMERTICKF401_$$_LOADREGISTER$LONGWORD$$LONGWORD",
+                "MIKROTIMERTICKF401_$$_LOADREGISTER$LONGWORD$$LONGWORD",
+                "SYSTEM_$$_HALT$LONGINT",
+                "MIKROTIMERTICKF401_$$_STOREREGISTER$LONGWORD$LONGWORD",
+                "MIKROTIMERTICKF401_$$_STOREREGISTER$LONGWORD$LONGWORD",
+                "MIKROTIMERTICKF401_$$_STOREREGISTER$LONGWORD$LONGWORD",
+                "MIKROTIMERTICKF401_$$_STOREREGISTER$LONGWORD$LONGWORD",
+                "MIKROTIMERTICKF401_$$_STOREREGISTER$LONGWORD$LONGWORD",
+                "MIKROTIMERTICKF401_$$_STOREREGISTER$LONGWORD$LONGWORD",
+                "MIKROTIMERTICKF401_$$_APCCLEARF401TIMER2UPDATE",
+                "MIKROTIMERTICKF401_$$_STOREREGISTER$LONGWORD$LONGWORD",
+                "MIKROTIMERTICKF401_$$_APCF401TIMER2HASUPDATE$$BOOLEAN",
+                "MIKROTIMERTICKF401_$$_APCCLEARF401TIMER2UPDATE",
+                "MIKRONVICF401_$$_NVIC_INTENABLE$LONGWORD",
+                "MIKROTIMERTICKF401_$$_STOREREGISTER$LONGWORD$LONGWORD",
+                "MIKROTIMERTICKF401_$$_STOREREGISTER$LONGWORD$LONGWORD",
+                "SYSTEM_$$_HALT$LONGINT"
+              ]
+            }
+          }
+        }
+      },
+      "after": {
+        "binSha256": "4bf4e64c5116bc667eee9a340cd190a7b1b2b70669b47228563cd18cddb60fbc",
+        "disasmSha256": "df7203ee47731a5a39e9a6cb64b61ef860b8423fefec3eb1ee7d4c798cfa1791",
+        "flashBytes": 27077,
+        "staticRamBytes": 6328,
+        "initInstructions": 9522,
+        "timerStatistics": {
+          "instructionBytes": 904,
+          "calls": 25,
+          "routineTotals": {
+            "MIKROTIMERINPUTSF401_$$_LOADREGISTER$LONGWORD$$LONGWORD": {
+              "instructionsBytes": 4,
+              "callTargets": []
+            },
+            "MIKROTIMERINPUTSF401_$$_STOREREGISTER$LONGWORD$LONGWORD": {
+              "instructionsBytes": 4,
+              "callTargets": []
+            },
+            "MIKROTIMERINPUTSF401_$$_COMPLETECLOCKENABLE": {
+              "instructionsBytes": 6,
+              "callTargets": []
+            },
+            "MIKROTIMERINPUTSF401_$$_CONFIGURESTOPPEDTIMER$LONGWORD": {
+              "instructionsBytes": 256,
+              "callTargets": [
+                "MIKROTIMERINPUTSF401_$$_STOREREGISTER$LONGWORD$LONGWORD",
+                "MIKROTIMERINPUTSF401_$$_STOREREGISTER$LONGWORD$LONGWORD",
+                "MIKROTIMERINPUTSF401_$$_STOREREGISTER$LONGWORD$LONGWORD",
+                "MIKROTIMERINPUTSF401_$$_STOREREGISTER$LONGWORD$LONGWORD",
+                "MIKROTIMERINPUTSF401_$$_STOREREGISTER$LONGWORD$LONGWORD",
+                "MIKROTIMERINPUTSF401_$$_STOREREGISTER$LONGWORD$LONGWORD",
+                "MIKROTIMERINPUTSF401_$$_STOREREGISTER$LONGWORD$LONGWORD",
+                "MIKROTIMERINPUTSF401_$$_STOREREGISTER$LONGWORD$LONGWORD",
+                "MIKROTIMERINPUTSF401_$$_STOREREGISTER$LONGWORD$LONGWORD",
+                "MIKROTIMERINPUTSF401_$$_LOADREGISTER$LONGWORD$$LONGWORD",
+                "MIKROTIMERINPUTSF401_$$_STOREREGISTER$LONGWORD$LONGWORD",
+                "SYSTEM_$$_HALT$LONGINT"
+              ]
+            },
+            "MIKROTIMERINPUTSF401_$$_APCINITEXTERNALPULSEINPUTS": {
+              "instructionsBytes": 268,
+              "callTargets": [
+                "MIKROTIMERINPUTSF401_$$_COMPLETECLOCKENABLE",
+                "SYSTEM_$$_HALT$LONGINT",
+                "SYSTEM_$$_HALT$LONGINT",
+                "SYSTEM_$$_HALT$LONGINT",
+                "MIKROTIMERINPUTSF401_$$_CONFIGURESTOPPEDTIMER$LONGWORD",
+                "MIKROTIMERINPUTSF401_$$_CONFIGURESTOPPEDTIMER$LONGWORD"
+              ]
+            },
+            "MIKROTIMERINPUTSF401_$$_APCREADTIMER1COUNT$$WORD": {
+              "instructionsBytes": 36,
+              "callTargets": [
+                "MIKROTIMERINPUTSF401_$$_LOADREGISTER$LONGWORD$$LONGWORD"
+              ]
+            },
+            "MIKROTIMERINPUTSF401_$$_APCREADTIMER5COUNT$$LONGWORD": {
+              "instructionsBytes": 32,
+              "callTargets": []
+            },
+            "MIKROTIMERTICKF401_$$_COMPLETECLOCKENABLE": {
+              "instructionsBytes": 6,
+              "callTargets": []
+            },
+            "MIKROTIMERTICKF401_$$_APCF401TIMER2HASUPDATE$$BOOLEAN": {
+              "instructionsBytes": 44,
+              "callTargets": []
+            },
+            "MIKROTIMERTICKF401_$$_APCCLEARF401TIMER2UPDATE": {
+              "instructionsBytes": 28,
+              "callTargets": []
+            },
+            "MIKROTIMERTICKF401_$$_APCINITF401TIMER2TICK": {
+              "instructionsBytes": 220,
+              "callTargets": [
+                "MIKROTIMERTICKF401_$$_COMPLETECLOCKENABLE",
+                "SYSTEM_$$_HALT$LONGINT",
+                "MIKROTIMERTICKF401_$$_APCCLEARF401TIMER2UPDATE",
+                "MIKROTIMERTICKF401_$$_APCCLEARF401TIMER2UPDATE",
+                "MIKRONVICF401_$$_NVIC_INTENABLE$LONGWORD",
+                "SYSTEM_$$_HALT$LONGINT"
+              ]
+            }
+          }
+        }
+      },
+      "traceSha256": "589b2d3a81e156365428478da991945d52c1f5fff80a1905ae0c1b462549d950",
+      "regressions": [
+        "ADXL345",
+        "HX711Capture",
+        "IRQSerial",
+        "telemetry",
+        "commands",
+        "clock"
+      ],
+      "matchedTIM3Transitions": 196
+    }
+  ],
+  "timerPeripheralTests": {
+    "TimerTickProbe": [
+      {
+        "target": "STM32F401CC",
+        "profile": "release",
+        "flashBytes": 1369,
+        "imageSha256": "356986876a30be656eee906ab3164cfe122e2d1ad6a69687ae5aca1e79f9a9f5",
+        "scenarios": [
+          "no-irq",
+          "delayed-update-and-irq",
+          "update-timeout",
+          "channel-active"
+        ]
+      },
+      {
+        "target": "STM32F401CC",
+        "profile": "debug",
+        "flashBytes": 1577,
+        "imageSha256": "0cf5fc2d33636d23d76d76bdea2830d2de27874ebddd9bf87c32f7cbf39c4cd9",
+        "scenarios": [
+          "no-irq",
+          "delayed-update-and-irq",
+          "update-timeout",
+          "channel-active"
+        ]
+      },
+      {
+        "target": "STM32F401RC",
+        "profile": "release",
+        "flashBytes": 1369,
+        "imageSha256": "356986876a30be656eee906ab3164cfe122e2d1ad6a69687ae5aca1e79f9a9f5",
+        "scenarios": [
+          "no-irq",
+          "delayed-update-and-irq",
+          "update-timeout",
+          "channel-active"
+        ]
+      },
+      {
+        "target": "STM32F401RC",
+        "profile": "debug",
+        "flashBytes": 1577,
+        "imageSha256": "0cf5fc2d33636d23d76d76bdea2830d2de27874ebddd9bf87c32f7cbf39c4cd9",
+        "scenarios": [
+          "no-irq",
+          "delayed-update-and-irq",
+          "update-timeout",
+          "channel-active"
+        ]
+      },
+      {
+        "target": "STM32F401RE",
+        "profile": "release",
+        "flashBytes": 1369,
+        "imageSha256": "4297e2cc26bd37b80d61cea1d56d9f2cff9bc9bd8b78e035409f9d522812594e",
+        "scenarios": [
+          "no-irq",
+          "delayed-update-and-irq",
+          "update-timeout",
+          "channel-active"
+        ]
+      },
+      {
+        "target": "STM32F401RE",
+        "profile": "debug",
+        "flashBytes": 1577,
+        "imageSha256": "2a80f712d4842a72df04f6aac294a9b473103ac7b07088f4addb65b7912cb6db",
+        "scenarios": [
+          "no-irq",
+          "delayed-update-and-irq",
+          "update-timeout",
+          "channel-active"
+        ]
+      }
+    ],
+    "TimerInputProbe": [
+      {
+        "target": "STM32F401CC",
+        "profile": "release",
+        "flashBytes": 1501,
+        "imageSha256": "fb52d7a01e57d6425767f962c2ef994be0f4e6cae28fbfcc5f42e43d0f3bc6c8",
+        "scenarios": [
+          "update-delay-0",
+          "update-delay-3",
+          "enabled-channel",
+          "enabled-output",
+          "update-timeout"
+        ]
+      },
+      {
+        "target": "STM32F401CC",
+        "profile": "debug",
+        "flashBytes": 1753,
+        "imageSha256": "6e7ade518c520545a461648beb3bab09d08a5a66dfbf95365ba9bbed6785b115",
+        "scenarios": [
+          "update-delay-0",
+          "update-delay-3",
+          "enabled-channel",
+          "enabled-output",
+          "update-timeout"
+        ]
+      },
+      {
+        "target": "STM32F401RC",
+        "profile": "release",
+        "flashBytes": 1501,
+        "imageSha256": "fb52d7a01e57d6425767f962c2ef994be0f4e6cae28fbfcc5f42e43d0f3bc6c8",
+        "scenarios": [
+          "update-delay-0",
+          "update-delay-3",
+          "enabled-channel",
+          "enabled-output",
+          "update-timeout"
+        ]
+      },
+      {
+        "target": "STM32F401RC",
+        "profile": "debug",
+        "flashBytes": 1753,
+        "imageSha256": "6e7ade518c520545a461648beb3bab09d08a5a66dfbf95365ba9bbed6785b115",
+        "scenarios": [
+          "update-delay-0",
+          "update-delay-3",
+          "enabled-channel",
+          "enabled-output",
+          "update-timeout"
+        ]
+      },
+      {
+        "target": "STM32F401RE",
+        "profile": "release",
+        "flashBytes": 1501,
+        "imageSha256": "dcd087fc5505c9b10daaba2cb9df2553c6f85c3a6c85318ee5c24a0ee6cc9081",
+        "scenarios": [
+          "update-delay-0",
+          "update-delay-3",
+          "enabled-channel",
+          "enabled-output",
+          "update-timeout"
+        ]
+      },
+      {
+        "target": "STM32F401RE",
+        "profile": "debug",
+        "flashBytes": 1753,
+        "imageSha256": "465f20bed672facbaa2d49b6f1670a8cccd29dbff06da4f996c25848409ad44c",
+        "scenarios": [
+          "update-delay-0",
+          "update-delay-3",
+          "enabled-channel",
+          "enabled-output",
+          "update-timeout"
+        ]
+      }
+    ]
+  },
+  "sourceHashes": {
+    "F401.mppar": "e060ad3f6e12c8f0998fd9503bcf96cef8fb435ce4a5a402ffdea9b8a2304dca",
+    "F401.cfg": "338062030978509f07316a9680cc786907dc39abe53f13f12a9c88c364c07e85",
+    "F401.mpas": "992f5f29c8eba802b4eb1a320b168d8b980401cb63c76b92559e83b8e6a06f58",
+    "Dev1585.mpas": "2054b5bf4c05695bb17280bca721226f16cbc47ce39bdfb3df2864cad4e4e1e6",
+    "uTimer401.mpas": "306572d1057860456103da381e9f5bb2f24888306c863d6e16518fde865d9433",
+    "uHX711.mpas": "12effd88b3f664492613873558e20b8fe7139a1e395dfb58aa84aad9c8cadc1c",
+    "uADXL345401.mpas": "7166edf2d829c73deb238bb94ae5fc0f1295b9d2901b2e0af2df7b3160b3fe85",
+    "uADXL345Soft.mpas": "ed2d6f475e0e6924c232f9aa69d3befca19818722ffc5dbbf83dfb471b3e5291",
+    "uTim3DMA401.mpas": "7ee60261665499ec895f0d067c43bdc1065f4edfd48b767d12770062e9d51380",
+    "uTim1Ext.mpas": "d85f4c1fbd11ee360c68416ca8510355b79e76c2006c7bfe4017d28579e42f93",
+    "uTiming.mpas": "36c49ad9f5ef4394c0c96d9346b078353d27e8e9f9c6c8da1078ab6e8d038e40",
+    "uUSART1DMA2p401.mpas": "b80e36fe675da1af550b0703bee967df3634028a0448fd1305d43a09bf34bf89"
+  },
+  "buildDirectory": "build/f401-timer-direct",
+  "target": "STM32F401RC",
+  "nativeFlashBytes": 19616,
+  "runtimeInstructionCounts": {
+    "release": {
+      "TIM1/TIM5 no wait": {
+        "before": 331,
+        "after": 214,
+        "mmioAndBarrierEvents": 46
+      },
+      "TIM1/TIM5 three reads before ready": {
+        "before": 385,
+        "after": 268,
+        "mmioAndBarrierEvents": 52
+      },
+      "TIM2 no wait": {
+        "before": 137,
+        "after": 95,
+        "mmioAndBarrierEvents": 18
+      },
+      "TIM2 two reads before ready": {
+        "before": 169,
+        "after": 109,
+        "mmioAndBarrierEvents": 20
+      }
+    },
+    "debug": {
+      "TIM1/TIM5 no wait": {
+        "before": 427,
+        "after": 262,
+        "mmioAndBarrierEvents": 46
+      },
+      "TIM1/TIM5 three reads before ready": {
+        "before": 523,
+        "after": 358,
+        "mmioAndBarrierEvents": 52
+      },
+      "TIM2 no wait": {
+        "before": 177,
+        "after": 132,
+        "mmioAndBarrierEvents": 18
+      },
+      "TIM2 two reads before ready": {
+        "before": 231,
+        "after": 158,
+        "mmioAndBarrierEvents": 20
+      }
+    }
+  }
+}

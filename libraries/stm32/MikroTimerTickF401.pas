@@ -15,29 +15,20 @@ implementation
 uses MikroNVICF401;
 
 const
-  TIM2 = $40000000;
-  CR1 = TIM2;
-  SMCR = TIM2+$08;
-  DIER = TIM2+$0C;
-  SR = TIM2+$10;
-  EGR = TIM2+$14;
-  CCER = TIM2+$20;
-  CNT = TIM2+$24;
-  PSC = TIM2+$28;
-  ARR = TIM2+$2C;
-  CCR1 = TIM2+$34;
-  TIM2Clock = $42470800;
   OtherStatus = $1E5E; { CC1IF..CC4IF, TIF and CC1OF..CC4OF. }
 
-function LoadRegister(Address: LongWord): LongWord; assembler; nostackframe;
-asm
-  ldr r0, [r0]
-end;
-
-procedure StoreRegister(Address, Value: LongWord); assembler; nostackframe;
-asm
-  str r1, [r0]
-end;
+var
+  TimerControl: LongWord absolute $40000000;
+  SlaveMode: LongWord absolute $40000008;
+  InterruptEnable: LongWord absolute $4000000C;
+  TimerStatus: LongWord absolute $40000010;
+  EventGeneration: LongWord absolute $40000014;
+  CaptureEnable: LongWord absolute $40000020;
+  Counter: LongWord absolute $40000024;
+  Prescaler: LongWord absolute $40000028;
+  AutoReload: LongWord absolute $4000002C;
+  Capture1: LongWord absolute $40000034;
+  TimerClock: LongWord absolute $42470800; { RCC_APB1ENR bit 0. }
 
 procedure CompleteClockEnable; assembler; nostackframe;
 asm
@@ -46,35 +37,35 @@ end;
 
 function APCF401Timer2HasUpdate: Boolean;
 begin
-  Result := LoadRegister(SR) and 1 <> 0;
+  Result := TimerStatus and 1 <> 0;
 end;
 
 procedure APCClearF401Timer2Update;
 begin
-  StoreRegister(SR, OtherStatus); { rc_w0: do not clear asynchronous capture/trigger flags. }
+  TimerStatus := OtherStatus; { rc_w0: do not clear asynchronous capture/trigger flags. }
 end;
 
 procedure APCInitF401Timer2Tick;
 var Attempt: LongWord;
 begin
-  StoreRegister(TIM2Clock, 1);
+  TimerClock := 1;
   CompleteClockEnable;
-  if (LoadRegister(CCER) <> 0) or (LoadRegister(SMCR) <> 0) or
-     (LoadRegister(DIER) and not LongWord(1) <> 0) then Halt(218);
-  StoreRegister(CR1, $80); { ARPE, internal up-counter, stopped. }
-  StoreRegister(DIER, 0);
-  StoreRegister(CNT, 0);
-  StoreRegister(PSC, 83);
-  StoreRegister(ARR, 20000);
-  StoreRegister(CCR1, 0);
+  if (CaptureEnable <> 0) or (SlaveMode <> 0) or
+     (InterruptEnable and not LongWord(1) <> 0) then Halt(218);
+  TimerControl := $80; { ARPE, internal up-counter, stopped. }
+  InterruptEnable := 0;
+  Counter := 0;
+  Prescaler := 83;
+  AutoReload := 20000;
+  Capture1 := 0;
   APCClearF401Timer2Update;
-  StoreRegister(EGR, 1); { Load PSC and ARR before the first tick. }
+  EventGeneration := 1; { Load PSC and ARR before the first tick. }
   for Attempt := 1 to 32 do
-    if APCF401Timer2HasUpdate then begin
+    if TimerStatus and 1 <> 0 then begin
       APCClearF401Timer2Update;
       NVIC_IntEnable(IVT_INT_TIM2);
-      StoreRegister(DIER, 1);
-      StoreRegister(CR1, $81);
+      InterruptEnable := 1;
+      TimerControl := $81;
       Exit;
     end;
   Halt(218);
