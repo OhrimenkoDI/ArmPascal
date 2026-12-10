@@ -125,6 +125,27 @@ class ByteConstantTests(unittest.TestCase):
                 translate(changed)
 
 
+    def test_comparison_in_an_inline_byte_array_of_an_imported_record(self):
+        owner = ('unit Store; type THeader=record Bytes:array[2..5] of Byte; end; '
+                 'implementation end.')
+        source = ("program P; uses Store; function Check(var Header:THeader; I:Byte):Boolean; "
+                  "begin Result := (Header.Bytes[I]<>' ') and (Header.Bytes[5]=#255); "
+                  "end; begin end.")
+        code = convert(source,owner)[0]
+        self.assertIn('Header.Bytes[I]<>System.Byte(32)',code)
+        self.assertIn('Header.Bytes[5]=System.Byte(255)',code)
+        for changed, provider in (
+            (source,owner.replace('of Byte','of Word')),
+            (source,owner.replace('=record','=packed record')),
+            (source,owner.replace('type THeader','type Byte=Word; THeader')),
+            (source.replace('I:Byte','I:Word'),owner),
+            (source.replace('Bytes[5]','Bytes[6]'),owner),
+            (source.replace('Bytes[I]','Bytes[I+1]'),owner),
+            (source.replace("<>' '","<>' '+1"),owner),
+        ):
+            with self.subTest(changed=changed,provider=provider),self.assertRaisesRegex(CompatibilityError,'MP001'):
+                convert(changed,provider)
+
     def test_literal_assignment_with_a_public_constant_bound(self):
         owner = 'unit Bounds; procedure Dummy; const Count=6; implementation procedure Dummy; begin end; end.'
         src = "program P; uses Bounds; var Packet:array[0..Count-1] of Byte; begin Packet[0]:='W'; end."

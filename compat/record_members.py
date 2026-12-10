@@ -356,14 +356,28 @@ def public_dword_member(owner, name, field, project):
     return f'{owner.tokens[1].text}.{owner.tokens[index].text}.{field}'
 
 
+def inline_byte_array_bounds(field):
+    if field is None or field[0]!='other':
+        return None
+    shape = field[1]
+    if (len(shape)!=8 or shape[:2]!=('array','[') or shape[3]!='..'
+            or shape[5:]!=(']','of','byte')
+            or not all(re.fullmatch(r'[0-9]{1,5}', bound) for bound in (shape[2],shape[4]))):
+        return None
+    lower, upper = int(shape[2]), int(shape[4])
+    return (lower,upper) if lower<=upper<=65534 else None
+
+
 def allowed_members(tokens,path,project=None,*,include_length=False,raw_byte_names=(),ordinary_word_fields=(),
-                    var_integer_byte_fields=None, char_fields=()):
+                    var_integer_byte_fields=None, char_fields=(), inline_byte_fields=None):
     ordinary_word_fields = set(ordinary_word_fields)
     char_fields = set(char_fields)
     var_integer_byte_fields = var_integer_byte_fields or {}
+    inline_byte_fields = inline_byte_fields or {}
     candidates=[i for i,t in enumerate(tokens) if i>=2 and t.kind=='id'
                 and tokens[i-1].text=='.' and
                 (t.start in ordinary_word_fields or t.start in var_integer_byte_fields or t.start in char_fields or
+                 t.start in inline_byte_fields or
                  (t.text.lower() in raw_byte_names if raw_byte_names else
                   re.fullmatch(r'b\d+',t.text.lower()) or (include_length and t.text.lower()=='length')))]
     if not candidates:return set()
@@ -528,6 +542,19 @@ def allowed_members(tokens,path,project=None,*,include_length=False,raw_byte_nam
         char_shadowed = bool(char_names.intersection(keys[n] for n in names | enum_declarations(module)))
         char_exports = [(owner, available, public_names(owner)) for owner, available in imported]
 
+    inline_scopes = None
+    if inline_byte_fields:
+        from .ram_scopes import ScalarScopes
+
+        def unsupported(_index, reason):
+            raise ValueError(reason)
+
+        types = {kind:kind for rows in bindings.values() for _,kind in rows if kind}
+        try:
+            inline_scopes = ScalarScopes(module,types,unsupported)
+        except ValueError:
+            pass
+
     result=set()
     for i in candidates:
         is_length=include_length and keys[i]=='length'
@@ -535,7 +562,8 @@ def allowed_members(tokens,path,project=None,*,include_length=False,raw_byte_nam
         word_field=tokens[i].start in ordinary_word_fields
         byte_index=var_integer_byte_fields.get(tokens[i].start)
         char_field=tokens[i].start in char_fields
-        if with_spans and (not (is_length or raw or word_field or char_field or byte_index is not None)
+        inline_field=tokens[i].start in inline_byte_fields
+        if with_spans and (not (is_length or raw or word_field or char_field or inline_field or byte_index is not None)
                            or any(start<i<end for start,end in with_spans)):continue
         root=i-2
         if is_length or raw or char_field:
@@ -572,6 +600,26 @@ def allowed_members(tokens,path,project=None,*,include_length=False,raw_byte_nam
         if not resolved:continue
         record,owner,available=resolved
         if root<available:continue
+        if inline_field:
+            from .ascii import builtin_byte
+
+            if (inline_scopes is None or record['packed']
+                    or 'case' in owner.keys[record['start']+1:record['end']]
+                    or not builtin_byte(owner,project)):
+                continue
+            try:
+                binding = inline_scopes.resolve(root)
+            except ValueError:
+                continue
+            if (binding.kind not in kinds or binding.declaration<available
+                    or binding.storage not in ('local','module','var-parameter')
+                    or has_storage_modifier(module,binding.declaration)):
+                continue
+            bounds = inline_byte_array_bounds(record['fields'].get(keys[i]))
+            index = inline_byte_fields[tokens[i].start]
+            if bounds and (index is None or bounds[0]<=index<=bounds[1]):
+                result.add(tokens[i].start)
+            continue
         if char_field:
             if char_sources or any(keys[n-1] in ('function','procedure','operator') for n,_ in declared):
                 continue

@@ -86,21 +86,29 @@ def copy_terminator_types(module, destination):
             and not scopes.names.keys() & {'integer', 'word', 'string'})
 
 
-def byte_sum_scope(module, project):
+def builtin_byte(module, project):
     from .const_pointers import enum_declarations
-    from .ram_scopes import ScalarScopes
     from .scoped_aliases import declared_names
-    from .sbit_bindings import named_with_scopes, public_names
+    from .sbit_bindings import public_names
 
     protected = {'byte','system'}
     declared = {module.keys[i] for i in declared_names(module) | enum_declarations(module)}
     if module.name in protected or declared & protected:
-        return None
+        return False
     for dependency,_ in module.imports:
         owners = [owner for owner in getattr(project,'modules',())
                   if owner.is_unit and owner.name==dependency]
         if len(owners)!=1 or protected & public_names(owners[0]):
-            return None
+            return False
+    return True
+
+
+def byte_sum_scope(module, project):
+    from .ram_scopes import ScalarScopes
+    from .sbit_bindings import named_with_scopes
+
+    if not builtin_byte(module,project):
+        return None
 
     def unsupported(*_):
         raise ValueError

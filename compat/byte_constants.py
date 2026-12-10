@@ -23,35 +23,76 @@ def lower_record_byte_literals(module, project):
     if not candidates or {'with','object','class'}.intersection(keys):
         return [],set()
 
-    from .const_pointers import enum_declarations
-    from .record_members import ordinary_record_field
-    from .scoped_aliases import declared_names
-    from .sbit_bindings import public_names
+    from .ascii import builtin_byte
+    from .record_members import inline_byte_array_bounds, ordinary_record_field
 
-    protected = {'byte','system'}
-    if module.name in protected or any(keys[i] in protected for i in declared_names(module) | enum_declarations(module)):
+    if not builtin_byte(module,project):
         return [],set()
-    for dependency,_ in module.imports:
-        owners = [owner for owner in getattr(project,'modules',()) if owner.is_unit and owner.name==dependency]
-        if len(owners)!=1 or protected.intersection(public_names(owners[0])):
-            return [],set()
-
-    def decimal(key):
-        return key.isascii() and len(key)<=5 and key.isdecimal()
 
     edits, handled = [],set()
     for i,(value,stop) in candidates:
-        field = ordinary_record_field(module,i,keys[i+2],'byte')
-        if field is None or field[0]!='other':
-            continue
-        shape = field[1]
-        if len(shape)!=8 or shape[:2]!=('array','[') or shape[3]!='..' or shape[5:]!=(']','of','byte'):
-            continue
-        lower,upper,offset = shape[2],shape[4],keys[i+4]
-        if not all(map(decimal,(lower,upper,offset))) or not int(lower)<=int(offset)<=int(upper)<=65534:
+        bounds = inline_byte_array_bounds(ordinary_record_field(module,i,keys[i+2],'byte'))
+        offset = keys[i+4]
+        if (bounds is None or not offset.isascii() or not offset.isdecimal()
+                or len(offset)>5 or not bounds[0]<=int(offset)<=bounds[1]):
             continue
         edits.extend(replacement(tokens,i+7,value,stop))
         handled.add(tokens[i+7].start)
+    return edits,handled
+
+
+def lower_record_byte_comparisons(module, project):
+    """Convert literals only after proving the inline record element is a Byte."""
+    from .ascii import byte_sum_scope
+    from .record_members import allowed_members
+
+    keys, tokens = module.keys, module.tokens
+    starts = {'if','while','until','(',':=','and','or'}
+    ends = {')','then','do','and','or',';','end','else'}
+    candidates = []
+    for i in range(1,len(tokens)-7):
+        if (keys[i-1] not in starts or tokens[i].kind!='id' or keys[i+1]!='.'
+                or tokens[i+2].kind!='id' or keys[i+3]!='[' or keys[i+5]!=']'
+                or keys[i+6] not in ('=','<>')):
+            continue
+        parsed = ordinal(tokens,i+7)
+        if parsed is not None and parsed[1]<len(tokens) and keys[parsed[1]] in ends:
+            candidates.append((i,parsed))
+    if not candidates:
+        return [],set()
+
+    resolved = byte_sum_scope(module,project)
+    if resolved is None:
+        return [],set()
+    scopes, with_ranges = resolved
+    fields, literals = {},{}
+    for i,(value,stop) in candidates:
+        if any(start<=i<=end for start,end in with_ranges):
+            continue
+        index = keys[i+4]
+        if index.isascii() and index.isdecimal() and len(index)<=5:
+            offset = int(index)
+        else:
+            if tokens[i+4].kind!='id':
+                continue
+            try:
+                if scopes.resolve(i+4).kind!='byte':
+                    continue
+            except ValueError:
+                continue
+            offset = None
+        field = tokens[i+2].start
+        fields[field] = offset
+        literals[field] = (i+7,value,stop)
+
+    edits, handled = [],set()
+    if not fields:
+        return edits,handled
+    verified = allowed_members(tokens,module.path,project,inline_byte_fields=fields)
+    for field in sorted(verified & fields.keys()):
+        first,value,stop = literals[field]
+        edits.extend(replacement(tokens,first,value,stop))
+        handled.add(tokens[first].start)
     return edits,handled
 
 
@@ -477,6 +518,9 @@ def lower_byte_constants(tokens,path,project=None,*,char_constants=None,fixed_by
         if len(values)!=count:fail(i,'Byte initializer count must exactly match its declared range')
         edits.extend(local_edits);handled.update(local_handled)
     record_edits, record_literals = lower_record_byte_literals(module,project)
+    comparison_edits, comparison_literals = lower_record_byte_comparisons(module,project)
+    record_edits.extend(comparison_edits)
+    record_literals.update(comparison_literals)
     array_edits, array_literals = lower_array_byte_literals(module,project,fixed_byte_owner)
     scalar_edits, scalar_literals = lower_scalar_byte_literals(module,project)
     return edits+record_edits+array_edits+scalar_edits,handled | record_literals | array_literals | scalar_literals
