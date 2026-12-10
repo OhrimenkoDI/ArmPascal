@@ -410,9 +410,23 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
                 if depth==0:closing=j;break
             elif keys[j]==',' and depth==1:commas.append(j)
         if keys[i] == 'strcmp':
-            if (closing != i+5 or commas != [i+3]
-                    or keys[i+2] not in variables or keys[i+4] not in variables):
-                fail(i, 'StrCmp requires two directly declared string buffers')
+            if closing != i+5 or commas != [i+3]:
+                fail(i, 'StrCmp requires direct string buffers or one ASCII literal')
+            left, right = i+2, i+4
+            if keys[left] not in variables and keys[right] not in variables:
+                fail(i, 'StrCmp requires at least one directly declared string buffer')
+            for position in (left, right):
+                if keys[position] in variables:
+                    continue
+                literal = tokens[position]
+                if literal.kind != 'literal':
+                    fail(position, 'StrCmp requires a directly declared string buffer or one ASCII literal')
+                from .literals import constant_string
+                try:
+                    constant_string([literal])
+                except ValueError as exc:
+                    fail(position, str(exc))
+                handled_literals.add(literal.start)
             valid = True
         elif keys[i] == 'strstr':
             if closing != i+5 or commas != [i+3] or keys[i+2] not in variables:

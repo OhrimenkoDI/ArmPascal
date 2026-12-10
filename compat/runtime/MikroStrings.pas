@@ -29,7 +29,9 @@ function MikroStrToInt(const Source: array of Byte): System.SmallInt;
 function MikroHexToByte(const Source: array of Byte): Byte;
 function MikroHexToLong(const Source: array of Byte): LongWord;
 function MikroStrStr(const Source, Pattern: array of Byte): LongWord; overload;
-function MikroStrCmp(const Left, Right: array of Byte): System.SmallInt;
+function MikroStrCmp(const Left, Right: array of Byte): System.SmallInt; overload;
+function MikroStrCmp(const Left: array of Byte; const Right: ShortString): System.SmallInt; overload;
+function MikroStrCmp(const Left: ShortString; const Right: array of Byte): System.SmallInt; overload;
 function __APCStringEqualsLiteral(const Literal: ShortString; const Source: array of Byte): Boolean;
 function MikroStrStr(const Source: array of Byte; const Pattern: ShortString): LongWord; overload;
 function MikroStringLength(const Source: array of Byte): LongWord;
@@ -271,6 +273,27 @@ begin
     if Result <> 0 then Exit;
   end;
   Result := 0;
+end;
+
+function MikroStrCmp(const Left: array of Byte; const Right: ShortString): System.SmallInt;
+var LeftLength, RightLength, Last, Index: SizeInt;
+begin
+  LeftLength := MikroStringLength(Left);
+  RightLength := Length(Right);
+  Last := LeftLength;
+  if RightLength < Last then Last := RightLength;
+  for Index := 0 to Last-1 do begin
+    Result := System.SmallInt(Left[Index]) - Ord(Right[Index+1]);
+    if Result <> 0 then Exit;
+  end;
+  if LeftLength > RightLength then Exit(Left[Last]);
+  if LeftLength < RightLength then Exit(-Ord(Right[Last+1]));
+  Result := 0;
+end;
+
+function MikroStrCmp(const Left: ShortString; const Right: array of Byte): System.SmallInt;
+begin
+  Result := -MikroStrCmp(Right, Left);
 end;
 
 function __APCStringEqualsLiteral(const Literal: ShortString; const Source: array of Byte): Boolean;
