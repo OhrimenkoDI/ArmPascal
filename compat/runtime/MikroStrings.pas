@@ -6,6 +6,7 @@ interface
   ABI is private to the translated program, not compatible with MikroE .emcl. }
 procedure MikroStringAssignLiteral(var Dest: array of Byte; const Value: ShortString);
 procedure MikroStringCopy(var Dest: array of Byte; const Source: array of Byte);
+procedure MikroStringAppendChar(var Dest: array of Byte; Value: Byte);
 procedure MikroFloatToStr(Value: System.Single; var Dest: array of Byte);
 procedure MikroByteToHex(Value: Byte; var Dest: array of Byte);
 procedure MikroWordToHex(Value: Word; var Dest: array of Byte);
@@ -297,6 +298,16 @@ begin
   if SourceLength <> 0 then Move(Source[0], Dest[PrefixLength], SourceLength);
   if SuffixLength <> 0 then Move(Suffix[1], Dest[PrefixLength + SourceLength], SuffixLength);
   Dest[Total] := 0;
+end;
+
+procedure MikroStringAppendChar(var Dest: array of Byte; Value: Byte);
+var Offset: SizeInt;
+begin
+  if Value = 0 then Exit;
+  Offset := MikroStringLength(Dest);
+  if Offset + 1 >= Length(Dest) then Halt(201);
+  Dest[Offset] := Value;
+  Dest[Offset+1] := 0;
 end;
 
 function MikroStringLastIndex(const Source: array of Byte): LongWord;

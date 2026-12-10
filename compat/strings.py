@@ -119,7 +119,10 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
     tokens, edits, record_members, field_accesses, field_names, record_crc_addresses = prepare_records(tokens,path,aliases,external_records,char_aliases,constant_names=record_constants,project=project_storage,approved_with=approved_with,string_arrays=string_arrays,fixed_record=fixed_record)
     raw_members=allowed_members(tokens,path,project_storage,raw_byte_names=field_names) if field_names else set()
     external_strings = set(external_strings) | field_names
-    handled_literals, fixed_types = set(), set()
+    from .fixed_string_results import prepare_fixed_results
+    tokens, result_aliases, result_calls, result_types, result_edits, result_renames = prepare_fixed_results(tokens,path)
+    edits.extend(result_edits)
+    handled_literals, fixed_types = set(), set(result_aliases.values())
     def fail(i, message):
         raise CompatibilityError(path, tokens[i], 'MP016', message)
     keys = [t.text.lower() for t in tokens]
@@ -137,7 +140,7 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
         try: return constants.string_capacity(j)
         except ValueError as exc: fail(j, str(exc))
     all_string_positions = [i for i,key in enumerate(keys) if key=='string' and tokens[i].kind=='id'
-                            and tokens[i].start not in checked_string_pointer_types]
+                            and tokens[i].start not in checked_string_pointer_types and tokens[i].start not in result_types]
     string_positions = [i for i in all_string_positions if tokens[i].start not in record_members]
     length_positions = [i for i,t in enumerate(tokens) if t.kind=='id' and keys[i]=='length' and t.start not in record_members and t.start not in length_members]
     local_routines = {keys[i+1] for i, key in enumerate(keys[:-1]) if key in ('procedure', 'function')}
@@ -185,6 +188,7 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
     regions = parameter_regions(tokens)
 
     variables = {name:StringVariable(descriptor[1],False,descriptor[0]=='char_array',descriptor[2] if len(descriptor)>2 else 0) for name,descriptor in field_accesses.items()}
+    variables.update((name,StringVariable(capacity,False)) for name,capacity in result_aliases.items())
     for name,descriptor in imported_storage.items():
         variables[name]=StringVariable(descriptor.capacity,False,descriptor.character_array,descriptor.lower_bound,descriptor.readonly)
     declarations = {i for i,t in enumerate(tokens) if t.start in record_members}
@@ -543,6 +547,25 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
                 handled_literals.add(tokens[stop-1].start)
                 used.add(i+2)
                 continue
+            from .sbit_calls import argument_spans
+            if (key in result_aliases and keys[i+2:i+6]==[key,'+','char','(']
+                    and argument_spans(keys,i+5)==[(i+6,stop-1)] and keys[stop-1]==')'):
+                edits.extend(((tokens[i].start,tokens[i].start,'MikroStrings.MikroStringAppendChar('),
+                              (tokens[i+1].start,tokens[i+3].end,','),
+                              (tokens[i+4].start,tokens[i+4].start,'System.Byte('),
+                              (rhs_end,rhs_end,'))')))
+                used.add(i+2)
+                continue
+            if (rhs.text.casefold() in result_calls and keys[i+3:i+4]==['(']
+                    and argument_spans(keys,i+3)==[(i+4,stop-1)] and keys[stop-1]==')'):
+                destination = variables[key]
+                if (destination.character_array or destination.capacity is None
+                        or result_calls[rhs.text.casefold()] > destination.capacity):
+                    fail(i+2,'Fixed string result requires a compatible destination capacity')
+                edits.extend(((tokens[i].start,tokens[i].start,'MikroStringCopy('),
+                              (tokens[i+1].start,tokens[i+1].end,','),
+                              (rhs_end,rhs_end,')')))
+                continue
             if any(t.text=='+' for t in expression) and any(t.kind=='id' and t.text.lower() in variables for t in expression):
                 from .concat import concat_parts
                 try:concat_edits,allowed,consumed=concat_parts(expression,variables,tokens[i],tokens[i+1])
@@ -606,4 +629,6 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
             fail(i, 'FloatToStr requires at least 7 characters and a zero terminator; larger results are checked at runtime')
         if callee == 'wordtostr' and variables[key].capacity is not None and variables[key].capacity < 5:
             fail(i, 'WordToStr requires room for 5 characters and a zero terminator')
+    edits.extend(rename for rename in result_renames
+                 if not any(start <= rename[0] < end for start,end,_ in edits))
     return edits, handled_literals, fixed_types
