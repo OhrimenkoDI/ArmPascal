@@ -55,17 +55,21 @@ def lower_record_byte_literals(module, project):
     return edits,handled
 
 
-def var_byte_array_range(module, scopes, position, imports):
-    """Resolve the element type of a named, explicitly ranged VAR array."""
+def named_byte_array_range(module, scopes, position, imports):
+    """Resolve writable storage declared with a named, explicitly ranged Byte array."""
+    from .record_members import has_storage_modifier
     from .scoped_aliases import declared_names
 
     keys = module.keys
     scope = scopes.owners[position]
-    bindings = [binding for binding in scopes.names.get(keys[position],())
-                if scope and binding.scope==scope]
-    if len(bindings)!=1 or bindings[0].storage!='var-parameter':
+    bindings = scopes.names.get(keys[position],())
+    local = [binding for binding in bindings if scope and binding.scope==scope]
+    visible = local or [binding for binding in bindings if binding.scope==0]
+    if len(visible)!=1 or visible[0].storage not in ('local','module','var-parameter'):
         return None
-    declaration = bindings[0].declaration
+    declaration = visible[0].declaration
+    if declaration>=position or has_storage_modifier(module,declaration):
+        return None
     colon = declaration+1
     while keys[colon:colon+1]==[',']:
         colon += 2
@@ -211,7 +215,7 @@ def lower_array_byte_literals(module, project, fixed_byte_owner=None):
         return True
 
     for i,rhs,(value,stop),store,word_sum,index_expression,cast_word,literal_sum in candidates:
-        if store and not word_sum and (bounds := var_byte_array_range(module,scopes,i,imports)) is not None:
+        if store and not word_sum and (bounds := named_byte_array_range(module,scopes,i,imports)) is not None:
             lower,upper = bounds
             if index_expression:
                 first,end = index_expression

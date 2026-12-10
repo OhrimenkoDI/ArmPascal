@@ -80,6 +80,18 @@ class ByteConstantTests(unittest.TestCase):
                 translate(changed)
 
 
+    def test_literals_written_to_local_and_module_named_byte_arrays(self):
+        source = ("program P; const Size=8; type TPayload=array[3..Size+2] of Byte; "
+                  "var Packet:TPayload; procedure Put; var Local:TPayload; "
+                  "begin Local[3]:='B'; Packet[4]:=#255; end; begin Put; end.")
+        code = translate(source)[0]
+        self.assertIn('Local[3]:=System.Byte(66)', code)
+        self.assertIn('Packet[4]:=System.Byte(255)', code)
+        for old, new in (('of Byte;', 'of Word;'), ('Local[3]', 'Local[2]'),
+                         ('Packet[4]', 'Packet[11]'), ('Packet:TPayload;', 'Packet:TPayload; absolute $20000000;')):
+            with self.subTest(new=new),self.assertRaisesRegex(CompatibilityError,'MP001|MP006'):
+                translate(source.replace(old,new))
+
     def test_byte_comparisons_use_the_unsigned_literal_code(self):
         src = ("program P; function Check(N:Byte):Boolean; "
                "begin Result := (N>='A') and (N<=#224) and (N<>#128); end; begin end.")
