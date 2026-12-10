@@ -39,11 +39,11 @@ def byte_pair_guard(module, index, strings):
 
 
 def byte_length_threshold(module, length, project):
-    '''Find a Byte index plus a constant in a strict string-length guard.'''
+    '''Find a Byte index plus a constant in a string-length comparison.'''
     keys, tokens = module.keys, module.tokens
-    if keys[length+4:length+5]==['>']:
+    if keys[length+4:length+5] in (['>'],['=']):
         start, first, end = length-1, length+5, length+8
-    elif length>=5 and keys[length-1]=='<':
+    elif length>=5 and keys[length-1] in ('<','='):
         start, first, end = length-5, length-4, length+4
     else:
         return None
