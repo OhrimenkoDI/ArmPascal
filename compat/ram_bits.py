@@ -103,7 +103,7 @@ end;
     text=f'''unit APCRAMBits;
 {{$mode objfpc}}{{$H-}}{{$R-}}{{$Q-}}
 interface
-{{$ifndef FPC_MCU_{t.name}}}{{$fatal APCRAMBits target mismatch}}{{$endif}}
+{{$ifndef FPC_MCU_{t.linker_device}}}{{$fatal APCRAMBits target mismatch}}{{$endif}}
 function APCReadRAMBit(Address, Width, BitIndex: LongWord): LongWord;
 procedure APCWriteRAMBit(Address, Width, BitIndex, Value: LongWord);
 {range_signature}implementation

@@ -53,7 +53,7 @@ def has_storage_modifier(owner, declaration):
     colon = declaration+1
     while owner.keys[colon]==',':
         colon += 2
-    return owner.keys[colon+3:colon+4] in (['absolute'],['volatile'],['sfr'],['external'],['far'])
+    return owner.keys[colon+3:colon+4] in (['absolute'],['volatile'],['sfr'],['external'],['far'],['section'])
 
 
 def public_ordinary_storage(owner, binding):
@@ -63,6 +63,11 @@ def public_ordinary_storage(owner, binding):
 
 def ordinary_record_field(module, root, field, scalar_kind):
     """Resolve a direct field of a plain module record or VAR parameter."""
+    return ordinary_record_members(module, root, (field,), scalar_kind)
+
+
+def ordinary_record_members(module, root, members, scalar_kind, *, local_storage=False):
+    """Resolve fields of a type declared in the same module as ordinary storage."""
     from .const_pointers import enum_declarations
     from .ram_scopes import ScalarScopes
 
@@ -77,20 +82,32 @@ def ordinary_record_field(module, root, field, scalar_kind):
         variable = scopes.resolve(root)
     except ValueError:
         return None
-    if variable.storage not in ('module','var-parameter') or has_storage_modifier(module,variable.declaration):
+    storage = ('module','local','var-parameter') if local_storage else ('module','var-parameter')
+    if variable.storage not in storage or has_storage_modifier(module,variable.declaration):
         return None
-    candidates = [record for record in records if record['name']==variable.kind]
-    if len(candidates)!=1:
+
+    enums = {module.keys[i] for i in enum_declarations(module)}
+    if enums.intersection({module.keys[root],scalar_kind,'system'}):
         return None
-    record, = candidates
-    type_index = record['nameIndex']
-    protected = {module.keys[root],variable.kind,scalar_kind,'system'}
-    if (not record['moduleScope'] or record['packed'] or record['end']>=variable.declaration
-            or record['fields'] is None
-            or {binding.declaration for binding in scopes.names.get(variable.kind,())}!={type_index}
-            or any(module.keys[i] in protected for i in enum_declarations(module))):
-        return None
-    return record['fields'].get(field)
+    type_name = variable.kind
+    before = variable.declaration
+    for index, member in enumerate(members):
+        candidates = [record for record in records if record['name']==type_name]
+        if len(candidates)!=1:
+            return None
+        record, = candidates
+        if (not record['moduleScope'] or record['packed'] or record['end']>=before
+                or record['fields'] is None or type_name in enums
+                or {binding.declaration for binding in scopes.names.get(type_name,())}!={record['nameIndex']}):
+            return None
+        field = record['fields'].get(member.casefold())
+        if index == len(members)-1:
+            return field
+        if not field or field[0]!='named':
+            return None
+        type_name = field[1]
+        before = record['start']
+    return None
 
 
 def ordinary_record_byte_field(module, root, field):

@@ -57,6 +57,24 @@ class RAMBitTests(unittest.TestCase):
                 project = StringProject([variant, unit], ['P.mpas', 'Storage.mpas'])
                 translate(variant, 'P.mpas', target='STM32F767ZI', project_string_storage=project)
 
+    def test_h7_nested_dword_assignments_require_ordinary_unambiguous_storage(self):
+        support = ('type TInner=record Flags:DWord; end;'
+                   ' TOuter=record Inner:TInner; end;')
+        source = 'program P;'+support+' var V:TOuter; begin V.Inner.Flags.B31:=1; end.'
+        code, mapping = translate(source, target='STM32H743VI')
+        self.assertTrue(mapping['requiresRAMBits'])
+        self.assertIn('APCWriteRAMBit(System.LongWord(@V.Inner.Flags), 32, 31, $1)', code)
+        for variant in (
+            source.replace('.B31', '.B32'),
+            source.replace('TInner=record', 'TInner=packed record'),
+            source.replace('Flags:DWord', 'Flags:Real'),
+            source.replace('V:TOuter;', "V:TOuter; section '.apc.sram_d2';"),
+            source.replace('V:TOuter;', 'V:TOuter; absolute $24004000;'),
+            source.replace('V.Inner.Flags.B31:=1', 'V.Inner.Flags:=V.Inner.Flags.B31'),
+        ):
+            with self.subTest(variant=variant), self.assertRaisesRegex(CompatibilityError, 'MP022'):
+                translate(variant, target='STM32H743VI')
+
     def test_f767_ram_bit_guard_matches_the_selected_dtcm_layout(self):
         default = render_ram_bits_unit('STM32F767ZI')
         aero = render_ram_bits_unit('STM32F767ZI', dtcm_layout='aero15t')

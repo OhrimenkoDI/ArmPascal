@@ -309,8 +309,9 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
         value = f'{prefix}{layout[0]}[{index}].{tokens[field_index].text}'
         return root, (value, 16, bit)
 
-    def nested_word_target(field):
-        if target != 'STM32F767ZI' or not re.fullmatch(r'[0-9]{1,10}', keys[field + 2]):
+    def nested_dword_target(field):
+        selector = keys[field + 2]
+        if not re.fullmatch(r'b?[0-9]{1,10}', selector):
             return None
         root = field
         while root >= 2 and keys[root - 1] == '.' and tokens[root - 2].kind == 'id':
@@ -319,28 +320,38 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
             return None
         name = keys[root]
         visible = [owner for owner, start, names in imports.values() if start <= root and name in names]
-        if len(visible) != 1:
-            return None
-        owner, = visible
         from .const_pointers import enum_declarations
-        from .record_members import public_record_field
+        from .record_members import ordinary_record_members, public_record_field
 
         support = {'system', 'dword', 'apcrambits', 'apcreadrambit', 'apcwriterambit'}
-        protected = support | {name, owner.name}
-        if (module.name in protected or protected.intersection(scopes.names)
-                or any(keys[i] in protected for i in enum_declarations(module))
-                or any(support.intersection(names) or (other is not owner and owner.name in names)
-                       for other, start, names in imports.values() if start <= root)):
-            return None
         members = tuple(tokens[i].text for i in range(root + 2, field + 1, 2))
-        layout = fixed_bit_record[1] if fixed_bit_record and owner.path == fixed_bit_record[0] else None
-        if layout is None and keys[field+3:field+4] != [':=']:
+        assignment = keys[field+3:field+4] == [':=']
+        if not visible:
+            if not assignment or support.intersection(scopes.names):
+                return None
+            if any(start <= root and support.intersection(names) for _, start, names in imports.values()):
+                return None
+            if ordinary_record_members(module, root, members, 'dword', local_storage=True) != ('named','dword'):
+                return None
+            value = '.'.join((tokens[root].text, *members))
+        elif len(visible)==1:
+            owner, = visible
+            protected = support | {name, owner.name}
+            if (module.name in protected or protected.intersection(scopes.names)
+                    or any(keys[i] in protected for i in enum_declarations(module))
+                    or any(support.intersection(names) or (other is not owner and owner.name in names)
+                           for other, start, names in imports.values() if start <= root)):
+                return None
+            layout = fixed_bit_record[1] if fixed_bit_record and owner.path == fixed_bit_record[0] else None
+            if not assignment and (target!='STM32F767ZI' or layout is None or selector.startswith('b')):
+                return None
+            value = public_record_field(owner, name, members, 'dword', project, fixed_dtcm=layout is not None,
+                                        dtcm_layout=layout)
+            if value is None:
+                return None
+        else:
             return None
-        value = public_record_field(owner, name, members, 'dword', project, fixed_dtcm=layout is not None,
-                                    dtcm_layout=layout)
-        if value is None:
-            return None
-        bit = int(keys[field + 2])
+        bit = int(selector.lstrip('b'))
         if bit >= 32:
             fail(field + 2, 'RAM bit index exceeds the declared DWord field width')
         return root, (value, 32, bit)
@@ -351,7 +362,7 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
         if i and keys[i-1] in ('.','@','^'):
             member = indexed_word_target(i)
             if member is None:
-                member = nested_word_target(i)
+                member = nested_dword_target(i)
                 if member is None:
                     fail(i,'Qualified/addressed RAM bit access is not supported')
                 if keys[i+3:i+4] == [':=']:
