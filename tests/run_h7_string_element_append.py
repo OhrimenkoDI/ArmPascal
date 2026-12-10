@@ -4,7 +4,10 @@ import itertools
 import json
 import struct
 
-from unicorn.arm_const import UC_ARM_REG_PC, UC_ARM_REG_R4, UC_ARM_REG_R5, UC_ARM_REG_R6, UC_ARM_REG_SP, UC_ARM_REG_XPSR
+from unicorn.arm_const import (
+    UC_ARM_REG_LR, UC_ARM_REG_PC, UC_ARM_REG_R0, UC_ARM_REG_R4,
+    UC_ARM_REG_R5, UC_ARM_REG_R6, UC_ARM_REG_SP, UC_ARM_REG_XPSR,
+)
 
 import apc
 from compat.targets import get_target
@@ -29,6 +32,7 @@ end;
 var Frames: array[0..1] of TParser;
     Destinations: array[0..1] of TState;
     Dest, Input: string[20];
+    LongText: string[500];
 
 procedure AppendBuffer(var Text, Source: string[20]; Position: Byte);
 begin
@@ -61,11 +65,30 @@ begin
   Result[1] := LowGlyph;
 end;
 
+function Disturb(Value: Byte): string[2];
+begin
+  Dest := 'mutated';
+  Result := 'OK';
+end;
+
+procedure AppendLong(var Text: string[500]);
+begin
+  Text := Text + '.0';
+end;
+
+procedure AppendCall;
+begin
+  Dest := Dest + ':' + Disturb(0) + '?';
+end;
+
 begin
   AppendBuffer(Dest, Input, 0);
   AppendFrame(0, 0);
   Dest := 'Ready';
   Dest := 'H=' + FormatHexByte(33) + '!';
+  if Dest[4]='!' then AppendCall;
+  Dest := Dest + Disturb(0);
+  AppendLong(LongText);
   while true do;
 end.
 '''
@@ -151,7 +174,25 @@ def observe(out,target):
     cpu.reg_write(UC_ARM_REG_SP,stack)
     cpu.reg_write(UC_ARM_REG_XPSR,1<<24)
     cpu.emu_start(reset,0,count=300_000)
-    assert bytes(cpu.mem_read(dest,6))==b'H=21!\0'
+    assert bytes(cpu.mem_read(dest,12))==b'H=21!:OK?OK\0'
+    long_entry,=(address for name,address in symbols.items() if '_$$_APPENDLONG$' in name)
+    long_address=target.ram_base+0x2000
+    before=b'Q'*498+b'\0AZ'
+    cpu.mem_write(long_address,before+b'Z')
+    call(cpu,stack,long_entry,long_address)
+    assert bytes(cpu.mem_read(long_address,502))==b'Q'*498+b'.0\0Z'
+
+    too_long=b'Q'*499+b'\0ZZ'
+    cpu.mem_write(long_address,too_long)
+    cpu.reg_write(UC_ARM_REG_R0,long_address)
+    cpu.reg_write(UC_ARM_REG_SP,stack)
+    cpu.reg_write(UC_ARM_REG_LR,symbols['_haltproc'] | 1)
+    cpu.reg_write(UC_ARM_REG_XPSR,1<<24)
+    cpu.emu_start(long_entry|1,symbols['_haltproc'],count=30_000)
+    assert cpu.reg_read(UC_ARM_REG_PC)==symbols['_haltproc']
+    assert bytes(cpu.mem_read(long_address,502))==too_long
+
+
 
 
 def main():

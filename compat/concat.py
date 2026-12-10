@@ -15,6 +15,20 @@ def concat_parts(tokens, variables, destination, assignment, resolve_name=None):
     if not 2 <= len(parts) <= 16:
         raise ValueError('Variable concatenation requires 2..16 simple parts')
 
+    name = destination.text.lower()
+    capacity = variables[name].capacity
+    if capacity is not None and capacity > 255 and len(parts[0]) == 1 and parts[0][0].text.lower() == name:
+        suffix = tokens[2:]
+        value = constant_string(suffix, allow_single_code=True, resolve_name=resolve_name)
+        edits = [(destination.start, destination.start, 'MikroStrings.__APCAppendLiteral('),
+                 (assignment.start, assignment.end, ','), (tokens[0].start, tokens[0].end, ''),
+                 (tokens[1].start, tokens[1].end, ''),
+                 (suffix[0].start, suffix[0].end, encode_literal(value)),
+                 (tokens[-1].end, tokens[-1].end, ')')]
+        edits.extend((token.start,token.end,'') for token in suffix[1:])
+        allowed = {token.start for token in suffix if token.kind == 'literal' or token.text == '#'}
+        return edits, allowed, {tokens[0].start}
+
     allowed, used = set(), set()
     values = []
     for part in parts:
@@ -31,8 +45,6 @@ def concat_parts(tokens, variables, destination, assignment, resolve_name=None):
             values.append(constant_string(part, allow_single_code=True, resolve_name=resolve_name))
             allowed.update(t.start for t in part if t.kind == 'literal' or t.text == '#')
 
-    name = destination.text.lower()
-    capacity = variables[name].capacity
     literal_length = sum(len(value) for value in values if value is not None)
     if literal_length > 255 or (capacity is not None and literal_length > capacity):
         raise ValueError('Constant portion of concatenation exceeds destination or 255-byte limit')

@@ -7,6 +7,7 @@ interface
 procedure MikroStringAssignLiteral(var Dest: array of Byte; const Value: ShortString);
 procedure MikroStringCopy(var Dest: array of Byte; const Source: array of Byte);
 procedure __APCConcatResult(var Dest: array of Byte; const Prefix: ShortString; const Source: array of Byte; const Suffix: ShortString);
+procedure __APCAppendResult(var Dest: array of Byte; const Snapshot: array of Byte; const Prefix: ShortString; const Source: array of Byte; const Suffix: ShortString);
 procedure __APCTailChar(var Dest: array of Byte; const Prefix: ShortString; Value: Byte; const Suffix: ShortString; Preserve: Boolean);
 procedure MikroStringAppendChar(var Dest: array of Byte; Value: Byte);
 procedure MikroFloatToStr(Value: System.Single; var Dest: array of Byte);
@@ -40,6 +41,7 @@ end;
 function __APCConcatSource(const Source: array of Byte): TMikroConcatPart;
 function __APCConcatLiteral(Data: PChar; Count: LongWord): TMikroConcatPart;
 procedure __APCConcat(var Dest: array of Byte; const Parts: array of TMikroConcatPart);
+procedure __APCAppendLiteral(var Dest: array of Byte; const Suffix: ShortString);
 procedure __APCConcatAppend(var Dest: array of Byte; const Source: array of Byte; const Suffix: ShortString);
 
 implementation
@@ -337,6 +339,16 @@ begin
   for i := 0 to Total do Dest[i] := Buffer[i];
 end;
 
+procedure __APCAppendLiteral(var Dest: array of Byte; const Suffix: ShortString);
+var Start, Count, Index: SizeInt;
+begin
+  Start := MikroStringLength(Dest);
+  Count := Length(Suffix);
+  if Start + Count >= Length(Dest) then Halt(201);
+  for Index := 1 to Count do Dest[Start+Index-1] := Ord(Suffix[Index]);
+  Dest[Start+Count] := 0;
+end;
+
 procedure __APCConcatAppend(var Dest: array of Byte; const Source: array of Byte; const Suffix: ShortString);
 var PrefixLength, SourceLength, SuffixLength, Total: SizeInt;
 begin
@@ -351,18 +363,33 @@ begin
   Dest[Total] := 0;
 end;
 
-procedure __APCConcatResult(var Dest: array of Byte; const Prefix: ShortString; const Source: array of Byte; const Suffix: ShortString);
-var LeftSize, RightSize, SourceSize, Index: SizeInt;
+procedure CopyResultParts(var Dest: array of Byte; const Snapshot: array of Byte;
+  const Prefix: ShortString; const Source: array of Byte; const Suffix: ShortString);
+var Preserved, LeftSize, RightSize, SourceSize, Index: SizeInt;
 begin
+  Preserved := 0;
+  if Length(Snapshot) <> 0 then Preserved := MikroStringLength(Snapshot);
   LeftSize := Length(Prefix);
   RightSize := Length(Suffix);
   SourceSize := MikroStringLength(Source);
-  if LeftSize + SourceSize + RightSize >= Length(Dest) then Halt(201);
-  for Index := 1 to LeftSize do Dest[Index-1] := Ord(Prefix[Index]);
+  if Preserved + LeftSize + SourceSize + RightSize >= Length(Dest) then Halt(201);
+  for Index := 0 to Preserved-1 do Dest[Index] := Snapshot[Index];
+  for Index := 1 to LeftSize do Dest[Preserved+Index-1] := Ord(Prefix[Index]);
+  Inc(LeftSize, Preserved);
   for Index := 0 to SourceSize-1 do Dest[LeftSize+Index] := Source[Index];
   Inc(LeftSize, SourceSize);
   for Index := 1 to RightSize do Dest[LeftSize+Index-1] := Ord(Suffix[Index]);
   Dest[LeftSize+RightSize] := 0;
+end;
+
+procedure __APCConcatResult(var Dest: array of Byte; const Prefix: ShortString; const Source: array of Byte; const Suffix: ShortString);
+begin
+  CopyResultParts(Dest, [], Prefix, Source, Suffix);
+end;
+
+procedure __APCAppendResult(var Dest: array of Byte; const Snapshot: array of Byte; const Prefix: ShortString; const Source: array of Byte; const Suffix: ShortString);
+begin
+  CopyResultParts(Dest, Snapshot, Prefix, Source, Suffix);
 end;
 
 procedure __APCTailChar(var Dest: array of Byte; const Prefix: ShortString; Value: Byte; const Suffix: ShortString; Preserve: Boolean);

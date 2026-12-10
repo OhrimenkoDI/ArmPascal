@@ -47,7 +47,7 @@ def imported_array_count(tokens,path,project,index):
     return count
 
 
-def lower_arrays(tokens,path,project=None):
+def lower_arrays(tokens,path,project=None,covered=()):
     from .frontend import CompatibilityError
     keys=[t.text.lower() for t in tokens]
     constants=CapacityConstants(tokens)
@@ -55,7 +55,7 @@ def lower_arrays(tokens,path,project=None):
     edits=[];types={}
     def fail(i,message):raise CompatibilityError(path,tokens[i],'MP019',message)
     for i,key in enumerate(keys):
-        if key!='array' or i+1>=len(keys) or keys[i+1]!='[':continue
+        if key!='array' or i+1>=len(keys) or keys[i+1]!='[' or tokens[i].start in covered:continue
         close=next((j for j in range(i+2,len(keys)) if keys[j] in (']',';')),None)
         if close is None or keys[close]!=']' or keys[close+1:close+2]!=['of']:continue
         if close+2>=len(keys) or keys[close+2] not in SCALARS:continue

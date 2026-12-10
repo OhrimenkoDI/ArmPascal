@@ -232,8 +232,13 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     string_edits.extend(match_unit_formal_names(sig, path))
     from .integer_sqrt import lower_integer_sqrt
     string_edits.extend(lower_integer_sqrt(sig, path, libraries, project_callbacks))
+    from .array_pointers import lower_array_pointers
+    array_pointer_edits,array_pointer_types,array_pointer_starts=lower_array_pointers(
+        sig,path,target,project_string_storage)
+    string_edits.extend(array_pointer_edits)
     from .arrays import lower_arrays
-    array_edits,array_types=lower_arrays(sig,path,project_string_storage)
+    array_edits,array_types=lower_arrays(sig,path,project_string_storage,array_pointer_starts)
+    array_types.update(array_pointer_types)
     string_edits.extend(array_edits)
     type_declarations = ('type ' + ' '.join(f'__APCString{n} = array[0..{n}] of System.Byte;' for n in sorted(fixed_types)) + ' ') if fixed_types else ''
     if array_types:type_declarations+='type '+' '.join(array_types[n] for n in sorted(array_types))+' '

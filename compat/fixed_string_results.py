@@ -112,7 +112,57 @@ def prepare_fixed_results(tokens, path, project=None):
     return edited, aliases, calls, protected, edits, renames
 
 
-def concat_fixed_result(tokens, keys, capacity, start, stop, calls, resolve_name):
+class ResultSnapshots:
+    """Allocate one local snapshot per routine and capacity, including main."""
+
+    def __init__(self,module,approved_with):
+        from .sbit_bindings import named_with_scopes
+
+        self.module=module
+        self.ranges=named_with_scopes(module,approved_with)
+        self.scopes=None
+        self.names={}
+        self.reserved=set(module.keys)
+
+    def allocate(self,destination,capacity):
+        module=self.module
+        if not module.keys[destination].isidentifier() or capacity>255 or self.ranges is None:
+            return None
+        if any(start<=destination<=end for start,end in self.ranges):
+            return None
+        if self.scopes is None:
+            def unsupported(_index,_message):
+                raise ValueError
+            try:
+                self.scopes=ScalarScopes(module,{},unsupported)
+            except ValueError:
+                return None
+        scope=self.scopes.owners[destination]
+        if scope:
+            first,last=self.scopes.bodies.get(scope,(0,0))
+            if not first<destination<last:
+                return None
+        elif not module.is_unit:
+            first=next((i for i,key in enumerate(module.keys)
+                        if key=='begin' and self.scopes.owners[i]==0),len(module.keys))
+            if first>=destination:
+                return None
+        else:
+            return None
+        identity=first,capacity
+        if identity in self.names:
+            return self.names[identity],None
+        suffix=len(self.names)
+        while f'__apcconcatsnapshot{suffix}' in self.reserved:
+            suffix+=1
+        name=f'__APCConcatSnapshot{suffix}'
+        self.reserved.add(name.casefold())
+        self.names[identity]=name
+        position=module.tokens[first].start
+        return name,(position,position,f'var {name}: array[0..{capacity}] of System.Byte;\n')
+
+
+def concat_fixed_result(tokens, keys, capacity, start, stop, calls, resolve_name, snapshots):
     from .concat import encode_literal
     from .literals import constant_string
     from .sbit_calls import argument_spans
@@ -139,18 +189,35 @@ def concat_fixed_result(tokens, keys, capacity, start, stop, calls, resolve_name
     if len(results)!=1:
         return None
     (call,end),=results
+    destination=start-2
+    preserve=keys[start]==keys[destination] and keys[start+1:start+2]==['+']
+    prefix_start=start+2 if preserve else start
     try:
-        prefix=constant_string(tokens[start:call-1],allow_single_code=True,resolve_name=resolve_name) if call>start else ''
+        prefix=constant_string(tokens[prefix_start:call-1],allow_single_code=True,resolve_name=resolve_name) if call>prefix_start else ''
         suffix=constant_string(tokens[end+1:stop],allow_single_code=True,resolve_name=resolve_name) if end<stop else ''
     except ValueError:
         return None
     if len(prefix)+calls[keys[call]]+len(suffix)>capacity:
         raise ValueError('Fixed string result and literal fragments exceed destination capacity')
 
-    destination=start-2
-    edits=[(tokens[destination].start,tokens[destination].start,'MikroStrings.__APCConcatResult('),
-           (tokens[destination+1].start,tokens[destination+1].end,f',{encode_literal(prefix)},'),
-           (tokens[end-1].end,tokens[end-1].end,f',{encode_literal(suffix)})')]
+    before='MikroStrings.__APCConcatResult('
+    prefix_arguments=f',{encode_literal(prefix)},'
+    after=f',{encode_literal(suffix)})'
+    edits=[]
+    if preserve:
+        allocation=snapshots().allocate(destination,capacity)
+        if allocation is None:
+            return None
+        name,declaration=allocation
+        if declaration is not None:
+            edits.append(declaration)
+        before=(f'begin MikroStrings.MikroStringCopy({name},{tokens[destination].text}); '
+                'MikroStrings.__APCAppendResult(')
+        prefix_arguments=f',{name},{encode_literal(prefix)},'
+        after+=' end'
+    edits.extend(((tokens[destination].start,tokens[destination].start,before),
+                  (tokens[destination+1].start,tokens[destination+1].end,prefix_arguments),
+                  (tokens[end-1].end,tokens[end-1].end,after)))
     consumed=[*tokens[start:call],*tokens[end:stop]]
     edits.extend((token.start,token.end,'') for token in consumed)
     allowed={token.start for token in consumed if token.kind=='literal' or token.text=='#'}

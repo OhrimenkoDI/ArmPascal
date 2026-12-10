@@ -568,6 +568,14 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
     from .string_literal_constants import LiteralStringConstants
     literal_constants=None
     tail_char=None
+    concat_snapshots=None
+
+    def result_snapshots():
+        nonlocal concat_snapshots
+        if concat_snapshots is None:
+            from .fixed_string_results import ResultSnapshots
+            concat_snapshots=ResultSnapshots(local_module,approved_with)
+        return concat_snapshots
 
     def named_literal(token):
         nonlocal literal_constants
@@ -653,13 +661,15 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
                 from .fixed_string_results import concat_fixed_result
                 try:
                     fixed_concat=concat_fixed_result(
-                        tokens,keys,variables[key].capacity,i+2,stop,result_calls,named_literal)
+                        tokens,keys,variables[key].capacity,i+2,stop,result_calls,named_literal,result_snapshots)
                 except ValueError as exc:
                     fail(i+2,str(exc))
                 if fixed_concat is not None:
                     result_edits,allowed=fixed_concat
                     edits.extend(result_edits)
                     handled_literals.update(allowed)
+                    if keys[i+2]==key:
+                        used.add(i+2)
                     continue
             if (len(expression)>=5 and any(token.text=='+' for token in expression)
                     and any(token.text=='(' for token in expression)):
