@@ -68,14 +68,20 @@ def concat_parts(tokens, variables, destination, assignment, resolve_name=None):
 
     allowed, used, elements = set(), set(), set()
     values = []
-    for part in parts:
+    open_prefix = False
+    for index, part in enumerate(parts):
         if not part:
             raise ValueError('Empty concatenation operand')
         token = part[0]
         if len(part) == 1 and token.kind == 'id' and token.text.lower() in variables:
             variable = variables[token.text.lower()]
-            if variable.capacity is None or not 1 <= variable.capacity <= 255:
-                raise ValueError('Concatenation inputs require fixed string capacity 1..255; unsized native inputs are unsafe')
+            if variable.capacity is None:
+                open_prefix = (index==0 and not long_prefix and variable.parameter
+                               and capacity is not None and 1<=capacity<=255)
+                if not open_prefix:
+                    raise ValueError('Open string concatenation requires a fixed destination and a leading var string')
+            elif not 1<=variable.capacity<=255:
+                raise ValueError('Concatenation inputs require fixed string capacity 1..255')
             values.append(None)
             used.add(token.start)
         elif (len(part)==4 and token.kind=='id' and token.text.lower() in variables
@@ -91,6 +97,8 @@ def concat_parts(tokens, variables, destination, assignment, resolve_name=None):
             values.append(constant_string(part, allow_single_code=True, resolve_name=resolve_name))
             allowed.update(t.start for t in part if t.kind == 'literal' or t.text == '#')
 
+    if open_prefix and any(value is None for value in values[1:]):
+        raise ValueError('Open string concatenation requires literal suffix fragments')
     if long_prefix and elements:
         raise ValueError('Long append requires fixed strings and literal fragments')
     if elements and (parts[0][0].start in elements or (values[0] is not None and len(values[0])==1)):

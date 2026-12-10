@@ -55,6 +55,17 @@ class VariableConcatTests(unittest.TestCase):
         self.assertIn('{left}', code)
         self.assertIn('{right}', code)
 
+    def test_a_leading_open_parameter_can_receive_a_literal_suffix(self):
+        source = ("program P; var Text:string[96]; Other:string[8]; "
+                  "procedure FormatKey(var Prefix:string); "
+                  "begin Text:=Prefix+'.Kp'+#13+#10; end; begin end.")
+        code = translate(source)[0]
+        self.assertIn('__APCConcat(Text,[__APCConcatSource(Prefix),',code)
+        for old,new in (("Prefix+'.Kp'","'.Kp'+Prefix"),
+                        ("+'.Kp'",'+Other'),('Text:string[96]','Text:string[1024]')):
+            with self.subTest(new=new),self.assertRaisesRegex(CompatibilityError,'MP016'):
+                translate(source.replace(old,new))
+
     def test_long_append_accepts_multiple_fixed_sources(self):
         source = ("program P; var Buffer:string[1024]; Key:string[32]; Digits:string[7]; "
                   "begin Buffer:=Buffer {keep}+'AS5600 '+Key+'='+Digits+#13+#10; end.")
