@@ -330,6 +330,9 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     if 'uart-dma-registers-h7' in libraries:
         from .h7_uart_dma_registers import lower_accesses
         string_edits.extend(lower_accesses(sig,path,explicit_edits=gpio_edits,i2c='i2c-registers-h7' in libraries))
+    from .h743_spi1 import LIBRARY as H743_SPI1_LIBRARY, lower as lower_h743_spi1
+    if H743_SPI1_LIBRARY in libraries:
+        string_edits.extend(lower_h743_spi1(sig,path))
     from .dma_buffers import lower_dma_buffers
     buffer_edits, buffer_starts = lower_dma_buffers(sig, path, libraries)
     string_edits.extend(buffer_edits)
