@@ -52,6 +52,33 @@ class GPIOTests(unittest.TestCase):
         code, _ = translate(source, target='STM32H743VI')
         self.assertIn('APCWriteGPIOBit($58022814, 15, $1)', code)
 
+    def test_h723_ports_follow_the_h7_map_and_skip_i(self):
+        profile = gpio_profile('STM32H723ZG')
+        self.assertEqual(profile.resolve('GPIOA_IDR', 0), 0x58020010)
+        self.assertEqual(profile.resolve('GPIOJ_ODR', 2, write=True), 0x58022414)
+        self.assertEqual(profile.resolve('GPIOK_ODR', 2, write=True), 0x58022814)
+        with self.assertRaisesRegex(ValueError,'GPIO001'):
+            profile.resolve('GPIOI_IDR', 0)
+
+    def test_h7_rejects_reserved_ahb1_clock_bits(self):
+        for target in ('STM32H743VI', 'STM32H723ZG'):
+            for bit in (2,3,4):
+                source = f'program P;var B:sbit at RCC_AHB1ENR.B{bit};begin B:=1;end.'
+                with self.subTest(target=target, bit=bit), self.assertRaisesRegex(
+                    CompatibilityError,'MP022.*RCC_AHB1ENR bits 2..4 are reserved'
+                ):
+                    translate(source, target=target)
+
+    def test_h7_clock_register_library_is_explicit_and_checks_shadowing(self):
+        source = 'program P;begin RCC_CR := RCC_CR or 1;end.'
+        translated, _ = translate(source, target='STM32H743VI', libraries=['clock-registers-h7'])
+        self.assertIn('MikroClockRegistersH7', translated)
+        with self.assertRaisesRegex(ValueError,'LIB001'):
+            resolve_libraries(['clock-registers-h7'],'STM32F767ZI')
+        with self.assertRaisesRegex(CompatibilityError,'MP023.*RCC_CR'):
+            translate('program P;var RCC_CR:DWord;begin end.', target='STM32H743VI',
+                      libraries=['clock-registers-h7'])
+
     def test_f767_digital_runtime_is_explicit_and_target_bound(self):
         name = 'gpio-f767'
         target = 'STM32F767ZI'

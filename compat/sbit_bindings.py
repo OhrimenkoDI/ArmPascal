@@ -219,6 +219,9 @@ def bind_local_sbits(tokens, path, target, project=None, *, import_gpio_aliases=
         elif tokens[i+4].kind=='id' and re.fullmatch(r'b[0-9]+',bit_text):bit=int(bit_text[1:])
         else:fail(i+4,'sbit bit number must be a decimal literal or Bn')
         register=tokens[i+2].text.upper()
+        if (profile.target in ('STM32H743VI','STM32H723ZG') and register=='RCC_AHB1ENR'
+                and register not in scalar_ram and 2<=bit<=4):
+            fail(i+4, 'RCC_AHB1ENR bits 2..4 are reserved on this STM32H7 device')
         serial=register in SERIAL_REGISTERS
         ram_width = 0
         ram_symbol = None

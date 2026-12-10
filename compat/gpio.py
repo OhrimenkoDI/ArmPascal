@@ -7,6 +7,9 @@ from dataclasses import dataclass
 from .targets import get_target
 
 
+H7_PORTS = {'STM32H743VI': 'ABCDEFGHIJK', 'STM32H723ZG': 'ABCDEFGHJK'}
+
+
 @dataclass(frozen=True)
 class GPIOProfile:
     target: str
@@ -19,10 +22,10 @@ class GPIOProfile:
         ports = 'ABC' if self.bit_band else 'AB'
         if self.target == 'STM32F767ZI':
             ports = 'ABCDEFG'
-        elif self.target == 'STM32H743VI':
-            ports = 'ABCDEFGHIJK'
-        return {f'GPIO{port}_{kind}':self.port_a+index*0x400+delta
-                for index,port in enumerate(ports)
+        elif self.target in H7_PORTS:
+            ports = H7_PORTS[self.target]
+        return {f'GPIO{port}_{kind}':self.port_a+(ord(port)-ord('A'))*0x400+delta
+                for port in ports
                 for kind,delta in [('IDR',0x10),('ODR',0x14)]}
 
     def resolve(self,name,bit,*,write=False):
@@ -40,7 +43,7 @@ def gpio_profile(target):
     if target.name == 'STM32F103RB':
         raise ValueError(f'GPIO001: GPIO bit bindings are not supported for {target.name}')
     if target.name=='STM32G030F6':base=0x50000000
-    elif target.name=='STM32H743VI':base=0x58020000
+    elif target.name in H7_PORTS:base=0x58020000
     else:base=0x40020000
     return GPIOProfile(target.name,target.unit,base,target.name in ('STM32F401CC','STM32F401RC','STM32F401RE','STM32F405RG','STM32F407VG'))
 

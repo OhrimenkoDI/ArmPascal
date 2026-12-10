@@ -1,0 +1,47 @@
+unit MikroClockRegistersH7;
+{$mode objfpc}{$H-}
+{$if not (defined(FPC_MCU_STM32H743VI) or defined(FPC_MCU_STM32H723ZG))}
+  {$fatal MikroClockRegistersH7 requires STM32H743VI or STM32H723ZG}
+{$endif}
+
+interface
+
+{ Word-sized volatile MMIO. Addresses are common to RM0433 and RM0468. }
+var
+  PWR_CR3: System.LongWord absolute $5802480C;
+
+  RCC_CR: System.LongWord absolute $58024400;
+  RCC_CFGR: System.LongWord absolute $58024410;
+  RCC_D1CFGR: System.LongWord absolute $58024418;
+  RCC_D2CFGR: System.LongWord absolute $5802441C;
+  RCC_D3CFGR: System.LongWord absolute $58024420;
+  RCC_PLLCKSELR: System.LongWord absolute $58024428;
+  RCC_PLLCFGR: System.LongWord absolute $5802442C;
+  RCC_PLL1DIVR: System.LongWord absolute $58024430;
+  RCC_PLL2DIVR: System.LongWord absolute $58024438;
+  RCC_PLL2FRACR: System.LongWord absolute $5802443C;
+  RCC_PLL3DIVR: System.LongWord absolute $58024440;
+  RCC_PLL3FRACR: System.LongWord absolute $58024444;
+  RCC_D1CCIPR: System.LongWord absolute $5802444C;
+  RCC_D2CCIP2R: System.LongWord absolute $58024454;
+  RCC_APB1LRSTR: System.LongWord absolute $58024490;
+  RCC_AHB1ENR: System.LongWord absolute $580244D8;
+  RCC_AHB2ENR: System.LongWord absolute $580244DC;
+  RCC_AHB4ENR: System.LongWord absolute $580244E0;
+  RCC_APB1LENR: System.LongWord absolute $580244E8;
+
+  GPIOA_MODER: System.LongWord absolute $58020000;
+  GPIOA_OTYPER: System.LongWord absolute $58020004;
+  GPIOA_OSPEEDR: System.LongWord absolute $58020008;
+  GPIOA_PUPDR: System.LongWord absolute $5802000C;
+  GPIOA_AFRL: System.LongWord absolute $58020020;
+  GPIOA_AFRH: System.LongWord absolute $58020024;
+
+  GPIOE_MODER: System.LongWord absolute $58021000;
+  GPIOE_OTYPER: System.LongWord absolute $58021004;
+  GPIOE_OSPEEDR: System.LongWord absolute $58021008;
+  GPIOE_PUPDR: System.LongWord absolute $5802100C;
+  GPIOE_AFRH: System.LongWord absolute $58021024;
+
+implementation
+end.
