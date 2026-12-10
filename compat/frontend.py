@@ -499,7 +499,10 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     edits.append((0, 0, '{$modeswitch nestedcomments-} '))
     from .real_word_casts import lower_real_word_casts
     cast_edits = lower_real_word_casts(sig, path, project_string_storage, (*string_edits, *extra_edits))
-    source_edits = [*string_edits, *extra_edits, *cast_edits]
+    from .extended_narrowing import lower_extended_narrowing
+    narrow_edits = lower_extended_narrowing(sig, path, target, project_string_storage,
+                                           (*string_edits, *extra_edits, *cast_edits))
+    source_edits = [*string_edits, *extra_edits, *cast_edits, *narrow_edits]
     edits.extend(source_edits)
     for t in sig:
         if t.kind == 'hex' and t.text[:2].lower() == '0x':

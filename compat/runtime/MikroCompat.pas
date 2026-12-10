@@ -14,6 +14,9 @@ procedure __APCVolatileStore32(Address: PLongWord; Value: LongWord);
 { Legacy explicit Word cast from a binary32 value. }
 function MikroSingleToWord(Value: Single): Word;
 
+{ Legacy implicit Byte/Word narrowing truncates binary64 toward zero first. }
+function MikroTruncExtendedToUnsigned(Value: Double): LongWord;
+
 { Truncation for a proven nonnegative binary32 value in the Word range. }
 function MikroTruncPositiveSingleToWord(Value: Single): Word;
 
@@ -99,6 +102,46 @@ begin
     Result := Word(Significand shl (Exponent - 150));
 end;
 {$endif}
+
+{$if defined(FPUVFPV3_D16)}
+function TruncExtendedUnsigned(Value: Double): LongWord; assembler; nostackframe;
+asm
+  vmov d0, r0, r1
+  vcvt.u32.f64 s0, d0
+  vmov r0, s0
+end;
+
+function TruncExtendedSigned(Value: Double): LongWord; assembler; nostackframe;
+asm
+  vmov d0, r0, r1
+  vcvt.s32.f64 s0, d0
+  vmov r0, s0
+end;
+{$endif}
+
+function MikroTruncExtendedToUnsigned(Value: Double): LongWord;
+var Bits: QWord;
+    Negative: Boolean;
+    Exponent: LongWord;
+begin
+  Move(Value, Bits, SizeOf(Bits));
+  Negative := Bits shr 63 <> 0;
+  Exponent := LongWord((Bits shr 52) and $7FF);
+  if Exponent < 1023 then Exit(0);
+  if Negative and (Exponent >= 1054) then Exit($80000000);
+  if Exponent >= 1055 then Exit($FFFFFFFF);
+  {$if defined(FPUVFPV3_D16)}
+  if Negative then
+    Result := TruncExtendedSigned(Value)
+  else
+    Result := TruncExtendedUnsigned(Value);
+  {$else}
+  Result := LongWord(((Bits and QWord($000FFFFFFFFFFFFF)) or QWord($0010000000000000))
+                     shr (1075 - Exponent));
+  if Negative then
+    Result := LongWord(0) - Result;
+  {$endif}
+end;
 
 function CheckedByteSlot(Address: Pointer; Index, Width: Byte): PByte; inline;
 begin
