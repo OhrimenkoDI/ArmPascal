@@ -366,7 +366,7 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
         fail(next(i for i, k in enumerate(keys) if k == name), 'A string name also declares a non-string value in this module')
 
     from .ascii import string_index_literals
-    ascii_edits, ascii_literals, ascii_elements = string_index_literals(tokens,variables,local_module)
+    ascii_edits, ascii_literals, ascii_elements = string_index_literals(tokens,variables,local_module,project_storage)
     edits.extend(ascii_edits)
     handled_literals.update(ascii_literals)
 

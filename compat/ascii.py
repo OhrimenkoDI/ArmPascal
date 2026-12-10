@@ -86,7 +86,35 @@ def copy_terminator_types(module, destination):
             and not scopes.names.keys() & {'integer', 'word', 'string'})
 
 
-def string_index_literals(tokens,variables,module):
+def byte_sum_scope(module, project):
+    from .const_pointers import enum_declarations
+    from .ram_scopes import ScalarScopes
+    from .scoped_aliases import declared_names
+    from .sbit_bindings import named_with_scopes, public_names
+
+    protected = {'byte','system'}
+    declared = {module.keys[i] for i in declared_names(module) | enum_declarations(module)}
+    if module.name in protected or declared & protected:
+        return None
+    for dependency,_ in module.imports:
+        owners = [owner for owner in getattr(project,'modules',())
+                  if owner.is_unit and owner.name==dependency]
+        if len(owners)!=1 or protected & public_names(owners[0]):
+            return None
+
+    def unsupported(*_):
+        raise ValueError
+
+    ranges = named_with_scopes(module)
+    if ranges is None:
+        return None
+    try:
+        return ScalarScopes(module,{'byte':'byte'},unsupported),ranges
+    except ValueError:
+        return None
+
+
+def string_index_literals(tokens,variables,module,project=None):
     from .chararrays import index_in_bounds
 
     edits,handled,buffer_elements=[],set(),set()
@@ -95,6 +123,8 @@ def string_index_literals(tokens,variables,module):
     starts={'(',':=','if','while','until','and','or'}
     ends={')','then','do','and','or',';','end','else'}
     constants=None
+    checked_byte_scope = False
+    byte_scope = None
     for i,key in enumerate(keys):
         storage = variables.get(key)
         if storage is None or i+4>=len(tokens) or keys[i+1]!='[':
@@ -146,6 +176,18 @@ def string_index_literals(tokens,variables,module):
             if parsed is not None and before in allowed_before:
                 value,end=parsed
                 complete = byte_store_value(keys,end) if op==':=' else end<len(tokens) and keys[end] in ends
+                if (op==':=' and not complete and end+2<len(keys) and keys[end]=='+'
+                        and tokens[end+1].kind=='id' and keys[end+2] in BYTE_STORE_END):
+                    if not checked_byte_scope:
+                        byte_scope = byte_sum_scope(module,project)
+                        checked_byte_scope = True
+                    if byte_scope is not None:
+                        scopes,ranges = byte_scope
+                        if not any(start<=i<=stop for start,stop in ranges):
+                            try:
+                                complete = scopes.resolve(end+1).kind=='byte'
+                            except ValueError:
+                                pass
                 if complete:
                     edits.extend(replacement(tokens,close+2,value,end));handled.add(tokens[close+2].start)
                     if storage.character_array:

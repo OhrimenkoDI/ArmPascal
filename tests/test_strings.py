@@ -296,6 +296,16 @@ class StringFrontendTests(unittest.TestCase):
             with self.subTest(new=new), self.assertRaisesRegex(CompatibilityError, 'MP016'):
                 translate(source.replace(old, new))
 
+    def test_byte_ordinal_sum_in_a_string_element(self):
+        source = ("program P; type TPayload=record Text:string[5]; end; "
+                  "var Packet:TPayload; Digit:Byte; begin Packet.Text[1]:='0'+Digit; end.")
+        code, _ = translate(source)
+        self.assertIn('Packet.Text[1]:=System.Byte(48)+Digit', code)
+        for old, new in (('Digit:Byte','Digit:Word'), ('Digit:Byte','Digit:Real'),
+                         ("'0'+Digit", "'0'+Unknown"), ("'0'+Digit", "'0'+Digit+1")):
+            with self.subTest(new=new),self.assertRaisesRegex(CompatibilityError,'MP001'):
+                translate(source.replace(old,new))
+
     def test_strlen_reuses_bounded_length_and_preserves_user_declaration(self):
         source = ("program P; const FixedText:string[4]='abc'; var Text:string[320]; "
                   "begin N:=StrLen(Text); N:=SizeOf(StrLen(FixedText)); end.")
