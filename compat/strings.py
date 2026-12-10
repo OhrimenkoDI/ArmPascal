@@ -119,6 +119,9 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
     tokens, edits, record_members, field_accesses, field_names, record_crc_addresses, typed_nonstring_members = prepare_records(tokens,path,aliases,external_records,char_aliases,constant_names=record_constants,project=project_storage,approved_with=approved_with,string_arrays=string_arrays,fixed_record=fixed_record)
     raw_members=typed_nonstring_members | (allowed_members(tokens,path,project_storage,raw_byte_names=field_names) if field_names else set())
     external_strings = set(external_strings) | field_names
+    from .fixed_string_arrays import prepare_fixed_string_arrays
+    tokens, array_types, array_accesses = prepare_fixed_string_arrays(tokens,path,aliases,project_storage,approved_with)
+    field_accesses.update(array_accesses)
     from .fixed_string_results import prepare_fixed_results
     tokens, result_aliases, result_calls, result_types, result_edits, result_renames = prepare_fixed_results(tokens,path,project_storage)
     edits.extend(result_edits)
@@ -204,7 +207,7 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
     variables.update((name,StringVariable(capacity,False)) for name,capacity in result_aliases.items())
     for name,descriptor in imported_storage.items():
         variables[name]=StringVariable(descriptor.capacity,False,descriptor.character_array,descriptor.lower_bound,descriptor.readonly)
-    declarations = {i for i,t in enumerate(tokens) if t.start in record_members}
+    declarations = {i for i,t in enumerate(tokens) if t.start in record_members or t.start in array_types}
     if literals:
         from .const_pointers import enum_declarations
         names = declared_names(local_module) | enum_declarations(local_module)
@@ -521,12 +524,12 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
         start,end = copy_loop_bound(i,end) or (start,end)
         comparisons=('=','<>','<','>','<=','>=')
         scalar_tokens=('id','number','hex')
-        if (i>=3 and keys[i-3]=='while' and tokens[i-2].kind in scalar_tokens
-                and keys[i-1] in comparisons and keys[i+4:i+5]==['do']):
-            # The comparison ends at DO. Arithmetic in the body has its own operands.
+        condition_end = {'if':'then', 'while':'do'}
+        if (i>=3 and keys[i-3] in condition_end and tokens[i-2].kind in scalar_tokens
+                and keys[i-1] in comparisons and keys[i+4:i+5]==[condition_end[keys[i-3]]]):
             start,end=i-3,i+4
-        elif (keys[i-1]=='while' and i+6<len(keys) and keys[i+4] in comparisons
-                and tokens[i+5].kind in scalar_tokens and keys[i+6]=='do'):
+        elif (i and keys[i-1] in condition_end and i+6<len(keys) and keys[i+4] in comparisons
+                and tokens[i+5].kind in scalar_tokens and keys[i+6]==condition_end[keys[i-1]]):
             start,end=i-1,i+6
         from .string_byte_pair import byte_pair_guard
         first = byte_pair_guard(local_module,i,variables)

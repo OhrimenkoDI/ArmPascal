@@ -135,7 +135,7 @@ class StringFrontendTests(unittest.TestCase):
 
     def test_named_string_unsupported_uses_and_collisions_fail(self):
         for suffix in [
-            'var a:array[0..1] of T; begin end.',
+            'var a:array[0..1,0..1] of T; begin end.',
             'procedure F(a:T); begin end; begin end.',
             'procedure F(const a:T); begin end; begin end.',
             'function F:T; begin end; begin end.',
@@ -155,6 +155,21 @@ class StringFrontendTests(unittest.TestCase):
             translate('program P; var a:T; begin end.', project_string_types=aliases)
         with self.assertRaisesRegex(CompatibilityError, 'ambiguous'):
             translate('program P; begin n:=SizeOf(T); end.', project_string_types=aliases)
+
+    def test_fixed_string_array_elements(self):
+        prefix = ("program P;type T=string[8];const Last=2+2;"
+                  "var Names:array[2..Last] of T;I:Word; B:Boolean;")
+        source = (prefix + " procedure SetText(var Value:T);begin Value:='z';end;"
+                  " begin Names[I]:='a';Names[2]:=Names[I];SetText(Names[I]);"
+                  "if I<Length(Names[2]) then I:=I+1;end.")
+        code = translate(source, target='STM32H743VI')[0]
+        self.assertIn("MikroStringAssignLiteral(Names[I],'a')",code)
+        self.assertIn("MikroStringCopy(Names[2],Names[I])",code)
+        self.assertIn('SetText(Names[I])',code)
+        self.assertIn('if I<MikroStringLength(Names[2]) then I:=I+1',code)
+        for statement in ("Names[1]:='a'", "Names[B]:='a'", "Names[I+1]:='a'"):
+            with self.subTest(statement=statement), self.assertRaisesRegex(CompatibilityError,'MP016'):
+                translate(prefix+' begin '+statement+';end.',target='STM32H743VI')
 
     def test_alias_resolution_is_independent_of_module_order(self):
         from itertools import permutations
@@ -238,9 +253,10 @@ class StringFrontendTests(unittest.TestCase):
                            'Length(s) mod 2', 'Length(s) shr 1', 'Length(s) < -1']:
             with self.subTest(expression=expression), self.assertRaisesRegex(CompatibilityError,'integer-promotion'):
                 translate('program P; var s:string[8]; begin n:='+expression+'; end.')
-        # This stage conservatively rejects arithmetic elsewhere in the statement too.
+        code = translate('program P; var s:string[8]; begin if Length(s)>0 then n:=n+1; end.')[0]
+        self.assertIn('if MikroStringLength(s)>0 then n:=n+1', code)
         with self.assertRaisesRegex(CompatibilityError,'integer-promotion'):
-            translate('program P; var s:string[8]; begin if Length(s)>0 then n:=n+1; end.')
+            translate('program P; var s:string[8]; begin if Length(s)+1>0 then n:=1; end.')
 
     def test_length_minus_one_unsigned_lowering_preserves_map(self):
         source = 'program P; var s:string[8]; begin n:=Length(s) {a} - {b} 1; MissingName:=0; end.'
