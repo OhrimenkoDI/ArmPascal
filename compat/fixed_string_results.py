@@ -1,32 +1,80 @@
 """Keep fixed-string functions in the ARM backend's result storage."""
 
-from dataclasses import replace
+from dataclasses import dataclass, replace
 
 from .callback_project import Module
 from .capacities import CapacityConstants
 from .ram_scopes import ScalarScopes
 
 
-ORDINALS = {'byte', 'word', 'dword', 'short', 'integer', 'longint'}
+VALUE_TYPES = {'byte', 'word', 'dword', 'short', 'integer', 'longint', 'real', 'extended'}
+
+
+@dataclass(frozen=True)
+class ResultHeader:
+    declaration: int
+    result_type: int
+    closing: int
+    capacity: int
+    parameters: tuple[str, ...]
+
+
+def value_parameters(tokens, keys, opening):
+    parameters = []
+    position = opening+1
+    while position+3 < len(keys) and tokens[position].kind == 'id':
+        count = 1
+        while keys[position+1:position+2] == [',']:
+            position += 2
+            if position >= len(keys) or tokens[position].kind != 'id':
+                return (), None
+            count += 1
+        if (position+3 >= len(keys) or keys[position+1] != ':'
+                or keys[position+2] not in VALUE_TYPES):
+            break
+        parameters.extend([keys[position+2]]*count)
+        position += 3
+        if keys[position] == ')':
+            return tuple(parameters), position
+        if keys[position] != ';':
+            break
+        position += 1
+    return (), None
 
 
 def result_headers(tokens, keys):
-    candidates = [i for i in range(len(keys)-10) if keys[i] == 'function'
-                  and tokens[i+1].kind == tokens[i+3].kind == 'id'
-                  and keys[i+2] == '(' and keys[i+4] == ':' and keys[i+5] in ORDINALS
-                  and keys[i+6:i+10] == [')', ':', 'string', '[']]
-    if not candidates:
+    if 'string' not in keys:
         return {}
-    constants = CapacityConstants(tokens)
+    constants = None
     groups = {}
-    for i in candidates:
+    for i, key in enumerate(keys[:-3]):
+        if key != 'function' or tokens[i+1].kind != 'id' or keys[i+2] != '(':
+            continue
+        parameters, closing = value_parameters(tokens, keys, i+2)
+        if closing is None or keys[closing+1:closing+4] != [':', 'string', '[']:
+            continue
+        if constants is None:
+            constants = CapacityConstants(tokens)
+        result_type = closing+2
         try:
-            capacity, closing = constants.string_capacity(i+8)
+            capacity, end = constants.string_capacity(result_type)
         except ValueError:
             continue
-        if capacity <= 255 and keys[closing+1:closing+2] == [';']:
-            groups.setdefault(keys[i+1], []).append((i+1, closing, capacity))
+        if capacity <= 255 and keys[end+1:end+2] == [';']:
+            groups.setdefault(keys[i+1], []).append(ResultHeader(i+1, result_type, end, capacity, parameters))
     return groups
+
+
+def fixed_result_call(keys, call, stop, calls):
+    from .sbit_calls import argument_spans
+
+    header = calls.get(keys[call])
+    if header is None or keys[call+1:call+2] != ['('] or keys[stop-1] != ')':
+        return None
+    spans = argument_spans(keys,call+1)
+    if len(spans) == len(header.parameters) and spans[-1][1] == stop-1:
+        return header
+    return None
 
 
 def visible_imported_calls(module, project, scopes):
@@ -47,14 +95,14 @@ def visible_imported_calls(module, project, scopes):
         for name, headers in result_headers(owner.tokens, owner.keys).items():
             if name not in names:
                 continue
-            public = [(scope,capacity) for scope,_,capacity in headers if owner.public(scope)]
+            public = [header for header in headers if owner.public(header.declaration)]
             if len(public) != 1:
                 continue
-            (scope, capacity), = public
+            header, = public
             declarations = {i for i in owner.declarations if owner.public(i) and owner.keys[i] == name}
-            if declarations == {scope}:
-                exports[name] = capacity
-    return {name: capacity for name,capacity in exports.items()
+            if declarations == {header.declaration}:
+                exports[name] = header
+    return {name: header for name,header in exports.items()
             if len(owners_by_name[name]) == 1 and name not in scopes.names}
 
 
@@ -79,14 +127,16 @@ def prepare_fixed_results(tokens, path, project=None):
     edited = list(tokens)
     edits, renames = [], []
     for name, variants in headers.items():
-        declared = {scope for scope,_,_ in variants}
+        declared = {header.declaration for header in variants}
         if declared != {binding.declaration for binding in scopes.names.get(name, ())}:
             continue
-        bodies = [(scope,capacity) for scope,_,capacity in variants if scope in scopes.bodies]
+        bodies = [header for header in variants if header.declaration in scopes.bodies]
         if len(bodies) != 1 or len(variants) > 2:
             continue
-        (scope, capacity), = bodies
-        if any(size != capacity or (index != scope and not module.public(index)) for index,_,size in variants):
+        body, = bodies
+        scope, capacity = body.declaration, body.capacity
+        if any(header.capacity != capacity or header.parameters != body.parameters
+               or (header != body and not module.public(header.declaration)) for header in variants):
             continue
         if any(binding.scope in (0, scope) for binding in scopes.names.get('result', ())):
             continue
@@ -98,12 +148,12 @@ def prepare_fixed_results(tokens, path, project=None):
             continue
         alias = f'__APCStringResult{scope}'
         aliases[alias.casefold()] = capacity
-        calls[name] = capacity
+        calls[name] = body
         generated_type = f'__APCString{capacity}'
-        for index,closing,_ in variants:
-            result_type = index + 7
-            protected.add(tokens[result_type].start)
-            edits.append((tokens[result_type].start, tokens[closing].end, generated_type))
+        for header in variants:
+            first_type = tokens[header.result_type].start
+            protected.add(first_type)
+            edits.append((first_type, tokens[header.closing].end, generated_type))
         edits.append((tokens[first].start, tokens[first].start,
                       f'var {alias}: {generated_type} absolute Result;\n'))
         for j in uses:
@@ -165,7 +215,6 @@ class ResultSnapshots:
 def concat_fixed_result(tokens, keys, capacity, start, stop, calls, resolve_name, snapshots):
     from .concat import encode_literal
     from .literals import constant_string
-    from .sbit_calls import argument_spans
 
     if capacity is None or stop-start<6:
         return None
@@ -183,12 +232,12 @@ def concat_fixed_result(tokens, keys, capacity, start, stop, calls, resolve_name
     results=[]
     for first,end in zip(separators,[*separators[1:],stop]):
         call=first+1
-        if (end-call>=4 and keys[call] in calls and keys[call+1]=='(' and keys[end-1]==')'
-                and argument_spans(keys,call+1)==[(call+2,end-1)]):
-            results.append((call,end))
+        header = fixed_result_call(keys,call,end,calls)
+        if header is not None:
+            results.append((call,end,header))
     if len(results)!=1:
         return None
-    (call,end),=results
+    (call,end,header),=results
     destination=start-2
     preserve=keys[start]==keys[destination] and keys[start+1:start+2]==['+']
     prefix_start=start+2 if preserve else start
@@ -197,7 +246,7 @@ def concat_fixed_result(tokens, keys, capacity, start, stop, calls, resolve_name
         suffix=constant_string(tokens[end+1:stop],allow_single_code=True,resolve_name=resolve_name) if end<stop else ''
     except ValueError:
         return None
-    if len(prefix)+calls[keys[call]]+len(suffix)>capacity:
+    if len(prefix)+header.capacity+len(suffix)>capacity:
         raise ValueError('Fixed string result and literal fragments exceed destination capacity')
 
     before='MikroStrings.__APCConcatResult('

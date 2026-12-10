@@ -122,7 +122,7 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
     from .fixed_string_arrays import prepare_fixed_string_arrays
     tokens, array_types, array_accesses = prepare_fixed_string_arrays(tokens,path,aliases,project_storage,approved_with)
     field_accesses.update(array_accesses)
-    from .fixed_string_results import prepare_fixed_results
+    from .fixed_string_results import fixed_result_call, prepare_fixed_results
     tokens, result_aliases, result_calls, result_types, result_edits, result_renames = prepare_fixed_results(tokens,path,project_storage)
     edits.extend(result_edits)
     handled_literals, fixed_types = set(), set(result_aliases.values())
@@ -680,11 +680,11 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
                               (rhs_end,rhs_end,'))')))
                 used.add(i+2)
                 continue
-            if (rhs.text.casefold() in result_calls and keys[i+3:i+4]==['(']
-                    and argument_spans(keys,i+3)==[(i+4,stop-1)] and keys[stop-1]==')'):
+            result_header = fixed_result_call(keys,i+2,stop,result_calls)
+            if result_header is not None:
                 destination = variables[key]
                 if (destination.character_array or destination.capacity is None
-                        or result_calls[rhs.text.casefold()] > destination.capacity):
+                        or result_header.capacity > destination.capacity):
                     fail(i+2,'Fixed string result requires a compatible destination capacity')
                 edits.extend(((tokens[i].start,tokens[i].start,'MikroStringCopy('),
                               (tokens[i+1].start,tokens[i+1].end,','),

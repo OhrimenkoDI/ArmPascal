@@ -256,6 +256,22 @@ class StringFrontendTests(unittest.TestCase):
                     'Index:Word' if finding.startswith('Index') else 'Payload[17+Index]')
                 translate(source.replace(original, finding))
 
+    def test_fixed_result_with_mixed_and_grouped_value_parameters(self):
+        source = ("program P; var Text:string[8]; "
+                  "function Render(V:Extended; A,B:Byte):string[4]; "
+                  "begin Result:='T'; end; "
+                  "begin Text:=Render(1.5,2,3); Text:='['+Render(2.5,3,4)+']'; end.")
+        code, _ = translate(source)
+        self.assertIn('Render(V:Extended; A,B:Byte):__APCString4', code)
+        self.assertIn('MikroStringCopy(Text,Render(1.5,2,3))', code)
+        self.assertIn("Render(2.5,3,4)", code)
+        for old, new in (('Text:string[8]', 'Text:string[3]'),
+                         ('Render(1.5,2,3)', 'Render(1.5,2)'),
+                         ('Render(1.5,2,3)', 'Render(1.5,2,3)+Render(1.5,2,3)'),
+                         ('A,B:Byte', 'var A,B:Byte')):
+            with self.subTest(new=new), self.assertRaisesRegex(CompatibilityError, 'MP016'):
+                translate(source.replace(old, new))
+
     def test_strlen_reuses_bounded_length_and_preserves_user_declaration(self):
         source = ("program P; const FixedText:string[4]='abc'; var Text:string[320]; "
                   "begin N:=StrLen(Text); N:=SizeOf(StrLen(FixedText)); end.")
