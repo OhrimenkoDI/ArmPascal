@@ -22,8 +22,11 @@ INPUT = (
     0x7F800000, 0xFF800000, 0x7FA00001, 0x7FC00001, 0xFFC00001,
 )
 BODY = '''program RealWordCastProbe;
+type TReading = record Value: Real; end;
+     TPacket = record Reading: TReading; end;
 var Results: array[0..{last}] of DWord;
     X: Real;
+    Packet: TPacket;
     Raw: ^DWord;
 function Convert(Value: Real): Word;
 begin
@@ -32,6 +35,11 @@ end;
 function Affine(Value: Real): Word;
 begin
   Result := Word((Value * 2.0) + 0.5);
+end;
+function RecordAffine(Value: Real): Word;
+begin
+  Packet.Reading.Value := Value;
+  Result := Word((Packet.Reading.Value * 2.0) + 0.5);
 end;
 begin
 '''
@@ -48,7 +56,7 @@ def unsigned_word(value):
 def main():
     source = WORK / 'inputs' / (NAME + '.mpas')
     source.parent.mkdir(parents=True, exist_ok=True)
-    operations = [(bits, conversion) for bits in INPUT for conversion in ('Convert', 'Affine')
+    operations = [(bits, conversion) for bits in INPUT for conversion in ('Convert', 'Affine', 'RecordAffine')
                   if conversion == 'Convert' or (bits & 0x7FFFFFFF) < 0x7F800000]
     count = len(operations)
     body = BODY.format(last=count) + '  Raw := ^DWord(@X);\n' + ''.join(
@@ -67,16 +75,16 @@ def main():
     for bits, conversion in operations:
         value, = struct.unpack('<f', struct.pack('<I', bits))
         exact = value
-        if conversion == 'Affine':
+        if conversion in ('Affine', 'RecordAffine'):
             exact = value * 2 + 0.5
             value, = struct.unpack('<f', struct.pack('<f', exact))
         expected.append(unsigned_word(value))
-        if conversion == 'Affine' and abs(value) > abs(exact):
+        if conversion in ('Affine', 'RecordAffine') and abs(value) > abs(exact):
             magnitude_step, = struct.unpack('<I', struct.pack('<f', value))
             value, = struct.unpack('<f', struct.pack('<I', magnitude_step - 1))
         legacy_expected.append(unsigned_word(value))
     assert native_results == legacy_expected, (native_results, legacy_expected)
-    assert sum(a != b for a,b in zip(expected, legacy_expected)) == 1
+    assert sum(a != b for a,b in zip(expected, legacy_expected)) == 2
 
     adapted = WORK / 'arm-inputs' / (NAME + '.mpas')
     adapted.parent.mkdir(exist_ok=True)

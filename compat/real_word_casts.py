@@ -3,6 +3,7 @@
 from .callback_project import Module
 from .const_pointers import enum_declarations
 from .ram_scopes import ScalarScopes
+from .record_members import ordinary_record_members, public_record_field
 from .sbit_bindings import public_names
 from .sbit_calls import argument_spans
 from .scoped_aliases import declared_names
@@ -23,10 +24,17 @@ def lower_real_word_casts(tokens, path, project, existing_edits):
     if (module.name in BUILTINS or any(keys[i] in BUILTINS for i in declared_names(module) | enum_declarations(module))
             or {'with', 'object', 'class'}.intersection(keys)):
         return []
-    for dependency, _ in module.imports:
+    imports = []
+    for dependency, position in module.imports:
         owners = [owner for owner in getattr(project, 'modules', ()) if owner.is_unit and owner.name == dependency]
-        if len(owners) != 1 or BUILTINS.intersection(public_names(owners[0])):
+        if len(owners) != 1:
             return []
+        owner, = owners
+        names = public_names(owner)
+        if BUILTINS.intersection(names):
+            return []
+        visible = module.boundary if module.is_unit and not module.public(position) else 0
+        imports.append((owner, visible, names))
 
     def unresolved(_index, reason):
         raise ValueError(reason)
@@ -36,6 +44,20 @@ def lower_real_word_casts(tokens, path, project, existing_edits):
     except ValueError:
         return []
 
+    def real_field(root, members):
+        scope = scopes.owners[root]
+        name = keys[root]
+        declarations = scopes.names.get(name, ())
+        visible = [binding for binding in declarations if binding.scope in (0, scope)]
+        if visible:
+            return ordinary_record_members(module, root, members, 'real', local_storage=True) in (
+                ('named', 'real'), ('named', 'single'))
+        owners = [owner for owner, start, names in imports if start <= root and name in names]
+        if len(owners) != 1:
+            return False
+        return any(public_record_field(owners[0], name, members, kind, project, fixed_dtcm=False)
+                   for kind in FLOAT_TYPES)
+
     edits = []
     for call in calls:
         spans = argument_spans(keys, call + 1)
@@ -44,22 +66,32 @@ def lower_real_word_casts(tokens, path, project, existing_edits):
         first, end = spans[0]
         if any(start < tokens[end].end and stop > tokens[call].start for start, stop, _ in existing_edits):
             continue
-        variables = []
+        has_real = False
         literals = []
-        for i in range(first, end):
+        i = first
+        while i < end:
             if tokens[i].kind == 'id':
-                variables.append(i)
+                root = i
+                members = []
+                while i + 2 < end and keys[i + 1] == '.' and tokens[i + 2].kind == 'id':
+                    members.append(keys[i + 2])
+                    i += 2
+                if members:
+                    if not real_field(root, members):
+                        break
+                else:
+                    try:
+                        scopes.resolve(root)
+                    except ValueError:
+                        break
+                has_real = True
             elif tokens[i].kind == 'real_number':
                 literals.append(i)
             elif keys[i] not in REAL_OPERATORS:
                 break
+            i += 1
         else:
-            if not variables:
-                continue
-            try:
-                for i in variables:
-                    scopes.resolve(i)
-            except ValueError:
+            if not has_real:
                 continue
             edits.append((tokens[call].start, tokens[call].end, 'MikroCompat.MikroSingleToWord'))
             for i in literals:

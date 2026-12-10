@@ -19,6 +19,17 @@ end.'''
         for unchanged in ('Word(I)', 'Word(D)', 'System.Word(I)'):
             self.assertIn(unchanged, code)
 
+    def test_public_record_fields_are_checked_for_each_cast(self):
+        owner = ("unit Payload; type TInput=record Value:Real; Wide:Extended; end; "
+                 "TFrame=record Reading:TInput; end; var Frame:TFrame; implementation end.")
+        caller = ("program P; uses Payload; var Output:Word; begin "
+                  "Output:=Word(Frame.Reading.Value*27.77777778); "
+                  "Output:=Word(Frame.Reading.Wide*27.77777778); end.")
+        project = StringProject([owner, caller], ['Payload.mpas', 'P.mpas'])
+        code, _ = translate(caller, 'P.mpas', target='STM32H743VI', project_string_storage=project)
+        self.assertIn('MikroSingleToWord(Frame.Reading.Value*System.Single(27.77777778))', code)
+        self.assertIn('Word(Frame.Reading.Wide*27.77777778)', code)
+
     def test_visible_routine_named_word_is_preserved(self):
         source = 'program P; uses Custom; var X: Real; begin Word(X); end.'
         custom = ('unit Custom; procedure Word(X: Real); implementation '
