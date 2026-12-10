@@ -28,6 +28,7 @@ begin Result := Ring^[Index]; end;
 begin
   BindRing;
   System.PByte($24001200)^ := ReadRing(0);
+  ClearRing;
   while true do;
 end.
 '''
@@ -40,10 +41,15 @@ var Ring: ^array[Width] of Byte;
     Tx: ^Byte;
     StorageLocal: array[Width] of Byte;
 procedure BindRing;
+procedure ClearRing;
 implementation
 procedure BindRing;
 begin
   @BIND@
+end;
+procedure ClearRing;
+begin
+  @CLEAR@
 end;
 end.
 '''
@@ -91,6 +97,7 @@ def observe(out,target,expected):
     pointer=symbol('_$$_RING')
     transmit=symbol('_$$_TX')
     bind=symbol('_$$_BINDRING')
+    clear=symbol('_$$_CLEARRING')
     read=symbol('_$$_READRING$')
     d2=target.name=='STM32H743VI'
     receive,send=(RX,TX) if d2 else (symbol('_$$_STORAGELOCAL'),)*2
@@ -107,6 +114,9 @@ def observe(out,target,expected):
         cpu.mem_write(receive+index,bytes([value]))
         call(cpu,stack,read,index)
         assert cpu.reg_read(UC_ARM_REG_R0)==value
+    assert observed==[(receive+index,1) for index in INDICES]
+    call(cpu,stack,clear)
+    assert bytes(cpu.mem_read(pointer,4))==bytes(cpu.mem_read(transmit,4))==b'\0'*4
     assert observed==[(receive+index,1) for index in INDICES]
 
 
@@ -126,7 +136,8 @@ def main():
     for target in ('STM32H743VI','STM32H723ZG'):
         stm743=target=='STM32H743VI'
         binding='Ring:=RxAddress; Tx:=TxAddress;' if stm743 else 'Ring:=@StorageLocal; Tx:=@StorageLocal[0];'
-        unit.write_bytes(UNIT.replace('@BIND@',binding).replace('\n','\r\n').encode('ascii'))
+        clear='Ring:=0; Tx:=0;' if stm743 else 'Ring:=nil; Tx:=nil;'
+        unit.write_bytes(UNIT.replace('@BIND@',binding).replace('@CLEAR@',clear).replace('\n','\r\n').encode('ascii'))
         for profile in ('debug','release'):
             out=WORK/target/profile
             result=apc.build(source,[unit],out,profile,target=target)

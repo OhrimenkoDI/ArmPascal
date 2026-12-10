@@ -83,10 +83,14 @@ def lower_array_pointers(tokens, path, target=None, project=None):
         except ValueError:
             continue
         pointer,count=binding
-        if not start<=address or address+count>start+size:
+        if address==0:
+            replacement = 'nil'
+        elif start<=address and address+count<=start+size:
+            replacement = pointer+'($'+format(address,'08X')+')'
+        else:
             fail(i+2,'Numeric DMA pointer does not fit the STM32H743 D2 SRAM range')
         value=tokens[i+2]
-        edits.append((value.start,value.end,pointer+'($'+format(address,'08X')+')'))
+        edits.append((value.start,value.end,replacement))
     return edits,types,consumed
 
 

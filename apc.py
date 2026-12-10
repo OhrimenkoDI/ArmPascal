@@ -324,8 +324,9 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
         from compat.goz_window_device_sfr import UNIT as GOZ_SFR_UNIT, render as render_goz_sfr
         (generated/(GOZ_SFR_UNIT+'.pas')).write_bytes(render_goz_sfr())
     from compat.uart2_rx_dma_f767 import LIBRARY as UART2_RX_LIBRARY, LAYOUT_DEFINES as UART2_LAYOUT_DEFINES
+    from compat.h7_uart_dma_registers import LIBRARY as H7_UART_DMA_LIBRARY, render as render_h7_uart_dma
     for lib in library_plan:
-        content = lib.source.read_bytes()
+        content = render_h7_uart_dma() if lib.id==H7_UART_DMA_LIBRARY else lib.source.read_bytes()
         if lib.id == UART2_RX_LIBRARY and dtcm_layout in UART2_LAYOUT_DEFINES:
             directive = '{$define '+UART2_LAYOUT_DEFINES[dtcm_layout]+'}\r\n'
             content = directive.encode('ascii') + content
