@@ -83,13 +83,22 @@ def validate_index(tokens,index):
 
 
 def simple_char_cast(tokens,start,end):
-    """One explicit Char cast of a scalar or simply indexed value, no arithmetic."""
+    """Admit an explicit Char cast with an unambiguous scalar or digit expression."""
     keys=[t.text.lower() for t in tokens]
     if start+3>=end or keys[start:start+2]!=['char','('] or keys[end-1]!=')':return False
     inner=tokens[start+2:end-1]
     if len(inner)==1:return inner[0].kind in ('id','number','hex')
-    return (len(inner)==4 and inner[0].kind=='id' and inner[1].text=='[' and
-            inner[2].kind in ('id','number','hex') and inner[3].text==']')
+    if (len(inner)==4 and inner[0].kind=='id' and inner[1].text=='[' and
+            inner[2].kind in ('id','number','hex') and inner[3].text==']'):
+        return True
+    if len(inner) not in (6,8) or [token.text.casefold() for token in inner[:2]]!=['byte','(']:
+        return False
+    from .ascii import ordinal
+    base = ordinal(inner,2)
+    if base is None or base[1]!=3 or inner[3].text!=')':
+        return False
+    return all(operator.text in ('+','-') and operand.kind in ('id','number','hex')
+               for operator,operand in zip(inner[4::2],inner[5::2],strict=True))
 
 
 def casted_element_stores(tokens,variables):

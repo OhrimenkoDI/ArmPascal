@@ -120,7 +120,7 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
     raw_members=allowed_members(tokens,path,project_storage,raw_byte_names=field_names) if field_names else set()
     external_strings = set(external_strings) | field_names
     from .fixed_string_results import prepare_fixed_results
-    tokens, result_aliases, result_calls, result_types, result_edits, result_renames = prepare_fixed_results(tokens,path)
+    tokens, result_aliases, result_calls, result_types, result_edits, result_renames = prepare_fixed_results(tokens,path,project_storage)
     edits.extend(result_edits)
     handled_literals, fixed_types = set(), set(result_aliases.values())
     def fail(i, message):
@@ -473,6 +473,16 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
             return None
         return i-5,i+6
 
+    def length_threshold(i):
+        # A nonnegative constant breaks neither the unsigned comparison nor the source evaluation order.
+        if (i+8 >= len(keys) or keys[i+4] not in ('=','<>','<','>','<=','>=')
+                or keys[i+6] != '+' or keys[i+8] not in (')','and','or','then','do',';','end','else')):
+            return None
+        try:
+            return constants.expression(i+5,i+8)
+        except ValueError:
+            return None
+
     for i in length_positions:
         if ('length' in set(routines) | local_routines or i == 0 or
                 keys[i-1] in ('.', '@') or i+3 >= len(keys) or
@@ -487,6 +497,33 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
         # A checked byte-copy FOR has a separate bound and assignment.
         # The destination offset belongs to the assignment after DO.
         start,end = copy_loop_bound(i,end) or (start,end)
+        from .string_byte_pair import byte_pair_guard
+        first = byte_pair_guard(local_module,i,variables)
+        if first is not None:
+            # The legacy Byte temporary wraps at 255 before Length is called.
+            # Widen the index in this bounds guard so both subsequent reads are valid.
+            edits.append((tokens[first].start,tokens[first].end,f'System.LongWord({tokens[first].text})'))
+            covered_operators.add(first+1)
+        if (i > 0 and keys[i-1]=='(' and keys[i+4:i+5]==['-']
+                and i+9<len(keys) and tokens[i+5].kind in ('id','number','hex')
+                and keys[i+6:i+10]==[')','and','1',')']):
+            # The low bit of a difference is the XOR of the input low bits.
+            edits.append((tokens[i+4].start,tokens[i+4].end,'xor'))
+            covered_operators.add(i+4)
+            if (i>=3 and keys[i-3:i]==['if','(','(']
+                    and keys[i+10:i+13] in (['<>','0','then'],['=','0','then'])):
+                start,end = i-3,i+12
+        threshold = length_threshold(i)
+        if threshold is not None:
+            edits.append((tokens[i+5].start,tokens[i+7].end,str(threshold)))
+            covered_operators.add(i+6)
+            preceding = i-1
+            while preceding >= start and keys[preceding]=='(':
+                preceding -= 1
+            if preceding >= start and keys[preceding] in ('if','while'):
+                control_end = next((j for j in range(i+8,end) if keys[j] in ('then','do')),None)
+                if control_end is not None:
+                    start,end = preceding,control_end
         if any(j not in covered_operators and tokens[j].kind != 'literal' and keys[j] in
                ('+', '-', '*', '/', 'div', 'mod', 'shl', 'shr') for j in range(start, end)):
             fail(i, 'Length arithmetic needs legacy integer-promotion rules; arithmetic in this statement is not supported yet')

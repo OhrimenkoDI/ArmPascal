@@ -14,6 +14,7 @@ WORK = apc.ROOT / 'build/fixed-string-results'
 NAME = 'FixedStringResultProbe'
 OUTPUT = 0x24003000
 SOURCE = '''program FixedStringResultProbe;
+uses uFixedImport;
 var OutText: string[8];
     N: DWord;
 
@@ -46,12 +47,26 @@ begin
   System.PByte($24003003)^ := OutText[0];
   System.PByte($24003004)^ := OutText[1];
   System.PByte($24003005)^ := OutText[2];
-  OutText:=HexLast(0);
+  OutText:=ImportedDigit(0);
   System.PByte($24003006)^ := OutText[1];
   System.PByte($24003007)^ := $A7;
   while true do;
 end.
 '''
+
+IMPORTED = '''unit uFixedImport;
+function ImportedDigit(Value: Word): string[3];
+implementation
+function ImportedDigit(Value: Word): string[3];
+var Digit: Byte;
+begin
+  Result := 'x';
+  Digit := Byte(Value mod 10);
+  Result := Result + Char(Byte('0') + Digit);
+end;
+end.
+'''
+
 
 
 def observe(out, target):
@@ -85,11 +100,13 @@ def main():
     WORK.mkdir(parents=True, exist_ok=True)
     source = WORK / (NAME + '.mpas')
     source.write_bytes(SOURCE.replace('\n', '\r\n').encode('ascii'))
+    interface = WORK / 'uFixedImport.mpas'
+    interface.write_bytes(IMPORTED.replace('\n', '\r\n').encode('ascii'))
     report = {}
     for name in ('STM32H743VI', 'STM32H723ZG'):
         for profile in ('debug', 'release'):
             out = WORK / name / profile
-            result = apc.build(source, [], out, profile, target=name)
+            result = apc.build(source, [interface], out, profile, target=name)
             report[name + '/' + profile] = {'observations': observe(out, get_target(name)), 'sha256': result['sha256']}
             print(name, profile, 'fixed string returns match', flush=True)
     (WORK / 'results.json').write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
