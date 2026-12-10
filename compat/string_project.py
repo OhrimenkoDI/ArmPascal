@@ -1,7 +1,7 @@
 """Direct USES visibility for bounded exported string/Char storage.
 
-No type is inferred from the project's flat union of string names. Aliased
-storage, fields and local shadowing remain explicitly outside this boundary.
+Resolve named fixed strings in their declaring unit. No type is inferred
+from the project's flat union of string names.
 """
 from dataclasses import dataclass
 from .callback_project import Module
@@ -58,12 +58,41 @@ def named_literals(module, requested):
     return result
 
 
+def public_string_types(module):
+    """Fixed-string type names from a unit interface and its preceding local aliases."""
+    from .const_pointers import enum_declarations
+    from .strings import alias_candidates
+
+    keys = module.keys
+    declarations = {}
+    for index in set(module.declarations) | enum_declarations(module):
+        if module.public(index):
+            declarations.setdefault(keys[index], set()).add(index)
+
+    result = {}
+    sections = {'type','const','var','procedure','function','uses','implementation'}
+    for index, _, _, capacity, parent in alias_candidates(module.tokens):
+        name = keys[index]
+        if declarations.get(name)!={index}:
+            continue
+        section = next((key for key in reversed(keys[:index]) if key in sections),None)
+        if section!='type':
+            continue
+        if parent is not None:
+            if parent not in result:
+                continue
+            capacity = result[parent][1]
+        result[name] = index, capacity
+    return result
+
+
 def exported_storage(module, literals=()):
     from .strings import declaration_names
     from .capacities import CapacityConstants
     from .chararrays import char_arrays
     keys=module.keys;tokens=module.tokens;result={}
     constants=CapacityConstants(tokens);arrays=char_arrays(tokens)
+    named=public_string_types(module) if module.is_unit else {}
     depth=0
     for i,key in enumerate(keys[:-1]):
         if key=='record':depth+=1
@@ -75,16 +104,23 @@ def exported_storage(module, literals=()):
             if keys[k] in ('var','const','type','begin','end','procedure','function')),None)
         if section not in ('var','const'):continue
         j=i+1
-        if keys[j]!='string' and j not in arrays:continue
+        alias = named.get(keys[j]) if section=='var' else None
+        if keys[j]!='string' and j not in arrays and alias is None:continue
         descriptor=None
         try:
             if keys[j]=='string':
                 capacity,end=constants.string_capacity(j)
                 expected='=' if section=='const' else ';'
                 if keys[end+1]==expected:descriptor=Storage(capacity,readonly=section=='const')
-            elif section=='var':
+            elif section=='var' and j in arrays:
                 capacity,end,lower=arrays[j]
                 if capacity is not None and keys[end+1]==';':descriptor=Storage(capacity,True,lower)
+            elif alias is not None:
+                position,capacity = alias
+                modifiers = {'absolute','volatile','sfr','external','far','section'}
+                if (position<j and capacity is not None and keys[j+1:j+2]==[';']
+                        and not modifiers.intersection(keys[j+2:j+3])):
+                    descriptor=Storage(capacity)
         except (ValueError,IndexError):pass
         for n in names:result.setdefault(keys[n],[]).append((n,descriptor))
     for index, _, value in literals:

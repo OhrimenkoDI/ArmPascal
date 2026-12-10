@@ -23,6 +23,21 @@ class StringImportTests(unittest.TestCase):
         self.assertIn('__APCConcat(Shared',code)
         self.assertEqual(original_location(mapping,1,code.index('Missing')+1),(1,source.index('Missing')+1))
 
+    def test_named_exported_string_uses_its_declaring_units_capacity(self):
+        owner = ("unit Store; const Cap=8; type TBase=string[Cap]; TShared=TBase; "
+                 "var Shared:TShared; implementation end.")
+        src = ("program P; uses Store; var Local:string[8]; "
+               "begin Shared:='ABCDE'; Local:=Shared; N:=Length(Shared); end.")
+        code,_ = convert(src,owner,'unit Unrelated; type TBase=string[2]; implementation end.')
+        self.assertIn("MikroStringAssignLiteral(Shared,'ABCDE')",code)
+        self.assertIn('MikroStringCopy(Local,Shared)',code)
+        self.assertIn('MikroStringLength(Shared)',code)
+        with self.assertRaisesRegex(CompatibilityError, 'capacity'):
+            convert(src.replace('ABCDE','123456789'),owner)
+        with self.assertRaisesRegex(CompatibilityError, 'MP016'):
+            convert(src.replace("Shared:='ABCDE'", "Store.Shared:='ABCDE'"),owner)
+
+
     def test_imported_readonly_constant(self):
         code,_=convert('program P;uses Store;begin Shared:=Banner;N:=Length(Banner);P:=@Banner;end.',STORE)
         self.assertIn('MikroStringCopy(Shared,Banner)',code)
@@ -43,7 +58,8 @@ class StringImportTests(unittest.TestCase):
             ('program P;uses Store;begin Store.Shared:=Banner;end.',[STORE]),
             ('program P;uses Store;begin with R do Shared:=Banner;end.',[STORE]),
             ('program P;uses Store;begin N:=Length(Shared);end.',[STORE,STORE]),
-            ('program P;uses AliasStore;begin N:=Length(Shared);end.', ['unit AliasStore;type S=string[8];var Shared:S;implementation end.']),
+            ('program P;uses AliasStore;begin N:=Length(Shared);end.', ['unit AliasStore;type S=string[8];implementation var Shared:S;end.']),
+            ('program P;uses AliasStore;begin N:=Length(Shared);end.', ['unit AliasStore;type S=string[8];var Shared:S;absolute $20000000;implementation end.']),
         ]
         for source,units in cases:
             with self.subTest(source=source),self.assertRaisesRegex(CompatibilityError,'MP016'):convert(source,*units)
