@@ -57,6 +57,26 @@ class CharValueParameterTests(unittest.TestCase):
             with self.subTest(target=target),self.assertRaisesRegex(CompatibilityError,'MP016'):
                 translate(source.replace('Text[4]',target))
 
+    def test_uses_public_imported_char_storage_in_direct_statements(self):
+        owner = 'unit Flags; var Side:Char; implementation var Hidden:Char; end.'
+        caller = ("program P; uses Flags; begin if Ready then Side:='E' else Side:=#0; "
+                  "if Side='E' then Ready:=False; end.")
+        paths = ['Flags.mpas','P.mpas']
+        project = StringProject([owner,caller],paths)
+        code, _ = translate(caller,paths[1],project_string_storage=project)
+        self.assertIn('Side:=System.AnsiChar(69)', code)
+        self.assertIn('Side:=System.AnsiChar(0)', code)
+        self.assertIn('Side=System.AnsiChar(69)', code)
+        for replacement in ('Hidden', 'Flags.Side'):
+            source = caller.replace('Side',replacement)
+            project = StringProject([owner,source],paths)
+            with self.subTest(replacement=replacement),self.assertRaisesRegex(CompatibilityError,'MP001'):
+                translate(source,paths[1],project_string_storage=project)
+        shadow = caller.replace('uses Flags;', 'uses Flags; var Side:Word;')
+        project = StringProject([owner,shadow],paths)
+        with self.assertRaisesRegex(CompatibilityError,'MP001'):
+            translate(shadow,paths[1],project_string_storage=project)
+
     def test_interface_prototype_and_unrelated_lexical_name(self):
         code,_ = translate('unit Probe; function Receive(InterfaceName:char):byte; implementation '
                            'var Stored:string[4]; '+FUNCTION+

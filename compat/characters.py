@@ -47,6 +47,94 @@ def lower_record_characters(tokens, path, project):
     return edits, handled
 
 
+def lower_imported_char_literals(tokens, path, project, handled_literals):
+    """Use legacy Char literals with an unambiguous directly imported scalar."""
+    from .ascii import BYTE_STORE_START
+    from .callback_project import Module
+    from .const_pointers import enum_declarations
+    from .ram_scopes import ScalarScopes
+    from .sbit_bindings import named_with_scopes, public_names
+    from .sbits import imported_scalar
+
+    if project is None:
+        return [],set()
+    keys = [token.text.casefold() for token in tokens]
+    relations = {'=','<>','<','>','<=','>='}
+    condition_start = {'if','while','until','(','not','and','or'}
+    statement_end = {';','end','else','until'}
+    condition_end = statement_end | {')','then','do','and','or'}
+    candidates = []
+    for i in range(1,len(tokens)-2):
+        if tokens[i].kind!='id' or tokens[i+2].start in handled_literals:
+            continue
+        if keys[i+1]==':=' and keys[i-1] in BYTE_STORE_START:
+            ends = statement_end
+        elif keys[i+1] in relations and keys[i-1] in condition_start:
+            ends = condition_end
+        else:
+            continue
+        parsed = ordinal(tokens,i+2)
+        if parsed is not None and parsed[1]<len(tokens) and keys[parsed[1]] in ends:
+            candidates.append((i,parsed))
+    if not candidates or 'uses' not in keys:
+        return [],set()
+
+    module = Module(tokens,path)
+    protected = {'char','system'}
+    imports = {}
+    for dependency,position in module.imports:
+        owners = [owner for owner in project.modules if owner.is_unit and owner.name==dependency]
+        if len(owners)!=1:
+            return [],set()
+        owner, = owners
+        names = public_names(owner)
+        if names & protected:
+            return [],set()
+        available = module.boundary if module.is_unit and not module.public(position) else 0
+        imports[dependency] = owner,names,min(available,imports.get(dependency,(None,None,available))[2])
+
+    def unsupported(*_):
+        raise ValueError
+
+    try:
+        scopes = ScalarScopes(module,{},unsupported)
+    except ValueError:
+        return [],set()
+    enums = {keys[i] for i in enum_declarations(module)}
+    if module.name in protected or protected & (scopes.names.keys() | enums):
+        return [],set()
+    ranges = named_with_scopes(module)
+    if ranges is None:
+        return [],set()
+
+    edits,handled = [],set()
+    bound_names = {}
+    for i,(value,stop) in candidates:
+        name,scope = keys[i],scopes.owners[i]
+        if name in enums or any(binding.scope in (0,scope) for binding in scopes.names.get(name,())):
+            continue
+        if any(start<=i<=end for start,end in ranges):
+            continue
+        if scope:
+            first,last = scopes.bodies.get(scope,(0,0))
+            if not first<i<last:
+                continue
+        owners = [owner for owner,names,available in imports.values() if available<i and name in names]
+        if len(owners)!=1:
+            continue
+        owner, = owners
+        binding = owner.name,name
+        if binding not in bound_names:
+            bound_names[binding] = imported_scalar(owner,name,project,'char')
+        if bound_names[binding] is None:
+            continue
+        first = tokens[i+2]
+        edits.append((first.start,first.end,f'System.AnsiChar({value})'))
+        edits.extend((token.start,token.end,'') for token in tokens[i+3:stop])
+        handled.add(first.start)
+    return edits,handled
+
+
 def char_function_bodies(tokens):
     """Bounded bodies with an explicit Char result; never infer nested scopes."""
     keys=[t.text.lower() for t in tokens];result=[]
