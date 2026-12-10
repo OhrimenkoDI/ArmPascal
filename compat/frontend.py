@@ -310,6 +310,12 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     if F767_TIMER_LIBRARY in libraries:
         timer_edits,timer_starts=lower_timer_bits(sig,path,target,project_string_storage,approved_with)
         string_edits.extend(timer_edits)
+    from .h7_timer_registers import LIBRARY as H7_TIMER_LIBRARY, lower as lower_h7_timer
+    if H7_TIMER_LIBRARY in libraries:
+        h7_timer_edits,h7_timer_starts=lower_h7_timer(sig,path,project_string_storage,approved_with)
+        string_edits.extend(h7_timer_edits)
+        timer_starts.update(h7_timer_starts)
+        member_starts.update(h7_timer_starts)
     from .sbits import lower_sbits
     gpio_edits, gpio_starts, needs_gpio, needs_ram_bits, needs_serial_bits = lower_sbits(
         sig, path, target, project_string_storage, member_starts, absolute_ram_starts=absolute_ram_starts,
