@@ -43,6 +43,20 @@ class CharValueParameterTests(unittest.TestCase):
             with self.subTest(replacement=replacement),self.assertRaisesRegex(CompatibilityError,'MP001|MP017'):
                 translate(source.replace(old,replacement))
 
+    def test_checks_a_two_byte_char_write_against_buffer_extent(self):
+        source = ("program P; var Text:string[5]; "
+                  "procedure Digits(var Destination:Char; Value:Byte); var P:^Char; "
+                  "begin P:=@Destination; P^:='0'+Value div 10; Inc(P); "
+                  "P^:='0'+Value mod 10; end; "
+                  "begin Digits(Text[4],12); end.")
+        code, _ = translate(source)
+        self.assertIn('Digits(System.PAnsiChar(@Text[4])^,12)', code)
+        self.assertIn('System.AnsiChar(System.Byte(48+Value div 10))', code)
+        self.assertIn('System.AnsiChar(System.Byte(48+Value mod 10))', code)
+        for target in ('Text[5]', 'Text[6]', 'Text I', 'Text[Index]', 'Text'):
+            with self.subTest(target=target),self.assertRaisesRegex(CompatibilityError,'MP016'):
+                translate(source.replace('Text[4]',target))
+
     def test_interface_prototype_and_unrelated_lexical_name(self):
         code,_ = translate('unit Probe; function Receive(InterfaceName:char):byte; implementation '
                            'var Stored:string[4]; '+FUNCTION+

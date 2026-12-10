@@ -386,6 +386,12 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
     edits.extend(store_edits);handled_literals.update(store_literals);char_elements.update(store_elements)
     load_edits,load_literals,load_elements=direct_char_buffer_pointer_stores(tokens,variables,local_module,project_storage)
     edits.extend(load_edits);handled_literals.update(load_literals);char_elements.update(load_elements)
+    from .char_digit_pairs import lower_char_digit_pairs
+    digit_edits,digit_literals,digit_elements = lower_char_digit_pairs(
+        local_module,variables,constants,project_storage,fail)
+    edits.extend(digit_edits)
+    handled_literals.update(digit_literals)
+    char_elements.update(digit_elements)
     from .chararrays import checked_memcpy_char_sources
     checked_char_addresses = set(checked_char_addresses) | record_crc_addresses | checked_memcpy_char_sources(
         local_module, variables, project_storage
