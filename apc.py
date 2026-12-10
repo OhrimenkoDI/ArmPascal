@@ -138,6 +138,8 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
                        goz_g2t_legacy_fpscr=goz_g2t_legacy_fpscr)
     from compat.goz_shuttle_ramp_with import FIX as SHUTTLE_RAMP_FIX, apply_project as apply_shuttle_ramp
     prepared=apply_shuttle_ramp(prepared,inputs,applied_fixes,selected.name)
+    from compat.roket_i2c4_bdma import apply_project as apply_roket_bdma
+    prepared=apply_roket_bdma(prepared,inputs,applied_fixes,selected.name)
     from compat.goz_shuttle_display import prepare_project as prepare_shuttle_display
     prepared=prepare_shuttle_display(prepared,inputs,applied_fixes)
     from compat.goz_shuttle_cam_with import apply_project as apply_shuttle_cam
