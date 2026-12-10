@@ -242,6 +242,20 @@ class StringFrontendTests(unittest.TestCase):
         self.assertIn('SizeOf(MikroStringLength(s))',translate(
             'program P; var s:string[8]; begin n:=SizeOf(Length(s)); end.')[0])
 
+    def test_appends_char_from_a_local_named_byte_array_with_computed_index(self):
+        source = ("program P; type TPayload=array[1..300] of Byte; "
+                  "var Payload:TPayload; Text:string[12]; Index:Word; "
+                  "begin Text:=Text+Char(Payload[17+Index]); end.")
+        code, _ = translate(source)
+        self.assertIn("MikroStrings.__APCTailChar(Text", code)
+        self.assertIn("System.Byte(Char(Payload[17+Index]))", code)
+        for finding in ('TPayload=array[1..300] of Word', 'TPayload=array[1..300] of Real',
+                        'Index:Real', 'Payload[0]'):
+            with self.subTest(finding=finding), self.assertRaisesRegex(CompatibilityError, 'MP016'):
+                original = 'TPayload=array[1..300] of Byte' if finding.startswith('TPayload') else (
+                    'Index:Word' if finding.startswith('Index') else 'Payload[17+Index]')
+                translate(source.replace(original, finding))
+
     def test_strlen_reuses_bounded_length_and_preserves_user_declaration(self):
         source = ("program P; const FixedText:string[4]='abc'; var Text:string[320]; "
                   "begin N:=StrLen(Text); N:=SizeOf(StrLen(FixedText)); end.")

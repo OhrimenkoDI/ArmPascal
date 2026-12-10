@@ -1,6 +1,12 @@
 """Terminal Char concatenation with a constant prefix or a self append."""
 
+from .byte_constants import declared_byte_array_bounds
+from .capacities import CapacityConstants
+from .char_value_parameters import arithmetic_index
 from .chararrays import simple_char_cast
+from .const_pointers import enum_declarations
+from .ram_scopes import ScalarScopes
+from .record_members import has_storage_modifier
 from .concat import encode_literal
 from .literals import constant_string
 from .scoped_aliases import declared_names
@@ -21,6 +27,61 @@ class StringTailChar:
                       and any(owner.name==name for name,_ in module.imports)]
         self.foreign=set().union(*(public_names(owner) for owner in self.imports))
         self.import_bindings={}
+        self.array_scopes=None
+
+    def indexed_byte_cast(self, first, last):
+        keys,tokens=self.module.keys,self.module.tokens
+        source, start, stop = first+2, first+4, last-2
+        if (start>=stop or tokens[source].kind!='id' or keys[source+1]!='['
+                or keys[stop]!=']' or not arithmetic_index(tokens[start:stop])):
+            return False
+        if self.array_scopes is None:
+            self.array_scopes = self.byte_array_scopes()
+        scopes, arrays = self.array_scopes
+        if scopes is None:
+            return False
+        try:
+            binding = scopes.resolve(source)
+            if binding.kind not in arrays or has_storage_modifier(self.module,binding.declaration):
+                return False
+            declaration, bounds = arrays[binding.kind]
+            if declaration>=binding.declaration or scopes.owners[declaration] not in (0,binding.scope):
+                return False
+            names = [i for i in range(start,stop) if tokens[i].kind=='id']
+            if names:
+                return all(scopes.resolve(i).kind in ORDINALS for i in names)
+            index = CapacityConstants(tokens).expression(start,stop)
+            return bounds[0]<=index<=bounds[1]
+        except ValueError:
+            return False
+
+    def byte_array_scopes(self):
+        keys=self.module.keys
+        protected = {'byte','char','system'}
+        enums = {keys[i] for i in enum_declarations(self.module)}
+        if protected.intersection(set(self.names) | self.foreign | enums):
+            return None, {}
+        arrays = {}
+        for name, declarations in self.names.items():
+            if len(declarations)!=1 or name in self.foreign or name in enums:
+                continue
+            declaration, = declarations
+            if keys[declaration+1:declaration+2]!=['=']:
+                continue
+            bounds = declared_byte_array_bounds(self.module,declaration)
+            if bounds is not None:
+                arrays[name] = declaration, bounds
+        if not arrays:
+            return None, {}
+
+        def unsupported(_index, _message):
+            raise ValueError
+
+        types = {name:name for name in ORDINALS | arrays.keys()}
+        try:
+            return ScalarScopes(self.module,types,unsupported),arrays
+        except ValueError:
+            return None, {}
 
     @staticmethod
     def directly_declared(module, index, array):
@@ -102,8 +163,9 @@ class StringTailChar:
             if end-call<4 or keys[call+1]!='(' or keys[end-1]!=')':
                 continue
             if keys[call]=='char':
-                if ('char' not in self.names and 'char' not in self.foreign and simple_char_cast(tokens,call,end)
-                        and (not preserve or self.pure_cast(call,end))):
+                if ('char' not in self.names and 'char' not in self.foreign
+                        and ((simple_char_cast(tokens,call,end) and (not preserve or self.pure_cast(call,end)))
+                             or self.indexed_byte_cast(call,end))):
                     candidates.append((plus,end))
             elif (not preserve and end==stop and end-call==4
                   and tokens[call+2].kind in ('id','number','hex')

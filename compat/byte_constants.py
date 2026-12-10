@@ -87,6 +87,11 @@ def var_byte_array_range(module, scopes, position, imports):
         if len(indices)!=1:
             return None
         type_index, = indices
+    return declared_byte_array_bounds(owner, type_index)
+
+
+def declared_byte_array_bounds(owner, type_index):
+    """Return the inclusive bounds of a direct named Byte array declaration."""
     shape = owner.keys
     section = next((key for key in reversed(shape[:type_index])
                     if key in ('type','const','var','begin','procedure','function')),None)
