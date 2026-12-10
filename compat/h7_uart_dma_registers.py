@@ -44,7 +44,9 @@ ALIASES = (
      for uart in UARTS for reg,(policy,fields) in UART_BITS.items() for name,bit in fields.items()}
     | {f'{name}_{dma}_s{stream}{reg}_bit': (f'{dma}_s{stream}{reg}', bit, 'rw')
        for dma in DMA for stream in range(8) for reg,fields in DMA_BITS.items() for name,bit in fields.items()}
-    | {'gpioaen_bit': ('rcc_ahb4enr', 0, 'rw'), 'gpioeen_bit': ('rcc_ahb4enr', 4, 'rw'),
+    | {'gpioaen_bit': ('rcc_ahb4enr', 0, 'rw'), 'gpiocen_bit': ('rcc_ahb4enr', 2, 'rw'),
+       'gpioeen_bit': ('rcc_ahb4enr', 4, 'rw'),
+       'usart6en_bit': ('rcc_apb2enr', 5, 'rw'), 'usart6en_rcc_apb2enr_bit': ('rcc_apb2enr', 5, 'rw'),
        'sram1en_rcc_ahb2enr_bit': ('rcc_ahb2enr', 29, 'rw')}
 )
 OWNED = frozenset(REGISTERS) | frozenset(ALIASES)

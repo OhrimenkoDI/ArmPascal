@@ -127,6 +127,8 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
     from compat.adxl_gpio_f401 import source_for_target as adxl_gpio_source_for_target
     adxl_gpio_source = adxl_gpio_source_for_target(applied_fixes, selected.name)
     fpu = select_fpu(selected, fpu, (directive for _, info in prepared for directive in info.get('fpuDirectives', ())))
+    if 'legacy-atan2-h743' in libraries and fpu!='VFPV3_D16':
+        raise ValueError('LIB001: legacy-atan2-h743 requires the STM32H743VI hardware FPU')
     from compat.aero15t_real_to_int import verify_target as verify_aero_real_to_int
     verify_aero_real_to_int(applied_fixes, selected.name, fpu)
     from compat.aero15t_can_cycle import verify_target as verify_aero_can_cycle

@@ -114,11 +114,14 @@ def verify(out):
 def main():
     WORK.mkdir(parents=True,exist_ok=True)
     source = WORK / (NAME + '.mpas')
-    source.write_bytes(SOURCE.replace('\n','\r\n').encode('ascii'))
+    extra = ('GPIOCEN_bit := 1; USART6EN_bit := 1; USART6EN_RCC_APB2ENR_bit := 1; '
+             'GPIOC_AFRL := (GPIOC_AFRL and $00FFFFFF) or $77000000;')
+    text = SOURCE.replace('Results[0] := 6;',extra+'\n  Results[0] := 6;')
+    source.write_bytes(text.replace('\n','\r\n').encode('ascii'))
     results = {}
     for profile in ('debug','release'):
         out = WORK / profile
-        built = apc.build(source,[],out,profile,target=TARGET.name,libraries=(LIBRARY,))
+        built = apc.build(source,[],out,profile,target=TARGET.name,libraries=(LIBRARY,'uart-dma-registers-h7'))
         results[profile] = {'sha256':built['sha256'],'routes':verify(out)}
         print(profile,'six routes, APB1 and APB2 rates and USART write sequences verified')
     (WORK / 'results.json').write_text(json.dumps(results,indent=2)+'\n',encoding='utf-8')
