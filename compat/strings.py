@@ -116,8 +116,8 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
         raise CompatibilityError(path,token,'MP016','Named type is ambiguous between string and Char array')
     from .record_members import allowed_members,length_field_tokens
     length_members=length_field_tokens(tokens,path,project_storage)
-    tokens, edits, record_members, field_accesses, field_names, record_crc_addresses = prepare_records(tokens,path,aliases,external_records,char_aliases,constant_names=record_constants,project=project_storage,approved_with=approved_with,string_arrays=string_arrays,fixed_record=fixed_record)
-    raw_members=allowed_members(tokens,path,project_storage,raw_byte_names=field_names) if field_names else set()
+    tokens, edits, record_members, field_accesses, field_names, record_crc_addresses, typed_nonstring_members = prepare_records(tokens,path,aliases,external_records,char_aliases,constant_names=record_constants,project=project_storage,approved_with=approved_with,string_arrays=string_arrays,fixed_record=fixed_record)
+    raw_members=typed_nonstring_members | (allowed_members(tokens,path,project_storage,raw_byte_names=field_names) if field_names else set())
     external_strings = set(external_strings) | field_names
     from .fixed_string_results import prepare_fixed_results
     tokens, result_aliases, result_calls, result_types, result_edits, result_renames = prepare_fixed_results(tokens,path,project_storage)
@@ -363,8 +363,12 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
     edits.extend(ascii_edits)
     handled_literals.update(ascii_literals)
 
+    from .string_byte_append import lower_byte_appends
+    append_edits, append_positions, append_char_reads = lower_byte_appends(local_module,variables,approved_with)
+    edits.extend(append_edits)
     from .characters import lower_characters
-    char_edits, char_literals, char_elements = lower_characters(tokens,variables,path,local_module,project_storage)
+    char_edits, char_literals, char_elements = lower_characters(
+        tokens,variables,path,local_module,project_storage,append_char_reads)
     edits.extend(char_edits)
     handled_literals.update(char_literals)
     from .chararrays import casted_element_stores,direct_char_buffer_stores,direct_char_buffer_loads
@@ -574,7 +578,7 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
         except ValueError as exc:
             raise ValueError('Only literal and decimal ASCII code concatenation is supported; named constants require one visible ASCII string declaration') from exc
 
-    used = set(var_string_expressions)
+    used = set(var_string_expressions) | append_positions
     for i, key in enumerate(keys):
         if i in declarations or tokens[i].kind != 'id': continue
         if key in field_names and i and keys[i-1]=='.' and tokens[i].start not in raw_members:
@@ -645,6 +649,18 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
                               (tokens[i+1].start,tokens[i+1].end,','),
                               (rhs_end,rhs_end,')')))
                 continue
+            if result_calls and '(' in keys[i+2:stop] and '+' in keys[i+2:stop]:
+                from .fixed_string_results import concat_fixed_result
+                try:
+                    fixed_concat=concat_fixed_result(
+                        tokens,keys,variables[key].capacity,i+2,stop,result_calls,named_literal)
+                except ValueError as exc:
+                    fail(i+2,str(exc))
+                if fixed_concat is not None:
+                    result_edits,allowed=fixed_concat
+                    edits.extend(result_edits)
+                    handled_literals.update(allowed)
+                    continue
             if (len(expression)>=5 and any(token.text=='+' for token in expression)
                     and any(token.text=='(' for token in expression)):
                 if tail_char is None:

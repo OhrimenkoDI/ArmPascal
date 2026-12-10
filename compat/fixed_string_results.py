@@ -110,3 +110,48 @@ def prepare_fixed_results(tokens, path, project=None):
             renames.append((tokens[j].start, tokens[j].end, alias))
             edited[j] = replace(tokens[j], text=alias)
     return edited, aliases, calls, protected, edits, renames
+
+
+def concat_fixed_result(tokens, keys, capacity, start, stop, calls, resolve_name):
+    from .concat import encode_literal
+    from .literals import constant_string
+    from .sbit_calls import argument_spans
+
+    if capacity is None or stop-start<6:
+        return None
+    depth, separators=0,[start-1]
+    for i in range(start,stop):
+        key=keys[i]
+        if key in ('(','['):
+            depth+=1
+        elif key in (')',']'):
+            depth-=1
+        elif not depth and key=='+':
+            separators.append(i)
+    if len(separators)==1:
+        return None
+    results=[]
+    for first,end in zip(separators,[*separators[1:],stop]):
+        call=first+1
+        if (end-call>=4 and keys[call] in calls and keys[call+1]=='(' and keys[end-1]==')'
+                and argument_spans(keys,call+1)==[(call+2,end-1)]):
+            results.append((call,end))
+    if len(results)!=1:
+        return None
+    (call,end),=results
+    try:
+        prefix=constant_string(tokens[start:call-1],allow_single_code=True,resolve_name=resolve_name) if call>start else ''
+        suffix=constant_string(tokens[end+1:stop],allow_single_code=True,resolve_name=resolve_name) if end<stop else ''
+    except ValueError:
+        return None
+    if len(prefix)+calls[keys[call]]+len(suffix)>capacity:
+        raise ValueError('Fixed string result and literal fragments exceed destination capacity')
+
+    destination=start-2
+    edits=[(tokens[destination].start,tokens[destination].start,'MikroStrings.__APCConcatResult('),
+           (tokens[destination+1].start,tokens[destination+1].end,f',{encode_literal(prefix)},'),
+           (tokens[end-1].end,tokens[end-1].end,f',{encode_literal(suffix)})')]
+    consumed=[*tokens[start:call],*tokens[end:stop]]
+    edits.extend((token.start,token.end,'') for token in consumed)
+    allowed={token.start for token in consumed if token.kind=='literal' or token.text=='#'}
+    return edits,allowed

@@ -6,6 +6,7 @@ interface
   ABI is private to the translated program, not compatible with MikroE .emcl. }
 procedure MikroStringAssignLiteral(var Dest: array of Byte; const Value: ShortString);
 procedure MikroStringCopy(var Dest: array of Byte; const Source: array of Byte);
+procedure __APCConcatResult(var Dest: array of Byte; const Prefix: ShortString; const Source: array of Byte; const Suffix: ShortString);
 procedure __APCTailChar(var Dest: array of Byte; const Prefix: ShortString; Value: Byte; const Suffix: ShortString; Preserve: Boolean);
 procedure MikroStringAppendChar(var Dest: array of Byte; Value: Byte);
 procedure MikroFloatToStr(Value: System.Single; var Dest: array of Byte);
@@ -348,6 +349,20 @@ begin
   if SourceLength <> 0 then Move(Source[0], Dest[PrefixLength], SourceLength);
   if SuffixLength <> 0 then Move(Suffix[1], Dest[PrefixLength + SourceLength], SuffixLength);
   Dest[Total] := 0;
+end;
+
+procedure __APCConcatResult(var Dest: array of Byte; const Prefix: ShortString; const Source: array of Byte; const Suffix: ShortString);
+var LeftSize, RightSize, SourceSize, Index: SizeInt;
+begin
+  LeftSize := Length(Prefix);
+  RightSize := Length(Suffix);
+  SourceSize := MikroStringLength(Source);
+  if LeftSize + SourceSize + RightSize >= Length(Dest) then Halt(201);
+  for Index := 1 to LeftSize do Dest[Index-1] := Ord(Prefix[Index]);
+  for Index := 0 to SourceSize-1 do Dest[LeftSize+Index] := Source[Index];
+  Inc(LeftSize, SourceSize);
+  for Index := 1 to RightSize do Dest[LeftSize+Index-1] := Ord(Suffix[Index]);
+  Dest[LeftSize+RightSize] := 0;
 end;
 
 procedure __APCTailChar(var Dest: array of Byte; const Prefix: ShortString; Value: Byte; const Suffix: ShortString; Preserve: Boolean);

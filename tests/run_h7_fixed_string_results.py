@@ -74,7 +74,9 @@ begin
   System.PByte($2400300A)^ := OutText[3];
   System.PByte($2400300B)^ := OutText[4];
   Selection:=0;
+  Details.Name.Marker:=42;
   OutText:='>' + PublicRows[Selection].Name + '<';
+  if Details.Name.Marker<>42 then Halt(202);
   System.PByte($2400300C)^ := OutText[0];
   System.PByte($2400300D)^ := OutText[1];
   System.PByte($2400300E)^ := OutText[2];
@@ -121,7 +123,7 @@ type TPublicRow = record
   Name: string[3];
 end;
   TDetails = record
-    Info: TPublicRow;
+    Info, Name: TPublicRow;
   end;
 var PublicRows: array[0..1] of TPublicRow;
     Details: TDetails;

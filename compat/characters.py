@@ -30,7 +30,22 @@ def char_function_bodies(tokens):
     return result
 
 
-def lower_characters(tokens,strings,path,module,project):
+def indexed_record_char_cast(tokens, start, stop):
+    keys=[token.text.casefold() for token in tokens[start:stop]]
+    if (len(keys) not in (12,14) or keys[:2]!=['char','('] or keys[-2:]!=[']',')']
+            or keys[3]!='[' or keys[5:7]!=[']','.'] or keys[8]!='['):
+        return False
+    if tokens[start+2].kind!='id' or tokens[start+7].kind!='id':
+        return False
+    indices=(start+4,start+9)
+    if len(keys)==14:
+        if keys[10]!='+':
+            return False
+        indices+= (start+11,)
+    return all(tokens[i].kind in ('id','number','hex') for i in indices)
+
+
+def lower_characters(tokens,strings,path,module,project,handled_char_reads=()):
     from .frontend import CompatibilityError
     from .strings import declaration_names
     from .records import parameter_regions
@@ -54,7 +69,9 @@ def lower_characters(tokens,strings,path,module,project):
         else:other.update(keys[n] for n in names)
     from .char_value_parameters import local_char_values
     formal_uses,used,edits,handled,allowed_elements=local_char_values(module,project,strings)
+    used.update(handled_char_reads)
     result_bodies=char_function_bodies(tokens)
+    char_calls=None
     def is_char(i):return i in formal_uses or keys[i] in chars or (keys[i]=='result' and any(a<i<b for a,b in result_bodies))
     if not chars and not result_bodies and not formal_uses:return edits,handled,allowed_elements
     if chars & other:fail(next(i for i,k in enumerate(keys) if k in chars & other),'Char name has another declaration; scope is ambiguous')
@@ -98,6 +115,16 @@ def lower_characters(tokens,strings,path,module,project):
                     # The complete RHS is a single explicit cast, not arithmetic.
                     allowed_elements.add(i+4)
                 continue
+            if indexed_record_char_cast(tokens,i+2,stop):
+                continue
+            if len(rhs)>=4 and tokens[i+2].kind=='id' and rhs[1]=='(' and rhs[-1]==')':
+                from .sbit_calls import argument_spans
+                if argument_spans(keys,i+3)==[(i+4,stop-1)]:
+                    if char_calls is None:
+                        from .string_tail_char import StringTailChar
+                        char_calls=StringTailChar(module,project,None)
+                    if char_calls.local_char_function(rhs[0],i+2):
+                        continue
             if (len(rhs)==1 and tokens[i+2].kind=='id') or (
                     len(rhs)==3 and tokens[i+2].kind=='id' and rhs[1:]==['(',')']):
                 if is_char(i+2):used.add(i+2)

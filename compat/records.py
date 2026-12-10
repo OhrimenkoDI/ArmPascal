@@ -476,7 +476,7 @@ def prepare_records(tokens,path,aliases,external_records=(),char_aliases=(),*,co
         measured={kind for kind,_ in string_arrays}
         external_records={kind:fields for kind,fields in dict(external_records).items() if kind not in measured}
     records=collect_records([tokens],aliases,external_records,char_aliases,string_arrays=string_arrays)
-    if not records: return tokens,[],set(),{},set(),set()
+    if not records: return tokens,[],set(),{},set(),set(),set()
     field_names={name for table in records.values() if table for name,kind in table.items() if kind[0] in ('string','char_array','string_array')}
     keys=[t.text.lower() for t in tokens]
     definitions=record_definitions(tokens,aliases,char_aliases,string_arrays=string_arrays)
@@ -569,7 +569,7 @@ def prepare_records(tokens,path,aliases,external_records=(),char_aliases=(),*,co
                 return True
         return False
 
-    merged,accesses,crc_addresses=[],{},set()
+    merged,accesses,crc_addresses,typed_nonstring_members=[],{},set(),set()
     i=0
     while i<len(tokens):
         root=keys[i]
@@ -637,6 +637,8 @@ def prepare_records(tokens,path,aliases,external_records=(),char_aliases=(),*,co
                 j+=3
                 string_descriptor=('string',capacity)
                 break
+            if field in field_names:
+                typed_nonstring_members.add(tokens[j].start)
             if descriptor[0]=='other':
                 shape=descriptor[1]
                 if (len(shape)!=8 or shape[:2]!=('array','[') or shape[3]!='..'
@@ -666,4 +668,4 @@ def prepare_records(tokens,path,aliases,external_records=(),char_aliases=(),*,co
         first,last=tokens[i],tokens[j]
         merged.append(Token('id',name,first.start,last.end,first.line,first.column))
         i=j+1
-    return merged,edits,ignored,accesses,field_names,crc_addresses
+    return merged,edits,ignored,accesses,field_names,crc_addresses,typed_nonstring_members
