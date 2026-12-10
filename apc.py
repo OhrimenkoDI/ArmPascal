@@ -152,6 +152,12 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
     prepared=apply_g2t_odometry(prepared,inputs,applied_fixes,selected.name,dtcm_layout)
     from compat.goz_g2t_display import apply_project as apply_g2t_display
     prepared=apply_g2t_display(prepared,inputs,applied_fixes,selected.name,dtcm_layout)
+    from compat.preprocessor import replace_mapped_text
+    from compat.scoped_string_storage import rename_disjoint_string_locals
+    for index, (text, info) in enumerate(prepared):
+        scoped_edits = rename_disjoint_string_locals(text, str(inputs[index]))
+        if scoped_edits:
+            prepared[index] = replace_mapped_text(info, scoped_edits)
     source_texts=[text for text,info in prepared]
     source_indices = {str(source): index for index, source in enumerate(inputs)}
 
