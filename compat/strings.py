@@ -526,6 +526,16 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
         except ValueError:
             return None
 
+    from .string_byte_pair import length_capacity_guard
+    capacity_guards = {}
+    for i in length_positions:
+        guard = length_capacity_guard(local_module,i,variables,constants,project_storage)
+        if guard is not None:
+            lengths,operators,statement,guard_edits = guard
+            edits.extend(guard_edits)
+            capacity_guards.update((length,statement) for length in lengths)
+            covered_operators.update(operators)
+
     for i in length_positions:
         if ('length' in set(routines) | local_routines or i == 0 or
                 keys[i-1] in ('.', '@') or i+3 >= len(keys) or
@@ -583,6 +593,7 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
                 control_end = next((j for j in range(i+8,end) if keys[j] in ('then','do')),None)
                 if control_end is not None:
                     start,end = preceding,control_end
+        start,end = capacity_guards.get(i,(start,end))
         if any(j not in covered_operators and tokens[j].kind != 'literal' and keys[j] in
                ('+', '-', '*', '/', 'div', 'mod', 'shl', 'shr') for j in range(start, end)):
             fail(i, 'Length arithmetic needs legacy integer-promotion rules; arithmetic in this statement is not supported yet')

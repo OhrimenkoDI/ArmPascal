@@ -283,6 +283,19 @@ class StringFrontendTests(unittest.TestCase):
             with self.subTest(new=new), self.assertRaisesRegex(CompatibilityError, 'MP017'):
                 translate(source.replace(old, new))
 
+    def test_length_guards_for_constant_capacity_and_word_usage(self):
+        source = ("program P; const Cap=8192; var A,B:string[300]; Used:Word; "
+                  "begin if (Length(A)+Length(B))>(Cap-Used) then X:=1; "
+                  "if Length(A)<=Cap-Used then Y:=1; end.")
+        code, _ = translate(source)
+        self.assertIn('System.LongInt((MikroStringLength(A)+MikroStringLength(B)))', code)
+        self.assertIn('System.LongInt(MikroStringLength(A))<=System.LongInt(Cap)-System.LongInt(Used)', code)
+        for old, new in (('Used:Word', 'Used:DWord'), ('const Cap=8192', 'var Cap:Word'),
+                         ('Length(A)+Length(B)', 'Length(A)*Length(B)'),
+                         ('Length(A)<=Cap-Used then', 'Length(A)<=Cap-Used-1 then')):
+            with self.subTest(new=new), self.assertRaisesRegex(CompatibilityError, 'MP016'):
+                translate(source.replace(old, new))
+
     def test_strlen_reuses_bounded_length_and_preserves_user_declaration(self):
         source = ("program P; const FixedText:string[4]='abc'; var Text:string[320]; "
                   "begin N:=StrLen(Text); N:=SizeOf(StrLen(FixedText)); end.")

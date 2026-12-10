@@ -1,4 +1,4 @@
-"""Recognize a checked pair of consecutive byte indices before string reads."""
+"""Recognize bounded checks involving string lengths and byte indices."""
 
 from .ram_scopes import ScalarScopes
 
@@ -86,3 +86,66 @@ def byte_length_threshold(module, length, project):
     if jump>255 or has_storage_modifier(module,binding.declaration):
         return None
     return start,end,first+1,index
+
+
+def length_capacity_guard(module, index, strings, constants, project):
+    """Check fixed strings against constant capacity minus Byte/Word use."""
+    keys, tokens = module.keys, module.tokens
+    if (index >= 2 and index+16 < len(keys) and keys[index-2:index] == ['if','(']
+            and keys[index+3:index+7] == [')','+','length','(']
+            and keys[index+8:index+12] == [')',')','>','(']
+            and keys[index+13] == '-' and keys[index+15:index+17] == [')','then']):
+        first, last = index-1, index+9
+        limit, used, then = index+12, index+14, index+16
+        lengths = (index,index+5)
+        operators = (index+4,index+13)
+    elif (index >= 1 and index+8 < len(keys) and keys[index-1] == 'if'
+          and keys[index+3:index+5] == [')','<='] and keys[index+6] == '-' and keys[index+8] == 'then'):
+        first, last = index, index+3
+        limit, used, then = index+5, index+7, index+8
+        lengths = (index,)
+        operators = (index+6,)
+    else:
+        return None
+    if tokens[used].kind != 'id':
+        return None
+    for length in lengths:
+        storage = strings.get(keys[length+2])
+        if storage is None or storage.capacity is None or storage.character_array:
+            return None
+
+    from .const_pointers import enum_declarations
+    from .record_members import has_storage_modifier
+    from .scoped_aliases import declared_names
+    from .sbit_bindings import named_with_scopes, public_names
+
+    protected = {'byte','word','system'}
+    declared = {keys[i] for i in declared_names(module) | enum_declarations(module)}
+    if module.name in protected or declared & protected:
+        return None
+    ranges = named_with_scopes(module)
+    if ranges is None or any(start<=index<=end for start,end in ranges):
+        return None
+    for dependency,_ in module.imports:
+        owners = [owner for owner in getattr(project,'modules',()) if owner.is_unit and owner.name==dependency]
+        if len(owners)!=1 or protected.intersection(public_names(owners[0])):
+            return None
+
+    def unsupported(*_):
+        raise ValueError
+
+    try:
+        constants.expression(limit,limit+1)
+        scopes = ScalarScopes(module,{'byte':'byte','word':'word'},unsupported)
+        binding = scopes.resolve(used)
+    except ValueError:
+        return None
+    if has_storage_modifier(module,binding.declaration):
+        return None
+
+    # Both sides fit in signed 32 bits, including a negative remaining capacity.
+    edits = []
+    for start,end in ((first,last),(limit,limit),(used,used)):
+        edits.extend(((tokens[start].start,tokens[start].start,'System.LongInt('),
+                      (tokens[end].end,tokens[end].end,')')))
+    return lengths,operators,(first-1,then),edits
