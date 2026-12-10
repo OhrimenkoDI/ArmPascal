@@ -42,6 +42,11 @@ begin
   Result := True and TestFirstStr(Width, Input + ' ', Reference);
 end;
 
+function EqualsLiteral(var Text: string[80]): Boolean;
+begin
+  Result := TestAllStr('capture ', Text);
+end;
+
 function ReadDigit(var Text: string[80]; Offset: Byte; var Digit: Byte): Boolean;
 begin
   Result := False;
@@ -52,7 +57,7 @@ end;
 begin
   FormatOctet(Value, Formatted);
   ReadDigit(First, 0, Value);
-  if Matches(First, Second) then
+  if EqualsLiteral(Second) or Matches(First, Second) then
     System.PByte($24001200)^ := 1;
   while true do;
 end.
@@ -61,7 +66,12 @@ end.
 HELPER = '''unit uPrefixCompare;
 function TestFirstStr(Count: Byte; var Input, Reference: string): Boolean;
 function ReadNibble(Value: Char; var Digit: Byte): Boolean;
+function TestAllStr(var Left, Right: string): Boolean;
 implementation
+function TestAllStr(var Left, Right: string): Boolean;
+begin
+  Result := (StrCmp(Left, Right) = 0);
+end;
 function ReadNibble(Value: Char; var Digit: Byte): Boolean;
 begin
   Result := True;
@@ -100,13 +110,13 @@ def machine(flash_size, ram, ram_size):
     return cpu
 
 
-def call(cpu, stack, entry, *args):
+def call(cpu, stack, entry, *args, limit=100_000):
     for reg, value in zip((UC_ARM_REG_R0, UC_ARM_REG_R1, UC_ARM_REG_R2), args):
         cpu.reg_write(reg, value)
     cpu.reg_write(UC_ARM_REG_SP, stack)
     cpu.reg_write(UC_ARM_REG_LR, STOP | 1)
     cpu.reg_write(UC_ARM_REG_XPSR, 1 << 24)
-    cpu.emu_start(entry | 1, STOP, count=100_000)
+    cpu.emu_start(entry | 1, STOP, count=limit)
     assert cpu.reg_read(UC_ARM_REG_PC) == STOP
     return bool(cpu.reg_read(UC_ARM_REG_R0))
 
@@ -156,7 +166,18 @@ def archived():
         valid=glyph in '0123456789ABCDEFabcdef'
         assert (parsed,digit)==(valid,int(glyph,16) if valid else 0)
         hex_values.append((parsed,digit))
-    return rows, prefix_values, hex_values
+    equal,strcmp=0x08003558,0x08001BB4
+    digest='06d5d3337a903b0c766386c20c22446910b9cc67a41baa122748ccb8e70b3779'
+    cpu.mem_write(equal,listing_code('RFGrountH743',digest,equal,0x08003578))
+    cpu.mem_write(strcmp,listing_code('RFGrountH743',digest,strcmp,0x08001BF8))
+    cpu.mem_write(left,PREFIX+b' \0')
+    equal_values=[]
+    for text in [b'',PREFIX,*examples()]:
+        cpu.mem_write(right,text+b'\0')
+        actual=call(cpu,stack,equal,left,right)
+        assert actual==(text==PREFIX+b' ')
+        equal_values.append(actual)
+    return rows, prefix_values, hex_values, equal_values
 
 
 def observe(out, target, legacy):
@@ -182,6 +203,12 @@ def observe(out, target, legacy):
     assert call(cpu,stack,compare,left,right)
     cpu.mem_write(right+6,b'Q')
     assert not call(cpu,stack,compare,left,right)
+    equal_entry, = (value for name,value in symbols.items() if '_$$_EQUALSLITERAL$' in name)
+    for reference,expected in zip([b'',PREFIX,*examples()],legacy[3],strict=True):
+        saved=reference+b'\0'+SENTINEL*(80-len(reference))
+        cpu.mem_write(right,saved)
+        assert call(cpu,stack,equal_entry,right)==expected
+        assert bytes(cpu.mem_read(right,81))==saved
     digit_entry, = (value for name,value in symbols.items() if '_$$_READDIGIT$' in name)
     for value,(parsed,digit) in enumerate(legacy[2]):
         cpu.mem_write(left,b'x'+bytes([value])+b'\0')
@@ -203,8 +230,8 @@ def main():
             result=apc.build(source,[unit],out,profile,target=name)
             observe(out,get_target(name),legacy)
             report[name+'/'+profile]={'byteCases':256,'archivedPrefixCases':len(examples()),
-                                       'shortPrefixCases':2,'nibbleCases':256,'sha256':result['sha256']}
-            print(name,profile,'256 decimal values, 256 Char values and 12 prefix cases pass',flush=True)
+                                       'shortPrefixCases':2,'nibbleCases':256,'equalityCases':len(legacy[3]),'sha256':result['sha256']}
+            print(name,profile,'256 decimals, 256 Char values, 12 prefixes and 12 equalities pass',flush=True)
     (WORK/'results.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
 
 

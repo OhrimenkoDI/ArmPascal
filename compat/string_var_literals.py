@@ -16,6 +16,7 @@ def matches_header(module, index, expected):
 def header(module, index):
     signatures = (
         ('function', ('function', None, '(', None, ':', 'byte', ';', 'var', None, ',', None, ':', 'string', ')', ':', 'boolean', ';'), 7, 1),
+        ('equality', ('function', None, '(', 'var', None, ',', None, ':', 'string', ')', ':', 'boolean', ';'), 3, 0),
         ('procedure', ('procedure', None, '(', 'var', None, ':', 'string', ';', None, ':', '^', 'byte', ';', None, ':', 'dword', ')', ';'), 3, 0),
         ('scanner', ('procedure', None, '(', 'var', None, ':', 'string', ')', ';'), 3, 0),
     )
@@ -214,7 +215,7 @@ def lower_var_string_literals(module, project, strings):
                 or keys[i-1] not in ('begin',';','then','else','do','if',':=','and','or','not')):
             continue
         spans = argument_spans(keys,i+1)
-        plain=len(spans) in (1,3) and any(end==start+1 and tokens[start].kind=='literal' for start,end in spans[:2])
+        plain=len(spans) in (1,2,3) and any(end==start+1 and tokens[start].kind=='literal' for start,end in spans[:2])
         concat=concat_candidate(module,spans,strings)
         if plain or concat:
             candidates.append((i,spans,concat))
@@ -271,10 +272,16 @@ def lower_var_string_literals(module, project, strings):
         if signature is None:
             continue
         kind,_,argument = signature
-        if kind!='function' and keys[i-1] in ('and','or','not'):
+        if kind not in ('function','equality') and keys[i-1] in ('and','or','not'):
             continue
         if kind == 'scanner':
             if owner is not module or len(spans)!=1 or keys[i-1] in (':=','if'):
+                continue
+        elif kind=='equality':
+            if len(spans)!=2:
+                continue
+            other,stop=spans[1]
+            if stop!=other+1 or keys[other] not in strings or strings[keys[other]].character_array:
                 continue
         elif len(spans)!=3:
             continue
@@ -289,7 +296,7 @@ def lower_var_string_literals(module, project, strings):
         except ValueError:
             continue
         capacity=strings[keys[first]].capacity+len(value) if concat else len(value)
-        if capacity>255 or (concat and not value) or (not concat and kind!='scanner' and capacity<2):
+        if capacity>255 or (concat and not value) or (not concat and kind in ('function','procedure') and capacity<2):
             continue
         if kind == 'function':
             n,end = spans[0]
@@ -320,6 +327,8 @@ def lower_var_string_literals(module, project, strings):
         builtins = {'byte','word','inc'}
         if kind == 'scanner':
             builtins.update(('char','integer','string'))
+        elif kind=='equality':
+            builtins.update(('strcmp','string'))
         explicit_types = not (builtins & actual.names.keys()) and all(
             len(units.get(dependency,()))==1 and not (builtins & public_names(units[dependency][0]))
             for dependency,_ in owner.imports)
@@ -327,6 +336,12 @@ def lower_var_string_literals(module, project, strings):
         if explicit_types and not {'absolute','goto','label','with'}.intersection(owner.keys[bodies[0]:body_end]):
             if kind == 'scanner':
                 verified = single_string_scan(owner,actual,bodies[0],parameter,body_start,body_end,exports)
+            elif kind=='equality':
+                other_parameter=owner.keys[body_header[1]+2]
+                expression=['begin','result',':=','(','strcmp','(',parameter,',',other_parameter,')','=','0',')']
+                suffix=owner.keys[body_start+len(expression):body_end+1]
+                verified=(owner.keys[body_start:body_start+len(expression)]==expression
+                          and suffix in (['end'],[';','end']))
             else:
                 bounded = verifier(owner,actual,bodies[0],parameter,body_start,body_end)
                 verified = only_local_storage(owner.keys,owner.tokens,parameter,body_start,body_end,capacity,bounded)
@@ -339,6 +354,11 @@ def lower_var_string_literals(module, project, strings):
                                                 body_start,body_end,count,other_indices)
         if not verified:
             raise CompatibilityError(module.path,tokens[first],'MP016','VAR string literal requires bounded accesses without address escape')
+        if kind=='equality':
+            edits.append((tokens[i].start,tokens[i].end,'MikroStrings.__APCStringEqualsLiteral'))
+            literals.add(tokens[literal].start)
+            consumed.add(other)
+            continue
         wrapper_kind='concat-prefix' if concat else kind
         binding = (name,wrapper_kind,capacity)
         if binding not in wrappers:

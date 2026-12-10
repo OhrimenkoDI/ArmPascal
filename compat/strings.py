@@ -160,6 +160,8 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
         owned_calls['strtofloat'] = UNIT+'.ParseDecimal'
     if 'bytetostr' not in declared_routines:
         owned_calls['bytetostr']='MikroStrings.MikroByteToStr'
+    if 'extendedtostr' not in declared_routines:
+        owned_calls['extendedtostr']='MikroStrings.MikroExtendedToStr'
     conversions = {'bytetohex', 'wordtostr', 'ltrim', 'longinttohex', 'floattostr'}
     conversion_positions = [i for i,key in enumerate(keys) if key in conversions or
                             (key in owned_calls and i and keys[i-1] != '.'
@@ -422,6 +424,9 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
                 source=variables[keys[i+2]]
                 if source.capacity is not None and source.capacity<1:
                     fail(i,'HexToByte requires a buffer with at least two bytes')
+        elif keys[i]=='extendedtostr':
+            valid=(closing is not None and len(commas)==1 and commas[0]>i+2
+                   and closing==commas[0]+2 and keys[closing-1] in variables)
         elif keys[i] == 'ltrim' or keys[i] in owned_calls:
             valid=closing==i+3 and not commas and keys[i+2] in variables
         else:

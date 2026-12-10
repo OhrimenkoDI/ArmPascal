@@ -9,6 +9,7 @@ procedure MikroStringCopy(var Dest: array of Byte; const Source: array of Byte);
 procedure __APCTailChar(var Dest: array of Byte; const Prefix: ShortString; Value: Byte; const Suffix: ShortString; Preserve: Boolean);
 procedure MikroStringAppendChar(var Dest: array of Byte; Value: Byte);
 procedure MikroFloatToStr(Value: System.Single; var Dest: array of Byte);
+procedure MikroExtendedToStr(Value: System.Double; var Dest: array of Byte);
 procedure MikroByteToHex(Value: Byte; var Dest: array of Byte);
 procedure MikroWordToHex(Value: Word; var Dest: array of Byte);
 procedure MikroLongIntToHex(Value: System.LongInt; var Dest: array of Byte);
@@ -25,6 +26,7 @@ function MikroHexToByte(const Source: array of Byte): Byte;
 function MikroHexToLong(const Source: array of Byte): LongWord;
 function MikroStrStr(const Source, Pattern: array of Byte): LongWord; overload;
 function MikroStrCmp(const Left, Right: array of Byte): System.SmallInt;
+function __APCStringEqualsLiteral(const Literal: ShortString; const Source: array of Byte): Boolean;
 function MikroStrStr(const Source: array of Byte; const Pattern: ShortString): LongWord; overload;
 function MikroStringLength(const Source: array of Byte): LongWord;
 function MikroStringLastIndex(const Source: array of Byte): LongWord;
@@ -239,6 +241,16 @@ begin
   Result := 0;
 end;
 
+function __APCStringEqualsLiteral(const Literal: ShortString; const Source: array of Byte): Boolean;
+var Count, Index: SizeInt;
+begin
+  Count := Length(Literal);
+  if Count >= Length(Source) then Exit(False);
+  for Index := 0 to Count-1 do
+    if Source[Index] <> Ord(Literal[Index+1]) then Exit(False);
+  Result := Source[Count] = 0;
+end;
+
 function SearchBytes(const Source: array of Byte; Pattern: PByte; PatternLength: SizeInt): LongWord;
 var SourceLength, Start, Matched: SizeInt;
 begin
@@ -428,6 +440,99 @@ begin
     The shared formatter validates destination capacity before its first store. }
   MikroLongWordToHex(System.LongWord(Value), Dest);
 end;
+
+procedure MikroExtendedToStr(Value: System.Double; var Dest: array of Byte);
+const
+  FractionMask = QWord($000FFFFFFFFFFFFF);
+  IntegerBit = QWord($0010000000000000);
+  FixedMask = QWord($00FFFFFFFFFFFFFF);
+var
+  Bits: record case Byte of 0: (Number: System.Double); 1: (Raw: QWord); end;
+  Fixed: QWord;
+  BinaryExponent, DecimalExponent, Point, Used, Last, Index: LongInt;
+  AbsoluteExponent: LongWord;
+  Negative, Scientific: Boolean;
+  Digits: array[0..15] of Byte;
+  Buffer: array[0..23] of Byte;
+
+  procedure Put(Octet: Byte); inline;
+  begin
+    Buffer[Used] := Octet;
+    Inc(Used);
+  end;
+
+begin
+  Bits.Number := Value;
+  Negative := (Bits.Raw shr 63) <> 0;
+  Bits.Raw := Bits.Raw and QWord($7FFFFFFFFFFFFFFF);
+  Used := 0;
+  if Bits.Raw = 0 then Put(48)
+  else if (Bits.Raw shr 52) = $7FF then begin
+    if (Bits.Raw and FractionMask) <> 0 then begin
+      Put(78); Put(97); Put(78);
+    end else begin
+      if Negative then Put(45);
+      Put(73); Put(78); Put(70);
+    end;
+  end else begin
+    DecimalExponent := 0;
+    if (Bits.Raw shr 52) = 0 then begin
+      { Form an exact fraction first. Multiplication need not consume a
+        binary64 subnormal even when the caller enables flush-to-zero. }
+      BinaryExponent := 1023;
+      while (Bits.Raw and IntegerBit) = 0 do begin
+        Bits.Raw := Bits.Raw shl 1;
+        Dec(BinaryExponent);
+      end;
+      Bits.Raw := (Bits.Raw and FractionMask) or (QWord(BinaryExponent) shl 52);
+      Bits.Number := Bits.Number * 2.2250738585072014;
+      DecimalExponent := -308;
+    end;
+    while Bits.Number < 1.0 do begin
+      Bits.Number := Bits.Number * 10.0;
+      Dec(DecimalExponent);
+    end;
+    while Bits.Number >= 10.0 do begin
+      Bits.Number := Bits.Number * 0.1;
+      Inc(DecimalExponent);
+    end;
+
+    { Use the normalized binary mantissa for decimal digits. The 56-bit
+      fractional remainder and its product by ten always fit in QWord. }
+    Fixed := ((Bits.Raw and FractionMask) or IntegerBit) shl
+      (LongInt(Bits.Raw shr 52) - 1019);
+    for Index := 0 to High(Digits) do begin
+      Digits[Index] := 48 + (Fixed shr 56);
+      Fixed := (Fixed and FixedMask) * 10;
+    end;
+    Last := High(Digits);
+    while (Last > 0) and (Digits[Last] = 48) do Dec(Last);
+    Scientific := (DecimalExponent < 0) or (DecimalExponent > 6);
+    Point := 1;
+    if not Scientific then Point := DecimalExponent + 1;
+    if Last < Point - 1 then Last := Point - 1;
+
+    if Negative then Put(45);
+    for Index := 0 to Last do begin
+      if Index = Point then Put(46);
+      Put(Digits[Index]);
+    end;
+    if Scientific then begin
+      Put(101);
+      if DecimalExponent < 0 then begin
+        Put(45);
+        AbsoluteExponent := LongWord(-DecimalExponent);
+      end else AbsoluteExponent := LongWord(DecimalExponent);
+      if AbsoluteExponent >= 100 then Put(48 + AbsoluteExponent div 100);
+      if AbsoluteExponent >= 10 then Put(48 + (AbsoluteExponent div 10) mod 10);
+      Put(48 + AbsoluteExponent mod 10);
+    end;
+  end;
+  if Used >= Length(Dest) then Halt(202);
+  Buffer[Used] := 0;
+  for Index := 0 to Used do Dest[Index] := Buffer[Index];
+end;
+
 
 procedure MikroFloatToStr(Value: System.Single; var Dest: array of Byte);
 var
