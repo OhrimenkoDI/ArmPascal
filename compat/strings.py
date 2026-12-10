@@ -156,7 +156,8 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
                    'wordtostrwithzeros': 'MikroWordToStrWithZeros', 'hextobyte': 'MikroHexToByte',
                    'longwordtostr': 'MikroLongWordToStr', 'wordtohex': 'MikroWordToHex',
                    'strtoint': 'MikroStrToInt', 'hextolong': 'MikroHexToLong',
-                   'strstr': 'MikroStrStr', 'strcmp': 'MikroStrCmp'}
+                   'strstr': 'MikroStrStr', 'strcmp': 'MikroStrCmp',
+                   'strlen': 'MikroStringLength'}
     owned_calls = {name: 'MikroStrings.'+helper for name, helper in owned_calls.items() if name not in declared_routines}
     if 'strtofloat' not in declared_routines:
         if goz_window_strtofloat:
@@ -769,7 +770,7 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
         if (opening not in copy_calls and opening not in owned_openings
                 and (callee not in callable_names or callee in forbidden_calls)):
             fail(i, 'String argument requires a declared routine or a supported compatibility function')
-        readonly_call = callee in ('strstr','strcmp','strtofloat') and opening in owned_openings
+        readonly_call = callee in ('strstr','strcmp','strlen','strtofloat') and opening in owned_openings
         if variables[key].readonly and callee not in ('sizeof','length') and not readonly_call:
             fail(i,'String constant cannot be passed as a mutable or unverified whole-string argument')
         if callee == 'sizeof' and variables[key].parameter:

@@ -242,6 +242,18 @@ class StringFrontendTests(unittest.TestCase):
         self.assertIn('SizeOf(MikroStringLength(s))',translate(
             'program P; var s:string[8]; begin n:=SizeOf(Length(s)); end.')[0])
 
+    def test_strlen_reuses_bounded_length_and_preserves_user_declaration(self):
+        source = ("program P; const FixedText:string[4]='abc'; var Text:string[320]; "
+                  "begin N:=StrLen(Text); N:=SizeOf(StrLen(FixedText)); end.")
+        code, _ = translate(source)
+        self.assertIn('N:=MikroStrings.MikroStringLength(Text)', code)
+        self.assertIn('SizeOf(MikroStrings.MikroStringLength(FixedText))', code)
+        shadowed = 'program P; function StrLen(N:word):word; begin Result:=N; end; begin N:=StrLen(5); end.'
+        user_code, _ = translate(shadowed)
+        self.assertIn('N:=StrLen(5)', user_code)
+        with self.assertRaisesRegex(CompatibilityError, 'MP016'):
+            translate(source.replace('StrLen(Text)', 'StrLen(Text[0])'))
+
     def test_length_unknown_or_ambiguous_types_fail(self):
         for source in [
             'program P; begin n:=Length(unknown); end.',
