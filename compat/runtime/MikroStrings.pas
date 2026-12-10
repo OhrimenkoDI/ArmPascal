@@ -45,6 +45,8 @@ procedure __APCConcat(var Dest: array of Byte; const Parts: array of TMikroConca
 procedure __APCAppendLiteral(var Dest: array of Byte; const Suffix: ShortString);
 procedure __APCAppendParts(var Dest: array of Byte; const Prefix: ShortString; const Source: array of Byte; const Suffix: ShortString);
 procedure __APCConcatAppend(var Dest: array of Byte; const Source: array of Byte; const Suffix: ShortString);
+function __APCConcatElement(constref Element: Byte): TMikroConcatPart;
+procedure __APCConcatIndexed(var Dest: array of Byte; const Parts: array of TMikroConcatPart);
 
 implementation
 
@@ -343,6 +345,24 @@ begin
   { Finish all reads before any destination store: direct self-concatenation
     and equal/overlapping buffers cannot corrupt a later input. No heap. }
   for i := 0 to Total do Dest[i] := Buffer[i];
+end;
+
+function __APCConcatElement(constref Element: Byte): TMikroConcatPart;
+begin
+  Result.Count := 1;
+  if Element = 0 then Result.Data := nil
+  else Result.Data := @Element;
+end;
+
+procedure __APCConcatIndexed(var Dest: array of Byte; const Parts: array of TMikroConcatPart);
+var i: SizeInt;
+begin
+  for i := 0 to High(Parts) do
+    if (Parts[i].Data = nil) and (Parts[i].Count = 1) then begin
+      __APCConcat(Dest, Slice(Parts, i));
+      Exit;
+    end;
+  __APCConcat(Dest, Parts);
 end;
 
 procedure __APCAppendLiteral(var Dest: array of Byte; const Suffix: ShortString);

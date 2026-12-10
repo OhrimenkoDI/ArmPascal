@@ -28,6 +28,23 @@ class VariableConcatTests(unittest.TestCase):
         source='program P; procedure F(var d:string; var s:string[8]); begin d:=s+s; end; begin end.'
         self.assertIn('__APCConcat(d,[__APCConcatSource(s),__APCConcatSource(s)])',translate(source)[0])
 
+    def test_fixed_indexed_string_elements_use_one_snapshot(self):
+        src = ("program P; var s,t:string[8]; begin "
+               "s:='AB'+t {read}[6]+s[0]+'_'; s:=s+t[2]+'END'; end.")
+        code = translate(src)[0]
+        self.assertIn('__APCConcatIndexed(s,',code)
+        self.assertIn('__APCConcatElement(t {read}[6])',code)
+        self.assertIn('__APCConcatElement(s[0])',code)
+        self.assertIn('__APCConcatSource(s),__APCConcatElement(t[2])',code)
+        for invalid in (
+            src.replace("'AB'+", "'A'+"),
+            src.replace('var s,t:string[8];', 'var s:string[8]; t:array[8] of Char;'),
+            "program P; procedure F(var s:string[8]; var t:string); begin s:='AB'+t[0]+'CD'; end; begin end.",
+        ):
+            with self.subTest(invalid=invalid), self.assertRaisesRegex(CompatibilityError,'MP016'):
+                translate(invalid)
+
+
     def test_long_append_accepts_one_fixed_char_buffer(self):
         source = ("program P;var S:string[300];T:array[7] of Char;begin "
                   "S:=S {left}+'='+T {right}+#13+#10;end.")
@@ -39,7 +56,7 @@ class VariableConcatTests(unittest.TestCase):
         self.assertIn('{right}', code)
 
     def test_unsafe_or_complex_inputs_are_rejected(self):
-        for expression in ['t+unknown','t+Length(t)','t+(t)','t+t[0]',"t+#0", "t+'can''t'",'+'.join(['t']*17)]:
+        for expression in ['t+unknown','t+Length(t)','t+(t)','t+t[9]','t[0]+t','t+t[i]',"t+#0", "t+'can''t'",'+'.join(['t']*17)]:
             with self.subTest(expression=expression),self.assertRaisesRegex(CompatibilityError,'MP016'):
                 translate('program P; var s,t:string[8]; begin s:='+expression+'; end.')
         for source in [

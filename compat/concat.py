@@ -1,4 +1,5 @@
 """Lower bounded, side-effect-free variable string concatenation."""
+from .chararrays import index_in_bounds
 from .literals import constant_string
 
 
@@ -61,7 +62,7 @@ def concat_parts(tokens, variables, destination, assignment, resolve_name=None):
         allowed = {token.start for token in suffix if token.kind == 'literal' or token.text == '#'}
         return edits, allowed, {tokens[0].start}
 
-    allowed, used = set(), set()
+    allowed, used, elements = set(), set(), set()
     values = []
     for part in parts:
         if not part:
@@ -73,15 +74,26 @@ def concat_parts(tokens, variables, destination, assignment, resolve_name=None):
                 raise ValueError('Concatenation inputs require fixed string capacity 1..255; unsized native inputs are unsafe')
             values.append(None)
             used.add(token.start)
+        elif (len(part)==4 and token.kind=='id' and token.text.lower() in variables
+              and part[1].text=='[' and part[3].text==']'):
+            variable = variables[token.text.lower()]
+            if (variable.character_array or variable.capacity is None
+                    or part[2].kind not in ('number','hex') or not index_in_bounds(part[2],variable)):
+                raise ValueError('Concatenated string elements require a fixed string and an in-bounds constant index')
+            values.append(None)
+            elements.add(token.start)
+            used.add(token.start)
         else:
             values.append(constant_string(part, allow_single_code=True, resolve_name=resolve_name))
             allowed.update(t.start for t in part if t.kind == 'literal' or t.text == '#')
 
+    if elements and (parts[0][0].start in elements or (values[0] is not None and len(values[0])==1)):
+        raise ValueError('Concatenated string elements require a String operand before the first element')
     literal_length = sum(len(value) for value in values if value is not None)
     if literal_length > 255 or (capacity is not None and literal_length > capacity):
         raise ValueError('Constant portion of concatenation exceeds destination or 255-byte limit')
 
-    if (len(parts) >= 3 and parts[0][0].text.lower() == name
+    if (not elements and len(parts) >= 3 and parts[0][0].text.lower() == name
             and values[:2] == [None, None] and None not in values[2:]):
         # Pass the fixed buffers directly and merge adjacent literal suffixes.
         # Keep intervening whitespace/comments and their original locations.
@@ -97,12 +109,16 @@ def concat_parts(tokens, variables, destination, assignment, resolve_name=None):
         edits.extend((t.start, t.end, '') for t in tokens[tokens.index(suffix)+1:])
         return edits, allowed, used
 
-    edits = [(destination.start, destination.start, '__APCConcat('),
+    helper = '__APCConcatIndexed' if elements else '__APCConcat'
+    edits = [(destination.start, destination.start, helper+'('),
              (assignment.start, assignment.end, ',[')]
     edits.extend((t.start, t.end, ',') for t in separators)
     for part, value in zip(parts, values):
         token = part[0]
-        if value is None:
+        if token.start in elements:
+            edits.extend([(token.start, token.start, '__APCConcatElement('),
+                          (part[-1].end, part[-1].end, ')')])
+        elif value is None:
             edits.extend([(token.start, token.start, '__APCConcatSource('),
                           (token.end, token.end, ')')])
         else:
