@@ -1,6 +1,6 @@
 """Preserve AnsiChar storage; explicitly encode literals and string byte stores.
 
-Arithmetic, compound fields and ambiguous names are rejected. Direct indexed
+Direct subtraction of an ASCII literal uses byte ordinals. Direct indexed
 pointer reads retain the element type checked by the ARM backend.
 """
 from .ascii import ordinal
@@ -156,6 +156,14 @@ def lower_characters(tokens,strings,path,module,project,handled_char_reads=()):
                 continue
             fail(i,'Char assignment requires one literal, variable or no-argument function result')
         if i>=2 and keys[i-2] in ('byte','sizeof') and before=='(' and after==')':continue
+        if after == '-' and before in (':=', '(') and i+2 < len(tokens) and tokens[i+2].kind == 'literal':
+            parsed = ordinal(tokens,i+2)
+            if parsed is not None and parsed[1] < len(tokens) and keys[parsed[1]] in ends | {'+','-'}:
+                value, stop = parsed
+                edits.append((tokens[i].start,tokens[i].end,f'System.Ord({tokens[i].text})'))
+                edits.append((tokens[i+2].start,tokens[stop-1].end,str(value)))
+                handled.add(tokens[i+2].start)
+                continue
         if after in relations and before in starts:
             parsed=ordinal(tokens,i+2) if i+2<len(tokens) else None
             if parsed is not None and parsed[1]<len(tokens) and keys[parsed[1]] in ends:

@@ -292,7 +292,9 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     string_edits.extend(ram_edits)
     if any(lib.id=='clock-registers-h7' for lib in library_plan):
         from .h7_dma_clock import lower_dma_clocks
+        from .h7_gpio_inputs import lower_gpio_inputs
         string_edits.extend(lower_dma_clocks(sig, path))
+        string_edits.extend(lower_gpio_inputs(sig, path))
     from .h7_sbit_registers import selected_registers
     peripheral_registers = selected_registers(libraries)
     from .systick import lower_systick

@@ -11,7 +11,7 @@ def char_headers(module):
         if (keys[i]!='function' or tokens[i+1].kind!='id' or keys[i+2]!='('
                 or tokens[i+3].kind!='id' or keys[i+4:i+6]!=[':','char']):
             continue
-        if keys[i+6:i+10]==[')',':','byte',';']:
+        if keys[i+6:i+10] in ([')',':','byte',';'], [')',':','longint',';']):
             closing,arity=i+9,1
         elif (keys[i+6:i+8]==[';','var'] and i+14<len(keys) and tokens[i+8].kind=='id'
               and keys[i+9:i+15]==[':','byte',')',':','boolean',';']):

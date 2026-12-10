@@ -32,18 +32,21 @@ REGISTERS = (
     ('GPIOE_OSPEEDR', 0x58021008), ('GPIOE_PUPDR', 0x5802100C), ('GPIOE_AFRH', 0x58021024),
 )
 PORT_J_ODR, PORT_H_IDR = 0x58022414, 0x58021C10
+PORT_A_IDR, PORT_E_IDR = 0x58020010, 0x58021010
 
 
 def source():
     statements = [f"  {name} := ${i+1:X};\n  Results[{2*i}] := {name};\n  Results[{2*i+1}] := {name};"
                   for i, (name, _) in enumerate(REGISTERS)]
     return (f"program {NAME};\n"
-            f"var Results: array[0..{2*len(REGISTERS)}] of DWord;\n"
+            f"var Results: array[0..{2*len(REGISTERS)+2}] of DWord;\n"
             "    OutputBit: sbit at GPIOJ_ODR.2;\n"
             "    InputBit: sbit at GPIOH_IDR.3;\n"
             "procedure RunProbe;\nbegin\n" + "\n".join(statements) + "\n"
             "  OutputBit := 1;\n"
             f"  Results[{2*len(REGISTERS)}] := InputBit;\n"
+            f"  Results[{2*len(REGISTERS)+1}] := GPIOA_IDR - GPIOA_IDR;\n"
+            f"  Results[{2*len(REGISTERS)+2}] := GPIOE_IDR;\n"
             "end;\nbegin RunProbe; while true do; end.\n")
 
 
@@ -68,7 +71,10 @@ def verify(out, target):
     calls[PORT_J_ODR] = iter((0x80,))
     calls[PORT_H_IDR] = iter((8,))
     expected.extend((('read',PORT_J_ODR,4,0x80),('write',PORT_J_ODR,4,0x84),('read',PORT_H_IDR,4,8)))
-    expected_results.append(1)
+    calls[PORT_A_IDR] = iter((0x1234,0x1200))
+    calls[PORT_E_IDR] = iter((0xABCD,))
+    expected.extend((('read',PORT_A_IDR,4,0x1234),('read',PORT_A_IDR,4,0x1200),('read',PORT_E_IDR,4,0xABCD)))
+    expected_results.extend((1,0x34,0xABCD))
 
     def bus(uc, access, addr, width, value, _user):
         was_read = access == UC_MEM_READ
