@@ -159,6 +159,17 @@ def declared_byte_array_bounds(owner, type_index):
     return (lower,upper) if lower<=upper else None
 
 
+def sizeof_upper_floor(constants, start, end):
+    """Prove a minimum array upper bound without guessing backend record layout."""
+    keys = constants.keys
+    if (keys[start:start+2]!=['sizeof','('] or end-start<6
+            or constants.tokens[start+2].kind!='id' or keys[start+3:start+5]!=[')','+']):
+        raise ValueError('array bound needs SizeOf(name) plus a constant offset')
+    # SizeOf contributes a nonnegative amount. The backend evaluates the full
+    # Pascal bound, including the layout and alignment of the operand.
+    return constants.expression(start+5,end)
+
+
 def lower_array_byte_literals(module, project, fixed_byte_owner=None):
     """Lower literal byte stores and comparisons in explicitly ranged arrays."""
     from .char_value_parameters import arithmetic_index
@@ -350,7 +361,16 @@ def lower_array_byte_literals(module, project, fixed_byte_owner=None):
         constants = CapacityConstants(source.tokens,imported=imported)
         separator,=separators
         try:
-            lo,hi = constants.expression(first,separator),constants.expression(separator+1,close)
+            lo = constants.expression(first,separator)
+            try:
+                hi = constants.expression(separator+1,close)
+            except ValueError:
+                if (not store or source is not module or word_sum or module.name=='sizeof'
+                        or 'sizeof' in declared
+                        or any(available<=declaration and 'sizeof' in names
+                               for _,names,available in imports.values())):
+                    continue
+                hi = sizeof_upper_floor(constants,separator+1,close)
             if word_sum:
                 index = scopes.resolve(i+2)
                 offset = local_constants.expression(i+4,i+5)

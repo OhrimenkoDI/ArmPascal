@@ -125,6 +125,26 @@ class ByteConstantTests(unittest.TestCase):
                 translate(changed)
 
 
+    def test_literal_store_in_a_byte_array_bounded_by_sizeof_and_constants(self):
+        src = ("program P; uses Store; const Header=12; Trailer=4; "
+               "var Frame: array[0..SizeOf(THeader)+Header+Trailer-1] of Byte; "
+               "begin Frame[0]:='M'; Frame[3]:=#255; end.")
+        owner = ('unit Store; type THeader=record Tag:DWord; Flag:Byte; end; '
+                 'implementation end.')
+        code = convert(src,owner)[0]
+        self.assertIn('SizeOf(THeader)+Header+Trailer-1',code)
+        self.assertIn('Frame[0]:=System.Byte(77)',code)
+        self.assertIn('Frame[3]:=System.Byte(255)',code)
+        for changed, provider in (
+            (src.replace('Frame[3]', 'Frame[16]'),owner),
+            (src.replace('Header+Trailer-1','Header-Trailer-9'),owner),
+            (src.replace('SizeOf(THeader)','SizeOf(THeader,Header)'),owner),
+            (src,owner.replace('implementation','function SizeOf(N:Word):Word; implementation')),
+            (src.replace('begin Frame', 'var SizeOf:Word; begin Frame'), owner),
+        ):
+            with self.subTest(changed=changed,provider=provider),self.assertRaisesRegex(CompatibilityError,'MP001'):
+                convert(changed,provider)
+
     def test_comparison_in_an_inline_byte_array_of_an_imported_record(self):
         owner = ('unit Store; type THeader=record Bytes:array[2..5] of Byte; end; '
                  'implementation end.')
