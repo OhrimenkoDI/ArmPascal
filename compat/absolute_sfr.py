@@ -92,16 +92,22 @@ def lower_absolute_sfr(tokens, path, target, handled=(), *, project=None):
             continue
         if keys[index+2:index+7:2] != [';', ';', ';'] or set(keys[index+3:index+6:2]) != {'volatile', 'sfr'}:
             continue
+        selected = (target or '').upper()
+        last = index + 6
+        if keys[last+1:last+3] == ['far', ';']:
+            if selected not in H7_DMA_TARGETS:
+                fail(last+1, 'far SFR placement requires a supported STM32H7 target')
+            # ARM uses the complete 32-bit address for both near and far SFRs.
+            last += 2
         if keys[index-4:index] == [']','of','dword',';']:
             first, declaration = array_declaration(tokens, keys, index, Module(tokens,path), target, project, fail)
-            edits.append((tokens[first].start,tokens[index+6].end,declaration))
-            covered.update(token.start for token in tokens[index:index+7])
+            edits.append((tokens[first].start,tokens[last].end,declaration))
+            covered.update(token.start for token in tokens[index:last+1])
             continue
         name, tp, address = tokens[index-4], tokens[index-2], tokens[index+1]
         if (name.kind != 'id' or keys[index-3] != ':' or keys[index-1] != ';'
                 or keys[index-5:index-4] not in (['var'], [';'])):
             raise CompatibilityError(path, name, 'MP005', 'Expected a single VAR register with a scalar type')
-        selected = (target or '').upper()
         if selected not in TARGETS | H7_DMA_TARGETS:
             fail(index+1, 'Declared scalar SFR placement requires an STM32F401 or supported STM32H7 DMA target')
         if tp.text.lower() not in WIDTHS:
@@ -128,7 +134,6 @@ def lower_absolute_sfr(tokens, path, target, handled=(), *, project=None):
             if otg_fs and width != 4:
                 fail(index+1, 'OTG FS registers require DWord accesses')
         # FPC 3.2.2 uses [vol_read, vol_write] when lowering a numeric absolute address.
-        end = tokens[index+6]
-        edits.append((tp.start, end.end, f'System.{pascal_type} absolute ${value:08X};'))
-        covered.update(token.start for token in tokens[index:index+7])
+        edits.append((tp.start, tokens[last].end, f'System.{pascal_type} absolute ${value:08X};'))
+        covered.update(token.start for token in tokens[index:last+1])
     return edits, covered

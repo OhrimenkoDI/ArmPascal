@@ -33,6 +33,11 @@ begin
   UART4_Init_Advanced(420000,_UART_8_BIT_DATA,_UART_NOPARITY,_UART_ONE_STOPBIT,@_GPIO_MODULE_UART4_PA01);
   UART6_Init_Advanced(921600,_UART_8_BIT_DATA,_UART_NOPARITY,_UART_ONE_STOPBIT,@Uart6Pins);
   UART7_Init_Advanced(420000,_UART_8_BIT_DATA,_UART_NOPARITY,_UART_ONE_STOPBIT,@_GPIO_MODULE_UART7_PE87);
+  USART1_CR1.UE := 0;
+  USART1_CR2 := $80;
+  USART1_CR2.CLKEN := 1;
+  if (USART1_CR2.CLKEN = 1) then USART1_CR2.CLKEN := 0;
+  USART1_CR1.UE := 1;
   Results[0] := 6;
   Results[1] := {MARKER};
   while true do;
@@ -99,7 +104,10 @@ def verify(out):
     report = {}
     for number,base,port,tx,rx,alternate,baud,clock in ROUTES:
         divider = (clock+baud//2)//baud
-        assert writes[base]==[(0,0),(4,0),(8,0),(44,0),(12,divider),(0,13)],writes
+        expected = [(0,0),(4,0),(8,0),(44,0),(12,divider),(0,13)]
+        if number == 1:
+            expected.extend([(0,12),(4,0x80),(4,0x880),(4,0x80),(0,13)])
+        assert writes[base] == expected, writes
         port_address = GPIO+0x400*port
         for pin in (tx,rx):
             assert read(port_address) >> (pin*2) & 3==2

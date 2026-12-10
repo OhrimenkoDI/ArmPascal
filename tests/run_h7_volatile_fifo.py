@@ -23,7 +23,7 @@ const USBBase = 0x40080000;
 var Sink : DWord; volatile;
     DebugControl : DWord; absolute 0xE000EDFC; volatile; sfr;
     TraceControl : DWord; absolute 0xE0001000; volatile; sfr;
-    CycleCount : DWord; absolute 0xE0001004; volatile; sfr;
+    CycleCount : DWord; absolute 0xE0001004; volatile; sfr; far;
     TraceLock : DWord; absolute 0xE0001FB0; volatile; sfr;
     Number : Word;
 

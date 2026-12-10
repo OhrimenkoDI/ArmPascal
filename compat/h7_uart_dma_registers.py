@@ -94,6 +94,12 @@ def lower_accesses(tokens, path, *, explicit_edits=(), uart=True, i2c=False):
     data_registers = UART_DATA_REGISTERS if uart else set()
     aliases = {name:(UNIT if register in REGISTERS else 'MikroClockRegistersH7',register,bit,policy)
                for name,(register,bit,policy) in ALIASES.items()} if uart else {}
+    dotted_uart_bits = {
+        (f'{peripheral}_{register}', field): aliases[f'{field}_{peripheral}_{register}_bit']
+        for peripheral in UARTS
+        for register, (_, fields) in UART_BITS.items()
+        for field in fields
+    } if uart else {}
     if i2c:
         from . import h7_i2c_registers as i2c_profile
         if uart:
@@ -107,14 +113,19 @@ def lower_accesses(tokens, path, *, explicit_edits=(), uart=True, i2c=False):
                 and keys[i+4] in (';','end','else')):
             edits.extend(((tokens[i+2].start,tokens[i+2].start,'System.PtrUInt('),
                           (tokens[i+3].end,tokens[i+3].end,')')))
-        if key not in aliases or any(start <= tokens[i].start < stop for start, stop in explicit_ranges):
+        previous = keys[i-1] if i else ''
+        reference = aliases.get(key)
+        field_end = i
+        if reference is None and previous != '.' and i+2 < len(keys) and keys[i+1] == '.':
+            reference = dotted_uart_bits.get((key, keys[i+2]))
+            field_end = i+2
+        if reference is None or any(start <= tokens[i].start < stop for start, stop in explicit_ranges):
             continue
-        owner, register, bit, policy = aliases[key]
+        owner, register, bit, policy = reference
         word = f'{owner}.{register.upper()}'
         mask = f'${1<<bit:X}'
         token = tokens[i]
-        previous = keys[i-1] if i else ''
-        following = keys[i+1:i+4]
+        following = keys[field_end+1:field_end+4]
         if following[:1]==[':=']:
             if (previous not in (';','begin','then','else','do','repeat',':') or len(following)!=3
                     or following[1] not in ('0','1') or following[2] not in (';','end','else')):
@@ -123,12 +134,12 @@ def lower_accesses(tokens, path, *, explicit_edits=(), uart=True, i2c=False):
                 raise CompatibilityError(path,token,'MP024','H7 peripheral bit write violates its register access policy')
             value = (mask if policy=='action' else f'{word} or {mask}' if following[1]=='1'
                      else f'{word} and not System.LongWord({mask})')
-            edits.append((token.start,tokens[i+2].end,f'{word} := {value}'))
+            edits.append((token.start,tokens[field_end+2].end,f'{word} := {value}'))
         elif (previous in ('(', 'if','while','until','and','or') and len(following)==3
               and following[0] in ('=','<>') and following[1] in ('0','1')
               and following[2] in (')','then','do','and','or',';','end') and policy!='action'):
             value = f'MikroCompat.__APCVolatileLoad32(@{word})'
-            edits.append((token.start,token.end,f'(({value} shr {bit}) and 1)'))
+            edits.append((token.start,tokens[field_end].end,f'(({value} shr {bit}) and 1)'))
         else:
             raise CompatibilityError(path,token,'MP024','H7 peripheral bit read requires a supported comparison and readable field')
     return edits
