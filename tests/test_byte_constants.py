@@ -125,6 +125,21 @@ class ByteConstantTests(unittest.TestCase):
                 translate(changed)
 
 
+    def test_literal_stores_in_inline_local_byte_arrays_follow_routine_scope(self):
+        source = ("program P; var Packet:array[2..6] of Word; "
+                  "procedure Prepare; var Packet:array[2..6] of Byte; "
+                  "begin Packet[2]:='I'; Packet[6]:=#255; end; "
+                  "procedure Other; var Packet:array[1..3] of Byte; "
+                  "begin Packet[1]:='D'; end; begin Prepare; Other; end.")
+        code = translate(source)[0]
+        self.assertIn('Packet[2]:=System.Byte(73)',code)
+        self.assertIn('Packet[6]:=System.Byte(255)',code)
+        self.assertIn('Packet[1]:=System.Byte(68)',code)
+        for old,new in (('Packet[2]', 'Packet[1]'), ('[2..6] of Byte', '[2..6] of Word'),
+                        ('begin Prepare; Other;', "begin Packet[2]:='I'; Other;")):
+            with self.subTest(new=new),self.assertRaisesRegex(CompatibilityError,'MP001'):
+                translate(source.replace(old,new))
+
     def test_literal_store_in_a_byte_array_bounded_by_sizeof_and_constants(self):
         src = ("program P; uses Store; const Header=12; Trailer=4; "
                "var Frame: array[0..SizeOf(THeader)+Header+Trailer-1] of Byte; "

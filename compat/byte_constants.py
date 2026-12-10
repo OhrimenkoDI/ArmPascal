@@ -293,11 +293,14 @@ def lower_array_byte_literals(module, project, fixed_byte_owner=None):
             edits.extend(replacement(tokens,rhs,value,stop))
             handled.add(tokens[rhs].start)
             continue
-        if literal_sum or index_expression is not None or (not word_sum and tokens[i+2].kind not in ('number','hex')):
+        if literal_sum or index_expression is not None:
             continue
         name = keys[i]
         source = module
-        bindings = scopes.names.get(name,())
+        scope = scopes.owners[i]
+        candidates_in_scope = scopes.names.get(name,())
+        local = [entry for entry in candidates_in_scope if scope and entry.scope==scope]
+        bindings = local or [entry for entry in candidates_in_scope if entry.scope==0]
         if not bindings and name not in declared:
             owners = [owner for owner,names,available in imports.values() if available<=i and name in names]
             if len(owners)!=1:
@@ -323,7 +326,8 @@ def lower_array_byte_literals(module, project, fixed_byte_owner=None):
         declaration = binding.declaration
         visible = declaration<i if source is module else source.public(declaration)
         shape = source.keys
-        if binding.storage!='module' or not visible or shape[declaration+1:declaration+4]!=[':','array','[']:
+        storage = ('local','module') if source is module else ('module',)
+        if binding.storage not in storage or not visible or shape[declaration+1:declaration+4]!=[':','array','[']:
             continue
         first = declaration+4
         close = next((j for j in range(first,len(shape)) if shape[j] in (']',';')),len(shape))
