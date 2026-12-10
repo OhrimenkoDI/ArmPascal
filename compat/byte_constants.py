@@ -1,7 +1,7 @@
 """Ordinal literals in checked Byte arrays and record fields.
 
 Each initializer must contain exactly the declared number of simple values.
-No implicit encoding, type-alias resolution, local-scope inference or padding.
+No implicit encoding or padding. Routine-local initializers use checked declaration scopes.
 """
 from .ascii import ordinal,replacement
 from .capacities import CapacityConstants
@@ -322,6 +322,7 @@ def lower_array_byte_literals(module, project, fixed_byte_owner=None):
 
 def lower_byte_constants(tokens,path,project=None,*,char_constants=None,fixed_byte_owner=None):
     from .frontend import CompatibilityError
+    from .ram_scopes import ScalarScopes
     from .strings import declaration_names
     # Only values already checked in the module's declaration scope may cross
     # this boundary. Do not infer named Char values from unrelated units.
@@ -338,19 +339,38 @@ def lower_byte_constants(tokens,path,project=None,*,char_constants=None,fixed_by
         if any(owner.keys[n]=='byte' and owner.public(n) for n in owner.declarations):primitive_known=False
     edits=[];handled=set();section=None;module_scope=True;record_depth=0
     def fail(i,message):raise CompatibilityError(path,tokens[i],'MP001',message)
+
+    def unsupported_scope(*_):
+        raise ValueError
+
+    scopes = None
+    checked_scopes = False
     for i,key in enumerate(keys):
         if key=='record':record_depth+=1
         elif record_depth and key=='end':record_depth-=1
         if key=='implementation':module_scope=True;section=None
-        elif key in ('function','procedure','operator','begin'):module_scope=False
+        elif key in ('function','procedure','operator','begin'):module_scope=False;section=None
         if key in ('const','var','type'):section=key
-        if not module_scope or record_depth or section!='const':continue
+        if record_depth or section!='const':continue
         if (key!='array' or i<2 or keys[i-1]!=':' or tokens[i-2].kind!='id'
                 or i<3 or keys[i-3] not in ('const',';') or keys[i+1:i+2]!=['[']):continue
         close=next((j for j in range(i+2,len(keys)) if keys[j] in (']',';')),len(keys))
         if keys[close:close+5]!=[']','of','byte','=','(']:continue
         end=next((j for j in range(close+5,len(keys)) if keys[j]==';'),len(keys))
-        if not any(t.kind=='literal' or t.text=='#' or t.kind=='id' and t.text.lower() in char_constants for t in tokens[close+5:end]):continue
+        named_chars = char_constants if module_scope else {}
+        if not any(t.kind=='literal' or t.text=='#' or t.kind=='id' and t.text.lower() in named_chars for t in tokens[close+5:end]):continue
+        if not module_scope:
+            if not checked_scopes:
+                checked_scopes = True
+                try:
+                    scopes = ScalarScopes(module,{},unsupported_scope)
+                except ValueError:
+                    pass
+            if scopes is None:
+                continue
+            body = scopes.bodies.get(scopes.owners[i])
+            if body is None or i>=body[0]:
+                continue
         if not primitive_known:fail(i,'Byte initializer type is shadowed or its imported scope is unknown')
         if end==len(keys) or keys[end-1]!=')':fail(i,'Byte array constant requires one flat initializer')
         try:
@@ -367,8 +387,8 @@ def lower_byte_constants(tokens,path,project=None,*,char_constants=None,fixed_by
             if parsed is not None:
                 value,stop=parsed
                 local_edits.extend(replacement(tokens,pos,value,stop));local_handled.add(token.start)
-            elif token.kind=='id' and keys[pos] in char_constants:
-                declaration,value=char_constants[keys[pos]]
+            elif token.kind=='id' and keys[pos] in named_chars:
+                declaration,value=named_chars[keys[pos]]
                 if declaration>=tokens[i-2].start:fail(pos,'Char constant must precede its Byte-array use')
                 if not 0<=value<=255:fail(pos,'Named Char initializer must be 0..255')
                 stop=pos+1

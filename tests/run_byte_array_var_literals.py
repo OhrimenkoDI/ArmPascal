@@ -1,4 +1,4 @@
-"""Check literal stores through an imported, ranged VAR Byte array."""
+"""Check literal Byte stores and routine-local lookup tables."""
 
 import json
 
@@ -13,7 +13,7 @@ from run_record_strings import native_values
 WORK = apc.ROOT / 'build/byte-array-var-literals'
 NAME = 'ByteArrayVarProbe'
 MARKER = 0x600D00A6
-EXPECTED = [0xA5, 0x20, 0xA5, 0, 0xA5, 0xE0, 0xA5, 0x37, 0x20, 0x30, 0xEF]
+EXPECTED = [0xA5, 0x20, 0xA5, 0, 0xA5, 0xE0, 0xA5, 0x37, 0x20, 0x30, 0xEF, 0x54, 0x20, 0, 0xE0]
 ARRAY_TYPE = '''unit ByteArrayLayout;
 type TProbeBlock = array[0..7] of Byte;
 implementation
@@ -22,7 +22,7 @@ end.
 SOURCE = '''program ByteArrayVarProbe;
 uses ByteArrayLayout;
 var SectorData: TProbeBlock;
-    Results: array[0..11] of DWord;
+    Results: array[0..15] of DWord;
     DigitText: string[8];
     ProbeIndex: Word;
 procedure PutBytes(var Destination: TProbeBlock; Offset: Word; AbsoluteIndex, BaseIndex: DWord);
@@ -41,6 +41,11 @@ begin
   DigitText[0] := '0' + Byte(Operand div 2);
   Result := Byte(DigitText[0]);
 end;
+function Lookup(Position: Word): Byte;
+const Codes: array[2..5] of Byte = ('T',' ',#0,#224);
+begin
+  Result := Codes[Position];
+end;
 begin
   for ProbeIndex := 0 to 7 do SectorData[ProbeIndex] := $A5;
   PutBytes(SectorData,1,$80010005,$80000000);
@@ -48,7 +53,8 @@ begin
   Results[8] := DigitCode(480);
   Results[9] := DigitCode(0);
   Results[10] := DigitCode(382);
-  Results[11] := $600D00A6;
+  for ProbeIndex := 2 to 5 do Results[9+ProbeIndex] := Lookup(ProbeIndex);
+  Results[15] := $600D00A6;
   while true do;
 end.
 '''

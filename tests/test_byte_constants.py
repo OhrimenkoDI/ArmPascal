@@ -32,7 +32,7 @@ class ByteConstantTests(unittest.TestCase):
             with self.subTest(declaration=declaration),self.assertRaises(CompatibilityError):
                 translate('program P;const '+declaration+'begin end.','probe')
         for source in [
-            "program P;procedure Run;const B:array[0..0]of byte=('A');begin end;begin end.",
+            "program P;procedure Run;var B:array[0..0]of byte=('A');begin end;begin end.",
             "program P;var B:array[0..0]of byte=('A');begin end.",
             "program P;type Byte=word;const B:array[0..0]of byte=('A');begin end.",
             "program P;uses Unknown;const B:array[0..0]of byte=('A');begin end.",
@@ -40,6 +40,22 @@ class ByteConstantTests(unittest.TestCase):
             with self.subTest(source=source),self.assertRaises(CompatibilityError):translate(source,'probe')
         with self.assertRaises(CompatibilityError):
             convert("program P;uses Store;const B:array[0..0]of byte=('A');begin end.",'unit Store;type Byte=word;implementation end.')
+
+
+    def test_routine_local_byte_constant_has_its_own_scope(self):
+        src = ("program P; function Lookup(I: Byte): Byte; "
+               "const Codes: array[2..3] of Byte = ('T', {keep} #224); "
+               "begin Result := Codes[I]; end; begin end.")
+        code = translate(src)[0]
+        self.assertIn("(System.Byte(84), {keep} System.Byte(224))", code)
+        for changed in (
+            src.replace('function Lookup', 'type Byte = Word; function Lookup'),
+            src.replace('const Codes', 'var Codes'),
+            src.replace("'T', {keep} #224", "'T', {keep} #256"),
+            src.replace('[2..3]', '[2..4]'),
+        ):
+            with self.subTest(changed=changed), self.assertRaisesRegex(CompatibilityError,'MP001'):
+                translate(changed)
 
 
     def test_literal_assignment_to_an_inline_byte_array_field(self):
