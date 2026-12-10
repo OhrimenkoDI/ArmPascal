@@ -22,6 +22,17 @@ class DirectCharBufferTests(unittest.TestCase):
             with self.subTest(declaration=declaration),self.assertRaisesRegex(CompatibilityError,'MP016'):
                 translate('program P; '+declaration+' begin end.')
 
+    def test_comparison_and_element_copy_share_the_byte_representation(self):
+        prefix = 'program P;var A,B:array[1..7] of Char;I:Byte;begin '
+        source = prefix + "if (A[I]<>#0) and ('B'<=A[I]) then B[I]:=A[I];end."
+        code, _ = translate(source)
+        self.assertIn('A[I]<>System.Byte(0)', code)
+        self.assertIn('System.Byte(66)<=A[I]', code)
+        self.assertIn('B[I]:=A[I]', code)
+        for statement in ("if A[I]='AB' then B[I]:=0", "B[I]:=A[I]+1", "if A[10]=#0 then B[I]:=0"):
+            with self.subTest(statement=statement), self.assertRaisesRegex(CompatibilityError, 'MP016'):
+                translate(prefix+statement+';end.')
+
     def test_imported_buffers_and_name_conflicts(self):
         routines,strings=project_symbols(['unit U; var a:array[7]of char; implementation end.'])
         self.assertIn('a',strings)

@@ -39,6 +39,19 @@ class SysTickTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'LIB001'):
             resolve_libraries(['systick-h7'],'STM32F767ZI')
 
+    def test_h7_xor_requires_a_proven_unsigned_call_and_destination(self):
+        source = ('program P;var X:DWord;function Sample:DWord;begin Result:=13;end;'
+                  'begin X:=STK_CVR xor (Sample()*0x9E3779B9);end.')
+        code, _ = translate(source, target='STM32H743VI', libraries=['systick-h7'])
+        self.assertIn('APCSysTickXorVal  (Sample()*$9E3779B9)', code)
+        for changed in (
+            source.replace('Sample:DWord', 'Sample:Int64'),
+            source.replace('X:DWord', 'X:UInt64'),
+            source.replace('0x9E3779B9', '0x100000000'),
+        ):
+            with self.assertRaisesRegex(CompatibilityError, 'MP024'):
+                translate(changed, target='STM32H743VI', libraries=['systick-h7'])
+
     def test_selection_and_shadowing(self):
         for target in (None,'STM32G030F6','STM32F767ZI','STM32H743VI'):
             with self.assertRaisesRegex(ValueError,'LIB001'):resolve_libraries(['systick-f401'],target)

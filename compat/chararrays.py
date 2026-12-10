@@ -352,10 +352,12 @@ def direct_char_buffer_stores(tokens, variables, module, project=None):
                 continue
         else:
             source = variables.get(keys[start])
-            if (source is None or source.character_array or start+4>=len(keys)
+            if (source is None or start+4>=len(keys)
                     or keys[start+1]!='[' or keys[start+3]!=']' or keys[start+4] not in end_statement
                     or not index_in_bounds(tokens[start+2],source)):
                 continue
+            if source.character_array:
+                allowed.add(start)
         if wrapped:
             edits.append((tokens[i+2].start,tokens[i+2].start,'System.Word('))
             edits.append((tokens[end-1].end,tokens[end-1].end,')'))

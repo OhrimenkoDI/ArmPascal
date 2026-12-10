@@ -167,7 +167,7 @@ def resolve_libraries(ids=(),target=None):
                 'USART2 DMA1 Stream 5 circular RX; checked memory placement and hardware state before M0AR/NDTR and EN'))
             continue
         if name in ('systick-f401','systick-f767','systick-h7'):
-            from .systick import H7_REGISTERS, OWNED
+            from .systick import H7_OWNED, OWNED
             devices = {
                 'systick-f401': ('STM32F401CC','STM32F401RC','STM32F401RE'),
                 'systick-f767': ('STM32F767ZI',),
@@ -177,7 +177,7 @@ def resolve_libraries(ids=(),target=None):
                 raise ValueError('LIB001: '+name+' requires an explicit '+ '/'.join(devices)+' target')
             names = OWNED | {'apcsystickreadelapsed'} if name=='systick-f767' else OWNED
             if name == 'systick-h7':
-                names = names | H7_REGISTERS.keys()
+                names = names | H7_OWNED
             result.append(RuntimeLibrary(name,'MikroSysTickF401',ROOT/'libraries/stm32/MikroSysTickF401.pas',frozenset(names),
                 'SysTick word MMIO; checked literal writes, direct reads and bounded F767 elapsed counter; CTRL read clears COUNTFLAG, VAL write clears current/COUNTFLAG; field RMW is not atomic'))
             continue

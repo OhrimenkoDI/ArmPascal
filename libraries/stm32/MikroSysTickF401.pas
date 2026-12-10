@@ -12,6 +12,9 @@ interface
 function APCSysTickReadCtrl: LongWord;
 function APCSysTickReadLoad: LongWord;
 function APCSysTickReadVal: LongWord;
+{$if defined(FPC_MCU_STM32H743VI) or defined(FPC_MCU_STM32H723ZG)}
+function APCSysTickXorVal(Mask: LongWord): LongWord;
+{$endif}
 {$ifdef FPC_MCU_STM32F767ZI}
 function APCSysTickReadElapsed(HighByte: Byte): LongWord;
 {$endif}
@@ -40,6 +43,10 @@ function APCSysTickReadLoad: LongWord;
 begin Result := LoadRegister($E000E014); end;
 function APCSysTickReadVal: LongWord;
 begin Result := LoadRegister($E000E018); end;
+{$if defined(FPC_MCU_STM32H743VI) or defined(FPC_MCU_STM32H723ZG)}
+function APCSysTickXorVal(Mask: LongWord): LongWord;
+begin Result := LoadRegister($E000E018) xor Mask; end;
+{$endif}
 {$ifdef FPC_MCU_STM32F767ZI}
 function APCSysTickReadElapsed(HighByte: Byte): LongWord;
 var Current: LongWord;

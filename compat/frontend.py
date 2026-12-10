@@ -291,7 +291,7 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     fixed_ram, ram_edits, absolute_ram_starts, dtcm_record = bind_absolute_ram(sig, path, target, dtcm_layout=dtcm_layout)
     string_edits.extend(ram_edits)
     from .systick import lower_systick
-    core_edits,core_starts=lower_systick(sig,path,libraries)
+    core_edits,core_starts=lower_systick(sig,path,libraries,project_string_storage)
     string_edits.extend(core_edits)
     member_starts.update(core_starts)
     from .f767_timer_registers import LIBRARY as F767_TIMER_LIBRARY, lower_timer_bits
