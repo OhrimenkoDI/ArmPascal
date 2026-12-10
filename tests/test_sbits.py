@@ -21,6 +21,16 @@ class SBitLoweringTests(unittest.TestCase):
                          "begin OutputValue:=ID4_GPIOD_IDR_bit;end.",target=target)[0]
         self.assertNotIn('APCReadGPIOBit',code)
 
+    def test_direct_gpio_read_can_return_a_byte(self):
+        source = ("program P; var InputBit:sbit at GPIOB_IDR.B5; "
+                  "function ReadPin():Byte; begin Result:=InputBit; end; begin end.")
+        code = translate(source,target='STM32H743VI')[0]
+        self.assertIn('Result:=APCReadGPIOBit($58020410, 5)',code)
+        for old,new in ((':Byte;',':Word;'), ('InputBit; end','InputBit+1; end'),
+                        ('program P;', 'program P; type Byte=Word;')):
+            with self.subTest(new=new),self.assertRaisesRegex(CompatibilityError,'MP022'):
+                translate(source.replace(old,new),target='STM32H743VI')
+
     def test_reads_writes_and_not(self):
         code,m=convert('Led:=not (Key);X:=Key+Led;X:=not byte(Key);if Key=1 then Led:=0 else Led:=1;',
             'var Led:sbit at GPIOA_ODR.2;Key:sbit at GPIOA_IDR.B1;X:dword;')

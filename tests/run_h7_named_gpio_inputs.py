@@ -1,10 +1,10 @@
-'''Check volatile named GPIO input reads and Boolean results on H7.'''
+'''Check volatile GPIO inputs and Boolean or Byte function results on H7.'''
 
 import json
 import struct
 
 from unicorn import UC_HOOK_MEM_READ, UC_HOOK_MEM_WRITE, UC_MEM_READ
-from unicorn.arm_const import UC_ARM_REG_LR, UC_ARM_REG_PC
+from unicorn.arm_const import UC_ARM_REG_LR, UC_ARM_REG_PC, UC_ARM_REG_R0
 
 import apc
 from compat.targets import get_target
@@ -16,6 +16,12 @@ NAME = 'NamedH7Inputs'
 WORK = apc.ROOT / 'build/h7-named-gpio-inputs'
 SOURCE = '''program NamedH7Inputs;
 var OutputFlag: sbit at GPIOE_ODR.B3;
+    InputPin: sbit at GPIOB_IDR.B5;
+    RawPinState: Byte;
+function ReadPin(): Byte;
+begin
+  Result := InputPin;
+end;
 function ReadDetect: Boolean;
 begin
   Result := ID4_GPIOD_IDR_bit = 1;
@@ -27,6 +33,7 @@ begin
 end;
 begin
   Probe;
+  RawPinState := ReadPin();
   while true do;
 end.
 '''
@@ -41,7 +48,7 @@ def verify(out, target, pb0, pd4):
     main = symbols['PASCALMAIN']
     probe, = (value for name,value in symbols.items() if name.endswith('_$$_PROBE'))
     cpu, _ = adxl.prepare_image(image, target, flash_base=target.flash_base, stop_before=main)
-    initial = {INPUT_B: 0xAAAA | pb0, INPUT_D: 0xAA00 | (pd4<<4), OUTPUT_E: 0x55AA}
+    initial = {INPUT_B: 0xAA8A | pb0 | (pb0<<5), INPUT_D: 0xAA00 | (pd4<<4), OUTPUT_E: 0x55AA}
     for address,value in initial.items():
         cpu.mem_write(address, struct.pack('<I',value))
     events = []
@@ -65,7 +72,16 @@ def verify(out, target, pb0, pd4):
     if pd4:
         expected += [('read',OUTPUT_E,first),('write',OUTPUT_E,first | 8)]
     assert events==expected, events
-    return events
+
+    read_pin, = (value for name,value in symbols.items() if '_$$_READPIN$' in name)
+    events.clear()
+    cpu.reg_write(UC_ARM_REG_R0,0xDEADBEEF)
+    cpu.reg_write(UC_ARM_REG_LR,main | 1)
+    cpu.emu_start(read_pin | 1,0,count=1000)
+    assert cpu.reg_read(UC_ARM_REG_PC)==main
+    assert cpu.reg_read(UC_ARM_REG_R0)==pb0
+    assert events==[('read',INPUT_B,initial[INPUT_B])],events
+    return expected+events
 
 
 def main():
