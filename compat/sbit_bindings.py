@@ -2,7 +2,7 @@
 from dataclasses import dataclass, replace
 import re
 from .callback_project import Module
-from .gpio import gpio_profile
+from .gpio import H7_PORTS, gpio_profile
 from .serial_bits import REGISTERS as SERIAL_REGISTERS, SUPPORT as SERIAL_SUPPORT, resolve as resolve_serial
 from .records import parameter_regions
 from .scoped_aliases import declared_names
@@ -94,6 +94,49 @@ def public_names(module):
             end = next((j for j in range(i+2, module.boundary) if module.keys[j] == ')'), module.boundary)
             exported.update(module.keys[i+2:end])
     return exported | {module.name}
+
+
+def bind_h7_gpio_inputs(module, target, project, explicit, approved_with):
+    """Bind the device input aliases using the target's read-only GPIO map."""
+    if target not in H7_PORTS:
+        return {}
+    pattern = re.compile(r'id(0|[1-9]|1[0-5])_gpio([a-k])_idr_bit')
+    candidates = {}
+    for i, key in enumerate(module.keys):
+        if key in explicit or (match := pattern.fullmatch(key)) is None:
+            continue
+        bit, port = match.groups()
+        if port.upper() in H7_PORTS[target]:
+            candidates.setdefault(key, (f'GPIO{port.upper()}_IDR', int(bit), []))[2].append(i)
+    if not candidates:
+        return {}
+
+    from .const_pointers import enum_declarations
+    from .frontend import CompatibilityError
+
+    declared = {module.keys[i] for i in declared_names(module) | enum_declarations(module)}
+    seen_imports = set()
+    for dependency, _ in module.imports:
+        owners = [owner for owner in getattr(project,'modules',()) if owner.is_unit and owner.name==dependency]
+        if len(owners)!=1:
+            return {}
+        seen_imports.update(public_names(owners[0]))
+    protected = {'apcgpio','apcreadgpiobit','apcwritegpiobit','system'}
+    with_scopes = named_with_scopes(module,approved_with)
+    profile = gpio_profile(target)
+    result = {}
+    shadowed = declared | seen_imports | {module.name}
+    for name, (register, bit, positions) in candidates.items():
+        if name in shadowed:
+            continue
+        qualified = any(i and module.keys[i-1] in ('.','@','^') for i in positions)
+        in_with = with_scopes is None or any(start<=i<=end for i in positions for start,end in with_scopes)
+        if qualified or in_with or protected.intersection(shadowed):
+            index = min(positions)
+            raise CompatibilityError(module.path,module.tokens[index],'MP022',
+                                     'Named GPIO inputs require an unqualified reference in a verified scope')
+        result[name] = SBitBinding(name,register,bit,profile.resolve(register,bit),-1,-1,False)
+    return result
 
 
 def ordinary_ram_symbol(module, declarations, name, alias_start):

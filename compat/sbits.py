@@ -114,7 +114,9 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
                                   shuttle_fixed_sbits=shuttle_fixed_sbits,approved_with=approved_with,
                                   g2t_ethernet_driver=g2t_ethernet_driver,
                                   peripheral_registers=peripheral_registers)
+    from .sbit_bindings import bind_h7_gpio_inputs
     bindings = {**local_bindings, **imported}
+    bindings.update(bind_h7_gpio_inputs(module,target,project,bindings,approved_with))
     removed={i for b in local_bindings.values() for i in range(b.declaration_start,b.declaration_end+1)}
     allowed={tokens[i].start for i in removed};covered=set(removed);edits=[]
     def fail(i,message):raise CompatibilityError(path,tokens[i],'MP022',message)
@@ -819,6 +821,30 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
     def has_bits(first,last):
         return any(j in ram or j in timer_selectors or (keys[j] in bindings and j not in removed)
                    for j in range(first,last))
+    result_scopes = None
+
+    def boolean_result(index):
+        nonlocal result_scopes
+        if keys[index]!='result' or 'result' in declared:
+            return False
+        if result_scopes is None:
+            result_scopes = scopes if scopes is not None else ScalarScopes(module,types,fail)
+        owner = result_scopes.owners[index]
+        body = result_scopes.bodies.get(owner)
+        if body is None or index<=body[0] or keys[owner-1]!='function':
+            return False
+        after = owner+1
+        if keys[after:after+1]==['(']:
+            from .sbit_calls import argument_spans
+            if keys[after+1:after+2]==[')']:
+                after += 2
+            else:
+                parameters = argument_spans(keys,after)
+                if not parameters:
+                    return False
+                after = parameters[-1][1]+1
+        return keys[after:after+3]==[':','boolean',';']
+
     def validate_lhs(assign):
         # Side-effect-free stored variable or a directly indexed array only.
         j=assign-1
@@ -837,7 +863,7 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
             j-=1
         if tokens[j].kind!='id' or (j and keys[j-1] not in (';','begin','then','else','do','repeat',':')):
             fail(j,'sbit read target must be a direct stored variable or indexed array')
-        if keys[j] not in {keys[n] for n in declarations}:
+        if keys[j] not in {keys[n] for n in declarations} and not boolean_result(j):
             fail(j,'sbit result storage must be declared in this module')
         return j
     def gpio_comparison(first,last,connection):
@@ -1155,7 +1181,8 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
                    or parse(first,last,checked_predicate=checked))
             if checked and value.kind=='bool' and value.canonical:
                 value=Expr(f'System.Ord({value.code})','bit',True)
-            if value.kind in ('bool','i16','i32','shift16','shift32'):
+            if (value.kind in ('i16','i32','shift16','shift32')
+                    or value.kind=='bool' and (write or not boolean_result(lhs))):
                 fail(first,'Boolean/signed sbit assignments require a verified storage form')
             if value.kind in ('acc16','acc32'):
                 if write or lhs+1!=i or keys[lhs]!=value.origin:

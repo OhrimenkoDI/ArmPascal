@@ -7,6 +7,20 @@ def convert(body,decl='var Led:sbit at GPIOA_ODR.2;Key:sbit at GPIOA_IDR.B1;',ta
 
 
 class SBitLoweringTests(unittest.TestCase):
+    def test_h7_named_input_is_read_only_and_compares_in_a_boolean_result(self):
+        target = 'STM32H743VI'
+        source = ("program P; function PollInput: Boolean; "
+                  "begin Result := ID4_GPIOD_IDR_bit=1; end; begin end.")
+        code = translate(source,target=target)[0]
+        self.assertIn('APCReadGPIOBit($58020C10, 4) = $1',code)
+        with self.assertRaisesRegex(CompatibilityError,'MP022.*read-only'):
+            translate("program P; begin ID4_GPIOD_IDR_bit:=1; end.",target=target)
+        with self.assertRaisesRegex(CompatibilityError,'MP022'):
+            translate(source.replace('PollInput: Boolean','PollInput: Word'),target=target)
+        code = translate("program P; var ID4_GPIOD_IDR_bit, OutputValue: Byte; "
+                         "begin OutputValue:=ID4_GPIOD_IDR_bit;end.",target=target)[0]
+        self.assertNotIn('APCReadGPIOBit',code)
+
     def test_reads_writes_and_not(self):
         code,m=convert('Led:=not (Key);X:=Key+Led;X:=not byte(Key);if Key=1 then Led:=0 else Led:=1;',
             'var Led:sbit at GPIOA_ODR.2;Key:sbit at GPIOA_IDR.B1;X:dword;')
