@@ -6,6 +6,31 @@ pointer reads retain the element type checked by the ARM backend.
 from .ascii import ordinal
 
 
+def lower_record_characters(tokens, path, project):
+    from .record_members import allowed_members
+
+    ends = {';', 'end', 'else'}
+    candidates = {}
+    for i in range(2, len(tokens)-2):
+        if tokens[i-1].text != '.' or tokens[i+1].text != ':=':
+            continue
+        parsed = ordinal(tokens, i+2)
+        if parsed is not None and parsed[1] < len(tokens) and tokens[parsed[1]].text.lower() in ends:
+            candidates[tokens[i].start] = (i+2, *parsed)
+    if not candidates:
+        return [], set()
+    verified = allowed_members(tokens, path, project, char_fields=candidates)
+    edits, handled = [], set()
+    for offset in sorted(verified):
+        if offset not in candidates:
+            continue
+        first, value, stop = candidates[offset]
+        edits.append((tokens[first].start, tokens[first].end, f'System.AnsiChar({value})'))
+        edits.extend((token.start, token.end, '') for token in tokens[first+1:stop])
+        handled.add(tokens[first].start)
+    return edits, handled
+
+
 def char_function_bodies(tokens):
     """Bounded bodies with an explicit Char result; never infer nested scopes."""
     keys=[t.text.lower() for t in tokens];result=[]

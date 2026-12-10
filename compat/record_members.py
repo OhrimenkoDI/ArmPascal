@@ -340,12 +340,13 @@ def public_dword_member(owner, name, field, project):
 
 
 def allowed_members(tokens,path,project=None,*,include_length=False,raw_byte_names=(),ordinary_word_fields=(),
-                    var_integer_byte_fields=None):
+                    var_integer_byte_fields=None, char_fields=()):
     ordinary_word_fields = set(ordinary_word_fields)
+    char_fields = set(char_fields)
     var_integer_byte_fields = var_integer_byte_fields or {}
     candidates=[i for i,t in enumerate(tokens) if i>=2 and t.kind=='id'
                 and tokens[i-1].text=='.' and
-                (t.start in ordinary_word_fields or t.start in var_integer_byte_fields or
+                (t.start in ordinary_word_fields or t.start in var_integer_byte_fields or t.start in char_fields or
                  (t.text.lower() in raw_byte_names if raw_byte_names else
                   re.fullmatch(r'b\d+',t.text.lower()) or (include_length and t.text.lower()=='length')))]
     if not candidates:return set()
@@ -500,19 +501,31 @@ def allowed_members(tokens,path,project=None,*,include_length=False,raw_byte_nam
             except ValueError:
                 pass
 
+    char_exports = ()
+    char_shadowed = False
+    if char_fields:
+        from .const_pointers import enum_declarations
+        from .sbit_bindings import public_names
+
+        char_names = {'char','system'}
+        char_shadowed = bool(char_names.intersection(keys[n] for n in names | enum_declarations(module)))
+        char_exports = [(owner, available, public_names(owner)) for owner, available in imported]
+
     result=set()
     for i in candidates:
         is_length=include_length and keys[i]=='length'
         raw=keys[i] in raw_byte_names
         word_field=tokens[i].start in ordinary_word_fields
         byte_index=var_integer_byte_fields.get(tokens[i].start)
-        if with_spans and (not (is_length or raw or word_field or byte_index is not None)
+        char_field=tokens[i].start in char_fields
+        if with_spans and (not (is_length or raw or word_field or char_field or byte_index is not None)
                            or any(start<i<end for start,end in with_spans)):continue
         root=i-2
-        if is_length or raw:
+        if is_length or raw or char_field:
             first=i
             while first>=2 and keys[first-1]=='.' and tokens[first-2].kind=='id':first-=2
             if first>=3 and keys[first-2:first]==['^','.']:
+                if char_field:continue
                 root=first-3
                 if tokens[root].kind!='id' or (root and keys[root-1] in ('.','^')):continue
                 resolved=pointer_record(root)
@@ -524,6 +537,16 @@ def allowed_members(tokens,path,project=None,*,include_length=False,raw_byte_nam
         name=keys[root]
         if tokens[root].kind!='id' or (root and keys[root-1] in ('.','^')):continue
         declared=bindings.get(name,[])
+        if char_field:
+            if not imports_known or char_shadowed:continue
+            visible = [(owner, exported) for owner, available, exported in char_exports if root>=available]
+            if any(char_names.intersection(exported) for _,exported in visible):continue
+            char_sources = {owner.name:owner for owner,exported in visible if name in exported}
+            if not declared and len(char_sources)==1 and not any(keys[n]==name for n in names):
+                owner, = char_sources.values()
+                if public_record_field(owner,name,keys[root+2:i+1:2],'char',project,fixed_dtcm=False):
+                    result.add(tokens[i].start)
+                continue
         if not declared or any(kind is None for _,kind in declared):continue
         if {n for n,_ in declared}!={n for n in names if keys[n]==name}:continue
         kinds={kind for _,kind in declared}
@@ -532,6 +555,22 @@ def allowed_members(tokens,path,project=None,*,include_length=False,raw_byte_nam
         if not resolved:continue
         record,owner,available=resolved
         if root<available:continue
+        if char_field:
+            if char_sources or any(keys[n-1] in ('function','procedure','operator') for n,_ in declared):
+                continue
+            descriptor, _ = terminal_member(record,owner,keys[root+2:i+1:2])
+            if descriptor!=('named','char'):continue
+            if owner is not module:
+                unclear = False
+                for dependency, position in owner.imports:
+                    if not owner.public(position):continue
+                    providers = [unit for unit in project.modules if unit.is_unit and unit.name==dependency]
+                    if len(providers)!=1 or char_names.intersection(public_names(providers[0])):
+                        unclear = True
+                        break
+                if unclear:continue
+            result.add(tokens[i].start)
+            continue
         checked_var = False
         if byte_index is not None and var_scopes is not None:
             descriptor = record['fields'].get(keys[i])

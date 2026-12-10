@@ -1,5 +1,7 @@
 """Bounded SysTick lowering, selected explicitly; no generic SFR/RAM alias."""
 REGISTERS={'stk_ctrl':('Ctrl',7),'stk_load':('Load',0xffffff),'stk_val':('Val',0xffffff)}
+H7_REGISTERS = {'stk_csr': REGISTERS['stk_ctrl'], 'stk_rvr': REGISTERS['stk_load'],
+                'stk_cvr': REGISTERS['stk_val']}
 FIELDS={'enable':0,'tickint':1,'clksource':2,'countflag':16,'b0':0,'b1':1,'b2':2,'b16':16,'0':0,'1':1,'2':2,'16':16}
 ALIASES={'enable_bit':0,'tickint_bit':1,'clksource_bit':2,'countflag_bit':16}
 HELPERS={'apcsystickread'+name.lower() for name,_ in REGISTERS.values()}|{'apcsystickwrite'+name.lower() for name,_ in REGISTERS.values()}|{'apcsystickreadfield','apcsystickwritefield'}
@@ -8,20 +10,22 @@ ELAPSED_MASKS={'0x00ffffff','$00ffffff','0xffffff','$ffffff','16777215'}
 
 def lower_systick(tokens,path,libraries):
     f767='systick-f767' in libraries
-    if not f767 and 'systick-f401' not in libraries:return [],set()
+    h7 = 'systick-h7' in libraries
+    if not f767 and not h7 and 'systick-f401' not in libraries:return [],set()
+    registers = REGISTERS | H7_REGISTERS if h7 else REGISTERS
     from .frontend import CompatibilityError
     keys=[t.text.lower() for t in tokens];edits=[];covered=set();i=0
     def fail(i,message):raise CompatibilityError(path,tokens[i],'MP024',message)
     while i<len(tokens):
         key=keys[i]
-        if key not in REGISTERS and key not in ALIASES:i+=1;continue
+        if key not in registers and key not in ALIASES:i+=1;continue
         start=i;end=i+1;bit=ALIASES.get(key)
         if i and keys[i-1] in ('.','@','^'):fail(i,'Qualified/addressed SysTick registers are not supported')
         if end<len(keys) and keys[end]=='.':
-            if key!='stk_ctrl' or end+1>=len(keys) or keys[end+1] not in FIELDS:
+            if key not in ('stk_ctrl','stk_csr') or end+1>=len(keys) or keys[end+1] not in FIELDS:
                 fail(i,'Only ENABLE/TICKINT/CLKSOURCE/COUNTFLAG fields of STK_CTRL are supported')
             bit=FIELDS[keys[end+1]];end+=2
-        suffix,maximum=REGISTERS.get(key,('Ctrl',7))
+        suffix,maximum=registers.get(key,('Ctrl',7))
         if (f767 and key=='stk_val' and i>=10 and keys[i-10:i-8]==[':=','(']
                 and tokens[i-8].kind=='id' and keys[i-7:i]==['shl','24',')','or','(','(','-']
                 and i+5<len(keys) and keys[i+1:i+3]==[')','and'] and keys[i+3] in ELAPSED_MASKS

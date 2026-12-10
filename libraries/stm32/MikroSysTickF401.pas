@@ -5,8 +5,10 @@ interface
 {$ifndef FPC_MCU_STM32F401RC}
 {$ifndef FPC_MCU_STM32F401RE}
 {$ifndef FPC_MCU_STM32F767ZI}
-{$fatal SysTick requires a verified STM32F401CC/RC/RE or STM32F767ZI target}
-{$endif}{$endif}{$endif}{$endif}
+{$ifndef FPC_MCU_STM32H743VI}
+{$ifndef FPC_MCU_STM32H723ZG}
+{$fatal SysTick requires a verified STM32F401, STM32F767ZI, STM32H743VI or STM32H723ZG target}
+{$endif}{$endif}{$endif}{$endif}{$endif}{$endif}
 function APCSysTickReadCtrl: LongWord;
 function APCSysTickReadLoad: LongWord;
 function APCSysTickReadVal: LongWord;

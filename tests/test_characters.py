@@ -21,8 +21,20 @@ class ScalarCharTests(unittest.TestCase):
                 translate('program P;var c:char;begin '+statement+';end.')
         with self.assertRaisesRegex(CompatibilityError,'ambiguous'):
             translate("program P;var c:char;procedure F;var c:byte;begin end;begin c:='A';end.")
-        with self.assertRaisesRegex(CompatibilityError,'MP001'):
-            translate("program P;type R=record c:char;end;var r:R;begin r.c:='A';end.")
+
+    def test_record_character_store_checks_the_terminal_type_and_scope(self):
+        record = ('program P;type Leaf=record C:char;end;'
+                  'R=record Inner:Leaf;end;var Value:R;begin ')
+        code, _ = translate(record + "Value.Inner.C:='A';end.")
+        self.assertIn('Value.Inner.C:=System.AnsiChar(65)', code)
+        for source in (
+            record + "Value.Inner.C:='AB';end.",
+            record.replace('C:char','C:byte') + "Value.Inner.C:='A';end.",
+            record.replace('type Leaf','type Char=Byte;Leaf') + "Value.Inner.C:='A';end.",
+        ):
+            with self.subTest(source=source), self.assertRaisesRegex(CompatibilityError, 'MP001'):
+                translate(source)
+
 
 
 if __name__=='__main__':unittest.main()

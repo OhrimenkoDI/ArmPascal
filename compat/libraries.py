@@ -5,7 +5,7 @@ from .callback_project import Module
 from .scoped_aliases import declared_names
 
 ROOT=Path(__file__).resolve().parents[1]
-LIBRARY_IDS=('gpio-f401','gpio-f767','bit-ops-f767','nvic-f401','nvic-f767','systick-f401','systick-f767','serial-reads-f401','dma-config-f401','dma-buffers-f401','uart1-f401','uart2-rx-dma-f767','uart-f767','timer-registers-f767','eeprom-registers-f767','i2c2-f767','can1-f767','pwm-goz-f767','pow-goz-f767','window-io-f767','goz-commands-f767','startup-fp-goz-f767','i2c1-f401','timer-input-f401','dma1-flags-f401','tim3-pins-f401','tim3-registers-f401','dma1-config-f401','dma1-buffers-f401','dma1-start-f401','timer-tick-f401','delay-f401','clock-f401','clock-hse25-f401','integer-sqrt-f401','delay-f767','clock-hse8-f767','clock-tree-h7','clock-hse25-h743')
+LIBRARY_IDS=('gpio-f401','gpio-f767','bit-ops-f767','nvic-f401','nvic-f767','systick-f401','systick-f767','systick-h7','serial-reads-f401','dma-config-f401','dma-buffers-f401','uart1-f401','uart2-rx-dma-f767','uart-f767','timer-registers-f767','eeprom-registers-f767','i2c2-f767','can1-f767','pwm-goz-f767','pow-goz-f767','window-io-f767','goz-commands-f767','startup-fp-goz-f767','i2c1-f401','timer-input-f401','dma1-flags-f401','tim3-pins-f401','tim3-registers-f401','dma1-config-f401','dma1-buffers-f401','dma1-start-f401','timer-tick-f401','delay-f401','clock-f401','clock-hse25-f401','integer-sqrt-f401','delay-f767','clock-hse8-f767','clock-tree-h7','clock-hse25-h743')
 
 
 @dataclass(frozen=True)
@@ -166,12 +166,18 @@ def resolve_libraries(ids=(),target=None):
             result.append(RuntimeLibrary(name,'MikroUART2RxDMAF767',ROOT/'libraries/stm32/MikroUART2RxDMAF767.pas',frozenset(OWNED),
                 'USART2 DMA1 Stream 5 circular RX; checked memory placement and hardware state before M0AR/NDTR and EN'))
             continue
-        if name in ('systick-f401','systick-f767'):
-            from .systick import OWNED
-            devices = ('STM32F401CC','STM32F401RC','STM32F401RE') if name=='systick-f401' else ('STM32F767ZI',)
+        if name in ('systick-f401','systick-f767','systick-h7'):
+            from .systick import H7_REGISTERS, OWNED
+            devices = {
+                'systick-f401': ('STM32F401CC','STM32F401RC','STM32F401RE'),
+                'systick-f767': ('STM32F767ZI',),
+                'systick-h7': ('STM32H743VI','STM32H723ZG'),
+            }[name]
             if target not in devices:
                 raise ValueError('LIB001: '+name+' requires an explicit '+ '/'.join(devices)+' target')
             names = OWNED | {'apcsystickreadelapsed'} if name=='systick-f767' else OWNED
+            if name == 'systick-h7':
+                names = names | H7_REGISTERS.keys()
             result.append(RuntimeLibrary(name,'MikroSysTickF401',ROOT/'libraries/stm32/MikroSysTickF401.pas',frozenset(names),
                 'SysTick word MMIO; checked literal writes, direct reads and bounded F767 elapsed counter; CTRL read clears COUNTFLAG, VAL write clears current/COUNTFLAG; field RMW is not atomic'))
             continue

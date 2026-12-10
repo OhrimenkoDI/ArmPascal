@@ -28,6 +28,17 @@ class SysTickTests(unittest.TestCase):
                           target='STM32F767ZI',libraries=['systick-f767'])
         with self.assertRaisesRegex(ValueError,'LIB001'):resolve_libraries(['systick-f767'],'STM32F401RC')
 
+    def test_h7_register_names_use_the_verified_h7_profile(self):
+        source = 'program P;var X:dword;begin STK_CSR:=0;STK_RVR:=399999;STK_CVR:=0;X:=STK_CVR;end.'
+        for target in ('STM32H743VI','STM32H723ZG'):
+            code, _ = translate(source, target=target, libraries=['systick-h7'])
+            self.assertIn('APCSysTickWriteCtrl($0)', code)
+            self.assertIn('APCSysTickWriteLoad($61A7F)', code)
+            self.assertIn('APCSysTickWriteVal($0)', code)
+            self.assertIn('X:=APCSysTickReadVal', code)
+        with self.assertRaisesRegex(ValueError,'LIB001'):
+            resolve_libraries(['systick-h7'],'STM32F767ZI')
+
     def test_selection_and_shadowing(self):
         for target in (None,'STM32G030F6','STM32F767ZI','STM32H743VI'):
             with self.assertRaisesRegex(ValueError,'LIB001'):resolve_libraries(['systick-f401'],target)

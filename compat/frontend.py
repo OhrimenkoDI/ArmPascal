@@ -200,6 +200,10 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     string_edits.extend(rx_dma_edits)
     string_edits.extend(pointer_alias_edits)
     string_edits.extend(const_edits);literal_starts.update(const_literals)
+    from .characters import lower_record_characters
+    record_char_edits, record_char_literals = lower_record_characters(sig, path, project_string_storage)
+    string_edits.extend(record_char_edits)
+    literal_starts.update(record_char_literals)
     from .ascii import byte_cast_literals
     ascii_edits, ascii_literals = byte_cast_literals(sig)
     string_edits.extend(ascii_edits)
