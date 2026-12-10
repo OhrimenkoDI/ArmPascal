@@ -34,7 +34,7 @@ class RecordConstantTests(unittest.TestCase):
         ]:
             with self.subTest(source=source),self.assertRaisesRegex(CompatibilityError,'MP025'):translate(source)
     def test_unsupported_layouts_and_union_rejected(self):
-        for fields,values in [('case byte of 0:(A:byte);1:(B:word);','(1)'),('A:real;','(1)'),('A:string[2];',"('ab')"),('A:^byte;','(0)'),('A:array[2]of short;','((0,1))')]:
+        for fields,values in [('case byte of 0:(A:byte);1:(B:word);','(1)'),('A:real;','(1.0+2.0)'),('A:string[2];',"('ab')"),('A:^byte;','(0)'),('A:array[2]of short;','((0,1))')]:
             with self.subTest(fields=fields),self.assertRaisesRegex(CompatibilityError,'MP025'):
                 translate('program P;type T=record '+fields+'end;const C:T='+values+';begin end.')
     def test_original_error_and_generated_source_mapping(self):
@@ -43,12 +43,28 @@ class RecordConstantTests(unittest.TestCase):
         self.assertEqual(compiler_location(m,prefix.count('\n')+1,len(prefix.rsplit('\n',1)[-1])+1),(4,7))
         with self.assertRaises(CompatibilityError) as err:translate(source.replace('0x1234','65536'))
         self.assertEqual((err.exception.code,err.exception.line,err.exception.column),('MP025',3,12))
-    def test_imported_type_requires_separate_resolution(self):
-        sources=['unit U;type T=record A:byte;end;implementation end.','program P;uses U;const C:T=(1);begin end.']
-        # Reuse the production project visibility graph, not a union of type names.
-        project=StringProject(sources,['U.mpas','P.mpas'])
-        with self.assertRaisesRegex(CompatibilityError,'MP025'):
-            translate(sources[1],project_string_storage=project)
+    def test_flat_imported_record_accepts_real_literals(self):
+        unit = 'unit U;type T=record A:byte;R:real;end;implementation end.'
+        source = 'program P;uses U;const C:T=(1,-0.707106781);begin end.'
+        project = StringProject([unit, source], ['U.mpas', 'P.mpas'])
+        code, _ = translate(source, project_string_storage=project)
+        self.assertIn('C:T=(A:1;R:-0.707106781)', code)
+
+    def test_imported_record_requires_unique_visible_scalar_fields(self):
+        source = 'program P;uses U,V;const C:T=(1);begin end.'
+        for unit, other in [
+            ('unit U;type T=record A:byte;end;implementation end.',
+             'unit V;type T=word;implementation end.'),
+            ('unit U;type T=record A:array[1] of byte;end;implementation end.',
+             'unit V;implementation end.'),
+            ('unit U;type Real=word;T=record A:real;end;implementation end.',
+             'unit V;implementation end.'),
+        ]:
+            with self.subTest(unit=unit, other=other):
+                project = StringProject([unit, other, source], ['U.mpas', 'V.mpas', 'P.mpas'])
+                with self.assertRaisesRegex(CompatibilityError, 'MP025'):
+                    translate(source, project_string_storage=project)
+
     def test_char_constants_fail_without_encoding_guess(self):
         for value in ('256',"'AA'",'1+1','-1'):
             with self.subTest(value=value),self.assertRaisesRegex(CompatibilityError,'MP025'):

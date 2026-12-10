@@ -1,9 +1,13 @@
 """Bounded module-level positional record constants and direct Char constants.
 
-No inferred imported types, aliases, union branch, padding or numeric truncation.
-Only scalar fields, flat scalar arrays and earlier local named records.
+Supports local aggregates and flat public records from direct USES units.
+The backend lays out the fields and encodes decimal Real literals.
 """
+import re
+
 from .callback_project import Module
+from .const_pointers import enum_declarations
+from .sbit_bindings import public_names
 from .record_members import definitions
 from .records import field_spans
 from .scoped_aliases import declared_names
@@ -12,6 +16,8 @@ from .ascii import ordinal
 
 RANGES={'byte':(0,255),'char':(0,255),'word':(0,65535),'dword':(0,0xffffffff),
         'short':(-128,127),'integer':(-32768,32767),'longint':(-0x80000000,0x7fffffff)}
+SCALARS = RANGES.keys() | {'real'}
+DECIMAL = re.compile(r'[0-9]+(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?')
 
 def lower_record_constants(tokens,path,project=None):
     from .frontend import CompatibilityError
@@ -20,14 +26,21 @@ def lower_record_constants(tokens,path,project=None):
     bodies={i for r in records for i in range(r['start'],r['end']+1)}
     declared=declared_names(module)-bodies
     local_names={keys[i] for i in declared}
-    imported_records=set()
-    for dependency,position in module.imports:
-        owners=[m for m in getattr(project,'modules',[]) if m.is_unit and m.name==dependency]
-        if len(owners)==1:
-            owner=owners[0]
-            imported_records.update(r['name'] for r in definitions(owner) if owner.public(r['nameIndex']) and r['name'] not in local_names)
+    units = {}
+    for owner in getattr(project, 'modules', ()):
+        if owner.is_unit:
+            units.setdefault(owner.name, []).append(owner)
+    imported_records = {}
+    for dependency, position in module.imports:
+        owners = units.get(dependency, ())
+        if len(owners) == 1:
+            owner, = owners
+            for record in definitions(owner):
+                name = record['name']
+                if name not in local_names and owner.public(record['nameIndex']):
+                    imported_records.setdefault(name, []).append((owner, position, record))
     candidates=[i for i in range(len(keys)-4) if tokens[i].kind=='id' and keys[i+1]==':' and
-        keys[i+2] in record_names|imported_records|{'char'} and keys[i+3]=='=']
+        keys[i+2] in record_names|imported_records.keys()|{'char'} and keys[i+3]=='=']
     if not candidates:return [],set(),set(),{}
     def fail(i,message):raise CompatibilityError(path,tokens[i],'MP025',message)
     sections={};scope={};section=None;at_module=True
@@ -42,24 +55,67 @@ def lower_record_constants(tokens,path,project=None):
             end=next((j for j in range(i+2,len(keys)) if keys[j] in (')',';')),len(keys))
             declared.update(j for j in range(i+2,end) if tokens[j].kind=='id')
     if any(k in ('with','object','class','label') for k in keys):fail(candidates[0],'Record/Char constants in WITH/class/object/label scopes require full scope resolution')
-    imported_names=set()
-    for dependency,position in module.imports:
-        owners=[m for m in getattr(project,'modules',[]) if m.is_unit and m.name==dependency]
-        if len(owners)!=1:fail(position,'Aggregate constant checking requires known direct USES units')
-        owner=owners[0];imported_names.update(owner.keys[n] for n in declared_names(owner) if owner.public(n))
+    imports = []
+    for dependency, position in module.imports:
+        owners = units.get(dependency, ())
+        if len(owners) != 1:
+            fail(position, 'Aggregate constant checking requires known direct USES units')
+        owner, = owners
+        imports.append((owner, position, public_names(owner)))
+    imported_names = set().union(*(names for _, _, names in imports))
     def unique(name,index):
         if {i for i in declared if keys[i]==name}!={index} or name in imported_names:
             fail(index,'Constant/type name is shadowed, duplicated or conflicts with an import: '+name)
     def primitive(name,at):
-        if name not in RANGES:fail(at,'Only direct integer/Char field types are supported')
+        if name not in SCALARS:fail(at,'Only direct scalar field types are supported')
         if any(keys[i] in (name,'system') for i in declared) or name in imported_names or 'system' in imported_names:
             fail(at,'Primitive constant type is shadowed or imported ambiguously: '+name)
         return ('scalar',name)
     capacities=CapacityConstants(tokens);layouts={}
+
+    def imported_type(name, at):
+        def visible(position):
+            return not module.is_unit or module.public(position) or at >= module.boundary
+
+        found = {(owner.name, record['nameIndex']): (owner, record)
+                 for owner, position, record in imported_records.get(name, ()) if visible(position)}
+        exported_by = {owner.name for owner, position, names in imports if visible(position) and name in names}
+        if len(found) != 1 or any(keys[i] == name for i in declared):
+            fail(at, 'Record constant requires a unique visible named record')
+        owner, record = next(iter(found.values()))
+        owner_keys = owner.keys
+        public_declarations = {i for i in declared_names(owner) | enum_declarations(owner)
+                               if owner.public(i) and owner_keys[i] == name}
+        if (exported_by != {owner.name} or public_declarations != {record['nameIndex']}
+                or not record['moduleScope'] or record['fields'] is None):
+            fail(at, 'Imported record type is shadowed or unsupported')
+        if 'case' in owner_keys[record['start']:record['end']]:
+            fail(at, 'Variant record constant initialization requires an explicit verified branch policy')
+
+        shadowed = {owner_keys[i] for i in declared_names(owner) | enum_declarations(owner)
+                    if owner.public(i)}
+        for dependency, position in owner.imports:
+            if owner.public(position):
+                providers = units.get(dependency, ())
+                if len(providers) != 1:
+                    fail(at, 'Imported record field types require known USES units')
+                shadowed.update(public_names(providers[0]))
+        fields = []
+        for indices, first, stop in field_spans(owner.tokens, record['start'], record['end']):
+            kind = owner_keys[first]
+            if stop != first+1 or kind not in SCALARS or kind in shadowed:
+                fail(at, 'Imported record constants require direct scalar fields')
+            fields.extend((owner.tokens[i].text, ('scalar', kind)) for i in indices)
+        if not fields:
+            fail(at, 'Empty record constants are not supported')
+        return ('record', fields)
+
     def record_type(name,at,chain=()):
         if len(chain)>=8 or name in chain:fail(at,'Recursive/deep record constant type is not supported')
         found=[r for r in records if r['name']==name]
-        if len(found)!=1:fail(at,'Record constants require a unique local named record, not an imported type or alias')
+        if not found and not chain:
+            return imported_type(name, at)
+        if len(found)!=1:fail(at,'Record field requires a unique local named record')
         record=found[0];unique(name,record['nameIndex'])
         if not record['moduleScope'] or record['end']>=at:fail(at,'Record type must be module-level and precede the constant/type use')
         if 'case' in keys[record['start']:record['end']]:fail(at,'Variant record constant initialization requires an explicit verified branch policy')
@@ -69,7 +125,7 @@ def lower_record_constants(tokens,path,project=None):
         for indices,first,stop in field_spans(tokens,record['start'],record['end']):
             if stop==first+1:
                 base=keys[first]
-                spec=primitive(base,first) if base in RANGES else record_type(base,first,chain+(name,))
+                spec=primitive(base,first) if base in SCALARS else record_type(base,first,chain+(name,))
             elif keys[first:first+2]==['array','[']:
                 close=next((j for j in range(first+2,stop) if keys[j]==']'),stop)
                 if keys[close:close+2]!=[']','of'] or close+3!=stop:fail(first,'Only flat scalar field arrays are supported')
@@ -115,6 +171,8 @@ def lower_record_constants(tokens,path,project=None):
             if end>=at:fail(first,'Scalar constant must precede its use')
             result=value(start,end,index,chain+(name,))
             if kind is not None:
+                if kind not in RANGES:
+                    fail(index, 'Integer fields require integer/Char constant references')
                 primitive(kind,index);low,high=RANGES[kind]
                 if not low<=result<=high:fail(index,'Referenced typed constant is outside its declared range')
             return sign*result
@@ -123,6 +181,11 @@ def lower_record_constants(tokens,path,project=None):
     def encode(spec,first,stop,at,depth=0):
         if depth>16:fail(first,'Aggregate initializer nesting exceeds supported bound')
         if spec[0]=='scalar':
+            if spec[1] == 'real':
+                literal = first+1 if keys[first] in ('+', '-') else first
+                if literal+1 != stop or not DECIMAL.fullmatch(tokens[literal].text):
+                    fail(first, 'Real record fields require a signed or unsigned decimal literal')
+                return ''.join(token.text for token in tokens[first:stop])
             number=value(first,stop,at);low,high=RANGES[spec[1]]
             if not low<=number<=high:fail(first,'Initializer value is outside '+spec[1]+' range; no truncation is permitted')
             return f'System.AnsiChar({number})' if spec[1]=='char' else str(number)

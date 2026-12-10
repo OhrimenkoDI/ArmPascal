@@ -5,6 +5,9 @@ interface
 { Legacy memcpy is a procedure with a 16-bit count and forward byte copying. }
 procedure MikroMemcpy(Destination, Source: Pointer; Count: Word);
 
+{ Legacy memset writes Count bytes in ascending address order. }
+procedure MikroMemSet(Destination: Pointer; Value: Byte; Count: Word);
+
 function __APCVolatileLoad32(Address: PLongWord): LongWord;
 procedure __APCVolatileStore32(Address: PLongWord; Value: LongWord);
 
@@ -113,6 +116,18 @@ begin
     Inc(SourceByte);
     Dec(Remaining);
   until Remaining = 0;
+end;
+
+{ Keep the legacy Byte accesses even when Destination points at MMIO. }
+procedure MikroMemSet(Destination: Pointer; Value: Byte; Count: Word);
+var DestByte: PByte;
+begin
+  DestByte := PByte(Destination);
+  while Count <> 0 do begin
+    DestByte^ := Value;
+    Inc(DestByte);
+    Dec(Count);
+  end;
 end;
 
 function MikroLo32(Value: LongWord): Byte;
