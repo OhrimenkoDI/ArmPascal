@@ -19,6 +19,8 @@ ORDINALS={'byte','word','dword','short','integer','longint'}
 class StringTailChar:
     def __init__(self, module, project, approved_with):
         self.module=module
+        self.project=project
+        self.byte_scope=None
         self.with_ranges=named_with_scopes(module,approved_with)
         self.names={}
         for i in declared_names(module):
@@ -120,6 +122,25 @@ class StringTailChar:
                 return False
         return True
 
+    def numeric_chr(self, call, end):
+        tokens = self.module.tokens
+        if end-call!=6 or 'chr' in self.names or 'chr' in self.foreign or self.module.name=='chr':
+            return False
+        literal, operator, variable = tokens[call+2:call+5]
+        if (literal.kind!='number' or not literal.text.isascii() or len(literal.text)>3
+                or int(literal.text)>255 or operator.text!='+' or variable.kind!='id'):
+            return False
+        if self.byte_scope is None:
+            from .ascii import byte_sum_scope
+            self.byte_scope = byte_sum_scope(self.module,self.project) or False
+        if not self.byte_scope:
+            return False
+        scopes, _ = self.byte_scope
+        try:
+            return scopes.resolve(call+4).kind=='byte'
+        except ValueError:
+            return False
+
     def local_char_function(self, name, call, arity=1):
         keys, tokens = self.module.keys, self.module.tokens
         declarations = self.names.get(name, ())
@@ -167,6 +188,9 @@ class StringTailChar:
                         and ((simple_char_cast(tokens,call,end) and (not preserve or self.pure_cast(call,end)))
                              or self.indexed_byte_cast(call,end))):
                     candidates.append((plus,end))
+            elif keys[call]=='chr':
+                if self.numeric_chr(call,end):
+                    candidates.append((plus,end))
             elif ((not preserve or result_snapshots is not None) and end==stop and end-call==4
                   and tokens[call+2].kind in ('id','number','hex')
                   and self.local_char_function(keys[call],call)):
@@ -187,7 +211,11 @@ class StringTailChar:
         before='MikroStrings.__APCTailChar('
         after=f'),{encode_literal(suffix)},{str(preserve)})'
         edits=[]
-        if preserve and keys[call]!='char':
+        if keys[call]=='chr':
+            args=f',{encode_literal(prefix)},'
+            after=f',{encode_literal(suffix)},{str(preserve)})'
+            edits.append((tokens[call].start,tokens[call].end,'System.Byte'))
+        if preserve and keys[call] not in ('char','chr'):
             allocation=result_snapshots().allocate(destination,variable.capacity)
             if allocation is None:
                 return None

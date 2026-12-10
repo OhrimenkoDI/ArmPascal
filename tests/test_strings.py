@@ -256,6 +256,17 @@ class StringFrontendTests(unittest.TestCase):
                     'Index:Word' if finding.startswith('Index') else 'Payload[17+Index]')
                 translate(source.replace(original, finding))
 
+    def test_appends_chr_of_a_byte_plus_a_constant(self):
+        source = ("program P; var Text:string[8]; Digit:Byte; "
+                  "begin Text:='a'; Text:=Text+Chr(48+Digit); end.")
+        code = translate(source)[0]
+        self.assertIn("MikroStrings.__APCTailChar(Text,'',",code)
+        self.assertIn("System.Byte(48+Digit),'',True)",code)
+        for old,new in (('Digit:Byte','Digit:Word'),('48+Digit','48+Digit+1'),
+                        ('48+Digit','256+Digit'),('begin Text', 'var Chr:Byte; begin Text')):
+            with self.subTest(new=new),self.assertRaisesRegex(CompatibilityError,'MP016'):
+                translate(source.replace(old,new))
+
     def test_fixed_result_appends_a_char_call_to_a_snapshot(self):
         source = ("program P; function Digit(N:Byte):Char; begin Result:='F'; end; "
                   "function Render(N:Byte):string[4]; "
