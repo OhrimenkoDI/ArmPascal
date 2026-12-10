@@ -55,8 +55,65 @@ def lower_record_byte_literals(module, project):
     return edits,handled
 
 
+def var_byte_array_range(module, scopes, position, imports):
+    """Resolve the element type of a named, explicitly ranged VAR array."""
+    from .scoped_aliases import declared_names
+
+    keys = module.keys
+    scope = scopes.owners[position]
+    bindings = [binding for binding in scopes.names.get(keys[position],())
+                if scope and binding.scope==scope]
+    if len(bindings)!=1 or bindings[0].storage!='var-parameter':
+        return None
+    declaration = bindings[0].declaration
+    colon = declaration+1
+    while keys[colon:colon+1]==[',']:
+        colon += 2
+    if keys[colon:colon+1]!=[':'] or keys[colon+2:colon+3] not in ([')'],[';']):
+        return None
+    name = keys[colon+1]
+    local = [binding.declaration for binding in scopes.names.get(name,())
+             if binding.scope in (0,scope)]
+    if local:
+        if len(local)!=1 or local[0]>=declaration:
+            return None
+        owner, type_index = module, local[0]
+    else:
+        owners = [owner for owner,names,available in imports.values() if available<=declaration and name in names]
+        if len(owners)!=1:
+            return None
+        owner, = owners
+        indices = [i for i in declared_names(owner) if owner.keys[i]==name and owner.public(i)]
+        if len(indices)!=1:
+            return None
+        type_index, = indices
+    shape = owner.keys
+    section = next((key for key in reversed(shape[:type_index])
+                    if key in ('type','const','var','begin','procedure','function')),None)
+    if section!='type' or shape[type_index+1:type_index+4]!=['=','array','[']:
+        return None
+    first = type_index+4
+    close = next((i for i in range(first,len(shape)) if shape[i] in (']',';')),len(shape))
+    if shape[close:close+4]!=[']','of','byte',';']:
+        return None
+    separators = [i for i in range(first,close) if shape[i]=='..']
+    if len(separators)!=1:
+        return None
+    separator, = separators
+    constants = CapacityConstants(owner.tokens)
+    try:
+        lower = constants.expression(first,separator)
+        upper = constants.expression(separator+1,close)
+    except ValueError:
+        return None
+    return (lower,upper) if lower<=upper else None
+
+
 def lower_array_byte_literals(module, project, fixed_byte_owner=None):
-    """Store or compare literal bytes in explicitly ranged module Byte arrays."""
+    """Lower literal byte stores and comparisons in explicitly ranged arrays."""
+    from .char_value_parameters import arithmetic_index
+    from .sbit_calls import argument_spans
+
     keys, tokens = module.keys, module.tokens
     candidates = []
     for i in range(1,len(keys)-5):
@@ -66,20 +123,47 @@ def lower_array_byte_literals(module, project, fixed_byte_owner=None):
         word_sum = (fixed_byte_owner is not None and keys[i]=='headmainvar' and i+7<len(keys)
                     and tokens[i+2].kind=='id' and keys[i+3]=='+'
                     and tokens[i+4].kind in ('number','hex') and keys[i+5]==']')
+        index_expression = None
+        cast_word = False
         if word_sum:
             close = i+5
-        elif keys[close]!=']' or tokens[i+2].kind not in ('number','hex'):
+        elif keys[i+2:i+4]==['word','(']:
+            operands = argument_spans(keys,i+3)
+            if len(operands)!=1:
+                continue
+            first,end = operands[0]
+            if keys[end+1:end+2]!=[']'] or not arithmetic_index(tokens[first:end]):
+                continue
+            close = end+1
+            index_expression = first,end
+            cast_word = True
+        elif keys[close]!=']' or tokens[i+2].kind not in ('id','number','hex'):
+            close = next((j for j in range(i+3,len(keys)) if keys[j] in (']',';')),len(keys))
+            if keys[close:close+1]!=[']'] or not arithmetic_index(tokens[i+2:close]):
+                continue
+            index_expression = i+2,close
+        if close+2>=len(keys):
             continue
         op = keys[close+1]
         store = op==':=' and keys[i-1] in ('begin',';','then','else','do')
-        compare = not word_sum and op in ('=','<>') and keys[i-1] in ('(','if','while','until','and','or')
+        compare = (not word_sum and index_expression is None and tokens[i+2].kind in ('number','hex')
+                   and op in ('=','<>') and keys[i-1] in ('(','if','while','until','and','or'))
         if not (store or compare):
             continue
         rhs = close+2
         parsed = ordinal(tokens,rhs)
         ends = (';', 'end', 'else') if store else (')','then','do','and','or',';','end','else')
-        if parsed is not None and parsed[1]<len(keys) and keys[parsed[1]] in ends:
-            candidates.append((i,rhs,parsed,store,word_sum))
+        if parsed is None:
+            continue
+        _,after = parsed
+        literal_sum = False
+        if (store and keys[after:after+1]==['+'] and after+3<len(keys)
+                and tokens[after+1].kind=='id' and keys[after+2]=='['):
+            end = next((j for j in range(after+3,len(keys)) if keys[j] in (']',';')),len(keys))
+            literal_sum = (keys[end:end+1]==[']'] and keys[end+1:end+2] in ([';'],['end'],['else'])
+                           and arithmetic_index(tokens[after+3:end]))
+        if literal_sum or (after<len(keys) and keys[after] in ends):
+            candidates.append((i,rhs,parsed,store,word_sum,index_expression,cast_word,literal_sum))
     if not candidates or {'with','object','class'}.intersection(keys):
         return [],set()
 
@@ -106,13 +190,49 @@ def lower_array_byte_literals(module, project, fixed_byte_owner=None):
         raise ValueError
 
     try:
-        scopes = ScalarScopes(module,{'word':'word'},unsupported)
+        scopes = ScalarScopes(module,{kind:kind for kind in ('byte','word','short','integer','longint','dword','longword')},unsupported)
     except ValueError:
         return [],set()
     edits,handled = [],set()
     constants_by_owner, imported_scopes = {},{}
     local_constants = CapacityConstants(tokens)
-    for i,rhs,(value,stop),store,word_sum in candidates:
+    def ordinal_index(index):
+        try:
+            local_constants.expression(index,index+1)
+        except ValueError:
+            try: scopes.resolve(index)
+            except ValueError: return False
+        return True
+
+    for i,rhs,(value,stop),store,word_sum,index_expression,cast_word,literal_sum in candidates:
+        if store and not word_sum and (bounds := var_byte_array_range(module,scopes,i,imports)) is not None:
+            lower,upper = bounds
+            if index_expression:
+                first,end = index_expression
+                if (cast_word and ('word' in declared
+                    or any(available<=i and 'word' in names for _,names,available in imports.values()))):
+                    continue
+                if any(tokens[j].kind=='id' and not ordinal_index(j) for j in range(first,end)):
+                    continue
+                try:
+                    offset = local_constants.expression(first,end)
+                    if cast_word:
+                        offset &= 0xFFFF
+                except ValueError:
+                    offset = None
+            else:
+                try: offset = local_constants.expression(i+2,i+3)
+                except ValueError:
+                    if not ordinal_index(i+2):
+                        continue
+                    offset = None
+            if offset is not None and not lower<=offset<=upper:
+                continue
+            edits.extend(replacement(tokens,rhs,value,stop))
+            handled.add(tokens[rhs].start)
+            continue
+        if literal_sum or index_expression is not None or (not word_sum and tokens[i+2].kind not in ('number','hex')):
+            continue
         name = keys[i]
         source = module
         bindings = scopes.names.get(name,())

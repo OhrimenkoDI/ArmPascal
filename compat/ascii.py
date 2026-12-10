@@ -130,7 +130,14 @@ def string_index_literals(tokens,variables,module):
             if parsed is not None and before in allowed_before:
                 value,end=parsed
                 allowed_end={';','end','else'} if op==':=' else ends
-                if end<len(tokens) and keys[end] in allowed_end:
+                complete = end<len(tokens) and keys[end] in allowed_end
+                if op==':=' and keys[end:end+3]==['+','byte','(']:
+                    from .sbit_calls import argument_spans
+
+                    args = argument_spans(keys,end+2)
+                    complete = (len(args)==1 and args[0][1]+1<len(keys)
+                                and keys[args[0][1]+1] in allowed_end)
+                if complete:
                     edits.extend(replacement(tokens,close+2,value,end));handled.add(tokens[close+2].start)
                     if storage.character_array:
                         buffer_elements.add(i)
