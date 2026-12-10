@@ -474,7 +474,9 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     # Match the legacy tokenizer even before PROGRAM/UNIT. The mode directive
     # above resets this switch, so it is also set immediately after MODE.
     edits.append((0, 0, '{$modeswitch nestedcomments-} '))
-    source_edits = [*string_edits, *extra_edits]
+    from .real_word_casts import lower_real_word_casts
+    cast_edits = lower_real_word_casts(sig, path, project_string_storage, (*string_edits, *extra_edits))
+    source_edits = [*string_edits, *extra_edits, *cast_edits]
     edits.extend(source_edits)
     for t in sig:
         if t.kind == 'hex' and t.text[:2].lower() == '0x':

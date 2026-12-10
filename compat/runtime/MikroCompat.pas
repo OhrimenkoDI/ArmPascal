@@ -11,6 +11,9 @@ procedure MikroMemSet(Destination: Pointer; Value: Byte; Count: Word);
 function __APCVolatileLoad32(Address: PLongWord): LongWord;
 procedure __APCVolatileStore32(Address: PLongWord; Value: LongWord);
 
+{ Legacy explicit Word cast from a binary32 value. }
+function MikroSingleToWord(Value: Single): Word;
+
 { Truncation for a proven nonnegative binary32 value in the Word range. }
 function MikroTruncPositiveSingleToWord(Value: Single): Word;
 
@@ -71,6 +74,31 @@ begin
   Significand := (Bits and $7FFFFF) or $800000;
   Result := Word(Significand shr (150 - Exponent));
 end;
+
+{$if defined(FPUVFPV3_D16) or defined(FPUFPV4_S16)}
+function MikroSingleToWord(Value: Single): Word; assembler; nostackframe;
+asm
+  vmov s0, r0
+  vcvt.u32.f32 s0, s0
+  vmov r0, s0
+  uxth r0, r0
+end;
+{$else}
+function MikroSingleToWord(Value: Single): Word;
+var Bits, Exponent, Significand: LongWord;
+begin
+  Move(Value, Bits, SizeOf(Bits));
+  if (Bits and $80000000 <> 0) or (Bits > $7F800000) then Exit(0);
+  Exponent := Bits shr 23;
+  if Exponent < 127 then Exit(0);
+  if Exponent >= 159 then Exit(High(Word));
+  Significand := (Bits and $7FFFFF) or $800000;
+  if Exponent <= 150 then
+    Result := Word(Significand shr (150 - Exponent))
+  else
+    Result := Word(Significand shl (Exponent - 150));
+end;
+{$endif}
 
 function CheckedByteSlot(Address: Pointer; Index, Width: Byte): PByte; inline;
 begin

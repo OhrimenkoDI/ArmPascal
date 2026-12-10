@@ -1,0 +1,29 @@
+import unittest
+
+from compat.frontend import translate
+from compat.string_project import StringProject
+
+
+class RealWordCastTests(unittest.TestCase):
+    def test_only_resolved_real_expressions_are_lowered(self):
+        source = '''program P;
+var X: Real; W: Word; I: Integer; D: Extended;
+begin
+  W:=Word(-X*1023.0+0.5);
+  W:=Word(I);
+  W:=Word(D);
+  W:=System.Word(I);
+end.'''
+        code, _ = translate(source, target='STM32H743VI')
+        self.assertIn('MikroCompat.MikroSingleToWord(-X*System.Single(1023.0)+System.Single(0.5))', code)
+        for unchanged in ('Word(I)', 'Word(D)', 'System.Word(I)'):
+            self.assertIn(unchanged, code)
+
+    def test_visible_routine_named_word_is_preserved(self):
+        source = 'program P; uses Custom; var X: Real; begin Word(X); end.'
+        custom = ('unit Custom; procedure Word(X: Real); implementation '
+                  'procedure Word(X: Real); begin end; end.')
+        project = StringProject([source, custom], ['P.mpas', 'Custom.mpas'])
+        code, _ = translate(source, 'P.mpas', target='STM32H743VI', project_string_storage=project)
+        self.assertIn('Word(X)', code)
+        self.assertNotIn('MikroSingleToWord', code)

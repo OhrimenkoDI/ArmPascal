@@ -30,6 +30,14 @@ class StartupFpscrTests(unittest.TestCase):
                 self.assertEqual(startup_fpscr_bits(TARGET,HARDWARE,layout,legacy_fpscr=True),
                                  LEGACY_FPSCR_SET_BITS)
 
+    def test_h7_legacy_hardware_mode_is_explicit(self):
+        for name in ('STM32H743VI', 'STM32H723ZG'):
+            self.assertEqual(startup_fpscr_bits(name, HARDWARE, None), 0)
+            self.assertEqual(startup_fpscr_bits(name, HARDWARE, None, legacy_fpscr=True),
+                             LEGACY_FPSCR_SET_BITS)
+            with self.assertRaisesRegex(ValueError, 'FP001'):
+                startup_fpscr_bits(name, 'SOFT', None, legacy_fpscr=True)
+
     def test_requires_hardware_and_measured_layout(self):
         for target,fpu,layout in ((TARGET,HARDWARE,None),(TARGET,HARDWARE,'aero15t'),
                                   (TARGET,'SOFT','goz-shuttle'),('STM32F401RC',HARDWARE,'goz-g2t')):

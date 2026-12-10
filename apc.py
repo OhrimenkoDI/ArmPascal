@@ -439,7 +439,7 @@ def main(argv=None):
     compile_cmd.add_argument('--dtcm-layout', choices=dtcm_layouts,
                              help='Select a verified project DTCM layout')
     compile_cmd.add_argument('--legacy-fpscr', action='store_true',
-                             help='Use measured mPARM rounding for the selected project DTCM layout')
+                             help='Use mPARM round-toward-zero on STM32H7 or a verified F767 GOZ layout')
     compile_cmd.add_argument('--goz-g2t-legacy-fpscr', action='store_true',
                              help='Use GOZ-G2T mPARM rounding at hardware FPU startup')
     from compat.fixes import FIX_NAMES
@@ -455,7 +455,7 @@ def main(argv=None):
     mparm_cmd.add_argument('--dtcm-layout', choices=dtcm_layouts,
                            help='Select a verified project DTCM layout')
     mparm_cmd.add_argument('--legacy-fpscr', action='store_true',
-                           help='Use measured mPARM rounding for the selected project DTCM layout')
+                           help='Use mPARM round-toward-zero on STM32H7 or a verified F767 GOZ layout')
     mparm_cmd.add_argument('--goz-g2t-legacy-fpscr', action='store_true',
                            help='Use GOZ-G2T mPARM rounding at hardware FPU startup')
     mparm_cmd.add_argument('--library', choices=LIBRARY_IDS, action='append', default=[])
