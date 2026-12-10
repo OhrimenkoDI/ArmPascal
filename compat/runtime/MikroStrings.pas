@@ -23,6 +23,7 @@ procedure MikroWordToStrWithZeros(Value: Word; var Dest: array of Byte);
 procedure MikroLongWordToStr(Value: LongWord; var Dest: array of Byte);
 procedure MikroLtrim(var Dest: array of Byte);
 procedure MikroRtrim(var Dest: array of Byte);
+function MikroStrToFloat(const Source: array of Byte): System.Single;
 function MikroStrToWord(const Source: array of Byte): Word;
 function MikroStrToInt(const Source: array of Byte): System.SmallInt;
 function MikroHexToByte(const Source: array of Byte): Byte;
@@ -45,6 +46,10 @@ procedure __APCAppendLiteral(var Dest: array of Byte; const Suffix: ShortString)
 procedure __APCConcatAppend(var Dest: array of Byte; const Source: array of Byte; const Suffix: ShortString);
 
 implementation
+
+{$define APC_GENERAL_DECIMAL}
+{$I MikroDecimal.inc}
+{$undef APC_GENERAL_DECIMAL}
 
 const
   HexDigits: array[0..15] of Byte = (48,49,50,51,52,53,54,55,56,57,65,66,67,68,69,70);

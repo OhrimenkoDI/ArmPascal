@@ -68,6 +68,8 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
     optimizer = optimization_flags(selected.name, profile, optimize_size)
     from compat.h743_legacy_clock import verify as verify_h743_legacy_clock
     verify_h743_legacy_clock(fixes, selected.name, libraries)
+    from compat.h743_legacy_double import verify as verify_h743_legacy_double
+    verify_h743_legacy_double(fixes, selected.name)
     from compat.libraries import resolve_libraries
     library_plan=resolve_libraries(libraries,selected.name)
     if rtl_profile == 'full' and selected.name != 'STM32G030F6':

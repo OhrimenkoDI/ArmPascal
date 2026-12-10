@@ -76,10 +76,26 @@ def string_index_literals(tokens,variables,module):
     relations={'=','<>','<','>','<=','>='}
     starts={'(',':=','if','while','until','and','or'}
     ends={')','then','do','and','or',';','end','else'}
+    constants=None
     for i,key in enumerate(keys):
         if key not in variables or variables[key].character_array or i+4>=len(tokens) or keys[i+1]!='[':
             continue
-        if keys[i+3]!=']' or tokens[i+2].kind not in ('id','number','hex'):
+        close=i+3
+        simple=keys[close]==']' and tokens[i+2].kind in ('id','number','hex')
+        constant_index=False
+        if not simple and i+6<len(tokens) and keys[i+3] in ('+','-') and keys[i+5]==']':
+            capacity=variables[key].capacity
+            if capacity is not None:
+                from .capacities import CapacityConstants
+                if constants is None:
+                    constants=CapacityConstants(tokens)
+                try:
+                    constant_index=constants.expression(i+2,i+5)<=capacity
+                except ValueError:
+                    pass
+                if constant_index:
+                    close=i+5
+        if not (simple or constant_index):
             # The native Copy terminator uses a signed 16-bit index. Only
             # the observed Integer-Word+1 form on an open string is handled.
             if (variables[key].parameter and i+11<len(tokens) and i and keys[i-1] in ('begin',';','then','else','do')
@@ -91,18 +107,18 @@ def string_index_literals(tokens,variables,module):
                 edits.extend(replacement(tokens,i+9,0,i+11))
                 handled.add(tokens[i+9].start)
             continue
-        op=keys[i+4]
-        if op in relations|{':='} and i+5<len(tokens):
-            parsed=ordinal(tokens,i+5)
+        op=keys[close+1]
+        if op in relations|{':='} and close+2<len(tokens):
+            parsed=ordinal(tokens,close+2)
             before=keys[i-1] if i else ''
             allowed_before={'begin',';','then','else','do'} if op==':=' else starts
             if parsed is not None and before in allowed_before:
                 value,end=parsed
                 allowed_end={';','end','else'} if op==':=' else ends
                 if end<len(tokens) and keys[end] in allowed_end:
-                    edits.extend(replacement(tokens,i+5,value,end));handled.add(tokens[i+5].start)
+                    edits.extend(replacement(tokens,close+2,value,end));handled.add(tokens[close+2].start)
         # A literal can also be the left operand, e.g. '0' <= value[i].
-        if i>=3 and keys[i-1] in relations and keys[i+4] in ends:
+        if i>=3 and keys[i-1] in relations and keys[close+1] in ends:
             for start in [i-2,i-3]:
                 parsed=ordinal(tokens,start)
                 if parsed is None:continue

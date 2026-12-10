@@ -56,14 +56,16 @@ class GozWindowStrToFloatTests(unittest.TestCase):
                  'function NumStrF(var source:string;n:word):real; begin '
                  'NumStrS(source,str50,n); ltrim(str50); rtrim(str50); '
                  'result:=StrToFloat(str50); end; end.')
-        with self.assertRaisesRegex(CompatibilityError,'MP016.*String argument'):
-            translate(probe,target=TARGET)
+        generic,_ = translate(probe,target=TARGET)
+        self.assertIn('MikroStrings.MikroStrToFloat(str50)',generic)
+        self.assertNotIn('APCGozWindowReal',generic)
         generated,_ = translate(probe,target=TARGET,goz_window_strtofloat=True)
         self.assertIn('APCGozWindowReal.ParseDecimal(str50)',generated)
         self.assertIn('MikroStrings.MikroRtrim(str50)',generated)
         unrelated = 'program Test; var S:string[50]; Number:Real; begin Number:=StrToFloat(S); end.'
-        with self.assertRaisesRegex(CompatibilityError,'MP016.*String argument'):
-            translate(unrelated,target=TARGET)
+        generic,_ = translate(unrelated,target=TARGET)
+        self.assertIn('MikroStrings.MikroStrToFloat(S)',generic)
+        self.assertNotIn('APCGozWindowReal',generic)
 
 class AeroStrToFloatTests(unittest.TestCase):
     def test_pinned_aero_extractor_and_decimal_suffix(self):

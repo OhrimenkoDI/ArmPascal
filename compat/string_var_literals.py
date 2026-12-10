@@ -212,7 +212,7 @@ def lower_var_string_literals(module, project, strings):
     candidates = []
     for i in range(1,len(keys)-2):
         if (tokens[i].kind!='id' or keys[i+1]!='('
-                or keys[i-1] not in ('begin',';','then','else','do','if',':=','and','or','not')):
+                or keys[i-1] not in ('begin',';','then','else','do','if',':=','and','or','not','(')):
             continue
         spans = argument_spans(keys,i+1)
         plain=len(spans) in (1,2,3) and any(end==start+1 and tokens[start].kind=='literal' for start,end in spans[:2])
@@ -272,7 +272,7 @@ def lower_var_string_literals(module, project, strings):
         if signature is None:
             continue
         kind,_,argument = signature
-        if kind not in ('function','equality') and keys[i-1] in ('and','or','not'):
+        if kind not in ('function','equality') and keys[i-1] in ('and','or','not','('):
             continue
         if kind == 'scanner':
             if owner is not module or len(spans)!=1 or keys[i-1] in (':=','if'):
