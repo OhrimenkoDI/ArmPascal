@@ -16,13 +16,13 @@ sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def write(path,text):
     path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(text.replace('\n','\r\n').encode('ascii'));return path
 
-def prepare(form):
+def prepare(form, work=WORK):
     declarations='var Results:array[0..0]of dword;InputVector,InputEnable:dword;\n'
     body='procedure RunProbe;begin if InputEnable=1 then NVIC_IntEnable(InputVector) else NVIC_IntDisable(InputVector);Results[0]:=$600D0086;end;\n'
     if form=='program':
-        return write(WORK/'input/program/NVICProbe.mpas','program NVICProbe;'+declarations+body+'begin RunProbe;while true do;end.'),[]
-    unit=write(WORK/'input/unit/NVICBody.mpas','unit NVICBody;'+declarations+'procedure RunProbe;implementation\n'+body+'end.')
-    return write(WORK/'input/unit/NVICProbe.mpas','program NVICProbe;uses NVICBody;begin RunProbe;while true do;end.'),[unit]
+        return write(work/'input/program/NVICProbe.mpas','program NVICProbe;'+declarations+body+'begin RunProbe;while true do;end.'),[]
+    unit=write(work/'input/unit/NVICBody.mpas','unit NVICBody;'+declarations+'procedure RunProbe;implementation\n'+body+'end.')
+    return write(work/'input/unit/NVICProbe.mpas','program NVICProbe;uses NVICBody;begin RunProbe;while true do;end.'),[unit]
 
 def observe(out,target,vector,enable,mutation=None,*,valid=VALID):
     data=bytearray((out/'NVICProbe.bin').read_bytes())
@@ -40,6 +40,12 @@ def observe(out,target,vector,enable,mutation=None,*,valid=VALID):
     cpu.mem_protect(target.flash_base,target.flash_bytes,UC_PROT_READ|UC_PROT_EXEC)
     cpu.mem_map(target.ram_base,target.ram_bytes);cpu.mem_map(0xE000E000,0x2000)
     sp,entry=struct.unpack_from('<II',data);cpu.reg_write(UC_ARM_REG_SP,sp);cpu.reg_write(UC_ARM_REG_XPSR,1<<24)
+    if target.name == 'STM32H743VI':
+        # The H743 startup clears the entire AXI SRAM in doubleword stores.
+        main = symbols['PASCALMAIN']
+        cpu.emu_start(entry, main, count=400000)
+        assert cpu.reg_read(UC_ARM_REG_PC) == main, 'Reset did not reach PASCALMAIN'
+        entry = main | 1
     traces=[];instructions=[];memory_positions=[];started=[];done=[];stopped=[]
     def code(uc,pc,size,user):
         if pc==run:

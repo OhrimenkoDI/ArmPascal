@@ -5,7 +5,7 @@ from .callback_project import Module
 from .scoped_aliases import declared_names
 
 ROOT=Path(__file__).resolve().parents[1]
-LIBRARY_IDS=('gpio-f401','gpio-f767','bit-ops-f767','nvic-f401','nvic-f767','systick-f401','systick-f767','systick-h7','serial-reads-f401','dma-config-f401','dma-buffers-f401','uart1-f401','uart2-rx-dma-f767','uart-f767','timer-registers-f767','eeprom-registers-f767','i2c2-f767','can1-f767','pwm-goz-f767','pow-goz-f767','window-io-f767','goz-commands-f767','startup-fp-goz-f767','i2c1-f401','timer-input-f401','dma1-flags-f401','tim3-pins-f401','tim3-registers-f401','dma1-config-f401','dma1-buffers-f401','dma1-start-f401','timer-tick-f401','delay-f401','clock-f401','clock-hse25-f401','integer-sqrt-f401','delay-f767','clock-hse8-f767','clock-tree-h7','clock-hse25-h743','clock-registers-h7','delay-hse25-h7','uart-dma-registers-h7')
+LIBRARY_IDS=('gpio-f401','gpio-f767','bit-ops-f767','nvic-f401','nvic-f767','nvic-h743','systick-f401','systick-f767','systick-h7','serial-reads-f401','dma-config-f401','dma-buffers-f401','uart1-f401','uart2-rx-dma-f767','uart-f767','timer-registers-f767','eeprom-registers-f767','i2c2-f767','can1-f767','pwm-goz-f767','pow-goz-f767','window-io-f767','goz-commands-f767','startup-fp-goz-f767','i2c1-f401','timer-input-f401','dma1-flags-f401','tim3-pins-f401','tim3-registers-f401','dma1-config-f401','dma1-buffers-f401','dma1-start-f401','timer-tick-f401','delay-f401','clock-f401','clock-hse25-f401','integer-sqrt-f401','delay-f767','clock-hse8-f767','clock-tree-h7','clock-hse25-h743','clock-registers-h7','delay-hse25-h7','uart-dma-registers-h7')
 
 
 @dataclass(frozen=True)
@@ -207,16 +207,21 @@ def resolve_libraries(ids=(),target=None):
             result.append(RuntimeLibrary(name,'MikroSysTickF401',ROOT/'libraries/stm32/MikroSysTickF401.pas',frozenset(names),
                 'SysTick word MMIO; checked literal writes, direct reads and bounded F767 elapsed counter; CTRL read clears COUNTFLAG, VAL write clears current/COUNTFLAG; field RMW is not atomic'))
             continue
-        if name in ('nvic-f401','nvic-f767'):
-            devices = ('STM32F767ZI',) if name=='nvic-f767' else ('STM32F401CC','STM32F401RC','STM32F401RE')
+        if name in ('nvic-f401','nvic-f767','nvic-h743'):
+            unit, devices = {
+                'nvic-f401': ('MikroNVICF401', ('STM32F401CC','STM32F401RC','STM32F401RE')),
+                'nvic-f767': ('MikroNVICF767', ('STM32F767ZI',)),
+                'nvic-h743': ('MikroNVICH743', ('STM32H743VI',)),
+            }[name]
             if target not in devices:
                 raise ValueError('LIB001: '+name+' requires an explicit '+ '/'.join(devices)+' target')
             from .interrupts import vector_table
-            names={r['legacyName'].lower() for r in vector_table(target) if r['vectorIndex']>=16 and r['stHandler']!='0'}
+            names = {vector_name.lower() for row in vector_table(target)
+                     if row['vectorIndex'] >= 16 and row['stHandler'] != '0'
+                     for vector_name in (row['legacyName'], *row.get('aliases', ()))}
             names.update(('nvic_intenable','nvic_intdisable'))
             if name=='nvic-f767':
                 names.update(('nvic_setintpriority','_nvic_int_priority_lvl7'))
-            unit = 'MikroNVICF767' if name=='nvic-f767' else 'MikroNVICF401'
             result.append(RuntimeLibrary(name,unit,ROOT/'libraries/stm32'/f'{unit}.pas',frozenset(names),
                 f'{unit[-4:]} valid external vector indices only; checked IVT-16, write-one ISER/ICER, DSB/ISB after disable; invalid/system/reserved values Halt(206) before NVIC access'))
             continue

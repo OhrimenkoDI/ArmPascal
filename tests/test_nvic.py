@@ -39,6 +39,24 @@ class NVICTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'LIB001'):
             resolve_libraries(['nvic-f767'],'STM32F401RC')
 
+    def test_h743_matches_external_vector_numbers_and_aliases(self):
+        target = 'STM32H743VI'
+        library, = resolve_libraries(['nvic-h743'], target)
+        expected = {name: row['vectorIndex'] for row in vector_table(target)
+                    if row['vectorIndex'] >= 16 and row['stHandler'] != '0'
+                    for name in (row['legacyName'], *row.get('aliases', ()))}
+        source = library.source.read_text(encoding='ascii')
+        constants = {name: int(value) for name, value in re.findall(r'(IVT_INT_\w+) = (\d+);', source)}
+        self.assertEqual(constants, expected)
+        cases = re.search(r'case IVT of\s+([0-9,\s]+):', source)[1]
+        self.assertEqual({int(value) for value in cases.split(',')}, set(expected.values()))
+        self.assertEqual({name: constants[name] for name in ('IVT_INT_UART4', 'IVT_INT_UART7',
+                         'IVT_INT_DMA2_STR4', 'IVT_INT_DMA2_STR6')},
+                         {'IVT_INT_UART4': 68, 'IVT_INT_UART7': 98,
+                          'IVT_INT_DMA2_STR4': 76, 'IVT_INT_DMA2_STR6': 85})
+        with self.assertRaisesRegex(ValueError, 'LIB001'):
+            resolve_libraries(['nvic-h743'], 'STM32H723ZG')
+
     def test_conflicts(self):
         for declaration in ('var IVT_INT_TIM2:dword;','procedure NVIC_IntEnable;begin end;',
                             'const IVT_INT_OTG_FS=0;','uses MikroNVICF401;',
