@@ -35,7 +35,7 @@ def optimization_flags(target, profile, optimize_size=False):
 
 
 def board_sources(target, *, fixed_dtcm_record=False, fixed_uart2_rx=False, fixed_uart5_rx=False, dtcm_layout=None,
-                  goz_g2t_legacy_fpscr=False, legacy_fpscr=False, sram_sections=()):
+                  goz_g2t_legacy_fpscr=False, legacy_fpscr=False, sram_sections=(), h743_power_startup=False):
     from .startup_fpscr import startup_fpscr_bits
     fpscr_bits = startup_fpscr_bits(target.name,target.fpu,dtcm_layout,legacy_fpscr=legacy_fpscr,
                                    goz_g2t_legacy_fpscr=goz_g2t_legacy_fpscr)
@@ -112,6 +112,31 @@ def board_sources(target, *, fixed_dtcm_record=False, fixed_uart2_rx=False, fixe
     if target.reserved_irqs:
         irq_table = ''.join('  .word 0\n' if i in target.reserved_irqs else '  .word Default_Handler\n'
                             for i in range(target.irqs))
+    power_init = ''
+    if h743_power_startup:
+        if target.name != 'STM32H743VI':
+            raise ValueError('H743 supply startup requires STM32H743VI')
+        # Complete the power-on supply configuration while retaining the board's
+        # LDO/BYPASS selection. Run without RAM until ACTVOSRDY is asserted.
+        power_init = '''  ldr r0, =0x5802480c
+  ldr r1, [r0]
+  tst r1, #4
+  beq .Lh743_wait_actvos
+  bic r1, r1, #4
+  str r1, [r0]
+  dsb
+.Lh743_wait_actvos:
+  ldr r0, =0x58024804
+  ldr r2, =0x100000
+.Lh743_poll_actvos:
+  ldr r1, [r0]
+  tst r1, #0x2000
+  bne .Lh743_power_ready
+  subs r2, #1
+  bne .Lh743_poll_actvos
+  b _haltproc
+.Lh743_power_ready:
+'''
     axi_init = ''
     bss_init = '''  ldr r1, =_bss_start
   ldr r2, =_bss_end
@@ -161,7 +186,7 @@ g_vectors:
 .thumb_func
 _START:
   cpsid i
-{axi_init}{extended_ram_init}  ldr r0, =_etext
+{power_init}{axi_init}{extended_ram_init}  ldr r0, =_etext
   ldr r1, =_data
   ldr r2, =_edata
 1:
@@ -269,7 +294,8 @@ def build(cfg, profile, backend):
     assembly, unit = board_sources(target, fixed_dtcm_record=fixed_dtcm_record,
                                    fixed_uart2_rx=fixed_uart2_rx, fixed_uart5_rx=fixed_uart5_rx,
                                    dtcm_layout=dtcm_layout, goz_g2t_legacy_fpscr=goz_g2t_legacy_fpscr,
-                                   legacy_fpscr=legacy_fpscr, sram_sections=sram_sections)
+                                   legacy_fpscr=legacy_fpscr, sram_sections=sram_sections,
+                                   h743_power_startup=cfg.get('h743PowerStartup',False))
     bindings=cfg.get('interruptBindings',[])
     org_flags=[]
     boot_units=()

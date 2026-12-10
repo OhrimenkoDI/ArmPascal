@@ -355,7 +355,8 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
            'firstAbsoluteDTCM': min((mapping['firstAbsoluteDTCM'] for mapping in maps.values()
                                     if mapping['firstAbsoluteDTCM'] is not None), default=None),
            'dtcmLayout': dtcm_layout, 'optimizeSize':optimize_size, 'gozG2TLegacyFPSCR':goz_g2t_legacy_fpscr,
-           'legacyFPSCR':legacy_fpscr}
+           'legacyFPSCR':legacy_fpscr,
+           'h743PowerStartup':'clock-hse25-h743' in libraries}
     def remap(message):
         def replace(match):
             key = Path(match[1]).stem.lower()
