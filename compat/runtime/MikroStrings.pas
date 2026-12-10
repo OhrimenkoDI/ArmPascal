@@ -15,6 +15,7 @@ procedure MikroWordToHex(Value: Word; var Dest: array of Byte);
 procedure MikroLongIntToHex(Value: System.LongInt; var Dest: array of Byte);
 procedure MikroLongWordToHex(Value: LongWord; var Dest: array of Byte);
 procedure MikroByteToStr(Value: Byte; var Dest: array of Byte);
+procedure MikroIntToStr(Value: System.SmallInt; var Dest: array of Byte);
 procedure MikroWordToStr(Value: Word; var Dest: array of Byte);
 procedure MikroWordToStrWithZeros(Value: Word; var Dest: array of Byte);
 procedure MikroLongWordToStr(Value: LongWord; var Dest: array of Byte);
@@ -59,6 +60,26 @@ begin
   Dest[2] := 48 + Value - Tens * 10;
   Dest[3] := 0;
 end;
+
+procedure MikroIntToStr(Value: System.SmallInt; var Dest: array of Byte);
+var Magnitude, Quotient: LongWord;
+    Index: SizeInt;
+begin
+  if Length(Dest) < 7 then Halt(201);
+  for Index := 0 to 4 do Dest[Index] := 32;
+  Dest[5] := 48;
+  Dest[6] := 0;
+  Magnitude := LongWord(Abs(System.LongInt(Value)));
+  Index := 5;
+  while Magnitude <> 0 do begin
+    Quotient := (Magnitude * 52429) shr 19;
+    Dest[Index] := 48 + Magnitude - Quotient * 10;
+    Magnitude := Quotient;
+    Dec(Index);
+  end;
+  if Value < 0 then Dest[Index] := 45;
+end;
+
 
 procedure MikroWordToStr(Value: Word; var Dest: array of Byte);
 var i: SizeInt;

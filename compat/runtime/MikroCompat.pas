@@ -5,6 +5,9 @@ interface
 { Legacy memcpy is a procedure with a 16-bit count and forward byte copying. }
 procedure MikroMemcpy(Destination, Source: Pointer; Count: Word);
 
+function __APCVolatileLoad32(Address: PLongWord): LongWord;
+procedure __APCVolatileStore32(Address: PLongWord; Value: LongWord);
+
 { Truncation for a proven nonnegative binary32 value in the Word range. }
 function MikroTruncPositiveSingleToWord(Value: Single): Word;
 
@@ -45,6 +48,16 @@ function MikroHighest32(Value: Single): Byte; overload; inline;
 function MikroHighest32(Value: Double): Byte; overload; inline;
 
 implementation
+
+function __APCVolatileLoad32(Address: PLongWord): LongWord; assembler; nostackframe;
+asm
+  ldr r0, [r0]
+end;
+
+procedure __APCVolatileStore32(Address: PLongWord; Value: LongWord); assembler; nostackframe;
+asm
+  str r1, [r0]
+end;
 
 function MikroTruncPositiveSingleToWord(Value: Single): Word;
 var Bits, Exponent, Significand: LongWord;

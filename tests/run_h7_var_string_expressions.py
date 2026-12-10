@@ -29,12 +29,18 @@ PROGRAM = '''program VarStringExprProbe;
 uses uPrefixCompare;
 const Width = 8;
 var Formatted: string[5];
+    FormattedInteger: string[7];
     First, Second: string[80];
     Value: Byte;
 
 procedure FormatOctet(Octet: Byte; var Buffer: string[5]);
 begin
   ByteToStr(Octet, Buffer);
+end;
+
+procedure FormatInteger(Number: Integer; var Buffer: string[7]);
+begin
+  IntToStr(Number, Buffer);
 end;
 
 function Matches(var Input, Reference: string[80]): Boolean;
@@ -56,6 +62,7 @@ end;
 
 begin
   FormatOctet(Value, Formatted);
+  FormatInteger(-32768, FormattedInteger);
   ReadDigit(First, 0, Value);
   if EqualsLiteral(Second) or Matches(First, Second) then
     System.PByte($24001200)^ := 1;
@@ -133,6 +140,15 @@ def format_bytes(cpu, stack, fmt, output):
     return result
 
 
+def signed_formats(cpu, stack, fmt, output):
+    for value in range(-32768,32768):
+        cpu.mem_write(output-1,SENTINEL*10)
+        call(cpu,stack,fmt,value&0xffffffff,output)
+        actual=bytes(cpu.mem_read(output-1,10))
+        expected=SENTINEL+f'{value:6d}'.encode('ascii')+b'\0'+SENTINEL*2
+        assert actual==expected,(value,actual,expected)
+
+
 def examples():
     good = PREFIX + b' '
     return [good, *(good[:i]+b'Q'+good[i+1:] for i in range(len(good))), good+b'extra']
@@ -147,6 +163,12 @@ def archived():
         '06d5d3337a903b0c766386c20c22446910b9cc67a41baa122748ccb8e70b3779', compare, 0x08003422))
     stack, left, right = OLD_RAM+0x70000, OLD_RAM+LEFT_OFFSET, OLD_RAM+RIGHT_OFFSET
     rows = format_bytes(cpu, stack, fmt, left)
+    integer_entry=0x080092EC
+    cpu.mem_write(integer_entry,listing_code('RoketPas',
+        'd67465c62a068c523e99286c8f271e8bc7cfd03821703ae7b8695a110982adf4',
+        integer_entry,0x08009378))
+    cpu.mem_write(0x08009378,struct.pack('<i',-32768))
+    signed_formats(cpu,stack,integer_entry,left)
     cpu.mem_write(left, PREFIX+b' \0')
     prefix_values = []
     for text in examples():
@@ -190,6 +212,8 @@ def observe(out, target, legacy):
     compare, = (value for name, value in symbols.items() if '_$$_MATCHES$' in name)
     left,right=NEW_RAM+LEFT_OFFSET,NEW_RAM+RIGHT_OFFSET
     assert format_bytes(cpu, stack, fmt, left) == legacy[0]
+    integer_entry,=(value for name,value in symbols.items() if '_$$_FORMATINTEGER$' in name)
+    signed_formats(cpu,stack,integer_entry,left)
     for reference, expected in zip(examples(), legacy[1], strict=True):
         source=PREFIX+b'\0'+SENTINEL*73
         saved=reference+b'\0'+SENTINEL*(80-len(reference))
@@ -229,9 +253,9 @@ def main():
             out=WORK/name/profile
             result=apc.build(source,[unit],out,profile,target=name)
             observe(out,get_target(name),legacy)
-            report[name+'/'+profile]={'byteCases':256,'archivedPrefixCases':len(examples()),
+            report[name+'/'+profile]={'byteCases':256,'integerCases':65536,'archivedPrefixCases':len(examples()),
                                        'shortPrefixCases':2,'nibbleCases':256,'equalityCases':len(legacy[3]),'sha256':result['sha256']}
-            print(name,profile,'256 decimals, 256 Char values, 12 prefixes and 12 equalities pass',flush=True)
+            print(name,profile,'256 Byte and 65536 Integer formats, 256 Char values, 12 prefixes and 12 equalities pass',flush=True)
     (WORK/'results.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
 
 

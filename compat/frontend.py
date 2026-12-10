@@ -268,6 +268,11 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     from .absolute_sfr import lower_absolute_sfr
     sfr_edits, sfr_starts = lower_absolute_sfr(sig, path, target, fixed_sfr_starts, project=project_string_storage)
     string_edits.extend(sfr_edits)
+    from .volatile_ram import lower_volatile_ram
+    volatile_edits, volatile_starts=lower_volatile_ram(sig,path,project_string_storage,approved_with)
+    string_edits.extend(volatile_edits)
+    from .pointer_casts import lower_word_pointer_casts
+    string_edits.extend(lower_word_pointer_casts(sig,path,project_string_storage))
     from .ram_sections import section_literals
     sram_literals = section_literals(sig, path, target)
     literal_starts.update(sram_literals)
@@ -384,7 +389,7 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
         goz_sfr_edits,goz_sfr_members = lower_goz_sfr(sig,goz_window_device_sfr,string_edits)
         string_edits.extend(goz_sfr_edits)
         member_starts.update(goz_sfr_members)
-    issues = findings(tokens, literal_starts, alias_starts | gpio_starts | irq_allowed | sfr_starts | fixed_sfr_starts | absolute_ram_starts | barrier_starts | delay_asm | sqrt_asm | vector_types,
+    issues = findings(tokens, literal_starts, alias_starts | gpio_starts | irq_allowed | sfr_starts | fixed_sfr_starts | volatile_starts | absolute_ram_starts | barrier_starts | delay_asm | sqrt_asm | vector_types,
                       member_starts | gpio_starts)
     if issues:
         t, code, message = issues[0]

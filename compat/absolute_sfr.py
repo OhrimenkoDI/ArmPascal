@@ -17,6 +17,12 @@ H7_DMA_WINDOWS = (
     (0x58025800, 0x58025820),  # DMAMUX2 channels 0..7
     (0x58025900, 0x58025920),  # DMAMUX2 request generators 0..7
 )
+H7_CORE_DWORDS = {
+    0xE0001000,  # DWT_CTRL
+    0xE0001004,  # DWT_CYCCNT
+    0xE0001FB0,  # DWT_LAR
+    0xE000EDFC,  # CoreDebug DEMCR
+}
 ARRAY_WINDOWS = {
     'STM32F767ZI': ((0x40013808, 0x40013818),),  # SYSCFG_EXTICR1..4
     **dict.fromkeys(H7_DMA_TARGETS, H7_DMA_WINDOWS),
@@ -100,8 +106,9 @@ def lower_absolute_sfr(tokens, path, target, handled=(), *, project=None):
         except ValueError:
             raise CompatibilityError(path, address, 'MP005', 'Declared SFRs require a literal MMIO address') from None
         if selected in H7_DMA_TARGETS:
-            if width != 4 or value % 4 or not in_register_window(value, width, H7_DMA_WINDOWS):
-                fail(index+1, 'STM32H7 DMA configuration and address registers require a mapped DWord address')
+            mapped = value in H7_CORE_DWORDS or in_register_window(value, width, H7_DMA_WINDOWS)
+            if width != 4 or value % 4 or not mapped:
+                fail(index+1, 'STM32H7 DMA and core debug registers require a mapped DWord address')
         else:
             ahb1_apb = MMIO_START <= value <= MMIO_END - width
             otg_fs = 0x50000000 <= value <= 0x50040000 - width
