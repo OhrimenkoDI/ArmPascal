@@ -3,14 +3,9 @@ from .chararrays import index_in_bounds
 from .literals import constant_string
 
 
-def append_fixed_source(tokens, parts, variables, destination, assignment, resolve_name):
-    sources = [i for i, part in enumerate(parts[1:], 1) if len(part)==1
-               and part[0].kind=='id' and part[0].text.lower() in variables]
-    if not sources:
-        return None
-    if len(sources)!=1 or any(not part for part in parts):
-        raise ValueError('Long self-append requires one fixed source and literal prefix/suffix')
-    index, = sources
+def append_fixed_source(tokens, parts, index, variables, destination, assignment, resolve_name):
+    if any(not part for part in parts):
+        raise ValueError('Empty long concatenation operand')
     source, = parts[index]
     storage = variables[source.text.lower()]
     if storage.capacity is None or not 1<=storage.capacity<=255:
@@ -32,6 +27,18 @@ def append_fixed_source(tokens, parts, variables, destination, assignment, resol
     return edits, allowed, {head.start, source.start}
 
 
+def append_long_literal(tokens, destination, assignment, resolve_name):
+    suffix = tokens[2:]
+    value = constant_string(suffix, allow_single_code=True, resolve_name=resolve_name)
+    edits = [(destination.start, destination.start, 'MikroStrings.__APCAppendLiteral('),
+             (assignment.start, assignment.end, ','), (tokens[0].start, tokens[0].end, ''),
+             (tokens[1].start, tokens[1].end, ''),
+             (suffix[0].start, suffix[0].end, encode_literal(value)),
+             (tokens[-1].end, tokens[-1].end, ')')]
+    edits.extend((token.start,token.end,'') for token in suffix[1:])
+    allowed = {token.start for token in suffix if token.kind == 'literal' or token.text == '#'}
+    return edits, allowed, {tokens[0].start}
+
 def concat_parts(tokens, variables, destination, assignment, resolve_name=None):
     parts = []
     first = 0
@@ -47,20 +54,17 @@ def concat_parts(tokens, variables, destination, assignment, resolve_name=None):
 
     name = destination.text.lower()
     capacity = variables[name].capacity
+    long_prefix = None
     if capacity is not None and capacity > 255 and len(parts[0]) == 1 and parts[0][0].text.lower() == name:
-        fixed_append = append_fixed_source(tokens, parts, variables, destination, assignment, resolve_name)
-        if fixed_append is not None:
-            return fixed_append
-        suffix = tokens[2:]
-        value = constant_string(suffix, allow_single_code=True, resolve_name=resolve_name)
-        edits = [(destination.start, destination.start, 'MikroStrings.__APCAppendLiteral('),
-                 (assignment.start, assignment.end, ','), (tokens[0].start, tokens[0].end, ''),
-                 (tokens[1].start, tokens[1].end, ''),
-                 (suffix[0].start, suffix[0].end, encode_literal(value)),
-                 (tokens[-1].end, tokens[-1].end, ')')]
-        edits.extend((token.start,token.end,'') for token in suffix[1:])
-        allowed = {token.start for token in suffix if token.kind == 'literal' or token.text == '#'}
-        return edits, allowed, {tokens[0].start}
+        sources = [i for i, part in enumerate(parts[1:], 1) if len(part)==1
+                   and part[0].kind=='id' and part[0].text.lower() in variables]
+        if len(sources)==1:
+            return append_fixed_source(tokens,parts,sources[0],variables,destination,assignment,resolve_name)
+        if sources:
+            long_prefix = tokens[0], separators[0]
+            parts, separators = parts[1:], separators[1:]
+        else:
+            return append_long_literal(tokens,destination,assignment,resolve_name)
 
     allowed, used, elements = set(), set(), set()
     values = []
@@ -87,13 +91,15 @@ def concat_parts(tokens, variables, destination, assignment, resolve_name=None):
             values.append(constant_string(part, allow_single_code=True, resolve_name=resolve_name))
             allowed.update(t.start for t in part if t.kind == 'literal' or t.text == '#')
 
+    if long_prefix and elements:
+        raise ValueError('Long append requires fixed strings and literal fragments')
     if elements and (parts[0][0].start in elements or (values[0] is not None and len(values[0])==1)):
         raise ValueError('Concatenated string elements require a String operand before the first element')
     literal_length = sum(len(value) for value in values if value is not None)
     if literal_length > 255 or (capacity is not None and literal_length > capacity):
         raise ValueError('Constant portion of concatenation exceeds destination or 255-byte limit')
 
-    if (not elements and len(parts) >= 3 and parts[0][0].text.lower() == name
+    if (not long_prefix and not elements and len(parts) >= 3 and parts[0][0].text.lower() == name
             and values[:2] == [None, None] and None not in values[2:]):
         # Pass the fixed buffers directly and merge adjacent literal suffixes.
         # Keep intervening whitespace/comments and their original locations.
@@ -110,8 +116,14 @@ def concat_parts(tokens, variables, destination, assignment, resolve_name=None):
         return edits, allowed, used
 
     helper = '__APCConcatIndexed' if elements else '__APCConcat'
-    edits = [(destination.start, destination.start, helper+'('),
-             (assignment.start, assignment.end, ',[')]
+    edits = []
+    if long_prefix:
+        helper = 'MikroStrings.__APCAppendConcat'
+        head, separator = long_prefix
+        edits.extend(((head.start,head.end,''), (separator.start,separator.end,'')))
+        used.add(head.start)
+    edits.extend(((destination.start, destination.start, helper+'('),
+                  (assignment.start, assignment.end, ',[')))
     edits.extend((t.start, t.end, ',') for t in separators)
     for part, value in zip(parts, values):
         token = part[0]

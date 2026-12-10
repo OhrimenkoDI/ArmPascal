@@ -55,6 +55,19 @@ class VariableConcatTests(unittest.TestCase):
         self.assertIn('{left}', code)
         self.assertIn('{right}', code)
 
+    def test_long_append_accepts_multiple_fixed_sources(self):
+        source = ("program P; var Buffer:string[1024]; Key:string[32]; Digits:string[7]; "
+                  "begin Buffer:=Buffer {keep}+'AS5600 '+Key+'='+Digits+#13+#10; end.")
+        code = translate(source)[0]
+        self.assertIn('MikroStrings.__APCAppendConcat(Buffer,[',code)
+        self.assertIn('__APCConcatSource(Key)',code)
+        self.assertIn('__APCConcatSource(Digits)',code)
+        self.assertIn('{keep}',code)
+        for old,new in (('Digits:string[7]','Digits:string[300]'),
+                        ('+Digits','+Digits[0]+Digits'), ('+Key','+unknown')):
+            with self.subTest(new=new),self.assertRaisesRegex(CompatibilityError,'MP016'):
+                translate(source.replace(old,new))
+
     def test_unsafe_or_complex_inputs_are_rejected(self):
         for expression in ['t+unknown','t+Length(t)','t+(t)','t+t[9]','t[0]+t','t+t[i]',"t+#0", "t+'can''t'",'+'.join(['t']*17)]:
             with self.subTest(expression=expression),self.assertRaisesRegex(CompatibilityError,'MP016'):

@@ -46,6 +46,7 @@ function __APCConcatSource(const Source: array of Byte): TMikroConcatPart;
 function __APCConcatLiteral(Data: PChar; Count: LongWord): TMikroConcatPart;
 procedure __APCConcat(var Dest: array of Byte; const Parts: array of TMikroConcatPart);
 procedure __APCAppendLiteral(var Dest: array of Byte; const Suffix: ShortString);
+procedure __APCAppendConcat(var Dest: array of Byte; const Parts: array of TMikroConcatPart);
 procedure __APCAppendParts(var Dest: array of Byte; const Prefix: ShortString; const Source: array of Byte; const Suffix: ShortString);
 procedure __APCConcatAppend(var Dest: array of Byte; const Source: array of Byte; const Suffix: ShortString);
 function __APCConcatElement(constref Element: Byte): TMikroConcatPart;
@@ -403,6 +404,18 @@ begin
   if Start + Count >= Length(Dest) then Halt(201);
   for Index := 1 to Count do Dest[Start+Index-1] := Ord(Suffix[Index]);
   Dest[Start+Count] := 0;
+end;
+
+procedure __APCAppendConcat(var Dest: array of Byte; const Parts: array of TMikroConcatPart);
+var
+  Fragment: array[0..255] of Byte;
+  Offset, Count: SizeInt;
+begin
+  Offset := MikroStringLength(Dest);
+  __APCConcat(Fragment, Parts);
+  Count := MikroStringLength(Fragment);
+  if Offset + Count >= Length(Dest) then Halt(201);
+  Move(Fragment[0], Dest[Offset], Count+1);
 end;
 
 procedure __APCAppendParts(var Dest: array of Byte; const Prefix: ShortString; const Source: array of Byte; const Suffix: ShortString);
