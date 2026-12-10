@@ -30,6 +30,14 @@ end.'''
         self.assertIn('MikroSingleToWord(Frame.Reading.Value*System.Single(27.77777778))', code)
         self.assertIn('Word(Frame.Reading.Wide*27.77777778)', code)
 
+    def test_local_real_function_and_named_constant_in_casts(self):
+        source = ("program P; const Offset=1.0; var X:Real; B:Byte; W:Word; "
+                  "function Scale(A,B:Real):Real; begin Result:=A*B; end; "
+                  "begin B:=Byte(Scale(X,2.0)); W:=Word(Scale(X,2.0)+Offset); end.")
+        code = translate(source, target='STM32H743VI')[0]
+        self.assertIn('System.Byte(MikroCompat.MikroSingleToWord(Scale(X,2.0)))', code)
+        self.assertIn('MikroSingleToWord(Scale(X,2.0)+System.Single(Offset))', code)
+
     def test_visible_routine_named_word_is_preserved(self):
         source = 'program P; uses Custom; var X: Real; begin Word(X); end.'
         custom = ('unit Custom; procedure Word(X: Real); implementation '
