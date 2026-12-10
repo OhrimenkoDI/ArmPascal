@@ -38,6 +38,19 @@ class ScalarArrayTests(unittest.TestCase):
         result=translate(source)[0]
         self.assertIn('a:array[2..4]of word;b:array[0..2]of real',result)
 
+    def test_local_pointer_to_an_explicit_byte_array_range(self):
+        source = ("program P; function Peek(Payload:^Byte):Byte; "
+                  "var View:^array[3..5] of Byte; "
+                  "begin View:=Payload; Result:=View^[4]; end; begin end.")
+        code = translate(source)[0]
+        self.assertIn('__APCArray_byte_3_5 = array[3..5] of System.Byte;',code)
+        self.assertIn('View:=__APCArray_byte_3_5_Ptr(Payload)',code)
+        self.assertIn('Result:=View^[4]',code)
+        with self.assertRaisesRegex(CompatibilityError,'MP019'):
+            translate(source.replace('[3..5]','[5..3]'))
+        code = translate(source.replace('Payload:^Byte','Payload:^Word'))[0]
+        self.assertIn('View:=Payload',code)
+
     def test_imported_typed_integer_literal_is_a_scalar_array_count(self):
         sizes='unit FrameSizes;const PacketCount:DWord=1524;implementation end.'
         source=('program P;uses FrameSizes;'

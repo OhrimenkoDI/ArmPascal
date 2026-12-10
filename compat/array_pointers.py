@@ -4,7 +4,18 @@ from .callback_project import Module
 from .capacities import CapacityConstants
 from .ram_scopes import ScalarScopes
 from .ram_sections import REGIONS
-from .sbit_bindings import public_names
+from .sbit_bindings import named_with_scopes, public_names
+
+
+def visible_storage(scopes, index):
+    name = scopes.module.keys[index]
+    scope = scopes.owners[index]
+    bindings = scopes.names.get(name, ())
+    local = [entry for entry in bindings if scope and entry.scope==scope]
+    available = local or [entry for entry in bindings if entry.scope==0]
+    if len(available)==1 and available[0].declaration<index:
+        return available[0]
+    return None
 
 
 def lower_array_pointers(tokens, path, target=None, project=None):
@@ -40,17 +51,29 @@ def lower_array_pointers(tokens, path, target=None, project=None):
     for i,end in candidates:
         declaration=i-3
         name=keys[declaration]
-        binding=scopes.names.get(name,())
-        if (len(binding)!=1 or binding[0].declaration!=declaration or binding[0].storage!='module'
+        owner = scopes.owners[declaration]
+        binding = [entry for entry in scopes.names.get(name,()) if entry.scope==owner]
+        if (len(binding)!=1 or binding[0].declaration!=declaration
+                or binding[0].storage not in ('module','local')
                 or keys[declaration-1] not in ('var',';') or keys[end+3:end+4]!=[';']):
-            fail(i,'A byte-array pointer needs one directly declared module-level variable')
+            fail(i,'A byte-array pointer needs one directly declared variable')
         try:
-            count,_=constants.string_capacity(i)
+            if '..' in keys[i+2:end]:
+                separator = keys.index('..',i+2,end)
+                lower = constants.expression(i+2,separator)
+                upper = constants.expression(separator+1,end)
+                if not 1<=upper-lower+1<=65534:
+                    raise ValueError('Byte-array pointer needs a range of 1..65534 elements')
+            else:
+                count,_ = constants.string_capacity(i)
+                lower, upper = 0, count-1
         except ValueError as exc:
             fail(i,str(exc))
-        alias=f'__APCArray_byte_{count}'
+        count = upper-lower+1
+        suffix = str(count) if lower==0 else f'{lower}_{upper}'
+        alias=f'__APCArray_byte_{suffix}'
         pointer=alias+'_Ptr'
-        types[alias]=f'{alias} = array[0..{count-1}] of System.Byte;'
+        types[alias]=f'{alias} = array[{lower}..{upper}] of System.Byte;'
         types[pointer]=f'{pointer} = ^{alias};'
         edits.append((tokens[i-1].start,tokens[i-1].end,pointer))
         edits.extend((tok.start,tok.end,'') for tok in tokens[i:end+3])
@@ -58,22 +81,29 @@ def lower_array_pointers(tokens, path, target=None, project=None):
         array_bindings[declaration]=(pointer,count)
 
     d2_target,start,size=REGIONS['d2']
-    if (target or '').upper()!=d2_target:
-        return edits,types,consumed
+    check_d2 = (target or '').upper()==d2_target
+    with_ranges = named_with_scopes(module)
 
     for i in range(1,len(keys)-3):
         if (keys[i-1] not in ('begin',';','then','else','do','repeat')
                 or keys[i+1]!=':=' or keys[i+3] not in (';','end','else')):
             continue
-        name=keys[i]
-        scope=scopes.owners[i]
-        bindings=scopes.names.get(name,())
-        local=[entry for entry in bindings if scope and entry.scope==scope]
-        visible=local or [entry for entry in bindings if entry.scope==0]
-        if len(visible)!=1 or visible[0].declaration>=i:
+        destination = visible_storage(scopes,i)
+        if destination is None:
             continue
-        declaration=visible[0].declaration
-        binding=array_bindings.get(declaration)
+        declaration = destination.declaration
+        binding = array_bindings.get(declaration)
+        if (binding is not None and tokens[i+2].kind=='id' and with_ranges is not None
+                and not any(first<=i<=last for first,last in with_ranges)):
+            source = visible_storage(scopes,i+2)
+            if source is not None and source.storage in ('module','local','var-parameter','value-parameter'):
+                decl = source.declaration
+                if keys[decl+1:decl+4]==[':','^','byte'] and keys[decl+4] in (';',')'):
+                    token = tokens[i+2]
+                    edits.append((token.start,token.end,f'{binding[0]}({token.text})'))
+                    continue
+        if not check_d2:
+            continue
         if binding is None and keys[declaration+1:declaration+5]==[':','^','byte',';']:
             binding=('System.PByte',1)
         if binding is None:
