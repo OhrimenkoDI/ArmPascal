@@ -20,6 +20,17 @@ class CharValueParameterTests(unittest.TestCase):
         self.assertIn('Receive(System.AnsiChar(Stored[N]))',code)
         self.assertIn('Receive(System.AnsiChar(13))',code)
 
+    def test_boolean_char_predicate_accepts_a_verified_record_string_element(self):
+        source = ("program Probe; type TPayload=record Text:string[8];end; "
+                  "var Payload:TPayload; I:Byte; Found:Boolean; "
+                  "function IsDigit(Value:Char):Boolean; "
+                  "begin Result := (Value >= '0') and (Value <= '9'); end; "
+                  "begin Found:=IsDigit(Payload.Text[1+I]); end.")
+        code = translate(source)[0]
+        self.assertIn('Value >= System.AnsiChar(48)',code)
+        self.assertIn('Value <= System.AnsiChar(57)',code)
+        self.assertIn('IsDigit(System.AnsiChar(Payload.Text[1+I]))',code)
+
     def test_interface_prototype_and_unrelated_lexical_name(self):
         code,_ = translate('unit Probe; function Receive(InterfaceName:char):byte; implementation '
                            'var Stored:string[4]; '+FUNCTION+

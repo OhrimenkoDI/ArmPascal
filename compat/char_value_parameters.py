@@ -12,10 +12,11 @@ class CharHeader:
     parameters: tuple[int,...]
     closing: int
     has_byte_output: bool = False
+    single_predicate: bool = False
 
     @property
     def shape(self):
-        return len(self.parameters), self.has_byte_output
+        return len(self.parameters), self.has_byte_output, self.single_predicate
 
 
 def char_headers(module):
@@ -27,6 +28,8 @@ def char_headers(module):
             continue
         if keys[i+6:i+10] in ([')',':','byte',';'], [')',':','longint',';']):
             header = CharHeader(i+1, (i+3,), i+9)
+        elif keys[i+6:i+10]==[')',':','boolean',';']:
+            header = CharHeader(i+1, (i+3,), i+9, single_predicate=True)
         elif (keys[i+6:i+8]==[';','var'] and i+14<len(keys) and tokens[i+8].kind=='id'
               and keys[i+9:i+15]==[':','byte',')',':','boolean',';']):
             header = CharHeader(i+1, (i+3,), i+14, has_byte_output=True)
@@ -149,7 +152,7 @@ def local_char_values(module, project, strings):
         formal_uses.update(references)
         visible_calls[name] = closing,header.shape
 
-    def lower_argument(start,stop,byte_output):
+    def lower_argument(start,stop,byte_output,single_predicate):
         parsed = ordinal(tokens,start)
         if parsed is not None:
             value,end = parsed
@@ -163,10 +166,12 @@ def local_char_values(module, project, strings):
             except ValueError: return
             if binding.kind=='char':
                 scalar_arguments.add(start)
-        elif keys[start] in strings and '.' not in tokens[start].text and keys[start+1:start+2]==['['] and keys[stop-1]==']':
+        elif (keys[start] in strings and (single_predicate or '.' not in tokens[start].text)
+              and keys[start+1:start+2]==['['] and keys[stop-1]==']'):
             index = tokens[start+2:stop-1]
             simple = len(index)==1 and index[0].kind in ('id','number','hex')
-            arithmetic = (byte_output and not strings[keys[start]].character_array and arithmetic_index(index))
+            arithmetic = ((byte_output or single_predicate) and not strings[keys[start]].character_array
+                          and arithmetic_index(index))
             if not (simple or arithmetic):
                 return
             edits.append((tokens[start].start,tokens[start].start,'System.AnsiChar('))
@@ -180,7 +185,7 @@ def local_char_values(module, project, strings):
         if (i in inside_with or key not in visible_calls or keys[i+1]!='('
                 or keys[i-1] not in ('begin',';','then','else','do',':=','if','not','and','or')):
             continue
-        visible,(char_count,byte_output)=visible_calls[key]
+        visible,(char_count,byte_output,single_predicate)=visible_calls[key]
         if i<=visible:
             continue
         scope = scopes.owners[i]
@@ -196,5 +201,5 @@ def local_char_values(module, project, strings):
             if after!=output+1 or tokens[output].kind!='id':
                 continue
         for start,stop in operands[:char_count]:
-            lower_argument(start,stop,byte_output)
+            lower_argument(start,stop,byte_output,single_predicate)
     return formal_uses, scalar_arguments, edits, literals, elements
