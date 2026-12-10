@@ -164,7 +164,7 @@ def local_char_values(module, project, strings):
                 handled_uses.add(i)
         visible_calls[name] = closing,header.shape
 
-    def lower_argument(start,stop,byte_output,single_predicate):
+    def lower_argument(start,stop,byte_output,single_predicate,record_element):
         parsed = ordinal(tokens,start)
         if parsed is not None:
             value,end = parsed
@@ -178,7 +178,7 @@ def local_char_values(module, project, strings):
             except ValueError: return
             if binding.kind=='char':
                 handled_uses.add(start)
-        elif (keys[start] in strings and (single_predicate or '.' not in tokens[start].text)
+        elif (keys[start] in strings and (record_element or '.' not in tokens[start].text)
               and keys[start+1:start+2]==['['] and keys[stop-1]==']'):
             index = tokens[start+2:stop-1]
             simple = len(index)==1 and index[0].kind in ('id','number','hex')
@@ -193,11 +193,16 @@ def local_char_values(module, project, strings):
 
     from .sbit_calls import argument_spans
 
+    statement_context = {'begin',';','then','else','do',':=','if','not','and','or'}
+    arithmetic_context = {'+','-','*','/','div','mod'}
     for i,key in enumerate(keys[1:-3],1):
-        if (i in inside_with or key not in visible_calls or keys[i+1]!='('
-                or keys[i-1] not in ('begin',';','then','else','do',':=','if','not','and','or')):
+        if i in inside_with or key not in visible_calls or keys[i+1]!='(':
             continue
         visible,(char_count,byte_output,single_predicate)=visible_calls[key]
+        record_element = char_count == 1 and not byte_output
+        numeric = record_element and not single_predicate
+        if keys[i-1] not in statement_context and not (numeric and keys[i-1] in arithmetic_context):
+            continue
         if i<=visible:
             continue
         scope = scopes.owners[i]
@@ -213,5 +218,5 @@ def local_char_values(module, project, strings):
             if after!=output+1 or tokens[output].kind!='id':
                 continue
         for start,stop in operands[:char_count]:
-            lower_argument(start,stop,byte_output,single_predicate)
+            lower_argument(start,stop,byte_output,single_predicate,record_element)
     return formal_uses, handled_uses, edits, literals, elements

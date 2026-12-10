@@ -11,10 +11,12 @@ from run_record_strings import native_values
 WORK = apc.ROOT / 'build/char-value-byte-store'
 NAME = 'CharValueByteProbe'
 MARKER = 0x600D00B9
-EXPECTED = [value * 257 for value in range(256)] + [255, 13]
+EXPECTED = [value * 257 for value in range(256)] + [255, 13, 65 * 257 + 66, 2000 + 66 * 2 - 65]
 SOURCE = f"""program {NAME};
 uses CharValueReceiver;
-var Results:array[0..258] of DWord;
+type TPayload = record Text: string[4]; end;
+var Results:array[0..260] of DWord;
+    Payload: TPayload;
     Encoded:string[2]; Index:Word; Destination:Byte;
 begin
   Encoded:='A';
@@ -25,7 +27,10 @@ begin
   end;
   if Store(#255,Destination) then Results[256]:=Destination;
   if Store(#13,Destination) then Results[257]:=Destination;
-  Results[258]:={MARKER};
+  Payload.Text:='AB';
+  Results[258]:=Decode(Payload.Text[0])*257+Decode(Payload.Text[1]);
+  Results[259]:=2000+Decode(Payload.Text[1])*2-Decode(Payload.Text[0]);
+  Results[260]:={MARKER};
   while true do;
 end.
 """

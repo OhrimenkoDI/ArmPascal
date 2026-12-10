@@ -31,6 +31,16 @@ class CharValueParameterTests(unittest.TestCase):
         self.assertIn('Value <= System.AnsiChar(57)',code)
         self.assertIn('IsDigit(System.AnsiChar(Payload.Text[1+I]))',code)
 
+    def test_numeric_char_function_in_arithmetic_accepts_a_verified_record_element(self):
+        source = ("program Probe; type TPayload=record Text:string[8];end; "
+                  "var Payload:TPayload; Value:Word; "
+                  "function Decode(Incoming:Char):Byte; "
+                  "begin Result := Byte(Incoming); end; "
+                  "begin Value:=2000+Decode(Payload.Text[0])*10+Decode(Payload.Text[1]); end.")
+        code = translate(source)[0]
+        self.assertIn('Decode(System.AnsiChar(Payload.Text[0]))*10', code)
+        self.assertIn('+Decode(System.AnsiChar(Payload.Text[1]))', code)
+
     def test_assigns_char_parameter_to_checked_byte_storage(self):
         source = ("program P; var Last:Byte; function Receive(Input:Char):Byte; "
                   "var Local:Byte; begin Local:=Input; Last:=Input; Result:=Local; end; "
