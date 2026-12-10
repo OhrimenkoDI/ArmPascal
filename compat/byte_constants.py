@@ -3,7 +3,7 @@
 Each initializer must contain exactly the declared number of simple values.
 No implicit encoding or padding. Routine-local initializers use checked declaration scopes.
 """
-from .ascii import ordinal,replacement
+from .ascii import BYTE_STORE_END, BYTE_STORE_START, byte_store_value, ordinal, replacement
 from .capacities import CapacityConstants
 from .callback_project import Module
 
@@ -145,23 +145,24 @@ def lower_array_byte_literals(module, project, fixed_byte_owner=None):
         if close+2>=len(keys):
             continue
         op = keys[close+1]
-        store = op==':=' and keys[i-1] in ('begin',';','then','else','do')
+        store = op==':=' and keys[i-1] in BYTE_STORE_START
         compare = (not word_sum and index_expression is None and tokens[i+2].kind in ('number','hex')
                    and op in ('=','<>') and keys[i-1] in ('(','if','while','until','and','or'))
         if not (store or compare):
             continue
         rhs = close+2
         parsed = ordinal(tokens,rhs)
-        ends = (';', 'end', 'else') if store else (')','then','do','and','or',';','end','else')
+        compare_ends = (')','then','do','and','or',';','end','else')
         if parsed is None:
             continue
         _,after = parsed
-        literal_sum = False
-        if (store and keys[after:after+1]==['+'] and after+3<len(keys)
+        literal_sum = store and keys[after:after+1]==['+'] and byte_store_value(keys,after)
+        if (store and not literal_sum and keys[after:after+1]==['+'] and after+3<len(keys)
                 and tokens[after+1].kind=='id' and keys[after+2]=='['):
             end = next((j for j in range(after+3,len(keys)) if keys[j] in (']',';')),len(keys))
-            literal_sum = (keys[end:end+1]==[']'] and keys[end+1:end+2] in ([';'],['end'],['else'])
+            literal_sum = (keys[end:end+1]==[']'] and end+1<len(keys) and keys[end+1] in BYTE_STORE_END
                            and arithmetic_index(tokens[after+3:end]))
+        ends = BYTE_STORE_END if store else compare_ends
         if literal_sum or (after<len(keys) and keys[after] in ends):
             candidates.append((i,rhs,parsed,store,word_sum,index_expression,cast_word,literal_sum))
     if not candidates or {'with','object','class'}.intersection(keys):
@@ -320,6 +321,66 @@ def lower_array_byte_literals(module, project, fixed_byte_owner=None):
     return edits,handled
 
 
+def lower_scalar_byte_literals(module, project):
+    """Lower ASCII assignments and comparisons for directly bound Byte variables."""
+    keys, tokens = module.keys, module.tokens
+    relations = {'=','<>','<','>','<=','>='}
+    condition_start = {'if','while','until','(','not','and','or',':='}
+    condition_end = {')','then','do','and','or',';','end','else'}
+    candidates = []
+    for i in range(1,len(keys)-2):
+        if tokens[i].kind!='id' or (keys[i+2]!='#' and tokens[i+2].kind!='literal'):
+            continue
+        op = keys[i+1]
+        store = op==':=' and keys[i-1] in BYTE_STORE_START
+        compare = op in relations and keys[i-1] in condition_start
+        if not (store or compare):
+            continue
+        parsed = ordinal(tokens,i+2)
+        if parsed is None:
+            continue
+        _, stop = parsed
+        if (store and byte_store_value(keys,stop)
+                or compare and stop<len(keys) and keys[stop] in condition_end):
+            candidates.append((i,parsed))
+    if not candidates or {'with','object','class','label'}.intersection(keys):
+        return [],set()
+
+    from .const_pointers import enum_declarations
+    from .ram_scopes import ScalarScopes
+    from .record_members import has_storage_modifier
+    from .scoped_aliases import declared_names
+    from .sbit_bindings import public_names
+
+    protected = {'byte','system'}
+    declared = {keys[i] for i in declared_names(module) | enum_declarations(module)}
+    if module.name in protected or declared & protected:
+        return [],set()
+    for dependency,_ in module.imports:
+        owners = [owner for owner in getattr(project,'modules',()) if owner.is_unit and owner.name==dependency]
+        if len(owners)!=1 or protected.intersection(public_names(owners[0])):
+            return [],set()
+
+    def unsupported(*_):
+        raise ValueError
+
+    try:
+        scopes = ScalarScopes(module,{'byte':'byte'},unsupported)
+    except ValueError:
+        return [],set()
+    edits, handled = [],set()
+    for i,(value,stop) in candidates:
+        try:
+            binding = scopes.resolve(i)
+        except ValueError:
+            continue
+        if has_storage_modifier(module,binding.declaration):
+            continue
+        edits.extend(replacement(tokens,i+2,value,stop))
+        handled.add(tokens[i+2].start)
+    return edits,handled
+
+
 def lower_byte_constants(tokens,path,project=None,*,char_constants=None,fixed_byte_owner=None):
     from .frontend import CompatibilityError
     from .ram_scopes import ScalarScopes
@@ -408,4 +469,5 @@ def lower_byte_constants(tokens,path,project=None,*,char_constants=None,fixed_by
         edits.extend(local_edits);handled.update(local_handled)
     record_edits, record_literals = lower_record_byte_literals(module,project)
     array_edits, array_literals = lower_array_byte_literals(module,project,fixed_byte_owner)
-    return edits+record_edits+array_edits,handled | record_literals | array_literals
+    scalar_edits, scalar_literals = lower_scalar_byte_literals(module,project)
+    return edits+record_edits+array_edits+scalar_edits,handled | record_literals | array_literals | scalar_literals

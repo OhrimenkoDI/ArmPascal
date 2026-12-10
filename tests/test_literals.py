@@ -22,7 +22,7 @@ class ConstantStringTests(unittest.TestCase):
             with self.subTest(expression=expression),self.assertRaisesRegex(CompatibilityError,'MP016'):
                 translate('program P; var s:string[8]; begin s:='+expression+'; end.')
         with self.assertRaisesRegex(CompatibilityError,'MP001'):
-            translate('program P; var n:byte; begin n:=#13; end.')
+            translate('program P; var n:byte; begin n:=#256; end.')
 
     def test_fixed_parameter_and_field_but_not_open_parameter(self):
         result=translate("program P; type T=record s:string[8]; end; var a:T; begin a.s:='OK'+#13+#10; end.")[0]

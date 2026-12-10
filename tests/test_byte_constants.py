@@ -58,6 +58,45 @@ class ByteConstantTests(unittest.TestCase):
                 translate(changed)
 
 
+    def test_scalar_and_var_array_byte_stores_inside_case(self):
+        src = ("program P; type TBuffer=array[1..4] of Byte; "
+               "procedure Put(var B:TBuffer; I:Word); var N:Byte; "
+               "begin case I of 1: N:='T'; 2: N:='0'+Byte((I div 2) mod 10); "
+               "else N:=#224; end; case I of 1: B[I]:='L'; "
+               "2: B[I]:='0'+Byte(I div 2); else B[I]:=N end; end; begin end.")
+        code = translate(src)[0]
+        self.assertIn("1: N:=System.Byte(84);", code)
+        self.assertIn("N:=System.Byte(48)+Byte((I div 2) mod 10)", code)
+        self.assertIn("N:=System.Byte(224)", code)
+        self.assertIn("1: B[I]:=System.Byte(76);", code)
+        self.assertIn("B[I]:=System.Byte(48)+Byte(I div 2)", code)
+        for changed in (
+            src.replace('var N:Byte;', 'var N:Word;'),
+            src.replace('of Byte;', 'of Word;'),
+            src.replace("N:='T'", "N:='T'+1"),
+            src.replace("B[I]:='L'", "B[I]:='L'+Byte(I,I)"),
+        ):
+            with self.subTest(changed=changed), self.assertRaisesRegex(CompatibilityError,'MP001'):
+                translate(changed)
+
+
+    def test_byte_comparisons_use_the_unsigned_literal_code(self):
+        src = ("program P; function Check(N:Byte):Boolean; "
+               "begin Result := (N>='A') and (N<=#224) and (N<>#128); end; begin end.")
+        code = translate(src)[0]
+        self.assertIn("N>=System.Byte(65)", code)
+        self.assertIn("N<=System.Byte(224)", code)
+        self.assertIn("N<>System.Byte(128)", code)
+        for changed in (
+            src.replace('N:Byte', 'N:Word'),
+            src.replace("N>='A'", "N>='A'+1"),
+            src.replace('N<>#128', 'N<>#256'),
+            src.replace('program P;', 'program P; type Byte = Word;'),
+        ):
+            with self.subTest(changed=changed), self.assertRaisesRegex(CompatibilityError,'MP001'):
+                translate(changed)
+
+
     def test_literal_assignment_to_an_inline_byte_array_field(self):
         src = ("program P; type THeader=record Bytes:array[2..5] of Byte; end; "
                "var Header:THeader; begin Header.Bytes[2]:='A'; Header.Bytes[5]:=#255; end.")

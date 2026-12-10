@@ -28,11 +28,16 @@ class CharValueParameterTests(unittest.TestCase):
         self.assertIn('begin Incoming:=1; end;',code)
 
     def test_unverified_modes_and_imported_calls_remain_guarded(self):
-        for signature in ('var Incoming:char','const Incoming:char','Incoming:byte'):
+        for signature in ('var Incoming:char','const Incoming:char'):
             source = ('program Probe; var Stored:string[4]; '+FUNCTION.replace('Incoming:char',signature)+
                       'begin end.')
             with self.subTest(signature=signature), self.assertRaisesRegex(CompatibilityError,'MP001'):
                 translate(source)
+        byte_body = FUNCTION.replace('Incoming:char','Incoming:byte')
+        byte_code = translate('program Probe; var Stored:string[4]; '+byte_body+'begin end.')[0]
+        self.assertIn('Incoming=System.Byte(36)',byte_code)
+        self.assertIn('Incoming:=System.Byte(0)',byte_code)
+
         owner = 'unit Recv; function Receive(Incoming:char):byte; implementation end.'
         caller = 'program Probe; uses Recv; begin Receive(#13); end.'
         project = StringProject([owner,caller],['Recv.mpas','Probe.mpas'])

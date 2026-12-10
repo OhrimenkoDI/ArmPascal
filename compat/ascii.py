@@ -1,7 +1,7 @@
 """Literal byte values in explicit casts and proven string-element contexts.
 
-No scalar Char substitution, literal arithmetic, implicit encoding or apostrophe
-decoding. Keep each removed token's source span separate to preserve comments.
+Use explicit byte arithmetic only in checked stores. Keep each removed token's
+source span separate to preserve comments.
 """
 
 
@@ -20,6 +20,22 @@ def ordinal(tokens, start):
 def replacement(tokens,start,value,end):
     return ([(tokens[start].start,tokens[start].end,f'System.Byte({value})')]+
             [(t.start,t.end,'') for t in tokens[start+1:end]])
+
+
+BYTE_STORE_START = {'begin',';',':','then','else','do','repeat'}
+BYTE_STORE_END = {';','end','else','until'}
+
+
+def byte_store_value(keys, end):
+    """Recognize the end of a literal store or a literal plus Byte cast."""
+    if keys[end:end+1] == ['+'] and keys[end+1:end+3] == ['byte','(']:
+        from .sbit_calls import argument_spans
+
+        args = argument_spans(keys,end+2)
+        if len(args)!=1:
+            return False
+        end = args[0][1]+1
+    return end<len(keys) and keys[end] in BYTE_STORE_END
 
 
 def byte_cast_literals(tokens):
@@ -129,14 +145,7 @@ def string_index_literals(tokens,variables,module):
             allowed_before={'begin',';','then','else','do'} if op==':=' else starts
             if parsed is not None and before in allowed_before:
                 value,end=parsed
-                allowed_end={';','end','else'} if op==':=' else ends
-                complete = end<len(tokens) and keys[end] in allowed_end
-                if op==':=' and keys[end:end+3]==['+','byte','(']:
-                    from .sbit_calls import argument_spans
-
-                    args = argument_spans(keys,end+2)
-                    complete = (len(args)==1 and args[0][1]+1<len(keys)
-                                and keys[args[0][1]+1] in allowed_end)
+                complete = byte_store_value(keys,end) if op==':=' else end<len(tokens) and keys[end] in ends
                 if complete:
                     edits.extend(replacement(tokens,close+2,value,end));handled.add(tokens[close+2].start)
                     if storage.character_array:

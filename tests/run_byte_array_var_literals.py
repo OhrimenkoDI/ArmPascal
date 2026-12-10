@@ -1,4 +1,4 @@
-"""Check literal Byte stores and routine-local lookup tables."""
+"""Check literal Byte stores, comparisons, and local lookup tables."""
 
 import json
 
@@ -13,7 +13,13 @@ from run_record_strings import native_values
 WORK = apc.ROOT / 'build/byte-array-var-literals'
 NAME = 'ByteArrayVarProbe'
 MARKER = 0x600D00A6
-EXPECTED = [0xA5, 0x20, 0xA5, 0, 0xA5, 0xE0, 0xA5, 0x37, 0x20, 0x30, 0xEF, 0x54, 0x20, 0, 0xE0]
+EXPECTED = [0xA5, 0x20, 0xA5, 0, 0xA5, 0xE0, 0xA5, 0x37, 0x20, 0x30, 0xEF, 0x54, 0x20, 0, 0xE0,
+            0x4C54, 0x3231, 0xAFEF, 0xE000, 0xA5]
+EXPECTED += [
+    int(chr(value) in '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz_.')
+    + (2 if 128 <= value < 224 else 0)
+    for value in range(256)
+]
 ARRAY_TYPE = '''unit ByteArrayLayout;
 type TProbeBlock = array[0..7] of Byte;
 implementation
@@ -22,7 +28,7 @@ end.
 SOURCE = '''program ByteArrayVarProbe;
 uses ByteArrayLayout;
 var SectorData: TProbeBlock;
-    Results: array[0..15] of DWord;
+    Results: array[0..276] of DWord;
     DigitText: string[8];
     ProbeIndex: Word;
 procedure PutBytes(var Destination: TProbeBlock; Offset: Word; AbsoluteIndex, BaseIndex: DWord);
@@ -46,6 +52,29 @@ const Codes: array[2..5] of Byte = ('T',' ',#0,#224);
 begin
   Result := Codes[Position];
 end;
+function StoreCase(var Destination: TProbeBlock; Offset, Operand: Word): DWord;
+var SelectedByte: Byte;
+begin
+  case Offset of
+    0: SelectedByte := 'T';
+    1,2: SelectedByte := '0' + Byte((Operand div 2) mod 256)
+    else SelectedByte := #0;
+  end;
+  case Offset of
+    0: Destination[Offset] := 'L';
+    1,2: Destination[Offset] := '0' + Byte(Operand mod 256)
+    else Destination[Offset] := #224;
+  end;
+  Result := DWord(Destination[Offset])*256+SelectedByte;
+end;
+function ClassifyByte(Element: Byte): Byte;
+begin
+  Result := 0;
+  if ((Element >= '0') and (Element <= '9')) or ((Element >= 'A') and (Element <= 'Z'))
+     or ((Element >= 'a') and (Element <= 'z')) or (Element = '_') or (Element = '.') then
+    Result := 1;
+  if (Element >= #128) and (Element < #224) then Result := Result + 2;
+end;
 begin
   for ProbeIndex := 0 to 7 do SectorData[ProbeIndex] := $A5;
   PutBytes(SectorData,1,$80010005,$80000000);
@@ -54,7 +83,13 @@ begin
   Results[9] := DigitCode(0);
   Results[10] := DigitCode(382);
   for ProbeIndex := 2 to 5 do Results[9+ProbeIndex] := Lookup(ProbeIndex);
-  Results[15] := $600D00A6;
+  Results[15] := StoreCase(SectorData,0,0);
+  Results[16] := StoreCase(SectorData,1,514);
+  Results[17] := StoreCase(SectorData,2,895);
+  Results[18] := StoreCase(SectorData,3,0);
+  Results[19] := SectorData[4];
+  for ProbeIndex := 0 to 255 do Results[20+ProbeIndex] := ClassifyByte(Byte(ProbeIndex));
+  Results[276] := $600D00A6;
   while true do;
 end.
 '''
@@ -77,7 +112,7 @@ def main():
             values, _ = execute_target(out, NAME, len(EXPECTED), MARKER, get_target(name))
             assert values == EXPECTED, (name, profile, values)
             images.append({'target': name, 'profile': profile, 'sha256': built['sha256']})
-            print(name, profile, len(values), 'Byte array values matched', flush=True)
+            print(name, profile, len(values), 'Byte results matched', flush=True)
     (WORK / 'results.json').write_text(json.dumps({
         'values': EXPECTED, 'nativeSha256': native['sha256'], 'images': images,
     }, indent=2) + '\n', encoding='utf-8')
