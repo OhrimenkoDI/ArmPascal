@@ -86,12 +86,12 @@ def copy_terminator_types(module, destination):
             and not scopes.names.keys() & {'integer', 'word', 'string'})
 
 
-def builtin_byte(module, project):
+def builtin_byte(module, project, additional_names=()):
     from .const_pointers import enum_declarations
     from .scoped_aliases import declared_names
     from .sbit_bindings import public_names
 
-    protected = {'byte','system'}
+    protected = {'byte','system',*additional_names}
     declared = {module.keys[i] for i in declared_names(module) | enum_declarations(module)}
     if module.name in protected or declared & protected:
         return False
@@ -133,6 +133,7 @@ def string_index_literals(tokens,variables,module,project=None):
     constants=None
     checked_byte_scope = False
     byte_scope = None
+    char_cast_ranges = None
 
     def checked_byte(index):
         nonlocal checked_byte_scope, byte_scope
@@ -209,6 +210,22 @@ def string_index_literals(tokens,variables,module,project=None):
                 handled.add(tokens[i+9].start)
             continue
         op=keys[close+1]
+        value_start = close + 2
+        if (op == ':=' and not storage.character_array and not storage.readonly
+                and i and keys[i-1] in BYTE_STORE_START and keys[value_start:value_start+2] == ['char','(']):
+            from .sbit_calls import argument_spans
+            args = argument_spans(keys, value_start+1)
+            if len(args) == 1 and args[0][1]+1 < len(keys) and keys[args[0][1]+1] in BYTE_STORE_END:
+                if char_cast_ranges is None:
+                    from .sbit_bindings import named_with_scopes
+                    char_cast_ranges = (named_with_scopes(module) if builtin_byte(module, project, ('char',))
+                                        else [(0, len(keys))])
+                    if char_cast_ranges is None:
+                        char_cast_ranges = [(0, len(keys))]
+                if not any(start <= i <= stop for start, stop in char_cast_ranges):
+                    first, last = tokens[value_start], tokens[args[0][1]]
+                    edits.extend(((first.start, first.start, 'System.Byte('), (last.end, last.end, ')')))
+                    continue
         if (storage.character_array and op=='-' and i and keys[i-1] in (':=','(')
                 and close+2<len(tokens) and tokens[close+2].kind=='literal'):
             parsed = ordinal(tokens,close+2)

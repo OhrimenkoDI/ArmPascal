@@ -1,4 +1,4 @@
-"""Lower checked H743 assignments from legacy binary64 to unsigned Byte/Word."""
+"""Lower checked H743 conversions from legacy binary64 to unsigned ordinals."""
 
 from .callback_project import Module
 from .const_pointers import enum_declarations
@@ -36,17 +36,22 @@ def lower_extended_narrowing(tokens, path, target, project, existing_edits):
         return []
     module = Module(tokens, path)
     keys = module.keys
-    if 'extended' not in keys or not DESTINATIONS.keys() & set(keys):
+    if 'extended' not in keys or not (DESTINATIONS.keys() | {'dword'}) & set(keys):
         return []
     declared = {keys[index] for index in declared_names(module) | enum_declarations(module)}
     if (module.name in PROTECTED or PROTECTED & declared
             or {'with', 'object', 'class'}.intersection(keys)):
         return []
+    dword_shadowed = 'dword' in declared or module.name == 'dword'
     for dependency, _ in module.imports:
         owners = [owner for owner in getattr(project, 'modules', ())
                   if owner.is_unit and owner.name == dependency]
-        if len(owners) != 1 or PROTECTED.intersection(public_names(owners[0])):
+        if len(owners) != 1:
             return []
+        names = public_names(owners[0])
+        if PROTECTED.intersection(names):
+            return []
+        dword_shadowed |= 'dword' in names
 
     def unresolved(_index, reason):
         raise ValueError(reason)
@@ -109,4 +114,19 @@ def lower_extended_narrowing(tokens, path, target, project, existing_edits):
             continue
         edits.extend(((start, start, f'System.{destination}(MikroCompat.MikroTruncExtendedToUnsigned('),
                       (stop, stop, '))')))
+    if dword_shadowed:
+        return edits
+    for i in range(1, len(keys)-3):
+        if (keys[i:i+2] != ['dword', '('] or keys[i+3] != ')'
+                or tokens[i+2].kind != 'id' or keys[i-1] == '.'):
+            continue
+        start, stop = tokens[i].start, tokens[i+3].end
+        if any(start <= left < stop or (left < start < right) for left, right, _ in existing_edits):
+            continue
+        try:
+            if scopes.resolve(i+2).kind != 'Extended':
+                continue
+        except ValueError:
+            continue
+        edits.append((start, tokens[i].end, 'MikroCompat.MikroTruncExtendedToUnsigned'))
     return edits

@@ -5,7 +5,7 @@ from .callback_project import Module
 from .scoped_aliases import declared_names
 
 ROOT=Path(__file__).resolve().parents[1]
-LIBRARY_IDS=('gpio-f401','gpio-f767','gpio-h7','bit-ops-f767','nvic-f401','nvic-f767','nvic-h743','systick-f401','systick-f767','systick-h7','serial-reads-f401','dma-config-f401','dma-buffers-f401','uart1-f401','uart2-rx-dma-f767','uart-f767','timer-registers-f767','eeprom-registers-f767','i2c2-f767','can1-f767','pwm-goz-f767','pow-goz-f767','window-io-f767','goz-commands-f767','startup-fp-goz-f767','i2c1-f401','timer-input-f401','dma1-flags-f401','tim3-pins-f401','tim3-registers-f401','dma1-config-f401','dma1-buffers-f401','dma1-start-f401','timer-tick-f401','delay-f401','clock-f401','clock-hse25-f401','integer-sqrt-f401','delay-f767','clock-hse8-f767','clock-tree-h7','clock-hse25-h743','clock-registers-h7','delay-hse25-h7','uart-dma-registers-h7','i2c-registers-h7','timer-registers-h7','uart-init-h743','legacy-atan2-h743','spi1-h743','i2c-init-h743','exti-registers-h743','sdmmc-registers-h743')
+LIBRARY_IDS=('gpio-f401','gpio-f767','gpio-h7','bit-ops-f767','bit-ops-h743','nvic-f401','nvic-f767','nvic-h743','systick-f401','systick-f767','systick-h7','serial-reads-f401','dma-config-f401','dma-buffers-f401','uart1-f401','uart2-rx-dma-f767','uart-f767','timer-registers-f767','eeprom-registers-f767','i2c2-f767','can1-f767','pwm-goz-f767','pow-goz-f767','window-io-f767','goz-commands-f767','startup-fp-goz-f767','i2c1-f401','timer-input-f401','dma1-flags-f401','tim3-pins-f401','tim3-registers-f401','dma1-config-f401','dma1-buffers-f401','dma1-start-f401','timer-tick-f401','delay-f401','clock-f401','clock-hse25-f401','integer-sqrt-f401','delay-f767','clock-hse8-f767','clock-tree-h7','clock-hse25-h743','clock-registers-h7','delay-hse25-h7','uart-dma-registers-h7','i2c-registers-h7','timer-registers-h7','uart-init-h743','legacy-atan2-h743','spi1-h743','i2c-init-h743','exti-registers-h743','sdmmc-registers-h743')
 
 
 @dataclass(frozen=True)
@@ -27,14 +27,15 @@ def resolve_libraries(ids=(),target=None):
         ids=('clock-tree-h7', *ids)
     if {'uart-dma-registers-h7','timer-registers-h7','spi1-h743','exti-registers-h743','sdmmc-registers-h743'}.intersection(ids) and 'clock-registers-h7' not in ids:
         ids=('clock-registers-h7', *ids)
+    bit_targets = {'bit-ops-f767': 'STM32F767ZI', 'bit-ops-h743': 'STM32H743VI'}
     result=[];seen=set()
     for name in ids:
         if name not in LIBRARY_IDS:raise ValueError('LIB001: Unknown owned runtime library: '+str(name))
         if name in seen:raise ValueError('LIB001: Duplicate runtime library selection: '+name)
         seen.add(name)
-        if name=='bit-ops-f767':
-            if target!='STM32F767ZI':
-                raise ValueError('LIB001: bit-ops-f767 requires STM32F767ZI')
+        if name in bit_targets:
+            if target != bit_targets[name]:
+                raise ValueError(f'LIB001: {name} requires {bit_targets[name]}')
             result.append(RuntimeLibrary(name,'MikroBitOpsF767',ROOT/'libraries/stm32/MikroBitOpsF767.pas',
                                          frozenset({'setbit','clearbit','testbit'}),
                                          'One checked DWord read and write for bit indices 0 through 31'))

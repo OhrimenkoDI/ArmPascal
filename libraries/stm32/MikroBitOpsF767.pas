@@ -1,8 +1,8 @@
 unit MikroBitOpsF767;
 {$mode objfpc}{$H-}{$R-}{$Q-}
 interface
-{$ifndef FPC_MCU_STM32F767ZI}
-{$fatal MikroBitOpsF767 requires STM32F767ZI}
+{$if not (defined(FPC_MCU_STM32F767ZI) or defined(FPC_MCU_STM32H743VI))}
+{$fatal The bit operations library requires STM32F767ZI or STM32H743VI}
 {$endif}
 
 procedure SetBit(var Value: LongWord; BitIndex: LongWord);

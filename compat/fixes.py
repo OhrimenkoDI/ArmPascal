@@ -37,7 +37,7 @@ from .h743_legacy_dmamux import FIX as H743_DMAMUX_FIX, plan as plan_h743_legacy
 from .goz_window_legacy_math import H743_FIX as H743_LIBPROC_MATH_FIX
 from .roket_i2c4_bdma import FIX as ROKET_BDMA_FIX, plan as plan_roket_bdma
 from .roket_d2_dma import FIX as ROKET_D2_FIX, plan as plan_roket_d2
-from .roket_sd_idma import FIX as ROKET_SD_IDMA_FIX, plan as plan_roket_sd_idma
+from .roket_sd_idma import EDF_FIX as ROKET_EDF_BUFFER_FIX, FIX as ROKET_SD_IDMA_FIX, plan as plan_roket_sd_idma
 from .h743_quaternion_constref import FIX as H743_CONSTREF_FIX, plan as plan_h743_constref
 
 CRC_SHA256 = '4d219c1d02822d1e5ffef06512ebca3191cfd521e621c1119c58a729cee558df'
@@ -76,7 +76,7 @@ ETH_ADDRESS_SOURCES = (
     '1891759acbbed3728dfc75fea7090d45021fe0b1fd520486665d4fda3397de47',  # GOZ-G2T
 )
 SERVO_FLASH_SHA256 = '6f77554c7dc4201b0e89bcbba9fa52b88d011ef07389c6bdb38bf034010363f2'
-FIX_NAMES = (H743_CLOCK_FIX,H743_DOUBLE_FIX,H743_DMAMUX_FIX,H743_LIBPROC_MATH_FIX,ROKET_BDMA_FIX,ROKET_D2_FIX,ROKET_SD_IDMA_FIX,H743_CONSTREF_FIX,'roket-edf-scale-literals','crc32-bounds','crc16-word-count','goz-systick-reload','goz-adxl-hardware-i2c', ADXL_GPIO_FIX,
+FIX_NAMES = (H743_CLOCK_FIX,H743_DOUBLE_FIX,H743_DMAMUX_FIX,H743_LIBPROC_MATH_FIX,ROKET_BDMA_FIX,ROKET_D2_FIX,ROKET_SD_IDMA_FIX,ROKET_EDF_BUFFER_FIX,H743_CONSTREF_FIX,'roket-edf-scale-literals','crc32-bounds','crc16-word-count','goz-systick-reload','goz-adxl-hardware-i2c', ADXL_GPIO_FIX,
              'goz-uart-startup','goz-real32',HX711_SIGN_FIX,'goz-share-pwm-cases','goz-pack-telemetry','goz-share-mode-reply',
              'goz-share-greeting','goz-codex-greeting','goz-clear-tim3-buffers','goz-direct-command-bytes',
              'goz-share-timer-mode-setup','goz-share-pwm-scales','goz-compact-dshot','goz-window-ether-addresses',
@@ -712,8 +712,9 @@ def plan_fixes(inputs, source_texts, requested, early_edits=None):
         applied.append(plan_roket_bdma(inputs,source_texts))
     if ROKET_D2_FIX in requested:
         applied.append(plan_roket_d2(inputs,source_texts))
-    if ROKET_SD_IDMA_FIX in requested:
-        applied.append(plan_roket_sd_idma(inputs,source_texts))
+    for buffer_fix in (ROKET_SD_IDMA_FIX, ROKET_EDF_BUFFER_FIX):
+        if buffer_fix in requested:
+            applied.append(plan_roket_sd_idma(inputs,source_texts,buffer_fix))
     if H743_CONSTREF_FIX in requested:
         plan_h743_constref(inputs,source_texts,edits,applied)
     if 'roket-edf-scale-literals' in requested:

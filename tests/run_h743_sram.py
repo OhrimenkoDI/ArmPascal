@@ -22,17 +22,23 @@ SDMMC_LIBRARY = ('sdmmc-registers-h743',)
 WORD = struct.Struct('<I')
 D2, D3 = 0x30000000, 0x38000000
 MARKER = 0x600D002A
+AXI_SECTION_BYTES = 544 + 4 * 35200
 
 PROGRAM = '''program NamedMemoryProbe;
 uses ProbeUnit;
+type TRecordData = array[0..35199] of byte;
+     TRecordRing = array[0..3] of TRecordData;
 var D3Buffer: array [0..36] of byte; section '.apc.sram_d3';
 var AXITail: array[0..16] of byte; section '.apc.sram_axi';
 var AXISector: array[0..511] of byte; section '.apc.sram_axi';
+var AXIRing: TRecordRing; section '.apc.sram_axi';
 var Marker: dword;
 begin
-  Marker := D2Buffer[1] + D3Buffer[3] + AXITail[0] + AXISector[511];
+  Marker := D2Buffer[1] + D3Buffer[3] + AXITail[0] + AXISector[511] + AXIRing[3][35199];
   AXITail[0] := 7;
   AXISector[511] := 11;
+  AXIRing[0][0] := 19;
+  AXIRing[3][35199] := 23;
   SDMMC1EN_RCC_AHB3ENR_bit := 1;
   SDMMC1RST_bit := 1;
   SDMMC1RST_bit := 0;
@@ -75,12 +81,13 @@ def trace(output):
     assert locate('$$_D2BUFFER') == D2
     assert locate('$$_D3BUFFER') == D3
     marker = locate('$$_MARKER')
-    tail, sector = locate('$$_AXITAIL'), locate('$$_AXISECTOR')
+    tail, sector, ring = (locate('$$_AXI'+kind) for kind in ('TAIL','SECTOR','RING'))
     axi_start, axi_end = symbols['__apc_axi_start'], symbols['__apc_axi_end']
     assert symbols['_edata'] <= axi_start < axi_end <= symbols['_bss_start'] <= marker
-    assert tail % 32 == sector % 32 == 0
-    assert tail + 17 <= sector or sector + 512 <= tail
-    assert axi_end - axi_start == 544
+    assert tail % 32 == sector % 32 == ring % 32 == 0
+    ranges = sorted((address, address + size) for address, size in ((tail, 17), (sector, 512), (ring, 4*35200)))
+    assert all(left[1] <= right[0] for left, right in zip(ranges, ranges[1:]))
+    assert axi_end - axi_start == AXI_SECTION_BYTES
 
     cpu = Uc(UC_ARCH_ARM, UC_MODE_THUMB | UC_MODE_MCLASS)
     cpu.ctl_set_cpu_model(UC_CPU_ARM_CORTEX_M7)
@@ -125,6 +132,7 @@ def trace(output):
     assert cpu.mem_read(D2 + 64, 1) == cpu.mem_read(D3 + 64, 1) == b'\xA5'
     assert bytes(cpu.mem_read(tail, 17)) == bytes([7] + [0] * 16)
     assert bytes(cpu.mem_read(sector, 512)) == bytes([0] * 511 + [11])
+    assert bytes(cpu.mem_read(ring, 4 * 35200)) == b'\x13' + bytes(4 * 35200 - 2) + b'\x17'
     assert sdmmc_events == [
         (AHB3ENR, 4, None), (AHB3ENR, 4, 0x10080), (AHB3ENR, 4, None),
         (AHB3RSTR, 4, None), (AHB3RSTR, 4, 0x10020), (AHB3RSTR, 4, None), (AHB3RSTR, 4, 0x20),
@@ -135,7 +143,7 @@ def trace(output):
     assert WORD.unpack(cpu.mem_read(0x58020C0C, 4))[0] == 0x100
     return {'clockTrace': events[:3], 'zeroedBytes': 4 * len(expected_clear),
             'namedBufferAccesses': events[35:], 'axiSector': sector, 'axiTail': tail,
-            'sdmmcRegisterTrace': sdmmc_events}
+            'sdmmcRegisterTrace': sdmmc_events, 'axiRing': ring}
 
 
 def check_rejections(directory):
@@ -199,7 +207,7 @@ File1={unit.name}
         sections = {s['name']: s for s in stats['sections']}
         assert all(not sections['.apc.sram_'+domain]['loaded'] for domain in ('axi', 'd2', 'd3'))
         axi = sections['.apc.sram_axi']
-        assert axi['bytes'] == 544
+        assert axi['bytes'] == AXI_SECTION_BYTES
         assert axi['address'] + axi['bytes'] <= TARGET.ram_base + result['staticRamBytes']
         assert result['flashBytes'] < 10_000
         report[profile] = {**trace(out), 'flashBytes': result['flashBytes'], 'sha256': result['sha256']}
