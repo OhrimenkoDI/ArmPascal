@@ -13,7 +13,20 @@ def matches_header(module, index, expected):
         for j,key in enumerate(expected,start))
 
 
+PREFIX_VALUE_TYPES = {'byte':'System.Byte', 'word':'System.Word', 'dword':'System.LongWord',
+                      'longint':'System.LongInt', 'real':'System.Single', 'boolean':'System.Boolean'}
+
+
 def header(module, index):
+    prefix = ('procedure', None, '(', 'var', None, ':', 'string', ';')
+    if matches_header(module,index,prefix+(None,':',None,')',';')):
+        kind = module.keys[index+9]
+        if kind in PREFIX_VALUE_TYPES:
+            return f'read-prefix-value-{kind}',index+3,0
+    if matches_header(module,index,prefix+('var',None,':',None,')',';')):
+        kind = module.keys[index+10]
+        if kind!='string':
+            return f'read-prefix-var-{kind}',index+3,0
     signatures = (
         ('function', ('function', None, '(', None, ':', 'byte', ';', 'var', None, ',', None, ':', 'string', ')', ':', 'boolean', ';'), 7, 1),
         ('equality', ('function', None, '(', 'var', None, ',', None, ':', 'string', ')', ':', 'boolean', ';'), 3, 0),
@@ -121,6 +134,37 @@ def only_local_storage(keys, tokens, parameter, first, last, capacity, bounded):
     return True
 
 
+def readonly_prefix(owner, scopes, routine, parameter, first, last, capacity, strings):
+    keys,tokens = owner.keys,owner.tokens
+    uses = [i for i in range(first+1,last) if keys[i]==parameter]
+    for i in uses:
+        destination = i-2
+        if (destination<=first or keys[i-1]!=':=' or tokens[destination].kind!='id'
+                or keys[destination-1] not in ('begin',';','then','else','do')):
+            return False
+        storage = strings.get(keys[destination])
+        bindings = scopes.names.get(keys[destination],())
+        local = [entry for entry in bindings if entry.scope==routine]
+        visible = local or [entry for entry in bindings if not entry.scope]
+        if (storage is None or storage.capacity is None or storage.character_array or storage.readonly
+                or len(visible)!=1 or visible[0].storage not in ('module','local')
+                or visible[0].declaration>=destination
+                or keys[visible[0].declaration+1:visible[0].declaration+4]!=[':','string','[']):
+            return False
+        stop = next((j for j in range(i+1,last) if keys[j] in (';','else','end')),last)
+        size = capacity
+        if stop>i+1:
+            if keys[i+1]!='+':
+                return False
+            try:
+                size += len(constant_string(tokens[i+2:stop],allow_single_code=True))
+            except ValueError:
+                return False
+        if size>storage.capacity:
+            return False
+    return bool(uses)
+
+
 def unsupported(_index,_reason):
     raise ValueError
 
@@ -128,6 +172,14 @@ def unsupported(_index,_reason):
 def wrapper(name, callee, kind, size):
     buffer = f'var Buffer: array[0..{size}] of System.Byte; '
     copy = 'begin MikroStringAssignLiteral(Buffer, Literal); '
+    if kind.startswith('read-prefix-'):
+        mode, value_type = kind.removeprefix('read-prefix-').split('-',1)
+        if mode=='value':
+            parameter = f'Value: {PREFIX_VALUE_TYPES[value_type]}'
+        else:
+            parameter = f'var Value: {value_type}'
+        return (f'procedure {name}(const Literal: System.ShortString; {parameter}); '
+                +buffer+copy+f'{callee}(Buffer, Value); end; ')
     if kind == 'concat-prefix':
         return (f'function {name}(Count: System.Byte; const Source: array of System.Byte; '
                 'const Suffix: System.ShortString; var Text: array of System.Byte): System.LongBool; '
@@ -274,7 +326,11 @@ def lower_var_string_literals(module, project, strings):
         kind,_,argument = signature
         if kind not in ('function','equality') and keys[i-1] in ('and','or','not','('):
             continue
-        if kind == 'scanner':
+        prefix_consumer = kind.startswith('read-prefix-')
+        if prefix_consumer:
+            if owner is not module or len(spans)!=2 or keys[i-1] in (':=','if'):
+                continue
+        elif kind == 'scanner':
             if owner is not module or len(spans)!=1 or keys[i-1] in (':=','if'):
                 continue
         elif kind=='equality':
@@ -325,7 +381,11 @@ def lower_var_string_literals(module, project, strings):
         parameter = owner.keys[body_header[1]]
         verifier = compare_indices if kind=='function' else terminated_indices
         builtins = {'byte','word','inc'}
-        if kind == 'scanner':
+        if prefix_consumer:
+            builtins.update(('system','string'))
+            if kind.startswith('read-prefix-value-'):
+                builtins.add(kind.removeprefix('read-prefix-value-'))
+        elif kind == 'scanner':
             builtins.update(('char','integer','string'))
         elif kind=='equality':
             builtins.update(('strcmp','string'))
@@ -334,7 +394,9 @@ def lower_var_string_literals(module, project, strings):
             for dependency,_ in owner.imports)
         verified = False
         if explicit_types and not {'absolute','goto','label','with'}.intersection(owner.keys[bodies[0]:body_end]):
-            if kind == 'scanner':
+            if prefix_consumer:
+                verified = readonly_prefix(owner,actual,bodies[0],parameter,body_start,body_end,capacity,strings)
+            elif kind == 'scanner':
                 verified = single_string_scan(owner,actual,bodies[0],parameter,body_start,body_end,exports)
             elif kind=='equality':
                 other_parameter=owner.keys[body_header[1]+2]
