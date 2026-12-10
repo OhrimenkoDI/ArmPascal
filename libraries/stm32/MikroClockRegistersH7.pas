@@ -32,6 +32,7 @@ var
   RCC_AHB4ENR: System.LongWord absolute $580244E0;
   RCC_APB1LENR: System.LongWord absolute $580244E8;
   RCC_APB2ENR: System.LongWord absolute $580244F0;
+  RCC_APB4ENR: System.LongWord absolute $580244F4;
 
   GPIOA_MODER: System.LongWord absolute $58020000;
   GPIOA_OTYPER: System.LongWord absolute $58020004;

@@ -327,9 +327,11 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
         g2t_ethernet_driver=ethernet_mmio_role==G2T_DRIVER, goz_g2t_manual=goz_g2t_manual,
         fixed_bit_record=fixed_bit_record, peripheral_registers=peripheral_registers)
     string_edits.extend(gpio_edits)
-    if 'uart-dma-registers-h7' in libraries:
+    if {'uart-dma-registers-h7','i2c-registers-h7'}.intersection(libraries):
         from .h7_uart_dma_registers import lower_accesses
-        string_edits.extend(lower_accesses(sig,path,explicit_edits=gpio_edits,i2c='i2c-registers-h7' in libraries))
+        string_edits.extend(lower_accesses(sig,path,explicit_edits=gpio_edits,
+                                          uart='uart-dma-registers-h7' in libraries,
+                                          i2c='i2c-registers-h7' in libraries))
     from .h743_spi1 import LIBRARY as H743_SPI1_LIBRARY, lower as lower_h743_spi1
     if H743_SPI1_LIBRARY in libraries:
         string_edits.extend(lower_h743_spi1(sig,path))

@@ -16,12 +16,19 @@ UART_OFFSETS = {
 DMA = {'dma1': 0x40020000, 'dma2': 0x40020400}
 DMA_STATUS = {'lisr': 0, 'hisr': 4, 'lifcr': 8, 'hifcr': 0xC}
 DMA_FIELDS = {'cr': 0, 'ndtr': 4, 'par': 8, 'm0ar': 0xC, 'm1ar': 0x10, 'fcr': 0x14}
+BDMA_FIELDS = {'ccr':0,'cndtr':4,'cpar':8,'cmar':12}
+BDMA_BITS = {'en':0,'tcie':1,'htie':2,'teie':3,'dir':4,'circ':5,'pinc':6,'minc':7,
+             'psize0':8,'psize1':9,'msize0':10,'msize1':11,'pl0':12,'pl1':13,'mem2mem':14}
 REGISTERS = (
     {f'{uart}_{name}': base+offset for uart,base in UARTS.items() for name,offset in UART_OFFSETS.items()}
     | {f'{dma}_{name}': base+offset for dma,base in DMA.items() for name,offset in DMA_STATUS.items()}
     | {f'{dma}_s{stream}{name}': base+0x10+0x18*stream+offset
        for dma,base in DMA.items() for stream in range(8) for name,offset in DMA_FIELDS.items()}
     | {f'dmamux1_c{channel}cr': 0x40020800+4*channel for channel in range(16)}
+    | {'bdma_isr':0x58025400,'bdma_ifcr':0x58025404}
+    | {f'bdma_{name}{channel+1}':0x58025408+0x14*channel+offset
+       for channel in range(8) for name,offset in BDMA_FIELDS.items()}
+    | {f'dmamux2_c{channel}cr':0x58025800+4*channel for channel in range(8)}
 )
 
 # Each group identifies readable fields, ordinary RW fields, or action writes.
@@ -44,13 +51,16 @@ ALIASES = (
      for uart in UARTS for reg,(policy,fields) in UART_BITS.items() for name,bit in fields.items()}
     | {f'{name}_{dma}_s{stream}{reg}_bit': (f'{dma}_s{stream}{reg}', bit, 'rw')
        for dma in DMA for stream in range(8) for reg,fields in DMA_BITS.items() for name,bit in fields.items()}
-    | {'gpioaen_bit': ('rcc_ahb4enr', 0, 'rw'), 'gpiocen_bit': ('rcc_ahb4enr', 2, 'rw'),
+    | {f'{name}_bdma_ccr{channel}_bit':(f'bdma_ccr{channel}',bit,'rw')
+       for channel in range(1,9) for name,bit in BDMA_BITS.items()}
+    | {'bdmaen_bit':('rcc_ahb4enr',21,'rw'), 'i2c4en_bit':('rcc_apb4enr',7,'rw'), 'gpioaen_bit': ('rcc_ahb4enr', 0, 'rw'), 'gpiocen_bit': ('rcc_ahb4enr', 2, 'rw'),
        'gpioeen_bit': ('rcc_ahb4enr', 4, 'rw'),
        'usart6en_bit': ('rcc_apb2enr', 5, 'rw'), 'usart6en_rcc_apb2enr_bit': ('rcc_apb2enr', 5, 'rw'),
        'sram1en_rcc_ahb2enr_bit': ('rcc_ahb2enr', 29, 'rw')}
 )
 OWNED = frozenset(REGISTERS) | frozenset(ALIASES)
-PAR_REGISTERS = {f'{dma}_s{stream}par' for dma in DMA for stream in range(8)}
+PAR_REGISTERS = ({f'{dma}_s{stream}par' for dma in DMA for stream in range(8)}
+                 | {f'bdma_cpar{channel}' for channel in range(1,9)})
 UART_DATA_REGISTERS = {f'{uart}_{name}' for uart in UARTS for name in ('rdr','tdr')}
 
 
@@ -67,24 +77,28 @@ def render(unit=UNIT, registers=REGISTERS):
     return '\r\n'.join(lines).encode('ascii')
 
 
-def matches_explicit_alias(keys, index):
-    alias = ALIASES.get(keys[index])
+def matches_explicit_alias(keys, index, aliases=ALIASES, registers=REGISTERS):
+    alias = aliases.get(keys[index])
     if alias is None:
         return False
     register, bit, _ = alias
-    return (register in REGISTERS and keys[index+1:index+5] == [':','sbit','at',register]
+    return (register in registers and keys[index+1:index+5] == [':','sbit','at',register]
             and keys[index+5:index+8] in (['.',f'b{bit}',';'], ['.',str(bit),';']))
 
 
-def lower_accesses(tokens, path, *, explicit_edits=(), i2c=False):
+def lower_accesses(tokens, path, *, explicit_edits=(), uart=True, i2c=False):
     from .frontend import CompatibilityError
 
     keys = [token.text.casefold() for token in tokens]
     edits = []
-    data_registers = UART_DATA_REGISTERS
+    data_registers = UART_DATA_REGISTERS if uart else set()
+    aliases = {name:(UNIT if register in REGISTERS else 'MikroClockRegistersH7',register,bit,policy)
+               for name,(register,bit,policy) in ALIASES.items()} if uart else {}
     if i2c:
-        from .h7_i2c_registers import DATA_REGISTERS
-        data_registers = data_registers | DATA_REGISTERS
+        from . import h7_i2c_registers as i2c_profile
+        if uart:
+            data_registers = data_registers | i2c_profile.DATA_REGISTERS
+        aliases.update((name,(i2c_profile.UNIT,*binding)) for name,binding in i2c_profile.ALIASES.items())
     explicit_ranges = [(start, stop) for start, stop, _ in explicit_edits if start < stop]
     for i, key in enumerate(keys):
         if (key in PAR_REGISTERS and i>0 and i+4<len(keys)
@@ -93,10 +107,9 @@ def lower_accesses(tokens, path, *, explicit_edits=(), i2c=False):
                 and keys[i+4] in (';','end','else')):
             edits.extend(((tokens[i+2].start,tokens[i+2].start,'System.PtrUInt('),
                           (tokens[i+3].end,tokens[i+3].end,')')))
-        if key not in ALIASES or any(start <= tokens[i].start < stop for start, stop in explicit_ranges):
+        if key not in aliases or any(start <= tokens[i].start < stop for start, stop in explicit_ranges):
             continue
-        register, bit, policy = ALIASES[key]
-        owner = UNIT if register in REGISTERS else 'MikroClockRegistersH7'
+        owner, register, bit, policy = aliases[key]
         word = f'{owner}.{register.upper()}'
         mask = f'${1<<bit:X}'
         token = tokens[i]
