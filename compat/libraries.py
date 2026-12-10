@@ -5,7 +5,7 @@ from .callback_project import Module
 from .scoped_aliases import declared_names
 
 ROOT=Path(__file__).resolve().parents[1]
-LIBRARY_IDS=('gpio-f401','gpio-f767','bit-ops-f767','nvic-f401','nvic-f767','systick-f401','systick-f767','systick-h7','serial-reads-f401','dma-config-f401','dma-buffers-f401','uart1-f401','uart2-rx-dma-f767','uart-f767','timer-registers-f767','eeprom-registers-f767','i2c2-f767','can1-f767','pwm-goz-f767','pow-goz-f767','window-io-f767','goz-commands-f767','startup-fp-goz-f767','i2c1-f401','timer-input-f401','dma1-flags-f401','tim3-pins-f401','tim3-registers-f401','dma1-config-f401','dma1-buffers-f401','dma1-start-f401','timer-tick-f401','delay-f401','clock-f401','clock-hse25-f401','integer-sqrt-f401','delay-f767','clock-hse8-f767','clock-tree-h7','clock-hse25-h743','clock-registers-h7')
+LIBRARY_IDS=('gpio-f401','gpio-f767','bit-ops-f767','nvic-f401','nvic-f767','systick-f401','systick-f767','systick-h7','serial-reads-f401','dma-config-f401','dma-buffers-f401','uart1-f401','uart2-rx-dma-f767','uart-f767','timer-registers-f767','eeprom-registers-f767','i2c2-f767','can1-f767','pwm-goz-f767','pow-goz-f767','window-io-f767','goz-commands-f767','startup-fp-goz-f767','i2c1-f401','timer-input-f401','dma1-flags-f401','tim3-pins-f401','tim3-registers-f401','dma1-config-f401','dma1-buffers-f401','dma1-start-f401','timer-tick-f401','delay-f401','clock-f401','clock-hse25-f401','integer-sqrt-f401','delay-f767','clock-hse8-f767','clock-tree-h7','clock-hse25-h743','clock-registers-h7','delay-hse25-h7')
 
 
 @dataclass(frozen=True)
@@ -23,7 +23,7 @@ def resolve_libraries(ids=(),target=None):
         ids=('clock-f401', *ids)
     if {'uart-f767', 'pwm-goz-f767'}.intersection(ids) and 'delay-f767' not in ids:
         ids=('delay-f767', *ids)
-    if 'clock-hse25-h743' in ids and 'clock-tree-h7' not in ids:
+    if {'clock-hse25-h743','delay-hse25-h7'}.intersection(ids) and 'clock-tree-h7' not in ids:
         ids=('clock-tree-h7', *ids)
     result=[];seen=set()
     for name in ids:
@@ -53,7 +53,8 @@ def resolve_libraries(ids=(),target=None):
             source = ROOT/'libraries/stm32/MikroClockRegistersH7.pas'
             registers = frozenset(line.strip().split(':',1)[0].lower()
                                   for line in source.read_text(encoding='ascii').splitlines() if ' absolute ' in line)
-            result.append(RuntimeLibrary(name, 'MikroClockRegistersH7', source, registers,
+            from .h7_dma_clock import OWNED
+            result.append(RuntimeLibrary(name, 'MikroClockRegistersH7', source, registers | OWNED,
                                          'Named 32-bit volatile RCC, PWR and GPIOA/E registers at verified addresses'))
             continue
         if name=='clock-hse25-h743':
@@ -75,6 +76,13 @@ def resolve_libraries(ids=(),target=None):
                 raise ValueError('LIB001: clock-hse8-f767 requires STM32F767ZI')
             result.append(RuntimeLibrary(name,'MikroClockHse8F767',ROOT/'libraries/stm32/MikroClockHse8F767.pas',
                 frozenset(), 'Reset-stage 216 MHz PLL and 54/108 MHz APB from the Nucleo external 8 MHz bypass input'))
+            continue
+        if name=='delay-hse25-h7':
+            if target not in ('STM32H743VI','STM32H723ZG'):
+                raise ValueError('LIB001: delay-hse25-h7 requires STM32H743VI or STM32H723ZG')
+            result.append(RuntimeLibrary(name,'MikroDelayF767',ROOT/'libraries/stm32/MikroDelayF767.pas',
+                                         frozenset({'delay_ms','delay_1sec'}),
+                                         'DWT delays at the active M7 core clock, with a board HSE of 25 MHz'))
             continue
         if name=='delay-f767':
             if target!='STM32F767ZI':

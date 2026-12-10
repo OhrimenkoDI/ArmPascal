@@ -290,6 +290,9 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     from .absolute_ram import bind_absolute_ram
     fixed_ram, ram_edits, absolute_ram_starts, dtcm_record = bind_absolute_ram(sig, path, target, dtcm_layout=dtcm_layout)
     string_edits.extend(ram_edits)
+    if 'clock-registers-h7' in libraries:
+        from .h7_dma_clock import lower_dma_clocks
+        string_edits.extend(lower_dma_clocks(sig, path))
     from .systick import lower_systick
     core_edits,core_starts=lower_systick(sig,path,libraries,project_string_storage)
     string_edits.extend(core_edits)

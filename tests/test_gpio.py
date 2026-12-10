@@ -79,6 +79,15 @@ class GPIOTests(unittest.TestCase):
             translate('program P;var RCC_CR:DWord;begin end.', target='STM32H743VI',
                       libraries=['clock-registers-h7'])
 
+    def test_h7_dma_clock_aliases_bind_known_controller_bits(self):
+        source = 'program P;begin DMA1EN_bit:=1;while DMA2EN_bit=0 do Nop;end.'
+        code, _ = translate(source, target='STM32H743VI', libraries=['clock-registers-h7'])
+        self.assertIn('APCH7WriteDMAClock(1,1)', code)
+        self.assertIn('APCH7ReadDMAClock(2)=0', code)
+        with self.assertRaisesRegex(CompatibilityError,'MP024'):
+            translate(source.replace('DMA1EN_bit:=1','DMA1EN_bit:=2'),
+                      target='STM32H743VI', libraries=['clock-registers-h7'])
+
     def test_f767_digital_runtime_is_explicit_and_target_bound(self):
         name = 'gpio-f767'
         target = 'STM32F767ZI'

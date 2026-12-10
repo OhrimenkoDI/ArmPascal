@@ -43,5 +43,24 @@ var
   GPIOE_PUPDR: System.LongWord absolute $5802100C;
   GPIOE_AFRH: System.LongWord absolute $58021024;
 
+function APCH7ReadDMAClock(Controller: System.LongWord): System.LongWord;
+procedure APCH7WriteDMAClock(Controller, Enabled: System.LongWord);
+
 implementation
+
+function APCH7ReadDMAClock(Controller: System.LongWord): System.LongWord;
+begin
+  if (Controller < 1) or (Controller > 2) then Halt(203);
+  Result := (RCC_AHB1ENR shr (Controller-1)) and 1;
+end;
+
+procedure APCH7WriteDMAClock(Controller, Enabled: System.LongWord);
+var Shift, Mask: System.LongWord;
+begin
+  if (Controller < 1) or (Controller > 2) or (Enabled > 1) then Halt(203);
+  Shift := Controller-1;
+  Mask := System.LongWord(1) shl Shift;
+  RCC_AHB1ENR := (RCC_AHB1ENR and not (Mask or $1C)) or (Enabled shl Shift);
+end;
+
 end.

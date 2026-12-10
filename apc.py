@@ -70,6 +70,8 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
     verify_h743_legacy_clock(fixes, selected.name, libraries)
     from compat.h743_legacy_double import verify as verify_h743_legacy_double
     verify_h743_legacy_double(fixes, selected.name)
+    from compat.h743_legacy_dmamux import verify as verify_h743_legacy_dmamux
+    verify_h743_legacy_dmamux(fixes, selected.name, libraries)
     from compat.libraries import resolve_libraries
     library_plan=resolve_libraries(libraries,selected.name)
     if rtl_profile == 'full' and selected.name != 'STM32G030F6':

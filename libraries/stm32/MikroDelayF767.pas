@@ -1,25 +1,37 @@
 unit MikroDelayF767;
 {$mode objfpc}{$H-}{$B-}{$Q-}
-{$if not defined(FPC_MCU_STM32F767ZI)}
-  {$fatal MikroDelayF767 requires an STM32F767ZI target}
+{$if defined(FPC_MCU_STM32H743VI) or defined(FPC_MCU_STM32H723ZG)}
+  {$define APC_H7_DELAY}
+{$elseif not defined(FPC_MCU_STM32F767ZI)}
+  {$fatal Cortex-M7 delay requires a verified STM32F767ZI, STM32H743VI or STM32H723ZG target}
 {$endif}
 
 interface
 
+{$ifndef APC_H7_DELAY}
 function Clock_Mhz: LongWord;
 procedure APCReadF767Clock(out AhbHz, Apb1Hz, Apb2Hz: LongWord);
+{$endif}
 procedure Delay_ms(Milliseconds: LongWord);
 procedure Delay_1sec;
 
 implementation
 
+{$ifdef APC_H7_DELAY}
+uses MikroClockTreeH7;
+{$endif}
+
 const
+{$ifdef APC_H7_DELAY}
+  ExternalClockHz = 25000000;
+{$else}
   RccCfg = $40023808;
   RccPll = $40023804;
   HsiHz = 16000000;
   NucleoHseHz = 8000000;
   AhbShift: array[0..15] of Byte = (0,0,0,0,0,0,0,0,1,2,3,4,6,7,8,9);
   ApbShift: array[0..7] of Byte = (0,0,0,0,1,2,3,4);
+{$endif}
   Demcr = $E000EDFC;
   DwtControl = $E0001000;
   DwtCycleCount = $E0001004;
@@ -46,6 +58,7 @@ asm
   dsb
 end;
 
+{$ifndef APC_H7_DELAY}
 function ReadAhbClock(out Config: LongWord): LongWord;
 var Pll, M, N, P, PllInput, InputWhole, InputRemainder, VcoHz, SysClock: LongWord;
 begin
@@ -91,6 +104,7 @@ begin
   if AhbHz = 0 then Halt(219);
   Result := AhbHz div 1000000;
 end;
+{$endif}
 
 procedure WaitCycles(Required: LongWord);
 var Start, Last, Current, Stalled: LongWord;
@@ -111,11 +125,21 @@ begin
 end;
 
 procedure Delay_ms(Milliseconds: LongWord);
-var AhbHz, Config, Control, Remaining, WholeCycles, PartialCycles: LongWord;
+var ClockHz, Control, Remaining, WholeCycles, PartialCycles: LongWord;
+{$ifdef APC_H7_DELAY}
+    Clocks: TH7ClockTree;
+{$else}
+    Config: LongWord;
+{$endif}
 begin
   if Milliseconds = 0 then Exit;
-  AhbHz := ReadAhbClock(Config);
-  if AhbHz = 0 then Halt(219);
+{$ifdef APC_H7_DELAY}
+  if not APCReadH7Clocks(ExternalClockHz, Clocks) then Halt(219);
+  ClockHz := Clocks.CoreHz;
+{$else}
+  ClockHz := ReadAhbClock(Config);
+{$endif}
+  if ClockHz = 0 then Halt(219);
 
   Control := LoadRegister(Demcr);
   if Control and TraceEnable = 0 then begin
@@ -136,11 +160,11 @@ begin
 
   Remaining := Milliseconds;
   while Remaining > 1000 do begin
-    WaitCycles(AhbHz);
+    WaitCycles(ClockHz);
     Dec(Remaining, 1000);
   end;
-  WholeCycles := AhbHz div 1000;
-  PartialCycles := (AhbHz - WholeCycles * 1000) * Remaining + 999;
+  WholeCycles := ClockHz div 1000;
+  PartialCycles := (ClockHz - WholeCycles * 1000) * Remaining + 999;
   WaitCycles(WholeCycles * Remaining + PartialCycles div 1000);
 end;
 

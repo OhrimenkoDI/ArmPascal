@@ -33,6 +33,7 @@ from .goz_window_usart_division import FIX as WINDOW_USART_DIV_FIX, plan as plan
 from .modbus_counts import AERO as AERO_MODBUS_FIX, WINDOW as WINDOW_MODBUS_FIX, plan as plan_modbus_counts
 from .h743_legacy_clock import FIX as H743_CLOCK_FIX, plan as plan_h743_legacy_clock
 from .h743_legacy_double import FIX as H743_DOUBLE_FIX, plan as plan_h743_legacy_double
+from .h743_legacy_dmamux import FIX as H743_DMAMUX_FIX, plan as plan_h743_legacy_dmamux
 from .goz_window_legacy_math import H743_FIX as H743_LIBPROC_MATH_FIX
 
 CRC_SHA256 = '4d219c1d02822d1e5ffef06512ebca3191cfd521e621c1119c58a729cee558df'
@@ -71,7 +72,7 @@ ETH_ADDRESS_SOURCES = (
     '1891759acbbed3728dfc75fea7090d45021fe0b1fd520486665d4fda3397de47',  # GOZ-G2T
 )
 SERVO_FLASH_SHA256 = '6f77554c7dc4201b0e89bcbba9fa52b88d011ef07389c6bdb38bf034010363f2'
-FIX_NAMES = (H743_CLOCK_FIX,H743_DOUBLE_FIX,H743_LIBPROC_MATH_FIX,'crc32-bounds','crc16-word-count','goz-systick-reload','goz-adxl-hardware-i2c', ADXL_GPIO_FIX,
+FIX_NAMES = (H743_CLOCK_FIX,H743_DOUBLE_FIX,H743_DMAMUX_FIX,H743_LIBPROC_MATH_FIX,'crc32-bounds','crc16-word-count','goz-systick-reload','goz-adxl-hardware-i2c', ADXL_GPIO_FIX,
              'goz-uart-startup','goz-real32',HX711_SIGN_FIX,'goz-share-pwm-cases','goz-pack-telemetry','goz-share-mode-reply',
              'goz-share-greeting','goz-codex-greeting','goz-clear-tim3-buffers','goz-direct-command-bytes',
              'goz-share-timer-mode-setup','goz-share-pwm-scales','goz-compact-dshot','goz-window-ether-addresses',
@@ -671,6 +672,8 @@ def plan_fixes(inputs, source_texts, requested, early_edits=None):
         plan_h743_legacy_clock(inputs,source_texts,edits,applied)
     if H743_DOUBLE_FIX in requested:
         plan_h743_legacy_double(inputs,source_texts,edits if early_edits is None else early_edits,applied)
+    if H743_DMAMUX_FIX in requested:
+        plan_h743_legacy_dmamux(inputs,source_texts,edits if early_edits is None else early_edits,applied)
     if 'aero15t-real-to-int' in requested:
         from .aero15t_real_to_int import plan as plan_aero_real_to_int
         plan_aero_real_to_int(inputs, source_texts, edits, applied)
@@ -1166,7 +1169,7 @@ def prepare_fixed_sources(inputs, source_texts, requested):
     early_edits = {}
     edits, applied = plan_fixes(inputs, source_texts, requested, early_edits)
     early = {row['source'] for row in applied
-             if row.get('stage') == 'before-preprocess' and row['id'] not in (HX711_SIGN_FIX,H743_DOUBLE_FIX)}
+             if row.get('stage') == 'before-preprocess' and row['id'] not in (HX711_SIGN_FIX,H743_DOUBLE_FIX,H743_DMAMUX_FIX)}
     hx711_source = next((row['source'] for row in applied if row['id'] == HX711_SIGN_FIX), None)
     prepared = []
     for path, text in zip(inputs, source_texts):

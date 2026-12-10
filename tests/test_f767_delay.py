@@ -28,5 +28,16 @@ class F767DelayLibraryTests(unittest.TestCase):
                       target='STM32F767ZI',libraries=libraries)
 
 
+    def test_h7_delay_selects_explicit_external_clock_and_clock_tree(self):
+        for target in ('STM32H743VI','STM32H723ZG'):
+            libraries = resolve_libraries(['delay-hse25-h7'], target)
+            self.assertEqual([library.id for library in libraries], ['clock-tree-h7','delay-hse25-h7'])
+            code, _ = translate('program P;begin Delay_ms(2);end.', target=target,
+                                libraries=['delay-hse25-h7'])
+            self.assertIn('MikroClockTreeH7', code)
+        with self.assertRaisesRegex(ValueError,'LIB001'):
+            resolve_libraries(['delay-hse25-h7'],'STM32F767ZI')
+
+
 if __name__ == '__main__':
     unittest.main()
