@@ -138,7 +138,7 @@ class StringTailChar:
             start += 4
         return keys[start:start+3] == [':','char',';']
 
-    def edits(self, start, stop, destination, variable, resolve_name):
+    def edits(self, start, stop, destination, variable, resolve_name, result_snapshots=None):
         keys,tokens=self.module.keys,self.module.tokens
         if variable.parameter or variable.capacity is None or stop-start<5:
             return None
@@ -167,7 +167,7 @@ class StringTailChar:
                         and ((simple_char_cast(tokens,call,end) and (not preserve or self.pure_cast(call,end)))
                              or self.indexed_byte_cast(call,end))):
                     candidates.append((plus,end))
-            elif (not preserve and end==stop and end-call==4
+            elif ((not preserve or result_snapshots is not None) and end==stop and end-call==4
                   and tokens[call+2].kind in ('id','number','hex')
                   and self.local_char_function(keys[call],call)):
                 candidates.append((plus,end))
@@ -184,9 +184,24 @@ class StringTailChar:
         if len(prefix)+len(suffix)+1>variable.capacity:
             raise ValueError('Constant fragments and Char exceed destination capacity')
         args=f',{encode_literal(prefix)},System.Byte('
-        edits=[(tokens[destination].start,tokens[destination].start,'MikroStrings.__APCTailChar('),
-               (tokens[destination+1].start,tokens[destination+1].end,args),
-               (tokens[end-1].end,tokens[end-1].end,f'),{encode_literal(suffix)},{str(preserve)})')]
+        before='MikroStrings.__APCTailChar('
+        after=f'),{encode_literal(suffix)},{str(preserve)})'
+        edits=[]
+        if preserve and keys[call]!='char':
+            allocation=result_snapshots().allocate(destination,variable.capacity)
+            if allocation is None:
+                return None
+            name,declaration=allocation
+            if declaration is not None:
+                edits.append(declaration)
+            target=tokens[destination].text
+            before=(f'begin MikroStrings.MikroStringCopy({name},{target}); '
+                    f'MikroStrings.__APCTailChar({name}')
+            edits.append((tokens[destination].start,tokens[destination].end,''))
+            after+=f'; MikroStrings.MikroStringCopy({target},{name}) end'
+        edits.extend(((tokens[destination].start,tokens[destination].start,before),
+                      (tokens[destination+1].start,tokens[destination+1].end,args),
+                      (tokens[end-1].end,tokens[end-1].end,after)))
         consumed=[*tokens[start:call],*tokens[end:stop]]
         edits.extend((token.start,token.end,'') for token in consumed)
         allowed={token.start for token in consumed if token.kind=='literal' or token.text=='#'}

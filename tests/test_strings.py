@@ -256,6 +256,19 @@ class StringFrontendTests(unittest.TestCase):
                     'Index:Word' if finding.startswith('Index') else 'Payload[17+Index]')
                 translate(source.replace(original, finding))
 
+    def test_fixed_result_appends_a_char_call_to_a_snapshot(self):
+        source = ("program P; function Digit(N:Byte):Char; begin Result:='F'; end; "
+                  "function Render(N:Byte):string[4]; "
+                  "begin Result:='A'; if N>0 then Result:=Result+Digit(N); end; begin end.")
+        code = translate(source)[0]
+        self.assertIn('if N>0 then begin MikroStrings.MikroStringCopy(__APCConcatSnapshot0,',code)
+        self.assertIn("MikroStrings.__APCTailChar(__APCConcatSnapshot0,'',System.Byte(",code)
+        self.assertIn('Digit(N)',code)
+        self.assertEqual(code.count('MikroStrings.MikroStringCopy('),2)
+        for old,new in (('Digit(N:Byte)','Digit(var N:Byte)'),('Digit(N);','Digit(N+1);')):
+            with self.subTest(new=new),self.assertRaisesRegex(CompatibilityError,'MP016'):
+                translate(source.replace(old,new))
+
     def test_fixed_result_with_mixed_and_grouped_value_parameters(self):
         source = ("program P; var Text:string[8]; "
                   "function Render(V:Extended; A,B:Byte):string[4]; "
