@@ -101,17 +101,19 @@ def public_integer_literal(owner, name, *, field_selector=False, case_labels=())
 
 def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram_starts=(),direct_adxl_gpio=False,
                 shuttle_fixed_sbits=False, approved_with=None, goz_shuttle_track_stop=False, timer_starts=(),
-                g2t_ethernet_driver=False, goz_g2t_manual=False, fixed_bit_record=None):
+                g2t_ethernet_driver=False, goz_g2t_manual=False, fixed_bit_record=None, peripheral_registers=None):
     from .frontend import CompatibilityError
     if target is None:return [],set(),False,False,False
-    local_bindings=bind_local_sbits(tokens,path,target,project,approved_with=approved_with)
+    local_bindings=bind_local_sbits(tokens,path,target,project,approved_with=approved_with,
+                                  peripheral_registers=peripheral_registers)
     if direct_adxl_gpio:
         from .adxl_gpio_f401 import bind_direct
         local_bindings = bind_direct(local_bindings, target)
     keys=[t.text.lower() for t in tokens];module=Module(tokens,path)
     imported = bind_imported_sbits(module, target, project, local_bindings,
                                   shuttle_fixed_sbits=shuttle_fixed_sbits,approved_with=approved_with,
-                                  g2t_ethernet_driver=g2t_ethernet_driver)
+                                  g2t_ethernet_driver=g2t_ethernet_driver,
+                                  peripheral_registers=peripheral_registers)
     bindings = {**local_bindings, **imported}
     removed={i for b in local_bindings.values() for i in range(b.declaration_start,b.declaration_end+1)}
     allowed={tokens[i].start for i in removed};covered=set(removed);edits=[]
@@ -1209,6 +1211,6 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
         next_i=next((j for j in range(i+1,len(keys)) if j not in removed),None)
         if next_i is not None and keys[next_i] in ('var','type','const','procedure','function','operator','implementation','begin','end'):
             edits.append((tokens[i].start,tokens[i].end,''))
-    needs_gpio = any(not b.serial and not b.ram_width for b in bindings.values())
+    needs_gpio = any(not b.serial and not b.ram_width and not b.peripheral for b in bindings.values())
     needs_ram = bool(ram) or needs_named_ram or any(b.ram_width for b in bindings.values())
     return edits,allowed,needs_gpio,needs_ram,any(b.serial for b in bindings.values())

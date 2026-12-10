@@ -293,9 +293,8 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     if any(lib.id=='clock-registers-h7' for lib in library_plan):
         from .h7_dma_clock import lower_dma_clocks
         string_edits.extend(lower_dma_clocks(sig, path))
-    if 'uart-dma-registers-h7' in libraries:
-        from .h7_uart_dma_registers import lower_accesses
-        string_edits.extend(lower_accesses(sig,path))
+    from .h7_sbit_registers import selected_registers
+    peripheral_registers = selected_registers(libraries)
     from .systick import lower_systick
     core_edits,core_starts=lower_systick(sig,path,libraries,project_string_storage)
     string_edits.extend(core_edits)
@@ -311,8 +310,11 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
         direct_adxl_gpio=direct_adxl_gpio, shuttle_fixed_sbits=shuttle_fixed_sbits, approved_with=approved_with,
         goz_shuttle_track_stop=goz_shuttle_track_stop, timer_starts=timer_starts,
         g2t_ethernet_driver=ethernet_mmio_role==G2T_DRIVER, goz_g2t_manual=goz_g2t_manual,
-        fixed_bit_record=fixed_bit_record)
+        fixed_bit_record=fixed_bit_record, peripheral_registers=peripheral_registers)
     string_edits.extend(gpio_edits)
+    if 'uart-dma-registers-h7' in libraries:
+        from .h7_uart_dma_registers import lower_accesses
+        string_edits.extend(lower_accesses(sig,path,explicit_edits=gpio_edits,i2c='i2c-registers-h7' in libraries))
     from .dma_buffers import lower_dma_buffers
     buffer_edits, buffer_starts = lower_dma_buffers(sig, path, libraries)
     string_edits.extend(buffer_edits)

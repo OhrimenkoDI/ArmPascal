@@ -5,7 +5,7 @@ from .callback_project import Module
 from .scoped_aliases import declared_names
 
 ROOT=Path(__file__).resolve().parents[1]
-LIBRARY_IDS=('gpio-f401','gpio-f767','bit-ops-f767','nvic-f401','nvic-f767','nvic-h743','systick-f401','systick-f767','systick-h7','serial-reads-f401','dma-config-f401','dma-buffers-f401','uart1-f401','uart2-rx-dma-f767','uart-f767','timer-registers-f767','eeprom-registers-f767','i2c2-f767','can1-f767','pwm-goz-f767','pow-goz-f767','window-io-f767','goz-commands-f767','startup-fp-goz-f767','i2c1-f401','timer-input-f401','dma1-flags-f401','tim3-pins-f401','tim3-registers-f401','dma1-config-f401','dma1-buffers-f401','dma1-start-f401','timer-tick-f401','delay-f401','clock-f401','clock-hse25-f401','integer-sqrt-f401','delay-f767','clock-hse8-f767','clock-tree-h7','clock-hse25-h743','clock-registers-h7','delay-hse25-h7','uart-dma-registers-h7')
+LIBRARY_IDS=('gpio-f401','gpio-f767','bit-ops-f767','nvic-f401','nvic-f767','nvic-h743','systick-f401','systick-f767','systick-h7','serial-reads-f401','dma-config-f401','dma-buffers-f401','uart1-f401','uart2-rx-dma-f767','uart-f767','timer-registers-f767','eeprom-registers-f767','i2c2-f767','can1-f767','pwm-goz-f767','pow-goz-f767','window-io-f767','goz-commands-f767','startup-fp-goz-f767','i2c1-f401','timer-input-f401','dma1-flags-f401','tim3-pins-f401','tim3-registers-f401','dma1-config-f401','dma1-buffers-f401','dma1-start-f401','timer-tick-f401','delay-f401','clock-f401','clock-hse25-f401','integer-sqrt-f401','delay-f767','clock-hse8-f767','clock-tree-h7','clock-hse25-h743','clock-registers-h7','delay-hse25-h7','uart-dma-registers-h7','i2c-registers-h7')
 
 
 @dataclass(frozen=True)
@@ -55,6 +55,13 @@ def resolve_libraries(ids=(),target=None):
                 raise ValueError('LIB001: uart-dma-registers-h7 requires STM32H743VI or STM32H723ZG')
             result.append(RuntimeLibrary(name, UNIT, ROOT/'compat/h7_uart_dma_registers.py', OWNED,
                                          'H7 UART, DMA1/2 and DMAMUX1 addresses with checked bit access policies'))
+            continue
+        if name=='i2c-registers-h7':
+            from .h7_i2c_registers import REGISTERS, TARGETS, UNIT
+            if target not in TARGETS:
+                raise ValueError('LIB001: i2c-registers-h7 requires STM32H743VI or STM32H723ZG')
+            result.append(RuntimeLibrary(name, UNIT, ROOT/'compat/h7_i2c_registers.py', frozenset(REGISTERS),
+                                         'I2C1 through I2C4 word registers and explicit checked bit access'))
             continue
         if name=='clock-registers-h7':
             if target not in ('STM32H743VI', 'STM32H723ZG'):
@@ -347,6 +354,9 @@ def validate_library_names(tokens,path,libraries,*,approved_with=None):
         conflicts = [index for index in conflicts if not (keys[index] in timer_fields and any(
             record['start']<index<record['end'] and record['fields'] is not None
             and record['fields'].get(keys[index])==('named','dword') for record in records))]
+    if any(lib.id=='uart-dma-registers-h7' for lib in libraries):
+        from .h7_uart_dma_registers import matches_explicit_alias
+        conflicts = [index for index in conflicts if not matches_explicit_alias(keys, index)]
     for index in conflicts:
         fail(index,'Declaration shadows a selected runtime library identifier: '+tokens[index].text)
     for dep,index in module.imports:

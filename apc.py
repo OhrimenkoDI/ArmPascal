@@ -325,8 +325,11 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
         (generated/(GOZ_SFR_UNIT+'.pas')).write_bytes(render_goz_sfr())
     from compat.uart2_rx_dma_f767 import LIBRARY as UART2_RX_LIBRARY, LAYOUT_DEFINES as UART2_LAYOUT_DEFINES
     from compat.h7_uart_dma_registers import LIBRARY as H7_UART_DMA_LIBRARY, render as render_h7_uart_dma
+    from compat.h7_i2c_registers import LIBRARY as H7_I2C_LIBRARY, render as render_h7_i2c
+    generators = {H7_UART_DMA_LIBRARY: render_h7_uart_dma, H7_I2C_LIBRARY: render_h7_i2c}
     for lib in library_plan:
-        content = render_h7_uart_dma() if lib.id==H7_UART_DMA_LIBRARY else lib.source.read_bytes()
+        renderer = generators.get(lib.id)
+        content = renderer() if renderer else lib.source.read_bytes()
         if lib.id == UART2_RX_LIBRARY and dtcm_layout in UART2_LAYOUT_DEFINES:
             directive = '{$define '+UART2_LAYOUT_DEFINES[dtcm_layout]+'}\r\n'
             content = directive.encode('ascii') + content

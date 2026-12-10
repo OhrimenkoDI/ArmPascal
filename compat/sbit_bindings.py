@@ -23,6 +23,7 @@ class SBitBinding:
     imported_gpio_alias: bool = False
     gpio_alias: int | None = None
     gpio_byte_comparison: tuple[str, int] | None = None
+    peripheral: tuple[str, str] | None = None
 
     def ram_address(self):
         if self.ram_symbol is not None:
@@ -30,6 +31,11 @@ class SBitBinding:
         return f'${self.address:08X}'
 
     def read_expression(self):
+        if self.peripheral:
+            word, policy = self.peripheral
+            if policy == 'action':
+                raise ValueError('Write-one command register cannot be read')
+            return f'((MikroCompat.__APCVolatileLoad32(@{word}) shr {self.bit}) and 1)'
         if self.serial:
             if self.bit not in SERIAL_REGISTERS[self.register][1]:raise ValueError('SER003: Serial flag clear register is write-only')
             if self.register == 'DMA2_HISR':
@@ -46,6 +52,20 @@ class SBitBinding:
         return '('+self.read_expression()+' xor 1)'
 
     def write_statement(self, value):
+        if self.peripheral:
+            word, policy = self.peripheral
+            if policy == 'read':
+                raise ValueError('Peripheral status bit is read-only')
+            if value not in ('0','$0','1','$1'):
+                raise ValueError('Peripheral bit writes require a literal 0 or 1')
+            is_set = value in ('1','$1')
+            mask = f'${1 << self.bit:X}'
+            store = f'MikroCompat.__APCVolatileStore32(@{word}, '
+            if policy == 'action':
+                return store+mask+')' if is_set else 'begin end'
+            read = f'MikroCompat.__APCVolatileLoad32(@{word})'
+            value = f'{read} or {mask}' if is_set else f'{read} and not System.LongWord({mask})'
+            return store+value+')'
         if self.serial:
             if self.bit not in SERIAL_REGISTERS[self.register][2]:raise ValueError('SER004: Serial status register is read-only')
             if self.register == 'DMA2_HIFCR':
@@ -145,7 +165,8 @@ def named_with_scopes(module, approved_with=None):
     return scopes
 
 
-def bind_local_sbits(tokens, path, target, project=None, *, import_gpio_aliases=True, approved_with=None):
+def bind_local_sbits(tokens, path, target, project=None, *, import_gpio_aliases=True, approved_with=None,
+                     peripheral_registers=None):
     """Return checked local declarations; never infer aliases from flat names.
 
     Unit interface prototypes may precede declarations. Implementation/program
@@ -180,6 +201,8 @@ def bind_local_sbits(tokens, path, target, project=None, *, import_gpio_aliases=
     serial_present=any(i+2<len(keys) and keys[i+2].upper() in SERIAL_REGISTERS for i in candidates)
     register_names={n.lower() for n in profile.registers}
     if serial_present:register_names.update(n.lower() for n in SERIAL_REGISTERS)
+    peripheral_registers = peripheral_registers or {}
+    register_names.update(peripheral_registers)
     support_names={'sbit','apcgpio','apcreadgpiobit','apcwritegpiobit',
                    'apcrambits','apcreadrambit','apcwriterambit'}|SERIAL_SUPPORT
     for i in candidates:
@@ -222,6 +245,14 @@ def bind_local_sbits(tokens, path, target, project=None, *, import_gpio_aliases=
         if (profile.target in ('STM32H743VI','STM32H723ZG') and register=='RCC_AHB1ENR'
                 and register not in scalar_ram and 2<=bit<=4):
             fail(i+4, 'RCC_AHB1ENR bits 2..4 are reserved on this STM32H7 device')
+        if register.lower() in peripheral_registers:
+            unit, policies = peripheral_registers[register.lower()]
+            policy = policies.get(bit)
+            if policy is None:
+                fail(i+4, 'Peripheral register bit has no checked access policy')
+            result[name] = SBitBinding(name, register, bit, None, start, end, module.public(start),
+                                       peripheral=(f'{unit}.{register}', policy))
+            continue
         serial=register in SERIAL_REGISTERS
         ram_width = 0
         ram_symbol = None
@@ -253,6 +284,8 @@ def bind_local_sbits(tokens, path, target, project=None, *, import_gpio_aliases=
     protected=set(result)|register_names|support_names
     if any(binding.ram_symbol is not None for binding in result.values()):
         protected.add('system')
+    if any(binding.peripheral for binding in result.values()):
+        protected.update(('system', 'mikrocompat'))
     starts={b.declaration_start for b in result.values()}
     for i in sorted(declarations):
         if keys[i] in protected and i not in starts:
@@ -279,7 +312,7 @@ def bind_local_sbits(tokens, path, target, project=None, *, import_gpio_aliases=
 
 
 def bind_imported_sbits(module, target, project, local_bindings, *, shuttle_fixed_sbits=False,
-                        approved_with=None, g2t_ethernet_driver=False):
+                        approved_with=None, g2t_ethernet_driver=False, peripheral_registers=None):
     from .frontend import CompatibilityError
 
     def fail(i, message):
@@ -305,7 +338,8 @@ def bind_imported_sbits(module, target, project, local_bindings, *, shuttle_fixe
                         for i in range(2, owner.boundary))
         if not candidate:
             continue
-        for name, binding in bind_local_sbits(owner.tokens, owner.path, target, project).items():
+        for name, binding in bind_local_sbits(owner.tokens, owner.path, target, project,
+                                             peripheral_registers=peripheral_registers).items():
             if not binding.public or name not in uses:
                 continue
             at = uses[name]
@@ -319,6 +353,8 @@ def bind_imported_sbits(module, target, project, local_bindings, *, shuttle_fixe
                 qualifiers.update((owner.name, 'system'))
             resolved[name] = binding
             defining_units[name] = owner
+            if binding.peripheral:
+                qualifiers.update(('system', 'mikrocompat'))
     if not resolved:
         return resolved
     verified_g2t = frozenset()

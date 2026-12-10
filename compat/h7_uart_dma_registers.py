@@ -52,32 +52,46 @@ PAR_REGISTERS = {f'{dma}_s{stream}par' for dma in DMA for stream in range(8)}
 UART_DATA_REGISTERS = {f'{uart}_{name}' for uart in UARTS for name in ('rdr','tdr')}
 
 
-def render():
+def render(unit=UNIT, registers=REGISTERS):
     lines = [
-        f'unit {UNIT};', '{$mode objfpc}{$H-}',
+        f'unit {unit};', '{$mode objfpc}{$H-}',
         '{$if not (defined(FPC_MCU_STM32H743VI) or defined(FPC_MCU_STM32H723ZG))}',
         '  {$fatal This unit requires a verified STM32H7 target}', '{$endif}',
         'interface', 'var',
     ]
     lines.extend(f'  {name.upper()}: System.LongWord absolute ${addr:08X};'
-                 for name,addr in REGISTERS.items())
+                 for name,addr in registers.items())
     lines.extend(('implementation','end.',''))
     return '\r\n'.join(lines).encode('ascii')
 
 
-def lower_accesses(tokens, path):
+def matches_explicit_alias(keys, index):
+    alias = ALIASES.get(keys[index])
+    if alias is None:
+        return False
+    register, bit, _ = alias
+    return (register in REGISTERS and keys[index+1:index+5] == [':','sbit','at',register]
+            and keys[index+5:index+8] in (['.',f'b{bit}',';'], ['.',str(bit),';']))
+
+
+def lower_accesses(tokens, path, *, explicit_edits=(), i2c=False):
     from .frontend import CompatibilityError
 
     keys = [token.text.casefold() for token in tokens]
     edits = []
+    data_registers = UART_DATA_REGISTERS
+    if i2c:
+        from .h7_i2c_registers import DATA_REGISTERS
+        data_registers = data_registers | DATA_REGISTERS
+    explicit_ranges = [(start, stop) for start, stop, _ in explicit_edits if start < stop]
     for i, key in enumerate(keys):
         if (key in PAR_REGISTERS and i>0 and i+4<len(keys)
                 and keys[i-1] in (';','begin','then','else','do','repeat',':')
-                and keys[i+1:i+3]==[':=','@'] and keys[i+3] in UART_DATA_REGISTERS
+                and keys[i+1:i+3]==[':=','@'] and keys[i+3] in data_registers
                 and keys[i+4] in (';','end','else')):
             edits.extend(((tokens[i+2].start,tokens[i+2].start,'System.PtrUInt('),
                           (tokens[i+3].end,tokens[i+3].end,')')))
-        if key not in ALIASES:
+        if key not in ALIASES or any(start <= tokens[i].start < stop for start, stop in explicit_ranges):
             continue
         register, bit, policy = ALIASES[key]
         owner = UNIT if register in REGISTERS else 'MikroClockRegistersH7'
