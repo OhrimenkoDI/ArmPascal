@@ -1,7 +1,7 @@
 """Named FPC equivalents for verified legacy scalar pointer declarations."""
 
 POINTERS={'byte':'System.PByte','word':'System.PWord',
-          'dword':'System.PLongWord','integer':'System.PSmallInt'}
+          'dword':'System.PLongWord','integer':'System.PSmallInt','char':'System.PAnsiChar'}
 
 
 def lower_pointers(tokens,path,project_callbacks=None):

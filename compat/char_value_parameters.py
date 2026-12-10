@@ -1,7 +1,21 @@
-"""Resolve single Char value parameters in local and directly imported functions."""
+"""Resolve Char value parameters in local and directly imported functions."""
+
+from dataclasses import dataclass
 
 from .ascii import ordinal
 from .ram_scopes import ScalarScopes
+
+
+@dataclass(frozen=True)
+class CharHeader:
+    routine: int
+    parameters: tuple[int,...]
+    closing: int
+    has_byte_output: bool = False
+
+    @property
+    def shape(self):
+        return len(self.parameters), self.has_byte_output
 
 
 def char_headers(module):
@@ -12,13 +26,21 @@ def char_headers(module):
                 or tokens[i+3].kind!='id' or keys[i+4:i+6]!=[':','char']):
             continue
         if keys[i+6:i+10] in ([')',':','byte',';'], [')',':','longint',';']):
-            closing,arity=i+9,1
+            header = CharHeader(i+1, (i+3,), i+9)
         elif (keys[i+6:i+8]==[';','var'] and i+14<len(keys) and tokens[i+8].kind=='id'
               and keys[i+9:i+15]==[':','byte',')',':','boolean',';']):
-            closing,arity=i+14,2
+            header = CharHeader(i+1, (i+3,), i+14, has_byte_output=True)
         else:
-            continue
-        signatures.setdefault(keys[i+1],[]).append((i+1,i+3,closing,arity))
+            parameters = [i+3]
+            end = i+6
+            while (end+3<len(keys) and keys[end]==';' and tokens[end+1].kind=='id'
+                   and keys[end+2:end+4]==[':','char']):
+                parameters.append(end+1)
+                end += 4
+            if len(parameters)<2 or keys[end:end+4]!=[')',':','boolean',';']:
+                continue
+            header = CharHeader(i+1, tuple(parameters), end+3)
+        signatures.setdefault(keys[i+1],[]).append(header)
     return signatures
 
 
@@ -26,20 +48,24 @@ def char_signatures(module, scopes, imports, signatures):
     keys = module.keys
     verified = {}
     for name, headers in signatures.items():
-        if name in imports or {bind.declaration for bind in scopes.names.get(name,())}!={scope for scope,_,_,_ in headers}:
+        declared = {binding.declaration for binding in scopes.names.get(name,())}
+        if name in imports or declared != {header.routine for header in headers}:
             continue
-        if len(headers)==1 and headers[0][0] in scopes.bodies:
+        if len(headers)==1 and headers[0].routine in scopes.bodies:
             body_header = headers[0]
-        elif len(headers)==2 and module.public(headers[0][0]) and headers[1][0] in scopes.bodies:
+        elif len(headers)==2 and module.public(headers[0].routine) and headers[1].routine in scopes.bodies:
             body_header = headers[1]
         else:
             continue
-        scope, parameter, _, arity = body_header
-        if any(header[3]!=arity for header in headers):
+        if any(header.shape!=body_header.shape for header in headers):
             continue
-        names = [bind for bind in scopes.names.get(keys[parameter],()) if bind.scope==scope]
-        if len(names)==1 and names[0].kind=='char' and names[0].storage=='value-parameter':
-            verified[name] = (headers[0][2],parameter,scopes.bodies[scope],arity)
+        scope = body_header.routine
+        for parameter in body_header.parameters:
+            names = [bind for bind in scopes.names.get(keys[parameter],()) if bind.scope==scope]
+            if len(names)!=1 or names[0].kind!='char' or names[0].storage!='value-parameter':
+                break
+        else:
+            verified[name] = (headers[0].closing, body_header, scopes.bodies[scope])
     return verified
 
 
@@ -92,13 +118,13 @@ def local_char_values(module, project, strings):
         for name, candidates in char_headers(owner).items():
             if name not in seen:
                 continue
-            public_headers=[(index,arity) for index,_,_,arity in candidates if owner.public(index)]
+            public_headers = [header for header in candidates if owner.public(header.routine)]
             if len(public_headers)!=1:
                 continue
-            (index,arity),=public_headers
-            if {index}=={j for j in owner.declarations if owner.public(j) and owner.keys[j]==name}:
-                latest,_=imported_calls.get(name,(available,arity))
-                imported_calls[name]=(min(available,latest),arity)
+            header, = public_headers
+            if {header.routine}=={j for j in owner.declarations if owner.public(j) and owner.keys[j]==name}:
+                latest,_=imported_calls.get(name,(available,header.shape))
+                imported_calls[name]=(min(available,latest),header.shape)
     if not headers and not imported_calls:
         return empty
 
@@ -115,12 +141,38 @@ def local_char_values(module, project, strings):
     formal_uses, scalar_arguments, edits, literals, elements = empty
     visible_calls = {name: position for name, position in imported_calls.items()
                      if len(imported_sources[name]) == 1 and name not in scopes.names}
-    for name,(header,parameter,(first,last),arity) in functions.items():
-        references = {i for i in range(first+1,last) if keys[i]==keys[parameter]}
+    for name,(closing,header,(first,last)) in functions.items():
+        names = {keys[parameter] for parameter in header.parameters}
+        references = {i for i in range(first+1,last) if keys[i] in names}
         if references & inside_with:
             continue
         formal_uses.update(references)
-        visible_calls[name] = header,arity
+        visible_calls[name] = closing,header.shape
+
+    def lower_argument(start,stop,byte_output):
+        parsed = ordinal(tokens,start)
+        if parsed is not None:
+            value,end = parsed
+            if end==stop:
+                edits.append((tokens[start].start,tokens[start].end,f'System.AnsiChar({value})'))
+                edits.extend((t.start,t.end,'') for t in tokens[start+1:end])
+                literals.add(tokens[start].start)
+            return
+        if stop==start+1 and tokens[start].kind=='id':
+            try: binding = scopes.resolve(start)
+            except ValueError: return
+            if binding.kind=='char':
+                scalar_arguments.add(start)
+        elif keys[start] in strings and '.' not in tokens[start].text and keys[start+1:start+2]==['['] and keys[stop-1]==']':
+            index = tokens[start+2:stop-1]
+            simple = len(index)==1 and index[0].kind in ('id','number','hex')
+            arithmetic = (byte_output and not strings[keys[start]].character_array and arithmetic_index(index))
+            if not (simple or arithmetic):
+                return
+            edits.append((tokens[start].start,tokens[start].start,'System.AnsiChar('))
+            edits.append((tokens[stop-1].end,tokens[stop-1].end,')'))
+            if strings[keys[start]].character_array:
+                elements.add(start)
 
     from .sbit_calls import argument_spans
 
@@ -128,7 +180,7 @@ def local_char_values(module, project, strings):
         if (i in inside_with or key not in visible_calls or keys[i+1]!='('
                 or keys[i-1] not in ('begin',';','then','else','do',':=','if','not','and','or')):
             continue
-        visible,arity=visible_calls[key]
+        visible,(char_count,byte_output)=visible_calls[key]
         if i<=visible:
             continue
         scope = scopes.owners[i]
@@ -137,34 +189,12 @@ def local_char_values(module, project, strings):
             if not first<i<last or any(bind.scope==scope for bind in scopes.names.get(key, ())):
                 continue
         operands=argument_spans(keys,i+1)
-        if len(operands)!=arity:
+        if len(operands)!=char_count+byte_output:
             continue
-        if arity==2:
-            output,after=operands[1]
+        if byte_output:
+            output,after=operands[-1]
             if after!=output+1 or tokens[output].kind!='id':
                 continue
-        start,stop=operands[0]
-        parsed = ordinal(tokens,start)
-        if parsed is not None:
-            value,end = parsed
-            if end==stop:
-                edits.append((tokens[start].start,tokens[start].end,f'System.AnsiChar({value})'))
-                edits.extend((t.start,t.end,'') for t in tokens[start+1:end])
-                literals.add(tokens[start].start)
-            continue
-        if stop==start+1 and tokens[start].kind=='id':
-            try: binding = scopes.resolve(start)
-            except ValueError: continue
-            if binding.kind=='char':
-                scalar_arguments.add(start)
-        elif keys[start] in strings and '.' not in tokens[start].text and keys[start+1:start+2]==['['] and keys[stop-1]==']':
-            index = tokens[start+2:stop-1]
-            simple = len(index)==1 and index[0].kind in ('id','number','hex')
-            arithmetic = (arity==2 and not strings[keys[start]].character_array and arithmetic_index(index))
-            if not (simple or arithmetic):
-                continue
-            edits.append((tokens[start].start,tokens[start].start,'System.AnsiChar('))
-            edits.append((tokens[stop-1].end,tokens[stop-1].end,')'))
-            if strings[keys[start]].character_array:
-                elements.add(start)
+        for start,stop in operands[:char_count]:
+            lower_argument(start,stop,byte_output)
     return formal_uses, scalar_arguments, edits, literals, elements

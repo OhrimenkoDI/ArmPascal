@@ -9,14 +9,30 @@ from .ascii import ordinal
 def lower_record_characters(tokens, path, project):
     from .record_members import allowed_members
 
-    ends = {';', 'end', 'else'}
+    keys = [token.text.casefold() for token in tokens]
+    statement_end = {';', 'end', 'else'}
+    comparison_end = statement_end | {')','then','do','and','or'}
+    relations = {'=','<>','<','>','<=','>='}
     candidates = {}
-    for i in range(2, len(tokens)-2):
-        if tokens[i-1].text != '.' or tokens[i+1].text != ':=':
+    for i in range(2, len(tokens)-1):
+        if keys[i-1]!='.' or tokens[i].kind!='id':
             continue
-        parsed = ordinal(tokens, i+2)
-        if parsed is not None and parsed[1] < len(tokens) and tokens[parsed[1]].text.lower() in ends:
-            candidates[tokens[i].start] = (i+2, *parsed)
+        operator = keys[i+1]
+        if i+2<len(tokens) and operator in relations | {':='}:
+            parsed = ordinal(tokens,i+2)
+            ends = statement_end if operator==':=' else comparison_end
+            if parsed is not None and parsed[1]<len(tokens) and keys[parsed[1]] in ends:
+                candidates[tokens[i].start] = (i+2, *parsed)
+        elif operator in comparison_end:
+            root = i
+            while root>=2 and keys[root-1]=='.' and tokens[root-2].kind=='id':
+                root -= 2
+            if root>=2 and keys[root-1] in relations:
+                for start in range(max(0,root-3),root-1):
+                    parsed = ordinal(tokens,start)
+                    if parsed is not None and parsed[1]==root-1:
+                        candidates[tokens[i].start] = (start,*parsed)
+                        break
     if not candidates:
         return [], set()
     verified = allowed_members(tokens, path, project, char_fields=candidates)
@@ -110,6 +126,14 @@ def lower_characters(tokens,strings,path,module,project,handled_char_reads=()):
         edits.append((tokens[start].start,tokens[start].end,f'System.AnsiChar({value})'))
         edits.extend((t.start,t.end,'') for t in tokens[start+1:end])
         handled.add(tokens[start].start)
+    def checked_buffer_element(first):
+        from .chararrays import index_in_bounds
+
+        storage = strings.get(keys[first])
+        return (storage is not None and storage.character_array
+                and keys[first+1:first+2]==['['] and keys[first+3:first+4]==[']']
+                and index_in_bounds(tokens[first+2],storage))
+
     for i,key in enumerate(keys):
         if not is_char(i) or i in declarations or i in used:continue
         before=keys[i-1] if i else '';after=keys[i+1] if i+1<len(tokens) else ''
@@ -170,6 +194,17 @@ def lower_characters(tokens,strings,path,module,project,handled_char_reads=()):
                 edits.append((tokens[i+2].start,tokens[stop-1].end,str(value)))
                 handled.add(tokens[i+2].start)
                 continue
+        buffer = None
+        if (after in relations and before in starts and i+6<len(keys)
+                and keys[i+6] in ends and checked_buffer_element(i+2)):
+            buffer = i+2
+        if (before in relations and after in ends and i>=6 and keys[i-6] in starts
+                and checked_buffer_element(i-5)):
+            buffer = i-5
+        if buffer is not None:
+            edits.append((tokens[i].start,tokens[i].end,f'System.Byte({tokens[i].text})'))
+            allowed_elements.add(buffer)
+            continue
         if after in relations and before in starts:
             parsed=ordinal(tokens,i+2) if i+2<len(tokens) else None
             if parsed is not None and parsed[1]<len(tokens) and keys[parsed[1]] in ends:

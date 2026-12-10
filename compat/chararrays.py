@@ -140,38 +140,51 @@ def index_in_bounds(token, storage):
     return index>=storage.lower_bound and (storage.capacity is None or index<=storage.lower_bound+storage.capacity)
 
 
-def direct_byte_pointer(module, scopes, index):
+def direct_ordinal_pointer_kind(module, scopes, index):
     keys = module.keys
     scope = scopes.owners[index]
     bindings = scopes.names.get(keys[index],())
     local = [binding for binding in bindings if scope and binding.scope==scope]
     visible = local or [binding for binding in bindings if binding.scope==0]
     if len(visible)!=1 or visible[0].declaration>=index or visible[0].storage not in ('local','module','value-parameter'):
-        return False
+        return None
     colon = visible[0].declaration+1
     while keys[colon:colon+1]==[',']:
         colon += 2
-    return keys[colon:colon+3]==[':','^','byte'] and keys[colon+3:colon+4] in ([')'],[';'])
+    if keys[colon:colon+2]!=[':','^'] or keys[colon+3:colon+4] not in ([')'],[';']):
+        return None
+    kind = keys[colon+2]
+    return kind if kind in ('byte','char') else None
 
 
-def direct_char_buffer_loads(tokens, variables, module):
-    """Admit a Char element copied directly into an explicit Byte pointer."""
+def direct_byte_pointer(module, scopes, index):
+    return direct_ordinal_pointer_kind(module,scopes,index)=='byte'
+
+
+def direct_char_buffer_pointer_stores(tokens, variables, module, project):
+    """Store a buffer element through a typed pointer or a literal through a Char pointer."""
+    from .ascii import ordinal
     from .ram_scopes import ScalarScopes
 
     keys = module.keys
+    edits, literals, allowed = [], set(), set()
     if any(key in ('with','class','object') for key in keys):
-        return set()
-
+        return edits,literals,allowed
+    statements = (';','end','else')
     candidates = []
-    for i in range(4,len(keys)-4):
+    for i in range(4,len(keys)-1):
+        if (tokens[i-3].kind!='id' or keys[i-4] not in ('begin',';','then','else','do')
+                or keys[i-2:i]!=['^',':=']):
+            continue
         storage = variables.get(keys[i])
-        if (storage is not None and storage.character_array
-                and tokens[i-3].kind=='id' and keys[i-4] in ('begin',';','then','else','do')
-                and keys[i-2:i]==['^',':='] and keys[i+1]=='[' and keys[i+3]==']'
-                and keys[i+4] in (';','end','else') and index_in_bounds(tokens[i+2],storage)):
-            candidates.append(i)
+        if (storage is not None and storage.character_array and keys[i+1:i+2]==['[']
+                and keys[i+3:i+4]==[']'] and i+4<len(keys) and keys[i+4] in statements
+                and index_in_bounds(tokens[i+2],storage)):
+            candidates.append((i,None))
+        elif (parsed := ordinal(tokens,i)) is not None and parsed[1]<len(keys) and keys[parsed[1]] in statements:
+            candidates.append((i,parsed))
     if not candidates:
-        return set()
+        return edits,literals,allowed
 
     def unsupported(_index,_reason):
         raise ValueError
@@ -179,8 +192,29 @@ def direct_char_buffer_loads(tokens, variables, module):
     try:
         scopes = ScalarScopes(module,{},unsupported)
     except ValueError:
-        return set()
-    return {i for i in candidates if direct_byte_pointer(module,scopes,i-3)}
+        return edits,literals,allowed
+    from .sbit_bindings import public_names
+    protected = {'char','system'}
+    owners = [owner for owner in getattr(project,'modules',()) if owner.is_unit
+              and any(owner.name==dep for dep,_ in module.imports)]
+    checked_char = (protected.isdisjoint(scopes.names) and module.name not in protected
+                    and all(sum(owner.name==dep for owner in owners)==1 for dep,_ in module.imports)
+                    and all(protected.isdisjoint(public_names(owner)) for owner in owners))
+    for i, parsed in candidates:
+        kind = direct_ordinal_pointer_kind(module,scopes,i-3)
+        if kind == 'byte' and parsed is None:
+            allowed.add(i)
+        elif kind == 'char' and checked_char:
+            if parsed is None:
+                edits.extend(((tokens[i].start,tokens[i].start,'System.AnsiChar('),
+                              (tokens[i+3].end,tokens[i+3].end,')')))
+                allowed.add(i)
+            else:
+                value,end = parsed
+                edits.append((tokens[i].start,tokens[i].end,f'System.AnsiChar({value})'))
+                edits.extend((token.start,token.end,'') for token in tokens[i+1:end])
+                literals.add(tokens[i].start)
+    return edits,literals,allowed
 
 
 def checked_memcpy_char_sources(module, variables, project):

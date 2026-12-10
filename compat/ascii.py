@@ -113,6 +113,16 @@ def string_index_literals(tokens,variables,module):
                 handled.add(tokens[i+9].start)
             continue
         op=keys[close+1]
+        if (storage.character_array and op=='-' and i and keys[i-1] in (':=','(')
+                and close+2<len(tokens) and tokens[close+2].kind=='literal'):
+            parsed = ordinal(tokens,close+2)
+            if parsed is not None and parsed[1]<len(tokens) and keys[parsed[1]] in ends | {'+','-'}:
+                value,end = parsed
+                edits.append((tokens[i].start,tokens[i].start,'System.Ord('))
+                edits.append((tokens[close].end,tokens[close].end,')'))
+                edits.append((tokens[close+2].start,tokens[end-1].end,str(value)))
+                handled.add(tokens[close+2].start)
+                buffer_elements.add(i)
         if (op in relations or (op==':=' and not storage.character_array)) and close+2<len(tokens):
             parsed=ordinal(tokens,close+2)
             before=keys[i-1] if i else ''

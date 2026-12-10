@@ -21,6 +21,15 @@ class CharElementTests(unittest.TestCase):
         with self.assertRaisesRegex(CompatibilityError,'MP001'):
             translate("program P;function F:char;function Nested:byte;begin Result:=0;end;begin Result:=#0;end;begin end.")
 
+    def test_nested_record_char_comparison(self):
+        source = ("program P;type Leaf=record C:Char;end; R=record Inner:Leaf;end;"
+                  "var V:R;B:Byte;begin if (V.Inner.C='A') and (#128<>V.Inner.C) then B:=1;end.")
+        code = translate(source, target='STM32H743VI')[0]
+        self.assertIn('V.Inner.C=System.AnsiChar(65)',code)
+        self.assertIn('System.AnsiChar(128)<>V.Inner.C',code)
+        with self.assertRaisesRegex(CompatibilityError,'MP001'):
+            translate(source.replace('C:Char','C:Byte'), target='STM32H743VI')
+
     def test_unknown_reads_and_arithmetic_stay_blocked(self):
         for statement in ['n:=buf[0]','n:=buf[0]+1','buf[0]:=char(n+1)',
                           'buf[0]:=char(ReadValue())','buf[n+1]:=char(n)',

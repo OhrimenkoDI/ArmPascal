@@ -375,12 +375,13 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
     edits.extend(char_edits)
     handled_literals.update(char_literals)
     char_elements.update(ascii_elements)
-    from .chararrays import casted_element_stores,direct_char_buffer_stores,direct_char_buffer_loads
+    from .chararrays import casted_element_stores,direct_char_buffer_stores,direct_char_buffer_pointer_stores
     cast_edits,cast_elements=casted_element_stores(tokens,variables)
     edits.extend(cast_edits);char_elements.update(cast_elements)
     store_edits,store_literals,store_elements=direct_char_buffer_stores(tokens,variables,local_module,project_storage)
     edits.extend(store_edits);handled_literals.update(store_literals);char_elements.update(store_elements)
-    char_elements.update(direct_char_buffer_loads(tokens,variables,local_module))
+    load_edits,load_literals,load_elements=direct_char_buffer_pointer_stores(tokens,variables,local_module,project_storage)
+    edits.extend(load_edits);handled_literals.update(load_literals);char_elements.update(load_elements)
     from .chararrays import checked_memcpy_char_sources
     checked_char_addresses = set(checked_char_addresses) | record_crc_addresses | checked_memcpy_char_sources(
         local_module, variables, project_storage
