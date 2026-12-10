@@ -36,8 +36,8 @@ def inputs():
     extreme = [(a,b) for a,b in itertools.product(special,(0x00000000,0x3f800000,0xbf800000,*special))]
     return tuple(dict.fromkeys((*ordinary,*extreme,*(tuple(reversed(pair)) for pair in extreme))))
 
-def collect(image, main, routine, *, native=False):
-    cpu,_ = adxl.prepare_image(image,CORE,flash_base=CORE.flash_base,stop_before=main)
+def collect(image, main, routine, *, native=False, core=CORE):
+    cpu,_ = adxl.prepare_image(image,core,flash_base=core.flash_base,stop_before=main)
     scratch=0x30000000
     cpu.mem_map(scratch,0x1000)
     cpu.mem_write(scratch,bytes.fromhex('e1ee100a7047'))
