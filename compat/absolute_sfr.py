@@ -23,6 +23,12 @@ H7_CORE_DWORDS = {
     0xE0001FB0,  # DWT_LAR
     0xE000EDFC,  # CoreDebug DEMCR
 }
+# RM0433 and RM0468 specify byte, halfword and word access to the data FIFOs.
+H7_SPI1_WIDTHS = {
+    0x40013020: (1, 2, 4),  # SPI1_TXDR
+    0x40013030: (1, 2, 4),  # SPI1_RXDR
+    0x40013050: (4,),       # SPI1_I2SCFGR
+}
 ARRAY_WINDOWS = {
     'STM32F767ZI': ((0x40013808, 0x40013818),),  # SYSCFG_EXTICR1..4
     **dict.fromkeys(H7_DMA_TARGETS, H7_DMA_WINDOWS),
@@ -106,9 +112,14 @@ def lower_absolute_sfr(tokens, path, target, handled=(), *, project=None):
         except ValueError:
             raise CompatibilityError(path, address, 'MP005', 'Declared SFRs require a literal MMIO address') from None
         if selected in H7_DMA_TARGETS:
-            mapped = value in H7_CORE_DWORDS or in_register_window(value, width, H7_DMA_WINDOWS)
-            if width != 4 or value % 4 or not mapped:
-                fail(index+1, 'STM32H7 DMA and core debug registers require a mapped DWord address')
+            spi_widths = H7_SPI1_WIDTHS.get(value)
+            if spi_widths is not None:
+                if width not in spi_widths:
+                    fail(index+1, 'Invalid access width for this STM32H7 SPI1 register')
+            else:
+                mapped = value in H7_CORE_DWORDS or in_register_window(value, width, H7_DMA_WINDOWS)
+                if width != 4 or value % 4 or not mapped:
+                    fail(index+1, 'STM32H7 SFR address or access width is not mapped')
         else:
             ahb1_apb = MMIO_START <= value <= MMIO_END - width
             otg_fs = 0x50000000 <= value <= 0x50040000 - width
