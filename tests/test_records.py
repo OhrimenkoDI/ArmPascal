@@ -50,7 +50,8 @@ class RecordStringTests(unittest.TestCase):
     def test_unresolved_access_and_ambiguous_types_fail(self):
         prefix='program P; type T=record head:string[8]; end; '
         for suffix in [
-            'var a:array[0..1]of T; begin a[0].head:=a[1].head; end.',
+            'var a:array[0..1]of T; begin a[0].head:=a[2].head; end.',
+            'var a:array[0..1]of T; i:byte; begin a[0].head:=a[i+1].head; end.',
             'var p:^T; begin p^.head:=p^.head; end.',
             'var p:^T; head:byte; begin p^.head:=p^.head; end.',
             "var a:T; begin with a do head:='ABC'; end.",

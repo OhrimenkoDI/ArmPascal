@@ -497,6 +497,15 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
         # A checked byte-copy FOR has a separate bound and assignment.
         # The destination offset belongs to the assignment after DO.
         start,end = copy_loop_bound(i,end) or (start,end)
+        comparisons=('=','<>','<','>','<=','>=')
+        scalar_tokens=('id','number','hex')
+        if (i>=3 and keys[i-3]=='while' and tokens[i-2].kind in scalar_tokens
+                and keys[i-1] in comparisons and keys[i+4:i+5]==['do']):
+            # The comparison ends at DO. Arithmetic in the body has its own operands.
+            start,end=i-3,i+4
+        elif (keys[i-1]=='while' and i+6<len(keys) and keys[i+4] in comparisons
+                and tokens[i+5].kind in scalar_tokens and keys[i+6]=='do'):
+            start,end=i-1,i+6
         from .string_byte_pair import byte_pair_guard
         first = byte_pair_guard(local_module,i,variables)
         if first is not None:

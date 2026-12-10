@@ -15,7 +15,13 @@ NAME = 'FixedStringResultProbe'
 OUTPUT = 0x24003000
 SOURCE = '''program FixedStringResultProbe;
 uses uFixedImport;
+type TLocalRow = record
+  Marker: Word;
+  Text: string[3];
+end;
 var OutText: string[8];
+    LocalRows: array[0..1] of TLocalRow;
+    Selection: Byte;
     N: DWord;
 
 function Digits(Value: DWord): string[2];
@@ -49,14 +55,44 @@ begin
   System.PByte($24003005)^ := OutText[2];
   OutText:=ImportedDigit(0);
   System.PByte($24003006)^ := OutText[1];
-  System.PByte($24003007)^ := $A7;
+  InitRows;
+  Selection:=1;
+  LocalRows[Selection].Text:=PublicRows[Selection].Name;
+  OutText:='<' + LocalRows[Selection].Text + '>';
+  System.PByte($24003007)^ := OutText[0];
+  System.PByte($24003008)^ := OutText[1];
+  System.PByte($24003009)^ := OutText[2];
+  System.PByte($2400300A)^ := OutText[3];
+  System.PByte($2400300B)^ := OutText[4];
+  Selection:=0;
+  OutText:='>' + PublicRows[Selection].Name + '<';
+  System.PByte($2400300C)^ := OutText[0];
+  System.PByte($2400300D)^ := OutText[1];
+  System.PByte($2400300E)^ := OutText[2];
+  System.PByte($2400300F)^ := OutText[3];
+  System.PByte($24003010)^ := OutText[4];
+  System.PByte($24003011)^ := $A7;
   while true do;
 end.
 '''
 
 IMPORTED = '''unit uFixedImport;
+type TPublicRow = record
+  Marker: DWord;
+  Name: string[3];
+end;
+var PublicRows: array[0..1] of TPublicRow;
+procedure InitRows;
 function ImportedDigit(Value: Word): string[3];
 implementation
+procedure InitRows;
+var Row: Byte;
+begin
+  PublicRows[0].Name := 'aa';
+  PublicRows[1].Name := 'bb';
+  Row:=1;
+  PublicRows[Row].Name := PublicRows[Row].Name + '!';
+end;
 function ImportedDigit(Value: Word): string[3];
 var Digit: Byte;
 begin
@@ -87,12 +123,12 @@ def observe(out, target):
             stopped.append(True)
             machine.emu_stop()
 
-    end = OUTPUT + 7
+    end = OUTPUT + 17
     cpu.hook_add(UC_HOOK_MEM_WRITE, done, begin=end, end=end)
     cpu.emu_start(reset, 0, count=2_000_000)
     assert stopped == [True]
-    result = bytes(cpu.mem_read(OUTPUT, 7))
-    assert result == b'42\x00xF\x000', (target.name, result)
+    result = bytes(cpu.mem_read(OUTPUT, 17))
+    assert result == b'42\x00xF\x000<bb!>>aa<\0', (target.name, result)
     return list(result)
 
 
@@ -108,7 +144,7 @@ def main():
             out = WORK / name / profile
             result = apc.build(source, [interface], out, profile, target=name)
             report[name + '/' + profile] = {'observations': observe(out, get_target(name)), 'sha256': result['sha256']}
-            print(name, profile, 'fixed string returns match', flush=True)
+            print(name, profile, 'fixed string returns and indexed record fields match', flush=True)
     (WORK / 'results.json').write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
 
 

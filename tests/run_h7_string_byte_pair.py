@@ -59,6 +59,21 @@ begin
   if (Length(Text) = PrefixLength + 2) then Result := True;
 end;
 
+function CountTail(Position: Byte; var Text: string[80]): Byte;
+begin
+  Result := 0;
+  while Position < Length(Text) do begin
+    Position := Position + 1;
+    Result := Result + 1;
+  end;
+end;
+
+procedure PadHeader(var Text: string[80]);
+begin
+  while Length(Text) < 25 do
+    Text := Text + ' ';
+end;
+
 function Glyph(Value: Byte): Char;
 begin
   Value := Value and $F;
@@ -72,6 +87,8 @@ begin
   System.PByte($24003101)^ := Byte(Glyph(Parsed));
   System.PByte($24003102)^ := Ord(OddTail(79,InputText));
   System.PByte($24003103)^ := Ord(ExactHeader(InputText));
+  System.PByte($24003104)^ := CountTail(0,InputText);
+  PadHeader(InputText);
   while true do;
 end.
 '''
@@ -119,6 +136,8 @@ def observe(out, target):
     glyph, = (value for name, value in symbols.items() if name.endswith('_$$_GLYPH$BYTE$$CHAR'))
     odd, = (value for name, value in symbols.items() if '_$$_ODDTAIL$' in name)
     header, = (value for name, value in symbols.items() if '_$$_EXACTHEADER$' in name)
+    tail, = (value for name, value in symbols.items() if '_$$_COUNTTAIL$' in name)
+    pad, = (value for name, value in symbols.items() if '_$$_PADHEADER$' in name)
     stop = target.flash_base + target.flash_bytes - 4
     reads = []
 
@@ -154,9 +173,21 @@ def observe(out, target):
         cpu.mem_write(DATA, b'A' * size + b'\x00')
         cpu.reg_write(UC_ARM_REG_R1, DATA)
         assert bool(call(odd, index)) == bool((size - index) & 1)
+    for index, size in CASES:
+        cpu.mem_write(DATA, b'A' * size + b'\x00')
+        cpu.reg_write(UC_ARM_REG_R1, DATA)
+        reads.clear()
+        assert call(tail, index) == max(size-index, 0)
+        assert reads == list(range(size+1)) * (max(size-index, 0) + 1)
     for size in (0, 9, 10, 11, 80):
         cpu.mem_write(DATA, b'A' * size + b'\x00')
         assert bool(call(header, DATA)) == (size == 10)
+    for size in (0, 9, 24, 25, 26, 80):
+        before = b'A' * size + b'\x00' + b'\xF5' * (80-size)
+        cpu.mem_write(DATA, before)
+        call(pad, DATA)
+        expected = b'A' * size + b' ' * max(25-size, 0) + b'\x00'
+        assert bytes(cpu.mem_read(DATA, 81)) == expected + before[len(expected):]
     expected_glyphs = b'0123456789ABCDEF' * 16
     assert bytes(call(glyph, value) for value in range(256)) == expected_glyphs
 
@@ -171,7 +202,7 @@ def main():
             out = WORK / name / profile
             result = apc.build(source, [], out, profile, target=name)
             observe(out, get_target(name))
-            report['targets'][name + '/' + profile] = {'rangeCases': len(CASES), 'glyphs': 256, 'sha256': result['sha256']}
+            report['targets'][name + '/' + profile] = {'rangeCases': len(CASES), 'loopCases': len(CASES), 'glyphs': 256, 'sha256': result['sha256']}
             print(name, profile, len(CASES), 'bounds cases and 256 Char values pass', flush=True)
     (WORK / 'results.json').write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
 
