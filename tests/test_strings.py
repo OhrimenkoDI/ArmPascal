@@ -258,6 +258,24 @@ class StringFrontendTests(unittest.TestCase):
         with self.assertRaisesRegex(CompatibilityError,'integer-promotion'):
             translate('program P; var s:string[8]; begin if Length(s)+1>0 then n:=1; end.')
 
+    def test_byte_index_sum_compares_the_widened_index_to_length(self):
+        src = ('program P; var S:string[300]; Offset:Byte; '
+               'begin if (Length(S)>7+Offset) and Check(S[7+Offset]) '
+               'then Consume(S[7+Offset]); if Offset+7<Length(S) then Consume(S[7+Offset]); end.')
+        code = translate(src)[0]
+        self.assertIn('(MikroStringLength(S)>7+System.LongWord(Offset))', code)
+        self.assertIn('if System.LongWord(Offset)+7<MikroStringLength(S) then', code)
+        self.assertIn('and Check(S[7+Offset]) then Consume(S[7+Offset])', code)
+        for changed in (
+            src.replace('Offset:Byte', 'Offset:Word'),
+            src.replace('7+Offset', '256+Offset').replace('Offset+7<', 'Offset+256<'),
+            src.replace('7+Offset', '7+Offset+1').replace('Offset+7<', 'Offset+7+1<'),
+            src.replace('var S:', 'type LongWord=Word; var S:'),
+        ):
+            with self.subTest(changed=changed), self.assertRaisesRegex(CompatibilityError,'MP016'):
+                translate(changed)
+
+
     def test_length_minus_one_unsigned_lowering_preserves_map(self):
         source = 'program P; var s:string[8]; begin n:=Length(s) {a} - {b} 1; MissingName:=0; end.'
         generated,mapping=translate(source)

@@ -531,13 +531,20 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
         elif (i and keys[i-1] in condition_end and i+6<len(keys) and keys[i+4] in comparisons
                 and tokens[i+5].kind in scalar_tokens and keys[i+6]==condition_end[keys[i-1]]):
             start,end=i-1,i+6
-        from .string_byte_pair import byte_pair_guard
+        from .string_byte_pair import byte_length_threshold, byte_pair_guard
         first = byte_pair_guard(local_module,i,variables)
         if first is not None:
             # The legacy Byte temporary wraps at 255 before Length is called.
             # Widen the index in this bounds guard so both subsequent reads are valid.
             edits.append((tokens[first].start,tokens[first].end,f'System.LongWord({tokens[first].text})'))
             covered_operators.add(first+1)
+        else:
+            guard = byte_length_threshold(local_module,i,project_storage)
+            if guard is not None:
+                start,end,addition,index = guard
+                index_token = tokens[index]
+                edits.append((index_token.start,index_token.end,f'System.LongWord({index_token.text})'))
+                covered_operators.add(addition)
         if (i > 0 and keys[i-1]=='(' and keys[i+4:i+5]==['-']
                 and i+9<len(keys) and tokens[i+5].kind in ('id','number','hex')
                 and keys[i+6:i+10]==[')','and','1',')']):
