@@ -13,6 +13,7 @@ procedure MikroByteToHex(Value: Byte; var Dest: array of Byte);
 procedure MikroWordToHex(Value: Word; var Dest: array of Byte);
 procedure MikroLongIntToHex(Value: System.LongInt; var Dest: array of Byte);
 procedure MikroLongWordToHex(Value: LongWord; var Dest: array of Byte);
+procedure MikroByteToStr(Value: Byte; var Dest: array of Byte);
 procedure MikroWordToStr(Value: Word; var Dest: array of Byte);
 procedure MikroWordToStrWithZeros(Value: Word; var Dest: array of Byte);
 procedure MikroLongWordToStr(Value: LongWord; var Dest: array of Byte);
@@ -41,6 +42,21 @@ implementation
 
 const
   HexDigits: array[0..15] of Byte = (48,49,50,51,52,53,54,55,56,57,65,66,67,68,69,70);
+
+procedure MikroByteToStr(Value: Byte; var Dest: array of Byte);
+var Tens, Hundreds: LongWord;
+begin
+  if Length(Dest) < 4 then Halt(201);
+  { Exact floor(Value/10) for every byte. }
+  Tens := (LongWord(Value) * 205) shr 11;
+  Hundreds := Tens div 10;
+  Dest[0] := 32;
+  Dest[1] := 32;
+  if Hundreds <> 0 then Dest[0] := 48 + Hundreds;
+  if Tens <> 0 then Dest[1] := 48 + Tens - Hundreds * 10;
+  Dest[2] := 48 + Value - Tens * 10;
+  Dest[3] := 0;
+end;
 
 procedure MikroWordToStr(Value: Word; var Dest: array of Byte);
 var i: SizeInt;

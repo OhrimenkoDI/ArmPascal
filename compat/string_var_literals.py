@@ -127,6 +127,15 @@ def unsupported(_index,_reason):
 def wrapper(name, callee, kind, size):
     buffer = f'var Buffer: array[0..{size}] of System.Byte; '
     copy = 'begin MikroStringAssignLiteral(Buffer, Literal); '
+    if kind == 'concat-prefix':
+        return (f'function {name}(Count: System.Byte; const Source: array of System.Byte; '
+                'const Suffix: System.ShortString; var Text: array of System.Byte): System.LongBool; '
+                +buffer+'begin if Count >= System.Length(Buffer) then System.Halt(201); '
+                'if Count >= System.Length(Text) then System.Halt(201); '
+                'System.FillChar(Buffer, System.SizeOf(Buffer), 0); '
+                'MikroStrings.__APCConcat(Buffer, [MikroStrings.__APCConcatSource(Source), '
+                'MikroStrings.__APCConcatLiteral(@Suffix[1], System.Length(Suffix))]); '
+                f'Result := {callee}(Count, Buffer, Text); end; ')
     if kind == 'function':
         return (f'function {name}(Count: System.Byte; const Literal: System.ShortString; '
                 'var Text: array of System.Byte): System.LongBool; '
@@ -184,30 +193,45 @@ def single_string_scan(owner, scopes, routine, parameter, first, last, imports):
     return local_callee(owner,scopes,sink,call,char_sink_header) is not None
 
 
+def concat_candidate(module, spans, strings):
+    if len(spans)!=3:
+        return False
+    first,last=spans[1]
+    keys,tokens=module.keys,module.tokens
+    return (last==first+3 and keys[first] in strings and keys[first+1]=='+'
+            and tokens[first+2].kind=='literal' and not strings[keys[first]].character_array
+            and strings[keys[first]].capacity is not None)
+
+
 def lower_var_string_literals(module, project, strings):
+    from .capacities import CapacityConstants
+
     keys,tokens = module.keys,module.tokens
+    constants = None
     candidates = []
     for i in range(1,len(keys)-2):
         if (tokens[i].kind!='id' or keys[i+1]!='('
-                or keys[i-1] not in ('begin',';','then','else','do','if',':=')):
+                or keys[i-1] not in ('begin',';','then','else','do','if',':=','and','or','not')):
             continue
         spans = argument_spans(keys,i+1)
-        if len(spans) in (1,3) and any(end==start+1 and tokens[start].kind=='literal' for start,end in spans[:2]):
-            candidates.append((i,spans))
+        plain=len(spans) in (1,3) and any(end==start+1 and tokens[start].kind=='literal' for start,end in spans[:2])
+        concat=concat_candidate(module,spans,strings)
+        if plain or concat:
+            candidates.append((i,spans,concat))
     if not candidates or any(key in ('class','object','label','overload') for key in keys):
-        return [],set()
+        return [],set(),set()
     from .sbit_bindings import named_with_scopes, public_names
     with_scopes = named_with_scopes(module)
     if with_scopes is None:
-        return [],set()
-    candidates = [(i,spans) for i,spans in candidates
+        return [],set(),set()
+    candidates = [(i,spans,concat) for i,spans,concat in candidates
                   if not any(first<=i<=last for first,last in with_scopes)]
     if not candidates:
-        return [],set()
+        return [],set(),set()
     try:
         scopes = ScalarScopes(module,{'byte':'byte','word':'word','integer':'integer'},unsupported)
     except ValueError:
-        return [],set()
+        return [],set(),set()
 
     from .frontend import CompatibilityError
 
@@ -219,13 +243,13 @@ def lower_var_string_literals(module, project, strings):
     for dependency,position in module.imports:
         owners = units.get(dependency,())
         if len(owners)!=1:
-            return [],set()
+            return [],set(),set()
         start = module.boundary if module.is_unit and not module.public(position) else 0
         exports[dependency] = owners[0], min(start,exports.get(dependency,(None,start))[1]), public_names(owners[0])
     placement = min(scopes.bodies)-1 if scopes.bodies else next((i for i,key in enumerate(keys) if key=='begin'),len(keys))
     source_scopes = {id(module):scopes}
-    wrappers, edits, literals = {}, [], set()
-    for i,spans in candidates:
+    wrappers, edits, literals, consumed = {}, [], set(), set()
+    for i,spans,concat in candidates:
         name = keys[i]
         owners = [owner for owner,start,names in exports.values() if name in names and start<=i]
         if i<placement:
@@ -247,27 +271,40 @@ def lower_var_string_literals(module, project, strings):
         if signature is None:
             continue
         kind,_,argument = signature
+        if kind!='function' and keys[i-1] in ('and','or','not'):
+            continue
         if kind == 'scanner':
             if owner is not module or len(spans)!=1 or keys[i-1] in (':=','if'):
                 continue
         elif len(spans)!=3:
             continue
         first,last = spans[argument]
-        if last!=first+1 or tokens[first].kind!='literal':
+        if concat and kind!='function':
+            continue
+        literal=first+2 if concat else first
+        if last!=literal+1 or tokens[literal].kind!='literal':
             continue
         try:
-            value = constant_string(tokens[first:last])
+            value = constant_string(tokens[literal:last])
         except ValueError:
             continue
-        if kind != 'scanner' and len(value)<2:
+        capacity=strings[keys[first]].capacity+len(value) if concat else len(value)
+        if capacity>255 or (concat and not value) or (not concat and kind!='scanner' and capacity<2):
             continue
         if kind == 'function':
             n,end = spans[0]
             other,stop = spans[2]
-            count = keys[n]
-            if (end!=n+1 or not count.isascii() or not count.isdecimal() or len(count)>3 or not 1<=int(count)<=len(value)
-                    or stop!=other+1 or keys[other] not in strings or strings[keys[other]].readonly
-                    or strings[keys[other]].character_array):
+            if constants is None:
+                constants=CapacityConstants(tokens)
+            try:
+                count=constants.expression(n,end)
+            except ValueError:
+                continue
+            if (not 1<=count<=capacity or stop!=other+1 or keys[other] not in strings
+                    or strings[keys[other]].readonly or strings[keys[other]].character_array):
+                continue
+            other_capacity=strings[keys[other]].capacity
+            if concat and other_capacity is not None and count>other_capacity:
                 continue
         owner_id = id(owner)
         if owner_id not in source_scopes:
@@ -292,13 +329,24 @@ def lower_var_string_literals(module, project, strings):
                 verified = single_string_scan(owner,actual,bodies[0],parameter,body_start,body_end,exports)
             else:
                 bounded = verifier(owner,actual,bodies[0],parameter,body_start,body_end)
-                verified = only_local_storage(owner.keys,owner.tokens,parameter,body_start,body_end,len(value),bounded)
+                verified = only_local_storage(owner.keys,owner.tokens,parameter,body_start,body_end,capacity,bounded)
+                if verified and concat:
+                    body_keys=owner.keys
+                    other_parameter=body_keys[body_header[1]+2]
+                    other_indices={j+5 for j in bounded
+                        if body_keys[j+2:j+5]==['=',other_parameter,'['] and body_keys[j]==body_keys[j+5]}
+                    verified=only_local_storage(body_keys,owner.tokens,other_parameter,
+                                                body_start,body_end,count,other_indices)
         if not verified:
             raise CompatibilityError(module.path,tokens[first],'MP016','VAR string literal requires bounded accesses without address escape')
-        binding = (name,len(value))
+        wrapper_kind='concat-prefix' if concat else kind
+        binding = (name,wrapper_kind,capacity)
         if binding not in wrappers:
             wrappers[binding] = f'__APCStringLiteral{len(wrappers)}'
-            edits.append((at,at,wrapper(wrappers[binding],tokens[i].text,kind,len(value))))
+            edits.append((at,at,wrapper(wrappers[binding],tokens[i].text,wrapper_kind,capacity)))
         edits.append((tokens[i].start,tokens[i].end,wrappers[binding]))
-        literals.add(tokens[first].start)
-    return edits,literals
+        literals.add(tokens[literal].start)
+        if concat:
+            edits.append((tokens[first+1].start,tokens[first+1].end,','))
+            consumed.add(first)
+    return edits,literals,consumed

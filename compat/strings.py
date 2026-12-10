@@ -158,6 +158,8 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
     if goz_window_strtofloat and 'strtofloat' not in declared_routines:
         from .goz_window_strtofloat import UNIT
         owned_calls['strtofloat'] = UNIT+'.ParseDecimal'
+    if 'bytetostr' not in declared_routines:
+        owned_calls['bytetostr']='MikroStrings.MikroByteToStr'
     conversions = {'bytetohex', 'wordtostr', 'ltrim', 'longinttohex', 'floattostr'}
     conversion_positions = [i for i,key in enumerate(keys) if key in conversions or
                             (key in owned_calls and i and keys[i-1] != '.'
@@ -165,7 +167,7 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
     scalar_char_positions=[i for i,k in enumerate(keys) if k=='char' and i and keys[i-1]==':']
     from .string_var_literals import lower_var_string_literals
     if not string_positions and not char_positions and not scalar_char_positions and not external_strings and not length_positions and not conversion_positions and not aliases and not char_aliases and not field_accesses and not imported_storage and not literals and not folded_names:
-        var_literal_edits,var_literals = lower_var_string_literals(local_module,project_storage,{})
+        var_literal_edits,var_literals,_ = lower_var_string_literals(local_module,project_storage,{})
         return edits+var_literal_edits, var_literals | handled_literals, fixed_types
     active_strings = all_string_positions + list(char_positions) + [i for i,k in enumerate(keys) if k in aliases or k in char_aliases] + [i for i,_,_ in literals]
     if active_strings and any(k in ('object', 'class') for k in keys):
@@ -373,7 +375,7 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
     )
     from .char_calls import byte_call_elements
     char_elements.update(byte_call_elements(tokens,variables,path,project_storage))
-    var_literal_edits,var_literals = lower_var_string_literals(local_module,project_storage,variables)
+    var_literal_edits,var_literals,var_string_expressions = lower_var_string_literals(local_module,project_storage,variables)
     edits.extend(var_literal_edits)
     handled_literals.update(var_literals)
 
@@ -405,14 +407,14 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
             elif keys[i+4] not in variables:
                 fail(i+4, 'Strstr pattern requires a directly declared string or one ASCII literal')
             valid = True
-        elif keys[i] in ('wordtostrwithzeros', 'longwordtostr', 'wordtohex'):
+        elif keys[i] in ('bytetostr','wordtostrwithzeros', 'longwordtostr', 'wordtohex'):
             valid=(closing is not None and len(commas)==1 and commas[0]>i+2 and
                    closing==commas[0]+2 and keys[closing-1] in variables)
             if valid:
                 dest=variables[keys[closing-1]]
-                width={'wordtostrwithzeros':5, 'longwordtostr':10, 'wordtohex':4}[keys[i]]
+                width={'bytetostr':3, 'wordtostrwithzeros':5, 'longwordtostr':10, 'wordtohex':4}[keys[i]]
                 if dest.capacity is not None and dest.capacity<width:
-                    unit='characters' if keys[i]=='longwordtostr' else 'digits'
+                    unit='characters' if keys[i] in ('bytetostr','longwordtostr') else 'digits'
                     fail(i,f'{tokens[i].text} requires room for {width} {unit} and a zero terminator')
         elif keys[i] == 'hextobyte':
             valid=closing==i+3 and not commas and keys[i+2] in variables
@@ -565,7 +567,7 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
         except ValueError as exc:
             raise ValueError('Only literal and decimal ASCII code concatenation is supported; named constants require one visible ASCII string declaration') from exc
 
-    used = set()
+    used = set(var_string_expressions)
     for i, key in enumerate(keys):
         if i in declarations or tokens[i].kind != 'id': continue
         if key in field_names and i and keys[i-1]=='.' and tokens[i].start not in raw_members:
