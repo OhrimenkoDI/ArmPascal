@@ -31,6 +31,7 @@ from .goz_window_startup_fp import FIX as WINDOW_STARTUP_FP_FIX, plan as plan_wi
 from .goz_window_tcp_control import FIX as WINDOW_TCP_CONTROL_FIX, plan as plan_window_tcp_control
 from .goz_window_usart_division import FIX as WINDOW_USART_DIV_FIX, plan as plan_window_usart_division
 from .modbus_counts import AERO as AERO_MODBUS_FIX, WINDOW as WINDOW_MODBUS_FIX, plan as plan_modbus_counts
+from .h743_legacy_clock import FIX as H743_CLOCK_FIX, plan as plan_h743_legacy_clock
 
 CRC_SHA256 = '4d219c1d02822d1e5ffef06512ebca3191cfd521e621c1119c58a729cee558df'
 CRC16_AERO_SHA256 = '1a3757677a9c8922f48902a772402be20bb2000e3ecc5d213b5384a6da77c072'
@@ -68,7 +69,7 @@ ETH_ADDRESS_SOURCES = (
     '1891759acbbed3728dfc75fea7090d45021fe0b1fd520486665d4fda3397de47',  # GOZ-G2T
 )
 SERVO_FLASH_SHA256 = '6f77554c7dc4201b0e89bcbba9fa52b88d011ef07389c6bdb38bf034010363f2'
-FIX_NAMES = ('crc32-bounds','crc16-word-count','goz-systick-reload','goz-adxl-hardware-i2c', ADXL_GPIO_FIX,
+FIX_NAMES = (H743_CLOCK_FIX,'crc32-bounds','crc16-word-count','goz-systick-reload','goz-adxl-hardware-i2c', ADXL_GPIO_FIX,
              'goz-uart-startup','goz-real32',HX711_SIGN_FIX,'goz-share-pwm-cases','goz-pack-telemetry','goz-share-mode-reply',
              'goz-share-greeting','goz-codex-greeting','goz-clear-tim3-buffers','goz-direct-command-bytes',
              'goz-share-timer-mode-setup','goz-share-pwm-scales','goz-compact-dshot','goz-window-ether-addresses',
@@ -664,6 +665,8 @@ def plan_fixes(inputs, source_texts, requested):
     if 'aero15t-real-declarations' in requested:
         from .aero15t_real_declarations import plan as plan_aero_real_declarations
         applied.append(plan_aero_real_declarations(inputs,source_texts))
+    if H743_CLOCK_FIX in requested:
+        plan_h743_legacy_clock(inputs,source_texts,edits,applied)
     if 'aero15t-real-to-int' in requested:
         from .aero15t_real_to_int import plan as plan_aero_real_to_int
         plan_aero_real_to_int(inputs, source_texts, edits, applied)

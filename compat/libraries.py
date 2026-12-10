@@ -5,7 +5,7 @@ from .callback_project import Module
 from .scoped_aliases import declared_names
 
 ROOT=Path(__file__).resolve().parents[1]
-LIBRARY_IDS=('gpio-f401','gpio-f767','bit-ops-f767','nvic-f401','nvic-f767','systick-f401','systick-f767','serial-reads-f401','dma-config-f401','dma-buffers-f401','uart1-f401','uart2-rx-dma-f767','uart-f767','timer-registers-f767','eeprom-registers-f767','i2c2-f767','can1-f767','pwm-goz-f767','pow-goz-f767','window-io-f767','goz-commands-f767','startup-fp-goz-f767','i2c1-f401','timer-input-f401','dma1-flags-f401','tim3-pins-f401','tim3-registers-f401','dma1-config-f401','dma1-buffers-f401','dma1-start-f401','timer-tick-f401','delay-f401','clock-f401','clock-hse25-f401','integer-sqrt-f401','delay-f767','clock-hse8-f767','clock-tree-h7')
+LIBRARY_IDS=('gpio-f401','gpio-f767','bit-ops-f767','nvic-f401','nvic-f767','systick-f401','systick-f767','serial-reads-f401','dma-config-f401','dma-buffers-f401','uart1-f401','uart2-rx-dma-f767','uart-f767','timer-registers-f767','eeprom-registers-f767','i2c2-f767','can1-f767','pwm-goz-f767','pow-goz-f767','window-io-f767','goz-commands-f767','startup-fp-goz-f767','i2c1-f401','timer-input-f401','dma1-flags-f401','tim3-pins-f401','tim3-registers-f401','dma1-config-f401','dma1-buffers-f401','dma1-start-f401','timer-tick-f401','delay-f401','clock-f401','clock-hse25-f401','integer-sqrt-f401','delay-f767','clock-hse8-f767','clock-tree-h7','clock-hse25-h743')
 
 
 @dataclass(frozen=True)
@@ -23,6 +23,8 @@ def resolve_libraries(ids=(),target=None):
         ids=('clock-f401', *ids)
     if {'uart-f767', 'pwm-goz-f767'}.intersection(ids) and 'delay-f767' not in ids:
         ids=('delay-f767', *ids)
+    if 'clock-hse25-h743' in ids and 'clock-tree-h7' not in ids:
+        ids=('clock-tree-h7', *ids)
     result=[];seen=set()
     for name in ids:
         if name not in LIBRARY_IDS:raise ValueError('LIB001: Unknown owned runtime library: '+str(name))
@@ -44,6 +46,13 @@ def resolve_libraries(ids=(),target=None):
             names.update(('_gpio_pinmask_low','_gpio_pinmask_high','_gpio_pinmask_all'))
             result.append(RuntimeLibrary(name,'MikroGPIOF767',ROOT/'libraries/stm32/MikroGPIOF767.pas',frozenset(names),
                 'GPIO A through G digital input and push-pull output; selected pulls cleared, explicit RCC readback'))
+            continue
+        if name=='clock-hse25-h743':
+            if target != 'STM32H743VI':
+                raise ValueError('LIB001: clock-hse25-h743 requires STM32H743VI')
+            result.append(RuntimeLibrary(name, 'MikroClockHse25H743', ROOT/'libraries/stm32/MikroClockHse25H743.pas',
+                                         frozenset({'apcstarth743hse25'}),
+                                         'Select a checked 240 or 400 MHz HSE25 configuration with optional SDMMC PLL2'))
             continue
         if name=='clock-tree-h7':
             if target not in ('STM32H743VI', 'STM32H723ZG'):

@@ -66,6 +66,8 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
     selected = get_target(target)
     from compat.armbuild import build as target_build, optimization_flags
     optimizer = optimization_flags(selected.name, profile, optimize_size)
+    from compat.h743_legacy_clock import verify as verify_h743_legacy_clock
+    verify_h743_legacy_clock(fixes, selected.name, libraries)
     from compat.libraries import resolve_libraries
     library_plan=resolve_libraries(libraries,selected.name)
     if rtl_profile == 'full' and selected.name != 'STM32G030F6':
