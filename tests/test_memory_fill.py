@@ -1,6 +1,6 @@
 import unittest
 
-from compat.frontend import translate
+from compat.frontend import CompatibilityError, translate
 from compat.string_project import StringProject
 
 
@@ -17,6 +17,16 @@ class MemoryFillTests(unittest.TestCase):
                   'memcpy(^{note}Byte(@A), ^Byte(@B[1]), 2);end.')
         out, _ = translate(source)
         self.assertIn('MikroMemcpy({note}System.PByte(@A), System.PByte(@B[1]), 2)', out)
+
+    def test_byte_pointer_assignment_requires_matching_local_storage(self):
+        source = ('program P;var A:DWord;procedure Q;var Ref:^Byte;'
+                  'begin Ref:=^{address}Byte(@A);Ref^:=23;end;begin Q;end.')
+        out, _ = translate(source, target='STM32H743VI')
+        self.assertIn('Ref:={address}System.PByte(@A)', out)
+        for variant in (source.replace('Ref:^Byte', 'Ref:^Word'), source.replace('Byte(@A)', 'Byte(123)'),
+                        source.replace('program P;', 'program P;uses Missing;')):
+            with self.subTest(source=variant), self.assertRaisesRegex(CompatibilityError, 'MP007'):
+                translate(variant, target='STM32H743VI')
 
     def test_local_and_public_shadowing(self):
         declaration = 'procedure MemSet(P:Pointer; Value:Word; Count:DWord);'

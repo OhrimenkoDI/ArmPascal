@@ -24,6 +24,7 @@ begin
   RXFRQ_UART4_RQR_bit := 1;
   DMAR_UART4_CR3_bit := 1;
   if (IDLE_UART4_ISR_bit=1) and (TC_UART4_ISR_bit=1) then Flags := 1;
+  if BUSY_UART4_ISR_bit=1 then Flags := Flags+1;
   DMA2_S4PAR := @UART4_TDR;
   DMA2_S3PAR := @UART4_RDR;
   DMA1_S0NDTR := 11;
@@ -44,7 +45,7 @@ EXPECTED = (
     ('write',0x40004C20,8), ('write',0x40004C20,16), ('write',0x40004C20,64),
     ('write',0x40004C18,8),
     ('read',0x40004C08,0x1000), ('write',0x40004C08,0x1040),
-    ('read',0x40004C1C,0x10), ('read',0x40004C1C,0x40),
+    ('read',0x40004C1C,0x10), ('read',0x40004C1C,0x40), ('read',0x40004C1C,0x10000),
     ('write',0x40020478,0x40004C28), ('write',0x40020460,0x40004C24),
     ('write',0x40020014,11), ('write',0x400204C8,0x30004C00),
     ('read',0x40020458,0x400), ('write',0x40020458,0x440),
@@ -83,7 +84,7 @@ def verify(out, target):
     cpu.reg_write(UC_ARM_REG_LR,main|1)
     cpu.emu_start(run|1,0,count=2000)
     assert cpu.reg_read(UC_ARM_REG_PC)==main
-    assert tuple(events)==EXPECTED and bytes(cpu.mem_read(flags,4))==b'\x01\0\0\0'
+    assert tuple(events)==EXPECTED and bytes(cpu.mem_read(flags,4))==b'\x02\0\0\0'
     return events
 
 

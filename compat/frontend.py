@@ -280,8 +280,8 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     from .volatile_ram import lower_volatile_ram
     volatile_edits, volatile_starts=lower_volatile_ram(sig,path,project_string_storage,approved_with)
     string_edits.extend(volatile_edits)
-    from .pointer_casts import lower_word_pointer_casts
-    string_edits.extend(lower_word_pointer_casts(sig,path,project_string_storage))
+    from .pointer_casts import lower_typed_pointer_assignments
+    string_edits.extend(lower_typed_pointer_assignments(sig,path,project_string_storage))
     from .memory_fill import lower_memory_calls
     string_edits.extend(lower_memory_calls(sig,path,project_string_storage))
     from .ram_sections import section_literals

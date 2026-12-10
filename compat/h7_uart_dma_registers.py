@@ -29,7 +29,7 @@ UART_BITS = {
     'cr1': ('rw', {'ue':0, 're':2, 'te':3, 'idleie':4, 'rxneie':5, 'tcie':6, 'txeie':7}),
     'cr2': ('rw', {'clken':11, 'stop0':12, 'stop1':13, 'rxinv':16, 'txinv':17}),
     'cr3': ('rw', {'eie':0, 'hdsel':3, 'dmar':6, 'dmat':7, 'ddre':13}),
-    'isr': ('read', {'ore':3, 'idle':4, 'rxne':5, 'tc':6, 'txe':7}),
+    'isr': ('read', {'ore':3, 'idle':4, 'rxne':5, 'tc':6, 'txe':7, 'busy':16}),
     'icr': ('action', {'orecf':3, 'idlecf':4, 'tccf':6}),
     'rqr': ('action', {'rxfrq':3, 'txfrq':4}),
 }
