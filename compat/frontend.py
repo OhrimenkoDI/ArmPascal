@@ -282,8 +282,8 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     string_edits.extend(volatile_edits)
     from .pointer_casts import lower_word_pointer_casts
     string_edits.extend(lower_word_pointer_casts(sig,path,project_string_storage))
-    from .memory_fill import lower_memset
-    string_edits.extend(lower_memset(sig,path,project_string_storage))
+    from .memory_fill import lower_memory_calls
+    string_edits.extend(lower_memory_calls(sig,path,project_string_storage))
     from .ram_sections import section_literals
     sram_literals = section_literals(sig, path, target)
     literal_starts.update(sram_literals)

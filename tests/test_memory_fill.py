@@ -12,6 +12,12 @@ class MemoryFillTests(unittest.TestCase):
         self.assertIn('MikroCompat.MikroMemSet(System.PByte(@A), 0, SizeOf(A))', out)
         self.assertIn('MikroCompat.MikroMemSet(@A[0], 1, 2)', out)
 
+    def test_memcpy_cast_applies_to_both_pointer_arguments(self):
+        source = ('program P;var A,B:array[0..3] of Byte;begin '
+                  'memcpy(^{note}Byte(@A), ^Byte(@B[1]), 2);end.')
+        out, _ = translate(source)
+        self.assertIn('MikroMemcpy({note}System.PByte(@A), System.PByte(@B[1]), 2)', out)
+
     def test_local_and_public_shadowing(self):
         declaration = 'procedure MemSet(P:Pointer; Value:Word; Count:DWord);'
         source = 'program P;'+declaration+'begin end;begin MemSet(nil,1,2);end.'

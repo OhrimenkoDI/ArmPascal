@@ -1,4 +1,4 @@
-"""Bind the legacy memset to its verified Byte/Word calling convention."""
+"""Bind legacy memory calls and Byte pointer casts in their pointer arguments."""
 
 from .callback_project import Module
 from .const_pointers import enum_declarations
@@ -8,17 +8,31 @@ from .scoped_aliases import declared_names
 from .with_scopes import structured_with_end
 
 
-def lower_memset(tokens, path, project=None):
+def byte_pointer_edits(tokens, keys, arguments, visible):
+    edits = []
+    for first, stop in arguments:
+        if keys[first:first+3] != ['^', 'byte', '(']:
+            continue
+        cast = argument_spans(keys, first+2)
+        if (len(cast) != 1 or cast[0][1] != stop-1
+                or {'system', 'byte'}.intersection(visible)):
+            return None
+        edits.extend(((tokens[first].start, tokens[first].end, ''),
+                      (tokens[first+1].start, tokens[first+1].end, 'System.PByte')))
+    return edits
+
+
+def lower_memory_calls(tokens, path, project=None):
     keys = [token.text.casefold() for token in tokens]
     calls = [index for index in range(1, len(keys)-1)
-             if keys[index:index+2] == ['memset', '(']
+             if keys[index] in ('memset', 'memcpy') and keys[index+1] == '('
              and keys[index-1] in ('begin', ';', 'then', 'else', 'do', 'repeat', ':')]
     if not calls:
         return []
 
     module = Module(tokens, path)
     names = {keys[index] for index in declared_names(module) | enum_declarations(module)}
-    if 'memset' in names or {'object', 'class'}.intersection(keys):
+    if {'object', 'class'}.intersection(keys):
         return []
     imports = []
     for dependency, position in module.imports:
@@ -38,18 +52,18 @@ def lower_memset(tokens, path, project=None):
         if any(start <= index <= stop for start, stop in with_ranges):
             continue
         visible = names.union(*(exports for first, exports in imports if first <= index))
-        if {'memset', 'mikrocompat'}.intersection(visible):
+        routine = keys[index]
+        if {routine, 'mikrocompat'}.intersection(visible):
             continue
         arguments = argument_spans(keys, index+1)
         if len(arguments) != 3:
             continue
-        first, stop = arguments[0]
-        if keys[first:first+3] == ['^', 'byte', '(']:
-            cast = argument_spans(keys, first+2)
-            if (len(cast) != 1 or cast[0][1] != stop-1
-                    or {'system', 'byte'}.intersection(visible)):
-                continue
-            edits.append((tokens[first].start, tokens[first+1].end, 'System.PByte'))
-        name = tokens[index]
-        edits.append((name.start, name.end, 'MikroCompat.MikroMemSet'))
+        pointers = arguments[:2] if routine=='memcpy' else arguments[:1]
+        casts = byte_pointer_edits(tokens, keys, pointers, visible)
+        if casts is None:
+            continue
+        edits.extend(casts)
+        if routine=='memset':
+            name = tokens[index]
+            edits.append((name.start, name.end, 'MikroCompat.MikroMemSet'))
     return edits

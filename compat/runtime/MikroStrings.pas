@@ -43,6 +43,7 @@ function __APCConcatSource(const Source: array of Byte): TMikroConcatPart;
 function __APCConcatLiteral(Data: PChar; Count: LongWord): TMikroConcatPart;
 procedure __APCConcat(var Dest: array of Byte; const Parts: array of TMikroConcatPart);
 procedure __APCAppendLiteral(var Dest: array of Byte; const Suffix: ShortString);
+procedure __APCAppendParts(var Dest: array of Byte; const Prefix: ShortString; const Source: array of Byte; const Suffix: ShortString);
 procedure __APCConcatAppend(var Dest: array of Byte; const Source: array of Byte; const Suffix: ShortString);
 
 implementation
@@ -352,6 +353,22 @@ begin
   if Start + Count >= Length(Dest) then Halt(201);
   for Index := 1 to Count do Dest[Start+Index-1] := Ord(Suffix[Index]);
   Dest[Start+Count] := 0;
+end;
+
+procedure __APCAppendParts(var Dest: array of Byte; const Prefix: ShortString; const Source: array of Byte; const Suffix: ShortString);
+var Start, LeftSize, SourceSize, RightSize, Total: SizeInt;
+begin
+  Start := MikroStringLength(Dest);
+  LeftSize := Length(Prefix);
+  SourceSize := MikroStringLength(Source);
+  RightSize := Length(Suffix);
+  Total := Start + LeftSize + SourceSize + RightSize;
+  if Total >= Length(Dest) then Halt(201);
+  { Read the variable source before any literal stores, even when it overlaps Dest. }
+  if SourceSize <> 0 then Move(Source[0], Dest[Start+LeftSize], SourceSize);
+  if LeftSize <> 0 then Move(Prefix[1], Dest[Start], LeftSize);
+  if RightSize <> 0 then Move(Suffix[1], Dest[Start+LeftSize+SourceSize], RightSize);
+  Dest[Total] := 0;
 end;
 
 procedure __APCConcatAppend(var Dest: array of Byte; const Source: array of Byte; const Suffix: ShortString);

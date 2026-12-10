@@ -2,6 +2,35 @@
 from .literals import constant_string
 
 
+def append_fixed_source(tokens, parts, variables, destination, assignment, resolve_name):
+    sources = [i for i, part in enumerate(parts[1:], 1) if len(part)==1
+               and part[0].kind=='id' and part[0].text.lower() in variables]
+    if not sources:
+        return None
+    if len(sources)!=1 or any(not part for part in parts):
+        raise ValueError('Long self-append requires one fixed source and literal prefix/suffix')
+    index, = sources
+    source, = parts[index]
+    storage = variables[source.text.lower()]
+    if storage.capacity is None or not 1<=storage.capacity<=255:
+        raise ValueError('Long self-append source requires fixed capacity 1..255')
+    prefix = ''.join(constant_string(part, allow_single_code=True, resolve_name=resolve_name)
+                     for part in parts[1:index])
+    suffix = ''.join(constant_string(part, allow_single_code=True, resolve_name=resolve_name)
+                     for part in parts[index+1:])
+    if len(prefix)>255 or len(suffix)>255 or len(prefix)+len(suffix)>variables[destination.text.lower()].capacity:
+        raise ValueError('Literal fragments exceed long-append capacity')
+
+    head = tokens[0]
+    edits = [(destination.start, destination.start, 'MikroStrings.__APCAppendParts('),
+             (assignment.start, assignment.end, ','),
+             (head.start, head.end, encode_literal(prefix)+','),
+             (source.end, source.end, ','+encode_literal(suffix)+')')]
+    edits.extend((token.start,token.end,'') for token in tokens[1:] if token is not source)
+    allowed = {token.start for token in tokens if token.kind=='literal' or token.text=='#'}
+    return edits, allowed, {head.start, source.start}
+
+
 def concat_parts(tokens, variables, destination, assignment, resolve_name=None):
     parts = []
     first = 0
@@ -18,6 +47,9 @@ def concat_parts(tokens, variables, destination, assignment, resolve_name=None):
     name = destination.text.lower()
     capacity = variables[name].capacity
     if capacity is not None and capacity > 255 and len(parts[0]) == 1 and parts[0][0].text.lower() == name:
+        fixed_append = append_fixed_source(tokens, parts, variables, destination, assignment, resolve_name)
+        if fixed_append is not None:
+            return fixed_append
         suffix = tokens[2:]
         value = constant_string(suffix, allow_single_code=True, resolve_name=resolve_name)
         edits = [(destination.start, destination.start, 'MikroStrings.__APCAppendLiteral('),

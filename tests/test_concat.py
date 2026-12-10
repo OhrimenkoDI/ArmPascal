@@ -28,6 +28,16 @@ class VariableConcatTests(unittest.TestCase):
         source='program P; procedure F(var d:string; var s:string[8]); begin d:=s+s; end; begin end.'
         self.assertIn('__APCConcat(d,[__APCConcatSource(s),__APCConcatSource(s)])',translate(source)[0])
 
+    def test_long_append_accepts_one_fixed_char_buffer(self):
+        source = ("program P;var S:string[300];T:array[7] of Char;begin "
+                  "S:=S {left}+'='+T {right}+#13+#10;end.")
+        code, _ = translate(source)
+        self.assertIn('MikroStrings.__APCAppendParts(S,', code)
+        self.assertIn('#61,', code)
+        self.assertIn('T,#13#10)', code)
+        self.assertIn('{left}', code)
+        self.assertIn('{right}', code)
+
     def test_unsafe_or_complex_inputs_are_rejected(self):
         for expression in ['t+unknown','t+Length(t)','t+(t)','t+t[0]',"t+#0", "t+'can''t'",'+'.join(['t']*17)]:
             with self.subTest(expression=expression),self.assertRaisesRegex(CompatibilityError,'MP016'):
