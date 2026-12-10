@@ -7,6 +7,8 @@ unit MikroI2CInitH743;
 interface
 
 const
+  END_MODE_RESTART = 0;
+  END_MODE_STOP = 1;
   _GPIO_MODULE_I2C1_PB89: LongWord = $0489;
   _GPIO_MODULE_I2C2_PB10_11: LongWord = $04AB;
   _GPIO_MODULE_I2C4_PD12_13: LongWord = $04CD;

@@ -101,7 +101,8 @@ def public_integer_literal(owner, name, *, field_selector=False, case_labels=())
 
 def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram_starts=(),direct_adxl_gpio=False,
                 shuttle_fixed_sbits=False, approved_with=None, goz_shuttle_track_stop=False, timer_starts=(),
-                g2t_ethernet_driver=False, goz_g2t_manual=False, fixed_bit_record=None, peripheral_registers=None):
+                g2t_ethernet_driver=False, goz_g2t_manual=False, fixed_bit_record=None, peripheral_registers=None,
+                implicit_peripheral_bits=None):
     from .frontend import CompatibilityError
     if target is None:return [],set(),False,False,False
     local_bindings=bind_local_sbits(tokens,path,target,project,approved_with=approved_with,
@@ -115,7 +116,9 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
                                   g2t_ethernet_driver=g2t_ethernet_driver,
                                   peripheral_registers=peripheral_registers)
     from .sbit_bindings import bind_h7_gpio_inputs
-    bindings = {**local_bindings, **imported}
+    bindings = {name: binding for name, binding in (implicit_peripheral_bits or {}).items() if name in keys}
+    bindings.update(local_bindings)
+    bindings.update(imported)
     bindings.update(bind_h7_gpio_inputs(module,target,project,bindings,approved_with))
     removed={i for b in local_bindings.values() for i in range(b.declaration_start,b.declaration_end+1)}
     allowed={tokens[i].start for i in removed};covered=set(removed);edits=[]
@@ -1224,7 +1227,7 @@ def lower_sbits(tokens,path,target,project=None,record_members=(),*,absolute_ram
             elif named is not None:
                 value = named
                 needs_named_ram = True
-            elif binding is not None and binding.ram_width:
+            elif binding is not None and (binding.ram_width or (binding.peripheral and binding.peripheral[1]=='w1c')):
                 relation = '= 0' if negated else '<> 0'
                 value = Expr(f'({binding.read_expression()} {relation})','bool',True,canonical=True)
             else:

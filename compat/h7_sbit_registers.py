@@ -1,5 +1,6 @@
 """Resolve explicit sbit declarations against selected H7 register profiles."""
 
+from . import h743_exti as exti
 from . import h7_i2c_registers as i2c
 from . import h7_uart_dma_registers as uart_dma
 
@@ -15,4 +16,15 @@ def selected_registers(libraries):
         for name, bit, policy in uart_dma.ALIASES.values():
             if name in uart_dma.REGISTERS:
                 result[name][1][bit] = policy
+    if exti.LIBRARY in libraries:
+        result.update(exti.BIT_REGISTERS)
     return result
+
+
+def implicit_bits(libraries):
+    if exti.LIBRARY not in libraries:
+        return {}
+    from .sbit_bindings import SBitBinding
+    return {name: SBitBinding(name, register, bit, None, -1, -1, False,
+                              peripheral=(f'{exti.BIT_REGISTERS[register][0]}.{register}', policy))
+            for name, (register, bit, policy) in exti.ALIASES.items()}

@@ -61,11 +61,14 @@ class SBitBinding:
             is_set = value in ('1','$1')
             mask = f'${1 << self.bit:X}'
             store = f'MikroCompat.__APCVolatileStore32(@{word}, '
-            if policy == 'action':
+            if policy in ('action', 'w1c'):
                 return store+mask+')' if is_set else 'begin end'
             read = f'MikroCompat.__APCVolatileLoad32(@{word})'
             value = f'{read} or {mask}' if is_set else f'{read} and not System.LongWord({mask})'
-            return store+value+')'
+            write = store+value+')'
+            if policy == 'clock':
+                return f'begin {write}; {read}; end'
+            return write
         if self.serial:
             if self.bit not in SERIAL_REGISTERS[self.register][2]:raise ValueError('SER004: Serial status register is read-only')
             if self.register == 'DMA2_HIFCR':

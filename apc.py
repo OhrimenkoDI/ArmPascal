@@ -333,8 +333,9 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
     from compat.h7_uart_dma_registers import LIBRARY as H7_UART_DMA_LIBRARY, render as render_h7_uart_dma
     from compat.h7_i2c_registers import LIBRARY as H7_I2C_LIBRARY, render as render_h7_i2c
     from compat.h7_timer_registers import LIBRARY as H7_TIMER_LIBRARY, render as render_h7_timer
+    from compat.h743_exti import LIBRARY as H743_EXTI_LIBRARY, render as render_h743_exti
     generators = {H7_UART_DMA_LIBRARY: render_h7_uart_dma, H7_I2C_LIBRARY: render_h7_i2c,
-                  H7_TIMER_LIBRARY: render_h7_timer}
+                  H7_TIMER_LIBRARY: render_h7_timer, H743_EXTI_LIBRARY: render_h743_exti}
     for lib in library_plan:
         renderer = generators.get(lib.id)
         content = renderer() if renderer else lib.source.read_bytes()

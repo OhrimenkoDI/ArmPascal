@@ -186,12 +186,19 @@ const
   IVT_INT_WKUP = 165;
 procedure NVIC_IntEnable(const IVT: LongWord);
 procedure NVIC_IntDisable(const IVT: LongWord);
+procedure NVIC_SetIntPriority(const IVT, Priority: LongWord);
 implementation
 
 { ISER and ICER accept a word mask. }
 procedure StoreRegister(Address, Value: LongWord); assembler; nostackframe;
 asm
   str r1, [r0]
+end;
+
+{ Each implemented external IRQ owns its priority byte. }
+procedure StorePriority(Address, Value: LongWord); assembler; nostackframe;
+asm
+  strb r1, [r0]
 end;
 
 procedure CompleteDisable; assembler; nostackframe;
@@ -235,4 +242,11 @@ begin
   StoreRegister($E000E180 + (IRQ shr 5) * 4, LongWord(1) shl (IRQ and 31));
   CompleteDisable;
 end;
+
+procedure NVIC_SetIntPriority(const IVT, Priority: LongWord);
+begin
+  if Priority > 15 then Halt(206);
+  StorePriority($E000E400 + ExternalNumber(IVT), Priority shl 4);
+end;
+
 end.
