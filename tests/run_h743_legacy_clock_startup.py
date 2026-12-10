@@ -36,10 +36,10 @@ end.
 '''
 
 
-def observe(out, mode, failure, initial=0):
-    image = (out / (NAME + '.bin')).read_bytes()
+def observe(out, mode, failure, initial=0, *, image_name=NAME, stop_at=None):
+    image = (out / (image_name + '.bin')).read_bytes()
     target = get_target(TARGET)
-    symbols = read_symbols(out / (NAME + '.symbols.txt'))
+    symbols = read_symbols(out / (image_name + '.symbols.txt'))
     cpu = Uc(UC_ARCH_ARM, UC_MODE_THUMB | UC_MODE_MCLASS)
     cpu.ctl_set_cpu_model(UC_CPU_ARM_CORTEX_M7)
     for address, size in ((target.flash_base, target.flash_bytes), (target.ram_base, target.ram_bytes),
@@ -51,6 +51,12 @@ def observe(out, mode, failure, initial=0):
     cpu.reg_write(UC_ARM_REG_XPSR, 1 << 24)
     shadow = {CR: HSI | initial, CFGR: 0x00400000, PWR: 0, FLASH: 0x200,
               D1: 0, D2: 0, D3: 0, SEL: 0, PLL: 0, DIV1: 0, DIV2: 0, CCIP: 1 << 5}
+    gpio, gpio_clock = 0x58021000, 0x580244E0
+    if stop_at:
+        cpu.mem_map(gpio, 0x1000)
+        cpu.mem_map(0xE0001000, 0x1000)
+        shadow.update({gpio: 0xFFFFFFFF, gpio+4: 0xFFFF, gpio+8: 0,
+                       gpio+12: 0xFFFFFFFF, gpio+20: 0, gpio_clock: 0})
     for address, value in shadow.items():
         store(cpu, address, value)
     reads, writes = {}, []
@@ -109,13 +115,22 @@ def observe(out, mode, failure, initial=0):
 
     for start, end in ((RCC, PWR+3), (FLASH, FLASH+3)):
         cpu.hook_add(UC_HOOK_MEM_READ | UC_HOOK_MEM_WRITE, mmio, begin=start, end=end)
-    address = symbols['PASCALMAIN']
-    cpu.hook_add(UC_HOOK_CODE, seed, begin=address, end=address)
+    if not stop_at:
+        address = symbols['PASCALMAIN']
+        cpu.hook_add(UC_HOOK_CODE, seed, begin=address, end=address)
+        cpu.hook_add(UC_HOOK_MEM_WRITE, reached, begin=MARKER, end=MARKER)
+    else:
+        def entry(machine, _address, _width, _context):
+            stops.append('program')
+            machine.emu_stop()
+
+        address = symbols[stop_at]
+        cpu.hook_add(UC_HOOK_CODE, entry, begin=address, end=address)
+        cpu.hook_add(UC_HOOK_MEM_READ | UC_HOOK_MEM_WRITE, mmio, begin=gpio, end=gpio+23)
     address = symbols['_haltproc']
     cpu.hook_add(UC_HOOK_CODE, halt, begin=address, end=address)
     address = symbols['MIKROCLOCKHSE25H743_$$_CLOCKBARRIER']
     cpu.hook_add(UC_HOOK_CODE, barrier, begin=address, end=address+4)
-    cpu.hook_add(UC_HOOK_MEM_WRITE, reached, begin=MARKER, end=MARKER)
     cpu.emu_start(reset, 0, count=3_000_000)
     assert stops == (['halt'] if failure else ['program']), (mode, failure, stops, hex(cpu.reg_read(UC_ARM_REG_PC)))
 
@@ -133,6 +148,10 @@ def observe(out, mode, failure, initial=0):
         assert addresses.index(FLASH) < addresses.index(DIV1)
         assert addresses.index(PWR) < addresses.index(FLASH)
         assert addresses.index(DIV1) < max(i for i, addr in enumerate(addresses) if addr == CFGR)
+        if stop_at:
+            expected_gpio = [(gpio_clock, 0x10), (gpio+4, 0xFFF7), (gpio+8, 0xC0),
+                             (gpio+12, 0xFFFFFF3F), (gpio, 0xFFFFFF7F), (gpio+20, 8)]
+            assert [event for event in writes if event[0] == gpio_clock or gpio <= event[0] < gpio+24] == expected_gpio
     elif failure in ('bypass', 'pll3', 'unowned-pll2'):
         assert not writes
     elif failure in ('voltage', 'hse', 'pll1', 'pll2'):

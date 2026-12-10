@@ -43,6 +43,22 @@ def char_signatures(module, scopes, imports, signatures):
     return verified
 
 
+def arithmetic_index(tokens):
+    operand = True
+    for token in tokens:
+        if operand and token.kind in ('id', 'number', 'hex'):
+            operand = False
+        elif operand and token.text in ('(', '+', '-'):
+            continue
+        elif not operand and token.text == ')':
+            continue
+        elif not operand and token.text in ('+', '-', '*'):
+            operand = True
+        else:
+            return False
+    return not operand
+
+
 def local_char_values(module, project, strings):
     keys,tokens = module.keys,module.tokens
     empty = (set(),set(),[],set(),set())
@@ -142,12 +158,10 @@ def local_char_values(module, project, strings):
             if binding.kind=='char':
                 scalar_arguments.add(start)
         elif keys[start] in strings and '.' not in tokens[start].text and keys[start+1:start+2]==['['] and keys[stop-1]==']':
-            shape=keys[start+2:stop-1]
-            scalar_kinds=('id','number','hex')
-            simple=len(shape)==1 and tokens[start+2].kind in scalar_kinds
-            pair=(arity==2 and not strings[keys[start]].character_array and len(shape)==3 and shape[1]=='+'
-                  and tokens[start+2].kind in scalar_kinds and tokens[start+4].kind in scalar_kinds)
-            if not (simple or pair):
+            index = tokens[start+2:stop-1]
+            simple = len(index)==1 and index[0].kind in ('id','number','hex')
+            arithmetic = (arity==2 and not strings[keys[start]].character_array and arithmetic_index(index))
+            if not (simple or arithmetic):
                 continue
             edits.append((tokens[start].start,tokens[start].start,'System.AnsiChar('))
             edits.append((tokens[stop-1].end,tokens[stop-1].end,')'))

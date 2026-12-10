@@ -59,17 +59,23 @@ class StringTailChar:
                 return False
         return True
 
-    def local_char_function(self, name, call):
-        keys=self.module.keys
-        declarations=self.names.get(name,())
-        if not declarations or name in self.foreign or 'char' in self.names or 'char' in self.foreign:
+    def local_char_function(self, name, call, arity=1):
+        keys, tokens = self.module.keys, self.module.tokens
+        declarations = self.names.get(name, ())
+        if (len(declarations)!=1 or arity not in (1, 2) or name in self.foreign
+                or 'char' in self.names or 'char' in self.foreign):
             return False
-        for i in declarations:
-            if (i>=call or keys[i-1:i]!=['function'] or keys[i+1:i+2]!=['(']
-                    or keys[i+3:i+4]!=[':'] or keys[i+4] not in ORDINALS
-                    or keys[i+5:i+9]!=[')',':','char',';']):
+        index, = declarations
+        if index>=call or keys[index-1:index]!=['function'] or keys[index+1:index+2]!=['(']:
+            return False
+        start = index+2
+        for parameter in range(arity):
+            separator = ')' if parameter==arity-1 else ';'
+            if (start+3>=len(keys) or tokens[start].kind!='id' or keys[start+1]!=':'
+                    or keys[start+2] not in ORDINALS or keys[start+3]!=separator):
                 return False
-        return len(declarations)==1
+            start += 4
+        return keys[start:start+3] == [':','char',';']
 
     def edits(self, start, stop, destination, variable, resolve_name):
         keys,tokens=self.module.keys,self.module.tokens

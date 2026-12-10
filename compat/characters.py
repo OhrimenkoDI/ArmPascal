@@ -144,11 +144,12 @@ def lower_characters(tokens,strings,path,module,project,handled_char_reads=()):
                 continue
             if len(rhs)>=4 and tokens[i+2].kind=='id' and rhs[1]=='(' and rhs[-1]==')':
                 from .sbit_calls import argument_spans
-                if argument_spans(keys,i+3)==[(i+4,stop-1)]:
+                operands = argument_spans(keys,i+3)
+                if operands and operands[-1][1]==stop-1:
                     if char_calls is None:
                         from .string_tail_char import StringTailChar
                         char_calls=StringTailChar(module,project,None)
-                    if char_calls.local_char_function(rhs[0],i+2):
+                    if char_calls.local_char_function(rhs[0],i+2,len(operands)):
                         continue
             if (len(rhs)==1 and tokens[i+2].kind=='id') or (
                     len(rhs)==3 and tokens[i+2].kind=='id' and rhs[1:]==['(',')']):
@@ -156,6 +157,11 @@ def lower_characters(tokens,strings,path,module,project,handled_char_reads=()):
                 continue
             fail(i,'Char assignment requires one literal, variable or no-argument function result')
         if i>=2 and keys[i-2] in ('byte','sizeof') and before=='(' and after==')':continue
+        if (before == 'xor' and after in (';', 'end', 'else') and i >= 5
+                and tokens[i-4].kind == 'id' and keys[i-4] == keys[i-2] and keys[i-3] == ':='
+                and keys[i-5] in ('begin',';','then','else','do','repeat',':')):
+            edits.append((tokens[i].start,tokens[i].end,f'System.Byte({tokens[i].text})'))
+            continue
         if after == '-' and before in (':=', '(') and i+2 < len(tokens) and tokens[i+2].kind == 'literal':
             parsed = ordinal(tokens,i+2)
             if parsed is not None and parsed[1] < len(tokens) and keys[parsed[1]] in ends | {'+','-'}:
