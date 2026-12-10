@@ -217,6 +217,20 @@ class StringFrontendTests(unittest.TestCase):
         with self.assertRaisesRegex(CompatibilityError, 'MP016'):
             translate('program P; uses U; begin U.Text:=U.Text; end.', project_strings={'text'})
 
+    def test_fixed_var_string_literals_receive_independent_named_buffers(self):
+        source = ("program P; type TName=string[12]; TScale=string[8]; "
+                  "procedure Observe(N:Word;var Caption:TName;var LowText,HighText:TScale); "
+                  "begin LowText[0]:='Z'; end; "
+                  "begin Observe(1,'Sensor','123','123'); Observe(2,'Sensor','','1'); end.")
+        code = translate(source)[0]
+        self.assertEqual(code.count('procedure __APCStringFixedLiteral0'), 1)
+        self.assertIn('__APCStringBuffer1: TName; __APCStringBuffer2: TScale; __APCStringBuffer3: TScale;',code)
+        self.assertIn('Observe(__APCStringKey, __APCStringBuffer1, __APCStringBuffer2, __APCStringBuffer3);',code)
+        self.assertIn("__APCStringFixedLiteral0(1,'Sensor','123','123')",code)
+        with self.assertRaisesRegex(CompatibilityError, 'has 9 bytes, but capacity is 8'):
+            translate(source.replace("'123','123'","'123','1000000.0'"))
+
+
     def test_length_lowering_and_source_map(self):
         source = 'program P; var s:string[300]; begin n:=Length {note}(s); MissingName:=0; end.'
         generated,mapping=translate(source)

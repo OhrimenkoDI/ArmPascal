@@ -175,7 +175,7 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
                             (key in owned_calls and i and keys[i-1] != '.'
                              and i+1 < len(keys) and keys[i+1] == '(')]
     scalar_char_positions=[i for i,k in enumerate(keys) if k=='char' and i and keys[i-1]==':']
-    from .string_var_literals import lower_var_string_literals
+    from .string_var_literals import lower_fixed_var_literal_calls, lower_var_string_literals
     if not string_positions and not char_positions and not scalar_char_positions and not external_strings and not length_positions and not conversion_positions and not aliases and not char_aliases and not field_accesses and not imported_storage and not literals and not folded_names:
         var_literal_edits,var_literals,_ = lower_var_string_literals(local_module,project_storage,{})
         return edits+var_literal_edits, var_literals | handled_literals, fixed_types
@@ -394,6 +394,9 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
     var_literal_edits,var_literals,var_string_expressions = lower_var_string_literals(local_module,project_storage,variables)
     edits.extend(var_literal_edits)
     handled_literals.update(var_literals)
+    fixed_literal_edits, fixed_literals = lower_fixed_var_literal_calls(local_module,project_storage,aliases)
+    edits.extend(fixed_literal_edits)
+    handled_literals.update(fixed_literals)
 
     owned_openings = set()
     for i in conversion_positions:

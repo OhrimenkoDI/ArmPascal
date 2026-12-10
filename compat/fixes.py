@@ -72,7 +72,7 @@ ETH_ADDRESS_SOURCES = (
     '1891759acbbed3728dfc75fea7090d45021fe0b1fd520486665d4fda3397de47',  # GOZ-G2T
 )
 SERVO_FLASH_SHA256 = '6f77554c7dc4201b0e89bcbba9fa52b88d011ef07389c6bdb38bf034010363f2'
-FIX_NAMES = (H743_CLOCK_FIX,H743_DOUBLE_FIX,H743_DMAMUX_FIX,H743_LIBPROC_MATH_FIX,'crc32-bounds','crc16-word-count','goz-systick-reload','goz-adxl-hardware-i2c', ADXL_GPIO_FIX,
+FIX_NAMES = (H743_CLOCK_FIX,H743_DOUBLE_FIX,H743_DMAMUX_FIX,H743_LIBPROC_MATH_FIX,'roket-edf-scale-literals','crc32-bounds','crc16-word-count','goz-systick-reload','goz-adxl-hardware-i2c', ADXL_GPIO_FIX,
              'goz-uart-startup','goz-real32',HX711_SIGN_FIX,'goz-share-pwm-cases','goz-pack-telemetry','goz-share-mode-reply',
              'goz-share-greeting','goz-codex-greeting','goz-clear-tim3-buffers','goz-direct-command-bytes',
              'goz-share-timer-mode-setup','goz-share-pwm-scales','goz-compact-dshot','goz-window-ether-addresses',
@@ -647,6 +647,36 @@ def goz_window_hal_byte_access_edits(source):
     return edits
 
 
+def plan_roket_edf_scale(inputs, sources, edits, applied):
+    from .sbit_calls import argument_spans
+
+    fix = 'roket-edf-scale-literals'
+    digest = '93bb16a380b097b503042c1fcf154ecc372c2483f9c7bded41406e0d6f23e7c4'
+    matches = [(path,source) for path,source in zip(inputs,sources)
+               if path.stem.casefold()=='uedfchannelsconfig']
+    if len(matches)!=1 or hashlib.sha256(matches[0][0].read_bytes()).hexdigest()!=digest:
+        raise ValueError(f'FIX001: {fix} requires original uEDFChannelsConfig.mpas, SHA-256 {digest}')
+    path, source = matches[0]
+    tokens = [token for token in tokenize(source,str(path)) if token.kind not in ('space','comment')]
+    keys = [token.text.casefold() for token in tokens]
+    replacements = []
+    for index,key in enumerate(keys):
+        if key!='edfaddchannel' or keys[index+1:index+2]!=['(']:
+            continue
+        arguments = argument_spans(keys,index+1)
+        if len(arguments)!=5:
+            continue
+        first,stop = arguments[-1]
+        if stop==first+1 and tokens[first].text=="'1000000.0'":
+            token = tokens[first]
+            replacements.append((token.start,token.end,"'1000000'".ljust(token.end-token.start)))
+    if len(replacements)!=11:
+        raise ValueError(f'FIX001: {fix} requires 11 verified EDF maximum values')
+    edits.setdefault(path,[]).extend(replacements)
+    applied.append({'id':fix,'version':1,'stage':'before-preprocess','source':str(path),
+                    'sha256':digest,'behavior':'Represent 1000000 in 11 eight-byte EDF numeric fields'})
+
+
 def plan_fixes(inputs, source_texts, requested, early_edits=None):
     requested = tuple(requested)
     if len(set(requested)) != len(requested):
@@ -674,6 +704,8 @@ def plan_fixes(inputs, source_texts, requested, early_edits=None):
         plan_h743_legacy_double(inputs,source_texts,edits if early_edits is None else early_edits,applied)
     if H743_DMAMUX_FIX in requested:
         plan_h743_legacy_dmamux(inputs,source_texts,edits if early_edits is None else early_edits,applied)
+    if 'roket-edf-scale-literals' in requested:
+        plan_roket_edf_scale(inputs,source_texts,edits,applied)
     if 'aero15t-real-to-int' in requested:
         from .aero15t_real_to_int import plan as plan_aero_real_to_int
         plan_aero_real_to_int(inputs, source_texts, edits, applied)

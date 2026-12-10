@@ -370,3 +370,121 @@ def lower_var_string_literals(module, project, strings):
             edits.append((tokens[first+1].start,tokens[first+1].end,','))
             consumed.add(first)
     return edits,literals,consumed
+
+
+
+def fixed_literal_header(module, index, aliases):
+    """One Word value followed by named fixed-string VAR parameters."""
+    keys, tokens = module.keys, module.tokens
+    if not matches_header(module,index,('procedure',None,'(',None,':','word',';','var')):
+        return None
+    position = index+6
+    buffers = []
+    while keys[position:position+1]==['var']:
+        position += 1
+        first = position
+        while position<len(tokens) and tokens[position].kind=='id':
+            position += 1
+            if keys[position:position+1]!=[',']:
+                break
+            position += 1
+        if position==first or position+1>=len(keys) or keys[position]!=':':
+            return None
+        type_at = position+1
+        capacity = aliases.get(keys[type_at])
+        if capacity is None or not 1<=capacity<=255:
+            return None
+        buffers.extend((tokens[type_at].text,capacity) for _ in range(first,position,2))
+        position = type_at+1
+        if keys[position:position+2]==[')',';']:
+            return tuple(buffers) if 2<=len(buffers)<=8 else None
+        if keys[position:position+1]!=[';']:
+            return None
+        position += 1
+    return None
+
+
+def fixed_literal_wrapper(name, callee, buffers):
+    arguments = []
+    declarations = []
+    assignments = []
+    literal_parameters = []
+    for index,(kind,_) in enumerate(buffers,1):
+        temporary = f'__APCStringBuffer{index}'
+        literal = f'__APCStringValue{index}'
+        arguments.append(temporary)
+        literal_parameters.append(literal)
+        declarations.append(f'{temporary}: {kind};')
+        assignments.append(f'System.FillChar({temporary}, System.SizeOf({temporary}), 0); '
+                           f'MikroStrings.MikroStringAssignLiteral({temporary}, {literal});')
+    return (f'\nprocedure {name}(__APCStringKey: System.Word; const {", ".join(literal_parameters)}: System.ShortString);\n'
+            f'var {" ".join(declarations)}\nbegin\n  '
+            +'\n  '.join(assignments)+f'\n  {callee}(__APCStringKey, {", ".join(arguments)});\nend;\n')
+
+
+def lower_fixed_var_literal_calls(module, project, aliases):
+    """Materialize separate writable fixed-size temporaries for literals at a local call."""
+    from .frontend import CompatibilityError
+    from .sbit_bindings import named_with_scopes, public_names
+
+    keys,tokens = module.keys,module.tokens
+    procedures = {index+1:buffers for index,key in enumerate(keys)
+                  if key=='procedure' and (buffers:=fixed_literal_header(module,index+1,aliases)) is not None}
+    if not procedures or {'class','object','label','overload'}.intersection(keys):
+        return [],set()
+    names = {keys[index] for index in procedures}
+    with_scopes = named_with_scopes(module)
+    if with_scopes is None:
+        return [],set()
+    try:
+        scopes = ScalarScopes(module,{},unsupported)
+    except ValueError:
+        return [],set()
+    if {'word','system','mikrostrings'}.intersection(scopes.names):
+        return [],set()
+    for dependency,_ in module.imports:
+        sources = [owner for owner in getattr(project,'modules',()) if owner.is_unit and owner.name==dependency]
+        if len(sources)!=1 or {'word','system','mikrostrings'}.intersection(public_names(sources[0])):
+            return [],set()
+        names -= public_names(sources[0])
+
+    def signature_at(_module,index):
+        buffers = procedures.get(index)
+        if buffers is not None:
+            return (tuple((kind.casefold(),capacity) for kind,capacity in buffers),)
+        return None
+
+    wrappers, edits, literals = {},[],set()
+    for call in range(1,len(keys)-2):
+        name = keys[call]
+        if (name not in names or keys[call+1]!='('
+                or keys[call-1] not in ('begin',';','then','else','do','repeat',':')):
+            continue
+        if any(start<=call<=end for start,end in with_scopes):
+            continue
+        spans = argument_spans(keys,call+1)
+        if len(spans)<3 or not all(end==first+1 and tokens[first].kind=='literal' for first,end in spans[1:]):
+            continue
+        binding = local_callee(module,scopes,name,call,signature_at)
+        if binding is None:
+            continue
+        routine, insertion = binding
+        buffers = procedures[routine]
+        if len(spans)!=len(buffers)+1:
+            continue
+        for (first,end),(_,capacity) in zip(spans[1:],buffers):
+            try:
+                value = constant_string(tokens[first:end])
+            except ValueError as exc:
+                raise CompatibilityError(module.path,tokens[first],'MP016',str(exc)) from exc
+            if len(value)>capacity:
+                raise CompatibilityError(module.path,tokens[first],'MP016',
+                                         f'VAR string literal has {len(value)} bytes, but capacity is {capacity}')
+            literals.add(tokens[first].start)
+        if routine not in wrappers:
+            wrapper_name = f'__APCStringFixedLiteral{len(wrappers)}'
+            wrappers[routine] = wrapper_name
+            boundary = tokens[insertion].end
+            edits.append((boundary,boundary,fixed_literal_wrapper(wrapper_name,tokens[routine].text,buffers)))
+        edits.append((tokens[call].start,tokens[call].end,wrappers[routine]))
+    return edits,literals
