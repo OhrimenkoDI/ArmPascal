@@ -302,6 +302,31 @@ index 31843142..9e75e4cb 100644
            IsVFPFloatImmediate(tfloatdef(resultdef).floattype,value_real) then
            begin
              location_reset(location,LOC_MMREGISTER,def_cgsize(resultdef));
+diff --git a/compiler/arm/narmmat.pas b/compiler/arm/narmmat.pas
+index 54bdc64f..54699537 100644
+--- a/compiler/arm/narmmat.pas
++++ b/compiler/arm/narmmat.pas
+@@ -61,7 +61,7 @@ implementation
+       ncon,ncnv,ncal,ninl,
+       cpubase,cpuinfo,
+       ncgutil,
+-      nadd,pass_1,symdef;
++      nadd,nutils,pass_1,symdef;
+ 
+ {*****************************************************************************
+                              TARMMODDIVNODE
+@@ -71,6 +71,11 @@ implementation
+       var
+         power  : longint;
+       begin
++        { The inlined MOD trees below can duplicate operands. Keep the helper
++          call for expressions with side effects so each operand is evaluated once. }
++        if (nodetype=modn) and
++           (might_have_sideeffects(left) or might_have_sideeffects(right)) then
++          exit(inherited first_moddivint);
+         {We can handle all cases of constant division}
+         if not(cs_check_overflow in current_settings.localswitches) and
+            (right.nodetype=ordconstn) and
 diff --git a/compiler/hlcgobj.pas b/compiler/hlcgobj.pas
 index e4ca5bcb..b2cbf775 100644
 --- a/compiler/hlcgobj.pas

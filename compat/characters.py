@@ -3,7 +3,7 @@
 Direct subtraction of an ASCII literal uses byte ordinals. Direct indexed
 pointer reads retain the element type checked by the ARM backend.
 """
-from .ascii import ordinal
+from .ascii import byte_store_value, ordinal
 
 
 def lower_record_characters(tokens, path, project):
@@ -126,6 +126,24 @@ def lower_characters(tokens,strings,path,module,project,handled_char_reads=()):
         edits.append((tokens[start].start,tokens[start].end,f'System.AnsiChar({value})'))
         edits.extend((t.start,t.end,'') for t in tokens[start+1:end])
         handled.add(tokens[start].start)
+    byte_sum_available = None
+
+    def unshadowed_byte_cast():
+        from .const_pointers import enum_declarations
+        from .scoped_aliases import declared_names
+        from .sbit_bindings import public_names
+
+        protected = {'byte', 'system'}
+        if module.name in protected or any(
+                keys[index] in protected for index in declared_names(module) | enum_declarations(module)):
+            return False
+        for dependency, _ in module.imports:
+            owners = [owner for owner in getattr(project,'modules',())
+                      if owner.is_unit and owner.name==dependency]
+            if len(owners)!=1 or protected & public_names(owners[0]):
+                return False
+        return True
+
     def checked_buffer_element(first):
         from .chararrays import index_in_bounds
 
@@ -143,6 +161,18 @@ def lower_characters(tokens,strings,path,module,project,handled_char_reads=()):
             parsed=ordinal(tokens,i+2) if i+2<len(tokens) else None
             if parsed is not None and parsed[1]==stop:
                 encode(i+2,*parsed);continue
+            if parsed is not None:
+                value, operator = parsed
+                if keys[operator:operator+3]==['+','byte','('] and byte_store_value(keys,operator):
+                    if byte_sum_available is None:
+                        byte_sum_available = unshadowed_byte_cast()
+                    if byte_sum_available:
+                        first = tokens[i+2]
+                        edits.append((first.start,first.end,f'System.AnsiChar(System.Byte({value}'))
+                        edits.extend((token.start,token.end,'') for token in tokens[i+3:operator])
+                        edits.append((tokens[stop-1].end,tokens[stop-1].end,'))'))
+                        handled.add(first.start)
+                        continue
             # Preserve type checking for a Char variable or function result. In
             # particular an imported Byte-returning routine is not silently cast.
             rhs=keys[i+2:stop]

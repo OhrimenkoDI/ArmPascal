@@ -272,6 +272,17 @@ class StringFrontendTests(unittest.TestCase):
             with self.subTest(new=new), self.assertRaisesRegex(CompatibilityError, 'MP016'):
                 translate(source.replace(old, new))
 
+    def test_char_assignment_from_literal_plus_byte(self):
+        source = ("program P; var Glyph:Char; Value,Divisor:DWord; "
+                  "begin Glyph:='0'+Byte((Value div Divisor) mod 10); end.")
+        code, _ = translate(source)
+        self.assertIn('Glyph:=System.AnsiChar(System.Byte(48+Byte((Value div Divisor) mod 10)))', code)
+        for old, new in (("(Value div Divisor) mod 10", "Value,Divisor"),
+                         ("Byte((Value div Divisor) mod 10)", "Word(Value)"),
+                         ("var Glyph", "type Byte=Word; var Glyph")):
+            with self.subTest(new=new), self.assertRaisesRegex(CompatibilityError, 'MP017'):
+                translate(source.replace(old, new))
+
     def test_strlen_reuses_bounded_length_and_preserves_user_declaration(self):
         source = ("program P; const FixedText:string[4]='abc'; var Text:string[320]; "
                   "begin N:=StrLen(Text); N:=SizeOf(StrLen(FixedText)); end.")
