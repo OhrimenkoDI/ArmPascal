@@ -144,6 +144,8 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
     prepared=apply_roket_bdma(prepared,inputs,applied_fixes,selected.name)
     from compat.roket_d2_dma import apply_project as apply_roket_d2
     prepared=apply_roket_d2(prepared,inputs,applied_fixes,selected.name)
+    from compat.roket_sd_idma import apply_project as apply_roket_sd_idma
+    prepared=apply_roket_sd_idma(prepared,inputs,applied_fixes,selected.name)
     from compat.goz_shuttle_display import prepare_project as prepare_shuttle_display
     prepared=prepare_shuttle_display(prepared,inputs,applied_fixes)
     from compat.goz_shuttle_cam_with import apply_project as apply_shuttle_cam
@@ -334,8 +336,10 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
     from compat.h7_i2c_registers import LIBRARY as H7_I2C_LIBRARY, render as render_h7_i2c
     from compat.h7_timer_registers import LIBRARY as H7_TIMER_LIBRARY, render as render_h7_timer
     from compat.h743_exti import LIBRARY as H743_EXTI_LIBRARY, render as render_h743_exti
+    from compat.h743_sdmmc import LIBRARY as H743_SDMMC_LIBRARY, render as render_h743_sdmmc
     generators = {H7_UART_DMA_LIBRARY: render_h7_uart_dma, H7_I2C_LIBRARY: render_h7_i2c,
-                  H7_TIMER_LIBRARY: render_h7_timer, H743_EXTI_LIBRARY: render_h743_exti}
+                  H7_TIMER_LIBRARY: render_h7_timer, H743_EXTI_LIBRARY: render_h743_exti,
+                  H743_SDMMC_LIBRARY: render_h743_sdmmc}
     for lib in library_plan:
         renderer = generators.get(lib.id)
         content = renderer() if renderer else lib.source.read_bytes()

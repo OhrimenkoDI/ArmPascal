@@ -16,6 +16,9 @@ TARGET = get_target('STM32H743VI')
 WORK = apc.ROOT / 'build/h743-sram'
 NAME = 'NamedMemoryProbe'
 AHB2ENR = 0x580244DC
+AHB3ENR, AHB3RSTR = 0x580244D4, 0x5802447C
+SDMMC1, SCB_CCR = 0x52007000, 0xE000ED14
+SDMMC_LIBRARY = ('sdmmc-registers-h743',)
 WORD = struct.Struct('<I')
 D2, D3 = 0x30000000, 0x38000000
 MARKER = 0x600D002A
@@ -23,9 +26,22 @@ MARKER = 0x600D002A
 PROGRAM = '''program NamedMemoryProbe;
 uses ProbeUnit;
 var D3Buffer: array [0..36] of byte; section '.apc.sram_d3';
+var AXITail: array[0..16] of byte; section '.apc.sram_axi';
+var AXISector: array[0..511] of byte; section '.apc.sram_axi';
 var Marker: dword;
 begin
-  Marker := D2Buffer[1] + D3Buffer[3];
+  Marker := D2Buffer[1] + D3Buffer[3] + AXITail[0] + AXISector[511];
+  AXITail[0] := 7;
+  AXISector[511] := 11;
+  SDMMC1EN_RCC_AHB3ENR_bit := 1;
+  SDMMC1RST_bit := 1;
+  SDMMC1RST_bit := 0;
+  MODE40_GPIOD_MODER_bit := 0;
+  PUPD40_GPIOD_PUPDR_bit := 1;
+  SDMMC1_IDMABASE0R := System.PtrUInt(@AXISector);
+  SDMMC1_ICR := $100;
+  if DC_bit = 0 then if SDMMC1_STAR = $80 then
+    Marker := Marker + SDMMC1_RESP1R;
   D2Buffer[2] := 17;
   D3Buffer[4] := 25;
   if (dword(@D2Buffer)=0x30000000) and (dword(@D3Buffer)=0x38000000) then
@@ -59,26 +75,41 @@ def trace(output):
     assert locate('$$_D2BUFFER') == D2
     assert locate('$$_D3BUFFER') == D3
     marker = locate('$$_MARKER')
+    tail, sector = locate('$$_AXITAIL'), locate('$$_AXISECTOR')
+    axi_start, axi_end = symbols['__apc_axi_start'], symbols['__apc_axi_end']
+    assert symbols['_edata'] <= axi_start < axi_end <= symbols['_bss_start'] <= marker
+    assert tail % 32 == sector % 32 == 0
+    assert tail + 17 <= sector or sector + 512 <= tail
+    assert axi_end - axi_start == 544
 
     cpu = Uc(UC_ARCH_ARM, UC_MODE_THUMB | UC_MODE_MCLASS)
     cpu.ctl_set_cpu_model(UC_CPU_ARM_CORTEX_M7)
     for address, size in ((TARGET.flash_base, TARGET.flash_bytes), (TARGET.ram_base, TARGET.ram_bytes),
-                          (D2, 0x1000), (D3, 0x1000), (AHB2ENR & ~0xFFF, 0x1000), (0xE000E000, 0x2000)):
+                          (D2, 0x1000), (D3, 0x1000), (0x58020000, 0x5000),
+                          (SDMMC1, 0x1000), (0xE000E000, 0x2000)):
         cpu.mem_map(address, size)
     cpu.mem_write(TARGET.flash_base, binary)
+    cpu.mem_write(axi_start, b'\xA5' * (axi_end - axi_start))
     cpu.mem_write(D2, b'\xA5' * 0x1000)
     cpu.mem_write(D3, b'\xA5' * 0x1000)
     cpu.mem_write(AHB2ENR, WORD.pack(0x00000240))
+    cpu.mem_write(AHB3ENR, WORD.pack(0x80))
+    cpu.mem_write(AHB3RSTR, WORD.pack(0x20))
+    cpu.mem_write(0x58020C00, WORD.pack(0xFFFFFFFF))
+    cpu.mem_write(SDMMC1 + 0x34, WORD.pack(0x80))
+    cpu.mem_write(SDMMC1 + 0x14, WORD.pack(0))
     stack, reset = struct.unpack_from('<II', binary)
     cpu.reg_write(UC_ARM_REG_SP, stack)
     cpu.reg_write(UC_ARM_REG_XPSR, 1 << 24)
-    events = []
+    events, sdmmc_events = [], []
     completed = []
 
     def observe(machine, operation, address, width, value, _):
         written = None if operation == UC_MEM_READ else value
         if address == AHB2ENR or D2 <= address < D2 + 0x1000 or D3 <= address < D3 + 0x1000:
             events.append((address, width, written))
+        if SDMMC1 <= address < SDMMC1 + 0x100 or address in (AHB3ENR, AHB3RSTR, SCB_CCR):
+            sdmmc_events.append((address, width, written))
         if address == marker and written == MARKER:
             completed.append(written)
             machine.emu_stop()
@@ -92,8 +123,19 @@ def trace(output):
     assert cpu.mem_read(D2 + 1, 2) == bytes((0, 17))
     assert cpu.mem_read(D3 + 3, 2) == bytes((0, 25))
     assert cpu.mem_read(D2 + 64, 1) == cpu.mem_read(D3 + 64, 1) == b'\xA5'
+    assert bytes(cpu.mem_read(tail, 17)) == bytes([7] + [0] * 16)
+    assert bytes(cpu.mem_read(sector, 512)) == bytes([0] * 511 + [11])
+    assert sdmmc_events == [
+        (AHB3ENR, 4, None), (AHB3ENR, 4, 0x10080), (AHB3ENR, 4, None),
+        (AHB3RSTR, 4, None), (AHB3RSTR, 4, 0x10020), (AHB3RSTR, 4, None), (AHB3RSTR, 4, 0x20),
+        (SDMMC1 + 0x58, 4, sector), (SDMMC1 + 0x38, 4, 0x100),
+        (SCB_CCR, 4, None), (SDMMC1 + 0x34, 4, None), (SDMMC1 + 0x14, 4, None),
+    ], sdmmc_events
+    assert WORD.unpack(cpu.mem_read(0x58020C00, 4))[0] == 0xFFFFFEFF
+    assert WORD.unpack(cpu.mem_read(0x58020C0C, 4))[0] == 0x100
     return {'clockTrace': events[:3], 'zeroedBytes': 4 * len(expected_clear),
-            'namedBufferAccesses': events[35:]}
+            'namedBufferAccesses': events[35:], 'axiSector': sector, 'axiTail': tail,
+            'sdmmcRegisterTrace': sdmmc_events}
 
 
 def check_rejections(directory):
@@ -116,6 +158,16 @@ begin Buffer[65536] := 1; while true do; end.
         assert 'apc_ram_d3' in str(error) and 'overflow' in str(error), error
     else:
         raise AssertionError('Oversized D3 allocation linked')
+    axi_overflow = write(directory / 'OverflowAXI.mpas', '''program OverflowAXI;
+var Buffer: array [0..524287] of byte; section '.apc.sram_axi';
+begin Buffer[524287] := 1; while true do; end.
+''')
+    try:
+        apc.build(axi_overflow, [], WORK / 'overflow-axi', 'debug', target=TARGET.name)
+    except RuntimeError as error:
+        assert 'ram' in str(error) and 'overflow' in str(error), error
+    else:
+        raise AssertionError('Oversized shared AXI allocation linked')
 
 
 def main():
@@ -134,9 +186,9 @@ File1={unit.name}
     for profile in ('debug', 'release'):
         out = WORK / profile
         if profile == 'debug':
-            result = apc.build(source, [unit], out, profile, target=TARGET.name)
+            result = apc.build(source, [unit], out, profile, target=TARGET.name, libraries=SDMMC_LIBRARY)
         else:
-            result = apc.build(project, [], out, profile)
+            result = apc.build(project, [], out, profile, libraries=SDMMC_LIBRARY)
             assert result['legacyProject']['device'] == TARGET.name
         stats = json.loads((out / 'build-statistics.json').read_bytes())
         assert [(r['address'], r['bytes'], r['capacityBytes']) for r in result['additionalRam']] == [
@@ -145,12 +197,15 @@ File1={unit.name}
         variables = {var['address']: var['bytes'] for var in stats['variables']}
         assert (variables[D2], variables[D3]) == (40, 37)
         sections = {s['name']: s for s in stats['sections']}
-        assert all(not sections['.apc.sram_'+domain]['loaded'] for domain in ('d2', 'd3'))
+        assert all(not sections['.apc.sram_'+domain]['loaded'] for domain in ('axi', 'd2', 'd3'))
+        axi = sections['.apc.sram_axi']
+        assert axi['bytes'] == 544
+        assert axi['address'] + axi['bytes'] <= TARGET.ram_base + result['staticRamBytes']
         assert result['flashBytes'] < 10_000
         report[profile] = {**trace(out), 'flashBytes': result['flashBytes'], 'sha256': result['sha256']}
     check_rejections(directory)
     (WORK / 'results.json').write_text(json.dumps(report, indent=2)+'\n', encoding='utf-8')
-    print('H743VI Debug and Release: linked D2/D3 SRAM placement and reset/access traces passed')
+    print('H743VI Debug and Release: linked AXI/D2/D3 SRAM placement and SDMMC1/reset access traces passed')
 
 
 if __name__ == '__main__':

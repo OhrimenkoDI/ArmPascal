@@ -387,7 +387,9 @@ def build(cfg, profile, backend):
               'interruptBindings':bindings}
     if sram_sections:
         from .ram_sections import placements
-        result['additionalRam'] = placements(sram_sections, symbols, target.name, occupied_dtcm)
+        additional_ram = placements(sram_sections, symbols, target.name, occupied_dtcm)
+        if additional_ram:
+            result['additionalRam'] = additional_ram
     if boot_units:
         result['irqOrgBootUnits'] = list(boot_units)
     if fixed_dtcm_record:

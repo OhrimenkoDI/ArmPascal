@@ -292,8 +292,9 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     from .memory_fill import lower_memory_calls
     string_edits.extend(lower_memory_calls(sig,path,project_string_storage))
     from .ram_sections import section_literals
-    sram_literals = section_literals(sig, path, target)
+    sram_literals, sram_edits = section_literals(sig, path, target)
     literal_starts.update(sram_literals)
+    string_edits.extend(sram_edits)
     from .absolute_ram import bind_absolute_ram
     fixed_ram, ram_edits, absolute_ram_starts, dtcm_record = bind_absolute_ram(sig, path, target, dtcm_layout=dtcm_layout)
     string_edits.extend(ram_edits)

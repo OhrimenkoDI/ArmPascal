@@ -1,6 +1,7 @@
-"""Linker-owned uninitialized storage outside the default SRAM bank."""
+"""Linker-owned uninitialized storage in the selected SRAM bank."""
 
 REGIONS = {
+    'axi': ('STM32H743VI', 0x24000000, 0x80000),
     'd2': ('STM32H743VI', 0x30000000, 0x48000),
     'd3': ('STM32H743VI', 0x38000000, 0x10000),
     'dtcm': ('STM32F767ZI', 0x20000000, 0x20000),
@@ -17,7 +18,7 @@ def section_literals(tokens, path, target):
 
     scopes = None
     keys = [token.text.casefold() for token in tokens]
-    approved = {}
+    approved, edits = {}, []
     for i, key in enumerate(keys[:-1]):
         if key != 'section' or tokens[i+1].kind != 'literal':
             continue
@@ -47,8 +48,14 @@ def section_literals(tokens, path, target):
                    for binding in scopes.names.get(keys[variable], ())):
             raise CompatibilityError(path, tokens[i], 'RAM001',
                                      'Named RAM sections require an uninitialized global VAR declaration')
-        approved[tokens[i+1].start] = region
-    return approved
+        literal = tokens[i+1]
+        approved[literal.start] = region
+        if region == 'axi':
+            if declaration.index(':') != 1:
+                fail(i, 'Aligned AXI storage requires one object per VAR declaration')
+            section = f'.bss.apc.sram_axi.{scopes.module.name}.{keys[variable]}'
+            edits.append((literal.start, literal.end, f"'{section}'"))
+    return approved, edits
 
 
 def memory_window(region, target, occupied_dtcm=()):
@@ -70,19 +77,33 @@ def linker_script(regions, target, occupied_dtcm=()):
     for region in regions:
         origin, capacity = memory_window(region, target, occupied_dtcm)
         section = f'.apc.sram_{region}'
-        memory.append(f'  apc_ram_{region} (rw) : ORIGIN = {origin:#010x}, LENGTH = {capacity:#x}')
-        sections.append(f'''  {section} (NOLOAD) : ALIGN(32) {{
+        destination = f'apc_ram_{region}'
+        align_inputs = ''
+        inputs = section
+        if region == 'axi':
+            destination = 'ram'
+            align_inputs = ' SUBALIGN(32)'
+            inputs = '.bss' + section + '.*'
+        else:
+            memory.append(f'  {destination} (rw) : ORIGIN = {origin:#010x}, LENGTH = {capacity:#x}')
+        sections.append(f'''  {section} (NOLOAD) : ALIGN(32){align_inputs} {{
     __apc_{region}_start = .;
-    *({section})
+    *({inputs})
     . = ALIGN(32);
     __apc_{region}_end = .;
-  }} > apc_ram_{region}''')
-    return '\n'.join(['MEMORY {', *memory, '}', 'SECTIONS {', *sections, '}', 'INSERT AFTER .bss;', ''])
+  }} > {destination}''')
+    # AXI lives in the default RAM region. Place it before .bss so that
+    # the existing static RAM bounds and the stack allowance include it.
+    insertion = 'INSERT BEFORE .bss;' if 'axi' in regions else 'INSERT AFTER .bss;'
+    declaration = ['MEMORY {', *memory, '}'] if memory else []
+    return '\n'.join([*declaration, 'SECTIONS {', *sections, '}', insertion, ''])
 
 
 def startup(regions):
     result = []
     for region in regions:
+        if region == 'axi':
+            continue  # The H743 startup clears the entire AXI bank for ECC.
         clock = ''
         if region == 'd2':
             clock = f'''  ldr r2, ={D2_CLOCK_REGISTER:#010x}
@@ -113,6 +134,11 @@ def placements(regions, symbols, target, occupied_dtcm=()):
         origin, capacity = memory_window(region, target, occupied_dtcm)
         begin = symbols[f'__apc_{region}_start']
         end = symbols[f'__apc_{region}_end']
+        if region == 'axi':
+            if not (origin <= symbols['_edata'] <= begin <= end <= symbols['_bss_start'] <= origin + capacity
+                    and begin % 32 == end % 32 == 0):
+                raise ValueError('RAM002: Invalid linked AXI SRAM section')
+            continue  # Static RAM already accounts for this section.
         if begin != origin or not begin <= end <= origin + capacity or end % 32:
             raise ValueError(f'RAM002: Invalid linked {region.upper()} SRAM section')
         name = 'DTCM RAM' if region == 'dtcm' else region.upper()+' SRAM'

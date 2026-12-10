@@ -25,8 +25,10 @@ var
   RCC_D1CCIPR: System.LongWord absolute $5802444C;
   RCC_D2CCIP1R: System.LongWord absolute $58024450;
   RCC_D2CCIP2R: System.LongWord absolute $58024454;
+  RCC_AHB3RSTR: System.LongWord absolute $5802447C;
   RCC_APB1LRSTR: System.LongWord absolute $58024490;
   RCC_APB2RSTR: System.LongWord absolute $58024498;
+  RCC_AHB3ENR: System.LongWord absolute $580244D4;
   RCC_AHB1ENR: System.LongWord absolute $580244D8;
   RCC_AHB2ENR: System.LongWord absolute $580244DC;
   RCC_AHB4ENR: System.LongWord absolute $580244E0;
@@ -53,6 +55,7 @@ var
   GPIOC_OSPEEDR: System.LongWord absolute $58020808;
   GPIOC_PUPDR: System.LongWord absolute $5802080C;
   GPIOC_AFRL: System.LongWord absolute $58020820;
+  GPIOC_AFRH: System.LongWord absolute $58020824;
 
   GPIOD_MODER: System.LongWord absolute $58020C00;
   GPIOD_OTYPER: System.LongWord absolute $58020C04;
