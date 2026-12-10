@@ -15,6 +15,7 @@ NAME = 'FixedStringResultProbe'
 OUTPUT = 0x24003000
 SOURCE = '''program FixedStringResultProbe;
 uses uFixedImport;
+const BuildLabel = ExportedLabel;
 type TLocalRow = record
   Marker: Word;
   Text: string[3];
@@ -23,6 +24,8 @@ var OutText: string[8];
     LocalRows: array[0..1] of TLocalRow;
     Selection: Byte;
     N: DWord;
+    Hits: Byte;
+    Dispatch: array[0..1] of Byte;
 
 function Digits(Value: DWord): string[2];
 var A, B: Byte;
@@ -41,6 +44,12 @@ begin
   Digit := Byte(Value and 15);
   if Digit < 10 then Result := Result + Char(Byte('0') + Digit)
   else Result := Result + Char(Byte('A') + Digit - 10);
+end;
+
+function EchoValue(Value: Byte): Char;
+begin
+  Inc(Hits);
+  Result := Char(Value);
 end;
 
 begin
@@ -71,23 +80,58 @@ begin
   System.PByte($2400300E)^ := OutText[2];
   System.PByte($2400300F)^ := OutText[3];
   System.PByte($24003010)^ := OutText[4];
-  System.PByte($24003011)^ := $A7;
+  OutText:='[' + BuildLabel + ']';
+  System.PByte($24003011)^ := OutText[0];
+  System.PByte($24003012)^ := OutText[1];
+  System.PByte($24003013)^ := OutText[2];
+  System.PByte($24003014)^ := OutText[3];
+  System.PByte($24003015)^ := OutText[4];
+  OutText:='[' + Details.Info.Name + ']';
+  System.PByte($24003016)^ := OutText[0];
+  System.PByte($24003017)^ := OutText[1];
+  System.PByte($24003018)^ := OutText[2];
+  System.PByte($24003019)^ := OutText[3];
+  Dispatch[0]:=7;
+  OutText:=#13 + 'M' + EchoValue(65);
+  OutText:=OutText + ' ' + Char(Byte('0') + Dispatch[Selection]) + #10;
+  System.PByte($2400301A)^ := OutText[0];
+  System.PByte($2400301B)^ := OutText[1];
+  System.PByte($2400301C)^ := OutText[2];
+  System.PByte($2400301D)^ := OutText[3];
+  System.PByte($2400301E)^ := OutText[4];
+  System.PByte($2400301F)^ := OutText[5];
+  System.PByte($24003020)^ := OutText[6];
+  OutText:='A___P';
+  OutText:='A';
+  OutText:=OutText + ' ' + Char(0) + #10;
+  System.PByte($24003021)^ := OutText[0];
+  System.PByte($24003022)^ := OutText[1];
+  System.PByte($24003023)^ := OutText[2];
+  System.PByte($24003024)^ := OutText[3];
+  System.PByte($24003025)^ := Hits;
+  System.PByte($24003026)^ := $A7;
   while true do;
 end.
 '''
 
 IMPORTED = '''unit uFixedImport;
+const ExportedLabel = 'ARM';
 type TPublicRow = record
   Marker: DWord;
   Name: string[3];
 end;
+  TDetails = record
+    Info: TPublicRow;
+  end;
 var PublicRows: array[0..1] of TPublicRow;
+    Details: TDetails;
 procedure InitRows;
 function ImportedDigit(Value: Word): string[3];
 implementation
 procedure InitRows;
 var Row: Byte;
 begin
+  Details.Info.Name := 'OK';
   PublicRows[0].Name := 'aa';
   PublicRows[1].Name := 'bb';
   Row:=1;
@@ -123,12 +167,12 @@ def observe(out, target):
             stopped.append(True)
             machine.emu_stop()
 
-    end = OUTPUT + 17
+    end = OUTPUT + 38
     cpu.hook_add(UC_HOOK_MEM_WRITE, done, begin=end, end=end)
     cpu.emu_start(reset, 0, count=2_000_000)
     assert stopped == [True]
-    result = bytes(cpu.mem_read(OUTPUT, 17))
-    assert result == b'42\x00xF\x000<bb!>>aa<\0', (target.name, result)
+    result = bytes(cpu.mem_read(OUTPUT, 38))
+    assert result == b'42\x00xF\x000<bb!>>aa<\0[ARM][OK]\rMA 7\n\0A \0_\1', (target.name, result)
     return list(result)
 
 
@@ -144,7 +188,7 @@ def main():
             out = WORK / name / profile
             result = apc.build(source, [interface], out, profile, target=name)
             report[name + '/' + profile] = {'observations': observe(out, get_target(name)), 'sha256': result['sha256']}
-            print(name, profile, 'fixed string returns and indexed record fields match', flush=True)
+            print(name, profile, 'fixed results, scoped fields and concatenation match', flush=True)
     (WORK / 'results.json').write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
 
 

@@ -1,7 +1,7 @@
 """Bounded constant-only legacy string expressions; no Char type conversion."""
 
 
-def constant_string(tokens, *, allow_single_code=False, allow_hex_codes=False, discard_null_codes=False):
+def constant_string(tokens, *, allow_single_code=False, allow_hex_codes=False, discard_null_codes=False, resolve_name=None):
     values=[]
     part_count=0
     i=0
@@ -11,6 +11,9 @@ def constant_string(tokens, *, allow_single_code=False, allow_hex_codes=False, d
             value=token.text[1:-1]
             if "'" in value or any(not 1<=ord(c)<=127 for c in value):
                 raise ValueError('Only ASCII literals without zero or embedded apostrophes are supported')
+            i+=1
+        elif token.kind=='id' and resolve_name is not None:
+            value=resolve_name(token)
             i+=1
         elif token.text=='#' and i+1<len(tokens):
             number=tokens[i+1]

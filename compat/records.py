@@ -552,7 +552,23 @@ def prepare_records(tokens,path,aliases,external_records=(),char_aliases=(),*,co
         return kind
 
     array_scopes=None
-    record_array_scopes=None
+    record_roots=None
+
+    def scoped_roots():
+        nonlocal record_roots
+        if record_roots is None:
+            from .record_string_arrays import RecordStringArrays
+            record_roots=RecordStringArrays(tokens,path,project,definitions,aliases,
+                                            char_aliases,string_arrays,approved_with)
+        return record_roots
+
+    def has_string_selector(first):
+        while keys[first+1:first+2]==['.'] and first+2<len(keys) and tokens[first+2].kind=='id':
+            first+=2
+            if keys[first] in field_names:
+                return True
+        return False
+
     merged,accesses,crc_addresses=[],{},set()
     i=0
     while i<len(tokens):
@@ -571,11 +587,7 @@ def prepare_records(tokens,path,aliases,external_records=(),char_aliases=(),*,co
             string_descriptor=descriptor
         elif (keys[i+1:i+2]==['['] and keys[i+3:i+5]==[']','.'] and i+5<len(keys)
               and keys[i+5] in field_names and tokens[i+2].kind in ('id','number','hex')):
-            if record_array_scopes is None:
-                from .record_string_arrays import RecordStringArrays
-                record_array_scopes=RecordStringArrays(tokens,path,project,definitions,aliases,
-                                                      char_aliases,string_arrays,approved_with)
-            array=record_array_scopes.lookup(root,i,i+2)
+            array=scoped_roots().lookup(root,i,i+2)
             if array is None or records.get(array[0])!=array[1]:
                 merged.append(tokens[i]);i+=1;continue
             kind,fields=array
@@ -584,10 +596,17 @@ def prepare_records(tokens,path,aliases,external_records=(),char_aliases=(),*,co
             if string_descriptor is None or string_descriptor[0] not in ('string','char_array'):
                 merged.append(tokens[i]);i+=1;continue
             path_names=[f'{root}[{keys[i+2]}]',keys[j]]
-        elif root not in bindings or (root in record_owners and i<=record_owners[root].get(owners[i],len(tokens))):
-            merged.append(tokens[i]);i+=1;continue
         else:
-            kind=bindings[root]
+            local_kind=bindings.get(root)
+            if root in record_owners and i<=record_owners[root].get(owners[i],len(tokens)):
+                local_kind=None
+            kind=local_kind
+            if kind is None and project is not None and has_string_selector(i):
+                imported=scoped_roots().imported_record(root,i)
+                if imported is not None and records.get(imported[0])==imported[1]:
+                    kind=imported[0]
+            if kind is None:
+                merged.append(tokens[i]);i+=1;continue
             j=i
             path_names=[root]
             string_descriptor=None

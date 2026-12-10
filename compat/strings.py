@@ -136,6 +136,10 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
     char_positions={i:spec for i,spec in char_arrays(tokens).items()
                     if tokens[i].start not in checked_char_pointers}
     constants = CapacityConstants(tokens)
+    from .string_literal_constants import concatenation_literal_definitions
+    literal_declarations,folded_names=concatenation_literal_definitions(local_module,project_storage,constants)
+    handled_literals.update(literal_declarations)
+
     def fixed_capacity(j):
         try: return constants.string_capacity(j)
         except ValueError as exc: fail(j, str(exc))
@@ -160,9 +164,9 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
                              and i+1 < len(keys) and keys[i+1] == '(')]
     scalar_char_positions=[i for i,k in enumerate(keys) if k=='char' and i and keys[i-1]==':']
     from .string_var_literals import lower_var_string_literals
-    if not string_positions and not char_positions and not scalar_char_positions and not external_strings and not length_positions and not conversion_positions and not aliases and not char_aliases and not field_accesses and not imported_storage and not literals:
+    if not string_positions and not char_positions and not scalar_char_positions and not external_strings and not length_positions and not conversion_positions and not aliases and not char_aliases and not field_accesses and not imported_storage and not literals and not folded_names:
         var_literal_edits,var_literals = lower_var_string_literals(local_module,project_storage,{})
-        return edits+var_literal_edits, var_literals, fixed_types
+        return edits+var_literal_edits, var_literals | handled_literals, fixed_types
     active_strings = all_string_positions + list(char_positions) + [i for i,k in enumerate(keys) if k in aliases or k in char_aliases] + [i for i,_,_ in literals]
     if active_strings and any(k in ('object', 'class') for k in keys):
         fail(active_strings[0], 'Strings in modules containing objects/classes need a full scope/type checker')
@@ -548,6 +552,19 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
     from .string_copy import visible_copy_calls
     copy_calls = visible_copy_calls(local_module,project_storage,variables)
     imported_names = set(external_strings)-variables.keys()-declared_other
+    from .string_literal_constants import LiteralStringConstants
+    literal_constants=None
+    tail_char=None
+
+    def named_literal(token):
+        nonlocal literal_constants
+        if literal_constants is None:
+            literal_constants=LiteralStringConstants(local_module,project_storage,constants)
+        try:
+            return literal_constants.literal(token)
+        except ValueError as exc:
+            raise ValueError('Only literal and decimal ASCII code concatenation is supported; named constants require one visible ASCII string declaration') from exc
+
     used = set()
     for i, key in enumerate(keys):
         if i in declarations or tokens[i].kind != 'id': continue
@@ -558,9 +575,16 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
         qualified = i and keys[i-1] == '.' and project_storage is not None
         if key in imported_names and not qualified:
             fail(i, 'Imported string variables must be accessed through a supported var string routine')
-        if key not in variables or i in used: continue
         before = keys[i-1] if i else ''
         after = keys[i+1] if i+1 < len(keys) else ''
+        if key not in variables and key in folded_names and (before=='@' or after=='['):
+            try:
+                named_literal(tokens[i])
+            except ValueError:
+                pass
+            else:
+                fail(i,'Untyped string constant has no verified byte address or zero-based indexing')
+        if key not in variables or i in used: continue
         if before == '.': fail(i, 'Qualified string access is not supported')
         if after == '[':
             if variables[key].readonly:
@@ -612,9 +636,25 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
                               (tokens[i+1].start,tokens[i+1].end,','),
                               (rhs_end,rhs_end,')')))
                 continue
+            if (len(expression)>=5 and any(token.text=='+' for token in expression)
+                    and any(token.text=='(' for token in expression)):
+                if tail_char is None:
+                    from .string_tail_char import StringTailChar
+                    tail_char=StringTailChar(local_module,project_storage,approved_with)
+                try:
+                    final_char=tail_char.edits(i+2,stop,i,variables[key],named_literal)
+                except ValueError as exc:
+                    fail(i+2,str(exc))
+                if final_char is not None:
+                    char_edits,allowed=final_char
+                    edits.extend(char_edits)
+                    handled_literals.update(allowed)
+                    if keys[i+2]==key:
+                        used.add(i+2)
+                    continue
             if any(t.text=='+' for t in expression) and any(t.kind=='id' and t.text.lower() in variables for t in expression):
                 from .concat import concat_parts
-                try:concat_edits,allowed,consumed=concat_parts(expression,variables,tokens[i],tokens[i+1])
+                try:concat_edits,allowed,consumed=concat_parts(expression,variables,tokens[i],tokens[i+1],named_literal)
                 except ValueError as exc:fail(i+2,str(exc))
                 edits.extend(concat_edits)
                 handled_literals.update(allowed)
@@ -625,7 +665,7 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
                     fail(i+2, 'Literal assignment to an unsized string parameter is not supported by the reference compiler')
                 from .literals import constant_string
                 expression=tokens[i+2:stop]
-                try:value=constant_string(expression)
+                try:value=constant_string(expression,resolve_name=named_literal)
                 except ValueError as exc:fail(i+2,str(exc))
                 if variables[key].capacity is not None and len(value) > variables[key].capacity:
                     fail(i+2, 'String literal exceeds destination capacity')

@@ -98,6 +98,8 @@ class StringProject:
         from .frontend import tokenize
         self.modules=[Module([t for t in tokenize(s,str(p)) if t.kind not in ('space','comment')],str(p))
                       for s,p in zip(sources,paths)]
+        self.literal_constant_units = {}
+        self.literal_use_starts = None
         self.literal_imports = {}
         for module in self.modules:
             arguments = length_arguments(module)

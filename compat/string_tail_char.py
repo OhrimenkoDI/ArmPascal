@@ -1,0 +1,125 @@
+"""Terminal Char concatenation with a constant prefix or a self append."""
+
+from .chararrays import simple_char_cast
+from .concat import encode_literal
+from .literals import constant_string
+from .scoped_aliases import declared_names
+from .sbit_bindings import named_with_scopes, public_names
+
+
+ORDINALS={'byte','word','dword','short','integer','longint'}
+
+
+class StringTailChar:
+    def __init__(self, module, project, approved_with):
+        self.module=module
+        self.with_ranges=named_with_scopes(module,approved_with)
+        self.names={}
+        for i in declared_names(module):
+            self.names.setdefault(module.keys[i],set()).add(i)
+        self.imports=[owner for owner in getattr(project,'modules',()) if owner.is_unit
+                      and any(owner.name==name for name,_ in module.imports)]
+        self.foreign=set().union(*(public_names(owner) for owner in self.imports))
+        self.import_bindings={}
+
+    @staticmethod
+    def directly_declared(module, index, array):
+        keys=module.keys
+        if keys[index-1] in ('function','procedure','operator'):
+            return False
+        end=index+1
+        while keys[end:end+1]==[',']:
+            end+=2
+        if keys[end:end+1]!=[':']:
+            return False
+        if array:
+            return keys[end+1:end+2]==['array']
+        return keys[end+1] in ORDINALS and keys[end+2:end+3] in ([';'],[')'])
+
+    def pure_cast(self, first, last):
+        module=self.module
+        keys,tokens=module.keys,module.tokens
+        for i in range(first+2,last-1):
+            if tokens[i].kind!='id':
+                continue
+            name=keys[i]
+            declarations=self.names.get(name,())
+            if i==first+2 and keys[i:i+2]==['byte','('] and not declarations and name not in self.foreign:
+                continue
+            array=keys[i+1:i+2]==['[']
+            if declarations:
+                if not all(self.directly_declared(module,index,array) for index in declarations):
+                    return False
+                continue
+            if name not in self.import_bindings:
+                self.import_bindings[name]=[(owner,index) for owner in self.imports
+                    for index in set(owner.declarations) if owner.keys[index]==name and owner.public(index)]
+            imports=self.import_bindings[name]
+            if len(imports)!=1 or not self.directly_declared(*imports[0],array):
+                return False
+        return True
+
+    def local_char_function(self, name, call):
+        keys=self.module.keys
+        declarations=self.names.get(name,())
+        if not declarations or name in self.foreign or 'char' in self.names or 'char' in self.foreign:
+            return False
+        for i in declarations:
+            if (i>=call or keys[i-1:i]!=['function'] or keys[i+1:i+2]!=['(']
+                    or keys[i+3:i+4]!=[':'] or keys[i+4] not in ORDINALS
+                    or keys[i+5:i+9]!=[')',':','char',';']):
+                return False
+        return len(declarations)==1
+
+    def edits(self, start, stop, destination, variable, resolve_name):
+        keys,tokens=self.module.keys,self.module.tokens
+        if variable.parameter or variable.capacity is None or stop-start<5:
+            return None
+        if self.with_ranges is None or any(first<=start<=last for first,last in self.with_ranges):
+            return None
+        depth=0
+        separators=[]
+        for i in range(start,stop):
+            key=keys[i]
+            if key in ('(','['):
+                depth+=1
+            elif key in (')',']'):
+                depth-=1
+            elif not depth and key=='+':
+                separators.append(i)
+        if not separators:
+            return None
+        preserve=keys[start]==keys[destination] and keys[start+1:start+2]==['+']
+        candidates=[]
+        for plus,end in zip(separators,[*separators[1:],stop]):
+            call=plus+1
+            if end-call<4 or keys[call+1]!='(' or keys[end-1]!=')':
+                continue
+            if keys[call]=='char':
+                if ('char' not in self.names and 'char' not in self.foreign and simple_char_cast(tokens,call,end)
+                        and (not preserve or self.pure_cast(call,end))):
+                    candidates.append((plus,end))
+            elif (not preserve and end==stop and end-call==4
+                  and tokens[call+2].kind in ('id','number','hex')
+                  and self.local_char_function(keys[call],call)):
+                candidates.append((plus,end))
+        if len(candidates)!=1:
+            return None
+        (plus,end),=candidates
+        call=plus+1
+        prefix_start=start+2 if preserve else start
+        try:
+            prefix=constant_string(tokens[prefix_start:plus],allow_single_code=True,resolve_name=resolve_name) if prefix_start<plus else ''
+            suffix=constant_string(tokens[end+1:stop],allow_single_code=True,resolve_name=resolve_name) if end<stop else ''
+        except ValueError:
+            return None
+        if len(prefix)+len(suffix)+1>variable.capacity:
+            raise ValueError('Constant fragments and Char exceed destination capacity')
+        args=f',{encode_literal(prefix)},System.Byte('
+        edits=[(tokens[destination].start,tokens[destination].start,'MikroStrings.__APCTailChar('),
+               (tokens[destination+1].start,tokens[destination+1].end,args),
+               (tokens[end-1].end,tokens[end-1].end,f'),{encode_literal(suffix)},{str(preserve)})')]
+        consumed=[*tokens[start:call],*tokens[end:stop]]
+        edits.extend((token.start,token.end,'') for token in consumed)
+        allowed={token.start for token in consumed if token.kind=='literal' or token.text=='#'}
+        return edits,allowed

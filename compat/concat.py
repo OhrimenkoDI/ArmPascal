@@ -2,7 +2,7 @@
 from .literals import constant_string
 
 
-def concat_parts(tokens, variables, destination, assignment):
+def concat_parts(tokens, variables, destination, assignment, resolve_name=None):
     parts = []
     first = 0
     separators = []
@@ -28,7 +28,7 @@ def concat_parts(tokens, variables, destination, assignment):
             values.append(None)
             used.add(token.start)
         else:
-            values.append(constant_string(part, allow_single_code=True))
+            values.append(constant_string(part, allow_single_code=True, resolve_name=resolve_name))
             allowed.update(t.start for t in part if t.kind == 'literal' or t.text == '#')
 
     name = destination.text.lower()

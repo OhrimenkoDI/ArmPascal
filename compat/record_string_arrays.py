@@ -57,17 +57,23 @@ class RecordStringArrays:
         bounds=[keys[colon+3],keys[colon+5]]
         if not all(bound.isascii() and bound.isdecimal() for bound in bounds):
             return None
+        kind=keys[colon+8]
+        fields=self.declared_record(module,kind,declaration)
+        if fields is None:
+            return None
+        return kind,int(bounds[0]),int(bounds[1]),fields
+
+    def declared_record(self, module, kind, declaration):
         if id(module) not in self.types:
             self.types[id(module)]=record_definitions(module.tokens,self.aliases,self.char_aliases,
                                                      string_arrays=self.string_arrays)
-        kind=keys[colon+8]
         candidates=[record for record in self.types[id(module)] if record['name']==kind
                     and record['end']<declaration]
-        if len(candidates)!=1 or candidates[0]['fields'] is None:
+        if len(candidates)!=1:
             return None
         if module is not self.module and not module.public(candidates[0]['start']):
             return None
-        return kind,int(bounds[0]),int(bounds[1]),candidates[0]['fields']
+        return candidates[0]['fields']
 
     def public_names(self, owner):
         if id(owner) not in self.export_declarations:
@@ -92,8 +98,7 @@ class RecordStringArrays:
                  for owner in self.project.modules if owner.is_unit and owner.name==name}
         return [(owner,n) for owner in modules.values() for n in self.public_names(owner).get(root,())]
 
-    def lookup(self, root, position, index):
-        module=self.module
+    def binding(self, root, position):
         if any(start<position and (end is None or position<end) for start,end in self.with_ranges):
             return None
         try:
@@ -107,20 +112,42 @@ class RecordStringArrays:
         if local:
             if len(local)!=1 or local[0].declaration>=position or local[0].storage not in ('local','module'):
                 return None
-            shape=self.shape(module,local[0].declaration)
-        else:
-            imports=self.imports(root,position)
-            if len(imports)!=1:
-                return None
-            shape=self.shape(*imports[0])
+            return self.module,local[0].declaration
+        imports=self.imports(root,position)
+        return imports[0] if len(imports)==1 else None
+
+    def lookup(self, root, position, index):
+        binding=self.binding(root,position)
+        if binding is None:
+            return None
+        shape=self.shape(*binding)
         if shape is None:
             return None
         kind,lower,upper,fields=shape
         try:
-            if module.tokens[index].kind=='id':
-                scopes.resolve(index)
+            if self.module.tokens[index].kind=='id':
+                self.bindings().resolve(index)
             elif not lower<=self.constants.expression(index,index+1)<=upper:
                 return None
         except ValueError:
             return None
         return kind,fields
+
+    def imported_record(self, root, position):
+        binding=self.binding(root,position)
+        if binding is None or binding[0] is self.module:
+            return None
+        module,declaration=binding
+        keys=module.keys
+        colon=declaration+1
+        while keys[colon:colon+1]==[',']:
+            colon+=2
+        if keys[colon:colon+1]!=[':'] or keys[colon+2:colon+3]!=[';']:
+            return None
+        section=next((key for key in reversed(keys[:declaration])
+                      if key in ('var','type','const','begin','end','procedure','function')),None)
+        if section!='var':
+            return None
+        kind=keys[colon+1]
+        fields=self.declared_record(module,kind,declaration)
+        return (kind,fields) if fields is not None else None

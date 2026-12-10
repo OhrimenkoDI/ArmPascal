@@ -6,6 +6,7 @@ interface
   ABI is private to the translated program, not compatible with MikroE .emcl. }
 procedure MikroStringAssignLiteral(var Dest: array of Byte; const Value: ShortString);
 procedure MikroStringCopy(var Dest: array of Byte; const Source: array of Byte);
+procedure __APCTailChar(var Dest: array of Byte; const Prefix: ShortString; Value: Byte; const Suffix: ShortString; Preserve: Boolean);
 procedure MikroStringAppendChar(var Dest: array of Byte; Value: Byte);
 procedure MikroFloatToStr(Value: System.Single; var Dest: array of Byte);
 procedure MikroByteToHex(Value: Byte; var Dest: array of Byte);
@@ -299,6 +300,25 @@ begin
   if SuffixLength <> 0 then Move(Suffix[1], Dest[PrefixLength + SourceLength], SuffixLength);
   Dest[Total] := 0;
 end;
+
+procedure __APCTailChar(var Dest: array of Byte; const Prefix: ShortString; Value: Byte; const Suffix: ShortString; Preserve: Boolean);
+var Start, Count, Tail, Index: SizeInt;
+begin
+  Start := 0;
+  if Preserve then Start := MikroStringLength(Dest);
+  Count := Length(Prefix);
+  Tail := Length(Suffix);
+  if Preserve and (Value = 0) then begin
+    if Start + Count >= Length(Dest) then Halt(201);
+  end else if Start + Count + Tail + 1 >= Length(Dest) then Halt(201);
+  for Index := 1 to Count do Dest[Start+Index-1] := Ord(Prefix[Index]);
+  Inc(Start, Count);
+  Dest[Start] := Value;
+  if Preserve and (Value = 0) then Exit;
+  for Index := 1 to Tail do Dest[Start+Index] := Ord(Suffix[Index]);
+  Dest[Start+Tail+1] := 0;
+end;
+
 
 procedure MikroStringAppendChar(var Dest: array of Byte; Value: Byte);
 var Offset: SizeInt;
