@@ -33,6 +33,7 @@ function MikroStrCmp(const Left, Right: array of Byte): System.SmallInt; overloa
 function MikroStrCmp(const Left: array of Byte; const Right: ShortString): System.SmallInt; overload;
 function MikroStrCmp(const Left: ShortString; const Right: array of Byte): System.SmallInt; overload;
 function __APCStringEqualsLiteral(const Literal: ShortString; const Source: array of Byte): Boolean;
+function __APCStringByteEquals(const Source: array of Byte; Index: LongWord; Value: Byte): Boolean; inline;
 function MikroStrStr(const Source: array of Byte; const Pattern: ShortString): LongWord; overload;
 function MikroStringLength(const Source: array of Byte): LongWord;
 function MikroStringLastIndex(const Source: array of Byte): LongWord;
@@ -304,6 +305,12 @@ begin
   for Index := 0 to Count-1 do
     if Source[Index] <> Ord(Literal[Index+1]) then Exit(False);
   Result := Source[Count] = 0;
+end;
+
+function __APCStringByteEquals(const Source: array of Byte; Index: LongWord; Value: Byte): Boolean;
+begin
+  if Index >= LongWord(Length(Source)) then Exit(False);
+  Result := Source[Index] = Value;
 end;
 
 function SearchBytes(const Source: array of Byte; Pattern: PByte; PatternLength: SizeInt): LongWord;

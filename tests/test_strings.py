@@ -317,6 +317,15 @@ class StringFrontendTests(unittest.TestCase):
             with self.subTest(replacement=replacement),self.assertRaisesRegex(CompatibilityError,'MP016'):
                 translate(source.replace('Position:Byte','Position:'+replacement))
 
+    def test_checked_byte_offset_equality_in_a_fixed_string(self):
+        source = ("program P; var Text:string[8]; Index:Byte; "
+                  "begin Good:=(Text[Index+1]='Q') and (Text[Index+2]=#0); end.")
+        code, _ = translate(source)
+        self.assertIn('MikroStrings.__APCStringByteEquals(Text,System.LongWord(Index)+1,81)', code)
+        self.assertIn('MikroStrings.__APCStringByteEquals(Text,System.LongWord(Index)+2,0)', code)
+        with self.assertRaisesRegex(CompatibilityError,'MP001'):
+            translate(source.replace('Index:Byte','Index:Word'))
+
     def test_strlen_reuses_bounded_length_and_preserves_user_declaration(self):
         source = ("program P; const FixedText:string[4]='abc'; var Text:string[320]; "
                   "begin N:=StrLen(Text); N:=SizeOf(StrLen(FixedText)); end.")

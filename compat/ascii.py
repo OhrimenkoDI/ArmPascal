@@ -125,6 +125,22 @@ def string_index_literals(tokens,variables,module,project=None):
     constants=None
     checked_byte_scope = False
     byte_scope = None
+
+    def checked_byte(index):
+        nonlocal checked_byte_scope, byte_scope
+        if not checked_byte_scope:
+            byte_scope = byte_sum_scope(module,project)
+            checked_byte_scope = True
+        if byte_scope is None:
+            return False
+        scopes,ranges = byte_scope
+        if any(start<=index<=stop for start,stop in ranges):
+            return False
+        try:
+            return scopes.resolve(index).kind=='byte'
+        except ValueError:
+            return False
+
     for i,key in enumerate(keys):
         storage = variables.get(key)
         if storage is None or i+4>=len(tokens) or keys[i+1]!='[':
@@ -147,6 +163,32 @@ def string_index_literals(tokens,variables,module,project=None):
                 if constant_index:
                     close=i+5
         if not (simple or constant_index):
+            if (not storage.character_array and storage.capacity is not None
+                    and i>0 and i+7<len(tokens) and keys[i-1] in starts
+                    and tokens[i+2].kind=='id' and keys[i+3]=='+'
+                    and tokens[i+4].kind in ('number','hex') and keys[i+5:i+7]==[']','=']):
+                parsed = ordinal(tokens,i+7)
+                if parsed is not None and parsed[1]<len(tokens) and keys[parsed[1]] in ends:
+                    from .capacities import CapacityConstants
+                    if constants is None:
+                        constants = CapacityConstants(tokens)
+                    try:
+                        constants.expression(i+4,i+5)
+                    except ValueError:
+                        pass
+                    else:
+                        if checked_byte(i+2):
+                            value,stop = parsed
+                            edits.extend(((tokens[i].start,tokens[i].start,'MikroStrings.__APCStringByteEquals('),
+                                          (tokens[i+1].start,tokens[i+1].end,',System.LongWord('),
+                                          (tokens[i+2].end,tokens[i+2].end,')'),
+                                          (tokens[i+5].start,tokens[i+5].end,','),
+                                          (tokens[i+6].start,tokens[i+6].end,''),
+                                          (tokens[i+7].start,tokens[i+7].end,str(value)),
+                                          (tokens[stop-1].end,tokens[stop-1].end,')')))
+                            edits.extend((token.start,token.end,'') for token in tokens[i+8:stop])
+                            handled.add(tokens[i+7].start)
+                            continue
             # The native Copy terminator uses a signed 16-bit index. Only
             # the observed Integer-Word+1 form on an open string is handled.
             if (variables[key].parameter and i+11<len(tokens) and i and keys[i-1] in ('begin',';','then','else','do')
@@ -178,16 +220,7 @@ def string_index_literals(tokens,variables,module,project=None):
                 complete = byte_store_value(keys,end) if op==':=' else end<len(tokens) and keys[end] in ends
                 if (op==':=' and not complete and end+2<len(keys) and keys[end]=='+'
                         and tokens[end+1].kind=='id' and keys[end+2] in BYTE_STORE_END):
-                    if not checked_byte_scope:
-                        byte_scope = byte_sum_scope(module,project)
-                        checked_byte_scope = True
-                    if byte_scope is not None:
-                        scopes,ranges = byte_scope
-                        if not any(start<=i<=stop for start,stop in ranges):
-                            try:
-                                complete = scopes.resolve(end+1).kind=='byte'
-                            except ValueError:
-                                pass
+                    complete = checked_byte(end+1)
                 if complete:
                     edits.extend(replacement(tokens,close+2,value,end));handled.add(tokens[close+2].start)
                     if storage.character_array:
