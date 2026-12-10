@@ -31,6 +31,18 @@ class CharValueParameterTests(unittest.TestCase):
         self.assertIn('Value <= System.AnsiChar(57)',code)
         self.assertIn('IsDigit(System.AnsiChar(Payload.Text[1+I]))',code)
 
+    def test_assigns_char_parameter_to_checked_byte_storage(self):
+        source = ("program P; var Last:Byte; function Receive(Input:Char):Byte; "
+                  "var Local:Byte; begin Local:=Input; Last:=Input; Result:=Local; end; "
+                  "begin Last:=Receive(#255); end.")
+        code, _ = translate(source)
+        self.assertIn('Local:=System.Byte(Input)', code)
+        self.assertIn('Last:=System.Byte(Input)', code)
+        for old, replacement in (('Local:Byte', 'Local:Word'), ('Local:=Input', 'Local:=Input+1'),
+                                 ('var Last:Byte', 'type Byte=Word; var Last:Byte')):
+            with self.subTest(replacement=replacement),self.assertRaisesRegex(CompatibilityError,'MP001|MP017'):
+                translate(source.replace(old,replacement))
+
     def test_interface_prototype_and_unrelated_lexical_name(self):
         code,_ = translate('unit Probe; function Receive(InterfaceName:char):byte; implementation '
                            'var Stored:string[4]; '+FUNCTION+

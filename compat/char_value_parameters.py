@@ -135,13 +135,13 @@ def local_char_values(module, project, strings):
         raise ValueError
 
     try:
-        scopes = ScalarScopes(module,{'char':'char'},unsupported)
+        scopes = ScalarScopes(module,{'byte':'byte','char':'char'},unsupported)
     except ValueError:
         return empty
     if {'char','byte','system'} & (imported | scopes.names.keys()):
         return empty
     functions = char_signatures(module,scopes,imported,headers)
-    formal_uses, scalar_arguments, edits, literals, elements = empty
+    formal_uses, handled_uses, edits, literals, elements = empty
     visible_calls = {name: position for name, position in imported_calls.items()
                      if len(imported_sources[name]) == 1 and name not in scopes.names}
     for name,(closing,header,(first,last)) in functions.items():
@@ -150,6 +150,18 @@ def local_char_values(module, project, strings):
         if references & inside_with:
             continue
         formal_uses.update(references)
+        for i in sorted(references):
+            if (i<3 or keys[i-3] not in ('begin',';','then','else','do',':','repeat')
+                    or keys[i-1]!=':=' or keys[i+1] not in (';','end','else','until')):
+                continue
+            try:
+                destination = scopes.resolve(i-2)
+            except ValueError:
+                continue
+            if destination.kind=='byte' and destination.storage in ('local','module','var-parameter'):
+                token = tokens[i]
+                edits.append((token.start,token.end,f'System.Byte({token.text})'))
+                handled_uses.add(i)
         visible_calls[name] = closing,header.shape
 
     def lower_argument(start,stop,byte_output,single_predicate):
@@ -165,7 +177,7 @@ def local_char_values(module, project, strings):
             try: binding = scopes.resolve(start)
             except ValueError: return
             if binding.kind=='char':
-                scalar_arguments.add(start)
+                handled_uses.add(start)
         elif (keys[start] in strings and (single_predicate or '.' not in tokens[start].text)
               and keys[start+1:start+2]==['['] and keys[stop-1]==']'):
             index = tokens[start+2:stop-1]
@@ -202,4 +214,4 @@ def local_char_values(module, project, strings):
                 continue
         for start,stop in operands[:char_count]:
             lower_argument(start,stop,byte_output,single_predicate)
-    return formal_uses, scalar_arguments, edits, literals, elements
+    return formal_uses, handled_uses, edits, literals, elements
