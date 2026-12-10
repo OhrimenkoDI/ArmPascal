@@ -244,6 +244,9 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     array_pointer_edits,array_pointer_types,array_pointer_starts=lower_array_pointers(
         sig,path,target,project_string_storage)
     string_edits.extend(array_pointer_edits)
+    from .h743_uart_init import LIBRARY as H743_UART_INIT, lower_module_literals
+    if H743_UART_INIT in libraries:
+        string_edits.extend(lower_module_literals(sig,path))
     from .arrays import lower_arrays
     array_edits,array_types=lower_arrays(sig,path,project_string_storage,array_pointer_starts)
     array_types.update(array_pointer_types)

@@ -43,6 +43,7 @@ var
   GPIOE_OSPEEDR: System.LongWord absolute $58021008;
   GPIOE_PUPDR: System.LongWord absolute $5802100C;
   GPIOE_IDR: System.LongWord absolute $58021010;
+  GPIOE_AFRL: System.LongWord absolute $58021020;
   GPIOE_AFRH: System.LongWord absolute $58021024;
 
 function APCH7ReadDMAClock(Controller: System.LongWord): System.LongWord;
