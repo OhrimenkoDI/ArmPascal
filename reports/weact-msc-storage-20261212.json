@@ -1,0 +1,57 @@
+{
+  "hardwareTested": false,
+  "scope": "Block API with injected driver faults, then the same BIN with actual Pascal drivers and SPI/QSPI MMIO models. No USB transport, hardware or timing validation.",
+  "hashes": {
+    "tests/check_weact_msc_storage.py": "810c549a34248c088e18be7fa9f073d8b5f888420d04a32417aa53b56e27fdc1",
+    "tests/fixtures/mini_h743_pascal/MSCStorageProbe.pp": "bcf7fe7feca08c2e0771fe2a484180839cf4f43f1b26cc122a486a1c4fe4fb51",
+    "fpc-arm/source/compiler/ppcrossarm.exe": "566f4a1abea0e42ef86a56e314e5b025eee627e8fb80573948a9da264deb559d",
+    "libraries/stm32cube/h7/weact_msc_storage.pas": "09bae83f45cb8a0a121633b782b3516a2f1bdc4f6c234ba5b5324c423187103f",
+    "libraries/stm32cube/h7/w25qxx_spi1.pas": "cf95b5b2a692697f1c21f1c14e733b8fd1456aa59993abe35bc2358e375ed8b0",
+    "examples/MiniSTM32H743/02-ExtMem_Boot/arm-pascal/w25qxx_qspi.pas": "4891edf4abe282a34c91fc730c3465fbfcbe61090b79bf9138249236948e7897",
+    "examples/MiniSTM32H743/02-ExtMem_Boot/arm-pascal/quadspi.pas": "311316fe8fb5b45296111afdb7b6cfd7c3e955613d5bcd7e691c1e38f1b1e4ab",
+    "tests/check_weact_msc_mmio.py": "94d20293dc7b167f32c09dd78ffd44e26bc01524c272899248102d8aea7fd8c0"
+  },
+  "builds": [
+    {
+      "calls": 136,
+      "binSha256": "2c00837b6411a65324c481f82e72c3f786da0b9d1f8609e451d867d0cf067632",
+      "disassemblySha256": "bfc782bb3d85c55a16a16505f61faee26e2d0d2f8eb1988705c219f4c6061d62",
+      "target": "STM32H743VI",
+      "profile": "debug",
+      "flashBytes": 13005,
+      "staticRamBytes": 4476,
+      "mmioSectorAndPageOperations": 68
+    },
+    {
+      "calls": 136,
+      "binSha256": "ec7455a629055b331a708473db9aeb2c49e82a7b7be275f8064e319c7116bc57",
+      "disassemblySha256": "e2828d19f3c25bf4e647d4317738274009e9fa527bd988ddd27e95d1757507d0",
+      "target": "STM32H743VI",
+      "profile": "release",
+      "flashBytes": 8293,
+      "staticRamBytes": 4476,
+      "mmioSectorAndPageOperations": 68
+    },
+    {
+      "calls": 136,
+      "binSha256": "2c00837b6411a65324c481f82e72c3f786da0b9d1f8609e451d867d0cf067632",
+      "disassemblySha256": "bfc782bb3d85c55a16a16505f61faee26e2d0d2f8eb1988705c219f4c6061d62",
+      "target": "STM32H750VB",
+      "profile": "debug",
+      "flashBytes": 13005,
+      "staticRamBytes": 4476,
+      "mmioSectorAndPageOperations": 68
+    },
+    {
+      "calls": 136,
+      "binSha256": "ec7455a629055b331a708473db9aeb2c49e82a7b7be275f8064e319c7116bc57",
+      "disassemblySha256": "e2828d19f3c25bf4e647d4317738274009e9fa527bd988ddd27e95d1757507d0",
+      "target": "STM32H750VB",
+      "profile": "release",
+      "flashBytes": 8293,
+      "staticRamBytes": 4476,
+      "mmioSectorAndPageOperations": 68
+    }
+  ],
+  "status": "passed"
+}
