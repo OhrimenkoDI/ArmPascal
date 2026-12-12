@@ -1,0 +1,233 @@
+{
+  "hardwareTested": true,
+  "date": "2026-12-12",
+  "memory": "AXI SRAM",
+  "runs": {
+    "asm": {
+      "status": 0,
+      "cpuId": "0x411fc271",
+      "deviceId": "0x20036450",
+      "scbCcr": "0x40200",
+      "groups": 128,
+      "clean": {
+        "cSamples": [
+          24639,
+          24639,
+          24630,
+          24639,
+          24630,
+          24639,
+          24630
+        ],
+        "pascalSamples": [
+          21944,
+          21935,
+          21944,
+          21935,
+          21944,
+          21935,
+          21944
+        ],
+        "cMedian": 24639,
+        "pascalMedian": 21944
+      },
+      "twoMismatches": {
+        "cSamples": [
+          24699,
+          24699,
+          24690,
+          24699,
+          24690,
+          24699,
+          24690
+        ],
+        "pascalSamples": [
+          21980,
+          21971,
+          21980,
+          21971,
+          21980,
+          21971,
+          21980
+        ],
+        "cMedian": 24699,
+        "pascalMedian": 21980
+      },
+      "binSha256": "0d0e0ad499ff29f6345c27bfbd23f0b70e6fb8778469902989a3c8f60992a5dd",
+      "resultSha256": "0e0a237c205e2382a26f811a8d7ca295cbec571647cfb6c6b438071ec6db2d34",
+      "probe": "37FF71064E573436A69C1B43",
+      "readbackWords": 180,
+      "logSha256": "efbe36b07a4cb8435dcca21abe6b394a5fa694504019e9a694c4bc1475f9b58f",
+      "firmwareRestarted": true,
+      "build": {
+        "cBytes": 84,
+        "asmBytes": 70,
+        "sourceSha256": "33e45970e18dff40117f8e431ebd2f51ab87fdb107aeedf63664c737d8ee178b"
+      }
+    },
+    "inline": {
+      "status": 0,
+      "cpuId": "0x411fc271",
+      "deviceId": "0x20036450",
+      "scbCcr": "0x40200",
+      "groups": 128,
+      "clean": {
+        "cSamples": [
+          24640,
+          24640,
+          24630,
+          24640,
+          24630,
+          24640,
+          24630
+        ],
+        "pascalSamples": [
+          55002,
+          54985,
+          55002,
+          54985,
+          55002,
+          54985,
+          55002
+        ],
+        "cMedian": 24640,
+        "pascalMedian": 55002
+      },
+      "twoMismatches": {
+        "cSamples": [
+          24700,
+          24700,
+          24690,
+          24700,
+          24690,
+          24700,
+          24690
+        ],
+        "pascalSamples": [
+          55072,
+          55055,
+          55072,
+          55055,
+          55072,
+          55055,
+          55072
+        ],
+        "cMedian": 24700,
+        "pascalMedian": 55072
+      },
+      "binSha256": "08a10ff5f680d854ae7074ddb2d8d59674ec3600317bc4fa816cb2dfe6cbd11e",
+      "resultSha256": "3647f881f7c6fbf76a03f49aca8c77ae6af55d05ca76516cc8476420532b1117",
+      "probe": "37FF71064E573436A69C1B43",
+      "readbackWords": 202,
+      "logSha256": "2831ab42d926f2d863703130166e53f221bfb71293991cb442924ab7e707e433",
+      "firmwareRestarted": true,
+      "build": {
+        "elfSha256": "356dac74abd5d9b4f1a4c1c59951f617aa2ce904b2cadc292da34d80871080e3",
+        "binSha256": "08a10ff5f680d854ae7074ddb2d8d59674ec3600317bc4fa816cb2dfe6cbd11e",
+        "codeBytes": 808,
+        "resultAddress": "0x24001350",
+        "resultBytes": 136,
+        "simulated": true,
+        "VerifyFlashRange": {
+          "address": "0x24000288",
+          "size": 160,
+          "sha256": "9d8c35460dad0c09032068fcbc10a8dfe7e830444a060b52106d8fee9630142b"
+        },
+        "VerifyFlashRangeC": {
+          "address": "0x24000014",
+          "size": 84,
+          "sha256": "6da40dc96638c5be2eb8f44cb1a16a4d405fbc8c8210435905f8e5854e36b204"
+        },
+        "inputs": {
+          "tests/fixtures/mini_h743_pascal/flash_verify.pas": "4f649853aa2d154318b543cae1fb26a41d81d2f024808913fe8ed208c9e68f10",
+          "examples/MiniSTM32H743/cycle_benchmark/bench.c": "3b2a9adf935a155bf112134debc7a376e70bee3a8912a9c7ed1b136764d11ef6",
+          "examples/MiniSTM32H743/cycle_benchmark/entry.s": "5e1ee16fc73adcbbe711db3975bc4abb356290c1c628f1151098035a1b3ad3b6",
+          "examples/MiniSTM32H743/cycle_benchmark/ram.ld": "2b77c6cd718284c555ff98504e79b8a6747cdeaf77b1259b3437ae5e5fe06921",
+          "examples/MiniSTM32H743/cycle_benchmark/run.py": "8d32c72a8502a7d89f8a9bc1e51f97c82a569ead5e6cd91c0b63c887f091c5b7"
+        }
+      }
+    },
+    "external": {
+      "status": 0,
+      "cpuId": "0x411fc271",
+      "deviceId": "0x20036450",
+      "scbCcr": "0x40200",
+      "groups": 128,
+      "clean": {
+        "cSamples": [
+          24643,
+          24643,
+          24630,
+          24643,
+          24630,
+          24643,
+          24630
+        ],
+        "pascalSamples": [
+          29393,
+          29374,
+          29393,
+          29374,
+          29393,
+          29374,
+          29393
+        ],
+        "cMedian": 24643,
+        "pascalMedian": 29393
+      },
+      "twoMismatches": {
+        "cSamples": [
+          24703,
+          24703,
+          24690,
+          24703,
+          24690,
+          24703,
+          24690
+        ],
+        "pascalSamples": [
+          29446,
+          29427,
+          29446,
+          29427,
+          29446,
+          29427,
+          29446
+        ],
+        "cMedian": 24703,
+        "pascalMedian": 29446
+      },
+      "binSha256": "c3c3d07a9581daa3abe547312be551b7facdcdb5c2c9d0b04fcf59c7f2f15717",
+      "resultSha256": "7212443fcc5939af8cc2b0437ea272957eb068f987792610b7a72f4440c54d5c",
+      "probe": "37FF71064E573436A69C1B43",
+      "readbackWords": 188,
+      "logSha256": "4ca31c84523be75e4726f40eaa582d291a44ef3cd4e8d34c2b062909a3ae0690",
+      "firmwareRestarted": true,
+      "build": {
+        "elfSha256": "5697ab65716754d527f993e39ed831c056a6e9430de4f5bc457f5e8e2b24f816",
+        "binSha256": "c3c3d07a9581daa3abe547312be551b7facdcdb5c2c9d0b04fcf59c7f2f15717",
+        "codeBytes": 752,
+        "resultAddress": "0x24001310",
+        "resultBytes": 136,
+        "simulated": true,
+        "VerifyFlashRange": {
+          "address": "0x24000290",
+          "size": 96,
+          "sha256": "6ea5e29c24d2dfd7be6d98cb05ad0dc67cce2bbe2f1af87b97afb7385fe21808"
+        },
+        "VerifyFlashRangeC": {
+          "address": "0x24000014",
+          "size": 84,
+          "sha256": "6da40dc96638c5be2eb8f44cb1a16a4d405fbc8c8210435905f8e5854e36b204"
+        },
+        "DataBarrier": {
+          "address": "0x24000288",
+          "size": 6,
+          "sha256": "5527f63981c4771dc4413a1111bd5c6a417b80fe4949d414f0df6560b757a397"
+        }
+      }
+    }
+  },
+  "cKernelSha256": "6da40dc96638c5be2eb8f44cb1a16a4d405fbc8c8210435905f8e5854e36b204",
+  "compilerSha256": "566f4a1abea0e42ef86a56e314e5b025eee627e8fb80573948a9da264deb559d"
+}
