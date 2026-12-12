@@ -1,0 +1,50 @@
+{
+  "inputs": {
+    "libraries/stm32cube/h7/weact_msc_scsi.pas": "339010c19eb86547d269a9ccff4842f938f76093d6542325e7f4da5d1091661e",
+    "tests/fixtures/mini_h743_pascal/scsi_probe.pas": "c25bc2b6c979fffddf1570c12f41c36d28123ead909973d2f11d576ccb54b0ee",
+    "tests/check_weact_msc_scsi.py": "46a35a51ca40bc62efe987d25a886b322aa8f8f43e92dc429ba29a819ac9629f",
+    "fpc-arm/source/compiler/ppcrossarm.exe": "566f4a1abea0e42ef86a56e314e5b025eee627e8fb80573948a9da264deb559d"
+  },
+  "emulation": {
+    "debug": {
+      "binSha256": "4e6207ac4979312cf105c8fa7768639c0fcd41d0d8d67d6956a7b1d44a2fbbe6",
+      "bytes": 2440,
+      "fixedCases": 32,
+      "extraCases": 1200,
+      "expectedSha256": "98a6a6226c12decb84d38fd08ec45021af9c704b099acc492d9ea15f5794b629",
+      "output": "0x24010000",
+      "outputBytes": 1024,
+      "stop": "0x24000010"
+    },
+    "release": {
+      "binSha256": "32e264a6f05980113bc7ed42b0419dc41552c8bfc3457d21ea5a008eea839087",
+      "bytes": 1612,
+      "fixedCases": 32,
+      "extraCases": 1200,
+      "expectedSha256": "98a6a6226c12decb84d38fd08ec45021af9c704b099acc492d9ea15f5794b629",
+      "output": "0x24010000",
+      "outputBytes": 1024,
+      "stop": "0x24000010"
+    }
+  },
+  "hardware": {
+    "release": {
+      "probe": "37FF71064E573436A69C1B43",
+      "cases": 32,
+      "binSha256": "32e264a6f05980113bc7ed42b0419dc41552c8bfc3457d21ea5a008eea839087",
+      "outputSha256": "98a6a6226c12decb84d38fd08ec45021af9c704b099acc492d9ea15f5794b629",
+      "logSha256": "0c80af5c5e6cf0e58acbcca977f02c89773cbd773232cf9519268ec9e6b3f720",
+      "firmwareRestarted": true,
+      "capture": "scsi-release-1797098759721719900"
+    },
+    "debug": {
+      "probe": "37FF71064E573436A69C1B43",
+      "cases": 32,
+      "binSha256": "4e6207ac4979312cf105c8fa7768639c0fcd41d0d8d67d6956a7b1d44a2fbbe6",
+      "outputSha256": "98a6a6226c12decb84d38fd08ec45021af9c704b099acc492d9ea15f5794b629",
+      "logSha256": "f57129962c7bc877517da420ebfe2a07972d89d7f5b873dd71dcaecb62b190f7",
+      "firmwareRestarted": true,
+      "capture": "scsi-debug-1797098762156786600"
+    }
+  }
+}
