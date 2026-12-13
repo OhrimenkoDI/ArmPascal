@@ -18,6 +18,8 @@ const RCC = $58024400;
   Samples = 5;
 
 type
+  TBatch = array[0..(BytesPerSample div SizeOf(TSDSector))-1] of TSDSector;
+  PBatch = ^TBatch;
   PSector = ^TSDSector;
   PBlock = ^TNorBlock;
 
@@ -65,12 +67,13 @@ asm
   isb
 end;
 
-function ReadRange(Medium: Byte; Dest: PByte): Boolean;
+function ReadRange(Medium: Byte; Dest: PByte; Batch: Boolean): Boolean;
 var I: LongWord;
 begin
   Result := False;
   if Medium = 0 then
   begin
+    if Batch then Exit(SDReadBlocks(Card,0,PBatch(Dest)^));
     for I := 0 to (BytesPerSample div SizeOf(TSDSector))-1 do
       if not SDRead(Card,I,PSector(@Dest[I*SizeOf(TSDSector)])^) then Exit;
   end
@@ -91,7 +94,7 @@ begin
   for Medium := 0 to 2 do
   begin
     OutWords[1] := 10+10*Medium;
-    if not ReadRange(Medium, Ref) then Exit;
+    if not ReadRange(Medium, Ref, False) then Exit;
     for Pass := 0 to Samples-1 do
     begin
       { An unchanged destination must fail even with erased or blank media. }
@@ -101,7 +104,7 @@ begin
       Ms := HAL_GetTick;
       Sync;
       Start := Rd(Counter);
-      if not ReadRange(Medium, Data) then Exit;
+      if not ReadRange(Medium, Data, True) then Exit;
       Sync;
       Elapsed := Rd(Counter)-Start;
       OutWords[Offset+1] := HAL_GetTick-Ms;
@@ -114,7 +117,7 @@ begin
     end;
   end;
   OutWords[1] := 0;
-  OutWords[0] := $53424431;
+  OutWords[0] := $53424432;
 end;
 
 procedure ProbeSpeed(OutWords: PLongWord); cdecl; public name 'ProbeSpeed';

@@ -1,4 +1,4 @@
-{ WeAct MiniSTM32H743/H750, SDMMC1, 3.3V, synchronous single-sector IDMA.
+{ WeAct MiniSTM32H743/H750, SDMMC1, 3.3V, synchronous IDMA.
   Caller supplies the kernel clock in Hz, a running core and AXI SRAM.
   No cache maintenance: reject cache-enabled access. SD v2 high capacity only. }
 unit weact_sdmmc1;
@@ -15,6 +15,9 @@ type
 
 function SDStart(var Card: TSDCard; KernelHz: LongWord; Wide: Boolean): Boolean;
 function SDRead(var Card: TSDCard; Sector: LongWord; var Data: TSDSector): Boolean;
+{ Read consecutive sectors into a nonempty, 32-byte aligned AXI SRAM array.
+  Discard the whole buffer on failure. Restart the card if Sectors becomes 0. }
+function SDReadBlocks(var Card: TSDCard; Sector: LongWord; var Data: array of TSDSector): Boolean;
 function SDWrite(var Card: TSDCard; Sector: LongWord; constref Data: TSDSector): Boolean;
 
 implementation
@@ -161,21 +164,26 @@ begin
   Result := True;
 end;
 
-function Transfer(var Card: TSDCard; Sector, Address: LongWord; Writing: Boolean): Boolean;
+function Transfer(var Card: TSDCard; Sector, Address: LongWord; Writing: Boolean; Count: LongWord): Boolean;
 var
-  Cmd, Control, Budget: LongWord;
+  Cmd, Control, Budget, DataStatus, DataResponse: LongWord;
 begin
   Result := False;
-  if (Sector >= Card.Sectors) or ((Address and 31) <> 0) or
-     (Address < $24000000) or (Address > $2407FE00) then Exit;
+  if (Count = 0) or (Count > 1024) or (Writing and (Count <> 1)) then Exit;
+  if (Sector >= Card.Sectors) or (Count > Card.Sectors-Sector) then Exit;
+  if ((Address and 31) <> 0) or (Address < $24000000) or
+     (Address > $24080000-Count*SizeOf(TSDSector)) then Exit;
   if (Rd($E000ED14) and $10000) <> 0 then Exit;
   if Writing and ((Card.CSD[3] and $3000) <> 0) then Exit;
   if not Ready(Card) then Exit;
   if Writing then begin Cmd := 24; Control := $90; end
-  else begin Cmd := 17; Control := $92; end;
+  else begin
+    if Count = 1 then Cmd := 17 else Cmd := 18;
+    Control := $92;
+  end;
   Wr(SD+$2C, 0);
   Wr(SD+$24, $00FFFFFF);
-  Wr(SD+$28, 512);
+  Wr(SD+$28, Count*SizeOf(TSDSector));
   Wr(SD+$2C, Control);
   Wr(SD+$58, Address);
   Barrier;
@@ -192,17 +200,52 @@ begin
   Wr(SD+$50, 0);
   Wr(SD+$2C, 0);
   Barrier;
-  if Result then Result := Ready(Card);
+  if Count > 1 then
+  begin
+    { Stop even after a failed response. The card may already be sending. }
+    DataStatus := Card.Status;
+    DataResponse := Card.Response;
+    if Rd(SD+$30) <> 0 then Result := False;
+    Wr(SD+$28, 0);
+    if not Send(Card,12,0,ShortResponse or $80) then
+    begin
+      Card.Sectors := 0;
+      Exit(False);
+    end;
+    Budget := 200000;
+    repeat
+      Card.Status := Rd(SD+$34);
+      Dec(Budget);
+    until ((Card.Status and $100000) = 0) or (Budget = 0);
+    if (Budget = 0) or not Ready(Card) then
+    begin
+      Card.Sectors := 0;
+      Exit(False);
+    end;
+    if not Result then
+    begin
+      Card.LastCommand := 18;
+      Card.Status := DataStatus;
+      Card.Response := DataResponse;
+    end;
+  end
+  else if Result then Result := Ready(Card);
 end;
 
 function SDRead(var Card: TSDCard; Sector: LongWord; var Data: TSDSector): Boolean;
 begin
-  Result := Transfer(Card, Sector, PtrUInt(@Data[0]), False);
+  Result := Transfer(Card, Sector, PtrUInt(@Data[0]), False, 1);
+end;
+
+function SDReadBlocks(var Card: TSDCard; Sector: LongWord; var Data: array of TSDSector): Boolean;
+begin
+  if Length(Data) = 0 then Exit(False);
+  Result := Transfer(Card, Sector, PtrUInt(@Data[0]), False, Length(Data));
 end;
 
 function SDWrite(var Card: TSDCard; Sector: LongWord; constref Data: TSDSector): Boolean;
 begin
-  Result := Transfer(Card, Sector, PtrUInt(@Data[0]), True);
+  Result := Transfer(Card, Sector, PtrUInt(@Data[0]), True, 1);
 end;
 
 end.

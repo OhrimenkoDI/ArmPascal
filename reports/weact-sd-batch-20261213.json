@@ -1,0 +1,875 @@
+{
+  "inputs": {
+    "libraries/stm32cube/h7/weact_sdmmc1.pas": "a1c957134541a781d967fcb1482f58b5a459be3fa8abe8ad5ea66c30e3d8c27e",
+    "tests/check_weact_storage_speed.py": "3368ff1f7dfb13d3806c46e9520e3e5e3035b15a3215a0eeac59bb3e4902d955",
+    "tests/fixtures/mini_h743_pascal/storage_speed_ram.pas": "c17bbfa8b165b7360dd4efd9b0e3a4c065d3c85a543dd7b4aeac113d14e8c0e4",
+    "tests/weact_sd_batch_model.py": "956a711c643663508770d716d9c85f5a05a5c62af6d0992110ad7d2bb1c72b18",
+    "libraries/stm32cube/h7/weact_nor_ro.pas": "d3c2bdd9a73633105bcfaa8ff1057ce3b1c67621fbf4989516c4bdfa9854c96a",
+    "libraries/stm32cube/h7/stm32h7xx_hal_qspi.pas": "686d1feaa239ea88ab24218f23242e66161820256c9df49232ffa264cb447272",
+    "libraries/stm32cube/h7/stm32h7xx_hal_spi.pas": "b91f08d251241655561ea915d85047254d3d1dcf1299945140393b32fad9f341"
+  },
+  "samplesBytes": 32768,
+  "clockHz": 64000000,
+  "builds": {
+    "debug": {
+      "interval": {
+        "start": "240109ce",
+        "read": "240109e2",
+        "end": "240109f4"
+      },
+      "emulated": [
+        {
+          "case": "cache",
+          "status": 1,
+          "calls": [
+            0,
+            0,
+            0
+          ],
+          "batches": 0
+        },
+        {
+          "case": "stopped",
+          "status": 6,
+          "calls": [
+            0,
+            0,
+            0
+          ],
+          "batches": 0
+        },
+        {
+          "case": "io",
+          "status": 21,
+          "calls": [
+            64,
+            9,
+            0
+          ],
+          "batches": 5
+        },
+        {
+          "case": "mismatch",
+          "status": 33,
+          "calls": [
+            64,
+            48,
+            16
+          ],
+          "batches": 5
+        },
+        {
+          "case": "sdio",
+          "status": 11,
+          "calls": [
+            64,
+            0,
+            0
+          ],
+          "batches": 1
+        },
+        {
+          "case": "short",
+          "status": 13,
+          "calls": [
+            64,
+            0,
+            0
+          ],
+          "batches": 1
+        },
+        {
+          "case": "ok",
+          "status": 0,
+          "calls": [
+            64,
+            48,
+            48
+          ],
+          "batches": 5
+        }
+      ],
+      "sdBatch": [
+        "single",
+        "pair",
+        "last",
+        "ok",
+        "empty",
+        "oversize",
+        "past_end",
+        "overrun",
+        "wrap",
+        "misaligned",
+        "outside",
+        "cache",
+        "stop",
+        "busy",
+        "ready",
+        "cmd_timeout",
+        "crc",
+        "data_timeout",
+        "idma",
+        "short",
+        "unready"
+      ],
+      "binSha256": "20632a04720f12a47fd56ec00240bfa3397bc2030a408e3623db39ce0770373e",
+      "bytes": 14020,
+      "bssEnd": "0x2402376c",
+      "entry": "0x24010000",
+      "stop": "0x24010034",
+      "output": "0x24060000",
+      "outputBytes": 192
+    },
+    "release": {
+      "interval": {
+        "start": "24010888",
+        "read": "24010896",
+        "end": "240108a4"
+      },
+      "emulated": [
+        {
+          "case": "cache",
+          "status": 1,
+          "calls": [
+            0,
+            0,
+            0
+          ],
+          "batches": 0
+        },
+        {
+          "case": "stopped",
+          "status": 6,
+          "calls": [
+            0,
+            0,
+            0
+          ],
+          "batches": 0
+        },
+        {
+          "case": "io",
+          "status": 21,
+          "calls": [
+            64,
+            9,
+            0
+          ],
+          "batches": 5
+        },
+        {
+          "case": "mismatch",
+          "status": 33,
+          "calls": [
+            64,
+            48,
+            16
+          ],
+          "batches": 5
+        },
+        {
+          "case": "sdio",
+          "status": 11,
+          "calls": [
+            64,
+            0,
+            0
+          ],
+          "batches": 1
+        },
+        {
+          "case": "short",
+          "status": 13,
+          "calls": [
+            64,
+            0,
+            0
+          ],
+          "batches": 1
+        },
+        {
+          "case": "ok",
+          "status": 0,
+          "calls": [
+            64,
+            48,
+            48
+          ],
+          "batches": 5
+        }
+      ],
+      "sdBatch": [
+        "single",
+        "pair",
+        "last",
+        "ok",
+        "empty",
+        "oversize",
+        "past_end",
+        "overrun",
+        "wrap",
+        "misaligned",
+        "outside",
+        "cache",
+        "stop",
+        "busy",
+        "ready",
+        "cmd_timeout",
+        "crc",
+        "data_timeout",
+        "idma",
+        "short",
+        "unready"
+      ],
+      "binSha256": "c20910091d7d254499b574cda61855317b9755262aa7f3c4285950450d8fa003",
+      "bytes": 9184,
+      "bssEnd": "0x24022488",
+      "entry": "0x24010000",
+      "stop": "0x24010034",
+      "output": "0x24060000",
+      "outputBytes": 192
+    }
+  },
+  "hardware": [
+    {
+      "capture": "sd-batch-release-1797145308159559700",
+      "profile": "release",
+      "binSha256": "c20910091d7d254499b574cda61855317b9755262aa7f3c4285950450d8fa003",
+      "logSha256": "57e22c70e7eb603bfd94629d9d88e4351ce01ed6c2812243831fd183575f63c0",
+      "registers": [
+        "0x40200",
+        "0xf9ff",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x4002",
+        "0x10000007",
+        "0x1000f11"
+      ],
+      "results": {
+        "SDMMC1": {
+          "cycles": [
+            384682,
+            384732,
+            384790,
+            384868,
+            384750
+          ],
+          "ticksMs": [
+            6,
+            6,
+            6,
+            6,
+            6
+          ],
+          "medianCycles": 384750,
+          "cyclesPerByte": 11.742,
+          "KiBps": 5322.94
+        },
+        "SPI1": {
+          "cycles": [
+            2237861,
+            2237888,
+            2237974,
+            2237979,
+            2237970
+          ],
+          "ticksMs": [
+            35,
+            35,
+            35,
+            35,
+            35
+          ],
+          "medianCycles": 2237970,
+          "cyclesPerByte": 68.297,
+          "KiBps": 915.12
+        },
+        "QUADSPI": {
+          "cycles": [
+            556561,
+            556410,
+            556466,
+            556534,
+            556390
+          ],
+          "ticksMs": [
+            9,
+            8,
+            9,
+            9,
+            8
+          ],
+          "medianCycles": 556466,
+          "cyclesPerByte": 16.982,
+          "KiBps": 3680.37
+        }
+      },
+      "resultSha256": "a76d9c500ebdbd87c4128c6786faf8c41c98bd3e9120aaf7d0a4a1e40401d79f"
+    },
+    {
+      "capture": "sd-batch-debug-1797145359505612900",
+      "profile": "debug",
+      "binSha256": "20632a04720f12a47fd56ec00240bfa3397bc2030a408e3623db39ce0770373e",
+      "logSha256": "dd201d460b979f490e4a82a8e1a8d5f25e85409c28274717f250cceddf035643",
+      "registers": [
+        "0x40200",
+        "0xf9ff",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x4002",
+        "0x10000007",
+        "0x1000f11"
+      ],
+      "results": {
+        "SDMMC1": {
+          "cycles": [
+            386099,
+            386049,
+            386156,
+            386063,
+            386254
+          ],
+          "ticksMs": [
+            6,
+            6,
+            6,
+            6,
+            6
+          ],
+          "medianCycles": 386099,
+          "cyclesPerByte": 11.783,
+          "KiBps": 5304.34
+        },
+        "SPI1": {
+          "cycles": [
+            5212128,
+            5228082,
+            5213297,
+            5218613,
+            5206020
+          ],
+          "ticksMs": [
+            81,
+            82,
+            81,
+            82,
+            81
+          ],
+          "medianCycles": 5213297,
+          "cyclesPerByte": 159.097,
+          "KiBps": 392.84
+        },
+        "QUADSPI": {
+          "cycles": [
+            575794,
+            576023,
+            575604,
+            575662,
+            575773
+          ],
+          "ticksMs": [
+            9,
+            9,
+            9,
+            9,
+            9
+          ],
+          "medianCycles": 575773,
+          "cyclesPerByte": 17.571,
+          "KiBps": 3556.96
+        }
+      },
+      "resultSha256": "bf5d2cfdfa746a22849975b286765232378e51e7eb23ab98120fc62eccf9a310"
+    },
+    {
+      "capture": "sd-batch-debug-1797145365369810000",
+      "profile": "debug",
+      "binSha256": "20632a04720f12a47fd56ec00240bfa3397bc2030a408e3623db39ce0770373e",
+      "logSha256": "dd201d460b979f490e4a82a8e1a8d5f25e85409c28274717f250cceddf035643",
+      "registers": [
+        "0x40200",
+        "0xf9ff",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x4002",
+        "0x10000007",
+        "0x1000f11"
+      ],
+      "results": {
+        "SDMMC1": {
+          "cycles": [
+            386124,
+            386165,
+            386175,
+            386173,
+            386368
+          ],
+          "ticksMs": [
+            6,
+            6,
+            6,
+            6,
+            7
+          ],
+          "medianCycles": 386173,
+          "cyclesPerByte": 11.785,
+          "KiBps": 5303.32
+        },
+        "SPI1": {
+          "cycles": [
+            5223271,
+            5227443,
+            5219539,
+            5217350,
+            5213661
+          ],
+          "ticksMs": [
+            82,
+            82,
+            82,
+            81,
+            82
+          ],
+          "medianCycles": 5219539,
+          "cyclesPerByte": 159.288,
+          "KiBps": 392.37
+        },
+        "QUADSPI": {
+          "cycles": [
+            575636,
+            575639,
+            575961,
+            575938,
+            575946
+          ],
+          "ticksMs": [
+            9,
+            9,
+            9,
+            9,
+            9
+          ],
+          "medianCycles": 575938,
+          "cyclesPerByte": 17.576,
+          "KiBps": 3555.94
+        }
+      },
+      "resultSha256": "386f811b34b5dd2d4573ab028eccb441c99d303a4e1346bf56902127e02c6311"
+    },
+    {
+      "capture": "sd-batch-release-1797145371243823000",
+      "profile": "release",
+      "binSha256": "c20910091d7d254499b574cda61855317b9755262aa7f3c4285950450d8fa003",
+      "logSha256": "57e22c70e7eb603bfd94629d9d88e4351ce01ed6c2812243831fd183575f63c0",
+      "registers": [
+        "0x40200",
+        "0xf9ff",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x4002",
+        "0x10000007",
+        "0x1000f11"
+      ],
+      "results": {
+        "SDMMC1": {
+          "cycles": [
+            384855,
+            384736,
+            384927,
+            384710,
+            384662
+          ],
+          "ticksMs": [
+            6,
+            6,
+            6,
+            6,
+            6
+          ],
+          "medianCycles": 384736,
+          "cyclesPerByte": 11.741,
+          "KiBps": 5323.13
+        },
+        "SPI1": {
+          "cycles": [
+            2237969,
+            2237961,
+            2237971,
+            2237897,
+            2237998
+          ],
+          "ticksMs": [
+            35,
+            35,
+            35,
+            35,
+            35
+          ],
+          "medianCycles": 2237969,
+          "cyclesPerByte": 68.297,
+          "KiBps": 915.12
+        },
+        "QUADSPI": {
+          "cycles": [
+            556439,
+            556398,
+            556496,
+            556525,
+            556424
+          ],
+          "ticksMs": [
+            9,
+            8,
+            9,
+            9,
+            9
+          ],
+          "medianCycles": 556439,
+          "cyclesPerByte": 16.981,
+          "KiBps": 3680.55
+        }
+      },
+      "resultSha256": "cbe8ed4a67ea1249b734067f3afcc5ae707cd87b21ab2227dc67b39344b8f2ff"
+    }
+  ],
+  "summary": {
+    "SDMMC1": {
+      "debug": {
+        "n": 10,
+        "medianCycles": 386160.5,
+        "minCycles": 386049,
+        "maxCycles": 386368,
+        "cyclesPerByte": 11.785,
+        "KiBps": 5303.49
+      },
+      "release": {
+        "n": 10,
+        "medianCycles": 384743.0,
+        "minCycles": 384662,
+        "maxCycles": 384927,
+        "cyclesPerByte": 11.741,
+        "KiBps": 5323.03
+      },
+      "gainPercent": 0.37
+    },
+    "SPI1": {
+      "debug": {
+        "n": 10,
+        "medianCycles": 5217981.5,
+        "minCycles": 5206020,
+        "maxCycles": 5228082,
+        "cyclesPerByte": 159.24,
+        "KiBps": 392.49
+      },
+      "release": {
+        "n": 10,
+        "medianCycles": 2237969.5,
+        "minCycles": 2237861,
+        "maxCycles": 2237998,
+        "cyclesPerByte": 68.297,
+        "KiBps": 915.12
+      },
+      "gainPercent": 133.16
+    },
+    "QUADSPI": {
+      "debug": {
+        "n": 10,
+        "medianCycles": 575783.5,
+        "minCycles": 575604,
+        "maxCycles": 576023,
+        "cyclesPerByte": 17.572,
+        "KiBps": 3556.89
+      },
+      "release": {
+        "n": 10,
+        "medianCycles": 556452.5,
+        "minCycles": 556390,
+        "maxCycles": 556561,
+        "cyclesPerByte": 16.982,
+        "KiBps": 3680.46
+      },
+      "gainPercent": 3.47
+    }
+  },
+  "baseline": "a525009",
+  "speedup": {
+    "SDMMC1": {
+      "debug": 6.64196,
+      "release": 6.64756
+    },
+    "SPI1": {
+      "debug": 0.97965,
+      "release": 1.0
+    },
+    "QUADSPI": {
+      "debug": 0.99041,
+      "release": 0.99995
+    }
+  },
+  "native": [
+    {
+      "target": "STM32H743VI",
+      "profile": "debug",
+      "flashBytes": 20997,
+      "staticRamBytes": 1584,
+      "tick": "0x80007a9",
+      "binSha256": "60d67e093e93d1ca626467c89f8c5a5c0b99875e10b5975ad3f41f3ecab54bf4"
+    },
+    {
+      "target": "STM32H743VI",
+      "profile": "release",
+      "flashBytes": 13085,
+      "staticRamBytes": 1584,
+      "tick": "0x8000741",
+      "binSha256": "36ccc0f71502ef4f080a94d7eb429e22fb184115eb0f97560a95341424c0164b"
+    },
+    {
+      "target": "STM32H750VB",
+      "profile": "debug",
+      "flashBytes": 20997,
+      "staticRamBytes": 1584,
+      "tick": "0x80007a9",
+      "binSha256": "60d67e093e93d1ca626467c89f8c5a5c0b99875e10b5975ad3f41f3ecab54bf4"
+    },
+    {
+      "target": "STM32H750VB",
+      "profile": "release",
+      "flashBytes": 13085,
+      "staticRamBytes": 1584,
+      "tick": "0x8000741",
+      "binSha256": "36ccc0f71502ef4f080a94d7eb429e22fb184115eb0f97560a95341424c0164b"
+    }
+  ],
+  "workspace": [
+    {
+      "target": "STM32H743VI",
+      "profile": "debug",
+      "clock": "HSI 64 MHz / PLL1Q 48 MHz SDMMC1 / HSI48 + CRS USB FS / SD read-only",
+      "binSha256": "60d67e093e93d1ca626467c89f8c5a5c0b99875e10b5975ad3f41f3ecab54bf4"
+    },
+    {
+      "target": "STM32H743VI",
+      "profile": "release",
+      "clock": "HSI 64 MHz / PLL1Q 48 MHz SDMMC1 / HSI48 + CRS USB FS / SD read-only",
+      "binSha256": "36ccc0f71502ef4f080a94d7eb429e22fb184115eb0f97560a95341424c0164b"
+    },
+    {
+      "target": "STM32H750VB",
+      "profile": "debug",
+      "clock": "HSI 64 MHz / PLL1Q 48 MHz SDMMC1 / HSI48 + CRS USB FS / SD read-only",
+      "binSha256": "60d67e093e93d1ca626467c89f8c5a5c0b99875e10b5975ad3f41f3ecab54bf4"
+    },
+    {
+      "target": "STM32H750VB",
+      "profile": "release",
+      "clock": "HSI 64 MHz / PLL1Q 48 MHz SDMMC1 / HSI48 + CRS USB FS / SD read-only",
+      "binSha256": "36ccc0f71502ef4f080a94d7eb429e22fb184115eb0f97560a95341424c0164b"
+    }
+  ],
+  "models": {
+    "weact-sd-read": {
+      "debug": [
+        "normal",
+        "cache",
+        "crc",
+        "timeout"
+      ],
+      "release": [
+        "normal",
+        "cache",
+        "crc",
+        "timeout"
+      ]
+    },
+    "weact-sd-write": {
+      "debug": [
+        "normal",
+        "cache",
+        "crc",
+        "timeout",
+        "identity",
+        "verify"
+      ],
+      "release": [
+        "normal",
+        "cache",
+        "crc",
+        "timeout",
+        "identity",
+        "verify"
+      ]
+    },
+    "weact-sd-session-read": {
+      "debug": [
+        "normal",
+        "cache",
+        "crc",
+        "timeout"
+      ],
+      "release": [
+        "normal",
+        "cache",
+        "crc",
+        "timeout"
+      ]
+    },
+    "weact-sd-session-write": {
+      "debug": [
+        "normal",
+        "cache",
+        "crc",
+        "timeout",
+        "identity",
+        "verify"
+      ],
+      "release": [
+        "normal",
+        "cache",
+        "crc",
+        "timeout",
+        "identity",
+        "verify"
+      ]
+    }
+  },
+  "usb": [
+    {
+      "blocks": [
+        30535680
+      ],
+      "blockBytes": 512,
+      "sessions": [
+        {
+          "durationMs": 6002,
+          "address": 36,
+          "busResets": 2,
+          "configs": 1,
+          "getMaxLun": 1,
+          "commands": 94,
+          "good": 94,
+          "failed": 0,
+          "phaseErrors": 0,
+          "classResets": 0,
+          "controlStalls": 1,
+          "reads": 52,
+          "readBytes": 2020864,
+          "luns": [
+            {
+              "lun": 0,
+              "commands": 94,
+              "reads": 52,
+              "readBytes": 2020864,
+              "capacities": 24,
+              "writeAttempts": 0
+            }
+          ]
+        },
+        {
+          "durationMs": 6115,
+          "address": 37,
+          "busResets": 2,
+          "configs": 1,
+          "getMaxLun": 1,
+          "commands": 95,
+          "good": 95,
+          "failed": 0,
+          "phaseErrors": 0,
+          "classResets": 0,
+          "controlStalls": 1,
+          "reads": 53,
+          "readBytes": 2089984,
+          "luns": [
+            {
+              "lun": 0,
+              "commands": 95,
+              "reads": 53,
+              "readBytes": 2089984,
+              "capacities": 24,
+              "writeAttempts": 0
+            }
+          ]
+        }
+      ],
+      "capture": "sd-batch-usb-release-1797145464323407200",
+      "profile": "release",
+      "medium": "sd",
+      "usbStor": "----------+++++++++++++++------++++++++++++++++--",
+      "binSha256": "013dd88180fc680c102c94efd494c74d508471e0eb01cb5ac46fd14828a00f21",
+      "logSha256": "9c8899b9a7301d36de4204cac609da39368d110489fab713a3ee74f779668d81",
+      "resultSha256": "ac82e5aa2883784cfdccc43015e85033a87441552a6b2066347e6a21c48d341e"
+    },
+    {
+      "blocks": [
+        30535680
+      ],
+      "blockBytes": 512,
+      "sessions": [
+        {
+          "durationMs": 6019,
+          "address": 38,
+          "busResets": 2,
+          "configs": 1,
+          "getMaxLun": 1,
+          "commands": 65,
+          "good": 65,
+          "failed": 0,
+          "phaseErrors": 0,
+          "classResets": 0,
+          "controlStalls": 1,
+          "reads": 33,
+          "readBytes": 1543680,
+          "luns": [
+            {
+              "lun": 0,
+              "commands": 65,
+              "reads": 33,
+              "readBytes": 1543680,
+              "capacities": 20,
+              "writeAttempts": 0
+            }
+          ]
+        },
+        {
+          "durationMs": 6187,
+          "address": 39,
+          "busResets": 2,
+          "configs": 1,
+          "getMaxLun": 1,
+          "commands": 66,
+          "good": 66,
+          "failed": 0,
+          "phaseErrors": 0,
+          "classResets": 0,
+          "controlStalls": 1,
+          "reads": 34,
+          "readBytes": 1609216,
+          "luns": [
+            {
+              "lun": 0,
+              "commands": 66,
+              "reads": 34,
+              "readBytes": 1609216,
+              "capacities": 20,
+              "writeAttempts": 0
+            }
+          ]
+        }
+      ],
+      "capture": "sd-batch-usb-debug-1797145483128813700",
+      "profile": "debug",
+      "medium": "sd",
+      "usbStor": "--------------+++++++++++++++------++++++++++++++++---",
+      "binSha256": "aeb122a92904ba2ac77e21d249d3ae1d39e8839074da7eb9159ecb3c3665aceb",
+      "logSha256": "ecaed1a300c283f3b1710e1877832756b0ffdc404b4f28534157e00a7a8bd854",
+      "resultSha256": "fe85e4ca082c227f9b58b033012bd1b02f35cfa3947e63bc3204c8ff2327abca"
+    }
+  ]
+}

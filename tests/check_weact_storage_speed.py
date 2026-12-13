@@ -8,6 +8,7 @@ import sys
 import check_weact_nor_ro as build
 from check_weact_nor_ro import arm, BASE, OUTPUT, ROOT, sha
 from unicorn import UC_HOOK_MEM_READ
+from weact_sd_batch_model import check_batch
 
 WORK = ROOT/'build/weact-storage-speed'
 PROBE = ROOT/'tests/fixtures/mini_h743_pascal/storage_speed_ram.pas'
@@ -16,11 +17,11 @@ SIZE = 32768
 MEDIA = ('SDMMC1','SPI1','QUADSPI')
 
 
-def decode(raw):
+def decode(raw, *, legacy=False):
     if not __debug__:
         raise RuntimeError('Assertions required')
     words = struct.unpack('<48I',raw)
-    assert words[:2] == (0x53424431,0) and words[11] == SIZE, words[:12]
+    assert words[:2] == (0x53424431 if legacy else 0x53424432,0) and words[11] == SIZE, words[:12]
     assert not words[2]&0x30000 and words[3] == CLOCK//1000-1
     assert not (words[4]&0xf0f or words[5]&0x38 or words[6]&0x10030 or words[7]&0x7000)
     assert words[8] == 0x4002 and (words[9] >> 28) & 7 == 1 and words[10] >> 24 == 1
@@ -44,7 +45,9 @@ def check_code(path):
     assert [op for _,op in calls] == ['READRANGE','HAL_GETTICK','SYNC','RD',
                                        'READRANGE','SYNC','RD','HAL_GETTICK'],calls
     assert 'e0001004' in part.lower()
-    assert re.search(r'mov(?:s|\.w)\s+r3, #0\n[^\n]*\bbl\s+\w+ <WEACT_SDMMC1_\$\$_TRANSFER\$',code)
+    transfer = r'\bbl\s+\w+ <WEACT_SDMMC1_\$\$_TRANSFER\$'
+    assert len(re.findall(transfer,code))==2
+    assert len(re.findall(r'mov(?:s|\.w)\s+r3, #0\n[^\n]*'+transfer,code))==2
     return dict(start=calls[3][0],read=calls[4][0],end=calls[6][0])
 
 
@@ -88,10 +91,11 @@ def simulate(binary, symbols, fault):
     put(0xe000ed14,0x10000 if fault=='cache' else 0)
     ticks = 0
     calls = [0,0,0]
+    batches = 0
     dests = set()
 
     def stub(machine, pc, width, name):
-        nonlocal ticks
+        nonlocal ticks, batches
         a,b,c = (cpu.reg_read(reg) for reg in arm.REGS[:3])
         result = 0
         if name == 'SDSTART':
@@ -99,6 +103,17 @@ def simulate(binary, symbols, fault):
             result = 1
         elif name == 'HAL_GETTICK':
             result = ticks & 0xffffffff
+        elif name == 'SDREADBLOCKS':
+            assert b==0 and calls[0]==SIZE//512 and cpu.reg_read(arm.REGS[3])==SIZE//512-1
+            assert c%32==0 and BASE+len(binary) <= c <= symbols['__bss_end']-SIZE
+            assert c-min(dests)==SIZE
+            dests.add(c)
+            batches += 1
+            ticks += 10
+            if fault!='sdio':
+                block = b''.join(bytes([n])*512 for n in range(SIZE//512))
+                cpu.mem_write(c,block[:-1] if fault=='short' else block)
+                result = 1
         elif name in ('SDREAD','NORREAD'):
             dev = 0 if name=='SDREAD' else a+1
             length = 512 if dev==0 else 4096
@@ -119,7 +134,7 @@ def simulate(binary, symbols, fault):
         cpu.reg_write(arm.REGS[0],result)
         cpu.reg_write(arm.UC_ARM_REG_PC,cpu.reg_read(arm.UC_ARM_REG_LR))
 
-    for name in ('SDSTART','HAL_INIT','NOROPEN','HAL_GETTICK','SDREAD','NORREAD'):
+    for name in ('SDSTART','HAL_INIT','NOROPEN','HAL_GETTICK','SDREAD','SDREADBLOCKS','NORREAD'):
         addr, = [v for k,v in symbols.items() if k.split('_$$_')[-1].split('$')[0]==name]
         cpu.hook_add(arm.UC_HOOK_CODE,stub,name,begin=addr,end=addr)
 
@@ -144,13 +159,13 @@ def simulate(binary, symbols, fault):
     raw = cpu.mem_read(OUTPUT,192)
     magic,status = struct.unpack_from('<II',raw)
     if fault=='ok':
-        assert calls == [384,48,48] and len(dests)==2
+        assert calls == [64,48,48] and batches==5 and len(dests)==2
         for row in decode(raw)['results'].values():
             assert row['cycles']==(640001,)*5
     else:
-        expected = {'cache':1,'stopped':6,'io':21,'mismatch':33}
+        expected = {'cache':1,'stopped':6,'io':21,'mismatch':33,'sdio':11,'short':13}
         assert magic==0 and status==expected[fault], (fault,status,calls)
-    return dict(case=fault,status=status,calls=calls)
+    return dict(case=fault,status=status,calls=calls,batches=batches)
 
 
 def main():
@@ -158,7 +173,8 @@ def main():
         raise RuntimeError('Assertions required')
     if len(sys.argv)>1:
         for path in sys.argv[1:]:
-            print(path,json.dumps(decode(Path(path).read_bytes())))
+            raw = Path(path).read_bytes()
+            print(path,json.dumps(decode(raw,legacy=raw[:4]==b'1DBS')))
         return
     module = build.backend()
     rtl = build.ensure_compact_rtl(module,'ARMV7EM','VFPV3_D16',eabi=True)
@@ -169,9 +185,9 @@ def main():
         for profile,opt in [('debug','-O-'),('release','-O2')]:
             out,image,symbols = build.compile_probe(gnu,rtl,opt,WORK,PROBE,'ProbeSpeed',['weact_sdmmc1'])
             assert not any('SDWRITE' in k or 'USB_INIT' in k for k in symbols)
-            tests = [simulate(image,symbols,f) for f in ('cache','stopped','io','mismatch','ok')]
+            tests = [simulate(image,symbols,f) for f in ('cache','stopped','io','mismatch','sdio','short','ok')]
             record = dict(interval=check_code(out/'probe.disasm.txt'),
-                          emulated=tests,binSha256=sha(out/'probe.bin'),bytes=len(image),
+                          emulated=tests,sdBatch=check_batch(image,symbols),binSha256=sha(out/'probe.bin'),bytes=len(image),
                           bssEnd=hex(symbols['__bss_end']),entry=hex(BASE),stop=hex(symbols['ProbeDone']),
                           output=hex(OUTPUT),outputBytes=192)
             print(profile,record,flush=True)
