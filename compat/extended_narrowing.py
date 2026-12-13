@@ -208,7 +208,10 @@ def lower_extended_narrowing(tokens, path, target, project, existing_edits):
 
     edits = []
     try:
-        scopes = ScalarScopes(module, {**TYPES, **destinations}, unresolved)
+        operands = {**TYPES, **destinations}
+        if not f401 and not dword_shadowed:
+            operands['dword'] = 'DWord'
+        scopes = ScalarScopes(module, operands, unresolved)
     except ValueError:
         return edits
 
@@ -221,6 +224,7 @@ def lower_extended_narrowing(tokens, path, target, project, existing_edits):
         expect_operand = True
         extended = set()
         has_longint = False
+        unsigned_scale = False
         call = None
         shared_operand = False
         while end < len(keys):
@@ -262,6 +266,12 @@ def lower_extended_narrowing(tokens, path, target, project, existing_edits):
                     extended.add(end)
                 elif kind == 'LongInt' and not longint_shadowed:
                     has_longint = True
+                elif (kind == 'DWord' and not f401 and not dword_shadowed
+                      and destination == 'LongInt' and end >= first+2
+                      and keys[end-1] == '*' and end-2 in extended):
+                    # Only a direct unsigned multiplier of a binary64 scalar.
+                    # Never reinterpret a precomputed integer subexpression.
+                    unsigned_scale = True
                 else:
                     break
             elif tokens[end].kind in ('number', 'real_number'):
@@ -275,7 +285,9 @@ def lower_extended_narrowing(tokens, path, target, project, existing_edits):
         if call and shared_operand:
             # A global, VAR or address-exposed operand may change during the call.
             return None
-        if has_longint or destination == 'Extended' or call:
+        if unsigned_scale and call:
+            return None
+        if has_longint or unsigned_scale or destination == 'Extended' or call:
             if destination not in ('LongInt', 'Extended') or not fully_promoted(keys, first, end, extended, call):
                 return None
         return end
