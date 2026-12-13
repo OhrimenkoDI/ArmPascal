@@ -1,0 +1,325 @@
+{
+  "hardware": [
+    {
+      "profile": "debug",
+      "capture": "nor-ro-debug-1797141176386789100",
+      "elapsedMs": 171,
+      "id": [
+        "852017",
+        "852017"
+      ],
+      "blocks": [
+        2048,
+        2048
+      ],
+      "matchedBlocksPerBus": [
+        0,
+        2047
+      ],
+      "logSha256": "894e5df7febaf4d2e31219fc40fd5ecf8cbb0973fdcb918a1418565d042ec6a8",
+      "binSha256": "7de6fd4dbf08a2dea14c46f659cc0418cd65d02def8a9236424d14a3d61d0905"
+    },
+    {
+      "profile": "release",
+      "capture": "nor-ro-release-1797141173079172800",
+      "elapsedMs": 120,
+      "id": [
+        "852017",
+        "852017"
+      ],
+      "blocks": [
+        2048,
+        2048
+      ],
+      "matchedBlocksPerBus": [
+        0,
+        2047
+      ],
+      "logSha256": "00d6ed3f0ceff5ebfc3a867d4c235bcd5f1e1fa9322072f5ffcbf9136ead56b9",
+      "binSha256": "917b871bc6a62ced29dbaf2941355b7db6b5f078192dde64d94978d46ac07ebb"
+    }
+  ],
+  "models": {
+    "debug": {
+      "cases": [
+        {
+          "case": "normal",
+          "opcodes": [
+            [
+              159,
+              5,
+              5,
+              3,
+              5,
+              3,
+              5,
+              3,
+              5,
+              3
+            ],
+            [
+              159,
+              5,
+              5,
+              3,
+              5,
+              3,
+              5,
+              3,
+              5,
+              3
+            ]
+          ]
+        },
+        {
+          "case": "puya",
+          "opcodes": [
+            [
+              159,
+              5,
+              5,
+              3,
+              5,
+              3,
+              5,
+              3,
+              5,
+              3
+            ],
+            [
+              159,
+              5,
+              5,
+              3,
+              5,
+              3,
+              5,
+              3,
+              5,
+              3
+            ]
+          ]
+        },
+        {
+          "case": "unknown",
+          "opcodes": [
+            [
+              159
+            ],
+            [
+              159
+            ]
+          ]
+        },
+        {
+          "case": "busy",
+          "opcodes": [
+            [
+              159,
+              5
+            ],
+            [
+              159,
+              5
+            ]
+          ]
+        },
+        {
+          "case": "latch",
+          "opcodes": [
+            [
+              159,
+              5
+            ],
+            [
+              159,
+              5
+            ]
+          ]
+        },
+        {
+          "case": "timeout",
+          "opcodes": [
+            [],
+            [
+              159
+            ]
+          ]
+        },
+        {
+          "case": "mismatch",
+          "opcodes": [
+            [
+              159,
+              5,
+              5,
+              3,
+              5,
+              3
+            ],
+            [
+              159,
+              5,
+              5,
+              3,
+              5,
+              3
+            ]
+          ]
+        }
+      ],
+      "binSha256": "7de6fd4dbf08a2dea14c46f659cc0418cd65d02def8a9236424d14a3d61d0905",
+      "bytes": 9272,
+      "bssEnd": "0x24014488",
+      "entry": "0x24010000",
+      "stop": "0x24010034",
+      "output": "0x24060000",
+      "outputBytes": 128
+    },
+    "release": {
+      "cases": [
+        {
+          "case": "normal",
+          "opcodes": [
+            [
+              159,
+              5,
+              5,
+              3,
+              5,
+              3,
+              5,
+              3,
+              5,
+              3
+            ],
+            [
+              159,
+              5,
+              5,
+              3,
+              5,
+              3,
+              5,
+              3,
+              5,
+              3
+            ]
+          ]
+        },
+        {
+          "case": "puya",
+          "opcodes": [
+            [
+              159,
+              5,
+              5,
+              3,
+              5,
+              3,
+              5,
+              3,
+              5,
+              3
+            ],
+            [
+              159,
+              5,
+              5,
+              3,
+              5,
+              3,
+              5,
+              3,
+              5,
+              3
+            ]
+          ]
+        },
+        {
+          "case": "unknown",
+          "opcodes": [
+            [
+              159
+            ],
+            [
+              159
+            ]
+          ]
+        },
+        {
+          "case": "busy",
+          "opcodes": [
+            [
+              159,
+              5
+            ],
+            [
+              159,
+              5
+            ]
+          ]
+        },
+        {
+          "case": "latch",
+          "opcodes": [
+            [
+              159,
+              5
+            ],
+            [
+              159,
+              5
+            ]
+          ]
+        },
+        {
+          "case": "timeout",
+          "opcodes": [
+            [],
+            [
+              159
+            ]
+          ]
+        },
+        {
+          "case": "mismatch",
+          "opcodes": [
+            [
+              159,
+              5,
+              5,
+              3,
+              5,
+              3
+            ],
+            [
+              159,
+              5,
+              5,
+              3,
+              5,
+              3
+            ]
+          ]
+        }
+      ],
+      "binSha256": "917b871bc6a62ced29dbaf2941355b7db6b5f078192dde64d94978d46ac07ebb",
+      "bytes": 6268,
+      "bssEnd": "0x240138cc",
+      "entry": "0x24010000",
+      "stop": "0x24010034",
+      "output": "0x24060000",
+      "outputBytes": 128
+    }
+  },
+  "inputs": {
+    "libraries/stm32cube/h7/weact_nor_ro.pas": "31ef1dc3243eb650974b260fcd57ff5981a65fca61445186e2bea2e3b79acabc",
+    "tests/fixtures/mini_h743_pascal/nor_ro_ram.pas": "f0f3573ad71f27bc1f2e595f9e3a78738358e03dbcd9274ceb645c00d7616378",
+    "tests/check_weact_nor_ro.py": "0aae86d193958edc7790ac443ebb9bd3f93d311642577bd95e7769938f128eb7",
+    "tests/check_weact_sd_usb_ram.py": "1357d39301ba7c1ef4274e5b305e7c97aae26efd06c540a4f93199454a775633",
+    "libraries/stm32cube/h7/stm32h7xx_hal_qspi.pas": "686d1feaa239ea88ab24218f23242e66161820256c9df49232ffa264cb447272",
+    "examples/MiniSTM32H743/02-ExtMem_Boot/arm-pascal/quadspi.pas": "311316fe8fb5b45296111afdb7b6cfd7c3e955613d5bcd7e691c1e38f1b1e4ab"
+  },
+  "checksumsEqualAcrossProfiles": true
+}
