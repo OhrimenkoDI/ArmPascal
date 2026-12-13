@@ -262,7 +262,7 @@ def plain_with_fields(tokens, keys, path, definitions, records, positions, proje
     from .frontend import CompatibilityError
     from .record_constants import RANGES
     from .scoped_aliases import declared_names
-    from .with_scopes import approved_with_at, structured_with_end
+    from .with_scopes import approved_with_at, stable_pointer_with, structured_with_end
 
     module = Module(tokens, path)
     header_end = next((i for i,k in enumerate(keys)
@@ -404,6 +404,8 @@ def plain_with_fields(tokens, keys, path, definitions, records, positions, proje
 
     for i in positions:
         scope = approved_with_at(approved_with,i)
+        if scope is None and keys[i+2:i+3] == ['^']:
+            scope = stable_pointer_with(tokens, keys, i, path)
         if scope is not None:
             field_positions.update(scope.field_positions)
             continue

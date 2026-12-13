@@ -63,6 +63,88 @@ def structured_with_end(tokens, keys, index, approved=None):
     return None
 
 
+def stable_pointer_with(tokens, keys, index, path):
+    """Prove a single private pointer binding in a self-contained program."""
+    from .callback_project import Module
+    from .const_pointers import enum_declarations
+    from .frontend import CompatibilityError
+    from .records import plain_with_fields, record_definitions
+    from .scoped_aliases import declared_names
+
+    i = index
+    if (i < 6 or keys[0] != 'program' or keys[i+2:i+5] != ['^','do','begin']
+            or tokens[i+1].kind != 'id' or tokens[i-2].kind != 'id'):
+        return None
+    ptr, obj = keys[i+1], keys[i-2]
+    # Require an unconditional direct assignment in the same statement list.
+    if (keys[i-6] not in ('begin',';') or keys[i-5:i] != [ptr,':=','@',obj,';']
+            or keys.count(ptr) != 3 or keys.count('with') != 1
+            or keys.count('@') != 1 or keys.count('^') != 2):
+        return None
+    forbidden = {'uses','procedure','function','operator','asm','absolute','external',
+                 'volatile','sfr','sbit','iv','ics','goto','label','interrupt','alias',
+                 'class','object','implementation','initialization','finalization'}
+    if forbidden.intersection(keys) or any(t.kind == 'directive' for t in tokens):
+        return None
+    module = Module(tokens, path)
+    declared = {}
+    for n in declared_names(module) | enum_declarations(module):
+        declared.setdefault(keys[n], []).append(n)
+
+    def unique(name):
+        sites = declared.get(name, ())
+        return sites[0] if len(sites) == 1 and name != module.name else None
+
+    p, v = unique(ptr), unique(obj)
+    start = keys.index('begin')
+    for n in (p, v):
+        if (n is None or n >= start or keys[n-1] not in ('var',';') or keys[n+1] != ':'
+                or next((k for k in reversed(keys[:n]) if k in ('var','type','const')), None) != 'var'):
+            return None
+    base = keys[v+2]
+    if keys[v+3:v+4] != [';']:
+        return None
+    if keys[p+2:p+5] != ['^',base,';']:
+        alias = unique(keys[p+2])
+        if (alias is None or alias >= p or keys[p+3:p+4] != [';']
+                or keys[alias+1:alias+5] != ['=','^',base,';']):
+            return None
+    definitions = record_definitions(tokens, {})
+    records = [r for r in definitions if r['name'] == base]
+    if len(records) != 1:
+        return None
+    record, = records
+    if (record['packed'] or not record['fields'] or 'case' in record['references']
+            or record['end'] >= v or unique(base) != record['start']-2):
+        return None
+    unsigned = {'byte','word','dword'}
+    if (unsigned | {'system'}).intersection(declared):
+        return None
+    for name, field in record['fields'].items():
+        if not name:  # layout metadata
+            continue
+        site = unique(name)
+        if (site is None or not record['start'] < site < record['end']
+                or field[0] != 'named' or field[1] not in unsigned):
+            return None
+
+    # Validate the body as a direct WITH on the proven object. Only this
+    # temporary token view changes. The compiler still receives the original Ptr^.
+    view = [*tokens[:i+1], tokens[i-2], *tokens[i+3:]]
+    names = [*keys[:i+1], obj, *keys[i+3:]]
+    end = structured_with_end(view, names, i)
+    if end is None or end == i+4:
+        return None
+    permitted = record['fields'].keys() | {'if','then','else','begin','end'}
+    if any(t.kind == 'id' and t.text.lower() not in permitted for t in view[i+4:end]):
+        return None
+    try:
+        fields = plain_with_fields(view, names, path, definitions, {}, [i])
+    except CompatibilityError:
+        return None
+    return ApprovedWith(i, end+1, frozenset(fields))
+
+
 def guard_pointer_with(tokens, path):
     from .frontend import CompatibilityError
     keys = [t.text.lower() for t in tokens]
@@ -75,5 +157,7 @@ def guard_pointer_with(tokens, path):
             if keys[j] in ('do', ';', 'begin', 'end'):
                 break
             if keys[j] == '^':
+                if j == i+2 and stable_pointer_with(tokens, keys, i, path) is not None:
+                    break
                 raise CompatibilityError(path, tokens[j], 'MP021',
                     'Pointer WITH evaluation differs: mikroPascal follows pointer rebinding, FPC captures the initial record; use explicit field accesses')
