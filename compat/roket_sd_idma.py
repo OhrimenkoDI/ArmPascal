@@ -7,9 +7,11 @@ FIX = 'roket-sd-idma-buffer'
 EDF_FIX = 'roket-edf-log-buffer'
 TARGET = 'STM32H743VI'
 BUFFERS = {
-    FIX: ('usdcard', '98da367c5742a8c7c598080d752732d34792bb68bbe2df9b108d5df7da59f643',
+    FIX: ('usdcard', ('98da367c5742a8c7c598080d752732d34792bb68bbe2df9b108d5df7da59f643',),
           'sd_idma_buf_addr', 'sdidmabuf', 5, 5),
-    EDF_FIX: ('uedflog', '9ce1674ab9bb9d8dc226afa9253b78b8dffe620e912cb59d5fc93f08c9f606d1',
+    EDF_FIX: ('uedflog', (
+                '9ce1674ab9bb9d8dc226afa9253b78b8dffe620e912cb59d5fc93f08c9f606d1',
+                'cad1e45c62bbbb643cc3979502f41b0ab69c401e6693b34b64a16b89fcb280b4'),
               'edf_record_buffer_addr', 'edfrecordbuffers', 2, 5),
 }
 
@@ -18,14 +20,29 @@ def fail(fix, reason):
     raise ValueError(f'FIX001: {fix} {reason}')
 
 
+def pinned_source(inputs, sources, unit, digests, fix):
+    # Check the bytes and the actual translation text before any edits.
+    if len(inputs) != len(sources):
+        fail(fix, 'requires matching input and source lists')
+    owners = [(path, source) for path, source in zip(inputs, sources) if path.stem.casefold() == unit]
+    if len(owners) != 1:
+        fail(fix, f'requires the pinned {unit} source')
+    path, source = owners[0]
+    data = path.read_bytes()
+    digest = sha256(data).hexdigest()
+    if digest not in digests:
+        fail(fix, f'requires the pinned {unit} source')
+    encoding = 'utf-8-sig' if data.startswith(b'\xef\xbb\xbf') else 'cp1251'
+    if data.decode(encoding) != source:
+        fail(fix, f'translation input differs from the pinned {unit} source')
+    return path, source, digest
+
+
 def plan(inputs, sources, fix=FIX):
     from .frontend import tokenize
 
-    unit, digest, address, _, _, _ = BUFFERS[fix]
-    owners = [path for path in inputs if path.stem.casefold() == unit]
-    if len(owners) != 1 or sha256(owners[0].read_bytes()).hexdigest() != digest:
-        fail(fix, f'requires the pinned {unit} source')
-    owner, = owners
+    unit, digests, address, _, _, _ = BUFFERS[fix]
+    owner, _, digest = pinned_source(inputs, sources, unit, digests, fix)
     for path, source in zip(inputs, sources):
         if path != owner and any(token.kind == 'id' and token.text.casefold() == address
                                  for token in tokenize(source, str(path))):

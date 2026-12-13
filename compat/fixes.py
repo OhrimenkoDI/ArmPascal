@@ -655,12 +655,10 @@ def plan_roket_edf_scale(inputs, sources, edits, applied):
     from .sbit_calls import argument_spans
 
     fix = 'roket-edf-scale-literals'
-    digest = '93bb16a380b097b503042c1fcf154ecc372c2483f9c7bded41406e0d6f23e7c4'
-    matches = [(path,source) for path,source in zip(inputs,sources)
-               if path.stem.casefold()=='uedfchannelsconfig']
-    if len(matches)!=1 or hashlib.sha256(matches[0][0].read_bytes()).hexdigest()!=digest:
-        raise ValueError(f'FIX001: {fix} requires original uEDFChannelsConfig.mpas, SHA-256 {digest}')
-    path, source = matches[0]
+    from .roket_sd_idma import pinned_source
+    digests = ('93bb16a380b097b503042c1fcf154ecc372c2483f9c7bded41406e0d6f23e7c4',
+               'b52ab444389163ab67c638a6ef7546f1a640856a7afe0ca5385a19abd2294cb3')
+    path, source, digest = pinned_source(inputs, sources, 'uedfchannelsconfig', digests, fix)
     tokens = [token for token in tokenize(source,str(path)) if token.kind not in ('space','comment')]
     keys = [token.text.casefold() for token in tokens]
     replacements = []
