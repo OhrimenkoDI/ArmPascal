@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT/'tests'), str(ROOT/'tmp/testdeps')]
 import apc
 from compat.targets import get_target
-from compat.rtl import fpv4_thumb2
+from compat.rtl import fpv4_square, fpv4_thumb2
 from unicorn import Uc, UC_ARCH_ARM, UC_MODE_MCLASS, UC_MODE_THUMB, UC_HOOK_CODE, UC_HOOK_MEM_WRITE
 from unicorn import arm_const as arm
 
@@ -95,7 +95,7 @@ def run(cpu, profile, fpu, case):
     assert 'vmul.f64' not in code and 'vdiv.f64' not in code
     if fpu == 'auto':
         overlay = ROOT/'build/compat-rtl'/built['rtlFingerprint'][:16]/'fpv4/thumb2.inc'
-        assert overlay.read_bytes() == fpv4_thumb2(THUMB.read_bytes())
+        assert overlay.read_bytes() == fpv4_square(fpv4_thumb2(THUMB.read_bytes()))
         startup = code.split('<SYSTEM_$$_SYSINITFPU>:', 1)[1].split('\n\n', 1)[0]
         assert '#50' in startup and '0xf00000' in startup
     measured = observe(out, target)

@@ -29,6 +29,27 @@ def fpv4_thumb2(source):
     return source.replace(anchor, anchor.replace(b'begin'+newline, b'begin'+newline+mask+newline))
 
 
+def fpv4_square(source):
+    """Provide the binary64 helper before genmath.inc selects its fallback."""
+    # FPC 3.2.2 nadd.pas rewrites d*d into Sqr(d) at O2. On FPv4-SP
+    # narminl.pas lowers Sqr(Double) to this same helper, causing a loop.
+    # A distinct local prevents that rewrite without changing other code.
+    anchor = b'procedure fpc_cpuinit;'
+    if source.count(anchor) != 1 or b'FPC_SYSTEM_HAS_SQR' in source:
+        raise ValueError('RTL001: Unexpected FPv4 square helper layout in FPC sources')
+    newline = b'\r\n' if b'\r\n' in source else b'\n'
+    helper = newline.join((b'{$ifndef FPC_SYSTEM_HAS_SQR}',
+                           b'{$define FPC_SYSTEM_HAS_SQR}',
+                           b'function fpc_sqr_real(d: ValReal): ValReal; compilerproc;',
+                           b'var factor: ValReal;',
+                           b'begin',
+                           b'  factor := d;',
+                           b'  result := d*factor;',
+                           b'end;',
+                           b'{$endif}', b'', anchor))
+    return source.replace(anchor, helper)
+
+
 def ensure_compact_rtl(backend, arch='ARMV6M', fpu='SOFT'):
     if arch not in ('ARMV6M','ARMV7M','ARMV7EM'):
         raise ValueError('Unsupported compact RTL architecture')
@@ -63,7 +84,8 @@ def ensure_compact_rtl(backend, arch='ARMV6M', fpu='SOFT'):
             # original include and this patch generator are fingerprinted.
             overlay = out/'fpv4'
             overlay.mkdir(exist_ok=True)
-            (overlay/'thumb2.inc').write_bytes(fpv4_thumb2((rtl/'arm/thumb2.inc').read_bytes()))
+            startup = fpv4_thumb2((rtl/'arm/thumb2.inc').read_bytes())
+            (overlay/'thumb2.inc').write_bytes(fpv4_square(startup))
             common.append('-Fi'+str(overlay))
         common += ['-Fi'+str(rtl/p) for p in ['inc','arm','embedded','objpas']]
         commands = []

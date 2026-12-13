@@ -1,0 +1,21 @@
+program DoubleLive;
+var Results: array[0..4] of DWord;
+    XArg: Extended; Hits: Word;
+function ShiftValue(V: Extended; K: LongInt): Extended;
+begin Inc(Hits); Result := V + K; end;
+procedure CheckValue(X: Extended; Bias: LongInt);
+var Y: Extended;
+begin
+  Y := ShiftValue(X, Bias);
+  Results[0] := System.PLongWord(@Y)^;
+  Results[1] := System.PLongWord(System.PtrUInt(@Y)+4)^;
+  Y := ShiftValue(X, Bias);
+  Results[2] := System.PLongWord(@Y)^;
+  Results[3] := System.PLongWord(System.PtrUInt(@Y)+4)^;
+end;
+begin
+  XArg := 3.25;
+  CheckValue(XArg,17);
+  Results[4] := $600D5132;
+  while true do;
+end.
