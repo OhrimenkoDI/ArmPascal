@@ -83,9 +83,12 @@ def _direct_calls(scopes, shared, bindings, verified=()):
             # A local variable can share a parameter's name even when
             # its own procedure has no arguments. Reject malformed lists.
             after = pos + (3 if keys[pos+1:pos+3] == ['(', ')'] else 1)
-            if after >= len(keys) or keys[after] not in (';', 'end', 'else', 'until'):
+        else:
+            args = argument_spans(keys, pos+1) if keys[pos+1:pos+2] == ['('] else ()
+            if len(args) != counts[routine]:
                 return False
-        elif keys[pos+1:pos+2] != ['('] or len(argument_spans(keys, pos+1)) != counts[routine]:
+            after = args[-1][1] + 1
+        if after >= len(keys) or keys[after] not in (';', 'end', 'else', 'until'):
             return False
     return True
 
@@ -120,9 +123,7 @@ def _routine_bindings(scopes, declared, unsigned):
         for i, name in enumerate(scopes.module.keys):
             if name in reused and scopes.owners[i] not in reused[name]:
                 return None
-    if shared_parameters and not _direct_calls(scopes, shared_parameters, by_position):
-        return None
-    return by_position
+    return by_position, shared_parameters
 
 
 def _scalar_copy_call(scopes, bindings, owner, callee, pos):
@@ -185,9 +186,10 @@ def _local_pointer_scope(module, index, pointer, obj, unsigned, unique, declared
     if not begin < index-5 < index < end:
         return None
 
-    bindings = _routine_bindings(scopes, declared, unsigned)
-    if bindings is None:
+    indexed = _routine_bindings(scopes, declared, unsigned)
+    if indexed is None:
         return None
+    bindings, checked_routines = indexed
 
     # Only the owner may have a private record/pointer pair and call
     # earlier scalar copy procedures. Its WITH body is checked separately.
@@ -215,8 +217,12 @@ def _local_pointer_scope(module, index, pointer, obj, unsigned, unique, declared
                     return None
         except ValueError:
             return None
-        if not _direct_calls(scopes, {owner, *calls.values()}, bindings, calls):
-            return None
+        checked_routines.update({owner, *calls.values()})
+    # Validate main-block arity after proving individual cross-routine
+    # calls. A formal can share a name with an independent binding in the
+    # caller. Exempt only the exact positions verified above.
+    if checked_routines and not _direct_calls(scopes, checked_routines, bindings, calls):
+        return None
     return end
 
 
