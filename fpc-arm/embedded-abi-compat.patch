@@ -1,0 +1,55 @@
+--- a/compiler/options.pas
++++ b/compiler/options.pas
+@@ -4306,4 +4306,13 @@
+ {$if defined(arm)}
++  { Use one doubleword for public stack alignment on explicit bare-metal EABI. }
++  if option.ABISetExplicitly and (target_info.system=system_arm_embedded) and
++     (target_info.abi=abi_eabi) then
++    with target_info do
++      begin
++        stackalign:=sizeof(int64);
++        alignment.localalignmax:=stackalign;
++      end;
++
+   { it is determined during system unit compilation if clz is used for bsf or not,
+     this is not perfect but the current implementation bsf/bsr does not allow another
+     solution }
+--- a/compiler/arm/cpupara.pas
++++ b/compiler/arm/cpupara.pas
+@@ -396,6 +396,15 @@
+               end
+             else
+               begin
++                { Widen the outgoing value type before computing its layout.
++                  Address arguments have already taken the pointer branch. }
++                if (side=callerside) and (p.proccalloption in cdecl_pocalls) and
++                   (target_info.abi=abi_eabi) and (target_info.system=system_arm_embedded) and
++                   is_integer(paradef) and (paradef.size<sizeof(aint)) then
++                  if is_signed(paradef) then
++                    paradef:=sinttype
++                  else
++                    paradef:=uinttype;
+                 if not is_special_array(paradef) then
+                   paralen := paradef.size
+                 else
+--- a/compiler/arm/cgcpu.pas
++++ b/compiler/arm/cgcpu.pas
+@@ -557,6 +557,18 @@
+       begin
+         paraloc.check_simple_location;
+         paramanager.allocparaloc(list,paraloc.location);
++        { The expression may still be a narrow literal after argument promotion. }
++        if (target_info.abi=abi_eabi) and (target_info.system=system_arm_embedded) and
++           (paraloc.size in [OS_S32,OS_32]) and (size in [OS_S8,OS_S16,OS_8,OS_16]) then
++          begin
++            case size of
++              OS_S8:  a:=shortint(a);
++              OS_S16: a:=smallint(a);
++              OS_8:   a:=byte(a);
++              OS_16:  a:=word(a);
++            end;
++            size:=paraloc.size;
++          end;
+         case paraloc.location^.loc of
+           LOC_REGISTER,LOC_CREGISTER:
+             a_load_const_reg(list,size,a,paraloc.location^.register);
