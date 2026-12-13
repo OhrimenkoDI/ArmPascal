@@ -63,7 +63,7 @@ def structured_with_end(tokens, keys, index, approved=None):
     return None
 
 
-def _local_pointer_scope(module, index, pointer, obj, unsigned):
+def _local_pointer_scope(module, index, pointer, obj, unsigned, unique):
     """Both bindings must be private locals of one top-level procedure."""
     from .ram_scopes import ScalarScopes
 
@@ -74,7 +74,7 @@ def _local_pointer_scope(module, index, pointer, obj, unsigned):
     if keys.count('procedure') != 1:
         return None
     try:
-        scopes = ScalarScopes(module, {}, reject)
+        scopes = ScalarScopes(module, {kind:kind for kind in unsigned}, reject)
     except ValueError:
         return None
     routine = scopes.owners[index]
@@ -83,14 +83,8 @@ def _local_pointer_scope(module, index, pointer, obj, unsigned):
     begin, end = scopes.bodies[routine]
     if not begin < index-5 < index < end:
         return None
-    for pos in (pointer, obj):
-        bindings = scopes.names.get(keys[pos], ())
-        if (len(bindings) != 1 or bindings[0].scope != routine
-                or bindings[0].storage != 'local' or bindings[0].declaration != pos):
-            return None
 
-    # Only direct unsigned value parameters, followed by exactly these two
-    # local VAR declarations. No reference parameters or extra alias storage.
+    # Accept only direct unsigned value parameters, never references.
     cursor = routine + 1
     if keys[cursor] == '(':
         cursor += 1
@@ -108,11 +102,28 @@ def _local_pointer_scope(module, index, pointer, obj, unsigned):
     if keys[cursor:cursor+2] != [';', 'var']:
         return None
     cursor += 2
-    for pos in sorted((pointer, obj)):
-        if cursor != pos:
+
+    # Consume the entire VAR section. Besides the proven pair, accept only
+    # unshadowed direct unsigned locals (including groups like A,B:Word).
+    required = {pointer, obj}
+    while cursor < begin:
+        name = keys[cursor]
+        bindings = scopes.names.get(name, ())
+        if (unique(name) != cursor or len(bindings) != 1 or bindings[0].scope != routine
+                or bindings[0].storage != 'local' or bindings[0].declaration != cursor):
             return None
-        cursor += 5 if keys[pos+2] == '^' else 4
-    return end if cursor == begin else None
+        if cursor in required:
+            required.remove(cursor)
+            cursor += 5 if keys[cursor+2] == '^' else 4
+        elif bindings[0].kind not in unsigned:
+            return None
+        elif keys[cursor+1] == ',':
+            cursor += 2
+        elif keys[cursor+1:cursor+4] == [':', bindings[0].kind, ';']:
+            cursor += 4
+        else:
+            return None
+    return end if cursor == begin and not required else None
 
 
 def stable_pointer_with(tokens, keys, index, path):
@@ -174,7 +185,7 @@ def stable_pointer_with(tokens, keys, index, path):
         return None
     local_owner = routine_end = None
     if 'procedure' in keys:
-        routine_end = _local_pointer_scope(module, i, p, v, unsigned)
+        routine_end = _local_pointer_scope(module, i, p, v, unsigned, unique)
         if routine_end is None:
             return None
         local_owner = (i, v)
