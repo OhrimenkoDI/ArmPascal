@@ -33,7 +33,7 @@ end.
 """
 
 
-def call(out, target, name, args, expected, *, broken=False):
+def call(out, target, name, args, expected, *, broken=False, check_nested=False):
     a = bench.arm
     image = (out/'image.bin').read_bytes()
     syms = {fields[2]:int(fields[0],16) for line in (out/'symbols.txt').read_text().splitlines()
@@ -63,9 +63,9 @@ def call(out, target, name, args, expected, *, broken=False):
         minimum = min(minimum,curr)
         if uc.mem_read(pc,2)[1]==0xbd:
             popped.append([pc,curr])
-        if name in ('PAIR','BIG') and pc==tiny:
+        if (check_nested or name in ('PAIR','BIG')) and pc==tiny:
             nested.append(curr)
-    if name in ('PAIR','BIG'):
+    if (check_nested or name in ('PAIR','BIG')):
         tiny, = [v for k,v in syms.items() if '_$$_TINY$' in k]
     machine.hook_add(bench.UC_HOOK_CODE,hook)
     error = None
@@ -84,7 +84,7 @@ def call(out, target, name, args, expected, *, broken=False):
         assert all(machine.reg_read(a.UC_ARM_REG_R0+i)==0x71000000+i for i in range(4,8))
         if expected is not None:
             assert machine.reg_read(a.UC_ARM_REG_R0)==expected, name
-        if name in ('PAIR','BIG'):
+        if (check_nested or name in ('PAIR','BIG')):
             assert len(nested)==1 and nested[0]%8==0, nested
     return dict(name=name,entry=syms[symbol],sp=sp,returnPc=stop,exitPc=pc,exitSp=final,stack=sp-minimum,
                 popSites=popped,nestedSp=nested,error=error,sha256=bench.sha(out/'image.bin'))
