@@ -20,10 +20,12 @@ FILES = (*RTL['ARTIFACTS'], CONFIG, MANIFEST)
 OBJCOPY = 'd2e446513bbce401d18e5c6186c2d5cc3125f3570c0e883ce79db62861bd0f1a'
 BARE = 'ee826f3dbb1a6b34f17bface9ded5d2b93a30cbe1f7fca92231682c1d75d9084'
 BOTH = '0d36ba9f8f87b5e5ca168168b01933cbb96ad998beca717a9aac79517dc69c82'
+D195_CURRENT = 'eab1b7e00202e34594d7589a5660cb49561e52803e8681cb805c6fdfe0980da4'
+OBJCOPY_CURRENT = 'd64ccb4acf1dd647dbe1f48cc3387da0b1ffb4f5c17de9c951275f56e15564cb'
 VERIFIED = {
     'fd17f020168afef9bf7eab291fa1a86e462127a0bee130a6af98c9a175b00e56',  # archived D195
     '914dade746f1e49d41fb08bab88df31beb6cdbd4922a861410b59c7928f24d38',  # rebuilt D195
-    OBJCOPY, BARE, BOTH,
+    OBJCOPY, BARE, BOTH, D195_CURRENT, OBJCOPY_CURRENT,
 }
 
 
@@ -70,7 +72,7 @@ def copy_units(source, output, compiler, gnu_bin):
         inputs, fingerprint, gnu = identity
         RTL['verify'](source, *identity)
         require(fingerprint in VERIFIED, 'Unverified G030 toolchain fingerprint')
-        require(tool.get('objcopyPaths', False) == (fingerprint in (OBJCOPY, BOTH)),
+        require(tool.get('objcopyPaths', False) == (fingerprint in (OBJCOPY, OBJCOPY_CURRENT, BOTH)),
                 'Compiler linker patch selection mismatch')
         require(tool.get('thumbBareArgs', False) == (fingerprint in (BARE, BOTH)),
                 'Compiler patch selection mismatch')
