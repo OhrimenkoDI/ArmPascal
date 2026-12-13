@@ -310,8 +310,10 @@ def resolve_libraries(ids=(),target=None):
             continue
         if name=='i2c1-f401':
             from .f401_i2c_bits import ALIASES as I2C1_BITS
+            from .dma1_config import I2C1_PAR, PERIPHERAL
+            address_names = (I2C1_PAR.keys() - PERIPHERAL.keys()) | {'i2c1_dr'} if 'dma1-config-f401' in ids else set()
             result.append(RuntimeLibrary(name,'MikroI2C1F401',ROOT/'libraries/stm32/MikroI2C1F401.pas',
-                frozenset(I2C1_BITS) | frozenset({'i2c1_init_advanced', '_gpio_module_i2c1_pb89', 'apci2c1write', 'tf401i2cwriteresult',
+                frozenset(I2C1_BITS) | address_names | frozenset({'i2c1_init_advanced', '_gpio_module_i2c1_pb89', 'apci2c1write', 'tf401i2cwriteresult',
                            'i2c1ok', 'i2c1invalid', 'i2c1busy', 'i2c1nack', 'i2c1arbitrationlost', 'i2c1busfault', 'i2c1timeout'}),
                 'I2C1 on PB8/PB9 at 100 kHz from APB1 with a bounded polling write'))
             continue

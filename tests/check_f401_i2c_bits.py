@@ -154,8 +154,8 @@ def project():
             try:
                 apc.build(BASE/'F401.mppar',[],out,profile,libraries=libs,fixes=['goz-systick-reload'])
             except (ValueError,RuntimeError) as err:
-                expected='(201,3) Error: Identifier not found "DMA1_S7PAR"' if enabled else (
-                    '(45,7) Error: Identifier not found "PE_I2C1_CR1_bit"')
+                expected='(202,3) Error: Identifier not found "DMA1_S7M0AR"' if enabled else (
+                    '(201,3) Error: MP036: I2C1 DR address requires i2c1-f401 and DMA1 stream 0, 5, 6 or 7')
                 assert str(err).splitlines()[0].endswith('uADXL345401.mpas'+expected), err
                 if enabled:
                     assert 'PE_I2C1_CR1_bit' not in str(err)

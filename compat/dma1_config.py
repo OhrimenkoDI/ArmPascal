@@ -44,6 +44,41 @@ def config_run(keys, start):
     return (position, steps) if position-start >= 12 else None
 
 
+# RM0368 table 28: I2C1 RX streams 0/5 and TX streams 6/7 on channel 1.
+# An address binding neither configures the channel nor enables a transfer.
+I2C1_PAR = {f'dma1_s{stream}par': stream for stream in (0, 5, 6, 7)}
+I2C1_DR = 0x40005410
+
+
+def lower_i2c1_par(tokens, keys, path):
+    from .frontend import CompatibilityError
+
+    edits, covered = [], set()
+    for i, name in enumerate(keys):
+        if name == 'i2c1_dr' and i not in covered:
+            raise CompatibilityError(path, tokens[i], 'MP036',
+                                     'I2C1_DR is address-only in a direct DMA1 PAR assignment')
+        if name not in I2C1_PAR:
+            continue
+        direct = keys[i+1:i+4] == [':=', '@', 'i2c1_dr']
+        if not direct and name in PERIPHERAL:
+            continue  # Keep the existing TIM3 checks.
+        if (not direct or not i or keys[i-1] not in {';', 'begin', 'then', 'else', 'do', 'repeat', ':'}
+                or not END.intersection(keys[i+4:i+5])):
+            raise CompatibilityError(path, tokens[i], 'MP036',
+                                     'Expected a direct DMA1 PAR assignment of @I2C1_DR')
+        # Mirror DisabledStream in MikroDMA1ConfigF401 without claiming a transfer.
+        # A compound statement also preserves a surrounding IF ... THEN ... ELSE.
+        stream = I2C1_PAR[name]
+        base = f'MikroDMA1ConfigF401.APCDMA1Streams[{stream}]'
+        code = (f'begin if (MikroCompat.__APCVolatileLoad32(@{base}.CR) and 1) <> 0 then System.Halt(215); '
+                f'MikroCompat.__APCVolatileStore32(@{base}.PAR, ${I2C1_DR:08X}) end')
+        edits.append((tokens[i].start, tokens[i].end, code))
+        edits.extend((t.start, t.end, '') for t in tokens[i+1:i+4])
+        covered.update((i, i+3))
+    return edits, covered
+
+
 def lower_dma1_config(tokens, path, libraries):
     if LIBRARY not in libraries:
         return []
@@ -52,10 +87,10 @@ def lower_dma1_config(tokens, path, libraries):
 
     keys = [token.text.lower() for token in tokens]
     registers = {par: compare for compare, par in PAR.items()}
-    edits = []
+    edits, covered = lower_i2c1_par(tokens, keys, path) if 'i2c1-f401' in libraries else ([], set())
     batch_end = 0
     for i, name in enumerate(keys):
-        if i < batch_end or name not in OWNED:
+        if i < batch_end or i in covered or name not in OWNED:
             continue
 
         def fail(reason):
@@ -77,9 +112,8 @@ def lower_dma1_config(tokens, path, libraries):
         if keys[operator:operator+1] != [':=']:
             fail('Expected a direct DMA1 configuration assignment')
         if name in PERIPHERAL:
-            if name == 'dma1_s7par' and keys[i+2:i+5] == ['@', 'i2c1_dr', ';']:
-                # The separate I2C1 client still needs its own transfer policy.
-                continue
+            if keys[i+2:i+4] == ['@', 'i2c1_dr']:
+                fail('I2C1 DR address requires i2c1-f401 and DMA1 stream 0, 5, 6 or 7')
             if (TIMER_LIBRARY not in libraries or keys[i+2:i+4] != ['@', registers[name]]
                     or not END.intersection(keys[i+4:i+5])):
                 fail('DMA1 PAR requires the matching TIM3 CCR address and the TIM3 register library')

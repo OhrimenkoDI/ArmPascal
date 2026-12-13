@@ -1,0 +1,398 @@
+{
+  "hardwareTested": false,
+  "source": "766f13b068a6ef60511134bb46d266a81001d4314042ef87fe07b63e4f8b58b2",
+  "targets": {
+    "STM32F401CC": {
+      "native": {
+        "bin": "e7e9076df72390260101e52da4e0bb126ed0fee37b267ee434fb2a9bfc306f0b",
+        "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+        "observed": [
+          [
+            "write",
+            1073897664,
+            4,
+            1073763344
+          ],
+          [
+            "write",
+            1073897496,
+            4,
+            1073763344
+          ],
+          [
+            "write",
+            1073897616,
+            4,
+            1073763344
+          ],
+          [
+            "write",
+            1073897640,
+            4,
+            1073763344
+          ]
+        ]
+      },
+      "debug": {
+        "bin": "639b6f805f2e67f6e8b1aefd503b08a6a7c704d364a7eb34800f2bd93b8b624e",
+        "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+        "disassembly": "6f2f6b0263840f650cc34c44a00511d6d8186007c0099da397563f417161c72c",
+        "flash": 1217,
+        "ram": 156,
+        "haltedWhenBusy": [
+          7,
+          0,
+          5,
+          6
+        ]
+      },
+      "release": {
+        "bin": "d5e3db8af5be2810c99da4ad3faf921455bae18febb91698a74f164fc2ff6d98",
+        "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+        "disassembly": "61a8959ef595eaf642a6115850441eee06ae8fce0672977251829f99b9cd87f8",
+        "flash": 1173,
+        "ram": 156,
+        "haltedWhenBusy": [
+          7,
+          0,
+          5,
+          6
+        ]
+      }
+    },
+    "STM32F401RC": {
+      "native": {
+        "bin": "e7e9076df72390260101e52da4e0bb126ed0fee37b267ee434fb2a9bfc306f0b",
+        "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+        "observed": [
+          [
+            "write",
+            1073897664,
+            4,
+            1073763344
+          ],
+          [
+            "write",
+            1073897496,
+            4,
+            1073763344
+          ],
+          [
+            "write",
+            1073897616,
+            4,
+            1073763344
+          ],
+          [
+            "write",
+            1073897640,
+            4,
+            1073763344
+          ]
+        ]
+      },
+      "debug": {
+        "bin": "639b6f805f2e67f6e8b1aefd503b08a6a7c704d364a7eb34800f2bd93b8b624e",
+        "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+        "disassembly": "6f2f6b0263840f650cc34c44a00511d6d8186007c0099da397563f417161c72c",
+        "flash": 1217,
+        "ram": 156,
+        "haltedWhenBusy": [
+          7,
+          0,
+          5,
+          6
+        ]
+      },
+      "release": {
+        "bin": "d5e3db8af5be2810c99da4ad3faf921455bae18febb91698a74f164fc2ff6d98",
+        "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+        "disassembly": "61a8959ef595eaf642a6115850441eee06ae8fce0672977251829f99b9cd87f8",
+        "flash": 1173,
+        "ram": 156,
+        "haltedWhenBusy": [
+          7,
+          0,
+          5,
+          6
+        ]
+      }
+    },
+    "STM32F401RE": {
+      "native": {
+        "bin": "87ac23445a452f038d3604edba33a0f50e716cbc380b22b09036948de36bc5d2",
+        "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+        "observed": [
+          [
+            "write",
+            1073897664,
+            4,
+            1073763344
+          ],
+          [
+            "write",
+            1073897496,
+            4,
+            1073763344
+          ],
+          [
+            "write",
+            1073897616,
+            4,
+            1073763344
+          ],
+          [
+            "write",
+            1073897640,
+            4,
+            1073763344
+          ]
+        ]
+      },
+      "debug": {
+        "bin": "cd4c02b13d3663340a9d7431813094b052576fd1a40f26e60703297b86df11f6",
+        "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+        "disassembly": "11ea59cd57681ce1bc4fa0d3040cf09d1a0a70d46ec3a95f20cb3027ab808359",
+        "flash": 1217,
+        "ram": 156,
+        "haltedWhenBusy": [
+          7,
+          0,
+          5,
+          6
+        ]
+      },
+      "release": {
+        "bin": "aba9a91c7b8f27e746e251590d141e366fb394d51228766942f0ff594b0988e0",
+        "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+        "disassembly": "58797381511d94ced3ebd9c0d183eaa4147aeca604a95c89e5c1cd50b0df350f",
+        "flash": 1173,
+        "ram": 156,
+        "haltedWhenBusy": [
+          7,
+          0,
+          5,
+          6
+        ]
+      }
+    }
+  },
+  "mmio": {
+    "None": [
+      [
+        "read",
+        1073897656,
+        4,
+        33555456
+      ],
+      [
+        "write",
+        1073897664,
+        4,
+        1073763344
+      ],
+      [
+        "read",
+        1073897488,
+        4,
+        33555456
+      ],
+      [
+        "write",
+        1073897496,
+        4,
+        1073763344
+      ],
+      [
+        "read",
+        1073897608,
+        4,
+        33555456
+      ],
+      [
+        "write",
+        1073897616,
+        4,
+        1073763344
+      ],
+      [
+        "read",
+        1073897632,
+        4,
+        33555456
+      ],
+      [
+        "write",
+        1073897640,
+        4,
+        1073763344
+      ]
+    ],
+    "7": [
+      [
+        "read",
+        1073897656,
+        4,
+        33555457
+      ]
+    ],
+    "0": [
+      [
+        "read",
+        1073897656,
+        4,
+        33555456
+      ],
+      [
+        "write",
+        1073897664,
+        4,
+        1073763344
+      ],
+      [
+        "read",
+        1073897488,
+        4,
+        33555457
+      ]
+    ],
+    "5": [
+      [
+        "read",
+        1073897656,
+        4,
+        33555456
+      ],
+      [
+        "write",
+        1073897664,
+        4,
+        1073763344
+      ],
+      [
+        "read",
+        1073897488,
+        4,
+        33555456
+      ],
+      [
+        "write",
+        1073897496,
+        4,
+        1073763344
+      ],
+      [
+        "read",
+        1073897608,
+        4,
+        33555457
+      ]
+    ],
+    "6": [
+      [
+        "read",
+        1073897656,
+        4,
+        33555456
+      ],
+      [
+        "write",
+        1073897664,
+        4,
+        1073763344
+      ],
+      [
+        "read",
+        1073897488,
+        4,
+        33555456
+      ],
+      [
+        "write",
+        1073897496,
+        4,
+        1073763344
+      ],
+      [
+        "read",
+        1073897608,
+        4,
+        33555456
+      ],
+      [
+        "write",
+        1073897616,
+        4,
+        1073763344
+      ],
+      [
+        "read",
+        1073897632,
+        4,
+        33555457
+      ]
+    ]
+  },
+  "headers": {
+    "c": {
+      "header": {
+        "sha256": "f0c3703e752098314383eded7b0ba23e83edfe779f9fa1da9d8aa3f185dc4fb0",
+        "url": "https://raw.githubusercontent.com/STMicroelectronics/cmsis-device-f4/8c79dcf2f1d866d139a5d66240083ae6194b6dd1/Include/stm32f401xc.h"
+      },
+      "par": {
+        "7": "0x400260c0",
+        "0": "0x40026018",
+        "5": "0x40026090",
+        "6": "0x400260a8"
+      },
+      "dr": "0x40005410"
+    },
+    "e": {
+      "header": {
+        "sha256": "43fcc46381c6da7bc94b691ba76370f9fe959189a9720dda5db57f93b1eb5bc4",
+        "url": "https://raw.githubusercontent.com/STMicroelectronics/cmsis-device-f4/8c79dcf2f1d866d139a5d66240083ae6194b6dd1/Include/stm32f401xe.h"
+      },
+      "par": {
+        "7": "0x400260c0",
+        "0": "0x40026018",
+        "5": "0x40026090",
+        "6": "0x400260a8"
+      },
+      "dr": "0x40005410"
+    }
+  },
+  "minimalRC": {
+    "source": "461aadd28ba2e800cf6e14194faff39d096910e02a8f36b1d91ac9f21726817c",
+    "debug": {
+      "bin": "6796e4fd80b9706c9ca6f598bcb1acb355ed8dd7884085b2cdf42e9d1c69dfa7",
+      "disassembly": "ab63834a203cfe3ba736a5fa0c0ac8678b13839732465e65e759c2fb19fd851e",
+      "flash": 1097,
+      "ram": 156
+    },
+    "release": {
+      "bin": "c2e3e40d3bd2f780e1c57d57a29ca4af6b83a7a5bb55621577dfb982f1e0f582",
+      "disassembly": "53175b1f8add16bb4940d84b4bb0cbdbdfd3e982226c9e6c47fdbc51f08e37cd",
+      "flash": 1069,
+      "ram": 156
+    }
+  },
+  "projectDiagnostics": {
+    "debug-original": "<root>\\build\\ordinary-units-1052\\projects\\private\\GozStend\\uADXL345401.mpas(201,3) Error: MP036: I2C1 DR address requires i2c1-f401 and DMA1 stream 0, 5, 6 or 7",
+    "debug-enabled": "<root>\\build\\ordinary-units-1052\\projects\\private\\GozStend\\uADXL345401.mpas(202,3) Error: Identifier not found \"DMA1_S7M0AR\"",
+    "release-original": "<root>\\build\\ordinary-units-1052\\projects\\private\\GozStend\\uADXL345401.mpas(201,3) Error: MP036: I2C1 DR address requires i2c1-f401 and DMA1 stream 0, 5, 6 or 7",
+    "release-enabled": "<root>\\build\\ordinary-units-1052\\projects\\private\\GozStend\\uADXL345401.mpas(202,3) Error: Identifier not found \"DMA1_S7M0AR\""
+  },
+  "before": {
+    "before": {
+      "neutral-debug": "<root>\\build\\rc-1351\\inputs\\ParProbe.mpas(6,3) Error: MP036: DMA1 PAR requires the matching TIM3 CCR address and the TIM3 register library",
+      "listed-debug": "<root>\\build\\ordinary-units-1052\\projects\\private\\GozStend\\uADXL345401.mpas(201,3) Error: Identifier not found \"DMA1_S7PAR\"",
+      "neutral-release": "<root>\\build\\rc-1351\\inputs\\ParProbe.mpas(6,3) Error: MP036: DMA1 PAR requires the matching TIM3 CCR address and the TIM3 register library",
+      "listed-release": "<root>\\build\\ordinary-units-1052\\projects\\private\\GozStend\\uADXL345401.mpas(201,3) Error: Identifier not found \"DMA1_S7PAR\""
+    },
+    "minimal-before": {
+      "neutral-debug": "<root>\\build\\rc-1351\\minimal\\ParProbe.mpas(4,3) Error: Identifier not found \"DMA1_S7PAR\"",
+      "neutral-release": "<root>\\build\\rc-1351\\minimal\\ParProbe.mpas(4,3) Error: Identifier not found \"DMA1_S7PAR\""
+    }
+  },
+  "checkedMmioOperations": 168
+}
