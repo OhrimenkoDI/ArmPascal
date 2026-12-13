@@ -38,7 +38,11 @@ def definitions(module,strict=False):
     def fail(i,message):raise CompatibilityError(module.path,tokens[i],'MP026',message)
     if strict:
         from .records import parameter_regions
+        from .callback_project import headers
         parameters=parameter_regions(tokens)
+        # A CONST formal inside a callback signature is not a typed constant.
+        # Callback validation diagnoses its unsupported passing convention.
+        parameters.extend((start+2, close, False) for start, close, _ in headers(tokens))
         for i,k in enumerate(keys[:-1]):
             if k!='^' or keys[i+1]=='const' or not i or keys[i-1] not in (':','of'):continue
             if any(a<=i<b for a,b,_ in parameters):continue

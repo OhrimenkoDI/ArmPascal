@@ -41,6 +41,22 @@ class CallbackTests(unittest.TestCase):
         with self.assertRaisesRegex(CompatibilityError, 'shadows the verified Word'):
             translate(main, 'main', project_callbacks=project)
 
+    def test_grouped_pointer_arguments_keep_location(self):
+        src = ('program P;type T=function(P, {alias} Q : ^Byte):Byte;'
+               'var C:^T;begin C^(nil,nil);Missing:=0;end.')
+        out, mapping = translate(src)
+        self.assertIn('P, {alias} Q : System.PByte', out)
+        self.assertIn('C(nil,nil)', out)
+        for token in ('Q :', 'Missing'):
+            self.assertEqual(original_location(mapping, 1, out.index(token)+1), (1, src.index(token)+1))
+
+    def test_invalid_or_unverified_parameter_groups(self):
+        for group in ('P,p:^Byte', 'P:^Byte;p:^Byte', 'P,Q,R:^Byte', 'P,,Q:^Byte',
+                      'P Q:^Byte', ',Q:^Byte', 'P,:^Byte', 'P,Q:^Word', 'P,Q:^Byte;',
+                      'var P,Q:^Byte', 'const P,Q:^Byte', 'P,Q:^Byte;N:Word', 'P,Q:'):
+            with self.subTest(group=group), self.assertRaisesRegex(CompatibilityError, 'MP018'):
+                translate(f'program P;type T=function({group}):Byte;var C:^T;begin end.')
+
     def test_unverified_boundaries_rejected(self):
         sources = [
             HEADER.replace('program P;', 'unit P;')+'implementation end.',

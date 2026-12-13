@@ -42,15 +42,33 @@ def lower_callbacks(tokens, path, project=None):
             fail(i, 'Callback types must be named global declarations before routine bodies')
         if keys[i] != 'function' or keys[close+1:end] != [':', 'byte']:
             fail(i, 'Only verified Byte-returning callback signatures are supported')
+        # Expand groups for signature validation only. The generated source
+        # keeps the original parameter names, comments and column mapping.
         parameters = []
+        seen = set()
         first = i+2
         for stop in range(first, close+1):
-            if stop == close or keys[stop] == ';':
-                part = keys[first:stop]
-                if len(part) < 3 or tokens[first].kind != 'id' or part[1] != ':':
-                    fail(first, 'Callback parameters require individual names and verified value types')
-                parameters.append(tuple(part[2:]))
-                first = stop+1
+            if stop != close and keys[stop] != ';':
+                continue
+            index = first
+            count = 0
+            while True:
+                if (index >= stop or tokens[index].kind != 'id'
+                        or keys[index] in ('var', 'const', 'out', 'constref')):
+                    fail(index, 'Callback parameters require named value arguments')
+                if keys[index] in seen:
+                    fail(index, 'Repeated callback parameter name')
+                seen.add(keys[index])
+                count += 1
+                index += 1
+                if index >= stop or keys[index] != ',':
+                    break
+                index += 1
+            if index+1 >= stop or keys[index] != ':':
+                fail(index, 'Callback parameter group requires a type')
+            kind = tuple(keys[index+1:stop])
+            parameters.extend([kind] * count)
+            first = stop+1
         if parameters == [('^', 'byte'), ('word',)]:
             # The by-value argument must still denote the 16-bit system type.
             from .callback_project import Module
@@ -79,7 +97,7 @@ def lower_callbacks(tokens, path, project=None):
             if len(visible) != 1:
                 fail(i, 'Callback import is ambiguous or not visible in this section')
             if i >= 2 and keys[i-1] == '.' and keys[i-2] in modules:
-                fail(i, 'Unit-qualified callback names are not yet verified; use an unambiguous direct import')
+                fail(i, 'Unit-qualified callback names are unsupported. Import the unit directly in USES and use the unqualified name.')
             competing = [c for c in imported_decls.get(key, []) if c[2] <= i]
             if len(competing) != 1:
                 fail(i, 'Imported callback name conflicts with another exported declaration')
