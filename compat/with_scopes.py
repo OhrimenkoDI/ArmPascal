@@ -63,8 +63,8 @@ def structured_with_end(tokens, keys, index, approved=None):
     return None
 
 
-def _shared_parameter_calls(scopes, shared, bindings):
-    """Check both owners when a value parameter shares its spelling."""
+def _direct_calls(scopes, shared, bindings, verified=()):
+    """Check arity in main and exclude unverified calls between procedures."""
     from .sbit_calls import argument_spans
 
     keys = scopes.module.keys
@@ -75,7 +75,7 @@ def _shared_parameter_calls(scopes, shared, bindings):
     routines = {keys[r]: r for r in shared}
     for pos, name in enumerate(keys):
         routine = routines.get(name)
-        if routine is None or pos == routine:
+        if routine is None or pos == routine or pos in verified:
             continue
         if scopes.owners[pos]:
             return False
@@ -120,9 +120,50 @@ def _routine_bindings(scopes, declared, unsigned):
         for i, name in enumerate(scopes.module.keys):
             if name in reused and scopes.owners[i] not in reused[name]:
                 return None
-    if shared_parameters and not _shared_parameter_calls(scopes, shared_parameters, by_position):
+    if shared_parameters and not _direct_calls(scopes, shared_parameters, by_position):
         return None
     return by_position
+
+
+def _scalar_copy_call(scopes, bindings, owner, callee, pos):
+    """Prove a direct call that only copies value parameters to scalar globals."""
+    from .sbit_calls import argument_spans
+
+    keys = scopes.module.keys
+    begin, end = scopes.bodies[callee]
+    if (callee >= owner or 'var' in keys[callee:begin] or keys[pos-1] not in ('begin', ';')
+            or keys[pos+1:pos+2] != ['(']):
+        return False
+    formals = [bindings[i] for i in range(callee+1, begin)
+               if i in bindings and bindings[i].storage == 'value-parameter']
+    args = argument_spans(keys, pos+1)
+    if not formals or len(args) != len(formals) or keys[args[-1][1]+1:args[-1][1]+2] != [';']:
+        return False
+    # Neither fields, expressions nor addresses can be forwarded. Resolve
+    # each argument in the caller and each assignment in the callee.
+    for (first, stop), formal in zip(args, formals):
+        if stop != first+1:
+            return False
+        actual = scopes.resolve(first)
+        if (actual.scope != owner or actual.storage != 'value-parameter'
+                or actual.kind != formal.kind or actual.declaration not in bindings):
+            return False
+    if end-begin-1 != 4*len(formals):
+        return False
+    sources, targets = set(), set()
+    for i in range(begin+1, end, 4):
+        if keys[i+1] != ':=' or keys[i+3] != ';':
+            return False
+        dest, src = scopes.resolve(i), scopes.resolve(i+2)
+        d = dest.declaration
+        if (dest.storage != 'module' or d not in bindings or keys[d-1] not in ('var',';')
+                or keys[d+1:d+4] != [':', dest.kind, ';'] or src.kind != dest.kind
+                or src.scope != callee or src.storage != 'value-parameter'
+                or d in targets or src.declaration in sources):
+            return False
+        targets.add(d)
+        sources.add(src.declaration)
+    return True
 
 
 def _local_pointer_scope(module, index, pointer, obj, unsigned, unique, declared):
@@ -148,8 +189,9 @@ def _local_pointer_scope(module, index, pointer, obj, unsigned, unique, declared
     if bindings is None:
         return None
 
-    # Only the owner may declare the record/pointer pair. Other procedures
-    # are scalar-only and independent: no calls between procedure bodies.
+    # Only the owner may have a private record/pointer pair and call
+    # earlier scalar copy procedures. Its WITH body is checked separately.
+    calls = {}
     routines = {keys[r]: r for r in scopes.bodies}
     for routine, (first, last) in scopes.bodies.items():
         if unique(keys[routine]) != routine:
@@ -158,11 +200,23 @@ def _local_pointer_scope(module, index, pointer, obj, unsigned, unique, declared
         if not _checked_with_declarations(scopes, routine, unsigned, bindings, pair):
             return None
         if len(routines) > 1:
-            for name in keys[first+1:last]:
+            for pos in range(first+1,last):
+                name = keys[pos]
                 if name in routines and routines[name] != routine:
-                    return None
+                    if routine != owner:
+                        return None
+                    calls[pos] = routines[name]
                 if routine != owner and name == keys[obj]:
                     return None
+    if calls:
+        try:
+            for pos, callee in calls.items():
+                if not _scalar_copy_call(scopes, bindings, owner, callee, pos):
+                    return None
+        except ValueError:
+            return None
+        if not _direct_calls(scopes, {owner, *calls.values()}, bindings, calls):
+            return None
     return end
 
 

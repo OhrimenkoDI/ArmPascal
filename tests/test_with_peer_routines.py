@@ -108,8 +108,8 @@ class PeerRoutineWithTests(unittest.TestCase):
                                                                         'Other(Value:Word); var Item:T;')
         self.assert_rejected(moved)
 
-    def test_no_cross_calls_nested_or_forward_bodies(self):
-        self.assert_rejected(SOURCE.replace('Item.Orig:=A;', 'Other(B); Item.Orig:=A;'))
+    def test_no_unverified_calls_nested_or_forward_bodies(self):
+        self.assert_rejected(SOURCE.replace('Item.Orig:=A;', 'Item.Orig:=A; Other(Item.Orig);'))
         self.assert_rejected(SWAPPED.replace('Seen:=Value;', 'Store(Value,Value);'))
         self.assert_rejected(SOURCE.replace('Ptr:PT;', 'Ptr:PT; procedure Nested; begin end;'))
         self.assert_rejected(SOURCE.replace(PEER, 'procedure Other(Value:Word); forward;\n'))
