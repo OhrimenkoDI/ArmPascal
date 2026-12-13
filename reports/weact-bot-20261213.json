@@ -1,0 +1,117 @@
+{
+  "inputs": {
+    "libraries/stm32cube/h7/weact_msc_bot.inc": "e1b252ad300df3cbdd17694e41acb606cb067f6862ee33d1dc45c754addf08c1",
+    "libraries/stm32cube/h7/weact_sd_bot.pas": "640ea8b5120da7d1ca716ff2f9c1151640eb0cedd9dbe9bba2b0654aec995ae2",
+    "libraries/stm32cube/h7/weact_msc_bot.pas": "a6148346fde4434828d2c3fca44dc2986b56aae9daa61e20943158098502fc0f",
+    "tests/fixtures/mini_h743_pascal/BotSD.pp": "a7daf4e74f8a6aa071560cd73255223fcc71df85405ee2f7e04eebe52273b8b7",
+    "tests/fixtures/mini_h743_pascal/BotNOR.pp": "29bb317f4a3e1dc27765e6f3ee4aa0afc8ccfcafdc01407250553a12aa55400e",
+    "tests/fixtures/mini_h743_pascal/bot_probe.inc": "c57c1fce0806316a7f3a9f688ce9ed269ddfcb8e7e1628b50402853ee48bc58e",
+    "tests/check_weact_bot.py": "136621be28b387ce184f0da3c8778e5d558e51fe87af09e0f2e91dd11e4ff751"
+  },
+  "builds": [
+    {
+      "calls": 704,
+      "cases": 13,
+      "invalid": 12,
+      "buffer": "0x240000e0",
+      "target": "STM32H743VI",
+      "profile": "debug",
+      "probe": "BotSD",
+      "flashBytes": 8401,
+      "staticRamBytes": 900,
+      "binSha256": "6b0e6120ded1bcb2328ec690f02012dbf8adadd28407da8b6d756d6a4563b6b3",
+      "disassemblySha256": "fa8376ccd8afe851f9d24fd5559723a4731edb4e0518d88e39336b7f8ab8c592"
+    },
+    {
+      "calls": 704,
+      "cases": 13,
+      "invalid": 12,
+      "buffer": "0x240000e0",
+      "target": "STM32H743VI",
+      "profile": "release",
+      "probe": "BotSD",
+      "flashBytes": 4929,
+      "staticRamBytes": 900,
+      "binSha256": "4727e1406dd9325e4eb7bee9e69e86aece5163225a4b87f5c0dcb10db912fd8a",
+      "disassemblySha256": "d8b852d8472af684db334973e349f9be4c7b08c151267d8fc8f9186337eeb7a1"
+    },
+    {
+      "calls": 704,
+      "cases": 13,
+      "invalid": 12,
+      "buffer": "0x240000e0",
+      "target": "STM32H750VB",
+      "profile": "debug",
+      "probe": "BotSD",
+      "flashBytes": 8401,
+      "staticRamBytes": 900,
+      "binSha256": "6b0e6120ded1bcb2328ec690f02012dbf8adadd28407da8b6d756d6a4563b6b3",
+      "disassemblySha256": "fa8376ccd8afe851f9d24fd5559723a4731edb4e0518d88e39336b7f8ab8c592"
+    },
+    {
+      "calls": 704,
+      "cases": 13,
+      "invalid": 12,
+      "buffer": "0x240000e0",
+      "target": "STM32H750VB",
+      "profile": "release",
+      "probe": "BotSD",
+      "flashBytes": 4929,
+      "staticRamBytes": 900,
+      "binSha256": "4727e1406dd9325e4eb7bee9e69e86aece5163225a4b87f5c0dcb10db912fd8a",
+      "disassemblySha256": "d8b852d8472af684db334973e349f9be4c7b08c151267d8fc8f9186337eeb7a1"
+    },
+    {
+      "calls": 2104,
+      "cases": 13,
+      "invalid": 12,
+      "buffer": "0x24000140",
+      "target": "STM32H743VI",
+      "profile": "debug",
+      "probe": "BotNOR",
+      "flashBytes": 17541,
+      "staticRamBytes": 4604,
+      "binSha256": "bcf318bc50f97e65869396ec364fc6769f4508a1ff927ebde35d16d942b6acc3",
+      "disassemblySha256": "b90a9e732be5c27f741b3bd2b6d98bbed341a40cb69a7febee8ea1928655dc7b"
+    },
+    {
+      "calls": 2104,
+      "cases": 13,
+      "invalid": 12,
+      "buffer": "0x24000140",
+      "target": "STM32H743VI",
+      "profile": "release",
+      "probe": "BotNOR",
+      "flashBytes": 10521,
+      "staticRamBytes": 4604,
+      "binSha256": "59babcb1b59d997e59742decc89482706ba00d64e05ea9051e688e93c907d91c",
+      "disassemblySha256": "10ae8c54d4fce06d43bbefa405f3eca5c48df2cef5486b248c81540296581778"
+    },
+    {
+      "calls": 2104,
+      "cases": 13,
+      "invalid": 12,
+      "buffer": "0x24000140",
+      "target": "STM32H750VB",
+      "profile": "debug",
+      "probe": "BotNOR",
+      "flashBytes": 17541,
+      "staticRamBytes": 4604,
+      "binSha256": "bcf318bc50f97e65869396ec364fc6769f4508a1ff927ebde35d16d942b6acc3",
+      "disassemblySha256": "b90a9e732be5c27f741b3bd2b6d98bbed341a40cb69a7febee8ea1928655dc7b"
+    },
+    {
+      "calls": 2104,
+      "cases": 13,
+      "invalid": 12,
+      "buffer": "0x24000140",
+      "target": "STM32H750VB",
+      "profile": "release",
+      "probe": "BotNOR",
+      "flashBytes": 10521,
+      "staticRamBytes": 4604,
+      "binSha256": "59babcb1b59d997e59742decc89482706ba00d64e05ea9051e688e93c907d91c",
+      "disassemblySha256": "10ae8c54d4fce06d43bbefa405f3eca5c48df2cef5486b248c81540296581778"
+    }
+  ]
+}
