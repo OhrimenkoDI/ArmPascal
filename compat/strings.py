@@ -675,6 +675,12 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
             if variables[key].character_array and i not in char_elements and tokens[i].start not in checked_char_addresses:
                 try:validate_index(tokens,i)
                 except ValueError as exc:fail(i,str(exc))
+            if (not variables[key].character_array and keys[i+3:i+5]==[']',':=']
+                    and keys[i+6:i+7]==['('] and tokens[i+5].kind=='id'):
+                if tail_char is None:
+                    from .string_tail_char import StringTailChar
+                    tail_char=StringTailChar(local_module,project_storage,approved_with)
+                edits.extend(tail_char.element_store(i,variables[key]))
             continue  # Other legacy string indexing already has the required zero origin.
         if before == '@':
             if variables[key].parameter: fail(i, 'Address of an open string parameter is not supported')

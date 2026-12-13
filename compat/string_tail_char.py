@@ -160,6 +160,44 @@ class StringTailChar:
             start += 4
         return keys[start:start+3] == [':','char',';']
 
+    def element_store(self, index, variable):
+        '''Restore the ordinal byte when a fixed string receives a local Char call.'''
+        keys, tokens = self.module.keys, self.module.tokens
+        call = index+5
+        if (variable.readonly or variable.parameter or variable.capacity is None
+                or tokens[index+2].kind != 'number' or not keys[index+2].isdecimal()
+                or len(keys[index+2]) > 5 or int(keys[index+2]) >= variable.capacity
+                or keys[index-1] not in ('begin',';','then','else','do','repeat',':')
+                or self.with_ranges is None or any(a<=index<=b for a,b in self.with_ranges)
+                or not self.local_char_function(keys[call],call)
+                or 'system' in self.names or 'system' in self.foreign):
+            return []
+        routine, = self.names[keys[call]]
+        if keys[routine+4] != 'byte':
+            return []
+        arg = call+2
+        close = arg+1
+        if keys[close:close+1] == ['shr']:
+            if close+1 >= len(keys) or keys[close+1] not in ('0','1','2','3','4','5','6','7'):
+                return []
+            close += 2
+        if (close+1 >= len(keys) or keys[close] != ')' or keys[close+1] not in (';','end','else')
+                or tokens[arg].kind != 'id'):
+            return []
+        if self.byte_scope is None:
+            from .ascii import byte_sum_scope
+            self.byte_scope = byte_sum_scope(self.module,self.project) or False
+        if not self.byte_scope:
+            return []
+        scopes, _ = self.byte_scope
+        try:
+            if scopes.resolve(arg).kind != 'byte' or routine not in scopes.bodies:
+                return []
+        except ValueError:
+            return []
+        return [(tokens[call].start,tokens[call].start,'System.Byte('),
+                (tokens[close].end,tokens[close].end,')')]
+
     def edits(self, start, stop, destination, variable, resolve_name, result_snapshots=None):
         keys,tokens=self.module.keys,self.module.tokens
         if variable.parameter or variable.capacity is None or stop-start<5:
