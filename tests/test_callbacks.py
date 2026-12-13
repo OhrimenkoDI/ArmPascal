@@ -57,6 +57,57 @@ class CallbackTests(unittest.TestCase):
             with self.subTest(group=group), self.assertRaisesRegex(CompatibilityError, 'MP018'):
                 translate(f'program P;type T=function({group}):Byte;var C:^T;begin end.')
 
+    def test_local_pointer_reuses_callback_name_in_one_scope(self):
+        src = (HEADER+'var C:^T;'
+               'procedure Before;begin C^(nil,42);end;'
+               'procedure F;var C:^byte;begin c^:=1;end;'
+               'procedure Hidden(c:^Byte);begin if c^=1 then begin C^:=4;end;end;'
+               'procedure After;begin C^(nil,2);end;'
+               'begin C^(nil,3);end.')
+        out, mapping = translate(src)
+        for expected in ('Before;begin C(nil,42)', 'var C:System.PByte;begin c^:=1',
+                         'Hidden(c:System.PByte);begin if c^=1 then begin C^:=4;',
+                         'After;begin C(nil,2)', 'begin C(nil,3)'):
+            self.assertIn(expected, out)
+        for token in ('c^:=1', 'C^:=4', 'nil,2', 'nil,3'):
+            self.assertEqual(original_location(mapping, 1, out.index(token)+1), (1, src.index(token)+1))
+
+    def test_imported_callback_and_local_callback_or_byte(self):
+        from compat.callback_project import CallbackProject
+        unit = 'unit Storage;type T=function(P:^Byte):Byte;var C:^T;implementation end.'
+        src = ('program Demo;uses Storage;'
+               'procedure A;var C:^T;begin C^(nil);end;'
+               'procedure B;var c:Byte;begin c:=42;end;'
+               'procedure D;var c:^Byte;begin c^:=42;end;'
+               'begin C^(nil);end.')
+        project = CallbackProject([src, unit], ['demo', 'storage'])
+        text, _ = translate(src, 'demo', project_callbacks=project)
+        self.assertIn('var C:T;begin C(nil)', text)
+        self.assertIn('c:=42;', text)
+        self.assertIn('c^:=42;', text)
+        self.assertTrue(text.endswith('begin C(nil);end.'))
+
+    def test_record_field_is_not_a_module_variable(self):
+        from compat.callback_project import CallbackProject
+        src = 'program Demo;uses Storage;procedure F;var C:^Byte;begin C^:=4;end;begin end.'
+        unit = 'unit Storage;type T=function(P:^Byte):Byte; R=record C:^T;end;implementation end.'
+        project = CallbackProject([src, unit], ['demo', 'storage'])
+        with self.assertRaisesRegex(CompatibilityError, 'direct module variable'):
+            translate(src, 'demo', project_callbacks=project)
+        with self.assertRaisesRegex(CompatibilityError, 'direct module variable'):
+            translate(HEADER+'R=record C:^T;end;procedure F;var C:^Byte;begin end;begin end.')
+
+    def test_shadowing_rejects_ambiguous_locals(self):
+        for routine in ('procedure F;var C:^byte;C:Byte;begin end;',
+                        'procedure F(C:^byte);var C:^T;begin end;',
+                        'procedure F;var C:^Word;begin end;',
+                        'procedure F;var C:^Byte;begin C^(nil,3);end;',
+                        'procedure F(var C:Byte);begin end;',
+                        'procedure F;var C:^Byte;procedure Nested;begin end;begin end;',
+                        'procedure F;var C:^Byte;begin end;procedure G;begin C^:=0;end;'):
+            with self.subTest(routine=routine), self.assertRaisesRegex(CompatibilityError, 'MP018'):
+                translate(HEADER+'var C:^T;'+routine+'begin end.')
+
     def test_unverified_boundaries_rejected(self):
         sources = [
             HEADER.replace('program P;', 'unit P;')+'implementation end.',
@@ -67,7 +118,7 @@ class CallbackTests(unittest.TestCase):
             HEADER+'var C:array[2]of ^T;begin end.',
             HEADER+'procedure Use(C:^T);begin end;begin end.',
             HEADER+'function Get:^T;begin end;begin end.',
-            HEADER+'var C:^T;procedure F;var C:^byte;begin end;begin end.',
+            HEADER+'var C:^T;procedure F;var C:^byte;begin end;begin C^:=2;end.',
             HEADER+'type R=record C:^T;end;procedure C;begin end;begin end.',
             HEADER+'var C:^T;procedure F;const C=1;begin end;begin end.',
             HEADER+'type R=record C:^T;end;S=record C:^T;end;begin end.',

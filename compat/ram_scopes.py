@@ -19,7 +19,7 @@ class ScalarBinding:
 
 
 class ScalarScopes:
-    def __init__(self, module, types, fail):
+    def __init__(self, module, types, fail, *, callback_headers=()):
         self.module=module;self.types=types;self.fail=fail
         tokens=module.tokens;keys=module.keys
         self.owners=[0]*len(keys);self.bodies={};self.names={}
@@ -32,7 +32,8 @@ class ScalarScopes:
         self.fields=fields
         i=0
         while i<len(keys):
-            if i in fields or keys[i] not in ('procedure','function','operator'):
+            # Only the callback adapter supplies prevalidated type headers.
+            if i in callback_headers or i in fields or keys[i] not in ('procedure','function','operator'):
                 i+=1;continue
             start=i
             if (keys[i]=='operator' or i+2>=len(keys) or tokens[i+1].kind!='id'

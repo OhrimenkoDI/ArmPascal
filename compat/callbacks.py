@@ -5,6 +5,50 @@ All code must be rebuilt; this deliberately provides no native binary ABI bridge
 """
 
 
+def _shadowed_locals(tokens, path, verified, declarations, collisions, project, imported, fail):
+    """Classify plain locals only where a callback name is reused."""
+    from .callback_project import Module
+    from .ram_scopes import ScalarScopes
+
+    module = Module(tokens, path)
+    keys = module.keys
+
+    def unsupported(i, _reason):
+        fail(i, 'Callback shadowing requires simple top-level routine scopes')
+
+    scopes = ScalarScopes(module, {}, unsupported, callback_headers=verified)
+    plain = set()
+    for index, colon in collisions:
+        name = keys[index]
+        owner = scopes.owners[index]
+        local = [b for b in scopes.names.get(name, ()) if b.scope == owner]
+        if (not owner or index in scopes.fields or len(local) != 1
+                or local[0].declaration != index or local[0].storage not in ('local', 'value-parameter')):
+            fail(index, 'Callback name is shadowed by an ambiguous or unsupported declaration')
+        if name in imported:
+            # The export table includes record fields as well as variables.
+            unit, position, _ = next(c for c in imported[name] if c[2] <= index)
+            source = next(m for m in project.modules if m.is_unit and m.name == unit)
+            section = next((k for k in reversed(source.keys[:position])
+                            if k in ('var', 'record', 'end', 'const', 'type')), None)
+            outer = section == 'var'
+        else:
+            outer = any(b.scope == 0 and b.storage == 'module' and b.declaration in declarations
+                        and b.declaration < index for b in scopes.names.get(name, ()))
+        if not outer:
+            fail(index, 'Callback shadowing requires a direct module variable')
+        if index in declarations:
+            continue  # Both declarations are callbacks. Both use direct FPC invocation.
+        end = colon+1
+        if keys[end:end+1] == ['^']:
+            end += 1
+        if keys[end:end+1] != ['byte'] or keys[end+1:end+2] not in ([';'], [')']):
+            fail(index, 'Only Byte and ^Byte locals may hide a callback name')
+        plain.add((owner, name))
+    return {i for i, key in enumerate(keys) if (scopes.owners[i], key) in plain
+            and (not i or keys[i-1] != '.')}
+
+
 def lower_callbacks(tokens, path, project=None):
     from .frontend import CompatibilityError
     from .strings import declaration_names
@@ -111,6 +155,7 @@ def lower_callbacks(tokens, path, project=None):
     edits = []
     declarations = set()
     variables = set(imported_vars)
+    collisions = []
     for i, key in enumerate(keys):
         if key not in definitions or i == definitions[key]:
             continue
@@ -127,10 +172,10 @@ def lower_callbacks(tokens, path, project=None):
         if i+1 >= len(keys) or keys[i+1] != ';':
             fail(i, 'Callback declarations require an ordinary field/variable terminator')
         for index in names:
-            if any(c[2] <= index for c in imported_decls.get(keys[index], [])):
-                fail(index, 'Local callback variable/field shadows an imported declaration')
             if keys[index] in variables:
-                fail(index, 'Callback variable/field names must be unambiguous in this module')
+                collisions.append((index, i-2))
+            elif any(c[2] <= index for c in imported_decls.get(keys[index], [])):
+                fail(index, 'Local callback variable/field shadows an imported declaration')
             variables.add(keys[index])
             declarations.add(index)
         edits.append((tokens[i-1].start, tokens[i-1].end, ''))
@@ -139,7 +184,9 @@ def lower_callbacks(tokens, path, project=None):
             continue
         for index in declaration_names(tokens, colon):
             if keys[index] in variables and index not in declarations:
-                fail(index, 'Callback name is shadowed by another declaration')
+                collisions.append((index, colon))
+    plain = (_shadowed_locals(tokens, path, verified, declarations, collisions, project, imported_vars, fail)
+             if collisions else set())
     for i, key in enumerate(keys[:-1]):
         if key in definitions and definitions[key] == i and any(c[2] <= i for c in imported_decls.get(key, [])):
             fail(i, 'Local callback type shadows an imported declaration')
@@ -150,6 +197,10 @@ def lower_callbacks(tokens, path, project=None):
             fail(i, 'Callback name is shadowed by a constant or type')
     for i, key in enumerate(keys[:-1]):
         if key == '^' and i > 0 and keys[i-1] in variables:
+            if i-1 in plain:
+                if keys[i+1] == '(':
+                    fail(i, 'Local data pointer cannot invoke the hidden callback')
+                continue
             if keys[i+1] != '(':
                 fail(i, 'Callback dereference is verified only for a direct invocation')
             edits.append((tokens[i].start, tokens[i].end, ''))

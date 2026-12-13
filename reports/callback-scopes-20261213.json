@@ -1,0 +1,6094 @@
+{
+  "hardwareTested": false,
+  "expected": [
+    30,
+    26,
+    26,
+    37,
+    33,
+    44
+  ],
+  "inputs": {
+    "global-pointer": {
+      "ShadowFn.mpas": "a8fa760b08670c429291edcbd70471ec935f8ae8ef3a5e6dd4e2c191e889087b"
+    },
+    "global-formal": {
+      "ShadowFn.mpas": "39d0475dd7fa554a84ede11bc36963097f9d2af03473e7f877c10e6f8dd953c9"
+    },
+    "global-scalar": {
+      "ShadowFn.mpas": "9b01bb27f023991a867e6f3169291efb7f35ef1f0ba48f7d758686394315fc6a"
+    },
+    "global-localcb": {
+      "ShadowFn.mpas": "4416cd1e9de513b2d6727b05a23f83f6b122a2d7228ed4c6ee664b74ef609255"
+    },
+    "import-pointer": {
+      "ShadowFn.mpas": "8f96db9db03b0a1a3c9da89a52a012d3d07c40a9610f4d76138d0b3cc2be6f1d",
+      "Holder.mpas": "124f760f7a5cfaa779fd9d87296f734d95bd67a0b8d0a19359c39ecde4e23c00"
+    },
+    "import-formal": {
+      "ShadowFn.mpas": "45c99dea49c89e72c763f0fa0cf8ab089e034214255a70752ddc4dbbd132204f",
+      "Holder.mpas": "124f760f7a5cfaa779fd9d87296f734d95bd67a0b8d0a19359c39ecde4e23c00"
+    },
+    "import-scalar": {
+      "ShadowFn.mpas": "ef8280d4d87b7da5fa8c3de0c4f57daefb82f7f625be37adb7adcf08f509cdd7",
+      "Holder.mpas": "124f760f7a5cfaa779fd9d87296f734d95bd67a0b8d0a19359c39ecde4e23c00"
+    },
+    "import-localcb": {
+      "ShadowFn.mpas": "21c2d76ea3001ade873b3a6a017dd3691200788d15a1fd8b919b88dfd4ab8723",
+      "Holder.mpas": "124f760f7a5cfaa779fd9d87296f734d95bd67a0b8d0a19359c39ecde4e23c00"
+    }
+  },
+  "targets": {
+    "STM32G030F6": {
+      "global-pointer": {
+        "native": {
+          "device": "STM32G030F6_Experimental",
+          "sha256": "506c203c29b415bc4cb5763c134e51465b21fcf08836ab57f0a133344d9ce985",
+          "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "checks": 6
+        },
+        "debug": {
+          "sha256": "92b91cc97d2a5ba13880f31f5181db02d6b21375efafd8440e596167f20bcf23",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 989,
+          "ram": 160,
+          "cell": 536871016,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        },
+        "release": {
+          "sha256": "8157908afdc503f113df4fe616d27fdf149151ca1025b94321bd009514de0e2d",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 937,
+          "ram": 156,
+          "cell": 536871012,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        }
+      },
+      "global-formal": {
+        "native": {
+          "device": "STM32G030F6_Experimental",
+          "sha256": "a06ea3c83c365a2447bb16afa5b2a1d0a282c45c3110b3cdaa9ed361f69e1420",
+          "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "checks": 6
+        },
+        "debug": {
+          "sha256": "c343b12b8beadef6ec7f2346840aeb5f6262570d1c45b0f70e2dbfd32860efd1",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 985,
+          "ram": 160,
+          "cell": 536871016,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        },
+        "release": {
+          "sha256": "8157908afdc503f113df4fe616d27fdf149151ca1025b94321bd009514de0e2d",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 937,
+          "ram": 156,
+          "cell": 536871012,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        }
+      },
+      "global-scalar": {
+        "native": {
+          "device": "STM32G030F6_Experimental",
+          "sha256": "92347e970b523805e45c5169519191bbc1aafed359db0d4082879a5c6fc008a9",
+          "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "checks": 6
+        },
+        "debug": {
+          "sha256": "6e7ae6b6ef0a6b420016b1e3d7801b3bbf7d3d37ef40a6f113fba4720a02b0f7",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1001,
+          "ram": 160,
+          "cell": 536871016,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        },
+        "release": {
+          "sha256": "feaea2281a636e8a6c95adfdc067f536739919299aaa11d1c4237a43799c3135",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 933,
+          "ram": 156,
+          "cell": 536871012,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        }
+      },
+      "global-localcb": {
+        "native": {
+          "device": "STM32G030F6_Experimental",
+          "sha256": "cfbf9dfb50944c2d2048795709cb83c03f9e685b029d9c202da9bb3f00e1f7f3",
+          "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "checks": 6
+        },
+        "debug": {
+          "sha256": "97db676b74e0e2fb679a91c45e2d4ac99795d1abaf1dde314fe43ddff789c525",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1021,
+          "ram": 160,
+          "cell": 536871016,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "LOCALREADER",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "LOCALREADER",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        },
+        "release": {
+          "sha256": "af7e411f94fa9e007031d11f6f31ef3f495b22b8d6720013de6634f2d9be0683",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 949,
+          "ram": 156,
+          "cell": 536871012,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "LOCALREADER",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "LOCALREADER",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        }
+      },
+      "import-pointer": {
+        "native": {
+          "device": "STM32G030F6_Experimental",
+          "sha256": "506c203c29b415bc4cb5763c134e51465b21fcf08836ab57f0a133344d9ce985",
+          "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "checks": 6
+        },
+        "debug": {
+          "sha256": "3b0e3713d00b23a243fb5c82a5e4920a5c9b362bac1878bb60aea6af568d640d",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 997,
+          "ram": 168,
+          "cell": 536871020,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        },
+        "release": {
+          "sha256": "5183b6890b2d94ac5bb0fd4d72244cb71f19fb86489a0c98a3b5a5507daf92e5",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 957,
+          "ram": 168,
+          "cell": 536871020,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        }
+      },
+      "import-formal": {
+        "native": {
+          "device": "STM32G030F6_Experimental",
+          "sha256": "a06ea3c83c365a2447bb16afa5b2a1d0a282c45c3110b3cdaa9ed361f69e1420",
+          "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "checks": 6
+        },
+        "debug": {
+          "sha256": "a79807deabfc88af400df7e2af67419a6908715debed2e32a96cecacc998076d",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 993,
+          "ram": 168,
+          "cell": 536871020,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        },
+        "release": {
+          "sha256": "5183b6890b2d94ac5bb0fd4d72244cb71f19fb86489a0c98a3b5a5507daf92e5",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 957,
+          "ram": 168,
+          "cell": 536871020,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        }
+      },
+      "import-scalar": {
+        "native": {
+          "device": "STM32G030F6_Experimental",
+          "sha256": "92347e970b523805e45c5169519191bbc1aafed359db0d4082879a5c6fc008a9",
+          "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "checks": 6
+        },
+        "debug": {
+          "sha256": "45476d42862020f313bae4bf9a66a718e0feb451435d593a8ebfe87896d7e8af",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1009,
+          "ram": 168,
+          "cell": 536871020,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        },
+        "release": {
+          "sha256": "d356358ad3c937d1dd20191ec7de4baacfa459044d66e608246304fc350bb8fc",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 953,
+          "ram": 168,
+          "cell": 536871020,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        }
+      },
+      "import-localcb": {
+        "native": {
+          "device": "STM32G030F6_Experimental",
+          "sha256": "cfbf9dfb50944c2d2048795709cb83c03f9e685b029d9c202da9bb3f00e1f7f3",
+          "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "checks": 6
+        },
+        "debug": {
+          "sha256": "9c0eb16888a2fc279154a13e84aba7c65cec5805c2a7d717e329882ce7f839e0",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1029,
+          "ram": 168,
+          "cell": 536871020,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "LOCALREADER",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "LOCALREADER",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        },
+        "release": {
+          "sha256": "7c48bf889a90f1af4a9c1880a40af291474ffb00c032fb3abca6ccc7044560d2",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 969,
+          "ram": 168,
+          "cell": 536871020,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "LOCALREADER",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "LOCALREADER",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        }
+      }
+    },
+    "STM32F103RB": {
+      "global-pointer": {
+        "native": {
+          "device": "STM32F103RB",
+          "sha256": "c37f8acf431442cbc04f0f77a09acbcae168b6bcc73b2392ef362c6ecc42501a",
+          "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "checks": 6
+        },
+        "debug": {
+          "sha256": "1617b1044028073ac1a616f45c49a44f1bc00f16c303f09161aed994a761a5de",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 961,
+          "ram": 156,
+          "cell": 536871016,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        },
+        "release": {
+          "sha256": "3f4941ff337a8161024a441e73c20b08387aac4db2b93daccc0315873ee4fc29",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 689,
+          "ram": 140,
+          "cell": 536871008,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        }
+      },
+      "global-formal": {
+        "native": {
+          "device": "STM32F103RB",
+          "sha256": "e28ab09133d1fce99172a8f6be258cc117c716b1171ab7be2c07f3db3bbbc9c9",
+          "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "checks": 6
+        },
+        "debug": {
+          "sha256": "2fdbb6f9d79b09338f9773b71332e7f388742c99ae4d64e2c6ff24e6510207f2",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 953,
+          "ram": 156,
+          "cell": 536871016,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        },
+        "release": {
+          "sha256": "3f4941ff337a8161024a441e73c20b08387aac4db2b93daccc0315873ee4fc29",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 689,
+          "ram": 140,
+          "cell": 536871008,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        }
+      },
+      "global-scalar": {
+        "native": {
+          "device": "STM32F103RB",
+          "sha256": "d06b47a42244045c8fdba5bbcc8dc9ce09f8102ab18ba4c156d627f14b2d58b4",
+          "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "checks": 6
+        },
+        "debug": {
+          "sha256": "575f1f2c46b7e1d31652f6ca530268d138c1b7986300483cc7fb66edaaaab02c",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 973,
+          "ram": 156,
+          "cell": 536871016,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        },
+        "release": {
+          "sha256": "1cfe551bfe1fd73790c099c50e7b2529453cac4ded822a5e1e0286f453223365",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 689,
+          "ram": 140,
+          "cell": 536871008,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        }
+      },
+      "global-localcb": {
+        "native": {
+          "device": "STM32F103RB",
+          "sha256": "a747e71cf31609dcc51873bb8afdb370f4aed98a07a7357d72ad009021a9c952",
+          "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "checks": 6
+        },
+        "debug": {
+          "sha256": "f12ddf058de92103d14e43e79718212b8b23a03a32cbe0f57cedbbd59fc19e58",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1005,
+          "ram": 156,
+          "cell": 536871016,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "LOCALREADER",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "LOCALREADER",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        },
+        "release": {
+          "sha256": "78a7bf022b71a39da71ef8d506ead7cc8abeaa0d43dcd751b14b531416958881",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 701,
+          "ram": 140,
+          "cell": 536871008,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "LOCALREADER",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "LOCALREADER",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        }
+      },
+      "import-pointer": {
+        "native": {
+          "device": "STM32F103RB",
+          "sha256": "c37f8acf431442cbc04f0f77a09acbcae168b6bcc73b2392ef362c6ecc42501a",
+          "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "checks": 6
+        },
+        "debug": {
+          "sha256": "2fb6f8cf6d0170013661caa091c3a15fcdeac31a2a565af7cc9c2ba33938275e",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 969,
+          "ram": 164,
+          "cell": 536871020,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        },
+        "release": {
+          "sha256": "eebce445d019a260ebdd865326b4f98268907494f615c7a5c7559b017651ed86",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 709,
+          "ram": 152,
+          "cell": 536871016,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        }
+      },
+      "import-formal": {
+        "native": {
+          "device": "STM32F103RB",
+          "sha256": "e28ab09133d1fce99172a8f6be258cc117c716b1171ab7be2c07f3db3bbbc9c9",
+          "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "checks": 6
+        },
+        "debug": {
+          "sha256": "ee36ad7bb8a88acd4e72029cdbba078144d1b201d6ea295599b6bfd64e4b7053",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 961,
+          "ram": 164,
+          "cell": 536871020,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        },
+        "release": {
+          "sha256": "eebce445d019a260ebdd865326b4f98268907494f615c7a5c7559b017651ed86",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 709,
+          "ram": 152,
+          "cell": 536871016,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        }
+      },
+      "import-scalar": {
+        "native": {
+          "device": "STM32F103RB",
+          "sha256": "d06b47a42244045c8fdba5bbcc8dc9ce09f8102ab18ba4c156d627f14b2d58b4",
+          "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "checks": 6
+        },
+        "debug": {
+          "sha256": "7450cfb3b471dd4955631c9e3f607962c197ad8104ff16ab86c329837b978c25",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 981,
+          "ram": 164,
+          "cell": 536871020,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        },
+        "release": {
+          "sha256": "9f0d8b3318de879af647be5b151fb068756b8a75bbb7cf7cac60726ec1130320",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 709,
+          "ram": 152,
+          "cell": 536871016,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        }
+      },
+      "import-localcb": {
+        "native": {
+          "device": "STM32F103RB",
+          "sha256": "a747e71cf31609dcc51873bb8afdb370f4aed98a07a7357d72ad009021a9c952",
+          "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "checks": 6
+        },
+        "debug": {
+          "sha256": "32851b6fa46b8cb90d5fffc19ac54d7cec9a5796c4c188da2c1ac9234e7ee19a",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1013,
+          "ram": 164,
+          "cell": 536871020,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "LOCALREADER",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "LOCALREADER",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        },
+        "release": {
+          "sha256": "3c8416c95b2d794f9f5139a7d3a702bc2449a32cc753f495d6c487f9755ff23c",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 721,
+          "ram": 152,
+          "cell": 536871016,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "LOCALREADER",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "LOCALREADER",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        }
+      }
+    },
+    "STM32F401CC": {
+      "global-pointer": {
+        "native": {
+          "device": "STM32F401CC",
+          "sha256": "d6f27b4a77f1c859f57caa06d739bd4fcebb0debdb6512d4dee3d1e89d1a85f3",
+          "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "checks": 6
+        },
+        "debug": {
+          "sha256": "87a8beb861883ed54c67cee559b9a72243530b1e5ea962a45a4c121448c027c2",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1205,
+          "ram": 156,
+          "cell": 536871016,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        },
+        "release": {
+          "sha256": "ed1325a8d4aa9df5511c38982636fd4dc25f23c0c0c75dd16d5edac686a4281e",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 933,
+          "ram": 140,
+          "cell": 536871008,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        }
+      },
+      "global-formal": {
+        "native": {
+          "device": "STM32F401CC",
+          "sha256": "cf3bff81b43f8e1f0e3a534a72e79cc6b3d098f662c0171384557beed6bcaa14",
+          "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "checks": 6
+        },
+        "debug": {
+          "sha256": "f2a76dd5a06a45a0a9a778c9b1aec5187a368ce1eff8525c926831979d0b6250",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1197,
+          "ram": 156,
+          "cell": 536871016,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        },
+        "release": {
+          "sha256": "ed1325a8d4aa9df5511c38982636fd4dc25f23c0c0c75dd16d5edac686a4281e",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 933,
+          "ram": 140,
+          "cell": 536871008,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        }
+      },
+      "global-scalar": {
+        "native": {
+          "device": "STM32F401CC",
+          "sha256": "3a9bc8cdece84d3fc8b99d74208ac8a17f601387179173a1820c1cebcdf56263",
+          "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "checks": 6
+        },
+        "debug": {
+          "sha256": "d8f53afe286b87320fbfbbcc45e3ca245d4a31b7881ce681423ab80041469ee2",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1217,
+          "ram": 156,
+          "cell": 536871016,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        },
+        "release": {
+          "sha256": "ea1d64842f5684635a58471eda2612e96d45125585c4aebabceafd37c19dab38",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 933,
+          "ram": 140,
+          "cell": 536871008,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        }
+      },
+      "global-localcb": {
+        "native": {
+          "device": "STM32F401CC",
+          "sha256": "92eb3d188f629aa42434ced7e52bbb4865aa5b9067ca56335f8b046fb4ea71fa",
+          "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "checks": 6
+        },
+        "debug": {
+          "sha256": "5222ab5b2f8318eec433f28f86842ce88d8388bead3395abc7a9cd9ea8698452",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1249,
+          "ram": 156,
+          "cell": 536871016,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "LOCALREADER",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "LOCALREADER",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        },
+        "release": {
+          "sha256": "ccb11ed7708fa88f7b88fabba6390280f332fadfe13b06f25cfb33c183d965a8",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 945,
+          "ram": 140,
+          "cell": 536871008,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "LOCALREADER",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "LOCALREADER",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        }
+      },
+      "import-pointer": {
+        "native": {
+          "device": "STM32F401CC",
+          "sha256": "d6f27b4a77f1c859f57caa06d739bd4fcebb0debdb6512d4dee3d1e89d1a85f3",
+          "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "checks": 6
+        },
+        "debug": {
+          "sha256": "0aa4ccf7c736b82738a6065508dbe03f14865c94e74dfeb4edf840f027eda661",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1213,
+          "ram": 164,
+          "cell": 536871020,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        },
+        "release": {
+          "sha256": "7220f1d6b1d81b8b2071c56751f8413855bc26129de46b0044937b4b7e307d7d",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 953,
+          "ram": 152,
+          "cell": 536871016,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        }
+      },
+      "import-formal": {
+        "native": {
+          "device": "STM32F401CC",
+          "sha256": "cf3bff81b43f8e1f0e3a534a72e79cc6b3d098f662c0171384557beed6bcaa14",
+          "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "checks": 6
+        },
+        "debug": {
+          "sha256": "563133489d4cd1f3b2c3d51305c768f0c86957e06d1fb093dfaae4752de76418",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1205,
+          "ram": 164,
+          "cell": 536871020,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        },
+        "release": {
+          "sha256": "7220f1d6b1d81b8b2071c56751f8413855bc26129de46b0044937b4b7e307d7d",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 953,
+          "ram": 152,
+          "cell": 536871016,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        }
+      },
+      "import-scalar": {
+        "native": {
+          "device": "STM32F401CC",
+          "sha256": "3a9bc8cdece84d3fc8b99d74208ac8a17f601387179173a1820c1cebcdf56263",
+          "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "checks": 6
+        },
+        "debug": {
+          "sha256": "46e9cd8f054d6dcdd667f14afbb3764d749049971ba6fc4c86fe4f85593796c8",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1225,
+          "ram": 164,
+          "cell": 536871020,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        },
+        "release": {
+          "sha256": "b377a99c76d4946790a232d9da53fb1739651af7f48aa6ca904e002895b955c4",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 953,
+          "ram": 152,
+          "cell": 536871016,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        }
+      },
+      "import-localcb": {
+        "native": {
+          "device": "STM32F401CC",
+          "sha256": "92eb3d188f629aa42434ced7e52bbb4865aa5b9067ca56335f8b046fb4ea71fa",
+          "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "checks": 6
+        },
+        "debug": {
+          "sha256": "ddb04535ac97783bbbc0531a5249f924c327a16939070628fc35283115a615c9",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1257,
+          "ram": 164,
+          "cell": 536871020,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "LOCALREADER",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "LOCALREADER",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        },
+        "release": {
+          "sha256": "c4dae93b954a7acc6b36fd436d91532f178a1bf3405f6d5ea69ce38f0bf11079",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 965,
+          "ram": 152,
+          "cell": 536871016,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "LOCALREADER",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "LOCALREADER",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        }
+      }
+    },
+    "STM32F401RC": {
+      "global-pointer": {
+        "native": {
+          "device": "STM32F401RC",
+          "sha256": "d6f27b4a77f1c859f57caa06d739bd4fcebb0debdb6512d4dee3d1e89d1a85f3",
+          "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "checks": 6
+        },
+        "debug": {
+          "sha256": "87a8beb861883ed54c67cee559b9a72243530b1e5ea962a45a4c121448c027c2",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1205,
+          "ram": 156,
+          "cell": 536871016,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        },
+        "release": {
+          "sha256": "ed1325a8d4aa9df5511c38982636fd4dc25f23c0c0c75dd16d5edac686a4281e",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 933,
+          "ram": 140,
+          "cell": 536871008,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        }
+      },
+      "global-formal": {
+        "native": {
+          "device": "STM32F401RC",
+          "sha256": "cf3bff81b43f8e1f0e3a534a72e79cc6b3d098f662c0171384557beed6bcaa14",
+          "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "checks": 6
+        },
+        "debug": {
+          "sha256": "f2a76dd5a06a45a0a9a778c9b1aec5187a368ce1eff8525c926831979d0b6250",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1197,
+          "ram": 156,
+          "cell": 536871016,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        },
+        "release": {
+          "sha256": "ed1325a8d4aa9df5511c38982636fd4dc25f23c0c0c75dd16d5edac686a4281e",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 933,
+          "ram": 140,
+          "cell": 536871008,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        }
+      },
+      "global-scalar": {
+        "native": {
+          "device": "STM32F401RC",
+          "sha256": "3a9bc8cdece84d3fc8b99d74208ac8a17f601387179173a1820c1cebcdf56263",
+          "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "checks": 6
+        },
+        "debug": {
+          "sha256": "d8f53afe286b87320fbfbbcc45e3ca245d4a31b7881ce681423ab80041469ee2",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1217,
+          "ram": 156,
+          "cell": 536871016,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        },
+        "release": {
+          "sha256": "ea1d64842f5684635a58471eda2612e96d45125585c4aebabceafd37c19dab38",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 933,
+          "ram": 140,
+          "cell": 536871008,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        }
+      },
+      "global-localcb": {
+        "native": {
+          "device": "STM32F401RC",
+          "sha256": "92eb3d188f629aa42434ced7e52bbb4865aa5b9067ca56335f8b046fb4ea71fa",
+          "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "checks": 6
+        },
+        "debug": {
+          "sha256": "5222ab5b2f8318eec433f28f86842ce88d8388bead3395abc7a9cd9ea8698452",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1249,
+          "ram": 156,
+          "cell": 536871016,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "LOCALREADER",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "LOCALREADER",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        },
+        "release": {
+          "sha256": "ccb11ed7708fa88f7b88fabba6390280f332fadfe13b06f25cfb33c183d965a8",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 945,
+          "ram": 140,
+          "cell": 536871008,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "LOCALREADER",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "LOCALREADER",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        }
+      },
+      "import-pointer": {
+        "native": {
+          "device": "STM32F401RC",
+          "sha256": "d6f27b4a77f1c859f57caa06d739bd4fcebb0debdb6512d4dee3d1e89d1a85f3",
+          "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "checks": 6
+        },
+        "debug": {
+          "sha256": "0aa4ccf7c736b82738a6065508dbe03f14865c94e74dfeb4edf840f027eda661",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1213,
+          "ram": 164,
+          "cell": 536871020,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        },
+        "release": {
+          "sha256": "7220f1d6b1d81b8b2071c56751f8413855bc26129de46b0044937b4b7e307d7d",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 953,
+          "ram": 152,
+          "cell": 536871016,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        }
+      },
+      "import-formal": {
+        "native": {
+          "device": "STM32F401RC",
+          "sha256": "cf3bff81b43f8e1f0e3a534a72e79cc6b3d098f662c0171384557beed6bcaa14",
+          "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "checks": 6
+        },
+        "debug": {
+          "sha256": "563133489d4cd1f3b2c3d51305c768f0c86957e06d1fb093dfaae4752de76418",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1205,
+          "ram": 164,
+          "cell": 536871020,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        },
+        "release": {
+          "sha256": "7220f1d6b1d81b8b2071c56751f8413855bc26129de46b0044937b4b7e307d7d",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 953,
+          "ram": 152,
+          "cell": 536871016,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        }
+      },
+      "import-scalar": {
+        "native": {
+          "device": "STM32F401RC",
+          "sha256": "3a9bc8cdece84d3fc8b99d74208ac8a17f601387179173a1820c1cebcdf56263",
+          "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "checks": 6
+        },
+        "debug": {
+          "sha256": "46e9cd8f054d6dcdd667f14afbb3764d749049971ba6fc4c86fe4f85593796c8",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1225,
+          "ram": 164,
+          "cell": 536871020,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        },
+        "release": {
+          "sha256": "b377a99c76d4946790a232d9da53fb1739651af7f48aa6ca904e002895b955c4",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 953,
+          "ram": 152,
+          "cell": 536871016,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        }
+      },
+      "import-localcb": {
+        "native": {
+          "device": "STM32F401RC",
+          "sha256": "92eb3d188f629aa42434ced7e52bbb4865aa5b9067ca56335f8b046fb4ea71fa",
+          "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "checks": 6
+        },
+        "debug": {
+          "sha256": "ddb04535ac97783bbbc0531a5249f924c327a16939070628fc35283115a615c9",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1257,
+          "ram": 164,
+          "cell": 536871020,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "LOCALREADER",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "LOCALREADER",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        },
+        "release": {
+          "sha256": "c4dae93b954a7acc6b36fd436d91532f178a1bf3405f6d5ea69ce38f0bf11079",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 965,
+          "ram": 152,
+          "cell": 536871016,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "LOCALREADER",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "LOCALREADER",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        }
+      }
+    },
+    "STM32F401RE": {
+      "global-pointer": {
+        "native": {
+          "device": "STM32F401RE",
+          "sha256": "aaa0c03d7e3f8efc556ac2fcfcf21f5e5a2b742c86fbed12845fb3dedd41f47f",
+          "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "checks": 6
+        },
+        "debug": {
+          "sha256": "262dcd5b58e576d1ef7071e69e7a8dafb60b9576a34dc207682dbd2ca617d479",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1205,
+          "ram": 156,
+          "cell": 536871016,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        },
+        "release": {
+          "sha256": "6970c3de4bdf81172b143b4e2c614e0c41416d0dd605359b05803a443169590e",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 933,
+          "ram": 140,
+          "cell": 536871008,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        }
+      },
+      "global-formal": {
+        "native": {
+          "device": "STM32F401RE",
+          "sha256": "38c966f82e19351cc4aa80deed491b448cfa75d16d859e266d13cbd1d0546e2f",
+          "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "checks": 6
+        },
+        "debug": {
+          "sha256": "e4f3beae3f74bd4bc6498c81efa5f02f65e9ad809527d037021fdf42ad338f4c",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1197,
+          "ram": 156,
+          "cell": 536871016,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        },
+        "release": {
+          "sha256": "6970c3de4bdf81172b143b4e2c614e0c41416d0dd605359b05803a443169590e",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 933,
+          "ram": 140,
+          "cell": 536871008,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        }
+      },
+      "global-scalar": {
+        "native": {
+          "device": "STM32F401RE",
+          "sha256": "054287ce7b22938a884a587ccaad4c95765142b43bcb0f96e1a0e052eb4aa524",
+          "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "checks": 6
+        },
+        "debug": {
+          "sha256": "f695ef3ec38e61ed0856978ea8b11871efb17fc4e941b5a8a2e44dd1d87bbbda",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1217,
+          "ram": 156,
+          "cell": 536871016,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        },
+        "release": {
+          "sha256": "d7dc7292b1e624e10fbf580e3240acf689d12011e9daabf3a99215ab04470123",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 933,
+          "ram": 140,
+          "cell": 536871008,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        }
+      },
+      "global-localcb": {
+        "native": {
+          "device": "STM32F401RE",
+          "sha256": "b7910b600f0bc01d6a86a13cf93e3b3d218e7dbe43ce60035bd82d23fdbf8ed9",
+          "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "checks": 6
+        },
+        "debug": {
+          "sha256": "3761249fe41a6f9e45e72d542830651824bb12d8dd6478e2017a311fc4d097b1",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1249,
+          "ram": 156,
+          "cell": 536871016,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "LOCALREADER",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "LOCALREADER",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        },
+        "release": {
+          "sha256": "ec1e306d2e4b3349e6e1441710f4d9fcb89b82519b77df0f88e692475008427a",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 945,
+          "ram": 140,
+          "cell": 536871008,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "LOCALREADER",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "LOCALREADER",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        }
+      },
+      "import-pointer": {
+        "native": {
+          "device": "STM32F401RE",
+          "sha256": "aaa0c03d7e3f8efc556ac2fcfcf21f5e5a2b742c86fbed12845fb3dedd41f47f",
+          "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "checks": 6
+        },
+        "debug": {
+          "sha256": "eab3139371fbab3c5398bcb7c175b9e7b317863a002ebda35c439f6305ade0a6",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1213,
+          "ram": 164,
+          "cell": 536871020,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        },
+        "release": {
+          "sha256": "ecf56decad32fb7b54bf561152c0740d944ff908cb8dd10012279c23ceea5f66",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 953,
+          "ram": 152,
+          "cell": 536871016,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        }
+      },
+      "import-formal": {
+        "native": {
+          "device": "STM32F401RE",
+          "sha256": "38c966f82e19351cc4aa80deed491b448cfa75d16d859e266d13cbd1d0546e2f",
+          "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "checks": 6
+        },
+        "debug": {
+          "sha256": "da86bb18110b59cbcfce009b272f769c2b60a28545d1b11bb66403bc40ed6e54",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1205,
+          "ram": 164,
+          "cell": 536871020,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        },
+        "release": {
+          "sha256": "ecf56decad32fb7b54bf561152c0740d944ff908cb8dd10012279c23ceea5f66",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 953,
+          "ram": 152,
+          "cell": 536871016,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        }
+      },
+      "import-scalar": {
+        "native": {
+          "device": "STM32F401RE",
+          "sha256": "054287ce7b22938a884a587ccaad4c95765142b43bcb0f96e1a0e052eb4aa524",
+          "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "checks": 6
+        },
+        "debug": {
+          "sha256": "7b827bd4f15423da0346379fcec04a9aba46ac68d6c862f1fd0c10d41f68aba2",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1225,
+          "ram": 164,
+          "cell": 536871020,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        },
+        "release": {
+          "sha256": "fc8aa24d9080f7090370b8ca0a4b59c0291deee28024cf6baa48b85452f74cc3",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 953,
+          "ram": 152,
+          "cell": 536871016,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        }
+      },
+      "import-localcb": {
+        "native": {
+          "device": "STM32F401RE",
+          "sha256": "b7910b600f0bc01d6a86a13cf93e3b3d218e7dbe43ce60035bd82d23fdbf8ed9",
+          "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "checks": 6
+        },
+        "debug": {
+          "sha256": "c19f03dc3c30410b6ecf07d768fd982fef6736defa4adae97c4cda42721aba55",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1257,
+          "ram": 164,
+          "cell": 536871020,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "LOCALREADER",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "LOCALREADER",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        },
+        "release": {
+          "sha256": "80d4369f72c5c986988b3096eb1fef4dc52b28df1ae426759faf7046a115f700",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 965,
+          "ram": 152,
+          "cell": 536871016,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "LOCALREADER",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "LOCALREADER",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        }
+      }
+    },
+    "STM32F405RG": {
+      "global-pointer": {
+        "native": {
+          "device": "STM32F405RG",
+          "sha256": "216fffacb241a708d471e33201ab41427c01a3197e7e89b1a61be55f8a88c73e",
+          "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "checks": 6
+        },
+        "debug": {
+          "sha256": "78e23813690ff40579d8ba5e51446af71e2053b13321f6a0d170fc6cb9d6cc12",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1193,
+          "ram": 156,
+          "cell": 536871016,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        },
+        "release": {
+          "sha256": "d8537ae285b4c8ff5bbfbfcd7567792bbb0c8adfce431bc111ed68f1412eac9f",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 921,
+          "ram": 140,
+          "cell": 536871008,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        }
+      },
+      "global-formal": {
+        "native": {
+          "device": "STM32F405RG",
+          "sha256": "fb872df521f0fdba3433dff1bae038a18b4e9d73c6a5a45a4e11f103d926d04d",
+          "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "checks": 6
+        },
+        "debug": {
+          "sha256": "0c9ed20471c6292cf3466e875d445ec237277aff83de894e1259762b61ee839f",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1185,
+          "ram": 156,
+          "cell": 536871016,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        },
+        "release": {
+          "sha256": "d8537ae285b4c8ff5bbfbfcd7567792bbb0c8adfce431bc111ed68f1412eac9f",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 921,
+          "ram": 140,
+          "cell": 536871008,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        }
+      },
+      "global-scalar": {
+        "native": {
+          "device": "STM32F405RG",
+          "sha256": "695a82d7f7d339529a8955808810b180e2758013c7d72b256d300059887044a4",
+          "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "checks": 6
+        },
+        "debug": {
+          "sha256": "4aacedd7eea2bbba195ee85b93a36e1515115e8025c04e252d8f9b08b4b50918",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1205,
+          "ram": 156,
+          "cell": 536871016,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        },
+        "release": {
+          "sha256": "d5e0fbfa8bdd273cafd834b2ec1c49774ff3967e741d54666011b2bffe20ed24",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 921,
+          "ram": 140,
+          "cell": 536871008,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        }
+      },
+      "global-localcb": {
+        "native": {
+          "device": "STM32F405RG",
+          "sha256": "a055ac7fe32c11d412b0a2d9d711d8f7b0974cab1bc1c1ea8c27868b46b2dfc5",
+          "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "checks": 6
+        },
+        "debug": {
+          "sha256": "885e65829eebe12e0f64407ddcd1f8ca2fa05fb78a73154db2ba2941f8780008",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1237,
+          "ram": 156,
+          "cell": 536871016,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "LOCALREADER",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "LOCALREADER",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        },
+        "release": {
+          "sha256": "e0c01425491556d0125ac9e21060f8e7eb544a1e55420224608b13b15bc2c9f6",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 933,
+          "ram": 140,
+          "cell": 536871008,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "LOCALREADER",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "LOCALREADER",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        }
+      },
+      "import-pointer": {
+        "native": {
+          "device": "STM32F405RG",
+          "sha256": "216fffacb241a708d471e33201ab41427c01a3197e7e89b1a61be55f8a88c73e",
+          "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "checks": 6
+        },
+        "debug": {
+          "sha256": "48f7fc035d9cf041c34eb473ec2c6572c14f7d4c73f7d47c18515a9d84ea484d",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1201,
+          "ram": 164,
+          "cell": 536871020,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        },
+        "release": {
+          "sha256": "2673fa092e66e4b095aafaf3db799425639b9d6b08cae26a6b697b81a68dbb78",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 941,
+          "ram": 152,
+          "cell": 536871016,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        }
+      },
+      "import-formal": {
+        "native": {
+          "device": "STM32F405RG",
+          "sha256": "fb872df521f0fdba3433dff1bae038a18b4e9d73c6a5a45a4e11f103d926d04d",
+          "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "checks": 6
+        },
+        "debug": {
+          "sha256": "d7cf0c7bcc47125250b49729e096ac4c048ec621b41e6fac9cc8e2200d2c012c",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1193,
+          "ram": 164,
+          "cell": 536871020,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        },
+        "release": {
+          "sha256": "2673fa092e66e4b095aafaf3db799425639b9d6b08cae26a6b697b81a68dbb78",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 941,
+          "ram": 152,
+          "cell": 536871016,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        }
+      },
+      "import-scalar": {
+        "native": {
+          "device": "STM32F405RG",
+          "sha256": "695a82d7f7d339529a8955808810b180e2758013c7d72b256d300059887044a4",
+          "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "checks": 6
+        },
+        "debug": {
+          "sha256": "001babb0ce6a1be92723a5f22c33f4ac14b69da6a7de08d97ae4a428bef36d09",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1213,
+          "ram": 164,
+          "cell": 536871020,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        },
+        "release": {
+          "sha256": "a2bdf80f743ee47459bb74888ccb4a7cd3a83a012be0cda55c96518becb1fb1a",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 941,
+          "ram": 152,
+          "cell": 536871016,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        }
+      },
+      "import-localcb": {
+        "native": {
+          "device": "STM32F405RG",
+          "sha256": "a055ac7fe32c11d412b0a2d9d711d8f7b0974cab1bc1c1ea8c27868b46b2dfc5",
+          "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "checks": 6
+        },
+        "debug": {
+          "sha256": "d2382af9132b340a3667705fbbe91da6fe3bb791bc109f107b52237da8d1775e",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1245,
+          "ram": 164,
+          "cell": 536871020,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "LOCALREADER",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "LOCALREADER",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        },
+        "release": {
+          "sha256": "dcf8dd52943c3436e8930d7fb7ba3db39396cb408728ddcaacd683d209529643",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 953,
+          "ram": 152,
+          "cell": 536871016,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "LOCALREADER",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "LOCALREADER",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        }
+      }
+    },
+    "STM32F407VG": {
+      "global-pointer": {
+        "native": {
+          "device": "STM32F407VG",
+          "sha256": "216fffacb241a708d471e33201ab41427c01a3197e7e89b1a61be55f8a88c73e",
+          "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "checks": 6
+        },
+        "debug": {
+          "sha256": "2eae2fe5ac9e8405dbec402c36f23b5ddd2968dbf541413c97a22d269fe61b9c",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1193,
+          "ram": 156,
+          "cell": 536871016,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        },
+        "release": {
+          "sha256": "99892f32e552f13e2cb3b9f15cb0c78f80982be5dcc4f7e8bac96671a964a4ab",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 921,
+          "ram": 140,
+          "cell": 536871008,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        }
+      },
+      "global-formal": {
+        "native": {
+          "device": "STM32F407VG",
+          "sha256": "fb872df521f0fdba3433dff1bae038a18b4e9d73c6a5a45a4e11f103d926d04d",
+          "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "checks": 6
+        },
+        "debug": {
+          "sha256": "eb08b166f9cb3ebab42e46353b9873c6bf9fdd7e2e668bec4ba18bd022fc2a9a",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1185,
+          "ram": 156,
+          "cell": 536871016,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        },
+        "release": {
+          "sha256": "99892f32e552f13e2cb3b9f15cb0c78f80982be5dcc4f7e8bac96671a964a4ab",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 921,
+          "ram": 140,
+          "cell": 536871008,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        }
+      },
+      "global-scalar": {
+        "native": {
+          "device": "STM32F407VG",
+          "sha256": "695a82d7f7d339529a8955808810b180e2758013c7d72b256d300059887044a4",
+          "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "checks": 6
+        },
+        "debug": {
+          "sha256": "a0f5bec54e50fd955900da211628699f53be15205560f1d741576dbb70dad8ad",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1205,
+          "ram": 156,
+          "cell": 536871016,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        },
+        "release": {
+          "sha256": "6c8f1f31f4cc2b6f267885b5155c3c4a9dfdbefd63a558d7e34f2330867ca5bc",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 921,
+          "ram": 140,
+          "cell": 536871008,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        }
+      },
+      "global-localcb": {
+        "native": {
+          "device": "STM32F407VG",
+          "sha256": "a055ac7fe32c11d412b0a2d9d711d8f7b0974cab1bc1c1ea8c27868b46b2dfc5",
+          "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "checks": 6
+        },
+        "debug": {
+          "sha256": "3e69aad9b1e5d4572972387718e511a4ad0552ca84ff6f8dfe0054ab2bad08a3",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1237,
+          "ram": 156,
+          "cell": 536871016,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "LOCALREADER",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "LOCALREADER",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        },
+        "release": {
+          "sha256": "3e09da9395ef4ad11094e13e7cd7ddceabc46909050b4018be01338b57f09b68",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 933,
+          "ram": 140,
+          "cell": 536871008,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "LOCALREADER",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "LOCALREADER",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        }
+      },
+      "import-pointer": {
+        "native": {
+          "device": "STM32F407VG",
+          "sha256": "216fffacb241a708d471e33201ab41427c01a3197e7e89b1a61be55f8a88c73e",
+          "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "checks": 6
+        },
+        "debug": {
+          "sha256": "efd6330a67f73eb7479282ccd01101e90d72e59fb0f70d6e08201ce6a2a6ef22",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1201,
+          "ram": 164,
+          "cell": 536871020,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        },
+        "release": {
+          "sha256": "28228d552391c6374dea49c270307672faca3cbee99f725c379547258462f354",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 941,
+          "ram": 152,
+          "cell": 536871016,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        }
+      },
+      "import-formal": {
+        "native": {
+          "device": "STM32F407VG",
+          "sha256": "fb872df521f0fdba3433dff1bae038a18b4e9d73c6a5a45a4e11f103d926d04d",
+          "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "checks": 6
+        },
+        "debug": {
+          "sha256": "08acd09713e194156e654206aba80520ff25f313807abebdb78c8d8f4ca6d9d8",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1193,
+          "ram": 164,
+          "cell": 536871020,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        },
+        "release": {
+          "sha256": "28228d552391c6374dea49c270307672faca3cbee99f725c379547258462f354",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 941,
+          "ram": 152,
+          "cell": 536871016,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        }
+      },
+      "import-scalar": {
+        "native": {
+          "device": "STM32F407VG",
+          "sha256": "695a82d7f7d339529a8955808810b180e2758013c7d72b256d300059887044a4",
+          "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "checks": 6
+        },
+        "debug": {
+          "sha256": "ae4aec8da49efbbede4a4d5bd568c1499e05ba73fb21fa1a1ece7cc6ed4e4e24",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1213,
+          "ram": 164,
+          "cell": 536871020,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        },
+        "release": {
+          "sha256": "0d06cd706bab03bd0c3570829974da3f34c562aff729deb7314b1a8ec906eb50",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 941,
+          "ram": 152,
+          "cell": 536871016,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        }
+      },
+      "import-localcb": {
+        "native": {
+          "device": "STM32F407VG",
+          "sha256": "a055ac7fe32c11d412b0a2d9d711d8f7b0974cab1bc1c1ea8c27868b46b2dfc5",
+          "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "checks": 6
+        },
+        "debug": {
+          "sha256": "bc99213921a3ce10030d615ec6eccc3a9ef4cec3edd307f5c08a4b4905955936",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1245,
+          "ram": 164,
+          "cell": 536871020,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "LOCALREADER",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "LOCALREADER",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        },
+        "release": {
+          "sha256": "7a8a5e8f8733af3c73c14c1aa684f7cba03b21f9020d89e6f7c7567cff5783a0",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 953,
+          "ram": 152,
+          "cell": 536871016,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "LOCALREADER",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "LOCALREADER",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        }
+      }
+    },
+    "STM32F767ZI": {
+      "global-pointer": {
+        "native": {
+          "device": "STM32F767ZI",
+          "sha256": "d44884f126e695b816fa3e068cc3e7dd52c698afa185e3c166fc5ffd3db012b4",
+          "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "checks": 6
+        },
+        "debug": {
+          "sha256": "25660f72cb0751899072a890ed6cd202cb8197182b2f1d82fb78340dbcd2678a",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1273,
+          "ram": 148,
+          "cell": 537002088,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        },
+        "release": {
+          "sha256": "8691aff44e4b5eb73198d8bdabc7332bb2d4b0cd35110a493fafd4a20c81369c",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1001,
+          "ram": 128,
+          "cell": 537002080,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        }
+      },
+      "global-formal": {
+        "native": {
+          "device": "STM32F767ZI",
+          "sha256": "223b4e169bfd149ce1c29b133e0ba1d573099af61fd70cbd899310e3a7166189",
+          "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "checks": 6
+        },
+        "debug": {
+          "sha256": "4fad83933334930f787037e7decb35a8c2bb9d1d78fcabdd53212dda5f33822c",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1265,
+          "ram": 148,
+          "cell": 537002088,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        },
+        "release": {
+          "sha256": "8691aff44e4b5eb73198d8bdabc7332bb2d4b0cd35110a493fafd4a20c81369c",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1001,
+          "ram": 128,
+          "cell": 537002080,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        }
+      },
+      "global-scalar": {
+        "native": {
+          "device": "STM32F767ZI",
+          "sha256": "cf62d1e29bfc149dc64374b3c0fa7f18be7479f9ed316d047c004a76844e047d",
+          "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "checks": 6
+        },
+        "debug": {
+          "sha256": "b8f9a5029e1170a92b358d7bf9d1c445b28ba69b9a99b938bb46ed510baa017e",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1285,
+          "ram": 148,
+          "cell": 537002088,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        },
+        "release": {
+          "sha256": "9e85cde46aca5605ccc399be32e40003b8dcd7746dfcac1eb85d54af48431b32",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1001,
+          "ram": 128,
+          "cell": 537002080,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        }
+      },
+      "global-localcb": {
+        "native": {
+          "device": "STM32F767ZI",
+          "sha256": "45f6fb7a189bc6b3c019692bd5860a9f5eaf89f90e0cc75cceb3f35d5a9fd142",
+          "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "checks": 6
+        },
+        "debug": {
+          "sha256": "da92b04f5cd6bae3aa082622960c8b6e19214b4ba478aed40ecd3dacbbc59f26",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1317,
+          "ram": 148,
+          "cell": 537002088,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "LOCALREADER",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "LOCALREADER",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        },
+        "release": {
+          "sha256": "91147e5e1800db3506cfbd96e1ade0bd1b940600553c903583d2063db875c1cf",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1013,
+          "ram": 128,
+          "cell": 537002080,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "LOCALREADER",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "LOCALREADER",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        }
+      },
+      "import-pointer": {
+        "native": {
+          "device": "STM32F767ZI",
+          "sha256": "d44884f126e695b816fa3e068cc3e7dd52c698afa185e3c166fc5ffd3db012b4",
+          "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "checks": 6
+        },
+        "debug": {
+          "sha256": "796b37cde3ac533eb283de2d219b73b080e7548564db751891714f9043edab83",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1281,
+          "ram": 156,
+          "cell": 537002092,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        },
+        "release": {
+          "sha256": "84bcbedce6d83cc25d35c497df574d0d4b149a330b3d912625289fcd0d9bbf18",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1021,
+          "ram": 140,
+          "cell": 537002088,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        }
+      },
+      "import-formal": {
+        "native": {
+          "device": "STM32F767ZI",
+          "sha256": "223b4e169bfd149ce1c29b133e0ba1d573099af61fd70cbd899310e3a7166189",
+          "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "checks": 6
+        },
+        "debug": {
+          "sha256": "22f2a527dc4998bba05d947c8629db43ee4ff423a7195486bc12c90de426197f",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1273,
+          "ram": 156,
+          "cell": 537002092,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        },
+        "release": {
+          "sha256": "84bcbedce6d83cc25d35c497df574d0d4b149a330b3d912625289fcd0d9bbf18",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1021,
+          "ram": 140,
+          "cell": 537002088,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        }
+      },
+      "import-scalar": {
+        "native": {
+          "device": "STM32F767ZI",
+          "sha256": "cf62d1e29bfc149dc64374b3c0fa7f18be7479f9ed316d047c004a76844e047d",
+          "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "checks": 6
+        },
+        "debug": {
+          "sha256": "074e806122ac4865b244bc9ebf9d617b37db462e169d7b09b692a2d5eb352719",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1293,
+          "ram": 156,
+          "cell": 537002092,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        },
+        "release": {
+          "sha256": "ebd8adede458a49e15343ff125c441df527721ed65fc236b8e19784fe625052f",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1021,
+          "ram": 140,
+          "cell": 537002088,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        }
+      },
+      "import-localcb": {
+        "native": {
+          "device": "STM32F767ZI",
+          "sha256": "45f6fb7a189bc6b3c019692bd5860a9f5eaf89f90e0cc75cceb3f35d5a9fd142",
+          "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "checks": 6
+        },
+        "debug": {
+          "sha256": "d998e4a1581ad086333b3a8fd66f0f249b71f16e62f6f0d28eb27dc9eb43eabf",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1325,
+          "ram": 156,
+          "cell": 537002092,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "LOCALREADER",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "LOCALREADER",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        },
+        "release": {
+          "sha256": "d7c31c59cb76a0d436f94bec3adab0a577f889f642cbe310b451bdd8768fc040",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1033,
+          "ram": 140,
+          "cell": 537002088,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "LOCALREADER",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "LOCALREADER",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        }
+      }
+    },
+    "STM32H743VI": {
+      "global-pointer": {
+        "native": {
+          "device": "STM32H743VI",
+          "sha256": "df096d975f77462f141494704fa3467f837c98b8009e2a9bf936feab4f187945",
+          "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "checks": 6
+        },
+        "debug": {
+          "sha256": "136414c11b42ec58403e0e8a19b1524182361e6d1d5fb15a4d03a85a86dc0e9e",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1433,
+          "ram": 148,
+          "cell": 603979880,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        },
+        "release": {
+          "sha256": "530c09f6bd20560c043572187287e51fbe3a2ff2ede2c7d3a521d516e6438905",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1161,
+          "ram": 128,
+          "cell": 603979872,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        }
+      },
+      "global-formal": {
+        "native": {
+          "device": "STM32H743VI",
+          "sha256": "9aab6e8c1d17f47021c7af69d07c621398fe5c90a84788fd49b16d91290dc98d",
+          "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "checks": 6
+        },
+        "debug": {
+          "sha256": "9fdc1a88599d83f73500dc5d9b8ae568251de6b0981efceefb2d10d395bac7bd",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1425,
+          "ram": 148,
+          "cell": 603979880,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        },
+        "release": {
+          "sha256": "530c09f6bd20560c043572187287e51fbe3a2ff2ede2c7d3a521d516e6438905",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1161,
+          "ram": 128,
+          "cell": 603979872,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        }
+      },
+      "global-scalar": {
+        "native": {
+          "device": "STM32H743VI",
+          "sha256": "12345e3d7a9b04481e1762f330b738d153f86359d551615b03814ff609ed9e8b",
+          "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "checks": 6
+        },
+        "debug": {
+          "sha256": "37aa8d06347492272e1d3c18c20ef474fb5c47d000f4d42578349f3879629d63",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1445,
+          "ram": 148,
+          "cell": 603979880,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        },
+        "release": {
+          "sha256": "764f72f8ce808a74b0eddfec7d7a145c1f0d474c5c6570af7da2833d09cd4477",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1161,
+          "ram": 128,
+          "cell": 603979872,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        }
+      },
+      "global-localcb": {
+        "native": {
+          "device": "STM32H743VI",
+          "sha256": "68bf39d7a0224cba2c03b515f51c85f50821400f81bf65d3a8f38c5365ca5ed0",
+          "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "checks": 6
+        },
+        "debug": {
+          "sha256": "866e68b4d99900c23caf6ba9282f20ee84fe5a51d21ccb8297620bb41f61e00b",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1477,
+          "ram": 148,
+          "cell": 603979880,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "LOCALREADER",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "LOCALREADER",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        },
+        "release": {
+          "sha256": "530e25fae25131550d16afd94d397231c1fa34a7a8175ccf26b1359929569ab0",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1173,
+          "ram": 128,
+          "cell": 603979872,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "LOCALREADER",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "LOCALREADER",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        }
+      },
+      "import-pointer": {
+        "native": {
+          "device": "STM32H743VI",
+          "sha256": "df096d975f77462f141494704fa3467f837c98b8009e2a9bf936feab4f187945",
+          "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "checks": 6
+        },
+        "debug": {
+          "sha256": "d113ef171faf177319b9622415e92485b2646e05964375096aa42711be902ddf",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1441,
+          "ram": 156,
+          "cell": 603979884,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        },
+        "release": {
+          "sha256": "08eae73e3a50eae28606d5c250c7df907bc8b417efcad6e2993536d546483869",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1181,
+          "ram": 140,
+          "cell": 603979880,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        }
+      },
+      "import-formal": {
+        "native": {
+          "device": "STM32H743VI",
+          "sha256": "9aab6e8c1d17f47021c7af69d07c621398fe5c90a84788fd49b16d91290dc98d",
+          "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "checks": 6
+        },
+        "debug": {
+          "sha256": "281fd5539f40d38c6791dcc30539beab4de347c8203314ffa71173bdfe79aa4e",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1433,
+          "ram": 156,
+          "cell": 603979884,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        },
+        "release": {
+          "sha256": "08eae73e3a50eae28606d5c250c7df907bc8b417efcad6e2993536d546483869",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1181,
+          "ram": 140,
+          "cell": 603979880,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        }
+      },
+      "import-scalar": {
+        "native": {
+          "device": "STM32H743VI",
+          "sha256": "12345e3d7a9b04481e1762f330b738d153f86359d551615b03814ff609ed9e8b",
+          "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "checks": 6
+        },
+        "debug": {
+          "sha256": "7a52f589051dcbf6236e51df40f5df9d3e50c8c69e05924b84e03e3571e2449b",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1453,
+          "ram": 156,
+          "cell": 603979884,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        },
+        "release": {
+          "sha256": "bf81eddd61255973b689ca311580d0ce1b51edb7fe14c0e6765de09ca27dd0a5",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1181,
+          "ram": 140,
+          "cell": 603979880,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        }
+      },
+      "import-localcb": {
+        "native": {
+          "device": "STM32H743VI",
+          "sha256": "68bf39d7a0224cba2c03b515f51c85f50821400f81bf65d3a8f38c5365ca5ed0",
+          "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "checks": 6
+        },
+        "debug": {
+          "sha256": "c00f2fc7ee5d4c684f8d0c80add553db00321765530a91308f580738e42d36a2",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1485,
+          "ram": 156,
+          "cell": 603979884,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "LOCALREADER",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "LOCALREADER",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        },
+        "release": {
+          "sha256": "598a8cbe0ba0b85a67e553ffc38ed156e4cf6639f57c62be81a481b11cba87bc",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1193,
+          "ram": 140,
+          "cell": 603979880,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "LOCALREADER",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "LOCALREADER",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        }
+      }
+    },
+    "STM32H723ZG": {
+      "global-pointer": {
+        "native": {
+          "skipped": "No STM32H723ZG.mlk"
+        },
+        "debug": {
+          "sha256": "9f50f3217972831cbdb536d638f81cddc62c67102793a91e7b8eed07a5e6c4c7",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1485,
+          "ram": 148,
+          "cell": 603979880,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        },
+        "release": {
+          "sha256": "c75cec64efbbcecc0fefb5b3ec3a718ff0f395090ee05fc01c1de6dc6085d746",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1213,
+          "ram": 128,
+          "cell": 603979872,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        }
+      },
+      "global-formal": {
+        "native": {
+          "skipped": "No STM32H723ZG.mlk"
+        },
+        "debug": {
+          "sha256": "eb017d7424e809b3cf6c27dfe21468f90926ce14140a30491144c7ee64668bf8",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1477,
+          "ram": 148,
+          "cell": 603979880,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        },
+        "release": {
+          "sha256": "c75cec64efbbcecc0fefb5b3ec3a718ff0f395090ee05fc01c1de6dc6085d746",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1213,
+          "ram": 128,
+          "cell": 603979872,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        }
+      },
+      "global-scalar": {
+        "native": {
+          "skipped": "No STM32H723ZG.mlk"
+        },
+        "debug": {
+          "sha256": "f06c9eac4036d520f00d2c27b7279c91bac6150c80c65c31a891e5f4823b23fc",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1497,
+          "ram": 148,
+          "cell": 603979880,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        },
+        "release": {
+          "sha256": "51bf3f41571b237f87f8ba313a0f515126a92bf06bb0cde9249588fb611ad04e",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1213,
+          "ram": 128,
+          "cell": 603979872,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        }
+      },
+      "global-localcb": {
+        "native": {
+          "skipped": "No STM32H723ZG.mlk"
+        },
+        "debug": {
+          "sha256": "784c3bc6f966301c48dbbaaf2bc03f161432c487775fbdbd604106bd7a673dc9",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1529,
+          "ram": 148,
+          "cell": 603979880,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "LOCALREADER",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "LOCALREADER",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        },
+        "release": {
+          "sha256": "2530d305f717ebd9485d8b8825502dc573b9f6481da33ef2a14d4ca570ab0744",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1225,
+          "ram": 128,
+          "cell": 603979872,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "LOCALREADER",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "LOCALREADER",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        }
+      },
+      "import-pointer": {
+        "native": {
+          "skipped": "No STM32H723ZG.mlk"
+        },
+        "debug": {
+          "sha256": "1836df219eb36e7b99ae9db3f1369ea992193ae55f3615a616532c2e3d8ae02a",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1493,
+          "ram": 156,
+          "cell": 603979884,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        },
+        "release": {
+          "sha256": "8f33d2538e9a0093d171dbd4fbea29ecad5035f2a40ede8e973b625a7be8515f",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1233,
+          "ram": 140,
+          "cell": 603979880,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        }
+      },
+      "import-formal": {
+        "native": {
+          "skipped": "No STM32H723ZG.mlk"
+        },
+        "debug": {
+          "sha256": "927dd69847cbe33e39eec6adeb6c5f40e6d5cc5a5c38e0050b391d4b2bb1dacd",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1485,
+          "ram": 156,
+          "cell": 603979884,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        },
+        "release": {
+          "sha256": "8f33d2538e9a0093d171dbd4fbea29ecad5035f2a40ede8e973b625a7be8515f",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1233,
+          "ram": 140,
+          "cell": 603979880,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        }
+      },
+      "import-scalar": {
+        "native": {
+          "skipped": "No STM32H723ZG.mlk"
+        },
+        "debug": {
+          "sha256": "8fe81899760007f431499ae60f16d25fd7d49c38dabdf690de34aa048717865b",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1505,
+          "ram": 156,
+          "cell": 603979884,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        },
+        "release": {
+          "sha256": "7d40c31e5ce34eea67018c8888567c0cf7af2bc4e35c6f9857a270efac1cc78c",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1233,
+          "ram": 140,
+          "cell": 603979880,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        }
+      },
+      "import-localcb": {
+        "native": {
+          "skipped": "No STM32H723ZG.mlk"
+        },
+        "debug": {
+          "sha256": "16df57cff97ae8bd9058fa7e86e4cb34068f3d69ff11a88fe5eb53cb512f8f18",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1537,
+          "ram": 156,
+          "cell": 603979884,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "LOCALREADER",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "LOCALREADER",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        },
+        "release": {
+          "sha256": "104b7459919d35208f268bc4206558480cb6cf60b5b99489533ed03bb8e48c06",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "flash": 1245,
+          "ram": 140,
+          "cell": 603979880,
+          "entries": [
+            [
+              "READER",
+              19
+            ],
+            [
+              "LOCALPICK",
+              19
+            ],
+            [
+              "LOCALREADER",
+              19
+            ],
+            [
+              "READER",
+              26
+            ],
+            [
+              "LOCALPICK",
+              26
+            ],
+            [
+              "LOCALREADER",
+              26
+            ],
+            [
+              "READER",
+              33
+            ]
+          ],
+          "checks": 6
+        }
+      }
+    }
+  },
+  "long": {
+    "hardwareTested": false,
+    "expected": [
+      30,
+      26,
+      26,
+      37,
+      33,
+      44,
+      619,
+      668,
+      717,
+      766,
+      815,
+      864,
+      913,
+      962,
+      1011,
+      1060,
+      1109,
+      1158,
+      1207,
+      1256,
+      1305,
+      1354,
+      738,
+      787,
+      836,
+      885,
+      934,
+      983,
+      1032,
+      1081,
+      1130,
+      1179,
+      1228,
+      1277,
+      1326,
+      1375,
+      1424,
+      1473
+    ],
+    "inputs": {
+      "ShadowFn.mpas": "6b78b4c700d7adc5e1c8516931061e4e0f0060ced7c9d01ec32111321320894e",
+      "Holder.mpas": "124f760f7a5cfaa779fd9d87296f734d95bd67a0b8d0a19359c39ecde4e23c00"
+    },
+    "targets": {
+      "STM32F401CC": {
+        "debug": {
+          "sha256": "7f13f42d525173cab6671c5214551ad345d59a506fd370a3ba6719cac7ee58a3",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "cell": 536871020,
+          "scratch": 536936328,
+          "checks": 38,
+          "entries": 515,
+          "flash": 7993,
+          "ram": 292,
+          "observedStackBytes": 312
+        },
+        "release": {
+          "sha256": "162f2b2a4daf4024745a934590b6cfa6342bfeb2caf23c56daac6cdcad0c7ae1",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "cell": 536871016,
+          "scratch": 536935616,
+          "checks": 38,
+          "entries": 515,
+          "flash": 5345,
+          "ram": 280,
+          "observedStackBytes": 836
+        },
+        "native": {
+          "device": "STM32F401CC",
+          "sha256": "7fbb24bd1af8ed5b90b1e120258845533a56d1a5b85cf3000084af155091ec8a",
+          "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "checks": 38
+        }
+      },
+      "STM32F401RC": {
+        "debug": {
+          "sha256": "7f13f42d525173cab6671c5214551ad345d59a506fd370a3ba6719cac7ee58a3",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "cell": 536871020,
+          "scratch": 536936328,
+          "checks": 38,
+          "entries": 515,
+          "flash": 7993,
+          "ram": 292,
+          "observedStackBytes": 312
+        },
+        "release": {
+          "sha256": "162f2b2a4daf4024745a934590b6cfa6342bfeb2caf23c56daac6cdcad0c7ae1",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "cell": 536871016,
+          "scratch": 536935616,
+          "checks": 38,
+          "entries": 515,
+          "flash": 5345,
+          "ram": 280,
+          "observedStackBytes": 836
+        },
+        "native": {
+          "device": "STM32F401RC",
+          "sha256": "7fbb24bd1af8ed5b90b1e120258845533a56d1a5b85cf3000084af155091ec8a",
+          "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "checks": 38
+        }
+      },
+      "STM32G030F6": {
+        "debug": {
+          "sha256": "90688f55ec319b46c68563983574ef2f5e93cb2b9543a170c1be484ae9cd3166",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "cell": 536871020,
+          "scratch": 536879024,
+          "checks": 38,
+          "entries": 515,
+          "flash": 6645,
+          "ram": 296,
+          "observedStackBytes": 120
+        },
+        "release": {
+          "sha256": "0d0b9dbd485dd44d150528e757fe97671b21b151ee7e3bda486001d5a4a9a129",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "cell": 536871020,
+          "scratch": 536878164,
+          "checks": 38,
+          "entries": 515,
+          "flash": 6173,
+          "ram": 296,
+          "observedStackBytes": 948
+        },
+        "native": {
+          "device": "STM32G030F6_Experimental",
+          "sha256": "5a633c07175cd34c940a5860663f47f800731ebd97fcc0b164f469c08c4ed916",
+          "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "checks": 38
+        }
+      },
+      "STM32H743VI": {
+        "debug": {
+          "sha256": "b9aa9e5acaed49699a565e4f1bf160cf89caf3a7f38c66f601a2d395abd378f4",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "cell": 603979884,
+          "scratch": 604503944,
+          "checks": 38,
+          "entries": 515,
+          "flash": 8221,
+          "ram": 284,
+          "observedStackBytes": 312
+        },
+        "release": {
+          "sha256": "568291633202842307707521e4dfd47ca65109c497ed445b8d6c455768baa1d4",
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "cell": 603979880,
+          "scratch": 604503232,
+          "checks": 38,
+          "entries": 515,
+          "flash": 5573,
+          "ram": 268,
+          "observedStackBytes": 836
+        },
+        "native": {
+          "device": "STM32H743VI",
+          "sha256": "eddda17592eb32040271dbbcaa2807a835836f70af231c6805f36609585334b6",
+          "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+          "checks": 38
+        }
+      }
+    }
+  },
+  "before": {
+    "global/renamed": {
+      "native": [
+        30,
+        26,
+        26,
+        37,
+        33,
+        44
+      ],
+      "apc": [
+        30,
+        26,
+        26,
+        37,
+        33,
+        44
+      ]
+    },
+    "global/formal": {
+      "native": [
+        30,
+        26,
+        26,
+        37,
+        33,
+        44
+      ],
+      "apc": "inputs\\ShadowFn.mpas(12,20) Error: MP018: Callback name is shadowed by another declaration"
+    },
+    "global/pointer": {
+      "native": [
+        30,
+        26,
+        26,
+        37,
+        33,
+        44
+      ],
+      "apc": "inputs\\ShadowFn.mpas(13,5) Error: MP018: Callback name is shadowed by another declaration"
+    },
+    "global/scalar": {
+      "native": [
+        30,
+        26,
+        26,
+        37,
+        33,
+        44
+      ],
+      "apc": "inputs\\ShadowFn.mpas(13,5) Error: MP018: Callback name is shadowed by another declaration"
+    },
+    "global/localcb": {
+      "native": [
+        30,
+        26,
+        26,
+        37,
+        33,
+        44
+      ],
+      "apc": "inputs\\ShadowFn.mpas(13,5) Error: MP018: Callback variable/field names must be unambiguous in this module"
+    },
+    "import/renamed": {
+      "native": [
+        30,
+        26,
+        26,
+        37,
+        33,
+        44
+      ],
+      "apc": [
+        30,
+        26,
+        26,
+        37,
+        33,
+        44
+      ]
+    },
+    "import/formal": {
+      "native": [
+        30,
+        26,
+        26,
+        37,
+        33,
+        44
+      ],
+      "apc": "inputs\\ShadowFn.mpas(11,20) Error: MP018: Callback name is shadowed by another declaration"
+    },
+    "import/pointer": {
+      "native": [
+        30,
+        26,
+        26,
+        37,
+        33,
+        44
+      ],
+      "apc": "inputs\\ShadowFn.mpas(12,5) Error: MP018: Callback name is shadowed by another declaration"
+    },
+    "import/scalar": {
+      "native": [
+        30,
+        26,
+        26,
+        37,
+        33,
+        44
+      ],
+      "apc": "inputs\\ShadowFn.mpas(12,5) Error: MP018: Callback name is shadowed by another declaration"
+    },
+    "import/localcb": {
+      "native": [
+        30,
+        26,
+        26,
+        37,
+        33,
+        44
+      ],
+      "apc": "inputs\\ShadowFn.mpas(12,5) Error: MP018: Local callback variable/field shadows an imported declaration"
+    }
+  }
+}
