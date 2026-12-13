@@ -1,0 +1,88 @@
+{
+  "inputs": {
+    "tools/build_weact_usb_fifo.py": "1cde729e222d0e10d48642177c6460c4d51ac542eef9ef8c447bfba79ff54b33",
+    "tools/weact_fifo_workspace.py": "cc0d98a0fb9064286e5ee348579158502808a515eea3673dc13eb7673c8bfac4",
+    "tests/check_weact_usb_fifo_workspace.py": "3538051257355da1ab5b4a1d7b94898cb1d07283d431d4cccf3526896983e89c",
+    "tests/check_weact_sd_workspace.py": "f4e292a5b8cfd392bcfa25c09e00d40fc79caa661633d283415320f54934a116",
+    "notepadpp-arm-pascal/mini_h743.py": "9c2ca113c1f11cfb3a52347496f07004891eafcfc3e4e94852690cd9f2038437",
+    "notepadpp-arm-pascal/workspace.py": "b982bfdab934fb81b214dac7025ca3f1469964f41b0b9e2f08cd3270c2d70608",
+    "tools/build_mini_h743_pascal.py": "c82181665fda47730ad7acf0315b7ba22e1b5dce93158eb0ccba34eda86f89d6",
+    "libraries/stm32cube/h7/stm32h7_usb_fs.pas": "d89ed8bb99155d32692f2060fc6044bd30290121efa804aa13ce09ac097deaef"
+  },
+  "workspace": [
+    {
+      "project": "04-SD_Test",
+      "flashBytes": 21605,
+      "staticRamBytes": 5168,
+      "target": "STM32H743VI",
+      "profile": "debug",
+      "clock": "HSI 64 MHz / PLL1Q 48 MHz SDMMC1 / HSI48 + CRS USB FS / SD read-only",
+      "binSha256": "605dc758f99850e4e2bca866cda2230de5060b27bbbe1b7b097bd83597bc7ec0"
+    },
+    {
+      "project": "04-SD_Test",
+      "flashBytes": 13377,
+      "staticRamBytes": 5168,
+      "target": "STM32H743VI",
+      "profile": "release",
+      "clock": "HSI 64 MHz / PLL1Q 48 MHz SDMMC1 / HSI48 + CRS USB FS / SD read-only",
+      "binSha256": "e55f1c57a607dd5f9e68c2c05a5c23c5184384610f2f3259508084a130155c4f"
+    },
+    {
+      "project": "04-SD_Test",
+      "flashBytes": 21605,
+      "staticRamBytes": 5168,
+      "target": "STM32H750VB",
+      "profile": "debug",
+      "clock": "HSI 64 MHz / PLL1Q 48 MHz SDMMC1 / HSI48 + CRS USB FS / SD read-only",
+      "binSha256": "605dc758f99850e4e2bca866cda2230de5060b27bbbe1b7b097bd83597bc7ec0"
+    },
+    {
+      "project": "04-SD_Test",
+      "flashBytes": 13377,
+      "staticRamBytes": 5168,
+      "target": "STM32H750VB",
+      "profile": "release",
+      "clock": "HSI 64 MHz / PLL1Q 48 MHz SDMMC1 / HSI48 + CRS USB FS / SD read-only",
+      "binSha256": "e55f1c57a607dd5f9e68c2c05a5c23c5184384610f2f3259508084a130155c4f"
+    },
+    {
+      "project": "06-SPIFlash_Test",
+      "flashBytes": 24093,
+      "staticRamBytes": 5216,
+      "target": "STM32H743VI",
+      "profile": "debug",
+      "clock": "HSI 64 MHz / PLL1Q 48 MHz SPI1 / HCLK 64 MHz QUADSPI / HSI48 + CRS USB FS / dual NOR read-only",
+      "binSha256": "06342e9f9fe659fc63adf5585ac56dbb72c39255d9a0db28e77de5d47dc63824"
+    },
+    {
+      "project": "06-SPIFlash_Test",
+      "flashBytes": 14913,
+      "staticRamBytes": 5216,
+      "target": "STM32H743VI",
+      "profile": "release",
+      "clock": "HSI 64 MHz / PLL1Q 48 MHz SPI1 / HCLK 64 MHz QUADSPI / HSI48 + CRS USB FS / dual NOR read-only",
+      "binSha256": "ecd7b3f6c01675047fa13998f217dda33ee6e8260dfa72486f167216f844063d"
+    },
+    {
+      "project": "06-SPIFlash_Test",
+      "flashBytes": 24093,
+      "staticRamBytes": 5216,
+      "target": "STM32H750VB",
+      "profile": "debug",
+      "clock": "HSI 64 MHz / PLL1Q 48 MHz SPI1 / HCLK 64 MHz QUADSPI / HSI48 + CRS USB FS / dual NOR read-only",
+      "binSha256": "06342e9f9fe659fc63adf5585ac56dbb72c39255d9a0db28e77de5d47dc63824"
+    },
+    {
+      "project": "06-SPIFlash_Test",
+      "flashBytes": 14913,
+      "staticRamBytes": 5216,
+      "target": "STM32H750VB",
+      "profile": "release",
+      "clock": "HSI 64 MHz / PLL1Q 48 MHz SPI1 / HCLK 64 MHz QUADSPI / HSI48 + CRS USB FS / dual NOR read-only",
+      "binSha256": "ecd7b3f6c01675047fa13998f217dda33ee6e8260dfa72486f167216f844063d"
+    }
+  ],
+  "baseline": "55ec183",
+  "hardware": false
+}

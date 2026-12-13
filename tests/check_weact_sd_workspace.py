@@ -16,7 +16,7 @@ from bridge import Editor
 from project import load
 
 
-def verify_workspace(example, work, clocks):
+def verify_workspace(example, work, clocks, *, use_launcher=False):
     def output(path, config, profile):
         return work/config['target']/profile
 
@@ -31,7 +31,7 @@ def verify_workspace(example, work, clocks):
         # Restrict registration to the two existing manifests and keep builds isolated.
         with patch.object(mini_h743,'example_sources',return_value=[source]), \
              patch.object(workspace.weact_core,'register_examples',return_value=[]), \
-             patch.object(workspace,'output_dir',output), \
+             patch.object(workspace,'output_dir',workspace.output_dir if use_launcher else output), \
              patch.object(workspace,'flash',side_effect=AssertionError('No programming')), \
              patch('project.save',side_effect=AssertionError('No manifest changes')):
             app = workspace.Workspace(root,Editor(0))
@@ -75,6 +75,10 @@ def verify_workspace(example, work, clocks):
                     print(label,profile,digest)
     finally:
         root.update_idletasks()
+        # The next test creates a fresh interpreter. A queued Workspace.poll
+        # must not fire once its Python command has been deleted.
+        for timer in root.tk.splitlist(root.tk.call('after','info')):
+            root.after_cancel(timer)
         root.destroy()
     (work/'verified.json').write_bytes((json.dumps(results,indent=2)+'\n').encode())
     return results

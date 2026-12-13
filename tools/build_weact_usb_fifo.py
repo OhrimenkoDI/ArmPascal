@@ -63,13 +63,13 @@ def prepare():
     return copy
 
 
-def build(hal,example,target,profile):
+def build(hal,example,target,profile,output=None):
     if example not in EXAMPLES:
         raise ValueError(example)
     saved = mini.UNIT_PATHS
     try:
         mini.UNIT_PATHS = (hal,*saved[1:])
-        out = WORK/example/target/profile
+        out = output or WORK/example/target/profile
         mini.build(example,example,profile,out,target=target)
         result = json.loads((out/'build-result.json').read_bytes())
         if result['sha256']!=sha(out/'arm_pascal.bin') or result['status']!='passed':
@@ -84,10 +84,19 @@ def main():
     parser.add_argument('example',choices=EXAMPLES)
     parser.add_argument('--target',choices=mini.H7_TARGETS,default='STM32H743VI')
     parser.add_argument('--profile',choices=('debug','release'),default='release')
+    parser.add_argument('--variant',choices=EXAMPLES)
+    parser.add_argument('--output',type=Path)
     args = parser.parse_args()
+    if args.variant and args.variant!=args.example:
+        parser.error('Variant does not match the requested example')
+    if args.output is not None:
+        args.output = args.output.resolve()
+        parent = (WORK/'workspace'/args.example/args.target).resolve()
+        if args.output.parent!=parent or not parent.is_relative_to(WORK.resolve()):
+            parser.error('Expected an isolated Workspace output directory')
     WORK.mkdir(exist_ok=True,parents=True)
     with mini.backend().project_lock(WORK):
-        print(build(prepare(),args.example,args.target,args.profile))
+        print(build(prepare(),args.example,args.target,args.profile,args.output))
 
 
 if __name__=='__main__':
