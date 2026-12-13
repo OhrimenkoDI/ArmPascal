@@ -222,6 +222,18 @@ def main():
     original[-1] = '-Fu'+str(copy)
     cfg.write_bytes((json.dumps(original,indent=2)+'\n').encode())
     assert cli(exe,cc,'--verify',copy)==copy
+    # Only unrelated documentation may sit next to the generated units.
+    (copy/'notes.txt').write_text('test')
+    assert cli(exe,cc,'--verify',copy)==copy
+    for name in ('oldnumbers.pp','Math.PAS','Legacy.P','old.PPU','prior.o','leftover.a'):
+        with tempfile.TemporaryDirectory(dir=work) as folder:
+            isolated = Path(folder)
+            for artifact in (*rtl['ARTIFACTS'],'rtl-result.json'):
+                shutil.copyfile(copy/artifact,isolated/artifact)
+            moved = [*original[:-1],'-Fu'+str(isolated)]
+            (isolated/cfg.name).write_bytes((json.dumps(moved,indent=2)+'\n').encode())
+            (isolated/name).write_bytes(b'unit OldNumbers;\r\ninterface\r\nimplementation\r\nend.\r\n')
+            failures.append(cli(exe,cc,'--verify',isolated,fail='Unexpected compiler input in RTL directory: '+name))
     marker = copy/'rtl-result.json'
     data = json.loads(marker.read_bytes())
     data['inputs']['abiFlag']='default'

@@ -74,6 +74,12 @@ def verify(out,inputs,fingerprint,gnu):
             and data.get('fingerprint')==fingerprint, 'RTL compiler, ABI, architecture or FPU mismatch')
     require((out/'compiler-args.json').read_bytes()==config(inputs,gnu,out), 'Modified or relocated compiler-args.json')
     require(data.get('artifacts')=={name:sha(out/name) for name in ARTIFACTS},'RTL artifact SHA-256 mismatch')
+    # This directory is passed as -Fu. A leftover project unit can silently
+    # satisfy a uses clause even when all six runtime files have valid hashes.
+    extra = sorted(p.name for p in out.iterdir()
+                   if p.suffix.lower() in {'.pp', '.pas', '.p', '.ppu', '.o', '.a'}
+                   and p.name.lower() not in ARTIFACTS)
+    require(not extra, 'Unexpected compiler input in RTL directory: '+', '.join(extra))
     return out
 
 
