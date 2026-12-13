@@ -1,0 +1,21 @@
+program ComplexProbe;
+uses ArmMath;
+var
+  A, B, C, Z: TComplex;
+
+procedure WithOperators;
+begin
+  Z := A * B + C;
+end;
+
+procedure WithFields;
+begin
+  Z.Re := (A.Re * B.Re - A.Im * B.Im) + C.Re;
+  Z.Im := (A.Re * B.Im + A.Im * B.Re) + C.Im;
+end;
+
+begin
+  WithOperators;
+  WithFields;
+  while True do;
+end.

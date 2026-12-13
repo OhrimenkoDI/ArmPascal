@@ -1,0 +1,158 @@
+{
+  "target": "STM32H743VI",
+  "fpu": "VFPV3_D16",
+  "hardwareTested": false,
+  "emulator": {
+    "upstreamRevision": "2bf1098e0defd95dd28553e78f853412e0507958",
+    "dllSha256": "b3e874ddf323d5d2caa4945f24909810fdcb881a4399685f2437455e2c222fee",
+    "architectures": [
+      "arm"
+    ],
+    "reason": "Unicorn #2309: memory hooks corrupt Thumb IT state in released 2.1.4",
+    "upstreamArmTests": "passed",
+    "upstreamArmTestCount": 33
+  },
+  "cpuModel": "Cortex-M7",
+  "scope": "Per invocation, entry to return including callees. No startup or caller BL. No cycles.",
+  "caseCountPerRoutine": 68,
+  "seed": 20261213,
+  "caseSha256": "ba37d43eac73b53591a1f0c2e190d0beeac561ed5db25cee668eebda8de71011",
+  "compilerSha256": "566f4a1abea0e42ef86a56e314e5b025eee627e8fb80573948a9da264deb559d",
+  "scriptSha256": "f6cd5d20d1cf2f3f501b3674516038307cf1438060d0b2ab653ddb9271c16730",
+  "probeSha256": "c2eadf5ac81b88c661b0e3f3667b4be00f0de0797e2b8ef9d2e908e46bae9a23",
+  "profiles": {
+    "debug": {
+      "stock": {
+        "flags": [
+          "-O-"
+        ],
+        "rtlFingerprint": "2814d22abbd9d3d221706a3a2c30af6fac90406be51cacfc728a05dd891ce75c",
+        "flashBytes": 1669,
+        "staticRamBytes": 152,
+        "binSha256": "5570bd7ce5514223694bde32a0f64139e13b6a9b7b8c975c92dd2d559a9bff57",
+        "unitSha256": "199f9cb1580887ad0a62e299efe641ee259f16043ca2ebb8b7372d7a3eee398a",
+        "operators": {
+          "instructions": 79,
+          "executedInstructionBytes": 280,
+          "peakStackBytes": 132,
+          "calls": 2,
+          "arithmetic": {
+            "vmul.f32": 4,
+            "vadd.f32": 3,
+            "vsub.f32": 1
+          }
+        },
+        "fields": {
+          "instructions": 38,
+          "executedInstructionBytes": 122,
+          "peakStackBytes": 52,
+          "calls": 0,
+          "arithmetic": {
+            "vmul.f32": 4,
+            "vadd.f32": 3,
+            "vsub.f32": 1
+          }
+        }
+      },
+      "inline": {
+        "flags": [
+          "-O-"
+        ],
+        "rtlFingerprint": "2814d22abbd9d3d221706a3a2c30af6fac90406be51cacfc728a05dd891ce75c",
+        "flashBytes": 1561,
+        "staticRamBytes": 152,
+        "binSha256": "a16f7f8daa10828ffe1c1f6f4908478f3f2355aacc3d4e9b5e2ed034e14b1a16",
+        "unitSha256": "c7fb8a4092290a225c0ad51e2d11e735f134dde4f91babfa226c32a2c7d0f07e",
+        "operators": {
+          "instructions": 52,
+          "executedInstructionBytes": 164,
+          "peakStackBytes": 76,
+          "calls": 0,
+          "arithmetic": {
+            "vmul.f32": 4,
+            "vadd.f32": 3,
+            "vsub.f32": 1
+          }
+        },
+        "fields": {
+          "instructions": 38,
+          "executedInstructionBytes": 122,
+          "peakStackBytes": 52,
+          "calls": 0,
+          "arithmetic": {
+            "vmul.f32": 4,
+            "vadd.f32": 3,
+            "vsub.f32": 1
+          }
+        }
+      }
+    },
+    "release": {
+      "stock": {
+        "flags": [
+          "-O2"
+        ],
+        "rtlFingerprint": "2814d22abbd9d3d221706a3a2c30af6fac90406be51cacfc728a05dd891ce75c",
+        "flashBytes": 1333,
+        "staticRamBytes": 136,
+        "binSha256": "79459e7ce07be99e244418b539f0b8e65bbc3e55818338ddac2d9de038dcc5eb",
+        "unitSha256": "199f9cb1580887ad0a62e299efe641ee259f16043ca2ebb8b7372d7a3eee398a",
+        "operators": {
+          "instructions": 47,
+          "executedInstructionBytes": 146,
+          "peakStackBytes": 28,
+          "calls": 2,
+          "arithmetic": {
+            "vmul.f32": 4,
+            "vadd.f32": 3,
+            "vsub.f32": 1
+          }
+        },
+        "fields": {
+          "instructions": 29,
+          "executedInstructionBytes": 98,
+          "peakStackBytes": 0,
+          "calls": 0,
+          "arithmetic": {
+            "vmul.f32": 4,
+            "vadd.f32": 3,
+            "vsub.f32": 1
+          }
+        }
+      },
+      "inline": {
+        "flags": [
+          "-O2"
+        ],
+        "rtlFingerprint": "2814d22abbd9d3d221706a3a2c30af6fac90406be51cacfc728a05dd891ce75c",
+        "flashBytes": 1317,
+        "staticRamBytes": 136,
+        "binSha256": "f8018c74f2174ee15cb4c9e8161cbf571854160c66edbaaeb94cefbe6981a496",
+        "unitSha256": "c7fb8a4092290a225c0ad51e2d11e735f134dde4f91babfa226c32a2c7d0f07e",
+        "operators": {
+          "instructions": 39,
+          "executedInstructionBytes": 126,
+          "peakStackBytes": 24,
+          "calls": 0,
+          "arithmetic": {
+            "vmul.f32": 4,
+            "vadd.f32": 3,
+            "vsub.f32": 1
+          }
+        },
+        "fields": {
+          "instructions": 29,
+          "executedInstructionBytes": 98,
+          "peakStackBytes": 0,
+          "calls": 0,
+          "arithmetic": {
+            "vmul.f32": 4,
+            "vadd.f32": 3,
+            "vsub.f32": 1
+          }
+        }
+      }
+    }
+  },
+  "status": "passed"
+}
