@@ -71,15 +71,26 @@ def _artifacts(elf, snapshot, binary, assembly):
 # Never fall back to a name prefix when a new source shape is introduced.
 _LINK_TYPES = {
     'byte':'BYTE', 'word':'WORD', 'dword':'LONGWORD', 'integer':'SMALLINT',
-    'longint':'LONGINT', 'char':'CHAR', 'boolean':'LONGBOOL', '^byte':'PBYTE',
+    'longint':'LONGINT', 'char':'CHAR', 'boolean':'LONGBOOL',
+    '^byte':'PBYTE', '^word':'PWORD', '^dword':'PLONGWORD', '^integer':'PSMALLINT',
 }
 
 
 def _link_type(spec):
     # compare_routines has already checked alias owner, name and definition.
     # FPC emits the underlying scalar in the external symbol.
-    if isinstance(spec, tuple) and len(spec)==4 and spec[0]=='alias':
-        spec = spec[3]
+    if isinstance(spec, tuple) and len(spec)==4:
+        kind, _, name, definition = spec
+        if kind == 'record':
+            return name.upper()
+        if kind == 'pointer':
+            # lower_pointers rewrites ^Word to System.PWord even in a type
+            # definition. An identifier after ^ retains the named pointer type.
+            if isinstance(definition, tuple) and definition[0] in ('record','alias'):
+                return name.upper()
+            spec = '^'+definition
+        elif kind == 'alias':
+            spec = definition
     _check(isinstance(spec,str) and spec in _LINK_TYPES, f'unverified linker type: {spec!r}')
     return _LINK_TYPES[spec]
 

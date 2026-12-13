@@ -32,7 +32,46 @@ def _fail(scope, row, detail):
     scope.fail(scope.tokens.index(row.token), f'EXTERNAL contract {scope.name}.{row.token.text}: {detail}')
 
 
-def _shape(scope, row, entries, aliases):
+_PUBLIC_POINTER_BASES = {'byte', 'word', 'dword', 'integer'}
+
+
+def _local_aliases(scope, entries):
+    return {name: ('alias', scope.name.lower(), name, entry.signature[0])
+            for name, entry in entries.items() if entry.kind == 'type'
+            and len(entry.signature) == 1 and entry.signature[0] in SCALARS}
+
+
+def _compound_parameter(scope, row, entries, aliases, spec):
+    """Ordinary Pascal calls only. Do not infer the layout of EXTERNAL parameters."""
+    if len(spec) == 2 and spec[0] == '^' and spec[1] in _PUBLIC_POINTER_BASES:
+        return '^' + spec[1]
+    definition = entries.get(spec[0]) if len(spec) == 1 else None
+    if definition is None or definition.kind != 'type':
+        _fail(scope, row, 'expected a direct scalar pointer or a local named type')
+
+    def record(name, declaration):
+        layout = _record(scope, declaration, entries, aliases, plain=True)
+        return ('record', scope.name.lower(), name, layout)
+
+    if definition.record_definition:
+        return record(spec[0], definition)
+    signature = definition.signature
+    if len(signature) != 2 or signature[0] != '^':
+        _fail(scope, definition, 'expected a direct scalar alias, plain record or one named pointer')
+    target = signature[1]
+    pointee = entries.get(target)
+    if target in _PUBLIC_POINTER_BASES:
+        base = target
+    elif target in aliases and target in entries and aliases[target][3] in _PUBLIC_POINTER_BASES:
+        base = aliases[target]
+    elif pointee is not None and pointee.record_definition:
+        base = record(target, pointee)
+    else:
+        _fail(scope, definition, 'unsupported or unresolved pointer target')
+    return ('pointer', scope.name.lower(), spec[0], base)
+
+
+def _shape(scope, row, entries, aliases, *, ordinary=False):
     signature = row.signature
 
     def reject():
@@ -70,7 +109,13 @@ def _shape(scope, row, entries, aliases):
                 reject()
             colon = group.index(':')
             labels, spec = group[:colon], group[colon+1:]
-            if not ((len(spec) == 1 and (spec[0] in SCALARS or spec[0] in aliases)) or spec == ['^', 'byte']):
+            if len(spec) == 1 and (spec[0] in SCALARS or spec[0] in aliases):
+                argument = aliases.get(spec[0], spec[0])
+            elif spec == ['^', 'byte']:
+                argument = '^byte'
+            elif ordinary:
+                argument = _compound_parameter(scope, row, entries, aliases, spec)
+            else:
                 reject()
             if len(labels)%2 != 1 or any(k != ',' for k in labels[1::2]):
                 reject()
@@ -79,12 +124,12 @@ def _shape(scope, row, entries, aliases):
                         or name in {'var', 'const', 'out', 'constref', 'external'}):
                     reject()
                 names.add(name)
-                args.append(aliases.get(spec[0], ''.join(spec)))
+                args.append(argument)
             group = []
     return (kind, tuple(args), result)
 
 
-def _record(scope, row, entries, aliases):
+def _record(scope, row, entries, aliases, *, plain=False):
     """Match plain field order and the full signatures behind callback fields."""
     tokens = row.record_definition
     if tokens[0] != 'record' or tokens[-1] != 'end':
@@ -100,6 +145,10 @@ def _record(scope, row, entries, aliases):
         spec = tokens[end+2:stop]
         if len(spec)==1 and spec[0] in SCALARS:
             field = spec
+        elif plain and len(spec)==1 and spec[0] in aliases and spec[0] in entries:
+            field = aliases[spec[0]]
+        elif plain:
+            _fail(scope, row, 'expected a scalar field or a direct local scalar alias')
         elif len(spec)==2 and spec[0]=='^' and spec[1] in entries and entries[spec[1]].kind=='type':
             callback = _shape(scope, entries[spec[1]], entries, aliases)
             if (callback[0]!='function' or callback[2]!='byte' or callback[1] not in
@@ -204,6 +253,8 @@ def _compare(original, replacement, dependencies, names):
         if not required:
             original.fail(1, 'No public EXTERNAL declarations to check')
     else:
+        old_types.update(_local_aliases(original, declarations))
+        new_types.update(_local_aliases(replacement, available))
         for name in names:
             if not IDENTIFIER.fullmatch(name):
                 original.fail(1, f'Invalid Pascal routine name: {name!r}')
@@ -226,11 +277,11 @@ def _compare(original, replacement, dependencies, names):
         _fail(original, missing[0], f'missing in replacement ({len(missing)} of {len(required)} required names absent)')
     rows = []
     for entry in required:
-        expected = _shape(original, entry, declarations, old_types)
+        expected = _shape(original, entry, declarations, old_types, ordinary=names is not None)
         actual = available[entry.token.text.lower()]
         if actual.kind != entry.kind:
             _fail(replacement, actual, 'different declaration kind')
-        found = _shape(replacement, actual, available, new_types)
+        found = _shape(replacement, actual, available, new_types, ordinary=names is not None)
         if expected != found:
             _fail(replacement, actual, f'expected {expected!r}, found {found!r}')
         rows.append(dict(name=entry.token.text, shape=expected, originalLine=entry.token.line,
