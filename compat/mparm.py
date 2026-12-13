@@ -116,6 +116,13 @@ def verify_resolved_inputs(metadata, project, selection=None):
         rows.append(project)
     _verify_files(rows)
     if selection is not None:
+        # A new higher-priority file between CLI parsing and the project lock
+        # must not silently combine both versions of the same declaration.
+        for check in metadata.get('definesPathChecks', ()):
+            selected = selection.project_flags[check['index']]
+            if selected != Path(check['path']):
+                raise ValueError(f"MPARM006: Positional project PLD selection changed: "
+                                 f"{check['path']} -> {selected}")
         return selection.verify(project)
 
 
@@ -376,18 +383,27 @@ def parse_mparm(argv, *, fpc_settings=False, exclude_units=(), emcl_units=()):
                     fail(order_error)
                 path_checks.append({'index': index, 'path': str((project.parent / path).resolve())})
             index += 1
-        if path_checks:
-            try:
-                selected, _, _, report = build_inputs(project, exclude_units, search)
-            except (OSError, ValueError) as exc:
-                fail(f'Cannot resolve positional Pascal sources: {exc}')
-            if report['sha256'] != sha256(before):
-                fail('The .mppar changed while checking positional Pascal sources')
-            check_positional_paths(path_checks, selected)
+    declared = {}
+    if path_checks or (plds and cfg['definesFiles']):
+        label = 'positional Pascal sources' if path_checks else 'project PLD inputs'
+        try:
+            selected, project_flags, _, report = build_inputs(project, exclude_units, search)
+        except (OSError, ValueError) as exc:
+            fail(f'Cannot resolve {label}: {exc}')
+        if report['sha256'] != sha256(before):
+            fail(f'The .mppar changed while checking {label}')
+        check_positional_paths(path_checks, selected)
+        # A repeated manifest entry must use exactly the project's lookup order,
+        # including [SEARCH_PATH]. Independent CLI definitions remain additive.
+        declared = {Path(name.replace('\\', '/')): path
+                    for name, path in zip(cfg['definesFiles'], project_flags, strict=True)}
     flags_files = []
     for position, name in plds:
-        candidates = [directory / name.replace('\\', '/') for directory in [project.parent, *search]]
-        selected = next((path.resolve() for path in candidates if path.is_file()), None)
+        operand = Path(name.replace('\\', '/'))
+        selected = declared.get(operand)
+        if selected is None:
+            candidates = [directory / operand for directory in [project.parent, *search]]
+            selected = next((path.resolve() for path in candidates if path.is_file()), None)
         if selected is None:
             fail(f'PLD file not found: {name}')
         flags_files.append(selected)
@@ -397,6 +413,12 @@ def parse_mparm(argv, *, fpc_settings=False, exclude_units=(), emcl_units=()):
                 'vendorLibrariesReplaced': libraries, 'legacyArguments': ordered}
     if path_checks:
         metadata['sourcePathChecks'] = path_checks
+    if declared and flags_files:
+        # Keep the association on replay, when the PLD operand is absolute.
+        checks = [{'index': i, 'path': str(path)} for i, path in enumerate(project_flags)
+                  if path in flags_files]
+        if checks:
+            metadata['definesPathChecks'] = checks
     if mappings:
         for mapping in mappings.values():
             if canonical(mapping['source']) in excluded:
