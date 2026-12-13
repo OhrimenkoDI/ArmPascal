@@ -3,6 +3,7 @@ from pathlib import Path
 import argparse
 import importlib.util
 import json
+import os
 import re
 import sys
 from compat.frontend import translate, compiler_location, CompatibilityError
@@ -530,13 +531,22 @@ def _publish_result(marker, result):
         path.unlink(missing_ok=True)
 
 
+def _mparm_output_path(output):
+    # build() accepts e.g. build/probes/../probes/debug. Collapse lexical
+    # parent references only when the original path resolves to the same place.
+    path = Path(os.path.normpath(output.absolute()))
+    root = ROOT / 'build'
+    if path == root or not path.is_relative_to(root) or output.resolve() != path:
+        return None
+    return path
+
+
 def _mparm_result_stamp(output):
     """Snapshot an existing local output. An invalid command must never create a directory."""
     import stat
     try:
-        root = ROOT / 'build'
-        output = output.absolute()
-        if output == root or not output.is_relative_to(root) or output.resolve() != output:
+        output = _mparm_output_path(output)
+        if output is None:
             return None
         stamp = []
         for name in ('build-result.json', '.build.lock'):
@@ -573,11 +583,14 @@ def _retire_mparm_result(output, argv, previous):
         return
     if Path(value).suffix.lower() != '.mppar':
         return
-    output = output.absolute()
-    marker = output / 'build-result.json'
+    original = output
     try:
+        output = _mparm_output_path(original)
+        if output is None:
+            return
+        marker = output / 'build-result.json'
         project = Path(value).resolve()
-        if project.is_relative_to(output) or _mparm_result_stamp(output) != previous:
+        if project.is_relative_to(output) or _mparm_result_stamp(original) != previous:
             return
         # Establish ownership before opening the backend lock in append mode.
         raw = marker.read_bytes()
@@ -591,7 +604,7 @@ def _retire_mparm_result(output, argv, previous):
                 or (output / '.build.lock').read_bytes() != b'0'):
             return
         with backend().project_lock(output):
-            if _mparm_result_stamp(output) != previous or marker.read_bytes() != raw:
+            if _mparm_result_stamp(original) != previous or marker.read_bytes() != raw:
                 return
             # The editor reads exactly build-result.json. A unique name keeps earlier reports intact.
             marker.rename(output / f'build-result.{uuid4().hex}.invalid')
