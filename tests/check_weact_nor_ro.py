@@ -14,10 +14,10 @@ from unicorn import UC_HOOK_MEM_READ, UC_HOOK_MEM_WRITE, UC_MEM_READ
 from check_weact_msc_mmio import SPI, QSPI, CS, SIZE
 
 
-def build(gnu, rtl, opt):
-    out = WORK/('release' if opt == '-O2' else 'debug')
+def compile_probe(gnu, rtl, opt, work, source, entry, extra=()):
+    out = work/('release' if opt == '-O2' else 'debug')
     out.mkdir(exist_ok=True, parents=True)
-    (out/'entry.s').write_text(ENTRY.replace("ProbeUSB","ProbeNOR"), encoding='ascii')
+    (out/'entry.s').write_text(ENTRY.replace("ProbeUSB",entry), encoding='ascii')
     (out/'ram.ld').write_text(LINK, encoding='ascii')
 
     def run(*cmd):
@@ -31,8 +31,8 @@ def build(gnu, rtl, opt):
 
     run(FPC, '-n', '-B', '-Tembedded', '-CpARMV7EM', '-CfVFPV3_D16', '-CaEABI', opt,
         '-CX', '-FD'+str(gnu), '-XParm-none-eabi-', '-Fu'+str(rtl), '-Fu'+str(HAL), '-Fu'+str(arm.QSPI),
-        '-FU'+str(out), PROBE)
-    names = ['nor_ro_ram','weact_nor_ro','quadspi','stm32h7xx_hal_qspi','stm32h7xx_hal_spi',
+        '-FU'+str(out), source)
+    names = [source.stem,*extra,'weact_nor_ro','quadspi','stm32h7xx_hal_qspi','stm32h7xx_hal_spi',
              'stm32h7xx_hal','stm32h743xx','stm32h7xx_hal_gpio','stm32h7xx_hal_rcc',
              'core_cm7','system_stm32h7xx']
     objects = [name+'.o' for name in names]
@@ -50,6 +50,11 @@ def build(gnu, rtl, opt):
     assert symbols['vectors'] == BASE+1024
     assert struct.unpack_from('<I', binary, 1024+15*4)[0] == symbols['Tick'] | 1
     assert not any(any(part in k for part in ('W25Q','FLASH_ERASE','QSPI_TRANSMIT','QSPI_MEMORYMAPPED')) for k in symbols)
+    return out, binary, symbols
+
+
+def build(gnu, rtl, opt):
+    out, binary, symbols = compile_probe(gnu,rtl,opt,WORK,PROBE,'ProbeNOR')
     cases = emulate(binary, symbols)
     return dict(cases=cases, binSha256=sha(out/'probe.bin'), bytes=len(binary), bssEnd=hex(symbols['__bss_end']),
                 entry=hex(BASE), stop=hex(symbols['ProbeDone']), output=hex(OUTPUT), outputBytes=128)
