@@ -563,8 +563,10 @@ def allowed_members(tokens,path,project=None,*,include_length=False,raw_byte_nam
         byte_index=var_integer_byte_fields.get(tokens[i].start)
         char_field=tokens[i].start in char_fields
         inline_field=tokens[i].start in inline_byte_fields
-        if with_spans and (not (is_length or raw or word_field or char_field or inline_field or byte_index is not None)
-                           or any(start<i<end for start,end in with_spans)):continue
+        # A structured WITH can shadow roots only inside its own span.
+        # Unbounded WITH statements were rejected before collecting bindings.
+        if any(start < i < end for start,end in with_spans):
+            continue
         root=i-2
         if is_length or raw or char_field:
             first=i

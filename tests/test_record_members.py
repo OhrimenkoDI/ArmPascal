@@ -12,6 +12,21 @@ class RecordMemberTests(unittest.TestCase):
         for record in ['packed record b0:byte;end','record case byte of 0:(b0:byte);1:(b1:word);end']:
             self.assertIn('V.b0',translate('program P;type R='+record+';var V:R;begin V.b0:=1;end.')[0])
 
+    def test_record_bits_outside_structured_with(self):
+        for record in ('record B0,B17:Byte;end', 'packed record B0,B17:Byte;end',
+                       'record case Byte of 0:(B0:Byte);1:(B17:Word);end'):
+            prefix = ('program P;type R=' + record + ';T=record Tag:byte;end;'
+                      'var V:R;Item:T;begin ')
+            scoped = 'with Item do begin Tag:=2;end;'
+            code, _ = translate(prefix+'V.B0:=1;'+scoped+'V.B17:=V.B0;'+scoped+'end.')
+            self.assertIn('V.B0:=1;', code)
+            self.assertIn('V.B17:=V.B0;', code)
+            for statement in ('with Item do begin V.B0:=2;end;',
+                              'with Item do Tag:=2;V.B0:=2;',
+                              scoped+'V.B1:=1;', scoped+'Unknown.B0:=2;'):
+                with self.subTest(statement=statement), self.assertRaises(CompatibilityError):
+                    translate(prefix+statement+'end.')
+
     def test_import_type_scope(self):
         unit='unit TypesUnit;type R=record b0:byte;end;implementation end.'
         self.assertIn('V.b0',convert('program P;uses TypesUnit;var V:R;begin V.b0:=1;end.',unit)[0])
