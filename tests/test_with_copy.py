@@ -70,7 +70,7 @@ class WithCopyTests(unittest.TestCase):
             'Mirror:=Item.Orig', 'Item.Mirror:=Orig', 'Mirror:=Orig[0]',
             'Mirror:=Orig+1', 'Mirror:=ReadValue()', 'Mirror:=(Orig)',
             'Mirror:=Orig^', 'Mirror:=Orig Mirror:=Orig', 'Mirror:=Orig*2',
-            'if Orig=1 then Mirror:=Orig', 'with Item do begin Mirror:=Orig end',
+            'if Orig=1 then Orig:=Mirror', 'with Item do begin Mirror:=Orig end',
         ):
             with self.subTest(statement=statement):
                 self.rejected(HEADER+BODY % statement)

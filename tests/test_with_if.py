@@ -62,7 +62,7 @@ class WithIfTests(unittest.TestCase):
         for stmt in (
             'if Unknown=0 then Tag:=1', 'if Tag=0 then Missing:=1', 'if Tag=256 then Value:=1',
             'if Value=$10000 then Tag:=1', 'if Tag=0 then Value:=65536',
-            'if Tag=1 then Value:=0 else Tag:=256', 'if Tag=1 then Value:=Tag',
+            'if Tag=1 then Value:=0 else Tag:=256', 'if Tag=1 then Tag:=Value',
             'if Tag=1 then Value:=F()', 'if F()=0 then Tag:=1', 'if Tag=0 and Value=1 then Tag:=1',
             'if Item.Tag=1 then Tag:=0', 'if Tag=1 then begin Tag:=1; Value:=2 end',
             'if Tag=1 then if Tag=2 then Value:=3', 'if Tag=1 then with Item do Value:=3',

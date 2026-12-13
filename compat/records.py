@@ -347,8 +347,20 @@ def plain_with_fields(tokens, keys, path, definitions, records, positions, proje
         field_positions.add(tokens[pos].start)
         return field[1]
 
+    def field_copy(pos, end, record, target):
+        # The caller validates the delimiter after this three-token assignment.
+        if pos+2 >= end or keys[pos+1] != ':=' or keys[pos+2] not in record['fields']:
+            return False
+        dest = checked_field(pos, record, target, copy_types)
+        source = checked_field(pos+2, record, target, copy_types)
+        if keys[pos] == keys[pos+2]:
+            fail(pos+2, 'expected two distinct fields')
+        if RANGES[source][1] > RANGES[dest][1]:
+            fail(pos+2, 'field copy would narrow the source range')
+        return True
+
     def simple_if(first, end, record, target):
-        # One Byte/Word comparison, then one literal store per branch.
+        # One Byte/Word comparison, then one literal store or field copy per branch.
         def operand(pos, operators):
             if pos+2 >= end or keys[pos+1] not in operators:
                 fail(pos, 'expected a direct field, operator and integer literal')
@@ -360,7 +372,12 @@ def plain_with_fields(tokens, keys, path, definitions, records, positions, proje
 
         def branch(pos):
             block = pos < end and keys[pos] == 'begin'
-            pos = operand(pos+int(block), (':=',))
+            if block:
+                pos += 1
+            if field_copy(pos, end, record, target):
+                pos += 3
+            else:
+                pos = operand(pos, (':=',))
             if block:
                 if pos < end and keys[pos] == ';':
                     pos += 1
@@ -417,13 +434,7 @@ def plain_with_fields(tokens, keys, path, definitions, records, positions, proje
                 first = simple_if(first, end, record, keys[i+1])
                 continue
             stop = next((j for j in range(first,end) if keys[j]==';'),end)
-            if stop == first+3 and keys[first+1] == ':=' and keys[first+2] in fields:
-                dest = checked_field(first, record, keys[i+1], copy_types)
-                source = checked_field(first+2, record, keys[i+1], copy_types)
-                if keys[first] == keys[first+2]:
-                    fail(first+2, 'expected two distinct fields')
-                if RANGES[source][1] > RANGES[dest][1]:
-                    fail(first+2, 'field copy would narrow the source range')
+            if stop == first+3 and field_copy(first, stop, record, keys[i+1]):
                 first = stop+1
                 continue
             field = fields.get(keys[first])
