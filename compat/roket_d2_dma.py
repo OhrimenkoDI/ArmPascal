@@ -1,8 +1,6 @@
 """Bind all RoketPas UART and I2C1/2 DMA buffers to the D2 linker section."""
 
-from hashlib import sha256
-
-from .h743_legacy_dmamux import REVISIONS
+from .h743_legacy_dmamux import verified_digest
 from .ram_sections import REGIONS
 
 
@@ -30,13 +28,17 @@ def fail(reason):
 def plan(inputs, sources):
     from .frontend import tokenize
 
-    owners = {}
+    if len(inputs)!=len(sources):
+        fail('requires matching inputs and sources')
+    owners, digests = {}, {}
     for port in REGISTERS:
         module = f'u{port}dma'
-        paths = [path for path in inputs if path.stem.casefold()==module]
-        if len(paths)!=1 or sha256(paths[0].read_bytes()).hexdigest()!=REVISIONS[module][0]:
+        paths = [(path, source) for path, source in zip(inputs, sources) if path.stem.casefold()==module]
+        digest = verified_digest(*paths[0]) if len(paths)==1 else None
+        if not digest:
             fail(f'requires the pinned {module} source')
-        owners[module] = str(paths[0])
+        owners[module] = str(paths[0][0])
+        digests[module] = digest
     for path, source in zip(inputs,sources):
         module = path.stem.casefold()
         for token in tokenize(source,str(path)):
@@ -51,7 +53,7 @@ def plan(inputs, sources):
                 if ORIGIN<=value<ORIGIN+WINDOW and module not in owners:
                     fail(f'cannot combine relocated buffers with the fixed D2 address in {path.name}')
     return {'id':FIX,'stage':'frontend','version':1,'modules':owners,
-            'sha256':{name:REVISIONS[name][0] for name in owners},
+            'sha256':digests,
             'behavior':'Allocate all sixteen UART and I2C1/2 buffers in linker-managed D2 SRAM'}
 
 
@@ -93,6 +95,20 @@ def buffer_edits(tokens, port):
                 replacement = f'System.PtrUInt(@{storage}[0])'
             elif destination==view:
                 replacement = f'@{storage}'
+            elif direction=='tx' and destination==port+'txsrc' and not port.startswith('i2c'):
+                # A byte pointer into the relocated array. Do not apply a byte
+                # displacement to typed elements, MMIO destinations or views.
+                declaration = [destination,':','^','byte',';']
+                if (sum(keys[j:j+5]==declaration for j in range(len(keys)))!=1
+                        or keys[i+1:i+2]!=['+'] or keys[i+3:i+4]!=[';']
+                        or tokens[i+2].kind!='number' or not keys[i+2].isascii()
+                        or not keys[i+2].isdecimal() or len(keys[i+2])>4):
+                    fail(f'expected a constant byte offset into {old}')
+                offset = int(keys[i+2])
+                if offset>=BUFFER_SIZE:
+                    fail(f'byte offset outside {old}')
+                replacement = f'@{storage}[{offset}]'
+                end = i+2
             elif destination==cursor:
                 offset = '0'
                 if port.startswith('i2c') and direction=='tx' and keys[i+1:i+3]==['+','offset']:

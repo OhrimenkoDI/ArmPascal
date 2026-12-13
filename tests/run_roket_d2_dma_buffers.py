@@ -62,7 +62,7 @@ end.
     return source,address_writes
 
 
-def verify(out, built, address_writes):
+def verify(out, built, address_writes, *, check_offset=False):
     assert [(r['address'],r['bytes']) for r in built['additionalRam']]==[(ORIGIN,TOTAL_BYTES)]
     symbols = read_symbols(out / (NAME + '.symbols.txt'))
 
@@ -101,6 +101,8 @@ def verify(out, built, address_writes):
     assert done==[MARKER] and programmed==expected_regs
     expected_clear = [(ORIGIN+i,4,0) for i in range(0,TOTAL_BYTES,4)]
     expected_clear += [(locate('UART4DMARXStorage'),1,81),(locate('UART4DMATXStorage'),1,17)]
+    if check_offset:
+        expected_clear.append((locate('UART7DMATXStorage')+2,1,93))
     assert clear==expected_clear,clear[-4:]
     assert struct.unpack('<I',cpu.mem_read(result,4))[0]==81
     assert bytes(cpu.mem_read(ORIGIN+TOTAL_BYTES,1))==b'\xa5'

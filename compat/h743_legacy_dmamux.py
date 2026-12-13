@@ -16,6 +16,22 @@ REVISIONS = {
 }
 
 
+# Additional audited inputs. Keep each digest associated with its module.
+ADDITIONAL = {
+    'uuart4dma': 'e3e9fe82ea11d22feec9118df2902e8f394d4641151ef2a1671852dfcc080623',
+    'uuart7dma': '52edd39ad644e15ab139772fe5f1d215edaa91f3ed405a1c183e8532e31bf18f',
+}
+
+
+def verified_digest(path, source):
+    name = path.stem.casefold()
+    data = path.read_bytes()
+    digest = sha256(data).hexdigest()
+    if digest in (REVISIONS[name][0], ADDITIONAL.get(name)):
+        return digest if data.decode("cp1251") == source else None
+    return None
+
+
 def verify(fixes, target, libraries):
     if FIX in fixes and (target != 'STM32H743VI' or LIBRARY not in libraries):
         raise ValueError(f'FIX001: {FIX} requires STM32H743VI and --library {LIBRARY}')
@@ -24,13 +40,18 @@ def verify(fixes, target, libraries):
 def plan(inputs, texts, edits, applied):
     from .frontend import tokenize
 
+    if len(inputs)!=len(texts):
+        raise ValueError(f'FIX001: {FIX} requires matching inputs and sources')
     matches = [(path, source) for path, source in zip(inputs, texts) if path.stem.casefold() in REVISIONS]
     if not matches:
         raise ValueError(f'FIX001: {FIX} requires a verified H743 DMA source')
     for path, source in matches:
-        digest, alias_prefix, controller = REVISIONS[path.stem.casefold()]
-        if sha256(path.read_bytes()).hexdigest() != digest:
-            raise ValueError(f'FIX001: {FIX} requires the original {path.name}, SHA-256 {digest}')
+        name = path.stem.casefold()
+        original, alias_prefix, controller = REVISIONS[name]
+        digest = verified_digest(path, source)
+        if not digest:
+            expected = ' or '.join(filter(None, (original, ADDITIONAL.get(name))))
+            raise ValueError(f'FIX001: {FIX} requires the original {path.name}, SHA-256 {expected}')
         alias = alias_prefix + 'dmamux1en_rcc_ahb1enr_bit'
         tokens = [token for token in tokenize(source, str(path)) if token.kind not in ('space','comment')]
         keys = [token.text.casefold() for token in tokens]
