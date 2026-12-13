@@ -666,11 +666,8 @@ def main(argv=None):
             try:
                 project, include_dirs, plds, info = parse_mparm(
                     legacy, fpc_settings=args.fpc_settings, exclude_units=args.exclude_unit,
-                    emcl_units=args.emcl_unit, extra_plds=extra_plds)
-                if args.external_contract:
-                    from compat.mparm import attach_contracts
-                    attach_contracts(info, args.external_contract, project, args.exclude_unit,
-                                     include_dirs, args.output.resolve())
+                    emcl_units=args.emcl_unit, extra_plds=extra_plds,
+                    external_contracts=args.external_contract, output=args.output)
                 # build() rejects nested inputs before taking its lock or clearing old results.
                 # Route invalid replacement paths through the same safe retirement as parse errors.
                 if info.get('vendorUnits'):

@@ -301,7 +301,7 @@ def attach_contracts(metadata, specs, project, exclude_units, search, output):
         if report['sha256'] != metadata['projectSha256']:
             raise ValueError('project changed while resolving declarations')
         excluded = resolved_exclusions(report)
-        selected = []
+        selected = {}
         for spec in specs:
             library, sep, requested = spec.partition('=')
             if not sep or Path(requested).suffix.lower() not in ('.mpas', '.pas'):
@@ -316,10 +316,11 @@ def attach_contracts(metadata, specs, project, exclude_units, search, output):
             name, path = matches[0]
             if path.is_relative_to(output) or path.suffix.lower() not in ('.mpas', '.pas'):
                 raise ValueError(f'expected Pascal source outside output directory: {path}')
-            if any(path.samefile(other) for other in selected) or path.samefile(rule['source']):
+            if any(path.samefile(other) for other in selected.values()) or path.samefile(rule['source']):
                 raise ValueError(f'non-unique EXTERNAL declaration source: {path}')
-            selected.append(path)
+            selected[project_entry_key(name)] = path
             rule['externalContract'] = dict(excludedUnit=name, path=str(path), sha256=sha256(path.read_bytes()))
+        return selected
     except (OSError, ValueError) as exc:
         raise ValueError(f'MPARM001: --external-contract: {exc}') from exc
 
@@ -335,7 +336,8 @@ def option_value(option, value):
     return value
 
 
-def parse_mparm(argv, *, fpc_settings=False, exclude_units=(), emcl_units=(), extra_plds=None):
+def parse_mparm(argv, *, fpc_settings=False, exclude_units=(), emcl_units=(), extra_plds=None,
+                external_contracts=(), output=None):
     values, search, flags, vendor_flags, libraries, sources, plds = {}, [], [], [], [], [], []
 
     omitted = []
@@ -466,6 +468,18 @@ def parse_mparm(argv, *, fpc_settings=False, exclude_units=(), emcl_units=(), ex
     def canonical(name):
         return (project.parent / name.replace('\\', '/')).resolve().as_posix().lower()
 
+    metadata = {'projectSha256': sha256(before)}
+    if mappings:
+        metadata['vendorUnits'] = list(mappings.values())
+    contract_paths = {}
+    if external_contracts:
+        if output is None:
+            fail('--external-contract requires an output directory')
+        # An excluded declaration becomes an input when a contract is requested.
+        # Bind it before checking positional paths so -SP and [SEARCH_PATH] apply.
+        contract_paths = attach_contracts(metadata, external_contracts, project, exclude_units,
+                                          search, Path(output).resolve())
+
     excluded = {canonical(name) for name in exclude_units}
     path_checks = []
     if sources:
@@ -480,13 +494,19 @@ def parse_mparm(argv, *, fpc_settings=False, exclude_units=(), emcl_units=(), ex
         index = 0
         for operand, declared in zip(sources, expected):
             path = Path(operand.replace('\\', '/'))
-            if project_entry_key(declared) in ignored:
-                if canonical(operand) != canonical(declared):
-                    fail(order_error)
-                continue
+            key = project_entry_key(declared)
             # A matching relative entry is a project name, resolved via -SP.
             # An absolute path or a different spelling must name the actual file.
-            if path.anchor or project_entry_key(operand) != project_entry_key(declared):
+            explicit = bool(path.anchor) or project_entry_key(operand) != key
+            if key in ignored:
+                if key in contract_paths:
+                    if explicit and (project.parent / path).resolve() != contract_paths[key]:
+                        fail(f'Positional Pascal path {operand} does not match the selected '
+                             f'EXTERNAL declaration {contract_paths[key]}')
+                elif canonical(operand) != canonical(declared):
+                    fail(order_error)
+                continue
+            if explicit:
                 if path.name.lower() != Path(declared.replace('\\', '/')).name.lower():
                     fail(order_error)
                 path_checks.append({'index': index, 'path': str((project.parent / path).resolve())})
@@ -518,9 +538,9 @@ def parse_mparm(argv, *, fpc_settings=False, exclude_units=(), emcl_units=(), ex
                 extra_plds.append((operand, selected))
         flags_files.append(selected)
         ordered[position] = str(selected)
-    metadata = {'projectSha256': sha256(before), 'deviceOption': values.get('-P'), 'clockOptionHz': oscillator_hz,
-                'translatedFlags': flags, 'positionalSources': sources, 'vendorOptionsReplaced': vendor_flags,
-                'vendorLibrariesReplaced': libraries, 'legacyArguments': ordered}
+    metadata.update(deviceOption=values.get('-P'), clockOptionHz=oscillator_hz,
+                    translatedFlags=flags, positionalSources=sources, vendorOptionsReplaced=vendor_flags,
+                    vendorLibrariesReplaced=libraries, legacyArguments=ordered)
     if path_checks:
         metadata['sourcePathChecks'] = path_checks
     if declared and flags_files:
@@ -533,7 +553,6 @@ def parse_mparm(argv, *, fpc_settings=False, exclude_units=(), emcl_units=(), ex
         for mapping in mappings.values():
             if canonical(mapping['source']) in excluded:
                 fail(f"Pascal replacement for {mapping['library']} cannot also be excluded: {mapping['source']}")
-        metadata['vendorUnits'] = list(mappings.values())
     if omitted:
         metadata['vendorOptionsOmitted'] = omitted
     return project, search, flags_files, metadata
