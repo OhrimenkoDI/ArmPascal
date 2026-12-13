@@ -1,4 +1,4 @@
-"""Lower proven binary64 conversions on H743VI and F401CC."""
+"""Lower proven binary64 conversions on H743VI and F401CC/RC/RE."""
 
 from .callback_project import Module
 from .const_pointers import enum_declarations
@@ -9,6 +9,7 @@ from .sbit_bindings import public_names
 from .scoped_aliases import declared_names
 
 
+F401_TARGETS = frozenset(('STM32F401CC', 'STM32F401RC', 'STM32F401RE'))
 DESTINATIONS = {'byte': 'Byte', 'word': 'Word', 'longint': 'LongInt'}
 TYPES = {**DESTINATIONS, 'extended': 'Extended'}
 PROTECTED = frozenset(TYPES).difference({'longint'}) | {'mikrocompat', 'system'}
@@ -168,9 +169,9 @@ def signed_contexts(module, scopes, conflicts, extended_actual, address_scopes):
 
 
 def lower_extended_narrowing(tokens, path, target, project, existing_edits):
-    if target not in ('STM32H743VI', 'STM32F401CC'):
+    f401 = target in F401_TARGETS
+    if not f401 and target != 'STM32H743VI':
         return []
-    f401 = target == 'STM32F401CC'
     module = Module(tokens, path)
     keys = module.keys
     if 'extended' not in keys or not (DESTINATIONS.keys() | {'dword'}) & set(keys):
@@ -195,7 +196,8 @@ def lower_extended_narrowing(tokens, path, target, project, existing_edits):
         longint_shadowed |= 'longint' in names
         dword_shadowed |= 'dword' in names
 
-    # Only F401CC has implicit DWord assignment/return probes. Resolve
+    # Only the tested F401s have implicit DWord assignment/return probes.
+    # Resolve
     # a shadowed DWord independently of Byte, Word and LongInt.
     destinations = DESTINATIONS
     if f401 and not dword_shadowed:

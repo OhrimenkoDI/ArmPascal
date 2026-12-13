@@ -47,8 +47,9 @@ class ExtendedReturnsTests(unittest.TestCase):
                 code = convert(src)
                 self.assertEqual(code.count(CALL+expr+')'), 3)
                 self.assertEqual(code.count('Echo('), 4)  # declaration and one call per expression
-                self.assertEqual(convert(src, 'STM32F401CC').count(CALL+expr+')'), 3)
-                self.assertNotIn(CALL, convert(src, 'STM32F401RC'))
+                for cpu in ('STM32F401CC', 'STM32F401RC', 'STM32F401RE'):
+                    self.assertEqual(convert(src, cpu).count(CALL+expr+')'), 3)
+                self.assertNotIn(CALL, convert(src, 'STM32F405RG'))
 
     def test_no_second_call_or_integer_intermediate(self):
         for expr in ('Echo(X)+Echo(X)', 'Echo(Echo(X)+K)', 'Echo(X+K*K)', 'Echo(X)+K*K',
@@ -89,8 +90,9 @@ class ExtendedReturnsTests(unittest.TestCase):
                 self.assertEqual(code.count(CALL+expr+')'), 3)
                 self.assertEqual(code.count(CALL), 3)
                 self.assertEqual(code.count('Echo('), 3*depth+1)
-                self.assertEqual(convert(src, 'STM32F401CC').count(CALL+expr+')'), 3)
-                self.assertNotIn(CALL, convert(src, 'STM32F401RC'))
+                for cpu in ('STM32F401CC', 'STM32F401RC', 'STM32F401RE'):
+                    self.assertEqual(convert(src, cpu).count(CALL+expr+')'), 3)
+                self.assertNotIn(CALL, convert(src, 'STM32F405RG'))
 
     def test_chain_positions_and_other_parameters(self):
         combine = 'function Add(A,B:Extended;Delta:LongInt):Extended;begin Result:=A+B+Delta;end;'
@@ -144,8 +146,9 @@ class ExtendedReturnsTests(unittest.TestCase):
                 self.assertNotIn(CALL, convert(HEAD+fn+'begin Y:=Echo(X);end.'))
         src = HEAD+ECHO+'begin Y:=Echo(X);end.'
         self.assertNotIn(CALL, convert(src.replace(';var', ';type LongInt=Byte;var')))
-        self.assertIn(CALL, convert(src, 'STM32F401CC'))
-        self.assertNotIn(CALL, convert(src, 'STM32F401RC'))
+        for cpu in ('STM32F401CC', 'STM32F401RC', 'STM32F401RE'):
+            self.assertIn(CALL, convert(src, cpu))
+        self.assertNotIn(CALL, convert(src, 'STM32F405RG'))
 
     def test_shadowed_function_and_arguments(self):
         for decl in ('Echo:LongInt', 'X:LongInt'):

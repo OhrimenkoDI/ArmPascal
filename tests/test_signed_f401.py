@@ -1,4 +1,4 @@
-"""F401CC boundary between proven signed narrowing and unsupported conversions."""
+"""F401CC/RC/RE boundary between proven signed narrowing and unsupported conversions."""
 import unittest
 
 from compat.frontend import translate, original_location
@@ -22,7 +22,9 @@ class SignedF401(unittest.TestCase):
         self.assertIn(SIGNED+'(X-K)*2.0)', text)
         self.assertEqual(text.count(SIGNED), 2)
         self.assertEqual(convert(src, 'STM32H743VI').count(UNSIGNED), 3)
-        for cpu in ('STM32F401RC', 'STM32F401RE', 'STM32F407VG', 'STM32G030F6'):
+        for cpu in ('STM32F401RC', 'STM32F401RE'):
+            self.assertEqual(convert(src, cpu), text)
+        for cpu in ('STM32F401CB', 'STM32F405RG', 'STM32F407VG', 'STM32G030F6'):
             self.assertNotIn(SIGNED, convert(src, cpu))
             self.assertNotIn(UNSIGNED, convert(src, cpu))
 

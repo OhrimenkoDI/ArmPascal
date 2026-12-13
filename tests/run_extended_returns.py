@@ -96,9 +96,9 @@ def execute(out, fpu, count, name=NAME, *, shift_inputs=None, call_counts=None, 
     from unicorn import Uc, UC_ARCH_ARM, UC_MODE_MCLASS, UC_MODE_THUMB, UC_HOOK_CODE, UC_HOOK_MEM_WRITE
     from unicorn import arm_const as arm
 
-    assert target.name in ('STM32H743VI', 'STM32F401CC')
+    assert target.name in ('STM32H743VI', 'STM32F401CC', 'STM32F401RC', 'STM32F401RE')
     # FPv4-SP uses the same software Double operations in both modes.
-    m4 = target.name == 'STM32F401CC'
+    m4 = target.cpu == 'cortex-m4'
     soft = fpu == 'soft' or m4
     code = (out/(name+'.disasm.txt')).read_text('ascii')
     assert ('vadd.f64' in code) == (not soft)

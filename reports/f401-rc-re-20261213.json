@@ -1,0 +1,1872 @@
+{
+  "hardwareTested": false,
+  "model": "Cortex-M4",
+  "options": {
+    "control": [],
+    "ssa": [
+      "-SSA"
+    ],
+    "opt": [
+      "-O11111114"
+    ],
+    "optimized": [
+      "-SSA",
+      "-O11111114"
+    ]
+  },
+  "lowering": "65654772b250f64e13b7154c06c9dd04cbed12f819ee61500b3c6182bc7e30bb",
+  "devices": {
+    "STM32F401RC": {
+      "target": {
+        "name": "STM32F401RC",
+        "cpu": "cortex-m4",
+        "arch": "ARMV7EM",
+        "unit": "STM32F401XX",
+        "flash_bytes": 262144,
+        "ram_base": 536870912,
+        "ram_bytes": 65536,
+        "irqs": 85,
+        "ram_region": "SRAM",
+        "flash_base": 134217728,
+        "fpu": "SOFT",
+        "hardware_fpu": "FPV4_S16",
+        "reserved_irqs": [],
+        "fpc_device": null,
+        "peripheralSupport": "not implied",
+        "hardwareTested": false
+      },
+      "initialSP": "0x20010000",
+      "inputs": {
+        "mPARM.exe": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+        "Defs\\STM32F401RC.mlk": "92c5b7ffccc91db47c6b2999eef0be7acc6ad9ffa55dd32b9fa8204add1df298",
+        "Defs\\STM32F401RC.mpas": "9075a50a5bd0b2d299aa4b96852a507cf63fed5a9f90263f89c067f41467e9e5",
+        "Uses\\ST M4\\__Lib_Math.emcl": "3a1b6a559acb30f03db5920720384f2ef654b63e4e1c9bb3f3683e0045c3ffe1",
+        "Uses\\ST M4\\__Lib_MathDouble.emcl": "037a11d7ccb450eadca79beca77b1b4b9cf8899a88d160a9d6722ec368142619",
+        "Uses\\ST M4\\__Lib_Delays.emcl": "b4aebc9fe70910f9e862d09e27b2c13c33463c351d407219ffcaa5139a8a0940",
+        "Uses\\ST M4\\__Lib_System_4XX.emcl": "7ec3c160a1c57dc3dd136eeb1b12e11080def7b0af985ed2ac433a96d4556b22",
+        "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "9b56a5fcdf51f8412c8520c0918b54fec213e4a262efde0cbc4ef3766c5c04fb",
+        "Uses\\ST M4\\__Lib_GPIO_32F4x1.emcl": "97df502f9b7250335dab2b545d9377238430292015fd9987f6e3bf60f08cdd66",
+        "Uses\\ST M4\\__Lib_Conversions.emcl": "0aa2dd63016b128bd9ef2ec673e926cbe2cd29477a6b6a372a53e996af5d1e53"
+      },
+      "suites": {
+        "SignedExtendedProbe": {
+          "source": "de8cc65b9863150e844a2678518470a0234812c01cef40f47eefe1ba9385bde4",
+          "nativeSource": "6d70a7448a3d67539803272c547bc8f62d06cdf422279631ca3c84c34d53e87a",
+          "modes": {
+            "control": {
+              "sha256": "a59c71f57669f976dcd7dae21dd8dc79ee92fbf604d2def51aaf89697b5b91ab",
+              "flash": 5104,
+              "ram": 404,
+              "differences": []
+            },
+            "ssa": {
+              "sha256": "6e0c9224cd7eb3d0b81eab0e0e03594bbdebd2c4e5ae15e1178543c9214a9b11",
+              "flash": 4960,
+              "ram": 404,
+              "differences": []
+            },
+            "opt": {
+              "sha256": "a59c71f57669f976dcd7dae21dd8dc79ee92fbf604d2def51aaf89697b5b91ab",
+              "flash": 5104,
+              "ram": 404,
+              "differences": []
+            },
+            "optimized": {
+              "sha256": "6e0c9224cd7eb3d0b81eab0e0e03594bbdebd2c4e5ae15e1178543c9214a9b11",
+              "flash": 4960,
+              "ram": 404,
+              "differences": []
+            }
+          },
+          "images": {
+            "debug-auto": {
+              "sha256": "9bfd708a3c2ebcd01cc7789a78723d789ca78e93df4f75a4c46352880df3d6b0",
+              "checks": 96,
+              "flash": 9241,
+              "ram": 920,
+              "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+              "rtl": "ab5bb7d9e76bea06871b00d81b9f3a9efc9f1a0a707d4d0c211fbc1142994e70",
+              "disassembly": "1babad8d013c94de7deb5cd255b43ec7536ffff99ea292d7d7ee44316bb47936"
+            },
+            "debug-soft": {
+              "sha256": "1c979b705ade04f87735d1ed428357556968f93a08634578990cd6d8f3e09a09",
+              "checks": 96,
+              "flash": 9165,
+              "ram": 920,
+              "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+              "rtl": "38229bb66a58ae4489da121bbda7eaaf7fafb20567b9ecc409b8e73c339ec860",
+              "disassembly": "3a95239afd42cb823b31243529cdc51916502c71fb5b2a387cbb4ecf26adb891"
+            },
+            "release-auto": {
+              "sha256": "8ce23530ebe68f36e1a1a9fb6c9e63187f72c41cac2e67db715fe6fdd6ef781e",
+              "checks": 96,
+              "flash": 8577,
+              "ram": 916,
+              "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+              "rtl": "ab5bb7d9e76bea06871b00d81b9f3a9efc9f1a0a707d4d0c211fbc1142994e70",
+              "disassembly": "cbc567030c726741abf527e2b82c0920f1f220a00b670293f384d03dcaf4e31e"
+            },
+            "release-soft": {
+              "sha256": "07081cbbef43d41057ab0a581b9a8d1925101e2b735d1e9e0b8829fbb3354eeb",
+              "checks": 96,
+              "flash": 8497,
+              "ram": 916,
+              "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+              "rtl": "38229bb66a58ae4489da121bbda7eaaf7fafb20567b9ecc409b8e73c339ec860",
+              "disassembly": "1a2b7b2672b34c85cec28206a161b59b7a134d3ef48babad1dea940e56198361"
+            }
+          }
+        },
+        "ExtendedArgumentsProbe": {
+          "source": "7078df83fb947f6b58b7610aa26458b95e5e8d2a0046dff77ec8b6c6276c4b9b",
+          "nativeSource": "1a20c31f758d14f160bec06a0e60e0fbac9e7c80c11f84c3e8fb902c28a5d924",
+          "modes": {
+            "control": {
+              "sha256": "3d4380b6a1e401dba278cb2d3252a0ae515fef1e927c4689ae32dc0dbd72038f",
+              "flash": 3776,
+              "ram": 914,
+              "differences": []
+            },
+            "ssa": {
+              "sha256": "379c9dbb02ef6411c04dfabeda352ade486011fc9a745a3b6c46d4fbe07c01e3",
+              "flash": 3584,
+              "ram": 914,
+              "differences": []
+            },
+            "opt": {
+              "sha256": "3d4380b6a1e401dba278cb2d3252a0ae515fef1e927c4689ae32dc0dbd72038f",
+              "flash": 3776,
+              "ram": 914,
+              "differences": []
+            },
+            "optimized": {
+              "sha256": "379c9dbb02ef6411c04dfabeda352ade486011fc9a745a3b6c46d4fbe07c01e3",
+              "flash": 3584,
+              "ram": 914,
+              "differences": []
+            }
+          },
+          "images": {
+            "debug-auto": {
+              "sha256": "9412026e79534cee8b05ddf76ea8960f61cec0c483893970cb139902fd0e33b6",
+              "checks": 224,
+              "flash": 9629,
+              "ram": 1432,
+              "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+              "rtl": "ab5bb7d9e76bea06871b00d81b9f3a9efc9f1a0a707d4d0c211fbc1142994e70",
+              "disassembly": "1311e519942fd3180a555a743c7ec1e6db2e8d8b5bde186e198b47488e4a3068"
+            },
+            "debug-soft": {
+              "sha256": "c88e99bc795b799e1a72042e0c017e9845760d852da1ad208e306fdc112e0a67",
+              "checks": 224,
+              "flash": 9553,
+              "ram": 1432,
+              "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+              "rtl": "38229bb66a58ae4489da121bbda7eaaf7fafb20567b9ecc409b8e73c339ec860",
+              "disassembly": "49ce9cbbce921bbb60d15ce5c56b124725d9fb602d296ca50fa7c9819921adf8"
+            },
+            "release-auto": {
+              "sha256": "2d7c5e58a55768949f19491cb8890a780aeb5b47cb107b0d5ad15824d53cc468",
+              "checks": 224,
+              "flash": 9209,
+              "ram": 1432,
+              "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+              "rtl": "ab5bb7d9e76bea06871b00d81b9f3a9efc9f1a0a707d4d0c211fbc1142994e70",
+              "disassembly": "e0a2cd97ec278796e3e6a4cb0437d72cd6b2719bf212d298e4ee0124818ddef3"
+            },
+            "release-soft": {
+              "sha256": "db8e30d8e88b4a227ce566942e3514741f83dc4844705e7eae88c73c9591a57e",
+              "checks": 224,
+              "flash": 9133,
+              "ram": 1432,
+              "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+              "rtl": "38229bb66a58ae4489da121bbda7eaaf7fafb20567b9ecc409b8e73c339ec860",
+              "disassembly": "5acd2d92f93705f3f878cbf50f90224126e050645118d6b68a3b3292e9a97875"
+            }
+          }
+        },
+        "ExtendedReturnsProbe": {
+          "source": "4174a1b954a115d8ac234e7ddf374462ac271e3323afb4aeab7b682fcad8f906",
+          "nativeSource": "90b64d4e1aa1521251b808f653d1e8d8b3d84279bef3f46e3a342d22c224c97d",
+          "modes": {
+            "control": {
+              "sha256": "3fdcea1683c21a615e686e6e01e90655e2c40cb40cade3dc5bd7a90d09f824e3",
+              "flash": 3712,
+              "ram": 820,
+              "differences": []
+            },
+            "ssa": {
+              "sha256": "c2d45ff6c16349bf5c24eec3ae9ec9cdb7e24cefb5727b52389146a0f6aa43c4",
+              "flash": 3520,
+              "ram": 820,
+              "differences": []
+            },
+            "opt": {
+              "sha256": "3fdcea1683c21a615e686e6e01e90655e2c40cb40cade3dc5bd7a90d09f824e3",
+              "flash": 3712,
+              "ram": 820,
+              "differences": []
+            },
+            "optimized": {
+              "sha256": "c2d45ff6c16349bf5c24eec3ae9ec9cdb7e24cefb5727b52389146a0f6aa43c4",
+              "flash": 3520,
+              "ram": 820,
+              "differences": []
+            }
+          },
+          "images": {
+            "debug-auto": {
+              "sha256": "06d598292415e050af7b1d4a9b1b6582057d2787efa93587681afb4437444af6",
+              "checks": 200,
+              "flash": 8653,
+              "ram": 1336,
+              "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+              "rtl": "ab5bb7d9e76bea06871b00d81b9f3a9efc9f1a0a707d4d0c211fbc1142994e70",
+              "returns": 360,
+              "argumentPairs": 80,
+              "sites": 9,
+              "disassembly": "b20adbaa2391537972e71077b1e9fc48ab2fb649b55391b425f6ddd53d72ec7a"
+            },
+            "debug-soft": {
+              "sha256": "002151b522fab2f814f89d6777219e54dd922f3a7f336af3614ecd0a64fe656d",
+              "checks": 200,
+              "flash": 8577,
+              "ram": 1336,
+              "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+              "rtl": "38229bb66a58ae4489da121bbda7eaaf7fafb20567b9ecc409b8e73c339ec860",
+              "returns": 360,
+              "argumentPairs": 80,
+              "sites": 9,
+              "disassembly": "d17cb7e21ce40dcd53dc192ec82cf51e50c97400c3b5bea99fdd1d270314be46"
+            },
+            "release-auto": {
+              "sha256": "68e7e9a12a08339ec91a988ac58ccbe4132cbe93ee2e23946395348670992b65",
+              "checks": 200,
+              "flash": 8157,
+              "ram": 1336,
+              "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+              "rtl": "ab5bb7d9e76bea06871b00d81b9f3a9efc9f1a0a707d4d0c211fbc1142994e70",
+              "returns": 360,
+              "argumentPairs": 80,
+              "sites": 9,
+              "disassembly": "f203d79c7b918f069dac0781a12a7cdaafbf6ff479224ff4eb8b6049f4d6748c"
+            },
+            "release-soft": {
+              "sha256": "3b917819f75128de965392c770f294752a6a38deb9b457e245bb0f840a4a2996",
+              "checks": 200,
+              "flash": 7997,
+              "ram": 1336,
+              "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+              "rtl": "38229bb66a58ae4489da121bbda7eaaf7fafb20567b9ecc409b8e73c339ec860",
+              "returns": 360,
+              "argumentPairs": 80,
+              "sites": 9,
+              "disassembly": "77e08f4dcbebf4cbba6f6f039bb2da3df9201b2e3de754810367a3fa5c561432"
+            }
+          }
+        },
+        "ExtendedCallMath": {
+          "source": "0fc51db1007e4ea1baff652bffa6b230ee759d78272b51390006aee7ea2040a9",
+          "nativeSource": "4f54b893c32e79eae23cb2fde8aa5f3c5e62cb554973614956dbb5ca08ae70af",
+          "modes": {
+            "control": {
+              "sha256": "bc5bd15f6b4fab7e4b1ab665de21038fb4797389a6d679b3bab501cb893f7dbd",
+              "flash": 4576,
+              "ram": 820,
+              "differences": [
+                {
+                  "index": 155,
+                  "actual": 2147483647,
+                  "expected": 2147483648
+                }
+              ]
+            },
+            "ssa": {
+              "sha256": "ba6460b75c915fdf2f907dea81e022be7266fbb42f7e0d765ef513a816d96cd4",
+              "flash": 4336,
+              "ram": 820,
+              "differences": [
+                {
+                  "index": 155,
+                  "actual": 2147483647,
+                  "expected": 2147483648
+                }
+              ]
+            },
+            "opt": {
+              "sha256": "bc5bd15f6b4fab7e4b1ab665de21038fb4797389a6d679b3bab501cb893f7dbd",
+              "flash": 4576,
+              "ram": 820,
+              "differences": [
+                {
+                  "index": 155,
+                  "actual": 2147483647,
+                  "expected": 2147483648
+                }
+              ]
+            },
+            "optimized": {
+              "sha256": "ba6460b75c915fdf2f907dea81e022be7266fbb42f7e0d765ef513a816d96cd4",
+              "flash": 4336,
+              "ram": 820,
+              "differences": [
+                {
+                  "index": 155,
+                  "actual": 2147483647,
+                  "expected": 2147483648
+                }
+              ]
+            }
+          },
+          "images": {
+            "debug-auto": {
+              "sha256": "7f0ea20a9b62042c9155ba3aaf10a1d9e108a555a0c4cba922aa7f30c7dde6ce",
+              "checks": 200,
+              "flash": 10141,
+              "ram": 1336,
+              "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+              "rtl": "ab5bb7d9e76bea06871b00d81b9f3a9efc9f1a0a707d4d0c211fbc1142994e70",
+              "returns": 360,
+              "argumentPairs": 80,
+              "sites": 9,
+              "disassembly": "1667b542e9b80527e54a616246f52ee012df111048972d9efee4c4b9a01af662"
+            },
+            "debug-soft": {
+              "sha256": "ead5ef376f85c872add61c5575c8079f43e34dd6372767e7cb0523a7057ded5a",
+              "checks": 200,
+              "flash": 10065,
+              "ram": 1336,
+              "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+              "rtl": "38229bb66a58ae4489da121bbda7eaaf7fafb20567b9ecc409b8e73c339ec860",
+              "returns": 360,
+              "argumentPairs": 80,
+              "sites": 9,
+              "disassembly": "633d69dbbd2021e670fec9852ceb195e3c6993846bfc156c6dd0928126de38b8"
+            },
+            "release-auto": {
+              "sha256": "6f21d65df31f53f5da9115d1598493c0bc684544b69c16d063bf7c8a1bdd3912",
+              "checks": 200,
+              "flash": 9573,
+              "ram": 1336,
+              "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+              "rtl": "ab5bb7d9e76bea06871b00d81b9f3a9efc9f1a0a707d4d0c211fbc1142994e70",
+              "returns": 360,
+              "argumentPairs": 80,
+              "sites": 9,
+              "disassembly": "c2b085aec87c27d51d704988975204606973fd0f3ca05dcdab2a43ba80979ac8"
+            },
+            "release-soft": {
+              "sha256": "f400e625afce2b23ce657c3c4e6320b8076685acd424db8041f4422e8e98dec1",
+              "checks": 200,
+              "flash": 9441,
+              "ram": 1336,
+              "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+              "rtl": "38229bb66a58ae4489da121bbda7eaaf7fafb20567b9ecc409b8e73c339ec860",
+              "returns": 360,
+              "argumentPairs": 80,
+              "sites": 9,
+              "disassembly": "9e4ee4b8bd2b4bd3a9ee590b1ff3af5928cd841d09dae7637055a2b82c5dbef1"
+            }
+          }
+        },
+        "ExtendedCastProbe": {
+          "source": "5cc73103137a78b287bba3187d315c3a16824a21c5de57787c4a4a4618fecc58",
+          "nativeSource": "de607667a5c4c999e9520f60c1959cb8d88bae3a188baefcd87558427cbb8fac",
+          "modes": {
+            "control": {
+              "sha256": "849d8f360c7285f22767425c3d6a5ecbef7d20250e9dd36ca7592a63b6621b8f",
+              "flash": 7072,
+              "ram": 528,
+              "differences": []
+            },
+            "ssa": {
+              "sha256": "0b60126a442b37d5b3c8deba95dfda4a4bc6bbc676a8ed73904bc95b02cad9ae",
+              "flash": 6448,
+              "ram": 528,
+              "differences": [
+                {
+                  "index": 3,
+                  "actual": 0,
+                  "expected": 4278190080
+                },
+                {
+                  "index": 11,
+                  "actual": 0,
+                  "expected": 16777216
+                },
+                {
+                  "index": 19,
+                  "actual": 0,
+                  "expected": 4261412863
+                },
+                {
+                  "index": 27,
+                  "actual": 0,
+                  "expected": 33554433
+                },
+                {
+                  "index": 35,
+                  "actual": 0,
+                  "expected": 4278190080
+                },
+                {
+                  "index": 43,
+                  "actual": 0,
+                  "expected": 16777218
+                },
+                {
+                  "index": 51,
+                  "actual": 0,
+                  "expected": 2147483650
+                },
+                {
+                  "index": 59,
+                  "actual": 0,
+                  "expected": 2147483646
+                },
+                {
+                  "index": 67,
+                  "actual": 0,
+                  "expected": 2147483648
+                },
+                {
+                  "index": 75,
+                  "actual": 0,
+                  "expected": 2147483647
+                },
+                {
+                  "index": 83,
+                  "actual": 0,
+                  "expected": 16777217
+                },
+                {
+                  "index": 91,
+                  "actual": 0,
+                  "expected": 4278190079
+                },
+                {
+                  "index": 99,
+                  "actual": 0,
+                  "expected": 110
+                },
+                {
+                  "index": 107,
+                  "actual": 0,
+                  "expected": 4294967186
+                },
+                {
+                  "index": 123,
+                  "actual": 0,
+                  "expected": 4294967294
+                }
+              ]
+            },
+            "opt": {
+              "sha256": "849d8f360c7285f22767425c3d6a5ecbef7d20250e9dd36ca7592a63b6621b8f",
+              "flash": 7072,
+              "ram": 528,
+              "differences": []
+            },
+            "optimized": {
+              "sha256": "0b60126a442b37d5b3c8deba95dfda4a4bc6bbc676a8ed73904bc95b02cad9ae",
+              "flash": 6448,
+              "ram": 528,
+              "differences": [
+                {
+                  "index": 3,
+                  "actual": 0,
+                  "expected": 4278190080
+                },
+                {
+                  "index": 11,
+                  "actual": 0,
+                  "expected": 16777216
+                },
+                {
+                  "index": 19,
+                  "actual": 0,
+                  "expected": 4261412863
+                },
+                {
+                  "index": 27,
+                  "actual": 0,
+                  "expected": 33554433
+                },
+                {
+                  "index": 35,
+                  "actual": 0,
+                  "expected": 4278190080
+                },
+                {
+                  "index": 43,
+                  "actual": 0,
+                  "expected": 16777218
+                },
+                {
+                  "index": 51,
+                  "actual": 0,
+                  "expected": 2147483650
+                },
+                {
+                  "index": 59,
+                  "actual": 0,
+                  "expected": 2147483646
+                },
+                {
+                  "index": 67,
+                  "actual": 0,
+                  "expected": 2147483648
+                },
+                {
+                  "index": 75,
+                  "actual": 0,
+                  "expected": 2147483647
+                },
+                {
+                  "index": 83,
+                  "actual": 0,
+                  "expected": 16777217
+                },
+                {
+                  "index": 91,
+                  "actual": 0,
+                  "expected": 4278190079
+                },
+                {
+                  "index": 99,
+                  "actual": 0,
+                  "expected": 110
+                },
+                {
+                  "index": 107,
+                  "actual": 0,
+                  "expected": 4294967186
+                },
+                {
+                  "index": 123,
+                  "actual": 0,
+                  "expected": 4294967294
+                }
+              ]
+            }
+          },
+          "images": {
+            "debug-auto": {
+              "sha256": "401b41bea09c3d07618da902e2079a360872fb3a31f18ab1c588142af0b9efde",
+              "checks": 128,
+              "flash": 12685,
+              "ram": 1044,
+              "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+              "rtl": "ab5bb7d9e76bea06871b00d81b9f3a9efc9f1a0a707d4d0c211fbc1142994e70",
+              "disassembly": "cd843d7b03c94fafdbf89b9cb7f75567b74b52c5e6bdff2de1d1dd101904fc62"
+            },
+            "debug-soft": {
+              "sha256": "a5a50754e8db6fa46000ddc6413e1180bf60cd8b3c93c4e00625ba185fc1e408",
+              "checks": 128,
+              "flash": 12609,
+              "ram": 1044,
+              "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+              "rtl": "38229bb66a58ae4489da121bbda7eaaf7fafb20567b9ecc409b8e73c339ec860",
+              "disassembly": "a7242db157e597fd32debb6eef07a437e8cde6d0836d450cf0f4cc2ebc088233"
+            },
+            "release-auto": {
+              "sha256": "6a265654df25555f97fa27cdbb40cf3a1715ea34fc22c233a5be76aa80d485bb",
+              "checks": 128,
+              "flash": 12037,
+              "ram": 1044,
+              "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+              "rtl": "ab5bb7d9e76bea06871b00d81b9f3a9efc9f1a0a707d4d0c211fbc1142994e70",
+              "disassembly": "3662a362a85588de6e3ec9c4459c018809c6d43123ff60eab72af5cfb47e91f3"
+            },
+            "release-soft": {
+              "sha256": "44840099e673a8e0e2d402dbe5755f68c75020e0f0d17478c217ad71810a6780",
+              "checks": 128,
+              "flash": 11961,
+              "ram": 1044,
+              "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+              "rtl": "38229bb66a58ae4489da121bbda7eaaf7fafb20567b9ecc409b8e73c339ec860",
+              "disassembly": "b901fdd8155fff3e2ba9d13c908174dc2a54bfff10a7c2feed5edfb6504d4352"
+            }
+          }
+        },
+        "CallChain": {
+          "source": "e46d058328521ef64ed8ee29c8a8cea0050e38029cb94a9a6799c9902dd25476",
+          "nativeSource": "d03ece31126d602883a365f2ac890791eb58b5e7544b4f7eee7e6c2f92a60821",
+          "modes": {
+            "control": {
+              "sha256": "562394a5e92a88d559c765b796994b89fe1ab2e77d7002b0a857232111dddd7b",
+              "flash": 3824,
+              "ram": 820,
+              "differences": []
+            },
+            "ssa": {
+              "sha256": "2e68d999481c885f7667d6326fdd5da54cb3b80d42cd66ec240dbeb4664984f9",
+              "flash": 3600,
+              "ram": 820,
+              "differences": []
+            },
+            "opt": {
+              "sha256": "562394a5e92a88d559c765b796994b89fe1ab2e77d7002b0a857232111dddd7b",
+              "flash": 3824,
+              "ram": 820,
+              "differences": []
+            },
+            "optimized": {
+              "sha256": "2e68d999481c885f7667d6326fdd5da54cb3b80d42cd66ec240dbeb4664984f9",
+              "flash": 3600,
+              "ram": 820,
+              "differences": []
+            }
+          },
+          "images": {
+            "debug-auto": {
+              "sha256": "f00e1e593fdd03d1b960b2ab05fbddde2735a4d6eccf16d685e7b0da7989f362",
+              "checks": 200,
+              "flash": 8809,
+              "ram": 1336,
+              "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+              "rtl": "ab5bb7d9e76bea06871b00d81b9f3a9efc9f1a0a707d4d0c211fbc1142994e70",
+              "returns": 560,
+              "argumentPairs": 160,
+              "sites": 14,
+              "disassembly": "f294fd9c134e633743bdb1257a2a0db19b1ec33a9d12a214682935c3bafb9554"
+            },
+            "debug-soft": {
+              "sha256": "276d3c4582ec907411f722a103ceb76bf50868d79a0de3ad4edf6b080d46cb3f",
+              "checks": 200,
+              "flash": 8733,
+              "ram": 1336,
+              "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+              "rtl": "38229bb66a58ae4489da121bbda7eaaf7fafb20567b9ecc409b8e73c339ec860",
+              "returns": 560,
+              "argumentPairs": 160,
+              "sites": 14,
+              "disassembly": "4230bc056d1047c1a1d681721578f50d8863329a6b46bf7343a6fc63be2d813f"
+            },
+            "release-auto": {
+              "sha256": "3b7a49121c2df9b585252979b2e92b09f4f827bd61ef19f023c1a137e42735d1",
+              "checks": 200,
+              "flash": 8197,
+              "ram": 1336,
+              "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+              "rtl": "ab5bb7d9e76bea06871b00d81b9f3a9efc9f1a0a707d4d0c211fbc1142994e70",
+              "returns": 560,
+              "argumentPairs": 160,
+              "sites": 14,
+              "disassembly": "8f764068e23a6d772adc7651ef6e43b77910f747338f6202326803547e3fd501"
+            },
+            "release-soft": {
+              "sha256": "d57788ef0e8fefcbea9a3957e0145b3a5686e55a7fc7abd0bb5706f72ebdca19",
+              "checks": 200,
+              "flash": 8105,
+              "ram": 1336,
+              "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+              "rtl": "38229bb66a58ae4489da121bbda7eaaf7fafb20567b9ecc409b8e73c339ec860",
+              "returns": 560,
+              "argumentPairs": 160,
+              "sites": 14,
+              "disassembly": "9aacbd05a0b30a737fa4f20eefceaad3594e557d463c0e53be2862b6d6edb7c9"
+            }
+          }
+        },
+        "ExtendedLiveProbe": {
+          "source": "9fce5d4d0efe3a97e479404cad6178fc3b739bcf33cced800132fb0a0fd752a8",
+          "nativeSource": "9fce5d4d0efe3a97e479404cad6178fc3b739bcf33cced800132fb0a0fd752a8",
+          "modes": {
+            "control": {
+              "sha256": "b501d22492a4219793f0d91ba7db592aa4ce2d598de2ee4ca3dfdb07edbed718",
+              "flash": 12608,
+              "ram": 2336,
+              "differences": []
+            },
+            "ssa": {
+              "sha256": "56ba019b2d03bf601adc67a5bf8db584448034e6d2c049cebca152832ec33f3c",
+              "flash": 11872,
+              "ram": 2336,
+              "differences": []
+            },
+            "opt": {
+              "sha256": "b501d22492a4219793f0d91ba7db592aa4ce2d598de2ee4ca3dfdb07edbed718",
+              "flash": 12608,
+              "ram": 2336,
+              "differences": []
+            },
+            "optimized": {
+              "sha256": "56ba019b2d03bf601adc67a5bf8db584448034e6d2c049cebca152832ec33f3c",
+              "flash": 11872,
+              "ram": 2336,
+              "differences": []
+            }
+          },
+          "images": {
+            "debug-auto": {
+              "sha256": "45555fc15b2b7bd205ce95a2b440e3bc40506509d173b791918de236bf9de93e",
+              "checks": 579,
+              "flash": 22809,
+              "ram": 2856,
+              "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+              "rtl": "ab5bb7d9e76bea06871b00d81b9f3a9efc9f1a0a707d4d0c211fbc1142994e70",
+              "disassembly": "baa783f13c8e3d22c9b3e4d22d425bcb3ab005b6af3abd750918ec0356512814"
+            },
+            "debug-soft": {
+              "sha256": "99ec6416b5f63d62a2fdbe0e7f7faf7493497c467196f0473edb394909a0a344",
+              "checks": 579,
+              "flash": 22733,
+              "ram": 2856,
+              "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+              "rtl": "38229bb66a58ae4489da121bbda7eaaf7fafb20567b9ecc409b8e73c339ec860",
+              "disassembly": "a26f1f302112ef3a8adfaddd7163860da0bbf9ea2b805d57f8d54b4f9d2a7e3e"
+            },
+            "release-auto": {
+              "sha256": "8d17c47aec5d863fd87de98453c2bb2245c0565f4b401ddbe81c1aefa0bad5d2",
+              "checks": 579,
+              "flash": 16689,
+              "ram": 2852,
+              "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+              "rtl": "ab5bb7d9e76bea06871b00d81b9f3a9efc9f1a0a707d4d0c211fbc1142994e70",
+              "disassembly": "c88b15fcf05281c6b781f169bbb4ec56efd3c7845d9ec90a717be584da752f12"
+            },
+            "release-soft": {
+              "sha256": "d323bbbc961ec7a18bee841d0fa3485601e1f907bb5e2085ff3b807a653f5bfb",
+              "checks": 579,
+              "flash": 16605,
+              "ram": 2852,
+              "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+              "rtl": "38229bb66a58ae4489da121bbda7eaaf7fafb20567b9ecc409b8e73c339ec860",
+              "disassembly": "2eca34c7e9eaa61630534dc0a0c161f80bba37f45d35d52af9ad3eae5560c48a"
+            }
+          }
+        },
+        "Unsigned401": {
+          "source": "73cfc6972e739d785d751fad9ba22136312e28c7be229245a3182e58df5382ea",
+          "nativeSource": "69f6109ca47db85fb44c2c492c9eae408f4b45b02e43168c7c6504f358ddb15f",
+          "modes": {
+            "control": {
+              "sha256": "eeff0f6698eb2a6eb80e2d9fe1f933c693c26d11376da67963bfa1a793f35830",
+              "flash": 4736,
+              "ram": 2002,
+              "differences": []
+            },
+            "ssa": {
+              "sha256": "2ba0b14313c53d5e472623b6f1b4a5720d1295e4f8f20382ee744ac8329c0a94",
+              "flash": 4528,
+              "ram": 2002,
+              "differences": []
+            },
+            "opt": {
+              "sha256": "eeff0f6698eb2a6eb80e2d9fe1f933c693c26d11376da67963bfa1a793f35830",
+              "flash": 4736,
+              "ram": 2002,
+              "differences": []
+            },
+            "optimized": {
+              "sha256": "2ba0b14313c53d5e472623b6f1b4a5720d1295e4f8f20382ee744ac8329c0a94",
+              "flash": 4528,
+              "ram": 2002,
+              "differences": []
+            }
+          },
+          "images": {
+            "debug-auto": {
+              "sha256": "5c811f56035f844fc8337184e43777f9a795de04b00d39c99f4aa95fd6cdc387",
+              "flash": 8213,
+              "ram": 2520,
+              "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+              "rtl": "ab5bb7d9e76bea06871b00d81b9f3a9efc9f1a0a707d4d0c211fbc1142994e70",
+              "checks": 496,
+              "stack": 536,
+              "unsignedCallSites": 8,
+              "disassembly": "4d498bdbef75e14da8c6b071276b1516c2e10212e46460b149f7a916d8319928"
+            },
+            "debug-soft": {
+              "sha256": "240fe8bc0d20d721b57623a7867100c146d1787697a3a035f3d3b6e5019888cb",
+              "flash": 8137,
+              "ram": 2520,
+              "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+              "rtl": "38229bb66a58ae4489da121bbda7eaaf7fafb20567b9ecc409b8e73c339ec860",
+              "checks": 496,
+              "stack": 536,
+              "unsignedCallSites": 8,
+              "disassembly": "da156ae95426dbe94054d3eef179791e45cb90e55be5d9562c32734db5d4f25d"
+            },
+            "release-auto": {
+              "sha256": "773ec1c2a6a84760554129361cee3c3dcea975f0e1ab7ca94993d08baf8f6b95",
+              "flash": 7965,
+              "ram": 2520,
+              "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+              "rtl": "ab5bb7d9e76bea06871b00d81b9f3a9efc9f1a0a707d4d0c211fbc1142994e70",
+              "checks": 496,
+              "stack": 436,
+              "unsignedCallSites": 8,
+              "disassembly": "e9fd9263247ebd1be0c1b76a016b7a110e57b496ac52e2057d344560854eaefd"
+            },
+            "release-soft": {
+              "sha256": "883a11ab4a33058fa607e6a4846199ab5cb97a16f9c718298dc8099272d117e5",
+              "flash": 7737,
+              "ram": 2520,
+              "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+              "rtl": "38229bb66a58ae4489da121bbda7eaaf7fafb20567b9ecc409b8e73c339ec860",
+              "checks": 496,
+              "stack": 388,
+              "unsignedCallSites": 8,
+              "disassembly": "9f825c74048f6d9db3501bfd5e1bc9f9a72cedb56a139a6d7777bd09387a638c"
+            }
+          }
+        },
+        "ExtendedNarrowingProbe": {
+          "source": "1fc3d10aa64918c7cbf62a7005eedf72e390db1710e5a4a9972aa1ffd5d6a4f3",
+          "nativeSource": "f5c5cec26c4624eb5a6c04eac5c15ecacda49cfec475f747f97bad2cb0ce12b4",
+          "modes": {
+            "control": {
+              "sha256": "597bfa16e22dc0092ba3084f76f66f1e13e906ac708ee6f50afd4e1c1eae4c42",
+              "flash": 4864,
+              "ram": 807,
+              "differences": []
+            },
+            "ssa": {
+              "sha256": "7e61a302a64db32c30e13abc0353263e42322ad23b6b641156d9b0249fa77d0f",
+              "flash": 4608,
+              "ram": 807,
+              "differences": []
+            },
+            "opt": {
+              "sha256": "597bfa16e22dc0092ba3084f76f66f1e13e906ac708ee6f50afd4e1c1eae4c42",
+              "flash": 4864,
+              "ram": 807,
+              "differences": []
+            },
+            "optimized": {
+              "sha256": "7e61a302a64db32c30e13abc0353263e42322ad23b6b641156d9b0249fa77d0f",
+              "flash": 4608,
+              "ram": 807,
+              "differences": []
+            }
+          },
+          "images": {
+            "debug-auto": {
+              "sha256": "7c1ec31d1a42684d8d77b1737fb27ff180d248502ef57ad39368f53f70e37057",
+              "flash": 9617,
+              "ram": 1324,
+              "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+              "rtl": "ab5bb7d9e76bea06871b00d81b9f3a9efc9f1a0a707d4d0c211fbc1142994e70",
+              "checks": 196,
+              "stack": 500,
+              "unsignedCallSites": 4,
+              "disassembly": "d28ea5c5fbf47b6e9fd540d8a902243f696c6b20b7cbb416adf4e1552a309195"
+            },
+            "debug-soft": {
+              "sha256": "22b0b88055bba4f21c4095b89be24dcbad137450ca072b2018910f9894105394",
+              "flash": 9541,
+              "ram": 1324,
+              "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+              "rtl": "38229bb66a58ae4489da121bbda7eaaf7fafb20567b9ecc409b8e73c339ec860",
+              "checks": 196,
+              "stack": 500,
+              "unsignedCallSites": 4,
+              "disassembly": "94e23de87a48dad52a4c1b4ba6cccff5eb96391aac823617732e2911b1a96092"
+            },
+            "release-auto": {
+              "sha256": "aa53c1ba754b7e402a7f245fe2f46517c902bd43bb5da78f592229b042763dbf",
+              "flash": 9221,
+              "ram": 1324,
+              "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+              "rtl": "ab5bb7d9e76bea06871b00d81b9f3a9efc9f1a0a707d4d0c211fbc1142994e70",
+              "checks": 196,
+              "stack": 404,
+              "unsignedCallSites": 4,
+              "disassembly": "d1021f5553851ffdc9029f38c9e23f3e23affb7adf1e2d1d3c2bc878ec33f190"
+            },
+            "release-soft": {
+              "sha256": "086d6629f705e4e7096ce113072ee961fcb68f5cbe1a9577a1886079f43d9b41",
+              "flash": 9133,
+              "ram": 1324,
+              "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+              "rtl": "38229bb66a58ae4489da121bbda7eaaf7fafb20567b9ecc409b8e73c339ec860",
+              "checks": 196,
+              "stack": 404,
+              "unsignedCallSites": 4,
+              "disassembly": "3033d1b749568f7bc467282c9222d6d96788e19d971a95b8de673031ab1332b5"
+            }
+          }
+        }
+      },
+      "diagnostics": {
+        "Reference-debug": "RejectReference.mpas(6,9) Error: Call by var for arg no. 1 has to match exactly: Got \"Double\" expected \"LongInt\"",
+        "Reference-release": "RejectReference.mpas(6,9) Error: Call by var for arg no. 1 has to match exactly: Got \"Double\" expected \"LongInt\"",
+        "ResultReference-debug": "RejectResultReference.mpas(8,15) Error: Call by var for arg no. 1 has to match exactly: Got \"Double\" expected \"LongInt\"",
+        "ResultReference-release": "RejectResultReference.mpas(8,15) Error: Call by var for arg no. 1 has to match exactly: Got \"Double\" expected \"LongInt\"",
+        "ByteReference-debug": "RejectByteReference.mpas(6,9) Error: Call by var for arg no. 1 has to match exactly: Got \"Double\" expected \"Byte\"",
+        "ByteReference-release": "RejectByteReference.mpas(6,9) Error: Call by var for arg no. 1 has to match exactly: Got \"Double\" expected \"Byte\"",
+        "WordReference-debug": "RejectWordReference.mpas(6,9) Error: Call by var for arg no. 1 has to match exactly: Got \"Double\" expected \"Word\"",
+        "WordReference-release": "RejectWordReference.mpas(6,9) Error: Call by var for arg no. 1 has to match exactly: Got \"Double\" expected \"Word\"",
+        "DWordReference-debug": "RejectDWordReference.mpas(6,9) Error: Call by var for arg no. 1 has to match exactly: Got \"Double\" expected \"LongWord\"",
+        "DWordReference-release": "RejectDWordReference.mpas(6,9) Error: Call by var for arg no. 1 has to match exactly: Got \"Double\" expected \"LongWord\""
+      },
+      "beforeRelease": {
+        "SignedExtendedProbe": {
+          "first": "SignedExtendedProbe.mpas(5,17) Error: Incompatible types: got \"Double\" expected \"LongInt\"",
+          "count": 34
+        },
+        "ExtendedArgumentsProbe": {
+          "first": "ExtendedArgumentsProbe.mpas(18,51) Error: Incompatible type for arg no. 6: Got \"Double\", expected \"LongInt\"",
+          "count": 2
+        },
+        "ExtendedReturnsProbe": {
+          "first": "ExtendedReturnsProbe.mpas(9,17) Error: Incompatible types: got \"Double\" expected \"LongInt\"",
+          "count": 4
+        },
+        "ExtendedCallMath": {
+          "first": "ExtendedCallMath.mpas(9,17) Error: Incompatible types: got \"Double\" expected \"LongInt\"",
+          "count": 4
+        },
+        "ExtendedCastProbe": {
+          "first": "ExtendedCastProbe.mpas(5,19) Error: Incompatible types: got \"Double\" expected \"LongInt\"",
+          "count": 8
+        },
+        "CallChain": {
+          "first": "CallChain.mpas(9,17) Error: Incompatible types: got \"Double\" expected \"LongInt\"",
+          "count": 4
+        },
+        "ExtendedLiveProbe": {
+          "first": "ExtendedLiveProbe.mpas(261,12) Error: Illegal type conversion: \"Double\" to \"LongInt\"",
+          "count": 50
+        },
+        "Unsigned401": {
+          "first": "Unsigned401.mpas(5,15) Error: Incompatible types: got \"Double\" expected \"LongWord\"",
+          "count": 8
+        },
+        "ExtendedNarrowingProbe": {
+          "first": "ExtendedNarrowingProbe.mpas(6,17) Error: Incompatible types: got \"Double\" expected \"Byte\"",
+          "count": 4
+        }
+      },
+      "matchesPriorBin": 36
+    },
+    "STM32F401RE": {
+      "target": {
+        "name": "STM32F401RE",
+        "cpu": "cortex-m4",
+        "arch": "ARMV7EM",
+        "unit": "STM32F401XX",
+        "flash_bytes": 524288,
+        "ram_base": 536870912,
+        "ram_bytes": 98304,
+        "irqs": 85,
+        "ram_region": "SRAM",
+        "flash_base": 134217728,
+        "fpu": "SOFT",
+        "hardware_fpu": "FPV4_S16",
+        "reserved_irqs": [],
+        "fpc_device": null,
+        "peripheralSupport": "not implied",
+        "hardwareTested": false
+      },
+      "initialSP": "0x20018000",
+      "inputs": {
+        "mPARM.exe": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+        "Defs\\STM32F401RE.mlk": "8aeb2843ec84ddfcfc1dba7c4076081a6b7c74f08bf878a469688af787ce18e7",
+        "Defs\\STM32F401RE.mpas": "b5a43c885fbd109a7377ec4013cf33b816018c4c5dbaf36042f9d6e31dcaf7d9",
+        "Uses\\ST M4\\__Lib_Math.emcl": "3a1b6a559acb30f03db5920720384f2ef654b63e4e1c9bb3f3683e0045c3ffe1",
+        "Uses\\ST M4\\__Lib_MathDouble.emcl": "037a11d7ccb450eadca79beca77b1b4b9cf8899a88d160a9d6722ec368142619",
+        "Uses\\ST M4\\__Lib_Delays.emcl": "b4aebc9fe70910f9e862d09e27b2c13c33463c351d407219ffcaa5139a8a0940",
+        "Uses\\ST M4\\__Lib_System_4XX.emcl": "7ec3c160a1c57dc3dd136eeb1b12e11080def7b0af985ed2ac433a96d4556b22",
+        "Uses\\ST M4\\__Lib_GPIO_32F401x_Defs.emcl": "9b56a5fcdf51f8412c8520c0918b54fec213e4a262efde0cbc4ef3766c5c04fb",
+        "Uses\\ST M4\\__Lib_GPIO_32F4x1.emcl": "97df502f9b7250335dab2b545d9377238430292015fd9987f6e3bf60f08cdd66",
+        "Uses\\ST M4\\__Lib_Conversions.emcl": "0aa2dd63016b128bd9ef2ec673e926cbe2cd29477a6b6a372a53e996af5d1e53"
+      },
+      "suites": {
+        "SignedExtendedProbe": {
+          "source": "de8cc65b9863150e844a2678518470a0234812c01cef40f47eefe1ba9385bde4",
+          "nativeSource": "6d70a7448a3d67539803272c547bc8f62d06cdf422279631ca3c84c34d53e87a",
+          "modes": {
+            "control": {
+              "sha256": "a999fc8911286b2dfd70a531dcd9ab5ea25a72e1ff3cbfec08bbe6181a18c3f6",
+              "flash": 5104,
+              "ram": 404,
+              "differences": []
+            },
+            "ssa": {
+              "sha256": "b3e22b0ef9cb511f16daf30fc82c2aa8f0015f17ef8c50dd55138e2c41a8f3c1",
+              "flash": 4960,
+              "ram": 404,
+              "differences": []
+            },
+            "opt": {
+              "sha256": "a999fc8911286b2dfd70a531dcd9ab5ea25a72e1ff3cbfec08bbe6181a18c3f6",
+              "flash": 5104,
+              "ram": 404,
+              "differences": []
+            },
+            "optimized": {
+              "sha256": "b3e22b0ef9cb511f16daf30fc82c2aa8f0015f17ef8c50dd55138e2c41a8f3c1",
+              "flash": 4960,
+              "ram": 404,
+              "differences": []
+            }
+          },
+          "images": {
+            "debug-auto": {
+              "sha256": "018f6b990c99b017c7c3e98adda35a8a83458683f8721add86791e51e7b69394",
+              "checks": 96,
+              "flash": 9241,
+              "ram": 920,
+              "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+              "rtl": "ab5bb7d9e76bea06871b00d81b9f3a9efc9f1a0a707d4d0c211fbc1142994e70",
+              "disassembly": "03552c488e19485b70b27a3b371ec7abd00e8e66d21d225f39c3a33169082f66"
+            },
+            "debug-soft": {
+              "sha256": "81fc489fe9dd5f8e4bbcb165815dac5db4e8221dd8611990be83fb638814d09a",
+              "checks": 96,
+              "flash": 9165,
+              "ram": 920,
+              "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+              "rtl": "38229bb66a58ae4489da121bbda7eaaf7fafb20567b9ecc409b8e73c339ec860",
+              "disassembly": "88933faefd4b68e4e5d0ae1b185d22c64ab58bc2f59adb43072bd81e61aac6ce"
+            },
+            "release-auto": {
+              "sha256": "1df6e1027942af0f3e3af4c32a3f634a34d904bbb557bae3c71fb30228316da6",
+              "checks": 96,
+              "flash": 8577,
+              "ram": 916,
+              "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+              "rtl": "ab5bb7d9e76bea06871b00d81b9f3a9efc9f1a0a707d4d0c211fbc1142994e70",
+              "disassembly": "ab6726c1712e0e180211fc874b09682286bb78e6c09618897b69f5fe81bd2282"
+            },
+            "release-soft": {
+              "sha256": "590e8c5984907ad0cba0316195914e7aadf2fe37d6bd1e7a7d52b6906044d88a",
+              "checks": 96,
+              "flash": 8497,
+              "ram": 916,
+              "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+              "rtl": "38229bb66a58ae4489da121bbda7eaaf7fafb20567b9ecc409b8e73c339ec860",
+              "disassembly": "90fa5d014c8951d1a53994e38afee9c70d259a4940651d9c7f9371c382813629"
+            }
+          }
+        },
+        "ExtendedArgumentsProbe": {
+          "source": "7078df83fb947f6b58b7610aa26458b95e5e8d2a0046dff77ec8b6c6276c4b9b",
+          "nativeSource": "1a20c31f758d14f160bec06a0e60e0fbac9e7c80c11f84c3e8fb902c28a5d924",
+          "modes": {
+            "control": {
+              "sha256": "adb27b4a63a9be44744877713d2380050f15bcb8aae85337937eb636501910da",
+              "flash": 3776,
+              "ram": 914,
+              "differences": []
+            },
+            "ssa": {
+              "sha256": "ca1d8b80b388801f264c31e262c9c3637ff07e71be756f944028e18ca4ad10c6",
+              "flash": 3584,
+              "ram": 914,
+              "differences": []
+            },
+            "opt": {
+              "sha256": "adb27b4a63a9be44744877713d2380050f15bcb8aae85337937eb636501910da",
+              "flash": 3776,
+              "ram": 914,
+              "differences": []
+            },
+            "optimized": {
+              "sha256": "ca1d8b80b388801f264c31e262c9c3637ff07e71be756f944028e18ca4ad10c6",
+              "flash": 3584,
+              "ram": 914,
+              "differences": []
+            }
+          },
+          "images": {
+            "debug-auto": {
+              "sha256": "def17e638cc7d3a4331f9f30e1e3ba9944a3ea0b9b5bd103ce4738f256435020",
+              "checks": 224,
+              "flash": 9629,
+              "ram": 1432,
+              "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+              "rtl": "ab5bb7d9e76bea06871b00d81b9f3a9efc9f1a0a707d4d0c211fbc1142994e70",
+              "disassembly": "5179232582cf12a348ed7a06190a2c0112dc34aebf58b3c237de2745659f391b"
+            },
+            "debug-soft": {
+              "sha256": "e968cfebd5439158aa9d8a1f5b71483bc10d97f322bbb3694a25660cdb691193",
+              "checks": 224,
+              "flash": 9553,
+              "ram": 1432,
+              "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+              "rtl": "38229bb66a58ae4489da121bbda7eaaf7fafb20567b9ecc409b8e73c339ec860",
+              "disassembly": "7df41b51af7ff11b5138df60ec47b62be952d993ca9fe352124cea5cf49a69d5"
+            },
+            "release-auto": {
+              "sha256": "f6852e586923bd2dfeeccaa8cc29b0596370f8c31a9cb4c83c33efa7706d18be",
+              "checks": 224,
+              "flash": 9209,
+              "ram": 1432,
+              "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+              "rtl": "ab5bb7d9e76bea06871b00d81b9f3a9efc9f1a0a707d4d0c211fbc1142994e70",
+              "disassembly": "557afa302f237f2f39d65f35cb040e64936026c992601b878013c75967049a01"
+            },
+            "release-soft": {
+              "sha256": "656223751f23b5a901a4fe1443d189bf01dfa081c172a95a1dfe9c5807adfe75",
+              "checks": 224,
+              "flash": 9133,
+              "ram": 1432,
+              "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+              "rtl": "38229bb66a58ae4489da121bbda7eaaf7fafb20567b9ecc409b8e73c339ec860",
+              "disassembly": "1c4681ad7815b6fe9b5dfacdace28846d9b7dc780f087cb9d56895365fa1a24e"
+            }
+          }
+        },
+        "ExtendedReturnsProbe": {
+          "source": "4174a1b954a115d8ac234e7ddf374462ac271e3323afb4aeab7b682fcad8f906",
+          "nativeSource": "90b64d4e1aa1521251b808f653d1e8d8b3d84279bef3f46e3a342d22c224c97d",
+          "modes": {
+            "control": {
+              "sha256": "d7d85748e97d4edac3115c0676be342c01586f9c47692a711b58a1791e22030b",
+              "flash": 3712,
+              "ram": 820,
+              "differences": []
+            },
+            "ssa": {
+              "sha256": "020cd945cc2eafc6276dc061d7ee3508e8fa35baf23f7e0cfa2adbbd828f9b0e",
+              "flash": 3520,
+              "ram": 820,
+              "differences": []
+            },
+            "opt": {
+              "sha256": "d7d85748e97d4edac3115c0676be342c01586f9c47692a711b58a1791e22030b",
+              "flash": 3712,
+              "ram": 820,
+              "differences": []
+            },
+            "optimized": {
+              "sha256": "020cd945cc2eafc6276dc061d7ee3508e8fa35baf23f7e0cfa2adbbd828f9b0e",
+              "flash": 3520,
+              "ram": 820,
+              "differences": []
+            }
+          },
+          "images": {
+            "debug-auto": {
+              "sha256": "9d98a093c4c53c4645ed3b8d05c6912ccc75f5a5105e1670aac30f1ecfc4e257",
+              "checks": 200,
+              "flash": 8653,
+              "ram": 1336,
+              "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+              "rtl": "ab5bb7d9e76bea06871b00d81b9f3a9efc9f1a0a707d4d0c211fbc1142994e70",
+              "returns": 360,
+              "argumentPairs": 80,
+              "sites": 9,
+              "disassembly": "0e735985b56e68f0e5eaefea1e5e4ba448a8ffdaabbeb62effd9ac171032daef"
+            },
+            "debug-soft": {
+              "sha256": "8a879fbef42a48e37dbc7fadeb5a4db41c1f00dbd0c3c7de6b4d9d2360c463cc",
+              "checks": 200,
+              "flash": 8577,
+              "ram": 1336,
+              "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+              "rtl": "38229bb66a58ae4489da121bbda7eaaf7fafb20567b9ecc409b8e73c339ec860",
+              "returns": 360,
+              "argumentPairs": 80,
+              "sites": 9,
+              "disassembly": "5987ff41099f1ad13bf6e2b0ce38fc66d400a325d7e2fe3268e408f36564a625"
+            },
+            "release-auto": {
+              "sha256": "f9affa634f0183949b207f12dd34c7c6f92e8da8e52b6f70f5b347b0f82d59e0",
+              "checks": 200,
+              "flash": 8157,
+              "ram": 1336,
+              "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+              "rtl": "ab5bb7d9e76bea06871b00d81b9f3a9efc9f1a0a707d4d0c211fbc1142994e70",
+              "returns": 360,
+              "argumentPairs": 80,
+              "sites": 9,
+              "disassembly": "2982489e3317ac23cff3d53e8e998decc779a6eb94c63ce8e840472941b0c300"
+            },
+            "release-soft": {
+              "sha256": "402cf0d1934366d15c5b0b60120f6cad5e984d7e73212c90ed7af0fbb81803f2",
+              "checks": 200,
+              "flash": 7997,
+              "ram": 1336,
+              "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+              "rtl": "38229bb66a58ae4489da121bbda7eaaf7fafb20567b9ecc409b8e73c339ec860",
+              "returns": 360,
+              "argumentPairs": 80,
+              "sites": 9,
+              "disassembly": "5f74043180caf7ccfc2fdb3467c8d2c40ea92dc035bb7c6d26391b3f65a6a90c"
+            }
+          }
+        },
+        "ExtendedCallMath": {
+          "source": "0fc51db1007e4ea1baff652bffa6b230ee759d78272b51390006aee7ea2040a9",
+          "nativeSource": "4f54b893c32e79eae23cb2fde8aa5f3c5e62cb554973614956dbb5ca08ae70af",
+          "modes": {
+            "control": {
+              "sha256": "28d44214b0089a6ed5a6128da9747a1fa360f51bde9c6e71084fb117e22f64e8",
+              "flash": 4576,
+              "ram": 820,
+              "differences": [
+                {
+                  "index": 155,
+                  "actual": 2147483647,
+                  "expected": 2147483648
+                }
+              ]
+            },
+            "ssa": {
+              "sha256": "de192ce5d4f38f1700c395b1c9b86ab2041cbd13b3dfc4b41aa5a29c93d9fb8b",
+              "flash": 4336,
+              "ram": 820,
+              "differences": [
+                {
+                  "index": 155,
+                  "actual": 2147483647,
+                  "expected": 2147483648
+                }
+              ]
+            },
+            "opt": {
+              "sha256": "28d44214b0089a6ed5a6128da9747a1fa360f51bde9c6e71084fb117e22f64e8",
+              "flash": 4576,
+              "ram": 820,
+              "differences": [
+                {
+                  "index": 155,
+                  "actual": 2147483647,
+                  "expected": 2147483648
+                }
+              ]
+            },
+            "optimized": {
+              "sha256": "de192ce5d4f38f1700c395b1c9b86ab2041cbd13b3dfc4b41aa5a29c93d9fb8b",
+              "flash": 4336,
+              "ram": 820,
+              "differences": [
+                {
+                  "index": 155,
+                  "actual": 2147483647,
+                  "expected": 2147483648
+                }
+              ]
+            }
+          },
+          "images": {
+            "debug-auto": {
+              "sha256": "1b0f5d3c8ef0c6af1fe820e1e95ee34b6f0107e1140d844eb34c687a9d6a2cad",
+              "checks": 200,
+              "flash": 10141,
+              "ram": 1336,
+              "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+              "rtl": "ab5bb7d9e76bea06871b00d81b9f3a9efc9f1a0a707d4d0c211fbc1142994e70",
+              "returns": 360,
+              "argumentPairs": 80,
+              "sites": 9,
+              "disassembly": "290ce43a62ce9c257466b9ef9979b6bb60e9fab66df44c4ee88ff14705426254"
+            },
+            "debug-soft": {
+              "sha256": "90892710e0ed1147457e00e574fc0ad4238e2df5a2da81e9f6102e1d905dd151",
+              "checks": 200,
+              "flash": 10065,
+              "ram": 1336,
+              "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+              "rtl": "38229bb66a58ae4489da121bbda7eaaf7fafb20567b9ecc409b8e73c339ec860",
+              "returns": 360,
+              "argumentPairs": 80,
+              "sites": 9,
+              "disassembly": "21bb5ea288f7824fb156f7c86e8058cacf594bc03ae5b788dd6663a426b2ca3f"
+            },
+            "release-auto": {
+              "sha256": "d707a780649df3ab14cdc27bd1e83e489d52bbc6378e89b96cc40eec25b420c3",
+              "checks": 200,
+              "flash": 9573,
+              "ram": 1336,
+              "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+              "rtl": "ab5bb7d9e76bea06871b00d81b9f3a9efc9f1a0a707d4d0c211fbc1142994e70",
+              "returns": 360,
+              "argumentPairs": 80,
+              "sites": 9,
+              "disassembly": "05edbb5f311ebafcc85a17405279d54acdbd8ba9673796279da816a21b78b960"
+            },
+            "release-soft": {
+              "sha256": "c1cf9ac5c07183773fd1b50d7433642316d1ebaaaee353f8486d0de6415274bd",
+              "checks": 200,
+              "flash": 9441,
+              "ram": 1336,
+              "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+              "rtl": "38229bb66a58ae4489da121bbda7eaaf7fafb20567b9ecc409b8e73c339ec860",
+              "returns": 360,
+              "argumentPairs": 80,
+              "sites": 9,
+              "disassembly": "bd2a23f5703da29a3c9d7843a7842ef7da0b874e67c6b72a8cf63d0301ef488e"
+            }
+          }
+        },
+        "ExtendedCastProbe": {
+          "source": "5cc73103137a78b287bba3187d315c3a16824a21c5de57787c4a4a4618fecc58",
+          "nativeSource": "de607667a5c4c999e9520f60c1959cb8d88bae3a188baefcd87558427cbb8fac",
+          "modes": {
+            "control": {
+              "sha256": "4216f02c07a35dbba8d52051049a1c68f2bc57202b3ee527bdec89206929e0a0",
+              "flash": 7072,
+              "ram": 528,
+              "differences": []
+            },
+            "ssa": {
+              "sha256": "d01f71c3f6209b753b7236ac43edcf80abf46cc674f719e677400148e0c12511",
+              "flash": 6448,
+              "ram": 528,
+              "differences": [
+                {
+                  "index": 3,
+                  "actual": 0,
+                  "expected": 4278190080
+                },
+                {
+                  "index": 11,
+                  "actual": 0,
+                  "expected": 16777216
+                },
+                {
+                  "index": 19,
+                  "actual": 0,
+                  "expected": 4261412863
+                },
+                {
+                  "index": 27,
+                  "actual": 0,
+                  "expected": 33554433
+                },
+                {
+                  "index": 35,
+                  "actual": 0,
+                  "expected": 4278190080
+                },
+                {
+                  "index": 43,
+                  "actual": 0,
+                  "expected": 16777218
+                },
+                {
+                  "index": 51,
+                  "actual": 0,
+                  "expected": 2147483650
+                },
+                {
+                  "index": 59,
+                  "actual": 0,
+                  "expected": 2147483646
+                },
+                {
+                  "index": 67,
+                  "actual": 0,
+                  "expected": 2147483648
+                },
+                {
+                  "index": 75,
+                  "actual": 0,
+                  "expected": 2147483647
+                },
+                {
+                  "index": 83,
+                  "actual": 0,
+                  "expected": 16777217
+                },
+                {
+                  "index": 91,
+                  "actual": 0,
+                  "expected": 4278190079
+                },
+                {
+                  "index": 99,
+                  "actual": 0,
+                  "expected": 110
+                },
+                {
+                  "index": 107,
+                  "actual": 0,
+                  "expected": 4294967186
+                },
+                {
+                  "index": 123,
+                  "actual": 0,
+                  "expected": 4294967294
+                }
+              ]
+            },
+            "opt": {
+              "sha256": "4216f02c07a35dbba8d52051049a1c68f2bc57202b3ee527bdec89206929e0a0",
+              "flash": 7072,
+              "ram": 528,
+              "differences": []
+            },
+            "optimized": {
+              "sha256": "d01f71c3f6209b753b7236ac43edcf80abf46cc674f719e677400148e0c12511",
+              "flash": 6448,
+              "ram": 528,
+              "differences": [
+                {
+                  "index": 3,
+                  "actual": 0,
+                  "expected": 4278190080
+                },
+                {
+                  "index": 11,
+                  "actual": 0,
+                  "expected": 16777216
+                },
+                {
+                  "index": 19,
+                  "actual": 0,
+                  "expected": 4261412863
+                },
+                {
+                  "index": 27,
+                  "actual": 0,
+                  "expected": 33554433
+                },
+                {
+                  "index": 35,
+                  "actual": 0,
+                  "expected": 4278190080
+                },
+                {
+                  "index": 43,
+                  "actual": 0,
+                  "expected": 16777218
+                },
+                {
+                  "index": 51,
+                  "actual": 0,
+                  "expected": 2147483650
+                },
+                {
+                  "index": 59,
+                  "actual": 0,
+                  "expected": 2147483646
+                },
+                {
+                  "index": 67,
+                  "actual": 0,
+                  "expected": 2147483648
+                },
+                {
+                  "index": 75,
+                  "actual": 0,
+                  "expected": 2147483647
+                },
+                {
+                  "index": 83,
+                  "actual": 0,
+                  "expected": 16777217
+                },
+                {
+                  "index": 91,
+                  "actual": 0,
+                  "expected": 4278190079
+                },
+                {
+                  "index": 99,
+                  "actual": 0,
+                  "expected": 110
+                },
+                {
+                  "index": 107,
+                  "actual": 0,
+                  "expected": 4294967186
+                },
+                {
+                  "index": 123,
+                  "actual": 0,
+                  "expected": 4294967294
+                }
+              ]
+            }
+          },
+          "images": {
+            "debug-auto": {
+              "sha256": "ecadec9ffb0b726f8f46fc09c24cb7345f7adf392f9597485e3f4291a225d1c9",
+              "checks": 128,
+              "flash": 12685,
+              "ram": 1044,
+              "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+              "rtl": "ab5bb7d9e76bea06871b00d81b9f3a9efc9f1a0a707d4d0c211fbc1142994e70",
+              "disassembly": "1dcb997cc364b413c0ddf41cc1fa818c3e6c8eec9c0969dbd5c980c6d0edbb5d"
+            },
+            "debug-soft": {
+              "sha256": "a59c8a6a65414afc54869acf12cafbaafa072af2ab36e77f616fb0107ab7005d",
+              "checks": 128,
+              "flash": 12609,
+              "ram": 1044,
+              "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+              "rtl": "38229bb66a58ae4489da121bbda7eaaf7fafb20567b9ecc409b8e73c339ec860",
+              "disassembly": "6362e793eb662f1dfff1d8dc27c432eb790a4151afc332b982998f6dd36a647c"
+            },
+            "release-auto": {
+              "sha256": "6369fdb0e7fd2bafa3efbd67ddffb04dd856fddbb480f7bccedcc7cdfe4d7df2",
+              "checks": 128,
+              "flash": 12037,
+              "ram": 1044,
+              "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+              "rtl": "ab5bb7d9e76bea06871b00d81b9f3a9efc9f1a0a707d4d0c211fbc1142994e70",
+              "disassembly": "5956cd345bf1198e3a389cee5d09146f4ce1fc4fb1025272a5c2e063b4027fd4"
+            },
+            "release-soft": {
+              "sha256": "f5250167af2ceb1afef49db8e6bd322b64224c790e7935aaa5bba61943942df8",
+              "checks": 128,
+              "flash": 11961,
+              "ram": 1044,
+              "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+              "rtl": "38229bb66a58ae4489da121bbda7eaaf7fafb20567b9ecc409b8e73c339ec860",
+              "disassembly": "6c292544f7e7644fa61c13ee8e5ab6c8ad285ad5cff7640f3a915f306980fba9"
+            }
+          }
+        },
+        "CallChain": {
+          "source": "e46d058328521ef64ed8ee29c8a8cea0050e38029cb94a9a6799c9902dd25476",
+          "nativeSource": "d03ece31126d602883a365f2ac890791eb58b5e7544b4f7eee7e6c2f92a60821",
+          "modes": {
+            "control": {
+              "sha256": "2cac8932f991895d35b3a52097a0474f1058f062963f325d14ef6e6427510dba",
+              "flash": 3824,
+              "ram": 820,
+              "differences": []
+            },
+            "ssa": {
+              "sha256": "37a8e89b5f98c1567373e3c624cd4ed0624292cc722b221e0875f7a1c848af33",
+              "flash": 3600,
+              "ram": 820,
+              "differences": []
+            },
+            "opt": {
+              "sha256": "2cac8932f991895d35b3a52097a0474f1058f062963f325d14ef6e6427510dba",
+              "flash": 3824,
+              "ram": 820,
+              "differences": []
+            },
+            "optimized": {
+              "sha256": "37a8e89b5f98c1567373e3c624cd4ed0624292cc722b221e0875f7a1c848af33",
+              "flash": 3600,
+              "ram": 820,
+              "differences": []
+            }
+          },
+          "images": {
+            "debug-auto": {
+              "sha256": "78b5c64e157b5b4a0c9d6255c4e13441d1776292fdc746167e8e5405594ca6eb",
+              "checks": 200,
+              "flash": 8809,
+              "ram": 1336,
+              "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+              "rtl": "ab5bb7d9e76bea06871b00d81b9f3a9efc9f1a0a707d4d0c211fbc1142994e70",
+              "returns": 560,
+              "argumentPairs": 160,
+              "sites": 14,
+              "disassembly": "b78a2944f902de145b24fb82116cd7bcc79a47dd7912f20e2ce2773629e646ca"
+            },
+            "debug-soft": {
+              "sha256": "dad321c320c7adc03308e123809b8efd8375012b07f141fd07948072ff0eb9ac",
+              "checks": 200,
+              "flash": 8733,
+              "ram": 1336,
+              "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+              "rtl": "38229bb66a58ae4489da121bbda7eaaf7fafb20567b9ecc409b8e73c339ec860",
+              "returns": 560,
+              "argumentPairs": 160,
+              "sites": 14,
+              "disassembly": "00593e6cd40fedd952f139ee3e584dd7f12f75c6ccff7fad4522bf2aa41b9bd1"
+            },
+            "release-auto": {
+              "sha256": "1e9bbd0355b5cdf80fa51c1c8c512703da5fd2124d5725be6fa408084cf01633",
+              "checks": 200,
+              "flash": 8197,
+              "ram": 1336,
+              "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+              "rtl": "ab5bb7d9e76bea06871b00d81b9f3a9efc9f1a0a707d4d0c211fbc1142994e70",
+              "returns": 560,
+              "argumentPairs": 160,
+              "sites": 14,
+              "disassembly": "f643465507e070e6ecd162639d47f6ff9023ce882d2acd7243d5d37764b631db"
+            },
+            "release-soft": {
+              "sha256": "50fad8893df495ef465126bd26a644398e44177ade663dd501dba0aff63c129a",
+              "checks": 200,
+              "flash": 8105,
+              "ram": 1336,
+              "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+              "rtl": "38229bb66a58ae4489da121bbda7eaaf7fafb20567b9ecc409b8e73c339ec860",
+              "returns": 560,
+              "argumentPairs": 160,
+              "sites": 14,
+              "disassembly": "900fad75b97583300368da0ab0b743c898777d9a2fc4eb5dad5e6eb7b60a45bd"
+            }
+          }
+        },
+        "ExtendedLiveProbe": {
+          "source": "9fce5d4d0efe3a97e479404cad6178fc3b739bcf33cced800132fb0a0fd752a8",
+          "nativeSource": "9fce5d4d0efe3a97e479404cad6178fc3b739bcf33cced800132fb0a0fd752a8",
+          "modes": {
+            "control": {
+              "sha256": "8e0632b24ecaf2cf013ef3f709ae951c5aa03b8b6645704d7e42fd8957a22230",
+              "flash": 12608,
+              "ram": 2336,
+              "differences": []
+            },
+            "ssa": {
+              "sha256": "bbeddb7cc69074743b38cad8f259af9ccc24dbb86ac3854a8a64dbb66e694a6f",
+              "flash": 11872,
+              "ram": 2336,
+              "differences": []
+            },
+            "opt": {
+              "sha256": "8e0632b24ecaf2cf013ef3f709ae951c5aa03b8b6645704d7e42fd8957a22230",
+              "flash": 12608,
+              "ram": 2336,
+              "differences": []
+            },
+            "optimized": {
+              "sha256": "bbeddb7cc69074743b38cad8f259af9ccc24dbb86ac3854a8a64dbb66e694a6f",
+              "flash": 11872,
+              "ram": 2336,
+              "differences": []
+            }
+          },
+          "images": {
+            "debug-auto": {
+              "sha256": "399e50754f60c49a265a2b16d5d31a1225b6ab0c74bb9785604bae3d7aca77e0",
+              "checks": 579,
+              "flash": 22809,
+              "ram": 2856,
+              "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+              "rtl": "ab5bb7d9e76bea06871b00d81b9f3a9efc9f1a0a707d4d0c211fbc1142994e70",
+              "disassembly": "38f6749936301003605d15c0d392df42dbe1d8917f5bf2590d469ed7c00a3f06"
+            },
+            "debug-soft": {
+              "sha256": "c257467d7a0fc1d88a4d2c1bc3cf1218ca5ed9f0522f60239e20830f0adaedfc",
+              "checks": 579,
+              "flash": 22733,
+              "ram": 2856,
+              "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+              "rtl": "38229bb66a58ae4489da121bbda7eaaf7fafb20567b9ecc409b8e73c339ec860",
+              "disassembly": "71dd60a44f2b0795418d7c8ff5f68bc4769ac29ca5dac849e85938b777c8bb48"
+            },
+            "release-auto": {
+              "sha256": "c3b15fea1775b28e7e44854e2a3627c3c6a9224400db3bdac82a97b33d20fef9",
+              "checks": 579,
+              "flash": 16689,
+              "ram": 2852,
+              "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+              "rtl": "ab5bb7d9e76bea06871b00d81b9f3a9efc9f1a0a707d4d0c211fbc1142994e70",
+              "disassembly": "240123faa9e59f02c426f3c7fe94e5736613448306386587720b76ec3e119dd0"
+            },
+            "release-soft": {
+              "sha256": "2a5aa6171e115aa28782b9c070c840583a8295795131b2e4519d5172b4a53575",
+              "checks": 579,
+              "flash": 16605,
+              "ram": 2852,
+              "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+              "rtl": "38229bb66a58ae4489da121bbda7eaaf7fafb20567b9ecc409b8e73c339ec860",
+              "disassembly": "565799b6869b9ec01dabf61218dc12902609662a2acc422b7173d0cc9f8c6ebb"
+            }
+          }
+        },
+        "Unsigned401": {
+          "source": "73cfc6972e739d785d751fad9ba22136312e28c7be229245a3182e58df5382ea",
+          "nativeSource": "69f6109ca47db85fb44c2c492c9eae408f4b45b02e43168c7c6504f358ddb15f",
+          "modes": {
+            "control": {
+              "sha256": "771d74d10b4267c041aea318da5e544876e5e0cc957376f6beb4fc00fd5789b9",
+              "flash": 4736,
+              "ram": 2002,
+              "differences": []
+            },
+            "ssa": {
+              "sha256": "430c5674cfa618e92c85b0eb6cbaf27eb776ef95efc8e08e2e8d3e1ed5b28752",
+              "flash": 4528,
+              "ram": 2002,
+              "differences": []
+            },
+            "opt": {
+              "sha256": "771d74d10b4267c041aea318da5e544876e5e0cc957376f6beb4fc00fd5789b9",
+              "flash": 4736,
+              "ram": 2002,
+              "differences": []
+            },
+            "optimized": {
+              "sha256": "430c5674cfa618e92c85b0eb6cbaf27eb776ef95efc8e08e2e8d3e1ed5b28752",
+              "flash": 4528,
+              "ram": 2002,
+              "differences": []
+            }
+          },
+          "images": {
+            "debug-auto": {
+              "sha256": "63264df50eb1207327d3a60da31a73950fae13388b5956169e6d633449664e0c",
+              "flash": 8213,
+              "ram": 2520,
+              "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+              "rtl": "ab5bb7d9e76bea06871b00d81b9f3a9efc9f1a0a707d4d0c211fbc1142994e70",
+              "checks": 496,
+              "stack": 536,
+              "unsignedCallSites": 8,
+              "disassembly": "d46ad7653e2f972cd6edfd72c4f19a10bff4871b8a9af0ea200208576af8eb01"
+            },
+            "debug-soft": {
+              "sha256": "3e848bd0a04de00f63a52a188d2411d4743895e145262880c8b44877a3121905",
+              "flash": 8137,
+              "ram": 2520,
+              "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+              "rtl": "38229bb66a58ae4489da121bbda7eaaf7fafb20567b9ecc409b8e73c339ec860",
+              "checks": 496,
+              "stack": 536,
+              "unsignedCallSites": 8,
+              "disassembly": "469efe2fb9548bc523acff19f3b89e08e9d483c8f4a889dd050b27e4ed49b882"
+            },
+            "release-auto": {
+              "sha256": "c4b9997c58ad4777b51767ba2f312f889cff05dce80b61cad7afe12a023c75fb",
+              "flash": 7965,
+              "ram": 2520,
+              "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+              "rtl": "ab5bb7d9e76bea06871b00d81b9f3a9efc9f1a0a707d4d0c211fbc1142994e70",
+              "checks": 496,
+              "stack": 436,
+              "unsignedCallSites": 8,
+              "disassembly": "b8bd9e8d71e82db3a4a2f65138ac5e5a2d1f21ceeb45741ee6c9ff8624a70cc2"
+            },
+            "release-soft": {
+              "sha256": "e3d04308ad3a803974ee00a35bc8ee0a1402d0148871f786a668cf37e0e6e59b",
+              "flash": 7737,
+              "ram": 2520,
+              "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+              "rtl": "38229bb66a58ae4489da121bbda7eaaf7fafb20567b9ecc409b8e73c339ec860",
+              "checks": 496,
+              "stack": 388,
+              "unsignedCallSites": 8,
+              "disassembly": "d3e42992e2b6598c4f0c530b6e0fda415878cdbcaae8187713e78c282c176423"
+            }
+          }
+        },
+        "ExtendedNarrowingProbe": {
+          "source": "1fc3d10aa64918c7cbf62a7005eedf72e390db1710e5a4a9972aa1ffd5d6a4f3",
+          "nativeSource": "f5c5cec26c4624eb5a6c04eac5c15ecacda49cfec475f747f97bad2cb0ce12b4",
+          "modes": {
+            "control": {
+              "sha256": "5ec8eb05590c7e2b99c3fc401683425c403bbbd08cc145db2cc85d7e3156bc64",
+              "flash": 4864,
+              "ram": 807,
+              "differences": []
+            },
+            "ssa": {
+              "sha256": "3d3a81d8f52503324fbf22fcb966ae63e961ceab7994bb1f6870d771f99e6eeb",
+              "flash": 4608,
+              "ram": 807,
+              "differences": []
+            },
+            "opt": {
+              "sha256": "5ec8eb05590c7e2b99c3fc401683425c403bbbd08cc145db2cc85d7e3156bc64",
+              "flash": 4864,
+              "ram": 807,
+              "differences": []
+            },
+            "optimized": {
+              "sha256": "3d3a81d8f52503324fbf22fcb966ae63e961ceab7994bb1f6870d771f99e6eeb",
+              "flash": 4608,
+              "ram": 807,
+              "differences": []
+            }
+          },
+          "images": {
+            "debug-auto": {
+              "sha256": "cf79d83c659d3f2b27b6a8f1867f855c6a1b6fb2af8d73484a1153503fffe298",
+              "flash": 9617,
+              "ram": 1324,
+              "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+              "rtl": "ab5bb7d9e76bea06871b00d81b9f3a9efc9f1a0a707d4d0c211fbc1142994e70",
+              "checks": 196,
+              "stack": 500,
+              "unsignedCallSites": 4,
+              "disassembly": "358017ae96a8658cd00d44f0240e597a067881cfbf92582a81e42d02896463f4"
+            },
+            "debug-soft": {
+              "sha256": "9cd255879b774fbbc51baacebaea7a6f4df3c55d50833833d213af3996f8fb0e",
+              "flash": 9541,
+              "ram": 1324,
+              "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+              "rtl": "38229bb66a58ae4489da121bbda7eaaf7fafb20567b9ecc409b8e73c339ec860",
+              "checks": 196,
+              "stack": 500,
+              "unsignedCallSites": 4,
+              "disassembly": "05a0aa3cb2d01c1de8b86ae71ebc1dbf9f29d144cc8e2e9fd68da6153030bb3a"
+            },
+            "release-auto": {
+              "sha256": "12db10bb370cc2ef3d89fa91597137ed385822d6d79fcb7f3027506de3e2dcdd",
+              "flash": 9221,
+              "ram": 1324,
+              "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+              "rtl": "ab5bb7d9e76bea06871b00d81b9f3a9efc9f1a0a707d4d0c211fbc1142994e70",
+              "checks": 196,
+              "stack": 404,
+              "unsignedCallSites": 4,
+              "disassembly": "2bce6e11b55ea2c5b575088efacc28563405771719512831505c6814cfc1cf37"
+            },
+            "release-soft": {
+              "sha256": "7f00931d2609d53a0c0d48a799be13db34b5d340b0cb545a80ac1c8d8bc828a9",
+              "flash": 9133,
+              "ram": 1324,
+              "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+              "rtl": "38229bb66a58ae4489da121bbda7eaaf7fafb20567b9ecc409b8e73c339ec860",
+              "checks": 196,
+              "stack": 404,
+              "unsignedCallSites": 4,
+              "disassembly": "68eff9a2e3364c883afec1892fe22c2df1cbb28b077f000bb797e3341c42bbbc"
+            }
+          }
+        }
+      },
+      "diagnostics": {
+        "Reference-debug": "RejectReference.mpas(6,9) Error: Call by var for arg no. 1 has to match exactly: Got \"Double\" expected \"LongInt\"",
+        "Reference-release": "RejectReference.mpas(6,9) Error: Call by var for arg no. 1 has to match exactly: Got \"Double\" expected \"LongInt\"",
+        "ResultReference-debug": "RejectResultReference.mpas(8,15) Error: Call by var for arg no. 1 has to match exactly: Got \"Double\" expected \"LongInt\"",
+        "ResultReference-release": "RejectResultReference.mpas(8,15) Error: Call by var for arg no. 1 has to match exactly: Got \"Double\" expected \"LongInt\"",
+        "ByteReference-debug": "RejectByteReference.mpas(6,9) Error: Call by var for arg no. 1 has to match exactly: Got \"Double\" expected \"Byte\"",
+        "ByteReference-release": "RejectByteReference.mpas(6,9) Error: Call by var for arg no. 1 has to match exactly: Got \"Double\" expected \"Byte\"",
+        "WordReference-debug": "RejectWordReference.mpas(6,9) Error: Call by var for arg no. 1 has to match exactly: Got \"Double\" expected \"Word\"",
+        "WordReference-release": "RejectWordReference.mpas(6,9) Error: Call by var for arg no. 1 has to match exactly: Got \"Double\" expected \"Word\"",
+        "DWordReference-debug": "RejectDWordReference.mpas(6,9) Error: Call by var for arg no. 1 has to match exactly: Got \"Double\" expected \"LongWord\"",
+        "DWordReference-release": "RejectDWordReference.mpas(6,9) Error: Call by var for arg no. 1 has to match exactly: Got \"Double\" expected \"LongWord\""
+      },
+      "beforeRelease": {
+        "SignedExtendedProbe": {
+          "first": "SignedExtendedProbe.mpas(5,17) Error: Incompatible types: got \"Double\" expected \"LongInt\"",
+          "count": 34
+        },
+        "ExtendedArgumentsProbe": {
+          "first": "ExtendedArgumentsProbe.mpas(18,51) Error: Incompatible type for arg no. 6: Got \"Double\", expected \"LongInt\"",
+          "count": 2
+        },
+        "ExtendedReturnsProbe": {
+          "first": "ExtendedReturnsProbe.mpas(9,17) Error: Incompatible types: got \"Double\" expected \"LongInt\"",
+          "count": 4
+        },
+        "ExtendedCallMath": {
+          "first": "ExtendedCallMath.mpas(9,17) Error: Incompatible types: got \"Double\" expected \"LongInt\"",
+          "count": 4
+        },
+        "ExtendedCastProbe": {
+          "first": "ExtendedCastProbe.mpas(5,19) Error: Incompatible types: got \"Double\" expected \"LongInt\"",
+          "count": 8
+        },
+        "CallChain": {
+          "first": "CallChain.mpas(9,17) Error: Incompatible types: got \"Double\" expected \"LongInt\"",
+          "count": 4
+        },
+        "ExtendedLiveProbe": {
+          "first": "ExtendedLiveProbe.mpas(261,12) Error: Illegal type conversion: \"Double\" to \"LongInt\"",
+          "count": 50
+        },
+        "Unsigned401": {
+          "first": "Unsigned401.mpas(5,15) Error: Incompatible types: got \"Double\" expected \"LongWord\"",
+          "count": 8
+        },
+        "ExtendedNarrowingProbe": {
+          "first": "ExtendedNarrowingProbe.mpas(6,17) Error: Incompatible types: got \"Double\" expected \"Byte\"",
+          "count": 4
+        }
+      },
+      "matchesPriorBin": 36
+    }
+  }
+}
