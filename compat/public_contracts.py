@@ -11,7 +11,7 @@ import tempfile
 
 from .device_flags import KNOWN_PREDEFINED, predefined_flags
 from .external_contracts import compare_routines, inventory
-from .mparm import _program_calls
+from .mparm import _check_extra_units, _program_calls, _same_unit
 from .preprocessor import flags_from_pld, preprocess
 from .project import build_inputs, read_source, resolved_exclusions, sha256
 from .project_scope import SourceScope
@@ -23,7 +23,7 @@ def _check(condition, detail):
         raise ValueError(f'MPARM006: Public routine audit: {detail}')
 
 
-def _select(project, excluded, provider, search):
+def _select(project, excluded, provider, search, units):
     sources, plds, _, meta = build_inputs(project, [excluded], search)
     matches = resolved_exclusions(meta)
     _check(len(matches) == 1, f'expected one existing excluded unit: {excluded}')
@@ -33,7 +33,16 @@ def _select(project, excluded, provider, search):
     paths = [*sources, old, provider]
     for i, path in enumerate(paths):
         _check(not any(path.samefile(other) for other in paths[:i]), f'duplicate source: {path}')
-    return sources, plds, meta, old
+    extra = [Path(unit).resolve() for unit in units]
+    for path in extra:
+        _check(path.suffix.lower() in ('.pas', '.mpas') and path.is_file(), f'expected Pascal --unit: {path}')
+    if extra:
+        try:
+            _check_extra_units([dict(source=str(path)) for path in extra],
+                               [dict(source=str(provider))], meta, sources)
+        except ValueError as exc:
+            raise ValueError(f'MPARM006: Public routine audit: {exc}') from exc
+    return sources, plds, meta, old, extra
 
 
 def _artifacts(elf, snapshot, binary, assembly):
@@ -53,15 +62,27 @@ def _artifacts(elf, snapshot, binary, assembly):
     return code
 
 
-def _linked(marker, report, project, scopes, provider, receipt, read):
+def _linked(marker, report, project, scopes, original, provider, receipt, read):
     """Match mparm inputs and require a unique reachable symbol for every selected name."""
     raw = read(marker)
     data = json.loads(raw)
     _check(data['status'] == 'passed' and data['target'] == report['target'], 'unexpected build status or CPU')
     recorded = data['legacyProject']
     _check(all(recorded[key] == value for key, value in project.items()), 'different project or source selection')
-    _check(recorded['additionalSources'] == [str(provider)], 'expected a single additional Pascal provider')
+    extra = report.get('extraUnits', [])
+    added = [row['source'] for row in extra] + [str(provider)]
+    _check(recorded['additionalSources'] == added, 'additional Pascal sources differ or are out of order')
+    _check(not any(Path(path).is_relative_to(marker.parent) for path in added),
+           'additional Pascal source inside build output')
     driver = data['mparmInvocation']
+    _check(driver.get('extraUnits', []) == extra, 'extraUnits differ from selected --unit dependencies')
+    args = driver['driverArguments']
+    replay = [*args, '--', *driver['legacyArguments']]
+    _check(sha256(json.dumps(replay,separators=(',',':')).encode('ascii')) == driver['argumentsSha256'],
+           'mparm argument hash mismatch')
+    recorded_units = [arg for arg in args if arg.partition('=')[0] == '--unit']
+    _check(recorded_units == ['--unit='+row['source'] for row in extra],
+           'mparm replay has different --unit dependencies')
     _check(driver['projectSha256'] == project['sha256'], 'project hash mismatch')
     _check(data['preprocessing']['flags'] == report['flags'], 'preprocessor flags differ')
     rules = driver['vendorUnits']
@@ -69,16 +90,18 @@ def _linked(marker, report, project, scopes, provider, receipt, read):
     rule = rules[0]
     _check(rule['source'] == str(provider) and rule['sha256'] == receipt[provider] and
            rule['unit'].lower() == report['unit'].lower(), 'different replacement')
+    providers = [arg for arg in args if arg.partition('=')[0] == '--emcl-unit']
+    _check(providers == [f"--emcl-unit={rule['library']}={provider}"], 'mparm replay has a different provider')
     resolved = driver['resolvedInputs']
     _check(not resolved['includes'], 'active INCLUDE is unsupported')
-    for key, paths in (('sources', [*project['sources'],str(provider)]), ('definesFiles', report['definesFiles'])):
+    for key, paths in (('sources', [*project['sources'],*added]), ('definesFiles', report['definesFiles'])):
         expected = [(name,receipt[Path(name)]) for name in paths]
         _check([(row['path'],row['sha256']) for row in resolved[key]] == expected, f'{key} changed since build')
 
     # Source fixes in an unrelated caller are recorded, not certified. Never
     # infer an unchanged API if the provider or an imported unit was rewritten.
     needed = {scopes[-1].name.lower()}
-    pending = list(scopes[-1].imports)
+    pending = [*original.imports, *scopes[-1].imports]
     units = {scope.name.lower():scope for scope in scopes[1:]}
     while pending:
         name = pending.pop()
@@ -108,16 +131,18 @@ def _linked(marker, report, project, scopes, provider, receipt, read):
         while parents[chain[-1]] is not None:
             chain.append(parents[chain[-1]])
         paths[entry['name']] = chain[::-1]
-    return dict(markerSha256=sha256(raw), elfSha256=sha256(snapshot), imageSha256=data['sha256'], profile=data['profile'],
+    return dict(markerSha256=sha256(raw), elfSha256=sha256(snapshot), imageSha256=data['sha256'],
+                profile=data['profile'], argumentsSha256=driver['argumentsSha256'],
                 disassemblySha256=sha256(assembly), library=rule['library'], callPaths=paths,
                 sourceFixes=data['sourceFixes'])
 
 
-def audit(project, excluded, replacement, names=None, *, search=(), expected=None, result=None):
+def audit(project, excluded, replacement, names=None, *, search=(), units=(), expected=None, result=None):
     """Compare a named API, or all ordinary public routines when names is None."""
     provider = Path(replacement).resolve()
-    selected = _select(project, excluded, provider, search)
-    sources, plds, meta, old = selected
+    search, units = tuple(search), tuple(units)
+    selected = _select(project, excluded, provider, search, units)
+    sources, plds, meta, old, extra = selected
     receipt = {Path(meta['path']):meta['sha256']}
 
     def read(path):
@@ -145,9 +170,14 @@ def audit(project, excluded, replacement, names=None, *, search=(), expected=Non
         return SourceScope(active, path, kind)
 
     original, own = scope(old), scope(provider)
-    if own.name.lower() != provider.stem.lower():
+    if not _same_unit(provider.stem,own.name):
         own.fail(1, 'Public routine provider name differs from filename')
     dependencies = [scope(path) for path in sources[1:]]
+    for path in extra:
+        unit = scope(path)
+        if not _same_unit(path.stem,unit.name):
+            unit.fail(1, f'--unit declares {unit.name} but filename stem is {path.stem}')
+        dependencies.append(unit)
     program = scope(sources[0], 'program')
     declared = [e.token.text for e in original.exports(inspect_external=True)
                 if e.kind == 'routine' and not e.external]
@@ -160,6 +190,11 @@ def audit(project, excluded, replacement, names=None, *, search=(), expected=Non
                   matchedRoutines=matched, omittedRoutines=[n for n in declared if n.lower() not in checked],
                   excludedExternal=[row['name'] for row in inventory(original)], checkedExternal=False,
                   checkedImplementation=False, checkedBinaryABI=False)
+    if extra:
+        # Keep the no-extra-unit preflight digest stable. Record order separately
+        # from the manifest because mparm always appends these before the provider.
+        report['extraUnits'] = [dict(source=str(p),unit=p.stem,sha256=receipt[p]) for p in extra]
+        report['searchPaths'] = meta['searchPaths']
     digest = sha256(json.dumps(report,sort_keys=True,separators=(',',':')).encode())
     report['contractSha256'] = digest
     if expected is not None:
@@ -168,10 +203,10 @@ def audit(project, excluded, replacement, names=None, *, search=(), expected=Non
         _check(expected is not None, '--build-result requires the preflight --expect-sha256')
         try:
             report['linked'] = _linked(Path(result).resolve(),report,meta,[program,*dependencies,own],
-                                       provider,receipt,read)
+                                       original,provider,receipt,read)
         except (KeyError,IndexError,TypeError,AttributeError,json.JSONDecodeError) as exc:
             raise ValueError(f'MPARM006: Invalid mparm result: {exc}') from exc
-    _check(_select(project, excluded, provider, search)==selected, 'source selection changed during audit')
+    _check(_select(project, excluded, provider, search, units)==selected, 'source selection changed during audit')
     for path, digest in receipt.items():
         _check(sha256(path.read_bytes())==digest,f'input changed during audit: {path}')
     return report
@@ -183,6 +218,8 @@ def main():
     parser.add_argument('--exclude-unit',required=True)
     parser.add_argument('--replacement',type=Path,required=True)
     parser.add_argument('--include-dir',type=Path,action='append',default=[])
+    parser.add_argument('--unit',type=Path,action='append',default=[],
+                        help='Additional Pascal source, repeated in mparm --unit order')
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument('--routine',action='append',help='Repeat for each required public routine')
     group.add_argument('--all-public',action='store_true',help='Require every ordinary public routine')
@@ -190,7 +227,7 @@ def main():
     parser.add_argument('--build-result',type=Path,help='Additionally check mparm inputs, BIN and listed call paths')
     args = parser.parse_args()
     try:
-        report = audit(args.project,args.exclude_unit,args.replacement,args.routine,search=args.include_dir,
+        report = audit(args.project,args.exclude_unit,args.replacement,args.routine,search=args.include_dir,units=args.unit,
                        expected=args.expect_sha256,result=args.build_result)
     except (OSError,ValueError) as exc:
         parser.exit(1,str(exc)+'\n')
