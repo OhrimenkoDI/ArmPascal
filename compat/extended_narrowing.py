@@ -11,7 +11,7 @@ DESTINATIONS = {'byte': 'Byte', 'word': 'Word', 'longint': 'LongInt'}
 TYPES = {**DESTINATIONS, 'extended': 'Extended'}
 PROTECTED = frozenset(TYPES).difference({'longint'}) | {'mikrocompat', 'system'}
 BOUNDARIES = {';', 'begin', 'then', 'else', 'do', 'repeat', ':'}
-OPERATORS = {'+', '-', '*', '/', '(', ')'}
+OPERATORS = {'+', '-', '*', '/'}
 
 
 def result_kind(keys, owner):
@@ -63,6 +63,62 @@ def lower_extended_narrowing(tokens, path, target, project, existing_edits):
         scopes = ScalarScopes(module, TYPES, unresolved)
     except ValueError:
         return edits
+
+    def expression_end(first, destination, terminators):
+        # Use the same lexical proof for explicit casts and assignments.
+        end = first
+        depth = 0
+        expect_operand = True
+        operations = []
+        has_extended = False
+        has_longint = False
+        while end < len(keys):
+            key = keys[end]
+            if depth == 0 and key in terminators:
+                break
+            if key == '(':
+                if not expect_operand:
+                    break
+                depth += 1
+            elif key == ')':
+                if not depth or expect_operand:
+                    return None
+                depth -= 1
+            elif key in OPERATORS:
+                # A unary sign may follow a binary operator, as in X * -2.0.
+                if expect_operand and key not in ('+', '-'):
+                    return None
+                operations.append(key)
+                expect_operand = True
+            elif not expect_operand:
+                return None
+            elif tokens[end].kind == 'id':
+                expect_operand = False
+                try:
+                    kind = scopes.resolve(end).kind
+                except ValueError:
+                    break
+                if kind == 'Extended':
+                    has_extended = True
+                elif kind == 'LongInt' and not longint_shadowed:
+                    has_longint = True
+                else:
+                    break
+            elif tokens[end].kind in ('number', 'real_number'):
+                expect_operand = False
+            else:
+                return None
+            end += 1
+        if (depth or expect_operand or not has_extended or end >= len(keys)
+                or keys[end] not in terminators):
+            return None
+        # Admit one mixed operation only. Integer subexpressions can overflow
+        # before promotion and require their own width and range analysis.
+        if has_longint and (destination != 'LongInt' or len(operations) != 1
+                            or operations[0] not in ('+', '-', '*')):
+            return None
+        return end
+
     for index in range(2, len(keys) - 1):
         if keys[index] != ':=' or keys[index - 2] not in BOUNDARIES:
             continue
@@ -83,43 +139,8 @@ def lower_extended_narrowing(tokens, path, target, project, existing_edits):
             continue
 
         first = index + 1
-        end = first
-        depth = 0
-        has_extended = False
-        has_longint = False
-        while end < len(keys):
-            key = keys[end]
-            if depth == 0 and key in (';', 'end', 'else', 'until'):
-                break
-            if key == '(':
-                if end > first and tokens[end - 1].kind in ('id', 'number', 'real_number'):
-                    break
-                depth += 1
-            elif key == ')':
-                depth -= 1
-                if depth < 0:
-                    break
-            elif tokens[end].kind == 'id':
-                try:
-                    kind = scopes.resolve(end).kind
-                except ValueError:
-                    break
-                if kind == 'Extended':
-                    has_extended = True
-                elif kind == 'LongInt' and not longint_shadowed:
-                    has_longint = True
-                else:
-                    break
-            elif key not in OPERATORS and tokens[end].kind not in ('number', 'real_number'):
-                break
-            end += 1
-        if (depth or not has_extended or end >= len(keys)
-                or keys[end] not in (';', 'end', 'else', 'until')):
-            continue
-        # Admit one mixed operation only. Integer subexpressions can overflow
-        # before promotion and require their own width and range analysis.
-        if has_longint and (destination != 'LongInt' or end != first + 3
-                            or keys[first + 1] not in ('+', '-', '*')):
+        end = expression_end(first, destination, (';', 'end', 'else', 'until'))
+        if end is None:
             continue
         start, stop = tokens[first].start, tokens[end - 1].end
         if any(start <= left < stop or (left < start < right) for left, right, _ in existing_edits):
@@ -133,16 +154,24 @@ def lower_extended_narrowing(tokens, path, target, project, existing_edits):
     if not longint_shadowed:
         casts['longint'] = 'Signed'
     for i in range(1, len(keys)-3):
-        if (keys[i] not in casts or keys[i+1] != '(' or keys[i+3] != ')'
-                or tokens[i+2].kind != 'id' or keys[i-1] == '.'):
+        if keys[i] not in casts or keys[i+1] != '(' or keys[i-1] == '.':
             continue
-        start, stop = tokens[i].start, tokens[i+3].end
-        if any(start <= left < stop or (left < start < right) for left, right, _ in existing_edits):
-            continue
-        try:
-            if scopes.resolve(i+2).kind != 'Extended':
+        if keys[i] == 'longint':
+            end = expression_end(i+2, 'LongInt', (')',))
+            if end is None:
                 continue
-        except ValueError:
+        else:
+            # DWord conversion has only been verified for a direct identifier.
+            end = i+3
+            if keys[end] != ')' or tokens[i+2].kind != 'id':
+                continue
+            try:
+                if scopes.resolve(i+2).kind != 'Extended':
+                    continue
+            except ValueError:
+                continue
+        start, stop = tokens[i].start, tokens[end].end
+        if any(start <= left < stop or (left < start < right) for left, right, _ in existing_edits):
             continue
         edits.append((start, tokens[i].end, f'MikroCompat.MikroTruncExtendedTo{casts[keys[i]]}'))
     return edits

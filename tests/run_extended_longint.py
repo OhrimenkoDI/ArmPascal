@@ -73,7 +73,7 @@ def reference(options=('-SSA', '-O11111114'), folder='native'):
     return native_values(out, meta, TARGET, native, NAME, len(BITS)*3, MARKER), meta['sha256']
 
 
-def run_vfp(out):
+def run_vfp(out, name=NAME, count=len(BITS)*3):
     """Run the linked Thumb image on a model with double-precision VFP."""
     from unicorn import Uc, UC_ARCH_ARM, UC_MODE_THUMB, UC_HOOK_MEM_WRITE
     from unicorn.arm_const import (UC_CPU_ARM_CORTEX_A15, UC_ARM_REG_C1_C0_2,
@@ -83,13 +83,12 @@ def run_vfp(out):
     cpu.mem_map(0xe000e000, 4096)  # CPACR accessed by SysInitFPU
     cpu.mem_map(TARGET.flash_base, TARGET.flash_bytes)
     cpu.mem_map(TARGET.ram_base, TARGET.ram_bytes)
-    binary = (out/(NAME+'.bin')).read_bytes()
+    binary = (out/(name+'.bin')).read_bytes()
     cpu.mem_write(TARGET.flash_base, binary)
     symbols = {row[2]: int(row[0], 16)
-               for line in (out/(NAME+'.symbols.txt')).read_text('ascii').splitlines()
+               for line in (out/(name+'.symbols.txt')).read_text('ascii').splitlines()
                if len(row := line.split()) == 3}
-    results = symbols['U_$P$'+NAME.upper()+'_$$_RESULTS']
-    count = len(BITS)*3
+    results = symbols['U_$P$'+name.upper()+'_$$_RESULTS']
     cpu.reg_write(UC_ARM_REG_C1_C0_2, 0xf00000)
     cpu.reg_write(UC_ARM_REG_FPEXC, 1 << 30)
     cpu.reg_write(UC_ARM_REG_SP, struct.unpack_from('<I', binary)[0])

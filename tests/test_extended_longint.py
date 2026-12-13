@@ -48,10 +48,40 @@ class ExtendedLongIntTests(unittest.TestCase):
         other = src.replace(';var', ';type DWord=Byte;var', 1)
         self.assertEqual(translate(other, target=TARGET)[0].count(CALL), 2)
 
+    def test_explicit_arithmetic_keeps_order_and_grouping(self):
+        for expr in ('X+X', 'X-K', 'K-X', 'X+K', 'K+X', 'X*K', '(X-0.25)*2.0', '-X',
+                     '((K)+(X))', '(X-K)', '(K)*X'):
+            with self.subTest(expr=expr):
+                src = ('program P;function F(X:Extended;K:LongInt):LongInt;'
+                       'begin Result:=LongInt('+expr+')+1;end;begin end.')
+                code, _ = translate(src, target=TARGET)
+                self.assertIn(CALL + expr + ')+1', code)
+                self.assertEqual(code.count(CALL), 1)
+
+    def test_unary_sign_after_an_operator(self):
+        src = ('program P;var X:Extended; Y:LongInt;'
+               'begin Y:=X*-2.0;Y:=LongInt(X- -0.5);end.')
+        code, _ = translate(src, target=TARGET)
+        self.assertIn(CALL + 'X*-2.0)', code)
+        self.assertIn(CALL + 'X- -0.5)', code)
+
+    def test_explicit_mixed_cast_scopes_and_non_target(self):
+        src = ('program P;var X:Extended; K,Y:LongInt;procedure F;var K:Real;'
+               'begin Y:=LongInt(K+X);end;begin Y:=LongInt(K+X);end.')
+        code, _ = translate(src, target=TARGET)
+        self.assertIn('begin Y:=LongInt(K+X);end;', code)
+        self.assertEqual(code.count(CALL), 1)
+        self.assertNotIn(CALL, translate(src, target='STM32F401CC')[0])
+        alias = src.replace(';var', ';type LongInt=Byte;var', 1)
+        self.assertNotIn(CALL, translate(alias, target=TARGET)[0])
+
     def test_unproven_cases_unchanged(self):
         prefix = 'program P;var X:Extended; Y:LongInt;begin '
         for expr in ('Y*Y+X', 'X/Y', 'Y+Y', 'LongInt(Y)', 'System.LongInt(X)',
-                     'LongInt(X+X)', 'LongInt(Z)', 'Unknown(X)', 'Unknown', 'Y'):
+                     'LongInt(X+Y*Y)', 'LongInt(X/Y)', 'LongInt(Y+Y)', 'LongInt(X+Z)',
+                     'LongInt(F(X))', 'LongInt(X,Z)', 'LongInt(X[0])', 'LongInt(X+Y',
+                     'LongInt(X+)', 'LongInt(X X)', 'LongInt(X())', 'LongInt(((Y*Y)+X))',
+                     'LongInt(Z)', 'Unknown(X)', 'Unknown', 'Y'):
             with self.subTest(expr=expr):
                 code, _ = translate(prefix+'Y:='+expr+';end.', target=TARGET)
                 self.assertNotIn(CALL, code)
