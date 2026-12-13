@@ -1,0 +1,425 @@
+{
+  "inputs": {
+    "tests/fixtures/mini_h743_pascal/sd_usb_ram.pas": "b593c388501e4f471af45b6f9bb273dbe49584804f420ea01517c3a2537c32eb",
+    "tests/fixtures/mini_h743_pascal/nor_usb_ram.pas": "66345ac75b418390db5b18e62090260289415a4468daa605ab175afb4d042e5d",
+    "tests/check_weact_sd_usb_ram.py": "54c10f7e4187b0e92f67f9f1f3fba8fa81c03e38727211c08b18371c66458dd0",
+    "tests/check_weact_nor_usb_ram.py": "c264e58eb12cca029711d93b541c96855e0e44445bb5cde20fdaab3e521cc0fa",
+    "tests/fixtures/mini_h743_pascal/usb_reconnect.inc": "e8ed99c2d5b56dbc1ac9acc747a87a298b5dfe0a48409d04130305d9434d43d0",
+    "tests/check_weact_usb_reconnect.py": "21ed08b729ab0d42d84396390ae4c6ac8d0eef34f28ad0b20847efd97b98f45e",
+    "tests/check_weact_usb_capture.py": "f35ba5882a0ee59c381b218e7c14200235925952240611155d63dcca6feda0aa"
+  },
+  "emulation": {
+    "sd-debug": {
+      "emulated": true,
+      "binSha256": "f48e6ab926fc624f63a54807cb8536e88cddd6bf8f61d2c44ac17446e9081071",
+      "bytes": 21412,
+      "bssEnd": "0x240158d8",
+      "entry": "0x24010000",
+      "stop": "0x24010034",
+      "output": "0x24060000",
+      "outputBytes": 864,
+      "reconnect": {
+        "passes": 2,
+        "pauseMs": 2000,
+        "interruptedRead": [
+          "busReset",
+          "disconnect"
+        ]
+      }
+    },
+    "sd-release": {
+      "emulated": true,
+      "binSha256": "33d96f6b98509f0df2215589f36e1fb1d4a89fbf1c40a7306debbe8d5067d0b7",
+      "bytes": 13540,
+      "bssEnd": "0x24013a18",
+      "entry": "0x24010000",
+      "stop": "0x24010034",
+      "output": "0x24060000",
+      "outputBytes": 864,
+      "reconnect": {
+        "passes": 2,
+        "pauseMs": 2000,
+        "interruptedRead": [
+          "busReset",
+          "disconnect"
+        ]
+      }
+    },
+    "nor-debug": {
+      "emulated": true,
+      "cases": {
+        "maxLun": 1,
+        "readBlocks": [
+          [
+            0,
+            1023
+          ],
+          [
+            1,
+            2047
+          ]
+        ],
+        "writeRejected": [
+          0,
+          1
+        ],
+        "resetRecovery": true
+      },
+      "binSha256": "11dd63ad879d77d93d4b4771d1dd17ac211d11bef8d9181ce79f948818a08d43",
+      "bytes": 23788,
+      "bssEnd": "0x24017024",
+      "entry": "0x24010000",
+      "stop": "0x24010034",
+      "output": "0x24060000",
+      "outputBytes": 864,
+      "reconnect": {
+        "passes": 2,
+        "pauseMs": 2000,
+        "interruptedRead": [
+          "busReset",
+          "disconnect"
+        ]
+      }
+    },
+    "nor-release": {
+      "emulated": true,
+      "cases": {
+        "maxLun": 1,
+        "readBlocks": [
+          [
+            0,
+            1023
+          ],
+          [
+            1,
+            2047
+          ]
+        ],
+        "writeRejected": [
+          0,
+          1
+        ],
+        "resetRecovery": true
+      },
+      "binSha256": "bf7a0b66df5f2da5c84befb83e0a532baa228fa0c9b90b544dc2fff29b277e15",
+      "bytes": 15012,
+      "bssEnd": "0x24014ddc",
+      "entry": "0x24010000",
+      "stop": "0x24010034",
+      "output": "0x24060000",
+      "outputBytes": 864,
+      "reconnect": {
+        "passes": 2,
+        "pauseMs": 2000,
+        "interruptedRead": [
+          "busReset",
+          "disconnect"
+        ]
+      }
+    }
+  },
+  "hardware": [
+    {
+      "blocks": [
+        30535680
+      ],
+      "blockBytes": 512,
+      "sessions": [
+        {
+          "durationMs": 6117,
+          "address": 24,
+          "busResets": 2,
+          "configs": 1,
+          "getMaxLun": 1,
+          "commands": 66,
+          "good": 66,
+          "failed": 0,
+          "phaseErrors": 0,
+          "classResets": 0,
+          "controlStalls": 1,
+          "reads": 34,
+          "readBytes": 1609216,
+          "luns": [
+            {
+              "lun": 0,
+              "commands": 66,
+              "reads": 34,
+              "readBytes": 1609216,
+              "capacities": 20,
+              "writeAttempts": 0
+            }
+          ]
+        },
+        {
+          "durationMs": 6179,
+          "address": 25,
+          "busResets": 2,
+          "configs": 1,
+          "getMaxLun": 1,
+          "commands": 66,
+          "good": 66,
+          "failed": 0,
+          "phaseErrors": 0,
+          "classResets": 0,
+          "controlStalls": 1,
+          "reads": 34,
+          "readBytes": 1609216,
+          "luns": [
+            {
+              "lun": 0,
+              "commands": 66,
+              "reads": 34,
+              "readBytes": 1609216,
+              "capacities": 20,
+              "writeAttempts": 0
+            }
+          ]
+        }
+      ],
+      "capture": "reconnect-sd-debug-1797142948378964200",
+      "profile": "debug",
+      "medium": "sd",
+      "usbStor": "------------+++++++++++++------+++++++++++++---",
+      "binSha256": "f48e6ab926fc624f63a54807cb8536e88cddd6bf8f61d2c44ac17446e9081071",
+      "logSha256": "15f4c562b8e583edc3603e3ff84ed31b593b5a087a8348deb296dad3c454cc43",
+      "resultSha256": "5908e1fbec53729841676c57100cf27fd031a260c0e00fdabe6667384d806a6c"
+    },
+    {
+      "blocks": [
+        30535680
+      ],
+      "blockBytes": 512,
+      "sessions": [
+        {
+          "durationMs": 6000,
+          "address": 20,
+          "busResets": 2,
+          "configs": 1,
+          "getMaxLun": 1,
+          "commands": 94,
+          "good": 94,
+          "failed": 0,
+          "phaseErrors": 0,
+          "classResets": 0,
+          "controlStalls": 1,
+          "reads": 52,
+          "readBytes": 2024448,
+          "luns": [
+            {
+              "lun": 0,
+              "commands": 94,
+              "reads": 52,
+              "readBytes": 2024448,
+              "capacities": 24,
+              "writeAttempts": 0
+            }
+          ]
+        },
+        {
+          "durationMs": 6119,
+          "address": 21,
+          "busResets": 2,
+          "configs": 1,
+          "getMaxLun": 1,
+          "commands": 95,
+          "good": 95,
+          "failed": 0,
+          "phaseErrors": 0,
+          "classResets": 0,
+          "controlStalls": 1,
+          "reads": 53,
+          "readBytes": 2089984,
+          "luns": [
+            {
+              "lun": 0,
+              "commands": 95,
+              "reads": 53,
+              "readBytes": 2089984,
+              "capacities": 24,
+              "writeAttempts": 0
+            }
+          ]
+        }
+      ],
+      "capture": "reconnect-sd-release-1797142895787426100",
+      "profile": "release",
+      "medium": "sd",
+      "usbStor": "---------+++++++++++++-----++++++++++++++--",
+      "binSha256": "33d96f6b98509f0df2215589f36e1fb1d4a89fbf1c40a7306debbe8d5067d0b7",
+      "logSha256": "7f5b0f9116bb307b2d5d42a1e10081f67126fc896dbc41a4bc9159ec8c28e70c",
+      "resultSha256": "98ee0e5be18d4fd3f0539a17ddf4ca9a5de8bc1494a42daea27590f81890cc4d"
+    },
+    {
+      "blocks": [
+        2048,
+        2048
+      ],
+      "blockBytes": 4096,
+      "sessions": [
+        {
+          "durationMs": 6000,
+          "address": 26,
+          "busResets": 2,
+          "configs": 1,
+          "getMaxLun": 1,
+          "commands": 32,
+          "good": 32,
+          "failed": 0,
+          "phaseErrors": 0,
+          "classResets": 0,
+          "controlStalls": 1,
+          "reads": 6,
+          "readBytes": 32768,
+          "luns": [
+            {
+              "lun": 0,
+              "commands": 16,
+              "reads": 3,
+              "readBytes": 16384,
+              "capacities": 6,
+              "writeAttempts": 0
+            },
+            {
+              "lun": 1,
+              "commands": 16,
+              "reads": 3,
+              "readBytes": 16384,
+              "capacities": 6,
+              "writeAttempts": 0
+            }
+          ]
+        },
+        {
+          "durationMs": 6000,
+          "address": 27,
+          "busResets": 2,
+          "configs": 1,
+          "getMaxLun": 1,
+          "commands": 32,
+          "good": 32,
+          "failed": 0,
+          "phaseErrors": 0,
+          "classResets": 0,
+          "controlStalls": 1,
+          "reads": 6,
+          "readBytes": 32768,
+          "luns": [
+            {
+              "lun": 0,
+              "commands": 16,
+              "reads": 3,
+              "readBytes": 16384,
+              "capacities": 6,
+              "writeAttempts": 0
+            },
+            {
+              "lun": 1,
+              "commands": 16,
+              "reads": 3,
+              "readBytes": 16384,
+              "capacities": 6,
+              "writeAttempts": 0
+            }
+          ]
+        }
+      ],
+      "capture": "reconnect-nor-debug-1797142974772545800",
+      "profile": "debug",
+      "medium": "nor",
+      "usbStor": "-------------+++++++++++++-----+++++++++++++---",
+      "binSha256": "11dd63ad879d77d93d4b4771d1dd17ac211d11bef8d9181ce79f948818a08d43",
+      "logSha256": "26f5583baff1a0ee750f1fe37ef05c4641bc2e531b9df31676355b3231b4e86a",
+      "resultSha256": "195185a674796081dbf959465f615e7902c7a0d241690705d749c440e3f017c5"
+    },
+    {
+      "blocks": [
+        2048,
+        2048
+      ],
+      "blockBytes": 4096,
+      "sessions": [
+        {
+          "durationMs": 6000,
+          "address": 22,
+          "busResets": 2,
+          "configs": 1,
+          "getMaxLun": 1,
+          "commands": 32,
+          "good": 32,
+          "failed": 0,
+          "phaseErrors": 0,
+          "classResets": 0,
+          "controlStalls": 1,
+          "reads": 6,
+          "readBytes": 32768,
+          "luns": [
+            {
+              "lun": 0,
+              "commands": 16,
+              "reads": 3,
+              "readBytes": 16384,
+              "capacities": 6,
+              "writeAttempts": 0
+            },
+            {
+              "lun": 1,
+              "commands": 16,
+              "reads": 3,
+              "readBytes": 16384,
+              "capacities": 6,
+              "writeAttempts": 0
+            }
+          ]
+        },
+        {
+          "durationMs": 6000,
+          "address": 23,
+          "busResets": 2,
+          "configs": 1,
+          "getMaxLun": 1,
+          "commands": 32,
+          "good": 32,
+          "failed": 0,
+          "phaseErrors": 0,
+          "classResets": 0,
+          "controlStalls": 1,
+          "reads": 6,
+          "readBytes": 32768,
+          "luns": [
+            {
+              "lun": 0,
+              "commands": 16,
+              "reads": 3,
+              "readBytes": 16384,
+              "capacities": 6,
+              "writeAttempts": 0
+            },
+            {
+              "lun": 1,
+              "commands": 16,
+              "reads": 3,
+              "readBytes": 16384,
+              "capacities": 6,
+              "writeAttempts": 0
+            }
+          ]
+        }
+      ],
+      "capture": "reconnect-nor-release-1797142922503458600",
+      "profile": "release",
+      "medium": "nor",
+      "usbStor": "---------+++++++++++++------+++++++++++++---",
+      "binSha256": "bf7a0b66df5f2da5c84befb83e0a532baa228fa0c9b90b544dc2fff29b277e15",
+      "logSha256": "17253426b84ae55abb6811e5911fdb8682cf9b5ed1c319f24cf303d12db9f0a0",
+      "resultSha256": "896778329ec1a4fc80a5a1dc19957937691a4af6fe3011fbd312b8f6a21ac6e1"
+    }
+  ],
+  "totals": {
+    "commands": 449,
+    "good": 449,
+    "reads": 197,
+    "readBytes": 7463936,
+    "classResets": 0,
+    "phaseErrors": 0
+  }
+}

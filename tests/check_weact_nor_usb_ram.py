@@ -12,8 +12,9 @@ from check_weact_sd_usb_ram import ENTRY, LINK
 import check_weact_msc_storage as arm
 
 
-def build(gnu, rtl, opt):
-    out = WORK/('release' if opt == '-O2' else 'debug')
+def build(gnu, rtl, opt, *, reconnect=False):
+    work = WORK.with_name(WORK.name+'-reconnect') if reconnect else WORK
+    out = work/('release' if opt == '-O2' else 'debug')
     out.mkdir(exist_ok=True, parents=True)
     (out/'entry.s').write_text(ENTRY, encoding='ascii')
     (out/'ram.ld').write_text(LINK, encoding='ascii')
@@ -29,7 +30,7 @@ def build(gnu, rtl, opt):
 
     run(FPC, '-n', '-B', '-Tembedded', '-CpARMV7EM', '-CfVFPV3_D16', '-CaEABI', opt,
         '-CX', '-FD'+str(gnu), '-XParm-none-eabi-', '-Fu'+str(rtl), '-Fu'+str(HAL), '-Fu'+str(arm.QSPI),
-        '-FU'+str(out), PROBE)
+        *(['-dUSB_RECONNECT'] if reconnect else []), '-FU'+str(out), PROBE)
     names = ['nor_usb_ram','weact_nor_ro','weact_nor_storage','weact_msc_scsi',
              'weact_nor_session','weact_nor_bot','weact_nor_usb','stm32h7_usb_fs','quadspi','stm32h7xx_hal_qspi','stm32h7xx_hal_spi',
              'stm32h7xx_hal','stm32h743xx','stm32h7xx_hal_gpio','stm32h7xx_hal_rcc',
@@ -51,7 +52,7 @@ def build(gnu, rtl, opt):
     assert not any(any(part in k for part in ('W25Q','FLASH_ERASE','QSPI_TRANSMIT','QSPI_MEMORYMAPPED')) for k in symbols)
     cases = emulate(binary, symbols)
     return dict(emulated=True,cases=cases, binSha256=sha(out/'probe.bin'), bytes=len(binary), bssEnd=hex(symbols['__bss_end']),
-                entry=hex(BASE), stop=hex(symbols['ProbeDone']), output=hex(OUTPUT), outputBytes=448)
+                entry=hex(BASE), stop=hex(symbols['ProbeDone']), output=hex(OUTPUT), outputBytes=864 if reconnect else 448)
 
 
 def machine(binary, symbols, base):

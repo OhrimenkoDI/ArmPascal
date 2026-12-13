@@ -47,10 +47,21 @@ begin
   HAL_IncTick;
 end;
 
+{$ifdef USB_RECONNECT}
+{$I usb_reconnect.inc}
+{$endif}
+
 procedure ProbeUSB(OutWords: PLongWord); cdecl; public name 'ProbeUSB';
-var I, Started: LongWord;
+var I: LongWord;
+{$ifndef USB_RECONNECT}
+    Started: LongWord;
+{$endif}
 begin
+{$ifdef USB_RECONNECT}
+  for I := 0 to 215 do OutWords[I] := 0;
+{$else}
   for I := 0 to 63 do OutWords[I] := 0;
+{$endif}
   OutWords[1] := 1;
   if not Clock48 then Exit;
   OutWords[1] := 2;
@@ -60,6 +71,10 @@ begin
   if not SDAttach(Card, False) then Exit;
   OutWords[1] := 4;
   if HAL_Init <> 0 then Exit;
+{$ifdef USB_RECONNECT}
+  Reconnect(OutWords);
+  SDDetach;
+{$else}
   OutWords[1] := 5;
   if SDUsbStart <> 0 then Exit;
   Started := HAL_GetTick;
@@ -80,6 +95,7 @@ begin
   SDDetach;
   OutWords[1] := 0;
   OutWords[0] := $55534234;
+{$endif}
 end;
 
 end.

@@ -63,8 +63,9 @@ SECTIONS {
 """
 
 
-def build(gnu, rtl, opt):
-    out = WORK/('release' if opt == '-O2' else 'debug')
+def build(gnu, rtl, opt, *, reconnect=False):
+    work = WORK.with_name(WORK.name+'-reconnect') if reconnect else WORK
+    out = work/('release' if opt == '-O2' else 'debug')
     out.mkdir(exist_ok=True, parents=True)
     (out/'entry.s').write_text(ENTRY, encoding='ascii')
     (out/'ram.ld').write_text(LINK, encoding='ascii')
@@ -80,7 +81,7 @@ def build(gnu, rtl, opt):
 
     run(FPC, '-n', '-B', '-Tembedded', '-CpARMV7EM', '-CfVFPV3_D16', '-CaEABI', opt,
         '-CX', '-FD'+str(gnu), '-XParm-none-eabi-', '-Fu'+str(rtl), '-Fu'+str(HAL),
-        '-FU'+str(out), PROBE)
+        *(['-dUSB_RECONNECT'] if reconnect else []), '-FU'+str(out), PROBE)
     names = ['sd_usb_ram', 'weact_sdmmc1', 'weact_sd_storage', 'weact_msc_scsi', 'weact_sd_session',
              'weact_sd_bot', 'weact_sd_usb', 'stm32h7_usb_fs', 'stm32h7xx_hal', 'stm32h743xx',
              'stm32h7xx_hal_gpio', 'stm32h7xx_hal_rcc', 'core_cm7', 'system_stm32h7xx']
@@ -99,12 +100,12 @@ def build(gnu, rtl, opt):
     assert symbols['vectors'] == BASE+1024
     assert struct.unpack_from('<I', binary, 1024+15*4)[0] == symbols['Tick'] | 1
     assert not any('W25Q' in k or 'FLASH_ERASE' in k for k in symbols)
-    emulate(binary, symbols)
+    emulate(binary, symbols, "MSC" if reconnect else "SD")
     return dict(emulated=True, binSha256=sha(out/'probe.bin'), bytes=len(binary), bssEnd=hex(symbols['__bss_end']),
-                entry=hex(BASE), stop=hex(symbols['ProbeDone']), output=hex(OUTPUT), outputBytes=256)
+                entry=hex(BASE), stop=hex(symbols['ProbeDone']), output=hex(OUTPUT), outputBytes=864 if reconnect else 256)
 
 
-def emulate(binary, symbols):
+def emulate(binary, symbols, prefix='SD'):
     import check_weact_msc_storage as arm
     cpu = arm.Uc(arm.UC_ARCH_ARM, arm.UC_MODE_THUMB | arm.UC_MODE_MCLASS)
     cpu.ctl_set_cpu_model(arm.UC_CPU_ARM_CORTEX_M7)
@@ -163,7 +164,7 @@ def emulate(binary, symbols):
 
     cpu.mem_write(buf+256, struct.pack('<II', 1, 1024))
     assert call('SDATTACH',buf+256,0)
-    assert not call('SDUSBSTART')
+    assert not call(prefix+'USBSTART')
     call('USB_ONRESET')
     for req, val, length in [(0x8006,256,18),(0x8006,512,32),(9,1,0),(0xa1fe,0,1)]:
         cpu.mem_write(buf,struct.pack('<BBHHH',req>>8,req&255,val,0,length))
@@ -175,21 +176,21 @@ def emulate(binary, symbols):
         cpu.mem_write(buf, struct.pack('<4sIIBBB16s',b'USBC',77,len(data),128,0,6,cmd))
         call('USB_ONOUT',1,buf,31)
         for _ in range(3):
-            call('SDUSBPOLL')
+            call(prefix+'USBPOLL')
         assert sent == [data,struct.pack('<4sIIB',b'USBS',77,0,0)], sent
         sent.clear()
     for op in (0x28,0x2a):
         cmd = struct.pack('>BBIBHB',op,0,7,0,1,0)
         cpu.mem_write(buf, struct.pack('<4sIIBBB16s',b'USBC',77,512,128 if op == 0x28 else 0,0,10,cmd))
         call('USB_ONOUT',1,buf,31)
-        call('SDUSBPOLL')
+        call(prefix+'USBPOLL')
         if op == 0x28:
             busy = True
-            call('SDUSBPOLL')
+            call(prefix+'USBPOLL')
             assert len(sent) == 1
             busy = False
             for _ in range(9):
-                call('SDUSBPOLL')
+                call(prefix+'USBPOLL')
             assert b''.join(sent[:-1]) == bytes(range(256))*2
             assert sent[-1] == struct.pack('<4sIIB',b'USBS',77,0,0)
             sent.clear()
