@@ -509,6 +509,8 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     narrow_edits = lower_extended_narrowing(sig, path, target, project_string_storage,
                                            (*string_edits, *extra_edits, *cast_edits))
     source_edits = [*string_edits, *extra_edits, *cast_edits, *narrow_edits]
+    from .trig_integer import lower_trig_integer
+    source_edits.extend(lower_trig_integer(sig, path, target, project_string_storage, source_edits))
     edits.extend(source_edits)
     for t in sig:
         if t.kind == 'hex' and t.text[:2].lower() == '0x':
