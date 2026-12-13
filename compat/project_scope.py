@@ -18,6 +18,9 @@ class Export:
     kind: str
     scalar_alias: bool = False
     record_definition: tuple[str, ...] = ()
+    # Set only by the explicit contract inspection path.
+    external: Token | None = None
+    signature: tuple[str, ...] = ()
 
 
 class SourceScope:
@@ -68,7 +71,25 @@ class SourceScope:
                     self.fail(i, 'Public declaration requires a semicolon')
         self.fail(start, 'Unterminated public declaration')
 
-    def exports(self):
+    def _storage_error(self, index, names):
+        symbols = ', '.join(self.tokens[n].text for n in names)
+        message = (f'Unsupported EXTERNAL storage for public variable(s) {symbols} '
+                   f'in unit {self.name}. Provide a Pascal unit that defines the storage '
+                   'and exclude the original declaration unit.')
+        try:
+            rows = [e for e in self.exports(inspect_external=True) if e.external]
+        except CompatibilityError:
+            # Keep the location of the first rejected binding, even if a later
+            # one is malformed or has an unverified linker name.
+            rows = []
+        if len(rows) > 1:
+            variables = sum(row.kind == 'var' for row in rows)
+            message += (f' Public EXTERNAL imports: {variables} variable(s), '
+                        f'{len(rows)-variables} routine(s). '
+                        'Inspect with python -m compat.external_contracts.')
+        self.fail(index, message)
+
+    def exports(self, *, inspect_external=False):
         section = None
         i = self.declarations_start
         exports = []
@@ -86,9 +107,12 @@ class SourceScope:
                 end = self.declaration_end(i+2)
                 if self.tokens[i+1].kind != 'id' or self.keys[i+2] not in {'(', ':', ';'}:
                     self.fail(i, 'Expected a named public procedure or function')
-                exports.append(Export(self.name, self.tokens[i+1], 'routine'))
+                ext = self.keys[end+1:end+3] == ['external', ';']
+                exports.append(Export(self.name, self.tokens[i+1], 'routine',
+                                      external=self.tokens[end+1] if ext and inspect_external else None,
+                                      signature=tuple([key, *self.keys[i+2:end]]) if inspect_external else ()))
                 i = end+1
-                if self.keys[i:i+2] == ['external', ';']:
+                if ext:
                     i += 2  # ABI validation remains in the frontend/backend.
                 section = None
                 continue
@@ -105,12 +129,14 @@ class SourceScope:
             end = self.declaration_end(j+1)
             # EXTERNAL follows the declaration terminator. It is not the next
             # variable name. Never turn a vendor import into local zeroed RAM.
+            external = None
             if (section == 'var' and self.keys[end+1:end+2] == ['external']
                     and self.keys[end+2:end+3] not in ([':'], [','])):
-                symbols = ', '.join(self.tokens[n].text for n in names)
-                self.fail(end+1, f'Unsupported EXTERNAL storage for public variable(s) {symbols} '
-                          f'in unit {self.name}. Provide a Pascal unit that defines the storage '
-                          'and exclude the original declaration unit.')
+                if not inspect_external:
+                    self._storage_error(end+1, names)
+                if self.keys[end+2:end+3] != [';']:
+                    self.fail(end+1, 'Expected plain EXTERNAL without a linker alias')
+                external = self.tokens[end+1]
             if section == 'var' and self.keys[end+1:end+2] == ['absolute']:
                 # After the type's semicolon, MikroE permits a placement clause.
                 # The frontend validates the address, memory region and qualifiers.
@@ -128,7 +154,11 @@ class SourceScope:
             is_record = section == 'type' and (definition[:1] == ['record'] or
                                                  definition[:2] == ['packed', 'record'])
             record = tuple(definition) if is_record else ()
-            exports.extend(Export(self.name, self.tokens[n], section, scalar, record) for n in names)
+            signature = tuple(definition) if inspect_external and section in ('var', 'type') else ()
+            exports.extend(Export(self.name, self.tokens[n], section, scalar, record, external, signature)
+                           for n in names)
+            if external:
+                end += 2
             if section == 'type' and self.keys[j+1:j+2] == ['(']:
                 # Enum members enter the public value namespace. Parenthesized
                 # subrange bounds and explicit enum ordinals are unverified.
