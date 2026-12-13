@@ -1,0 +1,21 @@
+--- a/compiler/arm/cpupara.pas
++++ b/compiler/arm/cpupara.pas
+@@ -606,9 +606,15 @@
+                    begin
+                      if paraloc^.loc=LOC_REFERENCE then
+                        begin
+-                         { Thumb stack arguments are relative to entry SP held in R7. }
+-                         if GenerateThumbCode and not(po_nostackframe in p.procoptions) then
+-                           paraloc^.reference.index:=NR_R7
++                         { Only a framed Thumb procedure sets R7 to entry SP.
++                           In a frameless assembler routine the caller's R7 is unrelated. }
++                         if GenerateThumbCode then
++                           begin
++                             if po_nostackframe in p.procoptions then
++                               paraloc^.reference.index:=NR_STACK_POINTER_REG
++                             else
++                               paraloc^.reference.index:=NR_R7;
++                           end
+                          else
+                            paraloc^.reference.index:=current_procinfo.framepointer;
+                          if not(GenerateThumbCode) and
