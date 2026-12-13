@@ -1,0 +1,46 @@
+{
+  "checkedUtc": "2026-12-13T07:46:33.495889+00:00",
+  "deadlineUtc": "2026-12-13T08:00:00Z",
+  "schedule": "PAUSED",
+  "keepAwake": {
+    "pid": 3144,
+    "startedUtc": "2026-12-13T05:44:00.148681+00:00",
+    "expiresUtc": "2026-12-13T08:00:00+00:00",
+    "displayRequired": false,
+    "status": "stopped by request",
+    "lastPulseUtc": "2026-12-13T07:46:03.017696+00:00"
+  },
+  "codeCommit": "b171f05e90aaca45a450a7003bce252d43323cfd",
+  "verification": "offline recheck of hardware captures, backups and workspace binaries",
+  "flashBackup": {
+    "probe": "37FF71064E573436A69C1B43",
+    "sha256": "8dcea06d17443ba28071f2577ad32c3f123d0b12307022eebfd674c27d973bf1",
+    "bytes": 2097152,
+    "matchedReads": 2
+  },
+  "sdRestoredLba": 30535679,
+  "sdOriginalSha256": "bf9aa825050dafb1974d5a25b50cf57877a79bc25a24e437af49048f147c22ea",
+  "usbSessionsCommandsGood": {
+    "hardware": [
+      8,
+      903,
+      903
+    ],
+    "norHardware": [
+      4,
+      128,
+      128
+    ]
+  },
+  "usbRelease64KiBps": {
+    "single": 356.41,
+    "batch": 485.82,
+    "batchFifo": 614.64
+  },
+  "workspaceHashesVerified": 8,
+  "evidenceSha256": {
+    "reports/weact-sd-usb-timing-20261213.json": "c255193d94248a3a1c1d205abc3659537c01225327f69bbdabd368d853bbd721",
+    "reports/weact-usb-fifo-20261213.json": "9c4a118590b7b4f46ede5ca93ceb1711afdbf87208c641a8b67e820ab1b8e3c9",
+    "reports/weact-usb-fifo-workspace-20261213.json": "5d1b26b07e5092850ce95d09a532395e605384321839d394acc88aaabd516325"
+  }
+}
