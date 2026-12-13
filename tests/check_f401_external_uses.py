@@ -9,14 +9,11 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT/'tests')]
 import test_external_contracts as sample
 from build_servo_f401_usb import SERVO, LIBRARIES, USB_UNITS, verify_snapshot
-from compat.device_flags import predefined_flags, KNOWN_PREDEFINED
-from compat.external_contracts import compare_routines
-from compat.preprocessor import preprocess
-from compat.project import read_source, read_project, build_inputs
-from compat.project_scope import SourceScope
+from compat.public_contracts import audit
+from compat.project import read_project, build_inputs
 from test_mparm_external_contract import digest, read
 
-WORK = ROOT/'build/cc-1401/servo'
+WORK = ROOT/'build/cc-1411/servo'
 LIB = '__Lib_USB_32F4xx.emcl'
 NAMES = ['USBOTGCDCInit','USBOTGCDCProcess','USBOTGCDCAvailable','USBOTGCDCReadByte',
          'USBOTGCDCConfigured','SendBufUSBOTGCDC']
@@ -46,14 +43,16 @@ def check():
     assert not flags and selected == [*(SERVO/name for name in manifest['files'] if name != old.name),
                                       SERVO/'uMCUConfig.mpas', *units[:-1]]
 
-    def scope(path):
-        source, _ = preprocess(read_source(path)[0], str(path), predefined_flags(manifest['target']),
-                               known_flags=KNOWN_PREDEFINED)
-        return SourceScope(source,path,'unit')
-
-    api = compare_routines(scope(old),scope(own),NAMES,[scope(p) for p in [SERVO/'USBdsc.mpas', *units[:-1]]])
-    assert len(api)==6
-    report = dict(checkedBinaryABI=False, checkedImplementation=False, publicRoutines=api,
+    api = audit(probe,old.name,own,NAMES)
+    assert len(api['matchedRoutines'])==6 and len(api['excludedExternal'])==8
+    assert api['omittedRoutines']==['CDCClassInit','CDCClassDeInit','CDCClassSetup','CDCEP0RxReady']
+    try:
+        audit(probe,old.name,own)
+    except ValueError as exc:
+        assert 'missing in replacement (4 of 10' in str(exc), exc
+    else:
+        raise AssertionError('The provider does not implement all ten ordinary routines')
+    report = dict(checkedBinaryABI=False, checkedImplementation=False, publicAudit=api,
                   inputs={p.relative_to(ROOT).as_posix():digest(p) for p in [project,old,probe,*selected,own]},
                   images={})
 
@@ -82,7 +81,10 @@ def check():
         code = (out/'ServoEEPROM.disasm.txt').read_text('ascii')
         for name in NAMES:
             assert re.search(r'\bbl\s+\w+ <UUSBOTGCDC401_\$\$_'+name.upper()+r'(?:\$[^>]*)?>',code),name
-        report['images'][profile] = dict(sha256=data['sha256'],flash=data['flashBytes'],ram=data['staticRamBytes'],
+        linked = audit(probe,old.name,own,NAMES,expected=api['contractSha256'],result=out/'build-result.json')['linked']
+        assert set(linked['callPaths'])==set(NAMES)
+        assert len(linked['callPaths']['SendBufUSBOTGCDC']) >= 3
+        report['images'][profile] = dict(linked=linked,sha256=data['sha256'],flash=data['flashBytes'],ram=data['staticRamBytes'],
                                          disassembly=digest(out/'ServoEEPROM.disasm.txt'))
     verify_snapshot(SERVO)
     assert all(digest(path)==value for path,value in source_hashes.items())

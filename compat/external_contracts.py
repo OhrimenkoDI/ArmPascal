@@ -7,7 +7,8 @@ import argparse
 import json
 from pathlib import Path
 
-from .preprocessor import preprocess
+from .frontend import CompatibilityError, Token
+from .preprocessor import IDENTIFIER, preprocess
 from .project import read_source, sha256
 from .project_scope import SourceScope
 
@@ -182,7 +183,16 @@ def compare(original, replacement, dependencies=()):
 
 def compare_routines(original, replacement, names, dependencies=()):
     """Separate whole-unit migration audit. Does not satisfy an EXTERNAL contract."""
-    return _compare(original, replacement, dependencies, tuple(names))
+    try:
+        return _compare(original, replacement, dependencies, tuple(names))
+    except CompatibilityError as exc:
+        if 'EXTERNAL contract' not in exc.message:
+            raise
+        # The same bounded parser validates both contracts. Keep source coordinates
+        # while making the selected policy explicit in user-facing diagnostics.
+        token = Token('', '', 0, 0, exc.line, exc.column)
+        message = exc.message.replace('EXTERNAL contract', 'Public routine contract')
+        raise CompatibilityError(exc.path, token, exc.code, message) from exc
 
 
 def _compare(original, replacement, dependencies, names):
@@ -194,14 +204,19 @@ def _compare(original, replacement, dependencies, names):
         if not required:
             original.fail(1, 'No public EXTERNAL declarations to check')
     else:
+        for name in names:
+            if not IDENTIFIER.fullmatch(name):
+                original.fail(1, f'Invalid Pascal routine name: {name!r}')
         keys = [name.lower() for name in names]
         if not keys or len(set(keys)) != len(keys):
             original.fail(1, 'Expected one or more distinct public routine names')
         required = []
         for key in keys:
             entry = declarations.get(key)
-            if entry is None or entry.external or entry.kind != 'routine':
-                original.fail(1, f'Expected an ordinary public routine: {key}')
+            if entry is None:
+                original.fail(1, f'Public routine not found: {key}')
+            if entry.external or entry.kind != 'routine':
+                _fail(original, entry, 'expected an ordinary public routine')
             required.append(entry)
     for entry in available.values():
         if entry.external:
