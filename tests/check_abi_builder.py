@@ -58,9 +58,15 @@ def verify(artifact):
     prior = json.loads((replay.dest/'reports/abi-standalone-20261213.json').read_bytes())
     assert meta['sourceCommit']==prior['upstream']
     assert meta['bootstrapSha256']==prior['bootstrapSha256']
-    assert meta['patchSha256']=={'fpc-arm/fpc-3.2.2-g030.patch':prior['basePatchSha256'],
+    expected = {'fpc-arm/fpc-3.2.2-g030.patch':prior['basePatchSha256'],
                                  'fpc-arm/embedded-abi-compat.patch':prior['changes']['patchSha256'],
                                  'fpc-arm/embedded-thumb-frame.patch':replay.sha(ROOT/'fpc-arm/embedded-thumb-frame.patch')}
+    if 'objcopyPaths' in meta:
+        assert meta['objcopyPaths'] is True
+        key = 'fpc-arm/embedded-objcopy-paths.patch'
+        expected[key] = '22089483c52ce04469851de0722adec650ca0b6ca9bf2cb1a18bfbf85e34f8d1'
+        assert replay.sha(build/key)==expected[key]
+    assert meta['patchSha256']==expected
     replay.export(ROOT/replay.vendor,replay.source,meta['sourceCommit'],
                   ['rtl/inc','rtl/arm','rtl/embedded','rtl/objpas/objpas.pp'])
     shutil.copytree(ROOT/'tmp/testdeps/unicorn',replay.dest/'tmp/testdeps/unicorn',

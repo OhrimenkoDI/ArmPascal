@@ -64,9 +64,11 @@ def main():
     dest = work/'src'
     with patch.object(probe,'REV',REV):
         project = probe.prepare(dest,exe)
-    bench.rtl['export'](ROOT,REV,['fpc-arm/build_embedded_eabi.py','fpc-arm/build_embedded_rtl.py'],dest)
+    # The current builder writes the RTL fingerprint, so the exported
+    # adapter must use its matching verifier even with the pinned D195 EXE.
     adapter = Path('compat/g030_publication.py')
-    (dest/adapter).write_bytes((ROOT/adapter).read_bytes())
+    for rel in ('fpc-arm/build_embedded_eabi.py','fpc-arm/build_embedded_rtl.py',adapter):
+        (dest/rel).write_bytes((ROOT/rel).read_bytes())
     rtl = bench.cli(exe,probe.CPU)
     cases = {}
     out = dest/'build/one output'

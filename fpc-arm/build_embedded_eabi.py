@@ -44,7 +44,11 @@ def export(repo, revision, names, dest):
         files.extractall(dest)
 
 
-def prepare(work, repo):
+OBJCOPY_PATCH = 'fpc-arm/embedded-objcopy-paths.patch'
+OBJCOPY_SHA256 = '22089483c52ce04469851de0722adec650ca0b6ca9bf2cb1a18bfbf85e34f8d1'
+
+
+def prepare(work, repo, *, objcopy_paths=False):
     export(ROOT, REVISION, ['upstream.lock.json',*PATCHES], work)
     lock = json.loads((work/'upstream.lock.json').read_bytes())['fpc']
     require(lock['version']=='3.2.2' and lock['patch']==PATCHES[0], 'Unexpected FPC lock')
@@ -57,7 +61,13 @@ def prepare(work, repo):
     frame = (ROOT/FRAME_PATCH).read_bytes().replace(b'\r\n',b'\n')
     require(hashlib.sha256(frame).hexdigest()==FRAME_SHA256, 'Unexpected Thumb frame patch')
     (work/FRAME_PATCH).write_bytes(frame)
-    for name in (*PATCHES, FRAME_PATCH):
+    patches = (*PATCHES, FRAME_PATCH)
+    if objcopy_paths:
+        delta = (ROOT/OBJCOPY_PATCH).read_bytes().replace(b'\r\n',b'\n')
+        require(hashlib.sha256(delta).hexdigest()==OBJCOPY_SHA256, 'Unexpected objcopy paths patch')
+        (work/OBJCOPY_PATCH).write_bytes(delta)
+        patches += (OBJCOPY_PATCH,)
+    for name in patches:
         path = work/name
         raw = path.read_bytes().replace(b'\r\n',b'\n')
         inputs[name] = hashlib.sha256(raw).hexdigest()
@@ -87,7 +97,7 @@ def tools(explicit):
     return folder
 
 
-def build(repo, bootstrap, make_bin):
+def build(repo, bootstrap, make_bin, *, objcopy_paths=False):
     require(sha(bootstrap)==BOOTSTRAP_SHA256, 'Unexpected bootstrap SHA-256 (need i386 Win32 FPC 3.2.2)')
     folder = tools(make_bin)
     require(not any(c.isspace() for c in str(OUT)+str(folder)), 'FPC Make requires paths without spaces')
@@ -97,7 +107,9 @@ def build(repo, bootstrap, make_bin):
     boot = work/'ppc386.exe'
     shutil.copyfile(bootstrap,boot)
     require(sha(boot)==BOOTSTRAP_SHA256, 'Copied bootstrap SHA-256 mismatch')
-    info = prepare(work,repo)
+    info = prepare(work,repo,objcopy_paths=objcopy_paths)
+    if objcopy_paths:
+        info['objcopyPaths'] = True
     source = work/'source'
     helpers = work/'host-tools'
     helpers.mkdir()
@@ -149,9 +161,11 @@ def main():
     parser.add_argument('--bootstrap',type=Path,default=ROOT/'fpc-arm/bootstrap/ppc386.exe',
                         help='unpacked Win32 ppc386.exe 3.2.2')
     parser.add_argument('--make-bin',default=os.getenv('FPC_MAKE_BIN'),help='directory with make.exe and busybox.exe')
+    parser.add_argument('--objcopy-paths', action='store_true',
+                        help='Quote absolute image paths for embedded objcopy (experimental)')
     args = parser.parse_args()
     try:
-        artifact = build(args.source_repo.resolve(),args.bootstrap.resolve(),args.make_bin)
+        artifact = build(args.source_repo.resolve(),args.bootstrap.resolve(),args.make_bin,objcopy_paths=args.objcopy_paths)
     except (OSError,ValueError,subprocess.CalledProcessError,zipfile.BadZipFile) as exc:
         parser.exit(1,f'Build failed: {exc}\n')
     print(artifact)
