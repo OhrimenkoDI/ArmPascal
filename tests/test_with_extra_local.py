@@ -61,7 +61,9 @@ class ExtraLocalWithTests(unittest.TestCase):
             with self.subTest(declaration=declaration):
                 self.assert_rejected(SOURCE.replace('Keep:Word;', 'Keep:Word; '+declaration))
         src = SOURCE.replace('PT=^T;', 'PT=^T; LabelWord=Word;')
-        self.assert_rejected(src.replace('Keep:Word;', 'Keep:LabelWord;'))
+        direct = src.replace('Keep:Word;', 'Keep:LabelWord;')
+        self.assertIn('Keep:LabelWord;', translate(direct)[0])
+        self.assert_rejected(direct.replace('LabelWord=Word;', 'Root=Word; LabelWord=Root;'))
 
     def test_shadows_and_conflicts_are_case_insensitive(self):
         for name in ('Orig', 'mIRror', 'Byte', 'wORD', 'DWord', 'System', 'Item', 'Ptr',

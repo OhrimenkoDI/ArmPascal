@@ -256,7 +256,7 @@ def imported_real_with_fields(module, first, end, declarations, project):
 
 
 def plain_with_fields(tokens, keys, path, definitions, records, positions, project=None, approved_with=None,
-                      *, local_owner=None):
+                      *, local_owner=None, hidden_locals=frozenset()):
     """Prove field ownership and bounded assignments to direct records."""
     from .callback_project import Module
     from .const_pointers import enum_declarations
@@ -341,7 +341,10 @@ def plain_with_fields(tokens, keys, path, definitions, records, positions, proje
                 imported.update(public_names(units[0]))
         if imported & protected:
             fail(pos, 'target or scalar type conflicts with an import')
-        sites = declarations.get(name, ())
+        sites = declarations.get(name, set())
+        if local_owner is not None:
+            # Only exact local declaration positions proven by stable_pointer_with.
+            sites = sites - hidden_locals
         if (len(sites) != 1 or not record['start'] < next(iter(sites)) < record['end']
                 or name == module.name or name in imported):
             fail(pos, 'expected an unshadowed field name')

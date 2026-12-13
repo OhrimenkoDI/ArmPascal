@@ -167,7 +167,30 @@ def _scalar_copy_call(scopes, bindings, owner, callee, pos):
     return True
 
 
-def _local_pointer_scope(module, index, pointer, obj, unsigned, unique, declared):
+def _unsigned_aliases(keys, unsigned, unique):
+    """Single-hop type aliases in the program header, never CONST or local names."""
+    aliases = set()
+    section = None
+    depth = 0
+    for pos, name in enumerate(keys):
+        if name in ('procedure', 'begin'):
+            break
+        if name == 'record':
+            depth += 1
+        elif name == 'end':
+            depth -= 1
+        if depth:
+            continue
+        if name in ('type', 'var', 'const'):
+            section = name
+        elif (section == 'type' and keys[pos-1] in ('type', ';')
+              and pos + 3 < len(keys) and keys[pos+1] == '=' and keys[pos+2] in unsigned
+              and keys[pos+3:pos+4] == [';'] and unique(name) == pos):
+            aliases.add(name)
+    return aliases
+
+
+def _local_pointer_scope(module, index, pointer, obj, unsigned, unique, declared, record):
     """Both bindings must be private locals of one top-level procedure."""
     from .ram_scopes import ScalarScopes
 
@@ -186,7 +209,33 @@ def _local_pointer_scope(module, index, pointer, obj, unsigned, unique, declared
     if not begin < index-5 < index < end:
         return None
 
-    indexed = _routine_bindings(scopes, declared, unsigned)
+    # Match exactly one standalone local to one field of this record.
+    # Resolve declarations for the two scopes independently. The complete
+    # local VAR section, including the scalar type, is still checked below.
+    aliases = _unsigned_aliases(keys, unsigned, unique)
+    routine_names = declared.copy()
+    hidden = set()
+    for name in record['fields']:
+        sites = declared.get(name, ())
+        candidates = scopes.names.get(name, ())
+        if len(sites) != 2 or len(candidates) != 1 or name == module.name:
+            continue
+        local, = candidates
+        pos = local.declaration
+        if (local.scope == owner and local.storage == 'local' and pos in sites
+                and keys[pos-1] in ('var',';') and keys[pos+1] == ':' and keys[pos+3:pos+4] == [';']
+                and any(record['start'] < s < record['end'] for s in sites)):
+            routine_names[name] = [pos]
+            hidden.add(pos)
+    if hidden:
+        local_names = {keys[pos] for pos in hidden}
+        for pos, name in enumerate(keys):
+            # Neither main nor an unrelated procedure may borrow the local.
+            # Qualified fields on another object are resolved separately.
+            if (name in local_names and scopes.owners[pos] != owner
+                    and pos not in declared[name] and keys[pos-1] != '.'):
+                return None
+    indexed = _routine_bindings(scopes, routine_names, unsigned)
     if indexed is None:
         return None
     bindings, checked_routines = indexed
@@ -199,7 +248,7 @@ def _local_pointer_scope(module, index, pointer, obj, unsigned, unique, declared
         if unique(keys[routine]) != routine:
             return None
         pair = (pointer, obj) if routine == owner else ()
-        if not _checked_with_declarations(scopes, routine, unsigned, bindings, pair):
+        if not _checked_with_declarations(scopes, routine, unsigned, bindings, pair, aliases):
             return None
         if len(routines) > 1:
             for pos in range(first+1,last):
@@ -223,10 +272,10 @@ def _local_pointer_scope(module, index, pointer, obj, unsigned, unique, declared
     # caller. Exempt only the exact positions verified above.
     if checked_routines and not _direct_calls(scopes, checked_routines, bindings, calls):
         return None
-    return end
+    return end, hidden
 
 
-def _checked_with_declarations(scopes, routine, unsigned, bindings, pair):
+def _checked_with_declarations(scopes, routine, unsigned, bindings, pair, aliases):
     """Check one procedure's own value parameters and local storage."""
     keys = scopes.module.keys
     begin, _ = scopes.bodies[routine]
@@ -268,7 +317,7 @@ def _checked_with_declarations(scopes, routine, unsigned, bindings, pair):
     cursor += 2
 
     # Consume the entire VAR section. Besides the proven pair, accept only
-    # unshadowed direct unsigned locals (including groups like A,B:Word).
+    # direct unsigned locals (including groups) or a standalone alias.
     required = set(pair)
     while cursor < begin:
         local = binding_at(cursor, 'local')
@@ -277,6 +326,9 @@ def _checked_with_declarations(scopes, routine, unsigned, bindings, pair):
         if cursor in required:
             required.remove(cursor)
             cursor += 5 if keys[cursor+2] == '^' else 4
+        elif (keys[cursor-1] in ('var', ';') and keys[cursor+1] == ':'
+              and keys[cursor+2] in aliases and keys[cursor+3:cursor+4] == [';']):
+            cursor += 4
         elif local.kind not in unsigned:
             return False
         elif keys[cursor+1] == ',':
@@ -348,16 +400,19 @@ def stable_pointer_with(tokens, keys, index, path):
     if (unsigned | {'system'}).intersection(declared):
         return None
     local_owner = routine_end = None
+    hidden = set()
     if 'procedure' in keys:
-        routine_end = _local_pointer_scope(module, i, p, v, unsigned, unique, declared)
-        if routine_end is None:
+        local = _local_pointer_scope(module, i, p, v, unsigned, unique, declared, record)
+        if local is None:
             return None
+        routine_end, hidden = local
         local_owner = (i, v)
     for name, field in record['fields'].items():
         if not name:  # layout metadata
             continue
-        site = unique(name)
-        if (site is None or not record['start'] < site < record['end']
+        sites = set(declared.get(name, ())) - hidden
+        if (len(sites) != 1 or name == module.name
+                or not record['start'] < next(iter(sites)) < record['end']
                 or field[0] != 'named' or field[1] not in unsigned):
             return None
 
@@ -372,7 +427,8 @@ def stable_pointer_with(tokens, keys, index, path):
     if any(t.kind == 'id' and t.text.lower() not in permitted for t in view[i+4:end]):
         return None
     try:
-        fields = plain_with_fields(view, names, path, definitions, {}, [i], local_owner=local_owner)
+        fields = plain_with_fields(view, names, path, definitions, {}, [i],
+                                   local_owner=local_owner, hidden_locals=hidden)
     except CompatibilityError:
         return None
     return ApprovedWith(i, end+1, frozenset(fields))
