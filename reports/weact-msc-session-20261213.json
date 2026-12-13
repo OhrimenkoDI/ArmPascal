@@ -1,0 +1,124 @@
+{
+  "testSha256": "5013c7efc2e87a4649b5777d141e1fe31775bb68aa1dbba8a216ac68e55ceb1d",
+  "emulation": {
+    "debug": {
+      "binSha256": "a8a7fbc0727a126120421ff67cba515f51ef7516a950431beef4477f9dd778ed",
+      "bytes": 7296,
+      "checks": 63,
+      "expectedSha256": "655d5951b96b0f93d1ebf9d5ad7ac5523dd651d1eff7ca1aa43b59d5652c0018",
+      "entry": "0x24010000",
+      "stop": "0x2401001c",
+      "output": "0x24060000",
+      "outputBytes": 28,
+      "bssEnd": "0x24014cd0",
+      "sources": {
+        "weact_msc_scsi.pas": "339010c19eb86547d269a9ccff4842f938f76093d6542325e7f4da5d1091661e",
+        "weact_msc_session.pas": "e488d91920905126eaaa2a15db57b990ef415eee55086af04dee39072626ab70",
+        "weact_msc_storage.pas": "09bae83f45cb8a0a121633b782b3516a2f1bdc4f6c234ba5b5324c423187103f",
+        "stm32h7xx_hal_def.pas": "f2740e780fa9000035fe79e70b8d01cad8142be48abbcdbebf8ca4fa5f7753f6",
+        "session_ram.pas": "08cfd983148f24117cc143daae6fb2f3fb7b92624cf19789f2ba5120c86cb6d7"
+      }
+    },
+    "release": {
+      "binSha256": "e0957414c203ff9fc0c2d4ffc372aeb25578bdf595dcda137757ca25428a2636",
+      "bytes": 4164,
+      "checks": 63,
+      "expectedSha256": "655d5951b96b0f93d1ebf9d5ad7ac5523dd651d1eff7ca1aa43b59d5652c0018",
+      "entry": "0x24010000",
+      "stop": "0x2401001c",
+      "output": "0x24060000",
+      "outputBytes": 28,
+      "bssEnd": "0x24014094",
+      "sources": {
+        "weact_msc_scsi.pas": "339010c19eb86547d269a9ccff4842f938f76093d6542325e7f4da5d1091661e",
+        "weact_msc_session.pas": "e488d91920905126eaaa2a15db57b990ef415eee55086af04dee39072626ab70",
+        "weact_msc_storage.pas": "09bae83f45cb8a0a121633b782b3516a2f1bdc4f6c234ba5b5324c423187103f",
+        "stm32h7xx_hal_def.pas": "f2740e780fa9000035fe79e70b8d01cad8142be48abbcdbebf8ca4fa5f7753f6",
+        "session_ram.pas": "08cfd983148f24117cc143daae6fb2f3fb7b92624cf19789f2ba5120c86cb6d7"
+      }
+    }
+  },
+  "hardware": {
+    "release": {
+      "probe": "37FF71064E573436A69C1B43",
+      "checks": 63,
+      "binSha256": "e0957414c203ff9fc0c2d4ffc372aeb25578bdf595dcda137757ca25428a2636",
+      "outputSha256": "655d5951b96b0f93d1ebf9d5ad7ac5523dd651d1eff7ca1aa43b59d5652c0018",
+      "logSha256": "503548dd5a1644f0e7727a23debabe31166c09578cc0cb35db8c5f602540bf93",
+      "firmwareRestarted": true,
+      "capture": "session-release-1797138440903145900"
+    },
+    "debug": {
+      "probe": "37FF71064E573436A69C1B43",
+      "checks": 63,
+      "binSha256": "a8a7fbc0727a126120421ff67cba515f51ef7516a950431beef4477f9dd778ed",
+      "outputSha256": "655d5951b96b0f93d1ebf9d5ad7ac5523dd651d1eff7ca1aa43b59d5652c0018",
+      "logSha256": "265ffa94479ff3f023f15762d869579b3659f4c49f79187760b8cb8202c60459",
+      "firmwareRestarted": true,
+      "capture": "session-debug-1797138445953797200"
+    }
+  },
+  "driverEmulation": {
+    "hashes": {
+      "tests/check_weact_msc_session.py": "d876e2879d3d3bb5b89c8ce96b7aa66b6f195b1eb1b1f79a1da7d0df8e6b152b",
+      "tests/check_weact_msc_storage.py": "810c549a34248c088e18be7fa9f073d8b5f888420d04a32417aa53b56e27fdc1",
+      "tests/check_weact_msc_mmio.py": "94d20293dc7b167f32c09dd78ffd44e26bc01524c272899248102d8aea7fd8c0",
+      "tests/fixtures/mini_h743_pascal/MSCSessionProbe.pp": "c43637eb61128e60aa49e363bc91f987a958f1c1cb41cd6eb161bde8aa3dea81",
+      "fpc-arm/source/compiler/ppcrossarm.exe": "566f4a1abea0e42ef86a56e314e5b025eee627e8fb80573948a9da264deb559d",
+      "libraries/stm32cube/h7/weact_msc_session.pas": "e488d91920905126eaaa2a15db57b990ef415eee55086af04dee39072626ab70",
+      "libraries/stm32cube/h7/weact_msc_scsi.pas": "339010c19eb86547d269a9ccff4842f938f76093d6542325e7f4da5d1091661e",
+      "libraries/stm32cube/h7/weact_msc_storage.pas": "09bae83f45cb8a0a121633b782b3516a2f1bdc4f6c234ba5b5324c423187103f",
+      "libraries/stm32cube/h7/w25qxx_spi1.pas": "cf95b5b2a692697f1c21f1c14e733b8fd1456aa59993abe35bc2358e375ed8b0",
+      "examples/MiniSTM32H743/02-ExtMem_Boot/arm-pascal/w25qxx_qspi.pas": "4891edf4abe282a34c91fc730c3465fbfcbe61090b79bf9138249236948e7897",
+      "examples/MiniSTM32H743/02-ExtMem_Boot/arm-pascal/quadspi.pas": "311316fe8fb5b45296111afdb7b6cfd7c3e955613d5bcd7e691c1e38f1b1e4ab"
+    },
+    "builds": [
+      {
+        "calls": 136,
+        "binSha256": "8e3dc7b303f476d652d0d3fbcb00511f35e3c7b3225a9abcc8dc7498987cf4d6",
+        "disassemblySha256": "51944a80f8d1f05ee9845e729e4b92fd6d2a2a1cd700a03a416f2d1992d72d49",
+        "mmioOperations": 68,
+        "target": "STM32H743VI",
+        "profile": "debug",
+        "flashBytes": 15817,
+        "staticRamBytes": 4532
+      },
+      {
+        "calls": 136,
+        "binSha256": "2ab531aedc737c2d22b607ac2982b635ce02fb240a36569920e4d19a586fd284",
+        "disassemblySha256": "599f960be8e1b8cfbcd9d192801879eb655cb5062b5bfaf85a7ab19f4ae852c8",
+        "mmioOperations": 68,
+        "target": "STM32H743VI",
+        "profile": "release",
+        "flashBytes": 9729,
+        "staticRamBytes": 4532
+      },
+      {
+        "calls": 136,
+        "binSha256": "8e3dc7b303f476d652d0d3fbcb00511f35e3c7b3225a9abcc8dc7498987cf4d6",
+        "disassemblySha256": "51944a80f8d1f05ee9845e729e4b92fd6d2a2a1cd700a03a416f2d1992d72d49",
+        "mmioOperations": 68,
+        "target": "STM32H750VB",
+        "profile": "debug",
+        "flashBytes": 15817,
+        "staticRamBytes": 4532
+      },
+      {
+        "calls": 136,
+        "binSha256": "2ab531aedc737c2d22b607ac2982b635ce02fb240a36569920e4d19a586fd284",
+        "disassemblySha256": "599f960be8e1b8cfbcd9d192801879eb655cb5062b5bfaf85a7ab19f4ae852c8",
+        "mmioOperations": 68,
+        "target": "STM32H750VB",
+        "profile": "release",
+        "flashBytes": 9729,
+        "staticRamBytes": 4532
+      }
+    ]
+  },
+  "flash": {
+    "probe": "37FF71064E573436A69C1B43",
+    "sha256": "8dcea06d17443ba28071f2577ad32c3f123d0b12307022eebfd674c27d973bf1",
+    "bytes": 2097152,
+    "matchedReads": 2
+  }
+}
