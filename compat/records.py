@@ -571,6 +571,27 @@ def record_crc_span(tokens, keys, path, project, start, field, kind, table, desc
                for i in range(len(unit.keys))) == 1
 
 
+def plain_packed_value(body):
+    """Bounded packed parameter layout shared with the public source audit.
+
+    Only flat, direct unsigned scalar fields. Larger records, aliases and
+    overlays need separate verification of their copy and alignment rules.
+    """
+    widths = {'byte':1, 'word':2, 'dword':4}
+    size = index = 0
+    while index < len(body):
+        if (index+2 >= len(body) or not body[index].isidentifier()
+                or body[index+1] != ':' or body[index+2] not in widths):
+            return False
+        size += widths[body[index+2]]
+        index += 3
+        if index < len(body):
+            if body[index] != ';':
+                return False
+            index += 1
+    return 0 < size <= 16
+
+
 def prepare_records(tokens,path,aliases,external_records=(),char_aliases=(),*,constant_names=(),project=None,approved_with=None,string_arrays=None,fixed_record=None):
     from .frontend import CompatibilityError,Token
     from .strings import declaration_names
@@ -609,7 +630,13 @@ def prepare_records(tokens,path,aliases,external_records=(),char_aliases=(),*,co
         if i+2>=len(keys) or keys[i+2] not in (';',')'):
             fail(i+1,'Only direct record variable and var-parameter declarations are supported')
         region=next((r for r in regions if r[0]<=i<r[1]),None)
-        if region and not region[2]: fail(i+1,'String-bearing record parameters require var')
+        if region and not region[2]:
+            layout=records[kind].get('',())
+            if layout[:2]!=('layout',True):
+                fail(i+1,'String-bearing record parameters require var')
+            if (region[0]!=names[0] or not plain_packed_value(layout[2])
+                    or any(desc[0]!='named' for field,desc in records[kind].items() if field)):
+                fail(i+1,'Packed value parameters require direct Byte/Word/DWord fields up to 16 bytes or var')
         if not region:
             section=next((keys[k] for k in range(names[0]-1,-1,-1)
                           if keys[k] in ('var','const','type','begin','implementation','end','procedure','function')),None)

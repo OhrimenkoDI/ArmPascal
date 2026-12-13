@@ -124,7 +124,9 @@ def _shape(scope, row, entries, aliases, *, public_records=None):
                     declaration = symbols[spec[0]]
                     packed = declaration.record_definition[0]=='packed'
                     if packed and not by_ref:
-                        _fail(scope, row, 'packed record parameters require var')
+                        from .records import plain_packed_value
+                        if not plain_packed_value(declaration.record_definition[2:-1]):
+                            _fail(scope, row, 'packed value parameters require direct Byte/Word/DWord fields up to 16 bytes or var')
                     layout = _record(owner, declaration, symbols, _local_aliases(owner, symbols),
                                      plain=True, packed=packed)
                     argument = ('packed-record' if packed else 'record', owner.name.lower(), spec[0], layout)

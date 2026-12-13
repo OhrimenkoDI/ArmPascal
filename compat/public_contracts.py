@@ -86,7 +86,7 @@ def _link_type(spec):
         return record[2].upper()
     if isinstance(spec, tuple) and len(spec)==4:
         kind, _, name, definition = spec
-        if kind == 'record':
+        if kind in ('record','packed-record'):
             return name.upper()
         if kind == 'pointer':
             # lower_pointers rewrites ^Word to System.PWord even in a type

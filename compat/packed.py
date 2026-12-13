@@ -56,8 +56,18 @@ def guard_packed_arguments(tokens,path,aliases,external_records=(),char_aliases=
     safe_intrinsics={'sizeof','length','lo','hi','higher','highest'}
     for i,kind in [(i,bindings[k]) for i,k in enumerate(keys) if k in bindings and i not in ignored]:
         if i and keys[i-1] in ('.','^'):continue
-        j=i;unaligned=False;descriptor=None
-        while j+2<len(keys) and keys[j+1]=='.' and tokens[j+2].kind=='id':
+        first=j=i;unaligned=False;descriptor=None
+        while j+2<len(keys):
+            # A grouped root is still the same addressable expression:
+            # ((box).item).wordField, including its original packing.
+            left,right=first,j
+            while left and right+1<len(keys) and keys[left-1]=='(' and keys[right+1]==')':
+                left-=1;right+=1
+            if right+2>=len(keys) or keys[right+1]!='.' or tokens[right+2].kind!='id':
+                break
+            if left<first and left and tokens[left-1].kind=='id' and keys[left-1] in containing:
+                fail(left-1,'A cast before packed field access requires typed alignment tracking')
+            first,j=left,right
             unaligned=unaligned or packed(kind)
             table=tables.get(kind)
             descriptor=table.get(keys[j+2]) if table else None
@@ -77,7 +87,11 @@ def guard_packed_arguments(tokens,path,aliases,external_records=(),char_aliases=
             descriptor[0]=='other' and descriptor[1][-2:]==('of','byte')))
         if safe:continue
         calls=[(p,name) for p,name in contexts[i] if name and name not in ('if','while','until','case')]
-        if i and keys[i-1]=='@':
+        # Parentheses around a complete lvalue cannot hide the address
+        # operator. Keep the original argument boundaries for VAR checks.
+        while first and keys[first-1]=='(':
+            first-=1
+        if first and keys[first-1]=='@':
             # Integer-address inspection is used by SizeOf/offset probes.
             # Recasting integers back into typed pointers remains outside the
             # supported contract; no whole-program pointer provenance is claimed.
