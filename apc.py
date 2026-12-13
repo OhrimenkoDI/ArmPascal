@@ -392,14 +392,15 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
     from io import StringIO
     # Hold the backend's success message until compiler and optional unit checks pass.
     messages = StringIO()
+    link_backend = module
+    if selected.name == 'STM32G030F6':
+        from compat.g030_publication import G030Backend
+        link_backend = G030Backend(module)
     try:
         with redirect_stdout(messages):
-            result = target_build(cfg, profile, module)
+            result = target_build(cfg, profile, link_backend)
     except RuntimeError as exc:
         raise RuntimeError(remap(str(exc))) from exc
-    # The G030 backend still writes its own preliminary result.
-    if selected.name == 'STM32G030F6':
-        marker.unlink(missing_ok=True)
     try:
         if identify(cfg['compiler'], compact_rtl, selected.arch, fpu) != identity:
             raise ValueError('TOOL003: Compiler or compact RTL identity changed during the build')
@@ -408,6 +409,7 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
             assembly = (output / (cfg['name'] + '.disasm.txt')).read_text(encoding='ascii')
             verify_unit_links(mparm['vendorUnits'], inputs, translated, assembly)
     except (OSError, ValueError):
+        marker.unlink(missing_ok=True)
         # Keep the new images for diagnosis without publishing the usual artifact names.
         from uuid import uuid4
         tag = uuid4().hex
@@ -416,7 +418,6 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
             if artifact.is_file():
                 artifact.rename(output / f'{artifact.name}.{tag}.invalid')
         raise
-    print(messages.getvalue(), end='')
     result.update(identity, compilerVersion=version)
     result['runtimeLibraries']=[{'id':lib.id,'unit':lib.unit,'source':str(lib.source),'sha256':sha(generated/(lib.unit+'.pas')),'contract':lib.contract} for lib in library_plan]
     result.setdefault('optimizationFlags', list(optimizer))
@@ -433,7 +434,7 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
     result['preprocessing']={'flags':sorted(flags),'predefinedFlags':sorted(automatic_flags),'definesFiles':flag_files,
                              'sources':{str(p):public_info(info) for p,(text,info) in zip(inputs,prepared)}}
     for fix in applied_fixes:
-        print('Applied explicit source fix: '+fix['id']+' ('+fix['sha256']+')')
+        print('Applied explicit source fix: '+fix['id']+' ('+fix['sha256']+')', file=messages)
 
     def original_location(location):
         path = Path(location['path'])
@@ -446,9 +447,25 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
 
     sfr = sorted(({'name':name,'address':addr,'bytes':size} for name,(addr,size) in sfr_entries.items()),
                  key=lambda row:row['address'])
-    module.publish_statistics(cfg,result,sfr=sfr,source_location=original_location)
-    marker.write_bytes((json.dumps(result,indent=2)+'\n').encode())
+    with redirect_stdout(messages):
+        module.publish_statistics(cfg,result,sfr=sfr,source_location=original_location)
+    _publish_result(marker, result)
+    print(messages.getvalue(), end='')
     return result
+
+
+def _publish_result(marker, result):
+    """Publish the complete JSON in one same-directory rename under the project lock."""
+    from tempfile import NamedTemporaryFile
+    payload = (json.dumps(result, indent=2) + '\n').encode()
+    temporary = NamedTemporaryFile(dir=marker.parent, prefix='.result-', delete=False)
+    path = Path(temporary.name)
+    try:
+        with temporary:
+            temporary.write(payload)
+        path.replace(marker)
+    finally:
+        path.unlink(missing_ok=True)
 
 
 def _mparm_result_stamp(output):
