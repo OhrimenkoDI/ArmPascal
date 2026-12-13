@@ -12,7 +12,7 @@ from .project import read_source, sha256
 from .project_scope import SourceScope
 
 
-SCALARS = {'byte', 'word', 'dword', 'boolean', 'integer', 'longint'}
+SCALARS = {'byte', 'word', 'dword', 'boolean', 'integer', 'longint', 'char'}
 
 
 def _scope(path, defines):
@@ -31,7 +31,7 @@ def _fail(scope, row, detail):
     scope.fail(scope.tokens.index(row.token), f'EXTERNAL contract {scope.name}.{row.token.text}: {detail}')
 
 
-def _shape(scope, row, entries):
+def _shape(scope, row, entries, aliases):
     signature = row.signature
 
     def reject():
@@ -40,20 +40,20 @@ def _shape(scope, row, entries):
     if row.kind == 'var':
         if len(signature) != 1:
             reject()
-        if signature[0] in SCALARS:
-            return ('var', signature[0])
+        if signature[0] in SCALARS or signature[0] in aliases:
+            return ('var', aliases.get(signature[0], signature[0]))
         definition = entries.get(signature[0])
         if definition is None or definition.kind != 'type' or not definition.record_definition:
             reject()
-        return ('var', signature[0], _record(scope, definition, entries))
+        return ('var', signature[0], _record(scope, definition, entries, aliases))
     if row.kind != 'routine' and not (row.kind == 'type' and signature[:1] == ('function',)):
         reject()
     kind, *tail = signature
     result = None
     if kind == 'function':
-        if len(tail) < 2 or tail[-2] != ':' or tail[-1] not in SCALARS:
+        if len(tail) < 2 or tail[-2] != ':' or (tail[-1] not in SCALARS and tail[-1] not in aliases):
             reject()
-        result = tail[-1]
+        result = aliases.get(tail[-1], tail[-1])
         tail = tail[:-2]
     args = []
     if tail:
@@ -69,7 +69,7 @@ def _shape(scope, row, entries):
                 reject()
             colon = group.index(':')
             labels, spec = group[:colon], group[colon+1:]
-            if not ((len(spec) == 1 and spec[0] in SCALARS) or spec == ['^', 'byte']):
+            if not ((len(spec) == 1 and (spec[0] in SCALARS or spec[0] in aliases)) or spec == ['^', 'byte']):
                 reject()
             if len(labels)%2 != 1 or any(k != ',' for k in labels[1::2]):
                 reject()
@@ -78,12 +78,12 @@ def _shape(scope, row, entries):
                         or name in {'var', 'const', 'out', 'constref', 'external'}):
                     reject()
                 names.add(name)
-                args.append(''.join(spec))
+                args.append(aliases.get(spec[0], ''.join(spec)))
             group = []
     return (kind, tuple(args), result)
 
 
-def _record(scope, row, entries):
+def _record(scope, row, entries, aliases):
     """Match plain field order and the full signatures behind callback fields."""
     tokens = row.record_definition
     if tokens[0] != 'record' or tokens[-1] != 'end':
@@ -100,7 +100,7 @@ def _record(scope, row, entries):
         if len(spec)==1 and spec[0] in SCALARS:
             field = spec
         elif len(spec)==2 and spec[0]=='^' and spec[1] in entries and entries[spec[1]].kind=='type':
-            callback = _shape(scope, entries[spec[1]], entries)
+            callback = _shape(scope, entries[spec[1]], entries, aliases)
             if (callback[0]!='function' or callback[2]!='byte' or callback[1] not in
                     (('^byte',), ('^byte','byte'), ('^byte','word'), ('^byte','^byte'))):
                 _fail(scope, row, 'unverified callback field')
@@ -115,8 +115,6 @@ def _record(scope, row, entries):
 
 
 def _public(scope):
-    if scope.imports:
-        scope.fail(scope.uses_keyword, 'EXTERNAL contract does not resolve imported type names')
     entries = {}
     for entry in scope.exports(inspect_external=True):
         name = entry.token.text.lower()
@@ -135,27 +133,89 @@ def _public(scope):
     return entries
 
 
-def compare(original, replacement):
-    """Match only the named public EXTERNAL subset. Never infer ABI equivalence."""
+def _imports(original, replacement, dependencies):
+    """Check every reachable USES edge. Only direct scalar aliases are exported."""
+    units = {}
+    for unit in dependencies:
+        key = unit.name.lower()
+        if key in units or key == original.name.lower():
+            unit.fail(1, 'Duplicate unit in EXTERNAL contract inputs')
+        units[key] = unit
+    cache = {}
+    visiting = {original.name.lower()}
+
+    def visit(scope, local):
+        visible = set(local)
+        aliases = {}
+        for key, index in scope.imports.items():
+            if key in visiting:
+                scope.fail(index, f'Cyclic USES in EXTERNAL contract: {key}')
+            if key not in units:
+                scope.fail(index, f'EXTERNAL contract needs active source for USES unit {key}')
+            if key not in cache:
+                imported = units[key]
+                entries = _public(imported)
+                visiting.add(key)
+                visit(imported, entries)
+                visiting.remove(key)
+                cache[key] = entries
+            for name, entry in cache[key].items():
+                if entry.external:
+                    _fail(units[key], entry, 'an imported unit still requires EXTERNAL')
+                if name in visible:
+                    scope.fail(index, f'Ambiguous public name in EXTERNAL contract: {name}')
+                visible.add(name)
+                if entry.kind == 'type' and len(entry.signature) == 1 and entry.signature[0] in SCALARS:
+                    aliases[name] = ('alias', key, name, entry.signature[0])
+        return aliases
+
+    declarations, available = _public(original), _public(replacement)
+    old_types = visit(original, declarations)
+    new_types = visit(replacement, available)
+    return declarations, available, old_types, new_types
+
+
+def compare(original, replacement, dependencies=()):
+    """Match all public EXTERNAL declarations. Never infer ABI equivalence."""
+    return _compare(original, replacement, dependencies, None)
+
+
+def compare_routines(original, replacement, names, dependencies=()):
+    """Separate whole-unit migration audit. Does not satisfy an EXTERNAL contract."""
+    return _compare(original, replacement, dependencies, tuple(names))
+
+
+def _compare(original, replacement, dependencies, names):
     if original.name.lower() != replacement.name.lower():
         replacement.fail(1, 'EXTERNAL contract requires the same Pascal unit name')
-    declarations = _public(original)
-    required = [e for e in declarations.values() if e.external]
-    if not required:
-        original.fail(1, 'No public EXTERNAL declarations to check')
-    available = _public(replacement)
+    declarations, available, old_types, new_types = _imports(original, replacement, dependencies)
+    if names is None:
+        required = [e for e in declarations.values() if e.external]
+        if not required:
+            original.fail(1, 'No public EXTERNAL declarations to check')
+    else:
+        keys = [name.lower() for name in names]
+        if not keys or len(set(keys)) != len(keys):
+            original.fail(1, 'Expected one or more distinct public routine names')
+        required = []
+        for key in keys:
+            entry = declarations.get(key)
+            if entry is None or entry.external or entry.kind != 'routine':
+                original.fail(1, f'Expected an ordinary public routine: {key}')
+            required.append(entry)
     for entry in available.values():
         if entry.external:
             _fail(replacement, entry, 'the replacement still imports an external symbol')
+    missing = [entry for entry in required if entry.token.text.lower() not in available]
+    if missing:
+        _fail(original, missing[0], f'missing in replacement ({len(missing)} of {len(required)} required names absent)')
     rows = []
     for entry in required:
-        expected = _shape(original, entry, declarations)
-        actual = available.get(entry.token.text.lower())
-        if actual is None:
-            _fail(original, entry, 'missing in replacement')
+        expected = _shape(original, entry, declarations, old_types)
+        actual = available[entry.token.text.lower()]
         if actual.kind != entry.kind:
             _fail(replacement, actual, 'different declaration kind')
-        found = _shape(replacement, actual, available)
+        found = _shape(replacement, actual, available, new_types)
         if expected != found:
             _fail(replacement, actual, f'expected {expected!r}, found {found!r}')
         rows.append(dict(name=entry.token.text, shape=expected, originalLine=entry.token.line,
@@ -182,7 +242,14 @@ def validate_contracts(mappings, inputs, sources, flags, known_flags):
                              'FPUTYPE in excluded EXTERNAL declarations is not supported')
         provider = Path(mapping['source'])
         text = sources[inputs.index(provider)]
-        matched = compare(SourceScope(active, path, 'unit'), SourceScope(text, provider, 'unit'))
+        original = SourceScope(active, path, 'unit')
+        replacement = SourceScope(text, provider, 'unit')
+        dependencies = []
+        if original.imports or replacement.imports:
+            # Only active inputs already covered by mparm's hash and selection checks.
+            dependencies = [SourceScope(source, name, 'unit')
+                            for name, source in zip(inputs[1:], sources[1:], strict=True) if name != provider]
+        matched = compare(original, replacement, dependencies)
         contract.update(checkedBinaryABI=False, checkedImplementation=False,
                         matchedDeclarations=matched, flags=sorted(flags),
                         activeDeclarationSha256=sha256(active.encode()),
@@ -193,14 +260,19 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('declaration', type=Path)
     parser.add_argument('--replacement', type=Path)
+    parser.add_argument('--dependency', type=Path, action='append', default=[],
+                        help='Additional Pascal source for USES resolution during comparison')
     parser.add_argument('--define', action='append', default=[])
     args = parser.parse_args()
+    if args.dependency and not args.replacement:
+        parser.error('--dependency requires --replacement')
     try:
         original = _scope(args.declaration, args.define)
         report = dict(unit=original.name, publicExternal=inventory(original),
                       checkedImplementation=False, checkedBinaryABI=False)
         if args.replacement:
-            report['matchedDeclarations'] = compare(original, _scope(args.replacement, args.define))
+            dependencies = [_scope(path, args.define) for path in args.dependency]
+            report['matchedDeclarations'] = compare(original, _scope(args.replacement, args.define), dependencies)
     except (ValueError, OSError) as exc:
         parser.exit(1, str(exc)+'\n')
     print(json.dumps(report, indent=2))
