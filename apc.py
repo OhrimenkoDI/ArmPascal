@@ -634,7 +634,7 @@ def main(argv=None):
                            help='Use GOZ-G2T mPARM rounding at hardware FPU startup')
     mparm_cmd.add_argument('--library', choices=LIBRARY_IDS, action='append', default=[])
     mparm_cmd.add_argument('--emcl-unit', action='append', default=[], metavar='NAME.emcl=PATH.mpas',
-                           help='With --fpc-settings, require a linked program call into a Pascal substitute')
+                           help='With --fpc-settings, require a linked call from the program to the Pascal substitute, directly or through source units')
     mparm_cmd.add_argument('--exclude-unit', action='append', default=[])
     mparm_cmd.add_argument('--fix', choices=FIX_NAMES, action='append', default=[])
     mparm_cmd.add_argument('--fpc-settings', action='store_true',

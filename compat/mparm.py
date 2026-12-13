@@ -206,20 +206,55 @@ class ActiveIncludes:
         _verify_files(unique.values())
 
 
-def verify_unit_links(mappings, inputs, translated, disassembly):
-    """Require a direct call from the linked program into each requested Pascal unit."""
-    main = translated[0][2]['unit'].upper()
-    calls = set()
-    in_program = False
+def _program_calls(translated, disassembly):
+    """Trace direct BL/BLX edges with matching objdump entry addresses.
+
+    Preserve direct calls from program routines. A transitive proof additionally
+    needs a chain from the program entry through translated Pascal sources only.
+    """
+    from collections import deque
+    program = 'P$' + translated[0][2]['unit'].upper() + '_$$_'
+    units = {info['unit'].upper() for _, _, info in translated[1:] if info['kind'] == 'unit'}
+    entries = {}
+    edges = {}
+    caller = None
     for line in disassembly.splitlines():
-        label = re.match(r'^[0-9a-f]+ <([^>]+)>:', line)
+        label = re.match(r'^([0-9a-f]+) <([^>]+)>:', line)
         if label:
-            symbol = label[1].upper()
-            in_program = symbol in ('MAIN', 'PASCALMAIN') or symbol.startswith('P$' + main + '_$$_')
-        elif in_program:
-            call = re.search(r'\bblx?\s+[0-9a-f]+\s+<([^>]+)>', line)
+            caller = label[2]
+            # Multiple addresses for a name cannot identify one destination.
+            entries[caller] = int(label[1], 16) if caller not in entries else None
+        elif caller:
+            call = re.match(r'^\s*[0-9a-f]+:\s+(?:[0-9a-f]{4}\s+){1,2}'
+                            r'blx?\s+([0-9a-f]+)\s+<([^>+]+)>', line)
             if call:
-                calls.add(call[1])
+                edges.setdefault(caller, []).append((call[2], int(call[1], 16)))
+
+    starts = [name for name, addr in entries.items() if addr is not None
+              and name.upper() in ('MAIN', 'PASCALMAIN')]
+    direct = set()
+    for name, calls in edges.items():
+        if name in starts or (name.upper().startswith(program) and entries[name] is not None):
+            direct.update(symbol for symbol, address in calls if entries.get(symbol) == address)
+
+    parents = dict.fromkeys(starts)
+    queue = deque(starts)
+    while queue:
+        caller = queue.popleft()
+        for symbol, address in edges.get(caller, ()):
+            if symbol in parents or entries.get(symbol) != address:
+                continue
+            owner, separator, _ = symbol.upper().partition('_$$_')
+            if not (symbol.upper().startswith(program) or (separator and owner in units)):
+                continue
+            parents[symbol] = caller
+            queue.append(symbol)
+    return direct, parents
+
+
+def verify_unit_links(mappings, inputs, translated, disassembly):
+    """Require direct program calls or verifiable call chains into each requested Pascal unit."""
+    calls, parents = _program_calls(translated, disassembly)
     for mapping in mappings:
         path = Path(mapping['source'])
         generated, code, info = translated[inputs.index(path)]
@@ -229,8 +264,22 @@ def verify_unit_links(mappings, inputs, translated, disassembly):
                 or sha256(path.read_bytes()) != mapping['sha256']):
             raise ValueError(f'MPARM001: Pascal replacement source mismatch: {path}')
         targets = sorted(name for name in calls if name.upper().startswith(unit + '_$$_'))
+        mapping.pop('linkedCallPaths', None)
         if not targets:
-            raise ValueError(f"MPARM001: No direct program call to Pascal replacement for {mapping['library']}: {path}")
+            # Report only external entries to this unit, not its private helper calls.
+            prefix = unit + '_$$_'
+            targets = sorted(name for name, parent in parents.items()
+                             if parent and name.upper().startswith(prefix) and not parent.upper().startswith(prefix))
+            if not targets:
+                raise ValueError(f"MPARM001: No direct program call or source-unit call chain to "
+                                 f"Pascal replacement for {mapping['library']}: {path}")
+            paths = []
+            for name in targets:
+                chain = [name]
+                while parents[chain[-1]] is not None:
+                    chain.append(parents[chain[-1]])
+                paths.append(chain[::-1])
+            mapping['linkedCallPaths'] = paths
         mapping['linkedCalls'] = targets
 
 
