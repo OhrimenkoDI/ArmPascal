@@ -142,7 +142,10 @@ def run_case(target, profile, fpu, expected, baseline):
             transitions = read(ROOT/'tests/fixtures/fpv4-type-transitions.json')
             approved, = [t for t in transitions if (t['target'], t['profile']) == (target.name, profile)]
             assert row['previousSha256'] == approved['previousSha256']
-            assert digest == approved['binSha256'], (target.name, profile, digest)
+            # The approved image carries the 10 December compiler date.
+            # Only the ten date bytes inside __fpc_ident may differ.
+            row['startupComparison'] = compare(current, approved['binSha256'], '2026/12/10')
+            assert row['startupComparison'] != 'other-differences', (target.name, profile, digest)
             row['comparison'] = 'verified-fpv4-startup'
     return row
 

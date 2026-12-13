@@ -55,8 +55,35 @@ def patch_double_moves(source):
     return source
 
 
+def patch_fpv4_copy(source):
+    """Emit a bit-preserving copy for FPv4-SP Double register moves."""
+    start = source.index('    procedure tthumb2cgarm.a_loadmm_reg_reg(')
+    end = source.index('    procedure tthumb2cgarm.a_loadmm_ref_reg(', start)
+    body = source[start:end]
+    local = '        instr: taicpu;\n'
+    replacement = local + '        bits: tregister64;\n'
+    original = '''            //list.Concat(setoppostfix(taicpu.op_reg_reg(A_VMOV,tregister(longint(reg2)+1),tregister(longint(reg1)+1)), PF_F32));
+            //list.Concat(setoppostfix(taicpu.op_reg_reg(A_VMOV,reg2,reg1), PF_F32));'''
+    copy = '''            { FPv4-SP has no VMOV.F64 Dd,Dm. Both transfers via core
+              registers are bitwise and expose the live range to the allocator. }
+            if current_settings.fputype=fpu_fpv4_s16 then
+              begin
+                bits.reglo:=getintregister(list,OS_32);
+                bits.reghi:=getintregister(list,OS_32);
+                cg64.a_loadmm_reg_intreg64(list,OS_F64,reg1,bits);
+                cg64.a_loadmm_intreg64_reg(list,OS_F64,bits,reg2);
+              end;'''
+    if body.count(local) != 1 or body.count(original)+body.count(copy) != 1:
+        raise ValueError('Unexpected Thumb-2 double register move')
+    if (replacement in body) != (copy in body):
+        raise ValueError('Partial Thumb-2 double register patch')
+    if original in body:
+        body = body.replace(local, replacement).replace(original, copy)
+    return source[:start]+body+source[end:]
+
+
 def patch_thumb2_fpu(source):
-    source = patch_double_moves(source)
+    source = patch_fpv4_copy(patch_double_moves(source))
     start = source.index('    procedure tthumb2cgarm.init_register_allocators;')
     end = source.index('    procedure tthumb2cgarm.done_register_allocators;', start)
     original = ('        else if current_settings.fputype in [fpu_fpv4_s16,fpu_vfpv3_d16] then\n'

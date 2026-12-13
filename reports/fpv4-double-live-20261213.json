@@ -1,0 +1,997 @@
+{
+  "hardwareTested": false,
+  "model": "Cortex-M4",
+  "rows": [
+    {
+      "cpu": "STM32F401CC",
+      "profile": "debug",
+      "fpu": "auto",
+      "source": "373a39ceeefd9782f43efdcfdba1b9d196997a8021869552efb5696fedc1da37",
+      "sha256": "7ed4f2094a78e04bf76d205486fc1d7d401eece6e57a7a874a3e799e98912ba9",
+      "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+      "rtl": "404675b7e23d352221250c65f7615510bf986a15a21b4c3d67b7e566e1e37ddb",
+      "flash": 6437,
+      "ram": 548,
+      "arguments": [
+        "400a000000000000",
+        "400a000000000000"
+      ],
+      "bias": [
+        17,
+        17
+      ],
+      "results": [
+        "4034400000000000",
+        "4034400000000000"
+      ]
+    },
+    {
+      "cpu": "STM32F401CC",
+      "profile": "debug",
+      "fpu": "auto",
+      "source": "1c101b46551a0115f745d067776ac3b00b5e1f30474fe5487f626a5a58cc46d5",
+      "sha256": "8796ff8e787f2b10b861e28ecad1f853d6edaa4d8b9f4b96cd9f20d0ce10c42a",
+      "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+      "rtl": "404675b7e23d352221250c65f7615510bf986a15a21b4c3d67b7e566e1e37ddb",
+      "flash": 6437,
+      "ram": 548,
+      "arguments": [
+        "c06381117155aa4d",
+        "c06381117155aa4d"
+      ],
+      "bias": [
+        17,
+        17
+      ],
+      "results": [
+        "c06161117155aa4d",
+        "c06161117155aa4d"
+      ]
+    },
+    {
+      "cpu": "STM32F401CC",
+      "profile": "debug",
+      "fpu": "soft",
+      "source": "373a39ceeefd9782f43efdcfdba1b9d196997a8021869552efb5696fedc1da37",
+      "sha256": "aecd8408bb55c1041b0c59c142bf03b5dc3af734e9fbc60cf1d6f764d6bfe83b",
+      "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+      "rtl": "09dce2058064857d3869987ae74fdf9596a77b5b565cbeb95a74e203da0b3bff",
+      "flash": 6361,
+      "ram": 548,
+      "arguments": [
+        "400a000000000000",
+        "400a000000000000"
+      ],
+      "bias": [
+        17,
+        17
+      ],
+      "results": [
+        "4034400000000000",
+        "4034400000000000"
+      ]
+    },
+    {
+      "cpu": "STM32F401CC",
+      "profile": "debug",
+      "fpu": "soft",
+      "source": "1c101b46551a0115f745d067776ac3b00b5e1f30474fe5487f626a5a58cc46d5",
+      "sha256": "63ea296288a4315b8b80bf0641f8d27a37dbf2c242598708e37c1052929d396a",
+      "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+      "rtl": "09dce2058064857d3869987ae74fdf9596a77b5b565cbeb95a74e203da0b3bff",
+      "flash": 6361,
+      "ram": 548,
+      "arguments": [
+        "c06381117155aa4d",
+        "c06381117155aa4d"
+      ],
+      "bias": [
+        17,
+        17
+      ],
+      "results": [
+        "c06161117155aa4d",
+        "c06161117155aa4d"
+      ]
+    },
+    {
+      "cpu": "STM32F401CC",
+      "profile": "release",
+      "fpu": "auto",
+      "source": "373a39ceeefd9782f43efdcfdba1b9d196997a8021869552efb5696fedc1da37",
+      "sha256": "1db5e4b5a476345dba71d2079e2c6b545d290e6aeb78da6d1935c3a3dfee0170",
+      "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+      "rtl": "404675b7e23d352221250c65f7615510bf986a15a21b4c3d67b7e566e1e37ddb",
+      "flash": 6345,
+      "ram": 540,
+      "arguments": [
+        "400a000000000000",
+        "400a000000000000"
+      ],
+      "bias": [
+        17,
+        17
+      ],
+      "results": [
+        "4034400000000000",
+        "4034400000000000"
+      ]
+    },
+    {
+      "cpu": "STM32F401CC",
+      "profile": "release",
+      "fpu": "auto",
+      "source": "1c101b46551a0115f745d067776ac3b00b5e1f30474fe5487f626a5a58cc46d5",
+      "sha256": "c9f8433729c14bbb98050b1cac294f5fe02dce383e33901f30f4f20df757ba51",
+      "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+      "rtl": "404675b7e23d352221250c65f7615510bf986a15a21b4c3d67b7e566e1e37ddb",
+      "flash": 6345,
+      "ram": 548,
+      "arguments": [
+        "c06381117155aa4d",
+        "c06381117155aa4d"
+      ],
+      "bias": [
+        17,
+        17
+      ],
+      "results": [
+        "c06161117155aa4d",
+        "c06161117155aa4d"
+      ]
+    },
+    {
+      "cpu": "STM32F401CC",
+      "profile": "release",
+      "fpu": "soft",
+      "source": "373a39ceeefd9782f43efdcfdba1b9d196997a8021869552efb5696fedc1da37",
+      "sha256": "b954b3c4244c001a08b88cadaf8e9a8968815906fea53851645516649884bca8",
+      "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+      "rtl": "09dce2058064857d3869987ae74fdf9596a77b5b565cbeb95a74e203da0b3bff",
+      "flash": 6233,
+      "ram": 548,
+      "arguments": [
+        "400a000000000000",
+        "400a000000000000"
+      ],
+      "bias": [
+        17,
+        17
+      ],
+      "results": [
+        "4034400000000000",
+        "4034400000000000"
+      ]
+    },
+    {
+      "cpu": "STM32F401CC",
+      "profile": "release",
+      "fpu": "soft",
+      "source": "1c101b46551a0115f745d067776ac3b00b5e1f30474fe5487f626a5a58cc46d5",
+      "sha256": "c746248117510c5c805e0a33f1b550a1cb6ad947bc6dcd04668dd87f137bced1",
+      "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+      "rtl": "09dce2058064857d3869987ae74fdf9596a77b5b565cbeb95a74e203da0b3bff",
+      "flash": 6237,
+      "ram": 548,
+      "arguments": [
+        "c06381117155aa4d",
+        "c06381117155aa4d"
+      ],
+      "bias": [
+        17,
+        17
+      ],
+      "results": [
+        "c06161117155aa4d",
+        "c06161117155aa4d"
+      ]
+    },
+    {
+      "cpu": "STM32F401RC",
+      "profile": "debug",
+      "fpu": "auto",
+      "source": "373a39ceeefd9782f43efdcfdba1b9d196997a8021869552efb5696fedc1da37",
+      "sha256": "7ed4f2094a78e04bf76d205486fc1d7d401eece6e57a7a874a3e799e98912ba9",
+      "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+      "rtl": "404675b7e23d352221250c65f7615510bf986a15a21b4c3d67b7e566e1e37ddb",
+      "flash": 6437,
+      "ram": 548,
+      "arguments": [
+        "400a000000000000",
+        "400a000000000000"
+      ],
+      "bias": [
+        17,
+        17
+      ],
+      "results": [
+        "4034400000000000",
+        "4034400000000000"
+      ]
+    },
+    {
+      "cpu": "STM32F401RC",
+      "profile": "debug",
+      "fpu": "auto",
+      "source": "1c101b46551a0115f745d067776ac3b00b5e1f30474fe5487f626a5a58cc46d5",
+      "sha256": "8796ff8e787f2b10b861e28ecad1f853d6edaa4d8b9f4b96cd9f20d0ce10c42a",
+      "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+      "rtl": "404675b7e23d352221250c65f7615510bf986a15a21b4c3d67b7e566e1e37ddb",
+      "flash": 6437,
+      "ram": 548,
+      "arguments": [
+        "c06381117155aa4d",
+        "c06381117155aa4d"
+      ],
+      "bias": [
+        17,
+        17
+      ],
+      "results": [
+        "c06161117155aa4d",
+        "c06161117155aa4d"
+      ]
+    },
+    {
+      "cpu": "STM32F401RC",
+      "profile": "release",
+      "fpu": "auto",
+      "source": "373a39ceeefd9782f43efdcfdba1b9d196997a8021869552efb5696fedc1da37",
+      "sha256": "1db5e4b5a476345dba71d2079e2c6b545d290e6aeb78da6d1935c3a3dfee0170",
+      "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+      "rtl": "404675b7e23d352221250c65f7615510bf986a15a21b4c3d67b7e566e1e37ddb",
+      "flash": 6345,
+      "ram": 540,
+      "arguments": [
+        "400a000000000000",
+        "400a000000000000"
+      ],
+      "bias": [
+        17,
+        17
+      ],
+      "results": [
+        "4034400000000000",
+        "4034400000000000"
+      ]
+    },
+    {
+      "cpu": "STM32F401RC",
+      "profile": "release",
+      "fpu": "auto",
+      "source": "1c101b46551a0115f745d067776ac3b00b5e1f30474fe5487f626a5a58cc46d5",
+      "sha256": "c9f8433729c14bbb98050b1cac294f5fe02dce383e33901f30f4f20df757ba51",
+      "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+      "rtl": "404675b7e23d352221250c65f7615510bf986a15a21b4c3d67b7e566e1e37ddb",
+      "flash": 6345,
+      "ram": 548,
+      "arguments": [
+        "c06381117155aa4d",
+        "c06381117155aa4d"
+      ],
+      "bias": [
+        17,
+        17
+      ],
+      "results": [
+        "c06161117155aa4d",
+        "c06161117155aa4d"
+      ]
+    },
+    {
+      "cpu": "STM32F401RE",
+      "profile": "debug",
+      "fpu": "auto",
+      "source": "373a39ceeefd9782f43efdcfdba1b9d196997a8021869552efb5696fedc1da37",
+      "sha256": "c66b7a7775ed438c5bd8c716ca60d4653e41a19c58f93f8dd7056d86951ebf83",
+      "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+      "rtl": "404675b7e23d352221250c65f7615510bf986a15a21b4c3d67b7e566e1e37ddb",
+      "flash": 6437,
+      "ram": 548,
+      "arguments": [
+        "400a000000000000",
+        "400a000000000000"
+      ],
+      "bias": [
+        17,
+        17
+      ],
+      "results": [
+        "4034400000000000",
+        "4034400000000000"
+      ]
+    },
+    {
+      "cpu": "STM32F401RE",
+      "profile": "debug",
+      "fpu": "auto",
+      "source": "1c101b46551a0115f745d067776ac3b00b5e1f30474fe5487f626a5a58cc46d5",
+      "sha256": "87ee7257f9eb2e1368ae8b26b0d4a15e1cbd7b8e9db2b784d4dedd998cd9069f",
+      "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+      "rtl": "404675b7e23d352221250c65f7615510bf986a15a21b4c3d67b7e566e1e37ddb",
+      "flash": 6437,
+      "ram": 548,
+      "arguments": [
+        "c06381117155aa4d",
+        "c06381117155aa4d"
+      ],
+      "bias": [
+        17,
+        17
+      ],
+      "results": [
+        "c06161117155aa4d",
+        "c06161117155aa4d"
+      ]
+    },
+    {
+      "cpu": "STM32F401RE",
+      "profile": "release",
+      "fpu": "auto",
+      "source": "373a39ceeefd9782f43efdcfdba1b9d196997a8021869552efb5696fedc1da37",
+      "sha256": "ee48fedd9ecf62c9ac67377ef7dfb72b460929b530e883be3dce67fbe6ffad7d",
+      "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+      "rtl": "404675b7e23d352221250c65f7615510bf986a15a21b4c3d67b7e566e1e37ddb",
+      "flash": 6345,
+      "ram": 540,
+      "arguments": [
+        "400a000000000000",
+        "400a000000000000"
+      ],
+      "bias": [
+        17,
+        17
+      ],
+      "results": [
+        "4034400000000000",
+        "4034400000000000"
+      ]
+    },
+    {
+      "cpu": "STM32F401RE",
+      "profile": "release",
+      "fpu": "auto",
+      "source": "1c101b46551a0115f745d067776ac3b00b5e1f30474fe5487f626a5a58cc46d5",
+      "sha256": "454b7800e3568206818890286a1f29fbea9e324c035cf0ecb774db59c835a3d5",
+      "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+      "rtl": "404675b7e23d352221250c65f7615510bf986a15a21b4c3d67b7e566e1e37ddb",
+      "flash": 6345,
+      "ram": 548,
+      "arguments": [
+        "c06381117155aa4d",
+        "c06381117155aa4d"
+      ],
+      "bias": [
+        17,
+        17
+      ],
+      "results": [
+        "c06161117155aa4d",
+        "c06161117155aa4d"
+      ]
+    },
+    {
+      "cpu": "STM32F405RG",
+      "profile": "debug",
+      "fpu": "auto",
+      "source": "373a39ceeefd9782f43efdcfdba1b9d196997a8021869552efb5696fedc1da37",
+      "sha256": "f82d703de901c64a1b6ae4f008d748941b22ea78d79ce320bee1f5d0a0f38e65",
+      "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+      "rtl": "404675b7e23d352221250c65f7615510bf986a15a21b4c3d67b7e566e1e37ddb",
+      "flash": 6425,
+      "ram": 548,
+      "arguments": [
+        "400a000000000000",
+        "400a000000000000"
+      ],
+      "bias": [
+        17,
+        17
+      ],
+      "results": [
+        "4034400000000000",
+        "4034400000000000"
+      ]
+    },
+    {
+      "cpu": "STM32F405RG",
+      "profile": "debug",
+      "fpu": "auto",
+      "source": "1c101b46551a0115f745d067776ac3b00b5e1f30474fe5487f626a5a58cc46d5",
+      "sha256": "15e68c9de99cc9bde550c590520acb070a453cb46575b75e6ea3156da7320ac3",
+      "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+      "rtl": "404675b7e23d352221250c65f7615510bf986a15a21b4c3d67b7e566e1e37ddb",
+      "flash": 6425,
+      "ram": 548,
+      "arguments": [
+        "c06381117155aa4d",
+        "c06381117155aa4d"
+      ],
+      "bias": [
+        17,
+        17
+      ],
+      "results": [
+        "c06161117155aa4d",
+        "c06161117155aa4d"
+      ]
+    },
+    {
+      "cpu": "STM32F405RG",
+      "profile": "release",
+      "fpu": "auto",
+      "source": "373a39ceeefd9782f43efdcfdba1b9d196997a8021869552efb5696fedc1da37",
+      "sha256": "7928e739c41f552de9ec952b952485534339d0e100c6acc10668d912f71dab9e",
+      "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+      "rtl": "404675b7e23d352221250c65f7615510bf986a15a21b4c3d67b7e566e1e37ddb",
+      "flash": 6333,
+      "ram": 540,
+      "arguments": [
+        "400a000000000000",
+        "400a000000000000"
+      ],
+      "bias": [
+        17,
+        17
+      ],
+      "results": [
+        "4034400000000000",
+        "4034400000000000"
+      ]
+    },
+    {
+      "cpu": "STM32F405RG",
+      "profile": "release",
+      "fpu": "auto",
+      "source": "1c101b46551a0115f745d067776ac3b00b5e1f30474fe5487f626a5a58cc46d5",
+      "sha256": "972305355c39dd01243c50020328ad0c2a4ea8dcd80b082fccb72c020fe340e2",
+      "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+      "rtl": "404675b7e23d352221250c65f7615510bf986a15a21b4c3d67b7e566e1e37ddb",
+      "flash": 6333,
+      "ram": 548,
+      "arguments": [
+        "c06381117155aa4d",
+        "c06381117155aa4d"
+      ],
+      "bias": [
+        17,
+        17
+      ],
+      "results": [
+        "c06161117155aa4d",
+        "c06161117155aa4d"
+      ]
+    },
+    {
+      "cpu": "STM32F407VG",
+      "profile": "debug",
+      "fpu": "auto",
+      "source": "373a39ceeefd9782f43efdcfdba1b9d196997a8021869552efb5696fedc1da37",
+      "sha256": "e979b53c192bf0382e1907d3a8acde4e5f4d166baf3f1e96844b50630e875787",
+      "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+      "rtl": "404675b7e23d352221250c65f7615510bf986a15a21b4c3d67b7e566e1e37ddb",
+      "flash": 6425,
+      "ram": 548,
+      "arguments": [
+        "400a000000000000",
+        "400a000000000000"
+      ],
+      "bias": [
+        17,
+        17
+      ],
+      "results": [
+        "4034400000000000",
+        "4034400000000000"
+      ]
+    },
+    {
+      "cpu": "STM32F407VG",
+      "profile": "debug",
+      "fpu": "auto",
+      "source": "1c101b46551a0115f745d067776ac3b00b5e1f30474fe5487f626a5a58cc46d5",
+      "sha256": "3e76f168125a7b56a570d68d8321311d592161c6ec56f09c3646a48331cee686",
+      "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+      "rtl": "404675b7e23d352221250c65f7615510bf986a15a21b4c3d67b7e566e1e37ddb",
+      "flash": 6425,
+      "ram": 548,
+      "arguments": [
+        "c06381117155aa4d",
+        "c06381117155aa4d"
+      ],
+      "bias": [
+        17,
+        17
+      ],
+      "results": [
+        "c06161117155aa4d",
+        "c06161117155aa4d"
+      ]
+    },
+    {
+      "cpu": "STM32F407VG",
+      "profile": "release",
+      "fpu": "auto",
+      "source": "373a39ceeefd9782f43efdcfdba1b9d196997a8021869552efb5696fedc1da37",
+      "sha256": "20b7fc950f0373fabf579b8e017cfe3658f4894349d79eacb683e9635e5ddd47",
+      "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+      "rtl": "404675b7e23d352221250c65f7615510bf986a15a21b4c3d67b7e566e1e37ddb",
+      "flash": 6333,
+      "ram": 540,
+      "arguments": [
+        "400a000000000000",
+        "400a000000000000"
+      ],
+      "bias": [
+        17,
+        17
+      ],
+      "results": [
+        "4034400000000000",
+        "4034400000000000"
+      ]
+    },
+    {
+      "cpu": "STM32F407VG",
+      "profile": "release",
+      "fpu": "auto",
+      "source": "1c101b46551a0115f745d067776ac3b00b5e1f30474fe5487f626a5a58cc46d5",
+      "sha256": "c72281c1765e68b6e95446e6374ac91cfc5b3e2c303d847014964eaa076ce3c5",
+      "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+      "rtl": "404675b7e23d352221250c65f7615510bf986a15a21b4c3d67b7e566e1e37ddb",
+      "flash": 6333,
+      "ram": 548,
+      "arguments": [
+        "c06381117155aa4d",
+        "c06381117155aa4d"
+      ],
+      "bias": [
+        17,
+        17
+      ],
+      "results": [
+        "c06161117155aa4d",
+        "c06161117155aa4d"
+      ]
+    }
+  ],
+  "typeChecks": [
+    {
+      "target": "STM32G030F6",
+      "profile": "debug",
+      "request": "auto",
+      "sha256": "6e5131dfb6ffe20a53b69db64a7ec50889e5c7fa6911ea90d0e4a87dbb75275c",
+      "checks": 55,
+      "comparison": "compiler-date-only"
+    },
+    {
+      "target": "STM32G030F6",
+      "profile": "release",
+      "request": "auto",
+      "sha256": "8d5a78d613a9aa3c054734f81a7ab1772bed95c740cf68e19d681c5cd30a6562",
+      "checks": 55,
+      "comparison": "compiler-date-only"
+    },
+    {
+      "target": "STM32F103RB",
+      "profile": "debug",
+      "request": "auto",
+      "sha256": "1fdfe5e7cc47e886ef84fcb5e2e49f0931863fa1714f73f78bae169f81a60781",
+      "checks": 55,
+      "comparison": "compiler-date-only"
+    },
+    {
+      "target": "STM32F103RB",
+      "profile": "release",
+      "request": "auto",
+      "sha256": "3344634d07c797bd760ee7420c2b6f0322f36a791b12867a0f4a3398535fe239",
+      "checks": 55,
+      "comparison": "compiler-date-only"
+    },
+    {
+      "target": "STM32F401CC",
+      "profile": "debug",
+      "request": "auto",
+      "sha256": "b563a2692c5dd7c7e5cd46a637776222df362265bd0c1eb45c1519c30e71c719",
+      "checks": 55,
+      "comparison": "compiler-date-only"
+    },
+    {
+      "target": "STM32F401CC",
+      "profile": "release",
+      "request": "auto",
+      "sha256": "737d8a0f1dc3e18b46eefe7262470981e419a12f139975c8ceb227f750c6e21a",
+      "checks": 55,
+      "comparison": "compiler-date-only"
+    },
+    {
+      "target": "STM32F401RC",
+      "profile": "debug",
+      "request": "auto",
+      "sha256": "b563a2692c5dd7c7e5cd46a637776222df362265bd0c1eb45c1519c30e71c719",
+      "checks": 55,
+      "comparison": "compiler-date-only"
+    },
+    {
+      "target": "STM32F401RC",
+      "profile": "release",
+      "request": "auto",
+      "sha256": "737d8a0f1dc3e18b46eefe7262470981e419a12f139975c8ceb227f750c6e21a",
+      "checks": 55,
+      "comparison": "compiler-date-only"
+    },
+    {
+      "target": "STM32F401RE",
+      "profile": "debug",
+      "request": "auto",
+      "sha256": "acd7e65b6b73f5d22323e710980a1bf8075e6ba4af8afa5799b74c209c824536",
+      "checks": 55,
+      "comparison": "compiler-date-only"
+    },
+    {
+      "target": "STM32F401RE",
+      "profile": "release",
+      "request": "auto",
+      "sha256": "05417a40dc422ba5f5923acb343f51488ac58b952d6763d810711a72c51bb282",
+      "checks": 55,
+      "comparison": "compiler-date-only"
+    },
+    {
+      "target": "STM32F405RG",
+      "profile": "debug",
+      "request": "auto",
+      "sha256": "42633439b6278d7f22721242cb581e92e61c85be4e71b33c1da7fabaf91ab2d3",
+      "checks": 55,
+      "comparison": "compiler-date-only"
+    },
+    {
+      "target": "STM32F405RG",
+      "profile": "release",
+      "request": "auto",
+      "sha256": "174a6b3e345ca8ec57ba9870255ac308116c1c7c914ace5f45be18d9ef4acf0f",
+      "checks": 55,
+      "comparison": "compiler-date-only"
+    },
+    {
+      "target": "STM32F407VG",
+      "profile": "debug",
+      "request": "auto",
+      "sha256": "500b42d80b44801965db57effa49ccde56cbcf83e131688ceab73ef228a9accf",
+      "checks": 55,
+      "comparison": "compiler-date-only"
+    },
+    {
+      "target": "STM32F407VG",
+      "profile": "release",
+      "request": "auto",
+      "sha256": "b39ee1b18a17ee5c85f24f531770c38a4e7cfe7453ac62f106e74d38525df633",
+      "checks": 55,
+      "comparison": "compiler-date-only"
+    },
+    {
+      "target": "STM32F767ZI",
+      "profile": "debug",
+      "request": "auto",
+      "sha256": "fe2fd5ddf5d37ba34f1972f43ab01805de88bce2476c9e9a7d079701752b1a05",
+      "checks": 55,
+      "comparison": "compiler-date-only"
+    },
+    {
+      "target": "STM32F767ZI",
+      "profile": "release",
+      "request": "auto",
+      "sha256": "97e8e1be185f9791eb2bafb6ba548879f03874a420ebd15fd4004212d38615e1",
+      "checks": 55,
+      "comparison": "compiler-date-only"
+    },
+    {
+      "target": "STM32H743VI",
+      "profile": "debug",
+      "request": "auto",
+      "sha256": "ee3edae4ad026b7bc5ffd21f22771e8dfe85f9cc8900d3c3e5c7cbc198f2cc23",
+      "checks": 55,
+      "comparison": "compiler-date-only"
+    },
+    {
+      "target": "STM32H743VI",
+      "profile": "debug",
+      "request": "soft",
+      "sha256": "bd3b61640fe34672c680b86eb5ef830a2ee172e62bea884ffe5a7a259fcc9b60",
+      "checks": 55,
+      "comparison": null
+    },
+    {
+      "target": "STM32H743VI",
+      "profile": "release",
+      "request": "auto",
+      "sha256": "6b9cca1383dd0146f2917c217ec3a38ffab61579a9ff9ec0421961e7b886ada1",
+      "checks": 55,
+      "comparison": "compiler-date-only"
+    },
+    {
+      "target": "STM32H743VI",
+      "profile": "release",
+      "request": "soft",
+      "sha256": "9dc64cac8df4d51f05121179806818505bc6901441b91d3ffc99f0b35fe5cf07",
+      "checks": 55,
+      "comparison": null
+    },
+    {
+      "target": "STM32H723ZG",
+      "profile": "debug",
+      "request": "auto",
+      "sha256": "1d10d86dbbabbdd28695e780953ac870a4eb10ac72396e696c099b8c99f652ae",
+      "checks": 55,
+      "comparison": "compiler-date-only"
+    },
+    {
+      "target": "STM32H723ZG",
+      "profile": "debug",
+      "request": "soft",
+      "sha256": "1bae36ade9c20133f24c71e6d890f68f515905108e1f429293e34fb2512d8795",
+      "checks": 55,
+      "comparison": null
+    },
+    {
+      "target": "STM32H723ZG",
+      "profile": "release",
+      "request": "auto",
+      "sha256": "dc59126da08df689f5af6642728c2b99b5a24aa85340de507595087e8fb8f71d",
+      "checks": 55,
+      "comparison": "compiler-date-only"
+    },
+    {
+      "target": "STM32H723ZG",
+      "profile": "release",
+      "request": "soft",
+      "sha256": "8e395411cda789a9bbb2e9ac856a81eccd7c0909c9834e1668a9560bab78b771",
+      "checks": 55,
+      "comparison": null
+    }
+  ],
+  "controls": {
+    "mask": 24,
+    "square": 44
+  },
+  "pilotOnly": {
+    "ExtendedArgumentsProbe": {
+      "source": "7078df83fb947f6b58b7610aa26458b95e5e8d2a0046dff77ec8b6c6276c4b9b",
+      "images": {
+        "debug-auto": {
+          "sha256": "9412026e79534cee8b05ddf76ea8960f61cec0c483893970cb139902fd0e33b6",
+          "checked": 224,
+          "flash": 9629,
+          "fpu": "FPV4_S16",
+          "model": "cortex-m4"
+        },
+        "debug-soft": {
+          "sha256": "c88e99bc795b799e1a72042e0c017e9845760d852da1ad208e306fdc112e0a67",
+          "checked": 224,
+          "flash": 9553,
+          "fpu": "SOFT",
+          "model": "cortex-m4"
+        },
+        "release-auto": {
+          "sha256": "2d7c5e58a55768949f19491cb8890a780aeb5b47cb107b0d5ad15824d53cc468",
+          "checked": 224,
+          "flash": 9209,
+          "fpu": "FPV4_S16",
+          "model": "cortex-m4"
+        },
+        "release-soft": {
+          "sha256": "db8e30d8e88b4a227ce566942e3514741f83dc4844705e7eae88c73c9591a57e",
+          "checked": 224,
+          "flash": 9133,
+          "fpu": "SOFT",
+          "model": "cortex-m4"
+        }
+      }
+    },
+    "ExtendedReturnsProbe": {
+      "source": "4174a1b954a115d8ac234e7ddf374462ac271e3323afb4aeab7b682fcad8f906",
+      "images": {
+        "debug-auto": {
+          "sha256": "06d598292415e050af7b1d4a9b1b6582057d2787efa93587681afb4437444af6",
+          "checked": 200,
+          "flash": 8653,
+          "fpu": "FPV4_S16",
+          "model": "cortex-m4"
+        },
+        "debug-soft": {
+          "sha256": "002151b522fab2f814f89d6777219e54dd922f3a7f336af3614ecd0a64fe656d",
+          "checked": 200,
+          "flash": 8577,
+          "fpu": "SOFT",
+          "model": "cortex-m4"
+        },
+        "release-auto": {
+          "sha256": "68e7e9a12a08339ec91a988ac58ccbe4132cbe93ee2e23946395348670992b65",
+          "checked": 200,
+          "flash": 8157,
+          "fpu": "FPV4_S16",
+          "model": "cortex-m4"
+        },
+        "release-soft": {
+          "sha256": "3b917819f75128de965392c770f294752a6a38deb9b457e245bb0f840a4a2996",
+          "checked": 200,
+          "flash": 7997,
+          "fpu": "SOFT",
+          "model": "cortex-m4"
+        }
+      }
+    },
+    "ExtendedCallMath": {
+      "source": "0fc51db1007e4ea1baff652bffa6b230ee759d78272b51390006aee7ea2040a9",
+      "images": {
+        "debug-auto": {
+          "sha256": "7f0ea20a9b62042c9155ba3aaf10a1d9e108a555a0c4cba922aa7f30c7dde6ce",
+          "checked": 200,
+          "flash": 10141,
+          "fpu": "FPV4_S16",
+          "model": "cortex-m4"
+        },
+        "debug-soft": {
+          "sha256": "ead5ef376f85c872add61c5575c8079f43e34dd6372767e7cb0523a7057ded5a",
+          "checked": 200,
+          "flash": 10065,
+          "fpu": "SOFT",
+          "model": "cortex-m4"
+        },
+        "release-auto": {
+          "sha256": "6f21d65df31f53f5da9115d1598493c0bc684544b69c16d063bf7c8a1bdd3912",
+          "checked": 200,
+          "flash": 9573,
+          "fpu": "FPV4_S16",
+          "model": "cortex-m4"
+        },
+        "release-soft": {
+          "sha256": "f400e625afce2b23ce657c3c4e6320b8076685acd424db8041f4422e8e98dec1",
+          "checked": 200,
+          "flash": 9441,
+          "fpu": "SOFT",
+          "model": "cortex-m4"
+        }
+      }
+    },
+    "ExtendedCastProbe": {
+      "source": "5cc73103137a78b287bba3187d315c3a16824a21c5de57787c4a4a4618fecc58",
+      "images": {
+        "debug-auto": {
+          "sha256": "401b41bea09c3d07618da902e2079a360872fb3a31f18ab1c588142af0b9efde",
+          "checked": 128,
+          "flash": 12685,
+          "fpu": "FPV4_S16",
+          "model": "cortex-m4"
+        },
+        "debug-soft": {
+          "sha256": "a5a50754e8db6fa46000ddc6413e1180bf60cd8b3c93c4e00625ba185fc1e408",
+          "checked": 128,
+          "flash": 12609,
+          "fpu": "SOFT",
+          "model": "cortex-m4"
+        },
+        "release-auto": {
+          "sha256": "6a265654df25555f97fa27cdbb40cf3a1715ea34fc22c233a5be76aa80d485bb",
+          "checked": 128,
+          "flash": 12037,
+          "fpu": "FPV4_S16",
+          "model": "cortex-m4"
+        },
+        "release-soft": {
+          "sha256": "44840099e673a8e0e2d402dbe5755f68c75020e0f0d17478c217ad71810a6780",
+          "checked": 128,
+          "flash": 11961,
+          "fpu": "SOFT",
+          "model": "cortex-m4"
+        }
+      }
+    },
+    "ExtendedLiveProbe": {
+      "source": "9fce5d4d0efe3a97e479404cad6178fc3b739bcf33cced800132fb0a0fd752a8",
+      "images": {
+        "debug-auto": {
+          "sha256": "45555fc15b2b7bd205ce95a2b440e3bc40506509d173b791918de236bf9de93e",
+          "checked": 579,
+          "flash": 22809,
+          "fpu": "FPV4_S16",
+          "model": "cortex-m4"
+        },
+        "debug-soft": {
+          "sha256": "99ec6416b5f63d62a2fdbe0e7f7faf7493497c467196f0473edb394909a0a344",
+          "checked": 579,
+          "flash": 22733,
+          "fpu": "SOFT",
+          "model": "cortex-m4"
+        },
+        "release-auto": {
+          "sha256": "8d17c47aec5d863fd87de98453c2bb2245c0565f4b401ddbe81c1aefa0bad5d2",
+          "checked": 579,
+          "flash": 16689,
+          "fpu": "FPV4_S16",
+          "model": "cortex-m4"
+        },
+        "release-soft": {
+          "sha256": "d323bbbc961ec7a18bee841d0fa3485601e1f907bb5e2085ff3b807a653f5bfb",
+          "checked": 579,
+          "flash": 16605,
+          "fpu": "SOFT",
+          "model": "cortex-m4"
+        }
+      }
+    },
+    "SignedExtendedProbe": {
+      "source": "de8cc65b9863150e844a2678518470a0234812c01cef40f47eefe1ba9385bde4",
+      "native": {
+        "control": "a59c71f57669f976dcd7dae21dd8dc79ee92fbf604d2def51aaf89697b5b91ab",
+        "ssa": "6e0c9224cd7eb3d0b81eab0e0e03594bbdebd2c4e5ae15e1178543c9214a9b11"
+      },
+      "images": {
+        "debug-auto": {
+          "sha256": "9bfd708a3c2ebcd01cc7789a78723d789ca78e93df4f75a4c46352880df3d6b0",
+          "checked": 96,
+          "flash": 9241,
+          "fpu": "FPV4_S16",
+          "model": "cortex-m4"
+        },
+        "debug-soft": {
+          "sha256": "1c979b705ade04f87735d1ed428357556968f93a08634578990cd6d8f3e09a09",
+          "checked": 96,
+          "flash": 9165,
+          "fpu": "SOFT",
+          "model": "cortex-m4"
+        },
+        "release-auto": {
+          "sha256": "8ce23530ebe68f36e1a1a9fb6c9e63187f72c41cac2e67db715fe6fdd6ef781e",
+          "checked": 96,
+          "flash": 8577,
+          "fpu": "FPV4_S16",
+          "model": "cortex-m4"
+        },
+        "release-soft": {
+          "sha256": "07081cbbef43d41057ab0a581b9a8d1925101e2b735d1e9e0b8829fbb3354eeb",
+          "checked": 96,
+          "flash": 8497,
+          "fpu": "SOFT",
+          "model": "cortex-m4"
+        }
+      }
+    },
+    "CallChain": {
+      "source": "e46d058328521ef64ed8ee29c8a8cea0050e38029cb94a9a6799c9902dd25476",
+      "native": {
+        "control": "562394a5e92a88d559c765b796994b89fe1ab2e77d7002b0a857232111dddd7b",
+        "ssa": "2e68d999481c885f7667d6326fdd5da54cb3b80d42cd66ec240dbeb4664984f9"
+      },
+      "images": {
+        "debug-auto": {
+          "sha256": "f00e1e593fdd03d1b960b2ab05fbddde2735a4d6eccf16d685e7b0da7989f362",
+          "checked": 200,
+          "flash": 8809,
+          "fpu": "FPV4_S16",
+          "model": "cortex-m4"
+        },
+        "debug-soft": {
+          "sha256": "276d3c4582ec907411f722a103ceb76bf50868d79a0de3ad4edf6b080d46cb3f",
+          "checked": 200,
+          "flash": 8733,
+          "fpu": "SOFT",
+          "model": "cortex-m4"
+        },
+        "release-auto": {
+          "sha256": "3b7a49121c2df9b585252979b2e92b09f4f827bd61ef19f023c1a137e42735d1",
+          "checked": 200,
+          "flash": 8197,
+          "fpu": "FPV4_S16",
+          "model": "cortex-m4"
+        },
+        "release-soft": {
+          "sha256": "d57788ef0e8fefcbea9a3957e0145b3a5686e55a7fc7abd0bb5706f72ebdca19",
+          "checked": 200,
+          "flash": 8105,
+          "fpu": "SOFT",
+          "model": "cortex-m4"
+        }
+      }
+    }
+  }
+}

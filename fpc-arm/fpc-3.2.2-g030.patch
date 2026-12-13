@@ -39,7 +39,7 @@ index bbb50a32..3031f071 100644
                        MatchInstruction(hp1, A_AND, [C_None], [PF_None]) and
                        (taicpu(hp1).ops=3) and
 diff --git a/compiler/arm/cgcpu.pas b/compiler/arm/cgcpu.pas
-index 48d4cd94..a7458fd3 100644
+index 48d4cd94..57e1ef0a 100644
 --- a/compiler/arm/cgcpu.pas
 +++ b/compiler/arm/cgcpu.pas
 @@ -1281,18 +1281,11 @@ unit cgcpu;
@@ -154,9 +154,11 @@ index 48d4cd94..a7458fd3 100644
          else
            rg[R_MMREGISTER]:=trgcpu.create(R_MMREGISTER,R_SUBNONE,
                [RS_S0,RS_S1,RS_R2,RS_R3,RS_R4,RS_S31],first_mm_imreg,[]);
-@@ -5133,6 +5119,11 @@ unit cgcpu;
+@@ -5132,7 +5118,13 @@ unit cgcpu;
+     procedure tthumb2cgarm.a_loadmm_reg_reg(list: TAsmList; fromsize, tosize: tcgsize; reg1, reg2: tregister; shuffle: pmmshuffle);
        var
          instr: taicpu;
++        bits: tregister64;
        begin
 +        if current_settings.fputype=fpu_vfpv3_d16 then
 +          begin
@@ -166,7 +168,25 @@ index 48d4cd94..a7458fd3 100644
          if (fromsize=OS_F32) and
            (tosize=OS_F32) then
            begin
-@@ -5158,12 +5149,22 @@ unit cgcpu;
+@@ -5144,8 +5136,15 @@ unit cgcpu;
+         else if (fromsize=OS_F64) and
+           (tosize=OS_F64) then
+           begin
+-            //list.Concat(setoppostfix(taicpu.op_reg_reg(A_VMOV,tregister(longint(reg2)+1),tregister(longint(reg1)+1)), PF_F32));
+-            //list.Concat(setoppostfix(taicpu.op_reg_reg(A_VMOV,reg2,reg1), PF_F32));
++            { FPv4-SP has no VMOV.F64 Dd,Dm. Both transfers via core
++              registers are bitwise and expose the live range to the allocator. }
++            if current_settings.fputype=fpu_fpv4_s16 then
++              begin
++                bits.reglo:=getintregister(list,OS_32);
++                bits.reghi:=getintregister(list,OS_32);
++                cg64.a_loadmm_reg_intreg64(list,OS_F64,reg1,bits);
++                cg64.a_loadmm_intreg64_reg(list,OS_F64,bits,reg2);
++              end;
+           end
+         else if (fromsize=OS_F32) and
+           (tosize=OS_F64) then
+@@ -5158,12 +5157,22 @@ unit cgcpu;
  
      procedure tthumb2cgarm.a_loadmm_ref_reg(list: TAsmList; fromsize, tosize: tcgsize; const ref: treference; reg: tregister; shuffle: pmmshuffle);
        begin
