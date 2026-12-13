@@ -435,10 +435,12 @@ def lower_var_string_literals(module, project, strings):
 
 
 
-def fixed_literal_header(module, index, aliases):
+def fixed_literal_header(module, index, aliases, *, boolean_function=False):
     """One Word value followed by named fixed-string VAR parameters."""
     keys, tokens = module.keys, module.tokens
-    if not matches_header(module,index,('procedure',None,'(',None,':','word',';','var')):
+    routine = 'function' if boolean_function else 'procedure'
+    ending = [')',':','boolean',';'] if boolean_function else [')',';']
+    if not matches_header(module,index,(routine,None,'(',None,':','word',';','var')):
         return None
     position = index+6
     buffers = []
@@ -458,7 +460,7 @@ def fixed_literal_header(module, index, aliases):
             return None
         buffers.extend((tokens[type_at].text,capacity) for _ in range(first,position,2))
         position = type_at+1
-        if keys[position:position+2]==[')',';']:
+        if keys[position:position+len(ending)]==ending:
             return tuple(buffers) if 2<=len(buffers)<=8 else None
         if keys[position:position+1]!=[';']:
             return None

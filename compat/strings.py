@@ -404,6 +404,10 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
     fixed_literal_edits, fixed_literals = lower_fixed_var_literal_calls(local_module,project_storage,aliases)
     edits.extend(fixed_literal_edits)
     handled_literals.update(fixed_literals)
+    from .imported_fixed_literals import imported_fixed_calls
+    imported_edits, imported_literals = imported_fixed_calls(local_module,project_storage,aliases)
+    edits.extend(imported_edits)
+    handled_literals.update(imported_literals)
 
     owned_openings = set()
     for i in conversion_positions:
