@@ -44,6 +44,9 @@ def build(main, units, output, profile, *, rtl_profile='compact', fixes=(), targ
             listed, flags, include_dirs, project = build_inputs(manifest, exclude_units, include_dirs)
             if mparm is not None and mparm['projectSha256'] != project['sha256']:
                 raise ValueError('MPARM001: The .mppar changed between command validation and compilation')
+            if mparm and mparm.get('sourcePathChecks'):
+                from compat.mparm import check_positional_paths
+                check_positional_paths(mparm['sourcePathChecks'], listed)
             if mparm and mparm.get('vendorUnits'):
                 from compat.mparm import check_unit_sources
                 check_unit_sources(mparm['vendorUnits'], project, listed)

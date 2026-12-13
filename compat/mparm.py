@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import re
 
-from .project import read_project, sha256
+from .project import build_inputs, read_project, sha256
 
 
 STRUCTURAL = {'-MSF', '-DBG', '-LHF', '-BIN', '-RA'}
@@ -18,6 +18,17 @@ VENDOR_LIBRARIES = {
     '__lib_i2c_32f4x1_123.emcl', '__lib_uart_126.emcl',
 }
 VALUES = ('-FO', '-SP', '-N', '-P')
+
+
+def check_positional_paths(checks, listed):
+    """Explicit Pascal paths must match the actual selection, including under the build lock."""
+    for row in checks:
+        if not 0 <= row['index'] < len(listed):
+            raise ValueError('MPARM001: Project source list changed before path validation')
+        selected = listed[row['index']]
+        if Path(row['path']) != selected:
+            raise ValueError(f"MPARM001: Positional Pascal path {row['path']} does not match "
+                             f"the selected project source {selected}")
 
 
 def check_unit_sources(mappings, project, listed):
@@ -267,10 +278,41 @@ def parse_mparm(argv, *, fpc_settings=False, exclude_units=(), emcl_units=()):
         return (project.parent / name.replace('\\', '/')).resolve().as_posix().casefold()
 
     excluded = {canonical(name) for name in exclude_units}
-    listed = [canonical(name) for name in cfg['files']]
-    retained = [name for name in listed if name not in excluded]
-    if sources and [canonical(name) for name in sources] not in (listed, retained):
-        fail('Positional Pascal files must match the order of the project sources')
+    path_checks = []
+    if sources:
+        # Match exclusions by declared names, as build_inputs does, not by symlink targets.
+        def entry(name):
+            return Path(name.replace('\\', '/')).as_posix().casefold()
+
+        ignored = {entry(name) for name in exclude_units}
+        listed = cfg['files']
+        retained = [name for name in listed if entry(name) not in ignored]
+        expected = listed if len(sources) == len(listed) else retained
+        order_error = 'Positional Pascal files must match the order of the project sources'
+        if len(sources) != len(expected):
+            fail(order_error)
+        index = 0
+        for operand, declared in zip(sources, expected):
+            path = Path(operand.replace('\\', '/'))
+            if entry(declared) in ignored:
+                if canonical(operand) != canonical(declared):
+                    fail(order_error)
+                continue
+            # A matching relative entry is a project name, resolved via -SP.
+            # An absolute path or a different spelling must name the actual file.
+            if path.anchor or entry(operand) != entry(declared):
+                if path.name.casefold() != Path(declared.replace('\\', '/')).name.casefold():
+                    fail(order_error)
+                path_checks.append({'index': index, 'path': str((project.parent / path).resolve())})
+            index += 1
+        if path_checks:
+            try:
+                selected, _, _, report = build_inputs(project, exclude_units, search)
+            except (OSError, ValueError) as exc:
+                fail(f'Cannot resolve positional Pascal sources: {exc}')
+            if report['sha256'] != sha256(before):
+                fail('The .mppar changed while checking positional Pascal sources')
+            check_positional_paths(path_checks, selected)
     flags_files = []
     for position, name in plds:
         candidates = [directory / name.replace('\\', '/') for directory in [project.parent, *search]]
@@ -282,6 +324,8 @@ def parse_mparm(argv, *, fpc_settings=False, exclude_units=(), emcl_units=()):
     metadata = {'projectSha256': sha256(before), 'deviceOption': values.get('-P'), 'clockOptionHz': oscillator_hz,
                 'translatedFlags': flags, 'positionalSources': sources, 'vendorOptionsReplaced': vendor_flags,
                 'vendorLibrariesReplaced': libraries, 'legacyArguments': ordered}
+    if path_checks:
+        metadata['sourcePathChecks'] = path_checks
     if mappings:
         for mapping in mappings.values():
             if canonical(mapping['source']) in excluded:
