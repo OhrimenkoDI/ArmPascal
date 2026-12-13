@@ -408,6 +408,8 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
     imported_edits, imported_literals = imported_fixed_calls(local_module,project_storage,aliases)
     edits.extend(imported_edits)
     handled_literals.update(imported_literals)
+    from .named_string_reference import constant_edits
+    edits.extend(constant_edits(local_module,project_storage,constants,variables))
 
     owned_openings = set()
     for i in conversion_positions:

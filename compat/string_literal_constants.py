@@ -35,7 +35,10 @@ class LiteralStringConstants:
         key=module.path,name
         if key in chain or len(chain)>=32:
             raise ValueError('Cyclic or excessive string constant aliases')
-        if name in constants.shadowed:
+        from .const_pointers import enum_declarations
+        if not hasattr(constants, 'shadowing_enums'):
+            constants.shadowing_enums = {module.keys[i] for i in enum_declarations(module)}
+        if name in constants.shadowed or name in constants.shadowing_enums:
             raise ValueError('String constant is shadowed')
         local=constants.definitions.get(name,())
         if local:
@@ -80,6 +83,8 @@ def concatenation_literal_definitions(module, project, constants):
         tokens,keys=owner.tokens,owner.keys
         candidates=[t for i,t in enumerate(tokens[1:-1],1)
                     if t.kind=='id' and keys[i-1]!='.' and (keys[i-1]=='+' or keys[i+1]=='+')]
+        from .named_string_reference import calls
+        candidates.extend(tokens[call+4] for call, *_ in calls(owner,project))
         if not candidates:
             continue
         scope=LiteralStringConstants(owner,project,constants if owner is module else CapacityConstants(tokens))
