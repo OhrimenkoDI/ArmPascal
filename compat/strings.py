@@ -728,7 +728,7 @@ def lower_strings(tokens, path, routines=(), external_strings=(), external_types
                     tail_char=StringTailChar(local_module,project_storage,approved_with)
                 try:
                     final_char=tail_char.edits(i+2,stop,i,variables[key],named_literal,
-                                               result_snapshots if key in result_aliases else None)
+                                               result_snapshots if key in result_aliases or not variables[key].character_array else None)
                 except ValueError as exc:
                     fail(i+2,str(exc))
                 if final_char is not None:

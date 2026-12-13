@@ -122,9 +122,10 @@ class StringTailChar:
                 return False
         return True
 
-    def numeric_chr(self, call, end):
+    def numeric_byte_sum(self, call, end):
         tokens = self.module.tokens
-        if end-call!=6 or 'chr' in self.names or 'chr' in self.foreign or self.module.name=='chr':
+        name = self.module.keys[call]
+        if end-call!=6 or name in self.names or name in self.foreign or self.module.name==name:
             return False
         literal, operator, variable = tokens[call+2:call+5]
         if (literal.kind!='number' or not literal.text.isascii() or len(literal.text)>3
@@ -179,19 +180,21 @@ class StringTailChar:
             return None
         preserve=keys[start]==keys[destination] and keys[start+1:start+2]==['+']
         candidates=[]
+        numeric_calls=set()
         for plus,end in zip(separators,[*separators[1:],stop]):
             call=plus+1
             if end-call<4 or keys[call+1]!='(' or keys[end-1]!=')':
                 continue
-            if keys[call]=='char':
+            if keys[call] in ('char','chr') and self.numeric_byte_sum(call,end):
+                numeric_calls.add(call)
+                candidates.append((plus,end))
+            elif keys[call]=='char':
                 if ('char' not in self.names and 'char' not in self.foreign
                         and ((simple_char_cast(tokens,call,end) and (not preserve or self.pure_cast(call,end)))
                              or self.indexed_byte_cast(call,end))):
                     candidates.append((plus,end))
-            elif keys[call]=='chr':
-                if self.numeric_chr(call,end):
-                    candidates.append((plus,end))
-            elif ((not preserve or result_snapshots is not None) and end==stop and end-call==4
+            elif keys[call]!='chr' and ((not preserve or result_snapshots is not None) and (preserve or end==stop)
+                  and end-call==4
                   and tokens[call+2].kind in ('id','number','hex')
                   and self.local_char_function(keys[call],call)):
                 candidates.append((plus,end))
@@ -211,7 +214,7 @@ class StringTailChar:
         before='MikroStrings.__APCTailChar('
         after=f'),{encode_literal(suffix)},{str(preserve)})'
         edits=[]
-        if keys[call]=='chr':
+        if call in numeric_calls:
             args=f',{encode_literal(prefix)},'
             after=f',{encode_literal(suffix)},{str(preserve)})'
             edits.append((tokens[call].start,tokens[call].end,'System.Byte'))
