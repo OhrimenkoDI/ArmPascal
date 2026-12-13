@@ -6,6 +6,7 @@ REGIONS = {
     'd3': ('STM32H743VI', 0x38000000, 0x10000),
     'dtcm': ('STM32F767ZI', 0x20000000, 0x20000),
 }
+BSS_REGIONS = frozenset(('axi', 'd2', 'd3'))
 SECTIONS = {f'.apc.sram_{region}': region for region in REGIONS}
 D2_CLOCK_REGISTER = 0x580244DC
 D2_CLOCK_ENABLE = 0xE0000000
@@ -50,10 +51,10 @@ def section_literals(tokens, path, target):
                                      'Named RAM sections require an uninitialized global VAR declaration')
         literal = tokens[i+1]
         approved[literal.start] = region
-        if region == 'axi':
+        if region in BSS_REGIONS:
             if declaration.index(':') != 1:
-                fail(i, 'Aligned AXI storage requires one object per VAR declaration')
-            section = f'.bss.apc.sram_axi.{scopes.module.name}.{keys[variable]}'
+                fail(i, f'{region.upper()} storage requires one object per VAR declaration')
+            section = f'.bss.apc.sram_{region}.{scopes.module.name}.{keys[variable]}'
             edits.append((literal.start, literal.end, f"'{section}'"))
     return approved, edits
 
@@ -79,22 +80,23 @@ def linker_script(regions, target, occupied_dtcm=()):
         section = f'.apc.sram_{region}'
         destination = f'apc_ram_{region}'
         align_inputs = ''
-        inputs = section
+        # FPC marks .bss.* inputs as writable, allocated zero-fill storage.
+        # An explicit reservation must survive --gc-sections without a code reference.
+        inputs = f'KEEP(*(.bss{section}.*))' if region in BSS_REGIONS else f'*({section})'
         if region == 'axi':
             destination = 'ram'
             align_inputs = ' SUBALIGN(32)'
-            inputs = '.bss' + section + '.*'
         else:
             memory.append(f'  {destination} (rw) : ORIGIN = {origin:#010x}, LENGTH = {capacity:#x}')
         sections.append(f'''  {section} (NOLOAD) : ALIGN(32){align_inputs} {{
     __apc_{region}_start = .;
-    *({inputs})
+    {inputs}
     . = ALIGN(32);
     __apc_{region}_end = .;
   }} > {destination}''')
-    # AXI lives in the default RAM region. Place it before .bss so that
-    # the existing static RAM bounds and the stack allowance include it.
-    insertion = 'INSERT BEFORE .bss;' if 'axi' in regions else 'INSERT AFTER .bss;'
+    # Claim named .bss.* inputs before the default wildcard, even without AXI.
+    before_bss = any(region in BSS_REGIONS for region in regions)
+    insertion = 'INSERT BEFORE .bss;' if before_bss else 'INSERT AFTER .bss;'
     declaration = ['MEMORY {', *memory, '}'] if memory else []
     return '\n'.join([*declaration, 'SECTIONS {', *sections, '}', insertion, ''])
 
