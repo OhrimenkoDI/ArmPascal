@@ -49,7 +49,7 @@ class LocalPtrWithTests(unittest.TestCase):
             ('procedure Store;', 'procedure Store(Orig:Byte);'),
             ('procedure Store;', 'var Item:T; procedure Store;'),
             ('procedure Store;', 'var Mirror:Word; procedure Store;'),
-            ('procedure Store;', 'procedure Another; begin end; procedure Store;'),
+            ('procedure Store;', 'procedure Another(var X:Word); begin end; procedure Store;'),
             ('Ptr:PT;', 'Ptr:PT; procedure Inner; begin end;'),
             ('Ptr:PT;', 'Ptr:PT; AliasPtr:PT absolute Ptr;'),
             ('Ptr:PT;', 'Ptr:PT; AliasPtr:PT;'),

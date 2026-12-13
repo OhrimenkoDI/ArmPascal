@@ -71,18 +71,39 @@ def _local_pointer_scope(module, index, pointer, obj, unsigned, unique):
         raise ValueError
 
     keys = module.keys
-    if keys.count('procedure') != 1:
-        return None
     try:
         scopes = ScalarScopes(module, {kind:kind for kind in unsigned}, reject)
     except ValueError:
         return None
-    routine = scopes.owners[index]
-    if routine not in scopes.bodies:
+    owner = scopes.owners[index]
+    if owner not in scopes.bodies or keys.count('procedure') != len(scopes.bodies):
         return None
-    begin, end = scopes.bodies[routine]
+    begin, end = scopes.bodies[owner]
     if not begin < index-5 < index < end:
         return None
+
+    # Only the owner may declare the record/pointer pair. Other procedures
+    # are scalar-only and independent: no calls between procedure bodies.
+    routines = {keys[r]: r for r in scopes.bodies}
+    for routine, (first, last) in scopes.bodies.items():
+        if unique(keys[routine]) != routine:
+            return None
+        pair = (pointer, obj) if routine == owner else ()
+        if not _checked_with_declarations(scopes, routine, unsigned, unique, pair):
+            return None
+        if len(routines) > 1:
+            for name in keys[first+1:last]:
+                if name in routines and routines[name] != routine:
+                    return None
+                if routine != owner and name == keys[obj]:
+                    return None
+    return end
+
+
+def _checked_with_declarations(scopes, routine, unsigned, unique, pair):
+    """Check one procedure's own value parameters and local storage."""
+    keys = scopes.module.keys
+    begin, _ = scopes.bodies[routine]
 
     def binding_at(pos, storage):
         name = keys[pos]
@@ -101,42 +122,46 @@ def _local_pointer_scope(module, index, pointer, obj, unsigned, unique):
             formal = binding_at(cursor, 'value-parameter')
             if (formal is None or formal.kind not in unsigned
                     or keys[cursor] in ('var', 'const', 'out', 'constref')):
-                return None
+                return False
             if keys[cursor+1] == ',':
                 cursor += 2
                 continue
             if keys[cursor+1:cursor+3] != [':', formal.kind]:
-                return None
+                return False
             cursor += 4
             if keys[cursor-1] == ')':
                 break
             if keys[cursor-1] != ';':
-                return None
+                return False
         else:
-            return None
-    if keys[cursor:cursor+2] != [';', 'var']:
-        return None
+            return False
+    if keys[cursor] != ';':
+        return False
+    if cursor+1 == begin:
+        return not pair
+    if keys[cursor+1] != 'var':
+        return False
     cursor += 2
 
     # Consume the entire VAR section. Besides the proven pair, accept only
     # unshadowed direct unsigned locals (including groups like A,B:Word).
-    required = {pointer, obj}
+    required = set(pair)
     while cursor < begin:
         local = binding_at(cursor, 'local')
         if local is None:
-            return None
+            return False
         if cursor in required:
             required.remove(cursor)
             cursor += 5 if keys[cursor+2] == '^' else 4
         elif local.kind not in unsigned:
-            return None
+            return False
         elif keys[cursor+1] == ',':
             cursor += 2
         elif keys[cursor+1:cursor+4] == [':', local.kind, ';']:
             cursor += 4
         else:
-            return None
-    return end if cursor == begin and not required else None
+            return False
+    return cursor == begin and not required
 
 
 def stable_pointer_with(tokens, keys, index, path):
@@ -172,7 +197,9 @@ def stable_pointer_with(tokens, keys, index, path):
         return sites[0] if len(sites) == 1 and name != module.name else None
 
     p, v = unique(ptr), unique(obj)
-    start = keys.index('begin')
+    # Earlier procedures may have their own BEGIN. The lexical owner
+    # and its declaration boundary are checked by _local_pointer_scope.
+    start = i-5 if 'procedure' in keys else keys.index('begin')
     for n in (p, v):
         if (n is None or n >= start or keys[n-1] not in ('var',';') or keys[n+1] != ':'
                 or next((k for k in reversed(keys[:n]) if k in ('var','type','const')), None) != 'var'):
