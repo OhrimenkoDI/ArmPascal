@@ -1,0 +1,154 @@
+{
+  "hardwareTested": false,
+  "neutral": [
+    {
+      "target": "STM32F401CC",
+      "profile": "debug",
+      "mparm": false,
+      "sha256": "7370a0bb00b546b551fd198f3627791af3ec3b546af6052742a780878b70866d",
+      "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+      "values": [
+        8,
+        42,
+        47,
+        19
+      ],
+      "flash": 1193,
+      "ram": 160
+    },
+    {
+      "target": "STM32F401CC",
+      "profile": "debug",
+      "mparm": true,
+      "sha256": "7370a0bb00b546b551fd198f3627791af3ec3b546af6052742a780878b70866d",
+      "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+      "values": [
+        8,
+        42,
+        47,
+        19
+      ],
+      "flash": 1193,
+      "ram": 160
+    },
+    {
+      "target": "STM32F401CC",
+      "profile": "release",
+      "mparm": false,
+      "sha256": "2325e2dd6940ef4b9655c3acab6e04d17537ba3db5df69121936422b1221bf50",
+      "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+      "values": [
+        8,
+        42,
+        47,
+        19
+      ],
+      "flash": 949,
+      "ram": 148
+    },
+    {
+      "target": "STM32F401CC",
+      "profile": "release",
+      "mparm": true,
+      "sha256": "2325e2dd6940ef4b9655c3acab6e04d17537ba3db5df69121936422b1221bf50",
+      "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+      "values": [
+        8,
+        42,
+        47,
+        19
+      ],
+      "flash": 949,
+      "ram": 148
+    },
+    {
+      "target": "STM32F401RC",
+      "profile": "debug",
+      "mparm": false,
+      "sha256": "7370a0bb00b546b551fd198f3627791af3ec3b546af6052742a780878b70866d",
+      "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+      "values": [
+        8,
+        42,
+        47,
+        19
+      ],
+      "flash": 1193,
+      "ram": 160
+    },
+    {
+      "target": "STM32F401RC",
+      "profile": "debug",
+      "mparm": true,
+      "sha256": "7370a0bb00b546b551fd198f3627791af3ec3b546af6052742a780878b70866d",
+      "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+      "values": [
+        8,
+        42,
+        47,
+        19
+      ],
+      "flash": 1193,
+      "ram": 160
+    },
+    {
+      "target": "STM32F401RC",
+      "profile": "release",
+      "mparm": false,
+      "sha256": "2325e2dd6940ef4b9655c3acab6e04d17537ba3db5df69121936422b1221bf50",
+      "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+      "values": [
+        8,
+        42,
+        47,
+        19
+      ],
+      "flash": 949,
+      "ram": 148
+    },
+    {
+      "target": "STM32F401RC",
+      "profile": "release",
+      "mparm": true,
+      "sha256": "2325e2dd6940ef4b9655c3acab6e04d17537ba3db5df69121936422b1221bf50",
+      "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+      "values": [
+        8,
+        42,
+        47,
+        19
+      ],
+      "flash": 949,
+      "ram": 148
+    }
+  ],
+  "projectImages": {
+    "listed-debug": {
+      "error": "<root>\\legacy-snapshots\\autonomy-20261206\\ServoEEPROM\\uUSBOTGCDC401.mpas(37,54) Error: MP028: Unsupported EXTERNAL storage for public variable(s) _Lib_USB_32F4xx_USBD_GEN_cb in unit uUSBOTGCDC401. Provide a Pascal unit that defines the storage and exclude the original declaration unit."
+    },
+    "listed-release": {
+      "error": "<root>\\legacy-snapshots\\autonomy-20261206\\ServoEEPROM\\uUSBOTGCDC401.mpas(37,54) Error: MP028: Unsupported EXTERNAL storage for public variable(s) _Lib_USB_32F4xx_USBD_GEN_cb in unit uUSBOTGCDC401. Provide a Pascal unit that defines the storage and exclude the original declaration unit."
+    },
+    "adapted-debug": {
+      "sha256": "cc85437953f455fde437b0ca98fc8bf4aa528ca53b3d8713a99ba299bb23d0b6",
+      "disasm": "00d990d4e52505e438b55e2077094715475de4c183e2412bcfead17fe2a13eba",
+      "flash": 38937,
+      "ram": 2060,
+      "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+      "reset": "0x80003a1"
+    },
+    "adapted-release": {
+      "sha256": "db06ff3d8c1879cba8c765a63f2c0319b0d17e59a3034447e14103626c39732e",
+      "disasm": "fb839c0eeed9da89e77492b1d1d74846dbaf62d68202572d6dee7f7b3abc04d9",
+      "flash": 25169,
+      "ram": 2056,
+      "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+      "reset": "0x8000355"
+    }
+  },
+  "applicationExecuted": false,
+  "priorErrors": {
+    "cb-legacy": "<base>\\Storage.mpas(4,23) Error: MP028: Expected a public declaration separator",
+    "scalar-legacy": "<base>\\Storage.mpas(3,28) Error: MP028: Expected a public declaration separator"
+  }
+}

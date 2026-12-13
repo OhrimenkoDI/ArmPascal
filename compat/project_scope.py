@@ -103,6 +103,14 @@ class SourceScope:
             if j >= len(self.keys) or self.keys[j] not in separator:
                 self.fail(j, 'Expected a public declaration separator')
             end = self.declaration_end(j+1)
+            # EXTERNAL follows the declaration terminator. It is not the next
+            # variable name. Never turn a vendor import into local zeroed RAM.
+            if (section == 'var' and self.keys[end+1:end+2] == ['external']
+                    and self.keys[end+2:end+3] not in ([':'], [','])):
+                symbols = ', '.join(self.tokens[n].text for n in names)
+                self.fail(end+1, f'Unsupported EXTERNAL storage for public variable(s) {symbols} '
+                          f'in unit {self.name}. Provide a Pascal unit that defines the storage '
+                          'and exclude the original declaration unit.')
             if section == 'var' and self.keys[end+1:end+2] == ['absolute']:
                 # After the type's semicolon, MikroE permits a placement clause.
                 # The frontend validates the address, memory region and qualifiers.
