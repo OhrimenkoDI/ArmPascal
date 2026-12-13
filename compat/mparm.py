@@ -19,6 +19,33 @@ VENDOR_LIBRARIES = {
 VALUES = ('-FO', '-SP', '-N', '-P')
 
 
+def check_unit_sources(mappings, project, listed):
+    """Check actual project files under the build lock, before adding replacements."""
+    root = Path(project['path']).parent
+    search = [root, *map(Path, project['searchPaths'])]
+    excluded = []
+    # build_inputs has already located retained units. For excluded ones follow
+    # the same first-hit order without requiring an omitted file to exist.
+    for name in project['excludedUnits']:
+        for directory in search:
+            candidate = (directory / name.replace('\\', '/')).resolve()
+            if candidate.is_file():
+                excluded.append((name, candidate))
+                break
+
+    for row in mappings:
+        path = Path(row['source'])
+        label = f"MPARM001: Replacement for {row['library']} ({path})"
+        if path.samefile(listed[0]):
+            raise ValueError(f'{label} is the main program {listed[0]}')
+        for name, old in excluded:
+            if path.samefile(old):
+                raise ValueError(f'{label} reintroduces excluded unit {name} resolved to {old}')
+        for other in listed:
+            if path != other and path.stem.casefold() == other.stem.casefold():
+                raise ValueError(f'{label} conflicts with retained project source {other}')
+
+
 def verify_unit_links(mappings, inputs, translated, disassembly):
     """Require a direct call from the linked program into each requested Pascal unit."""
     main = translated[0][2]['unit'].upper()
@@ -43,7 +70,7 @@ def verify_unit_links(mappings, inputs, translated, disassembly):
             raise ValueError(f'MPARM001: Pascal replacement source mismatch: {path}')
         targets = sorted(name for name in calls if name.upper().startswith(unit + '_$$_'))
         if not targets:
-            raise ValueError(f'MPARM001: No direct program call to Pascal replacement {path}')
+            raise ValueError(f"MPARM001: No direct program call to Pascal replacement for {mapping['library']}: {path}")
         mapping['linkedCalls'] = targets
 
 
@@ -68,8 +95,9 @@ def parse_mparm(argv, *, fpc_settings=False, exclude_units=(), emcl_units=()):
         path = Path(filename).resolve()
         if path.suffix.lower() != '.mpas' or not path.is_file():
             fail(f'Pascal replacement not found: {filename}')
-        if any(m['unit'].casefold() == path.stem.casefold() for m in mappings.values()):
-            fail(f'Duplicate Pascal replacement unit {path.stem}')
+        for other, row in mappings.items():
+            if row['unit'].casefold() == path.stem.casefold() or path.samefile(row['source']):
+                fail(f"Duplicate Pascal replacement unit: {other}={row['source']} and {key}={path}")
         try:
             digest = sha256(path.read_bytes())
         except OSError as exc:
@@ -180,8 +208,9 @@ def parse_mparm(argv, *, fpc_settings=False, exclude_units=(), emcl_units=()):
                 'translatedFlags': flags, 'positionalSources': sources, 'vendorOptionsReplaced': vendor_flags,
                 'vendorLibrariesReplaced': libraries}
     if mappings:
-        if any(canonical(m['source']) in excluded for m in mappings.values()):
-            fail('Pascal replacement cannot also be excluded')
+        for mapping in mappings.values():
+            if canonical(mapping['source']) in excluded:
+                fail(f"Pascal replacement for {mapping['library']} cannot also be excluded: {mapping['source']}")
         metadata['vendorUnits'] = list(mappings.values())
     if omitted:
         metadata['vendorOptionsOmitted'] = omitted

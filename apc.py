@@ -45,6 +45,8 @@ def build(main, units, output, profile, *, rtl_profile='compact', fixes=(), targ
             if mparm is not None and mparm['projectSha256'] != project['sha256']:
                 raise ValueError('MPARM001: The .mppar changed between command validation and compilation')
             if mparm and mparm.get('vendorUnits'):
+                from compat.mparm import check_unit_sources
+                check_unit_sources(mparm['vendorUnits'], project, listed)
                 inputs = [inputs[0], *(path for path in inputs[1:] if path not in listed[1:])]
             project['additionalSources'] = [str(path) for path in inputs[1:]]
             inputs = [*listed, *inputs[1:]]
