@@ -602,6 +602,8 @@ def record_driver_options(metadata, options, profile):
     """Record effective, repeatable APC options separately from the legacy arguments."""
     # --output belongs to a particular run. A replay must choose its own location.
     driver = ['--fpu', options.fpu]
+    if options.g030_eabi is not None:
+        driver.extend(['--g030-eabi', *map(str, options.g030_eabi)])
     if options.profile is not None:
         driver.extend(['--profile', options.profile])
     if options.dtcm_layout is not None:

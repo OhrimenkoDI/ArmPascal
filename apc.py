@@ -595,6 +595,20 @@ def _retire_mparm_result(output, argv, previous):
         print(f'MPARM004: Previous build result left in place: {exc}', file=sys.stderr)
 
 
+def _add_g030_eabi(command):
+    command.add_argument('--g030-eabi', type=Path, nargs=2, action='append', metavar=('COMPILER','UNITS'),
+                         help='Use a separate verified STM32G030F6 EABI compiler and compact RTL')
+
+
+def _g030_eabi_pair(pairs, diagnostic):
+    if pairs is None:
+        return None
+    if len(pairs) != 1:
+        raise ValueError(f'{diagnostic}: Duplicate option --g030-eabi')
+    # Bind once, so replay from another working directory selects the same pair.
+    return tuple(path.resolve() for path in pairs[0])
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest='command', required=True)
@@ -605,8 +619,7 @@ def main(argv=None):
     compile_cmd = commands.add_parser('build', help='Compile the experimental compatibility subset for a supported ARM target')
     compile_cmd.add_argument('source', type=Path, help='Pascal program or legacy .mppar project')
     compile_cmd.add_argument('--unit', type=Path, action='append', default=[])
-    compile_cmd.add_argument('--g030-eabi', type=Path, nargs=2, metavar=('COMPILER','UNITS'),
-                             help='Use a separate verified STM32G030F6 EABI compiler and compact RTL')
+    _add_g030_eabi(compile_cmd)
     compile_cmd.add_argument('--exclude-unit', action='append', default=[],
                              help='Exclude the named [FILES] unit from a .mppar build (repeatable)')
     compile_cmd.add_argument('--legacy-cli-scope', action='store_true',
@@ -643,6 +656,7 @@ def main(argv=None):
     mparm_cmd = commands.add_parser('mparm', help='Build using legacy mPARM arguments after --')
     mparm_cmd.add_argument('--output', type=Path, default=ROOT/'build/compat')
     mparm_cmd.add_argument('--profile', choices=('debug', 'release'))
+    _add_g030_eabi(mparm_cmd)
     mparm_cmd.add_argument('--optimize-size', action='store_true',
                            help='Choose verified size optimization flags for the selected Release target')
     mparm_cmd.add_argument('--fpu', choices=('auto','soft','hardware'), default='auto',
@@ -684,6 +698,7 @@ def main(argv=None):
             previous = _mparm_result_stamp(args.output)
             extra_plds = []
             try:
+                args.g030_eabi = _g030_eabi_pair(args.g030_eabi, 'MPARM001')
                 project, include_dirs, plds, info = parse_mparm(
                     legacy, fpc_settings=args.fpc_settings, exclude_units=args.exclude_unit,
                     emcl_units=args.emcl_unit, extra_plds=extra_plds,
@@ -715,7 +730,7 @@ def main(argv=None):
             units = [Path(row['source']) for row in (*info.get('extraUnits', ()), *replacements)]
             result = build(project, units, args.output, profile, fixes=args.fix, include_dirs=include_dirs,
                            defines_files=plds, libraries=args.library, exclude_units=args.exclude_unit,
-                           mparm=info, extra_plds=extra_plds,
+                           mparm=info, extra_plds=extra_plds, g030_eabi=args.g030_eabi,
                            fpu=args.fpu, dtcm_layout=args.dtcm_layout, optimize_size=args.optimize_size,
                            goz_g2t_legacy_fpscr=args.goz_g2t_legacy_fpscr, legacy_fpscr=args.legacy_fpscr)
             if '-MSF' not in info['translatedFlags']:
@@ -723,7 +738,7 @@ def main(argv=None):
         else:
             result = build(args.source, args.unit, args.output, args.profile,
                            rtl_profile=args.rtl_profile, fixes=args.fix, target=args.target,
-                           g030_eabi=args.g030_eabi,
+                           g030_eabi=_g030_eabi_pair(args.g030_eabi, 'ABI001'),
                            defines=args.define, defines_files=args.defines_file, include_dirs=args.include_dir,
                            libraries=args.library, legacy_cli_scope=args.legacy_cli_scope, exclude_units=args.exclude_unit,
                            fpu=args.fpu, dtcm_layout=args.dtcm_layout, optimize_size=args.optimize_size,
