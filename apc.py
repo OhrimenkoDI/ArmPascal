@@ -133,7 +133,7 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
         file=Path(file).resolve()
         flags.update(flags_from_pld(_read_input(file, flag_files), str(file)))
     if mparm is not None:
-        from compat.mparm import verify_resolved_inputs
+        from compat.mparm import ActiveIncludes, verify_resolved_inputs
         mparm['resolvedInputs'] = {'sources': source_records, 'definesFiles': flag_files}
         verify_resolved_inputs(mparm, project)
     from compat.goz_window_io import verify as verify_goz_window_io
@@ -141,7 +141,10 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
     from compat.goz_window_commands import verify_build as verify_goz_window_commands
     verify_goz_window_commands(applied_fixes,libraries,selected.name,flags,project)
     resolver=IncludeResolver({p.parent for p in inputs},include_dirs)
-    prepared=[preprocess(text,str(source),flags,include_loader=resolver,known_flags=KNOWN_PREDEFINED) for source,text in zip(inputs,source_texts)]
+    loader = ActiveIncludes(resolver, _read_input, mparm) if mparm is not None else resolver
+    prepared=[preprocess(text,str(source),flags,include_loader=loader,known_flags=KNOWN_PREDEFINED) for source,text in zip(inputs,source_texts)]
+    if mparm is not None:
+        loader.verify()
     from compat.adxl_gpio_f401 import source_for_target as adxl_gpio_source_for_target
     adxl_gpio_source = adxl_gpio_source_for_target(applied_fixes, selected.name)
     fpu = select_fpu(selected, fpu, (directive for _, info in prepared for directive in info.get('fpuDirectives', ())))
@@ -420,6 +423,7 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
             raise ValueError('TOOL003: Compiler or compact RTL identity changed during the build')
         if mparm is not None:
             verify_resolved_inputs(mparm, project)
+            loader.verify()
         if mparm and mparm.get('vendorUnits'):
             from compat.mparm import verify_unit_links
             assembly = (output / (cfg['name'] + '.disasm.txt')).read_text(encoding='ascii')

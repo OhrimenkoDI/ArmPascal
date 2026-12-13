@@ -58,6 +58,10 @@ def verify_resolved_inputs(metadata, project):
     rows = [*resolved['sources'], *resolved['definesFiles']]
     if project is not None:
         rows.append(project)
+    _verify_files(rows)
+
+
+def _verify_files(rows):
     for row in rows:
         path = Path(row['path'])
         try:
@@ -66,6 +70,39 @@ def verify_resolved_inputs(metadata, project):
             raise ValueError(f'MPARM006: Cannot verify selected input {path}: {exc}') from exc
         if actual != row['sha256']:
             raise ValueError(f'MPARM006: Selected input changed during build: {path}')
+
+
+class ActiveIncludes:
+    """Record each active read in expansion order. Keep the lookup operands private."""
+
+    def __init__(self, resolver, read_input, metadata):
+        self.resolver = resolver
+        self.read_input = read_input
+        self.names = []
+        self.rows = []
+        metadata['resolvedInputs']['includes'] = self.rows
+
+    def __call__(self, current, name):
+        path = self.resolver.resolve_path(current, name)
+        text = self.read_input(path, self.rows)
+        self.rows[-1]['includedFrom'] = current
+        self.names.append(name)
+        return str(path), text
+
+    def verify(self):
+        unique = {}
+        for name, row in zip(self.names, self.rows, strict=True):
+            path = Path(row['path'])
+            parent = row['includedFrom']
+            try:
+                selected = self.resolver.resolve_path(parent, name)
+            except (OSError, ValueError) as exc:
+                raise ValueError(f'MPARM006: Cannot resolve include {path} from {parent}: {exc}') from exc
+            if selected != path:
+                raise ValueError(f'MPARM006: Include selection changed in {parent}: {path} -> {selected}')
+            if unique.setdefault(path, row)['sha256'] != row['sha256']:
+                raise ValueError(f'MPARM006: Include changed between reads: {path}')
+        _verify_files(unique.values())
 
 
 def verify_unit_links(mappings, inputs, translated, disassembly):

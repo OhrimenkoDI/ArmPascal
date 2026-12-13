@@ -11,6 +11,10 @@ class IncludeResolver:
             if not root.is_dir():raise ValueError('PP005: Include root is not a directory: '+str(root))
 
     def __call__(self,current,name):
+        resolved = self.resolve_path(current, name)
+        return str(resolved), read_source(resolved)[0]
+
+    def resolve_path(self, current, name):
         name=name.replace('\\','/')
         if ':' in name or name.startswith('/'):
             raise ValueError('Absolute include paths are not allowed: '+name)
@@ -20,5 +24,5 @@ class IncludeResolver:
             resolved=candidate.resolve()
             if not any(resolved.is_relative_to(root) for root in self.allowed):
                 escaped=True;continue
-            if resolved.is_file():return str(resolved),read_source(resolved)[0]
+            if resolved.is_file():return resolved
         raise ValueError(('Include escapes configured roots: ' if escaped else 'Include file not found: ')+name)
