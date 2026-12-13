@@ -1,0 +1,754 @@
+{
+  "hardwareTested": false,
+  "target": "STM32F401RC",
+  "cases": {
+    "ok": {
+      "sourceSha256": "625fe0825cafaa31d351430d108ba5ba8189bb75186abec90fa80b261a0b51b2",
+      "args": "$FFFF,255",
+      "mPARM": {
+        "sha256": "3ab44cee3b89d1e4009c24d54f0cb1fb3cfaa7cb677f0413d800d48b9a2c1558",
+        "values": [
+          65535,
+          255
+        ]
+      },
+      "before": {
+        "debug": {
+          "sha256": "390cdd92408f7ae7e59e909a9b8867f93bc28f7a82e1259d07a5012c145400df",
+          "values": [
+            65535,
+            255
+          ],
+          "call": "80001e0"
+        },
+        "release": {
+          "sha256": "d560313357ae6b5fc8bc1d657a5959728126196ab3b884cdaadf82c1ab315c36",
+          "values": [
+            65535,
+            255
+          ],
+          "call": "80001b4"
+        }
+      },
+      "debug": {
+        "sha256": "390cdd92408f7ae7e59e909a9b8867f93bc28f7a82e1259d07a5012c145400df",
+        "values": [
+          65535,
+          255
+        ],
+        "call": "80001e0"
+      },
+      "release": {
+        "sha256": "d560313357ae6b5fc8bc1d657a5959728126196ab3b884cdaadf82c1ab315c36",
+        "values": [
+          65535,
+          255
+        ],
+        "call": "80001b4"
+      }
+    },
+    "overflow": {
+      "sourceSha256": "61c5984053ba0f6e1df9cd1874c30ef9351733d50ad3073bbe05055c70c2a522",
+      "args": "$1FFFF,257",
+      "mPARM": {
+        "code": 305,
+        "rejected": {
+          "byte": 257,
+          "word": 131071
+        }
+      },
+      "before": {
+        "debug": {
+          "sha256": "dfc9c50b349df6d0c82d85ada95ada530a9750b34c46a05337105907ef757c79",
+          "values": [
+            65535,
+            1
+          ],
+          "call": "80001e0"
+        },
+        "release": {
+          "sha256": "0db24ce42ed0b22287b513eced3edd1ee166319ae40571c17c529eeb21a5d1d6",
+          "values": [
+            65535,
+            1
+          ],
+          "call": "80001b4"
+        }
+      },
+      "debug": {
+        "code": "MP047",
+        "line": 9,
+        "column": 8,
+        "message": "Constant argument 131071 for Save.W is outside word range 0..65535"
+      },
+      "release": {
+        "code": "MP047",
+        "line": 9,
+        "column": 8,
+        "message": "Constant argument 131071 for Save.W is outside word range 0..65535"
+      }
+    },
+    "negative": {
+      "sourceSha256": "0e76a5787b4420cc6832ef7634f4dd618077341b41743e6dad40cd51f3ba581c",
+      "args": "-1,-1",
+      "mPARM": {
+        "code": 305,
+        "rejected": {
+          "byte": -1,
+          "word": -1
+        }
+      },
+      "before": {
+        "debug": {
+          "sha256": "390cdd92408f7ae7e59e909a9b8867f93bc28f7a82e1259d07a5012c145400df",
+          "values": [
+            65535,
+            255
+          ],
+          "call": "80001e0"
+        },
+        "release": {
+          "sha256": "d560313357ae6b5fc8bc1d657a5959728126196ab3b884cdaadf82c1ab315c36",
+          "values": [
+            65535,
+            255
+          ],
+          "call": "80001b4"
+        }
+      },
+      "debug": {
+        "code": "MP047",
+        "line": 9,
+        "column": 8,
+        "message": "Constant argument -1 for Save.W is outside word range 0..65535"
+      },
+      "release": {
+        "code": "MP047",
+        "line": 9,
+        "column": 8,
+        "message": "Constant argument -1 for Save.W is outside word range 0..65535"
+      }
+    },
+    "expression": {
+      "sourceSha256": "80cee9b8d5b9e911330878e917a2b8c28bb3d9a0d320bb3aa6767fe11dd75c72",
+      "args": "65535+1, 255+1",
+      "mPARM": {
+        "code": 305,
+        "rejected": {
+          "byte": 256,
+          "word": 65536
+        }
+      },
+      "before": {
+        "debug": {
+          "sha256": "32812978f770f2039bf62c14a7f4f8ee4e827b277fa6a2c7f869bb441b294d7f",
+          "values": [
+            0,
+            0
+          ],
+          "call": "80001e0"
+        },
+        "release": {
+          "sha256": "448b4e9de608243c4ecf3ad4d4fc43b55e503f5f2a640ceb0713a487c61a7620",
+          "values": [
+            0,
+            0
+          ],
+          "call": "80001b2"
+        }
+      },
+      "debug": {
+        "code": "MP047",
+        "line": 9,
+        "column": 8,
+        "message": "Constant argument 65536 for Save.W is outside word range 0..65535"
+      },
+      "release": {
+        "code": "MP047",
+        "line": 9,
+        "column": 8,
+        "message": "Constant argument 65536 for Save.W is outside word range 0..65535"
+      }
+    },
+    "cast": {
+      "sourceSha256": "fb18c8c79363927ec0034b5456973019c9d57743ff56981d284407d55bda60e8",
+      "args": "Word($1FFFF), Byte(257)",
+      "mPARM": {
+        "sha256": "6858a98dd3414b3386ab8f0c950e82bf9f9200e6a864f939b66468237a7abb95",
+        "values": [
+          65535,
+          1
+        ]
+      },
+      "before": {
+        "debug": {
+          "sha256": "dfc9c50b349df6d0c82d85ada95ada530a9750b34c46a05337105907ef757c79",
+          "values": [
+            65535,
+            1
+          ],
+          "call": "80001e0"
+        },
+        "release": {
+          "sha256": "0db24ce42ed0b22287b513eced3edd1ee166319ae40571c17c529eeb21a5d1d6",
+          "values": [
+            65535,
+            1
+          ],
+          "call": "80001b4"
+        }
+      },
+      "debug": {
+        "sha256": "dfc9c50b349df6d0c82d85ada95ada530a9750b34c46a05337105907ef757c79",
+        "values": [
+          65535,
+          1
+        ],
+        "call": "80001e0"
+      },
+      "release": {
+        "sha256": "0db24ce42ed0b22287b513eced3edd1ee166319ae40571c17c529eeb21a5d1d6",
+        "values": [
+          65535,
+          1
+        ],
+        "call": "80001b4"
+      }
+    },
+    "hex": {
+      "sourceSha256": "db7498221cefe05f6b0a844b27820b6c19833d7db985806815ca3cb98dfb51a6",
+      "args": "$FFFFFFFF,$FFFF",
+      "mPARM": {
+        "code": 305,
+        "rejected": {
+          "byte": 65535,
+          "word": 4294967295
+        }
+      },
+      "before": {
+        "debug": {
+          "sha256": "390cdd92408f7ae7e59e909a9b8867f93bc28f7a82e1259d07a5012c145400df",
+          "values": [
+            65535,
+            255
+          ],
+          "call": "80001e0"
+        },
+        "release": {
+          "sha256": "d560313357ae6b5fc8bc1d657a5959728126196ab3b884cdaadf82c1ab315c36",
+          "values": [
+            65535,
+            255
+          ],
+          "call": "80001b4"
+        }
+      },
+      "debug": {
+        "code": "MP047",
+        "line": 9,
+        "column": 8,
+        "message": "Constant argument 4294967295 for Save.W is outside word range 0..65535"
+      },
+      "release": {
+        "code": "MP047",
+        "line": 9,
+        "column": 8,
+        "message": "Constant argument 4294967295 for Save.W is outside word range 0..65535"
+      }
+    },
+    "paren": {
+      "sourceSha256": "9d5c8caa557802464a3c2031675c67f07bf00428deece327c6ac69f6f2e2368d",
+      "args": "(65535+1), (255+1)",
+      "mPARM": {
+        "code": 305,
+        "rejected": {
+          "byte": 256,
+          "word": 65536
+        }
+      },
+      "before": {
+        "debug": {
+          "sha256": "32812978f770f2039bf62c14a7f4f8ee4e827b277fa6a2c7f869bb441b294d7f",
+          "values": [
+            0,
+            0
+          ],
+          "call": "80001e0"
+        },
+        "release": {
+          "sha256": "448b4e9de608243c4ecf3ad4d4fc43b55e503f5f2a640ceb0713a487c61a7620",
+          "values": [
+            0,
+            0
+          ],
+          "call": "80001b2"
+        }
+      },
+      "debug": {
+        "code": "MP047",
+        "line": 9,
+        "column": 8,
+        "message": "Constant argument 65536 for Save.W is outside word range 0..65535"
+      },
+      "release": {
+        "code": "MP047",
+        "line": 9,
+        "column": 8,
+        "message": "Constant argument 65536 for Save.W is outside word range 0..65535"
+      }
+    },
+    "mixed": {
+      "sourceSha256": "752c193c04a5ce97de3db86399cbf3fdbd00b911f92516194f75bb4b9f91d326",
+      "args": "65535-1, 256-1",
+      "mPARM": {
+        "sha256": "35f8917abed2e9dbed726b8d444d7da840ffcbac3fe2b0ff8e94a734059528bd",
+        "values": [
+          65534,
+          255
+        ]
+      },
+      "before": {
+        "debug": {
+          "sha256": "ee5859ce028efa083fc44c808aaa12201fd453068f520d833635552b3a29a652",
+          "values": [
+            65534,
+            255
+          ],
+          "call": "80001e0"
+        },
+        "release": {
+          "sha256": "f03a46849a395f3b30d1c2ae12d81dd64b48a6fbaaaa45f0b829c4a0d8028a11",
+          "values": [
+            65534,
+            255
+          ],
+          "call": "80001b4"
+        }
+      },
+      "debug": {
+        "sha256": "ee5859ce028efa083fc44c808aaa12201fd453068f520d833635552b3a29a652",
+        "values": [
+          65534,
+          255
+        ],
+        "call": "80001e0"
+      },
+      "release": {
+        "sha256": "f03a46849a395f3b30d1c2ae12d81dd64b48a6fbaaaa45f0b829c4a0d8028a11",
+        "values": [
+          65534,
+          255
+        ],
+        "call": "80001b4"
+      }
+    },
+    "sum": {
+      "sourceSha256": "135aa74fdfe1ca1b4315c6f0221d4a06b9f1aed60cc0b26110bb1b622776e06a",
+      "args": "32768+32768,128+128",
+      "mPARM": {
+        "code": 305,
+        "rejected": {
+          "byte": 256,
+          "word": 65536
+        }
+      },
+      "before": {
+        "debug": {
+          "sha256": "32812978f770f2039bf62c14a7f4f8ee4e827b277fa6a2c7f869bb441b294d7f",
+          "values": [
+            0,
+            0
+          ],
+          "call": "80001e0"
+        },
+        "release": {
+          "sha256": "448b4e9de608243c4ecf3ad4d4fc43b55e503f5f2a640ceb0713a487c61a7620",
+          "values": [
+            0,
+            0
+          ],
+          "call": "80001b2"
+        }
+      },
+      "debug": {
+        "code": "MP047",
+        "line": 9,
+        "column": 8,
+        "message": "Constant argument 65536 for Save.W is outside word range 0..65535"
+      },
+      "release": {
+        "code": "MP047",
+        "line": 9,
+        "column": 8,
+        "message": "Constant argument 65536 for Save.W is outside word range 0..65535"
+      }
+    },
+    "unary": {
+      "sourceSha256": "fea60d2125862bfdbaf51645dac083a129ac2c071c139295b81d5c756b8b0fa5",
+      "args": "+65536,+256",
+      "mPARM": {
+        "code": 305,
+        "rejected": {
+          "byte": 256,
+          "word": 65536
+        }
+      },
+      "before": {
+        "debug": {
+          "sha256": "32812978f770f2039bf62c14a7f4f8ee4e827b277fa6a2c7f869bb441b294d7f",
+          "values": [
+            0,
+            0
+          ],
+          "call": "80001e0"
+        },
+        "release": {
+          "sha256": "448b4e9de608243c4ecf3ad4d4fc43b55e503f5f2a640ceb0713a487c61a7620",
+          "values": [
+            0,
+            0
+          ],
+          "call": "80001b2"
+        }
+      },
+      "debug": {
+        "code": "MP047",
+        "line": 9,
+        "column": 8,
+        "message": "Constant argument 65536 for Save.W is outside word range 0..65535"
+      },
+      "release": {
+        "code": "MP047",
+        "line": 9,
+        "column": 8,
+        "message": "Constant argument 65536 for Save.W is outside word range 0..65535"
+      }
+    },
+    "subzero": {
+      "sourceSha256": "2683ed3d06333de683f351cc586ab27acdffbfbeac4f6941cc0247657c81007a",
+      "args": "0-1,0-1",
+      "mPARM": {
+        "code": 305,
+        "rejected": {
+          "byte": -1,
+          "word": -1
+        }
+      },
+      "before": {
+        "release": {
+          "sha256": "d560313357ae6b5fc8bc1d657a5959728126196ab3b884cdaadf82c1ab315c36",
+          "values": [
+            65535,
+            255
+          ],
+          "call": "80001b4"
+        }
+      },
+      "debug": {
+        "code": "MP047",
+        "line": 9,
+        "column": 8,
+        "message": "Constant argument -1 for Save.W is outside word range 0..65535"
+      },
+      "release": {
+        "code": "MP047",
+        "line": 9,
+        "column": 8,
+        "message": "Constant argument -1 for Save.W is outside word range 0..65535"
+      }
+    },
+    "intermediate": {
+      "sourceSha256": "b504eb7fa7a0ee5ccf8938929bd720984f7bcd542d85d4810fd9caf8a50df657",
+      "args": "65535+1-1, 255+1-1",
+      "mPARM": {
+        "sha256": "3ab44cee3b89d1e4009c24d54f0cb1fb3cfaa7cb677f0413d800d48b9a2c1558",
+        "values": [
+          65535,
+          255
+        ]
+      },
+      "before": {
+        "release": {
+          "sha256": "d560313357ae6b5fc8bc1d657a5959728126196ab3b884cdaadf82c1ab315c36",
+          "values": [
+            65535,
+            255
+          ],
+          "call": "80001b4"
+        }
+      },
+      "debug": {
+        "sha256": "390cdd92408f7ae7e59e909a9b8867f93bc28f7a82e1259d07a5012c145400df",
+        "values": [
+          65535,
+          255
+        ],
+        "call": "80001e0"
+      },
+      "release": {
+        "sha256": "d560313357ae6b5fc8bc1d657a5959728126196ab3b884cdaadf82c1ab315c36",
+        "values": [
+          65535,
+          255
+        ],
+        "call": "80001b4"
+      }
+    },
+    "large": {
+      "sourceSha256": "42de910eb119e30c9bf7a55831551c71b64962c34c29e0ca3dffeab6fc76ce6f",
+      "args": "$FFFFFFFF+2, $FFFFFFFF+2",
+      "mPARM": {
+        "code": 305,
+        "rejected": {
+          "byte": 4294967297,
+          "word": 4294967297
+        }
+      },
+      "before": {
+        "release": {
+          "sha256": "4ded159d5dfce773fe35f5dc967e9cab22017604763f79bf56073d900f6dec09",
+          "values": [
+            1,
+            1
+          ],
+          "call": "80001b2"
+        }
+      },
+      "debug": {
+        "code": "MP047",
+        "line": 9,
+        "column": 8,
+        "message": "Constant argument 4294967297 for Save.W is outside word range 0..65535"
+      },
+      "release": {
+        "code": "MP047",
+        "line": 9,
+        "column": 8,
+        "message": "Constant argument 4294967297 for Save.W is outside word range 0..65535"
+      }
+    },
+    "nested": {
+      "sourceSha256": "35dcb4e5170fcf707a8247e18d93c7eb229466779e7d214e0513f6c19bff1f16",
+      "args": "((65535)+1), ((255)+1)",
+      "mPARM": {
+        "code": 305,
+        "rejected": {
+          "byte": 256,
+          "word": 65536
+        }
+      },
+      "before": {
+        "release": {
+          "sha256": "448b4e9de608243c4ecf3ad4d4fc43b55e503f5f2a640ceb0713a487c61a7620",
+          "values": [
+            0,
+            0
+          ],
+          "call": "80001b2"
+        }
+      },
+      "debug": {
+        "code": "MP047",
+        "line": 9,
+        "column": 8,
+        "message": "Constant argument 65536 for Save.W is outside word range 0..65535"
+      },
+      "release": {
+        "code": "MP047",
+        "line": 9,
+        "column": 8,
+        "message": "Constant argument 65536 for Save.W is outside word range 0..65535"
+      }
+    },
+    "signedzero": {
+      "sourceSha256": "675a964dda68388ce3748ec52b56f0cc8fcba1901f023e21d917d7843a4494ff",
+      "args": "-0,-0",
+      "mPARM": {
+        "sha256": "13eb02af023a6cd34e873159a8fbf6b08d550cf8cdb5494b68f5aa5ea9e79a7a",
+        "values": [
+          0,
+          0
+        ]
+      },
+      "before": {
+        "release": {
+          "sha256": "448b4e9de608243c4ecf3ad4d4fc43b55e503f5f2a640ceb0713a487c61a7620",
+          "values": [
+            0,
+            0
+          ],
+          "call": "80001b2"
+        }
+      },
+      "debug": {
+        "sha256": "32812978f770f2039bf62c14a7f4f8ee4e827b277fa6a2c7f869bb441b294d7f",
+        "values": [
+          0,
+          0
+        ],
+        "call": "80001e0"
+      },
+      "release": {
+        "sha256": "448b4e9de608243c4ecf3ad4d4fc43b55e503f5f2a640ceb0713a487c61a7620",
+        "values": [
+          0,
+          0
+        ],
+        "call": "80001b2"
+      }
+    },
+    "signedmin": {
+      "sourceSha256": "068c10919a979153433e2595c7a5cf6ec51fed334c4354dc9f846ea2afc777ee",
+      "args": "-65536,-256",
+      "mPARM": {
+        "code": 305,
+        "rejected": {
+          "byte": -256,
+          "word": -65536
+        }
+      },
+      "before": {
+        "release": {
+          "sha256": "448b4e9de608243c4ecf3ad4d4fc43b55e503f5f2a640ceb0713a487c61a7620",
+          "values": [
+            0,
+            0
+          ],
+          "call": "80001b2"
+        }
+      },
+      "debug": {
+        "code": "MP047",
+        "line": 9,
+        "column": 8,
+        "message": "Constant argument -65536 for Save.W is outside word range 0..65535"
+      },
+      "release": {
+        "code": "MP047",
+        "line": 9,
+        "column": 8,
+        "message": "Constant argument -65536 for Save.W is outside word range 0..65535"
+      }
+    },
+    "parent": {
+      "sourceSha256": "0951c151c9865916442b4ac900d633dbe5e35321f5d58e624c473e9bdd28f151",
+      "args": "(65535+1)-1,(255+1)-1",
+      "mPARM": {
+        "sha256": "3ab44cee3b89d1e4009c24d54f0cb1fb3cfaa7cb677f0413d800d48b9a2c1558",
+        "values": [
+          65535,
+          255
+        ]
+      },
+      "before": {
+        "release": {
+          "sha256": "d560313357ae6b5fc8bc1d657a5959728126196ab3b884cdaadf82c1ab315c36",
+          "values": [
+            65535,
+            255
+          ],
+          "call": "80001b4"
+        }
+      },
+      "debug": {
+        "sha256": "390cdd92408f7ae7e59e909a9b8867f93bc28f7a82e1259d07a5012c145400df",
+        "values": [
+          65535,
+          255
+        ],
+        "call": "80001e0"
+      },
+      "release": {
+        "sha256": "d560313357ae6b5fc8bc1d657a5959728126196ab3b884cdaadf82c1ab315c36",
+        "values": [
+          65535,
+          255
+        ],
+        "call": "80001b4"
+      }
+    },
+    "mixedNeg": {
+      "sourceSha256": "0f91315adefcfbde930734dd863b5cfe269c4f6c9a236c6711f6a5e5f77a2059",
+      "args": "1+(-2),1+(-2)",
+      "mPARM": {
+        "code": 305,
+        "rejected": {
+          "byte": -1,
+          "word": -1
+        }
+      },
+      "before": {
+        "release": {
+          "sha256": "d560313357ae6b5fc8bc1d657a5959728126196ab3b884cdaadf82c1ab315c36",
+          "values": [
+            65535,
+            255
+          ],
+          "call": "80001b4"
+        }
+      },
+      "debug": {
+        "code": "MP047",
+        "line": 9,
+        "column": 8,
+        "message": "Constant argument -1 for Save.W is outside word range 0..65535"
+      },
+      "release": {
+        "code": "MP047",
+        "line": 9,
+        "column": 8,
+        "message": "Constant argument -1 for Save.W is outside word range 0..65535"
+      }
+    },
+    "byte": {
+      "sourceSha256": "f0cccade554b3c61d287d8089180e85611a7c4aea750c06f9d06cfad98f0807b",
+      "args": "0,256",
+      "mPARM": {
+        "code": 305,
+        "rejected": {
+          "byte": 256
+        }
+      },
+      "debug": {
+        "code": "MP047",
+        "line": 9,
+        "column": 10,
+        "message": "Constant argument 256 for Save.B is outside byte range 0..255"
+      },
+      "release": {
+        "code": "MP047",
+        "line": 9,
+        "column": 10,
+        "message": "Constant argument 256 for Save.B is outside byte range 0..255"
+      }
+    }
+  },
+  "typedOverload": {
+    "sourceSha256": "c1437289cc532857d5420fb3468bebbda23b07ead26604cea54e5235c11a04b4",
+    "debug": {
+      "sha256": "ebab51de4387a96ce375a0c25c6269233ab6511787749a96f7fb2125c820a5d3",
+      "values": [
+        131071,
+        257
+      ],
+      "call": "80001de",
+      "symbol": "P$SIMPLECALL_$$_SAVE$LONGWORD$LONGWORD"
+    },
+    "release": {
+      "sha256": "79eb96fa11cae36a174fdf2f0841a5bd1b9323614cba6d49424313ce41e56b14",
+      "values": [
+        131071,
+        257
+      ],
+      "call": "80001b4",
+      "symbol": "P$SIMPLECALL_$$_SAVE$LONGWORD$LONGWORD"
+    }
+  },
+  "inputs": {
+    "tests/check_argument_constants.py": "9697e3fc0bf1281ada17f5d4c45a7075b0498ff0498bd6ab0bb936799da9dca1",
+    "tests/test_argument_constants.py": "8eeb47b0ac8e24f1469ee6ffa2d3b1f3043352f539cefef639bd8122264947f4",
+    "compat/argument_constants.py": "c4b92ca0787da77bd2fbff91328c14af631e889bb5801a5631f97c58c926095c",
+    "compat/frontend.py": "921b69c7683acdc7dd6ae0d9b8a36cf84bc53f48a8d7b7ed292277e68c370e1e",
+    "fpc-arm/source/compiler/ppcrossarm.exe": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8"
+  }
+}

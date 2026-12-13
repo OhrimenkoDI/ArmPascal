@@ -443,6 +443,8 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
                                  'MP012', 'Expected program NAME; or unit NAME;')
     if sig[1].text.lower() in ('mikrotypes', 'mikrocompat', 'mikrostrings', 'apcdevicememory'):
         raise CompatibilityError(path, sig[1], 'MP015', 'Module name is reserved for the compatibility runtime')
+    from .argument_constants import check_argument_constants
+    check_argument_constants(sig, path)
     for i, t in enumerate(sig):
         if t.kind == 'id' and t.text.lower() in DIRECT_FUNCTIONS:
             if i == 0 or i+1 == len(sig) or sig[i+1].text != '(' or sig[i-1].text.lower() in ('.', 'function', 'procedure'):
