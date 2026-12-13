@@ -1,0 +1,623 @@
+{
+  "compilerSha256": "2ce5bf50d74c2eb5c5b9041b356027ec87b2446699852065031c9c2b9c16173f",
+  "builderSha256": "1acc78cd97f2d4bb3cc7375154d558bd5a1d30a29c85517a6a0554de4b243f8c",
+  "testSha256": "7ad977644d51c45f1c03798bb40d8b6a64adb5a6628979e44d7407b43c67368a",
+  "engineSha256": "b3e874ddf323d5d2caa4945f24909810fdcb881a4399685f2437455e2c222fee",
+  "hardwareTested": false,
+  "units": {
+    "STM32F401CC": {
+      "fingerprint": "9320d821887917ab7e24e6d8719431e7ef68ac1b8a58167baad1274b4838b1f0",
+      "inputs": {
+        "architecture": "ARMV7EM",
+        "fpu": "FPV4_S16",
+        "abiFlag": "-CaEABI",
+        "compilerSha256": "2ce5bf50d74c2eb5c5b9041b356027ec87b2446699852065031c9c2b9c16173f",
+        "assemblerSha256": "01f51c7c4342d62453d9dc2700706c2c1a067f6cb6c2ebc6f401b26fb7079b5d",
+        "sourceCommit": "0d122c49534b480be9284c21bd60b53d99904346",
+        "projectCommit": "92ad43b13a7539197e21b4188e6ed1e721749ea8",
+        "builderSha256": "1acc78cd97f2d4bb3cc7375154d558bd5a1d30a29c85517a6a0554de4b243f8c"
+      },
+      "artifacts": {
+        "system.o": "3552b0f7b5428020b412c50910754e3c5d9ab5d333181dd8e42294e7e2360fd1",
+        "system.ppu": "047a8a52093ccd72720d20e89ae6a91fac43f0f0bf276597c8dca74d5297b34e",
+        "objpas.o": "b83979ecdefb32bcc2eef159dfda6575fa81d872ecff1592300759be7cb9c118",
+        "objpas.ppu": "ff00c56395f16c833540a5700342536c0f6856c5ac636e3608202fcc0c194b84",
+        "heapmgr.o": "a602c057d53af3d3adfd608d6e4dd664b81ca31db951809c84b845e71190156f",
+        "heapmgr.ppu": "efabe91068fb98723317ed13410641be2b157cba20a30f204b2f93ea2a3ca8c3"
+      }
+    },
+    "STM32F401RC": {
+      "fingerprint": "9320d821887917ab7e24e6d8719431e7ef68ac1b8a58167baad1274b4838b1f0",
+      "inputs": {
+        "architecture": "ARMV7EM",
+        "fpu": "FPV4_S16",
+        "abiFlag": "-CaEABI",
+        "compilerSha256": "2ce5bf50d74c2eb5c5b9041b356027ec87b2446699852065031c9c2b9c16173f",
+        "assemblerSha256": "01f51c7c4342d62453d9dc2700706c2c1a067f6cb6c2ebc6f401b26fb7079b5d",
+        "sourceCommit": "0d122c49534b480be9284c21bd60b53d99904346",
+        "projectCommit": "92ad43b13a7539197e21b4188e6ed1e721749ea8",
+        "builderSha256": "1acc78cd97f2d4bb3cc7375154d558bd5a1d30a29c85517a6a0554de4b243f8c"
+      },
+      "artifacts": {
+        "system.o": "3552b0f7b5428020b412c50910754e3c5d9ab5d333181dd8e42294e7e2360fd1",
+        "system.ppu": "9a6804c0124226cafa5c3e3b5f4a349be014422645ae8856a424a5d2fc4ea8bc",
+        "objpas.o": "b83979ecdefb32bcc2eef159dfda6575fa81d872ecff1592300759be7cb9c118",
+        "objpas.ppu": "b74f2bec7a065e1407907eca4d7268671c7e7685b368eeb047b45fd5ca53b68a",
+        "heapmgr.o": "a602c057d53af3d3adfd608d6e4dd664b81ca31db951809c84b845e71190156f",
+        "heapmgr.ppu": "f1946756e10942b2b9368eed7f5352e955e75adb9c0b27865d566106bd89b1e2"
+      }
+    },
+    "STM32F103RB": {
+      "fingerprint": "9b813b6303a516344e124ea40d900f811882ee440f4dceb94ec2f0fcfa409145",
+      "inputs": {
+        "architecture": "ARMV7M",
+        "fpu": "SOFT",
+        "abiFlag": "-CaEABI",
+        "compilerSha256": "2ce5bf50d74c2eb5c5b9041b356027ec87b2446699852065031c9c2b9c16173f",
+        "assemblerSha256": "01f51c7c4342d62453d9dc2700706c2c1a067f6cb6c2ebc6f401b26fb7079b5d",
+        "sourceCommit": "0d122c49534b480be9284c21bd60b53d99904346",
+        "projectCommit": "92ad43b13a7539197e21b4188e6ed1e721749ea8",
+        "builderSha256": "1acc78cd97f2d4bb3cc7375154d558bd5a1d30a29c85517a6a0554de4b243f8c"
+      },
+      "artifacts": {
+        "system.o": "e2986fb01aabfbe2e2145bf3fd8e8ffca9bb20ee278374388d60a7f81177db3b",
+        "system.ppu": "44293f2e79b6badf88a6e09a5ea71df47d6e99c96b492139adc325118ff4ce67",
+        "objpas.o": "4cd89fbce88cdfbaa622014f064b694f0968a5cd813458a050d8fa1a33afd0ed",
+        "objpas.ppu": "dc7f64e341755a58d0b3d2cf143a6ad8f4d4bac79e3527309d05f3f991eb3a60",
+        "heapmgr.o": "1041c4613f1c7d94dc976c3e945274112fa848f55dea87479475c9f1be5f2987",
+        "heapmgr.ppu": "9db2c866c68fe067c2a9dccd97e28acc2612f7c96555bfdb8917df6198e15ffc"
+      }
+    },
+    "STM32F767ZI": {
+      "fingerprint": "96ce24492548557894e9d3cd97ad5b4a111f1926babf3dac729a9026f911b838",
+      "inputs": {
+        "architecture": "ARMV7EM",
+        "fpu": "VFPV3_D16",
+        "abiFlag": "-CaEABI",
+        "compilerSha256": "2ce5bf50d74c2eb5c5b9041b356027ec87b2446699852065031c9c2b9c16173f",
+        "assemblerSha256": "01f51c7c4342d62453d9dc2700706c2c1a067f6cb6c2ebc6f401b26fb7079b5d",
+        "sourceCommit": "0d122c49534b480be9284c21bd60b53d99904346",
+        "projectCommit": "92ad43b13a7539197e21b4188e6ed1e721749ea8",
+        "builderSha256": "1acc78cd97f2d4bb3cc7375154d558bd5a1d30a29c85517a6a0554de4b243f8c"
+      },
+      "artifacts": {
+        "system.o": "5cddadaa29ac897950445175e775e4195021f8126f3d9414446ff2de4ea84f8b",
+        "system.ppu": "3006b354f70a679c0a2e89b99d50407ea6be0b525119a54e7beef0699e24079a",
+        "objpas.o": "325b0e33081d3b4b46e17957b2f42c4a910ee124bb64b041d2abde28e749030a",
+        "objpas.ppu": "9521debe9d74822a4bba15d67ee00511c692d185f6c675f8cd4579eb5bb3d913",
+        "heapmgr.o": "5e94eed3f6304ddc56971187b954bb58cf9d9d1d74405faa8414fb2888e7277f",
+        "heapmgr.ppu": "1bd39a987405e003efdbeb4bb45d99be675e0fa313bd6d03f905a8683d67558a"
+      }
+    },
+    "STM32H743VI": {
+      "fingerprint": "96ce24492548557894e9d3cd97ad5b4a111f1926babf3dac729a9026f911b838",
+      "inputs": {
+        "architecture": "ARMV7EM",
+        "fpu": "VFPV3_D16",
+        "abiFlag": "-CaEABI",
+        "compilerSha256": "2ce5bf50d74c2eb5c5b9041b356027ec87b2446699852065031c9c2b9c16173f",
+        "assemblerSha256": "01f51c7c4342d62453d9dc2700706c2c1a067f6cb6c2ebc6f401b26fb7079b5d",
+        "sourceCommit": "0d122c49534b480be9284c21bd60b53d99904346",
+        "projectCommit": "92ad43b13a7539197e21b4188e6ed1e721749ea8",
+        "builderSha256": "1acc78cd97f2d4bb3cc7375154d558bd5a1d30a29c85517a6a0554de4b243f8c"
+      },
+      "artifacts": {
+        "system.o": "5cddadaa29ac897950445175e775e4195021f8126f3d9414446ff2de4ea84f8b",
+        "system.ppu": "d66c2d2035b18d0e0e3603a7f74ace9085891c5d9baaad470e7be9d14fa24f7e",
+        "objpas.o": "325b0e33081d3b4b46e17957b2f42c4a910ee124bb64b041d2abde28e749030a",
+        "objpas.ppu": "84e0708939d45e595b0cf6b0277bb5815d141cb82edc2d24978583b3cff9d694",
+        "heapmgr.o": "5e94eed3f6304ddc56971187b954bb58cf9d9d1d74405faa8414fb2888e7277f",
+        "heapmgr.ppu": "d157f68229956efdfad5ce9c94fe690fcfcc0786e0873074de54b0ef70d2516d"
+      }
+    }
+  },
+  "images": [
+    {
+      "target": "STM32F401CC",
+      "rtlEntrySp": {
+        "HEAPMGR_$$_SYSGETMEM$": [
+          536936368,
+          536936336
+        ],
+        "HEAPMGR_$$_SYSFREEMEM$": [
+          536936368,
+          536936344
+        ],
+        "FPC_ANSISTR_SETLENGTH": [
+          536936376
+        ]
+      },
+      "profile": "debug",
+      "bytes": 3301,
+      "reset": "0x8000919",
+      "sp": 536936448,
+      "callSite": "0x80002de",
+      "spAndArguments": [
+        536936376,
+        11,
+        22,
+        33,
+        44,
+        4294967039,
+        65534,
+        536871168
+      ],
+      "results": [
+        536871168,
+        17,
+        49,
+        4294919921,
+        18334,
+        0
+      ],
+      "binSha256": "0ac21ddad55724dda1ccffdd2039628f78a7426006a63d7859e310d162976e38",
+      "disassemblySha256": "fdfab218b6667b4e04a6cc79afc5c7014468f7051b2504a4f561e742a9f6322a"
+    },
+    {
+      "target": "STM32F401CC",
+      "rtlEntrySp": {
+        "HEAPMGR_$$_SYSGETMEM$": [
+          536936368,
+          536936336
+        ],
+        "HEAPMGR_$$_SYSFREEMEM$": [
+          536936368,
+          536936344
+        ],
+        "FPC_ANSISTR_SETLENGTH": [
+          536936376
+        ]
+      },
+      "profile": "release",
+      "bytes": 3149,
+      "reset": "0x8000881",
+      "sp": 536936448,
+      "callSite": "0x8000266",
+      "spAndArguments": [
+        536936376,
+        11,
+        22,
+        33,
+        44,
+        4294967039,
+        65534,
+        536871164
+      ],
+      "results": [
+        536871164,
+        17,
+        49,
+        4294919921,
+        18334,
+        0
+      ],
+      "binSha256": "5976982eaa35b5383fc8431dd71e130e54a4105f2c63021e2fbf03028083f013",
+      "disassemblySha256": "ff8e8167c40c2678b001f5e0b6c9f1b1da3157d9a400b281735872a3ac12b385"
+    },
+    {
+      "target": "STM32F401RC",
+      "rtlEntrySp": {
+        "HEAPMGR_$$_SYSGETMEM$": [
+          536936368,
+          536936336
+        ],
+        "HEAPMGR_$$_SYSFREEMEM$": [
+          536936368,
+          536936344
+        ],
+        "FPC_ANSISTR_SETLENGTH": [
+          536936376
+        ]
+      },
+      "profile": "debug",
+      "bytes": 3301,
+      "reset": "0x8000919",
+      "sp": 536936448,
+      "callSite": "0x80002de",
+      "spAndArguments": [
+        536936376,
+        11,
+        22,
+        33,
+        44,
+        4294967039,
+        65534,
+        536871168
+      ],
+      "results": [
+        536871168,
+        17,
+        49,
+        4294919921,
+        18334,
+        0
+      ],
+      "binSha256": "0ac21ddad55724dda1ccffdd2039628f78a7426006a63d7859e310d162976e38",
+      "disassemblySha256": "fdfab218b6667b4e04a6cc79afc5c7014468f7051b2504a4f561e742a9f6322a"
+    },
+    {
+      "target": "STM32F401RC",
+      "rtlEntrySp": {
+        "HEAPMGR_$$_SYSGETMEM$": [
+          536936368,
+          536936336
+        ],
+        "HEAPMGR_$$_SYSFREEMEM$": [
+          536936368,
+          536936344
+        ],
+        "FPC_ANSISTR_SETLENGTH": [
+          536936376
+        ]
+      },
+      "profile": "release",
+      "bytes": 3149,
+      "reset": "0x8000881",
+      "sp": 536936448,
+      "callSite": "0x8000266",
+      "spAndArguments": [
+        536936376,
+        11,
+        22,
+        33,
+        44,
+        4294967039,
+        65534,
+        536871164
+      ],
+      "results": [
+        536871164,
+        17,
+        49,
+        4294919921,
+        18334,
+        0
+      ],
+      "binSha256": "5976982eaa35b5383fc8431dd71e130e54a4105f2c63021e2fbf03028083f013",
+      "disassemblySha256": "ff8e8167c40c2678b001f5e0b6c9f1b1da3157d9a400b281735872a3ac12b385"
+    },
+    {
+      "target": "STM32F103RB",
+      "rtlEntrySp": {
+        "HEAPMGR_$$_SYSGETMEM$": [
+          536891312,
+          536891280
+        ],
+        "HEAPMGR_$$_SYSFREEMEM$": [
+          536891312,
+          536891288
+        ],
+        "FPC_ANSISTR_SETLENGTH": [
+          536891320
+        ]
+      },
+      "profile": "debug",
+      "bytes": 3061,
+      "reset": "0x8000859",
+      "sp": 536891392,
+      "callSite": "0x8000236",
+      "spAndArguments": [
+        536891320,
+        11,
+        22,
+        33,
+        44,
+        4294967039,
+        65534,
+        536871168
+      ],
+      "results": [
+        536871168,
+        17,
+        49,
+        4294919921,
+        18334,
+        0
+      ],
+      "binSha256": "b952df2ec506b5690614af8cf5ec5bba6cc3e666fc6a33ad88f3ea307eb0f9c7",
+      "disassemblySha256": "98f47ef43b93cc8f8f62d97259b960ebcf3f15b3f00864882c2ef5df3ff8b86b"
+    },
+    {
+      "target": "STM32F103RB",
+      "rtlEntrySp": {
+        "HEAPMGR_$$_SYSGETMEM$": [
+          536891312,
+          536891280
+        ],
+        "HEAPMGR_$$_SYSFREEMEM$": [
+          536891312,
+          536891288
+        ],
+        "FPC_ANSISTR_SETLENGTH": [
+          536891320
+        ]
+      },
+      "profile": "release",
+      "bytes": 2909,
+      "reset": "0x80007c1",
+      "sp": 536891392,
+      "callSite": "0x80001be",
+      "spAndArguments": [
+        536891320,
+        11,
+        22,
+        33,
+        44,
+        4294967039,
+        65534,
+        536871164
+      ],
+      "results": [
+        536871164,
+        17,
+        49,
+        4294919921,
+        18334,
+        0
+      ],
+      "binSha256": "8cc4d8c765dfd364f95ed432e2dacaf3995edf01ff8b9a7ff161667a4ba71c53",
+      "disassemblySha256": "64d8669a2795cfd9aaf062d2b36e7bf335a8941763b3a2efcb5121a4a9a3ec5a"
+    },
+    {
+      "target": "STM32F767ZI",
+      "rtlEntrySp": {
+        "HEAPMGR_$$_SYSGETMEM$": [
+          537395120,
+          537395088
+        ],
+        "HEAPMGR_$$_SYSFREEMEM$": [
+          537395120,
+          537395096
+        ],
+        "FPC_ANSISTR_SETLENGTH": [
+          537395128
+        ]
+      },
+      "profile": "debug",
+      "bytes": 3369,
+      "reset": "0x800095d",
+      "sp": 537395200,
+      "callSite": "0x8000342",
+      "spAndArguments": [
+        537395128,
+        11,
+        22,
+        33,
+        44,
+        4294967039,
+        65534,
+        537002240
+      ],
+      "results": [
+        537002240,
+        17,
+        49,
+        4294919921,
+        18334,
+        0
+      ],
+      "binSha256": "629c40bf49aabb8a107b566e7aa5d7b03ab20bdce7abc36177ca731a90697d0c",
+      "disassemblySha256": "7072043f298d89ed551232f40a593965bdffef8fb2bad1449497017c1605368a"
+    },
+    {
+      "target": "STM32F767ZI",
+      "rtlEntrySp": {
+        "HEAPMGR_$$_SYSGETMEM$": [
+          537395120,
+          537395088
+        ],
+        "HEAPMGR_$$_SYSFREEMEM$": [
+          537395120,
+          537395096
+        ],
+        "FPC_ANSISTR_SETLENGTH": [
+          537395128
+        ]
+      },
+      "profile": "release",
+      "bytes": 3217,
+      "reset": "0x80008c5",
+      "sp": 537395200,
+      "callSite": "0x80002ca",
+      "spAndArguments": [
+        537395128,
+        11,
+        22,
+        33,
+        44,
+        4294967039,
+        65534,
+        537002236
+      ],
+      "results": [
+        537002236,
+        17,
+        49,
+        4294919921,
+        18334,
+        0
+      ],
+      "binSha256": "3e8238179eddea3599f6dce3d9f79694fab78e3bd0a6f5f804a134a10835c7b5",
+      "disassemblySha256": "8f8e297e9626399f2f259e6ab6e4b64ad5817a717b35469e6f66fef2c8de2ce2"
+    },
+    {
+      "target": "STM32H743VI",
+      "rtlEntrySp": {
+        "HEAPMGR_$$_SYSGETMEM$": [
+          604503984,
+          604503952
+        ],
+        "HEAPMGR_$$_SYSFREEMEM$": [
+          604503984,
+          604503960
+        ],
+        "FPC_ANSISTR_SETLENGTH": [
+          604503992
+        ]
+      },
+      "profile": "debug",
+      "bytes": 3529,
+      "reset": "0x80009fd",
+      "sp": 604504064,
+      "callSite": "0x80003e2",
+      "spAndArguments": [
+        604503992,
+        11,
+        22,
+        33,
+        44,
+        4294967039,
+        65534,
+        603980032
+      ],
+      "results": [
+        603980032,
+        17,
+        49,
+        4294919921,
+        18334,
+        0
+      ],
+      "binSha256": "78f69d27427b84cc7ad2fb10784918ad66c38e9bc4df38aac82db6d98123e5d6",
+      "disassemblySha256": "26e8e9b66cb7c760312a12988542539a4c7891c2313c30000f4f73db6e96654d"
+    },
+    {
+      "target": "STM32H743VI",
+      "rtlEntrySp": {
+        "HEAPMGR_$$_SYSGETMEM$": [
+          604503984,
+          604503952
+        ],
+        "HEAPMGR_$$_SYSFREEMEM$": [
+          604503984,
+          604503960
+        ],
+        "FPC_ANSISTR_SETLENGTH": [
+          604503992
+        ]
+      },
+      "profile": "release",
+      "bytes": 3377,
+      "reset": "0x8000965",
+      "sp": 604504064,
+      "callSite": "0x800036a",
+      "spAndArguments": [
+        604503992,
+        11,
+        22,
+        33,
+        44,
+        4294967039,
+        65534,
+        603980028
+      ],
+      "results": [
+        603980028,
+        17,
+        49,
+        4294919921,
+        18334,
+        0
+      ],
+      "binSha256": "e05ce8c3ad768bc7b4a0f0e4e2bca5cd2e03b18f7176110cb5d9c261ed840b39",
+      "disassemblySha256": "3b465eb825bddeae05b10c8d43f323a73b10ee8f30125073e8ada604ae907f41"
+    }
+  ],
+  "softImages": [
+    {
+      "target": "STM32F401CC",
+      "rtlEntrySp": {
+        "HEAPMGR_$$_SYSGETMEM$": [
+          536936368,
+          536936336
+        ],
+        "HEAPMGR_$$_SYSFREEMEM$": [
+          536936368,
+          536936344
+        ],
+        "FPC_ANSISTR_SETLENGTH": [
+          536936376
+        ]
+      },
+      "profile": "debug",
+      "bytes": 3229,
+      "reset": "0x8000901",
+      "sp": 536936448,
+      "callSite": "0x80002de",
+      "spAndArguments": [
+        536936376,
+        11,
+        22,
+        33,
+        44,
+        4294967039,
+        65534,
+        536871168
+      ],
+      "results": [
+        536871168,
+        17,
+        49,
+        4294919921,
+        18334,
+        0
+      ],
+      "binSha256": "60972552cabadf19d69b7271f5a54b95b15fba281e4897441e26d67bab57f6bd",
+      "disassemblySha256": "aa1028f50405d66df1132a7e00f928f9c6669d7aafc6d3d12f2b128d8f995037"
+    },
+    {
+      "target": "STM32F401CC",
+      "rtlEntrySp": {
+        "HEAPMGR_$$_SYSGETMEM$": [
+          536936368,
+          536936336
+        ],
+        "HEAPMGR_$$_SYSFREEMEM$": [
+          536936368,
+          536936344
+        ],
+        "FPC_ANSISTR_SETLENGTH": [
+          536936376
+        ]
+      },
+      "profile": "release",
+      "bytes": 3077,
+      "reset": "0x8000869",
+      "sp": 536936448,
+      "callSite": "0x8000266",
+      "spAndArguments": [
+        536936376,
+        11,
+        22,
+        33,
+        44,
+        4294967039,
+        65534,
+        536871164
+      ],
+      "results": [
+        536871164,
+        17,
+        49,
+        4294919921,
+        18334,
+        0
+      ],
+      "binSha256": "c77ae6be0dc7c9cbc710d1f78ec4cad7a9f30562f34efdfbcffed4a8ac0457da",
+      "disassemblySha256": "5874eae2f6ae40edb4acf7a61ba97ca5cc3f48a80c91735fefc923d925ce6355"
+    }
+  ],
+  "softFingerprint": "3173369bf6542621f3f234b2926143acf3036c13a1b01f6445549cc32fe23f79",
+  "expectedFailures": [
+    "ARMV6M EABI is unavailable",
+    "TARGET001",
+    "TARGET003",
+    "RTL compiler, ABI, architecture or FPU mismatch",
+    "RTL compiler, ABI, architecture or FPU mismatch",
+    "Missing ARM assembler",
+    "Compiler SHA-256 mismatch",
+    "RTL compiler, ABI, architecture or FPU mismatch",
+    "Modified or relocated compiler-args.json",
+    "RTL artifact SHA-256 mismatch"
+  ]
+}
