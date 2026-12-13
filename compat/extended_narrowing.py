@@ -1,4 +1,4 @@
-"""Lower checked H743 conversions from legacy binary64 to integer destinations."""
+"""Lower proven binary64 conversions on H743VI and signed conversions on F401CC."""
 
 from .callback_project import Module
 from .const_pointers import enum_declarations
@@ -168,8 +168,11 @@ def signed_contexts(module, scopes, conflicts, extended_actual, address_scopes):
 
 
 def lower_extended_narrowing(tokens, path, target, project, existing_edits):
-    if target != 'STM32H743VI':
+    if target not in ('STM32H743VI', 'STM32F401CC'):
         return []
+    # The F401CC probes establish LongInt only. Do not infer the Byte,
+    # Word or DWord policy from the signed saturation boundary.
+    allow_unsigned = target == 'STM32H743VI'
     module = Module(tokens, path)
     keys = module.keys
     if 'extended' not in keys or not (DESTINATIONS.keys() | {'dword'}) & set(keys):
@@ -296,6 +299,8 @@ def lower_extended_narrowing(tokens, path, target, project, existing_edits):
                     continue
         except ValueError:
             continue
+        if not allow_unsigned and destination != 'LongInt':
+            continue
         if not destination or (destination == 'LongInt' and longint_shadowed):
             continue
 
@@ -319,7 +324,7 @@ def lower_extended_narrowing(tokens, path, target, project, existing_edits):
                       (stop, stop, ')')))
 
     casts = {}
-    if not dword_shadowed:
+    if allow_unsigned and not dword_shadowed:
         casts['dword'] = 'Unsigned'
     if not longint_shadowed:
         casts['longint'] = 'Signed'

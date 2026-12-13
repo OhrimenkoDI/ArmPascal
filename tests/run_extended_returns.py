@@ -91,12 +91,15 @@ def reference(expected):
     return rows
 
 
-def execute(out, fpu, count, name=NAME, *, shift_inputs=None, call_counts=None, events=None):
+def execute(out, fpu, count, name=NAME, *, shift_inputs=None, call_counts=None, events=None, target=TARGET):
     """Observe the actual return registers at the instruction following each BL."""
     from unicorn import Uc, UC_ARCH_ARM, UC_MODE_MCLASS, UC_MODE_THUMB, UC_HOOK_CODE, UC_HOOK_MEM_WRITE
     from unicorn import arm_const as arm
 
-    soft = fpu == 'soft'
+    assert target.name in ('STM32H743VI', 'STM32F401CC')
+    # FPv4-SP uses the same software Double operations in both modes.
+    m4 = target.name == 'STM32F401CC'
+    soft = fpu == 'soft' or m4
     code = (out/(name+'.disasm.txt')).read_text('ascii')
     assert ('vadd.f64' in code) == (not soft)
     assert ('vcvt.s32.f64' in code) == (not soft)
@@ -111,13 +114,14 @@ def execute(out, fpu, count, name=NAME, *, shift_inputs=None, call_counts=None, 
         assert len(calls) == number, (symbol, calls)
         sites.update({int(pc, 16)+4: symbol for pc in calls})
     cpu = Uc(UC_ARCH_ARM, UC_MODE_THUMB | (UC_MODE_MCLASS if soft else 0))
-    cpu.ctl_set_cpu_model(arm.UC_CPU_ARM_CORTEX_M7 if soft else arm.UC_CPU_ARM_CORTEX_A15)
+    core = arm.UC_CPU_ARM_CORTEX_M4 if m4 else arm.UC_CPU_ARM_CORTEX_M7
+    cpu.ctl_set_cpu_model(core if soft else arm.UC_CPU_ARM_CORTEX_A15)
     cpu.mem_map(0xe000e000, 4096)
-    cpu.mem_map(TARGET.flash_base, TARGET.flash_bytes)
-    cpu.mem_map(TARGET.ram_base, TARGET.ram_bytes)
-    cpu.mem_write(TARGET.ram_base, b'\xa5'*TARGET.ram_bytes)
+    cpu.mem_map(target.flash_base, target.flash_bytes)
+    cpu.mem_map(target.ram_base, target.ram_bytes)
+    cpu.mem_write(target.ram_base, b'\xa5'*target.ram_bytes)
     image = (out/(name+'.bin')).read_bytes()
-    cpu.mem_write(TARGET.flash_base, image)
+    cpu.mem_write(target.flash_base, image)
     symbols = {row[2]: int(row[0], 16)
                for line in (out/(name+'.symbols.txt')).read_text('ascii').splitlines()
                if len(row := line.split()) == 3}

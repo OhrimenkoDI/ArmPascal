@@ -46,7 +46,8 @@ class ExtendedArgumentTests(unittest.TestCase):
                 self.assertNotIn(CALL, translate(src, target=TARGET)[0])
         src = HEAD+SAVE+'begin U.Save(X);end.'
         self.assertNotIn(CALL, translate(src, target=TARGET)[0])
-        self.assertNotIn(CALL, translate(HEAD+SAVE+'begin Save(X);end.', target='STM32F401CC')[0])
+        self.assertIn(CALL, translate(HEAD+SAVE+'begin Save(X);end.', target='STM32F401CC')[0])
+        self.assertNotIn(CALL, translate(HEAD+SAVE+'begin Save(X);end.', target='STM32F401RC')[0])
 
     def test_local_shadow_and_overloads(self):
         for declaration in ('X:Real', 'Save:LongInt'):

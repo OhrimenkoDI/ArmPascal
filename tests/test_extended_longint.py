@@ -42,7 +42,8 @@ class ExtendedLongIntTests(unittest.TestCase):
         src = ('program P;var X:Extended; Y:LongInt;procedure F;var X:Real;'
                'begin Y:=LongInt(X);Y:=X-Y;end;begin Y:=LongInt(X);Y:=X-Y;end.')
         self.assertEqual(translate(src, target=TARGET)[0].count(CALL), 2)
-        self.assertNotIn(CALL, translate(src, target='STM32F401CC')[0])
+        self.assertEqual(translate(src, target='STM32F401CC')[0].count(CALL), 2)
+        self.assertNotIn(CALL, translate(src, target='STM32F401RC')[0])
         alias = src.replace(';var', ';type LongInt=Byte;var', 1)
         self.assertNotIn(CALL, translate(alias, target=TARGET)[0])
         other = src.replace(';var', ';type DWord=Byte;var', 1)
@@ -114,7 +115,8 @@ class ExtendedLongIntTests(unittest.TestCase):
         code, _ = translate(src, target=TARGET)
         self.assertIn('begin Y:=LongInt(K+X);end;', code)
         self.assertEqual(code.count(CALL), 1)
-        self.assertNotIn(CALL, translate(src, target='STM32F401CC')[0])
+        self.assertEqual(translate(src, target='STM32F401CC')[0].count(CALL), code.count(CALL))
+        self.assertNotIn(CALL, translate(src, target='STM32F401RC')[0])
         alias = src.replace(';var', ';type LongInt=Byte;var', 1)
         self.assertNotIn(CALL, translate(alias, target=TARGET)[0])
 
@@ -128,7 +130,7 @@ class ExtendedLongIntTests(unittest.TestCase):
             with self.subTest(expr=expr):
                 code, _ = translate(prefix+'Y:='+expr+';end.', target=TARGET)
                 self.assertNotIn(CALL, code)
-        for src, target in [(prefix+'Y:=X;end.', 'STM32F401CC'),
+        for src, target in [(prefix+'Y:=X;end.', 'STM32F401RC'),
                             (prefix.replace(';var', ';type LongInt=Byte;var')+'Y:=X;end.', TARGET)]:
             self.assertNotIn(CALL, translate(src, target=target)[0])
 
