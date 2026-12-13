@@ -321,10 +321,13 @@ def build(cfg, profile, backend):
         result = backend.checked(args,out,log)
         return result
     run([gnu/'arm-none-eabi-as.exe','-mcpu='+target.cpu,'-mthumb','-o',out/'startup.o',board/'startup.s'])
+    # FPC 3.2.2 passes -FE paths to embedded objcopy without quoting.
+    # run() uses out as its working directory, so only -FE needs a relative path.
+    image_dir = '.' if any(c.isspace() for c in str(out)) else str(out)
     flags = [cfg['compiler'],'-n','-Tembedded','-Cp'+target.arch,'-Cf'+target.fpu,
              *optimizer,'-CX','-XX','-g','-gw2',
              '-FD'+str(gnu),'-XParm-none-eabi-', '-Fu'+str(cfg['rtl']),
-             '-Fu'+str(out),'-Fo'+str(out),'-FU'+str(out),'-FE'+str(out)]
+             '-Fu'+str(out),'-Fo'+str(out),'-FU'+str(out),'-FE'+image_dir]
     flags += ['-Fu'+str(p) for p in [cfg['source'].parent,*cfg['unitPaths']]]
     run(flags+['-B','-Ur',unit_file])
     placement_flags = []
