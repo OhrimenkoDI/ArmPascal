@@ -63,7 +63,34 @@ def structured_with_end(tokens, keys, index, approved=None):
     return None
 
 
-def _local_pointer_scope(module, index, pointer, obj, unsigned, unique):
+def _routine_bindings(scopes, declared, unsigned):
+    """Index unambiguous declarations by position, never by spelling alone."""
+    by_position = {}
+    reused = {}
+    for name, bindings in scopes.names.items():
+        # ScalarScopes excludes record fields and enumerators. They must
+        # still count as conflicts, as must the program name.
+        if (name == scopes.module.name or
+                {b.declaration for b in bindings} != set(declared.get(name, ()))):
+            continue
+        if len(bindings) > 1:
+            owners = {b.scope for b in bindings}
+            if (len(owners) != len(bindings) or not owners.issubset(scopes.bodies)
+                    or any(b.storage != 'local' or b.kind not in unsigned for b in bindings)):
+                continue
+            reused[name] = owners
+        for binding in bindings:
+            by_position[binding.declaration] = binding
+
+    # A third routine or the main block cannot borrow a homonymous local.
+    if reused:
+        for i, name in enumerate(scopes.module.keys):
+            if name in reused and scopes.owners[i] not in reused[name]:
+                return None
+    return by_position
+
+
+def _local_pointer_scope(module, index, pointer, obj, unsigned, unique, declared):
     """Both bindings must be private locals of one top-level procedure."""
     from .ram_scopes import ScalarScopes
 
@@ -82,6 +109,10 @@ def _local_pointer_scope(module, index, pointer, obj, unsigned, unique):
     if not begin < index-5 < index < end:
         return None
 
+    bindings = _routine_bindings(scopes, declared, unsigned)
+    if bindings is None:
+        return None
+
     # Only the owner may declare the record/pointer pair. Other procedures
     # are scalar-only and independent: no calls between procedure bodies.
     routines = {keys[r]: r for r in scopes.bodies}
@@ -89,7 +120,7 @@ def _local_pointer_scope(module, index, pointer, obj, unsigned, unique):
         if unique(keys[routine]) != routine:
             return None
         pair = (pointer, obj) if routine == owner else ()
-        if not _checked_with_declarations(scopes, routine, unsigned, unique, pair):
+        if not _checked_with_declarations(scopes, routine, unsigned, bindings, pair):
             return None
         if len(routines) > 1:
             for name in keys[first+1:last]:
@@ -100,18 +131,16 @@ def _local_pointer_scope(module, index, pointer, obj, unsigned, unique):
     return end
 
 
-def _checked_with_declarations(scopes, routine, unsigned, unique, pair):
+def _checked_with_declarations(scopes, routine, unsigned, bindings, pair):
     """Check one procedure's own value parameters and local storage."""
     keys = scopes.module.keys
     begin, _ = scopes.bodies[routine]
 
     def binding_at(pos, storage):
-        name = keys[pos]
-        bindings = scopes.names.get(name, ())
-        if (unique(name) != pos or len(bindings) != 1 or bindings[0].scope != routine
-                or bindings[0].storage != storage or bindings[0].declaration != pos):
+        binding = bindings.get(pos)
+        if binding is None or binding.scope != routine or binding.storage != storage:
             return None
-        return bindings[0]
+        return binding
 
     # Validate each name in A,B:Word against the same formal section.
     # A value parameter must never be inferred from a VAR/CONST/OUT group.
@@ -225,7 +254,7 @@ def stable_pointer_with(tokens, keys, index, path):
         return None
     local_owner = routine_end = None
     if 'procedure' in keys:
-        routine_end = _local_pointer_scope(module, i, p, v, unsigned, unique)
+        routine_end = _local_pointer_scope(module, i, p, v, unsigned, unique, declared)
         if routine_end is None:
             return None
         local_owner = (i, v)
