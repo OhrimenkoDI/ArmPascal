@@ -255,7 +255,8 @@ def imported_real_with_fields(module, first, end, declarations, project):
     return field_positions if assignment in (end,end+1) else None
 
 
-def plain_with_fields(tokens, keys, path, definitions, records, positions, project=None, approved_with=None):
+def plain_with_fields(tokens, keys, path, definitions, records, positions, project=None, approved_with=None,
+                      *, local_owner=None):
     """Prove field ownership and bounded assignments to direct records."""
     from .callback_project import Module
     from .const_pointers import enum_declarations
@@ -421,7 +422,9 @@ def plain_with_fields(tokens, keys, path, definitions, records, positions, proje
         if len(owners)!=1:
             fail(i+1, 'target must be one unshadowed module variable with verified assignments')
         owner, = owners
-        if (owner>=header_end or keys[owner+1:owner+2]!=[':']
+        # A local declaration is usable only for the exact pointer WITH
+        # and object already verified in the enclosing routine.
+        if ((owner>=header_end and local_owner != (i, owner)) or keys[owner+1:owner+2]!=[':']
                 or keys[owner+3:owner+4]!=[';'] or keys[owner-1] not in ('var',';')):
             fail(i+1, 'target must be a direct module VAR declaration')
         section = next((keys[j] for j in range(owner-1,-1,-1) if keys[j] in ('var','const','type')),None)

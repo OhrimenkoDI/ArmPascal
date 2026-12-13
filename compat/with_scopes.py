@@ -63,6 +63,58 @@ def structured_with_end(tokens, keys, index, approved=None):
     return None
 
 
+def _local_pointer_scope(module, index, pointer, obj, unsigned):
+    """Both bindings must be private locals of one top-level procedure."""
+    from .ram_scopes import ScalarScopes
+
+    def reject(_position, _reason):
+        raise ValueError
+
+    keys = module.keys
+    if keys.count('procedure') != 1:
+        return None
+    try:
+        scopes = ScalarScopes(module, {}, reject)
+    except ValueError:
+        return None
+    routine = scopes.owners[index]
+    if routine not in scopes.bodies:
+        return None
+    begin, end = scopes.bodies[routine]
+    if not begin < index-5 < index < end:
+        return None
+    for pos in (pointer, obj):
+        bindings = scopes.names.get(keys[pos], ())
+        if (len(bindings) != 1 or bindings[0].scope != routine
+                or bindings[0].storage != 'local' or bindings[0].declaration != pos):
+            return None
+
+    # Only direct unsigned value parameters, followed by exactly these two
+    # local VAR declarations. No reference parameters or extra alias storage.
+    cursor = routine + 1
+    if keys[cursor] == '(':
+        cursor += 1
+        while cursor + 3 < begin:
+            if (module.tokens[cursor].kind != 'id' or keys[cursor+1] != ':'
+                    or keys[cursor+2] not in unsigned):
+                return None
+            cursor += 4
+            if keys[cursor-1] == ')':
+                break
+            if keys[cursor-1] != ';':
+                return None
+        else:
+            return None
+    if keys[cursor:cursor+2] != [';', 'var']:
+        return None
+    cursor += 2
+    for pos in sorted((pointer, obj)):
+        if cursor != pos:
+            return None
+        cursor += 5 if keys[pos+2] == '^' else 4
+    return end if cursor == begin else None
+
+
 def stable_pointer_with(tokens, keys, index, path):
     """Prove a single private pointer binding in a self-contained program."""
     from .callback_project import Module
@@ -81,7 +133,7 @@ def stable_pointer_with(tokens, keys, index, path):
             or keys.count(ptr) != 3 or keys.count('with') != 1
             or keys.count('@') != 1 or keys.count('^') != 2):
         return None
-    forbidden = {'uses','procedure','function','operator','asm','absolute','external',
+    forbidden = {'uses','function','operator','asm','absolute','external',
                  'volatile','sfr','sbit','iv','ics','goto','label','interrupt','alias',
                  'class','object','implementation','initialization','finalization'}
     if forbidden.intersection(keys) or any(t.kind == 'directive' for t in tokens):
@@ -120,6 +172,12 @@ def stable_pointer_with(tokens, keys, index, path):
     unsigned = {'byte','word','dword'}
     if (unsigned | {'system'}).intersection(declared):
         return None
+    local_owner = routine_end = None
+    if 'procedure' in keys:
+        routine_end = _local_pointer_scope(module, i, p, v, unsigned)
+        if routine_end is None:
+            return None
+        local_owner = (i, v)
     for name, field in record['fields'].items():
         if not name:  # layout metadata
             continue
@@ -133,13 +191,13 @@ def stable_pointer_with(tokens, keys, index, path):
     view = [*tokens[:i+1], tokens[i-2], *tokens[i+3:]]
     names = [*keys[:i+1], obj, *keys[i+3:]]
     end = structured_with_end(view, names, i)
-    if end is None or end == i+4:
+    if end is None or end == i+4 or (routine_end is not None and end+1 >= routine_end):
         return None
     permitted = record['fields'].keys() | {'if','then','else','begin','end'}
     if any(t.kind == 'id' and t.text.lower() not in permitted for t in view[i+4:end]):
         return None
     try:
-        fields = plain_with_fields(view, names, path, definitions, {}, [i])
+        fields = plain_with_fields(view, names, path, definitions, {}, [i], local_owner=local_owner)
     except CompatibilityError:
         return None
     return ApprovedWith(i, end+1, frozenset(fields))
