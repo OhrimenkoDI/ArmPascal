@@ -51,6 +51,9 @@ ALIASES = (
      for uart in UARTS for reg,(policy,fields) in UART_BITS.items() for name,bit in fields.items()}
     | {f'{name}_{dma}_s{stream}{reg}_bit': (f'{dma}_s{stream}{reg}', bit, 'rw')
        for dma in DMA for stream in range(8) for reg,fields in DMA_BITS.items() for name,bit in fields.items()}
+    | {f'tcif{stream}_{dma}_{reg}_bit': (f'{dma}_{reg}', bit, 'read')
+       for dma in DMA for reg,first in (('lisr',0),('hisr',4))
+       for stream,bit in enumerate((5,11,21,27), first)}
     | {f'{name}_bdma_ccr{channel}_bit':(f'bdma_ccr{channel}',bit,'rw')
        for channel in range(1,9) for name,bit in BDMA_BITS.items()}
     | {'bdmaen_bit':('rcc_ahb4enr',21,'rw'), 'i2c4en_bit':('rcc_apb4enr',7,'rw'), 'gpioaen_bit': ('rcc_ahb4enr', 0, 'rw'), 'gpiocen_bit': ('rcc_ahb4enr', 2, 'rw'),
