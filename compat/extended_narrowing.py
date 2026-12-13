@@ -1,4 +1,4 @@
-"""Lower checked H743 conversions from legacy binary64 to unsigned ordinals."""
+"""Lower checked H743 conversions from legacy binary64 to integer destinations."""
 
 from .callback_project import Module
 from .const_pointers import enum_declarations
@@ -8,9 +8,9 @@ from .sbit_calls import argument_spans
 from .scoped_aliases import declared_names
 
 
-DESTINATIONS = {'byte': 'Byte', 'word': 'Word'}
+DESTINATIONS = {'byte': 'Byte', 'word': 'Word', 'longint': 'LongInt'}
 TYPES = {**DESTINATIONS, 'extended': 'Extended'}
-PROTECTED = frozenset(TYPES) | {'mikrocompat', 'system'}
+PROTECTED = frozenset(TYPES).difference({'longint'}) | {'mikrocompat', 'system'}
 BOUNDARIES = {';', 'begin', 'then', 'else', 'do', 'repeat', ':'}
 OPERATORS = {'+', '-', '*', '/', '(', ')'}
 
@@ -42,6 +42,7 @@ def lower_extended_narrowing(tokens, path, target, project, existing_edits):
     if (module.name in PROTECTED or PROTECTED & declared
             or {'with', 'object', 'class'}.intersection(keys)):
         return []
+    longint_shadowed = 'longint' in declared or module.name == 'longint'
     dword_shadowed = 'dword' in declared or module.name == 'dword'
     for dependency, _ in module.imports:
         owners = [owner for owner in getattr(project, 'modules', ())
@@ -51,6 +52,7 @@ def lower_extended_narrowing(tokens, path, target, project, existing_edits):
         names = public_names(owners[0])
         if PROTECTED.intersection(names):
             return []
+        longint_shadowed |= 'longint' in names
         dword_shadowed |= 'dword' in names
 
     def unresolved(_index, reason):
@@ -77,7 +79,7 @@ def lower_extended_narrowing(tokens, path, target, project, existing_edits):
                     continue
         except ValueError:
             continue
-        if not destination:
+        if not destination or (destination == 'LongInt' and longint_shadowed):
             continue
 
         first = index + 1
@@ -112,7 +114,8 @@ def lower_extended_narrowing(tokens, path, target, project, existing_edits):
         start, stop = tokens[first].start, tokens[end - 1].end
         if any(start <= left < stop or (left < start < right) for left, right, _ in existing_edits):
             continue
-        edits.extend(((start, start, f'System.{destination}(MikroCompat.MikroTruncExtendedToUnsigned('),
+        helper = 'Signed' if destination == 'LongInt' else 'Unsigned'
+        edits.extend(((start, start, f'System.{destination}(MikroCompat.MikroTruncExtendedTo{helper}('),
                       (stop, stop, '))')))
     if dword_shadowed:
         return edits

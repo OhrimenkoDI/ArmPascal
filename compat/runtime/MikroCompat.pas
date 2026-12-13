@@ -17,6 +17,9 @@ function MikroSingleToWord(Value: Single): Word;
 { Legacy implicit Byte/Word narrowing truncates binary64 toward zero first. }
 function MikroTruncExtendedToUnsigned(Value: Double): LongWord;
 
+{ Signed LongInt conversion clamps out-of-range values by sign. }
+function MikroTruncExtendedToSigned(Value: Double): LongInt;
+
 { Truncation for a proven nonnegative binary32 value in the Word range. }
 function MikroTruncPositiveSingleToWord(Value: Single): Word;
 
@@ -140,6 +143,25 @@ begin
                      shr (1075 - Exponent));
   if Negative then
     Result := LongWord(0) - Result;
+  {$endif}
+end;
+
+function MikroTruncExtendedToSigned(Value: Double): LongInt;
+var Bits: QWord;
+begin
+  Move(Value, Bits, SizeOf(Bits));
+  { Include infinity and NaNs before VCVT. The legacy helper uses the sign
+    bit even when the binary64 value is unordered. }
+  if ((Bits shr 52) and $7FF) >= 1054 then
+  begin
+    if Bits shr 63 <> 0 then Exit(Low(LongInt));
+    Exit(High(LongInt));
+  end;
+  {$if defined(FPUVFPV3_D16)}
+  Result := LongInt(TruncExtendedSigned(Value));
+  {$else}
+  { Within the signed range both paths truncate to identical low bits. }
+  Result := LongInt(MikroTruncExtendedToUnsigned(Value));
   {$endif}
 end;
 
