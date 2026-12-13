@@ -1,0 +1,208 @@
+{
+  "build": {
+    "projectCommit": "2b91202ed863bced5791aae4d53d1f4abfdace93",
+    "sourceCommit": "0d122c49534b480be9284c21bd60b53d99904346",
+    "patchSha256": {
+      "fpc-arm/fpc-3.2.2-g030.patch": "b858a3590a60e10ec741877a4eb93a52c2374d40eb46f3a844cc1e6216ed3301",
+      "fpc-arm/embedded-abi-compat.patch": "f4840740d26105b79f07319282651d32a5faed96ad2248e98d102cb6693773f8",
+      "fpc-arm/embedded-thumb-frame.patch": "545148c2526cefe72c00927449268de5c17cdb8d38d1f15c306d4cdfdc6a1a61"
+    },
+    "bootstrapSha256": "46dc7b82b7618272538501d4c9f78b481bf3aea51f650a3e07ff977d6f1d9090",
+    "makeSha256": "f0f8f742f263f284f37269f1f517c9d1512905604374dbef78be3995cc4cfa8b",
+    "busyboxSha256": "02f3c7b9c5e6e604d8810c018ace6c7c2ba4c1cf2705bdc57bcf70d5a58e9e41",
+    "hostSha256": "da85c5c14a3df07d74dfdcdeaddb314b03718338d5fdaa5ac4f485ede7e0ee06",
+    "builderSha256": "caa2e0896776d544e33b873a4eb29a7278aee958d1b5c1605047b4b014c41f35",
+    "compilerSha256": "7306e36814b484d9808530f5287f2732fbd06135f295f55740d2fd076a260f06"
+  },
+  "spillPatch": "32ae5cda851f93a7f3ea07f42839569ab03aa3c0ff850ac6ff3b29eab5d61685",
+  "export": "9c056f4093b396dcc0fd70caaa12fbda6554861d",
+  "hardwareTested": false,
+  "control": {
+    "compiler": "7306e36814b484d9808530f5287f2732fbd06135f295f55740d2fd076a260f06",
+    "unchanged": 22,
+    "cases": [
+      [
+        "STM32F401CC",
+        "release"
+      ],
+      [
+        "STM32F401CC",
+        "branches-release"
+      ],
+      [
+        "STM32F401CC",
+        "debug"
+      ],
+      [
+        "STM32F401CC",
+        "branches-debug"
+      ],
+      [
+        "STM32F401CC",
+        "no-regvar"
+      ],
+      [
+        "STM32F401CC",
+        "opt3"
+      ],
+      [
+        "STM32F401RC",
+        "release"
+      ],
+      [
+        "STM32F401RC",
+        "branches-release"
+      ],
+      [
+        "STM32F401RC",
+        "debug"
+      ],
+      [
+        "STM32F401RC",
+        "branches-debug"
+      ],
+      [
+        "STM32F401RC",
+        "no-regvar"
+      ],
+      [
+        "STM32F401RC",
+        "opt3"
+      ],
+      [
+        "STM32G030F6",
+        "release"
+      ],
+      [
+        "STM32G030F6",
+        "branches-release"
+      ],
+      [
+        "STM32G030F6",
+        "debug"
+      ],
+      [
+        "STM32G030F6",
+        "branches-debug"
+      ],
+      [
+        "STM32H743VI",
+        "release"
+      ],
+      [
+        "STM32H743VI",
+        "branches-release"
+      ],
+      [
+        "STM32H743VI",
+        "debug"
+      ],
+      [
+        "STM32H743VI",
+        "branches-debug"
+      ],
+      [
+        "STM32H743VI",
+        "no-regvar"
+      ],
+      [
+        "STM32H743VI",
+        "opt3"
+      ]
+    ]
+  },
+  "trial": {
+    "compiler": "c14a037ba7b99aaed7b33e458948c9106d3d00bdd4d743282dbc97bcc054a113",
+    "unchanged": 22,
+    "cases": [
+      [
+        "STM32F401CC",
+        "release"
+      ],
+      [
+        "STM32F401CC",
+        "branches-release"
+      ],
+      [
+        "STM32F401CC",
+        "debug"
+      ],
+      [
+        "STM32F401CC",
+        "branches-debug"
+      ],
+      [
+        "STM32F401CC",
+        "no-regvar"
+      ],
+      [
+        "STM32F401CC",
+        "opt3"
+      ],
+      [
+        "STM32F401RC",
+        "release"
+      ],
+      [
+        "STM32F401RC",
+        "branches-release"
+      ],
+      [
+        "STM32F401RC",
+        "debug"
+      ],
+      [
+        "STM32F401RC",
+        "branches-debug"
+      ],
+      [
+        "STM32F401RC",
+        "no-regvar"
+      ],
+      [
+        "STM32F401RC",
+        "opt3"
+      ],
+      [
+        "STM32G030F6",
+        "release"
+      ],
+      [
+        "STM32G030F6",
+        "branches-release"
+      ],
+      [
+        "STM32G030F6",
+        "debug"
+      ],
+      [
+        "STM32G030F6",
+        "branches-debug"
+      ],
+      [
+        "STM32H743VI",
+        "release"
+      ],
+      [
+        "STM32H743VI",
+        "branches-release"
+      ],
+      [
+        "STM32H743VI",
+        "debug"
+      ],
+      [
+        "STM32H743VI",
+        "branches-debug"
+      ],
+      [
+        "STM32H743VI",
+        "no-regvar"
+      ],
+      [
+        "STM32H743VI",
+        "opt3"
+      ]
+    ]
+  }
+}
