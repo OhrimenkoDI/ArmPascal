@@ -2,6 +2,7 @@
 
 from decimal import Decimal
 from configparser import Error as ProjectSyntaxError
+import json
 from pathlib import Path
 import re
 
@@ -104,6 +105,9 @@ def parse_mparm(argv, *, fpc_settings=False, exclude_units=(), emcl_units=()):
             fail(f'Cannot read Pascal replacement {path}: {exc}')
         mappings[key] = {'unit': path.stem, 'source': str(path), 'sha256': digest}
 
+    # Record validated operands in encounter order, including repeated flags and paths.
+    # Do not log the raw command line or the caller's environment.
+    ordered = []
     index = 0
     while index < len(argv):
         arg = argv[index]
@@ -111,13 +115,16 @@ def parse_mparm(argv, *, fpc_settings=False, exclude_units=(), emcl_units=()):
         upper = arg.upper()
         if upper in STRUCTURAL:
             flags.append(upper)
+            ordered.append(upper)
         elif upper == '-UICD':
             if not fpc_settings:
                 fail('-UICD requires --fpc-settings to omit MikroE hardware debugger mode')
+            ordered.append(upper)
             if upper not in omitted:
                 omitted.append(upper)
         elif upper in VENDOR_FLAGS:
             vendor_flags.append(upper)
+            ordered.append(upper)
         elif upper.startswith('-PF'):
             fail('Use -N with a .mppar path')
         elif upper.startswith(VALUES):
@@ -133,20 +140,27 @@ def parse_mparm(argv, *, fpc_settings=False, exclude_units=(), emcl_units=()):
                 fail(f'Missing value for {option}')
             if option == '-SP':
                 search.append(Path(value).resolve())
+                ordered.extend([option, str(search[-1])])
             else:
                 if option in values:
                     fail(f'Duplicate option {option}')
                 values[option] = value
+                ordered.extend([option, value])
+                if option == '-N':
+                    project_index = len(ordered) - 1
         else:
             suffix = Path(arg.replace('\\', '/')).suffix.casefold()
             if arg.startswith('-'):
                 fail(f'Unsupported option {arg}')
             if suffix in ('.mpas', '.pas'):
                 sources.append(arg)
+                ordered.append(arg)
             elif suffix == '.pld':
-                plds.append(arg)
+                plds.append((len(ordered), arg))
+                ordered.append(arg)
             elif suffix == '.emcl':
-                key = Path(arg.replace('\\', '/')).name.casefold()
+                basename = Path(arg.replace('\\', '/')).name
+                key = basename.casefold()
                 if key in mappings:
                     if key != arg.casefold() or 'library' in mappings[key]:
                         fail(f'Expected exactly one bare library name for {key}')
@@ -155,6 +169,7 @@ def parse_mparm(argv, *, fpc_settings=False, exclude_units=(), emcl_units=()):
                     libraries.append(arg)
                 else:
                     fail(f'No project migration rule for vendor library {arg}')
+                ordered.append(basename)
             else:
                 fail(f'Unsupported input {arg}')
 
@@ -167,6 +182,7 @@ def parse_mparm(argv, *, fpc_settings=False, exclude_units=(), emcl_units=()):
         detail = ', '.join(vendor_flags + libraries)
         fail(f'Options and libraries specific to mPARM require --fpc-settings: {detail}')
     project = Path(values['-N']).resolve()
+    ordered[project_index] = str(project)
     try:
         before = project.read_bytes()
         cfg = read_project(project)
@@ -198,15 +214,16 @@ def parse_mparm(argv, *, fpc_settings=False, exclude_units=(), emcl_units=()):
     if sources and [canonical(name) for name in sources] not in (listed, retained):
         fail('Positional Pascal files must match the order of the project sources')
     flags_files = []
-    for name in plds:
+    for position, name in plds:
         candidates = [directory / name.replace('\\', '/') for directory in [project.parent, *search]]
         selected = next((path.resolve() for path in candidates if path.is_file()), None)
         if selected is None:
             fail(f'PLD file not found: {name}')
         flags_files.append(selected)
+        ordered[position] = str(selected)
     metadata = {'projectSha256': sha256(before), 'deviceOption': values.get('-P'), 'clockOptionHz': oscillator_hz,
                 'translatedFlags': flags, 'positionalSources': sources, 'vendorOptionsReplaced': vendor_flags,
-                'vendorLibrariesReplaced': libraries}
+                'vendorLibrariesReplaced': libraries, 'legacyArguments': ordered}
     if mappings:
         for mapping in mappings.values():
             if canonical(mapping['source']) in excluded:
@@ -215,3 +232,30 @@ def parse_mparm(argv, *, fpc_settings=False, exclude_units=(), emcl_units=()):
     if omitted:
         metadata['vendorOptionsOmitted'] = omitted
     return project, search, flags_files, metadata
+
+
+def record_driver_options(metadata, options, profile):
+    """Record effective, repeatable APC options separately from the legacy arguments."""
+    # --output belongs to a particular run. A replay must choose its own location.
+    driver = ['--fpu', options.fpu]
+    if options.profile is not None:
+        driver.extend(['--profile', options.profile])
+    if options.dtcm_layout is not None:
+        driver.extend(['--dtcm-layout', options.dtcm_layout])
+    for option, enabled in (('--fpc-settings', options.fpc_settings),
+                            ('--optimize-size', options.optimize_size),
+                            ('--legacy-fpscr', options.legacy_fpscr),
+                            ('--goz-g2t-legacy-fpscr', options.goz_g2t_legacy_fpscr)):
+        if enabled:
+            driver.append(option)
+    for option, values in (('--library', options.library), ('--fix', options.fix),
+                           ('--exclude-unit', options.exclude_unit)):
+        for value in values:
+            driver.append(f'{option}={value}')
+    for unit in metadata.get('vendorUnits', ()):
+        driver.append(f"--emcl-unit={unit['library']}={unit['source']}")
+    source = '--profile' if options.profile is not None else (
+        '-DBG' if '-DBG' in metadata['translatedFlags'] else 'default')
+    arguments = [*driver, '--', *metadata.get('legacyArguments', ())]
+    metadata.update(driverArguments=driver, effectiveProfile=profile, profileSource=source,
+                    argumentsSha256=sha256(json.dumps(arguments, separators=(',', ':')).encode('ascii')))

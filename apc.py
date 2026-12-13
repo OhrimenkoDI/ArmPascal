@@ -609,7 +609,7 @@ def main(argv=None):
             report_file.write_text(json.dumps(report, indent=2, ensure_ascii=False)+'\n', encoding='utf-8')
             print(f"{report['project']}: {report['sourceFiles']} source files; target {report['target']}")
         elif args.command == 'mparm':
-            from compat.mparm import parse_mparm
+            from compat.mparm import parse_mparm, record_driver_options
             legacy = args.legacy[1:] if args.legacy[:1] == ['--'] else args.legacy
             previous = _mparm_result_stamp(args.output)
             try:
@@ -626,6 +626,7 @@ def main(argv=None):
                 print('MPARM002: FPC replaces: ' + ', '.join(info['vendorOptionsReplaced'] +
                                                              info['vendorLibrariesReplaced']), file=sys.stderr)
             profile = args.profile or ('debug' if '-DBG' in info['translatedFlags'] else 'release')
+            record_driver_options(info, args, profile)
             replacements = info.get('vendorUnits', [])
             for replacement in replacements:
                 print(f"MPARM005: Requested Pascal replacement for {replacement['library']}: "
