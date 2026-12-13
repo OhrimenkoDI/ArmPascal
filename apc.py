@@ -638,6 +638,14 @@ def main(argv=None):
             try:
                 project, include_dirs, plds, info = parse_mparm(
                     legacy, fpc_settings=args.fpc_settings, exclude_units=args.exclude_unit, emcl_units=args.emcl_unit)
+                # build() rejects nested inputs before taking its lock or clearing old results.
+                # Route invalid replacement paths through the same safe retirement as parse errors.
+                if info.get('vendorUnits'):
+                    output = args.output.resolve()
+                    for row in info['vendorUnits']:
+                        if Path(row['source']).is_relative_to(output):
+                            raise ValueError(f"MPARM001: Pascal replacement for {row['library']} "
+                                             f"must be outside the output directory {output}: {row['source']}")
             except ValueError as exc:
                 if str(exc).startswith('MPARM001:'):
                     _retire_mparm_result(args.output, legacy, previous)
