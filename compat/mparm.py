@@ -58,6 +58,25 @@ def check_unit_sources(mappings, project, listed):
                 raise ValueError(f'{label} conflicts with retained project source {other}')
 
 
+def _same_unit(stem, declared):
+    # The Pascal lexer accepts ASCII identifiers. Unicode uppercasing can expand
+    # a different filename into that same identifier (e.g. sharp s into SS).
+    return stem.isascii() and declared.isascii() and stem.lower() == declared.lower()
+
+
+def check_unit_declarations(mappings, inputs, sources):
+    """Diagnose the active Pascal header before generating or linking a different unit."""
+    from .frontend import CompatibilityError
+    from .project_scope import SourceScope
+    for row in mappings:
+        path = Path(row['source'])
+        scope = SourceScope(sources[inputs.index(path)], path, 'unit')
+        if not _same_unit(row['unit'], scope.name):
+            raise CompatibilityError(path, scope.tokens[1], 'MPARM001',
+                                     f"Pascal replacement for {row['library']}: declared unit "
+                                     f"{scope.name} does not match filename stem {row['unit']}")
+
+
 def verify_resolved_inputs(metadata, project):
     """Check only files selected by the driver, never same-named alternatives in -SP."""
     resolved = metadata['resolvedInputs']
@@ -134,7 +153,7 @@ def verify_unit_links(mappings, inputs, translated, disassembly):
         path = Path(mapping['source'])
         generated, code, info = translated[inputs.index(path)]
         unit = mapping['unit'].upper()
-        if (info['kind'] != 'unit' or info['unit'].upper() != unit
+        if (info['kind'] != 'unit' or not _same_unit(mapping['unit'], info['unit'])
                 or generated.read_bytes() != code.encode('utf-8')
                 or sha256(path.read_bytes()) != mapping['sha256']):
             raise ValueError(f'MPARM001: Pascal replacement source mismatch: {path}')
@@ -142,6 +161,11 @@ def verify_unit_links(mappings, inputs, translated, disassembly):
         if not targets:
             raise ValueError(f"MPARM001: No direct program call to Pascal replacement for {mapping['library']}: {path}")
         mapping['linkedCalls'] = targets
+
+
+def _library_key(name):
+    """Compare lowercase filenames without folding sharp s into two separate letters."""
+    return name.lower()
 
 
 def parse_mparm(argv, *, fpc_settings=False, exclude_units=(), emcl_units=()):
@@ -157,7 +181,7 @@ def parse_mparm(argv, *, fpc_settings=False, exclude_units=(), emcl_units=()):
         fail('--emcl-unit requires --fpc-settings')
     for spec in emcl_units:
         library, sep, filename = spec.partition('=')
-        key = library.casefold()
+        key = _library_key(library)
         if not sep or not re.fullmatch(r'[\w.-]+\.emcl', key) or Path(filename).suffix.lower() != '.mpas':
             fail('Expected --emcl-unit NAME.emcl=PATH.mpas')
         if key in VENDOR_LIBRARIES or key in mappings:
@@ -229,9 +253,9 @@ def parse_mparm(argv, *, fpc_settings=False, exclude_units=(), emcl_units=()):
                 ordered.append(arg)
             elif suffix == '.emcl':
                 basename = Path(arg.replace('\\', '/')).name
-                key = basename.casefold()
+                key = _library_key(basename)
                 if key in mappings:
-                    if key != arg.casefold() or 'library' in mappings[key]:
+                    if basename != arg or 'library' in mappings[key]:
                         fail(f'Expected exactly one bare library name for {key}')
                     mappings[key]['library'] = arg
                 elif key in VENDOR_LIBRARIES:

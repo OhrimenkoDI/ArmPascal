@@ -203,6 +203,9 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
             raise exc
         raise remap_error(exc, prepared[index][1]) from exc
     try:
+        if mparm and mparm.get('vendorUnits'):
+            from compat.mparm import check_unit_declarations
+            check_unit_declarations(mparm['vendorUnits'], inputs, source_texts)
         if legacy_cli_scope:
             from compat.project_scope import plan_imports
             from compat.preprocessor import insert_mapped_text
