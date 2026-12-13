@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 import apc
 import compat.armbuild as armbuild
-from compat.g030_publication import G030Backend
+from compat.g030_publication import G030Backend, _stage_commands
 
 WORK = ROOT / 'build/g030-publication'
 PROJECT = b'[DEVICE]\r\nName=STM32G030F6\r\nClock=16000000\r\n[FILES]\r\nFile0=GateProbe.mpas\r\n'
@@ -23,6 +23,36 @@ PROGRAM = b'program GateProbe;\r\nvar Results: array[0..2] of DWord;\r\n' \
           b'function Offset(X:DWord): DWord;\r\nbegin Result:=X+7; end;\r\n' \
           b'begin\r\n  Results[0]:=Offset(19);\r\n  Results[1]:=Offset(78);\r\n' \
           b'  Results[2]:=$600D0094;\r\n  while True do;\r\nend.\r\n'
+
+
+class OutputPathTests(unittest.TestCase):
+    def test_compiler_only_and_restore_after_failure(self):
+        compiler = Path('ppcrossarm.exe')
+        stage = Path('one output')/'.g0-stage'
+        original = lambda args,cwd,log=None: args
+        backend = SimpleNamespace(checked=original)
+        flags = ['-FE'+str(stage), '-Fu'+str(stage)]
+        with self.assertRaisesRegex(ValueError, 'BUILD002'):
+            with _stage_commands(backend,stage,compiler):
+                self.assertEqual(backend.checked([compiler,*flags],stage),[compiler,'-FE.',flags[1]])
+                self.assertEqual(backend.checked(['as',*flags],stage),['as',*flags])
+                backend.checked([compiler,*flags],stage.parent)
+        self.assertIs(backend.checked,original)
+
+    def test_missing_or_duplicate_output_flag(self):
+        compiler = Path('ppcrossarm.exe')
+        stage = Path('one output')/'.g0-stage'
+        backend = SimpleNamespace(checked=None)
+        with _stage_commands(backend,stage,compiler):
+            for flags in ([], ['-FE.'], ['-FE'+str(stage)]*2):
+                with self.subTest(flags=flags), self.assertRaisesRegex(ValueError,'BUILD002'):
+                    backend.checked([compiler,*flags],stage)
+        self.assertIsNone(backend.checked)
+
+    def test_plain_path_leaves_runner_unchanged(self):
+        backend = SimpleNamespace(checked=None)
+        with _stage_commands(backend,Path('normal')/'.g0-stage',Path('ppcrossarm.exe')):
+            self.assertIsNone(backend.checked)
 
 
 class PublicationTests(unittest.TestCase):

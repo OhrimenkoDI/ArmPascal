@@ -20,6 +20,31 @@ def _private_output(output):
         stage.rmdir()
 
 
+@contextmanager
+def _stage_commands(backend, stage, compiler):
+    # FPC 3.2.2 passes absolute output paths to its embedded objcopy
+    # without quoting. The backend already runs inside the private stage.
+    if compiler is None or not any(c.isspace() for c in str(stage)):
+        yield
+        return
+    original = backend.checked
+
+    def checked(args, cwd, log=None):
+        if args[0]==compiler:
+            expected = '-FE'+str(stage)
+            if cwd!=stage or args.count(expected)!=1:
+                raise ValueError('BUILD002: Unexpected G030 compiler output directory')
+            args = ['-FE.' if arg==expected else arg for arg in args]
+        return original(args, cwd, log)
+
+    # APC creates a private backend module per build.
+    backend.checked = checked
+    try:
+        yield
+    finally:
+        backend.checked = original
+
+
 class G030Backend:
     """The legacy backend returns a report but also writes it before APC checks."""
 
@@ -38,7 +63,8 @@ class G030Backend:
             for filename in images:
                 (output / filename).unlink(missing_ok=True)
             try:
-                result = self.backend.build(dict(cfg, output=stage), profile)
+                with _stage_commands(self.backend, stage, cfg.get('compiler')):
+                    result = self.backend.build(dict(cfg, output=stage), profile)
             finally:
                 # Compiler diagnostics are useful even when there is no image.
                 log = stage / 'build.log'

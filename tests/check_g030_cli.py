@@ -169,7 +169,8 @@ def inspect(out, calls, profile, source):
     assert Path(board[-1]).name == 'stm32g030.pp' and '-Ur' in board
     assert Path(app[-1]).name == NAME+'.pas' and '-Wp'+CPU in app
     assert Path(app[-1]).parent.parent == out
-    assert '-FE'+str(out/'.g0-stage') in app  # Separate G030 backend, no native SysTick.
+    expected = '-FE.' if any(c.isspace() for c in str(out)) else '-FE'+str(out/'.g0-stage')
+    assert expected in app
     for args in (board, app):
         assert Path(args[0]) == Path(meta['compilerPath'])
         assert {'-n', '-Tembedded', '-CpARMV6M', '-g', '-gw2'}.issubset(args)

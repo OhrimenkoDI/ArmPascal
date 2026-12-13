@@ -1,0 +1,448 @@
+{
+  "revision": "d9f5b19bcb86da2d6db0780ccfb80005e40ea4be",
+  "adapter": "05571b7b58a5108014772bfa54aa1b46f9125c69c335b20309800fe6e87a39a8",
+  "hardwareTested": false,
+  "compiler": "7306e36814b484d9808530f5287f2732fbd06135f295f55740d2fd076a260f06",
+  "cases": {
+    "debug-0": {
+      "sha256": "2fc5895f34c47fc45b7bb61d52a97f0ceb559d188d41f5cbdd396c6454ab3e76",
+      "profile": "debug",
+      "flashBytes": 913,
+      "staticRamBytes": 152,
+      "rtlFingerprint": "39e82e9c6fc533576b34ac9dff9f6f75f2767a71a06b91d950a780752ef7fc7a",
+      "results": [
+        14,
+        20,
+        24,
+        309
+      ],
+      "observedStackBytes": 28,
+      "returns": [
+        [
+          "TINY",
+          11,
+          14,
+          4
+        ],
+        [
+          "TINY",
+          17,
+          20,
+          4
+        ],
+        [
+          "TINY",
+          5,
+          8,
+          0
+        ],
+        [
+          "OUTER",
+          5,
+          24,
+          4
+        ],
+        [
+          "TINY",
+          100,
+          103,
+          0
+        ],
+        [
+          "OUTER",
+          100,
+          309,
+          4
+        ]
+      ],
+      "explicitEabi": false
+    },
+    "debug-1": {
+      "sha256": "a6e4851b30cc4c8467cf62f2d1a200b48e0dcf46aaa3d3c4473b702f81ebd615",
+      "profile": "debug",
+      "flashBytes": 929,
+      "staticRamBytes": 152,
+      "rtlFingerprint": "fd17f020168afef9bf7eab291fa1a86e462127a0bee130a6af98c9a175b00e56",
+      "results": [
+        14,
+        20,
+        24,
+        309
+      ],
+      "returns": [
+        [
+          "TINY",
+          11,
+          14,
+          0
+        ],
+        [
+          "TINY",
+          17,
+          20,
+          0
+        ],
+        [
+          "TINY",
+          5,
+          8,
+          0
+        ],
+        [
+          "OUTER",
+          5,
+          24,
+          0
+        ],
+        [
+          "TINY",
+          100,
+          103,
+          0
+        ],
+        [
+          "OUTER",
+          100,
+          309,
+          0
+        ]
+      ],
+      "executedInstructions": 1081,
+      "mmio": [],
+      "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+      "observedStackBytes": 40,
+      "cpuModel": "cortex-m0 (ARMv6-M instruction model)",
+      "explicitEabi": true
+    },
+    "debug-2": {
+      "sha256": "2fc5895f34c47fc45b7bb61d52a97f0ceb559d188d41f5cbdd396c6454ab3e76",
+      "profile": "debug",
+      "flashBytes": 913,
+      "staticRamBytes": 152,
+      "rtlFingerprint": "39e82e9c6fc533576b34ac9dff9f6f75f2767a71a06b91d950a780752ef7fc7a",
+      "results": [
+        14,
+        20,
+        24,
+        309
+      ],
+      "observedStackBytes": 28,
+      "returns": [
+        [
+          "TINY",
+          11,
+          14,
+          4
+        ],
+        [
+          "TINY",
+          17,
+          20,
+          4
+        ],
+        [
+          "TINY",
+          5,
+          8,
+          0
+        ],
+        [
+          "OUTER",
+          5,
+          24,
+          4
+        ],
+        [
+          "TINY",
+          100,
+          103,
+          0
+        ],
+        [
+          "OUTER",
+          100,
+          309,
+          4
+        ]
+      ],
+      "explicitEabi": false
+    },
+    "debug-3": {
+      "sha256": "a6e4851b30cc4c8467cf62f2d1a200b48e0dcf46aaa3d3c4473b702f81ebd615",
+      "profile": "debug",
+      "flashBytes": 929,
+      "staticRamBytes": 152,
+      "rtlFingerprint": "fd17f020168afef9bf7eab291fa1a86e462127a0bee130a6af98c9a175b00e56",
+      "results": [
+        14,
+        20,
+        24,
+        309
+      ],
+      "returns": [
+        [
+          "TINY",
+          11,
+          14,
+          0
+        ],
+        [
+          "TINY",
+          17,
+          20,
+          0
+        ],
+        [
+          "TINY",
+          5,
+          8,
+          0
+        ],
+        [
+          "OUTER",
+          5,
+          24,
+          0
+        ],
+        [
+          "TINY",
+          100,
+          103,
+          0
+        ],
+        [
+          "OUTER",
+          100,
+          309,
+          0
+        ]
+      ],
+      "executedInstructions": 1081,
+      "mmio": [],
+      "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+      "observedStackBytes": 40,
+      "cpuModel": "cortex-m0 (ARMv6-M instruction model)",
+      "explicitEabi": true
+    },
+    "release-0": {
+      "sha256": "7905364bbfaff9b647ce610cc7b87a4c4699f079808a137a2b177c7296d6cf85",
+      "profile": "release",
+      "flashBytes": 889,
+      "staticRamBytes": 152,
+      "rtlFingerprint": "39e82e9c6fc533576b34ac9dff9f6f75f2767a71a06b91d950a780752ef7fc7a",
+      "results": [
+        14,
+        20,
+        24,
+        309
+      ],
+      "observedStackBytes": 20,
+      "returns": [
+        [
+          "TINY",
+          11,
+          14,
+          4
+        ],
+        [
+          "TINY",
+          17,
+          20,
+          4
+        ],
+        [
+          "TINY",
+          5,
+          8,
+          0
+        ],
+        [
+          "OUTER",
+          5,
+          24,
+          4
+        ],
+        [
+          "TINY",
+          100,
+          103,
+          0
+        ],
+        [
+          "OUTER",
+          100,
+          309,
+          4
+        ]
+      ],
+      "explicitEabi": false
+    },
+    "release-1": {
+      "sha256": "714e8594f39e7f16037a6fa10c0e95d62fe3e48b30b378848ea5963f14a20098",
+      "profile": "release",
+      "flashBytes": 909,
+      "staticRamBytes": 152,
+      "rtlFingerprint": "fd17f020168afef9bf7eab291fa1a86e462127a0bee130a6af98c9a175b00e56",
+      "results": [
+        14,
+        20,
+        24,
+        309
+      ],
+      "returns": [
+        [
+          "TINY",
+          11,
+          14,
+          0
+        ],
+        [
+          "TINY",
+          17,
+          20,
+          0
+        ],
+        [
+          "TINY",
+          5,
+          8,
+          0
+        ],
+        [
+          "OUTER",
+          5,
+          24,
+          0
+        ],
+        [
+          "TINY",
+          100,
+          103,
+          0
+        ],
+        [
+          "OUTER",
+          100,
+          309,
+          0
+        ]
+      ],
+      "executedInstructions": 1049,
+      "mmio": [],
+      "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+      "observedStackBytes": 32,
+      "cpuModel": "cortex-m0 (ARMv6-M instruction model)",
+      "explicitEabi": true
+    },
+    "release-2": {
+      "sha256": "7905364bbfaff9b647ce610cc7b87a4c4699f079808a137a2b177c7296d6cf85",
+      "profile": "release",
+      "flashBytes": 889,
+      "staticRamBytes": 152,
+      "rtlFingerprint": "39e82e9c6fc533576b34ac9dff9f6f75f2767a71a06b91d950a780752ef7fc7a",
+      "results": [
+        14,
+        20,
+        24,
+        309
+      ],
+      "observedStackBytes": 20,
+      "returns": [
+        [
+          "TINY",
+          11,
+          14,
+          4
+        ],
+        [
+          "TINY",
+          17,
+          20,
+          4
+        ],
+        [
+          "TINY",
+          5,
+          8,
+          0
+        ],
+        [
+          "OUTER",
+          5,
+          24,
+          4
+        ],
+        [
+          "TINY",
+          100,
+          103,
+          0
+        ],
+        [
+          "OUTER",
+          100,
+          309,
+          4
+        ]
+      ],
+      "explicitEabi": false
+    },
+    "release-3": {
+      "sha256": "714e8594f39e7f16037a6fa10c0e95d62fe3e48b30b378848ea5963f14a20098",
+      "profile": "release",
+      "flashBytes": 909,
+      "staticRamBytes": 152,
+      "rtlFingerprint": "fd17f020168afef9bf7eab291fa1a86e462127a0bee130a6af98c9a175b00e56",
+      "results": [
+        14,
+        20,
+        24,
+        309
+      ],
+      "returns": [
+        [
+          "TINY",
+          11,
+          14,
+          0
+        ],
+        [
+          "TINY",
+          17,
+          20,
+          0
+        ],
+        [
+          "TINY",
+          5,
+          8,
+          0
+        ],
+        [
+          "OUTER",
+          5,
+          24,
+          0
+        ],
+        [
+          "TINY",
+          100,
+          103,
+          0
+        ],
+        [
+          "OUTER",
+          100,
+          309,
+          0
+        ]
+      ],
+      "executedInstructions": 1049,
+      "mmio": [],
+      "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+      "observedStackBytes": 32,
+      "cpuModel": "cortex-m0 (ARMv6-M instruction model)",
+      "explicitEabi": true
+    }
+  }
+}
