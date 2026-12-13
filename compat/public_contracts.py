@@ -67,6 +67,55 @@ def _artifacts(elf, snapshot, binary, assembly):
     return code
 
 
+# FPC link names after scalar lowering in MikroTypes and pointer translation.
+# Never fall back to a name prefix when a new source shape is introduced.
+_LINK_TYPES = {
+    'byte':'BYTE', 'word':'WORD', 'dword':'LONGWORD', 'integer':'SMALLINT',
+    'longint':'LONGINT', 'char':'CHAR', 'boolean':'LONGBOOL', '^byte':'PBYTE',
+}
+
+
+def _link_type(spec):
+    # compare_routines has already checked alias owner, name and definition.
+    # FPC emits the underlying scalar in the external symbol.
+    if isinstance(spec, tuple) and len(spec)==4 and spec[0]=='alias':
+        spec = spec[3]
+    _check(isinstance(spec,str) and spec in _LINK_TYPES, f'unverified linker type: {spec!r}')
+    return _LINK_TYPES[spec]
+
+
+def _link_symbol(unit, entry):
+    kind, args, result = entry['shape']
+    _check((kind=='function' and result is not None) or (kind=='procedure' and result is None),
+           f"unverified routine kind: {entry['name']}")
+    symbol = unit.upper() + '_$$_' + entry['name'].upper()
+    symbol += ''.join('$'+_link_type(arg) for arg in args)
+    if result is not None:
+        symbol += '$$'+_link_type(result)
+    return symbol
+
+
+def _call_paths(scope, matched, parents):
+    """Distinguish a reachable private overload from the required public entry."""
+    paths = {}
+    locations = {row.token.text.lower():row.token for row in scope.exports(inspect_external=True)}
+    for entry in matched:
+        name = entry['name']
+        required = _link_symbol(scope.name, entry)
+        if required not in parents:
+            token = locations[name.lower()]
+            alternatives = [symbol for symbol in parents
+                            if symbol.partition('_$$_')[2].partition('$')[0] == name.upper()]
+            detail = ', '.join(sorted(alternatives)) or 'none'
+            raise ValueError(f'{scope.path}({token.line},{token.column}) Error: MPARM006: '
+                             f'expected one reachable call target for {name} ({required}), found {detail}')
+        chain = [required]
+        while parents[chain[-1]] is not None:
+            chain.append(parents[chain[-1]])
+        paths[name] = chain[::-1]
+    return paths
+
+
 def _linked(marker, report, project, scopes, original, provider, receipt, read, pending):
     """Match mparm inputs and require a unique reachable symbol for every selected name."""
     # During compilation the marker must not exist, even transiently. Use the
@@ -129,15 +178,7 @@ def _linked(marker, report, project, scopes, original, provider, receipt, read, 
     translated = [(None,None,dict(kind='unit' if i else 'program', unit=scope.name))
                   for i,scope in enumerate(scopes)]
     _, parents = _program_calls(translated,code)
-    paths = {}
-    for entry in report['matchedRoutines']:
-        prefix = report['unit'].upper() + '_$$_' + entry['name'].upper()
-        candidates = [s for s in parents if s.upper() == prefix or s.upper().startswith(prefix+'$')]
-        _check(len(candidates) == 1, f"expected one reachable call target for {entry['name']}")
-        chain = [candidates[0]]
-        while parents[chain[-1]] is not None:
-            chain.append(parents[chain[-1]])
-        paths[entry['name']] = chain[::-1]
+    paths = _call_paths(scopes[-1], report['matchedRoutines'], parents)
     linked = dict(elfSha256=sha256(snapshot), imageSha256=data['sha256'],
                 profile=data['profile'], argumentsSha256=driver['argumentsSha256'],
                 disassemblySha256=sha256(assembly), library=rule['library'], callPaths=paths,
@@ -195,6 +236,14 @@ def audit(project, excluded, replacement, names=None, *, search=(), units=(), de
     requested = declared if names is None else list(names)
     matched = compare_routines(original,own,requested,dependencies)
     checked = {r['name'].lower() for r in matched}
+    # mparm imports all active CLI units into the program. A sibling outside
+    # either USES closure can still conflict with a selected public routine.
+    for dependency in dependencies:
+        for entry in dependency.exports(inspect_external=True):
+            if entry.token.text.lower() in checked:
+                dependency.fail(dependency.tokens.index(entry.token),
+                                f'Conflicting public CLI declarations: {entry.token.text} '
+                                f'({dependency.name}, {own.name})')
     report = dict(mode='ordinary-public-routines', unit=original.name, target=target, flags=sorted(flags),
                   declaration=str(old), replacement=str(provider), project=meta['path'], definesFiles=list(map(str,plds)),
                   inputs=[dict(path=str(p),sha256=h) for p,h in receipt.items()],
