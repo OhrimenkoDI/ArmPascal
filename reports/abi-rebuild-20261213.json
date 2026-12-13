@@ -1,0 +1,1350 @@
+{
+  "commit": "e962ba4db8a2b0a1c0fe5d3d2d7ed0096584a621",
+  "upstream": "0d122c49534b480be9284c21bd60b53d99904346",
+  "testSha256": "c6080cb4c850db26608e569a48e850f5f7a769d11827ef7ee522d2cb5016eec1",
+  "hardwareTested": false,
+  "sources": {
+    "compiler/arm/aoptcpu.pas": "d3d34058cbf78727877b556f1b0195692dcfd3566ec4e659f08886ecde019e26",
+    "compiler/arm/cgcpu.pas": "d19b72ef4d3519bf0e9595fa596690f6bfc5e13851c96d131fc78edd8d029aab",
+    "compiler/arm/cpuinfo.pas": "34740b007cd2ecfa6f1e8b5f53aceb43b37d0b3eb36cca1b264e63d36b0f4b17",
+    "compiler/arm/cpupara.pas": "6a52da95a22e1ef890680667a766734ab8a21fb7a3b3f59cfd9f8ba623204d5b",
+    "compiler/arm/cpupi.pas": "1b49a0be2f33ab5d80eb795aa01e4b6c8b7bfd2b0985bd0482d6eebe0c848b38",
+    "compiler/arm/narmcnv.pas": "0e530f96308236ffc19df8fb2655fac2714ecb8a5410c95c841d042461881fc6",
+    "compiler/arm/narmcon.pas": "83a79bb0af09748ae6c13300c52d0874463c18783b4ff6848c661f5ea0c4d66f",
+    "compiler/arm/narmmat.pas": "2b395cf1e34f0df541dc9bd770d8a736d69bab4c7b5e88819e62a935180685b1",
+    "compiler/hlcgobj.pas": "3df5e122176df63101de409639e6d5b17b6978b1c3fa6842116fb40dbbe44d5b",
+    "compiler/systems/t_embed.pas": "05e21d8338b225d4a85c26fdb4cf66719af9ce23a929fb1ef03b5ce92dfa8169",
+    "compiler/options.pas": "7f6a7184bffc828cb63c26e64acf7be66ab71e16fbfdfbd7a7a523135709c92e"
+  },
+  "inputs": {
+    "upstream.lock.json": "6b4e6a6942b26beb3a0f0e85fffe620ce7323cb3508e1e47dd10d973d9eb237a",
+    "compat/rtl.py": "a88a010605869c352c3b639104c12bfa38919dc51862c704865c6acc0fc8816b",
+    "fpc-arm/bootstrap/ppc386.exe": "46dc7b82b7618272538501d4c9f78b481bf3aea51f650a3e07ff977d6f1d9090",
+    "fpc-arm/rebuild_toolchain.py": "1ea0673f42cd4a72ab28f30fbb82b6ce4bb1fa4c3808672bad98b95f63025896",
+    "fpc-arm/fpc-3.2.2-g030.patch": "b858a3590a60e10ec741877a4eb93a52c2374d40eb46f3a844cc1e6216ed3301",
+    "fpc-arm/patch_g030.py": "f8c65aaf9be3aad25f0f4e2e41641366ae453ebf82839c2addc664a108e20bd3",
+    "fpc-arm/patch_record_extract.py": "2efee016301bbe1ff6abd9ac78af24ac08c846a08fc06d19bc7091da7ac4539c",
+    "fpc-arm/patch_thumb_stack.py": "7507e8b285fdde516b0a2094c650db7e40a05d408bcaab8fbe32886cc3cd38f5",
+    "fpc-arm/patch_thumb_fpu.py": "ee57671de2a3f81d3ba92b9b1310e097c096bd6447bba4be9eee372db5fe348e",
+    "fpc-arm/patch_thumb_mod.py": "3c78fafb93bbfe288d3d29c53ca11d93580ea05523a771293e5e461924f528b7"
+  },
+  "hostSha256": "da85c5c14a3df07d74dfdcdeaddb314b03718338d5fdaa5ac4f485ede7e0ee06",
+  "base": {
+    "compilerSha256": "3b14bf33b1b13e6de8362f2f2ea568ffb0a01b7dda33358ca3b82196e422c6f1",
+    "referenceCompiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+    "referenceSha256": "806c0310e532c81b2b1923370eae9e40a23d4f778a2c638b894eae2f6e099bdb",
+    "gccSha256": "c8fcafea64559054bbfa87917182598892f81b41706b003c5a93fa7542355908",
+    "engineSha256": "b3e874ddf323d5d2caa4945f24909810fdcb881a4399685f2437455e2c222fee",
+    "inputs": {
+      "tests/check_abi_gcc_calls.py": "92a5d04e3eb4f4b651ffd57e2022e87853bec8d7672d05872c0af8a23acc8f92",
+      "tests/check_abi_record_spill.py": "f1edaae8066641ebb51eab474df89ec31cc541e3b78a40af48cf0497be3ca165",
+      "fpc-arm/source/compiler/ppcrossarm.exe": "3b14bf33b1b13e6de8362f2f2ea568ffb0a01b7dda33358ca3b82196e422c6f1",
+      "build/calls-base/CPair.c": "7cd6f5c7339bc932d8201a172f5a84053ad560f233b49609f8d024f6689c609e",
+      "build/calls-base/PascalPair.pas": "b3181fb59ebde87842f751dc67ab39d7c14fbf415fe438f2a2180ac9fe818e60"
+    },
+    "tests": [
+      {
+        "target": "STM32F401CC",
+        "profile": "debug",
+        "abi": "default",
+        "failedExplicitEabi": false,
+        "hashes": {
+          "CPair.o": "2e515143789e72ce4b93b5e49b5edf340e6640a9809ac0e99227522e4b6142d1",
+          "PascalPair.o": "19054f3275db6994bb8a6a89bebf1680e90e4a417eb0e22c153c800951ed78dd",
+          "pair.bin": "b2dcb3decddfc9f95e32486ce33d54c49fb3c4a29951481c3716f2d07c629587",
+          "pair.disasm.txt": "5747f97611075e7a28d8c2187587b147673bbcb8239ecb9117e36a4c0cb2c8de"
+        },
+        "changed": [],
+        "tracesEqual": [
+          true,
+          true
+        ],
+        "spMod8": [
+          [
+            0
+          ],
+          [
+            0
+          ]
+        ],
+        "pascalUnextended": [
+          64,
+          64,
+          64,
+          64
+        ],
+        "pascalStackStores": {
+          "16": "str",
+          "12": "strh",
+          "8": "strh",
+          "4": "strh",
+          "0": "strh"
+        },
+        "calls": 128
+      },
+      {
+        "target": "STM32F401CC",
+        "profile": "debug",
+        "abi": "eabi",
+        "failedExplicitEabi": true,
+        "hashes": {
+          "CPair.o": "2e515143789e72ce4b93b5e49b5edf340e6640a9809ac0e99227522e4b6142d1",
+          "PascalPair.o": "19054f3275db6994bb8a6a89bebf1680e90e4a417eb0e22c153c800951ed78dd",
+          "pair.bin": "b2dcb3decddfc9f95e32486ce33d54c49fb3c4a29951481c3716f2d07c629587",
+          "pair.disasm.txt": "5747f97611075e7a28d8c2187587b147673bbcb8239ecb9117e36a4c0cb2c8de"
+        },
+        "changed": [
+          "PascalPair.o",
+          "pair.bin",
+          "pair.disasm.txt"
+        ],
+        "tracesEqual": [
+          false,
+          true
+        ],
+        "spMod8": [
+          [
+            0
+          ],
+          [
+            0
+          ]
+        ],
+        "pascalUnextended": [
+          64,
+          64,
+          64,
+          64
+        ],
+        "pascalStackStores": {
+          "16": "str",
+          "12": "strh",
+          "8": "strh",
+          "4": "strh",
+          "0": "strh"
+        },
+        "calls": 128
+      },
+      {
+        "target": "STM32F401CC",
+        "profile": "release",
+        "abi": "default",
+        "failedExplicitEabi": false,
+        "hashes": {
+          "CPair.o": "d1a6d053b5efd8a5aa70c452ecb64a1117a8a06f038759c0a422794adaf07257",
+          "PascalPair.o": "304b5fae60e7090aa72f71a7ccb3187ee714131c78ea9612df491013d3fa36c2",
+          "pair.bin": "81af5ad54beb9b9911fa7ea1a70c7a50b336e8addb5f5616549fbadeed5b3196",
+          "pair.disasm.txt": "a34d912979f4f16fb353ba964eb054411a16da51ae8da2b46cd00ce5f64c551c"
+        },
+        "changed": [],
+        "tracesEqual": [
+          true,
+          true
+        ],
+        "spMod8": [
+          [
+            4
+          ],
+          [
+            0
+          ]
+        ],
+        "pascalUnextended": [
+          64,
+          64,
+          64,
+          64
+        ],
+        "pascalStackStores": {
+          "16": "str",
+          "12": "strh",
+          "8": "strh",
+          "4": "strh",
+          "0": "strh"
+        },
+        "calls": 128
+      },
+      {
+        "target": "STM32F401CC",
+        "profile": "release",
+        "abi": "eabi",
+        "failedExplicitEabi": true,
+        "hashes": {
+          "CPair.o": "d1a6d053b5efd8a5aa70c452ecb64a1117a8a06f038759c0a422794adaf07257",
+          "PascalPair.o": "304b5fae60e7090aa72f71a7ccb3187ee714131c78ea9612df491013d3fa36c2",
+          "pair.bin": "81af5ad54beb9b9911fa7ea1a70c7a50b336e8addb5f5616549fbadeed5b3196",
+          "pair.disasm.txt": "a34d912979f4f16fb353ba964eb054411a16da51ae8da2b46cd00ce5f64c551c"
+        },
+        "changed": [
+          "PascalPair.o",
+          "pair.bin",
+          "pair.disasm.txt"
+        ],
+        "tracesEqual": [
+          false,
+          true
+        ],
+        "spMod8": [
+          [
+            4
+          ],
+          [
+            0
+          ]
+        ],
+        "pascalUnextended": [
+          64,
+          64,
+          64,
+          64
+        ],
+        "pascalStackStores": {
+          "16": "str",
+          "12": "strh",
+          "8": "strh",
+          "4": "strh",
+          "0": "strh"
+        },
+        "calls": 128
+      },
+      {
+        "target": "STM32F103RB",
+        "profile": "debug",
+        "abi": "default",
+        "failedExplicitEabi": false,
+        "hashes": {
+          "CPair.o": "9021f3380b933e7b19a747a94d9621addb81328e5d5e58f9ab2b52647ddf613d",
+          "PascalPair.o": "2653cc8f04679bcb5f116968bad0b05e01062b43acb26e1fe575ebab83438fbc",
+          "pair.bin": "b2dcb3decddfc9f95e32486ce33d54c49fb3c4a29951481c3716f2d07c629587",
+          "pair.disasm.txt": "5747f97611075e7a28d8c2187587b147673bbcb8239ecb9117e36a4c0cb2c8de"
+        },
+        "changed": [],
+        "tracesEqual": [
+          true,
+          true
+        ],
+        "spMod8": [
+          [
+            0
+          ],
+          [
+            0
+          ]
+        ],
+        "pascalUnextended": [
+          64,
+          64,
+          64,
+          64
+        ],
+        "pascalStackStores": {
+          "16": "str",
+          "12": "strh",
+          "8": "strh",
+          "4": "strh",
+          "0": "strh"
+        },
+        "calls": 128
+      },
+      {
+        "target": "STM32F103RB",
+        "profile": "debug",
+        "abi": "eabi",
+        "failedExplicitEabi": true,
+        "hashes": {
+          "CPair.o": "9021f3380b933e7b19a747a94d9621addb81328e5d5e58f9ab2b52647ddf613d",
+          "PascalPair.o": "2653cc8f04679bcb5f116968bad0b05e01062b43acb26e1fe575ebab83438fbc",
+          "pair.bin": "b2dcb3decddfc9f95e32486ce33d54c49fb3c4a29951481c3716f2d07c629587",
+          "pair.disasm.txt": "5747f97611075e7a28d8c2187587b147673bbcb8239ecb9117e36a4c0cb2c8de"
+        },
+        "changed": [
+          "PascalPair.o",
+          "pair.bin",
+          "pair.disasm.txt"
+        ],
+        "tracesEqual": [
+          false,
+          true
+        ],
+        "spMod8": [
+          [
+            0
+          ],
+          [
+            0
+          ]
+        ],
+        "pascalUnextended": [
+          64,
+          64,
+          64,
+          64
+        ],
+        "pascalStackStores": {
+          "16": "str",
+          "12": "strh",
+          "8": "strh",
+          "4": "strh",
+          "0": "strh"
+        },
+        "calls": 128
+      },
+      {
+        "target": "STM32F103RB",
+        "profile": "release",
+        "abi": "default",
+        "failedExplicitEabi": false,
+        "hashes": {
+          "CPair.o": "8409ef655942b8ba50e3322059a9b38970cb494115cc7364b09acb0fa7eba299",
+          "PascalPair.o": "8f3a00f0fb26b5715e9981f58f2ac3a4b579c69c399291f09f760275e3e3f5ad",
+          "pair.bin": "78884bf05187a006635d08f06df6a3063c936cccf6f94d9a9b149a69c0c2d0ac",
+          "pair.disasm.txt": "d2afc7d6773bc582b1d929e80651e9a17aafca30514ae8d99e74ccc34908e9ac"
+        },
+        "changed": [],
+        "tracesEqual": [
+          true,
+          true
+        ],
+        "spMod8": [
+          [
+            4
+          ],
+          [
+            0
+          ]
+        ],
+        "pascalUnextended": [
+          64,
+          64,
+          64,
+          64
+        ],
+        "pascalStackStores": {
+          "16": "str",
+          "12": "strh",
+          "8": "strh",
+          "4": "strh",
+          "0": "strh"
+        },
+        "calls": 128
+      },
+      {
+        "target": "STM32F103RB",
+        "profile": "release",
+        "abi": "eabi",
+        "failedExplicitEabi": true,
+        "hashes": {
+          "CPair.o": "8409ef655942b8ba50e3322059a9b38970cb494115cc7364b09acb0fa7eba299",
+          "PascalPair.o": "8f3a00f0fb26b5715e9981f58f2ac3a4b579c69c399291f09f760275e3e3f5ad",
+          "pair.bin": "78884bf05187a006635d08f06df6a3063c936cccf6f94d9a9b149a69c0c2d0ac",
+          "pair.disasm.txt": "d2afc7d6773bc582b1d929e80651e9a17aafca30514ae8d99e74ccc34908e9ac"
+        },
+        "changed": [
+          "PascalPair.o",
+          "pair.bin",
+          "pair.disasm.txt"
+        ],
+        "tracesEqual": [
+          false,
+          true
+        ],
+        "spMod8": [
+          [
+            4
+          ],
+          [
+            0
+          ]
+        ],
+        "pascalUnextended": [
+          64,
+          64,
+          64,
+          64
+        ],
+        "pascalStackStores": {
+          "16": "str",
+          "12": "strh",
+          "8": "strh",
+          "4": "strh",
+          "0": "strh"
+        },
+        "calls": 128
+      },
+      {
+        "target": "STM32F767ZI",
+        "profile": "debug",
+        "abi": "default",
+        "failedExplicitEabi": false,
+        "hashes": {
+          "CPair.o": "fe3dca0fe52e74eb3deee249fed2aabb13ec99324ad8778411f96e44ffa2634f",
+          "PascalPair.o": "4883689352b350a4bdaed3c245a9b3cfdd045417a7aa7200e3bfc285193d9c73",
+          "pair.bin": "5e72b9a758a8a5edb472bc526863a78fd3262eaf6c3178054167afde14047b75",
+          "pair.disasm.txt": "d22b0eeafa7dc5b872cd51a4c6a89e1bdc12b3fe8f9d294353bf96b4bb3a3c3c"
+        },
+        "changed": [],
+        "tracesEqual": [
+          true,
+          true
+        ],
+        "spMod8": [
+          [
+            0
+          ],
+          [
+            0
+          ]
+        ],
+        "pascalUnextended": [
+          64,
+          64,
+          64,
+          64
+        ],
+        "pascalStackStores": {
+          "16": "str",
+          "12": "strh",
+          "8": "strh",
+          "4": "strh",
+          "0": "strh"
+        },
+        "calls": 128
+      },
+      {
+        "target": "STM32F767ZI",
+        "profile": "debug",
+        "abi": "eabi",
+        "failedExplicitEabi": true,
+        "hashes": {
+          "CPair.o": "fe3dca0fe52e74eb3deee249fed2aabb13ec99324ad8778411f96e44ffa2634f",
+          "PascalPair.o": "4883689352b350a4bdaed3c245a9b3cfdd045417a7aa7200e3bfc285193d9c73",
+          "pair.bin": "5e72b9a758a8a5edb472bc526863a78fd3262eaf6c3178054167afde14047b75",
+          "pair.disasm.txt": "d22b0eeafa7dc5b872cd51a4c6a89e1bdc12b3fe8f9d294353bf96b4bb3a3c3c"
+        },
+        "changed": [
+          "PascalPair.o",
+          "pair.bin",
+          "pair.disasm.txt"
+        ],
+        "tracesEqual": [
+          false,
+          true
+        ],
+        "spMod8": [
+          [
+            0
+          ],
+          [
+            0
+          ]
+        ],
+        "pascalUnextended": [
+          64,
+          64,
+          64,
+          64
+        ],
+        "pascalStackStores": {
+          "16": "str",
+          "12": "strh",
+          "8": "strh",
+          "4": "strh",
+          "0": "strh"
+        },
+        "calls": 128
+      },
+      {
+        "target": "STM32F767ZI",
+        "profile": "release",
+        "abi": "default",
+        "failedExplicitEabi": false,
+        "hashes": {
+          "CPair.o": "3ab8e3d4747e489a6db8faab380a833d4caddf4bad862e9388ef2c5f0a5207c6",
+          "PascalPair.o": "b83de7113f86f0bd6bc05191d6929d0360c65c1c846a3d5ecda80f279cd36666",
+          "pair.bin": "2b2137346e9abf4d8dd274a3b2e764301ed241fd238e0173ef8a115b13a279c6",
+          "pair.disasm.txt": "5d78147417310bf1d4436feed92f8d6f0b5494b2abbdb53667978f7f166be937"
+        },
+        "changed": [],
+        "tracesEqual": [
+          true,
+          true
+        ],
+        "spMod8": [
+          [
+            4
+          ],
+          [
+            0
+          ]
+        ],
+        "pascalUnextended": [
+          64,
+          64,
+          64,
+          64
+        ],
+        "pascalStackStores": {
+          "16": "str",
+          "12": "strh",
+          "8": "strh",
+          "4": "strh",
+          "0": "strh"
+        },
+        "calls": 128
+      },
+      {
+        "target": "STM32F767ZI",
+        "profile": "release",
+        "abi": "eabi",
+        "failedExplicitEabi": true,
+        "hashes": {
+          "CPair.o": "3ab8e3d4747e489a6db8faab380a833d4caddf4bad862e9388ef2c5f0a5207c6",
+          "PascalPair.o": "b83de7113f86f0bd6bc05191d6929d0360c65c1c846a3d5ecda80f279cd36666",
+          "pair.bin": "2b2137346e9abf4d8dd274a3b2e764301ed241fd238e0173ef8a115b13a279c6",
+          "pair.disasm.txt": "5d78147417310bf1d4436feed92f8d6f0b5494b2abbdb53667978f7f166be937"
+        },
+        "changed": [
+          "PascalPair.o",
+          "pair.bin",
+          "pair.disasm.txt"
+        ],
+        "tracesEqual": [
+          false,
+          true
+        ],
+        "spMod8": [
+          [
+            4
+          ],
+          [
+            0
+          ]
+        ],
+        "pascalUnextended": [
+          64,
+          64,
+          64,
+          64
+        ],
+        "pascalStackStores": {
+          "16": "str",
+          "12": "strh",
+          "8": "strh",
+          "4": "strh",
+          "0": "strh"
+        },
+        "calls": 128
+      },
+      {
+        "target": "STM32H743VI",
+        "profile": "debug",
+        "abi": "default",
+        "failedExplicitEabi": false,
+        "hashes": {
+          "CPair.o": "fe3dca0fe52e74eb3deee249fed2aabb13ec99324ad8778411f96e44ffa2634f",
+          "PascalPair.o": "4883689352b350a4bdaed3c245a9b3cfdd045417a7aa7200e3bfc285193d9c73",
+          "pair.bin": "5e72b9a758a8a5edb472bc526863a78fd3262eaf6c3178054167afde14047b75",
+          "pair.disasm.txt": "d22b0eeafa7dc5b872cd51a4c6a89e1bdc12b3fe8f9d294353bf96b4bb3a3c3c"
+        },
+        "changed": [],
+        "tracesEqual": [
+          true,
+          true
+        ],
+        "spMod8": [
+          [
+            0
+          ],
+          [
+            0
+          ]
+        ],
+        "pascalUnextended": [
+          64,
+          64,
+          64,
+          64
+        ],
+        "pascalStackStores": {
+          "16": "str",
+          "12": "strh",
+          "8": "strh",
+          "4": "strh",
+          "0": "strh"
+        },
+        "calls": 128
+      },
+      {
+        "target": "STM32H743VI",
+        "profile": "debug",
+        "abi": "eabi",
+        "failedExplicitEabi": true,
+        "hashes": {
+          "CPair.o": "fe3dca0fe52e74eb3deee249fed2aabb13ec99324ad8778411f96e44ffa2634f",
+          "PascalPair.o": "4883689352b350a4bdaed3c245a9b3cfdd045417a7aa7200e3bfc285193d9c73",
+          "pair.bin": "5e72b9a758a8a5edb472bc526863a78fd3262eaf6c3178054167afde14047b75",
+          "pair.disasm.txt": "d22b0eeafa7dc5b872cd51a4c6a89e1bdc12b3fe8f9d294353bf96b4bb3a3c3c"
+        },
+        "changed": [
+          "PascalPair.o",
+          "pair.bin",
+          "pair.disasm.txt"
+        ],
+        "tracesEqual": [
+          false,
+          true
+        ],
+        "spMod8": [
+          [
+            0
+          ],
+          [
+            0
+          ]
+        ],
+        "pascalUnextended": [
+          64,
+          64,
+          64,
+          64
+        ],
+        "pascalStackStores": {
+          "16": "str",
+          "12": "strh",
+          "8": "strh",
+          "4": "strh",
+          "0": "strh"
+        },
+        "calls": 128
+      },
+      {
+        "target": "STM32H743VI",
+        "profile": "release",
+        "abi": "default",
+        "failedExplicitEabi": false,
+        "hashes": {
+          "CPair.o": "3ab8e3d4747e489a6db8faab380a833d4caddf4bad862e9388ef2c5f0a5207c6",
+          "PascalPair.o": "b83de7113f86f0bd6bc05191d6929d0360c65c1c846a3d5ecda80f279cd36666",
+          "pair.bin": "2b2137346e9abf4d8dd274a3b2e764301ed241fd238e0173ef8a115b13a279c6",
+          "pair.disasm.txt": "5d78147417310bf1d4436feed92f8d6f0b5494b2abbdb53667978f7f166be937"
+        },
+        "changed": [],
+        "tracesEqual": [
+          true,
+          true
+        ],
+        "spMod8": [
+          [
+            4
+          ],
+          [
+            0
+          ]
+        ],
+        "pascalUnextended": [
+          64,
+          64,
+          64,
+          64
+        ],
+        "pascalStackStores": {
+          "16": "str",
+          "12": "strh",
+          "8": "strh",
+          "4": "strh",
+          "0": "strh"
+        },
+        "calls": 128
+      },
+      {
+        "target": "STM32H743VI",
+        "profile": "release",
+        "abi": "eabi",
+        "failedExplicitEabi": true,
+        "hashes": {
+          "CPair.o": "3ab8e3d4747e489a6db8faab380a833d4caddf4bad862e9388ef2c5f0a5207c6",
+          "PascalPair.o": "b83de7113f86f0bd6bc05191d6929d0360c65c1c846a3d5ecda80f279cd36666",
+          "pair.bin": "2b2137346e9abf4d8dd274a3b2e764301ed241fd238e0173ef8a115b13a279c6",
+          "pair.disasm.txt": "5d78147417310bf1d4436feed92f8d6f0b5494b2abbdb53667978f7f166be937"
+        },
+        "changed": [
+          "PascalPair.o",
+          "pair.bin",
+          "pair.disasm.txt"
+        ],
+        "tracesEqual": [
+          false,
+          true
+        ],
+        "spMod8": [
+          [
+            4
+          ],
+          [
+            0
+          ]
+        ],
+        "pascalUnextended": [
+          64,
+          64,
+          64,
+          64
+        ],
+        "pascalStackStores": {
+          "16": "str",
+          "12": "strh",
+          "8": "strh",
+          "4": "strh",
+          "0": "strh"
+        },
+        "calls": 128
+      }
+    ]
+  },
+  "overlaySha256": "bf38cf86f20ae4194441fc498a670f66f4e8a0f4774699140e4d14d38f993ef9",
+  "overlaySources": {
+    "compiler/arm/cgcpu.pas": "af5678968455907b9395ee86f33444ceb4efd4e1c79798df10bc499e7f341722",
+    "compiler/arm/cpupara.pas": "daeb45e88d162e7a077225566c80333f1528b13b82bace5afe1324aeea0d15ff",
+    "compiler/options.pas": "41bccff318115afa364a4749cd1a7afa9e5dba196a64c97a8a759beb7e36c8dc"
+  },
+  "overlay": {
+    "compilerSha256": "6dce1e0dcb5d87195041d8aa1a68db11592ba482ee13b5e19fb066626ef2e77b",
+    "referenceCompiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+    "referenceSha256": "806c0310e532c81b2b1923370eae9e40a23d4f778a2c638b894eae2f6e099bdb",
+    "gccSha256": "c8fcafea64559054bbfa87917182598892f81b41706b003c5a93fa7542355908",
+    "engineSha256": "b3e874ddf323d5d2caa4945f24909810fdcb881a4399685f2437455e2c222fee",
+    "inputs": {
+      "tests/check_abi_gcc_calls.py": "92a5d04e3eb4f4b651ffd57e2022e87853bec8d7672d05872c0af8a23acc8f92",
+      "tests/check_abi_record_spill.py": "f1edaae8066641ebb51eab474df89ec31cc541e3b78a40af48cf0497be3ca165",
+      "fpc-arm/source/compiler/ppcrossarm.exe": "6dce1e0dcb5d87195041d8aa1a68db11592ba482ee13b5e19fb066626ef2e77b",
+      "build/calls-eabi/CPair.c": "7cd6f5c7339bc932d8201a172f5a84053ad560f233b49609f8d024f6689c609e",
+      "build/calls-eabi/PascalPair.pas": "b3181fb59ebde87842f751dc67ab39d7c14fbf415fe438f2a2180ac9fe818e60"
+    },
+    "tests": [
+      {
+        "target": "STM32F401CC",
+        "profile": "debug",
+        "abi": "default",
+        "failedExplicitEabi": false,
+        "hashes": {
+          "CPair.o": "2e515143789e72ce4b93b5e49b5edf340e6640a9809ac0e99227522e4b6142d1",
+          "PascalPair.o": "19054f3275db6994bb8a6a89bebf1680e90e4a417eb0e22c153c800951ed78dd",
+          "pair.bin": "b2dcb3decddfc9f95e32486ce33d54c49fb3c4a29951481c3716f2d07c629587",
+          "pair.disasm.txt": "5747f97611075e7a28d8c2187587b147673bbcb8239ecb9117e36a4c0cb2c8de"
+        },
+        "changed": [],
+        "tracesEqual": [
+          true,
+          true
+        ],
+        "spMod8": [
+          [
+            0
+          ],
+          [
+            0
+          ]
+        ],
+        "pascalUnextended": [
+          64,
+          64,
+          64,
+          64
+        ],
+        "pascalStackStores": {
+          "16": "str",
+          "12": "strh",
+          "8": "strh",
+          "4": "strh",
+          "0": "strh"
+        },
+        "calls": 128
+      },
+      {
+        "target": "STM32F401CC",
+        "profile": "debug",
+        "abi": "eabi",
+        "failedExplicitEabi": false,
+        "hashes": {
+          "CPair.o": "2e515143789e72ce4b93b5e49b5edf340e6640a9809ac0e99227522e4b6142d1",
+          "PascalPair.o": "20d54ba63060f511c6ec7d538dc3524f1397cfd60a4888fda526c7c21e9256cb",
+          "pair.bin": "c91d7383ab07fe7a2ab4a4ae1ffd01665c638c7f6f608e5d85b3b1bf3311bb7c",
+          "pair.disasm.txt": "041d4db2cd09d9e8d8c40b5bc240a04612a14d84453b404da44738dbb6f0647a"
+        },
+        "changed": [],
+        "tracesEqual": [
+          true,
+          true
+        ],
+        "spMod8": [
+          [
+            0
+          ],
+          [
+            0
+          ]
+        ],
+        "pascalUnextended": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "pascalStackStores": {
+          "16": "str",
+          "12": "str",
+          "8": "str",
+          "4": "str",
+          "0": "str"
+        },
+        "calls": 128
+      },
+      {
+        "target": "STM32F401CC",
+        "profile": "release",
+        "abi": "default",
+        "failedExplicitEabi": false,
+        "hashes": {
+          "CPair.o": "d1a6d053b5efd8a5aa70c452ecb64a1117a8a06f038759c0a422794adaf07257",
+          "PascalPair.o": "304b5fae60e7090aa72f71a7ccb3187ee714131c78ea9612df491013d3fa36c2",
+          "pair.bin": "81af5ad54beb9b9911fa7ea1a70c7a50b336e8addb5f5616549fbadeed5b3196",
+          "pair.disasm.txt": "a34d912979f4f16fb353ba964eb054411a16da51ae8da2b46cd00ce5f64c551c"
+        },
+        "changed": [],
+        "tracesEqual": [
+          true,
+          true
+        ],
+        "spMod8": [
+          [
+            4
+          ],
+          [
+            0
+          ]
+        ],
+        "pascalUnextended": [
+          64,
+          64,
+          64,
+          64
+        ],
+        "pascalStackStores": {
+          "16": "str",
+          "12": "strh",
+          "8": "strh",
+          "4": "strh",
+          "0": "strh"
+        },
+        "calls": 128
+      },
+      {
+        "target": "STM32F401CC",
+        "profile": "release",
+        "abi": "eabi",
+        "failedExplicitEabi": false,
+        "hashes": {
+          "CPair.o": "d1a6d053b5efd8a5aa70c452ecb64a1117a8a06f038759c0a422794adaf07257",
+          "PascalPair.o": "b96991f16d91836698a2555a08db35fcc66e95b106fda630168e709268119d74",
+          "pair.bin": "a94d47a51ed40c9eab2a05addb37740ccc2dafb6072f0afb19b38f8df22e3ecc",
+          "pair.disasm.txt": "1f16bad77e8541ddd5880b681f0045a501cd9754e9d487ec52e29b89485aea7c"
+        },
+        "changed": [],
+        "tracesEqual": [
+          true,
+          true
+        ],
+        "spMod8": [
+          [
+            0
+          ],
+          [
+            0
+          ]
+        ],
+        "pascalUnextended": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "pascalStackStores": {
+          "16": "str",
+          "12": "str",
+          "8": "str",
+          "4": "str",
+          "0": "str"
+        },
+        "calls": 128
+      },
+      {
+        "target": "STM32F103RB",
+        "profile": "debug",
+        "abi": "default",
+        "failedExplicitEabi": false,
+        "hashes": {
+          "CPair.o": "9021f3380b933e7b19a747a94d9621addb81328e5d5e58f9ab2b52647ddf613d",
+          "PascalPair.o": "2653cc8f04679bcb5f116968bad0b05e01062b43acb26e1fe575ebab83438fbc",
+          "pair.bin": "b2dcb3decddfc9f95e32486ce33d54c49fb3c4a29951481c3716f2d07c629587",
+          "pair.disasm.txt": "5747f97611075e7a28d8c2187587b147673bbcb8239ecb9117e36a4c0cb2c8de"
+        },
+        "changed": [],
+        "tracesEqual": [
+          true,
+          true
+        ],
+        "spMod8": [
+          [
+            0
+          ],
+          [
+            0
+          ]
+        ],
+        "pascalUnextended": [
+          64,
+          64,
+          64,
+          64
+        ],
+        "pascalStackStores": {
+          "16": "str",
+          "12": "strh",
+          "8": "strh",
+          "4": "strh",
+          "0": "strh"
+        },
+        "calls": 128
+      },
+      {
+        "target": "STM32F103RB",
+        "profile": "debug",
+        "abi": "eabi",
+        "failedExplicitEabi": false,
+        "hashes": {
+          "CPair.o": "9021f3380b933e7b19a747a94d9621addb81328e5d5e58f9ab2b52647ddf613d",
+          "PascalPair.o": "06b740d15d93d2c18c4f5e939638ea35129d71586410c664cacb7a147ba9dcff",
+          "pair.bin": "c91d7383ab07fe7a2ab4a4ae1ffd01665c638c7f6f608e5d85b3b1bf3311bb7c",
+          "pair.disasm.txt": "041d4db2cd09d9e8d8c40b5bc240a04612a14d84453b404da44738dbb6f0647a"
+        },
+        "changed": [],
+        "tracesEqual": [
+          true,
+          true
+        ],
+        "spMod8": [
+          [
+            0
+          ],
+          [
+            0
+          ]
+        ],
+        "pascalUnextended": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "pascalStackStores": {
+          "16": "str",
+          "12": "str",
+          "8": "str",
+          "4": "str",
+          "0": "str"
+        },
+        "calls": 128
+      },
+      {
+        "target": "STM32F103RB",
+        "profile": "release",
+        "abi": "default",
+        "failedExplicitEabi": false,
+        "hashes": {
+          "CPair.o": "8409ef655942b8ba50e3322059a9b38970cb494115cc7364b09acb0fa7eba299",
+          "PascalPair.o": "8f3a00f0fb26b5715e9981f58f2ac3a4b579c69c399291f09f760275e3e3f5ad",
+          "pair.bin": "78884bf05187a006635d08f06df6a3063c936cccf6f94d9a9b149a69c0c2d0ac",
+          "pair.disasm.txt": "d2afc7d6773bc582b1d929e80651e9a17aafca30514ae8d99e74ccc34908e9ac"
+        },
+        "changed": [],
+        "tracesEqual": [
+          true,
+          true
+        ],
+        "spMod8": [
+          [
+            4
+          ],
+          [
+            0
+          ]
+        ],
+        "pascalUnextended": [
+          64,
+          64,
+          64,
+          64
+        ],
+        "pascalStackStores": {
+          "16": "str",
+          "12": "strh",
+          "8": "strh",
+          "4": "strh",
+          "0": "strh"
+        },
+        "calls": 128
+      },
+      {
+        "target": "STM32F103RB",
+        "profile": "release",
+        "abi": "eabi",
+        "failedExplicitEabi": false,
+        "hashes": {
+          "CPair.o": "8409ef655942b8ba50e3322059a9b38970cb494115cc7364b09acb0fa7eba299",
+          "PascalPair.o": "637226751097d679c7d88cf060370b9f17a6822ecf11d3b1340a178514755d48",
+          "pair.bin": "d873d5f10744bf6d6a12dd98c453c9e0edcaab556d7cfd32d8dd9e4ca819580c",
+          "pair.disasm.txt": "beaa2dfb93209c07fa8266a3602eb3792e077f53cd538bbde8cca64d137bba77"
+        },
+        "changed": [],
+        "tracesEqual": [
+          true,
+          true
+        ],
+        "spMod8": [
+          [
+            0
+          ],
+          [
+            0
+          ]
+        ],
+        "pascalUnextended": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "pascalStackStores": {
+          "16": "str",
+          "12": "str",
+          "8": "str",
+          "4": "str",
+          "0": "str"
+        },
+        "calls": 128
+      },
+      {
+        "target": "STM32F767ZI",
+        "profile": "debug",
+        "abi": "default",
+        "failedExplicitEabi": false,
+        "hashes": {
+          "CPair.o": "fe3dca0fe52e74eb3deee249fed2aabb13ec99324ad8778411f96e44ffa2634f",
+          "PascalPair.o": "4883689352b350a4bdaed3c245a9b3cfdd045417a7aa7200e3bfc285193d9c73",
+          "pair.bin": "5e72b9a758a8a5edb472bc526863a78fd3262eaf6c3178054167afde14047b75",
+          "pair.disasm.txt": "d22b0eeafa7dc5b872cd51a4c6a89e1bdc12b3fe8f9d294353bf96b4bb3a3c3c"
+        },
+        "changed": [],
+        "tracesEqual": [
+          true,
+          true
+        ],
+        "spMod8": [
+          [
+            0
+          ],
+          [
+            0
+          ]
+        ],
+        "pascalUnextended": [
+          64,
+          64,
+          64,
+          64
+        ],
+        "pascalStackStores": {
+          "16": "str",
+          "12": "strh",
+          "8": "strh",
+          "4": "strh",
+          "0": "strh"
+        },
+        "calls": 128
+      },
+      {
+        "target": "STM32F767ZI",
+        "profile": "debug",
+        "abi": "eabi",
+        "failedExplicitEabi": false,
+        "hashes": {
+          "CPair.o": "fe3dca0fe52e74eb3deee249fed2aabb13ec99324ad8778411f96e44ffa2634f",
+          "PascalPair.o": "2dd0468633dc0258776486f5eff43f62578c835e4c80851d7d511dd7e2c24b2c",
+          "pair.bin": "627a2df6341e770d9e8ab05c22f4ab1d857600b547e67b1957fa826a47566d2c",
+          "pair.disasm.txt": "8d158bd426ccd99787826c4e5b3af7527f117f208d70484e973a91945b8e6113"
+        },
+        "changed": [],
+        "tracesEqual": [
+          true,
+          true
+        ],
+        "spMod8": [
+          [
+            0
+          ],
+          [
+            0
+          ]
+        ],
+        "pascalUnextended": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "pascalStackStores": {
+          "16": "str",
+          "12": "str",
+          "8": "str",
+          "4": "str",
+          "0": "str"
+        },
+        "calls": 128
+      },
+      {
+        "target": "STM32F767ZI",
+        "profile": "release",
+        "abi": "default",
+        "failedExplicitEabi": false,
+        "hashes": {
+          "CPair.o": "3ab8e3d4747e489a6db8faab380a833d4caddf4bad862e9388ef2c5f0a5207c6",
+          "PascalPair.o": "b83de7113f86f0bd6bc05191d6929d0360c65c1c846a3d5ecda80f279cd36666",
+          "pair.bin": "2b2137346e9abf4d8dd274a3b2e764301ed241fd238e0173ef8a115b13a279c6",
+          "pair.disasm.txt": "5d78147417310bf1d4436feed92f8d6f0b5494b2abbdb53667978f7f166be937"
+        },
+        "changed": [],
+        "tracesEqual": [
+          true,
+          true
+        ],
+        "spMod8": [
+          [
+            4
+          ],
+          [
+            0
+          ]
+        ],
+        "pascalUnextended": [
+          64,
+          64,
+          64,
+          64
+        ],
+        "pascalStackStores": {
+          "16": "str",
+          "12": "strh",
+          "8": "strh",
+          "4": "strh",
+          "0": "strh"
+        },
+        "calls": 128
+      },
+      {
+        "target": "STM32F767ZI",
+        "profile": "release",
+        "abi": "eabi",
+        "failedExplicitEabi": false,
+        "hashes": {
+          "CPair.o": "3ab8e3d4747e489a6db8faab380a833d4caddf4bad862e9388ef2c5f0a5207c6",
+          "PascalPair.o": "e2684d096c6b5d1f3e52a3fd2e506340d6fd2491d6d68caa6cdc390e183f597a",
+          "pair.bin": "34f614ea342712dedd8d5d6a4ff5a0afc80e90e42c5ed26189d4552235346c4a",
+          "pair.disasm.txt": "e313160d074a83b186eaa9fa6bf8dbb5bce01f39baf4130a555c3e251a392a0e"
+        },
+        "changed": [],
+        "tracesEqual": [
+          true,
+          true
+        ],
+        "spMod8": [
+          [
+            0
+          ],
+          [
+            0
+          ]
+        ],
+        "pascalUnextended": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "pascalStackStores": {
+          "16": "str",
+          "12": "str",
+          "8": "str",
+          "4": "str",
+          "0": "str"
+        },
+        "calls": 128
+      },
+      {
+        "target": "STM32H743VI",
+        "profile": "debug",
+        "abi": "default",
+        "failedExplicitEabi": false,
+        "hashes": {
+          "CPair.o": "fe3dca0fe52e74eb3deee249fed2aabb13ec99324ad8778411f96e44ffa2634f",
+          "PascalPair.o": "4883689352b350a4bdaed3c245a9b3cfdd045417a7aa7200e3bfc285193d9c73",
+          "pair.bin": "5e72b9a758a8a5edb472bc526863a78fd3262eaf6c3178054167afde14047b75",
+          "pair.disasm.txt": "d22b0eeafa7dc5b872cd51a4c6a89e1bdc12b3fe8f9d294353bf96b4bb3a3c3c"
+        },
+        "changed": [],
+        "tracesEqual": [
+          true,
+          true
+        ],
+        "spMod8": [
+          [
+            0
+          ],
+          [
+            0
+          ]
+        ],
+        "pascalUnextended": [
+          64,
+          64,
+          64,
+          64
+        ],
+        "pascalStackStores": {
+          "16": "str",
+          "12": "strh",
+          "8": "strh",
+          "4": "strh",
+          "0": "strh"
+        },
+        "calls": 128
+      },
+      {
+        "target": "STM32H743VI",
+        "profile": "debug",
+        "abi": "eabi",
+        "failedExplicitEabi": false,
+        "hashes": {
+          "CPair.o": "fe3dca0fe52e74eb3deee249fed2aabb13ec99324ad8778411f96e44ffa2634f",
+          "PascalPair.o": "2dd0468633dc0258776486f5eff43f62578c835e4c80851d7d511dd7e2c24b2c",
+          "pair.bin": "627a2df6341e770d9e8ab05c22f4ab1d857600b547e67b1957fa826a47566d2c",
+          "pair.disasm.txt": "8d158bd426ccd99787826c4e5b3af7527f117f208d70484e973a91945b8e6113"
+        },
+        "changed": [],
+        "tracesEqual": [
+          true,
+          true
+        ],
+        "spMod8": [
+          [
+            0
+          ],
+          [
+            0
+          ]
+        ],
+        "pascalUnextended": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "pascalStackStores": {
+          "16": "str",
+          "12": "str",
+          "8": "str",
+          "4": "str",
+          "0": "str"
+        },
+        "calls": 128
+      },
+      {
+        "target": "STM32H743VI",
+        "profile": "release",
+        "abi": "default",
+        "failedExplicitEabi": false,
+        "hashes": {
+          "CPair.o": "3ab8e3d4747e489a6db8faab380a833d4caddf4bad862e9388ef2c5f0a5207c6",
+          "PascalPair.o": "b83de7113f86f0bd6bc05191d6929d0360c65c1c846a3d5ecda80f279cd36666",
+          "pair.bin": "2b2137346e9abf4d8dd274a3b2e764301ed241fd238e0173ef8a115b13a279c6",
+          "pair.disasm.txt": "5d78147417310bf1d4436feed92f8d6f0b5494b2abbdb53667978f7f166be937"
+        },
+        "changed": [],
+        "tracesEqual": [
+          true,
+          true
+        ],
+        "spMod8": [
+          [
+            4
+          ],
+          [
+            0
+          ]
+        ],
+        "pascalUnextended": [
+          64,
+          64,
+          64,
+          64
+        ],
+        "pascalStackStores": {
+          "16": "str",
+          "12": "strh",
+          "8": "strh",
+          "4": "strh",
+          "0": "strh"
+        },
+        "calls": 128
+      },
+      {
+        "target": "STM32H743VI",
+        "profile": "release",
+        "abi": "eabi",
+        "failedExplicitEabi": false,
+        "hashes": {
+          "CPair.o": "3ab8e3d4747e489a6db8faab380a833d4caddf4bad862e9388ef2c5f0a5207c6",
+          "PascalPair.o": "e2684d096c6b5d1f3e52a3fd2e506340d6fd2491d6d68caa6cdc390e183f597a",
+          "pair.bin": "34f614ea342712dedd8d5d6a4ff5a0afc80e90e42c5ed26189d4552235346c4a",
+          "pair.disasm.txt": "e313160d074a83b186eaa9fa6bf8dbb5bce01f39baf4130a555c3e251a392a0e"
+        },
+        "changed": [],
+        "tracesEqual": [
+          true,
+          true
+        ],
+        "spMod8": [
+          [
+            0
+          ],
+          [
+            0
+          ]
+        ],
+        "pascalUnextended": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "pascalStackStores": {
+          "16": "str",
+          "12": "str",
+          "8": "str",
+          "4": "str",
+          "0": "str"
+        },
+        "calls": 128
+      }
+    ]
+  }
+}
