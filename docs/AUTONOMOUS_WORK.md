@@ -2,6 +2,11 @@
 
 ## Продолжение 13 декабря
 
+### 16:21 UTC — первая полная линковка RoketPas Debug и Release, проверка секций D2 и D3 не прошла
+
+- cedfdca [отчёт](../reports/ROKET_FIRST_LINK_2026-12-13.md). В build/roket-1511/full-xntuzn90 оба профиля с кодом возврата 0. 60/60 карт и объектов. Debug 409909, Release 309793 байта Flash. Аудит tests/check_roket_outputs.py full-xntuzn90 прошёл. Изолированный tests/check_linked_crc.py --elf build/roket-1511/full-xntuzn90/debug/RoketPas.elf --elf build/roket-1511/full-xntuzn90/release/RoketPas.elf подтвердил по 777 вызовов CRC из готовых образов против zlib. 1308/1308 регрессий. Модели, без старта приложения и оборудования.
+- Остался конкретный дефект компоновки. В обоих ELF секции .apc.sram_d2 и .apc.sram_d3 присутствуют, но PROGBITS flags=0 (символы N), адреса символов и размеры правильны. Не ослаблять проверку ELF. Воспроизведено на build/bankprobe-wxbu5js3/BankProbe.mpas с Store0..3.mpas. Следующий шаг проверить в compat/ram_sections.py перенос D2/D3 в именованные .bss.apc.sram_<region>.<unit>.<var> как для AXI, захват линкером ДО .bss даже если AXI не задействован, без поломки размещения DTCM/F767 и старых тестов. Обратить внимание на порядок и выравнивание массивов, пустую .bss в минимальных образах. Проверить tests/run_h743_sram.py и нейтральный BankProbe. Затем заново tests/check_roket_current.py, tests/check_roket_outputs.py full-..., tests/check_h743_regions.py --elf <каждый ELF> --axi 512,204800 --d2 16x2048 --d3 2x2048, tests/check_linked_crc.py для обоих, дизассемблирование, регрессии. Только при успехе финальный отчёт, штатно завершить keep_awake через build/autonomy/stop-keep-awake и удалить расписание. Время проверки 16:20 UTC, один интервал 10 минут, PID 3056, срок 04:30 UTC 14 декабря.
+
 ### 16:11 UTC — RoketPas прошёл uFlash, 58 объектов из 60 в каждом профиле
 
 - ecf014c [преобразования DWord в указатели, регистры и барьеры](../reports/H743_ADDRESS_AND_FLASH_2026-12-13.md). [Расхождения в описаниях регистров](../reports/H743_FLASH_REGISTERS_2026-12-13.md). Проверены шесть нейтральных образов с адресами в RAM модели, 200 обращений к виртуальным ячейкам, DSB и ISB в дизассемблировании. Промежуточный отказ MP022 при ASM в full-1v_fxsha устранён после воспроизведения на нейтральной пробе. Общая регрессия прошла 1282/1282. На аппаратуру ничего не загружалось.
