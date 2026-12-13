@@ -1,4 +1,4 @@
-"""D193 + D195. Check long-lived Word values around calls to an ARM GCC function."""
+"""D193 + D195. Check long-lived integer values around calls to an ARM GCC function."""
 import re
 import struct
 
@@ -13,16 +13,25 @@ uint32_t CStep(uint32_t value) {
 """
 
 
-def pascal():
+def pascal(nested=False):
     text = gcc.PASCAL.replace('array[0..7]', 'array[0..23]')
     lines = ["function CStep(V:LongWord):LongWord; cdecl; external name 'CStep';",
              "function PascalCaller(Dst:PWords; Tag:LongWord; A:SmallInt; B:Word):LongWord;",
-             "  cdecl; public name 'PascalCaller';", "var "+','.join(IDS)+":Word;", 'begin']
+             "  cdecl; public name 'PascalCaller';", 'var']
+    if nested:
+        for i,kind in enumerate(('Byte','Word','LongWord')):
+            lines.append('  '+','.join(IDS[i::3])+':'+kind+';')
+    else:
+        lines.append('  '+','.join(IDS)+':Word;')
+    lines.append('begin')
     for i,name in enumerate(IDS):
         lines.append(f'  {name}:=Tag+{19*i};')
     for j in range(ROUNDS):
         for i,name in enumerate(IDS):
-            lines.append(f'  {name}:={name}+CStep(Tag+{i+j})+{3*i+j};')
+            call = f'CStep(Tag+{i+j})'
+            if nested:
+                call = f'CStep({call})'
+            lines.append(f'  {name}:={name}+{call}+{3*i+j};')
     for i,name in enumerate(IDS):
         lines.append(f'  Dst^[{i+8}]:={name};')
     lines.extend(['  Result:=Tag xor $FACE1357;', 'end;'])
@@ -31,13 +40,13 @@ def pascal():
     return text[:first]+'\n'.join(lines)+'\n'+text[last:]
 
 
-def observe(out,target):
+def observe(out,target,nested=False):
     image = (out/'pair.bin').read_bytes()
     syms = {p[2]:int(p[0],16) for line in (out/'pair.symbols.txt').read_text().splitlines()
             if len(p:=line.split())==3}
     asm = (out/'pair.disasm.txt').read_text()
     sites = re.findall(r'\bbl(?:\.w)?\s+\w+ <CStep>',asm)
-    count = len(IDS)*ROUNDS
+    count = len(IDS)*ROUNDS*(2 if nested else 1)
     assert len(sites)==count and len(image)<0x3f00
     cpu = gcc.Uc(gcc.UC_ARCH_ARM,gcc.UC_MODE_THUMB|gcc.UC_MODE_MCLASS)
     cpu.ctl_set_cpu_model(gcc.machine(target)['cpuModel'])
@@ -73,10 +82,18 @@ def observe(out,target):
         assert cpu.reg_read(a.UC_ARM_REG_PC)==stop and cpu.reg_read(a.UC_ARM_REG_SP)==initial
         assert cpu.reg_read(a.UC_ARM_REG_R0)==tag^0xFACE1357
         assert all(cpu.reg_read(r)==v for r,v in zip(saved,seeds))
-        assert visits==[(tag+i+j)&0xffffffff for j in range(ROUNDS) for i in range(len(IDS))]
+        inputs = [(tag+i+j)&0xffffffff for j in range(ROUNDS) for i in range(len(IDS))]
+        if nested:
+            inputs = [x for v in inputs for x in (v,(3*v+11)&0xffffffff)]
+        assert visits==inputs
         actual = struct.unpack('<16I',cpu.mem_read(dst+32,64))
-        expected = tuple((tag + 19*i + ROUNDS*(3*tag+6*i+11) + 2*ROUNDS*(ROUNDS-1)) & 65535
-                         for i in range(len(IDS)))
+        if nested:
+            masks = (255,65535,0xffffffff)
+            expected = tuple((tag + 19*i + ROUNDS*(9*tag+12*i+44) + 5*ROUNDS*(ROUNDS-1)) & masks[i%3]
+                             for i in range(len(IDS)))
+        else:
+            expected = tuple((tag + 19*i + ROUNDS*(3*tag+6*i+11) + 2*ROUNDS*(ROUNDS-1)) & 65535
+                             for i in range(len(IDS)))
         assert actual==expected,(target.name,tag,actual,expected)
         assert cpu.mem_read(dst,32)==b'\xa5'*32 and cpu.mem_read(dst+96,8)==b'\xa5'*8
     assert len(depths)==1

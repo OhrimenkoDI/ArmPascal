@@ -1,0 +1,230 @@
+{
+  "hardwareTested": false,
+  "compilers": {
+    "control": "7306e36814b484d9808530f5287f2732fbd06135f295f55740d2fd076a260f06",
+    "trial": "c14a037ba7b99aaed7b33e458948c9106d3d00bdd4d743282dbc97bcc054a113"
+  },
+  "gcc": "c8fcafea64559054bbfa87917182598892f81b41706b003c5a93fa7542355908",
+  "engine": "b3e874ddf323d5d2caa4945f24909810fdcb881a4399685f2437455e2c222fee",
+  "export": "9c056f4093b396dcc0fd70caaa12fbda6554861d",
+  "control": {
+    "STM32G030F6-debug": {
+      "binary": "f3d78aec39ba86852f2fca799b8fcf1918b191868420e7bb7136c13d6875dbda",
+      "assembly": "e236d9dd7b38140e25f70c83c502f6ecc260729769bd49739f2542693e729858",
+      "depthAtCStep": 96,
+      "imageBytes": 3936,
+      "sites": 256,
+      "calls": 8192,
+      "checks": 512
+    },
+    "STM32G030F6-release": {
+      "binary": "7d0c8e2abac53b7883ad8e057e6f6aebed562eec5b129f9a55e49a1350f16653",
+      "assembly": "db82cf754a8daf3e41a6ce10875fc97cfe2d69c382c91e691fbed6b952e22469",
+      "depthAtCStep": 472,
+      "imageBytes": 3548,
+      "sites": 256,
+      "calls": 8192,
+      "checks": 512
+    },
+    "STM32F401CC-debug": {
+      "binary": "426224766309d50474e4168bbc7c36ad4cd425052c14a02abb9fa91c6f76325d",
+      "assembly": "89244aa781f5a13acb1529b5271920e84121f8030e637c5b5be8734e89215615",
+      "depthAtCStep": 144,
+      "imageBytes": 5020,
+      "sites": 256,
+      "calls": 8192,
+      "checks": 512
+    },
+    "STM32F401CC-release": {
+      "binary": "9012d74b1d2fba1dea00900fb0ad375b0709d69ff665ddaee7fa704d7813cbf0",
+      "assembly": "ead2c031cb00d199061a4b4bff560465e9af3add5ba0f0a5558bc40d6bf5ead9",
+      "depthAtCStep": 400,
+      "imageBytes": 3348,
+      "sites": 256,
+      "calls": 8192,
+      "checks": 512
+    },
+    "STM32F401RC-debug": {
+      "binary": "426224766309d50474e4168bbc7c36ad4cd425052c14a02abb9fa91c6f76325d",
+      "assembly": "89244aa781f5a13acb1529b5271920e84121f8030e637c5b5be8734e89215615",
+      "depthAtCStep": 144,
+      "imageBytes": 5020,
+      "sites": 256,
+      "calls": 8192,
+      "checks": 512
+    },
+    "STM32F401RC-release": {
+      "binary": "9012d74b1d2fba1dea00900fb0ad375b0709d69ff665ddaee7fa704d7813cbf0",
+      "assembly": "ead2c031cb00d199061a4b4bff560465e9af3add5ba0f0a5558bc40d6bf5ead9",
+      "depthAtCStep": 400,
+      "imageBytes": 3348,
+      "sites": 256,
+      "calls": 8192,
+      "checks": 512
+    },
+    "STM32F103RB-debug": {
+      "binary": "426224766309d50474e4168bbc7c36ad4cd425052c14a02abb9fa91c6f76325d",
+      "assembly": "89244aa781f5a13acb1529b5271920e84121f8030e637c5b5be8734e89215615",
+      "depthAtCStep": 144,
+      "imageBytes": 5020,
+      "sites": 256,
+      "calls": 8192,
+      "checks": 512
+    },
+    "STM32F103RB-release": {
+      "binary": "e3bdc396d75646cb3bbb3270c27974e7b842e3cf744392c80ab1fa8f3102e71b",
+      "assembly": "b99a1fac346640201439dcc4f535ee5e5c7d301493e7e2dd18e6cfc057c2b376",
+      "depthAtCStep": 400,
+      "imageBytes": 3360,
+      "sites": 256,
+      "calls": 8192,
+      "checks": 512
+    },
+    "STM32F767ZI-debug": {
+      "binary": "658ec69002cf473573c837f628a7fb6ec76316933863b2dd30621f295ba3319b",
+      "assembly": "103754adb23c15b4579577d7fcd04cdc68c05bcf65e6562864b7f202a20fe86e",
+      "depthAtCStep": 144,
+      "imageBytes": 5020,
+      "sites": 256,
+      "calls": 8192,
+      "checks": 512
+    },
+    "STM32F767ZI-release": {
+      "binary": "d890e11f97e1e5c01b7ae9ccd93cae0186f7a96ca6003b578039f588d7586790",
+      "assembly": "747a12bfdc0f7434190f86bdb98015921c98db5ece57749e41170fdfcb0117a6",
+      "depthAtCStep": 400,
+      "imageBytes": 3344,
+      "sites": 256,
+      "calls": 8192,
+      "checks": 512
+    },
+    "STM32H743VI-debug": {
+      "binary": "658ec69002cf473573c837f628a7fb6ec76316933863b2dd30621f295ba3319b",
+      "assembly": "103754adb23c15b4579577d7fcd04cdc68c05bcf65e6562864b7f202a20fe86e",
+      "depthAtCStep": 144,
+      "imageBytes": 5020,
+      "sites": 256,
+      "calls": 8192,
+      "checks": 512
+    },
+    "STM32H743VI-release": {
+      "binary": "d890e11f97e1e5c01b7ae9ccd93cae0186f7a96ca6003b578039f588d7586790",
+      "assembly": "747a12bfdc0f7434190f86bdb98015921c98db5ece57749e41170fdfcb0117a6",
+      "depthAtCStep": 400,
+      "imageBytes": 3344,
+      "sites": 256,
+      "calls": 8192,
+      "checks": 512
+    }
+  },
+  "trial": {
+    "STM32G030F6-debug": {
+      "binary": "f3d78aec39ba86852f2fca799b8fcf1918b191868420e7bb7136c13d6875dbda",
+      "assembly": "e236d9dd7b38140e25f70c83c502f6ecc260729769bd49739f2542693e729858",
+      "depthAtCStep": 96,
+      "imageBytes": 3936,
+      "sites": 256,
+      "calls": 8192,
+      "checks": 512
+    },
+    "STM32G030F6-release": {
+      "binary": "b4139bd9b1c5e5a3d66638a80b313302cabe49d920d1dab883905e1ed1b0b0e1",
+      "assembly": "7b2079c4aefb58e17b2c8e4192c30f4924482df41007cf98e1196335d090bb58",
+      "depthAtCStep": 96,
+      "imageBytes": 3548,
+      "sites": 256,
+      "calls": 8192,
+      "checks": 512
+    },
+    "STM32F401CC-debug": {
+      "binary": "426224766309d50474e4168bbc7c36ad4cd425052c14a02abb9fa91c6f76325d",
+      "assembly": "89244aa781f5a13acb1529b5271920e84121f8030e637c5b5be8734e89215615",
+      "depthAtCStep": 144,
+      "imageBytes": 5020,
+      "sites": 256,
+      "calls": 8192,
+      "checks": 512
+    },
+    "STM32F401CC-release": {
+      "binary": "98c49ee6eb751a5c9b209ba6253b8211fd9ed909064d9605c2632b5fbae9560b",
+      "assembly": "ae7e61f08b108b730e1b54893c4d88daf90a53f851af7fd623d0479cc9d47ab1",
+      "depthAtCStep": 104,
+      "imageBytes": 3348,
+      "sites": 256,
+      "calls": 8192,
+      "checks": 512
+    },
+    "STM32F401RC-debug": {
+      "binary": "426224766309d50474e4168bbc7c36ad4cd425052c14a02abb9fa91c6f76325d",
+      "assembly": "89244aa781f5a13acb1529b5271920e84121f8030e637c5b5be8734e89215615",
+      "depthAtCStep": 144,
+      "imageBytes": 5020,
+      "sites": 256,
+      "calls": 8192,
+      "checks": 512
+    },
+    "STM32F401RC-release": {
+      "binary": "98c49ee6eb751a5c9b209ba6253b8211fd9ed909064d9605c2632b5fbae9560b",
+      "assembly": "ae7e61f08b108b730e1b54893c4d88daf90a53f851af7fd623d0479cc9d47ab1",
+      "depthAtCStep": 104,
+      "imageBytes": 3348,
+      "sites": 256,
+      "calls": 8192,
+      "checks": 512
+    },
+    "STM32F103RB-debug": {
+      "binary": "426224766309d50474e4168bbc7c36ad4cd425052c14a02abb9fa91c6f76325d",
+      "assembly": "89244aa781f5a13acb1529b5271920e84121f8030e637c5b5be8734e89215615",
+      "depthAtCStep": 144,
+      "imageBytes": 5020,
+      "sites": 256,
+      "calls": 8192,
+      "checks": 512
+    },
+    "STM32F103RB-release": {
+      "binary": "320f842c826ad384f3252116763bd718d6f664ee15d1d83a97dd8d0d85a5fee8",
+      "assembly": "d625ae59bb6ac724bcbcaa0d90b8554b164283fcb0c387aae3b3b63aeaebe0c6",
+      "depthAtCStep": 104,
+      "imageBytes": 3360,
+      "sites": 256,
+      "calls": 8192,
+      "checks": 512
+    },
+    "STM32F767ZI-debug": {
+      "binary": "658ec69002cf473573c837f628a7fb6ec76316933863b2dd30621f295ba3319b",
+      "assembly": "103754adb23c15b4579577d7fcd04cdc68c05bcf65e6562864b7f202a20fe86e",
+      "depthAtCStep": 144,
+      "imageBytes": 5020,
+      "sites": 256,
+      "calls": 8192,
+      "checks": 512
+    },
+    "STM32F767ZI-release": {
+      "binary": "6e9010c31ad5610f0f8eabb0491ef8e93c30c0acd6475b01de7686c7fb7f3286",
+      "assembly": "75deed0a6d9263452cd9bd71c53f7d33115682084c0fe374791abc63b5038958",
+      "depthAtCStep": 104,
+      "imageBytes": 3344,
+      "sites": 256,
+      "calls": 8192,
+      "checks": 512
+    },
+    "STM32H743VI-debug": {
+      "binary": "658ec69002cf473573c837f628a7fb6ec76316933863b2dd30621f295ba3319b",
+      "assembly": "103754adb23c15b4579577d7fcd04cdc68c05bcf65e6562864b7f202a20fe86e",
+      "depthAtCStep": 144,
+      "imageBytes": 5020,
+      "sites": 256,
+      "calls": 8192,
+      "checks": 512
+    },
+    "STM32H743VI-release": {
+      "binary": "6e9010c31ad5610f0f8eabb0491ef8e93c30c0acd6475b01de7686c7fb7f3286",
+      "assembly": "75deed0a6d9263452cd9bd71c53f7d33115682084c0fe374791abc63b5038958",
+      "depthAtCStep": 104,
+      "imageBytes": 3344,
+      "sites": 256,
+      "calls": 8192,
+      "checks": 512
+    }
+  }
+}

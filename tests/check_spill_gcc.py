@@ -26,7 +26,7 @@ def exercise(stage, folder, compiler, fingerprint, gnu, pressure):
     if pressure:
         import spill_pressure as stress
         c_text += stress.C_STEP
-        pas_text = stress.pascal()
+        pas_text = stress.pascal(pressure=='nested')
     for name,text in (('CPair.c',c_text), ('PascalPair.pas',pas_text)):
         (work/name).write_bytes(text.replace('\n','\r\n').encode('ascii'))
     runtimes, rows = {}, {}
@@ -46,7 +46,7 @@ def exercise(stage, folder, compiler, fingerprint, gnu, pressure):
                 assert all(gcc.sha(rtl/k)==v for k,v in stamp['artifacts'].items())
                 gcc.compile_pair(gnu,out,target,profile,'eabi',rtl)
                 if pressure:
-                    rows[name+'-'+profile] = stress.observe(out,target)
+                    rows[name+'-'+profile] = stress.observe(out,target,pressure=='nested')
                     continue
                 traces = [gcc.observe(out,target,'eabi',*pair) for pair in DIRECTIONS]
                 (out/'traces.json').write_text(json.dumps(traces,indent=2))
@@ -65,7 +65,7 @@ def main():
         raise RuntimeError('Assertions required')
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('pair',type=Path)
-    parser.add_argument('--pressure', action='store_true')
+    parser.add_argument('--pressure', nargs='?', const='word', choices=('word','nested'))
     args = parser.parse_args()
     parent = args.pair.resolve()
     compilers = {s:parent/s/'fpc-arm/source/compiler/ppcrossarm.exe' for s in ('control','trial')}
