@@ -1,0 +1,546 @@
+{
+  "nativeSha256": "a81e4f403a877c43c921cecaafca02242d9b49ac9fdc46a6e14e08fbee77fde2",
+  "inputs": [
+    "c270000000000000",
+    "c1f0000000000000",
+    "c1e0000000200000",
+    "c1e0000000100000",
+    "c1e0000000000000",
+    "c1dffffffff00000",
+    "c17000001c000000",
+    "c0603c0000000000",
+    "c004000000000000",
+    "bfffd70a3d70a3d7",
+    "bfe8000000000000",
+    "800012688b70e62b",
+    "8000000000000000",
+    "0000000000000000",
+    "000012688b70e62b",
+    "3fe8000000000000",
+    "3fffd70a3d70a3d7",
+    "4004000000000000",
+    "405ff00000000000",
+    "40effff800000000",
+    "417000001c000000",
+    "41dfffffffc00000",
+    "41dffffffff00000",
+    "41e0000000000000",
+    "41e0000000200000",
+    "41efffffffe00000",
+    "41f0000000000000",
+    "4270000000000000",
+    "7ff0000000000000",
+    "fff0000000000000",
+    "7ff8000000000042",
+    "fff8000000000042"
+  ],
+  "expected": [
+    2147483648,
+    2147483648,
+    2147483647,
+    2147483648,
+    2147483648,
+    2147483647,
+    2147483648,
+    2147483648,
+    2147483647,
+    2147483648,
+    2147483648,
+    2147483647,
+    2147483648,
+    2147483648,
+    2147483647,
+    2147483649,
+    2147483648,
+    2147483647,
+    4278190079,
+    4278190062,
+    50331653,
+    4294967167,
+    4294967150,
+    389,
+    4294967294,
+    4294967277,
+    7,
+    4294967295,
+    4294967278,
+    5,
+    0,
+    4294967279,
+    2,
+    0,
+    4294967279,
+    0,
+    0,
+    4294967279,
+    0,
+    0,
+    4294967279,
+    0,
+    0,
+    4294967279,
+    0,
+    0,
+    4294967280,
+    4294967294,
+    1,
+    4294967281,
+    4294967291,
+    2,
+    4294967282,
+    4294967289,
+    127,
+    110,
+    4294966913,
+    65535,
+    65518,
+    4294770689,
+    16777217,
+    16777200,
+    4244635643,
+    2147483647,
+    2147483630,
+    2147483648,
+    2147483647,
+    2147483630,
+    2147483648,
+    2147483647,
+    2147483631,
+    2147483648,
+    2147483647,
+    2147483632,
+    2147483648,
+    2147483647,
+    2147483647,
+    2147483648,
+    2147483647,
+    2147483647,
+    2147483648,
+    2147483647,
+    2147483647,
+    2147483648,
+    2147483647,
+    2147483647,
+    2147483648,
+    2147483648,
+    2147483648,
+    2147483647,
+    2147483647,
+    2147483647,
+    2147483647,
+    2147483648,
+    2147483648,
+    2147483648
+  ],
+  "images": {
+    "debug-auto": {
+      "sha256": "56a9ad09e685217dd8e83b290ac0744892e17c91537a010894a8ee3317bb8762",
+      "passed": 96
+    },
+    "debug-soft": {
+      "sha256": "5dae77a630e41792bfa0ce5c63ec7ef241a909b48536aa4e8eaa7a644f570744",
+      "passed": 96
+    },
+    "release-auto": {
+      "sha256": "52ef61fbc692ef1c25e89c7113ad73bd5ae871bf94b383f44350ce9866c7e94e",
+      "passed": 96
+    },
+    "release-soft": {
+      "sha256": "04eee2938def394befe81c0df69e842c5284336be81dc37425eacb7b0c921daf",
+      "passed": 96
+    }
+  },
+  "nativeModes": {
+    "native": {
+      "options": [
+        "-SSA",
+        "-O11111114"
+      ],
+      "sha256": "a81e4f403a877c43c921cecaafca02242d9b49ac9fdc46a6e14e08fbee77fde2",
+      "differences": [
+        {
+          "index": 1,
+          "actual": 0,
+          "expected": 2147483648
+        },
+        {
+          "index": 4,
+          "actual": 0,
+          "expected": 2147483648
+        },
+        {
+          "index": 7,
+          "actual": 0,
+          "expected": 2147483648
+        },
+        {
+          "index": 10,
+          "actual": 0,
+          "expected": 2147483648
+        },
+        {
+          "index": 13,
+          "actual": 0,
+          "expected": 2147483648
+        },
+        {
+          "index": 16,
+          "actual": 0,
+          "expected": 2147483648
+        },
+        {
+          "index": 19,
+          "actual": 0,
+          "expected": 4278190062
+        },
+        {
+          "index": 22,
+          "actual": 0,
+          "expected": 4294967150
+        },
+        {
+          "index": 25,
+          "actual": 0,
+          "expected": 4294967277
+        },
+        {
+          "index": 28,
+          "actual": 0,
+          "expected": 4294967278
+        },
+        {
+          "index": 31,
+          "actual": 0,
+          "expected": 4294967279
+        },
+        {
+          "index": 34,
+          "actual": 0,
+          "expected": 4294967279
+        },
+        {
+          "index": 37,
+          "actual": 0,
+          "expected": 4294967279
+        },
+        {
+          "index": 40,
+          "actual": 0,
+          "expected": 4294967279
+        },
+        {
+          "index": 43,
+          "actual": 0,
+          "expected": 4294967279
+        },
+        {
+          "index": 46,
+          "actual": 0,
+          "expected": 4294967280
+        },
+        {
+          "index": 49,
+          "actual": 0,
+          "expected": 4294967281
+        },
+        {
+          "index": 52,
+          "actual": 0,
+          "expected": 4294967282
+        },
+        {
+          "index": 55,
+          "actual": 0,
+          "expected": 110
+        },
+        {
+          "index": 58,
+          "actual": 0,
+          "expected": 65518
+        },
+        {
+          "index": 61,
+          "actual": 0,
+          "expected": 16777200
+        },
+        {
+          "index": 64,
+          "actual": 0,
+          "expected": 2147483630
+        },
+        {
+          "index": 67,
+          "actual": 0,
+          "expected": 2147483630
+        },
+        {
+          "index": 70,
+          "actual": 0,
+          "expected": 2147483631
+        },
+        {
+          "index": 73,
+          "actual": 0,
+          "expected": 2147483632
+        },
+        {
+          "index": 76,
+          "actual": 0,
+          "expected": 2147483647
+        },
+        {
+          "index": 79,
+          "actual": 0,
+          "expected": 2147483647
+        },
+        {
+          "index": 82,
+          "actual": 0,
+          "expected": 2147483647
+        },
+        {
+          "index": 85,
+          "actual": 0,
+          "expected": 2147483647
+        },
+        {
+          "index": 88,
+          "actual": 0,
+          "expected": 2147483648
+        },
+        {
+          "index": 91,
+          "actual": 0,
+          "expected": 2147483647
+        },
+        {
+          "index": 92,
+          "actual": 2147483648,
+          "expected": 2147483647
+        },
+        {
+          "index": 94,
+          "actual": 0,
+          "expected": 2147483648
+        },
+        {
+          "index": 95,
+          "actual": 2147483647,
+          "expected": 2147483648
+        }
+      ]
+    },
+    "ssa": {
+      "options": [
+        "-SSA"
+      ],
+      "sha256": "a81e4f403a877c43c921cecaafca02242d9b49ac9fdc46a6e14e08fbee77fde2",
+      "differences": [
+        {
+          "index": 1,
+          "actual": 0,
+          "expected": 2147483648
+        },
+        {
+          "index": 4,
+          "actual": 0,
+          "expected": 2147483648
+        },
+        {
+          "index": 7,
+          "actual": 0,
+          "expected": 2147483648
+        },
+        {
+          "index": 10,
+          "actual": 0,
+          "expected": 2147483648
+        },
+        {
+          "index": 13,
+          "actual": 0,
+          "expected": 2147483648
+        },
+        {
+          "index": 16,
+          "actual": 0,
+          "expected": 2147483648
+        },
+        {
+          "index": 19,
+          "actual": 0,
+          "expected": 4278190062
+        },
+        {
+          "index": 22,
+          "actual": 0,
+          "expected": 4294967150
+        },
+        {
+          "index": 25,
+          "actual": 0,
+          "expected": 4294967277
+        },
+        {
+          "index": 28,
+          "actual": 0,
+          "expected": 4294967278
+        },
+        {
+          "index": 31,
+          "actual": 0,
+          "expected": 4294967279
+        },
+        {
+          "index": 34,
+          "actual": 0,
+          "expected": 4294967279
+        },
+        {
+          "index": 37,
+          "actual": 0,
+          "expected": 4294967279
+        },
+        {
+          "index": 40,
+          "actual": 0,
+          "expected": 4294967279
+        },
+        {
+          "index": 43,
+          "actual": 0,
+          "expected": 4294967279
+        },
+        {
+          "index": 46,
+          "actual": 0,
+          "expected": 4294967280
+        },
+        {
+          "index": 49,
+          "actual": 0,
+          "expected": 4294967281
+        },
+        {
+          "index": 52,
+          "actual": 0,
+          "expected": 4294967282
+        },
+        {
+          "index": 55,
+          "actual": 0,
+          "expected": 110
+        },
+        {
+          "index": 58,
+          "actual": 0,
+          "expected": 65518
+        },
+        {
+          "index": 61,
+          "actual": 0,
+          "expected": 16777200
+        },
+        {
+          "index": 64,
+          "actual": 0,
+          "expected": 2147483630
+        },
+        {
+          "index": 67,
+          "actual": 0,
+          "expected": 2147483630
+        },
+        {
+          "index": 70,
+          "actual": 0,
+          "expected": 2147483631
+        },
+        {
+          "index": 73,
+          "actual": 0,
+          "expected": 2147483632
+        },
+        {
+          "index": 76,
+          "actual": 0,
+          "expected": 2147483647
+        },
+        {
+          "index": 79,
+          "actual": 0,
+          "expected": 2147483647
+        },
+        {
+          "index": 82,
+          "actual": 0,
+          "expected": 2147483647
+        },
+        {
+          "index": 85,
+          "actual": 0,
+          "expected": 2147483647
+        },
+        {
+          "index": 88,
+          "actual": 0,
+          "expected": 2147483648
+        },
+        {
+          "index": 91,
+          "actual": 0,
+          "expected": 2147483647
+        },
+        {
+          "index": 92,
+          "actual": 2147483648,
+          "expected": 2147483647
+        },
+        {
+          "index": 94,
+          "actual": 0,
+          "expected": 2147483648
+        },
+        {
+          "index": 95,
+          "actual": 2147483647,
+          "expected": 2147483648
+        }
+      ]
+    },
+    "opt": {
+      "options": [
+        "-O11111114"
+      ],
+      "sha256": "f8dccdbeebd99c2bb190753589c69d2750f777d57af8dc1da9091f583ac5195b",
+      "differences": [
+        {
+          "index": 92,
+          "actual": 2147483648,
+          "expected": 2147483647
+        },
+        {
+          "index": 95,
+          "actual": 2147483647,
+          "expected": 2147483648
+        }
+      ]
+    },
+    "control": {
+      "options": [],
+      "sha256": "f8dccdbeebd99c2bb190753589c69d2750f777d57af8dc1da9091f583ac5195b",
+      "differences": [
+        {
+          "index": 92,
+          "actual": 2147483648,
+          "expected": 2147483647
+        },
+        {
+          "index": 95,
+          "actual": 2147483647,
+          "expected": 2147483648
+        }
+      ]
+    }
+  }
+}

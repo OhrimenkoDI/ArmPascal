@@ -13,9 +13,10 @@ from arm_emulator import execute_target
 from compat.targets import get_target
 from run_record_strings import native_values
 
-WORK = ROOT/'build/extended-longint'
+MIXED = __name__ == '__main__' and sys.argv[1:] == ['--mixed']
+WORK = ROOT/('build/extended-mixed' if MIXED else 'build/extended-longint')
 TARGET = get_target('STM32H743VI')
-NAME = 'SignedExtendedProbe'
+NAME = 'MixedExtendedProbe' if MIXED else 'SignedExtendedProbe'
 MARKER = 0x600D5132
 BITS = [struct.unpack('<Q', struct.pack('<d', x))[0] for x in (
     -2**40, -2**32, -2**31-1, -2**31-0.5, -2**31, -2**31+0.25,
@@ -34,12 +35,20 @@ def source(native):
             '    X: Extended; Y: LongInt;']
     if native:
         code.append('    Raw: ^DWord;')
-    code.extend(['function Narrow(V: Extended): LongInt;',
-                 'begin Result := V; end;',
-                 'function Scaled(V: Extended): LongInt;',
-                 'var Temp: LongInt;',
-                 'begin Temp := V / 2.0; Result := Temp; end;',
-                 'begin'])
+    if MIXED:
+        code.extend(['function Narrow(V: Extended; Bias: LongInt): LongInt;',
+                     'begin Result := V - Bias; end;',
+                     'function Scaled(V: Extended; Factor: LongInt): LongInt;',
+                     'var Temp: LongInt;',
+                     'begin Temp := Factor * V; Result := Temp; end;',
+                     'begin'])
+    else:
+        code.extend(['function Narrow(V: Extended): LongInt;',
+                     'begin Result := V; end;',
+                     'function Scaled(V: Extended): LongInt;',
+                     'var Temp: LongInt;',
+                     'begin Temp := V / 2.0; Result := Temp; end;',
+                     'begin'])
     for i, bits in enumerate(BITS):
         lo, hi = f'\x24{bits & 0xFFFFFFFF:08X}', f'\x24{bits >> 32:08X}'
         if native:
@@ -48,18 +57,19 @@ def source(native):
         else:
             code.extend([f'  System.PLongWord(@X)^ := {lo};',
                          f'  System.PLongWord(System.PtrUInt(@X)+4)^ := {hi};'])
-        code.extend(['  Y := X;', f'  Results[{i*3}] := DWord(Y);',
-                     f'  Results[{i*3+1}] := DWord(Narrow(X));',
-                     f'  Results[{i*3+2}] := DWord(Scaled(X));'])
+        cast, narrow, scaled = (('LongInt(X)', 'X, 17', 'X, -3') if MIXED else ('X', 'X', 'X'))
+        code.extend([f'  Y := {cast};', f'  Results[{i*3}] := DWord(Y);',
+                     f'  Results[{i*3+1}] := DWord(Narrow({narrow}));',
+                     f'  Results[{i*3+2}] := DWord(Scaled({scaled}));'])
     code.extend([f'  Results[{len(BITS)*3}] := {MARKER};', '  while true do;', 'end.', ''])
     file.write_bytes('\r\n'.join(code).encode('ascii'))
     return file
 
 
-def reference():
-    legacy.WORK = WORK / 'native'
+def reference(options=('-SSA', '-O11111114'), folder='native'):
+    legacy.WORK = WORK / folder
     native = legacy.prepare_native(TARGET)
-    out, meta = legacy.build_native(native, TARGET, source(True), [], options=('-SSA', '-O11111114'))
+    out, meta = legacy.build_native(native, TARGET, source(True), [], options=options)
     return native_values(out, meta, TARGET, native, NAME, len(BITS)*3, MARKER), meta['sha256']
 
 
@@ -112,11 +122,28 @@ def main():
     expected = []
     for bits in BITS:
         x, = struct.unpack('<d', struct.pack('<Q', bits))
-        expected.extend(oracle(bits, y) for y in (x, x, x/2))
+        values = (x, x-17, -3*x) if MIXED else (x, x, x/2)
+        expected.extend(oracle(bits, y) for y in values)
     original, digest = reference()
-    assert original == expected, list(zip(original, expected))
+    if not MIXED:
+        assert original == expected, list(zip(original, expected))
     result = dict(nativeSha256=digest, inputs=[f'{n:016x}' for n in BITS],
                   expected=expected, images={})
+    if MIXED:
+        result['nativeModes'] = {}
+        for folder, options in [('native', ('-SSA', '-O11111114')), ('ssa', ('-SSA',)),
+                                ('opt', ('-O11111114',)), ('control', ())]:
+            values, sha = (original, digest) if folder == 'native' else reference(options, folder)
+            assert len(values) == len(expected)
+            assert values[::3] == expected[::3]
+            # NaN sign propagation during multiplication differs between runtimes.
+            assert values[2:-6:3] == expected[2:-6:3]
+            if '-SSA' not in options:
+                assert values[1::3] == expected[1::3]
+            differences = [dict(index=i, actual=a, expected=b)
+                           for i, (a, b) in enumerate(zip(values, expected)) if a != b]
+            result['nativeModes'][folder] = dict(options=options, sha256=sha, differences=differences)
+            print(folder, len(differences), 'native deviations', flush=True)
     path = source(False)
     for profile in ('debug', 'release'):
         for fpu in ('auto', 'soft'):
@@ -125,6 +152,8 @@ def main():
             code = (out/(NAME+'.disasm.txt')).read_text('ascii').lower()
             assert ('vcvt.s32.f64' in code) == (fpu == 'auto')
             assert 'vcvt.u32.f64' not in code
+            if MIXED and fpu == 'auto':
+                assert 'vsub.f64' in code and 'vmul.f64' in code
             if fpu == 'soft':
                 actual, _ = execute_target(out, NAME, len(expected), MARKER, TARGET)
             else:
@@ -136,4 +165,6 @@ def main():
 
 
 if __name__ == '__main__':
+    if sys.argv[1:] and not MIXED:
+        raise SystemExit('usage: run_extended_longint.py [--mixed]')
     main()

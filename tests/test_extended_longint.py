@@ -22,9 +22,36 @@ class ExtendedLongIntTests(unittest.TestCase):
         self.assertIn('begin Y:=X;end;', code)
         self.assertEqual(code.count(CALL), 1)
 
-    def test_explicit_and_unproven_cases_unchanged(self):
+    def test_result_after_multiple_parameter_groups(self):
+        src = ('program P;function F(X:Extended; Bias:LongInt):LongInt;'
+               'begin Result:=X-Bias;end;begin end.')
+        code, _ = translate(src, target=TARGET)
+        self.assertIn(CALL + 'X-Bias)', code)
+        real = src.replace('):LongInt;', '):Real;')
+        self.assertNotIn(CALL, translate(real, target=TARGET)[0])
+
+    def test_signed_cast_and_mixed_operands(self):
+        src = ('program P;var X:Extended; Y:LongInt;begin Y:=longInt(X);'
+               'Y:=Y+X;Y:=X-Y;Y:=Y*X;end.')
+        code, _ = translate(src, target=TARGET)
+        for expr in ('X', 'Y+X', 'X-Y', 'Y*X'):
+            self.assertIn(CALL + expr + ')', code)
+        self.assertEqual(code.count(CALL), 4)
+
+    def test_shadowed_cast_and_operands(self):
+        src = ('program P;var X:Extended; Y:LongInt;procedure F;var X:Real;'
+               'begin Y:=LongInt(X);Y:=X-Y;end;begin Y:=LongInt(X);Y:=X-Y;end.')
+        self.assertEqual(translate(src, target=TARGET)[0].count(CALL), 2)
+        self.assertNotIn(CALL, translate(src, target='STM32F401CC')[0])
+        alias = src.replace(';var', ';type LongInt=Byte;var', 1)
+        self.assertNotIn(CALL, translate(alias, target=TARGET)[0])
+        other = src.replace(';var', ';type DWord=Byte;var', 1)
+        self.assertEqual(translate(other, target=TARGET)[0].count(CALL), 2)
+
+    def test_unproven_cases_unchanged(self):
         prefix = 'program P;var X:Extended; Y:LongInt;begin '
-        for expr in ('Y+X', 'LongInt(X)', 'Unknown(X)', 'Unknown', 'Y'):
+        for expr in ('Y*Y+X', 'X/Y', 'Y+Y', 'LongInt(Y)', 'System.LongInt(X)',
+                     'LongInt(X+X)', 'LongInt(Z)', 'Unknown(X)', 'Unknown', 'Y'):
             with self.subTest(expr=expr):
                 code, _ = translate(prefix+'Y:='+expr+';end.', target=TARGET)
                 self.assertNotIn(CALL, code)
