@@ -63,10 +63,31 @@ def structured_with_end(tokens, keys, index, approved=None):
     return None
 
 
+def _shared_parameter_calls(scopes, shared, bindings):
+    """Check direct calls of procedures that reuse value parameter names."""
+    from .sbit_calls import argument_spans
+
+    keys = scopes.module.keys
+    counts = {routine: 0 for routine in shared}
+    for binding in bindings.values():
+        if binding.scope in shared and binding.storage == 'value-parameter':
+            counts[binding.scope] += 1
+    routines = {keys[r]: r for r in shared}
+    for pos, name in enumerate(keys):
+        routine = routines.get(name)
+        if routine is None or pos == routine:
+            continue
+        if (scopes.owners[pos] or keys[pos+1:pos+2] != ['(']
+                or len(argument_spans(keys, pos+1)) != counts[routine]):
+            return False
+    return True
+
+
 def _routine_bindings(scopes, declared, unsigned):
     """Index unambiguous declarations by position, never by spelling alone."""
     by_position = {}
     reused = {}
+    shared_parameters = set()
     for name, bindings in scopes.names.items():
         # ScalarScopes excludes record fields and enumerators. They must
         # still count as conflicts, as must the program name.
@@ -75,18 +96,26 @@ def _routine_bindings(scopes, declared, unsigned):
             continue
         if len(bindings) > 1:
             owners = {b.scope for b in bindings}
+            # Locals may match locals, and value parameters may match
+            # value parameters. Mixing the two storage classes is ambiguous.
+            storage = bindings[0].storage
             if (len(owners) != len(bindings) or not owners.issubset(scopes.bodies)
-                    or any(b.storage != 'local' or b.kind not in unsigned for b in bindings)):
+                    or storage not in ('local', 'value-parameter')
+                    or any(b.storage != storage or b.kind not in unsigned for b in bindings)):
                 continue
+            if storage == 'value-parameter':
+                shared_parameters.update(owners)
             reused[name] = owners
         for binding in bindings:
             by_position[binding.declaration] = binding
 
-    # A third routine or the main block cannot borrow a homonymous local.
+    # A third routine or the main block cannot borrow a repeated name.
     if reused:
         for i, name in enumerate(scopes.module.keys):
             if name in reused and scopes.owners[i] not in reused[name]:
                 return None
+    if shared_parameters and not _shared_parameter_calls(scopes, shared_parameters, by_position):
+        return None
     return by_position
 
 
