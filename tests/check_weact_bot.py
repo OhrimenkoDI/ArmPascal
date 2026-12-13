@@ -195,7 +195,18 @@ def verify(out, flash_size, sd):
     call(5)
     state(0)
     assert not events and media[7] == original
-    # Read protection and sense persist until a delivered response.
+    # Windows issues 12-byte REQUEST SENSE after unsupported VPD queries.
+    padded = bytearray(cbw(3,18))
+    padded[14] = 12
+    padded[26] = 1
+    send(bytes(padded))
+    csw(1,18,1)
+    padded[26] = 0
+    send(bytes(padded))
+    data = receive(18)
+    assert (data[2],data[12]) == (5,0x24)
+    csw()
+    # Write protection and sense persist until a delivered response.
     assert not call(0)
     send(cbw(0x2a, size, False))
     csw(1, size, 2)
@@ -215,6 +226,36 @@ def verify(out, flash_size, sd):
     send(cbw(0x25, 8))
     assert receive(8) == struct.pack('>II', 1023 if sd else 2047, size)
     csw()
+    for writable in (0, 1):
+        assert not call(0, writable)
+        wp = 0 if writable else 128
+        for op, header in [(0x23, struct.pack('>IIBBH', 8, 1024 if sd else 2048, 2, 0, size)),
+                           (0x1a, bytes([3,0,wp,0])), (0x5a, bytes([0,6,0,wp,0,0,0,0]))]:
+            for n in (1, len(header), 255):
+                raw = bytearray(cbw(op,n))
+                raw[14] = 6 if op == 0x1a else 10
+                if op != 0x23:
+                    raw[17] = 0
+                raw[19 if op == 0x1a else 23] = n
+                send(bytes(raw))
+                assert receive(min(n,len(header))) == header[:n]
+                csw(0, max(0,n-len(header)), int(n>len(header)))
+            raw[16] = 1
+            send(bytes(raw))
+            csw(1,n,1)
+        cache = bytes([8,18,1])+bytes(17)
+        exceptions = bytes([28,10,8])+bytes(9)
+        for page, content in [(8,cache),(28,exceptions),(63,cache+exceptions)]:
+            for op in (0x1a,0x5a):
+                n = len(content)
+                head = bytes([n+3,0,wp,0]) if op == 0x1a else bytes([0,n+6,0,wp,0,0,0,0])
+                raw = bytearray(cbw(op,64))
+                raw[14] = 6 if op == 0x1a else 10
+                raw[17] = page
+                raw[19 if op == 0x1a else 23] = 64
+                send(bytes(raw))
+                assert receive(n+len(head)) == head+content
+                csw(0,64-n-len(head),1)
     for writing in [False, True]:
         fault = (writing, 8)
         send(cbw(0x2a if writing else 0x28, size*2, not writing, 2))

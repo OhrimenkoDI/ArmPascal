@@ -14,6 +14,10 @@ const
   scCapacity = 4;
   scRead = 5;
   scWrite = 6;
+  scFormatCapacity = 7;
+  scMode6 = 8;
+  scMode10 = 9;
+  scVpd = 10;
   scBlockBytes = 4096;
 
 type
@@ -25,14 +29,14 @@ type
   end;
   TScsiPlan = record
     LBA, Blocks, Bytes: LongWord;
-    Action: Byte;
+    Action, Page: Byte;
   end;
 
 procedure ScsiReset(var State: TScsiState);
 procedure ScsiIoError(var State: TScsiState; Lun: Byte; Writing: Boolean);
 procedure ScsiPrepare(var State: TScsiState; Lun, CdbLength: Byte;
   constref Cdb: TScsiCdb; Capacity: LongWord; ProtectedMedia: Boolean; out Plan: TScsiPlan;
-  BlockBytes: LongWord = scBlockBytes);
+  BlockBytes: LongWord = scBlockBytes; HasSerial: Boolean = False);
 procedure ScsiSenseData(constref State: TScsiState; Lun: Byte; out Data: TScsiSense);
 procedure ScsiSenseDelivered(var State: TScsiState; Lun: Byte);
 
@@ -72,12 +76,13 @@ end;
 
 procedure ScsiPrepare(var State: TScsiState; Lun, CdbLength: Byte;
   constref Cdb: TScsiCdb; Capacity: LongWord; ProtectedMedia: Boolean; out Plan: TScsiPlan;
-  BlockBytes: LongWord);
+  BlockBytes: LongWord; HasSerial: Boolean);
 var
   Op, Size: Byte;
   LBA, N: LongWord;
 begin
   Plan.Action := scFailed;
+  Plan.Page := 0;
   Plan.LBA := 0;
   Plan.Blocks := 0;
   Plan.Bytes := 0;
@@ -89,9 +94,17 @@ begin
   end;
   Op := Cdb[0];
   case Op of
-    $00, $03, $12: Size := 6;
-    $25, $28, $2A: Size := 10;
+    $00, $03, $12, $1A: Size := 6;
+    $23, $25, $28, $2A, $5A: Size := 10;
     else begin State.Pending[Lun] := $0520; Exit; end;
+  end;
+  { Windows USBSTOR also uses a zero-padded 12 byte REQUEST SENSE. }
+  if (Op = $03) and (CdbLength = 12) then
+  begin
+    for N := 6 to 11 do
+      if Cdb[N] <> 0 then begin State.Pending[Lun] := $0524; Exit; end;
+    Size := 12;
+    if Cdb[5] <> 0 then begin State.Pending[Lun] := $0524; Exit; end;
   end;
   if (CdbLength <> Size) or (Cdb[Size-1] <> 0) then
   begin
@@ -100,7 +113,16 @@ begin
   end;
   if (Op = $12) or (Op = $03) then
   begin
-    { Standard inquiry only. Fixed-format sense only. }
+    if HasSerial and (Op = $12) and (Cdb[1] = 1) and (Cdb[2] in [0,$80]) then
+    begin
+      Plan.Action := scVpd;
+      Plan.Page := Cdb[2];
+      if Plan.Page = 0 then Plan.Bytes := 6 else Plan.Bytes := 16;
+      N := (LongWord(Cdb[3]) shl 8) or Cdb[4];
+      if Plan.Bytes > N then Plan.Bytes := N;
+      Exit;
+    end;
+    { Standard inquiry or fixed-format sense. }
     if (Cdb[1] <> 0) or (Cdb[2] <> 0) or ((Op = $03) and (Cdb[3] <> 0)) then
     begin
       State.Pending[Lun] := $0524;
@@ -118,6 +140,42 @@ begin
       Plan.Bytes := SizeOf(TScsiSense);
     end;
     if N < Plan.Bytes then Plan.Bytes := N;
+    Exit;
+  end;
+  if (Op = $23) or (Op = $1A) or (Op = $5A) then
+  begin
+    if Capacity = 0 then begin State.Pending[Lun] := $023A; Exit; end;
+    if Op = $23 then
+    begin
+      for N := 1 to 6 do
+        if Cdb[N] <> 0 then begin State.Pending[Lun] := $0524; Exit; end;
+      Plan.Action := scFormatCapacity;
+      Plan.Bytes := 12;
+    end
+    else
+    begin
+      { Current values, no subpages. No write-back cache or block descriptors. }
+      if ((Cdb[1] and $F7) <> 0) or (Cdb[3] <> 0) or
+        not (Cdb[2] in [0, 8, $1C, $3F]) then begin State.Pending[Lun] := $0524; Exit; end;
+      if Op = $1A then
+      begin
+        Plan.Action := scMode6;
+        Plan.Bytes := 4;
+      end
+      else
+      begin
+        for N := 4 to 6 do
+          if Cdb[N] <> 0 then begin State.Pending[Lun] := $0524; Exit; end;
+        Plan.Action := scMode10;
+        Plan.Bytes := 8;
+      end;
+      Plan.Page := Cdb[2];
+      if Plan.Page in [8,$3F] then Inc(Plan.Bytes,20);
+      if Plan.Page in [$1C,$3F] then Inc(Plan.Bytes,12);
+    end;
+    if Size = 6 then N := Cdb[4]
+    else N := (LongWord(Cdb[7]) shl 8) or Cdb[8];
+    if Plan.Bytes > N then Plan.Bytes := N;
     Exit;
   end;
   if (Op = $00) or (Op = $25) then

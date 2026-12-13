@@ -8,6 +8,7 @@ type
     Plan: TScsiPlan;
     Lun: Byte;
     AwaitingAck: Boolean;
+    Serial: string[12];
   end;
 
 procedure SessionReset(var S: TMSCSession);
@@ -31,6 +32,7 @@ end;
 procedure SessionReset(var S: TMSCSession);
 begin
   ScsiReset(S.State);
+  S.Serial := '';
   S.Lun := 0;
   SessionAbort(S);
 end;
@@ -44,7 +46,7 @@ begin
     Exit(False);
   end;
   S.Lun := Lun;
-  ScsiPrepare(S.State, Lun, Len, Cdb, MSC_BlockCount(Lun), MSC_WriteProtected(Lun), S.Plan, MSC_BlockSize);
+  ScsiPrepare(S.State, Lun, Len, Cdb, MSC_BlockCount(Lun), MSC_WriteProtected(Lun), S.Plan, MSC_BlockSize, Length(S.Serial) = 12);
   Result := S.Plan.Action <> scFailed;
   if Result and (S.Plan.Bytes = 0) then SessionAbort(S);
 end;
@@ -73,6 +75,8 @@ var
   Inquiry: TMSCInquiry;
   Capacity: TMSCCapacity10;
   Sense: TScsiSense;
+  Header: array[0..39] of Byte;
+  Blocks, I: LongWord;
 begin
   Count := 0;
   if S.AwaitingAck then Exit(HAL_BUSY);
@@ -89,6 +93,63 @@ begin
     scCapacity:
       if MSC_ReadCapacity10(S.Lun, Capacity) then Move(Capacity[0], Data[0], S.Plan.Bytes)
       else Result := HAL_ERROR;
+    scVpd, scFormatCapacity, scMode6, scMode10:
+      begin
+        for I := 0 to High(Header) do Header[I] := 0;
+        if S.Plan.Action = scVpd then
+        begin
+          Header[1] := S.Plan.Page;
+          if S.Plan.Page = 0 then
+          begin
+            Header[3] := 2;
+            Header[5] := $80;
+          end
+          else
+          begin
+            Header[3] := 12;
+            Move(S.Serial[1], Header[4], 12);
+          end;
+        end
+        else if S.Plan.Action = scFormatCapacity then
+        begin
+          Blocks := MSC_BlockCount(S.Lun);
+          if Blocks = 0 then Result := HAL_ERROR;
+          Header[3] := 8;
+          for I := 0 to 3 do Header[7-I] := Byte(Blocks shr (8*I));
+          Header[8] := 2;
+          Header[10] := MSC_BlockSize shr 8;
+          Header[11] := MSC_BlockSize and 255;
+        end
+        else
+        begin
+          if S.Plan.Action = scMode6 then I := 4 else I := 8;
+          if S.Plan.Page in [8,$3F] then
+          begin
+            Header[I] := 8;
+            Header[I+1] := 18;
+            Header[I+2] := 1; { RCD=1, WCE=0 }
+            Inc(I,20);
+          end;
+          if S.Plan.Page in [$1C,$3F] then
+          begin
+            Header[I] := $1C;
+            Header[I+1] := 10;
+            Header[I+2] := 8; { DEXCPT, no informational exceptions }
+            Inc(I,12);
+          end;
+          if S.Plan.Action = scMode6 then
+          begin
+            Header[0] := I-1;
+            if MSC_WriteProtected(S.Lun) then Header[2] := $80;
+          end
+          else
+          begin
+            Header[1] := I-2;
+            if MSC_WriteProtected(S.Lun) then Header[3] := $80;
+          end;
+        end;
+        if Result = HAL_OK then Move(Header[0], Data[0], S.Plan.Bytes);
+      end;
     scRead: Result := MSC_ReadBlock(S.Lun, S.Plan.LBA, Data);
     else Exit(HAL_ERROR);
   end;

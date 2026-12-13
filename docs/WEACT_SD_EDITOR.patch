@@ -1,0 +1,19 @@
+--- a/tools/build_mini_h743_pascal.py
++++ b/tools/build_mini_h743_pascal.py
+@@ -24,2 +24,3 @@
+                           LCD_PROJECT+'_1_8_W25Qxx'),
++            '04-SD_Test': ('04-SD_Test',),
+             ADC_PROJECT: (ADC_PROJECT, ADC_PROJECT+'_LCD1_8'),
+--- a/notepadpp-arm-pascal/mini_h743.py
++++ b/notepadpp-arm-pascal/mini_h743.py
+@@ -18,2 +18,3 @@
+     '02-ExtMem_Boot': 'HSE 25 MHz · CPU 240 MHz · AHB/APB 120 MHz · VOS2 · LSE for RTC',
++    '04-SD_Test': 'HSI 64 MHz / PLL1Q 48 MHz SDMMC1 / HSI48 + CRS USB FS / SD read-only',
+     '07-ADC_Test': 'HSE 25 MHz · CPU 240 MHz · AHB 120 MHz · APB 60 MHz · VOS1',
+--- a/examples/MiniSTM32H743/04-SD_Test/arm-pascal.json
++++ b/examples/MiniSTM32H743/04-SD_Test/arm-pascal.json
+@@ -4,3 +4,3 @@
+   "target": "STM32H743VI",
+-  "source": "main.pp",
++  "source": "arm-pascal/main.pp",
+   "profile": "debug",
