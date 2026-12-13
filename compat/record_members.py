@@ -597,7 +597,15 @@ def allowed_members(tokens,path,project=None,*,include_length=False,raw_byte_nam
         if not declared or any(kind is None for _,kind in declared):continue
         if {n for n,_ in declared}!={n for n in names if keys[n]==name}:continue
         kinds={kind for _,kind in declared}
-        if len(kinds)!=1 or root<min(n for n,_ in declared):continue
+        # A local scalar in a separate routine need not hide a module record.
+        # Only reconsider direct byte fields after resolving this exact use.
+        if len(kinds)>1:
+            if (not (raw or word_field or char_field or inline_field or byte_index is not None)
+                    and re.fullmatch(r'b\d+',keys[i]) and i==root+2
+                    and ordinary_record_byte_field(module,root,keys[i])):
+                result.add(tokens[i].start)
+            continue
+        if root<min(n for n,_ in declared):continue
         resolved=resolve(next(iter(kinds)))
         if not resolved:continue
         record,owner,available=resolved

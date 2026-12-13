@@ -1,0 +1,357 @@
+{
+  "inputs": {
+    "build/with-shadow/WithShadow.mpas": "217c76a76f3c30592e8c89ade3d5c4230fbd28b47c06a320eb2963355665d468",
+    "tests/check_with_shadow.py": "3388d5ebe1e914e5eeb045cf9b6ae0dd5d019e6aa9f0558c2a0813d892689412",
+    "compat/record_members.py": "9ee0e1ef479618171253c4ae8e4c2948de642c16c65c5e81c01ce924bdf533f8",
+    "fpc-arm/source/compiler/ppcrossarm.exe": "566f4a1abea0e42ef86a56e314e5b025eee627e8fb80573948a9da264deb559d",
+    "tests/run_record_layout.py": "fbc25c3c1b279b40942e65ac488bc268b4269eb84a99ac84502979c2d727f912"
+  },
+  "seeds": [
+    0,
+    7,
+    257,
+    65535
+  ],
+  "rounds": 64,
+  "expected": [
+    100000,
+    200000,
+    2129,
+    4054495,
+    562952,
+    0,
+    1310,
+    2620,
+    3930,
+    5240,
+    6550,
+    7860,
+    9170,
+    10480,
+    11790,
+    13100,
+    14410,
+    15720,
+    17030,
+    18340,
+    19650,
+    100007,
+    200007,
+    1176,
+    4056006,
+    563056,
+    7,
+    1315,
+    2623,
+    3931,
+    5239,
+    6547,
+    7855,
+    9163,
+    10487,
+    11795,
+    13103,
+    14411,
+    15719,
+    17027,
+    18335,
+    19643,
+    100257,
+    200257,
+    3090,
+    4026016,
+    564488,
+    257,
+    1053,
+    2877,
+    3673,
+    5497,
+    6805,
+    7605,
+    9425,
+    10225,
+    11533,
+    13357,
+    14153,
+    15977,
+    16773,
+    18085,
+    19905,
+    165535,
+    265535,
+    69008,
+    13551294,
+    802160,
+    65535,
+    66219,
+    66903,
+    67587,
+    68271,
+    68955,
+    69639,
+    70323,
+    71007,
+    71691,
+    72375,
+    73059,
+    73743,
+    74427,
+    75111,
+    75795,
+    165,
+    90
+  ],
+  "hardwareTested": false,
+  "rows": [
+    {
+      "target": "STM32G030F6",
+      "profile": "debug",
+      "sha256": "49caf87751bf895759f3861f262d533c9c7f156b9dafe0e2002591023dd53fe1",
+      "flash": 4721,
+      "staticRam": 484,
+      "stack": 136,
+      "checks": 86,
+      "calls": {
+        "P$WITHSHADOW_$$_MIXSTATE$LONGWORD$LONGWORD$LONGWORD$LONGWORD$LONGWORD$LONGWORD": 36,
+        "P$WITHSHADOW_$$_EXERCISE$LONGWORD$LONGWORD": 4
+      },
+      "mixSites": [
+        "80002c2",
+        "80004b2",
+        "8000648",
+        "80007a2",
+        "8000934",
+        "8000aca",
+        "8000c24",
+        "8000dba",
+        "8000e6e"
+      ],
+      "instructions": 10383
+    },
+    {
+      "target": "STM32G030F6",
+      "profile": "release",
+      "sha256": "d8408d83487bbf4053fe6395689e2764a3d9b5f0cc2422405a7d68f74032c425",
+      "flash": 3953,
+      "staticRam": 484,
+      "stack": 136,
+      "checks": 86,
+      "calls": {
+        "P$WITHSHADOW_$$_MIXSTATE$LONGWORD$LONGWORD$LONGWORD$LONGWORD$LONGWORD$LONGWORD": 36,
+        "P$WITHSHADOW_$$_EXERCISE$LONGWORD$LONGWORD": 4
+      },
+      "mixSites": [
+        "800028a",
+        "8000420",
+        "8000514",
+        "8000652",
+        "8000746",
+        "8000888",
+        "8000980",
+        "8000ad8",
+        "8000b68"
+      ],
+      "instructions": 8307
+    },
+    {
+      "target": "STM32F103RB",
+      "profile": "debug",
+      "sha256": "de46008020f9e478579650c8d8e962c8cb3431f232e1faf7e57fad6bdd3bf9b8",
+      "flash": 4917,
+      "staticRam": 480,
+      "stack": 272,
+      "checks": 86,
+      "calls": {
+        "P$WITHSHADOW_$$_MIXSTATE$LONGWORD$LONGWORD$LONGWORD$LONGWORD$LONGWORD$LONGWORD": 36,
+        "P$WITHSHADOW_$$_EXERCISE$LONGWORD$LONGWORD": 4
+      },
+      "mixSites": [
+        "80003ce",
+        "8000574",
+        "800071e",
+        "80008cc",
+        "8000a3c",
+        "8000b9a",
+        "8000cf4",
+        "8000e68",
+        "8000f28"
+      ],
+      "instructions": 9054
+    },
+    {
+      "target": "STM32F103RB",
+      "profile": "release",
+      "sha256": "aba85470d352d8486a1a22744ab2c60c3efa50c17f72ab5f9159bef88016423d",
+      "flash": 3973,
+      "staticRam": 468,
+      "stack": 220,
+      "checks": 86,
+      "calls": {
+        "P$WITHSHADOW_$$_MIXSTATE$LONGWORD$LONGWORD$LONGWORD$LONGWORD$LONGWORD$LONGWORD": 36,
+        "P$WITHSHADOW_$$_EXERCISE$LONGWORD$LONGWORD": 4
+      },
+      "mixSites": [
+        "80002f8",
+        "8000444",
+        "800058a",
+        "80006d4",
+        "800081e",
+        "800094e",
+        "8000a76",
+        "8000baa",
+        "8000c68"
+      ],
+      "instructions": 7783
+    },
+    {
+      "target": "STM32F401CC",
+      "profile": "debug",
+      "sha256": "8b5100c9a173b5c680f0d96f70b4c11c05aa082e1ef94222b8f86e6d9a47f433",
+      "flash": 5129,
+      "staticRam": 472,
+      "stack": 272,
+      "checks": 86,
+      "calls": {
+        "P$WITHSHADOW_$$_MIXSTATE$LONGWORD$LONGWORD$LONGWORD$LONGWORD$LONGWORD$LONGWORD": 36,
+        "P$WITHSHADOW_$$_EXERCISE$LONGWORD$LONGWORD": 4
+      },
+      "mixSites": [
+        "8000476",
+        "800061c",
+        "80007c6",
+        "8000974",
+        "8000ae4",
+        "8000c42",
+        "8000d9c",
+        "8000f10",
+        "8000fd0"
+      ],
+      "instructions": 9029
+    },
+    {
+      "target": "STM32F401CC",
+      "profile": "release",
+      "sha256": "9a49b5dd268e9e396e1231daf0ee013eb078344241cd7ee5e7792d6f2419d8fa",
+      "flash": 4185,
+      "staticRam": 456,
+      "stack": 220,
+      "checks": 86,
+      "calls": {
+        "P$WITHSHADOW_$$_MIXSTATE$LONGWORD$LONGWORD$LONGWORD$LONGWORD$LONGWORD$LONGWORD": 36,
+        "P$WITHSHADOW_$$_EXERCISE$LONGWORD$LONGWORD": 4
+      },
+      "mixSites": [
+        "80003a0",
+        "80004ec",
+        "8000632",
+        "800077c",
+        "80008c6",
+        "80009f6",
+        "8000b1e",
+        "8000c52",
+        "8000d10"
+      ],
+      "instructions": 7738
+    },
+    {
+      "target": "STM32F767ZI",
+      "profile": "debug",
+      "sha256": "e1e33cd4138008232d0ca56e429c9cb9caeeb9b8422dbfe2def8f05a9d286a00",
+      "flash": 5229,
+      "staticRam": 472,
+      "stack": 272,
+      "checks": 86,
+      "calls": {
+        "P$WITHSHADOW_$$_MIXSTATE$LONGWORD$LONGWORD$LONGWORD$LONGWORD$LONGWORD$LONGWORD": 36,
+        "P$WITHSHADOW_$$_EXERCISE$LONGWORD$LONGWORD": 4
+      },
+      "mixSites": [
+        "80004da",
+        "8000680",
+        "800082a",
+        "80009d8",
+        "8000b48",
+        "8000ca6",
+        "8000e00",
+        "8000f74",
+        "8001034"
+      ],
+      "instructions": 9029
+    },
+    {
+      "target": "STM32F767ZI",
+      "profile": "release",
+      "sha256": "c37c2a100b8b6a748cb506282226a00193ac420b5d5f5e0c044bf7059706f39b",
+      "flash": 4285,
+      "staticRam": 456,
+      "stack": 220,
+      "checks": 86,
+      "calls": {
+        "P$WITHSHADOW_$$_MIXSTATE$LONGWORD$LONGWORD$LONGWORD$LONGWORD$LONGWORD$LONGWORD": 36,
+        "P$WITHSHADOW_$$_EXERCISE$LONGWORD$LONGWORD": 4
+      },
+      "mixSites": [
+        "8000404",
+        "8000550",
+        "8000696",
+        "80007e0",
+        "800092a",
+        "8000a5a",
+        "8000b82",
+        "8000cb6",
+        "8000d74"
+      ],
+      "instructions": 7738
+    },
+    {
+      "target": "STM32H743VI",
+      "profile": "debug",
+      "sha256": "005da46fde97181cab0ea67bb7b86deaaa950a479127b91a03f3a0d84d54298b",
+      "flash": 5389,
+      "staticRam": 472,
+      "stack": 272,
+      "checks": 86,
+      "calls": {
+        "P$WITHSHADOW_$$_MIXSTATE$LONGWORD$LONGWORD$LONGWORD$LONGWORD$LONGWORD$LONGWORD": 36,
+        "P$WITHSHADOW_$$_EXERCISE$LONGWORD$LONGWORD": 4
+      },
+      "mixSites": [
+        "800057a",
+        "8000720",
+        "80008ca",
+        "8000a78",
+        "8000be8",
+        "8000d46",
+        "8000ea0",
+        "8001014",
+        "80010d4"
+      ],
+      "instructions": 203777
+    },
+    {
+      "target": "STM32H743VI",
+      "profile": "release",
+      "sha256": "5338d4144ffd27b44adcf4192c90e98c99c4a74e633fb09617b666d4d0d49fb6",
+      "flash": 4445,
+      "staticRam": 456,
+      "stack": 220,
+      "checks": 86,
+      "calls": {
+        "P$WITHSHADOW_$$_MIXSTATE$LONGWORD$LONGWORD$LONGWORD$LONGWORD$LONGWORD$LONGWORD": 36,
+        "P$WITHSHADOW_$$_EXERCISE$LONGWORD$LONGWORD": 4
+      },
+      "mixSites": [
+        "80004a4",
+        "80005f0",
+        "8000736",
+        "8000880",
+        "80009ca",
+        "8000afa",
+        "8000c22",
+        "8000d56",
+        "8000e14"
+      ],
+      "instructions": 202546
+    }
+  ]
+}
