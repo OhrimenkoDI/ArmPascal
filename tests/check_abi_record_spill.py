@@ -1,5 +1,6 @@
 """SD21: mixed stack arguments and a writable, by-value 12-byte Pascal record."""
 from pathlib import Path
+import hashlib
 import json
 import random
 import re
@@ -11,12 +12,14 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT),str(ROOT/'tmp/testdeps')]
 from unicorn import Uc, UC_ARCH_ARM, UC_MODE_THUMB, UC_MODE_MCLASS, UC_HOOK_CODE, UC_HOOK_MEM_WRITE
 from unicorn import arm_const as arm
-from compat.rtl import ensure_compact_rtl, sha
+from compat.rtl import fpv4_thumb2, fpv4_square, sha
+from compat.compiler_identity import identify
+from emulator_version import engine_info
 from compat.targets import get_target
 from compare_targets import machine
 import apc
 
-WORK = ROOT/'build/abi-stage-1030'
+WORK = ROOT/'build/abi-stage-1040'
 COMPILER = ROOT/'fpc-arm/source/compiler/ppcrossarm.exe'
 NAME = 'RecordSpill'
 TARGETS = ('STM32F401CC','STM32F103RB','STM32F767ZI','STM32H743VI')
@@ -110,14 +113,55 @@ begin
     return text.replace('\n','\r\n').encode('ascii')
 
 
-def explicit_eabi(base, out, target, info):
+def build_private_rtl(target, info, gnu):
+    """Build only the three required compact units in the test directory."""
+    arch, fpu = target.arch, info['fpu']
+    src = ROOT/'fpc-arm/source/rtl'
+    rtl = WORK/'private-rtl'/f'{arch}-{fpu}'
+    rtl.mkdir(parents=True,exist_ok=True)
+    inputs = dict(architecture=arch, fpu=fpu, compilerSha256=sha(COMPILER),
+                  assemblerSha256=sha(gnu/'arm-none-eabi-as.exe'),
+                  baseRtl=info['rtlFingerprint'], abiFlag='-CaEABI',
+                  testSha256=sha(Path(__file__)))
+    includes = [src/v for v in ('inc','arm','embedded','objpas')]
+    if fpu=='FPV4_S16':
+        overlay = rtl/'includes'
+        overlay.mkdir(exist_ok=True)
+        thumb = overlay/'thumb2.inc'
+        thumb.write_bytes(fpv4_square(fpv4_thumb2((src/'arm/thumb2.inc').read_bytes())))
+        inputs['thumb2Sha256'] = sha(thumb)
+        includes.insert(0,overlay)
+    flags = ['-n','-Tembedded','-Cp'+arch,'-Cf'+fpu,inputs['abiFlag'],'-O2','-CX','-Ur','-Xr',
+             '-darm','-FD'+str(gnu),'-XParm-none-eabi-','-Fu'+str(rtl),'-FU'+str(rtl),'-FE'+str(rtl)]
+    flags.extend('-Fi'+str(folder) for folder in includes)
+    units = {'embedded/system.pp':['-Us','-Sg','@'+str(src/'embedded/system.cfg'),'-SfNORESOURCES'],
+             'objpas/objpas.pp':[], 'embedded/heapmgr.pp':[]}
+    commands, artifacts = [], {}
+    for unit, options in units.items():
+        cmd = [str(COMPILER),*flags,*options,str(src/unit)]
+        result = subprocess.run(cmd,cwd=rtl,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=120)
+        if result.returncode:
+            raise RuntimeError(result.stdout.decode(errors='replace'))
+        commands.append(cmd)
+        for suffix in ('.ppu','.o'):
+            artifact = Path(unit).stem+suffix
+            artifacts[artifact] = sha(rtl/artifact)
+    fingerprint = hashlib.sha256(json.dumps(inputs,sort_keys=True).encode()).hexdigest()
+    marker = dict(status='passed',inputs=inputs,fingerprint=fingerprint,commands=commands,artifacts=artifacts)
+    (rtl/'rtl-result.json').write_text(json.dumps(marker,indent=2),encoding='utf-8')
+    assert identify(COMPILER,rtl,arch,fpu)['rtlFingerprint']==fingerprint
+    return rtl, marker
+
+
+def explicit_eabi(base, out, target, info, runtimes):
     """Use the same generated source and startup, with separate RTL and PPUs."""
     out.mkdir(parents=True,exist_ok=True)
-    backend = apc.backend()
-    gnu = Path(backend.tools({'root':ROOT})['armGnuBin'])
-    rtl = ensure_compact_rtl(backend,target.arch,info['fpu'],eabi=True)
-    meta = json.loads((rtl/'rtl-result.json').read_bytes())
-    assert meta['inputs']['abi']=='EABI' and meta['inputs']['compilerSha256']==sha(COMPILER)
+    gnu = Path(apc.backend().tools({'root':ROOT})['armGnuBin'])
+    key = info['rtlFingerprint']
+    if key not in runtimes:
+        runtimes[key] = build_private_rtl(target,info,gnu)
+    rtl, meta = runtimes[key]
+    assert all(sha(rtl/name)==digest for name,digest in meta['artifacts'].items())
     commands = []
     def run(*cmd):
         commands.append(list(map(str,cmd)))
@@ -249,8 +293,10 @@ def observe(out,target,convention):
 def main():
     if not __debug__:
         raise RuntimeError('Assertions required')
-    rows = []
-    inputs = [Path(__file__).resolve(), COMPILER, ROOT/'compat/rtl.py', ROOT/'tests/compare_targets.py']
+    engine = engine_info()
+    rows, runtimes = [], {}
+    inputs = [Path(__file__).resolve(), COMPILER, ROOT/'tests/compare_targets.py',
+              ROOT/'tests/emulator_version.py', ROOT/'upstream.lock.json']
     for convention in ('cdecl','pascal'):
         work = WORK/convention
         work.mkdir(parents=True,exist_ok=True)
@@ -271,7 +317,7 @@ def main():
                 apc.build(source, [], base, profile, target=name)
                 info = json.loads((base/'build-result.json').read_bytes())
                 assert info['compilerSha256']==sha(COMPILER) and info['rtlProfile']=='compact'
-                fp = explicit_eabi(base,dest/'eabi',target,info)
+                fp = explicit_eabi(base,dest/'eabi',target,info,runtimes)
                 assert fp != info['rtlFingerprint']
                 generated = base/'generated'/(NAME+'.pas')
                 assert generated.read_bytes().count(b' cdecl;')==(3 if convention=='cdecl' else 0)
@@ -285,6 +331,9 @@ def main():
                                      generatedSha256=sha(generated),**result))
                     print(name,profile,convention,mode,result['spMod8'],result['fullWordDifferences'],flush=True)
     report = dict(inputs={p.relative_to(ROOT).as_posix():sha(p) for p in inputs},hardwareTested=False,
+                  engineSha256=engine['dllSha256'],
+                  privateRtl={m['fingerprint']:dict(inputs=m['inputs'],artifacts=m['artifacts'])
+                              for _,m in runtimes.values()},
                   samples=samples(),expected=expected()[0],rows=rows)
     (WORK/'verified.json').write_bytes((json.dumps(report,indent=2)+'\n').encode())
 

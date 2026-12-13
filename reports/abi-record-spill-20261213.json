@@ -1,13 +1,75 @@
 {
   "inputs": {
-    "tests/check_abi_record_spill.py": "1c084c6fcb70c91c54af825cd51bfb66e20e32b0539e707cc94717c108487e10",
+    "tests/check_abi_record_spill.py": "f1edaae8066641ebb51eab474df89ec31cc541e3b78a40af48cf0497be3ca165",
     "fpc-arm/source/compiler/ppcrossarm.exe": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
-    "compat/rtl.py": "a98de5394e6404173fbfcf576cda0c09d7294d10c6a956589f5a1443a81d65b6",
     "tests/compare_targets.py": "1a590e05bab36f257413a50f8c485c057b186eb5f619999557a957b0bae9f888",
-    "build/abi-stage-1030/cdecl/RecordSpill.mpas": "3dc4c2bfb44fa0195d4f6f4967125dc462e57a82991e128bf06c9623f1caa8a8",
-    "build/abi-stage-1030/pascal/RecordSpill.mpas": "2f5c8362b6858f9cb8ea6805f009d0758845610b3f70bbed0f150225d70d34d2"
+    "tests/emulator_version.py": "337cb472bd5feaf7377a4c7a8cde60cb3c6069ca249fe7e84dedebbf8cc0ebb3",
+    "upstream.lock.json": "6b4e6a6942b26beb3a0f0e85fffe620ce7323cb3508e1e47dd10d973d9eb237a",
+    "build/abi-stage-1040/cdecl/RecordSpill.mpas": "3dc4c2bfb44fa0195d4f6f4967125dc462e57a82991e128bf06c9623f1caa8a8",
+    "build/abi-stage-1040/pascal/RecordSpill.mpas": "2f5c8362b6858f9cb8ea6805f009d0758845610b3f70bbed0f150225d70d34d2"
   },
   "hardwareTested": false,
+  "engineSha256": "b3e874ddf323d5d2caa4945f24909810fdcb881a4399685f2437455e2c222fee",
+  "privateRtl": {
+    "b531d88ae1d0776793d2010ffb16ecc1806580f7b1d54694f9d85717880b426d": {
+      "inputs": {
+        "architecture": "ARMV7EM",
+        "fpu": "FPV4_S16",
+        "compilerSha256": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+        "assemblerSha256": "01f51c7c4342d62453d9dc2700706c2c1a067f6cb6c2ebc6f401b26fb7079b5d",
+        "baseRtl": "404675b7e23d352221250c65f7615510bf986a15a21b4c3d67b7e566e1e37ddb",
+        "abiFlag": "-CaEABI",
+        "testSha256": "f1edaae8066641ebb51eab474df89ec31cc541e3b78a40af48cf0497be3ca165",
+        "thumb2Sha256": "c829b3aaf16604adfc3ee18a883d1a019954afe02fe3782afea60433dba01e8d"
+      },
+      "artifacts": {
+        "system.ppu": "15543fd8932b665b652189dd6ca29a44dd3b3a5745f9b0dd916f01f5083a6018",
+        "system.o": "3552b0f7b5428020b412c50910754e3c5d9ab5d333181dd8e42294e7e2360fd1",
+        "objpas.ppu": "05730bc26504a2903d0f8e6442a1c87840eac2c08bfd84069b2058938115e663",
+        "objpas.o": "b83979ecdefb32bcc2eef159dfda6575fa81d872ecff1592300759be7cb9c118",
+        "heapmgr.ppu": "94ad21410d840f7d98bd1641f7ea06fea62ffda67436de01348bc84dee09e8f2",
+        "heapmgr.o": "a602c057d53af3d3adfd608d6e4dd664b81ca31db951809c84b845e71190156f"
+      }
+    },
+    "bb90b7321b0892e70258d26bf9cdefba533ce7a7ccd20bdca971848deb21765e": {
+      "inputs": {
+        "architecture": "ARMV7M",
+        "fpu": "SOFT",
+        "compilerSha256": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+        "assemblerSha256": "01f51c7c4342d62453d9dc2700706c2c1a067f6cb6c2ebc6f401b26fb7079b5d",
+        "baseRtl": "b3440dd57579266d949d66b3b2726af371235db0748c19c4fac0db7a75ed78eb",
+        "abiFlag": "-CaEABI",
+        "testSha256": "f1edaae8066641ebb51eab474df89ec31cc541e3b78a40af48cf0497be3ca165"
+      },
+      "artifacts": {
+        "system.ppu": "63a8eb7bee24227e02419265944e227db777c0f8cabc62472d261502c4174f9c",
+        "system.o": "e2986fb01aabfbe2e2145bf3fd8e8ffca9bb20ee278374388d60a7f81177db3b",
+        "objpas.ppu": "cf5ff2434b067bfbcb6cf1f8845835aabbdeb2d2bbd2cec65f8bbfed4aaaec1a",
+        "objpas.o": "4cd89fbce88cdfbaa622014f064b694f0968a5cd813458a050d8fa1a33afd0ed",
+        "heapmgr.ppu": "51071939824d0007511c54c4f3d88a86e0eba7fec5c6fa1a896e99826ead1092",
+        "heapmgr.o": "1041c4613f1c7d94dc976c3e945274112fa848f55dea87479475c9f1be5f2987"
+      }
+    },
+    "d4478bf6545cb7b7e770c172441cda55b3d622fcacf0036cef0f4beaa3bd0aaa": {
+      "inputs": {
+        "architecture": "ARMV7EM",
+        "fpu": "VFPV3_D16",
+        "compilerSha256": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+        "assemblerSha256": "01f51c7c4342d62453d9dc2700706c2c1a067f6cb6c2ebc6f401b26fb7079b5d",
+        "baseRtl": "1dda1830acfb9571aa8a99253bf0f123ca19fbcb812283fa8dc368f1a9fec485",
+        "abiFlag": "-CaEABI",
+        "testSha256": "f1edaae8066641ebb51eab474df89ec31cc541e3b78a40af48cf0497be3ca165"
+      },
+      "artifacts": {
+        "system.ppu": "47fce68f8b3160e4133a4f5dd08cc10486cc291cddfe279287141975f43d4c74",
+        "system.o": "5cddadaa29ac897950445175e775e4195021f8126f3d9414446ff2de4ea84f8b",
+        "objpas.ppu": "c4834fe7c0856218e445a6eb60e1e18668bec8fdc1d0891e4730392d24528958",
+        "objpas.o": "325b0e33081d3b4b46e17957b2f42c4a910ee124bb64b041d2abde28e749030a",
+        "heapmgr.ppu": "87827e2b0037d4fd561725d24f6153c7ca920ad21bc2678f3818c4146562069f",
+        "heapmgr.o": "5e94eed3f6304ddc56971187b954bb58cf9d9d1d74405faa8414fb2888e7277f"
+      }
+    }
+  },
   "samples": [
     [
       0,
@@ -2926,7 +2988,7 @@
       "profile": "debug",
       "abi": "eabi",
       "convention": "cdecl",
-      "rtlFingerprint": "370cefb9ddedb620b51491372383347f2d2781f4f4cac1020495092ffeb88cfe",
+      "rtlFingerprint": "b531d88ae1d0776793d2010ffb16ecc1806580f7b1d54694f9d85717880b426d",
       "fpu": "FPV4_S16",
       "optimizer": [
         "-O-"
@@ -4966,7 +5028,7 @@
       "profile": "release",
       "abi": "eabi",
       "convention": "cdecl",
-      "rtlFingerprint": "370cefb9ddedb620b51491372383347f2d2781f4f4cac1020495092ffeb88cfe",
+      "rtlFingerprint": "b531d88ae1d0776793d2010ffb16ecc1806580f7b1d54694f9d85717880b426d",
       "fpu": "FPV4_S16",
       "optimizer": [
         "-O2"
@@ -7006,7 +7068,7 @@
       "profile": "debug",
       "abi": "eabi",
       "convention": "cdecl",
-      "rtlFingerprint": "40a1eecb61fd3c4ed3274ff7a95dd28df7da425c66c92e4c28e44109e001025a",
+      "rtlFingerprint": "bb90b7321b0892e70258d26bf9cdefba533ce7a7ccd20bdca971848deb21765e",
       "fpu": "SOFT",
       "optimizer": [
         "-O-"
@@ -9046,7 +9108,7 @@
       "profile": "release",
       "abi": "eabi",
       "convention": "cdecl",
-      "rtlFingerprint": "40a1eecb61fd3c4ed3274ff7a95dd28df7da425c66c92e4c28e44109e001025a",
+      "rtlFingerprint": "bb90b7321b0892e70258d26bf9cdefba533ce7a7ccd20bdca971848deb21765e",
       "fpu": "SOFT",
       "optimizer": [
         "-O2"
@@ -11086,7 +11148,7 @@
       "profile": "debug",
       "abi": "eabi",
       "convention": "cdecl",
-      "rtlFingerprint": "0480c46c44de43de77ce2810a25cea4fe0b8697b0923a554398e30508fa59437",
+      "rtlFingerprint": "d4478bf6545cb7b7e770c172441cda55b3d622fcacf0036cef0f4beaa3bd0aaa",
       "fpu": "VFPV3_D16",
       "optimizer": [
         "-O-"
@@ -13126,7 +13188,7 @@
       "profile": "release",
       "abi": "eabi",
       "convention": "cdecl",
-      "rtlFingerprint": "0480c46c44de43de77ce2810a25cea4fe0b8697b0923a554398e30508fa59437",
+      "rtlFingerprint": "d4478bf6545cb7b7e770c172441cda55b3d622fcacf0036cef0f4beaa3bd0aaa",
       "fpu": "VFPV3_D16",
       "optimizer": [
         "-O2"
@@ -15166,7 +15228,7 @@
       "profile": "debug",
       "abi": "eabi",
       "convention": "cdecl",
-      "rtlFingerprint": "0480c46c44de43de77ce2810a25cea4fe0b8697b0923a554398e30508fa59437",
+      "rtlFingerprint": "d4478bf6545cb7b7e770c172441cda55b3d622fcacf0036cef0f4beaa3bd0aaa",
       "fpu": "VFPV3_D16",
       "optimizer": [
         "-O-"
@@ -17206,7 +17268,7 @@
       "profile": "release",
       "abi": "eabi",
       "convention": "cdecl",
-      "rtlFingerprint": "0480c46c44de43de77ce2810a25cea4fe0b8697b0923a554398e30508fa59437",
+      "rtlFingerprint": "d4478bf6545cb7b7e770c172441cda55b3d622fcacf0036cef0f4beaa3bd0aaa",
       "fpu": "VFPV3_D16",
       "optimizer": [
         "-O2"
@@ -19246,7 +19308,7 @@
       "profile": "debug",
       "abi": "eabi",
       "convention": "pascal",
-      "rtlFingerprint": "370cefb9ddedb620b51491372383347f2d2781f4f4cac1020495092ffeb88cfe",
+      "rtlFingerprint": "b531d88ae1d0776793d2010ffb16ecc1806580f7b1d54694f9d85717880b426d",
       "fpu": "FPV4_S16",
       "optimizer": [
         "-O-"
@@ -21286,7 +21348,7 @@
       "profile": "release",
       "abi": "eabi",
       "convention": "pascal",
-      "rtlFingerprint": "370cefb9ddedb620b51491372383347f2d2781f4f4cac1020495092ffeb88cfe",
+      "rtlFingerprint": "b531d88ae1d0776793d2010ffb16ecc1806580f7b1d54694f9d85717880b426d",
       "fpu": "FPV4_S16",
       "optimizer": [
         "-O2"
@@ -23326,7 +23388,7 @@
       "profile": "debug",
       "abi": "eabi",
       "convention": "pascal",
-      "rtlFingerprint": "40a1eecb61fd3c4ed3274ff7a95dd28df7da425c66c92e4c28e44109e001025a",
+      "rtlFingerprint": "bb90b7321b0892e70258d26bf9cdefba533ce7a7ccd20bdca971848deb21765e",
       "fpu": "SOFT",
       "optimizer": [
         "-O-"
@@ -25366,7 +25428,7 @@
       "profile": "release",
       "abi": "eabi",
       "convention": "pascal",
-      "rtlFingerprint": "40a1eecb61fd3c4ed3274ff7a95dd28df7da425c66c92e4c28e44109e001025a",
+      "rtlFingerprint": "bb90b7321b0892e70258d26bf9cdefba533ce7a7ccd20bdca971848deb21765e",
       "fpu": "SOFT",
       "optimizer": [
         "-O2"
@@ -27406,7 +27468,7 @@
       "profile": "debug",
       "abi": "eabi",
       "convention": "pascal",
-      "rtlFingerprint": "0480c46c44de43de77ce2810a25cea4fe0b8697b0923a554398e30508fa59437",
+      "rtlFingerprint": "d4478bf6545cb7b7e770c172441cda55b3d622fcacf0036cef0f4beaa3bd0aaa",
       "fpu": "VFPV3_D16",
       "optimizer": [
         "-O-"
@@ -29446,7 +29508,7 @@
       "profile": "release",
       "abi": "eabi",
       "convention": "pascal",
-      "rtlFingerprint": "0480c46c44de43de77ce2810a25cea4fe0b8697b0923a554398e30508fa59437",
+      "rtlFingerprint": "d4478bf6545cb7b7e770c172441cda55b3d622fcacf0036cef0f4beaa3bd0aaa",
       "fpu": "VFPV3_D16",
       "optimizer": [
         "-O2"
@@ -31486,7 +31548,7 @@
       "profile": "debug",
       "abi": "eabi",
       "convention": "pascal",
-      "rtlFingerprint": "0480c46c44de43de77ce2810a25cea4fe0b8697b0923a554398e30508fa59437",
+      "rtlFingerprint": "d4478bf6545cb7b7e770c172441cda55b3d622fcacf0036cef0f4beaa3bd0aaa",
       "fpu": "VFPV3_D16",
       "optimizer": [
         "-O-"
@@ -33526,7 +33588,7 @@
       "profile": "release",
       "abi": "eabi",
       "convention": "pascal",
-      "rtlFingerprint": "0480c46c44de43de77ce2810a25cea4fe0b8697b0923a554398e30508fa59437",
+      "rtlFingerprint": "d4478bf6545cb7b7e770c172441cda55b3d622fcacf0036cef0f4beaa3bd0aaa",
       "fpu": "VFPV3_D16",
       "optimizer": [
         "-O2"
