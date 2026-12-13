@@ -149,11 +149,14 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
     verify_goz_window_io(applied_fixes,libraries,selected.name,flags)
     from compat.goz_window_commands import verify_build as verify_goz_window_commands
     verify_goz_window_commands(applied_fixes,libraries,selected.name,flags,project)
-    resolver=IncludeResolver({p.parent for p in inputs},include_dirs)
+    source_roots = {p.parent for p in inputs}
+    resolver = IncludeResolver(source_roots, include_dirs)
     loader = ActiveIncludes(resolver, _read_input, mparm) if mparm is not None else resolver
     prepared=[preprocess(text,str(source),flags,include_loader=loader,known_flags=KNOWN_PREDEFINED) for source,text in zip(inputs,source_texts)]
     if mparm is not None:
-        loader.verify()
+        loader.bind_locations(prepared)
+        search = selection.verify(project) if selection is not None and loader.rows else None
+        loader.verify(source_roots=source_roots, search=search)
     from compat.adxl_gpio_f401 import source_for_target as adxl_gpio_source_for_target
     adxl_gpio_source = adxl_gpio_source_for_target(applied_fixes, selected.name)
     fpu = select_fpu(selected, fpu, (directive for _, info in prepared for directive in info.get('fpuDirectives', ())))
@@ -434,8 +437,8 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
         if identify(cfg['compiler'], compact_rtl, selected.arch, fpu) != identity:
             raise ValueError('TOOL003: Compiler or compact RTL identity changed during the build')
         if mparm is not None:
-            verify_resolved_inputs(mparm, project, selection)
-            loader.verify()
+            search = verify_resolved_inputs(mparm, project, selection)
+            loader.verify(source_roots=source_roots, search=search)
         if mparm and mparm.get('vendorUnits'):
             from compat.mparm import verify_unit_links
             assembly = (output / (cfg['name'] + '.disasm.txt')).read_text(encoding='ascii')

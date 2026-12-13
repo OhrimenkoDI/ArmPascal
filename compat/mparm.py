@@ -88,7 +88,7 @@ class ProjectSelection:
         # Reuse the driver's resolver. A previously missing directory may now
         # exist, so passing the old merged search list would give it the wrong rank.
         try:
-            sources, flags, _, current = build_inputs(
+            sources, flags, search, current = build_inputs(
                 Path(project['path']), project['excludedUnits'], self.cli_search)
         except (OSError, ValueError) as exc:
             raise ValueError(f"MPARM006: Cannot reselect inputs of {project['path']}: {exc}") from exc
@@ -100,10 +100,11 @@ class ProjectSelection:
             for before, after in zip(original, selected, strict=True):
                 if before != after:
                     raise ValueError(f'MPARM006: Project {kind} selection changed: {before} -> {after}')
+        return search
 
 
 def verify_resolved_inputs(metadata, project, selection=None):
-    """Check selected bytes and detect newly shadowed project files."""
+    """Check selected bytes and return the current project search order, if any."""
     resolved = metadata['resolvedInputs']
     sources = {Path(row['path']): row['sha256'] for row in resolved['sources']}
     for rule in metadata.get('vendorUnits', ()):
@@ -115,7 +116,7 @@ def verify_resolved_inputs(metadata, project, selection=None):
         rows.append(project)
     _verify_files(rows)
     if selection is not None:
-        selection.verify(project)
+        return selection.verify(project)
 
 
 def _verify_files(rows):
@@ -137,6 +138,7 @@ class ActiveIncludes:
         self.read_input = read_input
         self.names = []
         self.rows = []
+        self.locations = []
         metadata['resolvedInputs']['includes'] = self.rows
 
     def __call__(self, current, name):
@@ -144,21 +146,39 @@ class ActiveIncludes:
         text = self.read_input(path, self.rows)
         self.rows[-1]['includedFrom'] = current
         self.names.append(name)
+        self.locations.append(current)
         return str(path), text
 
-    def verify(self):
+    def bind_locations(self, prepared):
+        """Use the preprocessor's expansion order, including repeated directives."""
+        directives = (item for _, info in prepared for item in info['includes'])
+        for index, (row, directive) in enumerate(zip(self.rows, directives, strict=True)):
+            if (row['path'], row['includedFrom']) != (directive['path'], directive['includedFrom']):
+                raise ValueError(f"MPARM006: Include trace mismatch for {row['path']}")
+            self.locations[index] = f"{row['includedFrom']}({directive['line']})"
+
+    def verify(self, *, source_roots=(), search=None):
+        resolver = self.resolver
+        if self.rows and search is not None:
+            # A missing [SEARCH_PATH] directory may have appeared since expansion.
+            # Rebuild both the search order and the list of allowed roots together.
+            from .includes import IncludeResolver
+            try:
+                resolver = IncludeResolver(source_roots, search)
+            except (OSError, ValueError) as exc:
+                raise ValueError(f'MPARM006: Cannot recheck include roots: {exc}') from exc
         unique = {}
-        for name, row in zip(self.names, self.rows, strict=True):
+        for name, row, location in zip(self.names, self.rows, self.locations, strict=True):
             path = Path(row['path'])
             parent = row['includedFrom']
             try:
-                selected = self.resolver.resolve_path(parent, name)
+                selected = resolver.resolve_path(parent, name)
             except (OSError, ValueError) as exc:
-                raise ValueError(f'MPARM006: Cannot resolve include {path} from {parent}: {exc}') from exc
+                raise ValueError(f'MPARM006: Cannot resolve include {path} from {location}: {exc}') from exc
             if selected != path:
-                raise ValueError(f'MPARM006: Include selection changed in {parent}: {path} -> {selected}')
+                raise ValueError(f'MPARM006: Include selection changed in {location}: {path} -> {selected}')
             if unique.setdefault(path, row)['sha256'] != row['sha256']:
-                raise ValueError(f'MPARM006: Include changed between reads: {path}')
+                raise ValueError(f'MPARM006: Include changed between reads: {path} at {location}')
         _verify_files(unique.values())
 
 
