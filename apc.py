@@ -419,6 +419,69 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
     return result
 
 
+def _mparm_result_stamp(output):
+    """Snapshot an existing local output. An invalid command must never create a directory."""
+    import stat
+    try:
+        root = ROOT / 'build'
+        output = output.absolute()
+        if output == root or not output.is_relative_to(root) or output.resolve() != output:
+            return None
+        stamp = []
+        for name in ('build-result.json', '.build.lock'):
+            path = output / name
+            info = path.lstat()
+            if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1 or path.resolve() != path:
+                return None
+            if name == '.build.lock' and info.st_size != 1:
+                return None
+            stamp.append((info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns))
+        return stamp
+    except (OSError, RuntimeError, ValueError):
+        return None
+
+
+def _retire_mparm_result(output, argv, previous):
+    """Keep the original MPARM001 and preserve all artifacts, including the previous report."""
+    from uuid import uuid4
+    if previous is None:
+        return
+    # Parsing can stop before -N. Never guess which result to retire for ambiguous input.
+    indices = [i for i, arg in enumerate(argv) if arg.upper().startswith('-N')]
+    if len(indices) != 1:
+        return
+    index = indices[0]
+    value = argv[index][2:] or (argv[index + 1] if index + 1 < len(argv) else '')
+    if value.startswith('-') or Path(value.strip('"')).suffix.lower() != '.mppar':
+        return
+    output = output.absolute()
+    marker = output / 'build-result.json'
+    try:
+        project = Path(value.strip('"')).resolve()
+        if project.is_relative_to(output) or _mparm_result_stamp(output) != previous:
+            return
+        # Establish ownership before opening the backend lock in append mode.
+        raw = marker.read_bytes()
+        data = json.loads(raw)
+        source = data['legacyProject']
+        elf = Path(data['elf'])
+        if (data['status'] != 'passed' or elf.parent != output or elf.suffix != '.elf'
+                or Path(source['path']) != project or not re.fullmatch('[a-f0-9]{64}', source['sha256'])
+                or data['mparmInvocation']['projectSha256'] != source['sha256']
+                or not re.fullmatch('[a-f0-9]{64}', data['sha256'])
+                or (output / '.build.lock').read_bytes() != b'0'):
+            return
+        with backend().project_lock(output):
+            if _mparm_result_stamp(output) != previous or marker.read_bytes() != raw:
+                return
+            # The editor reads exactly build-result.json. A unique name keeps earlier reports intact.
+            marker.rename(output / f'build-result.{uuid4().hex}.invalid')
+    except (KeyError, TypeError, ValueError, RecursionError):
+        return  # Unrecognised metadata does not establish ownership.
+    except (OSError, RuntimeError) as exc:
+        print(f'MPARM004: Previous build result left in place: {exc}', file=sys.stderr)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest='command', required=True)
@@ -497,8 +560,14 @@ def main(argv=None):
         elif args.command == 'mparm':
             from compat.mparm import parse_mparm
             legacy = args.legacy[1:] if args.legacy[:1] == ['--'] else args.legacy
-            project, include_dirs, plds, info = parse_mparm(legacy, fpc_settings=args.fpc_settings,
-                                                           exclude_units=args.exclude_unit)
+            previous = _mparm_result_stamp(args.output)
+            try:
+                project, include_dirs, plds, info = parse_mparm(
+                    legacy, fpc_settings=args.fpc_settings, exclude_units=args.exclude_unit)
+            except ValueError as exc:
+                if str(exc).startswith('MPARM001:'):
+                    _retire_mparm_result(args.output, legacy, previous)
+                raise
             if '-UICD' in info.get('vendorOptionsOmitted', ()):
                 print('MPARM003: -UICD omitted. MikroE hardware debugger mode has no FPC equivalent '
                       'in ArmPascal. This option does not define HW_DEBUG or select Debug.', file=sys.stderr)
