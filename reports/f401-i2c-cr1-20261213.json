@@ -1,0 +1,334 @@
+{
+  "hardwareTested": false,
+  "source": "dc10c4c6d1697ae38636b6088aabd340d59f52c597d285f968286f682357e4b6",
+  "targets": {
+    "STM32F401CC": {
+      "native": {
+        "bin": "8697a0f7dda3b3ebb721a1813b89af3bc018c5b1d19fe59e35f81502a7dbd685",
+        "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+        "observed": [
+          [
+            "write",
+            1073763328,
+            4,
+            1025
+          ],
+          [
+            "read",
+            1073763328,
+            4,
+            1025
+          ],
+          [
+            "read",
+            1073763328,
+            4,
+            49147
+          ],
+          [
+            "write",
+            1073763328,
+            4,
+            1
+          ],
+          [
+            "read",
+            1073763328,
+            4,
+            65
+          ]
+        ]
+      },
+      "debug": {
+        "bin": "1a0c0b46f18f9bbac531fc5665b40b9db44fec3a33ef9ea4b89dbfd221324642",
+        "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+        "disassembly": "7ebf3519e9bb39de63daf320ca4ca297344bb43e31a3a23faef9b5a008681513",
+        "flash": 1265,
+        "ram": 160,
+        "accepted": 12,
+        "rejected": 32,
+        "pendingStops": 6
+      },
+      "release": {
+        "bin": "20bda38acf5aa7c279aeebba284479e8456e43691256486021a259411ff6c89e",
+        "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+        "disassembly": "93515cf4480bdea8435c0bedaef49e86726cb8d3c20e9b0e641f8e86e28adcec",
+        "flash": 1153,
+        "ram": 156,
+        "accepted": 12,
+        "rejected": 32,
+        "pendingStops": 6
+      }
+    },
+    "STM32F401RC": {
+      "native": {
+        "bin": "8697a0f7dda3b3ebb721a1813b89af3bc018c5b1d19fe59e35f81502a7dbd685",
+        "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+        "observed": [
+          [
+            "write",
+            1073763328,
+            4,
+            1025
+          ],
+          [
+            "read",
+            1073763328,
+            4,
+            1025
+          ],
+          [
+            "read",
+            1073763328,
+            4,
+            49147
+          ],
+          [
+            "write",
+            1073763328,
+            4,
+            1
+          ],
+          [
+            "read",
+            1073763328,
+            4,
+            65
+          ]
+        ]
+      },
+      "debug": {
+        "bin": "1a0c0b46f18f9bbac531fc5665b40b9db44fec3a33ef9ea4b89dbfd221324642",
+        "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+        "disassembly": "7ebf3519e9bb39de63daf320ca4ca297344bb43e31a3a23faef9b5a008681513",
+        "flash": 1265,
+        "ram": 160,
+        "accepted": 12,
+        "rejected": 32,
+        "pendingStops": 6
+      },
+      "release": {
+        "bin": "20bda38acf5aa7c279aeebba284479e8456e43691256486021a259411ff6c89e",
+        "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+        "disassembly": "93515cf4480bdea8435c0bedaef49e86726cb8d3c20e9b0e641f8e86e28adcec",
+        "flash": 1153,
+        "ram": 156,
+        "accepted": 12,
+        "rejected": 32,
+        "pendingStops": 6
+      }
+    },
+    "STM32F401RE": {
+      "native": {
+        "bin": "c208fba31fe316e52fbf3e455513b9d2f0b07279ea3425ee03f2479b29a614b6",
+        "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+        "observed": [
+          [
+            "write",
+            1073763328,
+            4,
+            1025
+          ],
+          [
+            "read",
+            1073763328,
+            4,
+            1025
+          ],
+          [
+            "read",
+            1073763328,
+            4,
+            49147
+          ],
+          [
+            "write",
+            1073763328,
+            4,
+            1
+          ],
+          [
+            "read",
+            1073763328,
+            4,
+            65
+          ]
+        ]
+      },
+      "debug": {
+        "bin": "035fbb15a2b91f1d381f89bc66e8dc825a31586c81b13557ec8e2a30ba3de2e6",
+        "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+        "disassembly": "3d1d3ef48f47eaa281edcd53b30c011608ba745db52212072c3845e67b0d927f",
+        "flash": 1265,
+        "ram": 160,
+        "accepted": 12,
+        "rejected": 32,
+        "pendingStops": 6
+      },
+      "release": {
+        "bin": "35eef6d894d54dd7bd9dafe0ba7157f3985642a6b61161ce2ae274fcdce3b1b5",
+        "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+        "disassembly": "e09c9cddf293522de80f862a25e1843b8906ebc99d124d10344bf76ff4f205d3",
+        "flash": 1153,
+        "ram": 156,
+        "accepted": 12,
+        "rejected": 32,
+        "pendingStops": 6
+      }
+    }
+  },
+  "headers": {
+    "c": {
+      "header": {
+        "sha256": "f0c3703e752098314383eded7b0ba23e83edfe779f9fa1da9d8aa3f185dc4fb0",
+        "url": "https://raw.githubusercontent.com/STMicroelectronics/cmsis-device-f4/8c79dcf2f1d866d139a5d66240083ae6194b6dd1/Include/stm32f401xc.h"
+      },
+      "fields": {
+        "PE": 1,
+        "SMBUS": 2,
+        "SMBTYPE": 8,
+        "ENARP": 16,
+        "ENPEC": 32,
+        "ENGC": 64,
+        "NOSTRETCH": 128,
+        "START": 256,
+        "STOP": 512,
+        "ACK": 1024,
+        "POS": 2048,
+        "PEC": 4096,
+        "ALERT": 8192,
+        "SWRST": 32768
+      },
+      "register": "0x40005400"
+    },
+    "e": {
+      "header": {
+        "sha256": "43fcc46381c6da7bc94b691ba76370f9fe959189a9720dda5db57f93b1eb5bc4",
+        "url": "https://raw.githubusercontent.com/STMicroelectronics/cmsis-device-f4/8c79dcf2f1d866d139a5d66240083ae6194b6dd1/Include/stm32f401xe.h"
+      },
+      "fields": {
+        "PE": 1,
+        "SMBUS": 2,
+        "SMBTYPE": 8,
+        "ENARP": 16,
+        "ENPEC": 32,
+        "ENGC": 64,
+        "NOSTRETCH": 128,
+        "START": 256,
+        "STOP": 512,
+        "ACK": 1024,
+        "POS": 2048,
+        "PEC": 4096,
+        "ALERT": 8192,
+        "SWRST": 32768
+      },
+      "register": "0x40005400"
+    }
+  },
+  "trace": [
+    [
+      "read",
+      1073763328,
+      4,
+      0
+    ],
+    [
+      "write",
+      1073763328,
+      4,
+      1025
+    ],
+    [
+      "read",
+      1073763328,
+      4,
+      1025
+    ],
+    [
+      "read",
+      1073763328,
+      4,
+      49147
+    ],
+    [
+      "read",
+      1073763328,
+      4,
+      1
+    ],
+    [
+      "write",
+      1073763328,
+      4,
+      1
+    ],
+    [
+      "read",
+      1073763328,
+      4,
+      65
+    ]
+  ],
+  "expected": [
+    1025,
+    49147,
+    65
+  ],
+  "unitProbe": {
+    "source": "69c24ba7f78aedc86219782f4207475fca556ba87ea08b7a17a8a52bfe6689ae",
+    "unit": "8da8a403fd6191007a9f625a2bdda8769bda450e2a4d094778c6a89d73e91d3c",
+    "debug": {
+      "bin": "c63ddd89f492caae6833bb3444c0bac93497d48334ae23c0f1c152f481100dee",
+      "disassembly": "02768f13db44853567b22eba4dfd0b586d8488d2c4e267322c2f23ecd30fc54e",
+      "flash": 1389,
+      "ram": 168
+    },
+    "release": {
+      "bin": "23fc99446d17ac38c38bb44828a517966a5210319a9b99237d372017edd3705b",
+      "disassembly": "cf7a4b53b553837594ff63c3d5d81a99f5f16c9382a344261623d897efa3db2f",
+      "flash": 1229,
+      "ram": 164
+    }
+  },
+  "independent": {
+    "Reload-debug": {
+      "error": "<root>\\build\\rc-1421\\independent\\inputs\\Reload.mpas(5,13) Error: MP024: SysTick value sets reserved bits or exceeds the supported field range",
+      "source": "e4c190cb698ec7baecd01e8443bab4b55c2d49a39e7df24ac237c5b1b01a9b9b"
+    },
+    "Reload-release": {
+      "error": "<root>\\build\\rc-1421\\independent\\inputs\\Reload.mpas(5,13) Error: MP024: SysTick value sets reserved bits or exceeds the supported field range",
+      "source": "e4c190cb698ec7baecd01e8443bab4b55c2d49a39e7df24ac237c5b1b01a9b9b"
+    },
+    "Control-debug": {
+      "error": "<root>\\build\\rc-1421\\independent\\inputs\\Control.mpas(5,3) Error: Identifier not found \"I2C1_CR1\"",
+      "source": "6e682c87a52ba3e654513bd16b082a4695e337f70f86ee3642569222d24e6e53"
+    },
+    "Control-enabled-debug": {
+      "bin": "0e07910637ee0c04e9cf465ee9ffa9f428f17c58078ce7dc6f6e1e1da01dc038",
+      "source": "6e682c87a52ba3e654513bd16b082a4695e337f70f86ee3642569222d24e6e53"
+    },
+    "Control-release": {
+      "error": "<root>\\build\\rc-1421\\independent\\inputs\\Control.mpas(5,3) Error: Identifier not found \"I2C1_CR1\"",
+      "source": "6e682c87a52ba3e654513bd16b082a4695e337f70f86ee3642569222d24e6e53"
+    },
+    "Control-enabled-release": {
+      "bin": "2f89dabcde3721d241fbfcfc8544fd7d42ed451ce320113e3a9720c67a7007f9",
+      "source": "6e682c87a52ba3e654513bd16b082a4695e337f70f86ee3642569222d24e6e53"
+    }
+  },
+  "projectDiagnostics": {
+    "debug-original": "<root>\\build\\ordinary-units-1052\\projects\\private\\GozStend\\uADXL345401.mpas(201,3) Error: MP036: I2C1 DR address requires i2c1-f401 and DMA1 stream 0, 5, 6 or 7",
+    "debug-enabled": "<root>\\build\\ordinary-units-1052\\projects\\private\\GozStend\\uADXL345401.mpas(205,3) Error: MP038: I2C1 DMA1 stream 7 start requires exclusive ownership and a verified transfer policy",
+    "release-original": "<root>\\build\\ordinary-units-1052\\projects\\private\\GozStend\\uADXL345401.mpas(201,3) Error: MP036: I2C1 DR address requires i2c1-f401 and DMA1 stream 0, 5, 6 or 7",
+    "release-enabled": "<root>\\build\\ordinary-units-1052\\projects\\private\\GozStend\\uADXL345401.mpas(205,3) Error: MP038: I2C1 DMA1 stream 7 start requires exclusive ownership and a verified transfer policy"
+  },
+  "before": {
+    "source": "dc10c4c6d1697ae38636b6088aabd340d59f52c597d285f968286f682357e4b6",
+    "diagnostics": {
+      "debug": "<root>\\build\\rc-1421\\inputs\\ControlProbe.mpas(6,3) Error: Identifier not found \"I2C1_CR1\"",
+      "release": "<root>\\build\\rc-1421\\inputs\\ControlProbe.mpas(6,3) Error: Identifier not found \"I2C1_CR1\""
+    }
+  },
+  "modelRuns": 307,
+  "mmioOperations": 655
+}

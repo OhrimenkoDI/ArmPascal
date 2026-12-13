@@ -364,6 +364,8 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     string_edits.extend(lower_tim3_registers(sig, path, libraries, dma1_start_handled))
     from .dma1_config import lower_dma1_config
     string_edits.extend(lower_dma1_config(sig, path, libraries, dma1_tx))
+    from .f401_i2c_cr1 import lower as lower_f401_cr1
+    string_edits.extend(lower_f401_cr1(sig, path, libraries, project_callbacks))
     string_edits.extend(irq_edits)
     from .barriers import barrier_blocks
     barrier_starts = barrier_blocks(sig, target)

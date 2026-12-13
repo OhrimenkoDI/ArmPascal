@@ -169,7 +169,7 @@ def independent():
         for profile in ('debug','release'):
             out=WORK/name/profile
             try:
-                apc.build(src,[],out,profile,target='STM32F401RC',libraries=['i2c1-f401','systick-f401'])
+                apc.build(src,[],out,profile,target='STM32F401RC',libraries=['systick-f401'])
             except (ValueError,RuntimeError) as err:
                 first=str(err).splitlines()[0].replace(str(ROOT),'<root>')
                 assert error in first and '(5,' in first,first
@@ -177,6 +177,11 @@ def independent():
                 rows[name+'-'+profile]=dict(error=first,source=digest(src))
             else:
                 raise AssertionError('Recheck the expected non-DMA diagnostic')
+            if name=='Control':
+                enabled=WORK/'Control-enabled'/profile
+                meta=apc.build(src,[],enabled,profile,target='STM32F401RC',libraries=['i2c1-f401','systick-f401'])
+                assert '__APCVOLATILESTORE32' in (enabled/'Control.disasm.txt').read_text('ascii')
+                rows['Control-enabled-'+profile]=dict(bin=meta['sha256'],source=digest(src))
     return rows
 
 
