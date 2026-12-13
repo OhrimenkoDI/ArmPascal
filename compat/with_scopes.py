@@ -64,7 +64,7 @@ def structured_with_end(tokens, keys, index, approved=None):
 
 
 def _shared_parameter_calls(scopes, shared, bindings):
-    """Check direct calls of procedures that reuse value parameter names."""
+    """Check both owners when a value parameter shares its spelling."""
     from .sbit_calls import argument_spans
 
     keys = scopes.module.keys
@@ -77,8 +77,15 @@ def _shared_parameter_calls(scopes, shared, bindings):
         routine = routines.get(name)
         if routine is None or pos == routine:
             continue
-        if (scopes.owners[pos] or keys[pos+1:pos+2] != ['(']
-                or len(argument_spans(keys, pos+1)) != counts[routine]):
+        if scopes.owners[pos]:
+            return False
+        if not counts[routine]:
+            # A local variable can share a parameter's name even when
+            # its own procedure has no arguments. Reject malformed lists.
+            after = pos + (3 if keys[pos+1:pos+3] == ['(', ')'] else 1)
+            if after >= len(keys) or keys[after] not in (';', 'end', 'else', 'until'):
+                return False
+        elif keys[pos+1:pos+2] != ['('] or len(argument_spans(keys, pos+1)) != counts[routine]:
             return False
     return True
 
@@ -96,14 +103,13 @@ def _routine_bindings(scopes, declared, unsigned):
             continue
         if len(bindings) > 1:
             owners = {b.scope for b in bindings}
-            # Locals may match locals, and value parameters may match
-            # value parameters. Mixing the two storage classes is ambiguous.
-            storage = bindings[0].storage
+            # Each independent routine must have exactly one binding.
+            # The declaration walk checks its storage at its own position.
             if (len(owners) != len(bindings) or not owners.issubset(scopes.bodies)
-                    or storage not in ('local', 'value-parameter')
-                    or any(b.storage != storage or b.kind not in unsigned for b in bindings)):
+                    or any(b.storage not in ('local', 'value-parameter') or b.kind not in unsigned
+                           for b in bindings)):
                 continue
-            if storage == 'value-parameter':
+            if any(b.storage == 'value-parameter' for b in bindings):
                 shared_parameters.update(owners)
             reused[name] = owners
         for binding in bindings:

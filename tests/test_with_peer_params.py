@@ -85,7 +85,7 @@ class PeerParameterWithTests(unittest.TestCase):
                 with self.subTest(source=src,call=call):
                     self.assert_rejected(src.replace('Other(10);',call))
 
-    def test_no_shadow_or_mixed_storage(self):
+    def test_no_shadow_in_one_procedure(self):
         for declaration in ('var Value:Word;', 'const Value=1;', 'type TTag=(Empty,Value);',
                             'type TExtra=record Value:Byte;end;', 'type Value=Word;'):
             with self.subTest(declaration=declaration):
@@ -94,7 +94,7 @@ class PeerParameterWithTests(unittest.TestCase):
                      'DWord','System','T','PT','Seen','Delta'):
             with self.subTest(name=name):
                 self.assert_rejected(SOURCE.replace('Value',name))
-        for decl in ('Other(A:Byte); var Value:Byte;', 'Other(Value:Byte); var VALUE:Word;',
+        for decl in ('Other(A:Byte); var Value,a:Byte;', 'Other(Value:Byte); var VALUE:Word;',
                      'Other(Value,VALUE:Word);', 'Other(Value:Byte;Value:Word);'):
             with self.subTest(decl=decl):
                 self.assert_rejected(SOURCE.replace('Other(Value:Byte);',decl))

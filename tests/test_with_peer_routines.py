@@ -70,7 +70,10 @@ class PeerRoutineWithTests(unittest.TestCase):
 
     def test_ambiguous_names_in_either_order(self):
         for src in (SOURCE, SWAPPED):
-            for name in ('iTem', 'Ptr', 'oRig', 'MIRROR', 'a', 'B', 'Word', 'System', 'PT', 'T', 'Store'):
+            for name in ('a', 'B'):
+                self.assert_rejected(src.replace('Other(Value:Word);', f'Other(Value,{name}:Word);'))
+                self.assert_rejected(src.replace('Other(Value:Word);', f'Other(Value:Word); var {name},Value:Word;'))
+            for name in ('iTem', 'Ptr', 'oRig', 'MIRROR', 'Word', 'System', 'PT', 'T', 'Store'):
                 for header in (f'Other(Value,{name}:Word);', f'Other(Value:Word); var {name}:Word;'):
                     with self.subTest(source=src, header=header):
                         self.assert_rejected(src.replace('Other(Value:Word);', header))

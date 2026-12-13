@@ -93,7 +93,7 @@ class PeerLocalWithTests(unittest.TestCase):
                             'Scratch:Word=1;', 'Scratch:LongInt;'):
             with self.subTest(declaration=declaration):
                 self.assert_rejected(SOURCE.replace('Scratch:Byte;',declaration))
-        for mode in ('', 'var ', 'out ', 'const '):
+        for mode in ('constref ', 'var ', 'out ', 'const '):
             src = SOURCE.replace('Other(Value:Byte);\nvar Scratch:Byte;',
                                  f'Other({mode}Scratch:Word);')
             src = src.replace('Scratch:=Value;', '').replace('Other(10);','Other(Seen);')
