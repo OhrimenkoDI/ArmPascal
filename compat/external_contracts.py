@@ -71,7 +71,7 @@ def _compound_parameter(scope, row, entries, aliases, spec):
     return ('pointer', scope.name.lower(), spec[0], base)
 
 
-def _shape(scope, row, entries, aliases, *, ordinary=False):
+def _shape(scope, row, entries, aliases, *, public_records=None):
     signature = row.signature
 
     def reject():
@@ -113,8 +113,27 @@ def _shape(scope, row, entries, aliases, *, ordinary=False):
                 argument = aliases.get(spec[0], spec[0])
             elif spec == ['^', 'byte']:
                 argument = '^byte'
-            elif ordinary:
-                argument = _compound_parameter(scope, row, entries, aliases, spec)
+            elif public_records is not None:
+                # The ARM symbol alone cannot distinguish by-value from VAR,
+                # PACKED from natural layout, or two identically named records.
+                by_ref = labels[:1] == ['var']
+                if by_ref:
+                    labels = labels[1:]
+                if len(spec)==1 and spec[0] in public_records:
+                    owner, symbols = public_records[spec[0]]
+                    declaration = symbols[spec[0]]
+                    packed = declaration.record_definition[0]=='packed'
+                    if packed and not by_ref:
+                        _fail(scope, row, 'packed record parameters require var')
+                    layout = _record(owner, declaration, symbols, _local_aliases(owner, symbols),
+                                     plain=True, packed=packed)
+                    argument = ('packed-record' if packed else 'record', owner.name.lower(), spec[0], layout)
+                    if by_ref:
+                        argument = ('var', argument)
+                elif by_ref:
+                    reject()
+                else:
+                    argument = _compound_parameter(scope, row, entries, aliases, spec)
             else:
                 reject()
             if len(labels)%2 != 1 or any(k != ',' for k in labels[1::2]):
@@ -129,9 +148,11 @@ def _shape(scope, row, entries, aliases, *, ordinary=False):
     return (kind, tuple(args), result)
 
 
-def _record(scope, row, entries, aliases, *, plain=False):
+def _record(scope, row, entries, aliases, *, plain=False, packed=False):
     """Match plain field order and the full signatures behind callback fields."""
     tokens = row.record_definition
+    if packed:
+        tokens = tokens[1:]
     if tokens[0] != 'record' or tokens[-1] != 'end':
         _fail(scope, row, 'expected a plain record')
     fields = []
@@ -184,7 +205,7 @@ def _public(scope):
 
 
 def _imports(original, replacement, dependencies):
-    """Check every reachable USES edge. Only direct scalar aliases are exported."""
+    """Check every reachable USES edge. Expose direct aliases and named records with their defining scope."""
     units = {}
     for unit in dependencies:
         key = unit.name.lower()
@@ -197,6 +218,7 @@ def _imports(original, replacement, dependencies):
     def visit(scope, local):
         visible = set(local)
         aliases = {}
+        records = {name:(scope, local) for name, entry in local.items() if entry.record_definition}
         for key, index in scope.imports.items():
             if key in visiting:
                 scope.fail(index, f'Cyclic USES in EXTERNAL contract: {key}')
@@ -217,7 +239,9 @@ def _imports(original, replacement, dependencies):
                 visible.add(name)
                 if entry.kind == 'type' and len(entry.signature) == 1 and entry.signature[0] in SCALARS:
                     aliases[name] = ('alias', key, name, entry.signature[0])
-        return aliases
+                if entry.record_definition:
+                    records[name] = (units[key], cache[key])
+        return aliases, records
 
     declarations, available = _public(original), _public(replacement)
     old_types = visit(original, declarations)
@@ -247,7 +271,7 @@ def compare_routines(original, replacement, names, dependencies=()):
 def _compare(original, replacement, dependencies, names):
     if original.name.lower() != replacement.name.lower():
         replacement.fail(1, 'EXTERNAL contract requires the same Pascal unit name')
-    declarations, available, old_types, new_types = _imports(original, replacement, dependencies)
+    declarations, available, (old_types, old_records), (new_types, new_records) = _imports(original, replacement, dependencies)
     if names is None:
         required = [e for e in declarations.values() if e.external]
         if not required:
@@ -277,11 +301,11 @@ def _compare(original, replacement, dependencies, names):
         _fail(original, missing[0], f'missing in replacement ({len(missing)} of {len(required)} required names absent)')
     rows = []
     for entry in required:
-        expected = _shape(original, entry, declarations, old_types, ordinary=names is not None)
+        expected = _shape(original, entry, declarations, old_types, public_records=old_records if names is not None else None)
         actual = available[entry.token.text.lower()]
         if actual.kind != entry.kind:
             _fail(replacement, actual, 'different declaration kind')
-        found = _shape(replacement, actual, available, new_types, ordinary=names is not None)
+        found = _shape(replacement, actual, available, new_types, public_records=new_records if names is not None else None)
         if expected != found:
             _fail(replacement, actual, f'expected {expected!r}, found {found!r}')
         rows.append(dict(name=entry.token.text, shape=expected, originalLine=entry.token.line,

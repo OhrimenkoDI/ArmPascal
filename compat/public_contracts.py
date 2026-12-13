@@ -79,6 +79,11 @@ _LINK_TYPES = {
 def _link_type(spec):
     # compare_routines has already checked alias owner, name and definition.
     # FPC emits the underlying scalar in the external symbol.
+    if isinstance(spec, tuple) and len(spec)==2 and spec[0]=='var':
+        record = spec[1]
+        _check(isinstance(record, tuple) and len(record)==4 and record[0] in ('record','packed-record'),
+               f'unverified VAR type: {record!r}')
+        return record[2].upper()
     if isinstance(spec, tuple) and len(spec)==4:
         kind, _, name, definition = spec
         if kind == 'record':
@@ -93,6 +98,17 @@ def _link_type(spec):
             spec = definition
     _check(isinstance(spec,str) and spec in _LINK_TYPES, f'unverified linker type: {spec!r}')
     return _LINK_TYPES[spec]
+
+
+def _record_owners(matched):
+    owners = {}
+    for entry in matched:
+        for spec in entry['shape'][1]:
+            if isinstance(spec, tuple) and spec[0] in ('var','pointer'):
+                spec = spec[-1]
+            if isinstance(spec, tuple) and spec[0] in ('record','packed-record'):
+                owners[spec[2]] = spec[1]
+    return owners
 
 
 def _link_symbol(unit, entry):
@@ -249,9 +265,19 @@ def audit(project, excluded, replacement, names=None, *, search=(), units=(), de
     checked = {r['name'].lower() for r in matched}
     # mparm imports all active CLI units into the program. A sibling outside
     # either USES closure can still conflict with a selected public routine.
+    records = _record_owners(matched)
+    referenced = set(program.keys[program.declarations_start:])
     for dependency in dependencies:
         for entry in dependency.exports(inspect_external=True):
-            if entry.token.text.lower() in checked:
+            key = entry.token.text.lower()
+            owner = records.get(key)
+            if owner and dependency.name.lower()!=owner:
+                # plan_imports may allow identical unused records in two units.
+                # A reference in the program or an explicit owner rules that out.
+                if key in referenced or owner in program.imports or dependency.name.lower() in program.imports:
+                    dependency.fail(dependency.tokens.index(entry.token),
+                                    f'Ambiguous public CLI record: {entry.token.text} ({owner}, {dependency.name})')
+            if key in checked:
                 dependency.fail(dependency.tokens.index(entry.token),
                                 f'Conflicting public CLI declarations: {entry.token.text} '
                                 f'({dependency.name}, {own.name})')
