@@ -183,9 +183,10 @@ def negative_tests():
         'ResultReference': ('function Echo(V:Extended):Extended;\nbegin Result:=V;end;\n'
                             'procedure Save(var V:LongInt);\nbegin V:=7;end;\nbegin\n  Save(Echo(X));',
                             'Call by var', 8),
-        'UnsignedByte': ('begin\n  Small:=X;', 'Incompatible types', 4),
-        'UnsignedWord': ('begin\n  Larger:=X;', 'Incompatible types', 4),
-        'UnsignedCast': ('begin\n  Wide:=DWord(X);', 'Illegal type conversion', 4),
+        # Direct unsigned assignments now have positive coverage in run_f401_unsigned.
+        'ByteReference': ('procedure Save(var V:Byte);\nbegin V:=7;end;\nbegin\n  Save(X);', 'Call by var', 6),
+        'WordReference': ('procedure Save(var V:Word);\nbegin V:=7;end;\nbegin\n  Save(X);', 'Call by var', 6),
+        'DWordReference': ('procedure Save(var V:DWord);\nbegin V:=7;end;\nbegin\n  Save(X);', 'Call by var', 6),
     }
     diagnostics = {}
     for tag, (body, message, line) in cases.items():

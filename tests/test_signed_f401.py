@@ -15,16 +15,16 @@ def convert(source, target=TARGET):
 
 
 class SignedF401(unittest.TestCase):
-    def test_signed_assignment_and_cast_only(self):
+    def test_signed_and_unsigned_assignments_are_distinct(self):
         src = HEAD+'begin B:=X; W:=X; D:=DWord(X); Y:=X; Y:=LongInt((X-K)*2.0);end.'
         text = convert(src)
-        self.assertIn('B:=X; W:=X; D:=DWord(X);', text)
+        self.assertEqual(text.count(UNSIGNED+'X)'), 3)
         self.assertIn(SIGNED+'(X-K)*2.0)', text)
         self.assertEqual(text.count(SIGNED), 2)
-        self.assertNotIn(UNSIGNED, text)
         self.assertEqual(convert(src, 'STM32H743VI').count(UNSIGNED), 3)
         for cpu in ('STM32F401RC', 'STM32F401RE', 'STM32F407VG', 'STM32G030F6'):
             self.assertNotIn(SIGNED, convert(src, cpu))
+            self.assertNotIn(UNSIGNED, convert(src, cpu))
 
     def test_return_type_controls_conversion(self):
         for kind in ('LongInt', 'Byte', 'Word', 'DWord', 'Real', 'Extended'):
@@ -32,7 +32,7 @@ class SignedF401(unittest.TestCase):
                 fn = f'function F(V:Extended):{kind};begin Result:=V;end;'
                 text = convert(HEAD+fn+'begin end.')
                 self.assertEqual(text.count(SIGNED), int(kind == 'LongInt'))
-                self.assertNotIn(UNSIGNED, text)
+                self.assertEqual(text.count(UNSIGNED), int(kind in ('Byte', 'Word', 'DWord')))
 
     def test_local_shadow_and_explicit_shadow(self):
         src = HEAD+'procedure F;var X:Real;begin Y:=X;end;begin Y:=X;end.'

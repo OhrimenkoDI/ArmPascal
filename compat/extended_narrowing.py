@@ -1,4 +1,4 @@
-"""Lower proven binary64 conversions on H743VI and signed conversions on F401CC."""
+"""Lower proven binary64 conversions on H743VI and F401CC."""
 
 from .callback_project import Module
 from .const_pointers import enum_declarations
@@ -16,7 +16,7 @@ BOUNDARIES = {';', 'begin', 'then', 'else', 'do', 'repeat', ':'}
 OPERATORS = {'+', '-', '*', '/'}
 
 
-def result_kind(keys, owner):
+def result_kind(keys, owner, destinations):
     after = owner + 1
     if keys[owner - 1] != 'function':
         return None
@@ -29,7 +29,7 @@ def result_kind(keys, owner):
             depth += (keys[after] == '(') - (keys[after] == ')')
             after += 1
     if keys[after:after + 1] == [':'] and keys[after + 2:after + 3] == [';']:
-        return DESTINATIONS.get(keys[after + 1])
+        return destinations.get(keys[after + 1])
     return None
 
 
@@ -170,9 +170,7 @@ def signed_contexts(module, scopes, conflicts, extended_actual, address_scopes):
 def lower_extended_narrowing(tokens, path, target, project, existing_edits):
     if target not in ('STM32H743VI', 'STM32F401CC'):
         return []
-    # The F401CC probes establish LongInt only. Do not infer the Byte,
-    # Word or DWord policy from the signed saturation boundary.
-    allow_unsigned = target == 'STM32H743VI'
+    f401 = target == 'STM32F401CC'
     module = Module(tokens, path)
     keys = module.keys
     if 'extended' not in keys or not (DESTINATIONS.keys() | {'dword'}) & set(keys):
@@ -197,12 +195,18 @@ def lower_extended_narrowing(tokens, path, target, project, existing_edits):
         longint_shadowed |= 'longint' in names
         dword_shadowed |= 'dword' in names
 
+    # Only F401CC has implicit DWord assignment/return probes. Resolve
+    # a shadowed DWord independently of Byte, Word and LongInt.
+    destinations = DESTINATIONS
+    if f401 and not dword_shadowed:
+        destinations = {**DESTINATIONS, 'dword': 'DWord'}
+
     def unresolved(_index, reason):
         raise ValueError(reason)
 
     edits = []
     try:
-        scopes = ScalarScopes(module, TYPES, unresolved)
+        scopes = ScalarScopes(module, {**TYPES, **destinations}, unresolved)
     except ValueError:
         return edits
 
@@ -292,14 +296,12 @@ def lower_extended_narrowing(tokens, path, target, project, existing_edits):
                 owner = scopes.owners[lhs]
                 if owner not in scopes.bodies or lhs <= scopes.bodies[owner][0]:
                     continue
-                destination = result_kind(keys, owner)
+                destination = result_kind(keys, owner, destinations)
             else:
                 destination = scopes.resolve(lhs).kind
-                if destination not in DESTINATIONS.values():
+                if destination not in destinations.values():
                     continue
         except ValueError:
-            continue
-        if not allow_unsigned and destination != 'LongInt':
             continue
         if not destination or (destination == 'LongInt' and longint_shadowed):
             continue
@@ -324,7 +326,9 @@ def lower_extended_narrowing(tokens, path, target, project, existing_edits):
                       (stop, stop, ')')))
 
     casts = {}
-    if allow_unsigned and not dword_shadowed:
+    if f401:
+        casts.update(byte='Unsigned', word='Unsigned')
+    if not dword_shadowed:
         casts['dword'] = 'Unsigned'
     if not longint_shadowed:
         casts['longint'] = 'Signed'
@@ -336,7 +340,7 @@ def lower_extended_narrowing(tokens, path, target, project, existing_edits):
             if end is None:
                 continue
         else:
-            # DWord conversion has only been verified for a direct identifier.
+            # Only direct identifiers have a proven unsigned cast policy.
             end = i+3
             if keys[end] != ')' or tokens[i+2].kind != 'id':
                 continue
@@ -348,5 +352,11 @@ def lower_extended_narrowing(tokens, path, target, project, existing_edits):
         start, stop = tokens[i].start, tokens[end].end
         if any(start <= left < stop or (left < start < right) for left, right, _ in existing_edits):
             continue
-        edits.append((start, tokens[i].end, f'MikroCompat.MikroTruncExtendedTo{casts[keys[i]]}'))
+        conversion = f'MikroCompat.MikroTruncExtendedTo{casts[keys[i]]}'
+        # Preserve the cast width even when its surrounding expression
+        # consumes a wider value (for example a DWord array element).
+        if keys[i] in ('byte', 'word'):
+            conversion = 'System.' + destinations[keys[i]] + '(' + conversion
+            edits.append((stop, stop, ')'))
+        edits.append((start, tokens[i].end, conversion))
     return edits
