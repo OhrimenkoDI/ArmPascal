@@ -8,7 +8,7 @@ procedure Tick; cdecl;
 
 implementation
 
-uses stm32h7xx_hal, weact_sdmmc1, weact_sd_storage, weact_sd_usb;
+uses {$ifdef SD_USB_TIMING}sd_usb_timing,{$endif} stm32h7xx_hal, weact_sdmmc1, weact_sd_storage, weact_sd_usb;
 
 const RCC = $58024400;
 var Card: TSDCard;
@@ -72,7 +72,9 @@ begin
   OutWords[1] := 4;
   if HAL_Init <> 0 then Exit;
 {$ifdef USB_RECONNECT}
+  {$ifdef SD_USB_TIMING}TimingEnable;{$endif}
   Reconnect(OutWords);
+  {$ifdef SD_USB_TIMING}TimingDisable;{$endif}
   SDDetach;
 {$else}
   OutWords[1] := 5;

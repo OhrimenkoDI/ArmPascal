@@ -9,6 +9,7 @@ begin
   for Pass := 0 to 1 do
   begin
     OutWords[1] := 6 + Pass*2;
+    {$ifdef SD_USB_TIMING}TimingReset;{$endif}
     if MSCUsbStart <> 0 then Exit;
     Offset := 8+Pass*104;
     Started := HAL_GetTick;
@@ -21,6 +22,7 @@ begin
     OutWords[Offset] := Elapsed;
     OutWords[Offset+1] := Rd($40080800);
     Move(MSCUsbStats, OutWords[Offset+3], SizeOf(TMSCUsbStats));
+    {$ifdef SD_USB_TIMING}TimingSave(@OutWords[216+Pass*400]);{$endif}
     MSCUsbStop;
     OutWords[Offset+2] := Rd($40080804);
     OutWords[1] := 7 + Pass*2;

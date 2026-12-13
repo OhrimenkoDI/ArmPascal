@@ -29,6 +29,7 @@ procedure SDUsbStop;
 implementation
 
 uses stm32h743xx, weact_msc_scsi,
+  {$ifdef SD_USB_TIMING}sd_usb_timing,{$endif}
   {$ifdef DUAL_NOR}weact_nor_bot{$else}weact_sd_bot{$endif};
 
 const
@@ -189,6 +190,9 @@ begin
   if (Endpoint <> 1) or not Active then Exit;
   if (B.Phase = botIdle) and (Count = 31) then
   begin
+    {$ifdef SD_USB_TIMING}
+    if Packet[15] = $28 then TimingRead((LongWord(Packet[22]) shl 8) or Packet[23]);
+    {$endif}
     N := MSCUsbStats.Commands;
     if N <= High(MSCUsbStats.Trace) then
       MSCUsbStats.Trace[N] := Packet[15] or (LongWord(Packet[14]) shl 8) or
@@ -228,6 +232,7 @@ begin
           if MSCUsbStats.LastOp = $25 then Inc(MSCUsbStats.PerLun[B.Session.Lun].Capacity);
           if MSCUsbStats.LastOp = $28 then
           begin
+            {$ifdef SD_USB_TIMING}TimingDone;{$endif}
             Inc(MSCUsbStats.Reads);
             Inc(MSCUsbStats.PerLun[B.Session.Lun].Reads);
           end;

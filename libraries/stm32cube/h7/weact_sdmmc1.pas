@@ -22,6 +22,8 @@ function SDWrite(var Card: TSDCard; Sector: LongWord; constref Data: TSDSector):
 
 implementation
 
+{$ifdef SD_USB_TIMING}uses sd_usb_timing;{$endif}
+
 const
   RCC = $58024400;
   SD = $52007000;
@@ -175,6 +177,7 @@ begin
      (Address > $24080000-Count*SizeOf(TSDSector)) then Exit;
   if (Rd($E000ED14) and $10000) <> 0 then Exit;
   if Writing and ((Card.CSD[3] and $3000) <> 0) then Exit;
+  {$ifdef SD_USB_TIMING}if not Writing then TimingCardStart;{$endif}
   if not Ready(Card) then Exit;
   if Writing then begin Cmd := 24; Control := $90; end
   else begin
@@ -230,6 +233,7 @@ begin
     end;
   end
   else if Result then Result := Ready(Card);
+  {$ifdef SD_USB_TIMING}if Result and not Writing then TimingCardDone(Cmd,Count);{$endif}
 end;
 
 function SDRead(var Card: TSDCard; Sector: LongWord; var Data: TSDSector): Boolean;

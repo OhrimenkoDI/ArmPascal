@@ -45,7 +45,7 @@ def decode(raw, medium):
     return dict(blocks=words[2:2+count],blockBytes=sector,sessions=sessions)
 
 
-def verify(path):
+def verify(path, *, timing=False):
     if not __debug__:
         raise RuntimeError('Assertions required')
     info = json.loads((path/'usb.json').read_bytes())
@@ -65,7 +65,11 @@ def verify(path):
     presence = ''.join('x' if rc else '+' if vid and service else '?' if vid else '-'
                        for _,rc,vid,service,_ in info['pnp'])
     assert re.search(r'\+{2,}\?*-{2,}\?*\+{2,}',presence), presence
-    data = decode((path/'result.bin').read_bytes(), info['medium'])
+    raw = (path/'result.bin').read_bytes()
+    if timing:
+        assert len(raw)==4064 and info['medium']=='sd'
+        raw = raw[:864]
+    data = decode(raw, info['medium'])
     data.update(capture=path.name,profile=info['profile'],medium=info['medium'],
                 usbStor=presence,binSha256=digest(image),logSha256=info['logSha256'],
                 resultSha256=digest(path/'result.bin'))
