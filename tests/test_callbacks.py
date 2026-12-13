@@ -24,6 +24,23 @@ class CallbackTests(unittest.TestCase):
         self.assertIn('X:A;Y:B;Z:C',generated)
         self.assertIn('Value.X(nil)',generated)
 
+    def test_word_value_and_shadowing(self):
+        from compat.callback_project import CallbackProject
+        src = HEADER.replace('n:byte', 'n:Word')+'var C:^T;begin C^(nil,65535);end.'
+        text, _ = translate(src)
+        self.assertIn('C(nil,65535)', text)
+        self.assertIn('n:Word', text)
+        for formal in ('var n:Word', 'const n:Word', 'n:^Word', 'n:Integer'):
+            with self.subTest(formal=formal), self.assertRaisesRegex(CompatibilityError, 'MP018'):
+                translate(src.replace('n:Word', formal))
+        with self.assertRaisesRegex(CompatibilityError, 'shadows the verified Word'):
+            translate(src.replace('type T=', 'type Word=Byte; T='))
+        main = src.replace('type T=', 'uses Alias; type T=')
+        unit = 'unit Alias;interface type Word=Byte;implementation end.'
+        project = CallbackProject([main, unit], ['main', 'alias'])
+        with self.assertRaisesRegex(CompatibilityError, 'shadows the verified Word'):
+            translate(main, 'main', project_callbacks=project)
+
     def test_unverified_boundaries_rejected(self):
         sources = [
             HEADER.replace('program P;', 'unit P;')+'implementation end.',
@@ -38,7 +55,7 @@ class CallbackTests(unittest.TestCase):
             HEADER+'type R=record C:^T;end;procedure C;begin end;begin end.',
             HEADER+'var C:^T;procedure F;const C=1;begin end;begin end.',
             HEADER+'type R=record C:^T;end;S=record C:^T;end;begin end.',
-            HEADER.replace('n:byte','n:word')+'begin end.',
+            HEADER.replace('n:byte','n:dword')+'begin end.',
             HEADER.replace('function','procedure')+'begin end.',
             HEADER+'var C:^T;begin asm end;end.',
             'program P;procedure F;type T=function(p:^byte):byte;begin end;begin end.',

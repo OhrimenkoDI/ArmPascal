@@ -41,7 +41,7 @@ def lower_callbacks(tokens, path, project=None):
         if i >= first_body or i < 2 or keys[i-1] != '=' or tokens[i-2].kind != 'id':
             fail(i, 'Callback types must be named global declarations before routine bodies')
         if keys[i] != 'function' or keys[close+1:end] != [':', 'byte']:
-            fail(i, 'Only the three verified Byte-returning USB callback signatures are supported')
+            fail(i, 'Only verified Byte-returning callback signatures are supported')
         parameters = []
         first = i+2
         for stop in range(first, close+1):
@@ -51,9 +51,17 @@ def lower_callbacks(tokens, path, project=None):
                     fail(first, 'Callback parameters require individual names and verified value types')
                 parameters.append(tuple(part[2:]))
                 first = stop+1
-        if parameters not in [[('^', 'byte')], [('^', 'byte'), ('byte',)],
-                              [('^', 'byte'), ('^', 'byte')]]:
-            fail(i, 'Unverified callback signature; expected (^Byte), (^Byte,Byte), or (^Byte,^Byte) returning Byte')
+        if parameters == [('^', 'byte'), ('word',)]:
+            # The by-value argument must still denote the 16-bit system type.
+            from .callback_project import Module
+            from .scoped_aliases import declared_names
+            if (any(keys[n] == 'word' for n in declared_names(Module(tokens, path)))
+                    or any(c[2] <= i for c in imported_decls.get('word', ()))):
+                fail(i, 'A declaration shadows the verified Word callback argument type')
+        elif parameters not in [[('^', 'byte')], [('^', 'byte'), ('byte',)],
+                                [('^', 'byte'), ('^', 'byte')]]:
+            fail(i, 'Unverified callback signature; expected (^Byte), (^Byte,Byte), '
+                    '(^Byte,Word) or (^Byte,^Byte) returning Byte')
         name = keys[i-2]
         if name in definitions:
             fail(i-2, 'Callback type name has multiple declarations')

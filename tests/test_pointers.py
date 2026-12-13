@@ -16,9 +16,14 @@ class PointerTests(unittest.TestCase):
         self.assertIn('p:^R',result);self.assertIn('fp:^real',result)
         self.assertIn('p^.n:=1',result)
 
+    def test_callback_with_word_argument_preserves_16_bits(self):
+        src='program P;type T=function(p:^byte;n:word):byte;begin end.'
+        text,_=translate(src)
+        self.assertIn('function(p:System.PByte;n:word):byte',text)
+
     def test_callback_and_shadowed_types_fail(self):
         for source in [
-            'program P;type T=function(p:^byte;n:word):byte;begin end.',
+            'program P;type T=function(p:^byte;n:longint):byte;begin end.',
             'program P;type T=procedure(p:^byte);begin end.',
             'program P;type T=function(n:word):^byte;begin end.',
             'program P;type word=dword;var p:^word;begin end.',
