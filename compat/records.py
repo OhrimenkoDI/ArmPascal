@@ -313,38 +313,49 @@ def plain_with_fields(tokens, keys, path, definitions, records, positions, proje
                     and max(left,right,left*right)<=min(bound,65535))
         return False
 
+    # Resolve imports lazily. Simple literal assignments keep their previous
+    # rules, while IF and copies both need proven ordinary scalar fields.
+    imported = None
+    comparison_types = {'byte', 'word'}
+    copy_types = comparison_types | {'dword'}
+
+    def checked_field(pos, record, target, allowed):
+        from .sbit_bindings import public_names
+        nonlocal imported
+
+        name = keys[pos]
+        field = record['fields'].get(name)
+        if not field or field[0] != 'named' or field[1] not in allowed:
+            fail(pos, 'expected a direct unsigned field of the WITH target')
+        protected = allowed | {'system', record['name'], target}
+        if module.name in protected or declarations.keys() & (allowed | {'system'}):
+            fail(pos, 'expected unshadowed scalar types')
+        if imported is None:
+            imported = set()
+            for dependency, _ in module.imports:
+                units = [m for m in getattr(project, 'modules', ())
+                         if m.is_unit and m.name == dependency]
+                if len(units) != 1:
+                    fail(pos, 'expected resolved direct imports')
+                imported.update(public_names(units[0]))
+        if imported & protected:
+            fail(pos, 'target or scalar type conflicts with an import')
+        sites = declarations.get(name, ())
+        if (len(sites) != 1 or not record['start'] < next(iter(sites)) < record['end']
+                or name == module.name or name in imported):
+            fail(pos, 'expected an unshadowed field name')
+        field_positions.add(tokens[pos].start)
+        return field[1]
+
     def simple_if(first, end, record, target):
         # One Byte/Word comparison, then one literal store per branch.
-        from .sbit_bindings import public_names
-
-        protected = {'byte', 'word', 'system', record['name'], target}
-        if module.name in protected or declarations.keys() & {'byte', 'word', 'system'}:
-            fail(first, 'IF requires unshadowed Byte and Word types')
-        imported = set()
-        for dependency, _ in module.imports:
-            units = [m for m in getattr(project, 'modules', ())
-                     if m.is_unit and m.name == dependency]
-            if len(units) != 1:
-                fail(first, 'IF requires resolved direct imports')
-            imported.update(public_names(units[0]))
-        if imported & protected:
-            fail(first, 'IF target or scalar type conflicts with an import')
-
         def operand(pos, operators):
             if pos+2 >= end or keys[pos+1] not in operators:
                 fail(pos, 'expected a direct field, operator and integer literal')
-            name = keys[pos]
-            field = record['fields'].get(name)
-            if field not in (('named','byte'), ('named','word')):
-                fail(pos, 'expected a Byte or Word field of the WITH target')
-            sites = declarations.get(name, ())
-            if (len(sites) != 1 or not record['start'] < next(iter(sites)) < record['end']
-                    or name == module.name or name in imported):
-                fail(pos, 'IF requires an unshadowed field name')
+            kind = checked_field(pos, record, target, comparison_types)
             value = numeric(pos+2)
-            if value is None or value > RANGES[field[1]][1]:
+            if value is None or value > RANGES[kind][1]:
                 fail(pos+2, 'expected an in-range integer literal for the field')
-            field_positions.add(tokens[pos].start)
             return pos+3
 
         def branch(pos):
@@ -406,6 +417,15 @@ def plain_with_fields(tokens, keys, path, definitions, records, positions, proje
                 first = simple_if(first, end, record, keys[i+1])
                 continue
             stop = next((j for j in range(first,end) if keys[j]==';'),end)
+            if stop == first+3 and keys[first+1] == ':=' and keys[first+2] in fields:
+                dest = checked_field(first, record, keys[i+1], copy_types)
+                source = checked_field(first+2, record, keys[i+1], copy_types)
+                if keys[first] == keys[first+2]:
+                    fail(first+2, 'expected two distinct fields')
+                if RANGES[source][1] > RANGES[dest][1]:
+                    fail(first+2, 'field copy would narrow the source range')
+                first = stop+1
+                continue
             field = fields.get(keys[first])
             if (field is None or field[0]!='named' or keys[first+1:first+2]!=[':=']
                     or not constant_value(first+2,stop,field[1])):

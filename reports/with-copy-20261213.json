@@ -1,0 +1,509 @@
+{
+  "inputs": {
+    "build/with-copy/WithCopy.mpas": "caff16005fb81e2b49b44ef0b8f27797123cac738048426f0077baf11727cc5d",
+    "tests/check_with_copy.py": "c499755436de9c4fe6ac43845c9ffa6d6a7cca0568e84ac971c1010811a8319c",
+    "compat/records.py": "7220b0f068739d005efc9c06da5a0b2d105c805007f479ef6ebc87c3a6799f8f",
+    "compat/with_scopes.py": "8ddd23f6f6fa9392fe1d67fbfccc3dcb760d2875ed0c61be1b2ca379ca8ddb32",
+    "tests/test_with_copy.py": "497dd08cf78db4b4c0d2bb00070139d24466cfbf31d44017849504496cf2d767",
+    "compat/record_constants.py": "ce8007fe2685523948e4bba15157c454b81937c5e22414846432ab4e6e00ce56",
+    "fpc-arm/source/compiler/ppcrossarm.exe": "566f4a1abea0e42ef86a56e314e5b025eee627e8fb80573948a9da264deb559d",
+    "tests/run_record_layout.py": "fbc25c3c1b279b40942e65ac488bc268b4269eb84a99ac84502979c2d727f912"
+  },
+  "samples": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      255,
+      65535,
+      4294967295
+    ],
+    [
+      127,
+      32767,
+      2147483647
+    ],
+    [
+      128,
+      32768,
+      2147483648
+    ],
+    [
+      1,
+      257,
+      65537
+    ],
+    [
+      254,
+      65280,
+      4278190335
+    ],
+    [
+      165,
+      4660,
+      2309737967
+    ],
+    [
+      128,
+      65244,
+      19088743
+    ]
+  ],
+  "columns": [
+    "GuardA",
+    "OrigByte",
+    "CopyByte",
+    "GuardB",
+    "OrigWord",
+    "CopyWord",
+    "ExtendedByte",
+    "GuardC",
+    "OrigDWord",
+    "CopyDWord",
+    "WideByte",
+    "WideWord",
+    "Chained",
+    "GuardD"
+  ],
+  "expected": [
+    167,
+    0,
+    0,
+    93,
+    0,
+    0,
+    0,
+    48879,
+    0,
+    0,
+    0,
+    0,
+    0,
+    3405656592,
+    167,
+    255,
+    255,
+    93,
+    65535,
+    65535,
+    255,
+    48879,
+    4294967295,
+    4294967295,
+    255,
+    65535,
+    255,
+    3405656592,
+    167,
+    127,
+    127,
+    93,
+    32767,
+    32767,
+    127,
+    48879,
+    2147483647,
+    2147483647,
+    127,
+    32767,
+    127,
+    3405656592,
+    167,
+    128,
+    128,
+    93,
+    32768,
+    32768,
+    128,
+    48879,
+    2147483648,
+    2147483648,
+    128,
+    32768,
+    128,
+    3405656592,
+    167,
+    1,
+    1,
+    93,
+    257,
+    257,
+    1,
+    48879,
+    65537,
+    65537,
+    1,
+    257,
+    1,
+    3405656592,
+    167,
+    254,
+    254,
+    93,
+    65280,
+    65280,
+    254,
+    48879,
+    4278190335,
+    4278190335,
+    254,
+    65280,
+    254,
+    3405656592,
+    167,
+    165,
+    165,
+    93,
+    4660,
+    4660,
+    165,
+    48879,
+    2309737967,
+    2309737967,
+    165,
+    4660,
+    165,
+    3405656592,
+    167,
+    128,
+    128,
+    93,
+    65244,
+    65244,
+    128,
+    48879,
+    19088743,
+    19088743,
+    128,
+    65244,
+    128,
+    3405656592,
+    2
+  ],
+  "finalRecordHex": "a780805ddcfedcfe8000efbe674523016745230180000000dcfe0000800000001032feca",
+  "hardwareTested": false,
+  "rows": [
+    {
+      "widths": [
+        "ldrb",
+        "strb",
+        "ldrh",
+        "strh",
+        "ldr",
+        "str",
+        "ldrb",
+        "strh",
+        "ldrb",
+        "str",
+        "ldrh",
+        "str",
+        "ldrh",
+        "str"
+      ],
+      "target": "STM32G030F6",
+      "profile": "debug",
+      "sha256": "fe19c3c5a894ba5675ee9b1355a2bf376639b22bb6f38b57047e50e4676126fe",
+      "flash": 1809,
+      "staticRam": 628,
+      "stack": 36,
+      "checks": 113,
+      "calls": {
+        "P$WITHCOPY_$$_MIRRORFIELDS": 8
+      },
+      "sites": [
+        "800018e"
+      ],
+      "instructions": 5220
+    },
+    {
+      "widths": [
+        "ldrb",
+        "strb",
+        "ldrh",
+        "strh",
+        "ldr",
+        "str",
+        "ldrb",
+        "strh",
+        "ldrb",
+        "str",
+        "ldrh",
+        "str",
+        "ldrh",
+        "str"
+      ],
+      "target": "STM32G030F6",
+      "profile": "release",
+      "sha256": "4376464a6c30b561effcbc4bc0b5d68a74ced21aedb27230580cfef77c55348b",
+      "flash": 1669,
+      "staticRam": 628,
+      "stack": 24,
+      "checks": 113,
+      "calls": {
+        "P$WITHCOPY_$$_MIRRORFIELDS": 8
+      },
+      "sites": [
+        "8000150"
+      ],
+      "instructions": 4737
+    },
+    {
+      "widths": [
+        "ldrb",
+        "strb",
+        "ldrh",
+        "strh",
+        "ldr",
+        "str",
+        "ldrb",
+        "strh",
+        "ldrb",
+        "str",
+        "ldrh",
+        "str",
+        "ldrh",
+        "str"
+      ],
+      "target": "STM32F103RB",
+      "profile": "debug",
+      "sha256": "40f24a0ed401a70f4fc20aeb054ec0555570dd12c838f5515a06c14dd39f1a07",
+      "flash": 1865,
+      "staticRam": 624,
+      "stack": 172,
+      "checks": 113,
+      "calls": {
+        "P$WITHCOPY_$$_MIRRORFIELDS": 8
+      },
+      "sites": [
+        "80001e2"
+      ],
+      "instructions": 4983
+    },
+    {
+      "widths": [
+        "ldrb",
+        "strb",
+        "ldrh",
+        "strh",
+        "ldr",
+        "str",
+        "ldrb",
+        "strh",
+        "ldrb",
+        "str",
+        "ldrh",
+        "str",
+        "ldrh",
+        "str"
+      ],
+      "target": "STM32F103RB",
+      "profile": "release",
+      "sha256": "9ec9f4fadaaac78e7d04af298de8412d2a43ea0caa1f44f5c5aeba1ce2509017",
+      "flash": 1453,
+      "staticRam": 624,
+      "stack": 68,
+      "checks": 113,
+      "calls": {
+        "P$WITHCOPY_$$_MIRRORFIELDS": 8
+      },
+      "sites": [
+        "8000174"
+      ],
+      "instructions": 4534
+    },
+    {
+      "widths": [
+        "ldrb",
+        "strb",
+        "ldrh",
+        "strh",
+        "ldr",
+        "str",
+        "ldrb",
+        "strh",
+        "ldrb",
+        "str",
+        "ldrh",
+        "str",
+        "ldrh",
+        "str"
+      ],
+      "target": "STM32F401CC",
+      "profile": "debug",
+      "sha256": "15773dab47a2d7c1842f256eb4da98f327c8dd1e6b74a06be79b05fda5d0b149",
+      "flash": 2077,
+      "staticRam": 616,
+      "stack": 172,
+      "checks": 113,
+      "calls": {
+        "P$WITHCOPY_$$_MIRRORFIELDS": 8
+      },
+      "sites": [
+        "800028a"
+      ],
+      "instructions": 4958
+    },
+    {
+      "widths": [
+        "ldrb",
+        "strb",
+        "ldrh",
+        "strh",
+        "ldr",
+        "str",
+        "ldrb",
+        "strh",
+        "ldrb",
+        "str",
+        "ldrh",
+        "str",
+        "ldrh",
+        "str"
+      ],
+      "target": "STM32F401CC",
+      "profile": "release",
+      "sha256": "456ae7cb2d9dc30a0e5ba322d6cb008f54b4b5174f4033807248b5dabde74f15",
+      "flash": 1665,
+      "staticRam": 616,
+      "stack": 72,
+      "checks": 113,
+      "calls": {
+        "P$WITHCOPY_$$_MIRRORFIELDS": 8
+      },
+      "sites": [
+        "800021c"
+      ],
+      "instructions": 4509
+    },
+    {
+      "widths": [
+        "ldrb",
+        "strb",
+        "ldrh",
+        "strh",
+        "ldr",
+        "str",
+        "ldrb",
+        "strh",
+        "ldrb",
+        "str",
+        "ldrh",
+        "str",
+        "ldrh",
+        "str"
+      ],
+      "target": "STM32F767ZI",
+      "profile": "debug",
+      "sha256": "ce5d97624bb268524689addd517cee50a4a221b40ad758dce5828508e4e5225f",
+      "flash": 2177,
+      "staticRam": 616,
+      "stack": 172,
+      "checks": 113,
+      "calls": {
+        "P$WITHCOPY_$$_MIRRORFIELDS": 8
+      },
+      "sites": [
+        "80002ee"
+      ],
+      "instructions": 4958
+    },
+    {
+      "widths": [
+        "ldrb",
+        "strb",
+        "ldrh",
+        "strh",
+        "ldr",
+        "str",
+        "ldrb",
+        "strh",
+        "ldrb",
+        "str",
+        "ldrh",
+        "str",
+        "ldrh",
+        "str"
+      ],
+      "target": "STM32F767ZI",
+      "profile": "release",
+      "sha256": "bab0c20887e34e8c52054e5d7852075771a80ab15220400ee7e9ae905265abb1",
+      "flash": 1765,
+      "staticRam": 616,
+      "stack": 72,
+      "checks": 113,
+      "calls": {
+        "P$WITHCOPY_$$_MIRRORFIELDS": 8
+      },
+      "sites": [
+        "8000280"
+      ],
+      "instructions": 4509
+    },
+    {
+      "widths": [
+        "ldrb",
+        "strb",
+        "ldrh",
+        "strh",
+        "ldr",
+        "str",
+        "ldrb",
+        "strh",
+        "ldrb",
+        "str",
+        "ldrh",
+        "str",
+        "ldrh",
+        "str"
+      ],
+      "target": "STM32H743VI",
+      "profile": "debug",
+      "sha256": "79ca3d434e64ffbfd5a447eff5a2ead4f02e8ebc9b71dd2ee48617a1d1053bb6",
+      "flash": 2337,
+      "staticRam": 616,
+      "stack": 172,
+      "checks": 113,
+      "calls": {
+        "P$WITHCOPY_$$_MIRRORFIELDS": 8
+      },
+      "sites": [
+        "800038e"
+      ],
+      "instructions": 198986
+    },
+    {
+      "widths": [
+        "ldrb",
+        "strb",
+        "ldrh",
+        "strh",
+        "ldr",
+        "str",
+        "ldrb",
+        "strh",
+        "ldrb",
+        "str",
+        "ldrh",
+        "str",
+        "ldrh",
+        "str"
+      ],
+      "target": "STM32H743VI",
+      "profile": "release",
+      "sha256": "aae9edc50bdb401d69cc414a983592ea5e7a8bdc64cc28e3d07d82d7e90a4203",
+      "flash": 1925,
+      "staticRam": 616,
+      "stack": 72,
+      "checks": 113,
+      "calls": {
+        "P$WITHCOPY_$$_MIRRORFIELDS": 8
+      },
+      "sites": [
+        "8000320"
+      ],
+      "instructions": 198537
+    }
+  ]
+}
