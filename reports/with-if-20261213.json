@@ -1,0 +1,363 @@
+{
+  "inputs": {
+    "build/with-if/WithIf.mpas": "b49fc94050555a15ff71d52eae777cfa3dbb83c9e81e93978b4cc01933e32770",
+    "tests/check_with_if.py": "10feda3dbf097b354bf80b8d56e2d4798737c4f9cde840702c9a588de36274c4",
+    "compat/records.py": "2dc6713361dafe0c412f19c15dd73bbaf7f27604b61f35d9a48a83bd72996b04",
+    "compat/with_scopes.py": "8ddd23f6f6fa9392fe1d67fbfccc3dcb760d2875ed0c61be1b2ca379ca8ddb32",
+    "fpc-arm/source/compiler/ppcrossarm.exe": "566f4a1abea0e42ef86a56e314e5b025eee627e8fb80573948a9da264deb559d",
+    "tests/run_record_layout.py": "fbc25c3c1b279b40942e65ac488bc268b4269eb84a99ac84502979c2d727f912"
+  },
+  "samples": [
+    [
+      0,
+      0
+    ],
+    [
+      1,
+      65535
+    ],
+    [
+      126,
+      32767
+    ],
+    [
+      127,
+      32768
+    ],
+    [
+      128,
+      32769
+    ],
+    [
+      129,
+      32768
+    ],
+    [
+      254,
+      1
+    ],
+    [
+      255,
+      65534
+    ]
+  ],
+  "columns": [
+    "EqualFlag",
+    "DifferentFlag",
+    "BelowFlag",
+    "AboveFlag",
+    "LowFlag",
+    "HighFlag",
+    "Latch",
+    "Tag",
+    "Level"
+  ],
+  "expected": [
+    2,
+    255,
+    5,
+    8,
+    9,
+    12,
+    17,
+    0,
+    0,
+    2,
+    255,
+    5,
+    8,
+    10,
+    11,
+    65535,
+    1,
+    65535,
+    2,
+    255,
+    5,
+    8,
+    9,
+    12,
+    17,
+    126,
+    32767,
+    1,
+    0,
+    5,
+    8,
+    9,
+    11,
+    17,
+    127,
+    32768,
+    2,
+    255,
+    6,
+    8,
+    10,
+    11,
+    17,
+    128,
+    32769,
+    2,
+    255,
+    6,
+    7,
+    9,
+    11,
+    17,
+    129,
+    32768,
+    2,
+    255,
+    6,
+    7,
+    9,
+    12,
+    17,
+    254,
+    1,
+    2,
+    255,
+    6,
+    7,
+    10,
+    11,
+    17,
+    255,
+    65534,
+    2
+  ],
+  "hardwareTested": false,
+  "rows": [
+    {
+      "target": "STM32G030F6",
+      "profile": "debug",
+      "sha256": "b23b134099d5fb6d999b657d4a7c0ac45acdf758ce13666ec9d52941ee833a39",
+      "flash": 1673,
+      "staticRam": 444,
+      "stack": 36,
+      "checks": 73,
+      "calls": {
+        "P$WITHIF_$$_CHOOSE$BYTE$WORD$WORD": 8
+      },
+      "sites": [
+        "80002ae",
+        "80002b8",
+        "80002c2",
+        "80002cc",
+        "80002d6",
+        "80002e0",
+        "80002ea",
+        "80002f4"
+      ],
+      "instructions": 3896
+    },
+    {
+      "target": "STM32G030F6",
+      "profile": "release",
+      "sha256": "8be7c768b24b2e9ea404d2a4ddde82a9834c214090a877758c26011874d32bf4",
+      "flash": 1585,
+      "staticRam": 444,
+      "stack": 24,
+      "checks": 73,
+      "calls": {
+        "P$WITHIF_$$_CHOOSE$BYTE$WORD$WORD": 8
+      },
+      "sites": [
+        "8000286",
+        "8000290",
+        "800029a",
+        "80002a4",
+        "80002ae",
+        "80002b8",
+        "80002c2",
+        "80002cc"
+      ],
+      "instructions": 3565
+    },
+    {
+      "target": "STM32F103RB",
+      "profile": "debug",
+      "sha256": "a822471e3cb02c415cfcb2762243325a24bdd47ed746a99d017614c58f05e550",
+      "flash": 1685,
+      "staticRam": 440,
+      "stack": 128,
+      "checks": 73,
+      "calls": {
+        "P$WITHIF_$$_CHOOSE$BYTE$WORD$WORD": 8
+      },
+      "sites": [
+        "80002e8",
+        "80002f8",
+        "8000308",
+        "8000318",
+        "8000328",
+        "8000338",
+        "8000348",
+        "8000358"
+      ],
+      "instructions": 3665
+    },
+    {
+      "target": "STM32F103RB",
+      "profile": "release",
+      "sha256": "97baef8c570b892b457781b4900414339321c236b5416dc246bfca97468c7dd7",
+      "flash": 1337,
+      "staticRam": 440,
+      "stack": 68,
+      "checks": 73,
+      "calls": {
+        "P$WITHIF_$$_CHOOSE$BYTE$WORD$WORD": 8
+      },
+      "sites": [
+        "8000252",
+        "800025e",
+        "800026a",
+        "8000276",
+        "8000282",
+        "800028e",
+        "8000298",
+        "80002a4"
+      ],
+      "instructions": 3377
+    },
+    {
+      "target": "STM32F401CC",
+      "profile": "debug",
+      "sha256": "f47cbc2053dc3aba179ffce350caf80fb6ef356b7021f8be8546a0a2491a7274",
+      "flash": 1897,
+      "staticRam": 432,
+      "stack": 128,
+      "checks": 73,
+      "calls": {
+        "P$WITHIF_$$_CHOOSE$BYTE$WORD$WORD": 8
+      },
+      "sites": [
+        "8000390",
+        "80003a0",
+        "80003b0",
+        "80003c0",
+        "80003d0",
+        "80003e0",
+        "80003f0",
+        "8000400"
+      ],
+      "instructions": 3640
+    },
+    {
+      "target": "STM32F401CC",
+      "profile": "release",
+      "sha256": "e9da1725e43a5d01cea5d6bc2fc0298402b012c85168ab7d0e0f73182a957c48",
+      "flash": 1549,
+      "staticRam": 432,
+      "stack": 72,
+      "checks": 73,
+      "calls": {
+        "P$WITHIF_$$_CHOOSE$BYTE$WORD$WORD": 8
+      },
+      "sites": [
+        "80002fa",
+        "8000306",
+        "8000312",
+        "800031e",
+        "800032a",
+        "8000336",
+        "8000340",
+        "800034c"
+      ],
+      "instructions": 3352
+    },
+    {
+      "target": "STM32F767ZI",
+      "profile": "debug",
+      "sha256": "0bf4d4d5c1058ee4434a4a5be7fb25a9263527856d438e4fa1f197b8a90aa286",
+      "flash": 1997,
+      "staticRam": 432,
+      "stack": 128,
+      "checks": 73,
+      "calls": {
+        "P$WITHIF_$$_CHOOSE$BYTE$WORD$WORD": 8
+      },
+      "sites": [
+        "80003f4",
+        "8000404",
+        "8000414",
+        "8000424",
+        "8000434",
+        "8000444",
+        "8000454",
+        "8000464"
+      ],
+      "instructions": 3640
+    },
+    {
+      "target": "STM32F767ZI",
+      "profile": "release",
+      "sha256": "bf582d8906a3811d5d74c62e11aa288f47573c3736fe1accfc1bb8a34c328297",
+      "flash": 1649,
+      "staticRam": 432,
+      "stack": 72,
+      "checks": 73,
+      "calls": {
+        "P$WITHIF_$$_CHOOSE$BYTE$WORD$WORD": 8
+      },
+      "sites": [
+        "800035e",
+        "800036a",
+        "8000376",
+        "8000382",
+        "800038e",
+        "800039a",
+        "80003a4",
+        "80003b0"
+      ],
+      "instructions": 3352
+    },
+    {
+      "target": "STM32H743VI",
+      "profile": "debug",
+      "sha256": "1bdeab281ebb71b59bdbc4a09b26439410b5c9fac73e59ee85a85a3af4916640",
+      "flash": 2157,
+      "staticRam": 432,
+      "stack": 128,
+      "checks": 73,
+      "calls": {
+        "P$WITHIF_$$_CHOOSE$BYTE$WORD$WORD": 8
+      },
+      "sites": [
+        "8000494",
+        "80004a4",
+        "80004b4",
+        "80004c4",
+        "80004d4",
+        "80004e4",
+        "80004f4",
+        "8000504"
+      ],
+      "instructions": 198588
+    },
+    {
+      "target": "STM32H743VI",
+      "profile": "release",
+      "sha256": "0cf7646e76fec80eefb049181bac9ee6062f563d96ab1d82bcac4a259b631f33",
+      "flash": 1809,
+      "staticRam": 432,
+      "stack": 72,
+      "checks": 73,
+      "calls": {
+        "P$WITHIF_$$_CHOOSE$BYTE$WORD$WORD": 8
+      },
+      "sites": [
+        "80003fe",
+        "800040a",
+        "8000416",
+        "8000422",
+        "800042e",
+        "800043a",
+        "8000444",
+        "8000450"
+      ],
+      "instructions": 198300
+    }
+  ]
+}

@@ -313,6 +313,67 @@ def plain_with_fields(tokens, keys, path, definitions, records, positions, proje
                     and max(left,right,left*right)<=min(bound,65535))
         return False
 
+    def simple_if(first, end, record, target):
+        # One Byte/Word comparison, then one literal store per branch.
+        from .sbit_bindings import public_names
+
+        protected = {'byte', 'word', 'system', record['name'], target}
+        if module.name in protected or declarations.keys() & {'byte', 'word', 'system'}:
+            fail(first, 'IF requires unshadowed Byte and Word types')
+        imported = set()
+        for dependency, _ in module.imports:
+            units = [m for m in getattr(project, 'modules', ())
+                     if m.is_unit and m.name == dependency]
+            if len(units) != 1:
+                fail(first, 'IF requires resolved direct imports')
+            imported.update(public_names(units[0]))
+        if imported & protected:
+            fail(first, 'IF target or scalar type conflicts with an import')
+
+        def operand(pos, operators):
+            if pos+2 >= end or keys[pos+1] not in operators:
+                fail(pos, 'expected a direct field, operator and integer literal')
+            name = keys[pos]
+            field = record['fields'].get(name)
+            if field not in (('named','byte'), ('named','word')):
+                fail(pos, 'expected a Byte or Word field of the WITH target')
+            sites = declarations.get(name, ())
+            if (len(sites) != 1 or not record['start'] < next(iter(sites)) < record['end']
+                    or name == module.name or name in imported):
+                fail(pos, 'IF requires an unshadowed field name')
+            value = numeric(pos+2)
+            if value is None or value > RANGES[field[1]][1]:
+                fail(pos+2, 'expected an in-range integer literal for the field')
+            field_positions.add(tokens[pos].start)
+            return pos+3
+
+        def branch(pos):
+            block = pos < end and keys[pos] == 'begin'
+            pos = operand(pos+int(block), (':=',))
+            if block:
+                if pos < end and keys[pos] == ';':
+                    pos += 1
+                if pos >= end or keys[pos] != 'end':
+                    fail(pos, 'expected one assignment in the IF branch')
+                pos += 1
+            return pos
+
+        pos = first+1
+        grouped = keys[pos] == '('
+        pos = operand(pos+int(grouped), ('=', '<>', '<', '<=', '>', '>='))
+        if grouped:
+            if pos >= end or keys[pos] != ')':
+                fail(pos, 'expected closing parenthesis in IF condition')
+            pos += 1
+        if pos >= end or keys[pos] != 'then':
+            fail(pos, 'expected THEN after the field comparison')
+        pos = branch(pos+1)
+        if pos < end and keys[pos] == 'else':
+            pos = branch(pos+1)
+        if pos < end and keys[pos] != ';':
+            fail(pos, 'expected semicolon or end of WITH after IF')
+        return pos+1
+
     for i in positions:
         scope = approved_with_at(approved_with,i)
         if scope is not None:
@@ -341,6 +402,9 @@ def plain_with_fields(tokens, keys, path, definitions, records, positions, proje
         fields = record['fields']
         first = i+4
         while first<end:
+            if keys[first] == 'if':
+                first = simple_if(first, end, record, keys[i+1])
+                continue
             stop = next((j for j in range(first,end) if keys[j]==';'),end)
             field = fields.get(keys[first])
             if (field is None or field[0]!='named' or keys[first+1:first+2]!=[':=']
