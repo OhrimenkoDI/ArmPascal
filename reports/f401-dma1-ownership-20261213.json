@@ -1,0 +1,449 @@
+{
+  "hardwareTested": false,
+  "applicationExecuted": false,
+  "neutral": {
+    "bind-5-debug": {
+      "bin": "15ae5c32a3e0c2be2beb3a212da682bcdebe18b791ca901b7f502e8d3d2c1097",
+      "flash": 1857,
+      "ram": 180,
+      "source": "357cb46893ed2ee028c5bae495fdd3a9421ea5a5972f99c88476ff46582e4080",
+      "trace": [
+        [
+          "read",
+          1073897608,
+          4,
+          0
+        ],
+        [
+          "write",
+          1073897616,
+          4,
+          1073763344
+        ],
+        [
+          "read",
+          1073897608,
+          4,
+          0
+        ],
+        [
+          "write",
+          1073897616,
+          4,
+          1073742904
+        ],
+        [
+          "read",
+          1073897608,
+          4,
+          0
+        ],
+        [
+          "write",
+          1073897620,
+          4,
+          536871052
+        ],
+        [
+          "write",
+          1073897612,
+          4,
+          4
+        ]
+      ],
+      "busyStops": 3,
+      "disassembly": "52dcb825259fb2c7bca9b00a32b0892cfa64f0cc86c37ec29149e8d99146aa9a"
+    },
+    "reject-5-debug": {
+      "error": "<root>\\build\\rc-1411\\inputs\\reject-5\\SharedProbe.mpas(6,3) Error: MP037: DMA1 stream 5 PAR selects I2C1_DR. The TIM3 Word buffer requires TIM3_CCR2",
+      "source": "57c2d52a8dd534fd35d3f9d3a3e8509a1985cd7c289edcc30640ed50ad723a12"
+    },
+    "bind-5-release": {
+      "bin": "3330fd71ce9c50857502bf37c3a834979a166a723e2a2fd77a23598a0745f237",
+      "flash": 1497,
+      "ram": 180,
+      "source": "357cb46893ed2ee028c5bae495fdd3a9421ea5a5972f99c88476ff46582e4080",
+      "trace": [
+        [
+          "read",
+          1073897608,
+          4,
+          0
+        ],
+        [
+          "write",
+          1073897616,
+          4,
+          1073763344
+        ],
+        [
+          "read",
+          1073897608,
+          4,
+          0
+        ],
+        [
+          "write",
+          1073897616,
+          4,
+          1073742904
+        ],
+        [
+          "read",
+          1073897608,
+          4,
+          0
+        ],
+        [
+          "write",
+          1073897620,
+          4,
+          536871052
+        ],
+        [
+          "write",
+          1073897612,
+          4,
+          4
+        ]
+      ],
+      "busyStops": 3,
+      "disassembly": "d41d61cbc60bc31333ade1f9efd811ef5fd09c0e603f6dd67e441cf90e151203"
+    },
+    "reject-5-release": {
+      "error": "<root>\\build\\rc-1411\\inputs\\reject-5\\SharedProbe.mpas(6,3) Error: MP037: DMA1 stream 5 PAR selects I2C1_DR. The TIM3 Word buffer requires TIM3_CCR2",
+      "source": "57c2d52a8dd534fd35d3f9d3a3e8509a1985cd7c289edcc30640ed50ad723a12"
+    },
+    "bind-7-debug": {
+      "bin": "36142bfbf6505e7b365c073ceb90e83b72bd3376123a4d6c550e94d8f683ee0e",
+      "flash": 1857,
+      "ram": 180,
+      "source": "731724d88116ffc9cedbab202f2ddcb1451f383ba78291b98359106123fd598b",
+      "trace": [
+        [
+          "read",
+          1073897656,
+          4,
+          0
+        ],
+        [
+          "write",
+          1073897664,
+          4,
+          1073763344
+        ],
+        [
+          "read",
+          1073897656,
+          4,
+          0
+        ],
+        [
+          "write",
+          1073897664,
+          4,
+          1073742908
+        ],
+        [
+          "read",
+          1073897656,
+          4,
+          0
+        ],
+        [
+          "write",
+          1073897668,
+          4,
+          536871052
+        ],
+        [
+          "write",
+          1073897660,
+          4,
+          4
+        ]
+      ],
+      "busyStops": 3,
+      "disassembly": "8e401502afacf9a5852b0787e82e9c1212f3f8ba6a25ca3b1129d970ed01ca52"
+    },
+    "reject-7-debug": {
+      "error": "<root>\\build\\rc-1411\\inputs\\reject-7\\SharedProbe.mpas(6,3) Error: MP037: DMA1 stream 7 PAR selects I2C1_DR. The TIM3 Word buffer requires TIM3_CCR3",
+      "source": "5677c06d96efde45e89125b6e48d81f07ae098a74f007bbe0ba727af62787715"
+    },
+    "bind-7-release": {
+      "bin": "48ea7af1b622d1dfeb237bd4c59c3d18d1410506e7a15fa6d2542045bfd6cd28",
+      "flash": 1497,
+      "ram": 180,
+      "source": "731724d88116ffc9cedbab202f2ddcb1451f383ba78291b98359106123fd598b",
+      "trace": [
+        [
+          "read",
+          1073897656,
+          4,
+          0
+        ],
+        [
+          "write",
+          1073897664,
+          4,
+          1073763344
+        ],
+        [
+          "read",
+          1073897656,
+          4,
+          0
+        ],
+        [
+          "write",
+          1073897664,
+          4,
+          1073742908
+        ],
+        [
+          "read",
+          1073897656,
+          4,
+          0
+        ],
+        [
+          "write",
+          1073897668,
+          4,
+          536871052
+        ],
+        [
+          "write",
+          1073897660,
+          4,
+          4
+        ]
+      ],
+      "busyStops": 3,
+      "disassembly": "9215f592e7f963f900453c7418ca5dd90a447f00b51298e12ddcc37e5990b71e"
+    },
+    "reject-7-release": {
+      "error": "<root>\\build\\rc-1411\\inputs\\reject-7\\SharedProbe.mpas(6,3) Error: MP037: DMA1 stream 7 PAR selects I2C1_DR. The TIM3 Word buffer requires TIM3_CCR3",
+      "source": "5677c06d96efde45e89125b6e48d81f07ae098a74f007bbe0ba727af62787715"
+    }
+  },
+  "independent": {
+    "Reload-debug": {
+      "error": "<root>\\build\\rc-1411\\inputs\\Reload.mpas(5,13) Error: MP024: SysTick value sets reserved bits or exceeds the supported field range",
+      "source": "e4c190cb698ec7baecd01e8443bab4b55c2d49a39e7df24ac237c5b1b01a9b9b"
+    },
+    "Reload-release": {
+      "error": "<root>\\build\\rc-1411\\inputs\\Reload.mpas(5,13) Error: MP024: SysTick value sets reserved bits or exceeds the supported field range",
+      "source": "e4c190cb698ec7baecd01e8443bab4b55c2d49a39e7df24ac237c5b1b01a9b9b"
+    },
+    "Control-debug": {
+      "error": "<root>\\build\\rc-1411\\inputs\\Control.mpas(5,3) Error: Identifier not found \"I2C1_CR1\"",
+      "source": "6e682c87a52ba3e654513bd16b082a4695e337f70f86ee3642569222d24e6e53"
+    },
+    "Control-release": {
+      "error": "<root>\\build\\rc-1411\\inputs\\Control.mpas(5,3) Error: Identifier not found \"I2C1_CR1\"",
+      "source": "6e682c87a52ba3e654513bd16b082a4695e337f70f86ee3642569222d24e6e53"
+    }
+  },
+  "project": {
+    "listed-debug": {
+      "error": "<root>\\build\\ordinary-units-1052\\projects\\private\\GozStend\\uADXL345401.mpas(205,3) Error: MP038: I2C1 DMA1 stream 7 start requires exclusive ownership and a verified transfer policy"
+    },
+    "soft-unadjusted-debug": {
+      "error": "<root>\\build\\ordinary-units-1052\\projects\\private\\GozStend\\uTiming.mpas(49,13) Error: MP024: SysTick value sets reserved bits or exceeds the supported field range"
+    },
+    "soft-debug": {
+      "bin": "318f389c86557203cec05767c77d922087b046fddcf0c160aaa9029dd8a7edf0",
+      "flash": 40181,
+      "ram": 6696,
+      "disassembly": "b099578189651c49cdbcca1d844d14da37188aa1714f76a67c0fc09d548c5c62",
+      "calls": {
+        "ADXL34SOTTINIT": [
+          "80001c2"
+        ],
+        "TIM3DMAINIT": [
+          "80001ca"
+        ],
+        "APCSTARTTIMER3DMA1": [
+          "8008280",
+          "8008610",
+          "800867c",
+          "80086e8"
+        ]
+      }
+    },
+    "listed-release": {
+      "error": "<root>\\build\\ordinary-units-1052\\projects\\private\\GozStend\\uADXL345401.mpas(205,3) Error: MP038: I2C1 DMA1 stream 7 start requires exclusive ownership and a verified transfer policy"
+    },
+    "soft-unadjusted-release": {
+      "error": "<root>\\build\\ordinary-units-1052\\projects\\private\\GozStend\\uTiming.mpas(49,13) Error: MP024: SysTick value sets reserved bits or exceeds the supported field range"
+    },
+    "soft-release": {
+      "bin": "412fd6562c53519b94fa3938babc7041b9773708a6cc14dd372e6e789a67a2b6",
+      "flash": 30365,
+      "ram": 6696,
+      "disassembly": "5dcbd248bb712918b4a42e13909e72177e050c00e32d056e4bc2fb8b43692d7e",
+      "calls": {
+        "ADXL34SOTTINIT": [
+          "80001ce"
+        ],
+        "TIM3DMAINIT": [
+          "80001d6"
+        ],
+        "APCSTARTTIMER3DMA1": [
+          "80060a2",
+          "8006428",
+          "8006494",
+          "8006500"
+        ]
+      }
+    }
+  },
+  "sourceAudit": {
+    "assignments": [
+      [
+        "uADXL345401.mpas",
+        201,
+        "i2c1_dr"
+      ],
+      [
+        "uTim3DMA401.mpas",
+        281,
+        "tim3_ccr3"
+      ]
+    ],
+    "publicNames": [
+      "adxl345init",
+      "adxl345readmem",
+      "c47c16addr",
+      "cadxl345",
+      "cctrl",
+      "csram",
+      "initadxl345",
+      "memdiv"
+    ],
+    "mainCalls": [
+      [
+        "ADXL34SottInit",
+        35
+      ],
+      [
+        "Tim3DMAInit",
+        37
+      ]
+    ],
+    "archiveSha256": "386b04626516c51d22c126af45685ab5cd4269bdb954698ad2c93782fc455dde",
+    "sources": {
+      "F401.mpas": "992f5f29c8eba802b4eb1a320b168d8b980401cb63c76b92559e83b8e6a06f58",
+      "Dev1585.mpas": "2054b5bf4c05695bb17280bca721226f16cbc47ce39bdfb3df2864cad4e4e1e6",
+      "uTimer401.mpas": "306572d1057860456103da381e9f5bb2f24888306c863d6e16518fde865d9433",
+      "uHX711.mpas": "12effd88b3f664492613873558e20b8fe7139a1e395dfb58aa84aad9c8cadc1c",
+      "uADXL345401.mpas": "7166edf2d829c73deb238bb94ae5fc0f1295b9d2901b2e0af2df7b3160b3fe85",
+      "uADXL345Soft.mpas": "ed2d6f475e0e6924c232f9aa69d3befca19818722ffc5dbbf83dfb471b3e5291",
+      "uTim3DMA401.mpas": "7ee60261665499ec895f0d067c43bdc1065f4edfd48b767d12770062e9d51380",
+      "uTim1Ext.mpas": "d85f4c1fbd11ee360c68416ca8510355b79e76c2006c7bfe4017d28579e42f93",
+      "uTiming.mpas": "36c49ad9f5ef4394c0c96d9346b078353d27e8e9f9c6c8da1078ab6e8d038e40",
+      "uUSART1DMA2p401.mpas": "b80e36fe675da1af550b0703bee967df3634028a0448fd1305d43a09bf34bf89"
+    }
+  },
+  "before": {
+    "separate-debug": {
+      "error": "<root>\\build\\rc-1411\\inputs\\before-separate\\SharedProbe.mpas(11,3) Error: MP037: DMA1 stream 7 cannot mix separate Word bindings with I2C1 in one module",
+      "source": "731724d88116ffc9cedbab202f2ddcb1451f383ba78291b98359106123fd598b"
+    },
+    "separate-release": {
+      "error": "<root>\\build\\rc-1411\\inputs\\before-separate\\SharedProbe.mpas(11,3) Error: MP037: DMA1 stream 7 cannot mix separate Word bindings with I2C1 in one module",
+      "source": "731724d88116ffc9cedbab202f2ddcb1451f383ba78291b98359106123fd598b"
+    },
+    "i2c5-debug": {
+      "bin": "6e543f898d9051fd5fbdd82761ab2744f30a1144b0a2b58f7652fb04e7b7a8bb",
+      "flash": 1589,
+      "ram": 180,
+      "source": "57c2d52a8dd534fd35d3f9d3a3e8509a1985cd7c289edcc30640ed50ad723a12",
+      "trace": [
+        [
+          "read",
+          1073897608,
+          4,
+          0
+        ],
+        [
+          "write",
+          1073897616,
+          4,
+          1073763344
+        ],
+        [
+          "read",
+          1073897608,
+          4,
+          0
+        ],
+        [
+          "write",
+          1073897620,
+          4,
+          536871052
+        ],
+        [
+          "write",
+          1073897612,
+          4,
+          4
+        ]
+      ],
+      "busyStops": 2,
+      "disassembly": "de157cf067b13378f19be8cff36bf97b84b8218555e823287c300a7f9a6ec144"
+    },
+    "i2c5-release": {
+      "bin": "cc443472ad8c851b02214572d396c548ad55fd54bf5cf883a57dafb1e295f48e",
+      "flash": 1341,
+      "ram": 180,
+      "source": "57c2d52a8dd534fd35d3f9d3a3e8509a1985cd7c289edcc30640ed50ad723a12",
+      "trace": [
+        [
+          "read",
+          1073897608,
+          4,
+          0
+        ],
+        [
+          "write",
+          1073897616,
+          4,
+          1073763344
+        ],
+        [
+          "read",
+          1073897608,
+          4,
+          0
+        ],
+        [
+          "write",
+          1073897620,
+          4,
+          536871052
+        ],
+        [
+          "write",
+          1073897612,
+          4,
+          4
+        ]
+      ],
+      "busyStops": 2,
+      "disassembly": "40609e58a3889cc94601521555d43d79faceb0d3a572127366d4786415feba8e"
+    },
+    "i2c7-debug": {
+      "error": "<root>\\build\\rc-1411\\inputs\\before-i2c7\\SharedProbe.mpas(6,3) Error: MP037: DMA1 byte binding requires a private non-overloaded procedure",
+      "source": "5677c06d96efde45e89125b6e48d81f07ae098a74f007bbe0ba727af62787715"
+    },
+    "i2c7-release": {
+      "error": "<root>\\build\\rc-1411\\inputs\\before-i2c7\\SharedProbe.mpas(6,3) Error: MP037: DMA1 byte binding requires a private non-overloaded procedure",
+      "source": "5677c06d96efde45e89125b6e48d81f07ae098a74f007bbe0ba727af62787715"
+    }
+  },
+  "modelRuns": 22,
+  "mmioOperations": 82
+}

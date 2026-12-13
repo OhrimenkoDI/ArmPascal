@@ -57,8 +57,14 @@ def lower_dma1_buffers(tokens, path, libraries, target):
         if len(matches) == 1 and matches[0].declaration == i-2:
             aliases[name] = words
 
-    i2c_tx = 'i2c1-f401' in libraries and any(
-        keys[j:j+4] == ['dma1_s7par', ':=', '@', 'i2c1_dr'] for j, key in enumerate(keys) if key == 'dma1_s7par')
+    # A module can have independent clients of one PAR. A second client
+    # requires a fresh, unconditional TIM3 address immediately before M0AR.
+    # This proves the selected address, not exclusion of concurrent callers.
+    from .dma1_config import I2C1_PAR
+    from .tim3_registers import PAR
+    timer_dest = {par: compare for compare, par in PAR.items()}
+    shared = {I2C1_PAR[key] for j, key in enumerate(keys)
+              if key in I2C1_PAR and key in timer_dest and keys[j+1:j+4] == [':=', '@', 'i2c1_dr']}
     edits, bindings, covered, tx = [], [], set(), {}
     for i in occurrences:
         if i in covered:
@@ -68,16 +74,24 @@ def lower_dma1_buffers(tokens, path, libraries, target):
             fail(i, 'DMA1 M0AR and NDTR must form one consecutive binding')
         stream = ADDRESS[name]
         count = f'dma1_s{stream}ndtr'
-        if stream == 7 and i >= 6 and keys[i-5:i] == ['dma1_s7par', ':=', '@', 'i2c1_dr', ';']:
-            if 'i2c1-f401' in libraries:
-                from .f401_i2c_dma import checked_tx
-                tx[i-5] = checked_tx(scopes, i, target, fail)
-                edits.extend((t.start, t.end, '') for t in tokens[i:i+7])
-            # Without i2c1-f401 the PAR pass rejects this group with MP036.
-            covered.add(i+4)
-            continue
-        if stream == 7 and i2c_tx:
-            fail(i, 'DMA1 stream 7 cannot mix separate Word bindings with I2C1 in one module')
+        par = f'dma1_s{stream}par'
+        if stream in shared:
+            prefix = keys[i-5:i] if i >= 6 else []
+            if prefix == [par, ':=', '@', 'i2c1_dr', ';']:
+                if 'i2c1-f401' in libraries:
+                    if stream != 7 or keys[i+2:i+3] == ['@']:
+                        fail(i, f'DMA1 stream {stream} PAR selects I2C1_DR. '
+                                f'The TIM3 Word buffer requires {timer_dest[par].upper()}')
+                    from .f401_i2c_dma import checked_tx
+                    tx[i-5] = checked_tx(scopes, i, target, fail)
+                    edits.extend((t.start, t.end, '') for t in tokens[i:i+7])
+                # Without i2c1-f401 the PAR pass rejects this group with MP036.
+                covered.add(i+4)
+                continue
+            if 'i2c1-f401' in libraries and (prefix != [par, ':=', '@', timer_dest[par], ';']
+                                             or keys[i-6] not in ('begin',';')):
+                fail(i, f'DMA1 stream {stream} also names I2C1_DR. Expected an unconditional '
+                        f'{par.upper()} := @{timer_dest[par].upper()} immediately before the Word buffer')
         if (i == 0 or keys[i-1] not in {';', 'begin'} or keys[i+1:i+3] != [':=', '@']
                 or keys[i+4:i+10] != ['[', '0', ']', ';', count, ':=']
                 or not END.intersection(keys[i+11:i+12]) or tokens[i+3].kind != 'id'):
