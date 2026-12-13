@@ -55,13 +55,20 @@ def compile_probe(gnu, rtl, opt, work, source, entry, extra=()):
 
 def build(gnu, rtl, opt):
     out, binary, symbols = compile_probe(gnu,rtl,opt,WORK,PROBE,'ProbeNOR')
+    code = (out/'probe.disasm.txt').read_text()
+    payload = code.split('<WEACT_NOR_RO_$$_READPAYLOAD$',1)[1].split('\n\n',1)[0]
+    assert 'WAITSPI' not in payload and 'HAL_GETTICK' in payload
+    for op, insn in [('SPI_READBYTE','ldrb'),('SPI_WRITEBYTE','strb')]:
+        assert op in payload
+        assert re.search(r'^\w+ <STM32H7XX_HAL_SPI_\$\$_'+op+r'[^>]+>:\n[^\n]*\b'+insn+r'\b',code,re.M)
     cases = emulate(binary, symbols)
     return dict(cases=cases, binSha256=sha(out/'probe.bin'), bytes=len(binary), bssEnd=hex(symbols['__bss_end']),
                 entry=hex(BASE), stop=hex(symbols['ProbeDone']), output=hex(OUTPUT), outputBytes=128)
 
 
 def emulate(binary, symbols):
-    return [scenario(binary,symbols,case) for case in ('normal','puya','unknown','busy','latch','timeout','mismatch')]
+    return [scenario(binary,symbols,case) for case in ('normal','puya','unknown','busy','latch','timeout','mismatch',
+            'delayed','rx_timeout','tx_timeout','eot_timeout','overrun','mode_fault','frame_error')]
 
 
 def scenario(binary,symbols,case):
@@ -85,7 +92,9 @@ def scenario(binary,symbols,case):
     tx = bytearray()
     frames = 0
     selected = False
-    incoming = None
+    incoming = bytearray()
+    peak = polls = 0
+    errors = {'rx_timeout':3,'tx_timeout':3,'eot_timeout':3,'overrun':1,'mode_fault':1,'frame_error':1}
     op = index = base = mode = count = 0
     ticks = 0
     last = [(1 << chip[2])-SIZE for chip in ids]
@@ -100,7 +109,8 @@ def scenario(binary,symbols,case):
         nonlocal ticks
         if addr == tick:
             ticks += 1
-            put(tick,ticks)
+            # A delayed-ready poll does not itself cost one millisecond.
+            put(tick,ticks//100 if case=='delayed' else ticks)
         elif word(rcc) & 0x1000000:
             put(rcc,word(rcc) | 0x2000000)
 
@@ -117,7 +127,7 @@ def scenario(binary,symbols,case):
         return x ^ int(case == 'mismatch' and len(addresses[lun]) == 2 and i == SIZE-1)
 
     def spi(machine,access,addr,width,value,_):
-        nonlocal frames,selected,incoming
+        nonlocal frames,selected,peak,polls
         if addr == CS:
             assert value in (64,64 << 16)
             if value != 64:
@@ -125,31 +135,53 @@ def scenario(binary,symbols,case):
                 selected = True
                 tx.clear()
             elif selected:
-                assert len(tx) == frames or case == 'timeout'
+                if case != 'timeout' and case not in errors:
+                    assert len(tx) == frames and not incoming, (case,len(tx),frames,len(incoming),ticks)
+                incoming.clear()
                 selected = False
             return
         offset = addr-SPI
         assert width == (1 if offset in (0x20,0x30) else 4)
         if access == UC_MEM_READ:
             if offset == 0x14:
-                put(addr,0 if case=='timeout' else (2 if len(tx)<frames else 8) | int(incoming is not None))
+                polls += 1
+                flags = (2 if len(tx)<frames else 8) | int(bool(incoming))
+                if case=='timeout':
+                    flags = 0
+                elif frames==SIZE+4 and len(tx)>=8:
+                    if case=='rx_timeout':
+                        flags &= ~1
+                    elif case=='tx_timeout':
+                        flags &= ~2
+                    elif case=='eot_timeout':
+                        flags &= ~8
+                    elif case=='delayed':
+                        # TX and RX readiness can arrive independently.
+                        if polls % 9 not in (0,1,2,3,4):
+                            flags &= ~1
+                        if polls % 13 == 0:
+                            flags &= ~2
+                    else:
+                        flags |= {'overrun':64,'mode_fault':512,'frame_error':256}.get(case,0)
+                put(addr,flags)
             if offset == 0x30:
-                assert incoming is not None
-                cpu.mem_write(addr,bytes([incoming]))
-                incoming = None
+                assert incoming and word(SPI+0x14)&1
+                cpu.mem_write(addr,bytes([incoming.pop(0)]))
         elif offset == 4:
             frames = value
         elif offset == 0x20:
-            assert selected and incoming is None and len(tx)<frames
+            assert selected and len(incoming)<4 and len(tx)<frames and word(SPI+0x14)&2
             tx.append(value)
             if len(tx) == 1:
                 assert value in (3,5,0x9f)
                 traces[0].append(value)
             header = 4 if tx[0]==3 else 1
-            incoming = 255
+            reply = 255
             if len(tx)>header:
                 assert value==255
-                incoming = data(0,tx[0],int.from_bytes(tx[1:header],'big'),len(tx)-header-1)
+                reply = data(0,tx[0],int.from_bytes(tx[1:header],'big'),len(tx)-header-1)
+            incoming.append(reply)
+            peak = max(peak,len(incoming))
 
     def quad(machine,access,addr,width,value,_):
         nonlocal op,index,base,mode,count
@@ -196,7 +228,12 @@ def scenario(binary,symbols,case):
     assert w[:2] == (0x524f3036,0),w
     for lun in range(2):
         part = w[4+14*lun:18+14*lun]
-        if case in ('normal','puya','mismatch'):
+        if lun==0 and case in errors:
+            assert part[0] == 0 and not part[3] and part[4]==errors[case],part
+            assert traces[0]==[0x9f,5,5,3] and addresses[0]==[0]
+            assert word(SPI)==0x1000 and word(SPI+8)==0x10000007
+            continue
+        if case in ('normal','puya','mismatch','delayed') or case in errors:
             assert part[:3] == (0,int.from_bytes(ids[lun],'big'),last[lun]//SIZE+1),part
             assert part[3] == (case!='mismatch')
             assert addresses[lun] == ([0,0,last[lun],last[lun]] if case!='mismatch' else [0,0])
@@ -211,7 +248,9 @@ def scenario(binary,symbols,case):
         else:
             assert part[0] == {'timeout':3,'unknown':1,'busy':2,'latch':2}[case],part
             assert not part[2] and not part[3] and not addresses[lun]
-    return dict(case=case,opcodes=traces)
+    if case in ('delayed','rx_timeout'):
+        assert peak == 4
+    return dict(case=case,opcodes=traces,maxInFlight=peak)
 
 
 def main():

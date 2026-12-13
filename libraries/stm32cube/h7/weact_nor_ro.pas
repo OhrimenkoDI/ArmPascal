@@ -83,9 +83,40 @@ begin
   Result := HAL_TIMEOUT;
 end;
 
+{ Data phase of 03h only. Keep at most four dummy bytes in flight so that
+  even a long interrupt cannot overfill the RX FIFO. DSIZE=8, FTHLV=1. }
+function ReadPayload(Dest: PByte; Count, Started: LongWord): HAL_StatusTypeDef;
+const
+  Window = 4;
+var
+  Sent, Received, Status: LongWord;
+begin
+  Sent := 0;
+  Received := 0;
+  while Received < Count do
+  begin
+    Status := READ_REG(SPI+$14);
+    if Status and Faults <> 0 then Exit(HAL_ERROR);
+    if (Status and 1) <> 0 then
+    begin
+      if Received = Sent then Exit(HAL_ERROR);
+      Dest[Received] := SPI_ReadByte(SPI+$30);
+      Inc(Received);
+    end;
+    if ((Status and 2) <> 0) and (Sent < Count) and (LongWord(Sent-Received) < Window) then
+    begin
+      SPI_WriteByte(SPI+$20,$FF);
+      Inc(Sent);
+    end
+    else if (Status and 1) = 0 then
+      if LongWord(HAL_GetTick-Started) >= Timeout then Exit(HAL_TIMEOUT);
+  end;
+  Result := HAL_OK;
+end;
+
 function ReceiveSPI(Op: Byte; Addr: LongWord; Dest: PByte; Count: Word): HAL_StatusTypeDef;
 var
-  I, Header, Frames: Word;
+  I, Header, Frames, SerialFrames: Word;
   V: Byte;
   T: LongWord;
 begin
@@ -97,7 +128,8 @@ begin
   HAL_GPIO_WritePin(GPIOD, SelectPin, GPIO_PIN_RESET);
   WRITE_REG(SPI, $1201);
   T := HAL_GetTick;
-  for I := 0 to Frames-1 do
+  if Op = ReadBytes then SerialFrames := Header else SerialFrames := Frames;
+  for I := 0 to SerialFrames-1 do
   begin
     V := $FF;
     if I = 0 then V := Op
@@ -110,6 +142,7 @@ begin
     V := SPI_ReadByte(SPI+$30);
     if I >= Header then Dest[I-Header] := V;
   end;
+  if (Result = HAL_OK) and (Op = ReadBytes) then Result := ReadPayload(Dest,Count,T);
   if Result = HAL_OK then Result := WaitSPI(8,T);
   HAL_GPIO_WritePin(GPIOD, SelectPin, GPIO_PIN_SET);
   if Result = HAL_OK then
