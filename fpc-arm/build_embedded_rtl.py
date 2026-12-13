@@ -43,12 +43,13 @@ def metadata(args,work):
     info = compiler_info(args.compiler)
     export(ROOT,REVISION,['compat/targets.py','compat/rtl.py','upstream.lock.json',*tools['PATCHES']],work)
     pinned = json.loads((work/'upstream.lock.json').read_bytes())['fpc']['commit']
-    require(info.get('sourceCommit')==pinned and info.get('patchSha256')==
-            {name:sha(work/name) for name in tools['PATCHES']}, 'Compiler source or patch mismatch')
+    expected = {name:sha(work/name) for name in tools['PATCHES']}
+    expected[tools['FRAME_PATCH']] = tools['FRAME_SHA256']
+    require(info.get('sourceCommit')==pinned and info.get('patchSha256')==expected,
+            'Compiler source or patch mismatch')
     targets = runpy.run_path(str(work/'compat/targets.py'))
     target = targets['get_target'](args.target)
     fpu = targets['select_fpu'](target,args.fpu,[])
-    require(target.arch!='ARMV6M','ARMV6M EABI is unavailable: incorrect Thumb-1 RTL stack restoration')
     gnu = gnu_tools(args.gnu_bin)
     inputs = dict(architecture=target.arch,fpu=fpu,abiFlag='-CaEABI',compilerSha256=sha(args.compiler),
                   assemblerSha256=sha(gnu/'arm-none-eabi-as.exe'),sourceCommit=pinned,

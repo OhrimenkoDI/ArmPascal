@@ -59,7 +59,8 @@ def verify(artifact):
     assert meta['sourceCommit']==prior['upstream']
     assert meta['bootstrapSha256']==prior['bootstrapSha256']
     assert meta['patchSha256']=={'fpc-arm/fpc-3.2.2-g030.patch':prior['basePatchSha256'],
-                                 'fpc-arm/embedded-abi-compat.patch':prior['changes']['patchSha256']}
+                                 'fpc-arm/embedded-abi-compat.patch':prior['changes']['patchSha256'],
+                                 'fpc-arm/embedded-thumb-frame.patch':replay.sha(ROOT/'fpc-arm/embedded-thumb-frame.patch')}
     replay.export(ROOT/replay.vendor,replay.source,meta['sourceCommit'],
                   ['rtl/inc','rtl/arm','rtl/embedded','rtl/objpas/objpas.pp'])
     shutil.copytree(ROOT/'tmp/testdeps/unicorn',replay.dest/'tmp/testdeps/unicorn',

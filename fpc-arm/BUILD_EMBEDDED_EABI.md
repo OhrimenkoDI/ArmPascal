@@ -8,12 +8,12 @@
 
 | Вход | Где его ищет сборщик |
 |---|---|
-| Оба патча и upstream.lock.json | Git ArmPascal, коммит `2b91202ed863bced5791aae4d53d1f4abfdace93` |
+| Базовый патч, патч EABI и upstream.lock.json | Git ArmPascal, коммит `2b91202ed863bced5791aae4d53d1f4abfdace93` |
 | FPC 3.2.2 | Git в `fpc-arm/source`, коммит `0d122c49534b480be9284c21bd60b53d99904346` из зафиксированного upstream.lock.json |
 | Загрузочный компилятор i386 Win32 | `fpc-arm/bootstrap/ppc386.exe` |
 | make.exe и busybox.exe | Подкаталог `tools/bin` плагина `externaltools.make.win32` в STM32CubeIDE 2.1.0 или каталог из `FPC_MAKE_BIN` |
 
-Оба коммита должны быть доступны локально. Рабочие версии исходников FPC и патчей не используются. Сведения о получении архива с загрузочным компилятором и хеш архива приведены в [upstream.lock.json](../upstream.lock.json). Сборщик проверяет SHA-256 распакованного `ppc386.exe` — `46dc7b82b7618272538501d4c9f78b481bf3aea51f650a3e07ff977d6f1d9090`.
+Оба коммита должны быть доступны локально. Два базовых патча берутся из Git. Дополнительно используется [патч Thumb-1](embedded-thumb-frame.patch) из каталога сборщика с проверкой SHA-256. Он исправляет восстановление SP на G030F6. См. [проверку D195](../reports/THUMB_FRAME_2026-12-13.md). Сведения о получении архива с загрузочным компилятором и хеш архива приведены в [upstream.lock.json](../upstream.lock.json). Сборщик проверяет SHA-256 распакованного `ppc386.exe` — `46dc7b82b7618272538501d4c9f78b481bf3aea51f650a3e07ff977d6f1d9090`.
 
 ## Сборка
 

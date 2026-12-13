@@ -21,6 +21,10 @@ PLUGINS = Path(r'C:\ST\STM32CubeIDE_2.1.0\STM32CubeIDE\plugins')
 PATCHES = ('fpc-arm/fpc-3.2.2-g030.patch','fpc-arm/embedded-abi-compat.patch')
 
 
+FRAME_PATCH = 'fpc-arm/embedded-thumb-frame.patch'
+FRAME_SHA256 = '545148c2526cefe72c00927449268de5c17cdb8d38d1f15c306d4cdfdc6a1a61'
+
+
 def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
@@ -49,7 +53,11 @@ def prepare(work, repo):
                                'fpmake_add1.inc','fpmake_proc1.inc'],source)
     inputs = {}
     env = dict(os.environ,GIT_CEILING_DIRECTORIES=str(work))
-    for name in PATCHES:
+    # Pin this additional delta separately from the original base revision.
+    frame = (ROOT/FRAME_PATCH).read_bytes().replace(b'\r\n',b'\n')
+    require(hashlib.sha256(frame).hexdigest()==FRAME_SHA256, 'Unexpected Thumb frame patch')
+    (work/FRAME_PATCH).write_bytes(frame)
+    for name in (*PATCHES, FRAME_PATCH):
         path = work/name
         raw = path.read_bytes().replace(b'\r\n',b'\n')
         inputs[name] = hashlib.sha256(raw).hexdigest()

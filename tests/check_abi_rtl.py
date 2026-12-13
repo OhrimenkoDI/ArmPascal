@@ -126,7 +126,7 @@ def execute(target,out):
     assert done==[True] and len(calls)==1, (target.name,out,calls,hex(cpu.reg_read(arm.UC_ARM_REG_PC)))
     values = struct.unpack('<6I',cpu.mem_read(results,24))
     assert values==(calls[0][-1],17,49,110^0xFFFFFEFF^65534^0x479E,0x479E,0),values
-    assert all(rt.values()), rt
+    assert all(rt.values()) and all(sp%8==0 for visits in rt.values() for sp in visits), rt
     return dict(target=target.name,rtlEntrySp=rt,profile=out.name,bytes=len(image),reset=hex(reset),sp=initial,
                 callSite='0x'+site,spAndArguments=calls[0],results=values,binSha256=sha(out/'image.bin'),
                 disassemblySha256=sha(out/'disasm.txt'))
@@ -167,7 +167,7 @@ def main():
                 engineSha256=engine_info()['dllSha256'],hardwareTested=False,units={},images=[])
     cc,rc = 'STM32F401CC','STM32F401RC'
     folders = {}
-    for name in (cc,rc,'STM32F103RB','STM32F767ZI','STM32H743VI'):
+    for name in (cc,rc,'STM32F103RB','STM32F767ZI','STM32H743VI','STM32G030F6'):
         units = cli(exe,name)
         folders[name] = units
         target = get_target(name)
@@ -199,7 +199,7 @@ def main():
     info['softFingerprint'] = soft_info['fingerprint']
     assert info['softFingerprint']!=info['units'][cc]['fingerprint']
     failures = [
-        cli(exe,'STM32G030F6',fail='ARMV6M EABI is unavailable'),
+        cli(exe,'STM32G030F6','--verify',folders[cc],fail='RTL compiler, ABI, architecture or FPU mismatch'),
         cli(exe,'NotATarget',fail='TARGET001'),
         cli(exe,'STM32F103RB','--fpu','hardware',fail='TARGET003'),
         cli(exe,cc,'--verify',soft,fail='RTL compiler, ABI, architecture or FPU mismatch'),
@@ -207,6 +207,11 @@ def main():
         cli(exe,cc,'--gnu-bin',work,fail='Missing ARM assembler')]
     fake = work/'ppcrossarm.exe'
     shutil.copyfile(exe.with_name('build.json'),work/'build.json')
+    stale = json.loads((work/'build.json').read_bytes())
+    del stale['patchSha256']['fpc-arm/embedded-thumb-frame.patch']
+    (work/'build.json').write_text(json.dumps(stale))
+    shutil.copyfile(exe,fake)
+    failures.append(cli(fake,'STM32G030F6',fail='Compiler source or patch mismatch'))
     fake.write_bytes(b'wrong input')
     failures.append(cli(fake,cc,fail='Compiler SHA-256 mismatch'))
     # Only corrupt copies inside this test's fresh directory.

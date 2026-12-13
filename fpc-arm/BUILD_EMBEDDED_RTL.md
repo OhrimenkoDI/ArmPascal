@@ -22,6 +22,6 @@ $options = @(Get-Content -Raw (Join-Path $units 'compiler-args.json') | ConvertF
 - `--source-repo` выбирает локальный Git FPC. По умолчанию используется `fpc-arm/source`.
 - `--gnu-bin` или `ARM_GNU_BIN` задаёт каталог `arm-none-eabi-as.exe`. Автопоиск рассчитан на STM32CubeIDE 2.1.0.
 - `--fpu auto` использует профиль контроллера. Доступны также `soft` и `hardware` при наличии FPU. Профиль VFP не включает EABIHF.
-- ARMv6-M временно исключён из этой сборки из-за подтверждённой ошибки возврата в RTL. Штатный компилятор не меняется.
+- Для STM32G030F6 используйте новый EXE с исправленным возвратом Thumb-1 и пересоберите RTL. Сборщик отклоняет старый манифест без патча. См. [проверку G030F6](../reports/THUMB_FRAME_2026-12-13.md).
 
 [Проверка Debug и Release](../tests/check_abi_rtl.py) запускается командой `python -B tests/check_abi_rtl.py --compiler $compiler`. Для неё дополнительно нужна проверенная сборка Unicorn. Подробности приведены в [отчёте](../reports/ABI_RTL_2026-12-13.md).
