@@ -33,15 +33,15 @@ def array_declarations(tokens, keys, constants):
     return descriptors
 
 
-def lower_dma1_buffers(tokens, path, libraries):
+def lower_dma1_buffers(tokens, path, libraries, target):
     if LIBRARY not in libraries:
-        return [], []
+        return [], [], {}
     from .frontend import CompatibilityError
 
     keys = [token.text.lower() for token in tokens]
     occurrences = [i for i, key in enumerate(keys) if key in OWNED]
     if not occurrences:
-        return [], []
+        return [], [], {}
 
     def fail(i, reason):
         raise CompatibilityError(path, tokens[i], 'MP037', reason)
@@ -57,7 +57,9 @@ def lower_dma1_buffers(tokens, path, libraries):
         if len(matches) == 1 and matches[0].declaration == i-2:
             aliases[name] = words
 
-    edits, bindings, covered = [], [], set()
+    i2c_tx = 'i2c1-f401' in libraries and any(
+        keys[j:j+4] == ['dma1_s7par', ':=', '@', 'i2c1_dr'] for j, key in enumerate(keys) if key == 'dma1_s7par')
+    edits, bindings, covered, tx = [], [], set(), {}
     for i in occurrences:
         if i in covered:
             continue
@@ -66,11 +68,16 @@ def lower_dma1_buffers(tokens, path, libraries):
             fail(i, 'DMA1 M0AR and NDTR must form one consecutive binding')
         stream = ADDRESS[name]
         count = f'dma1_s{stream}ndtr'
-        if (stream == 7 and keys[i-5:i] == ['dma1_s7par', ':=', '@', 'i2c1_dr', ';']
-                and keys[i+1:i+8] == [':=', 'buf', ';', count, ':=', 'cnt', ';']):
-            # The I2C1 client uses caller storage and still needs its own policy.
+        if stream == 7 and i >= 6 and keys[i-5:i] == ['dma1_s7par', ':=', '@', 'i2c1_dr', ';']:
+            if 'i2c1-f401' in libraries:
+                from .f401_i2c_dma import checked_tx
+                tx[i-5] = checked_tx(scopes, i, target, fail)
+                edits.extend((t.start, t.end, '') for t in tokens[i:i+7])
+            # Without i2c1-f401 the PAR pass rejects this group with MP036.
             covered.add(i+4)
             continue
+        if stream == 7 and i2c_tx:
+            fail(i, 'DMA1 stream 7 cannot mix separate Word bindings with I2C1 in one module')
         if (i == 0 or keys[i-1] not in {';', 'begin'} or keys[i+1:i+3] != [':=', '@']
                 or keys[i+4:i+10] != ['[', '0', ']', ';', count, ':=']
                 or not END.intersection(keys[i+11:i+12]) or tokens[i+3].kind != 'id'):
@@ -109,4 +116,4 @@ def lower_dma1_buffers(tokens, path, libraries):
         edits.extend((token.start, token.end, '') for token in tokens[i+1:i+7])
         edits.extend((token.start, token.end, '') for token in tokens[i+8:i+11])
         covered.add(i+8)
-    return edits, bindings
+    return edits, bindings, tx

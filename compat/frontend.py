@@ -355,7 +355,7 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     from .tim3_pins import lower_tim3_pins
     string_edits.extend(lower_tim3_pins(sig, path, libraries))
     from .dma1_buffers import lower_dma1_buffers
-    dma1_buffer_edits, dma1_bindings = lower_dma1_buffers(sig, path, libraries)
+    dma1_buffer_edits, dma1_bindings, dma1_tx = lower_dma1_buffers(sig, path, libraries, target)
     string_edits.extend(dma1_buffer_edits)
     from .dma1_start import lower_dma1_start
     dma1_start_edits, dma1_start_handled = lower_dma1_start(sig, path, libraries, dma1_bindings)
@@ -363,7 +363,7 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     from .tim3_registers import lower_tim3_registers
     string_edits.extend(lower_tim3_registers(sig, path, libraries, dma1_start_handled))
     from .dma1_config import lower_dma1_config
-    string_edits.extend(lower_dma1_config(sig, path, libraries))
+    string_edits.extend(lower_dma1_config(sig, path, libraries, dma1_tx))
     string_edits.extend(irq_edits)
     from .barriers import barrier_blocks
     barrier_starts = barrier_blocks(sig, target)

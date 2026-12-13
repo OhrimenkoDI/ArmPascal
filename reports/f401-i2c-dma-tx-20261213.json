@@ -1,0 +1,409 @@
+{
+  "hardwareTested": false,
+  "source": "c0748cc84244551398b839707c0fb8377609c3ca187ec5d674ed99c39c8d9dc8",
+  "targets": {
+    "STM32F401CC": {
+      "debug": {
+        "bin": "973fe6994a047b09f36d90685820c30a845578379814b1a87bb356c3ee78eda3",
+        "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+        "disassembly": "fbea2052e846d134d8da20ec7f8c89579b6189ee99dbfacb57439d02e47586bd",
+        "flash": 1313,
+        "ram": 176,
+        "trace": [
+          [
+            "read",
+            1073897656,
+            4,
+            33555520
+          ],
+          [
+            "write",
+            1073897664,
+            4,
+            1073763344
+          ],
+          [
+            "read",
+            1073897656,
+            4,
+            33555520
+          ],
+          [
+            "write",
+            1073897668,
+            4,
+            536871052
+          ],
+          [
+            "read",
+            1073897656,
+            4,
+            33555520
+          ],
+          [
+            "write",
+            1073897660,
+            4,
+            7
+          ]
+        ],
+        "accepted": 2,
+        "rejectedCR": 63,
+        "rejectedArgs": 8
+      },
+      "release": {
+        "bin": "bfdd587ac07d4aaf1428c9ef2d74e74dd3f81d429a6e79deb016b3a77d92f796",
+        "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+        "disassembly": "610ab58dfdff55a92ab0da4d4313988cc7379edc3b127709f59a380b09187e2c",
+        "flash": 1221,
+        "ram": 176,
+        "trace": [
+          [
+            "read",
+            1073897656,
+            4,
+            33555520
+          ],
+          [
+            "write",
+            1073897664,
+            4,
+            1073763344
+          ],
+          [
+            "read",
+            1073897656,
+            4,
+            33555520
+          ],
+          [
+            "write",
+            1073897668,
+            4,
+            536871052
+          ],
+          [
+            "read",
+            1073897656,
+            4,
+            33555520
+          ],
+          [
+            "write",
+            1073897660,
+            4,
+            7
+          ]
+        ],
+        "accepted": 2,
+        "rejectedCR": 63,
+        "rejectedArgs": 8
+      },
+      "native": {
+        "bin": "76c5533b0450c3dbd6823e91cd85bc4ab0cfa7a4501f071061db69f09b0a6c29",
+        "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+        "observed": [
+          [
+            "write",
+            1073897664,
+            4,
+            1073763344
+          ],
+          [
+            "write",
+            1073897668,
+            4,
+            536870912
+          ],
+          [
+            "write",
+            1073897660,
+            4,
+            7
+          ]
+        ]
+      }
+    },
+    "STM32F401RC": {
+      "debug": {
+        "bin": "973fe6994a047b09f36d90685820c30a845578379814b1a87bb356c3ee78eda3",
+        "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+        "disassembly": "fbea2052e846d134d8da20ec7f8c89579b6189ee99dbfacb57439d02e47586bd",
+        "flash": 1313,
+        "ram": 176,
+        "trace": [
+          [
+            "read",
+            1073897656,
+            4,
+            33555520
+          ],
+          [
+            "write",
+            1073897664,
+            4,
+            1073763344
+          ],
+          [
+            "read",
+            1073897656,
+            4,
+            33555520
+          ],
+          [
+            "write",
+            1073897668,
+            4,
+            536871052
+          ],
+          [
+            "read",
+            1073897656,
+            4,
+            33555520
+          ],
+          [
+            "write",
+            1073897660,
+            4,
+            7
+          ]
+        ],
+        "accepted": 2,
+        "rejectedCR": 63,
+        "rejectedArgs": 8
+      },
+      "release": {
+        "bin": "bfdd587ac07d4aaf1428c9ef2d74e74dd3f81d429a6e79deb016b3a77d92f796",
+        "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+        "disassembly": "610ab58dfdff55a92ab0da4d4313988cc7379edc3b127709f59a380b09187e2c",
+        "flash": 1221,
+        "ram": 176,
+        "trace": [
+          [
+            "read",
+            1073897656,
+            4,
+            33555520
+          ],
+          [
+            "write",
+            1073897664,
+            4,
+            1073763344
+          ],
+          [
+            "read",
+            1073897656,
+            4,
+            33555520
+          ],
+          [
+            "write",
+            1073897668,
+            4,
+            536871052
+          ],
+          [
+            "read",
+            1073897656,
+            4,
+            33555520
+          ],
+          [
+            "write",
+            1073897660,
+            4,
+            7
+          ]
+        ],
+        "accepted": 2,
+        "rejectedCR": 63,
+        "rejectedArgs": 8
+      },
+      "native": {
+        "bin": "76c5533b0450c3dbd6823e91cd85bc4ab0cfa7a4501f071061db69f09b0a6c29",
+        "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+        "observed": [
+          [
+            "write",
+            1073897664,
+            4,
+            1073763344
+          ],
+          [
+            "write",
+            1073897668,
+            4,
+            536870912
+          ],
+          [
+            "write",
+            1073897660,
+            4,
+            7
+          ]
+        ]
+      }
+    },
+    "STM32F401RE": {
+      "debug": {
+        "bin": "64fba59aa9245ca4fb2e72ff09c394010949782ff4a11c6e5a22a3a66c7e2ceb",
+        "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+        "disassembly": "09197f5085465007e75461a1df368804f1d98038cd3dfeb33aaf6e900707403f",
+        "flash": 1313,
+        "ram": 176,
+        "trace": [
+          [
+            "read",
+            1073897656,
+            4,
+            33555520
+          ],
+          [
+            "write",
+            1073897664,
+            4,
+            1073763344
+          ],
+          [
+            "read",
+            1073897656,
+            4,
+            33555520
+          ],
+          [
+            "write",
+            1073897668,
+            4,
+            536871052
+          ],
+          [
+            "read",
+            1073897656,
+            4,
+            33555520
+          ],
+          [
+            "write",
+            1073897660,
+            4,
+            7
+          ]
+        ],
+        "accepted": 2,
+        "rejectedCR": 63,
+        "rejectedArgs": 8
+      },
+      "release": {
+        "bin": "ece9bce7eadf91fe0bc735871cdf51dc6a0b00a45044c7c1d8780faafba9073e",
+        "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+        "disassembly": "192ce0a2c0bc4c96e75d0a086db50d12ae24bf0733f01710e56205ee133eff82",
+        "flash": 1221,
+        "ram": 176,
+        "trace": [
+          [
+            "read",
+            1073897656,
+            4,
+            33555520
+          ],
+          [
+            "write",
+            1073897664,
+            4,
+            1073763344
+          ],
+          [
+            "read",
+            1073897656,
+            4,
+            33555520
+          ],
+          [
+            "write",
+            1073897668,
+            4,
+            536871052
+          ],
+          [
+            "read",
+            1073897656,
+            4,
+            33555520
+          ],
+          [
+            "write",
+            1073897660,
+            4,
+            7
+          ]
+        ],
+        "accepted": 2,
+        "rejectedCR": 63,
+        "rejectedArgs": 8
+      },
+      "native": {
+        "bin": "2705baddfb976db8ff846c4680e331a9f6c8fcb4248eb5e2e879e60fc64f2e86",
+        "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d",
+        "observed": [
+          [
+            "write",
+            1073897664,
+            4,
+            1073763344
+          ],
+          [
+            "write",
+            1073897668,
+            4,
+            536870912
+          ],
+          [
+            "write",
+            1073897660,
+            4,
+            7
+          ]
+        ]
+      }
+    }
+  },
+  "headers": {
+    "c": {
+      "header": {
+        "sha256": "f0c3703e752098314383eded7b0ba23e83edfe779f9fa1da9d8aa3f185dc4fb0",
+        "url": "https://raw.githubusercontent.com/STMicroelectronics/cmsis-device-f4/8c79dcf2f1d866d139a5d66240083ae6194b6dd1/Include/stm32f401xc.h"
+      },
+      "mask": "0xfecffe1",
+      "m0ar": "0x400260c4",
+      "ndtr": "0x400260bc"
+    },
+    "e": {
+      "header": {
+        "sha256": "43fcc46381c6da7bc94b691ba76370f9fe959189a9720dda5db57f93b1eb5bc4",
+        "url": "https://raw.githubusercontent.com/STMicroelectronics/cmsis-device-f4/8c79dcf2f1d866d139a5d66240083ae6194b6dd1/Include/stm32f401xe.h"
+      },
+      "mask": "0xfecffe1",
+      "m0ar": "0x400260c4",
+      "ndtr": "0x400260bc"
+    }
+  },
+  "projectDiagnostics": {
+    "debug-original": "<root>\\build\\ordinary-units-1052\\projects\\private\\GozStend\\uADXL345401.mpas(201,3) Error: MP036: I2C1 DR address requires i2c1-f401 and DMA1 stream 0, 5, 6 or 7",
+    "debug-enabled": "<root>\\build\\ordinary-units-1052\\projects\\private\\GozStend\\uADXL345401.mpas(205,3) Error: MP038: I2C1 DMA1 stream 7 start requires exclusive ownership and a verified transfer policy",
+    "release-original": "<root>\\build\\ordinary-units-1052\\projects\\private\\GozStend\\uADXL345401.mpas(201,3) Error: MP036: I2C1 DR address requires i2c1-f401 and DMA1 stream 0, 5, 6 or 7",
+    "release-enabled": "<root>\\build\\ordinary-units-1052\\projects\\private\\GozStend\\uADXL345401.mpas(205,3) Error: MP038: I2C1 DMA1 stream 7 start requires exclusive ownership and a verified transfer policy"
+  },
+  "beforeNeutral": {
+    "revision": "82693b7",
+    "source": "c0748cc84244551398b839707c0fb8377609c3ca187ec5d674ed99c39c8d9dc8",
+    "first": "ByteProbe.mpas(7,3) Error: MP037: Expected consecutive @Array[0] and same-stream transfer-count assignments"
+  },
+  "beforeProject": {
+    "listed-debug": "<root>\\build\\ordinary-units-1052\\projects\\private\\GozStend\\uADXL345401.mpas(202,3) Error: Identifier not found \"DMA1_S7M0AR\"",
+    "listed-release": "<root>\\build\\ordinary-units-1052\\projects\\private\\GozStend\\uADXL345401.mpas(202,3) Error: Identifier not found \"DMA1_S7M0AR\""
+  },
+  "modelRuns": 441,
+  "mmioOperations": 1215
+}

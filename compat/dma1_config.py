@@ -50,7 +50,7 @@ I2C1_PAR = {f'dma1_s{stream}par': stream for stream in (0, 5, 6, 7)}
 I2C1_DR = 0x40005410
 
 
-def lower_i2c1_par(tokens, keys, path):
+def lower_i2c1_par(tokens, keys, path, tx):
     from .frontend import CompatibilityError
 
     edits, covered = [], set()
@@ -73,13 +73,13 @@ def lower_i2c1_par(tokens, keys, path):
         base = f'MikroDMA1ConfigF401.APCDMA1Streams[{stream}]'
         code = (f'begin if (MikroCompat.__APCVolatileLoad32(@{base}.CR) and 1) <> 0 then System.Halt(215); '
                 f'MikroCompat.__APCVolatileStore32(@{base}.PAR, ${I2C1_DR:08X}) end')
-        edits.append((tokens[i].start, tokens[i].end, code))
+        edits.append((tokens[i].start, tokens[i].end, tx.get(i, code)))
         edits.extend((t.start, t.end, '') for t in tokens[i+1:i+4])
         covered.update((i, i+3))
     return edits, covered
 
 
-def lower_dma1_config(tokens, path, libraries):
+def lower_dma1_config(tokens, path, libraries, tx):
     if LIBRARY not in libraries:
         return []
     from .frontend import CompatibilityError
@@ -87,7 +87,7 @@ def lower_dma1_config(tokens, path, libraries):
 
     keys = [token.text.lower() for token in tokens]
     registers = {par: compare for compare, par in PAR.items()}
-    edits, covered = lower_i2c1_par(tokens, keys, path) if 'i2c1-f401' in libraries else ([], set())
+    edits, covered = lower_i2c1_par(tokens, keys, path, tx) if 'i2c1-f401' in libraries else ([], set())
     batch_end = 0
     for i, name in enumerate(keys):
         if i < batch_end or i in covered or name not in OWNED:
@@ -130,6 +130,9 @@ def lower_dma1_config(tokens, path, libraries):
             replacement = 'APCEnableDMA1Clock()'
         elif stream_enable is not None:
             if value == 1:
+                if tx and stream_enable == 7:
+                    raise CompatibilityError(path, tokens[i], 'MP038',
+                                             'I2C1 DMA1 stream 7 start requires exclusive ownership and a verified transfer policy')
                 # Keep the unresolved alias until the transfer validation can own it.
                 continue
             address = DMA1_STREAM0 + STREAM_REGISTER_BYTES * stream_enable

@@ -14,7 +14,6 @@ def lower_dma1_start(tokens, path, libraries, bindings):
 
     keys = [token.text.lower() for token in tokens]
     group = [part for name in EN for part in (name, ':=', '1', ';')]
-    i2c_binding = 'dma1_s7par := @ i2c1_dr ; dma1_s7m0ar := buf ; dma1_s7ndtr := cnt ;'.split()
     starts = set()
     edits, handled = [], set()
     buffers = {stream: (name, count) for stream, name, count in bindings}
@@ -23,8 +22,12 @@ def lower_dma1_start(tokens, path, libraries, bindings):
             raise CompatibilityError(path, tokens[i], 'MP038', 'Use the legacy four-stream start sequence directly')
         if name not in EN or keys[i+1:i+3] != [':=', '1'] or i in starts:
             continue
-        if name == 'en_dma1_s7cr_bit' and keys[max(0, i-len(i2c_binding)):i] == i2c_binding:
-            continue
+        if (name == 'en_dma1_s7cr_bit' and i >= 13 and
+                keys[i-13:i-8] == ['dma1_s7par', ':=', '@', 'i2c1_dr', ';']):
+            if 'i2c1-f401' in libraries:
+                raise CompatibilityError(path, tokens[i], 'MP038',
+                                         'I2C1 DMA1 stream 7 start requires exclusive ownership and a verified transfer policy')
+            continue  # The PAR pass reports the missing library with MP036.
         cen = i-4
         if keys[cen:i] == ['htie_dma1_s4cr_bit', ':=', '1', ';']:
             cen -= 4
