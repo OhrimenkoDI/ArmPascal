@@ -43,9 +43,9 @@ def test_cycle(folder, medium):
             assert a == 1 and c <= 64
             packets.append(bytes(cpu.mem_read(b,c)))
             result = 1
-        elif name == 'SDREAD':
-            assert b == 7
-            cpu.mem_write(c,b'S'*512)
+        elif name == 'SDREADBLOCKS':
+            assert b==7 and c%32==0 and cpu.reg_read(arm.REGS[3])==7
+            cpu.mem_write(c,b'S'*4096)
             result = 1
         elif name == 'NORREAD':
             assert a == 1 and b == 7
@@ -56,7 +56,7 @@ def test_cycle(folder, medium):
         cpu.reg_write(arm.UC_ARM_REG_PC,cpu.reg_read(arm.UC_ARM_REG_LR))
 
     for name in ('HAL_GETTICK','HAL_DELAY','USB_INIT','USB_REPLY','USB_SEND','USB_POLL',
-                 'USB_OPENDATAENDPOINT','USB_ARMOUT',*(('SDREAD',) if medium == 'sd' else ('NORBLOCKS','NORREAD'))):
+                 'USB_OPENDATAENDPOINT','USB_ARMOUT',*(('SDREADBLOCKS',) if medium == 'sd' else ('NORBLOCKS','NORREAD'))):
         address = symbol(name)
         cpu.hook_add(arm.UC_HOOK_CODE,stub,name,begin=address,end=address)
 
@@ -98,7 +98,8 @@ def test_cycle(folder, medium):
         assert call('MSCUSBSTART') == 0
         call('USB_ONRESET')
         assert setup(9,1)==b''
-        command(101,struct.pack('>BBIBHB',0x28,0,7,0,1,0),size)
+        blocks = 1 if lun else 8
+        command(101,struct.pack('>BBIBHB',0x28,0,7,0,blocks,0),size*blocks)
         assert packets == [(b'S' if not lun else b'N')*64]
         # Abort after the first packet was queued and before acknowledgement.
         if method=='disconnect':
@@ -117,7 +118,7 @@ def test_cycle(folder, medium):
         assert packets[1:]==[struct.pack('>II',2047 if lun else 1023,size),
                              struct.pack('<4sIIB',b'USBS',202,0,0)]
         call('MSCUSBSTOP')
-    return dict(passes=2, pauseMs=2000, interruptedRead=['busReset','disconnect'])
+    return dict(passes=2, pauseMs=2000, interruptedBlocks=blocks, interruptedRead=['busReset','disconnect'])
 
 
 def main():

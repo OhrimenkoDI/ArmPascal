@@ -13,6 +13,10 @@ const
 
 type
   TMSCBlock = TSDSector;
+  { Define SD_BOT_SINGLE when RAM takes priority over read throughput. }
+  {$ifndef SD_BOT_SINGLE}
+  TMSCReadBatch = array[0..7] of TMSCBlock;
+  {$endif}
   TMSCCapacity10 = array[0..7] of Byte;
   TMSCInquiry = array[0..35] of Byte;
 
@@ -23,6 +27,7 @@ function MSC_WriteProtected(Lun: Byte): Boolean;
 function MSC_Inquiry(Lun: Byte; var Reply: TMSCInquiry): Boolean;
 function MSC_ReadCapacity10(Lun: Byte; var Reply: TMSCCapacity10): Boolean;
 function MSC_ReadBlock(Lun: Byte; LBA: LongWord; var Data: TMSCBlock): HAL_StatusTypeDef;
+function MSC_ReadBlocks(Lun: Byte; LBA: LongWord; var Data: array of TMSCBlock): HAL_StatusTypeDef;
 function MSC_WriteBlock(Lun: Byte; LBA: LongWord; constref Data: TMSCBlock): HAL_StatusTypeDef;
 
 implementation
@@ -98,6 +103,13 @@ function MSC_WriteBlock(Lun: Byte; LBA: LongWord; constref Data: TMSCBlock): HAL
 begin
   if (LBA >= MSC_BlockCount(Lun)) or MSC_WriteProtected(Lun) then Exit(HAL_ERROR);
   if SDWrite(Current^, LBA, Data) then Exit(HAL_OK);
+  Result := HAL_ERROR;
+end;
+
+function MSC_ReadBlocks(Lun: Byte; LBA: LongWord; var Data: array of TMSCBlock): HAL_StatusTypeDef;
+begin
+  if LBA >= MSC_BlockCount(Lun) then Exit(HAL_ERROR);
+  if SDReadBlocks(Current^, LBA, Data) then Exit(HAL_OK);
   Result := HAL_ERROR;
 end;
 

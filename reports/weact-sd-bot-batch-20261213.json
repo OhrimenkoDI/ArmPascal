@@ -1,0 +1,865 @@
+{
+  "inputs": {
+    "libraries/stm32cube/h7/weact_sd_storage.pas": "834788cda2a8a499f7bc78a64ad3740c666de0c6f6b881fa27d9467090ce7cb1",
+    "libraries/stm32cube/h7/weact_msc_session.inc": "58e6c4ed52facddee42b593f84641a8805c8db6c545baadd70c506c02067c7b5",
+    "libraries/stm32cube/h7/weact_msc_bot.inc": "56ef6c4382a387da78e9f16cf5f3c7d0747cb8bd7cdcbcc768c186e1c61d6912",
+    "tests/check_weact_bot.py": "81aafcd6f6b6590bc646c773108c2b2364ad1c2929e5dcbe89abbfc2d417c55e",
+    "tests/check_weact_sd_usb_ram.py": "0f3907fcbf17e6b1cd715cd705798f65da07f4a4a8048669a5642e3d7b43a7a5",
+    "tests/check_weact_usb_reconnect.py": "85ac35b36a8f077d5695d12e5ec8a76a6e8517f304f5e54c32735513cefd6597",
+    "tests/fixtures/mini_h743_pascal/sd_bot_speed_ram.pas": "24f3efad3095ac2fe8386e56976c5a6fe5bf9c3844e779694b763f9d7c8c24bf",
+    "tests/check_weact_sd_bot_speed.py": "061b60dbd94c71bc98a8ab2b3b0ef3db9533a2338a427c757dcf76a8ce23208e",
+    "libraries/stm32cube/h7/weact_sdmmc1.pas": "a1c957134541a781d967fcb1482f58b5a459be3fa8abe8ad5ea66c30e3d8c27e"
+  },
+  "builds": {
+    "debug1": {
+      "emulated": [
+        {
+          "case": "error",
+          "sectors": 73
+        },
+        {
+          "case": "mismatch",
+          "sectors": 128
+        },
+        {
+          "case": "ok",
+          "sectors": 384
+        }
+      ],
+      "binSha256": "fff44a0c76cf088ec802684903e7d583006464877e4c1cebd2d713f3f2ad5247",
+      "bytes": 13904,
+      "bssEnd": "0x2402391c",
+      "entry": "0x24010000",
+      "stop": "0x24010034",
+      "output": "0x24060000",
+      "outputBytes": 192
+    },
+    "debug8": {
+      "emulated": [
+        {
+          "case": "error",
+          "sectors": 80
+        },
+        {
+          "case": "mismatch",
+          "sectors": 128
+        },
+        {
+          "case": "ok",
+          "sectors": 384
+        }
+      ],
+      "binSha256": "1f47fa6428e43063dc4fa4cff9bac2a5ccd3a8f2732464eb8f8b087fed08cc4d",
+      "bytes": 14420,
+      "bssEnd": "0x24024920",
+      "entry": "0x24010000",
+      "stop": "0x24010034",
+      "output": "0x24060000",
+      "outputBytes": 192
+    },
+    "release1": {
+      "emulated": [
+        {
+          "case": "error",
+          "sectors": 73
+        },
+        {
+          "case": "mismatch",
+          "sectors": 128
+        },
+        {
+          "case": "ok",
+          "sectors": 384
+        }
+      ],
+      "binSha256": "108e6fd2b7f60e2a9450503c8aa65274614b36714dbbea03baea25e1a43c9c5d",
+      "bytes": 8692,
+      "bssEnd": "0x240224c0",
+      "entry": "0x24010000",
+      "stop": "0x24010034",
+      "output": "0x24060000",
+      "outputBytes": 192
+    },
+    "release8": {
+      "emulated": [
+        {
+          "case": "error",
+          "sectors": 80
+        },
+        {
+          "case": "mismatch",
+          "sectors": 128
+        },
+        {
+          "case": "ok",
+          "sectors": 384
+        }
+      ],
+      "binSha256": "6acea664d21c42d20850a1764f0ca228d960f5072bef0eb512cd61808ed41576",
+      "bytes": 8948,
+      "bssEnd": "0x240233c0",
+      "entry": "0x24010000",
+      "stop": "0x24010034",
+      "output": "0x24060000",
+      "outputBytes": 192
+    }
+  },
+  "hardware": [
+    {
+      "capture": "bot-speed-release1-1797146035275980900",
+      "profile": "release1",
+      "binSha256": "108e6fd2b7f60e2a9450503c8aa65274614b36714dbbea03baea25e1a43c9c5d",
+      "logSha256": "5db3ef27050595644cb388a18556ed7148eda8fa7ddba57b2981ac0045ef138e",
+      "cycles": [
+        2622884,
+        2622599,
+        2622717,
+        2623112,
+        2623041
+      ],
+      "ticks": [
+        40,
+        41,
+        41,
+        41,
+        41
+      ],
+      "median": 2622884,
+      "KiBps": 780.82,
+      "botBytes": 608,
+      "registers": [
+        "0x40200",
+        "0xf9ff",
+        "0x0",
+        "0x0",
+        "0x0"
+      ],
+      "resultSha256": "dfe07974df4aba5d9754e2a76d9e4b5e8d7dc75a9a45d692c4023cb8480a9fca"
+    },
+    {
+      "capture": "bot-speed-release8-1797146039262064100",
+      "profile": "release8",
+      "binSha256": "6acea664d21c42d20850a1764f0ca228d960f5072bef0eb512cd61808ed41576",
+      "logSha256": "c318b8b7ae3b8d8aef8b07ee81d7ba3f7532a651a3b6a34db72613cbba73fad0",
+      "cycles": [
+        843894,
+        843841,
+        843926,
+        843519,
+        843731
+      ],
+      "ticks": [
+        13,
+        13,
+        13,
+        13,
+        13
+      ],
+      "median": 843841,
+      "KiBps": 2427.0,
+      "botBytes": 4192,
+      "registers": [
+        "0x40200",
+        "0xf9ff",
+        "0x0",
+        "0x0",
+        "0x0"
+      ],
+      "resultSha256": "43564818b532b8fff23b4f2ac51062c64267dc6f8e2bf4c2fc5a2d89a72750f7"
+    },
+    {
+      "capture": "bot-speed-debug8-1797146043167489900",
+      "profile": "debug8",
+      "binSha256": "1f47fa6428e43063dc4fa4cff9bac2a5ccd3a8f2732464eb8f8b087fed08cc4d",
+      "logSha256": "98dccbdce38697b971c35e1d16151f814e35f0f82b0d4b895873b9a5c68b566b",
+      "cycles": [
+        938432,
+        938706,
+        938636,
+        938613,
+        938752
+      ],
+      "ticks": [
+        14,
+        15,
+        15,
+        15,
+        14
+      ],
+      "median": 938636,
+      "KiBps": 2181.89,
+      "botBytes": 4192,
+      "registers": [
+        "0x40200",
+        "0xf9ff",
+        "0x0",
+        "0x0",
+        "0x0"
+      ],
+      "resultSha256": "39ea07a4d0e1c7899f6aac751156f51213d5c6abc31edb1675329e595f321f77"
+    },
+    {
+      "capture": "bot-speed-debug1-1797146048090474200",
+      "profile": "debug1",
+      "binSha256": "fff44a0c76cf088ec802684903e7d583006464877e4c1cebd2d713f3f2ad5247",
+      "logSha256": "72d11c59aa8a3aa92324dc590fe8fb717cb6cf3d8020c76e42ffad37b5b3418d",
+      "cycles": [
+        2687499,
+        2688214,
+        2689031,
+        2686888,
+        2687942
+      ],
+      "ticks": [
+        42,
+        42,
+        42,
+        42,
+        42
+      ],
+      "median": 2687942,
+      "KiBps": 761.92,
+      "botBytes": 608,
+      "registers": [
+        "0x40200",
+        "0xf9ff",
+        "0x0",
+        "0x0",
+        "0x0"
+      ],
+      "resultSha256": "79517c0b011049e14866cfd812ae1d120d79a3a1eaedcb462f91bc6247cecc68"
+    },
+    {
+      "capture": "bot-speed-debug1-1797146079205836300",
+      "profile": "debug1",
+      "binSha256": "fff44a0c76cf088ec802684903e7d583006464877e4c1cebd2d713f3f2ad5247",
+      "logSha256": "b2081bdcadf6f169fc65d5eaf00720880e64a644dbb41c2250bd1f5b59cadd7e",
+      "cycles": [
+        2686382,
+        2685601,
+        2686610,
+        2686947,
+        2686447
+      ],
+      "ticks": [
+        42,
+        42,
+        42,
+        42,
+        42
+      ],
+      "median": 2686447,
+      "KiBps": 762.35,
+      "botBytes": 608,
+      "registers": [
+        "0x40200",
+        "0xf9ff",
+        "0x0",
+        "0x0",
+        "0x0"
+      ],
+      "resultSha256": "7dec66b9bb1fc829a3dc6293cbafdd892359cc83898957fb6b0f29f964553f1c"
+    },
+    {
+      "capture": "bot-speed-debug8-1797146084225635800",
+      "profile": "debug8",
+      "binSha256": "1f47fa6428e43063dc4fa4cff9bac2a5ccd3a8f2732464eb8f8b087fed08cc4d",
+      "logSha256": "98dccbdce38697b971c35e1d16151f814e35f0f82b0d4b895873b9a5c68b566b",
+      "cycles": [
+        939179,
+        938694,
+        938803,
+        939130,
+        939228
+      ],
+      "ticks": [
+        14,
+        15,
+        15,
+        15,
+        15
+      ],
+      "median": 939130,
+      "KiBps": 2180.74,
+      "botBytes": 4192,
+      "registers": [
+        "0x40200",
+        "0xf9ff",
+        "0x0",
+        "0x0",
+        "0x0"
+      ],
+      "resultSha256": "84f9be0d5d54a861a799eb80da43821ae6537c75425ace07e332172f88df225b"
+    },
+    {
+      "capture": "bot-speed-release8-1797146089188767100",
+      "profile": "release8",
+      "binSha256": "6acea664d21c42d20850a1764f0ca228d960f5072bef0eb512cd61808ed41576",
+      "logSha256": "c318b8b7ae3b8d8aef8b07ee81d7ba3f7532a651a3b6a34db72613cbba73fad0",
+      "cycles": [
+        843989,
+        843998,
+        843785,
+        843749,
+        844234
+      ],
+      "ticks": [
+        13,
+        13,
+        13,
+        13,
+        13
+      ],
+      "median": 843989,
+      "KiBps": 2426.57,
+      "botBytes": 4192,
+      "registers": [
+        "0x40200",
+        "0xf9ff",
+        "0x0",
+        "0x0",
+        "0x0"
+      ],
+      "resultSha256": "27d4205fd081337cc2d3a77ba75be42e254237863624de113ea36762f2872c79"
+    },
+    {
+      "capture": "bot-speed-release1-1797146093093082300",
+      "profile": "release1",
+      "binSha256": "108e6fd2b7f60e2a9450503c8aa65274614b36714dbbea03baea25e1a43c9c5d",
+      "logSha256": "5db3ef27050595644cb388a18556ed7148eda8fa7ddba57b2981ac0045ef138e",
+      "cycles": [
+        2626493,
+        2626520,
+        2626275,
+        2626908,
+        2626460
+      ],
+      "ticks": [
+        41,
+        41,
+        41,
+        41,
+        41
+      ],
+      "median": 2626493,
+      "KiBps": 779.75,
+      "botBytes": 608,
+      "registers": [
+        "0x40200",
+        "0xf9ff",
+        "0x0",
+        "0x0",
+        "0x0"
+      ],
+      "resultSha256": "b48b6cc5e8d27c9d995662fa6512146240780547ac5be6197c2c516411c3654b"
+    }
+  ],
+  "summary": {
+    "debug1": {
+      "n": 10,
+      "medianCycles": 2686917.5,
+      "minCycles": 2685601,
+      "maxCycles": 2689031,
+      "ms": 41.983,
+      "KiBps": 762.21
+    },
+    "debug8": {
+      "n": 10,
+      "medianCycles": 938729.0,
+      "minCycles": 938432,
+      "maxCycles": 939228,
+      "ms": 14.668,
+      "KiBps": 2181.67
+    },
+    "release1": {
+      "n": 10,
+      "medianCycles": 2624693.5,
+      "minCycles": 2622599,
+      "maxCycles": 2626908,
+      "ms": 41.011,
+      "KiBps": 780.28
+    },
+    "release8": {
+      "n": 10,
+      "medianCycles": 843867.5,
+      "minCycles": 843519,
+      "maxCycles": 844234,
+      "ms": 13.185,
+      "KiBps": 2426.92
+    }
+  },
+  "usb": [
+    {
+      "blocks": [
+        30535680
+      ],
+      "blockBytes": 512,
+      "sessions": [
+        {
+          "durationMs": 6116,
+          "address": 40,
+          "busResets": 2,
+          "configs": 1,
+          "getMaxLun": 1,
+          "commands": 110,
+          "good": 110,
+          "failed": 0,
+          "phaseErrors": 0,
+          "classResets": 0,
+          "controlStalls": 1,
+          "reads": 66,
+          "readBytes": 2827776,
+          "luns": [
+            {
+              "lun": 0,
+              "commands": 110,
+              "reads": 66,
+              "readBytes": 2827776,
+              "capacities": 24,
+              "writeAttempts": 0
+            }
+          ],
+          "firstSetup": [
+            "0x80060100",
+            "0x50028",
+            "0x80060100",
+            "0x80060200",
+            "0x80060303",
+            "0x80060300",
+            "0x80060302",
+            "0x80060600"
+          ]
+        },
+        {
+          "durationMs": 6031,
+          "address": 41,
+          "busResets": 2,
+          "configs": 1,
+          "getMaxLun": 1,
+          "commands": 107,
+          "good": 107,
+          "failed": 0,
+          "phaseErrors": 0,
+          "classResets": 0,
+          "controlStalls": 1,
+          "reads": 64,
+          "readBytes": 2761728,
+          "luns": [
+            {
+              "lun": 0,
+              "commands": 107,
+              "reads": 64,
+              "readBytes": 2761728,
+              "capacities": 24,
+              "writeAttempts": 0
+            }
+          ],
+          "firstSetup": [
+            "0x80060100",
+            "0x50029",
+            "0x80060100",
+            "0x80060200",
+            "0x80060303",
+            "0x80060300",
+            "0x80060302",
+            "0x80060600"
+          ]
+        }
+      ],
+      "capture": "bot-8sd-release-1797145916226074000",
+      "profile": "release",
+      "medium": "sd",
+      "usbStor": "----------+++++++++++++++-------+++++++++++++++---",
+      "binSha256": "7ceee679878f704307a880ce9b1a3c808a6d7406cade5b603e09c845e202d9b9",
+      "logSha256": "a105af5237f0e87c4017ca4d1cbf45f28ec35ef39ac932d5d18d7f50f921f59b",
+      "resultSha256": "13085b0b3b6207c0c4e3198c59e98e362f3615a28a6c3e1d4922b8687f01bacc"
+    },
+    {
+      "blocks": [
+        30535680
+      ],
+      "blockBytes": 512,
+      "sessions": [
+        {
+          "durationMs": 6009,
+          "address": 42,
+          "busResets": 2,
+          "configs": 1,
+          "getMaxLun": 1,
+          "commands": 79,
+          "good": 79,
+          "failed": 0,
+          "phaseErrors": 0,
+          "classResets": 0,
+          "controlStalls": 1,
+          "reads": 43,
+          "readBytes": 1953280,
+          "luns": [
+            {
+              "lun": 0,
+              "commands": 79,
+              "reads": 43,
+              "readBytes": 1953280,
+              "capacities": 20,
+              "writeAttempts": 0
+            }
+          ],
+          "firstSetup": [
+            "0x80060100",
+            "0x5002a",
+            "0x80060100",
+            "0x80060200",
+            "0x80060303",
+            "0x80060300",
+            "0x80060302",
+            "0x80060600"
+          ]
+        },
+        {
+          "durationMs": 6007,
+          "address": 43,
+          "busResets": 2,
+          "configs": 1,
+          "getMaxLun": 1,
+          "commands": 72,
+          "good": 72,
+          "failed": 0,
+          "phaseErrors": 0,
+          "classResets": 0,
+          "controlStalls": 1,
+          "reads": 39,
+          "readBytes": 1932800,
+          "luns": [
+            {
+              "lun": 0,
+              "commands": 72,
+              "reads": 39,
+              "readBytes": 1932800,
+              "capacities": 20,
+              "writeAttempts": 0
+            }
+          ],
+          "firstSetup": [
+            "0x80060100",
+            "0x5002b",
+            "0x80060100",
+            "0x80060200",
+            "0x80060303",
+            "0x80060300",
+            "0x80060302",
+            "0x80060600"
+          ]
+        }
+      ],
+      "capture": "bot-8sd-debug-1797145935189139500",
+      "profile": "debug",
+      "medium": "sd",
+      "usbStor": "--------------+++++++++++++++-------++++++++++++++---",
+      "binSha256": "570eeb4d39644baa7a36f7192ee78735e34b524c2a284e1dc575eb6bef84fd07",
+      "logSha256": "c1143e425f2939018bfe9f004ae082360966d512304f9198aa14dbe6862c06cf",
+      "resultSha256": "d72a914f1a185fbf01197e7c9ebc13c6859bbee8fda02b0ee9a42b1f7027bfa2"
+    }
+  ],
+  "native": [
+    {
+      "target": "STM32H743VI",
+      "profile": "debug",
+      "flashBytes": 21513,
+      "staticRamBytes": 5168,
+      "tick": "0x80007a9",
+      "binSha256": "5bc96ffe4b413027a07feaf8b838dda0fe2798193d6f8a5a69019acfb06c120c"
+    },
+    {
+      "target": "STM32H743VI",
+      "profile": "release",
+      "flashBytes": 13337,
+      "staticRamBytes": 5168,
+      "tick": "0x8000741",
+      "binSha256": "7e61f8b81939f08d2d57396250608954311da0429880e2ec91da850ae5a0787a"
+    },
+    {
+      "target": "STM32H750VB",
+      "profile": "debug",
+      "flashBytes": 21513,
+      "staticRamBytes": 5168,
+      "tick": "0x80007a9",
+      "binSha256": "5bc96ffe4b413027a07feaf8b838dda0fe2798193d6f8a5a69019acfb06c120c"
+    },
+    {
+      "target": "STM32H750VB",
+      "profile": "release",
+      "flashBytes": 13337,
+      "staticRamBytes": 5168,
+      "tick": "0x8000741",
+      "binSha256": "7e61f8b81939f08d2d57396250608954311da0429880e2ec91da850ae5a0787a"
+    }
+  ],
+  "workspace": [
+    {
+      "target": "STM32H743VI",
+      "profile": "debug",
+      "clock": "HSI 64 MHz / PLL1Q 48 MHz SDMMC1 / HSI48 + CRS USB FS / SD read-only",
+      "binSha256": "5bc96ffe4b413027a07feaf8b838dda0fe2798193d6f8a5a69019acfb06c120c"
+    },
+    {
+      "target": "STM32H743VI",
+      "profile": "release",
+      "clock": "HSI 64 MHz / PLL1Q 48 MHz SDMMC1 / HSI48 + CRS USB FS / SD read-only",
+      "binSha256": "7e61f8b81939f08d2d57396250608954311da0429880e2ec91da850ae5a0787a"
+    },
+    {
+      "target": "STM32H750VB",
+      "profile": "debug",
+      "clock": "HSI 64 MHz / PLL1Q 48 MHz SDMMC1 / HSI48 + CRS USB FS / SD read-only",
+      "binSha256": "5bc96ffe4b413027a07feaf8b838dda0fe2798193d6f8a5a69019acfb06c120c"
+    },
+    {
+      "target": "STM32H750VB",
+      "profile": "release",
+      "clock": "HSI 64 MHz / PLL1Q 48 MHz SDMMC1 / HSI48 + CRS USB FS / SD read-only",
+      "binSha256": "7e61f8b81939f08d2d57396250608954311da0429880e2ec91da850ae5a0787a"
+    }
+  ],
+  "bot": [
+    {
+      "calls": 2917,
+      "cases": 13,
+      "invalid": 12,
+      "buffer": "0x240000e0",
+      "target": "STM32H743VI",
+      "profile": "debug",
+      "probe": "BotSD",
+      "flashBytes": 10849,
+      "staticRamBytes": 4496,
+      "binSha256": "a981cc014c16ad34cbc070e7341fc9d5efee08d655788a208a6b51ee98f313a5",
+      "disassemblySha256": "e0f139063bb132dac4157f8691d6d50596c2fdf378ad1bdee48753edfe3109d2"
+    },
+    {
+      "calls": 2917,
+      "cases": 13,
+      "invalid": 12,
+      "buffer": "0x240000e0",
+      "target": "STM32H743VI",
+      "profile": "release",
+      "probe": "BotSD",
+      "flashBytes": 6377,
+      "staticRamBytes": 4496,
+      "binSha256": "6c171ca680ee9c56adad5f0879b73aafe4f9d3dae07767708fb618930f6802b6",
+      "disassemblySha256": "f8329831a434e2e421059f28f1fc9fdee34be970efc27a9c5fed39f54069f069"
+    },
+    {
+      "calls": 2917,
+      "cases": 13,
+      "invalid": 12,
+      "buffer": "0x240000e0",
+      "target": "STM32H750VB",
+      "profile": "debug",
+      "probe": "BotSD",
+      "flashBytes": 10849,
+      "staticRamBytes": 4496,
+      "binSha256": "a981cc014c16ad34cbc070e7341fc9d5efee08d655788a208a6b51ee98f313a5",
+      "disassemblySha256": "e0f139063bb132dac4157f8691d6d50596c2fdf378ad1bdee48753edfe3109d2"
+    },
+    {
+      "calls": 2917,
+      "cases": 13,
+      "invalid": 12,
+      "buffer": "0x240000e0",
+      "target": "STM32H750VB",
+      "profile": "release",
+      "probe": "BotSD",
+      "flashBytes": 6377,
+      "staticRamBytes": 4496,
+      "binSha256": "6c171ca680ee9c56adad5f0879b73aafe4f9d3dae07767708fb618930f6802b6",
+      "disassemblySha256": "f8329831a434e2e421059f28f1fc9fdee34be970efc27a9c5fed39f54069f069"
+    },
+    {
+      "calls": 2546,
+      "cases": 13,
+      "invalid": 12,
+      "buffer": "0x24000160",
+      "target": "STM32H743VI",
+      "profile": "debug",
+      "probe": "BotNOR",
+      "flashBytes": 19041,
+      "staticRamBytes": 4616,
+      "binSha256": "9c421ba03b2680296a2ce7133ed8aa80d97451d192059da021e5970fab29ac8b",
+      "disassemblySha256": "c9b7d2337fd16eb0ad621f8c8a64a093dab92524981ebb265ae25ba781dd98eb"
+    },
+    {
+      "calls": 2546,
+      "cases": 13,
+      "invalid": 12,
+      "buffer": "0x24000160",
+      "target": "STM32H743VI",
+      "profile": "release",
+      "probe": "BotNOR",
+      "flashBytes": 11437,
+      "staticRamBytes": 4616,
+      "binSha256": "30509ef011a5c0e6c5cfa10b47149cd5d7c69b1e39029e9d21422e75df75363a",
+      "disassemblySha256": "7b57bbae8f76cc4035782dfdce42172d22ed5ffa1313a96b7b6b6251eaa8e437"
+    },
+    {
+      "calls": 2546,
+      "cases": 13,
+      "invalid": 12,
+      "buffer": "0x24000160",
+      "target": "STM32H750VB",
+      "profile": "debug",
+      "probe": "BotNOR",
+      "flashBytes": 19041,
+      "staticRamBytes": 4616,
+      "binSha256": "9c421ba03b2680296a2ce7133ed8aa80d97451d192059da021e5970fab29ac8b",
+      "disassemblySha256": "c9b7d2337fd16eb0ad621f8c8a64a093dab92524981ebb265ae25ba781dd98eb"
+    },
+    {
+      "calls": 2546,
+      "cases": 13,
+      "invalid": 12,
+      "buffer": "0x24000160",
+      "target": "STM32H750VB",
+      "profile": "release",
+      "probe": "BotNOR",
+      "flashBytes": 11437,
+      "staticRamBytes": 4616,
+      "binSha256": "30509ef011a5c0e6c5cfa10b47149cd5d7c69b1e39029e9d21422e75df75363a",
+      "disassemblySha256": "7b57bbae8f76cc4035782dfdce42172d22ed5ffa1313a96b7b6b6251eaa8e437"
+    }
+  ],
+  "reconnect": {
+    "sd-debug": {
+      "emulated": true,
+      "binSha256": "570eeb4d39644baa7a36f7192ee78735e34b524c2a284e1dc575eb6bef84fd07",
+      "bytes": 22360,
+      "bssEnd": "0x24016a8c",
+      "entry": "0x24010000",
+      "stop": "0x24010034",
+      "output": "0x24060000",
+      "outputBytes": 864,
+      "reconnect": {
+        "passes": 2,
+        "pauseMs": 2000,
+        "interruptedBlocks": 8,
+        "interruptedRead": [
+          "busReset",
+          "disconnect"
+        ]
+      }
+    },
+    "sd-release": {
+      "emulated": true,
+      "binSha256": "7ceee679878f704307a880ce9b1a3c808a6d7406cade5b603e09c845e202d9b9",
+      "bytes": 14064,
+      "bssEnd": "0x24014a24",
+      "entry": "0x24010000",
+      "stop": "0x24010034",
+      "output": "0x24060000",
+      "outputBytes": 864,
+      "reconnect": {
+        "passes": 2,
+        "pauseMs": 2000,
+        "interruptedBlocks": 8,
+        "interruptedRead": [
+          "busReset",
+          "disconnect"
+        ]
+      }
+    },
+    "nor-debug": {
+      "emulated": true,
+      "cases": {
+        "maxLun": 1,
+        "readBlocks": [
+          [
+            0,
+            1023
+          ],
+          [
+            1,
+            2047
+          ]
+        ],
+        "writeRejected": [
+          0,
+          1
+        ],
+        "resetRecovery": true
+      },
+      "binSha256": "1ac48c27de13b886003291fca9c93ff758a489a93f3d37d7390568720df5d215",
+      "bytes": 24892,
+      "bssEnd": "0x24017474",
+      "entry": "0x24010000",
+      "stop": "0x24010034",
+      "output": "0x24060000",
+      "outputBytes": 864,
+      "reconnect": {
+        "passes": 2,
+        "pauseMs": 2000,
+        "interruptedBlocks": 1,
+        "interruptedRead": [
+          "busReset",
+          "disconnect"
+        ]
+      }
+    },
+    "nor-release": {
+      "emulated": true,
+      "cases": {
+        "maxLun": 1,
+        "readBlocks": [
+          [
+            0,
+            1023
+          ],
+          [
+            1,
+            2047
+          ]
+        ],
+        "writeRejected": [
+          0,
+          1
+        ],
+        "resetRecovery": true
+      },
+      "binSha256": "70a71bf73a1af1f64222b68c0e26470ba8dd86ce17c9df0ca85e8618cd52a0fc",
+      "bytes": 15636,
+      "bssEnd": "0x2401504c",
+      "entry": "0x24010000",
+      "stop": "0x24010034",
+      "output": "0x24060000",
+      "outputBytes": 864,
+      "reconnect": {
+        "passes": 2,
+        "pauseMs": 2000,
+        "interruptedBlocks": 1,
+        "interruptedRead": [
+          "busReset",
+          "disconnect"
+        ]
+      }
+    }
+  },
+  "nor": [
+    {
+      "target": "STM32H743VI",
+      "profile": "debug",
+      "binSha256": "198a653edc2b1b0198f5dc0bd7bb7611b1155baec7267ed537fbb6ab97470a61"
+    },
+    {
+      "target": "STM32H743VI",
+      "profile": "release",
+      "binSha256": "120bd4d4beaccfcf70dc7c33c924bd1dac9aa31f36f8e6fd9c644ac20c89f33d"
+    },
+    {
+      "target": "STM32H750VB",
+      "profile": "debug",
+      "binSha256": "198a653edc2b1b0198f5dc0bd7bb7611b1155baec7267ed537fbb6ab97470a61"
+    },
+    {
+      "target": "STM32H750VB",
+      "profile": "release",
+      "binSha256": "120bd4d4beaccfcf70dc7c33c924bd1dac9aa31f36f8e6fd9c644ac20c89f33d"
+    }
+  ]
+}

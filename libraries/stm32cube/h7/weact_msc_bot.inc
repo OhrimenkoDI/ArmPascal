@@ -13,6 +13,11 @@ const
   botHaltIn = 1;
   botHaltOut = 2;
   botMaxLun = MSC_MaxLun;
+  {$if declared(TMSCReadBatch)}
+  botBufferSize = SizeOf(TMSCReadBatch);
+  {$else}
+  botBufferSize = MSC_BlockSize;
+  {$endif}
 
 type
   TBot = record
@@ -20,7 +25,7 @@ type
     Residue, Offset, Available: LongWord;
     Phase, Halt, Pending: Byte;
     Status: array[0..12] of Byte;
-    Buffer: array[0..MSC_BlockSize+30] of Byte;
+    Buffer: array[0..botBufferSize+30] of Byte;
   end;
 
 procedure BotReset(var B: TBot);
@@ -35,6 +40,9 @@ implementation
 
 type
   PBlock = ^TMSCBlock;
+  {$if declared(TMSCReadBatch)}
+  PBatch = ^TMSCReadBatch;
+  {$endif}
 
 function BlockPtr(var B: TBot): PBlock; inline;
 begin
@@ -167,14 +175,18 @@ begin
   begin
     { Cases 5 and 6. Repeated polls must not read the block twice. }
     if B.Available = 0 then
+      {$if declared(TMSCReadBatch)}
+      if SessionInBatch(B.Session, PBatch(BlockPtr(B))^, B.Available) <> HAL_OK then
+      {$else}
       if SessionIn(B.Session, BlockPtr(B)^, B.Available) <> HAL_OK then
+      {$endif}
       begin
         Finish(B, 1, botHaltIn);
         Exit;
       end;
     N := B.Available - B.Offset;
     if N > 64 then N := 64;
-    Data := @BlockPtr(B)^[B.Offset];
+    Data := PByte(BlockPtr(B)) + B.Offset;
     B.Pending := Byte(N);
   end;
   Result := B.Pending;

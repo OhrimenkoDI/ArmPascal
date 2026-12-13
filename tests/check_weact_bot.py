@@ -31,6 +31,7 @@ def verify(out, flash_size, sd):
     stop = arm.RAM+0x70000
     events, addresses = [], set()
     fault = None
+    batches = []
     original = bytes((n*31+21) & 255 for n in range(size))
     changed = bytes(x ^ 0xa5 for x in original)
     media = {7: original, 8: changed}
@@ -42,6 +43,20 @@ def verify(out, flash_size, sd):
             result = 4 << 20
         elif op == 'W25QXX_INIT':
             cpu.mem_write(symbols['TC_$W25QXX_QSPI_$$_W25QXX_CAPACITY'], struct.pack('<I', 8 << 20))
+        elif op == 'SDREADBLOCKS':
+            n = cpu.reg_read(arm.REGS[3])+1
+            assert sd and 2 <= n <= 8 and ptr%32==0
+            assert arm.RAM <= ptr <= arm.RAM+0x80000-size*n
+            assert b+n<=1024
+            addresses.add(ptr)
+            batches.append((b,n))
+            result = 1
+            for i in range(n):
+                events.append((False,b+i))
+                if fault == (False,b+i):
+                    result = 0
+                    break
+                cpu.mem_write(ptr+i*size, media[b+i])
         elif op.startswith('MSC_'):
             assert a == lun and b in media and ptr % 32 == 0
             assert arm.RAM <= ptr <= arm.RAM+0x80000-size
@@ -57,7 +72,7 @@ def verify(out, flash_size, sd):
         cpu.reg_write(arm.REGS[0], result)
         cpu.reg_write(arm.UC_ARM_REG_PC, cpu.reg_read(arm.UC_ARM_REG_LR))
 
-    for op in ['MSC_READBLOCK', 'MSC_WRITEBLOCK']+([] if sd else ['W25Q_SPI_INIT','W25Q_SPI_CAPACITY','W25QXX_INIT']):
+    for op in ['MSC_READBLOCK', 'MSC_WRITEBLOCK']+(['SDREADBLOCKS'] if sd else ['W25Q_SPI_INIT','W25Q_SPI_CAPACITY','W25QXX_INIT']):
         pc, = [v for k, v in symbols.items() if '_$$_'+op+'$' in k]
         cpu.hook_add(arm.UC_HOOK_CODE, hook, op, begin=pc, end=pc)
 
@@ -256,6 +271,51 @@ def verify(out, flash_size, sd):
                 send(bytes(raw))
                 assert receive(n+len(head)) == head+content
                 csw(0,64-n-len(head),1)
+    if sd:
+        assert batches==[(7,2)]
+        for lba in [*range(9,24),1022,1023]:
+            media[lba] = struct.pack('<I',lba)*128
+        # The last sector in a partial batch must never escape the READ(10).
+        for start,n,groups in [(7,17,[(7,8),(15,8)]),(7,10,[(7,8),(15,2)]),
+                               (1022,2,[(1022,2)])]:
+            batches.clear()
+            events.clear()
+            send(cbw(0x28,n*size,blocks=n,address=start))
+            read(b''.join(media[i] for i in range(start,start+n)))
+            csw()
+            assert batches==groups and events==[(False,i) for i in range(start,start+n)]
+        batches.clear()
+        events.clear()
+        send(cbw(0x28,2*size,blocks=2,address=1023))
+        csw(1,2*size,1)
+        send(cbw(0x28,8*size-1,blocks=8))
+        csw(2,8*size-1,1)
+        assert not batches and not events
+        # Reset after a partial ACK, with another packet pending. Change
+        # the same LBAs so a stale buffer cannot look like fresh data.
+        for reset in (5,0):
+            send(cbw(0x28,8*size,blocks=8))
+            assert receive(64)==media[7][:64] and call(7)==8*size-64
+            assert call(2)==64
+            call(reset,1)
+            assert not call(3) and not call(2)
+            state(0)
+            media[7] = bytes(x^255 for x in media[7])
+            send(cbw(0x28,8*size,blocks=8))
+            read(b''.join(media[i] for i in range(7,15)))
+            csw()
+        assert batches==[(7,8)]*4 and media[7]==original
+        # A partial DMA failure on batch two must not expose any of it.
+        fault = (False,16)
+        send(cbw(0x28,10*size,blocks=10))
+        read(b''.join(media[i] for i in range(7,15)))
+        assert call(7)==2*size and not call(2)
+        csw(1,2*size,1)
+        assert batches[-2:]==[(7,8),(15,2)]
+        send(cbw(3,18))
+        data = receive(18)
+        assert (data[2],data[12])==(3,0x11)
+        csw()
     for writing in [False, True]:
         fault = (writing, 8)
         send(cbw(0x2a if writing else 0x28, size*2, not writing, 2))
@@ -263,9 +323,10 @@ def verify(out, flash_size, sd):
             write(changed+changed)
             assert media[7] == changed and media[8] == original
         else:
-            read(original)
+            if not sd:
+                read(original)
             assert not call(2)
-        csw(1, size, 2 if writing else 1)
+        csw(1, 2*size if sd and not writing else size, 2 if writing else 1)
         send(cbw(3, 18))
         data = receive(18)
         assert (data[2], data[12]) == (3, 3 if writing else 0x11)

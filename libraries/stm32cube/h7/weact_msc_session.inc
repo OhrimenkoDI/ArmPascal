@@ -9,12 +9,18 @@ type
     Lun: Byte;
     AwaitingAck: Boolean;
     Serial: string[12];
+    {$if declared(TMSCReadBatch)}
+    PendingBlocks: Byte;
+    {$endif}
   end;
 
 procedure SessionReset(var S: TMSCSession);
 procedure SessionAbort(var S: TMSCSession);
 function SessionBegin(var S: TMSCSession; Lun, Len: Byte; constref Cdb: TScsiCdb): Boolean;
 function SessionIn(var S: TMSCSession; var Data: TMSCBlock; out Count: LongWord): HAL_StatusTypeDef;
+{$if declared(TMSCReadBatch)}
+function SessionInBatch(var S: TMSCSession; var Data: TMSCReadBatch; out Count: LongWord): HAL_StatusTypeDef;
+{$endif}
 function SessionAck(var S: TMSCSession): Boolean;
 function SessionOut(var S: TMSCSession; constref Data: TMSCBlock; Count: LongWord): HAL_StatusTypeDef;
 
@@ -22,6 +28,9 @@ implementation
 
 procedure SessionAbort(var S: TMSCSession);
 begin
+  {$if declared(TMSCReadBatch)}
+  S.PendingBlocks := 0;
+  {$endif}
   S.Plan.Action := scComplete;
   S.Plan.Blocks := 0;
   S.Plan.LBA := 0;
@@ -59,13 +68,23 @@ begin
 end;
 
 procedure Advance(var S: TMSCSession);
+{$if declared(TMSCReadBatch)}
+var Steps: LongWord;
+{$else}
+const Steps = 1;
+{$endif}
 begin
-  if S.Plan.Blocks <= 1 then SessionAbort(S)
+  {$if declared(TMSCReadBatch)}
+  Steps := S.PendingBlocks;
+  if Steps = 0 then Steps := 1;
+  S.PendingBlocks := 0;
+  {$endif}
+  if S.Plan.Blocks <= Steps then SessionAbort(S)
   else
   begin
-    Inc(S.Plan.LBA);
-    Dec(S.Plan.Blocks);
-    Dec(S.Plan.Bytes, MSC_BlockSize);
+    Inc(S.Plan.LBA, Steps);
+    Dec(S.Plan.Blocks, Steps);
+    Dec(S.Plan.Bytes, Steps*MSC_BlockSize);
     S.AwaitingAck := False;
   end;
 end;
@@ -162,6 +181,30 @@ begin
   if Count > MSC_BlockSize then Count := MSC_BlockSize;
   S.AwaitingAck := True;
 end;
+
+{$if declared(TMSCReadBatch)}
+{ Only BOT opts into larger reads. The plan stays unchanged until the host
+  acknowledges the final packet. Abort discards the entire pending batch. }
+function SessionInBatch(var S: TMSCSession; var Data: TMSCReadBatch; out Count: LongWord): HAL_StatusTypeDef;
+var N: LongWord;
+begin
+  Count := 0;
+  if S.AwaitingAck then Exit(HAL_BUSY);
+  if (S.Plan.Action <> scRead) or (S.Plan.Blocks <= 1) then
+    Exit(SessionIn(S, Data[0], Count));
+  N := S.Plan.Blocks;
+  if N > Length(Data) then N := Length(Data);
+  Result := MSC_ReadBlocks(S.Lun, S.Plan.LBA, Data[0..N-1]);
+  if Result <> HAL_OK then
+  begin
+    Failed(S, False);
+    Exit;
+  end;
+  Count := N*MSC_BlockSize;
+  S.PendingBlocks := N;
+  S.AwaitingAck := True;
+end;
+{$endif}
 
 function SessionAck(var S: TMSCSession): Boolean;
 begin

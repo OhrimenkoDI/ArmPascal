@@ -63,9 +63,7 @@ SECTIONS {
 """
 
 
-def build(gnu, rtl, opt, *, reconnect=False):
-    work = WORK.with_name(WORK.name+'-reconnect') if reconnect else WORK
-    out = work/('release' if opt == '-O2' else 'debug')
+def compile_image(gnu, rtl, opt, out, source, defines, usb_units):
     out.mkdir(exist_ok=True, parents=True)
     (out/'entry.s').write_text(ENTRY, encoding='ascii')
     (out/'ram.ld').write_text(LINK, encoding='ascii')
@@ -81,10 +79,10 @@ def build(gnu, rtl, opt, *, reconnect=False):
 
     run(FPC, '-n', '-B', '-Tembedded', '-CpARMV7EM', '-CfVFPV3_D16', '-CaEABI', opt,
         '-CX', '-FD'+str(gnu), '-XParm-none-eabi-', '-Fu'+str(rtl), '-Fu'+str(HAL),
-        *(['-dUSB_RECONNECT'] if reconnect else []), '-FU'+str(out), PROBE)
-    names = ['sd_usb_ram', 'weact_sdmmc1', 'weact_sd_storage', 'weact_msc_scsi', 'weact_sd_session',
-             'weact_sd_bot', 'weact_sd_usb', 'stm32h7_usb_fs', 'stm32h7xx_hal', 'stm32h743xx',
-             'stm32h7xx_hal_gpio', 'stm32h7xx_hal_rcc', 'core_cm7', 'system_stm32h7xx']
+        *defines, '-FU'+str(out), source)
+    names = [source.stem, 'weact_sdmmc1', 'weact_sd_storage', 'weact_msc_scsi', 'weact_sd_session',
+             'weact_sd_bot', *usb_units, 'stm32h7xx_hal', 'stm32h743xx',
+             *(['stm32h7xx_hal_gpio','stm32h7xx_hal_rcc'] if usb_units else []), 'core_cm7', 'system_stm32h7xx']
     objects = [name+'.o' for name in names]
     run(tool('gcc'), *FLAGS, '-nostdlib', '-T', 'ram.ld', '-Wl,--gc-sections', 'entry.s',
         *objects, rtl/'system.o', '-o', 'probe.elf')
@@ -100,6 +98,14 @@ def build(gnu, rtl, opt, *, reconnect=False):
     assert symbols['vectors'] == BASE+1024
     assert struct.unpack_from('<I', binary, 1024+15*4)[0] == symbols['Tick'] | 1
     assert not any('W25Q' in k or 'FLASH_ERASE' in k for k in symbols)
+    return binary, symbols
+
+
+def build(gnu, rtl, opt, *, reconnect=False):
+    work = WORK.with_name(WORK.name+'-reconnect') if reconnect else WORK
+    out = work/('release' if opt == '-O2' else 'debug')
+    binary, symbols = compile_image(gnu,rtl,opt,out,PROBE,['-dUSB_RECONNECT'] if reconnect else [],
+                                    ['weact_sd_usb','stm32h7_usb_fs'])
     emulate(binary, symbols, "MSC" if reconnect else "SD")
     return dict(emulated=True, binSha256=sha(out/'probe.bin'), bytes=len(binary), bssEnd=hex(symbols['__bss_end']),
                 entry=hex(BASE), stop=hex(symbols['ProbeDone']), output=hex(OUTPUT), outputBytes=864 if reconnect else 256)
