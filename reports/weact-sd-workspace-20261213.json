@@ -1,0 +1,30 @@
+{
+  "builds": [
+    {
+      "target": "STM32H743VI",
+      "profile": "debug",
+      "clock": "HSI 64 MHz / PLL1Q 48 MHz SDMMC1 / HSI48 + CRS USB FS / SD read-only",
+      "binSha256": "8fda14024171cd2583fe507c793eb2c975e46eeefff7a51d4e9140f0a330ead7"
+    },
+    {
+      "target": "STM32H743VI",
+      "profile": "release",
+      "clock": "HSI 64 MHz / PLL1Q 48 MHz SDMMC1 / HSI48 + CRS USB FS / SD read-only",
+      "binSha256": "1189ff0a5ebc7d563cecf01f7e57182059a0ecc7c2b8b1dee42539b01159ef11"
+    },
+    {
+      "target": "STM32H750VB",
+      "profile": "debug",
+      "clock": "HSI 64 MHz / PLL1Q 48 MHz SDMMC1 / HSI48 + CRS USB FS / SD read-only",
+      "binSha256": "8fda14024171cd2583fe507c793eb2c975e46eeefff7a51d4e9140f0a330ead7"
+    },
+    {
+      "target": "STM32H750VB",
+      "profile": "release",
+      "clock": "HSI 64 MHz / PLL1Q 48 MHz SDMMC1 / HSI48 + CRS USB FS / SD read-only",
+      "binSha256": "1189ff0a5ebc7d563cecf01f7e57182059a0ecc7c2b8b1dee42539b01159ef11"
+    }
+  ],
+  "editorBridge": false,
+  "probe": false
+}
