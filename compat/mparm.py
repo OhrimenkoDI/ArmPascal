@@ -1,5 +1,6 @@
 """Translate the supported arguments of a mikroPascal ARM project build."""
 
+from dataclasses import dataclass
 from decimal import Decimal
 from configparser import Error as ProjectSyntaxError
 import json
@@ -77,8 +78,32 @@ def check_unit_declarations(mappings, inputs, sources):
                                      f"{scope.name} does not match filename stem {row['unit']}")
 
 
-def verify_resolved_inputs(metadata, project):
-    """Check only files selected by the driver, never same-named alternatives in -SP."""
+@dataclass(frozen=True)
+class ProjectSelection:
+    """Preserve the CLI search order separately from active manifest directories."""
+    cli_search: tuple[Path, ...]
+    project_flags: tuple[Path, ...]
+
+    def verify(self, project):
+        # Reuse the driver's resolver. A previously missing directory may now
+        # exist, so passing the old merged search list would give it the wrong rank.
+        try:
+            sources, flags, _, current = build_inputs(
+                Path(project['path']), project['excludedUnits'], self.cli_search)
+        except (OSError, ValueError) as exc:
+            raise ValueError(f"MPARM006: Cannot reselect inputs of {project['path']}: {exc}") from exc
+        if current['sha256'] != project['sha256']:
+            raise ValueError(f"MPARM006: Project changed during input selection: {project['path']}")
+        for kind, original, selected in (
+                ('source', map(Path, project['sources']), sources),
+                ('PLD', self.project_flags, flags)):
+            for before, after in zip(original, selected, strict=True):
+                if before != after:
+                    raise ValueError(f'MPARM006: Project {kind} selection changed: {before} -> {after}')
+
+
+def verify_resolved_inputs(metadata, project, selection=None):
+    """Check selected bytes and detect newly shadowed project files."""
     resolved = metadata['resolvedInputs']
     sources = {Path(row['path']): row['sha256'] for row in resolved['sources']}
     for rule in metadata.get('vendorUnits', ()):
@@ -89,6 +114,8 @@ def verify_resolved_inputs(metadata, project):
     if project is not None:
         rows.append(project)
     _verify_files(rows)
+    if selection is not None:
+        selection.verify(project)
 
 
 def _verify_files(rows):

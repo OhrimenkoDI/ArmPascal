@@ -39,9 +39,14 @@ def build(main, units, output, profile, *, rtl_profile='compact', fixes=(), targ
     with module.project_lock(output):
         module.clear_statistics(output)
         project = None
+        selection = None
         if manifest is not None:
             (output/'build-result.json').unlink(missing_ok=True)
-            listed, flags, include_dirs, project = build_inputs(manifest, exclude_units, include_dirs)
+            cli_search = tuple(include_dirs)
+            listed, flags, include_dirs, project = build_inputs(manifest, exclude_units, cli_search)
+            if mparm is not None:
+                from compat.mparm import ProjectSelection
+                selection = ProjectSelection(cli_search, tuple(flags))
             if mparm is not None and mparm['projectSha256'] != project['sha256']:
                 raise ValueError('MPARM001: The .mppar changed between command validation and compilation')
             if mparm and mparm.get('sourcePathChecks'):
@@ -61,7 +66,7 @@ def build(main, units, output, profile, *, rtl_profile='compact', fixes=(), targ
         target = 'STM32G030F6' if target is None else target
         return build_locked(inputs, output, profile, module, rtl_profile, fixes, target, defines, defines_files,
                             include_dirs, libraries, legacy_cli_scope, project, mparm, fpu, dtcm_layout, optimize_size,
-                            goz_g2t_legacy_fpscr, legacy_fpscr)
+                            goz_g2t_legacy_fpscr, legacy_fpscr, selection=selection)
 
 
 def _read_input(path, records):
@@ -76,7 +81,8 @@ def _read_input(path, records):
 
 def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, defines, defines_files,
                  include_dirs, libraries=(), legacy_cli_scope=False, project=None, mparm=None, fpu='auto',
-                 dtcm_layout=None, optimize_size=False, goz_g2t_legacy_fpscr=False, legacy_fpscr=False):
+                 dtcm_layout=None, optimize_size=False, goz_g2t_legacy_fpscr=False, legacy_fpscr=False,
+                 selection=None):
     marker = output/'build-result.json'
     marker.unlink(missing_ok=True)
     from compat.targets import get_target, select_fpu
@@ -138,7 +144,7 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
     if mparm is not None:
         from compat.mparm import ActiveIncludes, verify_resolved_inputs
         mparm['resolvedInputs'] = {'sources': source_records, 'definesFiles': flag_files}
-        verify_resolved_inputs(mparm, project)
+        verify_resolved_inputs(mparm, project, selection)
     from compat.goz_window_io import verify as verify_goz_window_io
     verify_goz_window_io(applied_fixes,libraries,selected.name,flags)
     from compat.goz_window_commands import verify_build as verify_goz_window_commands
@@ -428,7 +434,7 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
         if identify(cfg['compiler'], compact_rtl, selected.arch, fpu) != identity:
             raise ValueError('TOOL003: Compiler or compact RTL identity changed during the build')
         if mparm is not None:
-            verify_resolved_inputs(mparm, project)
+            verify_resolved_inputs(mparm, project, selection)
             loader.verify()
         if mparm and mparm.get('vendorUnits'):
             from compat.mparm import verify_unit_links
