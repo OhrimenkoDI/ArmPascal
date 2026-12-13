@@ -3,10 +3,13 @@
 Use upstream system.cfg unchanged, then disable only RESOURCES. Classes, heap,
 exceptions, strings and floating point remain enabled. The full RTL is untouched.
 """
+from contextlib import ExitStack, contextmanager
+import errno
 from pathlib import Path
 import hashlib
 import json
 import subprocess
+import time
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -50,6 +53,26 @@ def fpv4_square(source):
     return source.replace(anchor, helper)
 
 
+@contextmanager
+def _cache_lock(backend, folder, timeout=5.0):
+    """Wait for a competing RTL builder, never retry a build or a project lock."""
+    deadline = time.monotonic() + timeout
+    with ExitStack() as stack:
+        while True:
+            try:
+                stack.enter_context(backend.project_lock(folder))
+                break
+            except RuntimeError as error:
+                cause = error.__cause__
+                if not isinstance(cause, OSError) or cause.errno not in (errno.EACCES, errno.EAGAIN):
+                    raise
+                remaining = deadline - time.monotonic()
+                if remaining <= 0:
+                    raise RuntimeError(f'RTL002: Timed out waiting for shared RTL cache {folder}') from error
+                time.sleep(min(0.05, remaining))
+        yield
+
+
 def ensure_compact_rtl(backend, arch='ARMV6M', fpu='SOFT'):
     if arch not in ('ARMV6M','ARMV7M','ARMV7EM'):
         raise ValueError('Unsupported compact RTL architecture')
@@ -66,7 +89,7 @@ def ensure_compact_rtl(backend, arch='ARMV6M', fpu='SOFT'):
     out = ROOT/'build/compat-rtl'/fingerprint[:16]
     marker = out/'rtl-result.json'
     artifacts = [name+suffix for name in ['system','objpas','heapmgr'] for suffix in ['.ppu','.o']]
-    with backend.project_lock(out):
+    with _cache_lock(backend, out):
         if marker.exists():
             previous = json.loads(marker.read_text())
             if (previous.get('fingerprint') == fingerprint and previous.get('status') == 'passed'
