@@ -18,10 +18,12 @@ FILES = (*RTL['ARTIFACTS'], CONFIG, MANIFEST)
 # Exact metadata fingerprints exercised by check_g030_rtl_copy.py. These include
 # the compiler, assembler, source revision, RTL builder and ARMV6M/SOFT/EABI.
 OBJCOPY = 'd2e446513bbce401d18e5c6186c2d5cc3125f3570c0e883ce79db62861bd0f1a'
+BARE = 'ee826f3dbb1a6b34f17bface9ded5d2b93a30cbe1f7fca92231682c1d75d9084'
+BOTH = '0d36ba9f8f87b5e5ca168168b01933cbb96ad998beca717a9aac79517dc69c82'
 VERIFIED = {
     'fd17f020168afef9bf7eab291fa1a86e462127a0bee130a6af98c9a175b00e56',  # archived D195
     '914dade746f1e49d41fb08bab88df31beb6cdbd4922a861410b59c7928f24d38',  # rebuilt D195
-    OBJCOPY,
+    OBJCOPY, BARE, BOTH,
 }
 
 
@@ -68,7 +70,9 @@ def copy_units(source, output, compiler, gnu_bin):
         inputs, fingerprint, gnu = identity
         RTL['verify'](source, *identity)
         require(fingerprint in VERIFIED, 'Unverified G030 toolchain fingerprint')
-        require(tool.get('objcopyPaths', False) == (fingerprint == OBJCOPY),
+        require(tool.get('objcopyPaths', False) == (fingerprint in (OBJCOPY, BOTH)),
+                'Compiler linker patch selection mismatch')
+        require(tool.get('thumbBareArgs', False) == (fingerprint in (BARE, BOTH)),
                 'Compiler patch selection mismatch')
         stage = work/'units'
         stage.mkdir()

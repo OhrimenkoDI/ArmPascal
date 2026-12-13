@@ -25,10 +25,19 @@ D195_COMPILER_BUILDER = 'caa2e0896776d544e33b873a4eb29a7278aee958d1b5c1605047b4b
 D195_RTL_BUILDER = '41825d7e8026666bdd5cd6b34e19487635acc59cc20d9d42987aacd8168785c3'
 
 
+LINK_COMPILER_BUILDER = 'f3aded1d6e43aaefcf1fa02342fc608b85236a95917f64dac753f40d6536ddf0'
+LINK_RTL_BUILDER = 'fc507b5558d9b5cf3edfab295695b1a9097b6002ea36c1c1ee4612232c033662'
+# Historical verifier revisions that actually supported each compiler builder.
+PREVIOUS_RTL = {
+    D195_COMPILER_BUILDER: (D195_RTL_BUILDER, LINK_RTL_BUILDER),
+    LINK_COMPILER_BUILDER: (LINK_RTL_BUILDER,),
+}
+
+
 def compiler_info(exe):
     manifest = json.loads(exe.with_name('build.json').read_bytes())
     require(isinstance(manifest,dict) and manifest.get('projectCommit')==tools['REVISION'] and
-            manifest.get('builderSha256') in (sha(BUILDER), D195_COMPILER_BUILDER),
+            manifest.get('builderSha256') in (sha(BUILDER), *PREVIOUS_RTL),
             'Incompatible compiler build.json')
     require(manifest.get('compilerSha256')==sha(exe), 'Compiler SHA-256 mismatch')
     return manifest
@@ -52,9 +61,14 @@ def metadata(args,work):
     expected = {name:sha(work/name) for name in tools['PATCHES']}
     expected[tools['FRAME_PATCH']] = tools['FRAME_SHA256']
     if 'objcopyPaths' in info:
-        require(info['objcopyPaths'] is True and info['builderSha256']==sha(BUILDER),
+        require(info['objcopyPaths'] is True and info['builderSha256']!=D195_COMPILER_BUILDER,
                 'Incompatible objcopy paths selection')
         expected[tools['OBJCOPY_PATCH']] = tools['OBJCOPY_SHA256']
+    if 'thumbBareArgs' in info:
+        require(info['thumbBareArgs'] is True and info['builderSha256']==sha(BUILDER),
+                'Incompatible Thumb frameless selection')
+        for category in ('BARE', 'WIDTH'):
+            expected[tools[category+'_PATCH']] = tools[category+'_SHA256']
     require(info.get('sourceCommit')==pinned and info.get('patchSha256')==expected,
             'Compiler source or patch mismatch')
     targets = runpy.run_path(str(work/'compat/targets.py'))
@@ -64,13 +78,14 @@ def metadata(args,work):
     inputs = dict(architecture=target.arch,fpu=fpu,abiFlag='-CaEABI',compilerSha256=sha(args.compiler),
                   assemblerSha256=sha(gnu/'arm-none-eabi-as.exe'),sourceCommit=pinned,
                   projectCommit=REVISION,builderSha256=sha(Path(__file__)))
-    if args.verify and info['builderSha256']==D195_COMPILER_BUILDER:
-        # Only the historical pair is interchangeable. Recompute the full
+    accepted = PREVIOUS_RTL.get(info['builderSha256'], ())
+    if args.verify and accepted:
+        # Only the historical pairs are interchangeable. Recompute the full
         # fingerprint and still verify the arguments and all six artifacts.
         previous = json.loads((args.verify/'rtl-result.json').read_bytes())
         if isinstance(previous,dict) and isinstance(previous.get('inputs'),dict) and (
-                previous['inputs'].get('builderSha256')==D195_RTL_BUILDER):
-            inputs['builderSha256'] = D195_RTL_BUILDER
+                previous['inputs'].get('builderSha256') in accepted):
+            inputs['builderSha256'] = previous['inputs']['builderSha256']
     fingerprint = hashlib.sha256(json.dumps(inputs,sort_keys=True).encode()).hexdigest()
     return inputs,fingerprint,gnu
 

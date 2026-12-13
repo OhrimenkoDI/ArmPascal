@@ -48,7 +48,13 @@ OBJCOPY_PATCH = 'fpc-arm/embedded-objcopy-paths.patch'
 OBJCOPY_SHA256 = '22089483c52ce04469851de0722adec650ca0b6ca9bf2cb1a18bfbf85e34f8d1'
 
 
-def prepare(work, repo, *, objcopy_paths=False):
+WIDTH_PATCH = 'fpc-arm/embedded-thumb-sp-width.patch'
+WIDTH_SHA256 = '2ddeeae662b28b185c462c2f908bb44892127b26d4924ee066935cd8792dbc52'
+BARE_PATCH = 'fpc-arm/embedded-thumb-bare-args.patch'
+BARE_SHA256 = '6793be33a222a0864e80f66a67b58136a47a6a8ec9fd2ef0e513032f70d80528'
+
+
+def prepare(work, repo, *, objcopy_paths=False, thumb_bare_args=False):
     export(ROOT, REVISION, ['upstream.lock.json',*PATCHES], work)
     lock = json.loads((work/'upstream.lock.json').read_bytes())['fpc']
     require(lock['version']=='3.2.2' and lock['patch']==PATCHES[0], 'Unexpected FPC lock')
@@ -62,11 +68,15 @@ def prepare(work, repo, *, objcopy_paths=False):
     require(hashlib.sha256(frame).hexdigest()==FRAME_SHA256, 'Unexpected Thumb frame patch')
     (work/FRAME_PATCH).write_bytes(frame)
     patches = (*PATCHES, FRAME_PATCH)
-    if objcopy_paths:
-        delta = (ROOT/OBJCOPY_PATCH).read_bytes().replace(b'\r\n',b'\n')
-        require(hashlib.sha256(delta).hexdigest()==OBJCOPY_SHA256, 'Unexpected objcopy paths patch')
-        (work/OBJCOPY_PATCH).write_bytes(delta)
-        patches += (OBJCOPY_PATCH,)
+    for enabled,path,digest,label in (
+            (objcopy_paths, OBJCOPY_PATCH, OBJCOPY_SHA256, 'objcopy paths'),
+            (thumb_bare_args, BARE_PATCH, BARE_SHA256, 'Thumb frameless arguments'),
+            (thumb_bare_args, WIDTH_PATCH, WIDTH_SHA256, 'Thumb stack transfer width')):
+        if enabled:
+            delta = (ROOT/path).read_bytes().replace(b'\r\n',b'\n')
+            require(hashlib.sha256(delta).hexdigest()==digest, f'Unexpected {label} patch')
+            (work/path).write_bytes(delta)
+            patches += (path,)
     for name in patches:
         path = work/name
         raw = path.read_bytes().replace(b'\r\n',b'\n')
@@ -97,7 +107,7 @@ def tools(explicit):
     return folder
 
 
-def build(repo, bootstrap, make_bin, *, objcopy_paths=False):
+def build(repo, bootstrap, make_bin, *, objcopy_paths=False, thumb_bare_args=False):
     require(sha(bootstrap)==BOOTSTRAP_SHA256, 'Unexpected bootstrap SHA-256 (need i386 Win32 FPC 3.2.2)')
     folder = tools(make_bin)
     require(not any(c.isspace() for c in str(OUT)+str(folder)), 'FPC Make requires paths without spaces')
@@ -107,7 +117,9 @@ def build(repo, bootstrap, make_bin, *, objcopy_paths=False):
     boot = work/'ppc386.exe'
     shutil.copyfile(bootstrap,boot)
     require(sha(boot)==BOOTSTRAP_SHA256, 'Copied bootstrap SHA-256 mismatch')
-    info = prepare(work,repo,objcopy_paths=objcopy_paths)
+    info = prepare(work,repo,objcopy_paths=objcopy_paths,thumb_bare_args=thumb_bare_args)
+    if thumb_bare_args:
+        info['thumbBareArgs'] = True
     if objcopy_paths:
         info['objcopyPaths'] = True
     source = work/'source'
@@ -163,9 +175,12 @@ def main():
     parser.add_argument('--make-bin',default=os.getenv('FPC_MAKE_BIN'),help='directory with make.exe and busybox.exe')
     parser.add_argument('--objcopy-paths', action='store_true',
                         help='Quote absolute image paths for embedded objcopy (experimental)')
+    parser.add_argument('--thumb-bare-args', action='store_true',
+                        help='Address Thumb nostackframe parameters through entry SP (experimental)')
     args = parser.parse_args()
     try:
-        artifact = build(args.source_repo.resolve(),args.bootstrap.resolve(),args.make_bin,objcopy_paths=args.objcopy_paths)
+        artifact = build(args.source_repo.resolve(),args.bootstrap.resolve(),args.make_bin,
+                         objcopy_paths=args.objcopy_paths,thumb_bare_args=args.thumb_bare_args)
     except (OSError,ValueError,subprocess.CalledProcessError,zipfile.BadZipFile) as exc:
         parser.exit(1,f'Build failed: {exc}\n')
     print(artifact)

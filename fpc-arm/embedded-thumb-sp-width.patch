@@ -1,0 +1,18 @@
+--- a/compiler/arm/aasmcpu.pas
++++ b/compiler/arm/aasmcpu.pas
+@@ -1445,4 +1445,15 @@
+                 begin
+                   case taicpu(curtai).opcode of
++                    A_LDR,A_STR,A_LDRB,A_LDRH,A_LDRSB,A_LDRSH,A_STRB,A_STRH:
++                      with taicpu(curtai) do
++                        { Thumb-1 SP-relative transfers are words. Diagnose before
++                          emitting assembly so external assemblers cannot widen them. }
++                        if GenerateThumbCode and (ops=2) and
++                           (oper[1]^.typ=top_ref) and (oper[1]^.ref^.base=NR_STACK_POINTER_REG) and
++                           ((oppostfix in [PF_B,PF_H,PF_SB,PF_SH]) or
++                            (opcode in [A_LDRB,A_LDRH,A_LDRSB,A_LDRSH,A_STRB,A_STRH])) then
++                          MessagePos1(fileinfo,asmw_e_invalid_opcode_and_operands,
++                            'Thumb-1 SP-relative access requires a word instruction');
++
+                     A_STM:
+                       begin

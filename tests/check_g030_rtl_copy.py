@@ -33,7 +33,9 @@ def main():
     support.export(ROOT, REV, src, ['apc.py','compat','upstream.lock.json','vscode-arm-pascal/backend',
                                    'fpc-arm/board','fpc-arm/build_embedded_eabi.py','fpc-arm/build_embedded_rtl.py',
                                    'tests/check_g030_cli.py','tests/arm_emulator.py'])
-    shutil.copyfile(ROOT/UTILITY, src/UTILITY)
+    # Use the same verifier and manifest rules as the source kits.
+    for rel in (UTILITY, Path('fpc-arm/build_embedded_eabi.py'), Path('fpc-arm/build_embedded_rtl.py')):
+        shutil.copyfile(ROOT/rel, src/rel)
     sys.path[:0] = [str(src/'tests'), str(src), str(ROOT/'tmp/testdeps')]
     import check_g030_cli as sample
     project = sample.fixture(src)

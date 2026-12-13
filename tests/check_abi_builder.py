@@ -66,6 +66,13 @@ def verify(artifact):
         key = 'fpc-arm/embedded-objcopy-paths.patch'
         expected[key] = '22089483c52ce04469851de0722adec650ca0b6ca9bf2cb1a18bfbf85e34f8d1'
         assert replay.sha(build/key)==expected[key]
+    if 'thumbBareArgs' in meta:
+        assert meta['thumbBareArgs'] is True
+        for key,digest in (
+                ('fpc-arm/embedded-thumb-bare-args.patch','6793be33a222a0864e80f66a67b58136a47a6a8ec9fd2ef0e513032f70d80528'),
+                ('fpc-arm/embedded-thumb-sp-width.patch','2ddeeae662b28b185c462c2f908bb44892127b26d4924ee066935cd8792dbc52')):
+            expected[key] = digest
+            assert replay.sha(build/key)==digest
     assert meta['patchSha256']==expected
     replay.export(ROOT/replay.vendor,replay.source,meta['sourceCommit'],
                   ['rtl/inc','rtl/arm','rtl/embedded','rtl/objpas/objpas.pp'])
