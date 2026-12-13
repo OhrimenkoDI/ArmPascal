@@ -74,12 +74,15 @@ def parse_mparm(argv, *, fpc_settings=False, exclude_units=()):
         detail = ', '.join(vendor_flags + libraries)
         fail(f'Options and libraries specific to mPARM require --fpc-settings: {detail}')
     project = Path(values['-N']).resolve()
-    before = project.read_bytes()
     try:
+        before = project.read_bytes()
         cfg = read_project(project)
+        changed = project.read_bytes() != before
+    except OSError as exc:
+        fail(f'Cannot read -N project {project}: {exc.strerror or exc}')
     except (ProjectSyntaxError, ValueError) as exc:
         fail(f'{project}: {exc}')
-    if project.read_bytes() != before:
+    if changed:
         fail('The .mppar changed while reading the command')
     if '-P' in values and values['-P'].upper() != cfg['target'].upper():
         fail(f"-P {values['-P']} differs from the project device {cfg['target']}")
