@@ -219,6 +219,9 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
             raise exc
         raise remap_error(exc, prepared[index][1]) from exc
     try:
+        if mparm and mparm.get('extraUnits'):
+            from compat.mparm import check_unit_declarations
+            check_unit_declarations(mparm['extraUnits'], inputs, source_texts)
         if mparm and mparm.get('vendorUnits'):
             from compat.mparm import check_unit_declarations
             check_unit_declarations(mparm['vendorUnits'], inputs, source_texts)
@@ -651,6 +654,8 @@ def main(argv=None):
     mparm_cmd.add_argument('--goz-g2t-legacy-fpscr', action='store_true',
                            help='Use GOZ-G2T mPARM rounding at hardware FPU startup')
     mparm_cmd.add_argument('--library', choices=LIBRARY_IDS, action='append', default=[])
+    mparm_cmd.add_argument('--unit', type=Path, action='append', default=[], metavar='PATH',
+                           help='Add a Pascal dependency outside the manifest (repeatable, before --)')
     mparm_cmd.add_argument('--emcl-unit', action='append', default=[], metavar='NAME.emcl=PATH.mpas',
                            help='With --fpc-settings, require a linked call from the program to the Pascal substitute, directly or through source units')
     mparm_cmd.add_argument('--exclude-unit', action='append', default=[])
@@ -682,7 +687,7 @@ def main(argv=None):
                 project, include_dirs, plds, info = parse_mparm(
                     legacy, fpc_settings=args.fpc_settings, exclude_units=args.exclude_unit,
                     emcl_units=args.emcl_unit, extra_plds=extra_plds,
-                    external_contracts=args.external_contract, output=args.output)
+                    external_contracts=args.external_contract, output=args.output, units=args.unit)
                 # build() rejects nested inputs before taking its lock or clearing old results.
                 # Route invalid replacement paths through the same safe retirement as parse errors.
                 if info.get('vendorUnits'):
@@ -707,7 +712,7 @@ def main(argv=None):
             for replacement in replacements:
                 print(f"MPARM005: Requested Pascal replacement for {replacement['library']}: "
                       f"{replacement['source']}. API equivalence is unverified.", file=sys.stderr)
-            units = [Path(row['source']) for row in replacements]
+            units = [Path(row['source']) for row in (*info.get('extraUnits', ()), *replacements)]
             result = build(project, units, args.output, profile, fixes=args.fix, include_dirs=include_dirs,
                            defines_files=plds, libraries=args.library, exclude_units=args.exclude_unit,
                            mparm=info, extra_plds=extra_plds,

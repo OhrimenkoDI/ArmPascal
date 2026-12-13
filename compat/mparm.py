@@ -63,9 +63,25 @@ def check_unit_declarations(mappings, inputs, sources):
         path = Path(row['source'])
         scope = SourceScope(sources[inputs.index(path)], path, 'unit')
         if not _same_unit(row['unit'], scope.name):
+            label = f"Pascal replacement for {row['library']}" if 'library' in row else '--unit'
             raise CompatibilityError(path, scope.tokens[1], 'MPARM001',
-                                     f"Pascal replacement for {row['library']}: declared unit "
+                                     f"{label}: declared unit "
                                      f"{scope.name} does not match filename stem {row['unit']}")
+
+
+def _check_extra_units(units, replacements, project, listed):
+    """Reject physical aliases and unit-name collisions, including newly selected files."""
+    active = [*listed, *(Path(row['source']) for row in replacements)]
+    excluded = resolved_exclusions(project)
+    for row in units:
+        path = Path(row['source'])
+        for name, old in excluded:
+            if path.samefile(old):
+                raise ValueError(f'--unit {path} reintroduces excluded unit {name}')
+        for other in active:
+            if path.stem.casefold() == other.stem.casefold() or path.samefile(other):
+                raise ValueError(f'--unit {path} conflicts with {other}')
+        active.append(path)
 
 
 def _select_extra_pld(root, search, operand):
@@ -84,7 +100,7 @@ class ProjectSelection:
     project_flags: tuple[Path, ...]
     extra_plds: tuple[tuple[Path, Path], ...] = ()
 
-    def verify(self, project, *, replacements=()):
+    def verify(self, project, *, replacements=(), units=()):
         # Reuse the driver's resolver. A previously missing directory may now
         # exist, so passing the old merged search list would give it the wrong rank.
         try:
@@ -110,6 +126,11 @@ class ProjectSelection:
                 raise ValueError(f'MPARM006: Additional PLD no longer found: {before}')
             if after != before:
                 raise ValueError(f'MPARM006: Additional PLD selection changed: {before} -> {after}')
+        if units:
+            try:
+                _check_extra_units(units, replacements, current, sources)
+            except (OSError, ValueError) as exc:
+                raise ValueError(f'MPARM006: Cannot recheck additional units: {exc}') from exc
         if replacements and current['excludedUnits']:
             # build_inputs checks retained files, but an additional replacement
             # can now alias a newly selected exclusion without changing its bytes.
@@ -132,6 +153,9 @@ def verify_resolved_inputs(metadata, project, selection=None):
         if sources.get(Path(rule['source'])) != rule['sha256']:
             raise ValueError(f"MPARM006: Input differs from --emcl-unit validation for "
                              f"{rule['library']}: {rule['source']}")
+    for unit in metadata.get('extraUnits', ()):
+        if sources.get(Path(unit['source'])) != unit['sha256']:
+            raise ValueError(f"MPARM006: Input differs from --unit validation: {unit['source']}")
     rows = [*resolved['sources'], *resolved['definesFiles']]
     rows.extend(unit['externalContract'] for unit in metadata.get('vendorUnits', ()) if 'externalContract' in unit)
     if project is not None:
@@ -145,7 +169,8 @@ def verify_resolved_inputs(metadata, project, selection=None):
             if selected != Path(check['path']):
                 raise ValueError(f"MPARM006: Positional project PLD selection changed: "
                                  f"{check['path']} -> {selected}")
-        return selection.verify(project, replacements=metadata.get('vendorUnits', ()))
+        return selection.verify(project, replacements=metadata.get('vendorUnits', ()),
+                                units=metadata.get('extraUnits', ()))
 
 
 def _verify_files(rows):
@@ -337,7 +362,7 @@ def option_value(option, value):
 
 
 def parse_mparm(argv, *, fpc_settings=False, exclude_units=(), emcl_units=(), extra_plds=None,
-                external_contracts=(), output=None):
+                external_contracts=(), output=None, units=()):
     values, search, flags, vendor_flags, libraries, sources, plds = {}, [], [], [], [], [], []
 
     omitted = []
@@ -512,8 +537,8 @@ def parse_mparm(argv, *, fpc_settings=False, exclude_units=(), emcl_units=(), ex
                 path_checks.append({'index': index, 'path': str((project.parent / path).resolve())})
             index += 1
     declared = {}
-    if path_checks or (plds and cfg['definesFiles']):
-        label = 'positional Pascal sources' if path_checks else 'project PLD inputs'
+    if units or path_checks or (plds and cfg['definesFiles']):
+        label = 'additional units' if units else ('positional Pascal sources' if path_checks else 'project PLD inputs')
         try:
             selected, project_flags, _, report = build_inputs(project, exclude_units, search)
         except (OSError, ValueError) as exc:
@@ -521,6 +546,21 @@ def parse_mparm(argv, *, fpc_settings=False, exclude_units=(), emcl_units=(), ex
         if report['sha256'] != sha256(before):
             fail(f'The .mppar changed while checking {label}')
         check_positional_paths(path_checks, selected)
+        if units:
+            if output is None:
+                fail('--unit requires an output directory')
+            extra = []
+            try:
+                for operand in units:
+                    path = Path(operand).resolve()
+                    if (path.suffix.lower() not in ('.pas', '.mpas') or not path.is_file()
+                            or path.is_relative_to(Path(output).resolve())):
+                        raise ValueError(f'expected Pascal source outside output directory: {path}')
+                    extra.append(dict(source=str(path), unit=path.stem, sha256=sha256(path.read_bytes())))
+                _check_extra_units(extra, mappings.values(), report, selected)
+            except (OSError, ValueError) as exc:
+                fail(f'--unit: {exc}')
+            metadata['extraUnits'] = extra
         # A repeated manifest entry must use exactly the project's lookup order,
         # including [SEARCH_PATH]. Independent CLI definitions remain additive.
         declared = {Path(name.replace('\\', '/')): path
@@ -576,6 +616,8 @@ def record_driver_options(metadata, options, profile):
                            ('--exclude-unit', options.exclude_unit)):
         for value in values:
             driver.append(f'{option}={value}')
+    for unit in metadata.get('extraUnits', ()):
+        driver.append(f"--unit={unit['source']}")
     for unit in metadata.get('vendorUnits', ()):
         driver.append(f"--emcl-unit={unit['library']}={unit['source']}")
         if 'externalContract' in unit:
