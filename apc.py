@@ -44,6 +44,8 @@ def build(main, units, output, profile, *, rtl_profile='compact', fixes=(), targ
             listed, flags, include_dirs, project = build_inputs(manifest, exclude_units, include_dirs)
             if mparm is not None and mparm['projectSha256'] != project['sha256']:
                 raise ValueError('MPARM001: The .mppar changed between command validation and compilation')
+            if mparm and mparm.get('vendorUnits'):
+                inputs = [inputs[0], *(path for path in inputs[1:] if path not in listed[1:])]
             project['additionalSources'] = [str(path) for path in inputs[1:]]
             inputs = [*listed, *inputs[1:]]
             if any(path.is_relative_to(output) for path in inputs):
@@ -381,7 +383,29 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
             return f"{source}({location})"
         return re.sub(r'^([^\r\n(]+)\((\d+)(?:,(\d+))?\)', replace, message, flags=re.M)
     try:
-        result = target_build(cfg, profile, module)
+        if mparm and mparm.get('vendorUnits'):
+            from contextlib import redirect_stdout
+            from io import StringIO
+            from compat.mparm import verify_unit_links
+            # The backend reports link success before the driver checks replacement usage.
+            messages = StringIO()
+            with redirect_stdout(messages):
+                result = target_build(dict(cfg, deferResultPublication=True), profile, module)
+            try:
+                assembly = (output / (cfg['name'] + '.disasm.txt')).read_text(encoding='ascii')
+                verify_unit_links(mparm['vendorUnits'], inputs, translated, assembly)
+            except (OSError, ValueError):
+                # Keep the new images for diagnosis without publishing the usual artifact names.
+                from uuid import uuid4
+                tag = uuid4().hex
+                for suffix in ('.bin', '.hex', '.elf'):
+                    artifact = output / (cfg['name'] + suffix)
+                    if artifact.is_file():
+                        artifact.rename(output / f'{artifact.name}.{tag}.invalid')
+                raise
+            print(messages.getvalue(), end='')
+        else:
+            result = target_build(cfg, profile, module)
     except RuntimeError as exc:
         raise RuntimeError(remap(str(exc))) from exc
     result['runtimeLibraries']=[{'id':lib.id,'unit':lib.unit,'source':str(lib.source),'sha256':sha(generated/(lib.unit+'.pas')),'contract':lib.contract} for lib in library_plan]
@@ -539,6 +563,8 @@ def main(argv=None):
     mparm_cmd.add_argument('--goz-g2t-legacy-fpscr', action='store_true',
                            help='Use GOZ-G2T mPARM rounding at hardware FPU startup')
     mparm_cmd.add_argument('--library', choices=LIBRARY_IDS, action='append', default=[])
+    mparm_cmd.add_argument('--emcl-unit', action='append', default=[], metavar='NAME.emcl=PATH.mpas',
+                           help='With --fpc-settings, require a linked program call into a Pascal substitute')
     mparm_cmd.add_argument('--exclude-unit', action='append', default=[])
     mparm_cmd.add_argument('--fix', choices=FIX_NAMES, action='append', default=[])
     mparm_cmd.add_argument('--fpc-settings', action='store_true',
@@ -563,7 +589,7 @@ def main(argv=None):
             previous = _mparm_result_stamp(args.output)
             try:
                 project, include_dirs, plds, info = parse_mparm(
-                    legacy, fpc_settings=args.fpc_settings, exclude_units=args.exclude_unit)
+                    legacy, fpc_settings=args.fpc_settings, exclude_units=args.exclude_unit, emcl_units=args.emcl_unit)
             except ValueError as exc:
                 if str(exc).startswith('MPARM001:'):
                     _retire_mparm_result(args.output, legacy, previous)
@@ -575,7 +601,12 @@ def main(argv=None):
                 print('MPARM002: FPC replaces: ' + ', '.join(info['vendorOptionsReplaced'] +
                                                              info['vendorLibrariesReplaced']), file=sys.stderr)
             profile = args.profile or ('debug' if '-DBG' in info['translatedFlags'] else 'release')
-            result = build(project, [], args.output, profile, fixes=args.fix, include_dirs=include_dirs,
+            replacements = info.get('vendorUnits', [])
+            for replacement in replacements:
+                print(f"MPARM005: Requested Pascal replacement for {replacement['library']}: "
+                      f"{replacement['source']}. API equivalence is unverified.", file=sys.stderr)
+            units = [Path(row['source']) for row in replacements]
+            result = build(project, units, args.output, profile, fixes=args.fix, include_dirs=include_dirs,
                            defines_files=plds, libraries=args.library, exclude_units=args.exclude_unit, mparm=info,
                            fpu=args.fpu, dtcm_layout=args.dtcm_layout, optimize_size=args.optimize_size,
                            goz_g2t_legacy_fpscr=args.goz_g2t_legacy_fpscr, legacy_fpscr=args.legacy_fpscr)

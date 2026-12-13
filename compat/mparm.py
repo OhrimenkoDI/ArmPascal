@@ -19,13 +19,62 @@ VENDOR_LIBRARIES = {
 VALUES = ('-FO', '-SP', '-N', '-P')
 
 
-def parse_mparm(argv, *, fpc_settings=False, exclude_units=()):
+def verify_unit_links(mappings, inputs, translated, disassembly):
+    """Require a direct call from the linked program into each requested Pascal unit."""
+    main = translated[0][2]['unit'].upper()
+    calls = set()
+    in_program = False
+    for line in disassembly.splitlines():
+        label = re.match(r'^[0-9a-f]+ <([^>]+)>:', line)
+        if label:
+            symbol = label[1].upper()
+            in_program = symbol in ('MAIN', 'PASCALMAIN') or symbol.startswith('P$' + main + '_$$_')
+        elif in_program:
+            call = re.search(r'\bblx?\s+[0-9a-f]+\s+<([^>]+)>', line)
+            if call:
+                calls.add(call[1])
+    for mapping in mappings:
+        path = Path(mapping['source'])
+        generated, code, info = translated[inputs.index(path)]
+        unit = mapping['unit'].upper()
+        if (info['kind'] != 'unit' or info['unit'].upper() != unit
+                or generated.read_bytes() != code.encode('utf-8')
+                or sha256(path.read_bytes()) != mapping['sha256']):
+            raise ValueError(f'MPARM001: Pascal replacement source mismatch: {path}')
+        targets = sorted(name for name in calls if name.upper().startswith(unit + '_$$_'))
+        if not targets:
+            raise ValueError(f'MPARM001: No direct program call to Pascal replacement {path}')
+        mapping['linkedCalls'] = targets
+
+
+def parse_mparm(argv, *, fpc_settings=False, exclude_units=(), emcl_units=()):
     values, search, flags, vendor_flags, libraries, sources, plds = {}, [], [], [], [], [], []
 
     omitted = []
 
     def fail(message):
         raise ValueError(f'MPARM001: {message}')
+
+    mappings = {}
+    if emcl_units and not fpc_settings:
+        fail('--emcl-unit requires --fpc-settings')
+    for spec in emcl_units:
+        library, sep, filename = spec.partition('=')
+        key = library.casefold()
+        if not sep or not re.fullmatch(r'[\w.-]+\.emcl', key) or Path(filename).suffix.lower() != '.mpas':
+            fail('Expected --emcl-unit NAME.emcl=PATH.mpas')
+        if key in VENDOR_LIBRARIES or key in mappings:
+            fail(f'Duplicate or built-in migration rule for {library}')
+        path = Path(filename).resolve()
+        if path.suffix.lower() != '.mpas' or not path.is_file():
+            fail(f'Pascal replacement not found: {filename}')
+        if any(m['unit'].casefold() == path.stem.casefold() for m in mappings.values()):
+            fail(f'Duplicate Pascal replacement unit {path.stem}')
+        try:
+            digest = sha256(path.read_bytes())
+        except OSError as exc:
+            fail(f'Cannot read Pascal replacement {path}: {exc}')
+        mappings[key] = {'unit': path.stem, 'source': str(path), 'sha256': digest}
 
     index = 0
     while index < len(argv):
@@ -69,12 +118,21 @@ def parse_mparm(argv, *, fpc_settings=False, exclude_units=()):
             elif suffix == '.pld':
                 plds.append(arg)
             elif suffix == '.emcl':
-                if Path(arg.replace('\\', '/')).name.casefold() not in VENDOR_LIBRARIES:
+                key = Path(arg.replace('\\', '/')).name.casefold()
+                if key in mappings:
+                    if key != arg.casefold() or 'library' in mappings[key]:
+                        fail(f'Expected exactly one bare library name for {key}')
+                    mappings[key]['library'] = arg
+                elif key in VENDOR_LIBRARIES:
+                    libraries.append(arg)
+                else:
                     fail(f'No project migration rule for vendor library {arg}')
-                libraries.append(arg)
             else:
                 fail(f'Unsupported input {arg}')
 
+    for key, mapping in mappings.items():
+        if 'library' not in mapping:
+            fail(f'Unused --emcl-unit mapping for {key}')
     if '-N' not in values or Path(values['-N']).suffix.casefold() != '.mppar':
         fail('Expected -N with a .mppar project path')
     if (vendor_flags or libraries) and not fpc_settings:
@@ -121,6 +179,10 @@ def parse_mparm(argv, *, fpc_settings=False, exclude_units=()):
     metadata = {'projectSha256': sha256(before), 'deviceOption': values.get('-P'), 'clockOptionHz': oscillator_hz,
                 'translatedFlags': flags, 'positionalSources': sources, 'vendorOptionsReplaced': vendor_flags,
                 'vendorLibrariesReplaced': libraries}
+    if mappings:
+        if any(canonical(m['source']) in excluded for m in mappings.values()):
+            fail('Pascal replacement cannot also be excluded')
+        metadata['vendorUnits'] = list(mappings.values())
     if omitted:
         metadata['vendorOptionsOmitted'] = omitted
     return project, search, flags_files, metadata

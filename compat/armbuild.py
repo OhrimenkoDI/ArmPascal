@@ -414,6 +414,7 @@ def build(cfg, profile, backend):
         from .goz_window_uart5_rx import buffer_layout
         address,byte_size,transfers=buffer_layout(dtcm_layout)
         result['fixedUART5RxDMABuffer'] = {'address': address, 'bytes': byte_size, 'transferBytes': transfers}
-    marker.write_text(json.dumps(result,indent=2)+'\n')
+    if not cfg.get('deferResultPublication'):
+        marker.write_text(json.dumps(result,indent=2)+'\n')
     print(f"BUILD OK: {name}; {target.name}; Flash {len(data)}/{target.flash_bytes}; RAM {result['staticRamBytes']}/{target.ram_bytes}; {profile}")
     return result
