@@ -2,7 +2,9 @@
 
 from .callback_project import Module
 from .const_pointers import enum_declarations
+from .fixed_string_results import value_parameters
 from .ram_scopes import ScalarScopes
+from .sbit_calls import argument_spans
 from .sbit_bindings import public_names
 from .scoped_aliases import declared_names
 
@@ -71,6 +73,57 @@ def fully_promoted(keys, first, end, extended):
     return values == [True]
 
 
+def signed_argument_spans(module, scopes, conflicts):
+    """Only unqualified calls to an earlier, uniquely defined local routine."""
+    keys = module.keys
+    if 'overload' in keys or 'label' in keys:
+        return
+
+    def signature(index):
+        if keys[index-1] not in ('function', 'procedure') or keys[index+1] != '(':
+            return None
+        params, closing = value_parameters(module.tokens, keys, index+1)
+        if 'longint' not in params:
+            return None
+        # Reject modifiers, references, defaults and complex result types.
+        if keys[index-1] == 'procedure' and keys[closing+1] == ';':
+            return params, None
+        if (keys[index-1] == 'function' and keys[closing+1:closing+2] == [':']
+                and keys[closing+3:closing+4] == [';']):
+            return params, keys[closing+2]
+        return None
+
+    known = {}
+    for routine, (_, end) in scopes.bodies.items():
+        name = keys[routine]
+        if name in conflicts:
+            continue
+        shape = signature(routine)
+        if shape is None:
+            continue
+        declarations = [b.declaration for b in scopes.names.get(name, ()) if not b.scope]
+        if declarations != [routine]:
+            # A unit may have a matching interface declaration.
+            if (len(declarations) != 2 or declarations[1] != routine
+                    or not module.public(declarations[0]) or signature(declarations[0]) != shape):
+                continue
+        known[name] = end, shape[0]
+
+    for call in range(1, len(keys)-1):
+        name = keys[call]
+        if name not in known or keys[call+1] != '(' or keys[call-1] in ('.', '@'):
+            continue
+        end, params = known[name]
+        owner = scopes.owners[call]
+        if call <= end or (owner and any(b.scope == owner for b in scopes.names[name])):
+            continue
+        spans = argument_spans(keys, call+1)
+        if len(spans) == len(params):
+            for kind, span in zip(params, spans):
+                if kind == 'longint':
+                    yield span
+
+
 def lower_extended_narrowing(tokens, path, target, project, existing_edits):
     if target != 'STM32H743VI':
         return []
@@ -78,7 +131,9 @@ def lower_extended_narrowing(tokens, path, target, project, existing_edits):
     keys = module.keys
     if 'extended' not in keys or not (DESTINATIONS.keys() | {'dword'}) & set(keys):
         return []
-    declared = {keys[index] for index in declared_names(module) | enum_declarations(module)}
+    enum_names = {keys[index] for index in enum_declarations(module)}
+    declared = {keys[index] for index in declared_names(module)} | enum_names
+    conflicts = enum_names | {module.name}
     if (module.name in PROTECTED or PROTECTED & declared
             or {'with', 'object', 'class'}.intersection(keys)):
         return []
@@ -90,6 +145,7 @@ def lower_extended_narrowing(tokens, path, target, project, existing_edits):
         if len(owners) != 1:
             return []
         names = public_names(owners[0])
+        conflicts.update(names)
         if PROTECTED.intersection(names):
             return []
         longint_shadowed |= 'longint' in names
@@ -184,6 +240,16 @@ def lower_extended_narrowing(tokens, path, target, project, existing_edits):
         helper = 'Signed' if destination == 'LongInt' else 'Unsigned'
         edits.extend(((start, start, f'System.{destination}(MikroCompat.MikroTruncExtendedTo{helper}('),
                       (stop, stop, '))')))
+    if not longint_shadowed and 'longint' in keys:
+        for first, end in signed_argument_spans(module, scopes, conflicts):
+            if expression_end(first, 'LongInt', (',', ')')) != end:
+                continue
+            start, stop = tokens[first].start, tokens[end-1].end
+            if any(start <= left < stop or (left < start < right) for left, right, _ in existing_edits):
+                continue
+            edits.extend(((start, start, 'MikroCompat.MikroTruncExtendedToSigned('),
+                          (stop, stop, ')')))
+
     casts = {}
     if not dword_shadowed:
         casts['dword'] = 'Unsigned'
