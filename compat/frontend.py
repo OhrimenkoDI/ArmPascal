@@ -304,6 +304,7 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
         string_edits.extend(lower_dma_clocks(sig, path))
         string_edits.extend(lower_gpio_inputs(sig, path))
     from .h7_sbit_registers import implicit_bits, selected_registers
+    from .f401_i2c_bits import implicit_bits as f401_i2c_bits
     peripheral_registers = selected_registers(libraries)
     from .systick import lower_systick
     core_edits,core_starts=lower_systick(sig,path,libraries,project_string_storage)
@@ -327,7 +328,7 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
         goz_shuttle_track_stop=goz_shuttle_track_stop, timer_starts=timer_starts,
         g2t_ethernet_driver=ethernet_mmio_role==G2T_DRIVER, goz_g2t_manual=goz_g2t_manual,
         fixed_bit_record=fixed_bit_record, peripheral_registers=peripheral_registers,
-        implicit_peripheral_bits=implicit_bits(libraries))
+        implicit_peripheral_bits=implicit_bits(libraries) | f401_i2c_bits(libraries))
     string_edits.extend(gpio_edits)
     if {'uart-dma-registers-h7','i2c-registers-h7'}.intersection(libraries):
         from .h7_uart_dma_registers import lower_accesses

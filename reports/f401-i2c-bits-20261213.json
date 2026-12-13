@@ -1,0 +1,349 @@
+{
+  "hardwareTested": false,
+  "source": "e6e280be94cfbeff8a903622bc505095dbaf8087be26cda0c944bd51754ec7d4",
+  "expected": [
+    1,
+    1,
+    0,
+    0,
+    0
+  ],
+  "targets": {
+    "STM32F401CC": {
+      "native": {
+        "bin": "3f7fb60f8d410215d208c894b0d76241df459a26206f9c46939c4efc6ec4a496",
+        "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d"
+      },
+      "debug": {
+        "sha256": "48cc13e30de650f960f02e684ca8ec3dcafc893e13df330543eecaf4be7cae6c",
+        "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+        "disassembly": "ded8809fee1f70179008e6ba502fa0e8d884e5b3a3a02a6be7123670ddcb8802",
+        "flash": 1197,
+        "ram": 160
+      },
+      "release": {
+        "sha256": "2b6bf92514ed3e59e73ad22fe7ea3de0f7ed8dfffbfd75e7717d7eff1550fee9",
+        "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+        "disassembly": "658f62543cc2eddd6162e199a1e6368ef7279e34ebe73348dc6c30b75cc34cab",
+        "flash": 1025,
+        "ram": 148
+      },
+      "cli": {
+        "debug": {
+          "bin": "48cc13e30de650f960f02e684ca8ec3dcafc893e13df330543eecaf4be7cae6c",
+          "disassembly": "ded8809fee1f70179008e6ba502fa0e8d884e5b3a3a02a6be7123670ddcb8802"
+        },
+        "release": {
+          "bin": "2b6bf92514ed3e59e73ad22fe7ea3de0f7ed8dfffbfd75e7717d7eff1550fee9",
+          "disassembly": "658f62543cc2eddd6162e199a1e6368ef7279e34ebe73348dc6c30b75cc34cab"
+        }
+      }
+    },
+    "STM32F401RC": {
+      "native": {
+        "bin": "3f7fb60f8d410215d208c894b0d76241df459a26206f9c46939c4efc6ec4a496",
+        "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d"
+      },
+      "debug": {
+        "sha256": "48cc13e30de650f960f02e684ca8ec3dcafc893e13df330543eecaf4be7cae6c",
+        "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+        "disassembly": "ded8809fee1f70179008e6ba502fa0e8d884e5b3a3a02a6be7123670ddcb8802",
+        "flash": 1197,
+        "ram": 160
+      },
+      "release": {
+        "sha256": "2b6bf92514ed3e59e73ad22fe7ea3de0f7ed8dfffbfd75e7717d7eff1550fee9",
+        "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+        "disassembly": "658f62543cc2eddd6162e199a1e6368ef7279e34ebe73348dc6c30b75cc34cab",
+        "flash": 1025,
+        "ram": 148
+      },
+      "cli": {
+        "debug": {
+          "bin": "48cc13e30de650f960f02e684ca8ec3dcafc893e13df330543eecaf4be7cae6c",
+          "disassembly": "ded8809fee1f70179008e6ba502fa0e8d884e5b3a3a02a6be7123670ddcb8802"
+        },
+        "release": {
+          "bin": "2b6bf92514ed3e59e73ad22fe7ea3de0f7ed8dfffbfd75e7717d7eff1550fee9",
+          "disassembly": "658f62543cc2eddd6162e199a1e6368ef7279e34ebe73348dc6c30b75cc34cab"
+        }
+      }
+    },
+    "STM32F401RE": {
+      "native": {
+        "bin": "5e6f160288e63c6d63de111d3cd91d09075812d993d7a197994f00ff5f788401",
+        "compiler": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d"
+      },
+      "debug": {
+        "sha256": "766291d5d63de07a5e9de375d11d4c7736798a61bac7f941cff20136c535051d",
+        "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+        "disassembly": "516711a6463e7199e3ed0db20b4fc15661919b97a0d920425caeff1e8576ba22",
+        "flash": 1197,
+        "ram": 160
+      },
+      "release": {
+        "sha256": "8a59070d790c4e7279098d49532be7809fb9c7fcdbaae84f3dbf3ce94e7a0737",
+        "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+        "disassembly": "333fabb6546e4d2ef6e82fa7f1f0536aecf54a29c77b5bb114bcd5b86965cdc6",
+        "flash": 1025,
+        "ram": 148
+      },
+      "cli": {
+        "debug": {
+          "bin": "766291d5d63de07a5e9de375d11d4c7736798a61bac7f941cff20136c535051d",
+          "disassembly": "516711a6463e7199e3ed0db20b4fc15661919b97a0d920425caeff1e8576ba22"
+        },
+        "release": {
+          "bin": "8a59070d790c4e7279098d49532be7809fb9c7fcdbaae84f3dbf3ce94e7a0737",
+          "disassembly": "333fabb6546e4d2ef6e82fa7f1f0536aecf54a29c77b5bb114bcd5b86965cdc6"
+        }
+      }
+    }
+  },
+  "mmio": {
+    "0": [
+      [
+        "write",
+        1107984384,
+        4,
+        0
+      ],
+      [
+        "read",
+        1107984384,
+        4,
+        0
+      ],
+      [
+        "write",
+        1107984384,
+        4,
+        1
+      ],
+      [
+        "read",
+        1107984384,
+        4,
+        1
+      ],
+      [
+        "write",
+        1107984556,
+        4,
+        1
+      ],
+      [
+        "read",
+        1107984556,
+        4,
+        1
+      ],
+      [
+        "write",
+        1107984552,
+        4,
+        0
+      ],
+      [
+        "read",
+        1107984552,
+        4,
+        0
+      ],
+      [
+        "write",
+        1107984548,
+        4,
+        0
+      ],
+      [
+        "read",
+        1107984548,
+        4,
+        0
+      ],
+      [
+        "write",
+        1107984544,
+        4,
+        0
+      ],
+      [
+        "read",
+        1107984544,
+        4,
+        0
+      ]
+    ],
+    "3": [
+      [
+        "write",
+        1107984384,
+        4,
+        0
+      ],
+      [
+        "read",
+        1107984384,
+        4,
+        1
+      ],
+      [
+        "read",
+        1107984384,
+        4,
+        1
+      ],
+      [
+        "read",
+        1107984384,
+        4,
+        1
+      ],
+      [
+        "read",
+        1107984384,
+        4,
+        0
+      ],
+      [
+        "write",
+        1107984384,
+        4,
+        1
+      ],
+      [
+        "read",
+        1107984384,
+        4,
+        1
+      ],
+      [
+        "write",
+        1107984556,
+        4,
+        1
+      ],
+      [
+        "read",
+        1107984556,
+        4,
+        1
+      ],
+      [
+        "write",
+        1107984552,
+        4,
+        0
+      ],
+      [
+        "read",
+        1107984552,
+        4,
+        0
+      ],
+      [
+        "write",
+        1107984548,
+        4,
+        0
+      ],
+      [
+        "read",
+        1107984548,
+        4,
+        0
+      ],
+      [
+        "write",
+        1107984544,
+        4,
+        0
+      ],
+      [
+        "read",
+        1107984544,
+        4,
+        0
+      ]
+    ]
+  },
+  "headers": {
+    "c": {
+      "header": {
+        "sha256": "f0c3703e752098314383eded7b0ba23e83edfe779f9fa1da9d8aa3f185dc4fb0",
+        "url": "https://raw.githubusercontent.com/STMicroelectronics/cmsis-device-f4/8c79dcf2f1d866d139a5d66240083ae6194b6dd1/Include/stm32f401xc.h"
+      },
+      "fields": {
+        "PE": {
+          "address": "0x40005400",
+          "bit": 0,
+          "alias": "0x420a8000"
+        },
+        "DMAEN": {
+          "address": "0x40005404",
+          "bit": 11,
+          "alias": "0x420a80ac"
+        },
+        "ITBUFEN": {
+          "address": "0x40005404",
+          "bit": 10,
+          "alias": "0x420a80a8"
+        },
+        "ITEVTEN": {
+          "address": "0x40005404",
+          "bit": 9,
+          "alias": "0x420a80a4"
+        },
+        "ITERREN": {
+          "address": "0x40005404",
+          "bit": 8,
+          "alias": "0x420a80a0"
+        }
+      }
+    },
+    "e": {
+      "header": {
+        "sha256": "43fcc46381c6da7bc94b691ba76370f9fe959189a9720dda5db57f93b1eb5bc4",
+        "url": "https://raw.githubusercontent.com/STMicroelectronics/cmsis-device-f4/8c79dcf2f1d866d139a5d66240083ae6194b6dd1/Include/stm32f401xe.h"
+      },
+      "fields": {
+        "PE": {
+          "address": "0x40005400",
+          "bit": 0,
+          "alias": "0x420a8000"
+        },
+        "DMAEN": {
+          "address": "0x40005404",
+          "bit": 11,
+          "alias": "0x420a80ac"
+        },
+        "ITBUFEN": {
+          "address": "0x40005404",
+          "bit": 10,
+          "alias": "0x420a80a8"
+        },
+        "ITEVTEN": {
+          "address": "0x40005404",
+          "bit": 9,
+          "alias": "0x420a80a4"
+        },
+        "ITERREN": {
+          "address": "0x40005404",
+          "bit": 8,
+          "alias": "0x420a80a0"
+        }
+      }
+    }
+  },
+  "projectDiagnostics": {
+    "debug-original": "<root>\\build\\ordinary-units-1052\\projects\\private\\GozStend\\uADXL345401.mpas(45,7) Error: Identifier not found \"PE_I2C1_CR1_bit\"",
+    "debug-enabled": "<root>\\build\\ordinary-units-1052\\projects\\private\\GozStend\\uADXL345401.mpas(201,3) Error: Identifier not found \"DMA1_S7PAR\"",
+    "release-original": "<root>\\build\\ordinary-units-1052\\projects\\private\\GozStend\\uADXL345401.mpas(45,7) Error: Identifier not found \"PE_I2C1_CR1_bit\"",
+    "release-enabled": "<root>\\build\\ordinary-units-1052\\projects\\private\\GozStend\\uADXL345401.mpas(201,3) Error: Identifier not found \"DMA1_S7PAR\""
+  },
+  "before": {
+    "neutral": "<root>\\build\\rc-1340\\inputs\\EnaProbe.mpas(4,3) Error: Identifier not found \"PE_I2C1_CR1_bit\"",
+    "listed": "<root>\\build\\ordinary-units-1052\\projects\\private\\GozStend\\uADXL345401.mpas(45,7) Error: Identifier not found \"PE_I2C1_CR1_bit\""
+  }
+}

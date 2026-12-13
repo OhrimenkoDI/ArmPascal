@@ -33,6 +33,8 @@ class SBitBinding:
     def read_expression(self):
         if self.peripheral:
             word, policy = self.peripheral
+            if policy == 'bitband':
+                return f'(MikroCompat.__APCVolatileLoad32(@{word}) and 1)'
             if policy == 'action':
                 raise ValueError('Write-one command register cannot be read')
             return f'((MikroCompat.__APCVolatileLoad32(@{word}) shr {self.bit}) and 1)'
@@ -61,6 +63,8 @@ class SBitBinding:
             is_set = value in ('1','$1')
             mask = f'${1 << self.bit:X}'
             store = f'MikroCompat.__APCVolatileStore32(@{word}, '
+            if policy == 'bitband':
+                return store+value+')'
             if policy in ('action', 'w1c'):
                 return store+mask+')' if is_set else 'begin end'
             read = f'MikroCompat.__APCVolatileLoad32(@{word})'
