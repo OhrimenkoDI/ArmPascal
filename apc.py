@@ -217,6 +217,9 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
         if mparm and mparm.get('vendorUnits'):
             from compat.mparm import check_unit_declarations
             check_unit_declarations(mparm['vendorUnits'], inputs, source_texts)
+            if any('externalContract' in row for row in mparm['vendorUnits']):
+                from compat.external_contracts import validate_contracts
+                validate_contracts(mparm['vendorUnits'], inputs, source_texts, flags, KNOWN_PREDEFINED)
         if legacy_cli_scope:
             from compat.project_scope import plan_imports
             from compat.preprocessor import insert_mapped_text
@@ -636,6 +639,8 @@ def main(argv=None):
     mparm_cmd.add_argument('--emcl-unit', action='append', default=[], metavar='NAME.emcl=PATH.mpas',
                            help='With --fpc-settings, require a linked call from the program to the Pascal substitute, directly or through source units')
     mparm_cmd.add_argument('--exclude-unit', action='append', default=[])
+    mparm_cmd.add_argument('--external-contract', action='append', default=[], metavar='NAME.emcl=EXCLUDED.mpas',
+                           help='Check public EXTERNAL declarations of an excluded unit against its --emcl-unit provider')
     mparm_cmd.add_argument('--fix', choices=FIX_NAMES, action='append', default=[])
     mparm_cmd.add_argument('--fpc-settings', action='store_true',
                            help='Use FPC settings and explicit runtime units in place of recognized vendor options and libraries. -UICD is omitted with a warning.')
@@ -662,6 +667,10 @@ def main(argv=None):
                 project, include_dirs, plds, info = parse_mparm(
                     legacy, fpc_settings=args.fpc_settings, exclude_units=args.exclude_unit,
                     emcl_units=args.emcl_unit, extra_plds=extra_plds)
+                if args.external_contract:
+                    from compat.mparm import attach_contracts
+                    attach_contracts(info, args.external_contract, project, args.exclude_unit,
+                                     include_dirs, args.output.resolve())
                 # build() rejects nested inputs before taking its lock or clearing old results.
                 # Route invalid replacement paths through the same safe retirement as parse errors.
                 if info.get('vendorUnits'):

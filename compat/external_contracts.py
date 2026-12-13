@@ -8,7 +8,7 @@ import json
 from pathlib import Path
 
 from .preprocessor import preprocess
-from .project import read_source
+from .project import read_source, sha256
 from .project_scope import SourceScope
 
 
@@ -125,6 +125,13 @@ def _public(scope):
         if name in SCALARS:
             _fail(scope, entry, 'public name shadows a scalar type')
         entries[name] = entry
+    # Do not silently drop malformed clauses such as "X: Word external;".
+    accounted = {e.external.start for e in entries.values() if e.external}
+    for i, key in enumerate(scope.keys):
+        if key == 'implementation':
+            break
+        if key == 'external' and scope.tokens[i].start not in accounted:
+            scope.fail(i, 'Unsupported EXTERNAL contract syntax')
     return entries
 
 
@@ -146,12 +153,40 @@ def compare(original, replacement):
         actual = available.get(entry.token.text.lower())
         if actual is None:
             _fail(original, entry, 'missing in replacement')
+        if actual.kind != entry.kind:
+            _fail(replacement, actual, 'different declaration kind')
         found = _shape(replacement, actual, available)
         if expected != found:
             _fail(replacement, actual, f'expected {expected!r}, found {found!r}')
         rows.append(dict(name=entry.token.text, shape=expected, originalLine=entry.token.line,
                          replacementLine=actual.token.line))
     return rows
+
+
+def validate_contracts(mappings, inputs, sources, flags, known_flags):
+    """Use exactly the active provider text and the same initial CPU and PLD flags."""
+    for mapping in mappings:
+        contract = mapping.get('externalContract')
+        if contract is None:
+            continue
+        path = Path(contract['path'])
+        raw, encoding = read_source(path)
+        if sha256(raw.encode(encoding)) != contract['sha256']:
+            raise ValueError(f'MPARM006: EXTERNAL declaration changed: {path}')
+        # No include loader for excluded units. Reject active includes rather than
+        # introduce untracked dependencies or change the project's search roots.
+        active, info = preprocess(raw, str(path), flags, known_flags=known_flags)
+        if info.get('fpuDirectives'):
+            directive = info['fpuDirectives'][0]
+            raise ValueError(f"{path}({directive['line']},{directive['column']}) Error: MP028: "
+                             'FPUTYPE in excluded EXTERNAL declarations is not supported')
+        provider = Path(mapping['source'])
+        text = sources[inputs.index(provider)]
+        matched = compare(SourceScope(active, path, 'unit'), SourceScope(text, provider, 'unit'))
+        contract.update(checkedBinaryABI=False, checkedImplementation=False,
+                        matchedDeclarations=matched, flags=sorted(flags),
+                        activeDeclarationSha256=sha256(active.encode()),
+                        activeReplacementSha256=sha256(text.encode()))
 
 
 def main():

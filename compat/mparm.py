@@ -115,6 +115,10 @@ class ProjectSelection:
             # can now alias a newly selected exclusion without changing its bytes.
             try:
                 check_unit_sources(replacements, current, sources, diagnostic='MPARM006')
+                for row in replacements:
+                    contract = row.get('externalContract')
+                    if contract and (contract['excludedUnit'], Path(contract['path'])) not in resolved_exclusions(current):
+                        raise ValueError(f"MPARM006: EXTERNAL declaration selection changed: {contract['path']}")
             except OSError as exc:
                 raise ValueError(f"MPARM006: Cannot recheck replacements of {current['path']}: {exc}") from exc
         return search
@@ -129,6 +133,7 @@ def verify_resolved_inputs(metadata, project, selection=None):
             raise ValueError(f"MPARM006: Input differs from --emcl-unit validation for "
                              f"{rule['library']}: {rule['source']}")
     rows = [*resolved['sources'], *resolved['definesFiles']]
+    rows.extend(unit['externalContract'] for unit in metadata.get('vendorUnits', ()) if 'externalContract' in unit)
     if project is not None:
         rows.append(project)
     _verify_files(rows)
@@ -286,6 +291,37 @@ def verify_unit_links(mappings, inputs, translated, disassembly):
 def _library_key(name):
     """Compare lowercase filenames without folding sharp s into two separate letters."""
     return name.lower()
+
+
+def attach_contracts(metadata, specs, project, exclude_units, search, output):
+    """Bind each explicit request to one vendor rule and one manifest exclusion."""
+    mappings = {_library_key(u['library']): u for u in metadata.get('vendorUnits', ())}
+    try:
+        _, _, _, report = build_inputs(project, exclude_units, search)
+        if report['sha256'] != metadata['projectSha256']:
+            raise ValueError('project changed while resolving declarations')
+        excluded = resolved_exclusions(report)
+        selected = []
+        for spec in specs:
+            library, sep, requested = spec.partition('=')
+            if not sep or Path(requested).suffix.lower() not in ('.mpas', '.pas'):
+                raise ValueError('expected NAME.emcl=EXCLUDED.mpas')
+            rule = mappings.get(_library_key(library))
+            if rule is None or 'externalContract' in rule:
+                raise ValueError(f'expected one matching --emcl-unit for {library}')
+            matches = [(name, path) for name, path in excluded
+                       if project_entry_key(name) == project_entry_key(requested)]
+            if len(matches) != 1:
+                raise ValueError(f'expected one existing --exclude-unit for {requested}')
+            name, path = matches[0]
+            if path.is_relative_to(output) or path.suffix.lower() not in ('.mpas', '.pas'):
+                raise ValueError(f'expected Pascal source outside output directory: {path}')
+            if any(path.samefile(other) for other in selected) or path.samefile(rule['source']):
+                raise ValueError(f'non-unique EXTERNAL declaration source: {path}')
+            selected.append(path)
+            rule['externalContract'] = dict(excludedUnit=name, path=str(path), sha256=sha256(path.read_bytes()))
+    except (OSError, ValueError) as exc:
+        raise ValueError(f'MPARM001: --external-contract: {exc}') from exc
 
 
 def option_value(option, value):
@@ -523,6 +559,8 @@ def record_driver_options(metadata, options, profile):
             driver.append(f'{option}={value}')
     for unit in metadata.get('vendorUnits', ()):
         driver.append(f"--emcl-unit={unit['library']}={unit['source']}")
+        if 'externalContract' in unit:
+            driver.append(f"--external-contract={unit['library']}={unit['externalContract']['excludedUnit']}")
     source = '--profile' if options.profile is not None else (
         '-DBG' if '-DBG' in metadata['translatedFlags'] else 'default')
     arguments = [*driver, '--', *metadata.get('legacyArguments', ())]
