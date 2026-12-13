@@ -538,12 +538,20 @@ def _retire_mparm_result(output, argv, previous):
         return
     index = indices[0]
     value = argv[index][2:] or (argv[index + 1] if index + 1 < len(argv) else '')
-    if value.startswith('-') or Path(value.strip('"')).suffix.lower() != '.mppar':
+    if value.startswith('-'):
+        return
+    from compat.mparm import option_value
+    try:
+        # A malformed -N cannot establish ownership, even if an earlier option failed first.
+        value = option_value('-N', value)
+    except ValueError:
+        return
+    if Path(value).suffix.lower() != '.mppar':
         return
     output = output.absolute()
     marker = output / 'build-result.json'
     try:
-        project = Path(value.strip('"')).resolve()
+        project = Path(value).resolve()
         if project.is_relative_to(output) or _mparm_result_stamp(output) != previous:
             return
         # Establish ownership before opening the backend lock in append mode.

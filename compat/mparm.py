@@ -239,6 +239,17 @@ def _library_key(name):
     return name.lower()
 
 
+def option_value(option, value):
+    """At the argv boundary accept an unquoted value or one literal enclosing pair."""
+    if '"' in value:
+        if value.count('"') != 2 or not (value.startswith('"') and value.endswith('"')):
+            raise ValueError(f'MPARM001: Malformed quotes in value for {option}')
+        value = value[1:-1]
+    if not value:
+        raise ValueError(f'MPARM001: Missing value for {option}')
+    return value
+
+
 def parse_mparm(argv, *, fpc_settings=False, exclude_units=(), emcl_units=(), extra_plds=None):
     values, search, flags, vendor_flags, libraries, sources, plds = {}, [], [], [], [], [], []
 
@@ -299,9 +310,7 @@ def parse_mparm(argv, *, fpc_settings=False, exclude_units=(), emcl_units=(), ex
                     fail(f'Missing value for {option}')
                 value = argv[index]
                 index += 1
-            value = value.strip('"')
-            if not value:
-                fail(f'Missing value for {option}')
+            value = option_value(option, value)
             if option == '-SP':
                 search.append(Path(value).resolve())
                 ordered.extend([option, str(search[-1])])
