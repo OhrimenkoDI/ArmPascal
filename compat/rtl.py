@@ -15,6 +15,20 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def fpv4_thumb2(source):
+    """Apply the embedded FPv4-SP startup fix to a private FPC 3.2.2 include."""
+    # The Thumb-2 SysInitFPU enables single-precision hardware but overrides
+    # generic.inc's SysInitFPU, leaving the binary64 helper mask empty.
+    newline = b'\r\n' if b'\r\n' in source else b'\n'
+    anchor = newline.join((b'Procedure SysInitFPU;{$ifdef SYSTEMINLINE}inline;{$endif}',
+                           b'begin', b'  { Enable FPU exceptions, but disable INEXACT, UNDERFLOW, DENORMAL }',
+                           b'  asm'))
+    if source.count(anchor) != 1:
+        raise ValueError('RTL001: Unexpected Thumb-2 SysInitFPU in FPC sources')
+    mask = b'  softfloat_exception_mask:=[float_flag_underflow,float_flag_inexact,float_flag_denormal];'
+    return source.replace(anchor, anchor.replace(b'begin'+newline, b'begin'+newline+mask+newline))
+
+
 def ensure_compact_rtl(backend, arch='ARMV6M', fpu='SOFT'):
     if arch not in ('ARMV6M','ARMV7M','ARMV7EM'):
         raise ValueError('Unsupported compact RTL architecture')
@@ -44,6 +58,13 @@ def ensure_compact_rtl(backend, arch='ARMV6M', fpu='SOFT'):
         for name in artifacts: (out/name).unlink(missing_ok=True)
         common = [str(compiler),'-n','-Tembedded','-Cp'+arch,'-Cf'+fpu,'-O2','-CX','-Ur','-Xr','-darm',
                   '-FD'+str(gnu),'-XParm-none-eabi-','-Fu'+str(out),'-FU'+str(out),'-FE'+str(out)]
+        if arch == 'ARMV7EM' and fpu == 'FPV4_S16':
+            # Apply only in this fingerprint's private RTL build. Both the
+            # original include and this patch generator are fingerprinted.
+            overlay = out/'fpv4'
+            overlay.mkdir(exist_ok=True)
+            (overlay/'thumb2.inc').write_bytes(fpv4_thumb2((rtl/'arm/thumb2.inc').read_bytes()))
+            common.append('-Fi'+str(overlay))
         common += ['-Fi'+str(rtl/p) for p in ['inc','arm','embedded','objpas']]
         commands = []
         for source, flags in [(rtl/'embedded/system.pp', ['-Us','-Sg','@'+str(rtl/'embedded/system.cfg'),'-SfNORESOURCES']),

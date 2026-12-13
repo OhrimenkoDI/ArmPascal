@@ -136,6 +136,14 @@ def run_case(target, profile, fpu, expected, baseline):
         old_date = '2026/12/09'
         row.update(previousSha256=recorded['binSha256'], previousDate=old_date,
                    comparison=compare(current, recorded['binSha256'], old_date))
+        if target.hardware_fpu == 'FPV4_S16':
+            # Verify BOTH hashes. The startup fix must not silently disappear,
+            # and no further binary change is covered by this transition.
+            transitions = read(ROOT/'tests/fixtures/fpv4-type-transitions.json')
+            approved, = [t for t in transitions if (t['target'], t['profile']) == (target.name, profile)]
+            assert row['previousSha256'] == approved['previousSha256']
+            assert digest == approved['binSha256'], (target.name, profile, digest)
+            row['comparison'] = 'verified-fpv4-startup'
     return row
 
 

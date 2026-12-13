@@ -1,0 +1,532 @@
+{
+  "thumb2": "a349090f9214e916eb3f755fdb50490d9813af43d42d0bb0f2200b013e132d39",
+  "fixture": "407d1929a65cc5c3270f4a9daf8ef192df7b27f8fb917858727f9c1a755cea86",
+  "hardwareTested": false,
+  "rows": [
+    {
+      "cpu": "STM32F401CC",
+      "profile": "debug",
+      "fpu": "auto",
+      "case": "underflow",
+      "sha256": "ecaedd021e6734ff8dd77f37e5e3b152dcf604295046ed7534c374bb94513c1c",
+      "flash": 5345,
+      "ram": 544,
+      "compiler": "566f4a1abea0e42ef86a56e314e5b025eee627e8fb80573948a9da264deb559d",
+      "fingerprint": "d2f5c97c16ff3cc51548b9ee546a0e7ae8de1f53ce6b618967bf0e05691d2b65",
+      "mask": 50,
+      "raised": [
+        16
+      ],
+      "error": 0,
+      "halted": false,
+      "binary64": "8000093445b87316"
+    },
+    {
+      "cpu": "STM32F401CC",
+      "profile": "debug",
+      "fpu": "auto",
+      "case": "overflow",
+      "sha256": "a3dab0585d0b88d8a9304d40ae705193ae4983894bdc91d52d1f4867986cbf66",
+      "flash": 5365,
+      "ram": 544,
+      "compiler": "566f4a1abea0e42ef86a56e314e5b025eee627e8fb80573948a9da264deb559d",
+      "fingerprint": "d2f5c97c16ff3cc51548b9ee546a0e7ae8de1f53ce6b618967bf0e05691d2b65",
+      "mask": 50,
+      "raised": [
+        40
+      ],
+      "error": 205,
+      "halted": true,
+      "binary64": null
+    },
+    {
+      "cpu": "STM32F401CC",
+      "profile": "debug",
+      "fpu": "auto",
+      "case": "zero",
+      "sha256": "814c434554b33d12a88f02a2b3cd0ab73e9c66c6d4c2e8bd29f9855ffdd7f343",
+      "flash": 6129,
+      "ram": 544,
+      "compiler": "566f4a1abea0e42ef86a56e314e5b025eee627e8fb80573948a9da264deb559d",
+      "fingerprint": "d2f5c97c16ff3cc51548b9ee546a0e7ae8de1f53ce6b618967bf0e05691d2b65",
+      "mask": 50,
+      "raised": [
+        4
+      ],
+      "error": 208,
+      "halted": true,
+      "binary64": null
+    },
+    {
+      "cpu": "STM32F401CC",
+      "profile": "debug",
+      "fpu": "auto",
+      "case": "invalid",
+      "sha256": "4d458cae00a198eedd0ab6e8d1011f748aab27ed3001cd6c6b93b8b7d581bc7c",
+      "flash": 6129,
+      "ram": 544,
+      "compiler": "566f4a1abea0e42ef86a56e314e5b025eee627e8fb80573948a9da264deb559d",
+      "fingerprint": "d2f5c97c16ff3cc51548b9ee546a0e7ae8de1f53ce6b618967bf0e05691d2b65",
+      "mask": 50,
+      "raised": [
+        1
+      ],
+      "error": 207,
+      "halted": true,
+      "binary64": null
+    },
+    {
+      "cpu": "STM32F401CC",
+      "profile": "debug",
+      "fpu": "soft",
+      "case": "underflow",
+      "sha256": "1a9deb751cbc8148436853c1dd2feef71234b3e56a0d2812b2f09389eb94a18d",
+      "flash": 5269,
+      "ram": 544,
+      "compiler": "566f4a1abea0e42ef86a56e314e5b025eee627e8fb80573948a9da264deb559d",
+      "fingerprint": "296330a9ffa29cad3e795e0bc063dad7411429fd3199127f5bd89b0faea67a9a",
+      "mask": 50,
+      "raised": [
+        16
+      ],
+      "error": 0,
+      "halted": false,
+      "binary64": "8000093445b87316"
+    },
+    {
+      "cpu": "STM32F401CC",
+      "profile": "debug",
+      "fpu": "soft",
+      "case": "overflow",
+      "sha256": "51e572bff67a1344583ae1f040c057884efffb68a49118947ed94d5f7a205a93",
+      "flash": 5289,
+      "ram": 544,
+      "compiler": "566f4a1abea0e42ef86a56e314e5b025eee627e8fb80573948a9da264deb559d",
+      "fingerprint": "296330a9ffa29cad3e795e0bc063dad7411429fd3199127f5bd89b0faea67a9a",
+      "mask": 50,
+      "raised": [
+        40
+      ],
+      "error": 205,
+      "halted": true,
+      "binary64": null
+    },
+    {
+      "cpu": "STM32F401CC",
+      "profile": "debug",
+      "fpu": "soft",
+      "case": "zero",
+      "sha256": "1189c57617ddfcf29f03e7a20f5395ac502c9217ac56aaac0654fe69f523e9b5",
+      "flash": 6053,
+      "ram": 544,
+      "compiler": "566f4a1abea0e42ef86a56e314e5b025eee627e8fb80573948a9da264deb559d",
+      "fingerprint": "296330a9ffa29cad3e795e0bc063dad7411429fd3199127f5bd89b0faea67a9a",
+      "mask": 50,
+      "raised": [
+        4
+      ],
+      "error": 208,
+      "halted": true,
+      "binary64": null
+    },
+    {
+      "cpu": "STM32F401CC",
+      "profile": "debug",
+      "fpu": "soft",
+      "case": "invalid",
+      "sha256": "1dae57d47515f9ca5fc7e35afef74b9c593500cf33587359782c7d1c7396258a",
+      "flash": 6053,
+      "ram": 544,
+      "compiler": "566f4a1abea0e42ef86a56e314e5b025eee627e8fb80573948a9da264deb559d",
+      "fingerprint": "296330a9ffa29cad3e795e0bc063dad7411429fd3199127f5bd89b0faea67a9a",
+      "mask": 50,
+      "raised": [
+        1
+      ],
+      "error": 207,
+      "halted": true,
+      "binary64": null
+    },
+    {
+      "cpu": "STM32F401CC",
+      "profile": "release",
+      "fpu": "auto",
+      "case": "underflow",
+      "sha256": "0d04e036ad2674e8725027bde433b1df87bb8b0bdbf43df7bd75fb0fa6d3b196",
+      "flash": 5321,
+      "ram": 544,
+      "compiler": "566f4a1abea0e42ef86a56e314e5b025eee627e8fb80573948a9da264deb559d",
+      "fingerprint": "d2f5c97c16ff3cc51548b9ee546a0e7ae8de1f53ce6b618967bf0e05691d2b65",
+      "mask": 50,
+      "raised": [
+        16
+      ],
+      "error": 0,
+      "halted": false,
+      "binary64": "8000093445b87316"
+    },
+    {
+      "cpu": "STM32F401CC",
+      "profile": "release",
+      "fpu": "auto",
+      "case": "overflow",
+      "sha256": "abeb2664f998cb491882758b618f94522bf5842ff781f6f9526ea24fa4227f61",
+      "flash": 5341,
+      "ram": 544,
+      "compiler": "566f4a1abea0e42ef86a56e314e5b025eee627e8fb80573948a9da264deb559d",
+      "fingerprint": "d2f5c97c16ff3cc51548b9ee546a0e7ae8de1f53ce6b618967bf0e05691d2b65",
+      "mask": 50,
+      "raised": [
+        40
+      ],
+      "error": 205,
+      "halted": true,
+      "binary64": null
+    },
+    {
+      "cpu": "STM32F401CC",
+      "profile": "release",
+      "fpu": "auto",
+      "case": "zero",
+      "sha256": "8b79e2bd071c1698adfa533834f6432323a46c378a1fc96001c211690eb34f69",
+      "flash": 6105,
+      "ram": 544,
+      "compiler": "566f4a1abea0e42ef86a56e314e5b025eee627e8fb80573948a9da264deb559d",
+      "fingerprint": "d2f5c97c16ff3cc51548b9ee546a0e7ae8de1f53ce6b618967bf0e05691d2b65",
+      "mask": 50,
+      "raised": [
+        4
+      ],
+      "error": 208,
+      "halted": true,
+      "binary64": null
+    },
+    {
+      "cpu": "STM32F401CC",
+      "profile": "release",
+      "fpu": "auto",
+      "case": "invalid",
+      "sha256": "51e87c0b125540a80cc2a9c0de942c962b078e147ec79512389c0462ee55ac51",
+      "flash": 6101,
+      "ram": 544,
+      "compiler": "566f4a1abea0e42ef86a56e314e5b025eee627e8fb80573948a9da264deb559d",
+      "fingerprint": "d2f5c97c16ff3cc51548b9ee546a0e7ae8de1f53ce6b618967bf0e05691d2b65",
+      "mask": 50,
+      "raised": [
+        1
+      ],
+      "error": 207,
+      "halted": true,
+      "binary64": null
+    },
+    {
+      "cpu": "STM32F401CC",
+      "profile": "release",
+      "fpu": "soft",
+      "case": "underflow",
+      "sha256": "29273d789ad65d54809cb8096509461b064cd20e5c2be261336f2b77c03b27f4",
+      "flash": 5245,
+      "ram": 544,
+      "compiler": "566f4a1abea0e42ef86a56e314e5b025eee627e8fb80573948a9da264deb559d",
+      "fingerprint": "296330a9ffa29cad3e795e0bc063dad7411429fd3199127f5bd89b0faea67a9a",
+      "mask": 50,
+      "raised": [
+        16
+      ],
+      "error": 0,
+      "halted": false,
+      "binary64": "8000093445b87316"
+    },
+    {
+      "cpu": "STM32F401CC",
+      "profile": "release",
+      "fpu": "soft",
+      "case": "overflow",
+      "sha256": "2d21a3c4d6a8eece2db117973b262952481cb1016c7a4e8dcc65ee6d2a2de82e",
+      "flash": 5265,
+      "ram": 544,
+      "compiler": "566f4a1abea0e42ef86a56e314e5b025eee627e8fb80573948a9da264deb559d",
+      "fingerprint": "296330a9ffa29cad3e795e0bc063dad7411429fd3199127f5bd89b0faea67a9a",
+      "mask": 50,
+      "raised": [
+        40
+      ],
+      "error": 205,
+      "halted": true,
+      "binary64": null
+    },
+    {
+      "cpu": "STM32F401CC",
+      "profile": "release",
+      "fpu": "soft",
+      "case": "zero",
+      "sha256": "9df7ec65cc4003ee8e75da4f1e34b87e9a6f09c287a7be16d326695cace0988c",
+      "flash": 6029,
+      "ram": 544,
+      "compiler": "566f4a1abea0e42ef86a56e314e5b025eee627e8fb80573948a9da264deb559d",
+      "fingerprint": "296330a9ffa29cad3e795e0bc063dad7411429fd3199127f5bd89b0faea67a9a",
+      "mask": 50,
+      "raised": [
+        4
+      ],
+      "error": 208,
+      "halted": true,
+      "binary64": null
+    },
+    {
+      "cpu": "STM32F401CC",
+      "profile": "release",
+      "fpu": "soft",
+      "case": "invalid",
+      "sha256": "49c080fa7f9b7a78e4a7265b561dc42e89c598fbb906b531bd0c5caa92b9c8a7",
+      "flash": 6025,
+      "ram": 544,
+      "compiler": "566f4a1abea0e42ef86a56e314e5b025eee627e8fb80573948a9da264deb559d",
+      "fingerprint": "296330a9ffa29cad3e795e0bc063dad7411429fd3199127f5bd89b0faea67a9a",
+      "mask": 50,
+      "raised": [
+        1
+      ],
+      "error": 207,
+      "halted": true,
+      "binary64": null
+    },
+    {
+      "cpu": "STM32F401RC",
+      "profile": "debug",
+      "fpu": "auto",
+      "case": "underflow",
+      "sha256": "ecaedd021e6734ff8dd77f37e5e3b152dcf604295046ed7534c374bb94513c1c",
+      "flash": 5345,
+      "ram": 544,
+      "compiler": "566f4a1abea0e42ef86a56e314e5b025eee627e8fb80573948a9da264deb559d",
+      "fingerprint": "d2f5c97c16ff3cc51548b9ee546a0e7ae8de1f53ce6b618967bf0e05691d2b65",
+      "mask": 50,
+      "raised": [
+        16
+      ],
+      "error": 0,
+      "halted": false,
+      "binary64": "8000093445b87316"
+    },
+    {
+      "cpu": "STM32F401RC",
+      "profile": "release",
+      "fpu": "auto",
+      "case": "underflow",
+      "sha256": "0d04e036ad2674e8725027bde433b1df87bb8b0bdbf43df7bd75fb0fa6d3b196",
+      "flash": 5321,
+      "ram": 544,
+      "compiler": "566f4a1abea0e42ef86a56e314e5b025eee627e8fb80573948a9da264deb559d",
+      "fingerprint": "d2f5c97c16ff3cc51548b9ee546a0e7ae8de1f53ce6b618967bf0e05691d2b65",
+      "mask": 50,
+      "raised": [
+        16
+      ],
+      "error": 0,
+      "halted": false,
+      "binary64": "8000093445b87316"
+    },
+    {
+      "cpu": "STM32F401RE",
+      "profile": "debug",
+      "fpu": "auto",
+      "case": "underflow",
+      "sha256": "dc55544633928c136a0d2e3a528b2139ca02c79d9b1f8d5ccf8287471ace87df",
+      "flash": 5345,
+      "ram": 544,
+      "compiler": "566f4a1abea0e42ef86a56e314e5b025eee627e8fb80573948a9da264deb559d",
+      "fingerprint": "d2f5c97c16ff3cc51548b9ee546a0e7ae8de1f53ce6b618967bf0e05691d2b65",
+      "mask": 50,
+      "raised": [
+        16
+      ],
+      "error": 0,
+      "halted": false,
+      "binary64": "8000093445b87316"
+    },
+    {
+      "cpu": "STM32F401RE",
+      "profile": "release",
+      "fpu": "auto",
+      "case": "underflow",
+      "sha256": "e30b160aa989b1227a085e0d6870c877bf1f624381f642025a56db65685d2daf",
+      "flash": 5321,
+      "ram": 544,
+      "compiler": "566f4a1abea0e42ef86a56e314e5b025eee627e8fb80573948a9da264deb559d",
+      "fingerprint": "d2f5c97c16ff3cc51548b9ee546a0e7ae8de1f53ce6b618967bf0e05691d2b65",
+      "mask": 50,
+      "raised": [
+        16
+      ],
+      "error": 0,
+      "halted": false,
+      "binary64": "8000093445b87316"
+    },
+    {
+      "cpu": "STM32F405RG",
+      "profile": "debug",
+      "fpu": "auto",
+      "case": "underflow",
+      "sha256": "4892bbdac823cfd22d7233df82732c89f3e2e309df52b60229270c048166c991",
+      "flash": 5333,
+      "ram": 544,
+      "compiler": "566f4a1abea0e42ef86a56e314e5b025eee627e8fb80573948a9da264deb559d",
+      "fingerprint": "d2f5c97c16ff3cc51548b9ee546a0e7ae8de1f53ce6b618967bf0e05691d2b65",
+      "mask": 50,
+      "raised": [
+        16
+      ],
+      "error": 0,
+      "halted": false,
+      "binary64": "8000093445b87316"
+    },
+    {
+      "cpu": "STM32F405RG",
+      "profile": "release",
+      "fpu": "auto",
+      "case": "underflow",
+      "sha256": "55c416bbd1441e8cc012df3c0a3649ec01572bbd7a6758ce10e0b1ed2e2862fc",
+      "flash": 5309,
+      "ram": 544,
+      "compiler": "566f4a1abea0e42ef86a56e314e5b025eee627e8fb80573948a9da264deb559d",
+      "fingerprint": "d2f5c97c16ff3cc51548b9ee546a0e7ae8de1f53ce6b618967bf0e05691d2b65",
+      "mask": 50,
+      "raised": [
+        16
+      ],
+      "error": 0,
+      "halted": false,
+      "binary64": "8000093445b87316"
+    },
+    {
+      "cpu": "STM32F407VG",
+      "profile": "debug",
+      "fpu": "auto",
+      "case": "underflow",
+      "sha256": "698f8069c4bcf74e4a823116924541d119c5fad800a09255325e316d1a2c527b",
+      "flash": 5333,
+      "ram": 544,
+      "compiler": "566f4a1abea0e42ef86a56e314e5b025eee627e8fb80573948a9da264deb559d",
+      "fingerprint": "d2f5c97c16ff3cc51548b9ee546a0e7ae8de1f53ce6b618967bf0e05691d2b65",
+      "mask": 50,
+      "raised": [
+        16
+      ],
+      "error": 0,
+      "halted": false,
+      "binary64": "8000093445b87316"
+    },
+    {
+      "cpu": "STM32F407VG",
+      "profile": "release",
+      "fpu": "auto",
+      "case": "underflow",
+      "sha256": "ae625c7140666364df5f642c802b522d5bcc08167a6f2f9a3039f1101e600fd7",
+      "flash": 5309,
+      "ram": 544,
+      "compiler": "566f4a1abea0e42ef86a56e314e5b025eee627e8fb80573948a9da264deb559d",
+      "fingerprint": "d2f5c97c16ff3cc51548b9ee546a0e7ae8de1f53ce6b618967bf0e05691d2b65",
+      "mask": 50,
+      "raised": [
+        16
+      ],
+      "error": 0,
+      "halted": false,
+      "binary64": "8000093445b87316"
+    }
+  ],
+  "typeTransitions": [
+    {
+      "target": "STM32F401CC",
+      "profile": "debug",
+      "previousSha256": "cef8f0f1ae0ae4334854b5a05c92b9600fc80e12c660e22acbc20974b90f7c0a",
+      "controlSha256": "d5cb4a2ca597e392809d8eb90ca9cac9ebf2660e65c33df772f6d329f4cc2200",
+      "binSha256": "3a479d91756ef48e46e15e449e97d4c77b3b5ba107e88b1c31f1dcf90175742e",
+      "flashDelta": 32,
+      "ramDelta": 8
+    },
+    {
+      "target": "STM32F401CC",
+      "profile": "release",
+      "previousSha256": "b501f68b146cb93ddf38447c4a2d513ea79fe6edbf7781ba4e2b12ed351e0cb3",
+      "controlSha256": "4cae7acd551908d30de6915c724ff85b38dae53e46f52d2a56d69dec78d5d5e3",
+      "binSha256": "f8e3ba168cb200050c3eda3776c25b1055285ef1e367726f083a7371e441b2f9",
+      "flashDelta": 32,
+      "ramDelta": 12
+    },
+    {
+      "target": "STM32F401RC",
+      "profile": "debug",
+      "previousSha256": "cef8f0f1ae0ae4334854b5a05c92b9600fc80e12c660e22acbc20974b90f7c0a",
+      "controlSha256": "d5cb4a2ca597e392809d8eb90ca9cac9ebf2660e65c33df772f6d329f4cc2200",
+      "binSha256": "3a479d91756ef48e46e15e449e97d4c77b3b5ba107e88b1c31f1dcf90175742e",
+      "flashDelta": 32,
+      "ramDelta": 8
+    },
+    {
+      "target": "STM32F401RC",
+      "profile": "release",
+      "previousSha256": "b501f68b146cb93ddf38447c4a2d513ea79fe6edbf7781ba4e2b12ed351e0cb3",
+      "controlSha256": "4cae7acd551908d30de6915c724ff85b38dae53e46f52d2a56d69dec78d5d5e3",
+      "binSha256": "f8e3ba168cb200050c3eda3776c25b1055285ef1e367726f083a7371e441b2f9",
+      "flashDelta": 32,
+      "ramDelta": 12
+    },
+    {
+      "target": "STM32F401RE",
+      "profile": "debug",
+      "previousSha256": "ed68e3dac3bacd7fe309f8b2f13ce1d7d77a050fd3b6f805071d046ac07cea4d",
+      "controlSha256": "7f675192be1b86d84bb05f3005a91dcf04580b9c921b951ed78ca9975718a065",
+      "binSha256": "40702f1cefae0d29ff0a5c25b530ab5c897679a1ecd27ab69baf57c4d87c22de",
+      "flashDelta": 32,
+      "ramDelta": 8
+    },
+    {
+      "target": "STM32F401RE",
+      "profile": "release",
+      "previousSha256": "4fd1e247baddc1c2f22fb500d4ced69145c7195690932be47bce93419e6a7518",
+      "controlSha256": "44009c51525ff1075ab17b3048a263f76c87089d0f70ef5dc6d5dacb15a8dc05",
+      "binSha256": "eaabf79723180d40eec47d3626cc554b295725300cf3af2ed911d57cf2065c5a",
+      "flashDelta": 32,
+      "ramDelta": 12
+    },
+    {
+      "target": "STM32F405RG",
+      "profile": "debug",
+      "previousSha256": "d6b7db8fc1379e4c8f95753afcd589302a919a764bd2792f812883ade29351ed",
+      "controlSha256": "d581272940d666dfc00ba468ecd6746c61d1874e2d272a2127b04c6a62ddab55",
+      "binSha256": "d6c3ed556dc3dc2790060cd1d3f05a64ffe68bfc7e232301a193031d4fb8033f",
+      "flashDelta": 32,
+      "ramDelta": 8
+    },
+    {
+      "target": "STM32F405RG",
+      "profile": "release",
+      "previousSha256": "4b460acc6e145fec3e542de9c88226f84260ccef88ec453872e1daf1152d52ba",
+      "controlSha256": "ace0571196e30f0ae7c0408f5ebffb71a81e2b3bb682f5412fcb280b7217de52",
+      "binSha256": "9c8ecab353916ea18682b17881d3745f420a583c8d316461107d6e53729731c9",
+      "flashDelta": 32,
+      "ramDelta": 12
+    },
+    {
+      "target": "STM32F407VG",
+      "profile": "debug",
+      "previousSha256": "687cd0b0cf7605efed29e6bb20cd086309dd6f4a729bca668822daba791f43de",
+      "controlSha256": "2e10025c34880742a30a7da2a76d54afecdf1f8e72689a437b25dd59cbcd32db",
+      "binSha256": "f369dd317e2d1b35880470dd5c6ea35e6156ee73ff62b6529204e02ea76c4119",
+      "flashDelta": 32,
+      "ramDelta": 8
+    },
+    {
+      "target": "STM32F407VG",
+      "profile": "release",
+      "previousSha256": "ca22ff0f4575d2cec9d18656dbe345df0e92d13a507e3946da6acf27e9fec65d",
+      "controlSha256": "844248aa4bd03fdcee4727cb26e70516a0926c990611c09541c5403a82c26ca9",
+      "binSha256": "f6ae34301ba1c0fe4bafbf22086892319d3ad8b364cca9c67fe598fbac134193",
+      "flashDelta": 32,
+      "ramDelta": 12
+    }
+  ],
+  "previousRtl": "786aa3d4c9daf0fa1c493850eb86476d8e4567c5656c4636d754acd6b027ba20"
+}
