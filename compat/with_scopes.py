@@ -84,13 +84,28 @@ def _local_pointer_scope(module, index, pointer, obj, unsigned, unique):
     if not begin < index-5 < index < end:
         return None
 
-    # Accept only direct unsigned value parameters, never references.
+    def binding_at(pos, storage):
+        name = keys[pos]
+        bindings = scopes.names.get(name, ())
+        if (unique(name) != pos or len(bindings) != 1 or bindings[0].scope != routine
+                or bindings[0].storage != storage or bindings[0].declaration != pos):
+            return None
+        return bindings[0]
+
+    # Validate each name in A,B:Word against the same formal section.
+    # A value parameter must never be inferred from a VAR/CONST/OUT group.
     cursor = routine + 1
     if keys[cursor] == '(':
         cursor += 1
         while cursor + 3 < begin:
-            if (module.tokens[cursor].kind != 'id' or keys[cursor+1] != ':'
-                    or keys[cursor+2] not in unsigned):
+            formal = binding_at(cursor, 'value-parameter')
+            if (formal is None or formal.kind not in unsigned
+                    or keys[cursor] in ('var', 'const', 'out', 'constref')):
+                return None
+            if keys[cursor+1] == ',':
+                cursor += 2
+                continue
+            if keys[cursor+1:cursor+3] != [':', formal.kind]:
                 return None
             cursor += 4
             if keys[cursor-1] == ')':
@@ -107,19 +122,17 @@ def _local_pointer_scope(module, index, pointer, obj, unsigned, unique):
     # unshadowed direct unsigned locals (including groups like A,B:Word).
     required = {pointer, obj}
     while cursor < begin:
-        name = keys[cursor]
-        bindings = scopes.names.get(name, ())
-        if (unique(name) != cursor or len(bindings) != 1 or bindings[0].scope != routine
-                or bindings[0].storage != 'local' or bindings[0].declaration != cursor):
+        local = binding_at(cursor, 'local')
+        if local is None:
             return None
         if cursor in required:
             required.remove(cursor)
             cursor += 5 if keys[cursor+2] == '^' else 4
-        elif bindings[0].kind not in unsigned:
+        elif local.kind not in unsigned:
             return None
         elif keys[cursor+1] == ',':
             cursor += 2
-        elif keys[cursor+1:cursor+4] == [':', bindings[0].kind, ';']:
+        elif keys[cursor+1:cursor+4] == [':', local.kind, ';']:
             cursor += 4
         else:
             return None
