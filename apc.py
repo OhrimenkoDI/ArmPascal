@@ -7,7 +7,7 @@ import re
 import sys
 from compat.frontend import translate, compiler_location, CompatibilityError
 from compat.strings import project_symbols
-from compat.project import build_inputs, inspect_project, read_source
+from compat.project import build_inputs, check_excluded_sources, inspect_project, read_source
 
 ROOT = Path(__file__).resolve().parent
 
@@ -56,6 +56,8 @@ def build(main, units, output, profile, *, rtl_profile='compact', fixes=(), targ
                 from compat.mparm import check_unit_sources
                 check_unit_sources(mparm['vendorUnits'], project, listed)
                 inputs = [inputs[0], *(path for path in inputs[1:] if path not in listed[1:])]
+            elif project['excludedUnits'] and len(inputs) > 1:
+                check_excluded_sources(project, inputs[1:])
             project['additionalSources'] = [str(path) for path in inputs[1:]]
             inputs = [*listed, *inputs[1:]]
             if any(path.is_relative_to(output) for path in inputs):

@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 import re
 
-from .project import build_inputs, read_project, sha256
+from .project import build_inputs, read_project, resolved_exclusions, sha256
 
 
 STRUCTURAL = {'-MSF', '-DBG', '-LHF', '-BIN', '-RA'}
@@ -34,17 +34,7 @@ def check_positional_paths(checks, listed):
 
 def check_unit_sources(mappings, project, listed):
     """Check actual project files under the build lock, before adding replacements."""
-    root = Path(project['path']).parent
-    search = [root, *map(Path, project['searchPaths'])]
-    excluded = []
-    # build_inputs has already located retained units. For excluded ones follow
-    # the same first-hit order without requiring an omitted file to exist.
-    for name in project['excludedUnits']:
-        for directory in search:
-            candidate = (directory / name.replace('\\', '/')).resolve()
-            if candidate.is_file():
-                excluded.append((name, candidate))
-                break
+    excluded = resolved_exclusions(project)
 
     for row in mappings:
         path = Path(row['source'])

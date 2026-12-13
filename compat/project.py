@@ -34,6 +34,28 @@ def read_project(project):
             'definesFiles': values('PLDS', 'file'), 'libraries': values('Useses', 'file')}
 
 
+def resolved_exclusions(project):
+    """Match the first existing file, using the same precedence as build_inputs."""
+    search = [Path(project['path']).parent, *map(Path, project['searchPaths'])]
+    excluded = []
+    for name in project['excludedUnits']:
+        for directory in search:
+            candidate = (directory / name.replace('\\', '/')).resolve()
+            if candidate.is_file():
+                excluded.append((name, candidate))
+                break
+    return excluded
+
+
+def check_excluded_sources(project, sources):
+    """Reject file aliases, but allow a different unit with the same basename."""
+    for name, old in resolved_exclusions(project):
+        for path in sources:
+            if path.samefile(old):
+                raise ValueError(f"PROJ001: {project['path']}: {path} reintroduces "
+                                 f"excluded unit {name} resolved to {old}")
+
+
 def build_inputs(project, exclude_units=(), include_dirs=()):
     project = Path(project).resolve()
     before = project.read_bytes()
@@ -80,6 +102,8 @@ def build_inputs(project, exclude_units=(), include_dirs=()):
                                                                       if key in excluded],
             'legacyLibraries': cfg['libraries'], 'searchPaths': [str(path) for path in search],
             'missingSearchPaths': [str(path) for path in configured if path not in active]}
+    if excluded:
+        check_excluded_sources(meta, inputs)
     return inputs, flags, search, meta
 
 

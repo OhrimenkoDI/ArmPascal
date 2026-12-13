@@ -1,0 +1,281 @@
+{
+  "executed": false,
+  "hardwareTested": false,
+  "projects": [
+    {
+      "target": "STM32F401CC",
+      "projectSha256": "ab19f045b00472e38ecef7cc808e9f8eb4e71615659b2ba14fa5887043735ff3",
+      "excluded": "uUSBOTGCDC401.mpas",
+      "excludedSha256": "40da70676bf0ac983edef12cb17dbd05982a81a6f45e3c401159d6fdcc9f32c5",
+      "listedCount": 7,
+      "retained": 6,
+      "fix": "servo-flash-addresses",
+      "libraries": [
+        "gpio-f401",
+        "nvic-f401",
+        "dma1-flags-f401",
+        "tim3-pins-f401",
+        "tim3-registers-f401",
+        "dma1-config-f401",
+        "dma1-buffers-f401",
+        "dma1-start-f401",
+        "delay-f401",
+        "clock-hse25-f401"
+      ],
+      "images": {
+        "listed-debug": {
+          "error": "<root>\\legacy-snapshots\\autonomy-20261206\\ServoEEPROM\\uUSBOTGCDC401.mpas(37,62) Error: MP028: Expected a public declaration separator"
+        },
+        "listed-release": {
+          "error": "<root>\\legacy-snapshots\\autonomy-20261206\\ServoEEPROM\\uUSBOTGCDC401.mpas(37,62) Error: MP028: Expected a public declaration separator"
+        },
+        "adapted-debug": {
+          "sha256": "cc85437953f455fde437b0ca98fc8bf4aa528ca53b3d8713a99ba299bb23d0b6",
+          "disasm": "00d990d4e52505e438b55e2077094715475de4c183e2412bcfead17fe2a13eba",
+          "flash": 38937,
+          "ram": 2060,
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "reset": "0x80003a1"
+        },
+        "adapted-release": {
+          "sha256": "db06ff3d8c1879cba8c765a63f2c0319b0d17e59a3034447e14103626c39732e",
+          "disasm": "fb839c0eeed9da89e77492b1d1d74846dbaf62d68202572d6dee7f7b3abc04d9",
+          "flash": 25169,
+          "ram": 2056,
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "reset": "0x8000355"
+        }
+      },
+      "inputs": {
+        "legacy-snapshots/autonomy-20261206/ServoEEPROM/ServoEEPROM.mpas": "af21f97065525dbd28ddcbc96d5900e7bedc108214c9d07b52e5a4a1b2bfce34",
+        "legacy-snapshots/autonomy-20261206/ServoEEPROM/uTim3DMA401.mpas": "8220aa19fd8d9d1f84132a0c7c96d1cafccb49770035e5a3040fb46457e040d8",
+        "legacy-snapshots/autonomy-20261206/ServoEEPROM/USBdsc.mpas": "7ce50223a5982d55b822b3e166b2397865ec8e390c43051a0e85067a2c6cb8bd",
+        "legacy-snapshots/autonomy-20261206/ServoEEPROM/uFlash.mpas": "6f77554c7dc4201b0e89bcbba9fa52b88d011ef07389c6bdb38bf034010363f2",
+        "legacy-snapshots/autonomy-20261206/ServoEEPROM/uPWM.mpas": "7f9b75398661c1d28f21ea9d75b394a6a18cbe239ae9c1ee6d6387ba763031e2",
+        "legacy-snapshots/autonomy-20261206/ServoEEPROM/uCLI6.mpas": "4e3dddfa25e3c5cfd2fecf5aeaeeb3866656768f2bc368433b2f60401428e337",
+        "legacy-snapshots/autonomy-20261206/ServoEEPROM/uMCUConfig.mpas": "c89393001a2a9febdcd523bba82996e815e4d67e67311db18976816d0e3f086a",
+        "libraries/usb/ArmUSBDeviceState.mpas": "8251147fad1e9f7ff80556fc2a2160a2b221df7613e85558174fe78d29edd961",
+        "libraries/usb/ArmUSBSetup.mpas": "4fa407d74b711aec797c7c11fff08d28561ed6d1e2296714165dc9dabb229def",
+        "libraries/usb/ArmUSBDescriptors.mpas": "337a6502c8f8a31cc2552d667bb39fbf5120374dfafa336c97218cf659ff5133",
+        "libraries/usb/ArmUSBEP0.mpas": "eb1abdd855fc70daaff966054c673c7b94bd5af9d8f140c5799e67bbbcc07ca2",
+        "libraries/usb/ArmUSBDescriptorTransfer.mpas": "513f85db4f358ff1a7eb191f1213ba55248f3f30d9321957722ac36002f2df2c",
+        "libraries/usb/ArmUSBStandardControl.mpas": "c388e2141c4b4350814b8cfa77f0b772bbe3f175dd41e4704e62ff47ea42d443",
+        "libraries/usb/ArmUSBCDCControl.mpas": "84508b65d29afeeb409b7f9cdf42d2ac291ef200af3a32017a9686ec1bd4bf5a",
+        "libraries/usb/ArmUSBACMDevice.mpas": "9529f3ee4c900bd06cabe0488bcb5b166b1b701c4c27075b047adaa230e2ebca",
+        "libraries/usb/ArmUSBF401Rx.mpas": "a2697120614ee639f4b4768c3b458648c69801c6df3d9abbf363cc1cc6a35747",
+        "libraries/usb/ArmUSBF401Core.mpas": "8396f2414a7dffff53b018643843bf4e97c83c4f4d6034ae0457413b1e5997d5",
+        "libraries/usb/uUSBOTGCDC401.mpas": "742ff87807ccdd000454a6b360fa47a5642273229f941d3f6893f9ab38f94ba4"
+      }
+    },
+    {
+      "target": "STM32F401RC",
+      "projectSha256": "d70025bd69f1e1d5770723952a337b45b4b9530a11a669be68568c9129f021eb",
+      "excluded": "uADXL345401.mpas",
+      "excludedSha256": "7166edf2d829c73deb238bb94ae5fc0f1295b9d2901b2e0af2df7b3160b3fe85",
+      "listedCount": 10,
+      "retained": 9,
+      "fix": "goz-systick-reload",
+      "libraries": [
+        "gpio-f401",
+        "nvic-f401",
+        "systick-f401",
+        "serial-reads-f401",
+        "dma-config-f401",
+        "dma-buffers-f401",
+        "uart1-f401",
+        "timer-input-f401",
+        "dma1-flags-f401",
+        "tim3-pins-f401",
+        "tim3-registers-f401",
+        "dma1-config-f401",
+        "dma1-buffers-f401",
+        "dma1-start-f401",
+        "timer-tick-f401",
+        "delay-f401",
+        "integer-sqrt-f401"
+      ],
+      "images": {
+        "listed-debug": {
+          "error": "<root>\\build\\ordinary-units-1052\\projects\\private\\GozStend\\uADXL345401.mpas(45,7) Error: Identifier not found \"PE_I2C1_CR1_bit\""
+        },
+        "listed-release": {
+          "error": "<root>\\build\\ordinary-units-1052\\projects\\private\\GozStend\\uADXL345401.mpas(45,7) Error: Identifier not found \"PE_I2C1_CR1_bit\""
+        },
+        "adapted-debug": {
+          "sha256": "318f389c86557203cec05767c77d922087b046fddcf0c160aaa9029dd8a7edf0",
+          "disasm": "b099578189651c49cdbcca1d844d14da37188aa1714f76a67c0fc09d548c5c62",
+          "flash": 40181,
+          "ram": 6696,
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "reset": "0x80026c5"
+        },
+        "adapted-release": {
+          "sha256": "412fd6562c53519b94fa3938babc7041b9773708a6cc14dd372e6e789a67a2b6",
+          "disasm": "5dcbd248bb712918b4a42e13909e72177e050c00e32d056e4bc2fb8b43692d7e",
+          "flash": 30365,
+          "ram": 6696,
+          "compiler": "2a363b037823de42eb1ebba1058d7371ed2fd996fd04a6a8a62d7501a17c5cb8",
+          "reset": "0x80026b9"
+        }
+      },
+      "inputs": {
+        "build/ordinary-units-1052/projects/private/GozStend/F401.mpas": "992f5f29c8eba802b4eb1a320b168d8b980401cb63c76b92559e83b8e6a06f58",
+        "build/ordinary-units-1052/projects/private/GozStend/Dev1585.mpas": "2054b5bf4c05695bb17280bca721226f16cbc47ce39bdfb3df2864cad4e4e1e6",
+        "build/ordinary-units-1052/projects/private/GozStend/uTimer401.mpas": "306572d1057860456103da381e9f5bb2f24888306c863d6e16518fde865d9433",
+        "build/ordinary-units-1052/projects/private/GozStend/uHX711.mpas": "12effd88b3f664492613873558e20b8fe7139a1e395dfb58aa84aad9c8cadc1c",
+        "build/ordinary-units-1052/projects/private/GozStend/uADXL345Soft.mpas": "ed2d6f475e0e6924c232f9aa69d3befca19818722ffc5dbbf83dfb471b3e5291",
+        "build/ordinary-units-1052/projects/private/GozStend/uTim3DMA401.mpas": "7ee60261665499ec895f0d067c43bdc1065f4edfd48b767d12770062e9d51380",
+        "build/ordinary-units-1052/projects/private/GozStend/uTim1Ext.mpas": "d85f4c1fbd11ee360c68416ca8510355b79e76c2006c7bfe4017d28579e42f93",
+        "build/ordinary-units-1052/projects/private/GozStend/uTiming.mpas": "36c49ad9f5ef4394c0c96d9346b078353d27e8e9f9c6c8da1078ab6e8d038e40",
+        "build/ordinary-units-1052/projects/private/GozStend/uUSART1DMA2p401.mpas": "b80e36fe675da1af550b0703bee967df3634028a0448fd1305d43a09bf34bf89"
+      }
+    }
+  ],
+  "standInputs": {
+    "-uUSART2DMA1p401.mpas": {
+      "source": "legacy-snapshots/autonomy-20261206/GozStend/-uUSART2DMA1p401.mpas",
+      "sha256": "e18dd31b7a48f296aa878a6eec72b1b0858a856e5d19a0fc6dda5da0733c2519"
+    },
+    "Dev1585 (\u0432\u0435\u0440\u0441\u0438\u044f \u043e\u0442 29.09.2024 21-46-54).mpas": {
+      "source": "legacy-snapshots/autonomy-20261206/GozStend/Dev1585 (\u0432\u0435\u0440\u0441\u0438\u044f \u043e\u0442 29.09.2024 21-46-54).mpas",
+      "sha256": "aedc8790b37570ce7b7ccf86813e5ae14dc7cf32db4d0491b1839e9e7d518abe"
+    },
+    "Dev1585.mpas": {
+      "source": "legacy-snapshots/autonomy-20261206/GozStend/Dev1585.mpas",
+      "sha256": "2054b5bf4c05695bb17280bca721226f16cbc47ce39bdfb3df2864cad4e4e1e6"
+    },
+    "F401.cfg": {
+      "source": "legacy-snapshots/autonomy-20261206/GozStend/F401.cfg",
+      "sha256": "173f49303b952fc05a1c521b694e0439a59faa83994a97f92ae78de9dd60d18e"
+    },
+    "F401.mpas": {
+      "source": "build/goz-f401-native-debug/20261208T093733Z/inputs/F401.mpas",
+      "sha256": "992f5f29c8eba802b4eb1a320b168d8b980401cb63c76b92559e83b8e6a06f58"
+    },
+    "F401.mppar": {
+      "source": "legacy-snapshots/autonomy-20261206/GozStend/F401.mppar",
+      "sha256": "d70025bd69f1e1d5770723952a337b45b4b9530a11a669be68568c9129f021eb"
+    },
+    "MCU_MIGRATION.md": {
+      "source": "legacy-snapshots/autonomy-20261206/GozStend/MCU_MIGRATION.md",
+      "sha256": "748b9b47dca910b72dff3b069ef2bafe3cbe904bd91976b7329d05135a2ec9c5"
+    },
+    "uADXL345401.mpas": {
+      "source": "legacy-snapshots/autonomy-20261206/GozStend/uADXL345401.mpas",
+      "sha256": "7166edf2d829c73deb238bb94ae5fc0f1295b9d2901b2e0af2df7b3160b3fe85"
+    },
+    "uADXL345Soft.mpas": {
+      "source": "legacy-snapshots/autonomy-20261206/GozStend/uADXL345Soft.mpas",
+      "sha256": "ed2d6f475e0e6924c232f9aa69d3befca19818722ffc5dbbf83dfb471b3e5291"
+    },
+    "uHX711.mpas": {
+      "source": "legacy-snapshots/autonomy-20261206/GozStend/uHX711.mpas",
+      "sha256": "12effd88b3f664492613873558e20b8fe7139a1e395dfb58aa84aad9c8cadc1c"
+    },
+    "uTim1Ext.mpas": {
+      "source": "legacy-snapshots/autonomy-20261206/GozStend/uTim1Ext.mpas",
+      "sha256": "d85f4c1fbd11ee360c68416ca8510355b79e76c2006c7bfe4017d28579e42f93"
+    },
+    "uTim3DMA401.mpas": {
+      "source": "legacy-snapshots/autonomy-20261206/GozStend/uTim3DMA401.mpas",
+      "sha256": "7ee60261665499ec895f0d067c43bdc1065f4edfd48b767d12770062e9d51380"
+    },
+    "uTimer401.mpas": {
+      "source": "legacy-snapshots/autonomy-20261206/GozStend/uTimer401.mpas",
+      "sha256": "306572d1057860456103da381e9f5bb2f24888306c863d6e16518fde865d9433"
+    },
+    "uTiming.mpas": {
+      "source": "legacy-snapshots/autonomy-20261206/GozStend/uTiming.mpas",
+      "sha256": "36c49ad9f5ef4394c0c96d9346b078353d27e8e9f9c6c8da1078ab6e8d038e40"
+    },
+    "uUSART1DMA2p401.mpas": {
+      "source": "legacy-snapshots/autonomy-20261206/GozStend/uUSART1DMA2p401.mpas",
+      "sha256": "b80e36fe675da1af550b0703bee967df3634028a0448fd1305d43a09bf34bf89"
+    }
+  },
+  "neutral": [
+    {
+      "target": "STM32F401CC",
+      "profile": "debug",
+      "sha256": "23b335a839a3c1b9c7af2b96dd8b7170cd3d65fb45b21640132b51470cd85c72",
+      "values": [
+        22,
+        45,
+        0
+      ]
+    },
+    {
+      "target": "STM32F401CC",
+      "profile": "release",
+      "sha256": "b82a4db4d2dd30d59fdf1ed136d16657d0d5057ff11a188bee58651f07ff0988",
+      "values": [
+        22,
+        45,
+        0
+      ]
+    },
+    {
+      "target": "STM32F401RC",
+      "profile": "debug",
+      "sha256": "23b335a839a3c1b9c7af2b96dd8b7170cd3d65fb45b21640132b51470cd85c72",
+      "values": [
+        22,
+        45,
+        0
+      ]
+    },
+    {
+      "target": "STM32F401RC",
+      "profile": "release",
+      "sha256": "b82a4db4d2dd30d59fdf1ed136d16657d0d5057ff11a188bee58651f07ff0988",
+      "values": [
+        22,
+        45,
+        0
+      ]
+    }
+  ],
+  "originalConflict": [
+    {
+      "target": "STM32F401CC",
+      "profile": "debug",
+      "sha256": "b61d28cadcf4995d9c5b55eec295c5704735765de9edecfbf070ccbab4a98eb0",
+      "values": [
+        14,
+        27,
+        0
+      ]
+    },
+    {
+      "target": "STM32F401CC",
+      "profile": "release",
+      "sha256": "20d2d3c94464e3986cf2be8a10fa422cbd5654e25f867eb200d586d42dfd15c0",
+      "values": [
+        14,
+        27,
+        0
+      ]
+    },
+    {
+      "target": "STM32F401RC",
+      "profile": "debug",
+      "sha256": "b61d28cadcf4995d9c5b55eec295c5704735765de9edecfbf070ccbab4a98eb0",
+      "values": [
+        14,
+        27,
+        0
+      ]
+    },
+    {
+      "target": "STM32F401RC",
+      "profile": "release",
+      "sha256": "20d2d3c94464e3986cf2be8a10fa422cbd5654e25f867eb200d586d42dfd15c0",
+      "values": [
+        14,
+        27,
+        0
+      ]
+    }
+  ],
+  "mismatchedSnapshotFileSha256": "5f1f4d229281763b36a3e939337f3dfd0044b55c6fe460653cf29e76a3eeeb4d"
+}
