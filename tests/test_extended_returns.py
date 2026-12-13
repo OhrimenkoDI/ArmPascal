@@ -34,7 +34,7 @@ class ExtendedReturnsTests(unittest.TestCase):
 
     def test_no_guessing_from_expression_or_arity(self):
         for expr in ('Echo(K)', 'Echo(X)+K', 'Echo(X*(K*K))', 'Echo()', 'Echo(X,Y)', 'U.Echo(X)',
-                     'Echo(F(X))', 'Echo(Echo(X))', 'Echo(Unknown)', 'Echo(X[0])', 'Echo(X'):
+                     'Echo(F(X))', 'Echo(Echo(K))', 'Echo(Unknown)', 'Echo(X[0])', 'Echo(X'):
             with self.subTest(expr=expr):
                 self.assertNotIn(CALL, convert(HEAD+ECHO+'begin Y:='+expr+';end.'))
 
@@ -78,6 +78,61 @@ class ExtendedReturnsTests(unittest.TestCase):
         for key in ('Echo(', 'X + K', '- K', 'Y:=K'):
             column = text.splitlines()[1].index(key)+1
             self.assertEqual(original_location(mapping, 2, column), (2, src.splitlines()[1].index(key)+1))
+
+    def test_direct_chain_is_narrowed_once(self):
+        for depth in (2, 3, 8, 32):
+            with self.subTest(depth=depth):
+                expr = 'Echo('*depth+'X'+')'*depth
+                src = HEAD+ECHO+SINK+'begin Y:='+expr+';Keep('+expr+');Y:=LongInt('+expr+');end.'
+                code = convert(src)
+                self.assertEqual(code.count(CALL+expr+')'), 3)
+                self.assertEqual(code.count(CALL), 3)
+                self.assertEqual(code.count('Echo('), 3*depth+1)
+                self.assertNotIn(CALL, convert(src, 'STM32F401CC'))
+
+    def test_chain_positions_and_other_parameters(self):
+        combine = 'function Add(A,B:Extended;Delta:LongInt):Extended;begin Result:=A+B+Delta;end;'
+        for expr in ('Add(Echo(X),X,K)', 'Add(X,Echo(X),K)', 'Echo(Add(Echo(X),X,K))',
+                     'Add(X,Echo(X+K),K)+K'):
+            with self.subTest(expr=expr):
+                src = ('program P;'+ECHO+combine+SINK+'procedure R(X:Extended;K:LongInt);\n'
+                       'begin Keep('+expr+'); K:=K;end;begin end.')
+                code, mapping = translate(src, target=TARGET)
+                self.assertEqual(code.count(CALL), 1)
+                self.assertIn(CALL+expr+')', code)
+                for marker in ('Add(', 'Echo(', ',K)', 'K:=K'):
+                    column = code.splitlines()[1].index(marker)+1
+                    self.assertEqual(original_location(mapping, 2, column),
+                                     (2, src.splitlines()[1].index(marker)+1))
+
+    def test_no_sibling_calls_or_unknown_arguments(self):
+        add = 'function Add(A,B:Extended):Extended;begin Result:=A+B;end;'
+        for expr in ('Add(Echo(X),Echo(X))', 'Add(Echo(X),X+K)', 'Add(Echo(X),K)',
+                     'Echo(Add(Echo(X),Echo(X)))', 'Echo(Echo(X)+K)', 'Echo(Echo(X,K))',
+                     'Echo(Echo(X+K*K))', 'Echo(U.Echo(X))', 'Echo(Echo(X[0]))'):
+            with self.subTest(expr=expr):
+                src = ('program P;'+ECHO+add+'procedure R(X:Extended;K:LongInt);var Y:LongInt;'
+                       'begin Y:='+expr+';end;begin end.')
+                self.assertNotIn(CALL, convert(src))
+
+    def test_chain_excludes_mutable_sibling_bindings(self):
+        shift = 'function Shift(V:Extended;B:LongInt):Extended;begin Result:=V+B;end;'
+        for prefix in ('procedure R;begin ', 'procedure R(var K:LongInt);begin ',
+                       'procedure R(K:LongInt);var Saved:^LongInt;begin Saved:=@K;',
+                       'procedure R(K:LongInt);var Echo:Extended;begin '):
+            with self.subTest(prefix=prefix):
+                src = HEAD+ECHO+shift+prefix+'Y:=Shift(Echo(X),K);end;begin end.'
+                self.assertNotIn(CALL, convert(src))
+
+    def test_chain_requires_matching_formals_and_return_types(self):
+        expr = 'begin Y:=Echo(Inner(X));end.'
+        for inner in (ECHO.replace('V:Extended', 'var V:Extended'),
+                      ECHO.replace('V:Extended', 'const V:Extended'),
+                      ECHO.replace('):Extended', '):Real'), ECHO+ECHO):
+            with self.subTest(inner=inner):
+                self.assertNotIn(CALL, convert(HEAD+ECHO+inner.replace('Echo', 'Inner')+expr))
+        var_sink = SINK.replace('V:LongInt', 'var V:LongInt')
+        self.assertNotIn(CALL, convert(HEAD+ECHO+var_sink+'begin Keep(Echo(Echo(X)));end.'))
 
     def test_unproven_declarations(self):
         for fn in (ECHO+ECHO, ECHO.replace('V:Extended', 'var V:Extended'),

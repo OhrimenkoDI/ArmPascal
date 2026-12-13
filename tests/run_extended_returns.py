@@ -91,7 +91,7 @@ def reference(expected):
     return rows
 
 
-def execute(out, fpu, count, name=NAME, *, shift_inputs=None):
+def execute(out, fpu, count, name=NAME, *, shift_inputs=None, call_counts=None, events=None):
     """Observe the actual return registers at the instruction following each BL."""
     from unicorn import Uc, UC_ARCH_ARM, UC_MODE_MCLASS, UC_MODE_THUMB, UC_HOOK_CODE, UC_HOOK_MEM_WRITE
     from unicorn import arm_const as arm
@@ -103,8 +103,9 @@ def execute(out, fpu, count, name=NAME, *, shift_inputs=None):
     assert ('<float64_add>' in code) == soft
     assert 'vcvt.u32.f64' not in code
     sites = {}
-    for symbol, number in [('ECHOVALUE', 2), ('SHIFTVALUE', 2), ('NARROWVALUE', 1),
-                           ('MIKROTRUNCEXTENDEDTOSIGNED', 4)]:
+    if call_counts is None:
+        call_counts = dict(ECHOVALUE=2, SHIFTVALUE=2, NARROWVALUE=1, MIKROTRUNCEXTENDEDTOSIGNED=4)
+    for symbol, number in call_counts.items():
         pattern = r'^\s*([0-9a-f]+):\s+[0-9a-f]{4} [0-9a-f]{4}\s+bl\s+\w+ <[^>]*_\$\$_'+symbol+r'\$'
         calls = re.findall(pattern, code, re.M)
         assert len(calls) == number, (symbol, calls)
@@ -137,6 +138,8 @@ def execute(out, fpu, count, name=NAME, *, shift_inputs=None):
         if name in ('ECHOVALUE', 'SHIFTVALUE'):
             value |= uc.reg_read(arm.UC_ARM_REG_R1) << 32
         returns[name].append(value)
+        if events is not None:
+            events.append(name)
 
     def finish(uc, access, addr, size, value, user):
         if addr == results + count*4 and size == 4 and value == MARKER:

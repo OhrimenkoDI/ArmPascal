@@ -1,0 +1,12 @@
+program UnderflowProbe;
+var Results: array[0..2] of DWord;
+    X, Y: Extended;
+begin
+  System.PLongWord(@X)^ := $8B70E62B;
+  System.PLongWord(System.PtrUInt(@X)+4)^ := $80001268;
+  Y := X / 2.0;
+  Results[0] := System.PLongWord(@Y)^;
+  Results[1] := System.PLongWord(System.PtrUInt(@Y)+4)^;
+  Results[2] := $600D5132;
+  while true do;
+end.

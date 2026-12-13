@@ -127,21 +127,38 @@ def local_value_calls(module, scopes, conflicts):
             yield call, params, result, spans
 
 
-def signed_contexts(module, scopes, conflicts, extended_actual):
-    """Resolve non-nested calls whose argument types need no implicit conversion."""
-    arguments = []
+def signed_contexts(module, scopes, conflicts, extended_actual, address_scopes):
+    """Resolve a single chain of Extended calls, from innermost to outermost."""
+    calls = list(local_value_calls(module, scopes, conflicts))
+    arguments = [span for _, params, _, spans in calls
+                 for kind, span in zip(params, spans) if kind == 'longint']
     returns = {}
-    for call, params, result, spans in local_value_calls(module, scopes, conflicts):
-        arguments.extend(span for kind, span in zip(params, spans) if kind == 'longint')
+    # A nested call follows its parent in token order. No recursive parsing
+    # or rewriting is needed, and only the final signed conversion is emitted.
+    for call, params, result, spans in reversed(calls):
         if result != 'extended':
             continue
+        nested = [first for first, end in spans if returns.get(first) == end]
+        if len(nested) > 1:
+            continue  # Evaluation order of two independent calls is unproven.
         try:
             for kind, (first, end) in zip(params, spans):
-                if kind == 'extended':
+                if kind == 'extended' and first in nested:
+                    continue
+                if kind == 'extended' and not nested:
                     if not extended_actual(first, end):
                         break
-                elif (kind != 'longint' or end != first+1 or module.tokens[first].kind != 'id'
-                      or scopes.resolve(first).kind != 'LongInt'):
+                    continue
+                if (kind not in ('longint', 'extended') or end != first+1
+                        or module.tokens[first].kind != 'id'):
+                    break
+                binding = scopes.resolve(first)
+                if binding.kind != TYPES[kind]:
+                    break
+                # A nested call must not change another actual while the
+                # parent evaluates its argument list.
+                if nested and (binding.storage not in ('local', 'value-parameter')
+                               or binding.scope in address_scopes):
                     break
             else:
                 returns[call] = spans[-1][1]+1
@@ -261,7 +278,7 @@ def lower_extended_narrowing(tokens, path, target, project, existing_edits):
 
     arguments, returns = (), {}
     if not longint_shadowed and 'longint' in keys:
-        arguments, returns = signed_contexts(module, scopes, conflicts, extended_actual)
+        arguments, returns = signed_contexts(module, scopes, conflicts, extended_actual, address_scopes)
 
     for index in range(2, len(keys) - 1):
         if keys[index] != ':=' or keys[index - 2] not in BOUNDARIES:
