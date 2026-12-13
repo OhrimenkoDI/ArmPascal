@@ -35,7 +35,7 @@ class SBitBinding:
             word, policy = self.peripheral
             if policy == 'bitband':
                 return f'(MikroCompat.__APCVolatileLoad32(@{word}) and 1)'
-            if policy == 'action':
+            if policy in ('action', 'trigger'):
                 raise ValueError('Write-one command register cannot be read')
             return f'((MikroCompat.__APCVolatileLoad32(@{word}) shr {self.bit}) and 1)'
         if self.serial:
@@ -61,6 +61,8 @@ class SBitBinding:
             if value not in ('0','$0','1','$1'):
                 raise ValueError('Peripheral bit writes require a literal 0 or 1')
             is_set = value in ('1','$1')
+            if policy in ('set-only', 'trigger') and not is_set:
+                raise ValueError('Control bit requires assignment of one')
             mask = f'${1 << self.bit:X}'
             store = f'MikroCompat.__APCVolatileStore32(@{word}, '
             if policy == 'bitband':

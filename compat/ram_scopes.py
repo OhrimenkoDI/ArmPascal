@@ -23,6 +23,8 @@ class ScalarScopes:
         self.module=module;self.types=types;self.fail=fail
         tokens=module.tokens;keys=module.keys
         self.owners=[0]*len(keys);self.bodies={};self.names={}
+        from .barriers import lexical_barriers
+        barriers = lexical_barriers(tokens) if 'asm' in keys else set()
         fields=set();depth=0
         for i,key in enumerate(keys):
             if key=='record':depth+=1
@@ -68,6 +70,10 @@ class ScalarScopes:
                 depth=1;end=None
                 for j in range(body+1,len(keys)):
                     key=keys[j]
+                    if key == 'asm' and tokens[j].start in barriers:
+                        # Its END closes the instruction block, not the procedure.
+                        depth += 1
+                        continue
                     if key in ('procedure','function','operator','asm'):
                         fail(j,'Nested/assembler RAM scalar bodies are not supported')
                     if key in ('begin','case','try'):depth+=1

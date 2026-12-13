@@ -321,6 +321,9 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
         string_edits.extend(h7_timer_edits)
         timer_starts.update(h7_timer_starts)
         member_starts.update(h7_timer_starts)
+    from .h743_flash import LIBRARY as H743_FLASH_LIBRARY, lower as lower_h743_flash
+    if H743_FLASH_LIBRARY in libraries:
+        string_edits.extend(lower_h743_flash(sig, path, project_string_storage))
     from .sbits import lower_sbits
     gpio_edits, gpio_starts, needs_gpio, needs_ram_bits, needs_serial_bits = lower_sbits(
         sig, path, target, project_string_storage, member_starts, absolute_ram_starts=absolute_ram_starts,
@@ -511,6 +514,8 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     source_edits = [*string_edits, *extra_edits, *cast_edits, *narrow_edits]
     from .trig_integer import lower_trig_integer
     source_edits.extend(lower_trig_integer(sig, path, target, project_string_storage, source_edits))
+    from .address_values import lower_address_values
+    source_edits.extend(lower_address_values(sig, path, target, project_string_storage, source_edits))
     edits.extend(source_edits)
     for t in sig:
         if t.kind == 'hex' and t.text[:2].lower() == '0x':

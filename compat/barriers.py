@@ -11,6 +11,11 @@ END = {';', 'end', 'else', 'until', '.'}
 def barrier_blocks(tokens, target):
     if target not in TARGETS:
         return set()
+    return lexical_barriers(tokens)
+
+
+def lexical_barriers(tokens):
+    # This recognizes scope boundaries only. The frontend still checks the target.
     keys = [token.text.lower() for token in tokens]
     allowed = set()
     for index, key in enumerate(keys):

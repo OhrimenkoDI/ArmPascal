@@ -391,7 +391,8 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
     from compat.h7_timer_registers import LIBRARY as H7_TIMER_LIBRARY, render as render_h7_timer
     from compat.h743_exti import LIBRARY as H743_EXTI_LIBRARY, render as render_h743_exti
     from compat.h743_sdmmc import LIBRARY as H743_SDMMC_LIBRARY, render as render_h743_sdmmc
-    generators = {H7_UART_DMA_LIBRARY: render_h7_uart_dma, H7_I2C_LIBRARY: render_h7_i2c,
+    from compat.h743_flash import LIBRARY as H743_FLASH_LIBRARY, render as render_h743_flash
+    generators = {H743_FLASH_LIBRARY: render_h743_flash, H7_UART_DMA_LIBRARY: render_h7_uart_dma, H7_I2C_LIBRARY: render_h7_i2c,
                   H7_TIMER_LIBRARY: render_h7_timer, H743_EXTI_LIBRARY: render_h743_exti,
                   H743_SDMMC_LIBRARY: render_h743_sdmmc}
     for lib in library_plan:

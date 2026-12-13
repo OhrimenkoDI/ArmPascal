@@ -42,7 +42,7 @@ def main():
         args += ['--fix', fix]
     for lib in ('clock-hse25-h743 clock-registers-h7 delay-hse25-h7 uart-dma-registers-h7 '
                 'i2c-registers-h7 nvic-h743 gpio-h7 timer-registers-h7 uart-init-h743 legacy-atan2-h743 '
-                'spi1-h743 i2c-init-h743 exti-registers-h743 sdmmc-registers-h743 bit-ops-h743').split():
+                'spi1-h743 i2c-init-h743 exti-registers-h743 sdmmc-registers-h743 flash-registers-h743 bit-ops-h743').split():
         args += ['--library', lib]
     failed = False
     for mode in (('debug', 'release') if opt.profile == 'both' else [opt.profile]):
