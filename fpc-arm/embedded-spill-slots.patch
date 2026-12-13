@@ -1,0 +1,145 @@
+--- a/compiler/rgobj.pas
++++ b/compiler/rgobj.pas
+@@ -310,6 +310,9 @@
+     uses
+       sysutils,
+       globals,
++{$ifdef arm}
++      systems,
++{$endif arm}
+       verbose,tgobj,procinfo;
+ 
+     procedure sort_movelist(ml:Pmovelist);
+@@ -2051,12 +2054,110 @@
+         templist : TAsmList;
+         j : Longint;
+         getnewspillloc : Boolean;
++{$ifdef arm}
++        { Only share word-sized integer spills within one allocation round.
++          Each slot contains a chain of users. Check every member, not only
++          the first register that received the slot. }
++        ranges : array of record
++          firstpos,lastpos : SizeInt;
++          previous : tsuperregister;
++          rejected,shared : boolean;
++        end;
++        slots : array of tsuperregister;
++        slotcount : SizeInt;
++
++      procedure collect_ranges;
++        var
++          node : tai;
++          pos : SizeInt;
++          r : tsuperregister;
++        begin
++          if (target_info.system<>system_arm_embedded) or (regtype<>R_INTREGISTER) or
++             not (cs_opt_level2 in current_settings.optimizerswitches) or
++             (cs_opt_level3 in current_settings.optimizerswitches) or
++             (spillednodes.length<2) then
++            exit;
++          setlength(ranges,maxreg);
++          setlength(slots,spillednodes.length);
++          slotcount:=0;
++          pos:=0;
++          node:=headertai;
++          while assigned(node) do
++            begin
++              inc(pos);
++              if node.typ=ait_regalloc then
++                with tai_regalloc(node) do
++                  if getregtype(reg)=regtype then
++                    begin
++                      r:=getsupreg(reg);
++                      if (r>=first_imaginary) and (r<maxreg) then
++                        with ranges[r] do
++                          case ratype of
++                            ra_alloc:
++                              if firstpos=0 then
++                                firstpos:=pos
++                              else
++                                rejected:=true;
++                            ra_dealloc:
++                              if (firstpos>0) and (lastpos=0) then
++                                lastpos:=pos
++                              else
++                                rejected:=true;
++                            else
++                              rejected:=true;
++                          end;
++                    end;
++              node:=tai(node.next);
++            end;
++        end;
++
++      function reuse_word(r: tsuperregister): boolean;
++        var
++          slot : SizeInt;
++          member : tsuperregister;
++        begin
++          result:=false;
++          if not assigned(ranges) then
++            exit;
++          if ranges[r].rejected or (ranges[r].lastpos=0) or
++             (tcgsize2size[reg_cgsize(newreg(regtype,r,reginfo[r].subreg))]>4) then
++            exit;
++          for slot:=0 to slotcount-1 do
++            begin
++              member:=slots[slot];
++              { The earlier member saved its edges before clear_interferences.
++                The current bitmap alone can no longer prove non-interference. }
++              while member<>RS_INVALID do
++                begin
++                  if spillinfo[member].interferences[0,r] or
++                     ((ranges[member].lastpos>=ranges[r].firstpos) and
++                      (ranges[r].lastpos>=ranges[member].firstpos)) then
++                    break;
++                  member:=ranges[member].previous;
++                end;
++              if member=RS_INVALID then
++                begin
++                  ranges[r].previous:=slots[slot];
++                  ranges[r].shared:=true;
++                  spill_temps^[r]:=spill_temps^[slots[slot]];
++                  slots[slot]:=r;
++                  exit(true);
++                end;
++            end;
++          ranges[r].previous:=RS_INVALID;
++          slots[slotcount]:=r;
++          inc(slotcount);
++        end;
++{$endif arm}
+       begin
+         spill_registers:=false;
+         live_registers.clear;
+         { spilling should start with the node with the highest number of interferences, so we can coalesce as
+           much as possible spilled nodes (coalesce in case of spilled node means they share the same memory location) }
+         sort_spillednodes;
++{$ifdef arm}
++        collect_ranges;
++{$endif arm}
+         for i:=first_imaginary to maxreg-1 do
+           exclude(reginfo[i].flags,ri_selected);
+         spill_temps:=allocmem(sizeof(treference)*maxreg);
+@@ -2133,6 +2234,10 @@
+                       end;
+                   end;
+ 
++{$ifdef arm}
++              if getnewspillloc then
++                getnewspillloc:=not reuse_word(t);
++{$endif arm}
+               if getnewspillloc then
+                 get_spill_temp(templist,spill_temps,t);
+ 
+@@ -2197,6 +2302,9 @@
+         {Safe: this procedure is only called if there are spilled nodes.}
+         with spillednodes do
+           for i:=0 to length-1 do
+-            tg.ungettemp(list,spill_temps^[buf^[i]]);
++{$ifdef arm}
++            if not assigned(ranges) or not ranges[buf^[i]].shared then
++{$endif arm}
++              tg.ungettemp(list,spill_temps^[buf^[i]]);
+         freemem(spill_temps);
+       end;

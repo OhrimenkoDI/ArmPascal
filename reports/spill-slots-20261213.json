@@ -1,0 +1,541 @@
+{
+  "exportRevision": "9c056f4093b396dcc0fd70caaa12fbda6554861d",
+  "compilerBase": "2b91202ed863bced5791aae4d53d1f4abfdace93",
+  "hardwareTested": false,
+  "patch": "32ae5cda851f93a7f3ea07f42839569ab03aa3c0ff850ac6ff3b29eab5d61685",
+  "control": {
+    "STM32F401CC": {
+      "release": {
+        "sha256": "162f2b2a4daf4024745a934590b6cfa6342bfeb2caf23c56daac6cdcad0c7ae1",
+        "compiler": "2ce5bf50d74c2eb5c5b9041b356027ec87b2446699852065031c9c2b9c16173f",
+        "cell": 536871016,
+        "scratch": 536935616,
+        "checks": 38,
+        "entries": 515,
+        "flash": 5345,
+        "ram": 280,
+        "observedStackBytes": 836,
+        "frame": 796,
+        "spOffsets": 198
+      },
+      "branches-release": {
+        "sha256": "e43bd3061a4777e24858b02f52317608432f02ca7ab7ad57b464724c206d0f78",
+        "compiler": "2ce5bf50d74c2eb5c5b9041b356027ec87b2446699852065031c9c2b9c16173f",
+        "checks": 60,
+        "observedStackBytes": 96,
+        "flash": 2241,
+        "source": "17e1dfcf4586fbe00526f0c9653c99881f5cf85b89a73f16b160b0caa50bb834",
+        "callSites": 40
+      },
+      "debug": {
+        "sha256": "7f13f42d525173cab6671c5214551ad345d59a506fd370a3ba6719cac7ee58a3",
+        "compiler": "2ce5bf50d74c2eb5c5b9041b356027ec87b2446699852065031c9c2b9c16173f",
+        "cell": 536871020,
+        "scratch": 536936328,
+        "checks": 38,
+        "entries": 515,
+        "flash": 7993,
+        "ram": 292,
+        "observedStackBytes": 312,
+        "frame": 128,
+        "spOffsets": 0
+      },
+      "branches-debug": {
+        "sha256": "c935df18a41a9239429e87e1129ff047ceab4cad2e8a3bc43e42940a9e977ca6",
+        "compiler": "2ce5bf50d74c2eb5c5b9041b356027ec87b2446699852065031c9c2b9c16173f",
+        "checks": 60,
+        "observedStackBytes": 260,
+        "flash": 3249,
+        "source": "17e1dfcf4586fbe00526f0c9653c99881f5cf85b89a73f16b160b0caa50bb834",
+        "callSites": 40
+      },
+      "no-regvar": {
+        "sha256": "b43f3c14b72a9842414c97425d40b2899d31ea6bff1f31185cab214f3d28f989",
+        "compiler": "2ce5bf50d74c2eb5c5b9041b356027ec87b2446699852065031c9c2b9c16173f",
+        "cell": 536871016,
+        "scratch": 536936368,
+        "checks": 38,
+        "entries": 515,
+        "flash": 6085,
+        "ram": 280,
+        "observedStackBytes": 116,
+        "frame": 84,
+        "spOffsets": 21
+      },
+      "opt3": {
+        "sha256": "3aee2b40cfc88d46447583323f25ce6d00a6cc6a28151b414f2b4efd5e635b43",
+        "compiler": "2ce5bf50d74c2eb5c5b9041b356027ec87b2446699852065031c9c2b9c16173f",
+        "cell": 536871016,
+        "scratch": 536935620,
+        "checks": 38,
+        "entries": 515,
+        "flash": 5381,
+        "ram": 280,
+        "observedStackBytes": 832,
+        "frame": 792,
+        "spOffsets": 197
+      }
+    },
+    "STM32F401RC": {
+      "release": {
+        "sha256": "162f2b2a4daf4024745a934590b6cfa6342bfeb2caf23c56daac6cdcad0c7ae1",
+        "compiler": "2ce5bf50d74c2eb5c5b9041b356027ec87b2446699852065031c9c2b9c16173f",
+        "cell": 536871016,
+        "scratch": 536935616,
+        "checks": 38,
+        "entries": 515,
+        "flash": 5345,
+        "ram": 280,
+        "observedStackBytes": 836,
+        "frame": 796,
+        "spOffsets": 198
+      },
+      "branches-release": {
+        "sha256": "e43bd3061a4777e24858b02f52317608432f02ca7ab7ad57b464724c206d0f78",
+        "compiler": "2ce5bf50d74c2eb5c5b9041b356027ec87b2446699852065031c9c2b9c16173f",
+        "checks": 60,
+        "observedStackBytes": 96,
+        "flash": 2241,
+        "source": "17e1dfcf4586fbe00526f0c9653c99881f5cf85b89a73f16b160b0caa50bb834",
+        "callSites": 40
+      },
+      "debug": {
+        "sha256": "7f13f42d525173cab6671c5214551ad345d59a506fd370a3ba6719cac7ee58a3",
+        "compiler": "2ce5bf50d74c2eb5c5b9041b356027ec87b2446699852065031c9c2b9c16173f",
+        "cell": 536871020,
+        "scratch": 536936328,
+        "checks": 38,
+        "entries": 515,
+        "flash": 7993,
+        "ram": 292,
+        "observedStackBytes": 312,
+        "frame": 128,
+        "spOffsets": 0
+      },
+      "branches-debug": {
+        "sha256": "c935df18a41a9239429e87e1129ff047ceab4cad2e8a3bc43e42940a9e977ca6",
+        "compiler": "2ce5bf50d74c2eb5c5b9041b356027ec87b2446699852065031c9c2b9c16173f",
+        "checks": 60,
+        "observedStackBytes": 260,
+        "flash": 3249,
+        "source": "17e1dfcf4586fbe00526f0c9653c99881f5cf85b89a73f16b160b0caa50bb834",
+        "callSites": 40
+      },
+      "no-regvar": {
+        "sha256": "b43f3c14b72a9842414c97425d40b2899d31ea6bff1f31185cab214f3d28f989",
+        "compiler": "2ce5bf50d74c2eb5c5b9041b356027ec87b2446699852065031c9c2b9c16173f",
+        "cell": 536871016,
+        "scratch": 536936368,
+        "checks": 38,
+        "entries": 515,
+        "flash": 6085,
+        "ram": 280,
+        "observedStackBytes": 116,
+        "frame": 84,
+        "spOffsets": 21
+      },
+      "opt3": {
+        "sha256": "3aee2b40cfc88d46447583323f25ce6d00a6cc6a28151b414f2b4efd5e635b43",
+        "compiler": "2ce5bf50d74c2eb5c5b9041b356027ec87b2446699852065031c9c2b9c16173f",
+        "cell": 536871016,
+        "scratch": 536935620,
+        "checks": 38,
+        "entries": 515,
+        "flash": 5381,
+        "ram": 280,
+        "observedStackBytes": 832,
+        "frame": 792,
+        "spOffsets": 197
+      }
+    },
+    "STM32G030F6": {
+      "release": {
+        "sha256": "0d0b9dbd485dd44d150528e757fe97671b21b151ee7e3bda486001d5a4a9a129",
+        "compiler": "2ce5bf50d74c2eb5c5b9041b356027ec87b2446699852065031c9c2b9c16173f",
+        "cell": 536871020,
+        "scratch": 536878164,
+        "checks": 38,
+        "entries": 515,
+        "flash": 6173,
+        "ram": 296,
+        "observedStackBytes": 948,
+        "frame": 916,
+        "spOffsets": 228
+      },
+      "branches-release": {
+        "sha256": "b6f5abe18ddfce8c4b0f74960d2042572182249f8aa4d34212065f438cb0cb30",
+        "compiler": "2ce5bf50d74c2eb5c5b9041b356027ec87b2446699852065031c9c2b9c16173f",
+        "checks": 60,
+        "observedStackBytes": 100,
+        "flash": 2725,
+        "source": "17e1dfcf4586fbe00526f0c9653c99881f5cf85b89a73f16b160b0caa50bb834",
+        "callSites": 40
+      },
+      "debug": {
+        "sha256": "90688f55ec319b46c68563983574ef2f5e93cb2b9543a170c1be484ae9cd3166",
+        "compiler": "2ce5bf50d74c2eb5c5b9041b356027ec87b2446699852065031c9c2b9c16173f",
+        "cell": 536871020,
+        "scratch": 536879024,
+        "checks": 38,
+        "entries": 515,
+        "flash": 6645,
+        "ram": 296,
+        "observedStackBytes": 120,
+        "frame": 84,
+        "spOffsets": 2
+      },
+      "branches-debug": {
+        "sha256": "3c2279321106ed2094e2e77a0fec006701848c52adf1f007c8b7e8dcb9a54de6",
+        "compiler": "2ce5bf50d74c2eb5c5b9041b356027ec87b2446699852065031c9c2b9c16173f",
+        "checks": 60,
+        "observedStackBytes": 116,
+        "flash": 3077,
+        "source": "17e1dfcf4586fbe00526f0c9653c99881f5cf85b89a73f16b160b0caa50bb834",
+        "callSites": 40
+      }
+    },
+    "STM32H743VI": {
+      "release": {
+        "sha256": "568291633202842307707521e4dfd47ca65109c497ed445b8d6c455768baa1d4",
+        "compiler": "2ce5bf50d74c2eb5c5b9041b356027ec87b2446699852065031c9c2b9c16173f",
+        "cell": 603979880,
+        "scratch": 604503232,
+        "checks": 38,
+        "entries": 515,
+        "flash": 5573,
+        "ram": 268,
+        "observedStackBytes": 836,
+        "frame": 796,
+        "spOffsets": 198
+      },
+      "branches-release": {
+        "sha256": "8959b02768ab90e2ca2f50e600cb880325804912889a83d43389dc06b45c9395",
+        "compiler": "2ce5bf50d74c2eb5c5b9041b356027ec87b2446699852065031c9c2b9c16173f",
+        "checks": 60,
+        "observedStackBytes": 96,
+        "flash": 2469,
+        "source": "17e1dfcf4586fbe00526f0c9653c99881f5cf85b89a73f16b160b0caa50bb834",
+        "callSites": 40
+      },
+      "debug": {
+        "sha256": "b9aa9e5acaed49699a565e4f1bf160cf89caf3a7f38c66f601a2d395abd378f4",
+        "compiler": "2ce5bf50d74c2eb5c5b9041b356027ec87b2446699852065031c9c2b9c16173f",
+        "cell": 603979884,
+        "scratch": 604503944,
+        "checks": 38,
+        "entries": 515,
+        "flash": 8221,
+        "ram": 284,
+        "observedStackBytes": 312,
+        "frame": 128,
+        "spOffsets": 0
+      },
+      "branches-debug": {
+        "sha256": "a03e8da371504371bb23487551c808ceeaa82af54a0dd40164ad6e37c5c498cb",
+        "compiler": "2ce5bf50d74c2eb5c5b9041b356027ec87b2446699852065031c9c2b9c16173f",
+        "checks": 60,
+        "observedStackBytes": 260,
+        "flash": 3477,
+        "source": "17e1dfcf4586fbe00526f0c9653c99881f5cf85b89a73f16b160b0caa50bb834",
+        "callSites": 40
+      },
+      "no-regvar": {
+        "sha256": "915fb0d37615ae6929c5298d544b022de3e72ae108c528b9e7765011df0ce63f",
+        "compiler": "2ce5bf50d74c2eb5c5b9041b356027ec87b2446699852065031c9c2b9c16173f",
+        "cell": 603979880,
+        "scratch": 604503984,
+        "checks": 38,
+        "entries": 515,
+        "flash": 6313,
+        "ram": 268,
+        "observedStackBytes": 116,
+        "frame": 84,
+        "spOffsets": 21
+      },
+      "opt3": {
+        "sha256": "17f3550e52f031f20adc9a9ac51563472f1a02674ad239411221cac3ed96727a",
+        "compiler": "2ce5bf50d74c2eb5c5b9041b356027ec87b2446699852065031c9c2b9c16173f",
+        "cell": 603979880,
+        "scratch": 604503236,
+        "checks": 38,
+        "entries": 515,
+        "flash": 5609,
+        "ram": 268,
+        "observedStackBytes": 832,
+        "frame": 792,
+        "spOffsets": 197
+      }
+    }
+  },
+  "trial": {
+    "STM32F401CC": {
+      "release": {
+        "sha256": "f5134e628c43b838bb9259f8bdadf346ce89c572f75d07a9007ffd0e4b1909b3",
+        "compiler": "4eabf5e5c9f5c83adf7b8589ec053e94783f972667ab270b9663cac18783c7d3",
+        "cell": 536871016,
+        "scratch": 536936312,
+        "checks": 38,
+        "entries": 515,
+        "flash": 5341,
+        "ram": 280,
+        "observedStackBytes": 140,
+        "frame": 100,
+        "spOffsets": 24
+      },
+      "branches-release": {
+        "sha256": "e43bd3061a4777e24858b02f52317608432f02ca7ab7ad57b464724c206d0f78",
+        "compiler": "4eabf5e5c9f5c83adf7b8589ec053e94783f972667ab270b9663cac18783c7d3",
+        "checks": 60,
+        "observedStackBytes": 96,
+        "flash": 2241,
+        "source": "17e1dfcf4586fbe00526f0c9653c99881f5cf85b89a73f16b160b0caa50bb834",
+        "callSites": 40
+      },
+      "debug": {
+        "sha256": "7f13f42d525173cab6671c5214551ad345d59a506fd370a3ba6719cac7ee58a3",
+        "compiler": "4eabf5e5c9f5c83adf7b8589ec053e94783f972667ab270b9663cac18783c7d3",
+        "cell": 536871020,
+        "scratch": 536936328,
+        "checks": 38,
+        "entries": 515,
+        "flash": 7993,
+        "ram": 292,
+        "observedStackBytes": 312,
+        "frame": 128,
+        "spOffsets": 0
+      },
+      "branches-debug": {
+        "sha256": "c935df18a41a9239429e87e1129ff047ceab4cad2e8a3bc43e42940a9e977ca6",
+        "compiler": "4eabf5e5c9f5c83adf7b8589ec053e94783f972667ab270b9663cac18783c7d3",
+        "checks": 60,
+        "observedStackBytes": 260,
+        "flash": 3249,
+        "source": "17e1dfcf4586fbe00526f0c9653c99881f5cf85b89a73f16b160b0caa50bb834",
+        "callSites": 40
+      },
+      "no-regvar": {
+        "sha256": "b43f3c14b72a9842414c97425d40b2899d31ea6bff1f31185cab214f3d28f989",
+        "compiler": "4eabf5e5c9f5c83adf7b8589ec053e94783f972667ab270b9663cac18783c7d3",
+        "cell": 536871016,
+        "scratch": 536936368,
+        "checks": 38,
+        "entries": 515,
+        "flash": 6085,
+        "ram": 280,
+        "observedStackBytes": 116,
+        "frame": 84,
+        "spOffsets": 21
+      },
+      "opt3": {
+        "sha256": "3aee2b40cfc88d46447583323f25ce6d00a6cc6a28151b414f2b4efd5e635b43",
+        "compiler": "4eabf5e5c9f5c83adf7b8589ec053e94783f972667ab270b9663cac18783c7d3",
+        "cell": 536871016,
+        "scratch": 536935620,
+        "checks": 38,
+        "entries": 515,
+        "flash": 5381,
+        "ram": 280,
+        "observedStackBytes": 832,
+        "frame": 792,
+        "spOffsets": 197
+      }
+    },
+    "STM32F401RC": {
+      "release": {
+        "sha256": "f5134e628c43b838bb9259f8bdadf346ce89c572f75d07a9007ffd0e4b1909b3",
+        "compiler": "4eabf5e5c9f5c83adf7b8589ec053e94783f972667ab270b9663cac18783c7d3",
+        "cell": 536871016,
+        "scratch": 536936312,
+        "checks": 38,
+        "entries": 515,
+        "flash": 5341,
+        "ram": 280,
+        "observedStackBytes": 140,
+        "frame": 100,
+        "spOffsets": 24
+      },
+      "branches-release": {
+        "sha256": "e43bd3061a4777e24858b02f52317608432f02ca7ab7ad57b464724c206d0f78",
+        "compiler": "4eabf5e5c9f5c83adf7b8589ec053e94783f972667ab270b9663cac18783c7d3",
+        "checks": 60,
+        "observedStackBytes": 96,
+        "flash": 2241,
+        "source": "17e1dfcf4586fbe00526f0c9653c99881f5cf85b89a73f16b160b0caa50bb834",
+        "callSites": 40
+      },
+      "debug": {
+        "sha256": "7f13f42d525173cab6671c5214551ad345d59a506fd370a3ba6719cac7ee58a3",
+        "compiler": "4eabf5e5c9f5c83adf7b8589ec053e94783f972667ab270b9663cac18783c7d3",
+        "cell": 536871020,
+        "scratch": 536936328,
+        "checks": 38,
+        "entries": 515,
+        "flash": 7993,
+        "ram": 292,
+        "observedStackBytes": 312,
+        "frame": 128,
+        "spOffsets": 0
+      },
+      "branches-debug": {
+        "sha256": "c935df18a41a9239429e87e1129ff047ceab4cad2e8a3bc43e42940a9e977ca6",
+        "compiler": "4eabf5e5c9f5c83adf7b8589ec053e94783f972667ab270b9663cac18783c7d3",
+        "checks": 60,
+        "observedStackBytes": 260,
+        "flash": 3249,
+        "source": "17e1dfcf4586fbe00526f0c9653c99881f5cf85b89a73f16b160b0caa50bb834",
+        "callSites": 40
+      },
+      "no-regvar": {
+        "sha256": "b43f3c14b72a9842414c97425d40b2899d31ea6bff1f31185cab214f3d28f989",
+        "compiler": "4eabf5e5c9f5c83adf7b8589ec053e94783f972667ab270b9663cac18783c7d3",
+        "cell": 536871016,
+        "scratch": 536936368,
+        "checks": 38,
+        "entries": 515,
+        "flash": 6085,
+        "ram": 280,
+        "observedStackBytes": 116,
+        "frame": 84,
+        "spOffsets": 21
+      },
+      "opt3": {
+        "sha256": "3aee2b40cfc88d46447583323f25ce6d00a6cc6a28151b414f2b4efd5e635b43",
+        "compiler": "4eabf5e5c9f5c83adf7b8589ec053e94783f972667ab270b9663cac18783c7d3",
+        "cell": 536871016,
+        "scratch": 536935620,
+        "checks": 38,
+        "entries": 515,
+        "flash": 5381,
+        "ram": 280,
+        "observedStackBytes": 832,
+        "frame": 792,
+        "spOffsets": 197
+      }
+    },
+    "STM32G030F6": {
+      "release": {
+        "sha256": "b42802650637dec5ef273c5d07a7af99caf382a68cbd544a59a34e917550221e",
+        "compiler": "4eabf5e5c9f5c83adf7b8589ec053e94783f972667ab270b9663cac18783c7d3",
+        "cell": 536871020,
+        "scratch": 536878980,
+        "checks": 38,
+        "entries": 515,
+        "flash": 6169,
+        "ram": 296,
+        "observedStackBytes": 132,
+        "frame": 100,
+        "spOffsets": 24
+      },
+      "branches-release": {
+        "sha256": "b6f5abe18ddfce8c4b0f74960d2042572182249f8aa4d34212065f438cb0cb30",
+        "compiler": "4eabf5e5c9f5c83adf7b8589ec053e94783f972667ab270b9663cac18783c7d3",
+        "checks": 60,
+        "observedStackBytes": 100,
+        "flash": 2725,
+        "source": "17e1dfcf4586fbe00526f0c9653c99881f5cf85b89a73f16b160b0caa50bb834",
+        "callSites": 40
+      },
+      "debug": {
+        "sha256": "90688f55ec319b46c68563983574ef2f5e93cb2b9543a170c1be484ae9cd3166",
+        "compiler": "4eabf5e5c9f5c83adf7b8589ec053e94783f972667ab270b9663cac18783c7d3",
+        "cell": 536871020,
+        "scratch": 536879024,
+        "checks": 38,
+        "entries": 515,
+        "flash": 6645,
+        "ram": 296,
+        "observedStackBytes": 120,
+        "frame": 84,
+        "spOffsets": 2
+      },
+      "branches-debug": {
+        "sha256": "3c2279321106ed2094e2e77a0fec006701848c52adf1f007c8b7e8dcb9a54de6",
+        "compiler": "4eabf5e5c9f5c83adf7b8589ec053e94783f972667ab270b9663cac18783c7d3",
+        "checks": 60,
+        "observedStackBytes": 116,
+        "flash": 3077,
+        "source": "17e1dfcf4586fbe00526f0c9653c99881f5cf85b89a73f16b160b0caa50bb834",
+        "callSites": 40
+      }
+    },
+    "STM32H743VI": {
+      "release": {
+        "sha256": "2f4b578ec584e1c5e10a7d23801fd435e69154b01a758ecba0ffa5869aa9130b",
+        "compiler": "4eabf5e5c9f5c83adf7b8589ec053e94783f972667ab270b9663cac18783c7d3",
+        "cell": 603979880,
+        "scratch": 604503928,
+        "checks": 38,
+        "entries": 515,
+        "flash": 5569,
+        "ram": 268,
+        "observedStackBytes": 140,
+        "frame": 100,
+        "spOffsets": 24
+      },
+      "branches-release": {
+        "sha256": "8959b02768ab90e2ca2f50e600cb880325804912889a83d43389dc06b45c9395",
+        "compiler": "4eabf5e5c9f5c83adf7b8589ec053e94783f972667ab270b9663cac18783c7d3",
+        "checks": 60,
+        "observedStackBytes": 96,
+        "flash": 2469,
+        "source": "17e1dfcf4586fbe00526f0c9653c99881f5cf85b89a73f16b160b0caa50bb834",
+        "callSites": 40
+      },
+      "debug": {
+        "sha256": "b9aa9e5acaed49699a565e4f1bf160cf89caf3a7f38c66f601a2d395abd378f4",
+        "compiler": "4eabf5e5c9f5c83adf7b8589ec053e94783f972667ab270b9663cac18783c7d3",
+        "cell": 603979884,
+        "scratch": 604503944,
+        "checks": 38,
+        "entries": 515,
+        "flash": 8221,
+        "ram": 284,
+        "observedStackBytes": 312,
+        "frame": 128,
+        "spOffsets": 0
+      },
+      "branches-debug": {
+        "sha256": "a03e8da371504371bb23487551c808ceeaa82af54a0dd40164ad6e37c5c498cb",
+        "compiler": "4eabf5e5c9f5c83adf7b8589ec053e94783f972667ab270b9663cac18783c7d3",
+        "checks": 60,
+        "observedStackBytes": 260,
+        "flash": 3477,
+        "source": "17e1dfcf4586fbe00526f0c9653c99881f5cf85b89a73f16b160b0caa50bb834",
+        "callSites": 40
+      },
+      "no-regvar": {
+        "sha256": "915fb0d37615ae6929c5298d544b022de3e72ae108c528b9e7765011df0ce63f",
+        "compiler": "4eabf5e5c9f5c83adf7b8589ec053e94783f972667ab270b9663cac18783c7d3",
+        "cell": 603979880,
+        "scratch": 604503984,
+        "checks": 38,
+        "entries": 515,
+        "flash": 6313,
+        "ram": 268,
+        "observedStackBytes": 116,
+        "frame": 84,
+        "spOffsets": 21
+      },
+      "opt3": {
+        "sha256": "17f3550e52f031f20adc9a9ac51563472f1a02674ad239411221cac3ed96727a",
+        "compiler": "4eabf5e5c9f5c83adf7b8589ec053e94783f972667ab270b9663cac18783c7d3",
+        "cell": 603979880,
+        "scratch": 604503236,
+        "checks": 38,
+        "entries": 515,
+        "flash": 5609,
+        "ram": 268,
+        "observedStackBytes": 832,
+        "frame": 792,
+        "spOffsets": 197
+      }
+    }
+  },
+  "abi": {
+    "compiler": "4eabf5e5c9f5c83adf7b8589ec053e94783f972667ab270b9663cac18783c7d3",
+    "testRevision": "2b91202ed863bced5791aae4d53d1f4abfdace93",
+    "matchedPairs": 16,
+    "matchedLiterals": 8,
+    "baseline": "reports/abi-standalone-20261213.json"
+  }
+}
