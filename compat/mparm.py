@@ -68,11 +68,21 @@ def check_unit_declarations(mappings, inputs, sources):
                                      f"{scope.name} does not match filename stem {row['unit']}")
 
 
+def _select_extra_pld(root, search, operand):
+    """Only the project root and explicit -SP paths apply to additional PLDs."""
+    for directory in (root, *search):
+        candidate = directory / operand
+        if candidate.is_file():
+            return candidate.resolve()
+    return None
+
+
 @dataclass(frozen=True)
 class ProjectSelection:
     """Preserve the CLI search order separately from active manifest directories."""
     cli_search: tuple[Path, ...]
     project_flags: tuple[Path, ...]
+    extra_plds: tuple[tuple[Path, Path], ...] = ()
 
     def verify(self, project, *, replacements=()):
         # Reuse the driver's resolver. A previously missing directory may now
@@ -90,6 +100,16 @@ class ProjectSelection:
             for before, after in zip(original, selected, strict=True):
                 if before != after:
                     raise ValueError(f'MPARM006: Project {kind} selection changed: {before} -> {after}')
+        # Re-evaluate the original operands, not the normalized replay paths.
+        for operand, before in self.extra_plds:
+            try:
+                after = _select_extra_pld(Path(project['path']).parent, self.cli_search, operand)
+            except (OSError, ValueError) as exc:
+                raise ValueError(f'MPARM006: Cannot reselect additional PLD {before}: {exc}') from exc
+            if after is None:
+                raise ValueError(f'MPARM006: Additional PLD no longer found: {before}')
+            if after != before:
+                raise ValueError(f'MPARM006: Additional PLD selection changed: {before} -> {after}')
         if replacements and current['excludedUnits']:
             # build_inputs checks retained files, but an additional replacement
             # can now alias a newly selected exclusion without changing its bytes.
@@ -219,7 +239,7 @@ def _library_key(name):
     return name.lower()
 
 
-def parse_mparm(argv, *, fpc_settings=False, exclude_units=(), emcl_units=()):
+def parse_mparm(argv, *, fpc_settings=False, exclude_units=(), emcl_units=(), extra_plds=None):
     values, search, flags, vendor_flags, libraries, sources, plds = {}, [], [], [], [], [], []
 
     omitted = []
@@ -399,10 +419,12 @@ def parse_mparm(argv, *, fpc_settings=False, exclude_units=(), emcl_units=()):
         operand = Path(name.replace('\\', '/'))
         selected = declared.get(operand)
         if selected is None:
-            candidates = [directory / operand for directory in [project.parent, *search]]
-            selected = next((path.resolve() for path in candidates if path.is_file()), None)
-        if selected is None:
-            fail(f'PLD file not found: {name}')
+            selected = _select_extra_pld(project.parent, search, operand)
+            if selected is None:
+                fail(f'PLD file not found: {name}')
+            if extra_plds is not None:
+                # The public invocation retains the resolved absolute path as before.
+                extra_plds.append((operand, selected))
         flags_files.append(selected)
         ordered[position] = str(selected)
     metadata = {'projectSha256': sha256(before), 'deviceOption': values.get('-P'), 'clockOptionHz': oscillator_hz,

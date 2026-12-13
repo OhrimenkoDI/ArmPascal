@@ -20,7 +20,7 @@ def backend():
 
 
 def build(main, units, output, profile, *, rtl_profile='compact', fixes=(), target=None, defines=(),
-          defines_files=(), include_dirs=(), libraries=(), legacy_cli_scope=False, exclude_units=(), mparm=None,
+          defines_files=(), include_dirs=(), libraries=(), legacy_cli_scope=False, exclude_units=(), mparm=None, extra_plds=(),
           fpu='auto', dtcm_layout=None, optimize_size=False, goz_g2t_legacy_fpscr=False, legacy_fpscr=False):
     if rtl_profile not in ('compact', 'full'):
         raise ValueError('RTL profile must be compact or full')
@@ -46,7 +46,7 @@ def build(main, units, output, profile, *, rtl_profile='compact', fixes=(), targ
             listed, flags, include_dirs, project = build_inputs(manifest, exclude_units, cli_search)
             if mparm is not None:
                 from compat.mparm import ProjectSelection
-                selection = ProjectSelection(cli_search, tuple(flags))
+                selection = ProjectSelection(cli_search, tuple(flags), tuple(extra_plds))
             if mparm is not None and mparm['projectSha256'] != project['sha256']:
                 raise ValueError('MPARM001: The .mppar changed between command validation and compilation')
             if mparm and mparm.get('sourcePathChecks'):
@@ -649,9 +649,11 @@ def main(argv=None):
             from compat.mparm import parse_mparm, record_driver_options
             legacy = args.legacy[1:] if args.legacy[:1] == ['--'] else args.legacy
             previous = _mparm_result_stamp(args.output)
+            extra_plds = []
             try:
                 project, include_dirs, plds, info = parse_mparm(
-                    legacy, fpc_settings=args.fpc_settings, exclude_units=args.exclude_unit, emcl_units=args.emcl_unit)
+                    legacy, fpc_settings=args.fpc_settings, exclude_units=args.exclude_unit,
+                    emcl_units=args.emcl_unit, extra_plds=extra_plds)
                 # build() rejects nested inputs before taking its lock or clearing old results.
                 # Route invalid replacement paths through the same safe retirement as parse errors.
                 if info.get('vendorUnits'):
@@ -678,7 +680,8 @@ def main(argv=None):
                       f"{replacement['source']}. API equivalence is unverified.", file=sys.stderr)
             units = [Path(row['source']) for row in replacements]
             result = build(project, units, args.output, profile, fixes=args.fix, include_dirs=include_dirs,
-                           defines_files=plds, libraries=args.library, exclude_units=args.exclude_unit, mparm=info,
+                           defines_files=plds, libraries=args.library, exclude_units=args.exclude_unit,
+                           mparm=info, extra_plds=extra_plds,
                            fpu=args.fpu, dtcm_layout=args.dtcm_layout, optimize_size=args.optimize_size,
                            goz_g2t_legacy_fpscr=args.goz_g2t_legacy_fpscr, legacy_fpscr=args.legacy_fpscr)
             if '-MSF' not in info['translatedFlags']:
