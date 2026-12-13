@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 import re
 
-from .project import build_inputs, read_project, resolved_exclusions, sha256
+from .project import build_inputs, project_entry_key, read_project, resolved_exclusions, sha256
 
 
 STRUCTURAL = {'-MSF', '-DBG', '-LHF', '-BIN', '-RA'}
@@ -379,18 +379,15 @@ def parse_mparm(argv, *, fpc_settings=False, exclude_units=(), emcl_units=(), ex
             fail(f"-FO {mhz} MHz differs from the project clock {cfg['clockHz']} Hz")
 
     def canonical(name):
-        return (project.parent / name.replace('\\', '/')).resolve().as_posix().casefold()
+        return (project.parent / name.replace('\\', '/')).resolve().as_posix().lower()
 
     excluded = {canonical(name) for name in exclude_units}
     path_checks = []
     if sources:
         # Match exclusions by declared names, as build_inputs does, not by symlink targets.
-        def entry(name):
-            return Path(name.replace('\\', '/')).as_posix().casefold()
-
-        ignored = {entry(name) for name in exclude_units}
+        ignored = {project_entry_key(name) for name in exclude_units}
         listed = cfg['files']
-        retained = [name for name in listed if entry(name) not in ignored]
+        retained = [name for name in listed if project_entry_key(name) not in ignored]
         expected = listed if len(sources) == len(listed) else retained
         order_error = 'Positional Pascal files must match the order of the project sources'
         if len(sources) != len(expected):
@@ -398,14 +395,14 @@ def parse_mparm(argv, *, fpc_settings=False, exclude_units=(), emcl_units=(), ex
         index = 0
         for operand, declared in zip(sources, expected):
             path = Path(operand.replace('\\', '/'))
-            if entry(declared) in ignored:
+            if project_entry_key(declared) in ignored:
                 if canonical(operand) != canonical(declared):
                     fail(order_error)
                 continue
             # A matching relative entry is a project name, resolved via -SP.
             # An absolute path or a different spelling must name the actual file.
-            if path.anchor or entry(operand) != entry(declared):
-                if path.name.casefold() != Path(declared.replace('\\', '/')).name.casefold():
+            if path.anchor or project_entry_key(operand) != project_entry_key(declared):
+                if path.name.lower() != Path(declared.replace('\\', '/')).name.lower():
                     fail(order_error)
                 path_checks.append({'index': index, 'path': str((project.parent / path).resolve())})
             index += 1

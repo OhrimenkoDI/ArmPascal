@@ -56,6 +56,11 @@ def check_excluded_sources(project, sources):
                                  f"excluded unit {name} resolved to {old}")
 
 
+def project_entry_key(name):
+    """Match manifest spellings without folding distinct names such as sharp s and ss."""
+    return Path(name.replace('\\', '/')).as_posix().lower()
+
+
 def build_inputs(project, exclude_units=(), include_dirs=()):
     project = Path(project).resolve()
     before = project.read_bytes()
@@ -71,12 +76,14 @@ def build_inputs(project, exclude_units=(), include_dirs=()):
     def relative(name):
         return Path(name.replace('\\', '/'))
 
-    excluded = [relative(name).as_posix().casefold() for name in exclude_units]
-    units = [relative(name).as_posix().casefold() for name in cfg['files'][1:]]
-    if len(excluded) != len(set(excluded)):
-        raise ValueError(f'PROJ001: {project}: duplicate --exclude-unit selection')
-    for name in excluded:
-        if name not in units:
+    units = [project_entry_key(name) for name in cfg['files'][1:]]
+    excluded = set()
+    for name in exclude_units:
+        key = project_entry_key(name)
+        if key in excluded:
+            raise ValueError(f'PROJ001: {project}: duplicate --exclude-unit selection')
+        excluded.add(key)
+        if key not in units:
             raise ValueError(f'PROJ001: {project}: --exclude-unit must match a listed unit: {name}')
 
     root = project.parent
