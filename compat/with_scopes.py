@@ -63,7 +63,47 @@ def structured_with_end(tokens, keys, index, approved=None):
     return None
 
 
-def _direct_calls(scopes, shared, bindings, verified=()):
+def _check_shadow_arguments(scopes, bindings, owner, args):
+    """Check all actuals when a formal can be hidden by a WITH field."""
+    from .frontend import CompatibilityError
+    from .record_constants import RANGES
+
+    module = scopes.module
+    keys = module.keys
+    begin, _ = scopes.bodies[owner]
+    formals = [bindings[p] for p in range(owner+1, begin)
+               if p in bindings and bindings[p].storage == 'value-parameter']
+    for (first, stop), formal in zip(args, formals, strict=True):
+        token = module.tokens[first]
+        kind = formal.kind
+        if stop == first+1:
+            if token.kind in ('number', 'hex'):
+                # Never rely on FPC silently truncating out-of-range arguments.
+                if token.kind == 'hex':
+                    digits = token.text[1:] if token.text.startswith('$') else token.text[2:]
+                    radix = 16
+                else:
+                    digits, radix = token.text, 10
+                if (digits.isascii() and len(digits) <= 10
+                        and (radix == 16 or digits.isdecimal())
+                        and int(digits, radix) <= RANGES[kind][1]):
+                    continue
+            elif token.kind == 'id':
+                try:
+                    actual = scopes.resolve(first)
+                except ValueError:
+                    actual = None
+                if actual is not None and actual.storage == 'module' and actual.kind == kind:
+                    pos = actual.declaration
+                    if (pos in bindings and keys[pos-1] in ('var',';')
+                            and keys[pos+1:pos+4] == [':',kind,';']):
+                        continue
+        raise CompatibilityError(module.path, token, 'MP021',
+            f'Pointer WITH argument for {module.tokens[formal.declaration].text} '
+            f'requires an in-range {kind} literal or a direct {kind} variable')
+
+
+def _direct_calls(scopes, shared, bindings, verified, shadow_owner):
     """Check arity in main and exclude unverified calls between procedures."""
     from .sbit_calls import argument_spans
 
@@ -87,6 +127,10 @@ def _direct_calls(scopes, shared, bindings, verified=()):
             args = argument_spans(keys, pos+1) if keys[pos+1:pos+2] == ['('] else ()
             if len(args) != counts[routine]:
                 return False
+            if routine == shadow_owner:
+                if keys[pos-1] not in ('begin',';','then','else','do','repeat',':'):
+                    return False
+                _check_shadow_arguments(scopes, bindings, routine, args)
             after = args[-1][1] + 1
         if after >= len(keys) or keys[after] not in (';', 'end', 'else', 'until'):
             return False
@@ -209,12 +253,13 @@ def _local_pointer_scope(module, index, pointer, obj, unsigned, unique, declared
     if not begin < index-5 < index < end:
         return None
 
-    # Match exactly one standalone local to one field of this record.
-    # Resolve declarations for the two scopes independently. The complete
-    # local VAR section, including the scalar type, is still checked below.
+    # Match exactly one value parameter or standalone local to one field.
+    # Resolve declarations for the two scopes independently. The entire
+    # formal list and local VAR section are validated below.
     aliases = _unsigned_aliases(keys, unsigned, unique)
     routine_names = declared.copy()
     hidden = set()
+    hidden_formal = False
     for name in record['fields']:
         sites = declared.get(name, ())
         candidates = scopes.names.get(name, ())
@@ -222,11 +267,16 @@ def _local_pointer_scope(module, index, pointer, obj, unsigned, unique, declared
             continue
         local, = candidates
         pos = local.declaration
-        if (local.scope == owner and local.storage == 'local' and pos in sites
-                and keys[pos-1] in ('var',';') and keys[pos+1] == ':' and keys[pos+3:pos+4] == [';']
-                and any(record['start'] < s < record['end'] for s in sites)):
-            routine_names[name] = [pos]
-            hidden.add(pos)
+        if (local.scope != owner or pos not in sites
+                or not any(record['start'] < s < record['end'] for s in sites)):
+            continue
+        if local.storage == 'value-parameter' and local.kind in unsigned:
+            hidden_formal = True
+        elif (local.storage != 'local' or keys[pos-1] not in ('var',';')
+              or keys[pos+1] != ':' or keys[pos+3:pos+4] != [';']):
+            continue
+        routine_names[name] = [pos]
+        hidden.add(pos)
     if hidden:
         local_names = {keys[pos] for pos in hidden}
         for pos, name in enumerate(keys):
@@ -239,6 +289,9 @@ def _local_pointer_scope(module, index, pointer, obj, unsigned, unique, declared
     if indexed is None:
         return None
     bindings, checked_routines = indexed
+    if hidden_formal:
+        # Even a single procedure must receive every value it shadows.
+        checked_routines.add(owner)
 
     # Only the owner may have a private record/pointer pair and call
     # earlier scalar copy procedures. Its WITH body is checked separately.
@@ -270,7 +323,8 @@ def _local_pointer_scope(module, index, pointer, obj, unsigned, unique, declared
     # Validate main-block arity after proving individual cross-routine
     # calls. A formal can share a name with an independent binding in the
     # caller. Exempt only the exact positions verified above.
-    if checked_routines and not _direct_calls(scopes, checked_routines, bindings, calls):
+    shadow_owner = owner if hidden_formal else None
+    if checked_routines and not _direct_calls(scopes, checked_routines, bindings, calls, shadow_owner):
         return None
     return end, hidden
 

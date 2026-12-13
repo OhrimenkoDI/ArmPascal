@@ -74,7 +74,7 @@ class GroupedWithTests(unittest.TestCase):
         alias = SOURCE.replace('PT=^T;', 'PT=^T; AliasWord=Word;')
         self.assert_rejected(alias.replace('A,B:Word', 'A,B:AliasWord'))
 
-    def test_every_group_member_must_be_unshadowed(self):
+    def test_conflicting_names_and_wrong_group_arity(self):
         for name in ('oRiG', 'MIRROR', 'Item', 'ptr', 'Store', 'GroupedProbe',
                      'T', 'PT', 'System', 'Byte', 'word', 'DWord', 'a', 'B'):
             for header in (f'{name},C:Byte;A,B:Word', f'A,B:Word;C,{name},D:DWord',
@@ -98,7 +98,9 @@ class GroupedWithTests(unittest.TestCase):
 
     def test_string_context_stays_guarded(self):
         src = SOURCE.replace('procedure Store', TEXT+'procedure Store')
-        for bad in (src.replace('A,B:Word', 'var A,B:Word'), src.replace('A,B:Word', 'A,Mirror:Word'),
+        good = src.replace('A,B:Word', 'A,Mirror:Word').replace('Item.Orig:=B;', 'Item.Orig:=Mirror;')
+        self.assertIn('Item.Orig:=Mirror;', translate(good)[0])
+        for bad in (src.replace('A,B:Word', 'var A,B:Word'), src.replace('A,B:Word', 'Mirror,MIRROR:Word'),
                     src.replace('Mirror:=Orig;', 'Ptr:=nil;'), src.replace('Mirror:=Orig;', 'Mirror:=B;')):
             with self.subTest(source=bad):
                 self.assert_rejected(bad, 'MP016', 11, 3)
