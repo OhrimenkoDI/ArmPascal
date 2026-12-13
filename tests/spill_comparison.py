@@ -52,6 +52,20 @@ def probe(source, oracle, name, sites, expected_hits):
             (work/'rows.json').write_text(json.dumps(rows,indent=2))
 
 
+def verify_pair(fingerprints, revision, patch):
+    """Match both binaries to one recorded build before running either one."""
+    prior = json.loads((ROOT/'reports/spill-slots-20261213.json').read_bytes())
+    current = json.loads((ROOT/'reports/spill-pair-d195-20261213.json').read_bytes())
+    if not (prior['patch']==current['spillPatch']==patch and
+            prior['exportRevision']==current['export']==revision):
+        raise ValueError('Spill patch or export revision does not match the recorded pairs')
+    stages = ('control','trial')
+    old = {k:prior[k]['STM32F401CC']['release']['compiler'] for k in stages}
+    new = {k:current[k]['compiler'] for k in stages}
+    if fingerprints not in (old,new):
+        raise ValueError('Expected control and trial from the same recorded spill pair')
+
+
 def compare(script, description, prefix, source, oracle, name, sites, expected_hits, *, require_gain=False):
     if not __debug__:
         raise RuntimeError('Assertions required')
@@ -61,17 +75,18 @@ def compare(script, description, prefix, source, oracle, name, sites, expected_h
     parser = argparse.ArgumentParser(description=description)
     parser.add_argument('pair',type=Path,help='directory from tests/check_spill_slots.py')
     pair = parser.parse_args().pair.resolve()
-    prior = json.loads((ROOT/'reports/spill-slots-20261213.json').read_bytes())
-    assert prior['patch']==slots.builder.sha(ROOT/'fpc-arm/embedded-spill-slots.patch')
+    compilers = {k:pair/k/'fpc-arm/source/compiler/ppcrossarm.exe' for k in ('control','trial')}
+    digests = {k:slots.builder.sha(exe) for k,exe in compilers.items()}
+    patch = slots.builder.sha(ROOT/'fpc-arm/embedded-spill-slots.patch')
+    verify_pair(digests,slots.REV,patch)
     work = Path(tempfile.mkdtemp(prefix=prefix+'-',dir=ROOT/'build'))
     print(work,flush=True)
-    result = dict(hardwareTested=False,expected=oracle(),patch=prior['patch'],export=slots.REV)
-    for stage in ('control','trial'):
-        exe = pair/stage/'fpc-arm/source/compiler/ppcrossarm.exe'
-        fingerprint = slots.builder.sha(exe)
-        assert fingerprint==prior[stage]['STM32F401CC']['release']['compiler']
+    result = dict(hardwareTested=False,expected=oracle(),patch=patch,export=slots.REV)
+    for stage,exe in compilers.items():
+        fingerprint = digests[stage]
         dest = work/stage
         slots.export(dest,exe)
+        assert slots.builder.sha(dest/exe.relative_to(pair/stage))==fingerprint
         with (work/(stage+'.log')).open('wb') as log:
             subprocess.run([sys.executable,'-u','-B',Path(script).resolve(),'--worker'],cwd=dest,
                            check=True,stdout=log,stderr=subprocess.STDOUT)

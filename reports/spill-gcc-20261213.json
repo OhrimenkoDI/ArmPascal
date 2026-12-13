@@ -1,0 +1,916 @@
+{
+  "hardwareTested": false,
+  "compilers": {
+    "control": "7306e36814b484d9808530f5287f2732fbd06135f295f55740d2fd076a260f06",
+    "trial": "c14a037ba7b99aaed7b33e458948c9106d3d00bdd4d743282dbc97bcc054a113"
+  },
+  "gcc": "c8fcafea64559054bbfa87917182598892f81b41706b003c5a93fa7542355908",
+  "engine": "b3e874ddf323d5d2caa4945f24909810fdcb881a4399685f2437455e2c222fee",
+  "export": "9c056f4093b396dcc0fd70caaa12fbda6554861d",
+  "rows": {
+    "STM32G030F6-debug": {
+      "hashes": {
+        "CPair.o": "5480db5e1e57eb4ca8d21a25d490f81340f3e8bd6cb354bb4e25349c09e008fb",
+        "PascalPair.o": "d38d3a270d5727b9b44c7ac7a284225738b43ad8d2f79edf9b2417f8150717e8",
+        "pair.bin": "edb27b84364f5986f0dd221435c85ac864b648674cb5bd5eb0f2b4a512d2cf12",
+        "pair.disasm.txt": "80f97724b4777315f6c5f5e5c4fca624458dbdff9e363e891a62aca7200adf8a",
+        "traces.json": "d235314a1a7032066eb52d2b2d61c3bca4efcae3c2fbf503e6bce09ba835a086"
+      },
+      "directions": [
+        {
+          "caller": "PascalCaller",
+          "callee": "CSink",
+          "entry": "0x8000118",
+          "callSite": "0x800005a",
+          "calls": 64,
+          "stackStores": {
+            "20": "str",
+            "24": "str",
+            "40": "str",
+            "16": "str",
+            "12": "str",
+            "8": "str",
+            "4": "str",
+            "0": "str",
+            "36": "str"
+          },
+          "halfwordLoads": {
+            "ldrsh": 4,
+            "ldrh": 4
+          },
+          "spMod8": [
+            0
+          ],
+          "unextended": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "argumentChecks": 576,
+          "resultWords": 512,
+          "returnChecks": 128,
+          "stackRestores": 128,
+          "savedRegisterChecks": 1024
+        },
+        {
+          "caller": "CCaller",
+          "callee": "PascalSink",
+          "entry": "0x8000084",
+          "callSite": "0x800025c",
+          "calls": 64,
+          "stackStores": {
+            "16": "str",
+            "12": "str",
+            "8": "str",
+            "4": "str",
+            "0": "str"
+          },
+          "halfwordLoads": {
+            "ldrsh": 4,
+            "ldrh": 8
+          },
+          "spMod8": [
+            0
+          ],
+          "unextended": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "argumentChecks": 576,
+          "resultWords": 512,
+          "returnChecks": 128,
+          "stackRestores": 128,
+          "savedRegisterChecks": 1024
+        }
+      ]
+    },
+    "STM32G030F6-release": {
+      "hashes": {
+        "CPair.o": "289914e50d7d8795863cf7a5c952a0228db3195c9a19de2fa217c290264617c7",
+        "PascalPair.o": "24ebd0e70e6b1f36aec080bff47505c68046158943a35ad82f1f5af270bbd66d",
+        "pair.bin": "c5305e0adf608f72380ad1e04deb3b0b66332007b865b381849f8368e63fd0fc",
+        "pair.disasm.txt": "a5e3053f2f096c41455d47de63759c42d7ca4c7af1f82866fdebb18e5b6218d5",
+        "traces.json": "26a7d52c9c6a25d148e94511e1c25fb074eaf2f651b62ede32bc98e4eb491277"
+      },
+      "directions": [
+        {
+          "caller": "PascalCaller",
+          "callee": "CSink",
+          "entry": "0x80000e8",
+          "callSite": "0x800004a",
+          "calls": 64,
+          "stackStores": {
+            "16": "str",
+            "12": "str",
+            "8": "str",
+            "4": "str",
+            "0": "str"
+          },
+          "halfwordLoads": {
+            "ldrsh": 2,
+            "ldrh": 2
+          },
+          "spMod8": [
+            0
+          ],
+          "unextended": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "argumentChecks": 576,
+          "resultWords": 512,
+          "returnChecks": 128,
+          "stackRestores": 128,
+          "savedRegisterChecks": 1024
+        },
+        {
+          "caller": "CCaller",
+          "callee": "PascalSink",
+          "entry": "0x8000070",
+          "callSite": "0x800014a",
+          "calls": 64,
+          "stackStores": {
+            "16": "str",
+            "12": "str",
+            "0": "str",
+            "8": "str",
+            "4": "str"
+          },
+          "halfwordLoads": {
+            "ldrsh": 2,
+            "ldrh": 2
+          },
+          "spMod8": [
+            0
+          ],
+          "unextended": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "argumentChecks": 576,
+          "resultWords": 512,
+          "returnChecks": 128,
+          "stackRestores": 128,
+          "savedRegisterChecks": 1024
+        }
+      ]
+    },
+    "STM32F401CC-debug": {
+      "hashes": {
+        "CPair.o": "2e515143789e72ce4b93b5e49b5edf340e6640a9809ac0e99227522e4b6142d1",
+        "PascalPair.o": "20d54ba63060f511c6ec7d538dc3524f1397cfd60a4888fda526c7c21e9256cb",
+        "pair.bin": "c91d7383ab07fe7a2ab4a4ae1ffd01665c638c7f6f608e5d85b3b1bf3311bb7c",
+        "pair.disasm.txt": "041d4db2cd09d9e8d8c40b5bc240a04612a14d84453b404da44738dbb6f0647a",
+        "traces.json": "b6c301e03b85ca967809faea06da85f941ca6d8e061e8ace4c9c8f04dd2bb3bd"
+      },
+      "directions": [
+        {
+          "caller": "PascalCaller",
+          "callee": "CSink",
+          "entry": "0x8000174",
+          "callSite": "0x800007e",
+          "calls": 64,
+          "stackStores": {
+            "16": "str",
+            "12": "str",
+            "8": "str",
+            "4": "str",
+            "0": "str"
+          },
+          "halfwordLoads": {
+            "ldrsh": 4,
+            "ldrh": 4
+          },
+          "spMod8": [
+            0
+          ],
+          "unextended": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "argumentChecks": 576,
+          "resultWords": 512,
+          "returnChecks": 128,
+          "stackRestores": 128,
+          "savedRegisterChecks": 1024
+        },
+        {
+          "caller": "CCaller",
+          "callee": "PascalSink",
+          "entry": "0x80000a8",
+          "callSite": "0x8000246",
+          "calls": 64,
+          "stackStores": {
+            "16": "str",
+            "12": "str",
+            "8": "str",
+            "4": "str",
+            "0": "str"
+          },
+          "halfwordLoads": {
+            "ldrsh": 4,
+            "ldrh": 8
+          },
+          "spMod8": [
+            0
+          ],
+          "unextended": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "argumentChecks": 576,
+          "resultWords": 512,
+          "returnChecks": 128,
+          "stackRestores": 128,
+          "savedRegisterChecks": 1024
+        }
+      ]
+    },
+    "STM32F401CC-release": {
+      "hashes": {
+        "CPair.o": "d1a6d053b5efd8a5aa70c452ecb64a1117a8a06f038759c0a422794adaf07257",
+        "PascalPair.o": "b96991f16d91836698a2555a08db35fcc66e95b106fda630168e709268119d74",
+        "pair.bin": "a94d47a51ed40c9eab2a05addb37740ccc2dafb6072f0afb19b38f8df22e3ecc",
+        "pair.disasm.txt": "1f16bad77e8541ddd5880b681f0045a501cd9754e9d487ec52e29b89485aea7c",
+        "traces.json": "52601f8b0e2f71f204b8ec3714e0088a5f42cd7c7ab277eb900047411a63794e"
+      },
+      "directions": [
+        {
+          "caller": "PascalCaller",
+          "callee": "CSink",
+          "entry": "0x80000a4",
+          "callSite": "0x800003a",
+          "calls": 64,
+          "stackStores": {
+            "16": "str",
+            "12": "str",
+            "8": "str",
+            "4": "str",
+            "0": "str"
+          },
+          "halfwordLoads": {
+            "ldrsh": 2,
+            "ldrh": 2
+          },
+          "spMod8": [
+            0
+          ],
+          "unextended": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "argumentChecks": 576,
+          "resultWords": 512,
+          "returnChecks": 128,
+          "stackRestores": 128,
+          "savedRegisterChecks": 1024
+        },
+        {
+          "caller": "CCaller",
+          "callee": "PascalSink",
+          "entry": "0x8000058",
+          "callSite": "0x8000110",
+          "calls": 64,
+          "stackStores": {
+            "4": "str",
+            "12": "str",
+            "0": "str",
+            "8": "str",
+            "16": "str"
+          },
+          "halfwordLoads": {
+            "ldrsh": 2,
+            "ldrh": 2
+          },
+          "spMod8": [
+            0
+          ],
+          "unextended": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "argumentChecks": 576,
+          "resultWords": 512,
+          "returnChecks": 128,
+          "stackRestores": 128,
+          "savedRegisterChecks": 1024
+        }
+      ]
+    },
+    "STM32F401RC-debug": {
+      "hashes": {
+        "CPair.o": "2e515143789e72ce4b93b5e49b5edf340e6640a9809ac0e99227522e4b6142d1",
+        "PascalPair.o": "20d54ba63060f511c6ec7d538dc3524f1397cfd60a4888fda526c7c21e9256cb",
+        "pair.bin": "c91d7383ab07fe7a2ab4a4ae1ffd01665c638c7f6f608e5d85b3b1bf3311bb7c",
+        "pair.disasm.txt": "041d4db2cd09d9e8d8c40b5bc240a04612a14d84453b404da44738dbb6f0647a",
+        "traces.json": "b6c301e03b85ca967809faea06da85f941ca6d8e061e8ace4c9c8f04dd2bb3bd"
+      },
+      "directions": [
+        {
+          "caller": "PascalCaller",
+          "callee": "CSink",
+          "entry": "0x8000174",
+          "callSite": "0x800007e",
+          "calls": 64,
+          "stackStores": {
+            "16": "str",
+            "12": "str",
+            "8": "str",
+            "4": "str",
+            "0": "str"
+          },
+          "halfwordLoads": {
+            "ldrsh": 4,
+            "ldrh": 4
+          },
+          "spMod8": [
+            0
+          ],
+          "unextended": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "argumentChecks": 576,
+          "resultWords": 512,
+          "returnChecks": 128,
+          "stackRestores": 128,
+          "savedRegisterChecks": 1024
+        },
+        {
+          "caller": "CCaller",
+          "callee": "PascalSink",
+          "entry": "0x80000a8",
+          "callSite": "0x8000246",
+          "calls": 64,
+          "stackStores": {
+            "16": "str",
+            "12": "str",
+            "8": "str",
+            "4": "str",
+            "0": "str"
+          },
+          "halfwordLoads": {
+            "ldrsh": 4,
+            "ldrh": 8
+          },
+          "spMod8": [
+            0
+          ],
+          "unextended": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "argumentChecks": 576,
+          "resultWords": 512,
+          "returnChecks": 128,
+          "stackRestores": 128,
+          "savedRegisterChecks": 1024
+        }
+      ]
+    },
+    "STM32F401RC-release": {
+      "hashes": {
+        "CPair.o": "d1a6d053b5efd8a5aa70c452ecb64a1117a8a06f038759c0a422794adaf07257",
+        "PascalPair.o": "b96991f16d91836698a2555a08db35fcc66e95b106fda630168e709268119d74",
+        "pair.bin": "a94d47a51ed40c9eab2a05addb37740ccc2dafb6072f0afb19b38f8df22e3ecc",
+        "pair.disasm.txt": "1f16bad77e8541ddd5880b681f0045a501cd9754e9d487ec52e29b89485aea7c",
+        "traces.json": "52601f8b0e2f71f204b8ec3714e0088a5f42cd7c7ab277eb900047411a63794e"
+      },
+      "directions": [
+        {
+          "caller": "PascalCaller",
+          "callee": "CSink",
+          "entry": "0x80000a4",
+          "callSite": "0x800003a",
+          "calls": 64,
+          "stackStores": {
+            "16": "str",
+            "12": "str",
+            "8": "str",
+            "4": "str",
+            "0": "str"
+          },
+          "halfwordLoads": {
+            "ldrsh": 2,
+            "ldrh": 2
+          },
+          "spMod8": [
+            0
+          ],
+          "unextended": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "argumentChecks": 576,
+          "resultWords": 512,
+          "returnChecks": 128,
+          "stackRestores": 128,
+          "savedRegisterChecks": 1024
+        },
+        {
+          "caller": "CCaller",
+          "callee": "PascalSink",
+          "entry": "0x8000058",
+          "callSite": "0x8000110",
+          "calls": 64,
+          "stackStores": {
+            "4": "str",
+            "12": "str",
+            "0": "str",
+            "8": "str",
+            "16": "str"
+          },
+          "halfwordLoads": {
+            "ldrsh": 2,
+            "ldrh": 2
+          },
+          "spMod8": [
+            0
+          ],
+          "unextended": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "argumentChecks": 576,
+          "resultWords": 512,
+          "returnChecks": 128,
+          "stackRestores": 128,
+          "savedRegisterChecks": 1024
+        }
+      ]
+    },
+    "STM32F103RB-debug": {
+      "hashes": {
+        "CPair.o": "9021f3380b933e7b19a747a94d9621addb81328e5d5e58f9ab2b52647ddf613d",
+        "PascalPair.o": "06b740d15d93d2c18c4f5e939638ea35129d71586410c664cacb7a147ba9dcff",
+        "pair.bin": "c91d7383ab07fe7a2ab4a4ae1ffd01665c638c7f6f608e5d85b3b1bf3311bb7c",
+        "pair.disasm.txt": "041d4db2cd09d9e8d8c40b5bc240a04612a14d84453b404da44738dbb6f0647a",
+        "traces.json": "b6c301e03b85ca967809faea06da85f941ca6d8e061e8ace4c9c8f04dd2bb3bd"
+      },
+      "directions": [
+        {
+          "caller": "PascalCaller",
+          "callee": "CSink",
+          "entry": "0x8000174",
+          "callSite": "0x800007e",
+          "calls": 64,
+          "stackStores": {
+            "16": "str",
+            "12": "str",
+            "8": "str",
+            "4": "str",
+            "0": "str"
+          },
+          "halfwordLoads": {
+            "ldrsh": 4,
+            "ldrh": 4
+          },
+          "spMod8": [
+            0
+          ],
+          "unextended": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "argumentChecks": 576,
+          "resultWords": 512,
+          "returnChecks": 128,
+          "stackRestores": 128,
+          "savedRegisterChecks": 1024
+        },
+        {
+          "caller": "CCaller",
+          "callee": "PascalSink",
+          "entry": "0x80000a8",
+          "callSite": "0x8000246",
+          "calls": 64,
+          "stackStores": {
+            "16": "str",
+            "12": "str",
+            "8": "str",
+            "4": "str",
+            "0": "str"
+          },
+          "halfwordLoads": {
+            "ldrsh": 4,
+            "ldrh": 8
+          },
+          "spMod8": [
+            0
+          ],
+          "unextended": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "argumentChecks": 576,
+          "resultWords": 512,
+          "returnChecks": 128,
+          "stackRestores": 128,
+          "savedRegisterChecks": 1024
+        }
+      ]
+    },
+    "STM32F103RB-release": {
+      "hashes": {
+        "CPair.o": "8409ef655942b8ba50e3322059a9b38970cb494115cc7364b09acb0fa7eba299",
+        "PascalPair.o": "637226751097d679c7d88cf060370b9f17a6822ecf11d3b1340a178514755d48",
+        "pair.bin": "d873d5f10744bf6d6a12dd98c453c9e0edcaab556d7cfd32d8dd9e4ca819580c",
+        "pair.disasm.txt": "beaa2dfb93209c07fa8266a3602eb3792e077f53cd538bbde8cca64d137bba77",
+        "traces.json": "b6b0a75ce18dc84166c77dfde98349a7611785f4a51c0e0fafa008ed26a87b16"
+      },
+      "directions": [
+        {
+          "caller": "PascalCaller",
+          "callee": "CSink",
+          "entry": "0x80000a4",
+          "callSite": "0x800003a",
+          "calls": 64,
+          "stackStores": {
+            "16": "str",
+            "12": "str",
+            "8": "str",
+            "4": "str",
+            "0": "str"
+          },
+          "halfwordLoads": {
+            "ldrsh": 2,
+            "ldrh": 2
+          },
+          "spMod8": [
+            0
+          ],
+          "unextended": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "argumentChecks": 576,
+          "resultWords": 512,
+          "returnChecks": 128,
+          "stackRestores": 128,
+          "savedRegisterChecks": 1024
+        },
+        {
+          "caller": "CCaller",
+          "callee": "PascalSink",
+          "entry": "0x8000058",
+          "callSite": "0x800011c",
+          "calls": 64,
+          "stackStores": {
+            "0": "str",
+            "16": "str",
+            "12": "str",
+            "4": "strd",
+            "8": "strd"
+          },
+          "halfwordLoads": {
+            "ldrsh": 2,
+            "ldrh": 2
+          },
+          "spMod8": [
+            0
+          ],
+          "unextended": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "argumentChecks": 576,
+          "resultWords": 512,
+          "returnChecks": 128,
+          "stackRestores": 128,
+          "savedRegisterChecks": 1024
+        }
+      ]
+    },
+    "STM32F767ZI-debug": {
+      "hashes": {
+        "CPair.o": "fe3dca0fe52e74eb3deee249fed2aabb13ec99324ad8778411f96e44ffa2634f",
+        "PascalPair.o": "2dd0468633dc0258776486f5eff43f62578c835e4c80851d7d511dd7e2c24b2c",
+        "pair.bin": "627a2df6341e770d9e8ab05c22f4ab1d857600b547e67b1957fa826a47566d2c",
+        "pair.disasm.txt": "8d158bd426ccd99787826c4e5b3af7527f117f208d70484e973a91945b8e6113",
+        "traces.json": "360f7afb1cddcfafbf5d10ca2f5a4a53e42bd5c035019960425d5a232baab99c"
+      },
+      "directions": [
+        {
+          "caller": "PascalCaller",
+          "callee": "CSink",
+          "entry": "0x8000174",
+          "callSite": "0x800007e",
+          "calls": 64,
+          "stackStores": {
+            "16": "str",
+            "12": "str",
+            "8": "str",
+            "4": "str",
+            "0": "str"
+          },
+          "halfwordLoads": {
+            "ldrsh": 4,
+            "ldrh": 4
+          },
+          "spMod8": [
+            0
+          ],
+          "unextended": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "argumentChecks": 576,
+          "resultWords": 512,
+          "returnChecks": 128,
+          "stackRestores": 128,
+          "savedRegisterChecks": 1024
+        },
+        {
+          "caller": "CCaller",
+          "callee": "PascalSink",
+          "entry": "0x80000a8",
+          "callSite": "0x8000244",
+          "calls": 64,
+          "stackStores": {
+            "16": "str",
+            "12": "str",
+            "8": "str",
+            "4": "str",
+            "0": "str"
+          },
+          "halfwordLoads": {
+            "ldrsh": 4,
+            "ldrh": 8
+          },
+          "spMod8": [
+            0
+          ],
+          "unextended": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "argumentChecks": 576,
+          "resultWords": 512,
+          "returnChecks": 128,
+          "stackRestores": 128,
+          "savedRegisterChecks": 1024
+        }
+      ]
+    },
+    "STM32F767ZI-release": {
+      "hashes": {
+        "CPair.o": "3ab8e3d4747e489a6db8faab380a833d4caddf4bad862e9388ef2c5f0a5207c6",
+        "PascalPair.o": "e2684d096c6b5d1f3e52a3fd2e506340d6fd2491d6d68caa6cdc390e183f597a",
+        "pair.bin": "34f614ea342712dedd8d5d6a4ff5a0afc80e90e42c5ed26189d4552235346c4a",
+        "pair.disasm.txt": "e313160d074a83b186eaa9fa6bf8dbb5bce01f39baf4130a555c3e251a392a0e",
+        "traces.json": "30a526ad981242ad898204bd62aaa6ccba083dba6f96e77ae88b64180b4483a3"
+      },
+      "directions": [
+        {
+          "caller": "PascalCaller",
+          "callee": "CSink",
+          "entry": "0x80000a4",
+          "callSite": "0x800003a",
+          "calls": 64,
+          "stackStores": {
+            "16": "str",
+            "12": "str",
+            "8": "str",
+            "4": "str",
+            "0": "str"
+          },
+          "halfwordLoads": {
+            "ldrsh": 2,
+            "ldrh": 2
+          },
+          "spMod8": [
+            0
+          ],
+          "unextended": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "argumentChecks": 576,
+          "resultWords": 512,
+          "returnChecks": 128,
+          "stackRestores": 128,
+          "savedRegisterChecks": 1024
+        },
+        {
+          "caller": "CCaller",
+          "callee": "PascalSink",
+          "entry": "0x8000058",
+          "callSite": "0x800010c",
+          "calls": 64,
+          "stackStores": {
+            "16": "str",
+            "12": "str",
+            "8": "str",
+            "0": "strd",
+            "4": "strd"
+          },
+          "halfwordLoads": {
+            "ldrsh": 2,
+            "ldrh": 2
+          },
+          "spMod8": [
+            0
+          ],
+          "unextended": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "argumentChecks": 576,
+          "resultWords": 512,
+          "returnChecks": 128,
+          "stackRestores": 128,
+          "savedRegisterChecks": 1024
+        }
+      ]
+    },
+    "STM32H743VI-debug": {
+      "hashes": {
+        "CPair.o": "fe3dca0fe52e74eb3deee249fed2aabb13ec99324ad8778411f96e44ffa2634f",
+        "PascalPair.o": "2dd0468633dc0258776486f5eff43f62578c835e4c80851d7d511dd7e2c24b2c",
+        "pair.bin": "627a2df6341e770d9e8ab05c22f4ab1d857600b547e67b1957fa826a47566d2c",
+        "pair.disasm.txt": "8d158bd426ccd99787826c4e5b3af7527f117f208d70484e973a91945b8e6113",
+        "traces.json": "ee77d83ec9b01737578368560a824d856c888ef3633c21ae722dda92bff41e65"
+      },
+      "directions": [
+        {
+          "caller": "PascalCaller",
+          "callee": "CSink",
+          "entry": "0x8000174",
+          "callSite": "0x800007e",
+          "calls": 64,
+          "stackStores": {
+            "16": "str",
+            "12": "str",
+            "8": "str",
+            "4": "str",
+            "0": "str"
+          },
+          "halfwordLoads": {
+            "ldrsh": 4,
+            "ldrh": 4
+          },
+          "spMod8": [
+            0
+          ],
+          "unextended": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "argumentChecks": 576,
+          "resultWords": 512,
+          "returnChecks": 128,
+          "stackRestores": 128,
+          "savedRegisterChecks": 1024
+        },
+        {
+          "caller": "CCaller",
+          "callee": "PascalSink",
+          "entry": "0x80000a8",
+          "callSite": "0x8000244",
+          "calls": 64,
+          "stackStores": {
+            "16": "str",
+            "12": "str",
+            "8": "str",
+            "4": "str",
+            "0": "str"
+          },
+          "halfwordLoads": {
+            "ldrsh": 4,
+            "ldrh": 8
+          },
+          "spMod8": [
+            0
+          ],
+          "unextended": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "argumentChecks": 576,
+          "resultWords": 512,
+          "returnChecks": 128,
+          "stackRestores": 128,
+          "savedRegisterChecks": 1024
+        }
+      ]
+    },
+    "STM32H743VI-release": {
+      "hashes": {
+        "CPair.o": "3ab8e3d4747e489a6db8faab380a833d4caddf4bad862e9388ef2c5f0a5207c6",
+        "PascalPair.o": "e2684d096c6b5d1f3e52a3fd2e506340d6fd2491d6d68caa6cdc390e183f597a",
+        "pair.bin": "34f614ea342712dedd8d5d6a4ff5a0afc80e90e42c5ed26189d4552235346c4a",
+        "pair.disasm.txt": "e313160d074a83b186eaa9fa6bf8dbb5bce01f39baf4130a555c3e251a392a0e",
+        "traces.json": "271e99da8e0ba9ee899ef16b659e0c4480a5abb38212ea0b2bd6549262d69880"
+      },
+      "directions": [
+        {
+          "caller": "PascalCaller",
+          "callee": "CSink",
+          "entry": "0x80000a4",
+          "callSite": "0x800003a",
+          "calls": 64,
+          "stackStores": {
+            "16": "str",
+            "12": "str",
+            "8": "str",
+            "4": "str",
+            "0": "str"
+          },
+          "halfwordLoads": {
+            "ldrsh": 2,
+            "ldrh": 2
+          },
+          "spMod8": [
+            0
+          ],
+          "unextended": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "argumentChecks": 576,
+          "resultWords": 512,
+          "returnChecks": 128,
+          "stackRestores": 128,
+          "savedRegisterChecks": 1024
+        },
+        {
+          "caller": "CCaller",
+          "callee": "PascalSink",
+          "entry": "0x8000058",
+          "callSite": "0x800010c",
+          "calls": 64,
+          "stackStores": {
+            "16": "str",
+            "12": "str",
+            "8": "str",
+            "0": "strd",
+            "4": "strd"
+          },
+          "halfwordLoads": {
+            "ldrsh": 2,
+            "ldrh": 2
+          },
+          "spMod8": [
+            0
+          ],
+          "unextended": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "argumentChecks": 576,
+          "resultWords": 512,
+          "returnChecks": 128,
+          "stackRestores": 128,
+          "savedRegisterChecks": 1024
+        }
+      ]
+    }
+  }
+}
