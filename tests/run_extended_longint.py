@@ -73,7 +73,7 @@ def reference(options=('-SSA', '-O11111114'), folder='native'):
     return native_values(out, meta, TARGET, native, NAME, len(BITS)*3, MARKER), meta['sha256']
 
 
-def run_vfp(out, name=NAME, count=len(BITS)*3):
+def run_vfp(out, name=NAME, count=len(BITS)*3, *, watch_symbols=()):
     """Run the linked Thumb image on a model with double-precision VFP."""
     from unicorn import Uc, UC_ARCH_ARM, UC_MODE_THUMB, UC_HOOK_MEM_WRITE
     from unicorn.arm_const import (UC_CPU_ARM_CORTEX_A15, UC_ARM_REG_C1_C0_2,
@@ -91,7 +91,22 @@ def run_vfp(out, name=NAME, count=len(BITS)*3):
     results = symbols['U_$P$'+name.upper()+'_$$_RESULTS']
     cpu.reg_write(UC_ARM_REG_C1_C0_2, 0xf00000)
     cpu.reg_write(UC_ARM_REG_FPEXC, 1 << 30)
-    cpu.reg_write(UC_ARM_REG_SP, struct.unpack_from('<I', binary)[0])
+    sp = struct.unpack_from('<I', binary)[0]
+    cpu.reg_write(UC_ARM_REG_SP, sp)
+    if watch_symbols:
+        from unicorn import UC_HOOK_CODE
+        watched = {address: symbol for symbol, address in symbols.items()
+                   if any(part in symbol for part in watch_symbols)}
+        calls = dict.fromkeys(watched.values(), 0)
+        minimum_sp = sp
+
+        def sample(uc, pc, size, user):
+            nonlocal minimum_sp
+            minimum_sp = min(minimum_sp, uc.reg_read(UC_ARM_REG_SP))
+            if pc in watched:
+                calls[watched[pc]] += 1
+
+        cpu.hook_add(UC_HOOK_CODE, sample)
 
     done = []
     def stop(uc, access, addr, size, value, user):
@@ -102,7 +117,10 @@ def run_vfp(out, name=NAME, count=len(BITS)*3):
     cpu.hook_add(UC_HOOK_MEM_WRITE, stop)
     cpu.emu_start(struct.unpack_from('<I', binary, 4)[0], 0, count=1000000)
     assert done == [MARKER]
-    return list(struct.unpack(f'<{count}I', cpu.mem_read(results, count*4)))
+    values = list(struct.unpack(f'<{count}I', cpu.mem_read(results, count*4)))
+    if watch_symbols:
+        return values, dict(watchedCalls=calls, observedStackBytes=sp-minimum_sp)
+    return values
 
 
 def oracle(bits, value):

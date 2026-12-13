@@ -58,6 +58,49 @@ class ExtendedLongIntTests(unittest.TestCase):
                 self.assertIn(CALL + expr + ')+1', code)
                 self.assertEqual(code.count(CALL), 1)
 
+    def test_mixed_chains_promote_before_every_operation(self):
+        for expr in ('(X+K)*J', 'X*K+J', 'K+X*J', 'K*X*J', '(X-K)+(J*X)',
+                     'K+X+J', 'X+K-J', '(X+K)*4.0', 'X*4.0+K'):
+            with self.subTest(expr=expr):
+                src = ('program P;var X:Extended; K,J,Y:LongInt;'
+                       'begin Y:='+expr+';Y:=LongInt('+expr+');end.')
+                code, _ = translate(src, target=TARGET)
+                self.assertEqual(code.count(CALL + expr + ')'), 2)
+
+    def test_no_integer_intermediate_or_unknown_sign(self):
+        for expr in ('X+K*J', 'K+J+X', 'K*J*X', 'X+(J+K)', 'X+(K*2)', 'X+K*2',
+                     'X/(K+X)', 'X+(-K)', '-K+X', 'X*(-J)', 'X-(J+1)', 'X*K/2'):
+            with self.subTest(expr=expr):
+                src = ('program P;var X:Extended; K,J,Y:LongInt;'
+                       'begin Y:='+expr+';Y:=LongInt('+expr+');end.')
+                self.assertNotIn(CALL, translate(src, target=TARGET)[0])
+
+    def test_precedence_against_independent_expression_trees(self):
+        import ast
+        from itertools import product
+        from compat.extended_narrowing import fully_promoted
+
+        def proof(node):
+            if isinstance(node, ast.Name):
+                return True, node.id == 'X'
+            ok_left, left = proof(node.left)
+            ok_right, right = proof(node.right)
+            return ok_left and ok_right and (left or right), left or right
+
+        # The three operators have the same precedence and associativity in
+        # Python and Pascal. Compare every four-operand type pattern.
+        for operands in product('XK', repeat=4):
+            for ops in product('+-*', repeat=3):
+                a, b, c, d = operands
+                i, j, k = ops
+                for expr in (f'{a}{i}{b}{j}{c}{k}{d}', f'{a}{i}({b}{j}{c}){k}{d}',
+                             f'({a}{i}{b}){j}({c}{k}{d})', f'{a}{i}({b}{j}({c}{k}{d}))',
+                             f'(({a}{i}{b}){j}{c}){k}{d}'):
+                    expected, _ = proof(ast.parse(expr, mode='eval').body)
+                    extended = {pos for pos, char in enumerate(expr) if char == 'X'}
+                    self.assertEqual(fully_promoted(list(expr), 0, len(expr), extended),
+                                     expected, expr)
+
     def test_unary_sign_after_an_operator(self):
         src = ('program P;var X:Extended; Y:LongInt;'
                'begin Y:=X*-2.0;Y:=LongInt(X- -0.5);end.')

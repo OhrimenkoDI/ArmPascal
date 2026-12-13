@@ -31,6 +31,46 @@ def result_kind(keys, owner):
     return None
 
 
+def fully_promoted(keys, first, end, extended):
+    """Prove binary operations in evaluation order without rewriting the expression.
+
+    The caller has validated the operand sequence and balanced parentheses.
+    A literal alone does not prove a binary64 type. For example X + K * J
+    can overflow before promotion, while (X + K) * J is safe to lower.
+    """
+    operators = []
+    values = []
+
+    def reduce_one():
+        operators.pop()
+        right = values.pop()
+        values[-1] = values[-1] or right
+        return values[-1]
+
+    for index in range(first, end):
+        key = keys[index]
+        if key == '(':
+            operators.append(key)
+        elif key == ')':
+            while operators[-1] != '(':
+                if not reduce_one():
+                    return False
+            operators.pop()
+        elif key in OPERATORS:
+            if key == '/' or index == first or keys[index-1] in OPERATORS or keys[index-1] == '(':
+                return False
+            while operators and operators[-1] != '(' and (key != '*' or operators[-1] == '*'):
+                if not reduce_one():
+                    return False
+            operators.append(key)
+        else:
+            values.append(index in extended)
+    while operators:
+        if not reduce_one():
+            return False
+    return values == [True]
+
+
 def lower_extended_narrowing(tokens, path, target, project, existing_edits):
     if target != 'STM32H743VI':
         return []
@@ -69,8 +109,7 @@ def lower_extended_narrowing(tokens, path, target, project, existing_edits):
         end = first
         depth = 0
         expect_operand = True
-        operations = []
-        has_extended = False
+        extended = set()
         has_longint = False
         while end < len(keys):
             key = keys[end]
@@ -88,7 +127,6 @@ def lower_extended_narrowing(tokens, path, target, project, existing_edits):
                 # A unary sign may follow a binary operator, as in X * -2.0.
                 if expect_operand and key not in ('+', '-'):
                     return None
-                operations.append(key)
                 expect_operand = True
             elif not expect_operand:
                 return None
@@ -99,7 +137,7 @@ def lower_extended_narrowing(tokens, path, target, project, existing_edits):
                 except ValueError:
                     break
                 if kind == 'Extended':
-                    has_extended = True
+                    extended.add(end)
                 elif kind == 'LongInt' and not longint_shadowed:
                     has_longint = True
                 else:
@@ -109,13 +147,11 @@ def lower_extended_narrowing(tokens, path, target, project, existing_edits):
             else:
                 return None
             end += 1
-        if (depth or expect_operand or not has_extended or end >= len(keys)
+        if (depth or expect_operand or not extended or end >= len(keys)
                 or keys[end] not in terminators):
             return None
-        # Admit one mixed operation only. Integer subexpressions can overflow
-        # before promotion and require their own width and range analysis.
-        if has_longint and (destination != 'LongInt' or len(operations) != 1
-                            or operations[0] not in ('+', '-', '*')):
+        if has_longint and (destination != 'LongInt'
+                            or not fully_promoted(keys, first, end, extended)):
             return None
         return end
 
