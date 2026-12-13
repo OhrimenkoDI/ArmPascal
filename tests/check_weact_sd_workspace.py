@@ -15,17 +15,14 @@ import workspace
 from bridge import Editor
 from project import load
 
-WORK = ROOT/'build/weact-sd-workspace'
 
+def verify_workspace(example, work, clocks):
+    def output(path, config, profile):
+        return work/config['target']/profile
 
-def output(path, config, profile):
-    return WORK/config['target']/profile
-
-
-def main():
     if not __debug__:
         raise RuntimeError('Assertions required')
-    source = mini_h743.EXAMPLES/'04-SD_Test/arm-pascal/main.pp'
+    source = mini_h743.EXAMPLES/example/'arm-pascal/main.pp'
     assert source in mini_h743.example_sources()
     root = tk.Tk()
     root.withdraw()
@@ -43,7 +40,7 @@ def main():
                 picker, = [w for w in root.winfo_children() if isinstance(w,tk.Toplevel)]
                 controls = picker.winfo_children()
                 listing, = [w for w in controls if isinstance(w,tk.Listbox)]
-                label = target+' / 04-SD_Test'
+                label = target+' / '+example
                 labels = listing.get(0,'end')
                 assert labels.count(label) == 1, labels
                 listing.selection_clear(0,'end')
@@ -53,9 +50,9 @@ def main():
                 assert cfg['target'] == target and app.project_for_source(source) == app.project
                 dialog = workspace.ProjectDialog(app,False)
                 clock = dialog.clock_summary.get()
-                assert all(s in clock for s in ('HSI 64','PLL1Q 48','HSI48','read-only'))
+                assert all(s in clock for s in clocks), clock
                 assert '0x08000000' in dialog.flash_summary.get()
-                assert dialog.fields['variant'].get() == '04-SD_Test'
+                assert dialog.fields['variant'].get() == example
                 dialog.destroy()
                 for profile in ('debug','release'):
                     app.profile.set(profile)
@@ -79,8 +76,10 @@ def main():
     finally:
         root.update_idletasks()
         root.destroy()
-    (WORK/'verified.json').write_bytes((json.dumps(results,indent=2)+'\n').encode())
+    (work/'verified.json').write_bytes((json.dumps(results,indent=2)+'\n').encode())
+    return results
 
 
 if __name__ == '__main__':
-    main()
+    verify_workspace('04-SD_Test', ROOT/'build/weact-sd-workspace',
+                     ('HSI 64','PLL1Q 48','HSI48','read-only'))

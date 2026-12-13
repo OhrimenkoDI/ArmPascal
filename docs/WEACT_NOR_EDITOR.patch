@@ -1,0 +1,24 @@
+--- a/tools/build_mini_h743_pascal.py
++++ b/tools/build_mini_h743_pascal.py
+@@ -25,2 +25,3 @@
+             '04-SD_Test': ('04-SD_Test',),
++            '06-SPIFlash_Test': ('06-SPIFlash_Test',),
+             ADC_PROJECT: (ADC_PROJECT, ADC_PROJECT+'_LCD1_8'),
+@@ -72,3 +73,3 @@
+         config['unitPaths'].insert(0, EXAMPLES/LCD_PROJECT/'arm-pascal')
+-    if project == USB_BOOT_PROJECT:
++    if project in (USB_BOOT_PROJECT, '06-SPIFlash_Test'):
+         config['unitPaths'].insert(0, EXAMPLES/'02-ExtMem_Boot'/'arm-pascal')
+--- a/notepadpp-arm-pascal/mini_h743.py
++++ b/notepadpp-arm-pascal/mini_h743.py
+@@ -19,2 +19,3 @@
+     '04-SD_Test': 'HSI 64 MHz / PLL1Q 48 MHz SDMMC1 / HSI48 + CRS USB FS / SD read-only',
++    '06-SPIFlash_Test': 'HSI 64 MHz / PLL1Q 48 MHz SPI1 / HCLK 64 MHz QUADSPI / HSI48 + CRS USB FS / dual NOR read-only',
+     '07-ADC_Test': 'HSE 25 MHz · CPU 240 MHz · AHB 120 MHz · APB 60 MHz · VOS1',
+--- a/examples/MiniSTM32H743/06-SPIFlash_Test/arm-pascal.json
++++ b/examples/MiniSTM32H743/06-SPIFlash_Test/arm-pascal.json
+@@ -4,3 +4,3 @@
+   "target": "STM32H743VI",
+-  "source": "main.pp",
++  "source": "arm-pascal/main.pp",
+   "profile": "debug",

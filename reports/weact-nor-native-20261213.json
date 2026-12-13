@@ -1,0 +1,159 @@
+{
+  "inputs": {
+    "examples/MiniSTM32H743/06-SPIFlash_Test/arm-pascal/main.pp": "02d74ef349c07196a20f3effb73537f3d0ceacbc9f399d9a96f216dc46250c11",
+    "examples/MiniSTM32H750/06-SPIFlash_Test/arm-pascal.json": "4053c9266c497694ad3c578da2ff9f851c1f3e9585a1fdd881542b3ef8e5a5bf",
+    "docs/WEACT_NOR_EDITOR.patch": "868b2ee67dcd9582727913b2fd2a84a250ba6dbaae71881a034b383fcf3f132b",
+    "tests/check_weact_sd_native.py": "def0dbca59c110bec19ed3a36d66fd53d720ede12a1ccbea0554dbce666e8d08",
+    "tests/check_weact_sd_workspace.py": "5114b0b0727512d557c1c508da9c447806cfc05ab5eb4e0ae5a9b5a2aa770d63",
+    "tests/check_weact_nor_usb_ram.py": "82d9fffe3282138e10042f93dbcf4687fd6af50a99126772c212023614b5865a",
+    "tests/check_weact_nor_native.py": "29c20dbc7825a8b4ee03212e360605ab0115d8e503cf356383d2e28ce4b63782"
+  },
+  "localDependencies": {
+    "tools/build_mini_h743_pascal.py": "c82181665fda47730ad7acf0315b7ba22e1b5dce93158eb0ccba34eda86f89d6",
+    "notepadpp-arm-pascal/mini_h743.py": "9c2ca113c1f11cfb3a52347496f07004891eafcfc3e4e94852690cd9f2038437",
+    "examples/MiniSTM32H743/06-SPIFlash_Test/arm-pascal.json": "f86ef1a6f53d089ab0dd4718bf64f008206a56e7a87694879e4b1dffbe10320b",
+    "examples/MiniSTM32H743/02-ExtMem_Boot/arm-pascal/quadspi.pas": "311316fe8fb5b45296111afdb7b6cfd7c3e955613d5bcd7e691c1e38f1b1e4ab"
+  },
+  "native": [
+    {
+      "target": "STM32H743VI",
+      "profile": "debug",
+      "flashBytes": 22897,
+      "staticRamBytes": 5216,
+      "tick": "0x80007d9",
+      "binSha256": "14e3c791f2af0129665164e3fe94e4fb8c05a5e933e84ed4c45a08cafac5e392",
+      "emulated": true,
+      "startupCases": 8,
+      "usb": {
+        "maxLun": 1,
+        "readBlocks": [
+          [
+            0,
+            1023
+          ],
+          [
+            1,
+            2047
+          ]
+        ],
+        "writeRejected": [
+          0,
+          1
+        ],
+        "resetRecovery": true
+      }
+    },
+    {
+      "target": "STM32H743VI",
+      "profile": "release",
+      "flashBytes": 14253,
+      "staticRamBytes": 5216,
+      "tick": "0x8000771",
+      "binSha256": "d9f3fdc1a46d55ab1d2b1cc0c314d5f7696d068107c98f0468ede4db7c4fa3e1",
+      "emulated": true,
+      "startupCases": 8,
+      "usb": {
+        "maxLun": 1,
+        "readBlocks": [
+          [
+            0,
+            1023
+          ],
+          [
+            1,
+            2047
+          ]
+        ],
+        "writeRejected": [
+          0,
+          1
+        ],
+        "resetRecovery": true
+      }
+    },
+    {
+      "target": "STM32H750VB",
+      "profile": "debug",
+      "flashBytes": 22897,
+      "staticRamBytes": 5216,
+      "tick": "0x80007d9",
+      "binSha256": "14e3c791f2af0129665164e3fe94e4fb8c05a5e933e84ed4c45a08cafac5e392",
+      "emulated": true,
+      "startupCases": 8,
+      "usb": {
+        "maxLun": 1,
+        "readBlocks": [
+          [
+            0,
+            1023
+          ],
+          [
+            1,
+            2047
+          ]
+        ],
+        "writeRejected": [
+          0,
+          1
+        ],
+        "resetRecovery": true
+      }
+    },
+    {
+      "target": "STM32H750VB",
+      "profile": "release",
+      "flashBytes": 14253,
+      "staticRamBytes": 5216,
+      "tick": "0x8000771",
+      "binSha256": "d9f3fdc1a46d55ab1d2b1cc0c314d5f7696d068107c98f0468ede4db7c4fa3e1",
+      "emulated": true,
+      "startupCases": 8,
+      "usb": {
+        "maxLun": 1,
+        "readBlocks": [
+          [
+            0,
+            1023
+          ],
+          [
+            1,
+            2047
+          ]
+        ],
+        "writeRejected": [
+          0,
+          1
+        ],
+        "resetRecovery": true
+      }
+    }
+  ],
+  "workspace": [
+    {
+      "target": "STM32H743VI",
+      "profile": "debug",
+      "clock": "HSI 64 MHz / PLL1Q 48 MHz SPI1 / HCLK 64 MHz QUADSPI / HSI48 + CRS USB FS / dual NOR read-only",
+      "binSha256": "14e3c791f2af0129665164e3fe94e4fb8c05a5e933e84ed4c45a08cafac5e392"
+    },
+    {
+      "target": "STM32H743VI",
+      "profile": "release",
+      "clock": "HSI 64 MHz / PLL1Q 48 MHz SPI1 / HCLK 64 MHz QUADSPI / HSI48 + CRS USB FS / dual NOR read-only",
+      "binSha256": "d9f3fdc1a46d55ab1d2b1cc0c314d5f7696d068107c98f0468ede4db7c4fa3e1"
+    },
+    {
+      "target": "STM32H750VB",
+      "profile": "debug",
+      "clock": "HSI 64 MHz / PLL1Q 48 MHz SPI1 / HCLK 64 MHz QUADSPI / HSI48 + CRS USB FS / dual NOR read-only",
+      "binSha256": "14e3c791f2af0129665164e3fe94e4fb8c05a5e933e84ed4c45a08cafac5e392"
+    },
+    {
+      "target": "STM32H750VB",
+      "profile": "release",
+      "clock": "HSI 64 MHz / PLL1Q 48 MHz SPI1 / HCLK 64 MHz QUADSPI / HSI48 + CRS USB FS / dual NOR read-only",
+      "binSha256": "d9f3fdc1a46d55ab1d2b1cc0c314d5f7696d068107c98f0468ede4db7c4fa3e1"
+    }
+  ],
+  "hardwareRun": false,
+  "sramProbesMatchPrevious": true
+}

@@ -13,13 +13,18 @@ import mini_h743 as editor
 import project
 
 
-def main():
+def verify_sd(image, listing, code):
+    assert 'W25Q' not in listing and 'SDUSBPOLL' in listing and 'SDSTART' in listing
+    assert 'SDATTACH' in listing
+    return {}
+
+
+def verify_native(example, work, verify):
     if not __debug__:
         raise RuntimeError('Assertions required')
     results = []
-    work = ROOT/'build/weact-sd-native'
     for folder, target in [(editor.EXAMPLES,'STM32H743VI'),(editor.H750_EXAMPLES,'STM32H750VB')]:
-        path = folder/'04-SD_Test'/'arm-pascal.json'
+        path = folder/example/'arm-pascal.json'
         config = project.load(path)
         editor.validate(path,config)
         assert config['target'] == target and 'HSI 64' in editor.clock_summary(path,config)
@@ -37,14 +42,18 @@ def main():
             wrapper = code.split(f'{tick & ~1:08x} <APC_ENTRY_15>:',1)[1].split('\n\n',1)[0]
             assert re.search(r'\bbl\s+'+handler.lstrip('0')+r'\s',wrapper)
             assert re.search(r'\bbl\s+\w+ <[^>]+HAL_INCTICK>',code)
-            assert 'W25Q' not in listing and 'SDUSBPOLL' in listing and 'SDSTART' in listing
-            assert 'SDATTACH' in listing and 'BOTRECEIVE' in listing and 'USB_INIT' in listing
+            assert 'BOTRECEIVE' in listing and 'USB_INIT' in listing
+            assert result['target'] == target and result['profile'] == profile
+            assert result['variant'] == example and result['status'] == 'passed'
+            assert result['sha256'] == hashlib.sha256(image).hexdigest()
+            details = verify(image, listing, code)
             assert len(image) <= (0x200000 if target == 'STM32H743VI' else 0x20000)
             results.append(dict(target=target,profile=profile,flashBytes=result['flashBytes'],
                                 staticRamBytes=result['staticRamBytes'],tick=hex(tick),
-                                binSha256=hashlib.sha256(image).hexdigest()))
+                                binSha256=result['sha256'], **details))
     (work/'verified.json').write_bytes((json.dumps(results,indent=2)+'\n').encode())
+    return results
 
 
 if __name__ == '__main__':
-    main()
+    verify_native('04-SD_Test', ROOT/'build/weact-sd-native', verify_sd)

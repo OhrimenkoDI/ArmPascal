@@ -54,15 +54,27 @@ def build(gnu, rtl, opt):
                 entry=hex(BASE), stop=hex(symbols['ProbeDone']), output=hex(OUTPUT), outputBytes=448)
 
 
-def emulate(binary, symbols):
-    import check_weact_msc_storage as arm
+def machine(binary, symbols, base):
     cpu = arm.Uc(arm.UC_ARCH_ARM, arm.UC_MODE_THUMB | arm.UC_MODE_MCLASS)
     cpu.ctl_set_cpu_model(arm.UC_CPU_ARM_CORTEX_M7)
-    cpu.mem_map(BASE, 0x70000)
-    cpu.mem_write(BASE, binary)
+    cpu.mem_map(arm.RAM, 0x80000)
+    if base == arm.FLASH:
+        cpu.mem_map(base, 0x200000)
+        start = symbols['_etext'] - base
+        length = symbols['_edata'] - symbols['_data']
+        assert 0 <= start <= start + length <= len(binary)
+        cpu.mem_write(symbols['_data'], binary[start:start+length])
+    else:
+        assert base == BASE
+    cpu.mem_write(base, binary)
     cpu.mem_map(0x1ff1e000,4096)
     cpu.mem_write(0x1ff1e800,struct.pack('<III',0x12345678,0xcafe0000,0xdeadbeef))
     cpu.reg_write(arm.UC_ARM_REG_XPSR, 1 << 24)
+    return cpu
+
+
+def emulate(binary, symbols, base=BASE):
+    cpu = machine(binary, symbols, base)
     stop, buf = 0x24070000, 0x24060000
     reply, sent = [], []
     busy = False
