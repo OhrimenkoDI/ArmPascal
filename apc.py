@@ -21,7 +21,8 @@ def backend():
 
 def build(main, units, output, profile, *, rtl_profile='compact', fixes=(), target=None, defines=(),
           defines_files=(), include_dirs=(), libraries=(), legacy_cli_scope=False, exclude_units=(), mparm=None, extra_plds=(),
-          fpu='auto', dtcm_layout=None, optimize_size=False, goz_g2t_legacy_fpscr=False, legacy_fpscr=False):
+          fpu='auto', dtcm_layout=None, optimize_size=False, goz_g2t_legacy_fpscr=False, legacy_fpscr=False,
+          g030_eabi=None):
     if rtl_profile not in ('compact', 'full'):
         raise ValueError('RTL profile must be compact or full')
     libraries=tuple(libraries)
@@ -68,7 +69,7 @@ def build(main, units, output, profile, *, rtl_profile='compact', fixes=(), targ
         target = 'STM32G030F6' if target is None else target
         return build_locked(inputs, output, profile, module, rtl_profile, fixes, target, defines, defines_files,
                             include_dirs, libraries, legacy_cli_scope, project, mparm, fpu, dtcm_layout, optimize_size,
-                            goz_g2t_legacy_fpscr, legacy_fpscr, selection=selection)
+                            goz_g2t_legacy_fpscr, legacy_fpscr, selection=selection, g030_eabi=g030_eabi)
 
 
 def _read_input(path, records):
@@ -84,11 +85,15 @@ def _read_input(path, records):
 def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, defines, defines_files,
                  include_dirs, libraries=(), legacy_cli_scope=False, project=None, mparm=None, fpu='auto',
                  dtcm_layout=None, optimize_size=False, goz_g2t_legacy_fpscr=False, legacy_fpscr=False,
-                 selection=None):
+                 selection=None, g030_eabi=None):
     marker = output/'build-result.json'
     marker.unlink(missing_ok=True)
     from compat.targets import get_target, select_fpu
     selected = get_target(target)
+    eabi = None
+    if g030_eabi is not None:
+        from compat.g030_eabi import EabiBuild
+        eabi = EabiBuild(g030_eabi,selected.name,rtl_profile,output,module)
     from compat.armbuild import build as target_build, optimization_flags
     optimizer = optimization_flags(selected.name, profile, optimize_size)
     from compat.h743_legacy_clock import verify as verify_h743_legacy_clock
@@ -392,8 +397,11 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
         (generated/(lib.unit+'.pas')).write_bytes(content)
     from compat.compiler_identity import compiler_version, identify
     from compat.rtl import ensure_compact_rtl
-    rtl = ensure_compact_rtl(module, selected.arch, fpu) if rtl_profile == 'compact' else ROOT/'fpc-arm/source/rtl/units/arm-embedded'
-    compiler = ROOT/'fpc-arm/source/compiler/ppcrossarm.exe'
+    if eabi:
+        rtl, compiler = eabi.units, eabi.compiler
+    else:
+        rtl = ensure_compact_rtl(module, selected.arch, fpu) if rtl_profile == 'compact' else ROOT/'fpc-arm/source/rtl/units/arm-embedded'
+        compiler = ROOT/'fpc-arm/source/compiler/ppcrossarm.exe'
     compact_rtl = rtl if rtl_profile == 'compact' else None
     identity = identify(compiler, compact_rtl, selected.arch, fpu)
     version = compiler_version(compiler)
@@ -432,6 +440,9 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
     link_backend = module
     if selected.name == 'STM32G030F6':
         from compat.g030_publication import G030Backend
+        if eabi:
+            # backend() creates a fresh module per build. No shared backend state.
+            module.checked = eabi.checked
         link_backend = G030Backend(module)
     try:
         with redirect_stdout(messages):
@@ -439,6 +450,8 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
     except RuntimeError as exc:
         raise RuntimeError(remap(str(exc))) from exc
     try:
+        if eabi:
+            result.update(eabi.finish(cfg))
         if identify(cfg['compiler'], compact_rtl, selected.arch, fpu) != identity:
             raise ValueError('TOOL003: Compiler or compact RTL identity changed during the build')
         if mparm is not None:
@@ -589,6 +602,8 @@ def main(argv=None):
     compile_cmd = commands.add_parser('build', help='Compile the experimental compatibility subset for a supported ARM target')
     compile_cmd.add_argument('source', type=Path, help='Pascal program or legacy .mppar project')
     compile_cmd.add_argument('--unit', type=Path, action='append', default=[])
+    compile_cmd.add_argument('--g030-eabi', type=Path, nargs=2, metavar=('COMPILER','UNITS'),
+                             help='Use a separate verified STM32G030F6 EABI compiler and compact RTL')
     compile_cmd.add_argument('--exclude-unit', action='append', default=[],
                              help='Exclude the named [FILES] unit from a .mppar build (repeatable)')
     compile_cmd.add_argument('--legacy-cli-scope', action='store_true',
@@ -703,6 +718,7 @@ def main(argv=None):
         else:
             result = build(args.source, args.unit, args.output, args.profile,
                            rtl_profile=args.rtl_profile, fixes=args.fix, target=args.target,
+                           g030_eabi=args.g030_eabi,
                            defines=args.define, defines_files=args.defines_file, include_dirs=args.include_dir,
                            libraries=args.library, legacy_cli_scope=args.legacy_cli_scope, exclude_units=args.exclude_unit,
                            fpu=args.fpu, dtcm_layout=args.dtcm_layout, optimize_size=args.optimize_size,

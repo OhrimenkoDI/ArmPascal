@@ -46,6 +46,10 @@ def prepare(dest, compiler):
     shutil.copyfile(compiler, exe)
     assert sha256(exe.read_bytes()).hexdigest() == COMPILER
     sys.path[:0] = [str(dest), str(dest/'tests')]
+    return fixture(dest)
+
+
+def fixture(dest):
     base = dest/'Probe Files'
     base.mkdir()
     project = base/(NAME+'.mppar')
@@ -96,7 +100,7 @@ def invoke(dest, tag, args, error=None, *, reuse=False):
     return out, [json.loads(line) for line in trace.read_text().splitlines()]
 
 
-def execute(out, profile):
+def execute(out, profile, *, eabi=False):
     from arm_emulator import execute_target
     from compat.targets import get_target
     from unicorn import Uc, UC_HOOK_CODE
@@ -110,7 +114,15 @@ def execute(out, profile):
         entries[pc] = symbol
         body = asm.split(label+':')[1].split('\n\n')[0]
         assert '\tpush\t{lr}' in body and '\tpop\t{pc}' in body
-        assert ('\tsub\tsp, #8' in body) == (profile == 'debug')
+        if eabi:
+            adjustment = 12 if profile=='debug' else (4 if symbol=='OUTER' else 0)
+            for op in ('sub','add'):
+                if adjustment:
+                    assert f'\t{op}\tsp, #{adjustment}\n' in body
+                else:
+                    assert f'\t{op}\tsp,' not in body
+        else:
+            assert ('\tsub\tsp, #8' in body) == (profile == 'debug')
         assert sum('\tbl\t' in line and label in line for line in asm.splitlines()) == (3 if symbol == 'TINY' else 2)
 
     original = Uc.emu_start
@@ -136,7 +148,7 @@ def execute(out, profile):
         values, stats = execute_target(out, NAME, 4, 0x600D1351, get_target(CPU))
     assert not active and [v[:2] for v in completed] == [
         ('TINY', 11), ('TINY', 17), ('TINY', 5), ('OUTER', 5), ('TINY', 100), ('OUTER', 100)]
-    assert [v[3] for v in completed] == [4, 4, 0, 4, 0, 4]  # Internal Pascal calls on this pinned build.
+    assert [v[3] for v in completed] == ([0]*6 if eabi else [4, 4, 0, 4, 0, 4]), completed
     assert values == [14, 20, 24, 309] and not stats['mmio']
     return dict(results=values, returns=completed, **stats)
 

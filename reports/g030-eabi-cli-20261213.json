@@ -1,0 +1,182 @@
+{
+  "hardwareTested": false,
+  "compiler": "7306e36814b484d9808530f5287f2732fbd06135f295f55740d2fd076a260f06",
+  "cases": {
+    "debug": {
+      "profile": "debug",
+      "flashBytes": 929,
+      "staticRamBytes": 152,
+      "sha256": "a6e4851b30cc4c8467cf62f2d1a200b48e0dcf46aaa3d3c4473b702f81ebd615",
+      "rtlFingerprint": "fd17f020168afef9bf7eab291fa1a86e462127a0bee130a6af98c9a175b00e56",
+      "results": [
+        14,
+        20,
+        24,
+        309
+      ],
+      "returns": [
+        [
+          "TINY",
+          11,
+          14,
+          0
+        ],
+        [
+          "TINY",
+          17,
+          20,
+          0
+        ],
+        [
+          "TINY",
+          5,
+          8,
+          0
+        ],
+        [
+          "OUTER",
+          5,
+          24,
+          0
+        ],
+        [
+          "TINY",
+          100,
+          103,
+          0
+        ],
+        [
+          "OUTER",
+          100,
+          309,
+          0
+        ]
+      ],
+      "executedInstructions": 1081,
+      "mmio": [],
+      "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+      "observedStackBytes": 40,
+      "cpuModel": "cortex-m0 (ARMv6-M instruction model)"
+    },
+    "release": {
+      "profile": "release",
+      "flashBytes": 909,
+      "staticRamBytes": 152,
+      "sha256": "714e8594f39e7f16037a6fa10c0e95d62fe3e48b30b378848ea5963f14a20098",
+      "rtlFingerprint": "fd17f020168afef9bf7eab291fa1a86e462127a0bee130a6af98c9a175b00e56",
+      "results": [
+        14,
+        20,
+        24,
+        309
+      ],
+      "returns": [
+        [
+          "TINY",
+          11,
+          14,
+          0
+        ],
+        [
+          "TINY",
+          17,
+          20,
+          0
+        ],
+        [
+          "TINY",
+          5,
+          8,
+          0
+        ],
+        [
+          "OUTER",
+          5,
+          24,
+          0
+        ],
+        [
+          "TINY",
+          100,
+          103,
+          0
+        ],
+        [
+          "OUTER",
+          100,
+          309,
+          0
+        ]
+      ],
+      "executedInstructions": 1049,
+      "mmio": [],
+      "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+      "observedStackBytes": 32,
+      "cpuModel": "cortex-m0 (ARMv6-M instruction model)"
+    },
+    "repeat": {
+      "profile": "debug",
+      "flashBytes": 929,
+      "staticRamBytes": 152,
+      "sha256": "a6e4851b30cc4c8467cf62f2d1a200b48e0dcf46aaa3d3c4473b702f81ebd615",
+      "rtlFingerprint": "fd17f020168afef9bf7eab291fa1a86e462127a0bee130a6af98c9a175b00e56",
+      "results": [
+        14,
+        20,
+        24,
+        309
+      ],
+      "returns": [
+        [
+          "TINY",
+          11,
+          14,
+          0
+        ],
+        [
+          "TINY",
+          17,
+          20,
+          0
+        ],
+        [
+          "TINY",
+          5,
+          8,
+          0
+        ],
+        [
+          "OUTER",
+          5,
+          24,
+          0
+        ],
+        [
+          "TINY",
+          100,
+          103,
+          0
+        ],
+        [
+          "OUTER",
+          100,
+          309,
+          0
+        ]
+      ],
+      "executedInstructions": 1081,
+      "mmio": [],
+      "note": "Counts include startup, not a speed benchmark; MMIO cells are mocked.",
+      "observedStackBytes": 40,
+      "cpuModel": "cortex-m0 (ARMv6-M instruction model)"
+    }
+  },
+  "errors": {
+    "other-arch": "ABI002",
+    "wrong-chip": "ABI001",
+    "full": "ABI001",
+    "overlap": "ABI001",
+    "changed-after-link": "ABI002",
+    "unexpected-unit": "ABI002"
+  }
+}
