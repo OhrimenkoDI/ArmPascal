@@ -479,7 +479,7 @@ def main(argv=None):
     mparm_cmd.add_argument('--exclude-unit', action='append', default=[])
     mparm_cmd.add_argument('--fix', choices=FIX_NAMES, action='append', default=[])
     mparm_cmd.add_argument('--fpc-settings', action='store_true',
-                           help='Use FPC settings and explicit runtime units in place of recognized vendor options and libraries')
+                           help='Use FPC settings and explicit runtime units in place of recognized vendor options and libraries. -UICD is omitted with a warning.')
     mparm_cmd.add_argument('legacy', nargs=argparse.REMAINDER)
     args = parser.parse_args(argv)
     try:
@@ -499,6 +499,9 @@ def main(argv=None):
             legacy = args.legacy[1:] if args.legacy[:1] == ['--'] else args.legacy
             project, include_dirs, plds, info = parse_mparm(legacy, fpc_settings=args.fpc_settings,
                                                            exclude_units=args.exclude_unit)
+            if '-UICD' in info.get('vendorOptionsOmitted', ()):
+                print('MPARM003: -UICD omitted. MikroE hardware debugger mode has no FPC equivalent '
+                      'in ArmPascal. This option does not define HW_DEBUG or select Debug.', file=sys.stderr)
             if info['vendorOptionsReplaced'] or info['vendorLibrariesReplaced']:
                 print('MPARM002: FPC replaces: ' + ', '.join(info['vendorOptionsReplaced'] +
                                                              info['vendorLibrariesReplaced']), file=sys.stderr)

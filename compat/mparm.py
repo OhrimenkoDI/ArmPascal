@@ -22,6 +22,8 @@ VALUES = ('-FO', '-SP', '-N', '-P')
 def parse_mparm(argv, *, fpc_settings=False, exclude_units=()):
     values, search, flags, vendor_flags, libraries, sources, plds = {}, [], [], [], [], [], []
 
+    omitted = []
+
     def fail(message):
         raise ValueError(f'MPARM001: {message}')
 
@@ -32,6 +34,11 @@ def parse_mparm(argv, *, fpc_settings=False, exclude_units=()):
         upper = arg.upper()
         if upper in STRUCTURAL:
             flags.append(upper)
+        elif upper == '-UICD':
+            if not fpc_settings:
+                fail('-UICD requires --fpc-settings to omit MikroE hardware debugger mode')
+            if upper not in omitted:
+                omitted.append(upper)
         elif upper in VENDOR_FLAGS:
             vendor_flags.append(upper)
         elif upper.startswith('-PF'):
@@ -114,4 +121,6 @@ def parse_mparm(argv, *, fpc_settings=False, exclude_units=()):
     metadata = {'projectSha256': sha256(before), 'deviceOption': values.get('-P'), 'clockOptionHz': oscillator_hz,
                 'translatedFlags': flags, 'positionalSources': sources, 'vendorOptionsReplaced': vendor_flags,
                 'vendorLibrariesReplaced': libraries}
+    if omitted:
+        metadata['vendorOptionsOmitted'] = omitted
     return project, search, flags_files, metadata
