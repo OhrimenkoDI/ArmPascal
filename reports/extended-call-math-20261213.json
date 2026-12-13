@@ -1,0 +1,1117 @@
+{
+  "inputs": [
+    "c270000000000000",
+    "c1f0000000000000",
+    "c1e0000000200000",
+    "c1e0000000100000",
+    "c1e0000000000000",
+    "c1dffffffff00000",
+    "c17000001c000000",
+    "c0603c0000000000",
+    "c004000000000000",
+    "bfffd70a3d70a3d7",
+    "bfe8000000000000",
+    "800012688b70e62b",
+    "8000000000000000",
+    "0000000000000000",
+    "000012688b70e62b",
+    "3fe8000000000000",
+    "3fffd70a3d70a3d7",
+    "4004000000000000",
+    "405ff00000000000",
+    "40effff800000000",
+    "417000001c000000",
+    "41dfffffffc00000",
+    "41dffffffff00000",
+    "41e0000000000000",
+    "41e0000000200000",
+    "41efffffffe00000",
+    "41f0000000000000",
+    "4270000000000000",
+    "7ff0000000000000",
+    "fff0000000000000",
+    "7ff8000000000042",
+    "fff8000000000042",
+    "c000000000000001",
+    "bfffffffffffffff",
+    "3fffffffffffffff",
+    "4000000000000001",
+    "c1e0000000000001",
+    "c1dfffffffffffff",
+    "41dfffffffffffff",
+    "41e0000000000001"
+  ],
+  "columns": [
+    "result",
+    "assignment",
+    "cast",
+    "argument",
+    "calls"
+  ],
+  "expected": [
+    2147483647,
+    2147483648,
+    2147483648,
+    2147483648,
+    4,
+    2147483647,
+    2147483648,
+    2147483648,
+    2147483648,
+    4,
+    2147483647,
+    2147483664,
+    2147483648,
+    2147483664,
+    4,
+    2147483647,
+    2147483665,
+    2147483648,
+    2147483665,
+    4,
+    2147483647,
+    2147483665,
+    2147483649,
+    2147483665,
+    4,
+    2147483647,
+    2147483666,
+    2147483649,
+    2147483666,
+    4,
+    2147483647,
+    4278190096,
+    4278190079,
+    4278190096,
+    4,
+    16884,
+    4294967184,
+    4294967167,
+    4294967184,
+    4,
+    23,
+    14,
+    4294967294,
+    14,
+    4,
+    20,
+    15,
+    4294967295,
+    15,
+    4,
+    17,
+    16,
+    0,
+    16,
+    4,
+    17,
+    17,
+    0,
+    17,
+    4,
+    17,
+    17,
+    0,
+    17,
+    4,
+    17,
+    17,
+    0,
+    17,
+    4,
+    17,
+    17,
+    0,
+    17,
+    4,
+    17,
+    17,
+    1,
+    17,
+    4,
+    20,
+    18,
+    2,
+    18,
+    4,
+    23,
+    19,
+    2,
+    19,
+    4,
+    16337,
+    144,
+    128,
+    144,
+    4,
+    2147483647,
+    65552,
+    65536,
+    65552,
+    4,
+    2147483647,
+    16777234,
+    16777218,
+    16777234,
+    4,
+    2147483647,
+    2147483647,
+    2147483647,
+    2147483647,
+    4,
+    2147483647,
+    2147483647,
+    2147483647,
+    2147483647,
+    4,
+    2147483647,
+    2147483647,
+    2147483647,
+    2147483647,
+    4,
+    2147483647,
+    2147483647,
+    2147483647,
+    2147483647,
+    4,
+    2147483647,
+    2147483647,
+    2147483647,
+    2147483647,
+    4,
+    2147483647,
+    2147483647,
+    2147483647,
+    2147483647,
+    4,
+    2147483647,
+    2147483647,
+    2147483647,
+    2147483647,
+    4,
+    2147483647,
+    2147483647,
+    2147483647,
+    2147483647,
+    4,
+    2147483647,
+    2147483648,
+    2147483648,
+    2147483648,
+    4,
+    2147483647,
+    2147483647,
+    2147483647,
+    2147483647,
+    4,
+    2147483648,
+    2147483648,
+    2147483648,
+    2147483648,
+    4,
+    21,
+    15,
+    4294967295,
+    15,
+    4,
+    21,
+    15,
+    4294967295,
+    15,
+    4,
+    21,
+    19,
+    2,
+    19,
+    4,
+    21,
+    19,
+    2,
+    19,
+    4,
+    2147483647,
+    2147483665,
+    2147483649,
+    2147483665,
+    4,
+    2147483647,
+    2147483666,
+    2147483649,
+    2147483666,
+    4,
+    2147483647,
+    2147483647,
+    2147483647,
+    2147483647,
+    4,
+    2147483647,
+    2147483647,
+    2147483647,
+    2147483647,
+    4
+  ],
+  "native": {
+    "control": {
+      "sha256": "e8b362edc9d4fa74357358bf2f9311cd8c65ef4f0ba1902a5eee20434c55dab4",
+      "differences": [
+        {
+          "index": 155,
+          "actual": 2147483647,
+          "expected": 2147483648
+        }
+      ],
+      "trace": [
+        {
+          "input": "c270000000000000",
+          "product": "44f0000000000000",
+          "sum": "44f0000000000000",
+          "integer": "7fffffff"
+        },
+        {
+          "input": "c1f0000000000000",
+          "product": "43f0000000000000",
+          "sum": "43f0000000000000",
+          "integer": "7fffffff"
+        },
+        {
+          "input": "c1e0000000200000",
+          "product": "43d0000000400000",
+          "sum": "43d0000000400000",
+          "integer": "7fffffff"
+        },
+        {
+          "input": "c1e0000000100000",
+          "product": "43d0000000200000",
+          "sum": "43d0000000200000",
+          "integer": "7fffffff"
+        },
+        {
+          "input": "c1e0000000000000",
+          "product": "43d0000000000000",
+          "sum": "43d0000000000000",
+          "integer": "7fffffff"
+        },
+        {
+          "input": "c1dffffffff00000",
+          "product": "43cfffffffe00000",
+          "sum": "43cfffffffe00000",
+          "integer": "7fffffff"
+        },
+        {
+          "input": "c17000001c000000",
+          "product": "42f0000038000031",
+          "sum": "42f0000038000141",
+          "integer": "7fffffff"
+        },
+        {
+          "input": "c0603c0000000000",
+          "product": "40d078e100000000",
+          "sum": "40d07d2100000000",
+          "integer": "000041f4"
+        },
+        {
+          "input": "c004000000000000",
+          "product": "4019000000000000",
+          "sum": "4037400000000000",
+          "integer": "00000017"
+        },
+        {
+          "input": "bfffd70a3d70a3d7",
+          "product": "400fae48e8a71de7",
+          "sum": "4034f5c91d14e3bd",
+          "integer": "00000014"
+        },
+        {
+          "input": "bfe8000000000000",
+          "product": "3fe2000000000000",
+          "sum": "4031900000000000",
+          "integer": "00000011"
+        },
+        {
+          "input": "800012688b70e62b",
+          "product": "0000000000000000",
+          "sum": "4031000000000000",
+          "integer": "00000011"
+        },
+        {
+          "input": "8000000000000000",
+          "product": "0000000000000000",
+          "sum": "4031000000000000",
+          "integer": "00000011"
+        },
+        {
+          "input": "0000000000000000",
+          "product": "0000000000000000",
+          "sum": "4031000000000000",
+          "integer": "00000011"
+        },
+        {
+          "input": "000012688b70e62b",
+          "product": "0000000000000000",
+          "sum": "4031000000000000",
+          "integer": "00000011"
+        },
+        {
+          "input": "3fe8000000000000",
+          "product": "3fe2000000000000",
+          "sum": "4031900000000000",
+          "integer": "00000011"
+        },
+        {
+          "input": "3fffd70a3d70a3d7",
+          "product": "400fae48e8a71de7",
+          "sum": "4034f5c91d14e3bd",
+          "integer": "00000014"
+        },
+        {
+          "input": "4004000000000000",
+          "product": "4019000000000000",
+          "sum": "4037400000000000",
+          "integer": "00000017"
+        },
+        {
+          "input": "405ff00000000000",
+          "product": "40cfe00800000000",
+          "sum": "40cfe88800000000",
+          "integer": "00003fd1"
+        },
+        {
+          "input": "40effff800000000",
+          "product": "41effff000020000",
+          "sum": "41effff002220000",
+          "integer": "7fffffff"
+        },
+        {
+          "input": "417000001c000000",
+          "product": "42f0000038000031",
+          "sum": "42f0000038000141",
+          "integer": "7fffffff"
+        },
+        {
+          "input": "41dfffffffc00000",
+          "product": "43cfffffff800000",
+          "sum": "43cfffffff800000",
+          "integer": "7fffffff"
+        },
+        {
+          "input": "41dffffffff00000",
+          "product": "43cfffffffe00000",
+          "sum": "43cfffffffe00000",
+          "integer": "7fffffff"
+        },
+        {
+          "input": "41e0000000000000",
+          "product": "43d0000000000000",
+          "sum": "43d0000000000000",
+          "integer": "7fffffff"
+        },
+        {
+          "input": "41e0000000200000",
+          "product": "43d0000000400000",
+          "sum": "43d0000000400000",
+          "integer": "7fffffff"
+        },
+        {
+          "input": "41efffffffe00000",
+          "product": "43efffffffc00000",
+          "sum": "43efffffffc00000",
+          "integer": "7fffffff"
+        },
+        {
+          "input": "41f0000000000000",
+          "product": "43f0000000000000",
+          "sum": "43f0000000000000",
+          "integer": "7fffffff"
+        },
+        {
+          "input": "4270000000000000",
+          "product": "44f0000000000000",
+          "sum": "44f0000000000000",
+          "integer": "7fffffff"
+        },
+        {
+          "input": "7ff0000000000000",
+          "product": "7ff0000000000000",
+          "sum": "7ff0000000000000",
+          "integer": "7fffffff"
+        },
+        {
+          "input": "fff0000000000000",
+          "product": "7ff0000000000000",
+          "sum": "7ff0000000000000",
+          "integer": "7fffffff"
+        },
+        {
+          "input": "7ff8000000000042",
+          "product": "7ff0000000000000",
+          "sum": "7ff0000000000000",
+          "integer": "7fffffff"
+        },
+        {
+          "input": "fff8000000000042",
+          "product": "7ff0000000000000",
+          "sum": "7ff0000000000000",
+          "integer": "7fffffff"
+        },
+        {
+          "input": "c000000000000001",
+          "product": "4010000000000002",
+          "sum": "4035000000000000",
+          "integer": "00000015"
+        },
+        {
+          "input": "bfffffffffffffff",
+          "product": "400ffffffffffffe",
+          "sum": "4035000000000000",
+          "integer": "00000015"
+        },
+        {
+          "input": "3fffffffffffffff",
+          "product": "400ffffffffffffe",
+          "sum": "4035000000000000",
+          "integer": "00000015"
+        },
+        {
+          "input": "4000000000000001",
+          "product": "4010000000000002",
+          "sum": "4035000000000000",
+          "integer": "00000015"
+        },
+        {
+          "input": "c1e0000000000001",
+          "product": "43d0000000000002",
+          "sum": "43d0000000000002",
+          "integer": "7fffffff"
+        },
+        {
+          "input": "c1dfffffffffffff",
+          "product": "43cffffffffffffe",
+          "sum": "43cffffffffffffe",
+          "integer": "7fffffff"
+        },
+        {
+          "input": "41dfffffffffffff",
+          "product": "43cffffffffffffe",
+          "sum": "43cffffffffffffe",
+          "integer": "7fffffff"
+        },
+        {
+          "input": "41e0000000000001",
+          "product": "43d0000000000002",
+          "sum": "43d0000000000002",
+          "integer": "7fffffff"
+        }
+      ],
+      "compilerSha256": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d"
+    },
+    "ssa": {
+      "sha256": "71f5a8a35f7bcadd9b7a1013991497d2e0c71586c674034d501503f17faa17b9",
+      "differences": [
+        {
+          "index": 155,
+          "actual": 2147483647,
+          "expected": 2147483648
+        }
+      ],
+      "trace": [
+        {
+          "input": "c270000000000000",
+          "product": "44f0000000000000",
+          "sum": "44f0000000000000",
+          "integer": "7fffffff"
+        },
+        {
+          "input": "c1f0000000000000",
+          "product": "43f0000000000000",
+          "sum": "43f0000000000000",
+          "integer": "7fffffff"
+        },
+        {
+          "input": "c1e0000000200000",
+          "product": "43d0000000400000",
+          "sum": "43d0000000400000",
+          "integer": "7fffffff"
+        },
+        {
+          "input": "c1e0000000100000",
+          "product": "43d0000000200000",
+          "sum": "43d0000000200000",
+          "integer": "7fffffff"
+        },
+        {
+          "input": "c1e0000000000000",
+          "product": "43d0000000000000",
+          "sum": "43d0000000000000",
+          "integer": "7fffffff"
+        },
+        {
+          "input": "c1dffffffff00000",
+          "product": "43cfffffffe00000",
+          "sum": "43cfffffffe00000",
+          "integer": "7fffffff"
+        },
+        {
+          "input": "c17000001c000000",
+          "product": "42f0000038000031",
+          "sum": "42f0000038000141",
+          "integer": "7fffffff"
+        },
+        {
+          "input": "c0603c0000000000",
+          "product": "40d078e100000000",
+          "sum": "40d07d2100000000",
+          "integer": "000041f4"
+        },
+        {
+          "input": "c004000000000000",
+          "product": "4019000000000000",
+          "sum": "4037400000000000",
+          "integer": "00000017"
+        },
+        {
+          "input": "bfffd70a3d70a3d7",
+          "product": "400fae48e8a71de7",
+          "sum": "4034f5c91d14e3bd",
+          "integer": "00000014"
+        },
+        {
+          "input": "bfe8000000000000",
+          "product": "3fe2000000000000",
+          "sum": "4031900000000000",
+          "integer": "00000011"
+        },
+        {
+          "input": "800012688b70e62b",
+          "product": "0000000000000000",
+          "sum": "4031000000000000",
+          "integer": "00000011"
+        },
+        {
+          "input": "8000000000000000",
+          "product": "0000000000000000",
+          "sum": "4031000000000000",
+          "integer": "00000011"
+        },
+        {
+          "input": "0000000000000000",
+          "product": "0000000000000000",
+          "sum": "4031000000000000",
+          "integer": "00000011"
+        },
+        {
+          "input": "000012688b70e62b",
+          "product": "0000000000000000",
+          "sum": "4031000000000000",
+          "integer": "00000011"
+        },
+        {
+          "input": "3fe8000000000000",
+          "product": "3fe2000000000000",
+          "sum": "4031900000000000",
+          "integer": "00000011"
+        },
+        {
+          "input": "3fffd70a3d70a3d7",
+          "product": "400fae48e8a71de7",
+          "sum": "4034f5c91d14e3bd",
+          "integer": "00000014"
+        },
+        {
+          "input": "4004000000000000",
+          "product": "4019000000000000",
+          "sum": "4037400000000000",
+          "integer": "00000017"
+        },
+        {
+          "input": "405ff00000000000",
+          "product": "40cfe00800000000",
+          "sum": "40cfe88800000000",
+          "integer": "00003fd1"
+        },
+        {
+          "input": "40effff800000000",
+          "product": "41effff000020000",
+          "sum": "41effff002220000",
+          "integer": "7fffffff"
+        },
+        {
+          "input": "417000001c000000",
+          "product": "42f0000038000031",
+          "sum": "42f0000038000141",
+          "integer": "7fffffff"
+        },
+        {
+          "input": "41dfffffffc00000",
+          "product": "43cfffffff800000",
+          "sum": "43cfffffff800000",
+          "integer": "7fffffff"
+        },
+        {
+          "input": "41dffffffff00000",
+          "product": "43cfffffffe00000",
+          "sum": "43cfffffffe00000",
+          "integer": "7fffffff"
+        },
+        {
+          "input": "41e0000000000000",
+          "product": "43d0000000000000",
+          "sum": "43d0000000000000",
+          "integer": "7fffffff"
+        },
+        {
+          "input": "41e0000000200000",
+          "product": "43d0000000400000",
+          "sum": "43d0000000400000",
+          "integer": "7fffffff"
+        },
+        {
+          "input": "41efffffffe00000",
+          "product": "43efffffffc00000",
+          "sum": "43efffffffc00000",
+          "integer": "7fffffff"
+        },
+        {
+          "input": "41f0000000000000",
+          "product": "43f0000000000000",
+          "sum": "43f0000000000000",
+          "integer": "7fffffff"
+        },
+        {
+          "input": "4270000000000000",
+          "product": "44f0000000000000",
+          "sum": "44f0000000000000",
+          "integer": "7fffffff"
+        },
+        {
+          "input": "7ff0000000000000",
+          "product": "7ff0000000000000",
+          "sum": "7ff0000000000000",
+          "integer": "7fffffff"
+        },
+        {
+          "input": "fff0000000000000",
+          "product": "7ff0000000000000",
+          "sum": "7ff0000000000000",
+          "integer": "7fffffff"
+        },
+        {
+          "input": "7ff8000000000042",
+          "product": "7ff0000000000000",
+          "sum": "7ff0000000000000",
+          "integer": "7fffffff"
+        },
+        {
+          "input": "fff8000000000042",
+          "product": "7ff0000000000000",
+          "sum": "7ff0000000000000",
+          "integer": "7fffffff"
+        },
+        {
+          "input": "c000000000000001",
+          "product": "4010000000000002",
+          "sum": "4035000000000000",
+          "integer": "00000015"
+        },
+        {
+          "input": "bfffffffffffffff",
+          "product": "400ffffffffffffe",
+          "sum": "4035000000000000",
+          "integer": "00000015"
+        },
+        {
+          "input": "3fffffffffffffff",
+          "product": "400ffffffffffffe",
+          "sum": "4035000000000000",
+          "integer": "00000015"
+        },
+        {
+          "input": "4000000000000001",
+          "product": "4010000000000002",
+          "sum": "4035000000000000",
+          "integer": "00000015"
+        },
+        {
+          "input": "c1e0000000000001",
+          "product": "43d0000000000002",
+          "sum": "43d0000000000002",
+          "integer": "7fffffff"
+        },
+        {
+          "input": "c1dfffffffffffff",
+          "product": "43cffffffffffffe",
+          "sum": "43cffffffffffffe",
+          "integer": "7fffffff"
+        },
+        {
+          "input": "41dfffffffffffff",
+          "product": "43cffffffffffffe",
+          "sum": "43cffffffffffffe",
+          "integer": "7fffffff"
+        },
+        {
+          "input": "41e0000000000001",
+          "product": "43d0000000000002",
+          "sum": "43d0000000000002",
+          "integer": "7fffffff"
+        }
+      ],
+      "compilerSha256": "b5b027f6c91563713b7965381d936e1c09806f03b9802ff341507bc74427c51d"
+    }
+  },
+  "hardwareTested": false,
+  "images": {
+    "debug-auto": {
+      "sha256": "4254160eec00850da362b36c3dbf8030dfdc86cec3c1e315711079aa2aed10fb",
+      "passed": 200,
+      "model": "Cortex-A15 Thumb",
+      "compiler": "566f4a1abea0e42ef86a56e314e5b025eee627e8fb80573948a9da264deb559d",
+      "fingerprint": "2814d22abbd9d3d221706a3a2c30af6fac90406be51cacfc728a05dd891ce75c",
+      "returnSites": {
+        "0x80003f8": "ECHOVALUE",
+        "0x800046a": "ECHOVALUE",
+        "0x8000358": "SHIFTVALUE",
+        "0x8000436": "SHIFTVALUE",
+        "0x80003e8": "NARROWVALUE",
+        "0x800036c": "MIKROTRUNCEXTENDEDTOSIGNED",
+        "0x8000410": "MIKROTRUNCEXTENDEDTOSIGNED",
+        "0x800044e": "MIKROTRUNCEXTENDEDTOSIGNED",
+        "0x800047e": "MIKROTRUNCEXTENDEDTOSIGNED"
+      },
+      "checkedReturns": {
+        "ECHOVALUE": 80,
+        "SHIFTVALUE": 80,
+        "NARROWVALUE": 40,
+        "MIKROTRUNCEXTENDEDTOSIGNED": 160
+      },
+      "checkedArgumentPairs": 80,
+      "flash": 3497,
+      "staticRam": 932
+    },
+    "debug-soft": {
+      "sha256": "26d6cd9f09673828b8672e7710586ae2dc1ec90b0bccb54ba609bcbd29c0595b",
+      "passed": 200,
+      "model": "Cortex-M7",
+      "compiler": "566f4a1abea0e42ef86a56e314e5b025eee627e8fb80573948a9da264deb559d",
+      "fingerprint": "fc457ffa173830490dbbde84902b8017b39ca29a4583858a1c4818ed167c1efd",
+      "returnSites": {
+        "0x800043e": "ECHOVALUE",
+        "0x80004f2": "ECHOVALUE",
+        "0x800038a": "SHIFTVALUE",
+        "0x800048a": "SHIFTVALUE",
+        "0x8000418": "NARROWVALUE",
+        "0x800039e": "MIKROTRUNCEXTENDEDTOSIGNED",
+        "0x8000458": "MIKROTRUNCEXTENDEDTOSIGNED",
+        "0x80004bc": "MIKROTRUNCEXTENDEDTOSIGNED",
+        "0x8000506": "MIKROTRUNCEXTENDEDTOSIGNED"
+      },
+      "checkedReturns": {
+        "ECHOVALUE": 80,
+        "SHIFTVALUE": 80,
+        "NARROWVALUE": 40,
+        "MIKROTRUNCEXTENDEDTOSIGNED": 160
+      },
+      "checkedArgumentPairs": 80,
+      "flash": 10325,
+      "staticRam": 1336
+    },
+    "release-auto": {
+      "sha256": "3d5c0d4d7d891bfb081ec93177dfbbd371344a9820c2ad56af06fdc987da9da8",
+      "passed": 200,
+      "model": "Cortex-A15 Thumb",
+      "compiler": "566f4a1abea0e42ef86a56e314e5b025eee627e8fb80573948a9da264deb559d",
+      "fingerprint": "2814d22abbd9d3d221706a3a2c30af6fac90406be51cacfc728a05dd891ce75c",
+      "returnSites": {
+        "0x8000352": "ECHOVALUE",
+        "0x80003ba": "ECHOVALUE",
+        "0x80002e8": "SHIFTVALUE",
+        "0x8000386": "SHIFTVALUE",
+        "0x800033a": "NARROWVALUE",
+        "0x80002f4": "MIKROTRUNCEXTENDEDTOSIGNED",
+        "0x800036a": "MIKROTRUNCEXTENDEDTOSIGNED",
+        "0x800039e": "MIKROTRUNCEXTENDEDTOSIGNED",
+        "0x80003c6": "MIKROTRUNCEXTENDEDTOSIGNED"
+      },
+      "checkedReturns": {
+        "ECHOVALUE": 80,
+        "SHIFTVALUE": 80,
+        "NARROWVALUE": 40,
+        "MIKROTRUNCEXTENDEDTOSIGNED": 160
+      },
+      "checkedArgumentPairs": 80,
+      "flash": 2905,
+      "staticRam": 916
+    },
+    "release-soft": {
+      "sha256": "35c7e5967107d0c144cedba3be7a7ae648f2e4482c431850733722febeb7e76b",
+      "passed": 200,
+      "model": "Cortex-M7",
+      "compiler": "566f4a1abea0e42ef86a56e314e5b025eee627e8fb80573948a9da264deb559d",
+      "fingerprint": "fc457ffa173830490dbbde84902b8017b39ca29a4583858a1c4818ed167c1efd",
+      "returnSites": {
+        "0x8000378": "ECHOVALUE",
+        "0x80003f2": "ECHOVALUE",
+        "0x8000318": "SHIFTVALUE",
+        "0x80003aa": "SHIFTVALUE",
+        "0x800035e": "NARROWVALUE",
+        "0x8000324": "MIKROTRUNCEXTENDEDTOSIGNED",
+        "0x800038c": "MIKROTRUNCEXTENDEDTOSIGNED",
+        "0x80003ce": "MIKROTRUNCEXTENDEDTOSIGNED",
+        "0x80003fe": "MIKROTRUNCEXTENDEDTOSIGNED"
+      },
+      "checkedReturns": {
+        "ECHOVALUE": 80,
+        "SHIFTVALUE": 80,
+        "NARROWVALUE": 40,
+        "MIKROTRUNCEXTENDEDTOSIGNED": 160
+      },
+      "checkedArgumentPairs": 80,
+      "flash": 9701,
+      "staticRam": 1336
+    }
+  },
+  "armSource": "0fc51db1007e4ea1baff652bffa6b230ee759d78272b51390006aee7ea2040a9",
+  "nativeSource": "4f54b893c32e79eae23cb2fde8aa5f3c5e62cb554973614956dbb5ca08ae70af",
+  "narrowing": "5338d3fee79e74cddadd1702ec3816217d08bef964c09d1bbb6a0b90b012a9ff",
+  "trace": [
+    {
+      "input": "c270000000000000",
+      "product": "44f0000000000000",
+      "sum": "44f0000000000000",
+      "integer": "7fffffff"
+    },
+    {
+      "input": "c1f0000000000000",
+      "product": "43f0000000000000",
+      "sum": "43f0000000000000",
+      "integer": "7fffffff"
+    },
+    {
+      "input": "c1e0000000200000",
+      "product": "43d0000000400000",
+      "sum": "43d0000000400000",
+      "integer": "7fffffff"
+    },
+    {
+      "input": "c1e0000000100000",
+      "product": "43d0000000200000",
+      "sum": "43d0000000200000",
+      "integer": "7fffffff"
+    },
+    {
+      "input": "c1e0000000000000",
+      "product": "43d0000000000000",
+      "sum": "43d0000000000000",
+      "integer": "7fffffff"
+    },
+    {
+      "input": "c1dffffffff00000",
+      "product": "43cfffffffe00000",
+      "sum": "43cfffffffe00000",
+      "integer": "7fffffff"
+    },
+    {
+      "input": "c17000001c000000",
+      "product": "42f0000038000031",
+      "sum": "42f0000038000141",
+      "integer": "7fffffff"
+    },
+    {
+      "input": "c0603c0000000000",
+      "product": "40d078e100000000",
+      "sum": "40d07d2100000000",
+      "integer": "000041f4"
+    },
+    {
+      "input": "c004000000000000",
+      "product": "4019000000000000",
+      "sum": "4037400000000000",
+      "integer": "00000017"
+    },
+    {
+      "input": "bfffd70a3d70a3d7",
+      "product": "400fae48e8a71de7",
+      "sum": "4034f5c91d14e3bd",
+      "integer": "00000014"
+    },
+    {
+      "input": "bfe8000000000000",
+      "product": "3fe2000000000000",
+      "sum": "4031900000000000",
+      "integer": "00000011"
+    },
+    {
+      "input": "800012688b70e62b",
+      "product": "0000000000000000",
+      "sum": "4031000000000000",
+      "integer": "00000011"
+    },
+    {
+      "input": "8000000000000000",
+      "product": "0000000000000000",
+      "sum": "4031000000000000",
+      "integer": "00000011"
+    },
+    {
+      "input": "0000000000000000",
+      "product": "0000000000000000",
+      "sum": "4031000000000000",
+      "integer": "00000011"
+    },
+    {
+      "input": "000012688b70e62b",
+      "product": "0000000000000000",
+      "sum": "4031000000000000",
+      "integer": "00000011"
+    },
+    {
+      "input": "3fe8000000000000",
+      "product": "3fe2000000000000",
+      "sum": "4031900000000000",
+      "integer": "00000011"
+    },
+    {
+      "input": "3fffd70a3d70a3d7",
+      "product": "400fae48e8a71de7",
+      "sum": "4034f5c91d14e3bd",
+      "integer": "00000014"
+    },
+    {
+      "input": "4004000000000000",
+      "product": "4019000000000000",
+      "sum": "4037400000000000",
+      "integer": "00000017"
+    },
+    {
+      "input": "405ff00000000000",
+      "product": "40cfe00800000000",
+      "sum": "40cfe88800000000",
+      "integer": "00003fd1"
+    },
+    {
+      "input": "40effff800000000",
+      "product": "41effff000020000",
+      "sum": "41effff002220000",
+      "integer": "7fffffff"
+    },
+    {
+      "input": "417000001c000000",
+      "product": "42f0000038000031",
+      "sum": "42f0000038000141",
+      "integer": "7fffffff"
+    },
+    {
+      "input": "41dfffffffc00000",
+      "product": "43cfffffff800000",
+      "sum": "43cfffffff800000",
+      "integer": "7fffffff"
+    },
+    {
+      "input": "41dffffffff00000",
+      "product": "43cfffffffe00000",
+      "sum": "43cfffffffe00000",
+      "integer": "7fffffff"
+    },
+    {
+      "input": "41e0000000000000",
+      "product": "43d0000000000000",
+      "sum": "43d0000000000000",
+      "integer": "7fffffff"
+    },
+    {
+      "input": "41e0000000200000",
+      "product": "43d0000000400000",
+      "sum": "43d0000000400000",
+      "integer": "7fffffff"
+    },
+    {
+      "input": "41efffffffe00000",
+      "product": "43efffffffc00000",
+      "sum": "43efffffffc00000",
+      "integer": "7fffffff"
+    },
+    {
+      "input": "41f0000000000000",
+      "product": "43f0000000000000",
+      "sum": "43f0000000000000",
+      "integer": "7fffffff"
+    },
+    {
+      "input": "4270000000000000",
+      "product": "44f0000000000000",
+      "sum": "44f0000000000000",
+      "integer": "7fffffff"
+    },
+    {
+      "input": "7ff0000000000000",
+      "product": "7ff0000000000000",
+      "sum": "7ff0000000000000",
+      "integer": "7fffffff"
+    },
+    {
+      "input": "fff0000000000000",
+      "product": "7ff0000000000000",
+      "sum": "7ff0000000000000",
+      "integer": "7fffffff"
+    },
+    {
+      "input": "7ff8000000000042",
+      "product": "7ff8000000000042",
+      "sum": "7ff8000000000042",
+      "integer": "7fffffff"
+    },
+    {
+      "input": "fff8000000000042",
+      "product": "fff8000000000042",
+      "sum": "fff8000000000042",
+      "integer": "80000000"
+    },
+    {
+      "input": "c000000000000001",
+      "product": "4010000000000002",
+      "sum": "4035000000000000",
+      "integer": "00000015"
+    },
+    {
+      "input": "bfffffffffffffff",
+      "product": "400ffffffffffffe",
+      "sum": "4035000000000000",
+      "integer": "00000015"
+    },
+    {
+      "input": "3fffffffffffffff",
+      "product": "400ffffffffffffe",
+      "sum": "4035000000000000",
+      "integer": "00000015"
+    },
+    {
+      "input": "4000000000000001",
+      "product": "4010000000000002",
+      "sum": "4035000000000000",
+      "integer": "00000015"
+    },
+    {
+      "input": "c1e0000000000001",
+      "product": "43d0000000000002",
+      "sum": "43d0000000000002",
+      "integer": "7fffffff"
+    },
+    {
+      "input": "c1dfffffffffffff",
+      "product": "43cffffffffffffe",
+      "sum": "43cffffffffffffe",
+      "integer": "7fffffff"
+    },
+    {
+      "input": "41dfffffffffffff",
+      "product": "43cffffffffffffe",
+      "sum": "43cffffffffffffe",
+      "integer": "7fffffff"
+    },
+    {
+      "input": "41e0000000000001",
+      "product": "43d0000000000002",
+      "sum": "43d0000000000002",
+      "integer": "7fffffff"
+    }
+  ]
+}

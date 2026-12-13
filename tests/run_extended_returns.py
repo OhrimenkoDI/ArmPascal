@@ -91,13 +91,13 @@ def reference(expected):
     return rows
 
 
-def execute(out, fpu, count):
+def execute(out, fpu, count, name=NAME, *, shift_inputs=None):
     """Observe the actual return registers at the instruction following each BL."""
     from unicorn import Uc, UC_ARCH_ARM, UC_MODE_MCLASS, UC_MODE_THUMB, UC_HOOK_CODE, UC_HOOK_MEM_WRITE
     from unicorn import arm_const as arm
 
     soft = fpu == 'soft'
-    code = (out/(NAME+'.disasm.txt')).read_text('ascii')
+    code = (out/(name+'.disasm.txt')).read_text('ascii')
     assert ('vadd.f64' in code) == (not soft)
     assert ('vcvt.s32.f64' in code) == (not soft)
     assert ('<float64_add>' in code) == soft
@@ -115,12 +115,12 @@ def execute(out, fpu, count):
     cpu.mem_map(TARGET.flash_base, TARGET.flash_bytes)
     cpu.mem_map(TARGET.ram_base, TARGET.ram_bytes)
     cpu.mem_write(TARGET.ram_base, b'\xa5'*TARGET.ram_bytes)
-    image = (out/(NAME+'.bin')).read_bytes()
+    image = (out/(name+'.bin')).read_bytes()
     cpu.mem_write(TARGET.flash_base, image)
     symbols = {row[2]: int(row[0], 16)
-               for line in (out/(NAME+'.symbols.txt')).read_text('ascii').splitlines()
+               for line in (out/(name+'.symbols.txt')).read_text('ascii').splitlines()
                if len(row := line.split()) == 3}
-    results = symbols['U_$P$'+NAME.upper()+'_$$_RESULTS']
+    results = symbols['U_$P$'+name.upper()+'_$$_RESULTS']
     initial_sp, reset = struct.unpack_from('<II', image)
     if soft:
         cpu.reg_write(arm.UC_ARM_REG_XPSR, 1 << 24)
@@ -145,6 +145,14 @@ def execute(out, fpu, count):
 
     for address in sites:
         cpu.hook_add(UC_HOOK_CODE, capture, begin=address, end=address)
+    if shift_inputs is not None:
+        entry, = [pc for key, pc in symbols.items() if '_$$_SHIFTVALUE$' in key]
+
+        def capture_input(uc, pc, size, user):
+            value = uc.reg_read(arm.UC_ARM_REG_R0) | uc.reg_read(arm.UC_ARM_REG_R1) << 32
+            shift_inputs.append((value, uc.reg_read(arm.UC_ARM_REG_R2)))
+
+        cpu.hook_add(UC_HOOK_CODE, capture_input, begin=entry, end=entry)
     cpu.hook_add(UC_HOOK_MEM_WRITE, finish)
     cpu.emu_start(reset, 0, count=2000000)
     assert done == [MARKER]

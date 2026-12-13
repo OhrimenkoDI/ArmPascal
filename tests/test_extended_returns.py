@@ -33,10 +33,51 @@ class ExtendedReturnsTests(unittest.TestCase):
             self.assertEqual(original_location(mapping, 2, column), (2, src.splitlines()[1].index(key)+1))
 
     def test_no_guessing_from_expression_or_arity(self):
-        for expr in ('Echo(K)', 'Echo(X)+K', 'Echo(X*X)', 'Echo()', 'Echo(X,Y)', 'U.Echo(X)',
+        for expr in ('Echo(K)', 'Echo(X)+K', 'Echo(X*(K*K))', 'Echo()', 'Echo(X,Y)', 'U.Echo(X)',
                      'Echo(F(X))', 'Echo(Echo(X))', 'Echo(Unknown)', 'Echo(X[0])', 'Echo(X'):
             with self.subTest(expr=expr):
                 self.assertNotIn(CALL, convert(HEAD+ECHO+'begin Y:='+expr+';end.'))
+
+    def test_promoted_arguments_and_one_result_in_arithmetic(self):
+        for expr in ('Echo(X*X)', 'Echo(X+K)', 'Echo((K+X)*K)', 'Echo(X)+K',
+                     'K+Echo(X)', '(Echo(X)-K)*K', 'K-Echo(X*K)', 'Echo(X+0.25)-K'):
+            with self.subTest(expr=expr):
+                src = ('program P;'+ECHO+SINK+'procedure R(X:Extended;K:LongInt);var Y:LongInt;'
+                       'begin Y:='+expr+';Keep('+expr+');Y:=LongInt('+expr+');end;begin end.')
+                code = convert(src)
+                self.assertEqual(code.count(CALL+expr+')'), 3)
+                self.assertEqual(code.count('Echo('), 4)  # declaration and one call per expression
+                self.assertNotIn(CALL, convert(src, 'STM32F401CC'))
+
+    def test_no_second_call_or_integer_intermediate(self):
+        for expr in ('Echo(X)+Echo(X)', 'Echo(Echo(X)+K)', 'Echo(X+K*K)', 'Echo(X)+K*K',
+                     'Echo(X+(K*K))', 'Echo(K*K+X)', 'K*K+Echo(X)', 'Echo(X/K)',
+                     'Echo(-X)', 'Echo(X)/K', 'Echo(X+)', 'Echo(X+Unknown)', 'Echo(K+K)'):
+            with self.subTest(expr=expr):
+                src = ('program P;'+ECHO+'procedure R(X:Extended;K:LongInt);var Y:LongInt;'
+                       'begin Y:='+expr+';end;begin end.')
+                self.assertNotIn(CALL, convert(src))
+
+    def test_shared_operand_and_shadowing(self):
+        for header in ('procedure R(var K:LongInt);', 'procedure R;', 'procedure R;var K:Word;',
+                       'procedure R;var Echo:Extended;K:LongInt;'):
+            with self.subTest(header=header):
+                src = HEAD+ECHO+header+'begin Y:=Echo(X)+K;end;begin end.'
+                self.assertNotIn(CALL, convert(src))
+
+    def test_address_exposed_in_same_procedure(self):
+        src = ('program P;var Saved:^LongInt;'+ECHO+'procedure R(X:Extended;K:LongInt);'
+               'var Y:LongInt;begin Saved:=@K;Y:=Echo(X)+K;end;begin end.')
+        self.assertNotIn(CALL, convert(src))
+
+    def test_call_expression_source_positions(self):
+        src = (HEAD+ECHO+SINK+'procedure R(X:Extended;K:LongInt);\n'
+               'begin Keep(Echo(X + K) - K); Y:=K;end;begin end.')
+        text, mapping = translate(src, target=TARGET)
+        self.assertIn(CALL+'Echo(X + K) - K)', text)
+        for key in ('Echo(', 'X + K', '- K', 'Y:=K'):
+            column = text.splitlines()[1].index(key)+1
+            self.assertEqual(original_location(mapping, 2, column), (2, src.splitlines()[1].index(key)+1))
 
     def test_unproven_declarations(self):
         for fn in (ECHO+ECHO, ECHO.replace('V:Extended', 'var V:Extended'),

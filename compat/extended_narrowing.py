@@ -33,7 +33,7 @@ def result_kind(keys, owner):
     return None
 
 
-def fully_promoted(keys, first, end, extended):
+def fully_promoted(keys, first, end, extended, call=None):
     """Prove binary operations in evaluation order without rewriting the expression.
 
     The caller has validated the operand sequence and balanced parentheses.
@@ -50,6 +50,10 @@ def fully_promoted(keys, first, end, extended):
         return values[-1]
 
     for index in range(first, end):
+        # The call's arguments were proved independently. Its name is the
+        # only operand in the outer expression, regardless of argument count.
+        if call and call[0] < index < call[1]:
+            continue
         key = keys[index]
         if key == '(':
             operators.append(key)
@@ -123,21 +127,21 @@ def local_value_calls(module, scopes, conflicts):
             yield call, params, result, spans
 
 
-def signed_contexts(module, scopes, conflicts):
-    """Prove bare Extended calls without introducing temporaries or extra evaluations."""
+def signed_contexts(module, scopes, conflicts, extended_actual):
+    """Resolve non-nested calls whose argument types need no implicit conversion."""
     arguments = []
     returns = {}
     for call, params, result, spans in local_value_calls(module, scopes, conflicts):
         arguments.extend(span for kind, span in zip(params, spans) if kind == 'longint')
         if result != 'extended':
             continue
-        # The whole function result can be wrapped only when every actual is
-        # a single visible scalar matching its formal. No nested argument edits.
         try:
             for kind, (first, end) in zip(params, spans):
-                if (kind not in ('extended', 'longint') or end != first+1
-                        or module.tokens[first].kind != 'id'
-                        or scopes.resolve(first).kind != TYPES[kind]):
+                if kind == 'extended':
+                    if not extended_actual(first, end):
+                        break
+                elif (kind != 'longint' or end != first+1 or module.tokens[first].kind != 'id'
+                      or scopes.resolve(first).kind != 'LongInt'):
                     break
             else:
                 returns[call] = spans[-1][1]+1
@@ -182,21 +186,17 @@ def lower_extended_narrowing(tokens, path, target, project, existing_edits):
     except ValueError:
         return edits
 
-    arguments, returns = (), {}
-    if not longint_shadowed and 'longint' in keys:
-        arguments, returns = signed_contexts(module, scopes, conflicts)
+    address_scopes = {scopes.owners[i] for i, key in enumerate(keys) if key in ('@', 'absolute')}
 
     def expression_end(first, destination, terminators):
-        # A proven call must occupy the entire expression in this context.
-        if destination == 'LongInt' and first in returns:
-            end = returns[first]
-            return end if end < len(keys) and keys[end] in terminators else None
         # Use the same lexical proof for explicit casts and assignments.
         end = first
         depth = 0
         expect_operand = True
         extended = set()
         has_longint = False
+        call = None
+        shared_operand = False
         while end < len(keys):
             key = keys[end]
             if depth == 0 and key in terminators:
@@ -218,10 +218,20 @@ def lower_extended_narrowing(tokens, path, target, project, existing_edits):
                 return None
             elif tokens[end].kind == 'id':
                 expect_operand = False
+                if destination == 'LongInt' and end in returns:
+                    if call is not None:
+                        return None
+                    call = end, returns[end]
+                    extended.add(end)
+                    end = returns[end]
+                    continue
                 try:
-                    kind = scopes.resolve(end).kind
+                    binding = scopes.resolve(end)
                 except ValueError:
                     break
+                shared_operand |= (binding.storage not in ('local', 'value-parameter')
+                                   or binding.scope in address_scopes)
+                kind = binding.kind
                 if kind == 'Extended':
                     extended.add(end)
                 elif kind == 'LongInt' and not longint_shadowed:
@@ -236,10 +246,22 @@ def lower_extended_narrowing(tokens, path, target, project, existing_edits):
         if (depth or expect_operand or not extended or end >= len(keys)
                 or keys[end] not in terminators):
             return None
-        if has_longint and (destination != 'LongInt'
-                            or not fully_promoted(keys, first, end, extended)):
+        if call and shared_operand:
+            # A global, VAR or address-exposed operand may change during the call.
             return None
+        if has_longint or destination == 'Extended' or call:
+            if destination not in ('LongInt', 'Extended') or not fully_promoted(keys, first, end, extended, call):
+                return None
         return end
+
+    def extended_actual(first, end):
+        # Prove arithmetic inside the argument before considering the outer call.
+        # This pass never considers calls itself or produces edits.
+        return expression_end(first, 'Extended', (',', ')')) == end
+
+    arguments, returns = (), {}
+    if not longint_shadowed and 'longint' in keys:
+        arguments, returns = signed_contexts(module, scopes, conflicts, extended_actual)
 
     for index in range(2, len(keys) - 1):
         if keys[index] != ':=' or keys[index - 2] not in BOUNDARIES:
