@@ -1,0 +1,399 @@
+{
+  "coreHz": 64000000,
+  "sdHz": 12000000,
+  "bytesPerSeries": 65536,
+  "order": [
+    1,
+    8,
+    32,
+    128,
+    128,
+    32,
+    8,
+    1,
+    32,
+    1,
+    128,
+    8,
+    8,
+    128,
+    1,
+    32
+  ],
+  "profiles": {
+    "release": {
+      "build": {
+        "sha256": "b1ab28ce3af9bffd1d5bbb785fffbd7b4e1c6a8beb7f9c7cd12436f88256dacb",
+        "bytes": 3484,
+        "readCases": [
+          "single",
+          "pair",
+          "last",
+          "ok",
+          "empty",
+          "oversize",
+          "past_end",
+          "overrun",
+          "wrap",
+          "misaligned",
+          "outside",
+          "cache",
+          "stop",
+          "busy",
+          "ready",
+          "cmd_timeout",
+          "crc",
+          "data_timeout",
+          "idma",
+          "short",
+          "unready"
+        ],
+        "writeCases": [
+          "single",
+          "pair",
+          "last",
+          "ok",
+          "empty",
+          "oversize",
+          "past_end",
+          "overrun",
+          "wrap",
+          "misaligned",
+          "outside",
+          "cache",
+          "permanent",
+          "temporary",
+          "stop",
+          "busy",
+          "ready",
+          "cmd_timeout",
+          "crc",
+          "data_timeout",
+          "idma",
+          "short",
+          "unready",
+          "underrun"
+        ],
+        "writesInModel": {
+          "identity": 0,
+          "partition": 0,
+          "occupied": 0,
+          "verify": 256,
+          "stop": 264,
+          "normal": 2176
+        },
+        "profile": "release",
+        "driverSha256": "7a069c2cba5270f98c5f1fd6de67f813d536400a8cc40e0726587fd71afb6526",
+        "compilerSha256": "566f4a1abea0e42ef86a56e314e5b025eee627e8fb80573948a9da264deb559d"
+      },
+      "summary": {
+        "1": {
+          "write": {
+            "n": 8,
+            "KiBps": 216.12,
+            "medianMs": 291.263,
+            "maxMs": 317.905
+          },
+          "read": {
+            "n": 8,
+            "KiBps": 460.0,
+            "medianMs": 138.832,
+            "maxMs": 142.897
+          }
+        },
+        "8": {
+          "write": {
+            "n": 8,
+            "KiBps": 1218.48,
+            "medianMs": 52.387,
+            "maxMs": 60.519
+          },
+          "read": {
+            "n": 8,
+            "KiBps": 2105.34,
+            "medianMs": 30.402,
+            "maxMs": 30.515
+          }
+        },
+        "32": {
+          "write": {
+            "n": 8,
+            "KiBps": 2116.79,
+            "medianMs": 35.047,
+            "maxMs": 35.398
+          },
+          "read": {
+            "n": 8,
+            "KiBps": 2935.16,
+            "medianMs": 21.772,
+            "maxMs": 21.973
+          }
+        },
+        "128": {
+          "write": {
+            "n": 8,
+            "KiBps": 3839.48,
+            "medianMs": 16.661,
+            "maxMs": 20.611
+          },
+          "read": {
+            "n": 8,
+            "KiBps": 4026.56,
+            "medianMs": 15.89,
+            "maxMs": 19.839
+          }
+        }
+      },
+      "runs": [
+        {
+          "cycles": [
+            18095458,
+            8822426,
+            3335209,
+            1940940,
+            2265491,
+            1393734,
+            814999,
+            1268095,
+            1317439,
+            765144,
+            1227206,
+            1392915,
+            2849410,
+            1941583,
+            18548836,
+            8892369,
+            2249722,
+            1396210,
+            18603315,
+            8930954,
+            815183,
+            1269533,
+            3873218,
+            1951392,
+            3370314,
+            1952317,
+            814715,
+            1269692,
+            19823347,
+            8822498,
+            2247356,
+            1392982
+          ],
+          "logSha256": "63121643c3f948fd32f19f0b1db63708a7498360f3f2d9d3ba1fb72910d2536c"
+        },
+        {
+          "cycles": [
+            20345945,
+            8818098,
+            3869620,
+            1938579,
+            2239544,
+            1393115,
+            1319070,
+            764945,
+            815148,
+            1268906,
+            1247688,
+            1406260,
+            2848649,
+            1936599,
+            17551187,
+            8878122,
+            2246489,
+            1396169,
+            18678382,
+            8924490,
+            1319080,
+            765797,
+            2876178,
+            1952952,
+            3870033,
+            1949879,
+            1318847,
+            765862,
+            19972116,
+            9145429,
+            1756565,
+            1392577
+          ],
+          "logSha256": "306c4a803e54eb7cf8d35d3f99e60f3da49fbf4606ad68864f73907b8eb7578b"
+        }
+      ]
+    },
+    "debug": {
+      "build": {
+        "sha256": "d044de941d7c778d66a33dc787ae155900c944ba308d39805ae91010d33b3fe2",
+        "bytes": 5548,
+        "readCases": [
+          "single",
+          "pair",
+          "last",
+          "ok",
+          "empty",
+          "oversize",
+          "past_end",
+          "overrun",
+          "wrap",
+          "misaligned",
+          "outside",
+          "cache",
+          "stop",
+          "busy",
+          "ready",
+          "cmd_timeout",
+          "crc",
+          "data_timeout",
+          "idma",
+          "short",
+          "unready"
+        ],
+        "writeCases": [
+          "single",
+          "pair",
+          "last",
+          "ok",
+          "empty",
+          "oversize",
+          "past_end",
+          "overrun",
+          "wrap",
+          "misaligned",
+          "outside",
+          "cache",
+          "permanent",
+          "temporary",
+          "stop",
+          "busy",
+          "ready",
+          "cmd_timeout",
+          "crc",
+          "data_timeout",
+          "idma",
+          "short",
+          "unready",
+          "underrun"
+        ],
+        "writesInModel": {
+          "identity": 0,
+          "partition": 0,
+          "occupied": 0,
+          "verify": 256,
+          "stop": 264,
+          "normal": 2176
+        },
+        "profile": "debug",
+        "driverSha256": "7a069c2cba5270f98c5f1fd6de67f813d536400a8cc40e0726587fd71afb6526",
+        "compilerSha256": "566f4a1abea0e42ef86a56e314e5b025eee627e8fb80573948a9da264deb559d"
+      },
+      "summary": {
+        "1": {
+          "write": {
+            "n": 4,
+            "KiBps": 219.7,
+            "medianMs": 287.969,
+            "maxMs": 312.419
+          },
+          "read": {
+            "n": 4,
+            "KiBps": 457.21,
+            "medianMs": 139.281,
+            "maxMs": 143.021
+          }
+        },
+        "8": {
+          "write": {
+            "n": 4,
+            "KiBps": 1257.58,
+            "medianMs": 48.882,
+            "maxMs": 60.837
+          },
+          "read": {
+            "n": 4,
+            "KiBps": 2079.1,
+            "medianMs": 30.723,
+            "maxMs": 31.021
+          }
+        },
+        "32": {
+          "write": {
+            "n": 4,
+            "KiBps": 2188.59,
+            "medianMs": 31.169,
+            "maxMs": 35.355
+          },
+          "read": {
+            "n": 4,
+            "KiBps": 2919.25,
+            "medianMs": 21.889,
+            "maxMs": 22.101
+          }
+        },
+        "128": {
+          "write": {
+            "n": 4,
+            "KiBps": 3431.27,
+            "medianMs": 20.62,
+            "maxMs": 20.625
+          },
+          "read": {
+            "n": 4,
+            "KiBps": 4588.38,
+            "medianMs": 11.98,
+            "maxMs": 19.858
+          }
+        }
+      },
+      "runs": [
+        {
+          "cycles": [
+            18712006,
+            8916344,
+            3893589,
+            1969898,
+            2245528,
+            1400724,
+            1319415,
+            767068,
+            815524,
+            1270884,
+            1233802,
+            1401083,
+            2877679,
+            1985332,
+            19994832,
+            9153328,
+            1744067,
+            1396145,
+            18147994,
+            8853423,
+            1320032,
+            766412,
+            2878502,
+            1962457,
+            3378383,
+            1962652,
+            1319936,
+            766396,
+            17721128,
+            8911662,
+            2262718,
+            1414454
+          ],
+          "logSha256": "e66147e2a45328cfea22e11ca6e795d864fb55374714f02cab08e752905dc2c5"
+        }
+      ]
+    }
+  },
+  "restoredGapSha256": "de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31",
+  "mbrMatched": true,
+  "inputs": {
+    "libraries/stm32cube/h7/weact_sdmmc1.pas": "7a069c2cba5270f98c5f1fd6de67f813d536400a8cc40e0726587fd71afb6526",
+    "tests/weact_sd_batch_model.py": "bdecb7fef81ee3910bbb04b8316e7e3fbecda82a217885d21e56330ea2998a5d",
+    "tests/check_weact_sd_compare.py": "76e7e991699569a130e2c6e99bc6aca04d1e5f87bd7466a0e13e3f1c20adaec4",
+    "tests/fixtures/mini_h743_pascal/sd_compare.pas": "b97b7ebf167ca441c49e78c62f67bff280b58cb6b03e3ac289c71ccab085d775",
+    "tests/check_weact_sd_write_series.py": "b8dc12ad5bca68c01d00503b2dbd3b99bf5a5facb17b6d2c24dff4b57afea40d",
+    "tests/check_weact_usb_fifo.py": "bbdd59a7e3bf8b3663e260af92d63b6dd1b6e5cd719fe5f6c2c34428d4b9f169",
+    "reports/weact-sd-write-usb-baseline.json": "d8c776d1d7d16f1d101c94e316cee9d69f384ba560a2970fa6cece3de8c1a1ab"
+  }
+}

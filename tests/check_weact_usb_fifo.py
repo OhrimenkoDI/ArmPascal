@@ -120,7 +120,10 @@ def probes(hal):
     rtl = sd.ensure_compact_rtl(module,'ARMV7EM','VFPV3_D16',eabi=True)
     gnu = Path(module.tools({'root':sd.ROOT})['armGnuBin'])
     report = {}
-    baseline = json.loads((sd.ROOT/'reports/weact-sd-usb-timing-20261213.json').read_bytes())
+    # Pin the current unmodified HAL builds independently of the FIFO patch.
+    # Rebuild with check_weact_sd_usb_timing.py after a reviewed driver change.
+    baseline = json.loads((sd.ROOT/'reports/weact-sd-write-usb-baseline.json').read_bytes())
+    assert sd.sha(sd.HAL/'weact_sdmmc1.pas') == baseline['driverSha256']
     for profile,opt in [('release','-O2'),('debug','-O-')]:
         name = profile+'8'
         row = {}

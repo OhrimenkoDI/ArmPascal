@@ -20,6 +20,9 @@ function SDRead(var Card: TSDCard; Sector: LongWord; var Data: TSDSector): Boole
 function SDReadBlocks(var Card: TSDCard; Sector: LongWord; var Data: array of TSDSector): Boolean;
 function SDWrite(var Card: TSDCard; Sector: LongWord; constref Data: TSDSector): Boolean;
 
+{ Single sector CMD24 or contiguous CMD25. A failed transfer can be partial. }
+function SDWriteBlocks(var Card: TSDCard; Sector: LongWord; const Data: array of TSDSector): Boolean;
+
 implementation
 
 {$ifdef SD_USB_TIMING}uses sd_usb_timing;{$endif}
@@ -171,7 +174,7 @@ var
   Cmd, Control, Budget, DataStatus, DataResponse: LongWord;
 begin
   Result := False;
-  if (Count = 0) or (Count > 1024) or (Writing and (Count <> 1)) then Exit;
+  if (Count = 0) or (Count > 1024) then Exit;
   if (Sector >= Card.Sectors) or (Count > Card.Sectors-Sector) then Exit;
   if ((Address and 31) <> 0) or (Address < $24000000) or
      (Address > $24080000-Count*SizeOf(TSDSector)) then Exit;
@@ -179,7 +182,11 @@ begin
   if Writing and ((Card.CSD[3] and $3000) <> 0) then Exit;
   {$ifdef SD_USB_TIMING}if not Writing then TimingCardStart;{$endif}
   if not Ready(Card) then Exit;
-  if Writing then begin Cmd := 24; Control := $90; end
+  if Writing then
+  begin
+    if Count = 1 then Cmd := 24 else Cmd := 25;
+    Control := $90;
+  end
   else begin
     if Count = 1 then Cmd := 17 else Cmd := 18;
     Control := $92;
@@ -205,7 +212,7 @@ begin
   Barrier;
   if Count > 1 then
   begin
-    { Stop even after a failed response. The card may already be sending. }
+    { Stop even after a failed response. The card may already be transferring data. }
     DataStatus := Card.Status;
     DataResponse := Card.Response;
     if Rd(SD+$30) <> 0 then Result := False;
@@ -215,7 +222,7 @@ begin
       Card.Sectors := 0;
       Exit(False);
     end;
-    Budget := 200000;
+    if Writing then Budget := 3000000 else Budget := 200000;
     repeat
       Card.Status := Rd(SD+$34);
       Dec(Budget);
@@ -227,7 +234,7 @@ begin
     end;
     if not Result then
     begin
-      Card.LastCommand := 18;
+      Card.LastCommand := Cmd;
       Card.Status := DataStatus;
       Card.Response := DataResponse;
     end;
@@ -250,6 +257,12 @@ end;
 function SDWrite(var Card: TSDCard; Sector: LongWord; constref Data: TSDSector): Boolean;
 begin
   Result := Transfer(Card, Sector, PtrUInt(@Data[0]), True, 1);
+end;
+
+function SDWriteBlocks(var Card: TSDCard; Sector: LongWord; const Data: array of TSDSector): Boolean;
+begin
+  if Length(Data) = 0 then Exit(False);
+  Result := Transfer(Card, Sector, PtrUInt(@Data[0]), True, Length(Data));
 end;
 
 end.

@@ -25,6 +25,38 @@ var
 {$I clock.inc}
 {$ifdef COMPARE}
 {$I sector.inc}
+{$ifdef SD_BATCH_TEST}
+const GroupSize: array[0..15] of LongWord =
+  (1,8,32,128, 128,32,8,1, 32,1,128,8, 8,128,1,32);
+
+function RunTrial(Trial: LongWord): Boolean;
+var I, J, Count, Start: LongWord;
+begin
+  Result := False;
+  Count := GroupSize[Trial];
+  for I := 0 to Blocks-1 do
+    for J := 0 to 511 do Dest[I,J] := not Payload[I,J];
+  I := 0;
+  Start := Rd(Counter);
+  while I < Blocks do
+  begin
+    if not SDWriteBlocks(Card, First+I, Payload[I..I+Count-1]) then Exit;
+    Inc(I, Count);
+  end;
+  Times[2*Trial] := Rd(Counter)-Start;
+  I := 0;
+  Start := Rd(Counter);
+  while I < Blocks do
+  begin
+    if not SDReadBlocks(Card, First+I, Dest[I..I+Count-1]) then Exit;
+    Inc(I, Count);
+  end;
+  Times[2*Trial+1] := Rd(Counter)-Start;
+  for I := 0 to Blocks-1 do
+    for J := 0 to 511 do if Dest[I,J] <> Payload[I,J] then Exit;
+  Result := True;
+end;
+{$else}
 
 function RunTrial(Trial: LongWord): Boolean;
 var
@@ -69,6 +101,8 @@ begin
   Result := True;
 end;
 
+{$endif}
+
 function Restore: Boolean;
 var I, J: LongWord;
 begin
@@ -110,10 +144,12 @@ begin
   OutWords[1] := 6;
   for I := 0 to Blocks-1 do
     for J := 0 to 511 do if Backup[I,J] <> Blank then Exit;
+  {$ifndef SD_BATCH_TEST}
   SDCardRCA := Card.RCA shr 16;
   SDCardHighCapacity := True;
   sdIDMABuf := Pointer(SD_IDMA_BUF_ADDR);
   sdAsyncWriteActive := False;
+  {$endif}
   OldTrace := Rd($E000EDFC);
   Wr($E000EDFC, OldTrace or $01000000);
   Wr($E0001FB0, $C5ACCE55);
@@ -141,6 +177,11 @@ begin
   Wr(Counter, OldCount);
   Wr($E0001000, OldCtrl);
   Wr($E000EDFC, OldTrace);
+  if Card.Sectors = 0 then
+  begin
+    if not SDStart(Card, 48000000, True) then Exit;
+    {$I identity.inc}
+  end;
   if not Restore then Exit;
   OutWords[3] := 1;
   if OutWords[2] <> 16 then Exit;

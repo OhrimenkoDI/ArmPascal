@@ -56,7 +56,7 @@ def extract(path):
     return text
 
 
-def build(out, cid, legacy=None, blank=None):
+def build(out, cid, legacy=None, blank=None, *, series=False, opt='-O2'):
     out.mkdir(exist_ok=True,parents=True)
     module = sd.backend()
     rtl = sd.ensure_compact_rtl(module,'ARMV7EM','VFPV3_D16',eabi=True)
@@ -66,7 +66,11 @@ def build(out, cid, legacy=None, blank=None):
     guard = ''.join(f'if Card.CID[{i}] <> \x24{v:08X} then Exit;\n' for i,v in enumerate(cid))
     emit(out/'identity.inc',guard+'if Card.Sectors <> 30535680 then Exit;\n')
     flags = []
-    if legacy:
+    if series:
+        assert not legacy and blank in (0,255)
+        emit(out/'sector.inc',f'const Blank = {blank};\n')
+        flags.extend(['-dCOMPARE','-dSD_BATCH_TEST'])
+    elif legacy:
         assert blank in (0,255)
         order = ','.join(map(str,ORDER))
         emit(out/'sector.inc',f'const Blank = {blank}; Order: array[0..127] of Byte = ({order});\n'+extract(legacy))
@@ -112,7 +116,7 @@ SECTIONS {
     def tool(name):
         return gnu/('arm-none-eabi-'+name+'.exe')
 
-    run(sd.FPC,'-n','-B','-Tembedded','-CpARMV7EM','-CfVFPV3_D16','-CaEABI','-O2',
+    run(sd.FPC,'-n','-B','-Tembedded','-CpARMV7EM','-CfVFPV3_D16','-CaEABI',opt,
         '-CX','-FD'+str(gnu),'-XParm-none-eabi-','-Fu'+str(rtl),'-Fu'+str(sd.HAL),
         '-Fi'+str(out),'-FU'+str(out),*flags,SOURCE)
     run(tool('gcc'),*sd.FLAGS,'-nostdlib','-T','ram.ld','-Wl,--gc-sections','entry.s',
@@ -126,7 +130,7 @@ SECTIONS {
     assert len(binary)%4==0 and len(binary)<=65536
     return binary,symbols
 
-def model(image,symbols,cid,blank,fault):
+def model(image,symbols,cid,blank,fault,*,series=False):
     from unicorn import UC_HOOK_MEM_READ, UC_HOOK_MEM_WRITE, UC_HOOK_CODE
     cpu = sd.Uc(sd.UC_ARCH_ARM,sd.UC_MODE_THUMB|sd.UC_MODE_MCLASS)
     cpu.ctl_set_cpu_model(sd.UC_CPU_ARM_CORTEX_M7)
@@ -155,6 +159,7 @@ def model(image,symbols,cid,blank,fault):
         data[4160] = bytes([initial[0]^1])+initial[1:]
     before = data.copy()
     writes = []
+    groups = []
     base = sd.SD
     # CPSMEN self-clears. For the legacy buffer, DATAEND follows the
     # clearing of the command flags, not the command response itself.
@@ -176,7 +181,7 @@ def model(image,symbols,cid,blank,fault):
             return
         op = value&63
         arg = word(base+8)
-        assert op in (0,8,55,41,2,3,9,7,13,6,17,24)
+        assert op in (0,8,55,41,2,3,9,7,13,6,17,24) or (series and op in (12,18,25))
         put(base+16,op)
         put(base+20,{8:426,41:0xc0ff8000,3:0x12340000,13:0x900}.get(op,0))
         status = {0:128,41:1}.get(op,64)
@@ -187,6 +192,25 @@ def model(image,symbols,cid,blank,fault):
             size=30535680//1024-1
             for i,v in enumerate((0x40000000,size>>16,(size&65535)<<16,0)):
                 put(base+20+4*i,v)
+        if op in (18,25):
+            ptr=word(base+88)
+            length=word(base+40)
+            assert word(base+80)==1 and value&64 and length in (4096,16384,65536)
+            assert word(base+44)==(0x92 if op==18 else 0x90)
+            assert ptr==(0x24030000 if op==25 else 0x24040000)+(arg-4096)*512
+            assert 4096<=arg and arg+length//512<=4224
+            groups.append((op,length//512))
+            for i in range(length//512):
+                if op==18:
+                    cpu.mem_write(ptr+i*512,data[arg+i])
+                else:
+                    writes.append(arg+i)
+                    data[arg+i]=bytes(cpu.mem_read(ptr+i*512,512))
+            status |= 256
+            if fault=='stop' and op==25 and len(writes)==136:
+                status |= 2
+        if op==12 and fault=='stop' and len(writes)==136:
+            status=4
         if op in (17,24):
             ptr=word(base+88)
             assert word(base+80)==1 and word(base+40)==512 and value&64
@@ -209,18 +233,23 @@ def model(image,symbols,cid,blank,fault):
     cpu.hook_add(UC_HOOK_MEM_WRITE,reg,begin=base,end=base+96)
     delay,=[v for k,v in symbols.items() if '_$$_DELAY$' in k]
     cpu.hook_add(UC_HOOK_CODE,lambda m,a,n,u:m.reg_write(sd.UC_ARM_REG_PC,m.reg_read(sd.UC_ARM_REG_LR)),begin=delay,end=delay)
-    cpu.emu_start(sd.BASE|1,symbols['ProbeDone'],count=110000000)
+    cpu.emu_start(sd.BASE|1,symbols['ProbeDone'],count=230000000)
     head=struct.unpack('<4I',cpu.mem_read(sd.OUTPUT,16))
     assert cpu.reg_read(sd.UC_ARM_REG_PC)==symbols['ProbeDone'] and data==before,(head,len(writes))
     if fault:
-        assert head[0]==0 and head[1]==dict(identity=3,partition=4,occupied=6,verify=10)[fault],head
-        assert len(writes)==(256 if fault=='verify' else 0)
+        assert head[0]==0 and head[1]==dict(identity=3,partition=4,occupied=6,verify=10,stop=11)[fault],head
+        assert len(writes)=={'verify':256,'stop':264}.get(fault,0)
     elif blank is None:
         assert not writes and head==(0x53444331,0,0,0),head
     else:
         assert head==(0x53444331,0,16,1),head
         seq=list(range(4096,4224))
-        assert writes==(seq*4+[4096+i for i in ORDER]*4)*2+seq
+        if series:
+            assert writes==seq*17
+            order = (1,8,32,128,128,32,8,1,32,1,128,8,8,128,1,32)
+            assert groups==[(op,k) for k in order if k>1 for op in (25,18) for _ in range(128//k)]
+        else:
+            assert writes==(seq*4+[4096+i for i in ORDER]*4)*2+seq
     return len(writes)
 
 
