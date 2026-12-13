@@ -73,7 +73,7 @@ def fully_promoted(keys, first, end, extended):
     return values == [True]
 
 
-def signed_argument_spans(module, scopes, conflicts):
+def local_value_calls(module, scopes, conflicts):
     """Only unqualified calls to an earlier, uniquely defined local routine."""
     keys = module.keys
     if 'overload' in keys or 'label' in keys:
@@ -83,7 +83,7 @@ def signed_argument_spans(module, scopes, conflicts):
         if keys[index-1] not in ('function', 'procedure') or keys[index+1] != '(':
             return None
         params, closing = value_parameters(module.tokens, keys, index+1)
-        if 'longint' not in params:
+        if not params:
             return None
         # Reject modifiers, references, defaults and complex result types.
         if keys[index-1] == 'procedure' and keys[closing+1] == ';':
@@ -107,21 +107,43 @@ def signed_argument_spans(module, scopes, conflicts):
             if (len(declarations) != 2 or declarations[1] != routine
                     or not module.public(declarations[0]) or signature(declarations[0]) != shape):
                 continue
-        known[name] = end, shape[0]
+        if 'longint' in shape[0] or shape[1] == 'extended':
+            known[name] = end, shape
 
     for call in range(1, len(keys)-1):
         name = keys[call]
         if name not in known or keys[call+1] != '(' or keys[call-1] in ('.', '@'):
             continue
-        end, params = known[name]
+        end, (params, result) = known[name]
         owner = scopes.owners[call]
         if call <= end or (owner and any(b.scope == owner for b in scopes.names[name])):
             continue
         spans = argument_spans(keys, call+1)
         if len(spans) == len(params):
-            for kind, span in zip(params, spans):
-                if kind == 'longint':
-                    yield span
+            yield call, params, result, spans
+
+
+def signed_contexts(module, scopes, conflicts):
+    """Prove bare Extended calls without introducing temporaries or extra evaluations."""
+    arguments = []
+    returns = {}
+    for call, params, result, spans in local_value_calls(module, scopes, conflicts):
+        arguments.extend(span for kind, span in zip(params, spans) if kind == 'longint')
+        if result != 'extended':
+            continue
+        # The whole function result can be wrapped only when every actual is
+        # a single visible scalar matching its formal. No nested argument edits.
+        try:
+            for kind, (first, end) in zip(params, spans):
+                if (kind not in ('extended', 'longint') or end != first+1
+                        or module.tokens[first].kind != 'id'
+                        or scopes.resolve(first).kind != TYPES[kind]):
+                    break
+            else:
+                returns[call] = spans[-1][1]+1
+        except ValueError:
+            continue
+    return arguments, returns
 
 
 def lower_extended_narrowing(tokens, path, target, project, existing_edits):
@@ -160,7 +182,15 @@ def lower_extended_narrowing(tokens, path, target, project, existing_edits):
     except ValueError:
         return edits
 
+    arguments, returns = (), {}
+    if not longint_shadowed and 'longint' in keys:
+        arguments, returns = signed_contexts(module, scopes, conflicts)
+
     def expression_end(first, destination, terminators):
+        # A proven call must occupy the entire expression in this context.
+        if destination == 'LongInt' and first in returns:
+            end = returns[first]
+            return end if end < len(keys) and keys[end] in terminators else None
         # Use the same lexical proof for explicit casts and assignments.
         end = first
         depth = 0
@@ -240,15 +270,14 @@ def lower_extended_narrowing(tokens, path, target, project, existing_edits):
         helper = 'Signed' if destination == 'LongInt' else 'Unsigned'
         edits.extend(((start, start, f'System.{destination}(MikroCompat.MikroTruncExtendedTo{helper}('),
                       (stop, stop, '))')))
-    if not longint_shadowed and 'longint' in keys:
-        for first, end in signed_argument_spans(module, scopes, conflicts):
-            if expression_end(first, 'LongInt', (',', ')')) != end:
-                continue
-            start, stop = tokens[first].start, tokens[end-1].end
-            if any(start <= left < stop or (left < start < right) for left, right, _ in existing_edits):
-                continue
-            edits.extend(((start, start, 'MikroCompat.MikroTruncExtendedToSigned('),
-                          (stop, stop, ')')))
+    for first, end in arguments:
+        if expression_end(first, 'LongInt', (',', ')')) != end:
+            continue
+        start, stop = tokens[first].start, tokens[end-1].end
+        if any(start <= left < stop or (left < start < right) for left, right, _ in existing_edits):
+            continue
+        edits.extend(((start, start, 'MikroCompat.MikroTruncExtendedToSigned('),
+                      (stop, stop, ')')))
 
     casts = {}
     if not dword_shadowed:
