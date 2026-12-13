@@ -130,7 +130,7 @@ def resolve_libraries(ids=(),target=None):
             if target!=TARGET:
                 raise ValueError(f'LIB001: timer-registers-h7 requires {TARGET}')
             result.append(RuntimeLibrary(name, UNIT, ROOT/'compat/h7_timer_registers.py', OWNED,
-                                         'TIM2 words and checked update flag handling'))
+                                         'TIM2 and TIM13 words and checked update flag handling'))
             continue
         if name=='clock-registers-h7':
             if target not in ('STM32H743VI', 'STM32H723ZG'):
@@ -139,6 +139,9 @@ def resolve_libraries(ids=(),target=None):
             registers = frozenset(line.strip().split(':',1)[0].lower()
                                   for line in source.read_text(encoding='ascii').splitlines() if ' absolute ' in line)
             from .h7_dma_clock import OWNED
+            if target == 'STM32H743VI':
+                from .h7_gpio_inputs import H743_WORDS
+                registers |= H743_WORDS
             result.append(RuntimeLibrary(name, 'MikroClockRegistersH7', source, registers | OWNED,
                                          'Named 32-bit volatile RCC, PWR and GPIOA/E registers at verified addresses'))
             continue

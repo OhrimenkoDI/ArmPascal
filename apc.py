@@ -13,6 +13,13 @@ from compat.project import build_inputs, check_excluded_sources, inspect_project
 ROOT = Path(__file__).resolve().parent
 
 
+def fix_message(fix):
+    digest = fix['sha256']
+    if isinstance(digest, dict):
+        digest = json.dumps(digest, sort_keys=True, ensure_ascii=True)
+    return 'Applied explicit source fix: '+fix['id']+' ('+digest+')'
+
+
 def backend():
     spec = importlib.util.spec_from_file_location('arm_backend', ROOT/'vscode-arm-pascal/backend/arm_pascal.py')
     module = importlib.util.module_from_spec(spec)
@@ -498,7 +505,7 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
     result['rtlProfile'] = rtl_profile
     result['fpu'] = fpu
     for fix in applied_fixes:
-        print('Applied explicit source fix: '+fix['id']+' ('+fix['sha256']+')', file=messages)
+        print(fix_message(fix), file=messages)
 
     def original_location(location):
         path = Path(location['path'])

@@ -164,7 +164,7 @@ def verify_mode(root, mode, row, commands, work, cache):
     report, stats = read(marker), read(statistics)
     require(report['status'] == 'passed' and report['profile'] == mode and report['target'] == info['target']
             and report['legacyProject'] == project, 'Result does not belong to this invocation')
-    require(report['fpu'] == info['plannedFpu'] and report['optimizationFlags'] == info['plannedOptions'][mode],
+    require(report['fpu'] == info['plannedFpu'] and report['optimizationFlags'] == list(info['plannedOptions'][mode]),
             'Effective CPU or profile options mismatch')
     require(report['compilerSha256'] == report['rtlCompilerSha256']
             and len(report['compilerSha256']) == 64, 'Inconsistent toolchain identity')

@@ -303,6 +303,9 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
         from .h7_gpio_inputs import lower_gpio_inputs
         string_edits.extend(lower_dma_clocks(sig, path))
         string_edits.extend(lower_gpio_inputs(sig, path))
+        if target == 'STM32H743VI':
+            from .h7_gpio_inputs import lower_h743_gpio_words
+            string_edits.extend(lower_h743_gpio_words(sig,path,project_string_storage))
     from .h7_sbit_registers import implicit_bits, selected_registers
     from .f401_i2c_bits import implicit_bits as f401_i2c_bits
     peripheral_registers = selected_registers(libraries)
@@ -516,6 +519,8 @@ def translate(source, path='<source>', *, project_routines=(), project_strings=(
     source_edits.extend(lower_trig_integer(sig, path, target, project_string_storage, source_edits))
     from .address_values import lower_address_values
     source_edits.extend(lower_address_values(sig, path, target, project_string_storage, source_edits))
+    from .import_char_argument import imported_char_arguments
+    source_edits.extend(imported_char_arguments(sig, path, project_string_storage, source_edits))
     edits.extend(source_edits)
     for t in sig:
         if t.kind == 'hex' and t.text[:2].lower() == '0x':
