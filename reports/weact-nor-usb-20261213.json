@@ -1,0 +1,165 @@
+{
+  "inputs": {
+    "libraries/stm32cube/h7/weact_sd_usb.pas": "079db122b3a6488c537961cea9ecbdb569aa299d177f177ba60b5512ee09196b",
+    "libraries/stm32cube/h7/weact_msc_usb.inc": "667bd0dede4693a95b71205efb06a65072bd4c0002e1de8bc63ccfd8243de060",
+    "libraries/stm32cube/h7/weact_nor_usb.pas": "16674509d762787e6bbb293076edd0b402bb3f61a6a3460307b260d86f9394c5",
+    "libraries/stm32cube/h7/weact_nor_storage.pas": "c52411fc6bf33410859a4a6568ce5607379ed6ba7d350af54c090cf087425292",
+    "libraries/stm32cube/h7/weact_nor_session.pas": "a18079d5ae145dba88f5b5214f539b0855e50fe12dbf720a5422fb091f19bddf",
+    "libraries/stm32cube/h7/weact_nor_bot.pas": "af388981a439d8b7a37d4ab2bd0d57f453c0321c33eb275695fd4f82ca21a41e",
+    "tests/fixtures/mini_h743_pascal/nor_usb_ram.pas": "9faffa6cb64660d8336d4ac18bd7620de8c62c4dd16cfd57f241a05ceb9438cf",
+    "tests/check_weact_nor_usb_ram.py": "102c58f06da71ad6bdceea15a7b141d705333f8c7c64b7fe2502ffb7b7d60463",
+    "libraries/stm32cube/h7/weact_msc_bot.inc": "d83244aedf91217026bf4461000020f25098f3d7c55bc34e2bddb2935cbf3f69"
+  },
+  "hardware": [
+    {
+      "capture": "usb-nor-debug-1797141786048620200",
+      "profile": "debug",
+      "binSha256": "bdb46beae360fe2ddac418ac584245c9a0fa9f0da59ed36e2178e381bad4ee2a",
+      "logSha256": "cb510ab4ba376b671f4319f0461646c34d4fca56d347f2c3d4e5a258de4ceb9c",
+      "usbStorDetected": true,
+      "durationMs": 10000,
+      "controlStalls": 1,
+      "perLun": [
+        {
+          "commands": 16,
+          "good": 16,
+          "failed": 0,
+          "reads": 3,
+          "bytes": 16384,
+          "capacityRequests": 6,
+          "writeAttempts": 0
+        },
+        {
+          "commands": 16,
+          "good": 16,
+          "failed": 0,
+          "reads": 3,
+          "bytes": 16384,
+          "capacityRequests": 6,
+          "writeAttempts": 0
+        }
+      ]
+    },
+    {
+      "capture": "usb-nor-release-1797141764819099500",
+      "profile": "release",
+      "binSha256": "d83bb4eaffa289ead1187ec5050790583ab85f874f7571806b5f8ef07294dd0b",
+      "logSha256": "704900532c5e2018a5ec772a30fce3db4922729e27396e5d80a057cb70584a21",
+      "usbStorDetected": true,
+      "durationMs": 10000,
+      "controlStalls": 1,
+      "perLun": [
+        {
+          "commands": 16,
+          "good": 16,
+          "failed": 0,
+          "reads": 3,
+          "bytes": 16384,
+          "capacityRequests": 6,
+          "writeAttempts": 0
+        },
+        {
+          "commands": 16,
+          "good": 16,
+          "failed": 0,
+          "reads": 3,
+          "bytes": 16384,
+          "capacityRequests": 6,
+          "writeAttempts": 0
+        }
+      ]
+    }
+  ],
+  "probes": {
+    "debug": {
+      "emulated": true,
+      "cases": {
+        "maxLun": 1,
+        "readBlocks": [
+          [
+            0,
+            1023
+          ],
+          [
+            1,
+            2047
+          ]
+        ],
+        "writeRejected": [
+          0,
+          1
+        ],
+        "resetRecovery": true
+      },
+      "binSha256": "bdb46beae360fe2ddac418ac584245c9a0fa9f0da59ed36e2178e381bad4ee2a",
+      "bytes": 23708,
+      "bssEnd": "0x24016fd4",
+      "entry": "0x24010000",
+      "stop": "0x24010034",
+      "output": "0x24060000",
+      "outputBytes": 448
+    },
+    "release": {
+      "emulated": true,
+      "cases": {
+        "maxLun": 1,
+        "readBlocks": [
+          [
+            0,
+            1023
+          ],
+          [
+            1,
+            2047
+          ]
+        ],
+        "writeRejected": [
+          0,
+          1
+        ],
+        "resetRecovery": true
+      },
+      "binSha256": "d83bb4eaffa289ead1187ec5050790583ab85f874f7571806b5f8ef07294dd0b",
+      "bytes": 15032,
+      "bssEnd": "0x24014df0",
+      "entry": "0x24010000",
+      "stop": "0x24010034",
+      "output": "0x24060000",
+      "outputBytes": 448
+    }
+  },
+  "sd": [
+    {
+      "target": "STM32H743VI",
+      "profile": "debug",
+      "flashBytes": 20565,
+      "staticRamBytes": 1584,
+      "tick": "0x80007a9",
+      "binSha256": "0d58056c08d388c02c94b843bedbe7fba766e55befbd6c12a63803e09984521d"
+    },
+    {
+      "target": "STM32H743VI",
+      "profile": "release",
+      "flashBytes": 12805,
+      "staticRamBytes": 1584,
+      "tick": "0x8000741",
+      "binSha256": "66590d8d1c15e0fa48b27fa1a053d618a5bee8c6f0a6794a837773f99dd7704d"
+    },
+    {
+      "target": "STM32H750VB",
+      "profile": "debug",
+      "flashBytes": 20565,
+      "staticRamBytes": 1584,
+      "tick": "0x80007a9",
+      "binSha256": "0d58056c08d388c02c94b843bedbe7fba766e55befbd6c12a63803e09984521d"
+    },
+    {
+      "target": "STM32H750VB",
+      "profile": "release",
+      "flashBytes": 12805,
+      "staticRamBytes": 1584,
+      "tick": "0x8000741",
+      "binSha256": "66590d8d1c15e0fa48b27fa1a053d618a5bee8c6f0a6794a837773f99dd7704d"
+    }
+  ]
+}

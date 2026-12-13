@@ -114,6 +114,9 @@ begin
   end;
   if P[12] = $80 then Pipe := botHaltIn else Pipe := botHaltOut;
   Move(P[15], Cdb[0], SizeOf(Cdb));
+  { Some USBSTOR READ CAPACITY(10) requests repeat the CBW LUN in the
+    high bits of byte 1. Accept only an exact match, never reroute. }
+  if (Cdb[0] = $25) and (P[13] <> 0) and (Cdb[1] = P[13] shl 5) then Cdb[1] := 0;
   if not SessionBegin(B.Session, P[13], P[14], Cdb) then
   begin
     Finish(B, 1, Pipe);
