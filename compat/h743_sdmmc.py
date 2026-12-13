@@ -17,6 +17,8 @@ REGISTERS['apcsdmmc_scb_ccr'] = 0xE000ED14
 BIT_REGISTERS = {
     'rcc_ahb3enr': ('MikroClockRegistersH7', {16: 'clock'}),
     'rcc_ahb3rstr': ('MikroClockRegistersH7', {16: 'rw'}),
+    'gpioc_moder': ('MikroClockRegistersH7', {26: 'rw', 27: 'rw'}),
+    'gpioc_pupdr': ('MikroClockRegistersH7', {26: 'rw', 27: 'rw'}),
     'gpiod_moder': ('MikroClockRegistersH7', {8: 'rw', 9: 'rw'}),
     'gpiod_pupdr': ('MikroClockRegistersH7', {8: 'rw', 9: 'rw'}),
     'apcsdmmc_scb_ccr': (UNIT, {16: 'read'}),
@@ -24,6 +26,10 @@ BIT_REGISTERS = {
 ALIASES = {
     'sdmmc1en_rcc_ahb3enr_bit': ('rcc_ahb3enr', 16, 'clock'),
     'sdmmc1rst_bit': ('rcc_ahb3rstr', 16, 'rw'),
+    'mode130_gpioc_moder_bit': ('gpioc_moder', 26, 'rw'),
+    'mode131_gpioc_moder_bit': ('gpioc_moder', 27, 'rw'),
+    'pupd130_gpioc_pupdr_bit': ('gpioc_pupdr', 26, 'rw'),
+    'pupd131_gpioc_pupdr_bit': ('gpioc_pupdr', 27, 'rw'),
     'mode40_gpiod_moder_bit': ('gpiod_moder', 8, 'rw'),
     'mode41_gpiod_moder_bit': ('gpiod_moder', 9, 'rw'),
     'pupd40_gpiod_pupdr_bit': ('gpiod_pupdr', 8, 'rw'),
