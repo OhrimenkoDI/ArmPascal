@@ -32,13 +32,13 @@ def check_positional_paths(checks, listed):
                              f"the selected project source {selected}")
 
 
-def check_unit_sources(mappings, project, listed):
-    """Check actual project files under the build lock, before adding replacements."""
+def check_unit_sources(mappings, project, listed, *, diagnostic='MPARM001'):
+    """Check physical aliases of the active project inputs and exclusions."""
     excluded = resolved_exclusions(project)
 
     for row in mappings:
         path = Path(row['source'])
-        label = f"MPARM001: Replacement for {row['library']} ({path})"
+        label = f"{diagnostic}: Replacement for {row['library']} ({path})"
         if path.samefile(listed[0]):
             raise ValueError(f'{label} is the main program {listed[0]}')
         for name, old in excluded:
@@ -74,7 +74,7 @@ class ProjectSelection:
     cli_search: tuple[Path, ...]
     project_flags: tuple[Path, ...]
 
-    def verify(self, project):
+    def verify(self, project, *, replacements=()):
         # Reuse the driver's resolver. A previously missing directory may now
         # exist, so passing the old merged search list would give it the wrong rank.
         try:
@@ -90,6 +90,13 @@ class ProjectSelection:
             for before, after in zip(original, selected, strict=True):
                 if before != after:
                     raise ValueError(f'MPARM006: Project {kind} selection changed: {before} -> {after}')
+        if replacements and current['excludedUnits']:
+            # build_inputs checks retained files, but an additional replacement
+            # can now alias a newly selected exclusion without changing its bytes.
+            try:
+                check_unit_sources(replacements, current, sources, diagnostic='MPARM006')
+            except OSError as exc:
+                raise ValueError(f"MPARM006: Cannot recheck replacements of {current['path']}: {exc}") from exc
         return search
 
 
@@ -113,7 +120,7 @@ def verify_resolved_inputs(metadata, project, selection=None):
             if selected != Path(check['path']):
                 raise ValueError(f"MPARM006: Positional project PLD selection changed: "
                                  f"{check['path']} -> {selected}")
-        return selection.verify(project)
+        return selection.verify(project, replacements=metadata.get('vendorUnits', ()))
 
 
 def _verify_files(rows):
