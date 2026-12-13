@@ -107,11 +107,14 @@ def model(binary, symbols, identity, fault):
         assert word(OUTPUT) == 0x53443034 and word(OUTPUT+12) == sectors-1
         assert writes == (2 if identity else 0)
         assert sequence.count(17) == (4 if identity else 2)
+    if 'WEACT_SD_SESSION' in ' '.join(symbols) and fault != 'timeout':
+        assert cpu.mem_read(OUTPUT+88, 8) == struct.pack('>II', sectors-1, 512)
+        assert word(OUTPUT+96) == 65535*512
     return sequence
 
 
-def build(gnu, rtl, opt, identity):
-    out = WORK/('write' if identity else 'read')/('release' if opt == '-O2' else 'debug')
+def build(gnu, rtl, opt, identity, work, probe, session):
+    out = work/('write' if identity else 'read')/('release' if opt == '-O2' else 'debug')
     out.mkdir(exist_ok=True, parents=True)
     extra = []
     if identity:
@@ -138,13 +141,15 @@ ProbeDone:
     b ProbeDone
 .ltorg
 """, encoding='ascii')
+    # The SD session explicitly initializes its binding before use.
+    check = '' if session else 'ASSERT(SIZEOF(.bss) == 0 && SIZEOF(.data) == 0, "No globals")'
     (out/'ram.ld').write_text(f"""ENTRY(ProbeEntry)
 MEMORY {{ SRAM (rwx) : ORIGIN = {BASE}, LENGTH = {OUTPUT-BASE} }}
 SECTIONS {{
  .text : {{ KEEP(*(.text.entry)) *(.text .text.* .rodata .rodata.*) . = ALIGN(4); }} > SRAM
- .data : {{ *(.data .data.*) }} > SRAM
+ .data : {{ *(.data .data.*) . = ALIGN(4); }} > SRAM
  .bss : {{ *(.bss .bss.* COMMON) }} > SRAM
- ASSERT(SIZEOF(.bss) == 0 && SIZEOF(.data) == 0, "No globals")
+ {check}
 }}
 """, encoding='ascii')
 
@@ -159,9 +164,12 @@ SECTIONS {{
 
     run(FPC, '-n', '-B', '-Tembedded', '-CpARMV7EM', '-CfVFPV3_D16', '-CaEABI', opt,
         '-CX', '-FD'+str(gnu), '-XParm-none-eabi-', '-Fu'+str(rtl), '-Fu'+str(HAL),
-        '-FU'+str(out), *extra, PROBE)
+        '-FU'+str(out), *extra, probe)
+    objects = [probe.stem+'.o', 'weact_sdmmc1.o']
+    if session:
+        objects += ['weact_msc_scsi.o', 'weact_sd_storage.o', 'weact_sd_session.o', rtl/'system.o']
     run(tool('gcc'), *FLAGS, '-nostdlib', '-T', 'ram.ld', '-Wl,--gc-sections', 'entry.s',
-        'sd_ram.o', 'weact_sdmmc1.o', '-o', 'probe.elf')
+        *objects, '-o', 'probe.elf')
     run(tool('objcopy'), '-O', 'binary', 'probe.elf', 'probe.bin')
     listing = run(tool('objdump'), '-d', 'probe.elf')
     (out/'probe.disasm.txt').write_bytes(listing.encode('ascii'))
@@ -181,7 +189,14 @@ def main():
         raise RuntimeError('Assertions required')
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--write-for', type=Path, help='Local verified read capture. Builds only.')
+    parser.add_argument('--session', action='store_true', help='Route SD commands through SCSI')
     args = parser.parse_args()
+    work = WORK.with_name('weact-sd-session') if args.session else WORK
+    probe = PROBE.with_name('sd_session_ram.pas') if args.session else PROBE
+    inputs = [Path(__file__), probe, HAL/'weact_sdmmc1.pas', FPC]
+    if args.session:
+        inputs += [HAL/name for name in ('weact_msc_scsi.pas', 'weact_msc_session.inc',
+                   'weact_sd_storage.pas', 'weact_sd_session.pas', 'stm32h7xx_hal_def.pas')]
     identity = None
     if args.write_for:
         raw = args.write_for.read_bytes()
@@ -191,13 +206,13 @@ def main():
     module = backend()
     rtl = ensure_compact_rtl(module, 'ARMV7EM', 'VFPV3_D16', eabi=True)
     gnu = Path(module.tools({'root': ROOT})['armGnuBin'])
-    WORK.mkdir(exist_ok=True, parents=True)
-    with module.project_lock(WORK):
-        report = dict(inputs={p.name: sha(p) for p in (Path(__file__), PROBE, HAL/'weact_sdmmc1.pas', FPC)})
+    work.mkdir(exist_ok=True, parents=True)
+    with module.project_lock(work):
+        report = dict(inputs={p.name: sha(p) for p in inputs})
         for name, opt in [('debug','-O-'), ('release','-O2')]:
-            report[name] = build(gnu, rtl, opt, identity)
+            report[name] = build(gnu, rtl, opt, identity, work, probe, args.session)
             print(name, report[name]['bytes'], report[name]['binSha256'], report[name]['stop'])
-        path = WORK/('write' if identity else 'read')/'verified.json'
+        path = work/('write' if identity else 'read')/'verified.json'
         path.write_bytes((json.dumps(report,indent=2)+'\n').encode())
 
 

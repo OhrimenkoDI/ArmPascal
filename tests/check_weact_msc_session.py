@@ -15,7 +15,7 @@ def main():
     module = block.backend()
     rtl = block.ensure_compact_rtl(module, 'ARMV7EM', 'VFPV3_D16')
     files = [Path(__file__), Path(block.__file__), Path(mmio.__file__), PROBE, block.COMPILER,
-             block.HAL/'weact_msc_session.pas', block.HAL/'weact_msc_scsi.pas',
+             block.HAL/'weact_msc_session.pas', block.HAL/'weact_msc_session.inc', block.HAL/'weact_msc_scsi.pas',
              block.HAL/'weact_msc_storage.pas', block.HAL/'w25qxx_spi1.pas',
              block.QSPI/'w25qxx_qspi.pas', block.QSPI/'quadspi.pas']
     report = dict(hashes={p.relative_to(ROOT).as_posix(): block.sha(p) for p in files}, builds=[])

@@ -87,6 +87,7 @@ def build(out, rtl, gnu, opt):
     files = [HAL/(name+'.pas') for name in ('weact_msc_scsi', 'weact_msc_session',
              'weact_msc_storage', 'stm32h7xx_hal_def')] + [PROBE]
     out.mkdir(exist_ok=True, parents=True)
+    shutil.copyfile(HAL/'weact_msc_session.inc', out/'weact_msc_session.inc')
     for path in files:
         shutil.copyfile(path, out/path.name)
     for name, source in [('w25qxx_spi1', SPI), ('w25qxx_qspi', QUAD)]:
@@ -161,7 +162,7 @@ SECTIONS {{
     return dict(binSha256=sha(out/'probe.bin'), bytes=len(binary), checks=result[1],
                 expectedSha256=sha(out/'expected.bin'), entry=hex(BASE), stop=hex(stop),
                 output=hex(OUTPUT), outputBytes=28, bssEnd=hex(symbols['__end']),
-                sources={p.name: sha(out/p.name) for p in files})
+                sources={p.name: sha(out/p.name) for p in files+[HAL/'weact_msc_session.inc']})
 
 
 def main():

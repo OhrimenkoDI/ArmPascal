@@ -1,4 +1,4 @@
-{ Transport-independent SCSI planning for WeAct's two 4096-byte block devices.
+{ Transport-independent SCSI planning for WeAct SD and NOR block devices.
   Serialize commands. The caller supplies the current geometry of the chosen LUN.
   Never start data transfer until BOT has checked direction and host byte count. }
 unit weact_msc_scsi;
@@ -31,7 +31,8 @@ type
 procedure ScsiReset(var State: TScsiState);
 procedure ScsiIoError(var State: TScsiState; Lun: Byte; Writing: Boolean);
 procedure ScsiPrepare(var State: TScsiState; Lun, CdbLength: Byte;
-  constref Cdb: TScsiCdb; Capacity: LongWord; ProtectedMedia: Boolean; out Plan: TScsiPlan);
+  constref Cdb: TScsiCdb; Capacity: LongWord; ProtectedMedia: Boolean; out Plan: TScsiPlan;
+  BlockBytes: LongWord = scBlockBytes);
 procedure ScsiSenseData(constref State: TScsiState; Lun: Byte; out Data: TScsiSense);
 procedure ScsiSenseDelivered(var State: TScsiState; Lun: Byte);
 
@@ -70,7 +71,8 @@ begin
 end;
 
 procedure ScsiPrepare(var State: TScsiState; Lun, CdbLength: Byte;
-  constref Cdb: TScsiCdb; Capacity: LongWord; ProtectedMedia: Boolean; out Plan: TScsiPlan);
+  constref Cdb: TScsiCdb; Capacity: LongWord; ProtectedMedia: Boolean; out Plan: TScsiPlan;
+  BlockBytes: LongWord);
 var
   Op, Size: Byte;
   LBA, N: LongWord;
@@ -80,6 +82,11 @@ begin
   Plan.Blocks := 0;
   Plan.Bytes := 0;
   if Lun > 1 then Exit;
+  if (BlockBytes <> 512) and (BlockBytes <> 4096) then
+  begin
+    State.Pending[Lun] := $0524;
+    Exit;
+  end;
   Op := Cdb[0];
   case Op of
     $00, $03, $12: Size := 6;
@@ -139,7 +146,7 @@ begin
   if (Op = $2A) and ProtectedMedia then begin State.Pending[Lun] := $0727; Exit; end;
   Plan.LBA := LBA;
   Plan.Blocks := N;
-  Plan.Bytes := N*scBlockBytes;
+  Plan.Bytes := N*BlockBytes;
   if Op = $28 then Plan.Action := scRead
   else Plan.Action := scWrite;
 end;
