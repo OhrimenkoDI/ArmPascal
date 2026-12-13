@@ -88,6 +88,10 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
                  selection=None, g030_eabi=None):
     marker = output/'build-result.json'
     marker.unlink(missing_ok=True)
+    public_check = mparm and any('publicContract' in row for row in mparm.get('vendorUnits', ()))
+    if public_check:
+        from compat.public_contracts import check_build
+        check_build(mparm, project, selection)
     from compat.targets import get_target, select_fpu
     selected = get_target(target)
     eabi = None
@@ -464,6 +468,18 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
             from compat.mparm import verify_unit_links
             assembly = (output / (cfg['name'] + '.disasm.txt')).read_text(encoding='ascii')
             verify_unit_links(mparm['vendorUnits'], inputs, translated, assembly)
+        result['target'] = selected.name
+        result['sourceFixes'] = applied_fixes
+        if legacy_cli_scope:
+            result['moduleScope'] = {'mode': 'legacy-cli', 'implicitMainUnits': implicit_units}
+        if project is not None:
+            result['legacyProject'] = project
+        if mparm is not None:
+            result['mparmInvocation'] = mparm
+        result['preprocessing']={'flags':sorted(flags),'predefinedFlags':sorted(automatic_flags),'definesFiles':flag_files,
+                                 'sources':{str(p):public_info(info) for p,(text,info) in zip(inputs,prepared)}}
+        if public_check:
+            result['publicContract'] = check_build(mparm, project, selection, marker=marker, pending=result)
     except (OSError, ValueError):
         marker.unlink(missing_ok=True)
         # Keep the new images for diagnosis without publishing the usual artifact names.
@@ -479,16 +495,6 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
     result.setdefault('optimizationFlags', list(optimizer))
     result['rtlProfile'] = rtl_profile
     result['fpu'] = fpu
-    result['target'] = selected.name
-    result['sourceFixes'] = applied_fixes
-    if legacy_cli_scope:
-        result['moduleScope'] = {'mode': 'legacy-cli', 'implicitMainUnits': implicit_units}
-    if project is not None:
-        result['legacyProject'] = project
-    if mparm is not None:
-        result['mparmInvocation'] = mparm
-    result['preprocessing']={'flags':sorted(flags),'predefinedFlags':sorted(automatic_flags),'definesFiles':flag_files,
-                             'sources':{str(p):public_info(info) for p,(text,info) in zip(inputs,prepared)}}
     for fix in applied_fixes:
         print('Applied explicit source fix: '+fix['id']+' ('+fix['sha256']+')', file=messages)
 
@@ -675,6 +681,12 @@ def main(argv=None):
     mparm_cmd.add_argument('--exclude-unit', action='append', default=[])
     mparm_cmd.add_argument('--external-contract', action='append', default=[], metavar='NAME.emcl=EXCLUDED.mpas',
                            help='Check public EXTERNAL declarations of an excluded unit against its --emcl-unit provider')
+    mparm_cmd.add_argument('--public-routine', action='append', default=[], metavar='NAME',
+                           help='Require this ordinary public routine and a linked call path before publication (repeatable)')
+    mparm_cmd.add_argument('--all-public', action='store_true',
+                           help='Require linked call paths to every ordinary public routine of the excluded unit')
+    mparm_cmd.add_argument('--public-sha256', metavar='HASH',
+                           help='Pin a previous public source contract with --public-routine or --all-public')
     mparm_cmd.add_argument('--fix', choices=FIX_NAMES, action='append', default=[])
     mparm_cmd.add_argument('--fpc-settings', action='store_true',
                            help='Use FPC settings and explicit runtime units in place of recognized vendor options and libraries. -UICD is omitted with a warning.')
@@ -702,7 +714,8 @@ def main(argv=None):
                 project, include_dirs, plds, info = parse_mparm(
                     legacy, fpc_settings=args.fpc_settings, exclude_units=args.exclude_unit,
                     emcl_units=args.emcl_unit, extra_plds=extra_plds,
-                    external_contracts=args.external_contract, output=args.output, units=args.unit)
+                    external_contracts=args.external_contract, output=args.output, units=args.unit,
+                    public_routines=args.public_routine, all_public=args.all_public, public_sha256=args.public_sha256)
                 # build() rejects nested inputs before taking its lock or clearing old results.
                 # Route invalid replacement paths through the same safe retirement as parse errors.
                 if info.get('vendorUnits'):

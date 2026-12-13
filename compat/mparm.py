@@ -137,7 +137,7 @@ class ProjectSelection:
             try:
                 check_unit_sources(replacements, current, sources, diagnostic='MPARM006')
                 for row in replacements:
-                    contract = row.get('externalContract')
+                    contract = row.get('externalContract') or row.get('publicContract')
                     if contract and (contract['excludedUnit'], Path(contract['path'])) not in resolved_exclusions(current):
                         raise ValueError(f"MPARM006: EXTERNAL declaration selection changed: {contract['path']}")
             except OSError as exc:
@@ -158,6 +158,7 @@ def verify_resolved_inputs(metadata, project, selection=None):
             raise ValueError(f"MPARM006: Input differs from --unit validation: {unit['source']}")
     rows = [*resolved['sources'], *resolved['definesFiles']]
     rows.extend(unit['externalContract'] for unit in metadata.get('vendorUnits', ()) if 'externalContract' in unit)
+    rows.extend(unit['publicContract'] for unit in metadata.get('vendorUnits', ()) if 'publicContract' in unit)
     if project is not None:
         rows.append(project)
     _verify_files(rows)
@@ -318,8 +319,10 @@ def _library_key(name):
     return name.lower()
 
 
-def attach_contracts(metadata, specs, project, exclude_units, search, output):
+def attach_contracts(metadata, specs, project, exclude_units, search, output, *, public=False):
     """Bind each explicit request to one vendor rule and one manifest exclusion."""
+    field = 'publicContract' if public else 'externalContract'
+    option = 'public routine audit' if public else '--external-contract'
     mappings = {_library_key(u['library']): u for u in metadata.get('vendorUnits', ())}
     try:
         _, _, _, report = build_inputs(project, exclude_units, search)
@@ -332,7 +335,7 @@ def attach_contracts(metadata, specs, project, exclude_units, search, output):
             if not sep or Path(requested).suffix.lower() not in ('.mpas', '.pas'):
                 raise ValueError('expected NAME.emcl=EXCLUDED.mpas')
             rule = mappings.get(_library_key(library))
-            if rule is None or 'externalContract' in rule:
+            if rule is None or field in rule:
                 raise ValueError(f'expected one matching --emcl-unit for {library}')
             matches = [(name, path) for name, path in excluded
                        if project_entry_key(name) == project_entry_key(requested)]
@@ -344,10 +347,10 @@ def attach_contracts(metadata, specs, project, exclude_units, search, output):
             if any(path.samefile(other) for other in selected.values()) or path.samefile(rule['source']):
                 raise ValueError(f'non-unique EXTERNAL declaration source: {path}')
             selected[project_entry_key(name)] = path
-            rule['externalContract'] = dict(excludedUnit=name, path=str(path), sha256=sha256(path.read_bytes()))
+            rule[field] = dict(excludedUnit=name, path=str(path), sha256=sha256(path.read_bytes()))
         return selected
     except (OSError, ValueError) as exc:
-        raise ValueError(f'MPARM001: --external-contract: {exc}') from exc
+        raise ValueError(f'MPARM001: {option}: {exc}') from exc
 
 
 def option_value(option, value):
@@ -362,7 +365,8 @@ def option_value(option, value):
 
 
 def parse_mparm(argv, *, fpc_settings=False, exclude_units=(), emcl_units=(), extra_plds=None,
-                external_contracts=(), output=None, units=()):
+                external_contracts=(), output=None, units=(), public_routines=(),
+                all_public=False, public_sha256=None):
     values, search, flags, vendor_flags, libraries, sources, plds = {}, [], [], [], [], [], []
 
     omitted = []
@@ -497,6 +501,21 @@ def parse_mparm(argv, *, fpc_settings=False, exclude_units=(), emcl_units=(), ex
     if mappings:
         metadata['vendorUnits'] = list(mappings.values())
     contract_paths = {}
+    if public_routines or all_public or public_sha256 is not None:
+        if bool(public_routines) == bool(all_public):
+            fail('select either --public-routine NAME (repeatable) or --all-public')
+        if external_contracts:
+            fail('public routine audit and --external-contract are distinct checks; select one')
+        if len(mappings) != 1 or len(exclude_units) != 1 or output is None:
+            fail('public routine audit requires one --exclude-unit and one --emcl-unit')
+        if public_sha256 is not None and not re.fullmatch('[a-fA-F0-9]{64}',public_sha256):
+            fail('--public-sha256 requires a 64-digit hexadecimal SHA-256')
+        rule = metadata['vendorUnits'][0]
+        spec = rule['library']+'='+exclude_units[0]
+        contract_paths = attach_contracts(metadata,[spec],project,exclude_units,search,Path(output).resolve(),
+                                          public=True)
+        rule['publicContract'].update(routines=None if all_public else list(public_routines),
+                                      expectedSha256=public_sha256)
     if external_contracts:
         if output is None:
             fail('--external-contract requires an output directory')
@@ -624,6 +643,14 @@ def record_driver_options(metadata, options, profile):
         driver.append(f"--emcl-unit={unit['library']}={unit['source']}")
         if 'externalContract' in unit:
             driver.append(f"--external-contract={unit['library']}={unit['externalContract']['excludedUnit']}")
+        if 'publicContract' in unit:
+            contract = unit['publicContract']
+            if contract['routines'] is None:
+                driver.append('--all-public')
+            else:
+                driver.extend('--public-routine='+name for name in contract['routines'])
+            if contract['expectedSha256'] is not None:
+                driver.append('--public-sha256='+contract['expectedSha256'])
     source = '--profile' if options.profile is not None else (
         '-DBG' if '-DBG' in metadata['translatedFlags'] else 'default')
     arguments = [*driver, '--', *metadata.get('legacyArguments', ())]

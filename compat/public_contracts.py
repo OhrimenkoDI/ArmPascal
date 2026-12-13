@@ -23,7 +23,7 @@ def _check(condition, detail):
         raise ValueError(f'MPARM006: Public routine audit: {detail}')
 
 
-def _select(project, excluded, provider, search, units):
+def _select(project, excluded, provider, search, units, defines_files):
     sources, plds, _, meta = build_inputs(project, [excluded], search)
     matches = resolved_exclusions(meta)
     _check(len(matches) == 1, f'expected one existing excluded unit: {excluded}')
@@ -42,6 +42,11 @@ def _select(project, excluded, provider, search, units):
                                [dict(source=str(provider))], meta, sources)
         except ValueError as exc:
             raise ValueError(f'MPARM006: Public routine audit: {exc}') from exc
+    for operand in defines_files:
+        path = Path(operand).resolve()
+        _check(path.suffix.lower() == '.pld' and path.is_file(), f'expected a PLD file: {path}')
+        if path not in plds:
+            plds.append(path)
     return sources, plds, meta, old, extra
 
 
@@ -62,10 +67,12 @@ def _artifacts(elf, snapshot, binary, assembly):
     return code
 
 
-def _linked(marker, report, project, scopes, original, provider, receipt, read):
+def _linked(marker, report, project, scopes, original, provider, receipt, read, pending):
     """Match mparm inputs and require a unique reachable symbol for every selected name."""
-    raw = read(marker)
-    data = json.loads(raw)
+    # During compilation the marker must not exist, even transiently. Use the
+    # actual in-memory result and reserve markerSha256 for independent rechecks.
+    raw = read(marker) if pending is None else None
+    data = json.loads(raw) if pending is None else pending
     _check(data['status'] == 'passed' and data['target'] == report['target'], 'unexpected build status or CPU')
     recorded = data['legacyProject']
     _check(all(recorded[key] == value for key, value in project.items()), 'different project or source selection')
@@ -131,17 +138,21 @@ def _linked(marker, report, project, scopes, original, provider, receipt, read):
         while parents[chain[-1]] is not None:
             chain.append(parents[chain[-1]])
         paths[entry['name']] = chain[::-1]
-    return dict(markerSha256=sha256(raw), elfSha256=sha256(snapshot), imageSha256=data['sha256'],
+    linked = dict(elfSha256=sha256(snapshot), imageSha256=data['sha256'],
                 profile=data['profile'], argumentsSha256=driver['argumentsSha256'],
                 disassemblySha256=sha256(assembly), library=rule['library'], callPaths=paths,
                 sourceFixes=data['sourceFixes'])
+    if raw is not None:
+        linked['markerSha256'] = sha256(raw)
+    return linked
 
 
-def audit(project, excluded, replacement, names=None, *, search=(), units=(), expected=None, result=None):
+def audit(project, excluded, replacement, names=None, *, search=(), units=(), defines_files=(),
+          expected=None, result=None, _pending=None):
     """Compare a named API, or all ordinary public routines when names is None."""
     provider = Path(replacement).resolve()
-    search, units = tuple(search), tuple(units)
-    selected = _select(project, excluded, provider, search, units)
+    search, units, defines_files = tuple(search), tuple(units), tuple(defines_files)
+    selected = _select(project, excluded, provider, search, units, defines_files)
     sources, plds, meta, old, extra = selected
     receipt = {Path(meta['path']):meta['sha256']}
 
@@ -203,12 +214,33 @@ def audit(project, excluded, replacement, names=None, *, search=(), units=(), ex
         _check(expected is not None, '--build-result requires the preflight --expect-sha256')
         try:
             report['linked'] = _linked(Path(result).resolve(),report,meta,[program,*dependencies,own],
-                                       original,provider,receipt,read)
+                                       original,provider,receipt,read,_pending)
         except (KeyError,IndexError,TypeError,AttributeError,json.JSONDecodeError) as exc:
             raise ValueError(f'MPARM006: Invalid mparm result: {exc}') from exc
-    _check(_select(project, excluded, provider, search, units)==selected, 'source selection changed during audit')
+    _check(_select(project, excluded, provider, search, units, defines_files)==selected, 'source selection changed during audit')
     for path, digest in receipt.items():
         _check(sha256(path.read_bytes())==digest,f'input changed during audit: {path}')
+    return report
+
+
+def check_build(metadata, project, selection, *, marker=None, pending=None):
+    """Run under the project lock, first before translation and again before publication."""
+    rule, = metadata['vendorUnits']
+    contract = rule['publicContract']
+    if pending is None:
+        expected = contract['expectedSha256']
+    else:
+        expected = contract['contractSha256']
+        _check(marker is not None and not marker.exists(), 'premature build result')
+    report = audit(project['path'],contract['excludedUnit'],rule['source'],contract['routines'],
+                   search=selection.cli_search,units=[row['source'] for row in metadata.get('extraUnits',())],
+                   defines_files=[path for _,path in selection.extra_plds],
+                   expected=expected,result=marker,_pending=pending)
+    hashes = {entry['path']:entry['sha256'] for entry in report['inputs']}
+    _check(report['declaration']==contract['path'] and hashes.get(contract['path'])==contract['sha256'],
+           'excluded declaration changed')
+    if pending is None:
+        contract['contractSha256'] = report['contractSha256']
     return report
 
 
@@ -220,6 +252,8 @@ def main():
     parser.add_argument('--include-dir',type=Path,action='append',default=[])
     parser.add_argument('--unit',type=Path,action='append',default=[],
                         help='Additional Pascal source, repeated in mparm --unit order')
+    parser.add_argument('--defines-file',type=Path,action='append',default=[],
+                        help='Resolved additional PLD file, repeated in mparm order')
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument('--routine',action='append',help='Repeat for each required public routine')
     group.add_argument('--all-public',action='store_true',help='Require every ordinary public routine')
@@ -228,7 +262,7 @@ def main():
     args = parser.parse_args()
     try:
         report = audit(args.project,args.exclude_unit,args.replacement,args.routine,search=args.include_dir,units=args.unit,
-                       expected=args.expect_sha256,result=args.build_result)
+                       defines_files=args.defines_file,expected=args.expect_sha256,result=args.build_result)
     except (OSError,ValueError) as exc:
         parser.exit(1,str(exc)+'\n')
     print(json.dumps(report,indent=2))
