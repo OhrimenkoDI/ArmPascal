@@ -364,9 +364,15 @@ def option_value(option, value):
     return value
 
 
+def _project_pld_bindings(metadata):
+    # Replayed operands are absolute. Keep the association with the manifest
+    # so a new search result cannot turn the old file into an extra set of flags.
+    return [f"{row['index']}={row['path']}" for row in metadata.get('definesPathChecks', ())]
+
+
 def parse_mparm(argv, *, fpc_settings=False, exclude_units=(), emcl_units=(), extra_plds=None,
                 external_contracts=(), output=None, units=(), public_routines=(),
-                all_public=False, public_sha256=None):
+                all_public=False, public_sha256=None, expected_plds=()):
     values, search, flags, vendor_flags, libraries, sources, plds = {}, [], [], [], [], [], []
 
     omitted = []
@@ -608,6 +614,14 @@ def parse_mparm(argv, *, fpc_settings=False, exclude_units=(), emcl_units=(), ex
                   if path in flags_files]
         if checks:
             metadata['definesPathChecks'] = checks
+    if expected_plds:
+        current = _project_pld_bindings(metadata)
+        if list(expected_plds) != current:
+            selected = ', '.join(f'{index}={path}' for index, path in enumerate(project_flags)) if declared else ''
+            selected = selected or '(no project PLD operands)'
+            fail('Positional project PLDs differ from --expect-project-pld: '
+                 f"expected {', '.join(expected_plds)}, project selection {selected}. "
+                 'Re-run the original command.')
     if mappings:
         for mapping in mappings.values():
             if canonical(mapping['source']) in excluded:
@@ -637,6 +651,7 @@ def record_driver_options(metadata, options, profile):
                            ('--exclude-unit', options.exclude_unit)):
         for value in values:
             driver.append(f'{option}={value}')
+    driver.extend('--expect-project-pld='+binding for binding in _project_pld_bindings(metadata))
     for unit in metadata.get('extraUnits', ()):
         driver.append(f"--unit={unit['source']}")
     for unit in metadata.get('vendorUnits', ()):

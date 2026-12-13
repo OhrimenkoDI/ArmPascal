@@ -692,6 +692,8 @@ def main(argv=None):
     mparm_cmd.add_argument('--emcl-unit', action='append', default=[], metavar='NAME.emcl=PATH.mpas',
                            help='With --fpc-settings, require a linked call from the program to the Pascal substitute, directly or through source units')
     mparm_cmd.add_argument('--exclude-unit', action='append', default=[])
+    mparm_cmd.add_argument('--expect-project-pld', action='append', default=[], metavar='INDEX=PATH',
+                           help='Check replay of positional project PLDs against saved zero-based manifest indices and paths')
     mparm_cmd.add_argument('--external-contract', action='append', default=[], metavar='NAME.emcl=EXCLUDED.mpas',
                            help='Check public EXTERNAL declarations of an excluded unit against its --emcl-unit provider')
     mparm_cmd.add_argument('--public-routine', action='append', default=[], metavar='NAME',
@@ -726,6 +728,7 @@ def main(argv=None):
                 args.g030_eabi = _g030_eabi_pair(args.g030_eabi, 'MPARM001')
                 project, include_dirs, plds, info = parse_mparm(
                     legacy, fpc_settings=args.fpc_settings, exclude_units=args.exclude_unit,
+                    expected_plds=args.expect_project_pld,
                     emcl_units=args.emcl_unit, extra_plds=extra_plds,
                     external_contracts=args.external_contract, output=args.output, units=args.unit,
                     public_routines=args.public_routine, all_public=args.all_public, public_sha256=args.public_sha256)
