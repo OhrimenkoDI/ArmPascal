@@ -353,18 +353,22 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
         if lib.id=='pwm-goz-f767' and dtcm_layout=='goz-g2t':
             content=b'{$define APC_G2T_ENCODER_PINS}\r\n'+content
         (generated/(lib.unit+'.pas')).write_bytes(content)
+    from compat.compiler_identity import compiler_version, identify
     from compat.rtl import ensure_compact_rtl
     rtl = ensure_compact_rtl(module, selected.arch, fpu) if rtl_profile == 'compact' else ROOT/'fpc-arm/source/rtl/units/arm-embedded'
+    compiler = ROOT/'fpc-arm/source/compiler/ppcrossarm.exe'
+    compact_rtl = rtl if rtl_profile == 'compact' else None
+    identity = identify(compiler, compact_rtl, selected.arch, fpu)
+    version = compiler_version(compiler)
     from compat.goz_window_startup_fp import FIX as goz_startup_fp_fix, LIBRARY as goz_startup_fp_library, verify_build as verify_goz_startup_fp
     if goz_startup_fp_fix in fixes or goz_startup_fp_library in libraries:
-        fingerprint = json.loads((rtl/'rtl-result.json').read_text())['fingerprint'] if rtl_profile == 'compact' else None
         verify_goz_startup_fp(ROOT, applied=applied_fixes, libraries=libraries, target=selected.name, fpu=fpu,
-                              flags=flags-automatic_flags, project=project, rtl_fingerprint=fingerprint)
+                              flags=flags-automatic_flags, project=project, rtl_fingerprint=identity.get('rtlFingerprint'))
     cfg = {'root': ROOT, 'name': translated[0][2]['unit'], 'source': translated[0][0],
-           'output': output, 'compiler': ROOT/'fpc-arm/source/compiler/ppcrossarm.exe',
+           'output': output, 'compiler': compiler,
            'rtl': rtl, 'board': ROOT/'fpc-arm/board',
            'unitPaths': [generated, ROOT/'compat/runtime'], 'target':selected.name, 'fpu':fpu,
-           'interruptBindings':interrupt_plan.report(), 'deferStatistics':True,
+           'interruptBindings':interrupt_plan.report(), 'deferStatistics':True, 'deferResultPublication':True,
            'fixedDTCMRecord': any(mapping['fixedDTCMRecord'] for mapping in maps.values()),
            'fixedUART2RxDMABuffer': bool(fixed_uart2_rx),
            'fixedUART5RxDMABuffer': any(mapping['fixedUART5RxDMABuffer'] for mapping in maps.values()),
@@ -384,32 +388,36 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
             location = f'{line},{column}' if match[3] else str(line)
             return f"{source}({location})"
         return re.sub(r'^([^\r\n(]+)\((\d+)(?:,(\d+))?\)', replace, message, flags=re.M)
+    from contextlib import redirect_stdout
+    from io import StringIO
+    # Hold the backend's success message until compiler and optional unit checks pass.
+    messages = StringIO()
     try:
-        if mparm and mparm.get('vendorUnits'):
-            from contextlib import redirect_stdout
-            from io import StringIO
-            from compat.mparm import verify_unit_links
-            # The backend reports link success before the driver checks replacement usage.
-            messages = StringIO()
-            with redirect_stdout(messages):
-                result = target_build(dict(cfg, deferResultPublication=True), profile, module)
-            try:
-                assembly = (output / (cfg['name'] + '.disasm.txt')).read_text(encoding='ascii')
-                verify_unit_links(mparm['vendorUnits'], inputs, translated, assembly)
-            except (OSError, ValueError):
-                # Keep the new images for diagnosis without publishing the usual artifact names.
-                from uuid import uuid4
-                tag = uuid4().hex
-                for suffix in ('.bin', '.hex', '.elf'):
-                    artifact = output / (cfg['name'] + suffix)
-                    if artifact.is_file():
-                        artifact.rename(output / f'{artifact.name}.{tag}.invalid')
-                raise
-            print(messages.getvalue(), end='')
-        else:
+        with redirect_stdout(messages):
             result = target_build(cfg, profile, module)
     except RuntimeError as exc:
         raise RuntimeError(remap(str(exc))) from exc
+    # The G030 backend still writes its own preliminary result.
+    if selected.name == 'STM32G030F6':
+        marker.unlink(missing_ok=True)
+    try:
+        if identify(cfg['compiler'], compact_rtl, selected.arch, fpu) != identity:
+            raise ValueError('TOOL003: Compiler or compact RTL identity changed during the build')
+        if mparm and mparm.get('vendorUnits'):
+            from compat.mparm import verify_unit_links
+            assembly = (output / (cfg['name'] + '.disasm.txt')).read_text(encoding='ascii')
+            verify_unit_links(mparm['vendorUnits'], inputs, translated, assembly)
+    except (OSError, ValueError):
+        # Keep the new images for diagnosis without publishing the usual artifact names.
+        from uuid import uuid4
+        tag = uuid4().hex
+        for suffix in ('.bin', '.hex', '.elf'):
+            artifact = output / (cfg['name'] + suffix)
+            if artifact.is_file():
+                artifact.rename(output / f'{artifact.name}.{tag}.invalid')
+        raise
+    print(messages.getvalue(), end='')
+    result.update(identity, compilerVersion=version)
     result['runtimeLibraries']=[{'id':lib.id,'unit':lib.unit,'source':str(lib.source),'sha256':sha(generated/(lib.unit+'.pas')),'contract':lib.contract} for lib in library_plan]
     result.setdefault('optimizationFlags', list(optimizer))
     result['rtlProfile'] = rtl_profile
@@ -426,8 +434,6 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
                              'sources':{str(p):public_info(info) for p,(text,info) in zip(inputs,prepared)}}
     for fix in applied_fixes:
         print('Applied explicit source fix: '+fix['id']+' ('+fix['sha256']+')')
-    if rtl_profile == 'compact':
-        result['rtlFingerprint'] = json.loads((rtl/'rtl-result.json').read_text())['fingerprint']
 
     def original_location(location):
         path = Path(location['path'])
