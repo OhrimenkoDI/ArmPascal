@@ -47,6 +47,27 @@ def check_unit_sources(mappings, project, listed):
                 raise ValueError(f'{label} conflicts with retained project source {other}')
 
 
+def verify_resolved_inputs(metadata, project):
+    """Check only files selected by the driver, never same-named alternatives in -SP."""
+    resolved = metadata['resolvedInputs']
+    sources = {Path(row['path']): row['sha256'] for row in resolved['sources']}
+    for rule in metadata.get('vendorUnits', ()):
+        if sources.get(Path(rule['source'])) != rule['sha256']:
+            raise ValueError(f"MPARM006: Input differs from --emcl-unit validation for "
+                             f"{rule['library']}: {rule['source']}")
+    rows = [*resolved['sources'], *resolved['definesFiles']]
+    if project is not None:
+        rows.append(project)
+    for row in rows:
+        path = Path(row['path'])
+        try:
+            actual = sha256(path.read_bytes())
+        except OSError as exc:
+            raise ValueError(f'MPARM006: Cannot verify selected input {path}: {exc}') from exc
+        if actual != row['sha256']:
+            raise ValueError(f'MPARM006: Selected input changed during build: {path}')
+
+
 def verify_unit_links(mappings, inputs, translated, disassembly):
     """Require a direct call from the linked program into each requested Pascal unit."""
     main = translated[0][2]['unit'].upper()

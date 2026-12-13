@@ -61,6 +61,16 @@ def build(main, units, output, profile, *, rtl_profile='compact', fixes=(), targ
                             goz_g2t_legacy_fpscr, legacy_fpscr)
 
 
+def _read_input(path, records):
+    text, encoding = read_source(path)
+    if records is not None:
+        from compat.project import sha256
+        # Both supported encodings round-trip, including the UTF-8 BOM and CRLF.
+        # Hash the actual translation input, before any edits or preprocessing.
+        records.append({'path': str(path), 'sha256': sha256(text.encode(encoding))})
+    return text
+
+
 def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, defines, defines_files,
                  include_dirs, libraries=(), legacy_cli_scope=False, project=None, mparm=None, fpu='auto',
                  dtcm_layout=None, optimize_size=False, goz_g2t_legacy_fpscr=False, legacy_fpscr=False):
@@ -84,7 +94,8 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
     maps = {}
     translated = []
     # Validate all inputs before publishing generated files.
-    source_texts = [read_source(source)[0] for source in inputs]
+    source_records = [] if mparm is not None else None
+    source_texts = [_read_input(source, source_records) for source in inputs]
     from compat.fixes import prepare_fixed_sources
     source_texts, fix_edits, applied_fixes = prepare_fixed_sources(inputs, source_texts, fixes)
     from compat.aero15t_dtcm import (PROFILE as AERO_DTCM_PROFILE, MAINVAR_SHA256,
@@ -120,8 +131,11 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
     flag_files=[]
     for file in defines_files:
         file=Path(file).resolve()
-        flags.update(flags_from_pld(read_source(file)[0],str(file)))
-        flag_files.append({'path':str(file),'sha256':sha(file)})
+        flags.update(flags_from_pld(_read_input(file, flag_files), str(file)))
+    if mparm is not None:
+        from compat.mparm import verify_resolved_inputs
+        mparm['resolvedInputs'] = {'sources': source_records, 'definesFiles': flag_files}
+        verify_resolved_inputs(mparm, project)
     from compat.goz_window_io import verify as verify_goz_window_io
     verify_goz_window_io(applied_fixes,libraries,selected.name,flags)
     from compat.goz_window_commands import verify_build as verify_goz_window_commands
@@ -404,6 +418,8 @@ def build_locked(inputs, output, profile, module, rtl_profile, fixes, target, de
     try:
         if identify(cfg['compiler'], compact_rtl, selected.arch, fpu) != identity:
             raise ValueError('TOOL003: Compiler or compact RTL identity changed during the build')
+        if mparm is not None:
+            verify_resolved_inputs(mparm, project)
         if mparm and mparm.get('vendorUnits'):
             from compat.mparm import verify_unit_links
             assembly = (output / (cfg['name'] + '.disasm.txt')).read_text(encoding='ascii')
