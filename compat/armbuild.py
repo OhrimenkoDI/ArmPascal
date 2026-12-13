@@ -13,6 +13,7 @@ SIZE_OPTIMIZATION_FLAGS = {
     'STM32F401RC': ('-O3', '-Os'),
     'STM32F767ZI': ('-O2', '-Os'),
 }
+H743_H750 = {'STM32H743VI', 'STM32H750VB'}
 
 
 G2T_ORG_BOOT_UNITS = (
@@ -35,7 +36,8 @@ def optimization_flags(target, profile, optimize_size=False):
 
 
 def board_sources(target, *, fixed_dtcm_record=False, fixed_uart2_rx=False, fixed_uart5_rx=False, dtcm_layout=None,
-                  goz_g2t_legacy_fpscr=False, legacy_fpscr=False, sram_sections=(), h743_power_startup=False):
+                  goz_g2t_legacy_fpscr=False, legacy_fpscr=False, sram_sections=(), h743_power_startup=False,
+                  native_systick=False):
     from .startup_fpscr import startup_fpscr_bits
     fpscr_bits = startup_fpscr_bits(target.name,target.fpu,dtcm_layout,legacy_fpscr=legacy_fpscr,
                                    goz_g2t_legacy_fpscr=goz_g2t_legacy_fpscr)
@@ -114,8 +116,8 @@ def board_sources(target, *, fixed_dtcm_record=False, fixed_uart2_rx=False, fixe
                             for i in range(target.irqs))
     power_init = ''
     if h743_power_startup:
-        if target.name != 'STM32H743VI':
-            raise ValueError('H743 supply startup requires STM32H743VI')
+        if target.name not in H743_H750:
+            raise ValueError('H743/H750 supply startup requires an H743/H750 target')
         # Complete the power-on supply configuration while retaining the board's
         # LDO/BYPASS selection. Run without RAM until ACTVOSRDY is asserted.
         power_init = '''  ldr r0, =0x5802480c
@@ -149,7 +151,7 @@ def board_sources(target, *, fixed_dtcm_record=False, fixed_uart2_rx=False, fixe
   b 3b
 4:
 '''
-    if target.name in ('STM32H743VI', 'STM32H723ZG'):
+    if target.name in H743_H750 | {'STM32H723ZG'}:
         # AXI SRAM has a 64-bit ECC granule. Touch whole doublewords before
         # copying any bytes or using the stack. The image executes from Flash.
         axi_init = f'''  ldr r0, ={target.ram_base:#010x}
@@ -169,6 +171,9 @@ def board_sources(target, *, fixed_dtcm_record=False, fixed_uart2_rx=False, fixe
         for region in sram_sections:
             memory_window(region, target.name)
         extended_ram_init = sram_startup(sram_sections)
+    faults = 'Default_Handler, Default_Handler, Default_Handler' if target.arch != 'ARMV6M' else '0, 0, 0'
+    debug_exception = '0' if target.arch == 'ARMV6M' else 'Default_Handler'
+    systick = 'SysTick_Handler' if native_systick else 'Default_Handler'
     startup = f'''.syntax unified
 .cpu {target.cpu}
 .thumb
@@ -177,9 +182,9 @@ def board_sources(target, *, fixed_dtcm_record=False, fixed_uart2_rx=False, fixe
 .global g_vectors
 g_vectors:
   .word _stack_top, _START
-  .word Default_Handler, Default_Handler, Default_Handler, Default_Handler, Default_Handler
+  .word Default_Handler, Default_Handler, {faults}
   .word 0, 0, 0, 0
-  .word Default_Handler, Default_Handler, 0, Default_Handler, Default_Handler
+  .word Default_Handler, {debug_exception}, 0, Default_Handler, {systick}
 {irq_table}.section .text.startup,"ax",%progbits
 .global _START
 .type _START,%function
@@ -260,12 +265,21 @@ def validate_image(target, data, symbols):
 def build(cfg, profile, backend):
     target = get_target(cfg['target'])
     target = replace(target,fpu=cfg.get('fpu',target.fpu))
+    if target.name == 'STM32G030F6' and cfg.get('nativeSysTick'):
+        target = replace(target, reserved_irqs=(0, 7, 14, 16, 17, 19, 28, 29, 30))
+    qspi_xip = cfg.get('h743QspiXip', False)
+    if qspi_xip:
+        if target.name not in H743_H750:
+            raise ValueError('QSPI XIP layout requires STM32H743VI or STM32H750VB')
+        # MiniSTM32H743 boot checks the top-of-stack address against AXI SRAM.
+        target = replace(target, flash_base=0x90000000, flash_bytes=0x800000,
+                         ram_bytes=target.ram_bytes-8)
     optimizer = optimization_flags(target.name, profile, cfg.get('optimizeSize', False))
     if cfg.get('interruptBindings'):
         from .interrupts import TARGETS as IRQ_TARGETS
         if target.name not in IRQ_TARGETS:
             raise ValueError('IRQ001: Interrupt bindings are not supported for this target')
-    if target.name == 'STM32G030F6':
+    if target.name == 'STM32G030F6' and not cfg.get('nativeSysTick'):
         return backend.build(cfg,profile)
     out = Path(cfg['output']).resolve()
     root = Path(cfg['root']).resolve()
@@ -295,7 +309,8 @@ def build(cfg, profile, backend):
                                    fixed_uart2_rx=fixed_uart2_rx, fixed_uart5_rx=fixed_uart5_rx,
                                    dtcm_layout=dtcm_layout, goz_g2t_legacy_fpscr=goz_g2t_legacy_fpscr,
                                    legacy_fpscr=legacy_fpscr, sram_sections=sram_sections,
-                                   h743_power_startup=cfg.get('h743PowerStartup',False))
+                                   h743_power_startup=cfg.get('h743PowerStartup',False),
+                                   native_systick=cfg.get('nativeSysTick', False))
     bindings=cfg.get('interruptBindings',[])
     org_flags=[]
     boot_units=()
@@ -351,9 +366,38 @@ def build(cfg, profile, backend):
         sram_script = out/'apc-sram.ld'
         sram_script.write_text(linker_script(sram_sections, target.name, occupied_dtcm), encoding='ascii')
         placement_flags.append('-k-T'+sram_script.name)
-    link = flags+placement_flags+org_flags+['-B','-Wp'+target.linker_device,'-o'+name,cfg['source']]
+    link_map = ['-Map='+name+'.map'] if cfg.get('recordLinkMap') else []
+    link = flags+placement_flags+org_flags+['-k'+option for option in link_map]+[
+        '-B','-Wp'+target.linker_device,'-o'+name,cfg['source']]
     try:
-        run(link)
+        if qspi_xip or target.fpc_device in ('STM32G030F6', 'STM32H743VI'):
+            previous = set(out.glob('link*.res'))
+            run(link+['-Cn'])
+            responses = set(out.glob('link*.res')) - previous
+            if len(responses) != 1:
+                raise ValueError('Expected one linker script from ArmPascal for the selected memory layout')
+            response = responses.pop()
+            script_text = response.read_text(encoding='ascii')
+            template = get_target(target.linker_device)
+            for name_of_memory, origin, size, expected_size in (
+                    ('flash', target.flash_base, target.flash_bytes, template.flash_bytes),
+                    ('ram', target.ram_base, template.ram_bytes if qspi_xip else target.ram_bytes, template.ram_bytes)):
+                expected_origin = template.flash_base if name_of_memory == 'flash' else template.ram_base
+                pattern = rf'(?mi)^\s*{name_of_memory}\s*:\s*ORIGIN\s*=\s*0x{expected_origin:08x},\s*LENGTH\s*=\s*0x{expected_size:08x}\s*$'
+                replacement = f'    {name_of_memory} : ORIGIN = {origin:#010x}, LENGTH = {size:#010x}'
+                script_text, count = re.subn(pattern, replacement, script_text)
+                if count != 1:
+                    raise ValueError(f'Unexpected {name_of_memory} address in the ArmPascal linker template')
+            script_text, count = re.subn(rf'(?mi)^_stack_top\s*=\s*0x{template.stack_top:08x}\s*;',
+                                         f'_stack_top = {target.stack_top:#010x};', script_text)
+            if count != 1:
+                raise ValueError('Unexpected stack address in the ArmPascal linker template')
+            script = out/('apc-h743-qspi.ld' if qspi_xip else 'apc-device.ld')
+            script.write_text(script_text, encoding='ascii')
+            run([gnu/'arm-none-eabi-ld.exe', '-g', '--gc-sections', '-L.', *link_map,
+                 *(option[2:] for option in placement_flags+org_flags), '-o', name+'.elf', '-T', script])
+        else:
+            run(link)
     except RuntimeError as error:
         if not boot_units or 'IRQ003: overlapping interrupt ORG placement' not in str(error):
             raise

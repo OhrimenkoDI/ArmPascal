@@ -1,0 +1,116 @@
+unit uLPUART1RX;
+
+const
+  ELRS_UART_BRR = 64000;  // round(256 * PCLK4 / 400000), PCLK4=100 MHz
+
+var
+  uartBytes, uartOverrun, uartFraming, uartNoise, uartDropped : dword; volatile;
+
+procedure LPUART1Init;
+function LPUART1Read(var received : word) : boolean;
+
+implementation
+
+const
+  RX_RING_MASK = 2047;
+  LPUART1_IRQ = 142;  // ST CMSIS for STM32H743xx. mikroPascal IVT_INT_LPUART = 156 is wrong.
+  LPUART1_VECTOR = LPUART1_IRQ + 16;
+  LPUART1_NVIC_MASK = dword(1) shl (LPUART1_IRQ - 128);
+  USART_RXNE = 0x20;
+  USART_FE = 0x02;
+  USART_NE = 0x04;
+  USART_ORE = 0x08;
+  USART_RX_ERRORS = USART_FE or USART_NE or USART_ORE;
+
+var
+  // SPSC: IRQ owns head, foreground owns tail. Bit 8 marks a stream gap.
+  rxHead, rxTail : dword; volatile;
+  rxRing : array[0..RX_RING_MASK] of word; volatile;
+  rxGap : word;
+  LPUART_NVIC_ISER4 : dword; absolute 0xE000E110; volatile; sfr;
+  LPUART_NVIC_ICPR4 : dword; absolute 0xE000E290; volatile; sfr;
+
+procedure Int_LPUART(); iv LPUART1_VECTOR; ics ICS_AUTO;
+var
+  status, nextHead : dword;
+  received : word;
+  discardFifo : boolean;
+begin
+  discardFifo := false;
+  status := LPUART1_ISR;
+  while (status and (USART_RXNE or USART_RX_ERRORS)) <> 0 do begin
+    if (status and USART_RX_ERRORS) <> 0 then begin
+      if (status and USART_ORE) <> 0 then begin
+        inc(uartOverrun);
+        // The lost byte can be after any of the bytes still in the FIFO.
+        discardFifo := true;
+      end;
+      if (status and USART_FE) <> 0 then inc(uartFraming);
+      if (status and USART_NE) <> 0 then inc(uartNoise);
+      LPUART1_ICR := status and USART_RX_ERRORS;
+      rxGap := 0x0100;
+    end;
+    if (status and USART_RXNE) <> 0 then begin
+      received := word(LPUART1_RDR and 0xFF);
+      inc(uartBytes);
+      if (not discardFifo) and ((status and (USART_FE or USART_NE)) = 0) then begin
+        nextHead := (rxHead + 1) and RX_RING_MASK;
+        if nextHead = rxTail then begin
+          inc(uartDropped);
+          rxGap := 0x0100;
+        end else begin
+          rxRing[rxHead] := received or rxGap;
+          rxHead := nextHead;
+          rxGap := 0;
+        end;
+      end;
+    end;
+    status := LPUART1_ISR;
+  end;
+end;
+
+procedure LPUART1Init;
+begin
+  rxHead := 0;
+  rxTail := 0;
+  rxGap := 0;
+  uartBytes := 0;
+  uartOverrun := 0;
+  uartFraming := 0;
+  uartNoise := 0;
+  uartDropped := 0;
+
+  RCC_AHB4ENR := RCC_AHB4ENR or 0x02;  // GPIOB
+  LPUART1EN_bit := 1;
+  LPUART1RST_bit := 1;
+  LPUART1RST_bit := 0;
+  RCC_D3CCIPR := RCC_D3CCIPR and 0xFFFFFFF8;  // LPUART1SEL = PCLK4
+
+  // PB6 = TX/P1-8, PB7 = RX/P1-7. Configure AF8 before switching MODER.
+  GPIOB_AFRL := (GPIOB_AFRL and 0x00FFFFFF) or 0x88000000;
+  GPIOB_OTYPER := GPIOB_OTYPER and 0xFFFFFF3F;
+  GPIOB_OSPEEDR := (GPIOB_OSPEEDR and 0xFFFF0FFF) or 0x0000A000;
+  GPIOB_PUPDR := (GPIOB_PUPDR and 0xFFFF0FFF) or 0x00004000;  // RX pull-up
+  GPIOB_MODER := (GPIOB_MODER and 0xFFFF0FFF) or 0x0000A000;
+
+  LPUART1_CR1 := 0;
+  LPUART1_CR2 := 0;  // one stop bit, no inversion or swapping
+  LPUART1_CR3 := 1;  // EIE, no flow control
+  LPUART1_PRESC := 0;
+  LPUART1_BRR := ELRS_UART_BRR;
+  LPUART1_ICR := USART_RX_ERRORS;
+  LPUART_NVIC_ICPR4 := LPUART1_NVIC_MASK;
+  LPUART_NVIC_ISER4 := LPUART1_NVIC_MASK;
+  LPUART1_CR1 := 0x2000002D;  // FIFOEN | RXFNEIE | TE | RE | UE, 8N1
+end;
+
+function LPUART1Read(var received : word) : boolean;
+begin
+  result := false;
+  if rxTail = rxHead then exit;
+  received := rxRing[rxTail];
+  rxTail := (rxTail + 1) and RX_RING_MASK;
+  result := true;
+end;
+
+end.

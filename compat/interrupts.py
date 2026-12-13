@@ -7,7 +7,8 @@ import re
 from .targets import get_target
 
 VECTOR_FILES = {name: 'f401-vectors.json' for name in ('STM32F401CC', 'STM32F401RC', 'STM32F401RE')}
-VECTOR_FILES.update({'STM32F767ZI':'f767-vectors.json', 'STM32H743VI':'h743-vectors.json'})
+VECTOR_FILES.update({'STM32F767ZI':'f767-vectors.json', 'STM32H743VI':'h743-vectors.json',
+                     'STM32H750VB':'h743-vectors.json'})
 TARGETS = frozenset(VECTOR_FILES)
 PREFIXES=('apc_isr_','apc_entry_')
 

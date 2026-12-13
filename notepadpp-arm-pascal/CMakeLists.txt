@@ -1,0 +1,15 @@
+cmake_minimum_required(VERSION 3.20)
+project(ArmPascalNotepadPlusPlus LANGUAGES CXX)
+
+if(NOT WIN32)
+    message(FATAL_ERROR "The Notepad++ plugin requires a Windows C++ toolchain.")
+endif()
+
+add_library(ArmPascal SHARED ArmPascal.cpp)
+target_compile_features(ArmPascal PRIVATE cxx_std_17)
+target_compile_definitions(ArmPascal PRIVATE UNICODE _UNICODE NOMINMAX WINVER=0x0A00 _WIN32_WINNT=0x0A00)
+target_link_libraries(ArmPascal PRIVATE user32 gdi32 comctl32)
+if(MSVC)
+    target_compile_options(ArmPascal PRIVATE /W4 /WX /utf-8)
+    set_property(TARGET ArmPascal PROPERTY MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+endif()

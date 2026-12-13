@@ -37,6 +37,10 @@ class Target:
 
 TARGETS = {t.name:t for t in [
     Target('STM32G030F6','cortex-m0plus','ARMV6M','STM32G030',0x8000,0x20000000,0x2000,32,'SRAM'),
+    Target('STM32G031F8','cortex-m0plus','ARMV6M','STM32G030',0x10000,0x20000000,0x2000,32,
+           'SRAM', reserved_irqs=(7,19,29,30), fpc_device='STM32G030F6'),
+    Target('STM32C011F6','cortex-m0plus','ARMV6M','STM32G030',0x8000,0x20000000,0x1800,32,
+           'SRAM', reserved_irqs=(0,7,14,16,17,19,23,25,28,29,30), fpc_device='STM32G030F6'),
     Target('STM32F103RB','cortex-m3','ARMV7M','STM32F10X_MD',0x20000,0x20000000,0x5000,43,
            'SRAM',fpc_device='STM32F103XB'),
     Target('STM32F401CC','cortex-m4','ARMV7EM','STM32F401XX',0x40000,0x20000000,0x10000,85,'SRAM',hardware_fpu='FPV4_S16'),
@@ -49,6 +53,9 @@ TARGETS = {t.name:t for t in [
     Target('STM32F767ZI','cortex-m7','ARMV7EM','STM32F767',0x200000,0x20020000,0x60000,110,'SRAM1 + SRAM2; DTCM excluded',hardware_fpu='VFPV3_D16'),
     Target('STM32H743VI','cortex-m7','ARMV7EM','STM32H743',0x200000,0x24000000,0x80000,150,
            'AXI SRAM; optional D2/D3 sections',hardware_fpu='VFPV3_D16',
+           reserved_irqs=(42,64,65,66,67,79,123,126,143,147,148)),
+    Target('STM32H750VB','cortex-m7','ARMV7EM','STM32H743',0x20000,0x24000000,0x80000,150,
+           'AXI SRAM; optional D2/D3 sections',hardware_fpu='VFPV3_D16', fpc_device='STM32H743VI',
            reserved_irqs=(42,64,65,66,67,79,123,126,143,147,148)),
     Target('STM32H723ZG','cortex-m7','ARMV7EM','STM32H723',0x100000,0x24000000,0x20000,163,
            'Unshared AXI SRAM1',hardware_fpu='VFPV3_D16',

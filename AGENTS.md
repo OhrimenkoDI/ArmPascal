@@ -22,6 +22,8 @@
 
 ## Контекст разработки
 
+- [Практика разработки для mikroPascal PRO for ARM](docs/MIKROPASCAL_DEVELOPMENT.md)
+  описывает формат исходников и проверку сборки и периферии STM32H7.
 - [Рабочий промпт ARM Pascal](docs/prompts/CONTINUE.md) содержит порядок продолжения и критерии проверки.
 - [Журнал работ](docs/AUTONOMOUS_WORK.md) содержит текущую точку остановки.
 - [Реестр расхождений по дизассемблированию](docs/DISASSEMBLY_FINDINGS.md)

@@ -7,7 +7,7 @@ from compat.gpio import gpio_profile
 
 class TargetTests(unittest.TestCase):
     def test_explicit_target_profiles(self):
-        self.assertEqual(len(TARGETS),10)
+        self.assertEqual(len(TARGETS),13)
         self.assertEqual(get_target('stm32h743vi').ram_base,0x24000000)
         self.assertEqual(get_target('STM32F767ZI').ram_base,0x20020000)
         for value in ['unknown','',None]:
@@ -38,6 +38,14 @@ class TargetTests(unittest.TestCase):
                          ('VFPV3_D16', 716, 26))
         startup, _ = board_sources(target)
         self.assertLess(startup.index('strd r2, r3, [r0], #8'), startup.index('ldr r0, =_etext'))
+
+    def test_weact_targets_use_their_own_memory_limits(self):
+        for name, flash, stack, linker in (
+                ('STM32C011F6', 0x8000, 0x20001800, 'STM32G030F6'),
+                ('STM32G031F8', 0x10000, 0x20002000, 'STM32G030F6'),
+                ('STM32H750VB', 0x20000, 0x24080000, 'STM32H743VI')):
+            target = get_target(name)
+            self.assertEqual((target.flash_bytes, target.stack_top, target.linker_device), (flash, stack, linker))
 
     def test_f103_profile_uses_the_medium_density_fpc_device(self):
         target = get_target('stm32f103rb')

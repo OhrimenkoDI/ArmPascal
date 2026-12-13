@@ -1,0 +1,2191 @@
+// CRSF/ExpressLRS/TBS analyzer and receiver-to-FC channel remixer.
+// Each UART RX side has an independent stream parser, so frame direction is
+// retained. Valid receiver frames are assembled before forwarding to the FC;
+// RC frames are remixed and get a newly calculated CRC.
+//
+// Link diagnostics printed by 'crsf stat' (see also 'crsf reset'):
+//   rate rc/link/all  - frames per second measured since the PREVIOUS stat,
+//                       so call 'crsf stat' twice to read live rates.
+//   rc_age_ms         - time since the last RC frame.  A stalled uplink keeps
+//                       producing LINK_STATS long after RC has stopped, so
+//                       this is the quickest "is the link alive" check.
+//   rf_changes        - how often the RF profile switched.  The link dropping
+//                       to a slower fallback rate and back shows up here.
+//   down_upd/down_same- the downlink RSSI/LQ/SNR triplet is measured by the
+//                       TRANSMITTER and relayed back.  When down_same keeps
+//                       growing while down_upd stands still, the TX is not
+//                       hearing us - the "antenna icon is off" condition.
+unit uELRSTBS;
+
+uses uRCLinkDiag, uPilotRC, uUnityBridge, uUSART6DMA, uUART4DMA, uUART7DMA, uTimers, uMainVar, uCRC32, uCRSFDecodeLUT,
+     uParameterRecords, uControlParameters, uParameterRead;
+
+const
+  // Hardware connection in RoketPas:
+  // UART4 RX receives frames sent by the radio receiver (RX -> FC).
+  // UART7 RX receives frames sent by the flight controller (FC -> RX).
+  ELRS_DIR_UART4_RX = 0;
+  ELRS_DIR_UART7_RX = 1;
+  ELRS_DIRECTION_COUNT = 2;
+  ELRS_FORMAT_UNKNOWN = 0;
+  ELRS_FORMAT_PLAIN = 1;
+  ELRS_FORMAT_PACKED17 = 2;
+  ELRS_FORMAT_BLOCKED = 3;
+  ELRS_BEACON_TIMEOUT_TICKS = 200; // 2 s, then fail closed in Packed mode
+  ELRS_PACKED_PROTOCOL = 17;
+
+  ELRS_ROLE_UNKNOWN = 0;
+  ELRS_ROLE_RX      = 1; // RC receiver is the probable frame source.
+  ELRS_ROLE_FC      = 2; // Flight controller is the probable frame source.
+  ELRS_ROLE_MIXED   = 3;
+
+  CRSF_SYNC_BYTE = 0xC8;
+  CRSF_FRAME_MAX = 64;
+
+  CRSF_TYPE_GPS            = 0x02;
+  CRSF_TYPE_VARIO          = 0x07;
+  CRSF_TYPE_BATTERY        = 0x08;
+  CRSF_TYPE_BARO_ALTITUDE  = 0x09;
+  CRSF_TYPE_LINK_STATS     = 0x14;
+  CRSF_TYPE_RC_CHANNELS    = 0x16;
+  CRSF_TYPE_SUBSET_CHANNEL = 0x17;
+  CRSF_TYPE_ATTITUDE       = 0x1E;
+  CRSF_TYPE_FLIGHT_MODE    = 0x21;
+
+  // Keep the complete RX/FC service transaction unmodified for two seconds.
+  ELRS_TRANSPARENT_HOLD_TICKS = 200;
+
+type
+  TELRSTBSDirectionState = record
+    Bytes             : dword;
+    FramesOK          : dword;
+    CRCError          : dword;
+    LengthError       : dword;
+    SyncDiscarded     : dword;
+    FrameTypeCount    : array[0..255] of dword;
+    OtherFrames       : dword;
+    LastOtherType     : byte;
+    LastSync          : byte;
+    LastLength        : byte;
+    LastType          : byte;
+    SourceRole        : byte;
+
+    RCValid           : boolean;
+    RCRaw             : array[0..15] of word;
+    RCUS              : array[0..15] of word;
+
+    LinkValid         : boolean;
+    UplinkRSSI1       : byte;
+    UplinkRSSI2       : byte;
+    UplinkLQ          : byte;
+    UplinkSNR         : integer;
+    ActiveAntenna     : byte;
+    RFProfile         : byte;
+    UplinkPowerCode   : byte;
+    DownlinkRSSI      : byte;
+    DownlinkLQ        : byte;
+    DownlinkSNR       : integer;
+
+    VarioValid        : boolean;
+    VarioCmS          : integer;
+    BatteryValid      : boolean;
+    BatteryVoltageRaw : word;
+    BatteryCurrentRaw : word;
+    BatteryCapacityMAh: dword;
+    BatteryRemaining  : byte;
+    BaroValid         : boolean;
+    BaroAltitudeDm    : integer;
+    BaroVSpeedPacked  : integer;
+    AttitudeValid     : boolean;
+    PitchRaw100uRad   : integer;
+    RollRaw100uRad    : integer;
+    YawRaw100uRad     : integer;
+    FlightModeValid   : boolean;
+    FlightMode        : string[20];
+
+    // --- Link-health diagnostics ---------------------------------------
+    // Age of the last RC frame is the single best "is the uplink alive"
+    // indicator: a stalled link keeps emitting LINK_STATS while RC dies.
+    LastRCTick10      : dword;
+    RCEverSeen        : boolean;
+
+    // The RF profile drops to a slower fallback rate while the TX and RX
+    // re-acquire each other; counting the switches exposes that instantly.
+    RFProfileKnown    : boolean;
+    PrevRFProfile     : byte;
+    RFProfileChanges  : dword;
+
+    // Downlink RSSI/LQ/SNR are reported BY THE TRANSMITTER over telemetry.
+    // If they stop changing, the TX is no longer being heard - that is the
+    // "antenna icon is off" condition, visible here as repeats >> updates.
+    DownStatsKnown    : boolean;
+    PrevDownRSSI      : byte;
+    PrevDownLQ        : byte;
+    PrevDownSNR       : integer;
+    DownStatsUpdates  : dword;
+    DownStatsRepeats  : dword;
+
+    // Snapshot taken at the previous 'crsf stat' so rates can be shown.
+    StatEverPrinted   : boolean;
+    StatPrevTick10    : dword;
+    StatPrevBytes     : dword;
+    StatPrevFramesOK  : dword;
+    StatPrevRC        : dword;
+    StatPrevLink      : dword;
+  end;
+
+var
+  ELRSTBSDirection : array[0..1] of TELRSTBSDirectionState;
+  ELRSGPSTxCount : dword;
+  ELRSGPSTxNoData : dword;
+  ELRSTBSReady : boolean;
+  ELRSParameterSaveAllowed : boolean;
+  ELRSSaveSeed, ELRSSaveCRC : dword;
+  ELRSSaveStatus, ELRSParameterSavePending : byte;
+  ELRSSaveExpectedCRC : dword;
+  ELRSTBSTransparentActive : boolean;
+  ELRSTBSTransparentEntries : dword;
+  ELRSTBSTransparentLastType : byte;
+
+var
+  ELRSRCFormat : byte;
+  ELRSRCFormatRejects : dword;
+  ELRSParserResync : array[0..1] of boolean;
+  ELRSBeaconPhaseSeen, ELRSBeaconValid : boolean;
+  ELRSBeaconTick, ELRSBeaconSymbolTick : dword;
+  ELRSBeaconWord : word;
+  ELRSBeaconPhase, ELRSBeaconNibble, ELRSBeaconVersion, ELRSBeaconCount : byte;
+  ELRSMouseXRaw, ELRSMouseYRaw, ELRSMouseControlRaw : word;
+  // Last verified PLAIN output, never a speculative packed payload.
+  ELRSPlainOutput : array[0..25] of byte;
+  ELRSPlainOutputSeen : boolean;
+  ELRSPlainOutputTick, ELRSTransitionHoldFrames : dword;
+procedure ELRSTBSInit;
+procedure ELRSTBSReset;
+procedure ELRSTBSFeed(direction : byte; rxdata : ^byte; count : dword);
+procedure ELRSTBSFeedToFC(rxdata : ^byte; count : dword);
+procedure ELRSTBSProxyService(monitorEnabled : boolean);
+procedure ELRSTBSDelayMs(delayMs : word);
+procedure ELRSTBSGPSTick100Hz;
+procedure ELRSTBSPrintStatus;
+procedure ELRSTBSPrintRC101112;
+procedure ELRSTBSPrintRC67;
+procedure ELRSTBSPrintTargetDiag;
+function ELRSTBSTransparentMode : boolean;
+function ELRSSendCLIFrame(frameType : byte; framePayload : ^byte;
+                          payloadLength : byte; var frameCRC : byte) : boolean;
+
+// Обработка каждого корректного RC-кадра выполняется до чтения следующего.
+// Реализация в uControlRC; external исключает циклическую зависимость uses.
+
+implementation
+
+type
+  TELRSTBSParser = record
+    Position : byte;
+    Expected : byte;
+    Frame    : array[0..63] of byte;
+  end;
+
+var
+  ELRSTBSParser : array[0..1] of TELRSTBSParser;
+  TargetRxBytes : array[0..31] of byte;
+  TargetRxMask  : word;
+  TargetRxLastWindow : byte;
+  TargetRxDiagChannel6 : array[0..15] of word;
+  TargetRxDiagChannel7 : array[0..15] of word;
+  TargetRxDiagWindowCount : array[0..15] of dword;
+  TargetRxDiagFrames : dword;
+  TargetRxDiagMaskResets : dword;
+  TargetRxDiagFullChecks : dword;
+  TargetRxDiagCRCFailures : dword;
+  TargetRxDiagSeedFailures : dword;
+  TargetRxDiagSuccess : dword;
+  TargetRxDiagCalculatedCRC : dword;
+  TargetRxDiagReceivedCRC : dword;
+  TargetRxDiagSeed1 : dword;
+  TargetRxDiagSeed2 : dword;
+  ELRSGPSTickDivider : byte;
+  ELRSReplyFrame : array[0..42] of byte;
+  ELRSReplyLength : byte;
+  ELRSReplyValid, ELRSReplySent : boolean;
+  ELRSReplyLastTick, ELRSReplySeenTick : dword;
+  ELRSTBSTransparentLastTick10 : dword;
+
+  // Free-running 10 ms clock, accumulated from the byte-wide Timer10msCase
+  // so this unit needs no hook in the main loop.  Timer10msCase wraps every
+  // 2.56 s, therefore ELRSUpdateClock must be reached more often than that.
+  // It is called on every ELRSTBSFeed, and the FC keeps sending telemetry at
+  // ~49 frames/s even when the RF link is down, so that always holds.
+  ELRSClockTick10  : dword;
+  ELRSClockPrev    : byte;
+  ELRSClockStarted : boolean;
+
+procedure ELRSUpdateClock;
+var
+  currentCase : byte;
+  currentWord : word;
+  prevWord : word;
+  diff : word;
+  diffLong : dword;
+begin
+  currentCase := Timer10msCase;
+  if not ELRSClockStarted then begin
+    ELRSClockPrev := currentCase;
+    ELRSClockStarted := true;
+    exit;
+  end;
+  currentWord := currentCase;
+  prevWord := ELRSClockPrev;
+  diff := (currentWord + 256) - prevWord;
+  diff := diff and 0x00FF;
+  ELRSClockPrev := currentCase;
+  diffLong := diff;
+  ELRSClockTick10 := ELRSClockTick10 + diffLong;
+end;
+
+function ELRSServiceFrameType(frameType : byte) : boolean;
+begin
+  result := (frameType = 0x28) or (frameType = 0x29) or
+            (frameType = 0x2B) or (frameType = 0x2C) or
+            (frameType = 0x2D) or (frameType = 0x32);
+end;
+
+function ELRSTBSTransparentMode : boolean;
+begin
+  if ELRSTBSTransparentActive and
+     ((TimerUptime10ms - ELRSTBSTransparentLastTick10) > ELRS_TRANSPARENT_HOLD_TICKS) then
+    ELRSTBSTransparentActive := false;
+  result := ELRSTBSTransparentActive;
+end;
+
+procedure ELRSObserveServiceFrame(frameType : byte);
+begin
+  if not ELRSServiceFrameType(frameType) then exit;
+  if not ELRSTBSTransparentMode then
+    inc(ELRSTBSTransparentEntries);
+  ELRSTBSTransparentActive := true;
+  ELRSTBSTransparentLastType := frameType;
+  ELRSTBSTransparentLastTick10 := TimerUptime10ms;
+end;
+
+function ELRSSignedByte(value : byte) : integer;
+begin
+  if value >= 128 then
+    result := integer(value) - 256
+  else
+    result := value;
+end;
+
+function ELRSReadS16BE(highByte, lowByte : byte) : integer;
+var
+  value : word;
+begin
+  value := (word(highByte) shl 8) or word(lowByte);
+  if value >= 0x8000 then
+    result := integer(value) - 65536
+  else
+    result := value;
+end;
+
+function ELRSCRC8(rxdata : ^byte; count : byte) : byte;
+var
+  bitNo : byte;
+begin
+  result := 0;
+  while count > 0 do begin
+    result := result xor rxdata^;
+    bitNo := 0;
+    while bitNo < 8 do begin
+      if (result and 0x80) <> 0 then
+        result := (result shl 1) xor 0xD5
+      else
+        result := result shl 1;
+      inc(bitNo);
+    end;
+    inc(rxdata);
+    dec(count);
+  end;
+end;
+
+function ELRSSendCLIFrame(frameType : byte; framePayload : ^byte;
+                          payloadLength : byte; var frameCRC : byte) : boolean;
+var
+  frame : array[0..63] of byte;
+  i : byte;
+begin
+  result := false;
+  frameCRC := 0;
+{$IFDEF UNITY_BRIDGE}
+  exit; // Direct TX12 is receive-only; never report a physical send as successful.
+{$ENDIF}
+  if not ELRSTBSReady then exit;
+  if payloadLength > 60 then exit;
+
+  frame[0] := CRSF_SYNC_BYTE;
+  frame[1] := payloadLength + 2;
+  frame[2] := frameType;
+  i := 0;
+  while i < payloadLength do begin
+    frame[3 + i] := framePayload^;
+    inc(framePayload);
+    inc(i);
+  end;
+  frameCRC := ELRSCRC8(@frame[2], payloadLength + 1);
+  frame[3 + payloadLength] := frameCRC;
+  SendBufUART4DMA(@frame[0], payloadLength + 4);
+  result := true;
+end;
+
+procedure ELRSPutU16BE(var frame : array[0..18] of byte; position : byte; value : word);
+begin
+  frame[position] := byte(value shr 8);
+  frame[position + 1] := byte(value);
+end;
+
+procedure ELRSPutI32BE(var frame : array[0..18] of byte; position : byte; value : longint);
+var
+  rawValue : dword;
+begin
+  rawValue := dword(value);
+  frame[position] := byte(rawValue shr 24);
+  frame[position + 1] := byte(rawValue shr 16);
+  frame[position + 2] := byte(rawValue shr 8);
+  frame[position + 3] := byte(rawValue);
+end;
+
+procedure ELRSTBSGPSTick100Hz;
+var
+  frame : array[0..18] of byte;
+  latitudeE7, longitudeE7 : longint;
+  speed10, heading100, altitudeOffset : word;
+  scaledValue : real;
+begin
+  if ELRSTBSTransparentMode then exit;
+  inc(ELRSGPSTickDivider);
+  if ELRSGPSTickDivider < 20 then
+    exit;
+  ELRSGPSTickDivider := 0;
+
+  if MV.GPS.DataReady = 0 then begin
+    inc(ELRSGPSTxNoData);
+    exit;
+  end;
+
+  latitudeE7 := longint(MV.GPS.LatitudeDeg * 10000000.0);
+  longitudeE7 := longint(MV.GPS.LongitudeDeg * 10000000.0);
+
+  scaledValue := MV.GPS.SpeedKmh * 10.0;
+  if scaledValue < 0.0 then speed10 := 0
+  else if scaledValue > 65535.0 then speed10 := 65535
+  else speed10 := word(scaledValue);
+
+  scaledValue := MV.GPS.CourseDeg * 100.0;
+  if scaledValue < 0.0 then heading100 := 0
+  else if scaledValue > 35999.0 then heading100 := 35999
+  else heading100 := word(scaledValue);
+
+  scaledValue := MV.GPS.AltitudeM + 1000.0;
+  if scaledValue < 0.0 then altitudeOffset := 0
+  else if scaledValue > 65535.0 then altitudeOffset := 65535
+  else altitudeOffset := word(scaledValue);
+
+  frame[0] := CRSF_SYNC_BYTE;
+  frame[1] := 0x11;
+  frame[2] := CRSF_TYPE_GPS;
+  ELRSPutI32BE(frame, 3, latitudeE7);
+  ELRSPutI32BE(frame, 7, longitudeE7);
+  ELRSPutU16BE(frame, 11, speed10);
+  ELRSPutU16BE(frame, 13, heading100);
+  ELRSPutU16BE(frame, 15, altitudeOffset);
+  frame[17] := MV.GPS.SatUsed;
+  frame[18] := ELRSCRC8(@frame[2], 16);
+  SendBufUART4DMA(@frame[0], 19);
+  inc(ELRSGPSTxCount);
+end;
+
+function ELRSIsSync(value : byte) : boolean;
+begin
+  // CRSF permits 0xC8, broadcast, and a device address as the first byte.
+  result := (value = 0xC8) or (value = 0x00) or
+            ((value >= 0x20) and (value <= 0x7F)) or
+            (value = 0x80) or ((value >= 0x90) and (value <= 0x97)) or
+            (value = 0x8A) or (value = 0xB0) or (value = 0xB2) or
+            (value = 0xC0) or (value = 0xC2) or (value = 0xC4) or
+            (value = 0xCA) or (value = 0xCC) or (value = 0xCE) or
+            ((value >= 0xEA) and (value <= 0xEE)) or
+            (value = 0x0E) or (value = 0x10) or (value = 0x12) or
+            (value = 0x13) or (value = 0x14) or
+            (value = 0xF0) or (value = 0xF2);
+end;
+
+procedure ELRSSetRole(direction, newRole : byte);
+begin
+  if ELRSTBSDirection[direction].SourceRole = ELRS_ROLE_UNKNOWN then
+    ELRSTBSDirection[direction].SourceRole := newRole
+  else if ELRSTBSDirection[direction].SourceRole <> newRole then
+    ELRSTBSDirection[direction].SourceRole := ELRS_ROLE_MIXED;
+end;
+
+// Decode the signed mouse coordinate carried in a CRSF channel.
+// The transmitter maps -1..1 to 988..2011 us with 1500 us at raw code 992.
+function ELRSCRSFToMouseReal(value : word) : real;
+var
+  deltaTicks : integer;
+  deltaPulse : integer;
+  pulse : integer;
+begin
+  deltaTicks := integer(value and 0x07FF) - 992;
+  if deltaTicks < 0 then
+    deltaPulse := -(((-deltaTicks) * 5 + 4) div 8)
+  else
+    deltaPulse := (deltaTicks * 5 + 4) div 8;
+
+  pulse := 1500 + deltaPulse;
+  if pulse < 988 then pulse := 988;
+  if pulse > 2011 then pulse := 2011;
+
+  if pulse < 1500 then
+    result := real(pulse - 1500) / 512.0
+  else
+    result := real(pulse - 1500) / 511.0;
+
+  if result < -1.0 then result := -1.0;
+  if result > 1.0 then result := 1.0;
+end;
+
+// Collapse the service CRSF channel back to its original byte.
+function ELRSCRSFToMouseControl(value : word) : byte;
+var
+  deltaTicks : integer;
+  deltaPulse : integer;
+  value10 : integer;
+begin
+  deltaTicks := integer(value and 0x07FF) - 992;
+  if deltaTicks < 0 then
+    deltaPulse := -(((-deltaTicks) * 5 + 7) div 8)
+  else
+    deltaPulse := (deltaTicks * 5 + 7) div 8;
+
+  value10 := 512 + deltaPulse;
+  if value10 < 0 then value10 := 0;
+  if value10 > 1023 then value10 := 1023;
+  result := byte(value10 div 4);
+end;
+
+// A single latest reply, not an unbounded FIFO of obsolete ACKs.
+procedure ELRSReplyPoll;
+begin
+  if not ELRSReplyValid then exit;
+  if (TimerUptime10ms - ELRSReplySeenTick) >= 800 then begin
+    ELRSReplyValid := false;
+    exit;
+  end;
+  if ELRSReplySent and ((TimerUptime10ms - ELRSReplyLastTick) < 200) then exit;
+  if EN_DMA2_S4CR_bit <> 0 then exit;
+  SendBufUART4DMA(@ELRSReplyFrame[0], ELRSReplyLength);
+  ELRSReplyLastTick := TimerUptime10ms;
+  ELRSReplySent := true;
+end;
+
+procedure ELRSReplyQueue(frame : ^byte; frameLength : byte);
+var
+  i : byte;
+  changed : boolean;
+  incoming : array[0..42] of byte;
+begin
+  if (frameLength <> 24) and (frameLength <> 43) then exit;
+  memcpy(@incoming[0], frame, frameLength);
+  changed := VideoReplyLength <> frameLength;
+  for i := 0 to frameLength-1 do
+    if incoming[i] <> VideoReplyFrame[i] then changed := true;
+  // Repeated RC requests must not keep the marker visible forever.
+  // A new token/index/status starts a two-second video burst.
+  if changed then begin
+    memcpy(@VideoReplyFrame[0], frame, frameLength);
+    VideoReplyIsBatch := false;
+    VideoReplyLength := frameLength;
+    inc(VideoReplySequence);
+    VideoReplyTick := TimerUptime10ms;
+  end;
+  // Replacing the payload never resets the global rate limit. Repeated
+  // requests refresh only activity; a busy UART keeps the newest response.
+  memcpy(@ELRSReplyFrame[0], frame, frameLength);
+  ELRSReplyLength := frameLength;
+  ELRSReplySeenTick := TimerUptime10ms;
+  ELRSReplyValid := true;
+  ELRSReplyPoll;
+end;
+
+procedure ELRSRecordAck(recordType, seed, crc : dword; status : byte);
+var
+  frame : array[0..23] of byte;
+begin
+  frame[0] := $C8;
+  frame[1] := 22;
+  frame[2] := $36;
+  frame[3] := $EA;
+  frame[4] := $C8;
+  frame[5] := $46;
+  frame[6] := $4C;
+  frame[7] := $41;
+  frame[8] := $4B;
+  frame[9] := 1;
+  frame[10] := status;
+  memcpy(^byte(@frame[11]), ^byte(@recordType), 4);
+  memcpy(^byte(@frame[15]), ^byte(@seed), 4);
+  memcpy(^byte(@frame[19]), ^byte(@crc), 4);
+  frame[23] := ELRSCRC8(@frame[2], 21);
+  ELRSReplyQueue(@frame[0], 24);
+end;
+
+procedure ELRSReadReply(index : byte; seed : dword);
+var
+  frame : array[0..42] of byte;
+  item : tParameterRecord;
+begin
+  ParameterReadSnapshot(index, seed, item);
+  frame[0] := $C8; frame[1] := 41; frame[2] := $36;
+  frame[3] := $EA; frame[4] := $C8;
+  frame[5] := $46; frame[6] := $4C; frame[7] := $50; frame[8] := $52;
+  frame[9] := 1; // FLPR v1
+  memcpy(^byte(@frame[10]), ^byte(@item), 32);
+  frame[42] := ELRSCRC8(@frame[2], 40);
+  ELRSReplyQueue(@frame[0], 43);
+end;
+
+// A bounded 10-record snapshot, video at 10 Hz and radio at <= 0.5 Hz.
+procedure ELRSBatchEmit(index : byte; toRadio : boolean);
+var
+  frame : array[0..42] of byte;
+  count : byte;
+begin
+  frame[0] := $C8; frame[2] := $36; frame[3] := $EA; frame[4] := $C8;
+  frame[5] := $46; frame[6] := $4C; frame[9] := 1;
+  if index < PARAMETER_DATA_COUNT then begin
+    count := 43; frame[1] := 41; frame[7] := $50; frame[8] := $52;
+    memcpy(^byte(@frame[10]), ^byte(@BatchItems[index]), 32);
+  end else begin
+    count := 24; frame[1] := 22; frame[7] := $41; frame[8] := $4B;
+    frame[10] := 1;
+    frame[11] := $52; frame[12] := $44; frame[13] := $42; frame[14] := $4D;
+    memcpy(^byte(@frame[15]), ^byte(@BatchSeed), 4);
+    memcpy(^byte(@frame[19]), ^byte(@BatchCRC), 4);
+  end;
+  frame[count-1] := ELRSCRC8(@frame[2], count-3);
+  if toRadio then begin
+    SendBufUART4DMA(@frame[0], count);
+    ELRSReplyLastTick := TimerUptime10ms; ELRSReplySent := true;
+  end else begin
+    memcpy(@VideoReplyFrame[0], @frame[0], count);
+    VideoReplyLength := count; VideoReplyIsBatch := true;
+    inc(VideoReplySequence); VideoReplyTick := TimerUptime10ms;
+  end;
+end;
+
+procedure ELRSBatchPoll;
+var i : byte;
+begin
+  ParameterBatchTick;
+  if VideoReplyIsBatch and ((TimerUptime10ms - VideoReplyTick) >= 10) then
+    VideoReplyLength := 0;
+  if not BatchAlive then exit;
+  // Normal ACKs get the next video slot; no blocking wait or UART queue.
+  if (VideoReplyLength = 0) or ((TimerUptime10ms - VideoReplyTick) >= 10) then begin
+    i := 0;
+    while (i < PARAMETER_DATA_COUNT) and ((BatchVideoMask and (dword(1) shl i)) = 0) do inc(i);
+    if i < PARAMETER_DATA_COUNT then begin
+      ELRSBatchEmit(i, false);
+      BatchVideoMask := BatchVideoMask and not (dword(1) shl i);
+    end else if BatchEndPending then begin
+      ELRSBatchEmit(PARAMETER_DATA_COUNT, false); BatchEndPending := false;
+    end;
+  end;
+  if (BatchRadioMask = 0) or (EN_DMA2_S4CR_bit <> 0) then exit;
+  if ELRSReplySent and ((TimerUptime10ms - ELRSReplyLastTick) < 200) then exit;
+  i := 0;
+  while (i < PARAMETER_DATA_COUNT) and ((BatchRadioMask and (dword(1) shl i)) = 0) do inc(i);
+  if i < PARAMETER_DATA_COUNT then begin
+    ELRSBatchEmit(i, true);
+    BatchRadioMask := BatchRadioMask and not (dword(1) shl i);
+  end;
+end;
+
+procedure ELRSStoreTargetWindow(channel6, channel7 : word);
+var
+  value0 : word;
+  value1 : word;
+  windowNum : byte;
+  offset : byte;
+  i : byte;
+  calculatedCRC : dword;
+  receivedCRC : dword;
+  receivedSeed1 : dword;
+  receivedSeed2 : dword;
+  receivedTarget : tTargetVar;
+  recordType : dword;
+  recordIndex : byte;
+  receivedParameter : tParameterRecord;
+  saveStatus : byte;
+begin
+  // The full 11-bit input range is decoded by a constant lookup table.
+  // Masking also makes this safe if a caller passes flag bits above bit 10.
+  value0 := CRSFToData10LUT[channel6 and $07FF];
+  value1 := CRSFToData10LUT[channel7 and $07FF];
+  windowNum := byte((value0 shr 8) and $03) or
+               byte(((value1 shr 8) and $03) shl 2);
+
+  // ELRS resampling can reorder and repeat the visible windows. Never use
+  // window 0 as a cycle boundary: doing so can clear the mask before all 16
+  // numbers have arrived. CRC32 and the two distant seeds reject a mixed
+  // snapshot while subsequent windows progressively replace stale bytes.
+  TargetRxLastWindow := windowNum;
+
+  offset := windowNum shl 1;
+  TargetRxBytes[offset] := byte(value0);
+  TargetRxBytes[offset + 1] := byte(value1);
+  TargetRxDiagChannel6[windowNum] := channel6;
+  TargetRxDiagChannel7[windowNum] := channel7;
+  inc(TargetRxDiagWindowCount[windowNum]);
+  inc(TargetRxDiagFrames);
+  TargetRxMask := TargetRxMask or (word(1) shl windowNum);
+
+  if TargetRxMask <> $FFFF then exit;
+
+  calculatedCRC := $FFFFFFFF;
+  i := 0;
+  while i < 28 do begin
+    CalcCRC32(TargetRxBytes[i], calculatedCRC);
+    inc(i);
+  end;
+  calculatedCRC := not calculatedCRC;
+  memcpy(^byte(@receivedCRC), ^byte(@TargetRxBytes[28]), sizeof(receivedCRC));
+  memcpy(^byte(@receivedSeed1), ^byte(@TargetRxBytes[0]),
+         sizeof(receivedSeed1));
+  memcpy(^byte(@receivedSeed2), ^byte(@TargetRxBytes[16]),
+         sizeof(receivedSeed2));
+
+  inc(TargetRxDiagFullChecks);
+  TargetRxDiagCalculatedCRC := calculatedCRC;
+  TargetRxDiagReceivedCRC := receivedCRC;
+  TargetRxDiagSeed1 := receivedSeed1;
+  TargetRxDiagSeed2 := receivedSeed2;
+  if calculatedCRC <> receivedCRC then
+    inc(TargetRxDiagCRCFailures);
+  if receivedSeed1 <> receivedSeed2 then
+    inc(TargetRxDiagSeedFailures);
+
+  if (calculatedCRC = receivedCRC) and
+     (receivedSeed1 = receivedSeed2) then begin
+    memcpy(^byte(@recordType), ^byte(@TargetRxBytes[24]), 4);
+    if recordType = RECORD_TYPE_SAVE then begin
+      memcpy(^byte(@receivedParameter), ^byte(@TargetRxBytes), 32);
+      if ((ELRSSaveStatus <> 0) or (ELRSParameterSavePending <> 0)) and (ELRSSaveSeed = receivedSeed1) and
+         (ELRSSaveCRC = receivedCRC) then
+        saveStatus := ELRSSaveStatus
+      else begin
+        ELRSParameterSavePending := 0;
+        saveStatus := 4;
+        if (receivedParameter.Value1 = 1) and (receivedParameter.Value2 = PARAMETER_DATA_COUNT) and
+           (receivedParameter.Value3 = 0) then begin
+          saveStatus := 5;
+          if ELRSParameterSaveAllowed then begin
+            // Main loop services flash outside the CRSF parser. ACK follows verification.
+            ELRSSaveExpectedCRC := receivedParameter.Value0;
+            ELRSParameterSavePending := 1;
+            saveStatus := 0;
+          end;
+        end;
+        // Cache success AND failure: retransmission must not repeat flash writes.
+        ELRSSaveSeed := receivedSeed1; ELRSSaveCRC := receivedCRC;
+        ELRSSaveStatus := saveStatus;
+      end;
+      if saveStatus <> 0 then
+        ELRSRecordAck(recordType, receivedSeed1, receivedCRC, saveStatus);
+      TargetRxMask := 0;
+      exit;
+    end;
+    if recordType = RECORD_TYPE_RDBM then begin
+      memcpy(^byte(@receivedParameter), ^byte(@TargetRxBytes), 32);
+      if ParameterBatchRequest(receivedParameter) then begin
+        // Stop an obsolete legacy read/ACK occupying the radio retry slot.
+        ELRSReplyValid := false;
+      end else ELRSRecordAck(recordType, receivedSeed1, receivedCRC, 4);
+      TargetRxMask := 0;
+      exit;
+    end;
+    if recordType = RECORD_TYPE_READ then begin
+      memcpy(^byte(@receivedParameter), ^byte(@TargetRxBytes), 32);
+      if (receivedParameter.Value0 < PARAMETER_DATA_COUNT) and (receivedParameter.Value1 = 0) and
+         (receivedParameter.Value2 = 0) and (receivedParameter.Value3 = 0) then
+        ELRSReadReply(byte(receivedParameter.Value0), receivedSeed1);
+      TargetRxMask := 0;
+      exit;
+    end;
+    recordIndex := ParameterRecordIndex(recordType);
+    if recordIndex < PARAMETER_RECORD_COUNT then begin
+      if (recordIndex = 9) and (not ELRSParameterSaveAllowed) then begin
+        // Orange writes wait for disarm; do not reject the queued revision.
+        TargetRxMask := 0;
+        exit;
+      end;
+      if recordIndex < PARAMETER_DATA_COUNT then begin
+        memcpy(^byte(@receivedParameter), ^byte(@TargetRxBytes), 32);
+        if not ControlParameterValid(recordIndex, receivedParameter) then begin
+          ELRSRecordAck(recordType, receivedSeed1, receivedCRC, 5);
+          TargetRxMask := 0;
+          exit;
+        end;
+        // Duplicate versions only repeat the ACK; no application side effects.
+        if (ParameterRecords[recordIndex].Seed1 <> receivedSeed1) or
+           (ParameterRecords[recordIndex].CRC32 <> receivedCRC) then begin
+          ControlParameterApply(recordIndex, receivedParameter);
+          memcpy(^byte(@ParameterRecords[recordIndex]), ^byte(@TargetRxBytes), 32);
+        end;
+        ELRSRecordAck(recordType, receivedSeed1, receivedCRC, 2);
+      end;
+      inc(TargetRxDiagSuccess);
+      TargetRxMask := 0;
+      exit;
+    end;
+    if recordType <> RECORD_TYPE_TARG then begin
+      TargetRxMask := 0;
+      exit;
+    end;
+    // The active fields are separated by the two seeds in TargetVarWide.
+    // Assemble them locally and publish only after both integrity checks.
+    memcpy(^byte(@receivedTarget.AzimuthDeg), ^byte(@TargetRxBytes[4]), 4);
+    memcpy(^byte(@receivedTarget.ElevationDeg), ^byte(@TargetRxBytes[8]), 4);
+    memcpy(^byte(@receivedTarget.AltitudeM), ^byte(@TargetRxBytes[12]), 4);
+    memcpy(^byte(@receivedTarget.Throttle), ^byte(@TargetRxBytes[20]), 4);
+    memcpy(^byte(@MV.Target), ^byte(@receivedTarget), sizeof(receivedTarget));
+    MV.Sol.TargetReady := 1;
+    ELRSRecordAck(recordType, receivedSeed1, receivedCRC, 1);
+    inc(TargetRxDiagSuccess);
+    TargetRxMask := 0;
+  end;
+  // On a CRC mismatch keep the mask. Each subsequent cyclic window replaces
+  // two bytes; eventually all stale/lost bytes are displaced and CRC matches.
+end;
+
+function ELRSGetPackedChannel(direction, channelIndex : byte) : word;
+var
+  bitOffset : word;
+  byteOffset : byte;
+  shift : byte;
+  packedValue : dword;
+begin
+  bitOffset := word(channelIndex) * 11;
+  byteOffset := 3 + (bitOffset div 8);
+  shift := bitOffset mod 8;
+
+  packedValue :=
+      dword(ELRSTBSParser[direction].Frame[byteOffset])
+      or (dword(ELRSTBSParser[direction].Frame[byteOffset + 1]) shl 8)
+      or (dword(ELRSTBSParser[direction].Frame[byteOffset + 2]) shl 16);
+  result := word((packedValue shr shift) and 0x07FF);
+end;
+
+procedure ELRSSetPackedChannel(direction, channelIndex : byte;
+                               channelValue : word);
+var
+  bitOffset : word;
+  byteOffset : byte;
+  shift : byte;
+  packedValue : dword;
+  fieldMask : dword;
+begin
+  bitOffset := word(channelIndex) * 11;
+  byteOffset := 3 + (bitOffset div 8);
+  shift := bitOffset mod 8;
+
+  packedValue :=
+      dword(ELRSTBSParser[direction].Frame[byteOffset])
+      or (dword(ELRSTBSParser[direction].Frame[byteOffset + 1]) shl 8)
+      or (dword(ELRSTBSParser[direction].Frame[byteOffset + 2]) shl 16);
+
+  fieldMask := dword(0x07FF) shl shift;
+  packedValue := (packedValue and (not fieldMask))
+                 or (dword(channelValue and 0x07FF) shl shift);
+
+  ELRSTBSParser[direction].Frame[byteOffset] := byte(packedValue);
+  ELRSTBSParser[direction].Frame[byteOffset + 1] := byte(packedValue shr 8);
+  ELRSTBSParser[direction].Frame[byteOffset + 2] := byte(packedValue shr 16);
+end;
+
+function ELRSMouseEventDecode(flags : byte) : byte;
+begin
+  case flags of
+    0, 1, 2, 4, 8: result := flags;
+    3: result := 0;
+    5: result := 1;
+    6: result := 2;
+    9: result := 4;
+    10: result := 8
+  else result := $FF;
+  end;
+end;
+
+function ELRSMouseMiddle(flags : byte) : boolean;
+begin
+  if flags >= $C then result := (flags and 1) <> 0
+  else result := (flags = 3) or (flags = 5) or (flags = 6) or
+                 (flags = 9) or (flags = 10);
+end;
+
+function ELRSByteToCRSF(value : byte) : word;
+var delta : integer;
+begin
+  delta := integer(value) * 4 - 510;
+  if delta < 0 then result := word(992 - ((-delta) * 8) div 5)
+  else result := word(992 + (delta * 8) div 5);
+end;
+
+// Compact C5 discriminator; ordinary discrete AUX1 levels are outside it.
+function ELRSControlIndex(value : byte) : word;
+begin
+  result := 256;
+  if (value >= 64) and (value <= 117) then result := value - 64
+  else if (value >= 138) and (value <= 191) then result := value - 84;
+end;
+
+function ELRSControlDecode(index : word) : byte;
+var tri, value : byte;
+begin
+  tri := byte(index mod 3); index := index div 3;
+  value := 0;
+  if tri > 0 then value := value or $02;
+  if tri = 2 then value := value or $01;
+  tri := byte(index mod 3); index := index div 3;
+  if tri > 0 then value := value or $08;
+  if tri = 2 then value := value or $04;
+  tri := byte(index mod 3); index := index div 3;
+  if tri > 0 then value := value or $20;
+  if tri = 2 then value := value or $10;
+  result := value or byte(index shl 6);
+end;
+
+// Called only for a complete, CRC-valid but unconfirmed incoming RC frame.
+// A fixed age limit from the last verified PLAIN frame cannot be renewed by
+// candidates. No incoming RC means no output; cold start, BLOCKED and expired
+// PACKED beacons never use this hold. Pilot/target state remains invalid.
+procedure ELRSHoldPlainDuringProbe;
+begin
+  if ELRSRCFormat <> ELRS_FORMAT_UNKNOWN then exit;
+  if not ELRSPlainOutputSeen then exit;
+  if (TimerUptime10ms - ELRSPlainOutputTick) >= PILOT_RC_TIMEOUT_TICKS then exit;
+  SendBufUART7DMA(@ELRSPlainOutput[0], 26);
+  inc(ELRSTransitionHoldFrames);
+end;
+
+procedure ELRSRememberPlainOutput(direction : byte);
+var i : byte;
+begin
+  // Forget the PLAIN cache immediately after accepting another format.
+  ELRSPlainOutputSeen := ELRSRCFormat = ELRS_FORMAT_PLAIN;
+  if not ELRSPlainOutputSeen then exit;
+  for i := 0 to 25 do ELRSPlainOutput[i] := ELRSTBSParser[direction].Frame[i];
+  ELRSPlainOutputTick := TimerUptime10ms;
+end;
+
+procedure ELRSChangeFormat(nextFormat : byte);
+begin
+  if ELRSRCFormat = nextFormat then exit;
+  PilotRCInit(); TargetRxMask := 0; TargetRxLastWindow := $FF;
+  ELRSMouseXRaw := 992; ELRSMouseYRaw := 992;
+  ELRSMouseControlRaw := ELRSByteToCRSF(0);
+  MV.Mouse.MouseX := 0; MV.Mouse.MouseY := 0;
+  MV.Mouse.PacketSeq := 0; MV.Mouse.MouseEvent := 0;
+  ELRSRCFormat := nextFormat;
+end;
+
+// Restore the original TX12 discrete controls in channels 5..10 (AUX5/C9 is
+// deliberately never changed), return the original AUX8 to channel 12, and
+// move the three mouse channels from C10..C12 to C13..C15. Original AUX7 was
+// not carried over the air, so channel 11 is neutral in the frame sent to FC.
+procedure ELRSRemixRCFrame(direction : byte);
+var
+  controlByte : byte;
+  originalAUX8 : word;
+  targetChannel6 : word;
+  targetChannel7 : word;
+  mouseXRaw : word;
+  mouseYRaw : word;
+  mouseControlRaw : word;
+  mouseByte, mouseFlags, mouseEvent : byte;
+begin
+  controlByte := ELRSControlDecode(ELRSControlIndex(ELRSCRSFToMouseControl(
+    ELRSGetPackedChannel(direction, RC_CH_AUX1))));
+  targetChannel6 := ELRSGetPackedChannel(direction, RC_CH_AUX2);
+  targetChannel7 := ELRSGetPackedChannel(direction, RC_CH_AUX3);
+  originalAUX8 := ELRSGetPackedChannel(direction, RC_CH_AUX4);
+  mouseXRaw := ELRSGetPackedChannel(direction, RC_CH_AUX6);
+  mouseYRaw := ELRSGetPackedChannel(direction, RC_CH_AUX7);
+  mouseControlRaw := ELRSGetPackedChannel(direction, RC_CH_AUX8);
+
+  mouseByte := ELRSCRSFToMouseControl(mouseControlRaw);
+  mouseFlags := mouseByte and $0F;
+  mouseEvent := ELRSMouseEventDecode(mouseFlags);
+  if mouseEvent <> $FF then begin
+    mouseByte := (mouseByte and $F0) or mouseEvent;
+    ELRSMouseXRaw := mouseXRaw; ELRSMouseYRaw := mouseYRaw;
+    ELRSMouseControlRaw := ELRSByteToCRSF(mouseByte);
+    MV.Mouse.MouseX := ELRSCRSFToMouseReal(mouseXRaw);
+    MV.Mouse.MouseY := ELRSCRSFToMouseReal(mouseYRaw);
+    MV.Mouse.PacketSeq := mouseByte shr 4;
+    MV.Mouse.MouseEvent := mouseEvent;
+  end;
+  // A beacon must never publish a mouse event, sequence, or click position.
+  mouseXRaw := ELRSMouseXRaw; mouseYRaw := ELRSMouseYRaw;
+  mouseControlRaw := ELRSMouseControlRaw;
+
+  // Check ARM in this very RC frame, not a previous-frame cached AUX value.
+  ELRSParameterSaveAllowed := ELRSGetPackedChannel(direction, RC_CH_AUX5) < RC_ARM_MIN_CRSF;
+  ELRSStoreTargetWindow(targetChannel6, targetChannel7);
+
+  // New mouse positions beyond the first 12 channels.
+  ELRSSetPackedChannel(direction, RC_CH_AUX9, mouseXRaw);       // C13
+  ELRSSetPackedChannel(direction, RC_CH_AUX10, mouseYRaw);       // C14
+  ELRSSetPackedChannel(direction, RC_CH_AUX11, mouseControlRaw); // C15
+
+  // Standard CRSF switch positions: 172=low, 992=center, 1811=high.
+  if (controlByte and 0x80) <> 0 then
+    ELRSSetPackedChannel(direction, RC_CH_AUX1, 1811)            // AUX1 / C5
+  else
+    ELRSSetPackedChannel(direction, RC_CH_AUX1, 172);
+
+  if (controlByte and 0x04) <> 0 then
+    ELRSSetPackedChannel(direction, RC_CH_AUX2, 1811)            // AUX2 / C6
+  else if (controlByte and 0x08) <> 0 then
+    ELRSSetPackedChannel(direction, RC_CH_AUX2, 992)
+  else
+    ELRSSetPackedChannel(direction, RC_CH_AUX2, 172);
+
+  if (controlByte and 0x01) <> 0 then
+    ELRSSetPackedChannel(direction, RC_CH_AUX3, 1811)            // AUX3 / C7
+  else if (controlByte and 0x02) <> 0 then
+    ELRSSetPackedChannel(direction, RC_CH_AUX3, 992)
+  else
+    ELRSSetPackedChannel(direction, RC_CH_AUX3, 172);
+
+  if (controlByte and 0x40) <> 0 then
+    ELRSSetPackedChannel(direction, RC_CH_AUX4, 1792)            // AUX4 high / C8
+  else if ELRSMouseMiddle(mouseFlags) then
+    ELRSSetPackedChannel(direction, RC_CH_AUX4, 992)             // physical middle
+  else
+    ELRSSetPackedChannel(direction, RC_CH_AUX4, 192);
+
+  if (controlByte and 0x10) <> 0 then
+    ELRSSetPackedChannel(direction, RC_CH_AUX6, 1811)            // AUX6 / C10
+  else if (controlByte and 0x20) <> 0 then
+    ELRSSetPackedChannel(direction, RC_CH_AUX6, 992)
+  else
+    ELRSSetPackedChannel(direction, RC_CH_AUX6, 172);
+
+  ELRSSetPackedChannel(direction, RC_CH_AUX12, 992);             // remove signature
+  ELRSSetPackedChannel(direction, RC_CH_AUX7, 992);             // AUX7 / C11
+  ELRSSetPackedChannel(direction, RC_CH_AUX8, originalAUX8);    // AUX8 / C12
+
+  ELRSTBSParser[direction].Frame[ELRSTBSParser[direction].Expected - 1] :=
+    ELRSCRC8(@ELRSTBSParser[direction].Frame[2],
+             ELRSTBSParser[direction].Expected - 3);
+end;
+
+procedure ELRSDecodeRC(direction : byte);
+var
+  channelNo : byte;
+  sourceNo : byte;
+  bitsReady : byte;
+  accumulator : dword;
+  rawValue : word;
+  pulse : integer;
+  mouseControl : byte;
+begin
+  accumulator := 0;
+  bitsReady := 0;
+  sourceNo := 3; // Frame[0]=sync, [1]=length, [2]=type, [3..]=payload.
+  channelNo := 0;
+  while channelNo < 16 do begin
+    while bitsReady < 11 do begin
+      accumulator := accumulator or (dword(ELRSTBSParser[direction].Frame[sourceNo]) shl bitsReady);
+      inc(sourceNo);
+      bitsReady := bitsReady + 8;
+    end;
+    rawValue := word(accumulator and 0x07FF);
+    accumulator := accumulator shr 11;
+    bitsReady := bitsReady - 11;
+    ELRSTBSDirection[direction].RCRaw[channelNo] := rawValue;
+
+    // Official legacy mapping: 172=988 us, 992=1500 us, 1811=2012 us.
+    pulse := ((integer(rawValue) - 992) * 5) div 8 + 1500;
+    if pulse < 0 then pulse := 0;
+    ELRSTBSDirection[direction].RCUS[channelNo] := word(pulse);
+    inc(channelNo);
+  end;
+  if direction = ELRS_DIR_UART4_RX then RCDMark(RCD_STREAM_INPUT);
+  ELRSTBSDirection[direction].RCValid := true;
+  ELRSTBSDirection[direction].LastRCTick10 := ELRSClockTick10;
+  ELRSTBSDirection[direction].RCEverSeen := true;
+
+  ELRSSetRole(direction, ELRS_ROLE_RX);
+end;
+
+// Beacon symbols carry A,5,version-high,version-low in the old sequence nibble.
+// Flags C/D have phase0; E/F phase1. Bit0 always carries physical AUX4 middle.
+procedure ELRSObserveBeacon(mouseByte : byte; armed : boolean);
+var flags, phase, nibbleCode : byte; newSymbol : boolean;
+begin
+  flags := mouseByte and $0F;
+  if flags < $C then exit;
+  phase := (flags shr 1) and 1;
+  nibbleCode := mouseByte shr 4;
+  if ELRSBeaconPhaseSeen and
+     ((TimerUptime10ms - ELRSBeaconSymbolTick) >= 50) then begin
+    ELRSBeaconPhaseSeen := false; ELRSBeaconWord := 0; ELRSBeaconCount := 0;
+  end;
+  newSymbol := (not ELRSBeaconPhaseSeen) or (phase <> ELRSBeaconPhase);
+  if (not newSymbol) and (nibbleCode <> ELRSBeaconNibble) then begin
+    // At least one phase was lost. Start a new candidate, never splice symbols.
+    ELRSBeaconWord := 0; ELRSBeaconCount := 0; newSymbol := true;
+  end;
+  ELRSBeaconSymbolTick := TimerUptime10ms;
+  if not newSymbol then exit;
+  ELRSBeaconPhaseSeen := true; ELRSBeaconPhase := phase;
+  ELRSBeaconNibble := nibbleCode;
+  // A phase0 symbol always starts a fresh header. In particular A5 + A5
+  // after lost version symbols is not an announcement of protocol $A5.
+  if (phase = 0) and (nibbleCode = $A) then begin
+    ELRSBeaconWord := $A; ELRSBeaconCount := 1; exit;
+  end;
+  if ELRSBeaconCount = 0 then exit;
+  if (phase <> (ELRSBeaconCount and 1)) or
+     ((ELRSBeaconCount = 1) and (nibbleCode <> $5)) then begin
+    ELRSBeaconCount := 0; ELRSBeaconWord := 0; exit;
+  end;
+  ELRSBeaconWord := (ELRSBeaconWord shl 4) or nibbleCode;
+  inc(ELRSBeaconCount);
+  if ELRSBeaconCount <> 4 then exit;
+  ELRSBeaconCount := 0;
+  ELRSBeaconVersion := byte(ELRSBeaconWord and $FF);
+  if ELRSBeaconVersion <> ELRS_PACKED_PROTOCOL then begin
+    ELRSRCFormat := ELRS_FORMAT_BLOCKED;
+    ELRSBeaconValid := false; PilotRCCancel(); exit;
+  end;
+  ELRSChangeFormat(ELRS_FORMAT_PACKED17);
+  ELRSBeaconValid := true; ELRSBeaconTick := TimerUptime10ms;
+end;
+
+function ELRSAcceptRCFormat(direction : byte) : boolean;
+var mouseByte, flags : byte; index : word;
+begin
+{$IFDEF UNITY_BRIDGE}
+  ELRSRCFormat := ELRS_FORMAT_PLAIN; result := true;
+{$ELSE}
+  result := false;
+  index := ELRSControlIndex(ELRSCRSFToMouseControl(ELRSGetPackedChannel(direction, RC_CH_AUX1)));
+  if index = 256 then begin
+    // COM closed or direct TX12: never unpack even the first plain frame.
+    ELRSChangeFormat(ELRS_FORMAT_PLAIN);
+    ELRSBeaconValid := false; ELRSBeaconPhaseSeen := false; ELRSBeaconWord := 0; ELRSBeaconCount := 0;
+    result := true; exit;
+  end;
+  // First tagged frame quarantines payload before a full A5/version beacon.
+  if ELRSRCFormat = ELRS_FORMAT_PLAIN then ELRSChangeFormat(ELRS_FORMAT_UNKNOWN);
+  mouseByte := ELRSCRSFToMouseControl(ELRSGetPackedChannel(direction, RC_CH_AUX8));
+  ELRSObserveBeacon(mouseByte, ELRSGetPackedChannel(direction, RC_CH_AUX5) >= RC_ARM_MIN_CRSF);
+  if ELRSRCFormat = ELRS_FORMAT_PACKED17 then begin
+    flags := mouseByte and $0F;
+    result := ELRSBeaconValid and
+      ((TimerUptime10ms - ELRSBeaconTick) < ELRS_BEACON_TIMEOUT_TICKS) and
+      ((flags >= $C) or (ELRSMouseEventDecode(flags) <> $FF));
+  end;
+  if not result then begin
+    inc(ELRSRCFormatRejects);
+    if ELRSRCFormat = ELRS_FORMAT_BLOCKED then RCDDecision(RCD_REJECT_BLOCKED, ELRSRCFormat)
+    else if ELRSRCFormat <> ELRS_FORMAT_PACKED17 then RCDDecision(RCD_REJECT_UNKNOWN, ELRSRCFormat)
+    else if (not ELRSBeaconValid) or
+      ((TimerUptime10ms - ELRSBeaconTick) >= ELRS_BEACON_TIMEOUT_TICKS) then
+      RCDDecision(RCD_REJECT_BEACON, ELRSRCFormat)
+    else RCDDecision(RCD_REJECT_FLAGS, ELRSRCFormat);
+  end;
+{$ENDIF}
+end;
+
+// Publish original, unpacked channels before applying the shared SET latch.
+
+procedure ELRSPublishRawChannels(direction : byte);
+var
+  channelNo : byte;
+  rawValue : word;
+  pulse : integer;
+begin
+  channelNo := 0;
+  while channelNo < RC_CHANNEL_COUNT do begin
+    rawValue := ELRSGetPackedChannel(direction, channelNo);
+    pulse := ((integer(rawValue) - 992) * 5) div 8 + 1500;
+    if pulse < 0 then pulse := 0;
+    CH_RAW[channelNo] := word(pulse);
+    inc(channelNo);
+  end;
+  AUX1_RAW := CH_RAW[RC_CH_AUX1]; AUX2_RAW := CH_RAW[RC_CH_AUX2];
+  AUX3_RAW := CH_RAW[RC_CH_AUX3]; AUX4_RAW := CH_RAW[RC_CH_AUX4];
+  AUX5_RAW := CH_RAW[RC_CH_AUX5]; AUX6_RAW := CH_RAW[RC_CH_AUX6];
+  AUX7_RAW := CH_RAW[RC_CH_AUX7]; AUX8_RAW := CH_RAW[RC_CH_AUX8];
+  AUX9_RAW := CH_RAW[RC_CH_AUX9]; AUX10_RAW := CH_RAW[RC_CH_AUX10];
+  AUX11_RAW := CH_RAW[RC_CH_AUX11]; AUX12_RAW := CH_RAW[RC_CH_AUX12];
+end;
+
+// Track the RF profile and whether the transmitter-reported downlink figures
+// are still being refreshed.  Both are updated from LINK_STATS only.
+procedure ELRSTrackLinkHealth(direction : byte);
+var
+  newProfile : byte;
+  newRSSI : byte;
+  newLQ : byte;
+  newSNR : integer;
+  changed : boolean;
+begin
+  newProfile := ELRSTBSDirection[direction].RFProfile;
+  if not ELRSTBSDirection[direction].RFProfileKnown then begin
+    ELRSTBSDirection[direction].RFProfileKnown := true;
+    ELRSTBSDirection[direction].PrevRFProfile := newProfile;
+  end else if ELRSTBSDirection[direction].PrevRFProfile <> newProfile then begin
+    inc(ELRSTBSDirection[direction].RFProfileChanges);
+    ELRSTBSDirection[direction].PrevRFProfile := newProfile;
+  end;
+
+  newRSSI := ELRSTBSDirection[direction].DownlinkRSSI;
+  newLQ   := ELRSTBSDirection[direction].DownlinkLQ;
+  newSNR  := ELRSTBSDirection[direction].DownlinkSNR;
+  if not ELRSTBSDirection[direction].DownStatsKnown then begin
+    ELRSTBSDirection[direction].DownStatsKnown := true;
+  end else begin
+    changed := (ELRSTBSDirection[direction].PrevDownRSSI <> newRSSI) or
+               (ELRSTBSDirection[direction].PrevDownLQ <> newLQ) or
+               (ELRSTBSDirection[direction].PrevDownSNR <> newSNR);
+    if changed then
+      inc(ELRSTBSDirection[direction].DownStatsUpdates)
+    else
+      inc(ELRSTBSDirection[direction].DownStatsRepeats);
+  end;
+  ELRSTBSDirection[direction].PrevDownRSSI := newRSSI;
+  ELRSTBSDirection[direction].PrevDownLQ := newLQ;
+  ELRSTBSDirection[direction].PrevDownSNR := newSNR;
+end;
+
+procedure ELRSDecodeFrame(direction : byte);
+var
+  frameType : byte;
+  payloadLength : byte;
+  packedAltitude : word;
+  modeNo : byte;
+  modeChar : char;
+begin
+  frameType := ELRSTBSParser[direction].Frame[2];
+  payloadLength := ELRSTBSParser[direction].Expected - 4;
+
+  ELRSTBSDirection[direction].LastSync := ELRSTBSParser[direction].Frame[0];
+  ELRSTBSDirection[direction].LastLength := ELRSTBSParser[direction].Frame[1];
+  ELRSTBSDirection[direction].LastType := frameType;
+  inc(ELRSTBSDirection[direction].FrameTypeCount[frameType]);
+
+  case frameType of
+    CRSF_TYPE_RC_CHANNELS:begin
+{$IFDEF UNITY_BRIDGE}
+      if payloadLength = 22 then ELRSDecodeRC(direction);
+{$ELSE}
+      if payloadLength >= 22 then ELRSDecodeRC(direction);
+{$ENDIF}
+    end;
+
+    CRSF_TYPE_SUBSET_CHANNEL:begin
+      ELRSSetRole(direction, ELRS_ROLE_RX);
+    end;
+
+    CRSF_TYPE_LINK_STATS:begin
+      if payloadLength >= 10 then begin
+        ELRSTBSDirection[direction].UplinkRSSI1 := ELRSTBSParser[direction].Frame[3];
+        ELRSTBSDirection[direction].UplinkRSSI2 := ELRSTBSParser[direction].Frame[4];
+        ELRSTBSDirection[direction].UplinkLQ := ELRSTBSParser[direction].Frame[5];
+        ELRSTBSDirection[direction].UplinkSNR := ELRSSignedByte(ELRSTBSParser[direction].Frame[6]);
+        ELRSTBSDirection[direction].ActiveAntenna := ELRSTBSParser[direction].Frame[7];
+        ELRSTBSDirection[direction].RFProfile := ELRSTBSParser[direction].Frame[8];
+        ELRSTBSDirection[direction].UplinkPowerCode := ELRSTBSParser[direction].Frame[9];
+        ELRSTBSDirection[direction].DownlinkRSSI := ELRSTBSParser[direction].Frame[10];
+        ELRSTBSDirection[direction].DownlinkLQ := ELRSTBSParser[direction].Frame[11];
+        ELRSTBSDirection[direction].DownlinkSNR := ELRSSignedByte(ELRSTBSParser[direction].Frame[12]);
+        if direction = ELRS_DIR_UART4_RX then RCDMark(RCD_STREAM_LINK);
+        ELRSTBSDirection[direction].LinkValid := true;
+        ELRSTrackLinkHealth(direction);
+        ELRSSetRole(direction, ELRS_ROLE_RX);
+      end;
+    end;
+
+    CRSF_TYPE_VARIO:begin
+      if payloadLength >= 2 then begin
+        ELRSTBSDirection[direction].VarioCmS :=
+          ELRSReadS16BE(ELRSTBSParser[direction].Frame[3], ELRSTBSParser[direction].Frame[4]);
+        ELRSTBSDirection[direction].VarioValid := true;
+        ELRSSetRole(direction, ELRS_ROLE_FC);
+      end;
+    end;
+
+    CRSF_TYPE_BATTERY:begin
+      if payloadLength >= 8 then begin
+        ELRSTBSDirection[direction].BatteryVoltageRaw :=
+          (word(ELRSTBSParser[direction].Frame[3]) shl 8) or ELRSTBSParser[direction].Frame[4];
+        ELRSTBSDirection[direction].BatteryCurrentRaw :=
+          (word(ELRSTBSParser[direction].Frame[5]) shl 8) or ELRSTBSParser[direction].Frame[6];
+        ELRSTBSDirection[direction].BatteryCapacityMAh :=
+          (dword(ELRSTBSParser[direction].Frame[7]) shl 16) or
+          (dword(ELRSTBSParser[direction].Frame[8]) shl 8) or
+           dword(ELRSTBSParser[direction].Frame[9]);
+        ELRSTBSDirection[direction].BatteryRemaining := ELRSTBSParser[direction].Frame[10];
+        ELRSTBSDirection[direction].BatteryValid := true;
+        ELRSSetRole(direction, ELRS_ROLE_FC);
+      end;
+    end;
+
+    CRSF_TYPE_BARO_ALTITUDE:begin
+      if payloadLength >= 3 then begin
+        packedAltitude := (word(ELRSTBSParser[direction].Frame[3]) shl 8) or
+                          ELRSTBSParser[direction].Frame[4];
+        if (packedAltitude and 0x8000) <> 0 then
+          ELRSTBSDirection[direction].BaroAltitudeDm :=
+            integer(packedAltitude and 0x7FFF) * 10
+        else
+          ELRSTBSDirection[direction].BaroAltitudeDm := integer(packedAltitude) - 10000;
+        ELRSTBSDirection[direction].BaroVSpeedPacked :=
+          ELRSSignedByte(ELRSTBSParser[direction].Frame[5]);
+        ELRSTBSDirection[direction].BaroValid := true;
+        ELRSSetRole(direction, ELRS_ROLE_FC);
+      end;
+    end;
+
+    CRSF_TYPE_ATTITUDE:begin
+      if payloadLength >= 6 then begin
+        ELRSTBSDirection[direction].PitchRaw100uRad :=
+          ELRSReadS16BE(ELRSTBSParser[direction].Frame[3], ELRSTBSParser[direction].Frame[4]);
+        ELRSTBSDirection[direction].RollRaw100uRad :=
+          ELRSReadS16BE(ELRSTBSParser[direction].Frame[5], ELRSTBSParser[direction].Frame[6]);
+        ELRSTBSDirection[direction].YawRaw100uRad :=
+          ELRSReadS16BE(ELRSTBSParser[direction].Frame[7], ELRSTBSParser[direction].Frame[8]);
+        ELRSTBSDirection[direction].AttitudeValid := true;
+        ELRSSetRole(direction, ELRS_ROLE_FC);
+      end;
+    end;
+
+    CRSF_TYPE_FLIGHT_MODE:begin
+      begin
+        ELRSTBSDirection[direction].FlightMode := '';
+        modeNo := 0;
+        while (modeNo < payloadLength) and (modeNo < 20) and
+              (ELRSTBSParser[direction].Frame[3 + modeNo] <> 0) do begin
+          modeChar := char(ELRSTBSParser[direction].Frame[3 + modeNo]);
+          ELRSTBSDirection[direction].FlightMode :=
+            ELRSTBSDirection[direction].FlightMode + modeChar;
+          inc(modeNo);
+        end;
+        ELRSTBSDirection[direction].FlightModeValid := true;
+        ELRSSetRole(direction, ELRS_ROLE_FC);
+      end;
+    end
+  else begin
+    inc(ELRSTBSDirection[direction].OtherFrames);
+    ELRSTBSDirection[direction].LastOtherType := frameType;
+  end;
+  end;
+end;
+
+// Called only after CRC validation. The parser owns buffer consumption.
+procedure ELRSProcessFrame(direction : byte; forwardToFC, forwardToRX : boolean);
+begin
+  inc(ELRSTBSDirection[direction].FramesOK);
+{$IFNDEF UNITY_BRIDGE}
+  ELRSObserveServiceFrame(ELRSTBSParser[direction].Frame[2]);
+{$ENDIF}
+  if (direction = ELRS_DIR_UART4_RX) and
+     (ELRSTBSParser[direction].Frame[2] = CRSF_TYPE_RC_CHANNELS) and
+     (ELRSTBSParser[direction].Expected = 26) then begin
+    if not ELRSAcceptRCFormat(direction) then begin
+      // Keep raw diagnostics visible while probing, without control effects.
+      ELRSDecodeRC(direction);
+{$IFNDEF UNITY_BRIDGE}
+      if forwardToFC then ELRSHoldPlainDuringProbe();
+{$ENDIF}
+      exit;
+    end;
+  end;
+{$IFDEF UNITY_BRIDGE}
+  if (ELRSTBSParser[direction].Frame[2] = CRSF_TYPE_RC_CHANNELS) and
+     (ELRSTBSParser[direction].Expected = 26) then ELRSDecodeRC(direction);
+{$ELSE}
+  ELRSDecodeFrame(direction);
+{$ENDIF}
+  if (direction = ELRS_DIR_UART4_RX) and
+     (ELRSTBSParser[direction].Frame[2] = CRSF_TYPE_RC_CHANNELS) and
+     (ELRSTBSParser[direction].Expected = 26) then begin
+{$IFNDEF UNITY_BRIDGE}
+    if ELRSRCFormat = ELRS_FORMAT_PACKED17 then ELRSRemixRCFrame(direction);
+{$ENDIF}
+    RCDDecision(0, ELRSRCFormat);
+    RCDMark(RCD_STREAM_ACCEPT);
+    ELRSPublishRawChannels(direction);
+    PilotRCReceive(ELRSGetPackedChannel(direction, RC_CH_ROLL),
+                   ELRSGetPackedChannel(direction, RC_CH_PITCH),
+                   ELRSGetPackedChannel(direction, RC_CH_AUX4),
+                   ELRSGetPackedChannel(direction, RC_CH_AUX6));
+{$IFDEF UNITY_BRIDGE}
+    BridgeReceiverSeen();
+{$ELSE}
+    // Output permission only; never feed this back into the pilot D latch.
+    if PilotOverrideRequested() then ELRSSetPackedChannel(direction, RC_CH_AUX4, 1792)
+    else ELRSSetPackedChannel(direction, RC_CH_AUX4, 192);
+    if PilotChannels[RC_CH_AUX6] = 1000 then ELRSSetPackedChannel(direction, RC_CH_AUX6, 192)
+    else if PilotChannels[RC_CH_AUX6] = 1500 then ELRSSetPackedChannel(direction, RC_CH_AUX6, 992)
+    else ELRSSetPackedChannel(direction, RC_CH_AUX6, 1792);
+    ELRSTBSParser[direction].Frame[25] :=
+      ELRSCRC8(@ELRSTBSParser[direction].Frame[2], 23);
+    if forwardToFC then ELRSRememberPlainOutput(direction);
+{$ENDIF}
+  end;
+{$IFNDEF UNITY_BRIDGE}
+  if forwardToFC then
+    SendBufUART7DMA(@ELRSTBSParser[direction].Frame[0],
+                    ELRSTBSParser[direction].Expected);
+  // MV.GPS is the only GPS authority on the board: USART1 when the stub
+  // is off, uGPSStub when it is on. The board publishes that source as a
+  // fresh 5 Hz CRSF GPS frame. Forwarding CRSF GPS received from the FC
+  // would create a second competing stream on UART4 and make the ground
+  // map alternate between two positions.
+  if forwardToRX and
+     (ELRSTBSTransparentMode or
+      (ELRSTBSParser[direction].Frame[2] <> CRSF_TYPE_GPS)) then
+    SendBufUART4DMA(@ELRSTBSParser[direction].Frame[0],
+                    ELRSTBSParser[direction].Expected);
+{$ENDIF}
+end;
+
+// CRC8 alone can coincide inside damaged payload. While finding a lost
+// boundary accept only supported frame shapes; aligned traffic stays opaque.
+function ELRSResyncCandidate(direction, offset, frameLength : byte) : boolean;
+var frameType : byte;
+begin
+  frameType := ELRSTBSParser[direction].Frame[offset + 2];
+  result := false;
+  case frameType of
+    $16: result := frameLength = 26;
+    $14: result := frameLength = 14;
+    $17: result := frameLength >= 6;
+    $02: result := frameLength = 19;
+    $07: result := frameLength = 6;
+    $08: result := frameLength = 12;
+    $09: result := (frameLength = 7) or (frameLength = 8);
+    $1E: result := frameLength = 10;
+    $21: result := frameLength >= 5;
+    $28, $29, $2B, $2C, $2D, $32, $36, $7A, $7B, $7C: begin
+      if frameLength >= 6 then
+        result := ELRSIsSync(ELRSTBSParser[direction].Frame[offset + 3]) and
+                  ELRSIsSync(ELRSTBSParser[direction].Frame[offset + 4]);
+    end;
+  end;
+end;
+
+procedure ELRSProcessByte(direction, value : byte;
+                          forwardToFC, forwardToRX : boolean);
+var
+  parserPosition, frameLength, consumed, i, candidateLength, calculatedCRC : byte;
+  scanAll : boolean;
+begin
+  inc(ELRSTBSDirection[direction].Bytes);
+  parserPosition := ELRSTBSParser[direction].Position;
+  scanAll := false;
+  ELRSTBSParser[direction].Frame[parserPosition] := value;
+  inc(parserPosition);
+  // At most 64 bytes are buffered. On failure retain the suffix, including
+  // a next frame's sync/length already consumed by a truncated packet.
+  // No recursion, retries, UART reset or forwarding before a valid CRC.
+  while parserPosition > 0 do begin
+    consumed := 0;
+    if not ELRSIsSync(ELRSTBSParser[direction].Frame[0]) then begin
+      inc(ELRSTBSDirection[direction].SyncDiscarded); consumed := 1;
+    end else if parserPosition >= 2 then begin
+      frameLength := ELRSTBSParser[direction].Frame[1];
+      if (frameLength < 2) or (frameLength > 62) then begin
+        inc(ELRSTBSDirection[direction].LengthError); consumed := 1;
+      end else begin
+        frameLength := frameLength + 2;
+        if parserPosition >= frameLength then begin
+          calculatedCRC := ELRSCRC8(@ELRSTBSParser[direction].Frame[2], frameLength - 3);
+          if ((not ELRSParserResync[direction]) or
+              ELRSResyncCandidate(direction, 0, frameLength)) and
+             (calculatedCRC =
+              ELRSTBSParser[direction].Frame[frameLength - 1]) then begin
+            ELRSTBSParser[direction].Expected := frameLength;
+            ELRSParserResync[direction] := false;
+            ELRSProcessFrame(direction, forwardToFC, forwardToRX);
+            consumed := frameLength;
+          end else begin
+            if calculatedCRC <> ELRSTBSParser[direction].Frame[frameLength - 1] then
+              inc(ELRSTBSDirection[direction].CRCError);
+            consumed := 1;
+          end;
+        end;
+      end;
+    end;
+    if consumed = 1 then begin
+      ELRSParserResync[direction] := true; scanAll := true;
+    end;
+    if (consumed = 0) and ELRSParserResync[direction] and
+       (parserPosition >= 5) then begin
+      // A false sync in damaged payload must not hold up an already complete
+      // CRC-valid suffix. Search only after loss of framing, never inside a
+      // normally received intact frame. All candidates still require CRC.
+      i := 1;
+      while i <= (parserPosition - 4) do begin
+        candidateLength := ELRSTBSParser[direction].Frame[i + 1];
+        if (candidateLength >= 2) and (candidateLength <= 62) then begin
+          candidateLength := candidateLength + 2;
+          if ((i + candidateLength) = parserPosition) or
+             (scanAll and ((i + candidateLength) < parserPosition)) then begin
+            if ELRSIsSync(ELRSTBSParser[direction].Frame[i]) and
+               ELRSResyncCandidate(direction, i, candidateLength) then begin
+              if ELRSCRC8(@ELRSTBSParser[direction].Frame[i + 2], candidateLength - 3) =
+                 ELRSTBSParser[direction].Frame[i + candidateLength - 1] then begin
+                consumed := i;
+                ELRSTBSDirection[direction].SyncDiscarded :=
+                  ELRSTBSDirection[direction].SyncDiscarded + i;
+                break;
+              end;
+            end;
+          end;
+        end;
+        inc(i);
+      end;
+    end;
+    if consumed = 0 then break;
+    parserPosition := parserPosition - consumed;
+    i := 0;
+    while i < parserPosition do begin
+      ELRSTBSParser[direction].Frame[i] := ELRSTBSParser[direction].Frame[i + consumed];
+      inc(i);
+    end;
+  end;
+  ELRSTBSParser[direction].Position := parserPosition;
+end;
+
+procedure ELRSTBSFeed(direction : byte; rxdata : ^byte; count : dword);
+begin
+  if direction >= ELRS_DIRECTION_COUNT then exit;
+  ELRSUpdateClock();
+  while count > 0 do begin
+    ELRSProcessByte(direction, rxdata^, false, false);
+    inc(rxdata);
+    dec(count);
+  end;
+end;
+
+// Receiver-to-FC path. Frames are stored until their CRC is verified, then
+// RC channels are remixed and the complete frame is sent through UART7.
+procedure ELRSTBSFeedToFC(rxdata : ^byte; count : dword);
+begin
+  ELRSUpdateClock();
+  while count > 0 do begin
+    ELRSProcessByte(ELRS_DIR_UART4_RX, rxdata^, true, false);
+    inc(rxdata);
+    dec(count);
+  end;
+end;
+
+// FC-to-receiver path. Buffer complete frames so FC-originated GPS can be
+// removed while all other valid CRSF telemetry continues to cross the bridge.
+procedure ELRSTBSFeedToRX(rxdata : ^byte; count : dword);
+begin
+  ELRSUpdateClock();
+  while count > 0 do begin
+    ELRSProcessByte(ELRS_DIR_UART7_RX, rxdata^, false, true);
+    inc(rxdata);
+    dec(count);
+  end;
+end;
+
+// Service both bridge directions during normal background work and long SD waits.
+procedure ELRSTBSProxyService(monitorEnabled : boolean);
+var
+  proxyCount : dword;
+begin
+  if not ELRSTBSReady then exit;
+  RCDPoll();
+{$IFDEF UNITY_BRIDGE}
+  UART4StrBuf := (UART4LengthResiveBuf - DMA2_S3NDTR) mod UART4LengthResiveBuf;
+{$ENDIF}
+  while UART4StrBuf <> UART4EndBuf do begin
+    if UART4StrBuf > UART4EndBuf then
+      proxyCount := UART4StrBuf - UART4EndBuf
+    else
+      proxyCount := UART4LengthResiveBuf - UART4EndBuf;
+    ELRSTBSFeedToFC(@UART4ResiveBuf^[UART4EndBuf], proxyCount);
+    if monitorEnabled then
+      SendBufUSART6DMA(@UART4ResiveBuf^[UART4EndBuf], proxyCount);
+    UART4EndBuf := UART4EndBuf + proxyCount;
+    if UART4EndBuf >= UART4LengthResiveBuf then UART4EndBuf := 0;
+  end;
+
+{$IFNDEF UNITY_BRIDGE}
+  while UART7StrBuf <> UART7EndBuf do begin
+    if UART7StrBuf > UART7EndBuf then
+      proxyCount := UART7StrBuf - UART7EndBuf
+    else
+      proxyCount := UART7LengthResiveBuf - UART7EndBuf;
+    ELRSTBSFeedToRX(@UART7ResiveBuf^[UART7EndBuf], proxyCount);
+    if monitorEnabled then
+      SendBufUSART6DMA(@UART7ResiveBuf^[UART7EndBuf], proxyCount);
+    UART7EndBuf := UART7EndBuf + proxyCount;
+    if UART7EndBuf >= UART7LengthResiveBuf then UART7EndBuf := 0;
+  end;
+  ELRSReplyPoll;
+  ELRSBatchPoll;
+{$ENDIF}
+end;
+
+procedure ELRSTBSDelayMs(delayMs : word);
+begin
+  while delayMs > 0 do begin
+    ELRSTBSProxyService(false);
+    Delay_ms(1);
+    dec(delayMs);
+  end;
+end;
+
+procedure ELRSTBSReset;
+var
+  direction : byte;
+  frameType : word;
+  channelNo : byte;
+  windowNum : byte;
+begin
+  PilotRCInit();
+  RCDParserReset();
+  ELRSRCFormat := ELRS_FORMAT_UNKNOWN; ELRSRCFormatRejects := 0;
+  ELRSPlainOutputSeen := false; ELRSPlainOutputTick := 0;
+  ELRSTransitionHoldFrames := 0;
+  ELRSBeaconPhaseSeen := false; ELRSBeaconValid := false;
+  ELRSBeaconTick := 0; ELRSBeaconSymbolTick := 0;
+  ELRSBeaconWord := 0; ELRSBeaconVersion := 0; ELRSBeaconCount := 0;
+  ELRSBeaconPhase := 0; ELRSBeaconNibble := 0;
+  ELRSMouseXRaw := 992; ELRSMouseYRaw := 992;
+  ELRSMouseControlRaw := ELRSByteToCRSF(0);
+  ParameterBatchReset;
+  VideoReplyLength := 0; VideoReplyIsBatch := false;
+  ELRSTBSTransparentActive := false;
+  ELRSTBSTransparentEntries := 0;
+  ELRSTBSTransparentLastType := 0;
+  ELRSTBSTransparentLastTick10 := 0;
+  ELRSReplyValid := false;
+  ELRSReplySent := false;
+  ELRSReplyLength := 0;
+  ELRSReplyLastTick := 0;
+  ELRSReplySeenTick := 0;
+  ELRSGPSTickDivider := 0;
+  ELRSGPSTxCount := 0;
+  ELRSGPSTxNoData := 0;
+  TargetRxMask := 0;
+  TargetRxLastWindow := $FF;
+  TargetRxDiagFrames := 0;
+  TargetRxDiagMaskResets := 0;
+  TargetRxDiagFullChecks := 0;
+  TargetRxDiagCRCFailures := 0;
+  TargetRxDiagSeedFailures := 0;
+  TargetRxDiagSuccess := 0;
+  TargetRxDiagCalculatedCRC := 0;
+  TargetRxDiagReceivedCRC := 0;
+  TargetRxDiagSeed1 := 0;
+  TargetRxDiagSeed2 := 0;
+  windowNum := 0;
+  while windowNum < 16 do begin
+    TargetRxBytes[windowNum shl 1] := 0;
+    TargetRxBytes[(windowNum shl 1) + 1] := 0;
+    TargetRxDiagChannel6[windowNum] := 0;
+    TargetRxDiagChannel7[windowNum] := 0;
+    TargetRxDiagWindowCount[windowNum] := 0;
+    inc(windowNum);
+  end;
+  direction := 0;
+  while direction < ELRS_DIRECTION_COUNT do begin
+    ELRSParserResync[direction] := false;
+    ELRSTBSDirection[direction].Bytes := 0;
+    ELRSTBSDirection[direction].FramesOK := 0;
+    ELRSTBSDirection[direction].CRCError := 0;
+    ELRSTBSDirection[direction].LengthError := 0;
+    ELRSTBSDirection[direction].SyncDiscarded := 0;
+    ELRSTBSDirection[direction].OtherFrames := 0;
+    ELRSTBSDirection[direction].LastOtherType := 0;
+    ELRSTBSDirection[direction].LastSync := 0;
+    ELRSTBSDirection[direction].LastLength := 0;
+    ELRSTBSDirection[direction].LastType := 0;
+    ELRSTBSDirection[direction].SourceRole := ELRS_ROLE_UNKNOWN;
+    ELRSTBSDirection[direction].RCValid := false;
+    ELRSTBSDirection[direction].LinkValid := false;
+    ELRSTBSDirection[direction].VarioValid := false;
+    ELRSTBSDirection[direction].BatteryValid := false;
+    ELRSTBSDirection[direction].BaroValid := false;
+    ELRSTBSDirection[direction].AttitudeValid := false;
+    ELRSTBSDirection[direction].FlightModeValid := false;
+    ELRSTBSDirection[direction].FlightMode := '';
+
+    ELRSTBSDirection[direction].LastRCTick10 := 0;
+    ELRSTBSDirection[direction].RCEverSeen := false;
+    ELRSTBSDirection[direction].RFProfileKnown := false;
+    ELRSTBSDirection[direction].PrevRFProfile := 0;
+    ELRSTBSDirection[direction].RFProfileChanges := 0;
+    ELRSTBSDirection[direction].DownStatsKnown := false;
+    ELRSTBSDirection[direction].PrevDownRSSI := 0;
+    ELRSTBSDirection[direction].PrevDownLQ := 0;
+    ELRSTBSDirection[direction].PrevDownSNR := 0;
+    ELRSTBSDirection[direction].DownStatsUpdates := 0;
+    ELRSTBSDirection[direction].DownStatsRepeats := 0;
+    ELRSTBSDirection[direction].StatEverPrinted := false;
+    ELRSTBSDirection[direction].StatPrevTick10 := 0;
+    ELRSTBSDirection[direction].StatPrevBytes := 0;
+    ELRSTBSDirection[direction].StatPrevFramesOK := 0;
+    ELRSTBSDirection[direction].StatPrevRC := 0;
+    ELRSTBSDirection[direction].StatPrevLink := 0;
+    frameType := 0;
+    while frameType < 256 do begin
+      ELRSTBSDirection[direction].FrameTypeCount[frameType] := 0;
+      inc(frameType);
+    end;
+    channelNo := 0;
+    while channelNo < 16 do begin
+      ELRSTBSDirection[direction].RCRaw[channelNo] := 0;
+      ELRSTBSDirection[direction].RCUS[channelNo] := 0;
+      inc(channelNo);
+    end;
+    ELRSTBSParser[direction].Position := 0;
+    ELRSTBSParser[direction].Expected := 0;
+    inc(direction);
+  end;
+end;
+
+procedure ELRSTBSInit;
+begin
+  ParameterRecordsInit;
+  ELRSParameterSaveAllowed := false;
+  ELRSSaveStatus := 0;
+  ELRSParameterSavePending := 0;
+  ELRSTBSReady := false;
+  ELRSTBSReset;
+  ELRSTBSReady := true;
+end;
+
+function ELRSDWordText(value : dword) : string[10];
+var
+  divisor : dword;
+  digit : byte;
+  started : boolean;
+begin
+  result := '';
+  divisor := 1000000000;
+  started := false;
+  while divisor <> 0 do begin
+    digit := byte((value div divisor) mod 10);
+    if started or (digit <> 0) or (divisor = 1) then begin
+      result := result + char(byte('0') + digit);
+      started := true;
+    end;
+    divisor := divisor div 10;
+  end;
+end;
+
+function ELRSIntText(value : integer) : string[12];
+begin
+  if value < 0 then
+    result := '-' + ELRSDWordText(dword(-value))
+  else
+    result := ELRSDWordText(dword(value));
+end;
+
+function ELRSHexDigit(value : byte) : char;
+begin
+  value := value and 0x0F;
+  if value < 10 then
+    result := char(byte('0') + value)
+  else
+    result := char(byte('A') + value - 10);
+end;
+
+// Frame type numbers are printed in hex so they match the 'types' labels.
+function ELRSHexByteText(value : byte) : string[2];
+var
+  highNibble : char;
+  lowNibble : char;
+begin
+  highNibble := ELRSHexDigit(value shr 4);
+  lowNibble := ELRSHexDigit(value);
+  result := '00';
+  result[0] := highNibble;
+  result[1] := lowNibble;
+end;
+
+function ELRSHexDWordText(value : dword) : string[8];
+var
+  shiftBits : byte;
+  digit : byte;
+begin
+  result := '';
+  shiftBits := 28;
+  while shiftBits < 32 do begin
+    digit := byte((value shr shiftBits) and $0F);
+    result := result + ELRSHexDigit(digit);
+    if shiftBits = 0 then
+      exit;
+    shiftBits := shiftBits - 4;
+  end;
+end;
+
+// Renders tenths as "D.D", e.g. 1428 -> "142.8".
+function ELRSTenthsText(value10 : dword) : string[12];
+var
+  whole : dword;
+  fraction : byte;
+  wholeText : string[10];
+begin
+  whole := value10 div 10;
+  fraction := byte(value10 mod 10);
+  wholeText := ELRSDWordText(whole);
+  result := wholeText + '.';
+  result := result + char(byte('0') + fraction);
+end;
+
+// Frames (or bytes) per second, in tenths, over a window given in 10 ms ticks.
+function ELRSRate10(delta : dword; window10 : dword) : dword;
+var
+  scaled : dword;
+begin
+  if window10 = 0 then begin
+    result := 0;
+    exit;
+  end;
+  // delta / (window10 * 0.01 s) * 10  =  delta * 1000 / window10
+  if delta > 4000000 then begin
+    // Divide first to keep the intermediate inside 32 bits.
+    scaled := delta div window10;
+    result := scaled * 1000;
+    exit;
+  end;
+  scaled := delta * 1000;
+  result := scaled div window10;
+end;
+
+function ELRSRoleText(role : byte) : string[7];
+begin
+  case role of
+    ELRS_ROLE_RX: result := 'RX';
+    ELRS_ROLE_FC: result := 'FC';
+    ELRS_ROLE_MIXED: result := 'MIXED'
+  else
+    result := 'UNKNOWN';
+  end;
+end;
+
+function ELRSPowerMW(rxcode : byte) : word;
+begin
+  case rxcode of
+    1: result := 10;
+    2: result := 25;
+    3: result := 100;
+    4: result := 500;
+    5: result := 1000;
+    6: result := 2000;
+    7: result := 250;
+    8: result := 50
+  else
+    result := 0;
+  end;
+end;
+
+procedure ELRSSend(var text : string[80]);
+begin
+  SendBufUSART6DMA(@text[0], length(text));
+end;
+
+// Rates and link-health flags.  Rates cover the window since the previous
+// 'crsf stat', so two calls a second apart give the live frame rates.
+procedure ELRSPrintRates(direction : byte);
+var
+  text : string[80];
+  num  : string[10];
+  rate : string[12];
+  window10 : dword;
+  windowMs : dword;
+  rcCount, linkCount : dword;
+  deltaValue, rateValue : dword;
+  ageTicks : dword;
+  ageMs : dword;
+begin
+  ELRSUpdateClock();
+  rcCount := ELRSTBSDirection[direction].FrameTypeCount[CRSF_TYPE_RC_CHANNELS];
+  linkCount := ELRSTBSDirection[direction].FrameTypeCount[CRSF_TYPE_LINK_STATS];
+
+  if ELRSTBSDirection[direction].StatEverPrinted then begin
+    window10 := ELRSClockTick10 - ELRSTBSDirection[direction].StatPrevTick10;
+    windowMs := window10 * 10;
+    num := ELRSDWordText(windowMs);
+    text := ' rate win_ms=' + num;
+
+    deltaValue := rcCount - ELRSTBSDirection[direction].StatPrevRC;
+    rateValue := ELRSRate10(deltaValue, window10);
+    rate := ELRSTenthsText(rateValue);
+    text := text + ' rc=' + rate;
+
+    deltaValue := linkCount - ELRSTBSDirection[direction].StatPrevLink;
+    rateValue := ELRSRate10(deltaValue, window10);
+    rate := ELRSTenthsText(rateValue);
+    text := text + ' link=' + rate;
+
+    deltaValue := ELRSTBSDirection[direction].FramesOK -
+                  ELRSTBSDirection[direction].StatPrevFramesOK;
+    rateValue := ELRSRate10(deltaValue, window10);
+    rate := ELRSTenthsText(rateValue);
+    text := text + ' all=' + rate + ' Hz' + #13 + #10;
+  end else
+    text := ' rate: first stat, call again for rates' + #13 + #10;
+  ELRSSend(text);
+
+  // Age of the last RC frame: the fastest way to tell a live uplink from a
+  // stalled one, because LINK_STATS keeps flowing after RC has already died.
+  // Kept on two short lines on purpose: four 10-digit counters plus their
+  // labels would overrun string[80], and ELRSSend copies length(text) bytes.
+  if ELRSTBSDirection[direction].RCEverSeen then begin
+    ageTicks := ELRSClockTick10 - ELRSTBSDirection[direction].LastRCTick10;
+    ageMs := ageTicks * 10;
+    num := ELRSDWordText(ageMs);
+    text := ' rc_age_ms=' + num;
+  end else
+    text := ' rc_age_ms=never';
+  num := ELRSDWordText(ELRSTBSDirection[direction].RFProfileChanges);
+  text := text + ' rf_changes=' + num + #13 + #10;
+  ELRSSend(text);
+
+  num := ELRSDWordText(ELRSTBSDirection[direction].DownStatsUpdates);
+  text := ' down_upd=' + num;
+  num := ELRSDWordText(ELRSTBSDirection[direction].DownStatsRepeats);
+  text := text + ' down_same=' + num + #13 + #10;
+  ELRSSend(text);
+
+  ELRSTBSDirection[direction].StatPrevTick10 := ELRSClockTick10;
+  ELRSTBSDirection[direction].StatPrevBytes := ELRSTBSDirection[direction].Bytes;
+  ELRSTBSDirection[direction].StatPrevFramesOK := ELRSTBSDirection[direction].FramesOK;
+  ELRSTBSDirection[direction].StatPrevRC := rcCount;
+  ELRSTBSDirection[direction].StatPrevLink := linkCount;
+  ELRSTBSDirection[direction].StatEverPrinted := true;
+end;
+
+procedure ELRSPrintDirection(direction : byte);
+var
+  text : string[80];
+  num  : string[10];
+  snum : string[12];
+  hexNum : string[2];
+  channelNo : byte;
+  lastChannel : byte;
+  anglePitch10, angleRoll10, angleYaw10 : integer;
+begin
+  // NOTE: each dynamic value is first rendered into its own variable and
+  // only then appended with a single '+' step. Chaining several function
+  // calls inside one concatenation expression has triggered a mikroPascal
+  // ARM compiler miscompilation elsewhere in this project (see clHi bug),
+  // and 'crsf stat' used to hang the controller when built that way.
+  if direction = ELRS_DIR_UART4_RX then
+    text := 'UART4 RX->FC source='
+  else
+    text := 'UART7 FC->RX source=';
+  num := ELRSRoleText(ELRSTBSDirection[direction].SourceRole);
+  text := text + num;
+  num := ELRSDWordText(ELRSTBSDirection[direction].Bytes);
+  text := text + ' bytes=' + num;
+  num := ELRSDWordText(ELRSTBSDirection[direction].FramesOK);
+  text := text + ' ok=' + num + #13 + #10;
+  ELRSSend(text);
+
+  num := ELRSDWordText(ELRSTBSDirection[direction].CRCError);
+  text := ' err crc=' + num;
+  num := ELRSDWordText(ELRSTBSDirection[direction].LengthError);
+  text := text + ' len=' + num;
+  num := ELRSDWordText(ELRSTBSDirection[direction].SyncDiscarded);
+  text := text + ' drop=' + num;
+  hexNum := ELRSHexByteText(ELRSTBSDirection[direction].LastType);
+  text := text + ' last=' + hexNum + #13 + #10;
+  ELRSSend(text);
+
+  num := ELRSDWordText(ELRSTBSDirection[direction].FrameTypeCount[0x07]);
+  text := ' types 07=' + num;
+  num := ELRSDWordText(ELRSTBSDirection[direction].FrameTypeCount[0x08]);
+  text := text + ' 08=' + num;
+  num := ELRSDWordText(ELRSTBSDirection[direction].FrameTypeCount[0x09]);
+  text := text + ' 09=' + num;
+  num := ELRSDWordText(ELRSTBSDirection[direction].FrameTypeCount[0x14]);
+  text := text + ' 14=' + num + #13 + #10;
+  ELRSSend(text);
+
+  num := ELRSDWordText(ELRSTBSDirection[direction].FrameTypeCount[0x16]);
+  text := ' types 16=' + num;
+  num := ELRSDWordText(ELRSTBSDirection[direction].FrameTypeCount[0x17]);
+  text := text + ' 17=' + num;
+  num := ELRSDWordText(ELRSTBSDirection[direction].FrameTypeCount[0x1E]);
+  text := text + ' 1E=' + num;
+  num := ELRSDWordText(ELRSTBSDirection[direction].FrameTypeCount[0x21]);
+  text := text + ' 21=' + num + #13 + #10;
+  ELRSSend(text);
+
+  num := ELRSDWordText(ELRSTBSDirection[direction].OtherFrames);
+  text := ' types other=' + num;
+  hexNum := ELRSHexByteText(ELRSTBSDirection[direction].LastOtherType);
+  text := text + ' last_other=' + hexNum + #13 + #10;
+  ELRSSend(text);
+
+  ELRSPrintRates(direction);
+
+  if ELRSTBSDirection[direction].LinkValid then begin
+    num := ELRSDWordText(ELRSTBSDirection[direction].UplinkRSSI1);
+    text := ' link upRSSI=-' + num;
+    num := ELRSDWordText(ELRSTBSDirection[direction].UplinkRSSI2);
+    text := text + '/-' + num;
+    num := ELRSDWordText(ELRSTBSDirection[direction].UplinkLQ);
+    text := text + ' LQ=' + num;
+    snum := ELRSIntText(ELRSTBSDirection[direction].UplinkSNR);
+    text := text + ' SNR=' + snum + #13 + #10;
+    ELRSSend(text);
+
+    num := ELRSDWordText(ELRSTBSDirection[direction].ActiveAntenna);
+    text := ' link ant=' + num;
+    num := ELRSDWordText(ELRSTBSDirection[direction].RFProfile);
+    text := text + ' rf=' + num;
+    num := ELRSDWordText(ELRSPowerMW(ELRSTBSDirection[direction].UplinkPowerCode));
+    text := text + ' pwr_mW=' + num;
+    num := ELRSDWordText(ELRSTBSDirection[direction].DownlinkRSSI);
+    text := text + ' downRSSI=-' + num;
+    num := ELRSDWordText(ELRSTBSDirection[direction].DownlinkLQ);
+    text := text + ' LQ=' + num;
+    snum := ELRSIntText(ELRSTBSDirection[direction].DownlinkSNR);
+    text := text + ' SNR=' + snum + #13 + #10;
+    ELRSSend(text);
+  end;
+
+  if ELRSTBSDirection[direction].RCValid then begin
+    channelNo := 0;
+    while channelNo < 16 do begin
+      lastChannel := channelNo + 4;
+      text := ' rc';
+      while channelNo < lastChannel do begin
+        num := ELRSDWordText(channelNo + 1);
+        text := text + ' C' + num;
+        num := ELRSDWordText(ELRSTBSDirection[direction].RCRaw[channelNo]);
+        text := text + '=' + num;
+        num := ELRSDWordText(ELRSTBSDirection[direction].RCUS[channelNo]);
+        text := text + '/' + num;
+        inc(channelNo);
+      end;
+      text := text + #13 + #10;
+      ELRSSend(text);
+    end;
+  end;
+
+  if ELRSTBSDirection[direction].AttitudeValid then begin
+    // Degrees * 10, using 180/pi * 0.0001 * 10 ~= 573/10000.
+    anglePitch10 := (ELRSTBSDirection[direction].PitchRaw100uRad * 573) div 10000;
+    angleRoll10 := (ELRSTBSDirection[direction].RollRaw100uRad * 573) div 10000;
+    angleYaw10 := (ELRSTBSDirection[direction].YawRaw100uRad * 573) div 10000;
+    snum := ELRSIntText(anglePitch10);
+    text := ' attitude_deg_x10 P=' + snum;
+    snum := ELRSIntText(angleRoll10);
+    text := text + ' R=' + snum;
+    snum := ELRSIntText(angleYaw10);
+    text := text + ' Y=' + snum + #13 + #10;
+    ELRSSend(text);
+  end;
+  if ELRSTBSDirection[direction].VarioValid then begin
+    snum := ELRSIntText(ELRSTBSDirection[direction].VarioCmS);
+    text := ' vario_cm_s=' + snum + #13 + #10;
+    ELRSSend(text);
+  end;
+  if ELRSTBSDirection[direction].BaroValid then begin
+    snum := ELRSIntText(ELRSTBSDirection[direction].BaroAltitudeDm);
+    text := ' baro_alt_dm=' + snum;
+    snum := ELRSIntText(ELRSTBSDirection[direction].BaroVSpeedPacked);
+    text := text + ' vs_packed=' + snum + #13 + #10;
+    ELRSSend(text);
+  end;
+  if ELRSTBSDirection[direction].BatteryValid then begin
+    num := ELRSDWordText(ELRSTBSDirection[direction].BatteryVoltageRaw);
+    text := ' battery rawV=' + num;
+    num := ELRSDWordText(ELRSTBSDirection[direction].BatteryCurrentRaw);
+    text := text + ' rawI=' + num;
+    num := ELRSDWordText(ELRSTBSDirection[direction].BatteryCapacityMAh);
+    text := text + ' mAh=' + num;
+    num := ELRSDWordText(ELRSTBSDirection[direction].BatteryRemaining);
+    text := text + ' remain=' + num + #13 + #10;
+    ELRSSend(text);
+  end;
+  if ELRSTBSDirection[direction].FlightModeValid then begin
+    text := ' flight_mode=' + ELRSTBSDirection[direction].FlightMode + #13 + #10;
+    ELRSSend(text);
+  end;
+end;
+
+procedure ELRSTBSPrintStatus;
+var
+  text : string[80];
+  num : string[10];
+begin
+  ELRSPrintDirection(ELRS_DIR_UART4_RX);
+  ELRSPrintDirection(ELRS_DIR_UART7_RX);
+  if ELRSTBSTransparentMode then text := 'SERVICE active=1'
+  else text := 'SERVICE active=0';
+  num := ELRSDWordText(ELRSTBSTransparentEntries);
+  text := text + ' entries=' + num;
+  num := ELRSDWordText(ELRSTBSTransparentLastType);
+  text := text + ' last_type=' + num + #13 + #10;
+  ELRSSend(text);
+  case ELRSRCFormat of
+    ELRS_FORMAT_PLAIN: text := 'RC format=PLAIN';
+    ELRS_FORMAT_PACKED17: text := 'RC format=PACKED17';
+    ELRS_FORMAT_BLOCKED: text := 'RC format=BLOCKED'
+  else text := 'RC format=UNKNOWN';
+  end;
+  num := ELRSDWordText(ELRSRCFormatRejects);
+  text := text + ' rejects=' + num;
+  PilotRCPoll();
+  if PilotRCValid then num := '1' else num := '0';
+  text := text + ' valid=' + num;
+  num := ELRSDWordText(PilotChannels[RC_CH_AUX4]);
+  text := text + ' aux4=' + num;
+  num := ELRSDWordText(ELRSBeaconVersion);
+  text := text + ' beacon_ver=' + num + #13 + #10;
+  ELRSSend(text);
+  num := ELRSDWordText(ELRSGPSTxCount);
+  text := 'GPS TX 5HZ sent=' + num;
+  num := ELRSDWordText(ELRSGPSTxNoData);
+  text := text + ' no_data=' + num + #13 + #10;
+  ELRSSend(text);
+end;
+
+// Compact receiver-side output for fast manual monitoring from CLI.
+// CRSF channels are numbered from 1, hence array items 9, 10 and 11.
+procedure ELRSTBSPrintRC101112;
+var
+  text : string[80];
+  num  : string[10];
+begin
+  // Keep this deliberately linear.  A nested chain of ELRSDWordText calls
+  // and '+' operators can be miscompiled by mikroPascal ARM and has caused
+  // CLI output commands to hang the controller.
+  text := 'C10=';
+  num := ELRSDWordText(ELRSTBSDirection[ELRS_DIR_UART4_RX].RCRaw[9]);
+  text := text + num;
+  text := text + ' C11=';
+  num := ELRSDWordText(ELRSTBSDirection[ELRS_DIR_UART4_RX].RCRaw[10]);
+  text := text + num;
+  text := text + ' C12=';
+  num := ELRSDWordText(ELRSTBSDirection[ELRS_DIR_UART4_RX].RCRaw[11]);
+  text := text + num;
+  text := text + #13;
+  text := text + #10;
+  ELRSSend(text);
+end;
+
+// Raw receiver-side values used by the controlled C6/C7 sweep. Keep the
+// conversions linear; nested formatting calls are unsafe in this compiler.
+procedure ELRSTBSPrintRC67;
+var
+  text : string[80];
+  num : string[10];
+begin
+  text := 'C6=';
+  num := ELRSDWordText(ELRSTBSDirection[ELRS_DIR_UART4_RX].RCRaw[5]);
+  text := text + num;
+  text := text + ' C7=';
+  num := ELRSDWordText(ELRSTBSDirection[ELRS_DIR_UART4_RX].RCRaw[6]);
+  text := text + num;
+  text := text + ' N=';
+  num := ELRSDWordText(TargetRxDiagFrames);
+  text := text + num;
+  text := text + #13;
+  text := text + #10;
+  ELRSSend(text);
+end;
+
+procedure ELRSTBSPrintTargetDiag;
+var
+  text : string[80];
+  num : string[10];
+  hexByte : string[2];
+  hexDWord : string[8];
+  windowNum : byte;
+begin
+  // Keep every conversion separate from concatenation. Nested conversion
+  // calls in CLI expressions are known to be miscompiled in this project.
+  text := 'TARGET RX WINDOWS' + #13 + #10;
+  ELRSSend(text);
+  num := ELRSDWordText(TargetRxDiagFrames);
+  text := ' frames=' + num + #13 + #10;
+  ELRSSend(text);
+  num := ELRSDWordText(TargetRxDiagMaskResets);
+  text := ' mask_resets=' + num + #13 + #10;
+  ELRSSend(text);
+  num := ELRSDWordText(TargetRxDiagFullChecks);
+  text := ' full_checks=' + num + #13 + #10;
+  ELRSSend(text);
+  num := ELRSDWordText(TargetRxDiagCRCFailures);
+  text := ' crc_failures=' + num + #13 + #10;
+  ELRSSend(text);
+  num := ELRSDWordText(TargetRxDiagSeedFailures);
+  text := ' seed_failures=' + num + #13 + #10;
+  ELRSSend(text);
+  num := ELRSDWordText(TargetRxDiagSuccess);
+  text := ' success=' + num + #13 + #10;
+  ELRSSend(text);
+  hexDWord := ELRSHexDWordText(dword(TargetRxMask));
+  text := ' mask=0x' + hexDWord + #13 + #10;
+  ELRSSend(text);
+  num := ELRSDWordText(dword(TargetRxLastWindow));
+  text := ' last_window=' + num + #13 + #10;
+  ELRSSend(text);
+  hexDWord := ELRSHexDWordText(TargetRxDiagCalculatedCRC);
+  text := ' calculated_crc=0x' + hexDWord + #13 + #10;
+  ELRSSend(text);
+  hexDWord := ELRSHexDWordText(TargetRxDiagReceivedCRC);
+  text := ' received_crc=0x' + hexDWord + #13 + #10;
+  ELRSSend(text);
+  hexDWord := ELRSHexDWordText(TargetRxDiagSeed1);
+  text := ' seed1=0x' + hexDWord + #13 + #10;
+  ELRSSend(text);
+  hexDWord := ELRSHexDWordText(TargetRxDiagSeed2);
+  text := ' seed2=0x' + hexDWord + #13 + #10;
+  ELRSSend(text);
+
+  windowNum := 0;
+  while windowNum < 16 do begin
+    num := ELRSDWordText(dword(windowNum));
+    text := ' window=' + num + #13 + #10;
+    ELRSSend(text);
+    num := ELRSDWordText(TargetRxDiagWindowCount[windowNum]);
+    text := '  count=' + num + #13 + #10;
+    ELRSSend(text);
+    hexByte := ELRSHexByteText(TargetRxBytes[windowNum shl 1]);
+    text := '  b0=' + hexByte + #13 + #10;
+    ELRSSend(text);
+    hexByte := ELRSHexByteText(TargetRxBytes[(windowNum shl 1) + 1]);
+    text := '  b1=' + hexByte + #13 + #10;
+    ELRSSend(text);
+    num := ELRSDWordText(dword(TargetRxDiagChannel6[windowNum]));
+    text := '  c6=' + num + #13 + #10;
+    ELRSSend(text);
+    num := ELRSDWordText(dword(TargetRxDiagChannel7[windowNum]));
+    text := '  c7=' + num + #13 + #10;
+    ELRSSend(text);
+    inc(windowNum);
+  end;
+end;
+
+end.

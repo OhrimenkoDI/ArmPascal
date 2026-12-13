@@ -1,0 +1,31 @@
+program ELRSTest;
+
+uses uELRSClock, uLPUART1RX, uELRSTBS, uBenchCLI, uUSBCDCH743;
+
+var
+  received : word;
+  budget : byte;
+  nowMs : dword;
+
+begin
+  Clock_Fix_400MHz;
+  TicksInit;
+  ELRSTBSInit;
+  USBCDCInit;
+  LPUART1Init;
+
+  while true do begin
+    nowMs := TicksMs;
+    budget := 64;
+    while budget > 0 do begin
+      if not LPUART1Read(received) then begin
+        ELRSTBSIdle(nowMs);
+        break;
+      end;
+      ELRSTBSFeed(received, nowMs);
+      dec(budget);
+    end;
+    USBCDCProcess;
+    BenchCLIProcess(nowMs);
+  end;
+end.

@@ -1,0 +1,258 @@
+// Receive-only adaptation of RoketPas/USART/uELRSTBS.mpas.
+unit uELRSTBS;
+
+const
+  ELRS_RC_TIMEOUT_MS = 250;
+
+var
+  elrsFrames, elrsCRCError, elrsLengthError, elrsSyncDiscarded : dword;
+  elrsRCFrames, elrsLinkFrames, elrsSubsetFrames, elrsOtherFrames : dword;
+  elrsRCSeen, elrsLinkSeen : boolean;
+  elrsLastRCMs, elrsLastLinkMs : dword;
+  elrsRaw, elrsUs : array[0..15] of word;
+  elrsRSSI1, elrsRSSI2, elrsLQ, elrsRFProfile : byte;
+  elrsActiveAntenna, elrsTxPower, elrsDownRSSI, elrsDownLQ : byte;
+  elrsSNR, elrsDownSNR : integer;
+
+procedure ELRSTBSInit;
+procedure ELRSTBSFeed(received : word; nowMs : dword);
+procedure ELRSTBSIdle(nowMs : dword);
+
+implementation
+
+var
+  frame : array[0..63] of byte;
+  position : byte;
+  parserResync : boolean;
+  lastByteMs : dword;
+
+function ELRSCRC8(rxdata : ^byte; count : byte) : byte;
+var
+  bitNo : byte;
+begin
+  result := 0;
+  while count > 0 do begin
+    result := result xor rxdata^;
+    for bitNo := 0 to 7 do begin
+      if (result and 0x80) <> 0 then
+        result := (result shl 1) xor 0xD5
+      else
+        result := result shl 1;
+    end;
+    inc(rxdata);
+    dec(count);
+  end;
+end;
+
+function ELRSIsSync(value : byte) : boolean;
+begin
+  // CRSF permits the sync byte, broadcast and a device address.
+  result := (value = 0xC8) or (value = 0x00) or
+            ((value >= 0x20) and (value <= 0x7F)) or
+            (value = 0x80) or ((value >= 0x90) and (value <= 0x97)) or
+            (value = 0x8A) or (value = 0xB0) or (value = 0xB2) or
+            (value = 0xC0) or (value = 0xC2) or (value = 0xC4) or
+            (value = 0xCA) or (value = 0xCC) or (value = 0xCE) or
+            ((value >= 0xEA) and (value <= 0xEE)) or
+            (value = 0x0E) or (value = 0x10) or (value = 0x12) or
+            (value = 0x13) or (value = 0x14) or
+            (value = 0xF0) or (value = 0xF2);
+end;
+
+procedure ELRSDecodeRC;
+var
+  channelNo, sourceNo, bitsReady : byte;
+  accumulator : dword;
+  rawValue : word;
+begin
+  accumulator := 0;
+  bitsReady := 0;
+  sourceNo := 3;
+  for channelNo := 0 to 15 do begin
+    while bitsReady < 11 do begin
+      accumulator := accumulator or (dword(frame[sourceNo]) shl bitsReady);
+      inc(sourceNo);
+      bitsReady := bitsReady + 8;
+    end;
+    rawValue := word(accumulator and 0x07FF);
+    accumulator := accumulator shr 11;
+    bitsReady := bitsReady - 11;
+    elrsRaw[channelNo] := rawValue;
+    // Same conversion as RoketPas: 172 = 988 us, 992 = 1500 us.
+    elrsUs[channelNo] := word(((longint(rawValue) - 992) * 5) div 8 + 1500);
+  end;
+end;
+
+function ELRSSignedByte(value : byte) : integer;
+begin
+  if value >= 128 then
+    result := integer(value) - 256
+  else
+    result := value;
+end;
+
+procedure ELRSDecodeFrame(frameLength : byte; nowMs : dword);
+begin
+  inc(elrsFrames);
+  case frame[2] of
+    0x16: begin
+      if frameLength <> 26 then begin
+        inc(elrsLengthError);
+        exit;
+      end;
+      ELRSDecodeRC;
+      inc(elrsRCFrames);
+      elrsLastRCMs := nowMs;
+      elrsRCSeen := true;
+    end;
+    0x14: begin
+      if frameLength <> 14 then begin
+        inc(elrsLengthError);
+        exit;
+      end;
+      elrsRSSI1 := frame[3];
+      elrsRSSI2 := frame[4];
+      elrsLQ := frame[5];
+      elrsSNR := ELRSSignedByte(frame[6]);
+      elrsActiveAntenna := frame[7];
+      elrsRFProfile := frame[8];
+      elrsTxPower := frame[9];
+      elrsDownRSSI := frame[10];
+      elrsDownLQ := frame[11];
+      elrsDownSNR := ELRSSignedByte(frame[12]);
+      inc(elrsLinkFrames);
+      elrsLastLinkMs := nowMs;
+      elrsLinkSeen := true;
+    end;
+    0x17: inc(elrsSubsetFrames)
+    else inc(elrsOtherFrames);
+  end;
+end;
+
+function ELRSResyncCandidate(offset, frameLength : byte) : boolean;
+begin
+  // Only accept a known length/type combination inside damaged data.
+  result := false;
+  case frame[offset + 2] of
+    0x16: result := frameLength = 26;
+    0x14: result := frameLength = 14;
+    0x17: result := frameLength >= 6;
+    0x02: result := frameLength = 19;
+    0x07: result := frameLength = 6;
+    0x08: result := frameLength = 12;
+    0x09: result := (frameLength = 7) or (frameLength = 8);
+    0x1E: result := frameLength = 10;
+    0x21: result := frameLength >= 5;
+    0x28, 0x29, 0x2B, 0x2C, 0x2D, 0x32, 0x36, 0x7A, 0x7B, 0x7C: begin
+      if frameLength >= 6 then
+        result := ELRSIsSync(frame[offset + 3]) and ELRSIsSync(frame[offset + 4]);
+    end;
+  end;
+end;
+
+procedure ELRSTBSFeed(received : word; nowMs : dword);
+var
+  frameLength, consumed, i, candidateLength, calculatedCRC : byte;
+  scanAll : boolean;
+begin
+  if (received and 0x0100) <> 0 then begin
+    elrsSyncDiscarded := elrsSyncDiscarded + position;
+    position := 0;
+    parserResync := true;
+  end;
+  lastByteMs := nowMs;
+  scanAll := false;
+  frame[position] := byte(received);
+  inc(position);
+  // Retain a CRC-valid suffix after truncation, as in RoketPas.
+  while position > 0 do begin
+    consumed := 0;
+    if not ELRSIsSync(frame[0]) then begin
+      inc(elrsSyncDiscarded);
+      consumed := 1;
+    end else if position >= 2 then begin
+      frameLength := frame[1];
+      if (frameLength < 2) or (frameLength > 62) then begin
+        inc(elrsLengthError);
+        consumed := 1;
+      end else begin
+        frameLength := frameLength + 2;
+        if position >= frameLength then begin
+          calculatedCRC := ELRSCRC8(@frame[2], frameLength - 3);
+          if (calculatedCRC = frame[frameLength - 1]) and
+             ((not parserResync) or ELRSResyncCandidate(0, frameLength)) then begin
+            parserResync := false;
+            ELRSDecodeFrame(frameLength, nowMs);
+            consumed := frameLength;
+          end else begin
+            if calculatedCRC <> frame[frameLength - 1] then inc(elrsCRCError);
+            consumed := 1;
+          end;
+        end;
+      end;
+    end;
+    if consumed = 1 then begin
+      parserResync := true;
+      scanAll := true;
+    end;
+    if (consumed = 0) and parserResync and (position >= 5) then begin
+      i := 1;
+      while i <= (position - 4) do begin
+        candidateLength := frame[i + 1];
+        if (candidateLength >= 2) and (candidateLength <= 62) then begin
+          candidateLength := candidateLength + 2;
+          if ((i + candidateLength) = position) or
+             (scanAll and ((i + candidateLength) < position)) then begin
+            if ELRSIsSync(frame[i]) and ELRSResyncCandidate(i, candidateLength) then begin
+              if ELRSCRC8(@frame[i + 2], candidateLength - 3) =
+                 frame[i + candidateLength - 1] then begin
+                consumed := i;
+                elrsSyncDiscarded := elrsSyncDiscarded + i;
+                break;
+              end;
+            end;
+          end;
+        end;
+        inc(i);
+      end;
+    end;
+    if consumed = 0 then break;
+    position := position - consumed;
+    i := 0;
+    while i < position do begin
+      frame[i] := frame[i + consumed];
+      inc(i);
+    end;
+  end;
+end;
+
+procedure ELRSTBSIdle(nowMs : dword);
+begin
+  // A full 64-byte CRSF frame takes 1.6 ms on the wire at 400000 8N1.
+  if (position <> 0) and ((nowMs - lastByteMs) >= 4) then begin
+    elrsSyncDiscarded := elrsSyncDiscarded + position;
+    position := 0;
+    parserResync := false;
+  end;
+end;
+
+procedure ELRSTBSInit;
+begin
+  position := 0;
+  parserResync := false;
+  lastByteMs := 0;
+  elrsFrames := 0;
+  elrsCRCError := 0;
+  elrsLengthError := 0;
+  elrsSyncDiscarded := 0;
+  elrsRCFrames := 0;
+  elrsLinkFrames := 0;
+  elrsSubsetFrames := 0;
+  elrsOtherFrames := 0;
+  elrsRCSeen := false;
+  elrsLinkSeen := false;
+  elrsLastRCMs := 0;
+  elrsLastLinkMs := 0;
+end;
+
+end.

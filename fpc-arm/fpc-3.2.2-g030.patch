@@ -39,10 +39,25 @@ index bbb50a32..3031f071 100644
                        MatchInstruction(hp1, A_AND, [C_None], [PF_None]) and
                        (taicpu(hp1).ops=3) and
 diff --git a/compiler/arm/cgcpu.pas b/compiler/arm/cgcpu.pas
-index 48d4cd94..57e1ef0a 100644
+index 48d4cd94..8bcdd740 100644
 --- a/compiler/arm/cgcpu.pas
 +++ b/compiler/arm/cgcpu.pas
-@@ -1281,18 +1281,11 @@ unit cgcpu;
+@@ -565,7 +565,13 @@ unit cgcpu;
+                reference_reset(ref,paraloc.alignment,[]);
+                ref.base:=paraloc.location^.reference.index;
+                ref.offset:=paraloc.location^.reference.offset;
+-               a_load_const_ref(list,size,a,ref);
++               { Use the extended EABI slot even for a literal argument. }
++               if (target_info.system=system_arm_embedded) and (target_info.abi=abi_eabi) and
++                  (size in [OS_8,OS_S8,OS_16,OS_S16]) and
++                  (paraloc.location^.size in [OS_32,OS_S32]) then
++                 a_load_const_ref(list,paraloc.location^.size,a,ref)
++               else
++                 a_load_const_ref(list,size,a,ref);
+             end;
+           else
+             internalerror(2002081101);
+@@ -1281,18 +1287,11 @@ unit cgcpu;
          if not((op in [A_FLDS,A_FLDD,A_FSTS,A_FSTD]) or (op=A_VSTR) or (op=A_VLDR)) and
             (ref.base<>NR_NO) and (ref.index<>NR_NO) and (ref.offset<>0) then
            begin
@@ -66,7 +81,7 @@ index 48d4cd94..57e1ef0a 100644
              ref.offset:=0;
            end;
  
-@@ -3546,7 +3539,11 @@ unit cgcpu;
+@@ -3546,7 +3545,11 @@ unit cgcpu;
      procedure tthumbcgarm.init_register_allocators;
        begin
          inherited init_register_allocators;
@@ -79,7 +94,7 @@ index 48d4cd94..57e1ef0a 100644
            rg[R_INTREGISTER]:=trgintcputhumb.create(R_INTREGISTER,R_SUBWHOLE,
                [RS_R0,RS_R1,RS_R2,RS_R3,RS_R4,RS_R5,RS_R6],first_int_imreg,[])
          else
-@@ -3604,6 +3601,9 @@ unit cgcpu;
+@@ -3604,6 +3607,9 @@ unit cgcpu;
                // if (regs<>[]) or (pi_do_call in current_procinfo.flags) then
                include(regs,RS_R14);
  
@@ -89,7 +104,7 @@ index 48d4cd94..57e1ef0a 100644
              { safely estimate stack size }
              if localsize+current_settings.alignment.localalignmax+4>508 then
                begin
-@@ -3620,6 +3620,9 @@ unit cgcpu;
+@@ -3620,6 +3626,9 @@ unit cgcpu;
                   list.concat(taicpu.op_regset(A_PUSH,R_INTREGISTER,R_SUBWHOLE,regs));
                 end;
  
@@ -99,7 +114,7 @@ index 48d4cd94..57e1ef0a 100644
              stackmisalignment:=registerarea mod current_settings.alignment.localalignmax;
  
              if stack_parameters or (LocalSize<>0) or
-@@ -3627,21 +3630,7 @@ unit cgcpu;
+@@ -3627,21 +3636,7 @@ unit cgcpu;
                  ((pi_do_call in current_procinfo.flags) or
                   (po_assembler in current_procinfo.procdef.procoptions))) then
                begin
@@ -122,7 +137,7 @@ index 48d4cd94..57e1ef0a 100644
  
                  if localsize<508 then
                    begin
-@@ -3689,6 +3678,8 @@ unit cgcpu;
+@@ -3689,6 +3684,8 @@ unit cgcpu;
              regs:=rg[R_INTREGISTER].used_in_proc-paramanager.get_volatile_registers_int(pocall_stdcall);
  
              include(regs,RS_R15);
@@ -131,7 +146,7 @@ index 48d4cd94..57e1ef0a 100644
  
              if current_procinfo.framepointer<>NR_STACK_POINTER_REG then
                include(regs,getsupreg(current_procinfo.framepointer));
-@@ -3701,10 +3692,7 @@ unit cgcpu;
+@@ -3701,10 +3698,7 @@ unit cgcpu;
              stackmisalignment:=registerarea mod current_settings.alignment.localalignmax;
  
              LocalSize:=current_procinfo.calc_stackframe_size;
@@ -143,7 +158,7 @@ index 48d4cd94..57e1ef0a 100644
  
              if (current_procinfo.framepointer=NR_STACK_POINTER_REG) or
                 (target_info.system in systems_darwin) then
-@@ -4239,9 +4227,7 @@ unit cgcpu;
+@@ -4239,9 +4233,7 @@ unit cgcpu;
                ],first_mm_imreg,[])
          else if current_settings.fputype in [fpu_fpv4_s16,fpu_vfpv3_d16] then
            rg[R_MMREGISTER]:=trgcpu.create(R_MMREGISTER,R_SUBFD,
@@ -154,7 +169,7 @@ index 48d4cd94..57e1ef0a 100644
          else
            rg[R_MMREGISTER]:=trgcpu.create(R_MMREGISTER,R_SUBNONE,
                [RS_S0,RS_S1,RS_R2,RS_R3,RS_R4,RS_S31],first_mm_imreg,[]);
-@@ -5132,7 +5118,13 @@ unit cgcpu;
+@@ -5132,7 +5124,13 @@ unit cgcpu;
      procedure tthumb2cgarm.a_loadmm_reg_reg(list: TAsmList; fromsize, tosize: tcgsize; reg1, reg2: tregister; shuffle: pmmshuffle);
        var
          instr: taicpu;
@@ -168,7 +183,7 @@ index 48d4cd94..57e1ef0a 100644
          if (fromsize=OS_F32) and
            (tosize=OS_F32) then
            begin
-@@ -5144,8 +5136,15 @@ unit cgcpu;
+@@ -5144,8 +5142,15 @@ unit cgcpu;
          else if (fromsize=OS_F64) and
            (tosize=OS_F64) then
            begin
@@ -186,7 +201,7 @@ index 48d4cd94..57e1ef0a 100644
            end
          else if (fromsize=OS_F32) and
            (tosize=OS_F64) then
-@@ -5158,12 +5157,22 @@ unit cgcpu;
+@@ -5158,12 +5163,22 @@ unit cgcpu;
  
      procedure tthumb2cgarm.a_loadmm_ref_reg(list: TAsmList; fromsize, tosize: tcgsize; const ref: treference; reg: tregister; shuffle: pmmshuffle);
        begin
@@ -239,7 +254,7 @@ index 467655fb..46e4a2b1 100644
        (controllertypestr:'STM32F030C6';     controllerunitstr:'STM32F0XX';        cputype:cpu_armv6m; fputype:fpu_soft; flashbase:$08000000; flashsize:$00008000; srambase:$20000000; sramsize:$00001000),
        (controllertypestr:'STM32F030C8';     controllerunitstr:'STM32F0XX';        cputype:cpu_armv6m; fputype:fpu_soft; flashbase:$08000000; flashsize:$00010000; srambase:$20000000; sramsize:$00002000),
 diff --git a/compiler/arm/cpupara.pas b/compiler/arm/cpupara.pas
-index d82cb374..11c74bf6 100644
+index d82cb374..baab9682 100644
 --- a/compiler/arm/cpupara.pas
 +++ b/compiler/arm/cpupara.pas
 @@ -313,7 +313,8 @@ unit cpupara;
@@ -252,7 +267,28 @@ index d82cb374..11c74bf6 100644
            cur_stack_offset:=(p as tcpuprocdef).total_stackframe_size
          else
            cur_stack_offset:=0;
-@@ -596,8 +597,13 @@ unit cpupara;
+@@ -417,6 +418,20 @@ unit cpupara;
+                   end
+               end;
+ 
++             { AAPCS32 B.2 extends integral arguments to one word. }
++             if (target_info.system=system_arm_embedded) and
++                (target_info.abi=abi_eabi) and (side=callerside) and
++                (p.proccalloption in cdecl_pocalls) and
++                (paradef.typ=orddef) and (paracgsize in [OS_8,OS_S8,OS_16,OS_S16]) then
++               begin
++                 if paracgsize in [OS_S8,OS_S16] then
++                   paradef:=s32inttype
++                 else
++                   paradef:=u32inttype;
++                 paracgsize:=def_cgsize(paradef);
++                 paralen:=sizeof(aint);
++               end;
++
+              hp.paraloc[side].size:=paracgsize;
+              hp.paraloc[side].Alignment:=std_param_align;
+              hp.paraloc[side].intsize:=paralen;
+@@ -596,8 +611,13 @@ unit cpupara;
                     begin
                       if paraloc^.loc=LOC_REFERENCE then
                         begin
@@ -363,6 +399,24 @@ index e4ca5bcb..b2cbf775 100644
        if global then
          begin
            sym:=current_asmdata.DefineAsmSymbol(wrappername,AB_GLOBAL,AT_FUNCTION,procdef);
+diff --git a/compiler/options.pas b/compiler/options.pas
+index fe9a3697..8db65905 100644
+--- a/compiler/options.pas
++++ b/compiler/options.pas
+@@ -4356,6 +4356,13 @@ begin
+     1. load the defaults for the target
+     2. override with generic optimizer setting (little size)
+     3. override with the user specified -Oa }
++  { ARM embedded's default ABI retains its historical four-byte stack.
++    Explicit EABI needs eight-byte stack alignment at C call boundaries. }
++  if (target_info.system=system_arm_embedded) and (target_info.abi=abi_eabi) then
++    begin
++      target_info.stackalign:=8;
++      target_info.alignment.localalignmax:=8;
++    end;
+   UpdateAlignment(init_settings.alignment,target_info.alignment);
+   if (cs_opt_size in init_settings.optimizerswitches) then
+    begin
 diff --git a/compiler/systems/t_embed.pas b/compiler/systems/t_embed.pas
 index 3a598d56..48152cb3 100644
 --- a/compiler/systems/t_embed.pas

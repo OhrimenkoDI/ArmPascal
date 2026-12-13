@@ -1,0 +1,905 @@
+// Adapted from RFGrountH743/USB. OTG2 FS, device mode, polled FIFO.
+//
+//
+//
+
+unit uUSBCDCH743;
+
+uses uUSBDescCDC, uELRSClock;
+
+const
+  USBCDC_RX_SIZE = 256;
+
+procedure USBCDCInit;
+procedure USBCDCProcess;
+function USBCDCAvailable : boolean;
+function USBCDCReadByte : char;
+function USBCDCConfigured : boolean;
+function USBCDCTrySend(p : ^byte; n : word) : boolean;
+
+var
+  usbDbgReset : dword;
+  usbDbgEnum : dword;
+  usbDbgSetup : dword;
+  usbDbgStall : dword;
+  usbDbgSetCfg : dword;
+  usbDbgOutPkt : dword;
+  usbDbgLastBmReq : byte;   // bmRequestType of the last SETUP
+  usbDbgLastReq : byte;     // bRequest of the last SETUP
+  usbDbgStallBmReq : byte;  // bmRequestType of the last stalled SETUP
+  usbDbgStallReq : byte;    // bRequest of the last stalled SETUP
+  usbDbgEnumSpd : byte;     // DSTS.ENUMSPD: 3 = full speed
+  usbDbgInitStage : byte;
+
+
+implementation
+
+const
+  OTG_BASE = 0x40080000;
+
+  O_GOTGCTL   = 0x000;
+  O_GAHBCFG   = 0x008;
+  O_GUSBCFG   = 0x00C;
+  O_GRSTCTL   = 0x010;
+  O_GINTSTS   = 0x014;
+  O_GINTMSK   = 0x018;
+  O_GRXSTSP   = 0x020;
+  O_GRXFSIZ   = 0x024;
+  O_DIEPTXF0  = 0x028;
+  O_GCCFG     = 0x038;
+  O_DIEPTXF1  = 0x104;
+  O_DIEPTXF2  = 0x108;
+
+  O_DCFG      = 0x800;
+  O_DCTL      = 0x804;
+  O_DSTS      = 0x808;
+  O_DIEPMSK   = 0x810;
+  O_DOEPMSK   = 0x814;
+  O_DAINTMSK  = 0x81C;
+  O_DIEPCTL0  = 0x900;
+  O_DIEPINT0  = 0x908;
+  O_DIEPTSIZ0 = 0x910;
+  O_DTXFSTS0  = 0x918;
+  O_DOEPCTL0  = 0xB00;
+  O_DOEPINT0  = 0xB08;
+  O_DOEPTSIZ0 = 0xB10;
+  O_PCGCCTL   = 0xE00;
+
+  O_EPSTEP    = 0x20;
+  O_FIFO0     = 0x1000;
+  O_FIFOSTEP  = 0x1000;
+
+  GI_RXFLVL   = 0x00000010;
+  GI_USBSUSP  = 0x00000800;
+  GI_USBRST   = 0x00001000;
+  GI_ENUMDNE  = 0x00002000;
+  GI_IEPINT   = 0x00040000;
+  GI_OEPINT   = 0x00080000;
+
+  GR_CSRST    = 0x00000001;
+  GR_RXFFLSH  = 0x00000010;
+  GR_TXFFLSH  = 0x00000020;
+  GR_AHBIDL   = 0x80000000;
+
+  EP_STALL    = 0x00200000;
+  EP_CNAK     = 0x04000000;
+  EP_SNAK     = 0x08000000;
+  EP_SD0PID   = 0x10000000;
+  EP_EPDIS    = 0x40000000;
+  EP_EPENA    = 0x80000000;
+  EP_USBAEP   = 0x00008000;
+
+  PKT_OUT_DATA   = 2;
+  PKT_OUT_DONE   = 3;
+  PKT_SETUP_DONE = 4;
+  PKT_SETUP_DATA = 6;
+
+  EP0_IDLE      = 0;
+  EP0_DATA_IN   = 1;
+  EP0_DATA_OUT  = 2;
+  EP0_STATUS_OUT = 3;
+
+  M_PLL3ON    = 0xEFFFFFFF;  // not (1 shl 28)
+  M_DIVM3     = 0xFC0FFFFF;  // not ($3F shl 20)
+  M_PLL3CFG   = 0xFFFFF0FF;  // not (($3 shl 10) or (1 shl 9) or (1 shl 8))
+  M_USBSEL    = 0xFFCFFFFF;  // not ($3 shl 20)
+  M_PIN1112x2 = 0xFC3FFFFF;  // not ($0F shl 22)
+  M_AFRH1112  = 0xFFF00FFF;  // not (($0F shl 12) or ($0F shl 16))
+  M_DCFG_DAD  = 0xFFFFF80F;  // not ($7F shl 4)
+  M_EP0_MPSIZ = 0xFFFFFFFC;  // not $03
+  M_GUSBCFG_TRDT = 0xFFFFC3FF; // not ($0F shl 10)
+
+var
+  usbSetup : array[0..7] of byte;
+  usbRxBuf : array[0..USBCDC_RX_SIZE-1] of char;
+  usbRxHead : word;
+  usbRxTail : word;
+  usbEpOutBuf : array[0..63] of byte;
+  usbLineCoding : array[0..6] of byte;
+  usbControlLineState : word;
+  usbAltSetting : byte;
+  usbConfigValue : byte;
+  usbEp0State : byte;
+  usbPendingAddress : byte;
+  usbEp0InSource : ^byte;
+  usbEp0InRemaining : word;
+  usbStatusWord : array[0..1] of byte;
+  usbFifoSink : dword; volatile;
+
+// ---------------------------------------------------------------- registers
+
+function OTGRd(offset : dword) : dword;
+var
+  p : ^dword;
+begin
+  p := ^dword(OTG_BASE + offset);
+  result := p^;
+end;
+
+procedure OTGWr(offset : dword; value : dword);
+var
+  p : ^dword;
+begin
+  p := ^dword(OTG_BASE + offset);
+  p^ := value;
+end;
+
+procedure OTGSet(offset : dword; mask : dword);
+begin
+  OTGWr(offset, OTGRd(offset) or mask);
+end;
+
+procedure OTGClr(offset : dword; mask : dword);
+begin
+  OTGWr(offset, OTGRd(offset) and (not mask));
+end;
+
+function OTGWait(offset : dword; mask : dword; wantSet : boolean) : boolean;
+var
+  guard : dword;
+begin
+  result := true;
+  guard := 0;
+  while true do begin
+    if wantSet then begin
+      if (OTGRd(offset) and mask) <> 0 then
+        exit;
+    end else begin
+      if (OTGRd(offset) and mask) = 0 then
+        exit;
+    end;
+
+    inc(guard);
+    if guard > 2000000 then begin
+      result := false;
+      exit;
+    end;
+  end;
+end;
+
+// ---------------------------------------------------------------- FIFO I/O
+
+procedure FifoRead(dst : ^byte; count : word);
+var
+  i, chunk, k : word;
+  w : dword;
+  p : ^byte;
+begin
+  p := dst;
+  i := 0;
+  while i < count do begin
+    w := OTGRd(O_FIFO0);
+    chunk := count - i;
+    if chunk > 4 then
+      chunk := 4;
+    for k := 0 to chunk-1 do begin
+      p^ := byte(w and 0xFF);
+      inc(p);
+      w := w shr 8;
+    end;
+    i := i + 4;
+  end;
+end;
+
+procedure FifoDrain(count : word);
+var
+  i : word;
+begin
+  i := 0;
+  while i < count do begin
+    usbFifoSink := OTGRd(O_FIFO0);
+    i := i + 4;
+  end;
+end;
+
+procedure FifoWrite(epnum : byte; src : ^byte; count : word);
+var
+  i, chunk, k : word;
+  w : dword;
+  p : ^byte;
+begin
+  p := src;
+  i := 0;
+  while i < count do begin
+    chunk := count - i;
+    if chunk > 4 then
+      chunk := 4;
+    w := 0;
+    for k := 0 to chunk-1 do begin
+      w := w or (dword(p^) shl (8*k));
+      inc(p);
+    end;
+    OTGWr(O_FIFO0 + dword(epnum)*O_FIFOSTEP, w);
+    i := i + 4;
+  end;
+end;
+
+// ---------------------------------------------------------------- endpoint 0
+
+procedure EP0PrepareSetup;
+begin
+  OTGWr(O_DOEPTSIZ0, (dword(3) shl 29) or (dword(1) shl 19) or 24);
+  OTGSet(O_DOEPCTL0, EP_EPENA or EP_CNAK);
+end;
+
+procedure EP0Stall;
+begin
+  inc(usbDbgStall);
+  usbDbgStallBmReq := usbSetup[0];
+  usbDbgStallReq := usbSetup[1];
+  OTGSet(O_DIEPCTL0, EP_STALL);
+  OTGSet(O_DOEPCTL0, EP_STALL);
+  usbEp0State := EP0_IDLE;
+  EP0PrepareSetup();
+end;
+
+procedure EP0SendNext;
+var
+  count : word;
+begin
+  // OTG device endpoint 0 is programmed one packet at a time.
+  count := usbEp0InRemaining;
+  if count > USB_EP0_MPS then count := USB_EP0_MPS;
+  OTGWr(O_DIEPTSIZ0, (dword(1) shl 19) or dword(count));
+  OTGSet(O_DIEPCTL0, EP_EPENA or EP_CNAK);
+  if count > 0 then begin
+    FifoWrite(0, usbEp0InSource, count);
+    usbEp0InSource := usbEp0InSource + count;
+    usbEp0InRemaining := usbEp0InRemaining - count;
+  end;
+end;
+
+procedure EP0SendData(src : ^byte; count : word);
+begin
+  usbEp0InSource := src;
+  usbEp0InRemaining := count;
+  usbEp0State := EP0_DATA_IN;
+  EP0SendNext();
+end;
+
+procedure EP0SendZLP;
+begin
+  OTGWr(O_DIEPTSIZ0, dword(1) shl 19);
+  OTGSet(O_DIEPCTL0, EP_EPENA or EP_CNAK);
+  usbEp0State := EP0_IDLE;
+end;
+
+procedure EP0ArmOut;
+begin
+  OTGWr(O_DOEPTSIZ0, (dword(1) shl 19) or USB_EP0_MPS);
+  OTGSet(O_DOEPCTL0, EP_EPENA or EP_CNAK);
+end;
+
+// ------------------------------------------------------------ data endpoints
+
+procedure OpenDataEndpoints;
+begin
+  // EP1 OUT bulk 64
+  OTGWr(O_DOEPCTL0 + O_EPSTEP,
+        EP_USBAEP or (dword(2) shl 18) or USB_EP_BULK_MPS);
+  // EP1 IN bulk 64, TX FIFO 1
+  OTGWr(O_DIEPCTL0 + O_EPSTEP,
+        EP_USBAEP or (dword(2) shl 18) or (dword(1) shl 22) or
+        EP_SD0PID or USB_EP_BULK_MPS);
+  OTGWr(O_DIEPCTL0 + 2*O_EPSTEP,
+        EP_USBAEP or (dword(3) shl 18) or (dword(2) shl 22) or
+        EP_SD0PID or USB_EP_INT_MPS);
+
+  OTGWr(O_DAINTMSK, 0x00070007);
+end;
+
+procedure ArmDataOut;
+begin
+  OTGWr(O_DOEPTSIZ0 + O_EPSTEP,
+        (dword(1) shl 19) or USB_EP_BULK_MPS);
+  OTGSet(O_DOEPCTL0 + O_EPSTEP, EP_EPENA or EP_CNAK);
+end;
+
+procedure PushRxByte(b : byte);
+var
+  nextHead : word;
+begin
+  nextHead := usbRxHead + 1;
+  if nextHead >= USBCDC_RX_SIZE then
+    nextHead := 0;
+  if nextHead <> usbRxTail then begin
+    usbRxBuf[usbRxHead] := char(b);
+    usbRxHead := nextHead;
+  end;
+end;
+
+// ------------------------------------------------------------ setup handling
+
+procedure HandleGetDescriptor(descType : byte; descIndex : byte; reqLen : word);
+var
+  len : word;
+begin
+  case descType of
+    USB_DESC_DEVICE: begin
+      len := 18;
+      if reqLen < len then len := reqLen;
+      EP0SendData(@USBDeviceDesc[0], len);
+      exit;
+    end;
+
+    USB_DESC_CONFIG: begin
+      len := 67;
+      if reqLen < len then len := reqLen;
+      EP0SendData(@USBConfigDesc[0], len);
+      exit;
+    end;
+
+    USB_DESC_STRING: begin
+      case descIndex of
+        0: begin
+          len := 4;
+          if reqLen < len then len := reqLen;
+          EP0SendData(@USBStrLangID[0], len);
+          exit;
+        end;
+        1: begin
+          len := 22;
+          if reqLen < len then len := reqLen;
+          EP0SendData(@USBStrManufacturer[0], len);
+          exit;
+        end;
+        2: begin
+          len := 34;
+          if reqLen < len then len := reqLen;
+          EP0SendData(@USBStrProduct[0], len);
+          exit;
+        end;
+        3: begin
+          len := 30;
+          if reqLen < len then len := reqLen;
+          EP0SendData(@USBStrSerial[0], len);
+          exit;
+        end;
+      end;
+    end;
+  end;
+
+  EP0Stall();
+end;
+
+procedure HandleStandardRequest(bmRequestType : byte; bRequest : byte;
+                                wValue : word; wIndex : word; wLength : word);
+begin
+  case bRequest of
+    0x00: begin // GET_STATUS
+      usbStatusWord[0] := 0;
+      usbStatusWord[1] := 0;
+      EP0SendData(@usbStatusWord[0], 2);
+      exit;
+    end;
+
+    0x01: begin // CLEAR_FEATURE
+      EP0SendZLP();
+      exit;
+    end;
+
+    0x03: begin // SET_FEATURE
+      EP0SendZLP();
+      exit;
+    end;
+
+    0x05: begin // SET_ADDRESS
+      usbPendingAddress := byte(wValue and 0x7F);
+      OTGWr(O_DCFG, (OTGRd(O_DCFG) and M_DCFG_DAD) or
+                    (dword(usbPendingAddress) shl 4));
+      EP0SendZLP();
+      exit;
+    end;
+
+    0x06: begin // GET_DESCRIPTOR
+      HandleGetDescriptor(byte(wValue shr 8), byte(wValue and 0xFF), wLength);
+      exit;
+    end;
+
+    0x08: begin // GET_CONFIGURATION
+      EP0SendData(@usbConfigValue, 1);
+      exit;
+    end;
+
+    0x09: begin // SET_CONFIGURATION
+      inc(usbDbgSetCfg);
+      usbConfigValue := byte(wValue and 0xFF);
+      if usbConfigValue <> 0 then begin
+        OpenDataEndpoints();
+        ArmDataOut();
+      end;
+      EP0SendZLP();
+      exit;
+    end;
+
+    0x0A: begin // GET_INTERFACE
+      EP0SendData(@usbAltSetting, 1);
+      exit;
+    end;
+
+    0x0B: begin // SET_INTERFACE
+      usbAltSetting := byte(wValue and 0xFF);
+      EP0SendZLP();
+      exit;
+    end;
+  end;
+
+  EP0Stall();
+end;
+
+procedure HandleClassRequest(bmRequestType : byte; bRequest : byte;
+                             wValue : word; wLength : word);
+var
+  len : word;
+begin
+  case bRequest of
+    0x20: begin // SET_LINE_CODING, 7 bytes follow on EP0 OUT
+      if wLength <> 7 then begin
+        EP0Stall();
+        exit;
+      end;
+      usbEp0State := EP0_DATA_OUT;
+      EP0ArmOut();
+      exit;
+    end;
+
+    0x21: begin // GET_LINE_CODING
+      len := wLength;
+      if len > 7 then
+        len := 7;
+      EP0SendData(@usbLineCoding[0], len);
+      exit;
+    end;
+
+    0x22: begin // SET_CONTROL_LINE_STATE: bit0 = DTR, bit1 = RTS
+      usbControlLineState := wValue;
+      EP0SendZLP();
+      exit;
+    end;
+
+    0x23: begin // SEND_BREAK, accepted, no UART behind this VCP
+      EP0SendZLP();
+      exit;
+    end;
+  end;
+
+  EP0Stall();
+end;
+
+procedure ProcessSetupPacket;
+var
+  bmRequestType, bRequest : byte;
+  wValue, wIndex, wLength : word;
+begin
+  inc(usbDbgSetup);
+  bmRequestType := usbSetup[0];
+  bRequest := usbSetup[1];
+  usbDbgLastBmReq := bmRequestType;
+  usbDbgLastReq := bRequest;
+  wValue := word(usbSetup[2]) or (word(usbSetup[3]) shl 8);
+  wIndex := word(usbSetup[4]) or (word(usbSetup[5]) shl 8);
+  wLength := word(usbSetup[6]) or (word(usbSetup[7]) shl 8);
+
+  case (bmRequestType and 0x60) of
+    0x00: HandleStandardRequest(bmRequestType, bRequest, wValue, wIndex, wLength);
+    0x20: HandleClassRequest(bmRequestType, bRequest, wValue, wLength)
+  else
+    EP0Stall();
+  end;
+end;
+
+// ------------------------------------------------------------- RXFIFO events
+
+procedure HandleRxFifo;
+var
+  status : dword;
+  epnum, pktsts : byte;
+  bcnt, i : word;
+begin
+  status := OTGRd(O_GRXSTSP);
+  epnum := byte(status and 0x0F);
+  bcnt := word((status shr 4) and 0x7FF);
+  pktsts := byte((status shr 17) and 0x0F);
+
+  case pktsts of
+    PKT_SETUP_DATA: begin
+      if bcnt >= 8 then
+        FifoRead(@usbSetup[0], 8)
+      else
+        FifoDrain(bcnt);
+      exit;
+    end;
+
+    PKT_OUT_DATA: begin
+      if bcnt = 0 then
+        exit;
+
+      if epnum = 0 then begin
+        if (usbEp0State = EP0_DATA_OUT) and (bcnt = 7) then
+          FifoRead(@usbLineCoding[0], 7)
+        else
+          FifoDrain(bcnt);
+        exit;
+      end;
+
+      if epnum = 1 then begin
+        if bcnt > 64 then begin
+          FifoDrain(bcnt);
+          exit;
+        end;
+        inc(usbDbgOutPkt);
+        FifoRead(@usbEpOutBuf[0], bcnt);
+        for i := 0 to bcnt-1 do
+          PushRxByte(usbEpOutBuf[i]);
+        exit;
+      end;
+
+      FifoDrain(bcnt);
+      exit;
+    end;
+  end;
+
+  if bcnt > 0 then
+    FifoDrain(bcnt);
+end;
+
+procedure HandleOutEndpoints;
+var
+  daint, flags : dword;
+begin
+  daint := (OTGRd(0x818) shr 16) and 0xFFFF;
+
+  if (daint and 0x0001) <> 0 then begin
+    flags := OTGRd(O_DOEPINT0);
+    OTGWr(O_DOEPINT0, flags);
+
+    if (flags and 0x08) <> 0 then begin      // STUP: SETUP stage complete
+      ProcessSetupPacket();
+    end else if (flags and 0x01) <> 0 then begin  // XFRC on a real data stage
+      if usbEp0State = EP0_DATA_OUT then begin
+        EP0SendZLP();
+      end else usbEp0State := EP0_IDLE;
+      EP0PrepareSetup();
+    end;
+  end;
+
+  if (daint and 0x0002) <> 0 then begin
+    flags := OTGRd(O_DOEPINT0 + O_EPSTEP);
+    OTGWr(O_DOEPINT0 + O_EPSTEP, flags);
+    if (flags and 0x01) <> 0 then     // XFRC: packet already drained by RXFLVL
+      ArmDataOut();
+  end;
+end;
+
+procedure HandleInEndpoints;
+var
+  daint, flags : dword;
+begin
+  daint := OTGRd(0x818) and 0xFFFF;
+
+  if (daint and 0x0001) <> 0 then begin
+    flags := OTGRd(O_DIEPINT0);
+    OTGWr(O_DIEPINT0, flags);
+    if (flags and 0x01) <> 0 then begin // XFRC
+      if usbEp0State = EP0_DATA_IN then begin
+        if usbEp0InRemaining > 0 then
+          EP0SendNext()
+        else begin
+          usbEp0State := EP0_STATUS_OUT;
+          EP0ArmOut();
+        end;
+      end else begin
+        usbEp0State := EP0_IDLE;
+        EP0PrepareSetup();
+      end;
+    end;
+  end;
+
+  if (daint and 0x0002) <> 0 then begin
+    flags := OTGRd(O_DIEPINT0 + O_EPSTEP);
+    OTGWr(O_DIEPINT0 + O_EPSTEP, flags);
+  end;
+
+  if (daint and 0x0004) <> 0 then begin
+    flags := OTGRd(O_DIEPINT0 + 2*O_EPSTEP);
+    OTGWr(O_DIEPINT0 + 2*O_EPSTEP, flags);
+  end;
+end;
+
+procedure HandleReset;
+var
+  i : byte;
+begin
+  inc(usbDbgReset);
+  usbConfigValue := 0;
+  usbEp0InRemaining := 0;
+  usbRxHead := 0;
+  usbRxTail := 0;
+  OTGClr(O_DCTL, 0x00000001);       // clear RWUSIG
+
+  OTGWr(O_GRSTCTL, GR_TXFFLSH or (dword(0x10) shl 6));
+  if not OTGWait(O_GRSTCTL, GR_TXFFLSH, false) then exit;
+  OTGWr(O_GRSTCTL, GR_RXFFLSH);
+  if not OTGWait(O_GRSTCTL, GR_RXFFLSH, false) then exit;
+
+  for i := 0 to 3 do begin
+    OTGWr(O_DIEPINT0 + dword(i)*O_EPSTEP, 0xFB7F);
+    OTGWr(O_DOEPINT0 + dword(i)*O_EPSTEP, 0xFB7F);
+  end;
+
+  OTGWr(O_DAINTMSK, 0x00010001);
+  OTGWr(O_DOEPMSK, 0x0000000B);     // XFRC | EPDISD | STUP
+  OTGWr(O_DIEPMSK, 0x0000000B);
+
+  OTGWr(O_DCFG, OTGRd(O_DCFG) and M_DCFG_DAD);
+  usbEp0State := EP0_IDLE;
+
+  EP0PrepareSetup();
+end;
+
+procedure HandleEnumDone;
+begin
+  inc(usbDbgEnum);
+  usbDbgEnumSpd := byte((OTGRd(O_DSTS) shr 1) and 0x03);
+
+  OTGWr(O_DIEPCTL0, OTGRd(O_DIEPCTL0) and M_EP0_MPSIZ);
+  OTGSet(O_DCTL, 0x00000100);       // CGINAK
+
+  OTGWr(O_GUSBCFG, (OTGRd(O_GUSBCFG) and M_GUSBCFG_TRDT) or
+                   (dword(6) shl 10));
+end;
+
+// -------------------------------------------------------------- bring-up
+
+function USBClockInit : boolean;
+var
+  startMs : dword;
+begin
+  result := false;
+
+  // PWR: enable and wait for the USB supply regulator.
+  PWR_CR3 := PWR_CR3 or (dword(1) shl 24);          // USB33DEN
+  startMs := TicksMs;
+  while (PWR_CR3 and (dword(1) shl 26)) = 0 do begin
+    if (TicksMs - startMs) >= 20 then exit;
+  end;
+
+  RCC_CR := RCC_CR and M_PLL3ON;                    // PLL3ON = 0
+  startMs := TicksMs;
+  while (RCC_CR and (dword(1) shl 29)) <> 0 do begin
+    if (TicksMs - startMs) >= 20 then exit;
+  end;
+
+  // DIVM3 = 5 (bits 25:20)
+  RCC_PLLCKSELR := (RCC_PLLCKSELR and M_DIVM3) or (dword(5) shl 20);
+
+  // PLL3: ref 4-8 MHz range (RGE = 2, bits 11:10), wide VCO (VCOSEL = 0,
+  // bit 9), fractional off (bit 8), DIVQ3 enabled (bit 23).
+  RCC_PLLCFGR := (RCC_PLLCFGR and M_PLL3CFG) or
+                 (dword(2) shl 10) or (dword(1) shl 23);
+
+  // DIVN3 = 96 -> N-1 = 95; DIVQ3 = 10 -> Q-1 = 9; P and R left at /2.
+  RCC_PLL3DIVR := (dword(1) shl 24) or (dword(9) shl 16) or
+                  (dword(1) shl 9) or dword(95);
+  RCC_PLL3FRACR := 0;
+
+  RCC_CR := RCC_CR or (dword(1) shl 28);            // PLL3ON = 1
+  startMs := TicksMs;
+  while (RCC_CR and (dword(1) shl 29)) = 0 do begin
+    if (TicksMs - startMs) >= 20 then exit;
+  end;
+
+  // USBSEL (RCC_D2CCIP2R bits 21:20) = 10b -> PLL3Q.
+  RCC_D2CCIP2R := (RCC_D2CCIP2R and M_USBSEL) or (dword(2) shl 20);
+
+  // AHB1: OTG2 (USB2_OTG_FS) peripheral clock.
+  RCC_AHB1ENR := RCC_AHB1ENR or (dword(1) shl 27);  // USB2OTGEN
+  result := true;
+end;
+
+procedure USBGpioInit;
+begin
+  // PA11 = OTG2_FS_DM, PA12 = OTG2_FS_DP, both AF10, very high speed, no pull.
+  RCC_AHB4ENR := RCC_AHB4ENR or 0x01;               // GPIOAEN
+
+  GPIOA_MODER := (GPIOA_MODER and M_PIN1112x2) or
+                 (dword(0x0A) shl 22);              // AF mode on 11 and 12
+  GPIOA_OSPEEDR := GPIOA_OSPEEDR or (dword(0x0F) shl 22);
+  GPIOA_PUPDR := GPIOA_PUPDR and M_PIN1112x2;
+  GPIOA_AFRH := (GPIOA_AFRH and M_AFRH1112) or
+                (dword(10) shl 12) or (dword(10) shl 16);
+end;
+
+procedure USBCoreInit;
+begin
+  //
+  OTGClr(O_GCCFG, dword(1) shl 16);   // PWRDWN = 0 while the PHY is switched
+  OTGSet(O_GUSBCFG, dword(1) shl 6);  // PHYSEL = 1, internal FS PHY
+  Delay_ms(2);
+
+  usbDbgInitStage := 1;
+  if not OTGWait(O_GRSTCTL, GR_AHBIDL, true) then begin
+    usbDbgInitStage := 0x81;
+    exit;
+  end;
+
+  usbDbgInitStage := 2;
+  OTGSet(O_GRSTCTL, GR_CSRST);
+  if not OTGWait(O_GRSTCTL, GR_CSRST, false) then begin
+    usbDbgInitStage := 0x82;
+    exit;
+  end;
+
+  usbDbgInitStage := 3;
+  if not OTGWait(O_GRSTCTL, GR_AHBIDL, true) then begin
+    usbDbgInitStage := 0x83;
+    exit;
+  end;
+
+  OTGWr(O_PCGCCTL, 0);
+
+  // Internal FS PHY, force device mode. PHYSEL is written again because the
+  // core reset restores GUSBCFG defaults.
+  OTGWr(O_GUSBCFG, (dword(1) shl 6) or (dword(6) shl 10) or (dword(1) shl 30));
+  Delay_ms(50);   // RM0433: at least 25 ms for the mode change to settle
+  usbDbgInitStage := 4;
+
+  OTGWr(O_GCCFG, dword(1) shl 16);                  // PWRDWN = 1, VBDEN = 0
+  OTGSet(O_GOTGCTL, (dword(1) shl 6) or (dword(1) shl 7)); // BVALOEN|BVALOVAL
+
+  // Full speed on the internal PHY.
+  OTGWr(O_DCFG, dword(3));                          // DSPD = 11b
+  OTGSet(O_DCFG, dword(1) shl 2);                   // NZLSOHSK
+
+  //   RX          0..127   (128)
+  //   EP0 IN    128..191   (64)
+  //   EP1 IN    192..255   (64)
+  //   EP2 IN    256..271   (16)
+  OTGWr(O_GRXFSIZ, 128);
+  OTGWr(O_DIEPTXF0, (dword(64) shl 16) or 128);
+  OTGWr(O_DIEPTXF1, (dword(64) shl 16) or 192);
+  OTGWr(O_DIEPTXF2, (dword(16) shl 16) or 256);
+
+  OTGWr(O_GINTMSK, GI_RXFLVL or GI_USBSUSP or GI_USBRST or
+                   GI_ENUMDNE or GI_IEPINT or GI_OEPINT);
+  OTGWr(O_GINTSTS, 0xFFFFFFFF);
+
+  OTGWr(O_GAHBCFG, 0);
+
+  OTGClr(O_DCTL, dword(1) shl 1);                   // SDIS = 0
+  usbDbgInitStage := 5;                             // 5 = core is live
+end;
+
+// ------------------------------------------------------------------- public
+
+procedure USBCDCInit;
+begin
+  usbRxHead := 0;
+  usbRxTail := 0;
+  usbConfigValue := 0;
+  usbAltSetting := 0;
+  usbControlLineState := 0;
+  usbEp0State := EP0_IDLE;
+  usbPendingAddress := 0;
+  usbEp0InRemaining := 0;
+
+  usbDbgReset := 0;
+  usbDbgEnum := 0;
+  usbDbgSetup := 0;
+  usbDbgStall := 0;
+  usbDbgSetCfg := 0;
+  usbDbgOutPkt := 0;
+  usbDbgLastBmReq := 0;
+  usbDbgLastReq := 0;
+  usbDbgStallBmReq := 0;
+  usbDbgStallReq := 0;
+  usbDbgEnumSpd := 0xFF;
+  usbDbgInitStage := 0;
+
+  usbLineCoding[0] := 0x00;
+  usbLineCoding[1] := 0xC2;
+  usbLineCoding[2] := 0x01;
+  usbLineCoding[3] := 0x00;
+  usbLineCoding[4] := 0;      // 1 stop bit
+  usbLineCoding[5] := 0;      // no parity
+  usbLineCoding[6] := 8;      // 8 data bits
+
+  if not USBClockInit() then begin
+    usbDbgInitStage := 0x84;
+    exit;
+  end;
+  USBGpioInit();
+  USBCoreInit();
+end;
+
+procedure USBCDCProcess;
+var
+  ints : dword;
+  budget : byte;
+begin
+  if usbDbgInitStage <> 5 then exit;
+  ints := OTGRd(O_GINTSTS);
+
+  if (ints and GI_USBRST) <> 0 then begin
+    OTGWr(O_GINTSTS, GI_USBRST);
+    HandleReset();
+  end;
+
+  if (ints and GI_ENUMDNE) <> 0 then begin
+    OTGWr(O_GINTSTS, GI_ENUMDNE);
+    HandleEnumDone();
+  end;
+
+  budget := 8;
+  while (OTGRd(O_GINTSTS) and GI_RXFLVL) <> 0 do begin
+    HandleRxFifo();
+    dec(budget);
+    if budget = 0 then exit;
+  end;
+
+  if (OTGRd(O_GINTSTS) and GI_OEPINT) <> 0 then
+    HandleOutEndpoints();
+
+  if (OTGRd(O_GINTSTS) and GI_IEPINT) <> 0 then
+    HandleInEndpoints();
+
+  if (ints and GI_USBSUSP) <> 0 then
+    OTGWr(O_GINTSTS, GI_USBSUSP);
+end;
+
+function USBCDCAvailable : boolean;
+begin
+  result := usbRxHead <> usbRxTail;
+end;
+
+function USBCDCReadByte : char;
+begin
+  result := #0;
+  if usbRxHead = usbRxTail then
+    exit;
+
+  result := usbRxBuf[usbRxTail];
+  inc(usbRxTail);
+  if usbRxTail >= USBCDC_RX_SIZE then
+    usbRxTail := 0;
+end;
+
+function USBCDCConfigured : boolean;
+begin
+  result := usbConfigValue <> 0;
+end;
+
+function USBCDCTrySend(p : ^byte; n : word) : boolean;
+begin
+  result := false;
+  if (usbConfigValue = 0) or (n = 0) or (n > USB_EP_BULK_MPS) then exit;
+  if (OTGRd(O_DIEPCTL0 + O_EPSTEP) and EP_EPENA) <> 0 then exit;
+  if (OTGRd(O_DTXFSTS0 + O_EPSTEP) and 0xFFFF) < ((n + 3) div 4) then exit;
+
+  OTGWr(O_DIEPTSIZ0 + O_EPSTEP, (dword(1) shl 19) or dword(n));
+  OTGSet(O_DIEPCTL0 + O_EPSTEP, EP_EPENA or EP_CNAK);
+  FifoWrite(1, p, n);
+  result := true;
+end;
+
+end.

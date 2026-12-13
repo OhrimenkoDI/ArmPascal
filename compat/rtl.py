@@ -73,7 +73,7 @@ def _cache_lock(backend, folder, timeout=5.0):
         yield
 
 
-def ensure_compact_rtl(backend, arch='ARMV6M', fpu='SOFT'):
+def ensure_compact_rtl(backend, arch='ARMV6M', fpu='SOFT', *, eabi=False):
     if arch not in ('ARMV6M','ARMV7M','ARMV7EM'):
         raise ValueError('Unsupported compact RTL architecture')
     compiler = ROOT/'fpc-arm/source/compiler/ppcrossarm.exe'
@@ -85,6 +85,8 @@ def ensure_compact_rtl(backend, arch='ARMV6M', fpu='SOFT'):
                        if p.is_file() and p.suffix.lower() in ('.inc','.pp','.pas','.cfg','.s'))
     identity = {'architecture':arch, 'fpu':fpu, 'compilerSha256':sha(compiler), 'assemblerSha256':sha(gnu/'arm-none-eabi-as.exe'),
                 'sourceHashes':{p.relative_to(ROOT).as_posix():sha(p) for p in sorted(sources)}}
+    if eabi:
+        identity['abi'] = 'EABI'
     fingerprint = hashlib.sha256(json.dumps(identity,sort_keys=True).encode()).hexdigest()
     out = ROOT/'build/compat-rtl'/fingerprint[:16]
     marker = out/'rtl-result.json'
@@ -102,6 +104,8 @@ def ensure_compact_rtl(backend, arch='ARMV6M', fpu='SOFT'):
         for name in artifacts: (out/name).unlink(missing_ok=True)
         common = [str(compiler),'-n','-Tembedded','-Cp'+arch,'-Cf'+fpu,'-O2','-CX','-Ur','-Xr','-darm',
                   '-FD'+str(gnu),'-XParm-none-eabi-','-Fu'+str(out),'-FU'+str(out),'-FE'+str(out)]
+        if eabi:
+            common.append('-CaEABI')
         if arch == 'ARMV7EM' and fpu == 'FPV4_S16':
             # Apply only in this fingerprint's private RTL build. Both the
             # original include and this patch generator are fingerprinted.

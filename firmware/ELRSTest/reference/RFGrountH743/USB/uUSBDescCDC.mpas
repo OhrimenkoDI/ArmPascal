@@ -1,0 +1,86 @@
+// Дескрипторы USB CDC-ACM для устройства STM32H743 OTG2_FS.
+//
+// Структура соответствует набору дескрипторов RFGround (F401), чтобы хост
+// видел ту же топологию классов, но строки идентифицируют плату H743:
+//   IF0 = класс связи (ACM), прерывание-уведомление EP2 IN
+//   IF1 = класс CDC Data,   bulk EP1 OUT / EP1 IN
+
+unit uUSBDescCDC;
+
+const
+  USB_DESC_DEVICE = 1;
+  USB_DESC_CONFIG = 2;
+  USB_DESC_STRING = 3;
+
+  USB_EP0_MPS = 64;
+  USB_EP_BULK_MPS = 64;
+  USB_EP_INT_MPS = 8;
+
+  USB_EP_CMD_IN = 0x82;   // interrupt IN, уведомления о состоянии линии
+  USB_EP_DATA_OUT = 0x01; // bulk OUT, хост -> устройство
+  USB_EP_DATA_IN = 0x81;  // bulk IN, устройство -> хост
+
+const
+  USBDeviceDesc : array[18] of byte = (
+    18,                 // bLength
+    0x01,               // bDescriptorType = DEVICE
+    0x00, 0x02,         // bcdUSB = 2.00
+    0x02,               // bDeviceClass = CDC
+    0x00,               // bDeviceSubClass
+    0x00,               // bDeviceProtocol
+    64,                 // bMaxPacketSize0
+    0xBC, 0x2D,         // idVendor  = 0x2DBC
+    0x03, 0x04,         // idProduct = 0x0403
+    0x00, 0x01,         // bcdDevice = 1.00
+    0x01,               // iManufacturer
+    0x02,               // iProduct
+    0x03,               // iSerialNumber
+    0x01                // bNumConfigurations
+  );
+
+const
+  USBConfigDesc : array[67] of byte = (
+    // Конфигурация: 2 интерфейса, питание от шины, 100 мА
+    0x09, 0x02, 0x43, 0x00, 0x02, 0x01, 0x00, 0x80, 50,
+
+    // Интерфейс 0: класс связи, ACM, протокол AT-команд
+    0x09, 0x04, 0x00, 0x00, 0x01, 0x02, 0x02, 0x01, 0x00,
+    0x05, 0x24, 0x00, 0x10, 0x01,           // Header, CDC 1.10
+    0x05, 0x24, 0x01, 0x00, 0x01,           // Call Management, data IF = 1
+    0x04, 0x24, 0x02, 0x02,                 // ACM, supports line coding
+    0x05, 0x24, 0x06, 0x00, 0x01,           // Union, master 0, slave 1
+    0x07, 0x05, 0x82, 0x03, 0x08, 0x00, 0x10, // EP2 IN, interrupt, 8, 16 ms
+
+    // Интерфейс 1: класс CDC Data
+    0x09, 0x04, 0x01, 0x00, 0x02, 0x0A, 0x00, 0x00, 0x00,
+    0x07, 0x05, 0x01, 0x02, 0x40, 0x00, 0x00, // EP1 OUT, bulk, 64
+    0x07, 0x05, 0x81, 0x02, 0x40, 0x00, 0x00  // EP1 IN,  bulk, 64
+  );
+
+// Строковые дескрипторы заранее закодированы в UTF-16LE: bLength, bDescriptorType, данные.
+const
+  USBStrLangID : array[4] of byte = (
+    4, 0x03, 0x09, 0x04                      // 0x0409 = en-US
+  );
+
+  USBStrManufacturer : array[22] of byte = (
+    22, 0x03,
+    'O', 0, 'k', 0, 'h', 0, 'r', 0, 'i', 0,
+    'm', 0, 'e', 0, 'n', 0, 'k', 0, 'o', 0
+  );
+
+  USBStrProduct : array[34] of byte = (
+    34, 0x03,
+    'R', 0, 'F', 0, 'G', 0, 'r', 0, 'o', 0, 'u', 0, 'n', 0, 't', 0,
+    'H', 0, '7', 0, '4', 0, '3', 0, ' ', 0, 'V', 0, 'C', 0, 'P', 0
+  );
+
+  USBStrSerial : array[30] of byte = (
+    30, 0x03,
+    'H', 0, '7', 0, '4', 0, '3', 0, '-', 0, 'C', 0, 'D', 0,
+    'C', 0, '-', 0, '0', 0, '0', 0, '0', 0, '0', 0, '1', 0
+  );
+
+implementation
+
+end.

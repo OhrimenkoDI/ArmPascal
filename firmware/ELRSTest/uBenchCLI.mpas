@@ -1,0 +1,310 @@
+unit uBenchCLI;
+
+uses uELRSTBS, uLPUART1RX, uUSBCDCH743;
+
+procedure BenchCLIProcess(nowMs : dword);
+
+implementation
+
+const
+  FW_VERSION : string[5] = '1.0.2';
+  STREAM_PERIOD_MS = 100;
+  TXT_WAIT_CHANNELS : string[30] = 'channels waiting for CRSF 0x16';
+  TXT_CH_AGE : string[16] = 'channels age_ms=';
+  TXT_CH_STALE : string[6] = ' stale';
+  TXT_CH_RAW : string[4] = ' raw';
+  TXT_CH_US : string[2] = 'us';
+  TXT_UART_BYTES : string[23] = 'uart baud=400000 bytes=';
+  TXT_UART_ORE : string[5] = ' ore=';
+  TXT_UART_FE : string[4] = ' fe=';
+  TXT_UART_NE : string[4] = ' ne=';
+  TXT_UART_DROP : string[11] = ' ring_drop=';
+  TXT_CRSF_OK : string[8] = 'crsf ok=';
+  TXT_CRSF_CRC : string[9] = ' crc_err=';
+  TXT_CRSF_LENGTH : string[9] = ' len_err=';
+  TXT_CRSF_SYNC : string[11] = ' sync_drop=';
+  TXT_CRSF_OTHER : string[7] = ' other=';
+  TXT_CRSF_SUBSET : string[13] = ' subset_0x17=';
+  TXT_RC_COUNT : string[8] = 'rc_0x16=';
+  TXT_RC_RATE : string[7] = ' rc_hz=';
+  TXT_RC_AGE : string[11] = ' rc_age_ms=';
+  TXT_LINK_COUNT : string[11] = ' link_0x14=';
+  TXT_LINK_RATE : string[9] = ' link_hz=';
+  TXT_LINK_AGE : string[13] = ' link_age_ms=';
+  TXT_LINK_LQ : string[8] = 'link LQ=';
+  TXT_LINK_RSSI1 : string[11] = ' RSSI1_dBm=';
+  TXT_LINK_RSSI2 : string[11] = ' RSSI2_dBm=';
+  TXT_LINK_SNR : string[5] = ' SNR=';
+  TXT_LINK_ANTENNA : string[9] = ' antenna=';
+  TXT_LINK_RF : string[12] = ' rf_profile=';
+  TXT_LINK_POWER : string[12] = ' power_code=';
+  TXT_LINK_DLQ : string[9] = ' down_LQ=';
+  TXT_LINK_DRSSI : string[15] = ' down_RSSI_dBm=';
+  TXT_LINK_DSNR : string[10] = ' down_SNR=';
+  TXT_USB_STAGE : string[10] = 'usb stage=';
+  TXT_USB_RESET : string[7] = ' reset=';
+  TXT_USB_ENUM : string[6] = ' enum=';
+  TXT_USB_SETUP : string[7] = ' setup=';
+  TXT_USB_STALL : string[7] = ' stall=';
+  TXT_USB_CFG : string[9] = ' set_cfg=';
+  TXT_USB_OUT : string[9] = ' out_pkt=';
+  TXT_HELP_TEXT : string[67] = 'help | version | usb | stat | channels | channels on | channels off';
+  TXT_VERSION_TEXT : string[20] = 'PROJECT=ELRSTest FW=';
+  TXT_PORT_TEXT : string[33] = ' RX=PB7 TX=PB6 LPUART1=400000/8N1';
+  TXT_STREAM_ON : string[20] = 'OK channels on 10 Hz';
+  TXT_STREAM_OFF : string[15] = 'OK channels off';
+  TXT_UNKNOWN_COMMAND : string[29] = 'ERR unknown command; use help';
+  TXT_LONG_COMMAND : string[20] = 'ERR command too long';
+  CMD_HELP : string[4] = 'help';
+  CMD_VERSION : string[7] = 'version';
+  CMD_USB : string[3] = 'usb';
+  CMD_STAT : string[4] = 'stat';
+  CMD_CRSF_STAT : string[9] = 'crsf stat';
+  CMD_CHANNELS : string[8] = 'channels';
+  CMD_CHANNELS_ON : string[11] = 'channels on';
+  CMD_CHANNELS_OFF : string[12] = 'channels off';
+
+var
+  command : string[40];
+  commandLength : byte;
+  commandOverflow, streaming : boolean;
+  lastStreamMs, lastUSBReset : dword;
+  sampleMs, sampleRC, sampleLink, rcHz, linkHz : dword;
+  txBuffer : array[0..639] of byte;
+  txOffset, txLength : word;
+
+procedure PutChar(value : char);
+begin
+  if txLength >= 640 then exit;
+  txBuffer[txLength] := byte(value);
+  inc(txLength);
+end;
+
+procedure PutText(value : ^char);
+begin
+  while value^ <> #0 do begin
+    PutChar(value^);
+    inc(value);
+  end;
+end;
+
+procedure PutNumber(value : dword);
+var
+  digits : array[0..9] of char;
+  count : byte;
+begin
+  count := 0;
+  repeat
+    digits[count] := chr(byte(value mod 10) + 48);
+    inc(count);
+    value := value div 10;
+  until value = 0;
+  repeat
+    dec(count);
+    PutChar(digits[count]);
+  until count = 0;
+end;
+
+procedure PutSigned(value : integer);
+begin
+  if value < 0 then begin
+    PutChar('-');
+    PutNumber(dword(-value));
+  end else PutNumber(dword(value));
+end;
+
+procedure NewLine;
+begin
+  PutChar(#13);
+  PutChar(#10);
+end;
+
+procedure PrintChannels(nowMs : dword);
+var
+  i : byte;
+  age : dword;
+begin
+  if not elrsRCSeen then begin
+    PutText(@TXT_WAIT_CHANNELS[0]);
+    NewLine;
+    exit;
+  end;
+
+  age := nowMs - elrsLastRCMs;
+  PutText(@TXT_CH_AGE[0]); PutNumber(age);
+  if age >= ELRS_RC_TIMEOUT_MS then begin
+    PutText(@TXT_CH_STALE[0]); NewLine;
+    exit;
+  end;
+  PutText(@TXT_CH_RAW[0]);
+  for i := 0 to 15 do begin
+    PutChar(' '); PutNumber(elrsRaw[i]);
+  end;
+  NewLine;
+  PutText(@TXT_CH_US[0]);
+  for i := 0 to 15 do begin
+    PutChar(' '); PutNumber(elrsUs[i]);
+  end;
+  NewLine;
+end;
+
+procedure PrintStats(nowMs : dword);
+begin
+  PutText(@TXT_UART_BYTES[0]); PutNumber(uartBytes);
+  PutText(@TXT_UART_ORE[0]); PutNumber(uartOverrun);
+  PutText(@TXT_UART_FE[0]); PutNumber(uartFraming);
+  PutText(@TXT_UART_NE[0]); PutNumber(uartNoise);
+  PutText(@TXT_UART_DROP[0]); PutNumber(uartDropped); NewLine;
+
+  PutText(@TXT_CRSF_OK[0]); PutNumber(elrsFrames);
+  PutText(@TXT_CRSF_CRC[0]); PutNumber(elrsCRCError);
+  PutText(@TXT_CRSF_LENGTH[0]); PutNumber(elrsLengthError);
+  PutText(@TXT_CRSF_SYNC[0]); PutNumber(elrsSyncDiscarded);
+  PutText(@TXT_CRSF_OTHER[0]); PutNumber(elrsOtherFrames);
+  PutText(@TXT_CRSF_SUBSET[0]); PutNumber(elrsSubsetFrames); NewLine;
+
+  PutText(@TXT_RC_COUNT[0]); PutNumber(elrsRCFrames);
+  PutText(@TXT_RC_RATE[0]); PutNumber(rcHz);
+  PutText(@TXT_RC_AGE[0]);
+  if elrsRCSeen then PutNumber(nowMs - elrsLastRCMs) else PutChar('-');
+  PutText(@TXT_LINK_COUNT[0]); PutNumber(elrsLinkFrames);
+  PutText(@TXT_LINK_RATE[0]); PutNumber(linkHz);
+  PutText(@TXT_LINK_AGE[0]);
+  if elrsLinkSeen then PutNumber(nowMs - elrsLastLinkMs) else PutChar('-');
+  NewLine;
+
+  if elrsLinkSeen then begin
+    PutText(@TXT_LINK_LQ[0]); PutNumber(elrsLQ);
+    PutText(@TXT_LINK_RSSI1[0]); PutSigned(-integer(elrsRSSI1));
+    PutText(@TXT_LINK_RSSI2[0]); PutSigned(-integer(elrsRSSI2));
+    PutText(@TXT_LINK_SNR[0]); PutSigned(elrsSNR);
+    PutText(@TXT_LINK_ANTENNA[0]); PutNumber(elrsActiveAntenna);
+    PutText(@TXT_LINK_RF[0]); PutNumber(elrsRFProfile);
+    PutText(@TXT_LINK_POWER[0]); PutNumber(elrsTxPower);
+    PutText(@TXT_LINK_DLQ[0]); PutNumber(elrsDownLQ);
+    PutText(@TXT_LINK_DRSSI[0]); PutSigned(-integer(elrsDownRSSI));
+    PutText(@TXT_LINK_DSNR[0]); PutSigned(elrsDownSNR);
+    NewLine;
+  end;
+end;
+
+procedure PrintUSB;
+begin
+  PutText(@TXT_USB_STAGE[0]); PutNumber(usbDbgInitStage);
+  PutText(@TXT_USB_RESET[0]); PutNumber(usbDbgReset);
+  PutText(@TXT_USB_ENUM[0]); PutNumber(usbDbgEnum);
+  PutText(@TXT_USB_SETUP[0]); PutNumber(usbDbgSetup);
+  PutText(@TXT_USB_STALL[0]); PutNumber(usbDbgStall);
+  PutText(@TXT_USB_CFG[0]); PutNumber(usbDbgSetCfg);
+  PutText(@TXT_USB_OUT[0]); PutNumber(usbDbgOutPkt);
+  NewLine;
+end;
+
+function CommandEquals(expected : ^char) : boolean;
+var
+  i : byte;
+begin
+  result := false;
+  i := 0;
+  while i < commandLength do begin
+    if command[i] <> expected^ then exit;
+    inc(expected);
+    inc(i);
+  end;
+  result := expected^ = #0;
+end;
+
+procedure HandleCommand(nowMs : dword);
+begin
+  if CommandEquals(@CMD_HELP[0]) then begin
+    PutText(@TXT_HELP_TEXT[0]);
+    NewLine;
+  end else if CommandEquals(@CMD_VERSION[0]) then begin
+    PutText(@TXT_VERSION_TEXT[0]); PutText(@FW_VERSION[0]);
+    PutText(@TXT_PORT_TEXT[0]); NewLine;
+  end else if CommandEquals(@CMD_USB[0]) then begin
+    PrintUSB;
+  end else if CommandEquals(@CMD_STAT[0]) or CommandEquals(@CMD_CRSF_STAT[0]) then begin
+    PrintStats(nowMs);
+  end else if CommandEquals(@CMD_CHANNELS[0]) then begin
+    PrintChannels(nowMs);
+  end else if CommandEquals(@CMD_CHANNELS_ON[0]) then begin
+    streaming := true;
+    lastStreamMs := nowMs - STREAM_PERIOD_MS;
+    PutText(@TXT_STREAM_ON[0]); NewLine;
+  end else if CommandEquals(@CMD_CHANNELS_OFF[0]) then begin
+    streaming := false;
+    PutText(@TXT_STREAM_OFF[0]); NewLine;
+  end else begin
+    PutText(@TXT_UNKNOWN_COMMAND[0]); NewLine;
+  end;
+end;
+
+procedure BenchCLIProcess(nowMs : dword);
+var
+  c : char;
+  budget : byte;
+  chunk : word;
+  elapsed : dword;
+begin
+  elapsed := nowMs - sampleMs;
+  if elapsed >= 1000 then begin
+    rcHz := ((elrsRCFrames - sampleRC) * 1000) div elapsed;
+    linkHz := ((elrsLinkFrames - sampleLink) * 1000) div elapsed;
+    sampleMs := nowMs;
+    sampleRC := elrsRCFrames;
+    sampleLink := elrsLinkFrames;
+  end;
+
+  if (lastUSBReset <> usbDbgReset) or (not USBCDCConfigured) then begin
+    lastUSBReset := usbDbgReset;
+    streaming := false;
+    commandLength := 0;
+    commandOverflow := false;
+    txLength := 0;
+    txOffset := 0;
+    exit;
+  end;
+
+  if txOffset < txLength then begin
+    chunk := txLength - txOffset;
+    // Short USB packets also terminate host reads at exact 64-byte boundaries.
+    if chunk > 63 then chunk := 63;
+    if not USBCDCTrySend(@txBuffer[txOffset], chunk) then exit;
+    txOffset := txOffset + chunk;
+    if txOffset < txLength then exit;
+    txOffset := 0;
+    txLength := 0;
+  end;
+
+  budget := 32;
+  while (budget > 0) and USBCDCAvailable do begin
+    dec(budget);
+    c := USBCDCReadByte;
+    if (c = #13) or (c = #10) then begin
+      if commandOverflow then begin
+        PutText(@TXT_LONG_COMMAND[0]); NewLine;
+      end else if commandLength > 0 then begin
+        HandleCommand(nowMs);
+      end;
+      commandLength := 0;
+      commandOverflow := false;
+      if txLength > 0 then exit;
+    end else if (c = #8) or (c = #127) then begin
+      if commandLength > 0 then dec(commandLength);
+    end else if (c >= ' ') and (c <= '~') then begin
+      if commandLength < 40 then begin
+        if (c >= 'A') and (c <= 'Z') then c := chr(byte(c) + 32);
+        command[commandLength] := c;
+        inc(commandLength);
+      end else commandOverflow := true;
+    end;
+  end;
+
+  if streaming and ((nowMs - lastStreamMs) >= STREAM_PERIOD_MS) then begin
+    lastStreamMs := nowMs;
+    PrintChannels(nowMs);
+  end;
+end;
+
+end.

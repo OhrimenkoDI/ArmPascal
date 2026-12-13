@@ -1,0 +1,56 @@
+unit uELRSClock;
+
+procedure Clock_Fix_400MHz;
+procedure TicksInit;
+function TicksMs : dword;
+
+implementation
+
+var
+  tickCounter : dword; volatile;
+
+procedure Clock_Fix_400MHz;
+begin
+  // mPARM startup enables the external 25 MHz crystal and sets VOS.
+  // Reconfigure PLL1 from a known SYSCLK source with PLL1 disabled.
+  RCC_CR := RCC_CR or 0x00000001;
+  while (RCC_CR and 0x00000004) = 0 do begin end;
+  RCC_CFGR := RCC_CFGR and 0xFFFFFFF8;
+  while (RCC_CFGR and 0x00000038) <> 0 do begin end;
+  RCC_CR := (RCC_CR or 0x00010000) and 0xFEFFFFFF;
+  while (RCC_CR and 0x02020000) <> 0x00020000 do begin end;
+
+  // RoketPas: SYSCLK/CPU=400 MHz, HCLK=200 MHz, all APBs=100 MHz.
+  RCC_D1CFGR := 0x00000048;
+  RCC_D2CFGR := 0x00000440;
+  RCC_D3CFGR := 0x00000040;
+  FLASH_ACR := (FLASH_ACR and 0xFFFFFFC0) or 0x00000024;
+  RCC_PLLCKSELR := 0x00000052;  // HSE / 5
+  RCC_PLLCFGR := 0x00010008;    // wide VCO, reference 4-8 MHz, PLL1P enabled
+  RCC_PLL1DIVR := 0x0101004F;   // VCO 400 MHz, P / 1
+  RCC_CR := RCC_CR or 0x01000000;
+  while (RCC_CR and 0x02000000) = 0 do begin end;
+  RCC_CFGR := (RCC_CFGR and 0xFFFFFFF8) or 0x00000003;
+  while (RCC_CFGR and 0x00000038) <> 0x00000018 do begin end;
+end;
+
+procedure Int_SysTick(); iv IVT_INT_SysTick; ics ICS_AUTO;
+begin
+  inc(tickCounter);
+end;
+
+procedure TicksInit;
+begin
+  tickCounter := 0;
+  STK_CSR := 0;
+  STK_RVR := 399999;
+  STK_CVR := 0;
+  STK_CSR := 7;
+end;
+
+function TicksMs : dword;
+begin
+  result := tickCounter;
+end;
+
+end.

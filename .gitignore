@@ -8,6 +8,12 @@
 /tmp/
 /legacy-snapshots/
 /vscode-arm-pascal/dist/
+# Local tools and reports for the MiniSTM32H743 comparison.
+/tools/build_mini_h743.py
+/tools/mini_h743_abi.py
+/tests/check_mini_h743.py
+/docs/prompts/MINI_STM32H743_COMPARISON.md
+/reports/MINI_STM32H743_*
 __pycache__/
 *.pyc
 *.log
@@ -21,3 +27,4 @@ __pycache__/
 *.bin
 *.vsix
 .local.json
+examples/*
