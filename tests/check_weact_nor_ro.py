@@ -68,7 +68,8 @@ def build(gnu, rtl, opt):
 
 def emulate(binary, symbols):
     return [scenario(binary,symbols,case) for case in ('normal','puya','unknown','busy','latch','timeout','mismatch',
-            'delayed','rx_timeout','tx_timeout','eot_timeout','overrun','mode_fault','frame_error')]
+            'delayed','rx_timeout','tx_timeout','eot_timeout','overrun','mode_fault','frame_error',
+            'qdelay','qshort','qtimeout','qerror','qlate','qextra','qcomplete')]
 
 
 def scenario(binary,symbols,case):
@@ -95,6 +96,9 @@ def scenario(binary,symbols,case):
     incoming = bytearray()
     peak = polls = 0
     errors = {'rx_timeout':3,'tx_timeout':3,'eot_timeout':3,'overrun':1,'mode_fault':1,'frame_error':1}
+    qfail = {'qshort':1,'qtimeout':3,'qerror':1,'qlate':1,'qextra':1,'qcomplete':3}
+    qavailable = qwords = qpolls = aborts = 0
+    unaligned = False
     op = index = base = mode = count = 0
     ticks = 0
     last = [(1 << chip[2])-SIZE for chip in ids]
@@ -110,7 +114,7 @@ def scenario(binary,symbols,case):
         if addr == tick:
             ticks += 1
             # A delayed-ready poll does not itself cost one millisecond.
-            put(tick,ticks//100 if case=='delayed' else ticks)
+            put(tick,ticks//100 if case in ('delayed','qdelay') else ticks)
         elif word(rcc) & 0x1000000:
             put(rcc,word(rcc) | 0x2000000)
 
@@ -184,16 +188,51 @@ def scenario(binary,symbols,case):
             peak = max(peak,len(incoming))
 
     def quad(machine,access,addr,width,value,_):
-        nonlocal op,index,base,mode,count
+        nonlocal op,index,base,mode,count,qavailable,qwords,qpolls,aborts
         offset = addr-QSPI
-        assert width == (1 if offset==0x20 else 4)
+        block = op==3 and mode==1
+        assert width == ((4 if block and not unaligned else 1) if offset==0x20 else 4)
         if access == UC_MEM_READ:
+            if offset == 8 and block:
+                qpolls += 1
+                remaining = count-index
+                qavailable = min(32,remaining)
+                flags = 2 if remaining<=32 else 4
+                if case=='qdelay' and remaining and qpolls%3:
+                    qavailable,flags = 15,0
+                if case=='qtimeout' and index==16:
+                    qavailable,flags = 0,32
+                if case=='qshort' and remaining==16:
+                    qavailable,flags = 15,2
+                if case=='qerror' and index==32:
+                    flags |= 1 | 32
+                if remaining==0:
+                    if case=='qlate':
+                        flags |= 1
+                    if case=='qextra':
+                        qavailable = 1
+                    if case=='qcomplete':
+                        flags = 32
+                put(addr,flags | (qavailable<<8))
             if offset == 0x20:
-                assert mode==1 and index<count
-                cpu.mem_write(addr,bytes([data(1,op,base,index)]))
-                index += 1
+                assert mode==1 and index+width<=count
+                if block:
+                    assert width<=qavailable
+                    qavailable -= width
+                    if width==4:
+                        qwords += 1
+                cpu.mem_write(addr,bytes(data(1,op,base,index+j) for j in range(width)))
+                index += width
             return
         assert offset != 0x20, 'Unexpected QSPI TX data'
+        if offset == 0 and value&2:
+            aborts += 1
+            mode = 0
+            put(QSPI+8,2)
+        if offset == 12 and block and value==2:
+            assert index==count and case not in qfail
+            mode = 0
+            put(QSPI+8,0)
         if offset == 0x10:
             count = value+1
         elif offset == 0x14:
@@ -233,7 +272,13 @@ def scenario(binary,symbols,case):
             assert traces[0]==[0x9f,5,5,3] and addresses[0]==[0]
             assert word(SPI)==0x1000 and word(SPI+8)==0x10000007
             continue
-        if case in ('normal','puya','mismatch','delayed') or case in errors:
+        if lun==1 and case in qfail:
+            assert part[0]==0 and not part[3] and part[4]==qfail[case],part
+            assert traces[1]==[0x9f,5,5,3] and addresses[1]==[0]
+            if case in ('qtimeout','qcomplete'):
+                assert aborts==1
+            continue
+        if case in ('normal','puya','mismatch','delayed','qdelay') or case in errors or case in qfail:
             assert part[:3] == (0,int.from_bytes(ids[lun],'big'),last[lun]//SIZE+1),part
             assert part[3] == (case!='mismatch')
             assert addresses[lun] == ([0,0,last[lun],last[lun]] if case!='mismatch' else [0,0])
@@ -250,7 +295,21 @@ def scenario(binary,symbols,case):
             assert not part[2] and not part[3] and not addresses[lun]
     if case in ('delayed','rx_timeout'):
         assert peak == 4
-    return dict(case=case,opcodes=traces,maxInFlight=peak)
+    if case in ('normal','puya','qdelay'):
+        assert qwords==4*SIZE//4 and not aborts
+    if case=='puya':
+        # The public block type permits byte alignment. Preserve both guards.
+        unaligned = True
+        buf = OUTPUT+256
+        cpu.mem_write(buf,b'!'*(SIZE+2))
+        for reg,value in zip(arm.REGS,[1,0,buf+1]):
+            cpu.reg_write(reg,value)
+        addr, = [v for k,v in symbols.items() if '_$$_NORREAD$' in k]
+        cpu.reg_write(arm.UC_ARM_REG_LR,symbols['ProbeDone']|1)
+        cpu.emu_start(addr|1,symbols['ProbeDone'],count=2000000)
+        assert cpu.reg_read(arm.UC_ARM_REG_PC)==symbols['ProbeDone'] and cpu.reg_read(arm.REGS[0])==0
+        assert cpu.mem_read(buf,SIZE+2)==b'!'+bytes((41+i*11+(i>>8))&255 for i in range(SIZE))+b'!'
+    return dict(case=case,opcodes=traces,maxInFlight=peak,qspiWordReads=qwords)
 
 
 def main():

@@ -1,0 +1,1050 @@
+{
+  "inputs": {
+    "libraries/stm32cube/h7/weact_nor_ro.pas": "d3c2bdd9a73633105bcfaa8ff1057ce3b1c67621fbf4989516c4bdfa9854c96a",
+    "tests/check_weact_nor_ro.py": "ad17ffbffc8aa235c906518e38eee1da4fdfab7e2e300cfee6f79bf36716a26d",
+    "libraries/stm32cube/h7/weact_sdmmc1.pas": "90307c04b9e95b0ef3922a65bbee3a16c8dab27063c157151e8fbc92cca82a16",
+    "libraries/stm32cube/h7/stm32h7xx_hal_qspi.pas": "686d1feaa239ea88ab24218f23242e66161820256c9df49232ffa264cb447272",
+    "libraries/stm32cube/h7/stm32h7xx_hal_spi.pas": "b91f08d251241655561ea915d85047254d3d1dcf1299945140393b32fad9f341"
+  },
+  "samplesBytes": 32768,
+  "clockHz": 64000000,
+  "builds": {
+    "debug": {
+      "interval": {
+        "start": "240109a6",
+        "read": "240109b6",
+        "end": "240109c8"
+      },
+      "emulated": [
+        {
+          "case": "cache",
+          "status": 1,
+          "calls": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": "stopped",
+          "status": 6,
+          "calls": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": "io",
+          "status": 21,
+          "calls": [
+            384,
+            9,
+            0
+          ]
+        },
+        {
+          "case": "mismatch",
+          "status": 33,
+          "calls": [
+            384,
+            48,
+            16
+          ]
+        },
+        {
+          "case": "ok",
+          "status": 0,
+          "calls": [
+            384,
+            48,
+            48
+          ]
+        }
+      ],
+      "binSha256": "7cc66c234bf4965dc42bd32507e9543f88825b5e4583b95c5fe11f7cabe0a676",
+      "bytes": 13452,
+      "bssEnd": "0x24023534",
+      "entry": "0x24010000",
+      "stop": "0x24010034",
+      "output": "0x24060000",
+      "outputBytes": 192
+    },
+    "release": {
+      "interval": {
+        "start": "24010870",
+        "read": "2401087c",
+        "end": "2401088a"
+      },
+      "emulated": [
+        {
+          "case": "cache",
+          "status": 1,
+          "calls": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": "stopped",
+          "status": 6,
+          "calls": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case": "io",
+          "status": 21,
+          "calls": [
+            384,
+            9,
+            0
+          ]
+        },
+        {
+          "case": "mismatch",
+          "status": 33,
+          "calls": [
+            384,
+            48,
+            16
+          ]
+        },
+        {
+          "case": "ok",
+          "status": 0,
+          "calls": [
+            384,
+            48,
+            48
+          ]
+        }
+      ],
+      "binSha256": "4abd92b7b80e2897af2415779994698489ec7bec4c85094cac7c7c3232c8ad8b",
+      "bytes": 8864,
+      "bssEnd": "0x24022348",
+      "entry": "0x24010000",
+      "stop": "0x24010034",
+      "output": "0x24060000",
+      "outputBytes": 192
+    }
+  },
+  "hardware": [
+    {
+      "capture": "speed-release-1797144724611645600",
+      "binSha256": "4abd92b7b80e2897af2415779994698489ec7bec4c85094cac7c7c3232c8ad8b",
+      "logSha256": "5f6e7a8da47e7cff47a7e2281f0a0c5da2b513dc3d3f06760df3200805714b99",
+      "profile": "release",
+      "registers": [
+        "0x40200",
+        "0xf9ff",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x4002",
+        "0x10000007",
+        "0x1000f11"
+      ],
+      "results": {
+        "SDMMC1": {
+          "cycles": [
+            2557194,
+            2556945,
+            2557662,
+            2557038,
+            2557477
+          ],
+          "ticksMs": [
+            40,
+            40,
+            40,
+            40,
+            40
+          ],
+          "medianCycles": 2557194,
+          "cyclesPerByte": 78.039,
+          "KiBps": 800.88
+        },
+        "SPI1": {
+          "cycles": [
+            2237883,
+            2237974,
+            2237972,
+            2238020,
+            2237846
+          ],
+          "ticksMs": [
+            35,
+            35,
+            35,
+            35,
+            35
+          ],
+          "medianCycles": 2237972,
+          "cyclesPerByte": 68.297,
+          "KiBps": 915.11
+        },
+        "QUADSPI": {
+          "cycles": [
+            556403,
+            556470,
+            556250,
+            556376,
+            556503
+          ],
+          "ticksMs": [
+            9,
+            9,
+            8,
+            8,
+            9
+          ],
+          "medianCycles": 556403,
+          "cyclesPerByte": 16.98,
+          "KiBps": 3680.79
+        }
+      },
+      "resultSha256": "66c999add4feac153ed9a2c95ba400ae47e1633e13020ee0526c6e9e4a837544"
+    },
+    {
+      "capture": "speed-debug-1797144739333558300",
+      "binSha256": "7cc66c234bf4965dc42bd32507e9543f88825b5e4583b95c5fe11f7cabe0a676",
+      "logSha256": "102af74ba545f07208396e96bd59a30bb94c7d00c6aecce25896ef7a3f38a8b2",
+      "profile": "debug",
+      "registers": [
+        "0x40200",
+        "0xf9ff",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x4002",
+        "0x10000007",
+        "0x1000f11"
+      ],
+      "results": {
+        "SDMMC1": {
+          "cycles": [
+            2564675,
+            2564887,
+            2564731,
+            2565804,
+            2565532
+          ],
+          "ticksMs": [
+            40,
+            40,
+            40,
+            40,
+            40
+          ],
+          "medianCycles": 2564887,
+          "cyclesPerByte": 78.274,
+          "KiBps": 798.48
+        },
+        "SPI1": {
+          "cycles": [
+            5113582,
+            5115229,
+            5113630,
+            5102771,
+            5105405
+          ],
+          "ticksMs": [
+            80,
+            80,
+            80,
+            80,
+            79
+          ],
+          "medianCycles": 5113582,
+          "cyclesPerByte": 156.054,
+          "KiBps": 400.5
+        },
+        "QUADSPI": {
+          "cycles": [
+            570411,
+            570175,
+            570299,
+            570264,
+            570240
+          ],
+          "ticksMs": [
+            9,
+            9,
+            9,
+            9,
+            9
+          ],
+          "medianCycles": 570264,
+          "cyclesPerByte": 17.403,
+          "KiBps": 3591.32
+        }
+      },
+      "resultSha256": "babcd15f989e9c38577a9a70b4689973ba0890cb54caf5da064ea69d511f8e06"
+    },
+    {
+      "capture": "speed-debug-1797144751027653500",
+      "binSha256": "7cc66c234bf4965dc42bd32507e9543f88825b5e4583b95c5fe11f7cabe0a676",
+      "logSha256": "102af74ba545f07208396e96bd59a30bb94c7d00c6aecce25896ef7a3f38a8b2",
+      "profile": "debug",
+      "registers": [
+        "0x40200",
+        "0xf9ff",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x4002",
+        "0x10000007",
+        "0x1000f11"
+      ],
+      "results": {
+        "SDMMC1": {
+          "cycles": [
+            2564261,
+            2564773,
+            2565070,
+            2565029,
+            2564842
+          ],
+          "ticksMs": [
+            40,
+            40,
+            40,
+            40,
+            40
+          ],
+          "medianCycles": 2564842,
+          "cyclesPerByte": 78.273,
+          "KiBps": 798.49
+        },
+        "SPI1": {
+          "cycles": [
+            5102297,
+            5113640,
+            5105344,
+            5115264,
+            5109980
+          ],
+          "ticksMs": [
+            80,
+            80,
+            80,
+            80,
+            80
+          ],
+          "medianCycles": 5109980,
+          "cyclesPerByte": 155.944,
+          "KiBps": 400.78
+        },
+        "QUADSPI": {
+          "cycles": [
+            570193,
+            570255,
+            570289,
+            570337,
+            570093
+          ],
+          "ticksMs": [
+            9,
+            9,
+            9,
+            9,
+            9
+          ],
+          "medianCycles": 570255,
+          "cyclesPerByte": 17.403,
+          "KiBps": 3591.38
+        }
+      },
+      "resultSha256": "fccbd84c2c56c26f4927387d931e64da9560e6133ba6c04ac9aac4611a1bb6d0"
+    },
+    {
+      "capture": "speed-release-1797144766065479100",
+      "binSha256": "4abd92b7b80e2897af2415779994698489ec7bec4c85094cac7c7c3232c8ad8b",
+      "logSha256": "5f6e7a8da47e7cff47a7e2281f0a0c5da2b513dc3d3f06760df3200805714b99",
+      "profile": "release",
+      "registers": [
+        "0x40200",
+        "0xf9ff",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x4002",
+        "0x10000007",
+        "0x1000f11"
+      ],
+      "results": {
+        "SDMMC1": {
+          "cycles": [
+            2557826,
+            2558062,
+            2557756,
+            2557540,
+            2558043
+          ],
+          "ticksMs": [
+            40,
+            40,
+            40,
+            40,
+            40
+          ],
+          "medianCycles": 2557826,
+          "cyclesPerByte": 78.059,
+          "KiBps": 800.68
+        },
+        "SPI1": {
+          "cycles": [
+            2237900,
+            2238006,
+            2238002,
+            2237971,
+            2237926
+          ],
+          "ticksMs": [
+            35,
+            35,
+            35,
+            35,
+            35
+          ],
+          "medianCycles": 2237971,
+          "cyclesPerByte": 68.297,
+          "KiBps": 915.11
+        },
+        "QUADSPI": {
+          "cycles": [
+            556298,
+            556449,
+            556368,
+            556533,
+            556441
+          ],
+          "ticksMs": [
+            9,
+            9,
+            8,
+            9,
+            9
+          ],
+          "medianCycles": 556441,
+          "cyclesPerByte": 16.981,
+          "KiBps": 3680.53
+        }
+      },
+      "resultSha256": "cb6418c794857716b688fedaf324f9de573088f50b18c42872ff296c59417d24"
+    }
+  ],
+  "summary": {
+    "SDMMC1": {
+      "debug": {
+        "n": 10,
+        "medianCycles": 2564864.5,
+        "minCycles": 2564261,
+        "maxCycles": 2565804,
+        "cyclesPerByte": 78.273,
+        "KiBps": 798.48
+      },
+      "release": {
+        "n": 10,
+        "medianCycles": 2557601.0,
+        "minCycles": 2556945,
+        "maxCycles": 2558062,
+        "cyclesPerByte": 78.052,
+        "KiBps": 800.75
+      },
+      "gainPercent": 0.28
+    },
+    "SPI1": {
+      "debug": {
+        "n": 10,
+        "medianCycles": 5111781.0,
+        "minCycles": 5102297,
+        "maxCycles": 5115264,
+        "cyclesPerByte": 155.999,
+        "KiBps": 400.64
+      },
+      "release": {
+        "n": 10,
+        "medianCycles": 2237971.5,
+        "minCycles": 2237846,
+        "maxCycles": 2238020,
+        "cyclesPerByte": 68.297,
+        "KiBps": 915.11
+      },
+      "gainPercent": 128.41
+    },
+    "QUADSPI": {
+      "debug": {
+        "n": 10,
+        "medianCycles": 570259.5,
+        "minCycles": 570093,
+        "maxCycles": 570411,
+        "cyclesPerByte": 17.403,
+        "KiBps": 3591.35
+      },
+      "release": {
+        "n": 10,
+        "medianCycles": 556422.0,
+        "minCycles": 556250,
+        "maxCycles": 556533,
+        "cyclesPerByte": 16.981,
+        "KiBps": 3680.66
+      },
+      "gainPercent": 2.49
+    }
+  },
+  "baseline": "99043e7",
+  "speedup": {
+    "SDMMC1": {
+      "debug": 1.00046,
+      "release": 1.00048
+    },
+    "SPI1": {
+      "debug": 2.72033,
+      "release": 3.95764
+    },
+    "QUADSPI": {
+      "debug": 7.79009,
+      "release": 5.7941
+    }
+  },
+  "norVerification": [
+    {
+      "profile": "debug",
+      "capture": "fifo-nor-debug-1797144714371880800",
+      "priorCapture": "nor-ro-debug-1797141176386789100",
+      "matchedBlocks": [
+        0,
+        2047
+      ],
+      "bothBuses": true,
+      "logSha256": "4a9598be5f885f98ffd17a06687f48179cfc36b4b5380366519e0ec1266a80e0",
+      "binSha256": "a2fe6b76713f55ccc9729ba4a002eb38c2781750473da4883a67ac93aaffa5ac",
+      "modelCases": [
+        "normal",
+        "puya",
+        "unknown",
+        "busy",
+        "latch",
+        "timeout",
+        "mismatch",
+        "delayed",
+        "rx_timeout",
+        "tx_timeout",
+        "eot_timeout",
+        "overrun",
+        "mode_fault",
+        "frame_error",
+        "qdelay",
+        "qshort",
+        "qtimeout",
+        "qerror",
+        "qlate",
+        "qextra",
+        "qcomplete"
+      ]
+    },
+    {
+      "profile": "release",
+      "capture": "fifo-nor-release-1797144704778132200",
+      "priorCapture": "nor-ro-release-1797141173079172800",
+      "matchedBlocks": [
+        0,
+        2047
+      ],
+      "bothBuses": true,
+      "logSha256": "fe40780494fa022d2d407c9be4093422b2649ce78876f6d1e94c2e556a06414e",
+      "binSha256": "5c615786473ce391ea1d2f39c7b1b5771315e0417c31a54697961b98ffac76eb",
+      "modelCases": [
+        "normal",
+        "puya",
+        "unknown",
+        "busy",
+        "latch",
+        "timeout",
+        "mismatch",
+        "delayed",
+        "rx_timeout",
+        "tx_timeout",
+        "eot_timeout",
+        "overrun",
+        "mode_fault",
+        "frame_error",
+        "qdelay",
+        "qshort",
+        "qtimeout",
+        "qerror",
+        "qlate",
+        "qextra",
+        "qcomplete"
+      ]
+    }
+  ],
+  "usb": [
+    {
+      "blocks": [
+        2048,
+        2048
+      ],
+      "blockBytes": 4096,
+      "sessions": [
+        {
+          "durationMs": 6000,
+          "address": 32,
+          "busResets": 2,
+          "configs": 1,
+          "getMaxLun": 1,
+          "commands": 32,
+          "good": 32,
+          "failed": 0,
+          "phaseErrors": 0,
+          "classResets": 0,
+          "controlStalls": 1,
+          "reads": 6,
+          "readBytes": 32768,
+          "luns": [
+            {
+              "lun": 0,
+              "commands": 16,
+              "reads": 3,
+              "readBytes": 16384,
+              "capacities": 6,
+              "writeAttempts": 0
+            },
+            {
+              "lun": 1,
+              "commands": 16,
+              "reads": 3,
+              "readBytes": 16384,
+              "capacities": 6,
+              "writeAttempts": 0
+            }
+          ]
+        },
+        {
+          "durationMs": 6000,
+          "address": 33,
+          "busResets": 2,
+          "configs": 1,
+          "getMaxLun": 1,
+          "commands": 32,
+          "good": 32,
+          "failed": 0,
+          "phaseErrors": 0,
+          "classResets": 0,
+          "controlStalls": 1,
+          "reads": 6,
+          "readBytes": 32768,
+          "luns": [
+            {
+              "lun": 0,
+              "commands": 16,
+              "reads": 3,
+              "readBytes": 16384,
+              "capacities": 6,
+              "writeAttempts": 0
+            },
+            {
+              "lun": 1,
+              "commands": 16,
+              "reads": 3,
+              "readBytes": 16384,
+              "capacities": 6,
+              "writeAttempts": 0
+            }
+          ]
+        }
+      ],
+      "capture": "reconnect-nor-release-1797144817342793600",
+      "profile": "release",
+      "medium": "nor",
+      "usbStor": "----------+++++++++++++-----++++++++++++++--",
+      "binSha256": "70a71bf73a1af1f64222b68c0e26470ba8dd86ce17c9df0ca85e8618cd52a0fc",
+      "logSha256": "7070a36680d6b108d3cdfa82f65358900530db17b385bb1d208325b8284537d2",
+      "resultSha256": "58e800e029b9a7515be3d4986608817bcb7e08cb272a1f4cd415a95894bfdccc"
+    },
+    {
+      "blocks": [
+        2048,
+        2048
+      ],
+      "blockBytes": 4096,
+      "sessions": [
+        {
+          "durationMs": 6000,
+          "address": 34,
+          "busResets": 2,
+          "configs": 1,
+          "getMaxLun": 1,
+          "commands": 32,
+          "good": 32,
+          "failed": 0,
+          "phaseErrors": 0,
+          "classResets": 0,
+          "controlStalls": 1,
+          "reads": 6,
+          "readBytes": 32768,
+          "luns": [
+            {
+              "lun": 0,
+              "commands": 16,
+              "reads": 3,
+              "readBytes": 16384,
+              "capacities": 6,
+              "writeAttempts": 0
+            },
+            {
+              "lun": 1,
+              "commands": 16,
+              "reads": 3,
+              "readBytes": 16384,
+              "capacities": 6,
+              "writeAttempts": 0
+            }
+          ]
+        },
+        {
+          "durationMs": 6000,
+          "address": 35,
+          "busResets": 2,
+          "configs": 1,
+          "getMaxLun": 1,
+          "commands": 32,
+          "good": 32,
+          "failed": 0,
+          "phaseErrors": 0,
+          "classResets": 0,
+          "controlStalls": 1,
+          "reads": 6,
+          "readBytes": 32768,
+          "luns": [
+            {
+              "lun": 0,
+              "commands": 16,
+              "reads": 3,
+              "readBytes": 16384,
+              "capacities": 6,
+              "writeAttempts": 0
+            },
+            {
+              "lun": 1,
+              "commands": 16,
+              "reads": 3,
+              "readBytes": 16384,
+              "capacities": 6,
+              "writeAttempts": 0
+            }
+          ]
+        }
+      ],
+      "capture": "reconnect-nor-debug-1797144845312135200",
+      "profile": "debug",
+      "medium": "nor",
+      "usbStor": "-------------+++++++++++++-----+++++++++--",
+      "binSha256": "1ac48c27de13b886003291fca9c93ff758a489a93f3d37d7390568720df5d215",
+      "logSha256": "6cd0b1f9bc271f4f35f9d600eaf40ac7ee3a71864eb7f3a98fe9acf4ad820798",
+      "resultSha256": "89f4cfacc6a65fe9c4b5f408668386eeb9902a2482238028f4abdb534274749b"
+    }
+  ],
+  "native": [
+    {
+      "target": "STM32H743VI",
+      "profile": "debug",
+      "flashBytes": 24001,
+      "staticRamBytes": 5216,
+      "tick": "0x80007d9",
+      "binSha256": "198a653edc2b1b0198f5dc0bd7bb7611b1155baec7267ed537fbb6ab97470a61",
+      "emulated": true,
+      "startupCases": 8,
+      "usb": {
+        "maxLun": 1,
+        "readBlocks": [
+          [
+            0,
+            1023
+          ],
+          [
+            1,
+            2047
+          ]
+        ],
+        "writeRejected": [
+          0,
+          1
+        ],
+        "resetRecovery": true
+      },
+      "deltaBytes": 736
+    },
+    {
+      "target": "STM32H743VI",
+      "profile": "release",
+      "flashBytes": 14873,
+      "staticRamBytes": 5216,
+      "tick": "0x8000771",
+      "binSha256": "120bd4d4beaccfcf70dc7c33c924bd1dac9aa31f36f8e6fd9c644ac20c89f33d",
+      "emulated": true,
+      "startupCases": 8,
+      "usb": {
+        "maxLun": 1,
+        "readBlocks": [
+          [
+            0,
+            1023
+          ],
+          [
+            1,
+            2047
+          ]
+        ],
+        "writeRejected": [
+          0,
+          1
+        ],
+        "resetRecovery": true
+      },
+      "deltaBytes": 436
+    },
+    {
+      "target": "STM32H750VB",
+      "profile": "debug",
+      "flashBytes": 24001,
+      "staticRamBytes": 5216,
+      "tick": "0x80007d9",
+      "binSha256": "198a653edc2b1b0198f5dc0bd7bb7611b1155baec7267ed537fbb6ab97470a61",
+      "emulated": true,
+      "startupCases": 8,
+      "usb": {
+        "maxLun": 1,
+        "readBlocks": [
+          [
+            0,
+            1023
+          ],
+          [
+            1,
+            2047
+          ]
+        ],
+        "writeRejected": [
+          0,
+          1
+        ],
+        "resetRecovery": true
+      },
+      "deltaBytes": 736
+    },
+    {
+      "target": "STM32H750VB",
+      "profile": "release",
+      "flashBytes": 14873,
+      "staticRamBytes": 5216,
+      "tick": "0x8000771",
+      "binSha256": "120bd4d4beaccfcf70dc7c33c924bd1dac9aa31f36f8e6fd9c644ac20c89f33d",
+      "emulated": true,
+      "startupCases": 8,
+      "usb": {
+        "maxLun": 1,
+        "readBlocks": [
+          [
+            0,
+            1023
+          ],
+          [
+            1,
+            2047
+          ]
+        ],
+        "writeRejected": [
+          0,
+          1
+        ],
+        "resetRecovery": true
+      },
+      "deltaBytes": 436
+    }
+  ],
+  "previous": "5e89959",
+  "speedupFromPrevious": {
+    "SDMMC1": {
+      "debug": 1.00036,
+      "release": 0.99998
+    },
+    "SPI1": {
+      "debug": 0.93699,
+      "release": 1.02532
+    },
+    "QUADSPI": {
+      "debug": 7.98945,
+      "release": 5.79666
+    }
+  },
+  "layout": [
+    {
+      "capture": "layout-data16-1797144570788191100",
+      "binSha256": "1e57d51afb0fb6493d238c6c5c58b81729914066c99d21b6dc50f2626890bbd7",
+      "logSha256": "519251fb6e69eecaf3b6cfba3bef27f8840781060684a15a83382e00ce3f3499",
+      "profile": "data16",
+      "registers": [
+        "0x40200",
+        "0xf9ff",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x4002",
+        "0x10000007",
+        "0x1000f11"
+      ],
+      "results": {
+        "SDMMC1": {
+          "cycles": [
+            2564814,
+            2565280,
+            2566044,
+            2565468,
+            2565682
+          ],
+          "ticksMs": [
+            40,
+            40,
+            40,
+            40,
+            40
+          ],
+          "medianCycles": 2565468,
+          "cyclesPerByte": 78.292,
+          "KiBps": 798.29
+        },
+        "SPI1": {
+          "cycles": [
+            4790037,
+            4789765,
+            4789476,
+            4789561,
+            4789692
+          ],
+          "ticksMs": [
+            75,
+            74,
+            75,
+            75,
+            74
+          ],
+          "medianCycles": 4789692,
+          "cyclesPerByte": 146.17,
+          "KiBps": 427.58
+        },
+        "QUADSPI": {
+          "cycles": [
+            4556043,
+            4556214,
+            4556103,
+            4556156,
+            4556087
+          ],
+          "ticksMs": [
+            72,
+            72,
+            71,
+            71,
+            71
+          ],
+          "medianCycles": 4556103,
+          "cyclesPerByte": 139.041,
+          "KiBps": 449.51
+        }
+      },
+      "transfer": "0x24012794",
+      "buffer": "0x240131f4",
+      "read": "0x240107dc"
+    },
+    {
+      "capture": "layout-code16-1797144583922928200",
+      "binSha256": "abc79385ccfe1f2ef2bf47679ca94ea6fc609aab67f8e9575b401fff660f4fe9",
+      "logSha256": "519251fb6e69eecaf3b6cfba3bef27f8840781060684a15a83382e00ce3f3499",
+      "profile": "code16",
+      "registers": [
+        "0x40200",
+        "0xf9ff",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x4002",
+        "0x10000007",
+        "0x1000f11"
+      ],
+      "results": {
+        "SDMMC1": {
+          "cycles": [
+            2565193,
+            2565390,
+            2565521,
+            2565231,
+            2565387
+          ],
+          "ticksMs": [
+            40,
+            40,
+            40,
+            40,
+            40
+          ],
+          "medianCycles": 2565387,
+          "cyclesPerByte": 78.289,
+          "KiBps": 798.32
+        },
+        "SPI1": {
+          "cycles": [
+            5299812,
+            5298654,
+            5299361,
+            5300693,
+            5299001
+          ],
+          "ticksMs": [
+            83,
+            83,
+            82,
+            83,
+            83
+          ],
+          "medianCycles": 5299361,
+          "cyclesPerByte": 161.724,
+          "KiBps": 386.46
+        },
+        "QUADSPI": {
+          "cycles": [
+            4447542,
+            4447457,
+            4447243,
+            4447326,
+            4447603
+          ],
+          "ticksMs": [
+            70,
+            70,
+            69,
+            69,
+            70
+          ],
+          "medianCycles": 4447457,
+          "cyclesPerByte": 135.726,
+          "KiBps": 460.49
+        }
+      },
+      "transfer": "0x240127a4",
+      "buffer": "0x240131f4",
+      "read": "0x240107dc"
+    }
+  ]
+}

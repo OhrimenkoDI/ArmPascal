@@ -153,6 +153,59 @@ begin
   else ResetController;
 end;
 
+{ The aligned 03h block path is the sole consumer of this FIFO. Read four
+  words only after SR.FLEVEL reports at least 16 received bytes. }
+function ReadQspiBlock(Dest: PLongWord): HAL_StatusTypeDef;
+const
+  QSR = stm32h7xx_hal_qspi.QUADSPI + $08;
+  QFCR = stm32h7xx_hal_qspi.QUADSPI + $0C;
+  QDLR = stm32h7xx_hal_qspi.QUADSPI + $10;
+  QCCR = stm32h7xx_hal_qspi.QUADSPI + $14;
+  QAR = stm32h7xx_hal_qspi.QUADSPI + $18;
+  QDR = stm32h7xx_hal_qspi.QUADSPI + $20;
+  TransferError = 1;
+  Complete = 2;
+  LevelMask = $3F00;
+var
+  Started, Address, Remaining, Status: LongWord;
+begin
+  Result := HAL_ERROR;
+  if not hqspi.DataPending then Exit;
+  hqspi.DataPending := False;
+  if READ_REG(QDLR) <> NOR_BlockBytes-1 then Exit;
+  Started := HAL_GetTick;
+  Address := READ_REG(QAR);
+  MODIFY_REG(QCCR, 3 shl 26, 1 shl 26);
+  WRITE_REG(QAR, Address);
+  Remaining := NOR_BlockBytes;
+  while True do
+  begin
+    Status := READ_REG(QSR);
+    if (Status and TransferError) <> 0 then Exit;
+    if Remaining = 0 then
+    begin
+      if (Status and LevelMask) <> 0 then Exit;
+      if (Status and Complete) <> 0 then
+      begin
+        WRITE_REG(QFCR, Complete);
+        Exit(HAL_OK);
+      end;
+    end
+    else if (Status and LevelMask) >= (16 shl 8) then
+    begin
+      Dest[0] := READ_REG(QDR);
+      Dest[1] := READ_REG(QDR);
+      Dest[2] := READ_REG(QDR);
+      Dest[3] := READ_REG(QDR);
+      Inc(Dest,4);
+      Dec(Remaining,16);
+      Continue;
+    end
+    else if (Status and Complete) <> 0 then Exit;
+    if LongWord(HAL_GetTick-Started) >= Timeout then Exit(HAL_TIMEOUT);
+  end;
+end;
+
 function Receive(Lun, Op: Byte; Addr: LongWord; Dest: PByte; Count: Word): HAL_StatusTypeDef;
 var Cmd: QSPI_CommandTypeDef;
 begin
@@ -170,7 +223,12 @@ begin
     Cmd.Address := Addr;
   end;
   Result := HAL_QSPI_Command(@hqspi,@Cmd,Timeout);
-  if Result = HAL_OK then Result := HAL_QSPI_Receive(@hqspi,Dest,Timeout);
+  if Result <> HAL_OK then Exit;
+  if (Op = ReadBytes) and (Count = NOR_BlockBytes) and ((PtrUInt(Dest) and 3) = 0) then
+    Result := ReadQspiBlock(PLongWord(Dest))
+  else
+    Result := HAL_QSPI_Receive(@hqspi,Dest,Timeout);
+  if Result <> HAL_OK then HAL_QSPI_Abort(@hqspi);
 end;
 
 function CheckReady(Lun: Byte): HAL_StatusTypeDef;
