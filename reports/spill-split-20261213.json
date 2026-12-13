@@ -1,0 +1,465 @@
+{
+  "hardwareTested": false,
+  "expected": [
+    484,
+    552,
+    620,
+    688,
+    756,
+    824,
+    892,
+    960,
+    1028,
+    1096,
+    1164,
+    1232,
+    1300,
+    1368,
+    1436,
+    1504,
+    1572,
+    1640,
+    5599,
+    5664,
+    5729,
+    5794,
+    5859,
+    5924,
+    5989,
+    6054,
+    6119,
+    6184,
+    6249,
+    6314,
+    6379,
+    6444,
+    6509,
+    6574,
+    6639,
+    6704,
+    56719,
+    56784,
+    56849,
+    56914,
+    56979,
+    57044,
+    57109,
+    57174,
+    57239,
+    57304,
+    57369,
+    57434,
+    57499,
+    57564,
+    57629,
+    57694,
+    57759,
+    57824
+  ],
+  "patch": "32ae5cda851f93a7f3ea07f42839569ab03aa3c0ff850ac6ff3b29eab5d61685",
+  "export": "9c056f4093b396dcc0fd70caaa12fbda6554861d",
+  "control": {
+    "STM32F401CC": {
+      "debug": {
+        "compiler": "2ce5bf50d74c2eb5c5b9041b356027ec87b2446699852065031c9c2b9c16173f",
+        "sha256": "bcff0c1d9d26af314dcabd69f9ac3f6b76353266fc6ceff85a4eb0d8eb8f1f35",
+        "source": "57c60431f218ab701bb31ab39bc75397725370c434c6c6dbcc2e3188e86a3928",
+        "stack": 248,
+        "flash": 9125,
+        "calls": 864,
+        "checks": 54
+      },
+      "release": {
+        "compiler": "2ce5bf50d74c2eb5c5b9041b356027ec87b2446699852065031c9c2b9c16173f",
+        "sha256": "6e66efb646d9ce031ed077af7f1367f8f799cd7e2de04f4daf950bc02e9bc46d",
+        "source": "57c60431f218ab701bb31ab39bc75397725370c434c6c6dbcc2e3188e86a3928",
+        "stack": 952,
+        "flash": 6133,
+        "calls": 864,
+        "checks": 54
+      }
+    },
+    "STM32F401RC": {
+      "debug": {
+        "compiler": "2ce5bf50d74c2eb5c5b9041b356027ec87b2446699852065031c9c2b9c16173f",
+        "sha256": "bcff0c1d9d26af314dcabd69f9ac3f6b76353266fc6ceff85a4eb0d8eb8f1f35",
+        "source": "57c60431f218ab701bb31ab39bc75397725370c434c6c6dbcc2e3188e86a3928",
+        "stack": 248,
+        "flash": 9125,
+        "calls": 864,
+        "checks": 54
+      },
+      "release": {
+        "compiler": "2ce5bf50d74c2eb5c5b9041b356027ec87b2446699852065031c9c2b9c16173f",
+        "sha256": "6e66efb646d9ce031ed077af7f1367f8f799cd7e2de04f4daf950bc02e9bc46d",
+        "source": "57c60431f218ab701bb31ab39bc75397725370c434c6c6dbcc2e3188e86a3928",
+        "stack": 952,
+        "flash": 6133,
+        "calls": 864,
+        "checks": 54
+      }
+    },
+    "STM32G030F6": {
+      "debug": {
+        "compiler": "2ce5bf50d74c2eb5c5b9041b356027ec87b2446699852065031c9c2b9c16173f",
+        "sha256": "13dd80e75176a62816849f1169ec0924b16c3972e5096741c9413fdff027e959",
+        "source": "57c60431f218ab701bb31ab39bc75397725370c434c6c6dbcc2e3188e86a3928",
+        "stack": 104,
+        "flash": 8237,
+        "calls": 864,
+        "checks": 54
+      },
+      "release": {
+        "compiler": "2ce5bf50d74c2eb5c5b9041b356027ec87b2446699852065031c9c2b9c16173f",
+        "sha256": "924981537be5c318a9a5f961c24defb3a0a1e5b37a82a166bc978733dec3119a",
+        "source": "57c60431f218ab701bb31ab39bc75397725370c434c6c6dbcc2e3188e86a3928",
+        "stack": 1080,
+        "flash": 7325,
+        "calls": 864,
+        "checks": 54
+      }
+    },
+    "STM32F103RB": {
+      "debug": {
+        "compiler": "2ce5bf50d74c2eb5c5b9041b356027ec87b2446699852065031c9c2b9c16173f",
+        "sha256": "04873f8830201e171f4d07cfffff7dcac1798f9a664ecdfb5436d0ed899b2505",
+        "source": "57c60431f218ab701bb31ab39bc75397725370c434c6c6dbcc2e3188e86a3928",
+        "stack": 248,
+        "flash": 8881,
+        "calls": 864,
+        "checks": 54
+      },
+      "release": {
+        "compiler": "2ce5bf50d74c2eb5c5b9041b356027ec87b2446699852065031c9c2b9c16173f",
+        "sha256": "16a51816152c02f1f5f8fa775ace880cbaadc1b510874d69c5fc16d891af72df",
+        "source": "57c60431f218ab701bb31ab39bc75397725370c434c6c6dbcc2e3188e86a3928",
+        "stack": 952,
+        "flash": 5889,
+        "calls": 864,
+        "checks": 54
+      }
+    },
+    "STM32F401RE": {
+      "debug": {
+        "compiler": "2ce5bf50d74c2eb5c5b9041b356027ec87b2446699852065031c9c2b9c16173f",
+        "sha256": "e58a255874ae751624167068599f5e7cc52f8946597d2b00fb97173da8f26b54",
+        "source": "57c60431f218ab701bb31ab39bc75397725370c434c6c6dbcc2e3188e86a3928",
+        "stack": 248,
+        "flash": 9125,
+        "calls": 864,
+        "checks": 54
+      },
+      "release": {
+        "compiler": "2ce5bf50d74c2eb5c5b9041b356027ec87b2446699852065031c9c2b9c16173f",
+        "sha256": "a43ac6251c5a49cbb5d9e3ecac072f8fd5cdae2059e026df1263ef5f3efd6d0f",
+        "source": "57c60431f218ab701bb31ab39bc75397725370c434c6c6dbcc2e3188e86a3928",
+        "stack": 952,
+        "flash": 6133,
+        "calls": 864,
+        "checks": 54
+      }
+    },
+    "STM32F405RG": {
+      "debug": {
+        "compiler": "2ce5bf50d74c2eb5c5b9041b356027ec87b2446699852065031c9c2b9c16173f",
+        "sha256": "49febeb431650aac69164165075eafc96947b954763bf963c134f724c03e24b5",
+        "source": "57c60431f218ab701bb31ab39bc75397725370c434c6c6dbcc2e3188e86a3928",
+        "stack": 248,
+        "flash": 9113,
+        "calls": 864,
+        "checks": 54
+      },
+      "release": {
+        "compiler": "2ce5bf50d74c2eb5c5b9041b356027ec87b2446699852065031c9c2b9c16173f",
+        "sha256": "b0f7314ced24be43f7a47453804c913d420de7e6f92c6d35df49aae9d99c7d7e",
+        "source": "57c60431f218ab701bb31ab39bc75397725370c434c6c6dbcc2e3188e86a3928",
+        "stack": 952,
+        "flash": 6121,
+        "calls": 864,
+        "checks": 54
+      }
+    },
+    "STM32F407VG": {
+      "debug": {
+        "compiler": "2ce5bf50d74c2eb5c5b9041b356027ec87b2446699852065031c9c2b9c16173f",
+        "sha256": "4c07a9de061ca02cd54441db22926d70d60588d51480565d1867bbfc965b9af8",
+        "source": "57c60431f218ab701bb31ab39bc75397725370c434c6c6dbcc2e3188e86a3928",
+        "stack": 248,
+        "flash": 9113,
+        "calls": 864,
+        "checks": 54
+      },
+      "release": {
+        "compiler": "2ce5bf50d74c2eb5c5b9041b356027ec87b2446699852065031c9c2b9c16173f",
+        "sha256": "6b3e3f4039c49d89c9be4cb7e1cd5ff0267ddca2b49dc4964e47d8088e9a8c07",
+        "source": "57c60431f218ab701bb31ab39bc75397725370c434c6c6dbcc2e3188e86a3928",
+        "stack": 952,
+        "flash": 6121,
+        "calls": 864,
+        "checks": 54
+      }
+    },
+    "STM32F767ZI": {
+      "debug": {
+        "compiler": "2ce5bf50d74c2eb5c5b9041b356027ec87b2446699852065031c9c2b9c16173f",
+        "sha256": "efb38d9b193b0abd294a85bdb554b736c63eb46ce6b65a57d42c63209de1a63e",
+        "source": "57c60431f218ab701bb31ab39bc75397725370c434c6c6dbcc2e3188e86a3928",
+        "stack": 248,
+        "flash": 9193,
+        "calls": 864,
+        "checks": 54
+      },
+      "release": {
+        "compiler": "2ce5bf50d74c2eb5c5b9041b356027ec87b2446699852065031c9c2b9c16173f",
+        "sha256": "6662171acf35562bded46d282736231e57c6631f11660481d72fcf8971ecbcf3",
+        "source": "57c60431f218ab701bb31ab39bc75397725370c434c6c6dbcc2e3188e86a3928",
+        "stack": 952,
+        "flash": 6201,
+        "calls": 864,
+        "checks": 54
+      }
+    },
+    "STM32H743VI": {
+      "debug": {
+        "compiler": "2ce5bf50d74c2eb5c5b9041b356027ec87b2446699852065031c9c2b9c16173f",
+        "sha256": "4c3389b32d99923a24a75e68aa3b2a8b714341197846014132cca531490fc661",
+        "source": "57c60431f218ab701bb31ab39bc75397725370c434c6c6dbcc2e3188e86a3928",
+        "stack": 248,
+        "flash": 9353,
+        "calls": 864,
+        "checks": 54
+      },
+      "release": {
+        "compiler": "2ce5bf50d74c2eb5c5b9041b356027ec87b2446699852065031c9c2b9c16173f",
+        "sha256": "0a81c5906976433c32afb74d0dfdbe6320d662213efe1de40c5210c5be325a5b",
+        "source": "57c60431f218ab701bb31ab39bc75397725370c434c6c6dbcc2e3188e86a3928",
+        "stack": 952,
+        "flash": 6361,
+        "calls": 864,
+        "checks": 54
+      }
+    },
+    "STM32H723ZG": {
+      "debug": {
+        "compiler": "2ce5bf50d74c2eb5c5b9041b356027ec87b2446699852065031c9c2b9c16173f",
+        "sha256": "d0682f0bb15537372327a07df546f850da314be3fc75d459c9cf05744cff7fb4",
+        "source": "57c60431f218ab701bb31ab39bc75397725370c434c6c6dbcc2e3188e86a3928",
+        "stack": 248,
+        "flash": 9405,
+        "calls": 864,
+        "checks": 54
+      },
+      "release": {
+        "compiler": "2ce5bf50d74c2eb5c5b9041b356027ec87b2446699852065031c9c2b9c16173f",
+        "sha256": "1492b53953ed0b73b89dd31087ff5eaef9be1edabc5709f30aec9c0a8c605057",
+        "source": "57c60431f218ab701bb31ab39bc75397725370c434c6c6dbcc2e3188e86a3928",
+        "stack": 952,
+        "flash": 6413,
+        "calls": 864,
+        "checks": 54
+      }
+    }
+  },
+  "trial": {
+    "STM32F401CC": {
+      "debug": {
+        "compiler": "4eabf5e5c9f5c83adf7b8589ec053e94783f972667ab270b9663cac18783c7d3",
+        "sha256": "bcff0c1d9d26af314dcabd69f9ac3f6b76353266fc6ceff85a4eb0d8eb8f1f35",
+        "source": "57c60431f218ab701bb31ab39bc75397725370c434c6c6dbcc2e3188e86a3928",
+        "stack": 248,
+        "flash": 9125,
+        "calls": 864,
+        "checks": 54
+      },
+      "release": {
+        "compiler": "4eabf5e5c9f5c83adf7b8589ec053e94783f972667ab270b9663cac18783c7d3",
+        "sha256": "d3f6c817ac88b6a4782fd739815e7247b4366939ce7cf3e24290f87a6981d5d6",
+        "source": "57c60431f218ab701bb31ab39bc75397725370c434c6c6dbcc2e3188e86a3928",
+        "stack": 140,
+        "flash": 6129,
+        "calls": 864,
+        "checks": 54
+      }
+    },
+    "STM32F401RC": {
+      "debug": {
+        "compiler": "4eabf5e5c9f5c83adf7b8589ec053e94783f972667ab270b9663cac18783c7d3",
+        "sha256": "bcff0c1d9d26af314dcabd69f9ac3f6b76353266fc6ceff85a4eb0d8eb8f1f35",
+        "source": "57c60431f218ab701bb31ab39bc75397725370c434c6c6dbcc2e3188e86a3928",
+        "stack": 248,
+        "flash": 9125,
+        "calls": 864,
+        "checks": 54
+      },
+      "release": {
+        "compiler": "4eabf5e5c9f5c83adf7b8589ec053e94783f972667ab270b9663cac18783c7d3",
+        "sha256": "d3f6c817ac88b6a4782fd739815e7247b4366939ce7cf3e24290f87a6981d5d6",
+        "source": "57c60431f218ab701bb31ab39bc75397725370c434c6c6dbcc2e3188e86a3928",
+        "stack": 140,
+        "flash": 6129,
+        "calls": 864,
+        "checks": 54
+      }
+    },
+    "STM32G030F6": {
+      "debug": {
+        "compiler": "4eabf5e5c9f5c83adf7b8589ec053e94783f972667ab270b9663cac18783c7d3",
+        "sha256": "13dd80e75176a62816849f1169ec0924b16c3972e5096741c9413fdff027e959",
+        "source": "57c60431f218ab701bb31ab39bc75397725370c434c6c6dbcc2e3188e86a3928",
+        "stack": 104,
+        "flash": 8237,
+        "calls": 864,
+        "checks": 54
+      },
+      "release": {
+        "compiler": "4eabf5e5c9f5c83adf7b8589ec053e94783f972667ab270b9663cac18783c7d3",
+        "sha256": "17e084081061e53356975676f19a333922f079300427459c69070eb754461f5f",
+        "source": "57c60431f218ab701bb31ab39bc75397725370c434c6c6dbcc2e3188e86a3928",
+        "stack": 128,
+        "flash": 7201,
+        "calls": 864,
+        "checks": 54
+      }
+    },
+    "STM32F103RB": {
+      "debug": {
+        "compiler": "4eabf5e5c9f5c83adf7b8589ec053e94783f972667ab270b9663cac18783c7d3",
+        "sha256": "04873f8830201e171f4d07cfffff7dcac1798f9a664ecdfb5436d0ed899b2505",
+        "source": "57c60431f218ab701bb31ab39bc75397725370c434c6c6dbcc2e3188e86a3928",
+        "stack": 248,
+        "flash": 8881,
+        "calls": 864,
+        "checks": 54
+      },
+      "release": {
+        "compiler": "4eabf5e5c9f5c83adf7b8589ec053e94783f972667ab270b9663cac18783c7d3",
+        "sha256": "391303f32d29aa5b48fc9a2be97255f0149f3fc1e44f6382fd49dbe5cf2a7552",
+        "source": "57c60431f218ab701bb31ab39bc75397725370c434c6c6dbcc2e3188e86a3928",
+        "stack": 140,
+        "flash": 5885,
+        "calls": 864,
+        "checks": 54
+      }
+    },
+    "STM32F401RE": {
+      "debug": {
+        "compiler": "4eabf5e5c9f5c83adf7b8589ec053e94783f972667ab270b9663cac18783c7d3",
+        "sha256": "e58a255874ae751624167068599f5e7cc52f8946597d2b00fb97173da8f26b54",
+        "source": "57c60431f218ab701bb31ab39bc75397725370c434c6c6dbcc2e3188e86a3928",
+        "stack": 248,
+        "flash": 9125,
+        "calls": 864,
+        "checks": 54
+      },
+      "release": {
+        "compiler": "4eabf5e5c9f5c83adf7b8589ec053e94783f972667ab270b9663cac18783c7d3",
+        "sha256": "36cc4bad36aa616ace14dc7819c02bc7a8519b161acc9c102de67a33a32209ed",
+        "source": "57c60431f218ab701bb31ab39bc75397725370c434c6c6dbcc2e3188e86a3928",
+        "stack": 140,
+        "flash": 6129,
+        "calls": 864,
+        "checks": 54
+      }
+    },
+    "STM32F405RG": {
+      "debug": {
+        "compiler": "4eabf5e5c9f5c83adf7b8589ec053e94783f972667ab270b9663cac18783c7d3",
+        "sha256": "49febeb431650aac69164165075eafc96947b954763bf963c134f724c03e24b5",
+        "source": "57c60431f218ab701bb31ab39bc75397725370c434c6c6dbcc2e3188e86a3928",
+        "stack": 248,
+        "flash": 9113,
+        "calls": 864,
+        "checks": 54
+      },
+      "release": {
+        "compiler": "4eabf5e5c9f5c83adf7b8589ec053e94783f972667ab270b9663cac18783c7d3",
+        "sha256": "dbe1291e4d8bf0511c4efaf76210594b824d8c035d0b7201c4afc1752b5a8a17",
+        "source": "57c60431f218ab701bb31ab39bc75397725370c434c6c6dbcc2e3188e86a3928",
+        "stack": 140,
+        "flash": 6117,
+        "calls": 864,
+        "checks": 54
+      }
+    },
+    "STM32F407VG": {
+      "debug": {
+        "compiler": "4eabf5e5c9f5c83adf7b8589ec053e94783f972667ab270b9663cac18783c7d3",
+        "sha256": "4c07a9de061ca02cd54441db22926d70d60588d51480565d1867bbfc965b9af8",
+        "source": "57c60431f218ab701bb31ab39bc75397725370c434c6c6dbcc2e3188e86a3928",
+        "stack": 248,
+        "flash": 9113,
+        "calls": 864,
+        "checks": 54
+      },
+      "release": {
+        "compiler": "4eabf5e5c9f5c83adf7b8589ec053e94783f972667ab270b9663cac18783c7d3",
+        "sha256": "44ec79190496a677f805cfeb6b2c499eb6cad44e2a1628ee50fbe34a4c36a7d8",
+        "source": "57c60431f218ab701bb31ab39bc75397725370c434c6c6dbcc2e3188e86a3928",
+        "stack": 140,
+        "flash": 6117,
+        "calls": 864,
+        "checks": 54
+      }
+    },
+    "STM32F767ZI": {
+      "debug": {
+        "compiler": "4eabf5e5c9f5c83adf7b8589ec053e94783f972667ab270b9663cac18783c7d3",
+        "sha256": "efb38d9b193b0abd294a85bdb554b736c63eb46ce6b65a57d42c63209de1a63e",
+        "source": "57c60431f218ab701bb31ab39bc75397725370c434c6c6dbcc2e3188e86a3928",
+        "stack": 248,
+        "flash": 9193,
+        "calls": 864,
+        "checks": 54
+      },
+      "release": {
+        "compiler": "4eabf5e5c9f5c83adf7b8589ec053e94783f972667ab270b9663cac18783c7d3",
+        "sha256": "63968de61c2b76a032c40414035c718f822b365895e4994c801cf21e8058413a",
+        "source": "57c60431f218ab701bb31ab39bc75397725370c434c6c6dbcc2e3188e86a3928",
+        "stack": 140,
+        "flash": 6197,
+        "calls": 864,
+        "checks": 54
+      }
+    },
+    "STM32H743VI": {
+      "debug": {
+        "compiler": "4eabf5e5c9f5c83adf7b8589ec053e94783f972667ab270b9663cac18783c7d3",
+        "sha256": "4c3389b32d99923a24a75e68aa3b2a8b714341197846014132cca531490fc661",
+        "source": "57c60431f218ab701bb31ab39bc75397725370c434c6c6dbcc2e3188e86a3928",
+        "stack": 248,
+        "flash": 9353,
+        "calls": 864,
+        "checks": 54
+      },
+      "release": {
+        "compiler": "4eabf5e5c9f5c83adf7b8589ec053e94783f972667ab270b9663cac18783c7d3",
+        "sha256": "7566181bced3d9c251e2ca666ca0adeca3f2207f73b6026af71f7e997b15f750",
+        "source": "57c60431f218ab701bb31ab39bc75397725370c434c6c6dbcc2e3188e86a3928",
+        "stack": 140,
+        "flash": 6357,
+        "calls": 864,
+        "checks": 54
+      }
+    },
+    "STM32H723ZG": {
+      "debug": {
+        "compiler": "4eabf5e5c9f5c83adf7b8589ec053e94783f972667ab270b9663cac18783c7d3",
+        "sha256": "d0682f0bb15537372327a07df546f850da314be3fc75d459c9cf05744cff7fb4",
+        "source": "57c60431f218ab701bb31ab39bc75397725370c434c6c6dbcc2e3188e86a3928",
+        "stack": 248,
+        "flash": 9405,
+        "calls": 864,
+        "checks": 54
+      },
+      "release": {
+        "compiler": "4eabf5e5c9f5c83adf7b8589ec053e94783f972667ab270b9663cac18783c7d3",
+        "sha256": "127f65bd580759e3105948fd5e8ffcafd8b3b7a066b682b9e742110790efb8cc",
+        "source": "57c60431f218ab701bb31ab39bc75397725370c434c6c6dbcc2e3188e86a3928",
+        "stack": 140,
+        "flash": 6409,
+        "calls": 864,
+        "checks": 54
+      }
+    }
+  }
+}
