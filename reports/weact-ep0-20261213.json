@@ -1,0 +1,573 @@
+{
+  "scope": "Cortex-M7 model with synthetic SETUP lengths, indices and post-prefix requests",
+  "archive": true,
+  "inputs": {
+    "tests/check_weact_ep0.py": "2ad1ebc5be0101fa2250e52f2a0c5fa221c27e964a802004e96f2ee506eeabdc",
+    "tests/check_weact_usb_capture.py": "bb2e6606204ce5f1e29f4c42e94b7b9c6882248b0babe493e4fd8bdd6ed0ba92",
+    "tests/check_weact_nor_usb_ram.py": "c264e58eb12cca029711d93b541c96855e0e44445bb5cde20fdaab3e521cc0fa",
+    "libraries/stm32cube/h7/weact_msc_usb.inc": "8fa9fd5e0f9087ffae4210962771fcec5b6cf13fa1345bf78ffb522090146e7d",
+    "libraries/stm32cube/h7/stm32h7_usb_fs.pas": "d89ed8bb99155d32692f2060fc6044bd30290121efa804aa13ce09ac097deaef",
+    "reports/weact-usb-fifo-20261213.json": "9c4a118590b7b4f46ede5ca93ceb1711afdbf87208c641a8b67e820ab1b8e3c9",
+    "build/weact-usb-fifo/hal/stm32h7_usb_fs.pas": "bd3eaa0b15ca3423b033d69c910671b6e88fd46fe725e9217ac82d8f8de64e80",
+    "build/weact-usb-fifo/hal/weact_msc_usb.inc": "8fa9fd5e0f9087ffae4210962771fcec5b6cf13fa1345bf78ffb522090146e7d",
+    "reports/weact-sd-bot-batch-20261213.json": "f9799b83af994df9ee780832e5c769048bf6e79922ba8577df7ef24867604bd3",
+    "reports/weact-quadspi-fifo-20261213.json": "39a7537ddc39611de0c126c3baed7e8a469ce936e2a03e10f55099a4f2a5bbf4"
+  },
+  "images": {
+    "sd-debug": {
+      "binSha256": "570eeb4d39644baa7a36f7192ee78735e34b524c2a284e1dc575eb6bef84fd07",
+      "sessions": [
+        {
+          "capture": "bot-8sd-debug-1797145935189139500",
+          "captureHashMatch": true,
+          "address": 42,
+          "historicalGood": 79,
+          "rawPrefix": [
+            "0x80060100",
+            "0x5002a",
+            "0x80060100",
+            "0x80060200",
+            "0x80060303",
+            "0x80060300",
+            "0x80060302",
+            "0x80060600"
+          ],
+          "modeledRequests": 18,
+          "modeledStalls": 5
+        },
+        {
+          "capture": "bot-8sd-debug-1797145935189139500",
+          "captureHashMatch": true,
+          "address": 43,
+          "historicalGood": 72,
+          "rawPrefix": [
+            "0x80060100",
+            "0x5002b",
+            "0x80060100",
+            "0x80060200",
+            "0x80060303",
+            "0x80060300",
+            "0x80060302",
+            "0x80060600"
+          ],
+          "modeledRequests": 18,
+          "modeledStalls": 5
+        }
+      ],
+      "bytes": 22360,
+      "symbols": {
+        "WEACT_SD_USB_$$_STALL": "0x24013458",
+        "WEACT_SD_USB_$$_SETUP$TUSBSETUP": "0x2401347c",
+        "STM32H7_USB_FS_$$_USB_STALLCONTROL": "0x24014604",
+        "STM32H7_USB_FS_$$_USB_POLL": "0x24014d64"
+      }
+    },
+    "fifo-sd-debug": {
+      "binSha256": "3fae28fd00b15aa1ae537b37523a1ba46f9a76a271881cf3694ebe4d45ea76a3",
+      "sessions": [
+        {
+          "capture": "usb-fifo-debug8-1797147084094833300",
+          "captureHashMatch": true,
+          "address": 62,
+          "historicalGood": 107,
+          "rawPrefix": [
+            "0x80060100",
+            "0x5003e",
+            "0x80060100",
+            "0x80060200",
+            "0x80060303",
+            "0x80060300",
+            "0x80060302",
+            "0x80060600"
+          ],
+          "modeledRequests": 18,
+          "modeledStalls": 5
+        },
+        {
+          "capture": "usb-fifo-debug8-1797147084094833300",
+          "captureHashMatch": true,
+          "address": 63,
+          "historicalGood": 108,
+          "rawPrefix": [
+            "0x80060100",
+            "0x5003f",
+            "0x80060100",
+            "0x80060200",
+            "0x80060303",
+            "0x80060300",
+            "0x80060302",
+            "0x80060600"
+          ],
+          "modeledRequests": 18,
+          "modeledStalls": 5
+        },
+        {
+          "capture": "usb-fifo-debug8-1797147104812692900",
+          "captureHashMatch": true,
+          "address": 64,
+          "historicalGood": 108,
+          "rawPrefix": [
+            "0x80060100",
+            "0x50040",
+            "0x80060100",
+            "0x80060200",
+            "0x80060303",
+            "0x80060300",
+            "0x80060302",
+            "0x80060600"
+          ],
+          "modeledRequests": 18,
+          "modeledStalls": 5
+        },
+        {
+          "capture": "usb-fifo-debug8-1797147104812692900",
+          "captureHashMatch": true,
+          "address": 6,
+          "historicalGood": 107,
+          "rawPrefix": [
+            "0x80060100",
+            "0x50006",
+            "0x80060100",
+            "0x80060200",
+            "0x80060303",
+            "0x80060300",
+            "0x80060302",
+            "0x80060600"
+          ],
+          "modeledRequests": 18,
+          "modeledStalls": 5
+        }
+      ],
+      "bytes": 23572,
+      "symbols": {
+        "WEACT_SD_USB_$$_STALL": "0x240134b0",
+        "WEACT_SD_USB_$$_SETUP$TUSBSETUP": "0x240134d4",
+        "STM32H7_USB_FS_$$_USB_STALLCONTROL": "0x240146e0",
+        "STM32H7_USB_FS_$$_USB_POLL": "0x24014e40"
+      }
+    },
+    "sd-release": {
+      "binSha256": "7ceee679878f704307a880ce9b1a3c808a6d7406cade5b603e09c845e202d9b9",
+      "sessions": [
+        {
+          "capture": "bot-8sd-release-1797145916226074000",
+          "captureHashMatch": true,
+          "address": 40,
+          "historicalGood": 110,
+          "rawPrefix": [
+            "0x80060100",
+            "0x50028",
+            "0x80060100",
+            "0x80060200",
+            "0x80060303",
+            "0x80060300",
+            "0x80060302",
+            "0x80060600"
+          ],
+          "modeledRequests": 18,
+          "modeledStalls": 5
+        },
+        {
+          "capture": "bot-8sd-release-1797145916226074000",
+          "captureHashMatch": true,
+          "address": 41,
+          "historicalGood": 107,
+          "rawPrefix": [
+            "0x80060100",
+            "0x50029",
+            "0x80060100",
+            "0x80060200",
+            "0x80060303",
+            "0x80060300",
+            "0x80060302",
+            "0x80060600"
+          ],
+          "modeledRequests": 18,
+          "modeledStalls": 5
+        }
+      ],
+      "bytes": 14064,
+      "symbols": {
+        "WEACT_SD_USB_$$_STALL": "0x24011f94",
+        "WEACT_SD_USB_$$_SETUP$TUSBSETUP": "0x24011fac",
+        "STM32H7_USB_FS_$$_USB_STALLCONTROL": "0x24012b48",
+        "STM32H7_USB_FS_$$_USB_POLL": "0x2401303c"
+      }
+    },
+    "fifo-sd-release": {
+      "binSha256": "9ae192fa7a2fa5fa6f4dc9d5e9ea9bbab14c77a8f4cfcd41d8c6c529482870ca",
+      "sessions": [
+        {
+          "capture": "usb-fifo-release8-1797147064928966900",
+          "captureHashMatch": true,
+          "address": 60,
+          "historicalGood": 118,
+          "rawPrefix": [
+            "0x80060100",
+            "0x5003c",
+            "0x80060100",
+            "0x80060200",
+            "0x80060303",
+            "0x80060300",
+            "0x80060302",
+            "0x80060600"
+          ],
+          "modeledRequests": 18,
+          "modeledStalls": 5
+        },
+        {
+          "capture": "usb-fifo-release8-1797147064928966900",
+          "captureHashMatch": true,
+          "address": 61,
+          "historicalGood": 118,
+          "rawPrefix": [
+            "0x80060100",
+            "0x5003d",
+            "0x80060100",
+            "0x80060200",
+            "0x80060303",
+            "0x80060300",
+            "0x80060302",
+            "0x80060600"
+          ],
+          "modeledRequests": 18,
+          "modeledStalls": 5
+        },
+        {
+          "capture": "usb-fifo-release8-1797147125569370700",
+          "captureHashMatch": true,
+          "address": 7,
+          "historicalGood": 118,
+          "rawPrefix": [
+            "0x80060100",
+            "0x50007",
+            "0x80060100",
+            "0x80060200",
+            "0x80060303",
+            "0x80060300",
+            "0x80060302",
+            "0x80060600"
+          ],
+          "modeledRequests": 18,
+          "modeledStalls": 5
+        },
+        {
+          "capture": "usb-fifo-release8-1797147125569370700",
+          "captureHashMatch": true,
+          "address": 8,
+          "historicalGood": 119,
+          "rawPrefix": [
+            "0x80060100",
+            "0x50008",
+            "0x80060100",
+            "0x80060200",
+            "0x80060303",
+            "0x80060300",
+            "0x80060302",
+            "0x80060600"
+          ],
+          "modeledRequests": 18,
+          "modeledStalls": 5
+        }
+      ],
+      "bytes": 15044,
+      "symbols": {
+        "WEACT_SD_USB_$$_STALL": "0x24012014",
+        "WEACT_SD_USB_$$_SETUP$TUSBSETUP": "0x2401202c",
+        "STM32H7_USB_FS_$$_USB_STALLCONTROL": "0x24012c10",
+        "STM32H7_USB_FS_$$_USB_POLL": "0x24013104"
+      }
+    },
+    "nor-debug": {
+      "binSha256": "1ac48c27de13b886003291fca9c93ff758a489a93f3d37d7390568720df5d215",
+      "sessions": [
+        {
+          "capture": "reconnect-nor-debug-1797144845312135200",
+          "captureHashMatch": true,
+          "address": 34,
+          "historicalGood": 32,
+          "rawPrefix": [
+            "0x80060100",
+            "0x50022",
+            "0x80060100",
+            "0x80060200",
+            "0x80060303",
+            "0x80060300",
+            "0x80060302",
+            "0x80060600"
+          ],
+          "modeledRequests": 18,
+          "modeledStalls": 5
+        },
+        {
+          "capture": "reconnect-nor-debug-1797144845312135200",
+          "captureHashMatch": true,
+          "address": 35,
+          "historicalGood": 32,
+          "rawPrefix": [
+            "0x80060100",
+            "0x50023",
+            "0x80060100",
+            "0x80060200",
+            "0x80060303",
+            "0x80060300",
+            "0x80060302",
+            "0x80060600"
+          ],
+          "modeledRequests": 18,
+          "modeledStalls": 5
+        }
+      ],
+      "bytes": 24892,
+      "symbols": {
+        "WEACT_NOR_USB_$$_STALL": "0x24013094",
+        "WEACT_NOR_USB_$$_SETUP$TUSBSETUP": "0x240130b8",
+        "STM32H7_USB_FS_$$_USB_STALLCONTROL": "0x2401425c",
+        "STM32H7_USB_FS_$$_USB_POLL": "0x240149bc"
+      }
+    },
+    "fifo-nor-debug": {
+      "binSha256": "d64f5bbef3bfdcea3e93673189a2cbb443fb9a2ba01c16c01a0bf4268ecbe7e3",
+      "sessions": [
+        {
+          "capture": "usb-fifo-nor-debug-1797147226079850900",
+          "captureHashMatch": true,
+          "address": 11,
+          "historicalGood": 32,
+          "rawPrefix": [
+            "0x80060100",
+            "0x5000b",
+            "0x80060100",
+            "0x80060200",
+            "0x80060303",
+            "0x80060300",
+            "0x80060302",
+            "0x80060600"
+          ],
+          "modeledRequests": 18,
+          "modeledStalls": 5
+        },
+        {
+          "capture": "usb-fifo-nor-debug-1797147226079850900",
+          "captureHashMatch": true,
+          "address": 12,
+          "historicalGood": 32,
+          "rawPrefix": [
+            "0x80060100",
+            "0x5000c",
+            "0x80060100",
+            "0x80060200",
+            "0x80060303",
+            "0x80060300",
+            "0x80060302",
+            "0x80060600"
+          ],
+          "modeledRequests": 18,
+          "modeledStalls": 5
+        }
+      ],
+      "bytes": 24984,
+      "symbols": {
+        "WEACT_NOR_USB_$$_STALL": "0x24013094",
+        "WEACT_NOR_USB_$$_SETUP$TUSBSETUP": "0x240130b8",
+        "STM32H7_USB_FS_$$_USB_STALLCONTROL": "0x240142b8",
+        "STM32H7_USB_FS_$$_USB_POLL": "0x24014a18"
+      }
+    },
+    "nor-release": {
+      "binSha256": "70a71bf73a1af1f64222b68c0e26470ba8dd86ce17c9df0ca85e8618cd52a0fc",
+      "sessions": [
+        {
+          "capture": "reconnect-nor-release-1797144817342793600",
+          "captureHashMatch": true,
+          "address": 32,
+          "historicalGood": 32,
+          "rawPrefix": [
+            "0x80060100",
+            "0x50020",
+            "0x80060100",
+            "0x80060200",
+            "0x80060303",
+            "0x80060300",
+            "0x80060302",
+            "0x80060600"
+          ],
+          "modeledRequests": 18,
+          "modeledStalls": 5
+        },
+        {
+          "capture": "reconnect-nor-release-1797144817342793600",
+          "captureHashMatch": true,
+          "address": 33,
+          "historicalGood": 32,
+          "rawPrefix": [
+            "0x80060100",
+            "0x50021",
+            "0x80060100",
+            "0x80060200",
+            "0x80060303",
+            "0x80060300",
+            "0x80060302",
+            "0x80060600"
+          ],
+          "modeledRequests": 18,
+          "modeledStalls": 5
+        }
+      ],
+      "bytes": 15636,
+      "symbols": {
+        "WEACT_NOR_USB_$$_STALL": "0x24011d78",
+        "WEACT_NOR_USB_$$_SETUP$TUSBSETUP": "0x24011d90",
+        "STM32H7_USB_FS_$$_USB_STALLCONTROL": "0x2401293c",
+        "STM32H7_USB_FS_$$_USB_POLL": "0x24012e30"
+      }
+    },
+    "fifo-nor-release": {
+      "binSha256": "402089c36f4d0b2da9a505786d3b8f482761aa0131dc9e6987d40b7e92e9163f",
+      "sessions": [
+        {
+          "capture": "usb-fifo-nor-release-1797147207002057000",
+          "captureHashMatch": true,
+          "address": 9,
+          "historicalGood": 32,
+          "rawPrefix": [
+            "0x80060100",
+            "0x50009",
+            "0x80060100",
+            "0x80060200",
+            "0x80060303",
+            "0x80060300",
+            "0x80060302",
+            "0x80060600"
+          ],
+          "modeledRequests": 18,
+          "modeledStalls": 5
+        },
+        {
+          "capture": "usb-fifo-nor-release-1797147207002057000",
+          "captureHashMatch": true,
+          "address": 10,
+          "historicalGood": 32,
+          "rawPrefix": [
+            "0x80060100",
+            "0x5000a",
+            "0x80060100",
+            "0x80060200",
+            "0x80060303",
+            "0x80060300",
+            "0x80060302",
+            "0x80060600"
+          ],
+          "modeledRequests": 18,
+          "modeledStalls": 5
+        }
+      ],
+      "bytes": 15676,
+      "symbols": {
+        "WEACT_NOR_USB_$$_STALL": "0x24011d78",
+        "WEACT_NOR_USB_$$_SETUP$TUSBSETUP": "0x24011d90",
+        "STM32H7_USB_FS_$$_USB_STALLCONTROL": "0x24012964",
+        "STM32H7_USB_FS_$$_USB_POLL": "0x24012e58"
+      }
+    }
+  },
+  "exampleTrace": [
+    {
+      "code": "0x80060100",
+      "setup": "8006000100000800",
+      "result": 8
+    },
+    {
+      "code": "0x50006",
+      "setup": "0005060000000000",
+      "result": 0
+    },
+    {
+      "code": "0x80060100",
+      "setup": "8006000100001200",
+      "result": 18
+    },
+    {
+      "code": "0x80060200",
+      "setup": "8006000200000900",
+      "result": 9
+    },
+    {
+      "code": "0x80060303",
+      "setup": "800603030904ff00",
+      "result": 26
+    },
+    {
+      "code": "0x80060300",
+      "setup": "800600030000ff00",
+      "result": 4
+    },
+    {
+      "code": "0x80060302",
+      "setup": "800602030904ff00",
+      "result": 30
+    },
+    {
+      "code": "0x80060600",
+      "setup": "8006000600000a00",
+      "result": "STALL"
+    },
+    {
+      "code": "0x80060200",
+      "setup": "800600020000ff00",
+      "result": 32
+    },
+    {
+      "code": "0x90001",
+      "setup": "0009010000000000",
+      "result": 0
+    },
+    {
+      "code": "0xa1fe0000",
+      "setup": "a1fe000000000100",
+      "result": 1
+    },
+    {
+      "code": "0x80060600",
+      "setup": "8006000600000a00",
+      "result": "STALL"
+    },
+    {
+      "code": "0x80060600",
+      "setup": "8006000600000a00",
+      "result": "STALL"
+    },
+    {
+      "code": "0x80080000",
+      "setup": "8008000000000100",
+      "result": 1
+    },
+    {
+      "code": "0x80060700",
+      "setup": "8006000700000900",
+      "result": "STALL"
+    },
+    {
+      "code": "0x80060100",
+      "setup": "8006000100004000",
+      "result": 18
+    },
+    {
+      "code": "0x800603ff",
+      "setup": "8006ff030000ff00",
+      "result": "STALL"
+    },
+    {
+      "code": "0xa1fe0000",
+      "setup": "a1fe000000000100",
+      "result": 1
+    }
+  ],
+  "totals": {
+    "images": 8,
+    "sessions": 20,
+    "historicalGood": 1527,
+    "modeledRequests": 360,
+    "modeledStalls": 100
+  }
+}
